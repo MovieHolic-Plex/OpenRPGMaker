@@ -1,0 +1,154 @@
+{
+ "kind": "motion20",
+ "ok": true,
+ "errors": [],
+ "warnings": [],
+ "facts": {
+  "size": [
+   480,
+   384
+  ],
+  "cell": 96,
+  "hover": 0,
+  "colours": 16,
+  "bottoms": [
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92,
+   92
+  ],
+  "idleShiftPx": {
+   "01": 4,
+   "12": 5,
+   "02": 9
+  },
+  "idleXorPx": {
+   "01": 686,
+   "12": 557,
+   "02": 1005
+  },
+  "attackVsHitXor": 1405,
+  "deadHeight": [
+   22,
+   64
+  ],
+  "wolf": {
+   "colors": 13,
+   "outlineColors": 13,
+   "smallSpecksPer100": 37.2,
+   "uniform2x2": 0.15,
+   "outlineInner": 0.88,
+   "lumLevels": 12,
+   "w": 59,
+   "h": 65
+  }
+ },
+ "pixelSha": "a58a351fad5b722c3f06a7dc312672112d055e8a7d581fcbced829edf940794d",
+ "convert": {
+  "th": 64,
+  "ncol": 16,
+  "key": "magenta",
+  "flip": true,
+  "scale": 4.967,
+  "idleBRebuilt": false,
+  "downscaler": "vendor/unfake (unfake-cli 1.4.0) downscale -m mode --no-elastic"
+ },
+ "tried": [
+  {
+   "th": 60,
+   "ncol": 16,
+   "ok": false,
+   "errors": [
+    "wolf range: smallSpecksPer100 40.6 (wolves 24.0-39.0)",
+    "wolf range: uniform2x2 0.14 (wolves 0.15-0.23)"
+   ]
+  },
+  {
+   "th": 60,
+   "ncol": 14,
+   "ok": false,
+   "errors": [
+    "wolf range: colors 12 (wolves 13-18)",
+    "wolf range: outlineColors 11 (wolves 12-15)"
+   ]
+  },
+  {
+   "th": 60,
+   "ncol": 13,
+   "ok": false,
+   "errors": [
+    "wolf range: colors 12 (wolves 13-18)",
+    "wolf range: outlineColors 10 (wolves 12-15)"
+   ]
+  },
+  {
+   "th": 60,
+   "ncol": 17,
+   "ok": false,
+   "errors": [
+    "17 colours on the sheet (max 16)",
+    "wolf range: smallSpecksPer100 41.1 (wolves 24.0-39.0)"
+   ]
+  },
+  {
+   "th": 56,
+   "ncol": 16,
+   "ok": false,
+   "errors": [
+    "wolf range: outlineColors 11 (wolves 12-15)",
+    "wolf range: smallSpecksPer100 39.9 (wolves 24.0-39.0)",
+    "wolf range: uniform2x2 0.13 (wolves 0.15-0.23)"
+   ]
+  },
+  {
+   "th": 56,
+   "ncol": 14,
+   "ok": false,
+   "errors": [
+    "wolf range: colors 12 (wolves 13-18)",
+    "wolf range: outlineColors 10 (wolves 12-15)",
+    "wolf range: uniform2x2 0.14 (wolves 0.15-0.23)"
+   ]
+  },
+  {
+   "th": 56,
+   "ncol": 13,
+   "ok": false,
+   "errors": [
+    "wolf range: colors 11 (wolves 13-18)",
+    "wolf range: outlineColors 9 (wolves 12-15)"
+   ]
+  },
+  {
+   "th": 56,
+   "ncol": 17,
+   "ok": false,
+   "errors": [
+    "wolf range: smallSpecksPer100 41.3 (wolves 24.0-39.0)",
+    "wolf range: uniform2x2 0.13 (wolves 0.15-0.23)"
+   ]
+  },
+  {
+   "th": 64,
+   "ncol": 16,
+   "ok": true,
+   "errors": []
+  }
+ ]
+}

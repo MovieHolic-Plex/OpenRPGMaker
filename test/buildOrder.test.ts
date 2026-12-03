@@ -29,9 +29,10 @@ import { buildIntentFacts, createLlmIntentDeclarer as productionDeclarer, declar
 import { requiresVisualReview, tilesetVisualContent } from "@/ai/mapVisualEvidence";
 import { AssistantImageEvidence } from "@/ai/assistantImageEvidence";
 import { isolateTimers } from "./mergedTeardown";
-import { directV2Turn, fastApplyTurn, fastWarnings } from "@/ai/v2/turn/fastApply";
+import { directV2Turn, fastApplyTurn, fastWarnings, isFatalFastRegionProblem } from "@/ai/v2/turn/fastApply";
 import { createV2Turn } from "@/ai/v2/turn/turn";
 import { composePiTask } from "@/ai/piAgent/executionRoute";
+import { declared, wholeGame } from "./support/declare";
 
 // Autonomy-level core model mapping: level id -> LLM/session knobs.
 // Tests machine-consumed values (ids, resolution fields); metadata prose is
@@ -297,6 +298,14 @@ describe("characterFit", () => {
     it("대사가 다른 가게를 말해도 역할은 이름에서만 읽는다", () => {
       expect(characterRoleOf("미라 여관에 가 봐", "미라")).toBeUndefined();
       expect(characterRoleOf("무기점 주인 늙은 영감님", "무기점 주인")?.elder).toBe(true);
+    });
+
+    // 2026-11-30: role 「행상인」 + 이름 「들꽃 장수」를 이어 붙여 첫 규칙(꽃집)이 이겼다.
+    it("명시한 role 이 이름보다 이긴다", () => {
+      expect(characterRoleOf("들꽃 장수", "들꽃 장수")?.rule.label).toBe("꽃집");
+      expect(characterRoleOf("행상인 들꽃 장수", "들꽃 장수", "행상인")?.rule.label).toBe("상인");
+      expect(characterRoleOf("들꽃 장수", "들꽃 장수", "마을 사람")).toBeUndefined();
+      expect(characterRoleOf("들꽃 장수 할머니", "들꽃 장수 할머니", "행상인")).toMatchObject({ elder: true, gender: "female" });
     });
   });
 });
@@ -1431,7 +1440,8 @@ describe("intentDeclaration", () => {
       const scope = { mapId: "map_start", region: { x: 2, y: 3, width: 8, height: 6 } };
       expect(fastApplyTurn(composePiTask("여기 상점 만들어 줘", formatV2RegionNote(scope, "여기 상점 만들어 줘")))).toBe(true);
       expect(fastApplyTurn(composePiTask("여기 나무 심어 줘", formatV2RegionNote(scope, "여기 나무 심어 줘")))).toBe(true);
-      expect(fastApplyTurn(composePiTask("추리 게임 하나 끝까지 만들어 줘", formatV2RegionNote(scope, "추리 게임 하나 끝까지 만들어 줘")))).toBe(false);
+      // 게임 하나인지는 모델의 선언이 정한다(§10 1번).
+      expect(fastApplyTurn(wholeGame(composePiTask("추리 게임 하나 끝까지 만들어 줘", formatV2RegionNote(scope, "추리 게임 하나 끝까지 만들어 줘"))))).toBe(false);
       expect(fastApplyTurn("마을에 상점 만들어 줘")).toBe(false);
       const wholeGameProject = createBlankProject();
       wholeGameProject.gameBlueprint = {
@@ -1443,6 +1453,9 @@ describe("intentDeclaration", () => {
         ending: { name: "진실", condition: "s1" },
       } as never;
       const selectedContinue = composePiTask("계속", formatV2RegionNote(scope, "계속"));
+      // «계속» 낱말로 이어 하기를 짐작하지 않는다 — 선언 없는 영역 턴은 빠른 적용이고, 이어 하기 선언(scope continue)이어야 게임 하나 절차를 물려받는다(§10 1번).
+      expect(fastApplyTurn(selectedContinue, wholeGameProject)).toBe(true);
+      declared(selectedContinue, { scope: "continue" });
       expect(fastApplyTurn(selectedContinue, wholeGameProject)).toBe(false);
       expect(directV2Turn(wholeGameProject, selectedContinue)).toBe(false);
       expect(fastApplyTurn(composePiTask("여기 나무 심어 줘", formatV2RegionNote(scope, "여기 나무 심어 줘")), wholeGameProject)).toBe(true);
@@ -1455,12 +1468,23 @@ describe("intentDeclaration", () => {
       expect(warnings[0]!.detail).toContain("tile_erase");
     });
 
-    it("비-게임전체 일반 요청(edit·audio·place)은 directV2Turn 으로 todo 강제·노출 없이 돌고, 게임 전체 제작만 todo 를 싣는다", () => {
+    // 2026-11-30: 영역 사냥터 지시의 1회 보정이 «회복 수단 없음» 을 고치라며 요청 밖 회복의 샘을 짓게 했다.
+    it("영역 빠른 적용에서 회복 수단 없음은 경고이고, 플레이를 막는 결함만 보정을 부른다", () => {
+      const problem = (judge: "ship" | "play" | "game", id: string) => ({ key: id, source: "gate" as const, text: id, finding: { judge, id, severity: "block" as const, owner: "model" as const, ko: id } });
+      expect(isFatalFastRegionProblem(problem("ship", "no-healing"))).toBe(false);
+      expect(fastWarnings([problem("ship", "no-healing")])).toHaveLength(1);
+      expect(isFatalFastRegionProblem(problem("play", "autoplay"))).toBe(true);
+      expect(isFatalFastRegionProblem(problem("game", "엔딩"))).toBe(true);
+    });
+
+    it("비-게임전체 일반 요청(edit·audio·place)은 directV2Turn 으로 todo 강제·노출 없이 돌고, 게임 전체 제작만 todo 를 싣는다", async () => {
       const project = createBlankProject();
       expect(directV2Turn(project, "포션 가격을 30골드로 바꿔 줘")).toBe(true);
       expect(directV2Turn(project, "브금을 잔잔한 마을 음악으로 바꿔 줘")).toBe(true);
       expect(directV2Turn(project, "촌장 집 맵을 만들어 줘")).toBe(true);
-      expect(directV2Turn(project, "짧은 추리 RPG 게임을 끝까지 만들어 줘")).toBe(false);
+      // 2026-11-30 §10 1번: 게임 하나인지는 선언이 정한다 — 선언 전은 직행(기본 edit), 게임 하나를 선언하면 todo 고리.
+      expect(directV2Turn(project, "짧은 추리 RPG 게임을 끝까지 만들어 줘")).toBe(true);
+      expect(directV2Turn(project, wholeGame("짧은 추리 RPG 게임을 끝까지 만들어 줘"))).toBe(false);
 
       let requiredTool: string | undefined;
       const editReq = { task: "포션 가격을 30골드로 바꿔 줘", provider: "local-cli:codex", mapIds: [], project, currentMapId: project.startMapId } as never;
@@ -1477,15 +1501,24 @@ describe("intentDeclaration", () => {
       const editListed = editTurn.hooks.tools(editEnv as never).map((t) => t.name);
       editTurn.hooks.beforeFirstPrompt?.(editEnv as never);
       expect(editListed).not.toContain("todo");
-      expect(requiredTool).toBeUndefined();
+      // 첫 호출은 선언이다 — todo 는 강제하지 않는다.
+      expect(editListed[0]).toBe("declare_turn");
+      expect(requiredTool).toBe("declare_turn");
+      requiredTool = undefined;
 
       const gameReq = { task: "짧은 추리 RPG 게임을 끝까지 만들어 줘", provider: "local-cli:codex", mapIds: [], project, currentMapId: project.startMapId } as never;
       const gameTurn = createV2Turn(gameReq, {}, { captureVqaShots: async () => ({ shots: [], failed: [] }) });
       const gameEnv = { ...editEnv, request: gameReq };
-      const gameListed = gameTurn.hooks.tools(gameEnv as never).map((t) => t.name);
+      const gameTools = gameTurn.hooks.tools(gameEnv as never);
       gameTurn.hooks.beforeFirstPrompt?.(gameEnv as never);
-      expect(gameListed).toContain("todo");
-      expect(requiredTool).toBe("todo");
+      // 턴 시작(선언 전)은 기본 차림이다 — 선언이 게임 하나면 todo 고리가 실린다.
+      expect(gameTools.map((t) => t.name)).not.toContain("todo");
+      expect(requiredTool).toBe("declare_turn");
+      const declare = gameTools.find((t) => t.name === "declare_turn")!;
+      const declaredText = (await declare.execute("d1", { scope: "wholeGame" })).content.map((c) => (c as { text?: string }).text ?? "").join("\n");
+      expect(declaredText).toContain("whole-game turn");
+      expect(declaredText).toContain("todo");
+      expect(gameTurn.hooks.lazyTool?.("todo")?.name).toBe("todo");
     });
 
     it("감사 한 줄에 출처·모드·공간·시설·툴·소요가 실린다", () => {

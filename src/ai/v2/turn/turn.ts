@@ -20,19 +20,21 @@ export function createV2Turn(request: PiAgentRequest, options: TurnOptions, io: 
   const turn = createTurnContext(request, options, io);
   const { store, state } = turn;
   const { onEvent } = turnEvents(turn);
-  const { vqaStep } = turnVqa(turn);
+  const { vqaStep, mapVqaStep } = turnVqa(turn);
   const { refreshChecks, stamp } = turnRecheck(turn);
   const { reinject, newBatch } = turnReinject(turn);
   const { autoBuild, lateBuildPending } = turnAutoBuild(turn);
   const { lateTool } = turnLateTools(turn);
-  const { tools, stateCard, firstPromptSuffix, beforeFirstPrompt, keepToolsOn } = turnModelHooks(turn);
-  const { afterMain } = turnAfterMain({ ...turn, vqaStep, refreshChecks, stamp, reinject, newBatch, autoBuild, lateBuildPending, lateTool });
+  const { tools, stateCard, firstPromptSuffix, beforeFirstPrompt, keepToolsOn } = turnModelHooks(turn, lateTool);
+  const { afterMain } = turnAfterMain({ ...turn, vqaStep, mapVqaStep, refreshChecks, stamp, reinject, newBatch, autoBuild, lateBuildPending, lateTool });
   const { finishTurn } = turnFinish({ ...turn, refreshChecks, stamp });
   const hooks: PiAssistantV2Hooks = {
     tools,
     // 이름으로 바로 부른 호출도 같은 길로 — 묶음 밖 v2 도구는 그 자리에서 지어 싣는다(lateTools.ts).
     lazyTool: lateTool,
     // load_tools 가 목록에 없는 요청(장소만 까는 요청)에는 그 도구를 권하지 않는다 — 관문이 도구를 실은 뒤 «load_tools 로 실어라» 가 나가 모델이 없는 도구를 불렀다(2026-11-12 Haiku prison·mine).
+    // 옛 도구로만 풀린 이름도 할 일 감싸개로 — writeTools 에 실제 도구 이름이 남는다(finishGate «하나도 안 바뀜»).
+    wrapFallback: (tool) => turn.session.loop.wrapLate?.(tool) ?? tool,
     unknownToolText: (name) => unknownToolText(name, state.exposure?.tools.some((t) => t.name === "load_tools") ? state.exposure.lazy : new Map()),
     callSchema: (name) => state.exposure?.callSchema(name),
     stateCard,
@@ -47,7 +49,9 @@ export function createV2Turn(request: PiAgentRequest, options: TurnOptions, io: 
       if (!state.resume) return;
       if (call && call.name !== "todo") {
         const before = state.resume.dropped ?? 0;
-        state.resume = withAppliedCall(state.resume, { k: appliedCallKey(call.name, call.args), tool: call.name, at: Date.now() });
+        const next = withAppliedCall(state.resume, { k: appliedCallKey(call.name, call.args), tool: call.name, at: Date.now() });
+        if (next !== state.resume) state.resumeDirty = true;
+        state.resume = next;
         if ((state.resume.dropped ?? 0) > before && before === 0) env.emit({ type: "execution_status", name: "v2.resume.trimmed", ok: false, summary: `이어 하기 기록이 상한을 넘어 오래된 호출부터 버림 — 앱이 꺼지면 그 호출들은 중복 검사 없이 다시 불릴 수 있다` });
       }
       stamp(env);

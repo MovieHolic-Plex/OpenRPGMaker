@@ -27,7 +27,18 @@ import { showAudioIndicator } from "@/player/resourceDisplay";
 import { activeEventRunLog, installEventRunLog, type EventRunEffect } from "@/player/eventRunLog";
 import { monsterCurrentHp, monsterMaxHp } from "@/project/monsterCollection";
 import { terrainRecordAt } from "@/project/terrainAt";
-import { createSaveSnapshot, type SaveSnapshot } from "@/player/saveSlots";
+import { applySaveSnapshot, createSaveSnapshot, type SaveSnapshot } from "@/player/saveSlots";
+import {
+  applyQaControlPatch,
+  getQaQuickSaveSlot,
+  getQaRuntimeState,
+  invokeQaHotReset,
+  publicQaRuntimeState,
+  recordQaBootMetric,
+  setQaQuickSaveSlot,
+  type QaSaveSlotIndex,
+  type RuntimeQaWindowApi,
+} from "@/player/qaRuntimeControls";
 import { vehicleSpritesDebug } from "@/player/playSceneVehicles";
 import { PLAYER_COMBATANT_ID, type ActionEnemyState } from "@/player/actionCombatTypes";
 import { ACTION_COMBAT_OUTCOMES, type ActionCombatObservation, type ActionCombatRuntimeResult } from "@/testing/actionCombatProof";
@@ -49,6 +60,12 @@ export type RuntimeDebugHook = {
   setClock?: (hour: number, minute?: number) => void;
   /** 지금 세션을 실제 저장과 같은 모양으로 뜬다 — QA 체크포인트(scripts/qa/runtime/checkpoints) 수집용. */
   captureSave?: () => SaveSnapshot;
+  /** 저장 스냅샷(F1~F4 즉시 상태)을 WebGL 재부팅 없이 씬에 바로 적용한다. */
+  applySnapshot?: (snapshot: SaveSnapshot) => boolean;
+  /** 테스트 실행 중 원하는 트룹 전투를 즉시 발동한다. */
+  startTroopBattle?: (troopId: string) => void;
+  /** 현재 맵의 특정 이벤트를 즉시 실행한다. */
+  runEvent?: (eventId: string) => void;
   /**
    * 몬스터 파티의 지금 HP/최대 HP(라이브 세션) — readState 는 동기화 시점 사본이라 전투 직후엔 낡았다.
    * battleStamp = 마지막 전투 보고 표식 — 전투가 세션에 결과(HP·경험치)를 되쓴 뒤에 바뀐다(전투 화면이 사라진 직후는 아직 아니다).
@@ -126,6 +143,8 @@ type TestHookWindow = Window & {
   __oprnSetActorVitals?: (actorId: string, hp: number, mp: number) => void;
   __oprnSetMediaState?: (state: MediaStateDebug) => void;
   __oprnDebug?: RuntimeDebugHook;
+  /** AI 에이전트(내장 QA 조수 · Playwright · MCP)가 배속·벽통과·충돌맵·F1~F4·핫리셋·진단 리포트를 직접 제어하는 표면. */
+  __oprnQa?: RuntimeQaWindowApi;
 };
 
 type ActionCombatDebug = {
@@ -392,6 +411,26 @@ export function installPlaySceneTestHooks(
       syncRuntimeState();
     },
     captureSave: () => createSaveSnapshot(store.getCurrent(), getSession()),
+    applySnapshot: (snapshot) => {
+      const host = scene as unknown as { applySession?: (next: PlaySession) => void };
+      if (typeof host.applySession !== "function") return false;
+      const startedAt = performance.now();
+      const restored = applySaveSnapshot(store.getCurrent(), snapshot);
+      host.applySession(restored);
+      syncRuntimeState();
+      recordQaBootMetric(performance.now() - startedAt, "quick-load");
+      return true;
+    },
+    startTroopBattle: (troopId) => {
+      const host = scene as unknown as Partial<PlaySceneContext>;
+      if (!troopId || typeof host.playBattle !== "function") return;
+      void host.playBattle({ kind: "battleProcessing", troopId, canEscape: true, canLose: true });
+    },
+    runEvent: (eventId) => {
+      const host = scene as unknown as Partial<PlaySceneContext>;
+      if (!eventId || typeof host.runEvent !== "function") return;
+      void host.runEvent(eventId);
+    },
     monsterPartyHp: () => {
       const session = getSession(), project = store.getCurrent();
       const reports = session.battleReports ?? [];
@@ -449,6 +488,82 @@ export function installPlaySceneTestHooks(
       };
     },
   };
+  w.__oprnQa = {
+    getState: () => publicQaRuntimeState(),
+    set: (patch) => applyQaControlPatch(patch),
+    saveSlot: (slot: QaSaveSlotIndex) => {
+      if (slot !== 1 && slot !== 2 && slot !== 3 && slot !== 4) return null;
+      const snapshot = w.__oprnDebug?.captureSave?.();
+      if (!snapshot) return null;
+      const session = getSession();
+      const mapName = store.getCurrent().maps[session.currentMapId]?.name || session.currentMapId;
+      const entry = {
+        slot,
+        savedAt: new Date().toLocaleTimeString("ko-KR", { hour12: false }),
+        mapId: session.currentMapId,
+        mapName,
+        x: session.x,
+        y: session.y,
+        snapshot,
+      };
+      setQaQuickSaveSlot(entry);
+      return { slot: entry.slot, savedAt: entry.savedAt, mapId: entry.mapId, mapName: entry.mapName, x: entry.x, y: entry.y };
+    },
+    loadSlot: (slot: QaSaveSlotIndex) => {
+      const saved = getQaQuickSaveSlot(slot);
+      if (!saved) return false;
+      return w.__oprnDebug?.applySnapshot?.(saved.snapshot) ?? false;
+    },
+    hotReset: () => invokeQaHotReset(),
+    startBattle: (troopId: string) => {
+      if (!troopId || !w.__oprnDebug?.startTroopBattle) return false;
+      w.__oprnDebug.startTroopBattle(troopId);
+      return true;
+    },
+    runEvent: (eventId: string) => {
+      if (!eventId || !w.__oprnDebug?.runEvent) return false;
+      w.__oprnDebug.runEvent(eventId);
+      return true;
+    },
+    collectReport: () => {
+      const project = store.getCurrent();
+      const session = getSession();
+      const qa = getQaRuntimeState();
+      const missing = missingTextureDebug(scene);
+      const stops = (scene as unknown as Partial<PlaySceneContext>).safetyStops ?? [];
+      const log = activeEventRunLog()?.query({ limit: 20 }).entries ?? [];
+      const onSwitches = Object.entries(session.switches).filter(([, v]) => v === true).map(([k]) => k).slice(0, 50);
+      const nonZeroVariables: Record<string, number> = {};
+      let varCount = 0;
+      for (const [k, v] of Object.entries(session.variables)) {
+        if (v !== 0) {
+          nonZeroVariables[k] = v;
+          varCount += 1;
+          if (varCount >= 50) break;
+        }
+      }
+      return {
+        projectTitle: project.meta.title || "",
+        mapId: session.currentMapId,
+        mapName: project.maps[session.currentMapId]?.name || session.currentMapId,
+        x: session.x,
+        y: session.y,
+        bootElapsedMs: qa.bootElapsedMs,
+        bootKind: qa.bootKind,
+        speed: qa.speedMultiplier,
+        noclip: qa.noclip || qa.ctrlNoclipHeld,
+        godMode: qa.godMode,
+        noEncounters: qa.noEncounters,
+        collisionOverlay: qa.collisionOverlay,
+        missingTextureCount: missing.missing,
+        safetyStopCount: stops.length,
+        onSwitches,
+        nonZeroVariables,
+        recentEventLogCount: log.length,
+        recentEventLogTail: log.slice(-10),
+      };
+    },
+  };
   scene.events.once("shutdown", () => {
     // 씬 재시작에서 옛 인스턴스의 shutdown 이 새 인스턴스의 create 뒤에 올 수 있다. 그때
     // 무조건 지우면 살아 있는 새 씬의 훅과 진행 중인 proof 까지 날아간다(실측: 두 번째 페이지에서
@@ -473,6 +588,7 @@ export function installPlaySceneTestHooks(
     delete w.__oprnSetActorVitals;
     delete w.__oprnSetMediaState;
     delete w.__oprnDebug;
+    delete w.__oprnQa;
   });
   const params = new URLSearchParams(window.location.search);
   if (params.get("e2eMedia") === "1") {

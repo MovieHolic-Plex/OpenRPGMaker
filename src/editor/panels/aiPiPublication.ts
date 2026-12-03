@@ -8,6 +8,7 @@ import { mapLossConfirmRequest } from "@/ai/mapDestructionConfirm";
 import { applyProposedProject, captureApplyAuthority } from "@/editor/tools/applyChangesetToStore";
 import { describeMergeConflicts } from "@/project/projectMerge";
 import { adoptSpatialToolProof } from "@/editor/tools/spatialToolState";
+import { waitForMapGestureIdle } from "@/editor/mapGestureState";
 import { isUntouchedMap } from "@/project/projectBlankness";
 import type { Project } from "@/project/types";
 import { registerAssistantDecision, requestAssistantDecisionDetailed } from "./aiDecisionPrompt";
@@ -24,11 +25,14 @@ export function createPiPublication(base: Project, mode: PiApplyMode, surface: P
   humanEdits?: import("@/editor/assistantHumanEdits").AssistantHumanEdits;
   lockRegion?: MapRunLockRegion | null;
   turnStartMapIds?: ReadonlySet<string>;
+  initialAuthority?: ReturnType<typeof captureApplyAuthority>;
+  lazyAuthority?: boolean;
   beforeApply(before: Project, next: Project): Promise<void>;
   afterApply(project: Project): void;
 }) {
   let project = base;
-  let { base: authority, baseline } = captureApplyAuthority(base);
+  let captured = presentation?.initialAuthority ?? (presentation?.lazyAuthority ? null : captureApplyAuthority(base));
+  const ensureAuthority = () => (captured ??= captureApplyAuthority(project));
   let count = 0;
   let queue: Promise<unknown> = Promise.resolve();
   // 사용자가 한 번 거절한 맵 소실 — 모델이 같은 맵을 또 지우려 하면 다시 묻지 않고 거절한다.
@@ -109,20 +113,25 @@ export function createPiPublication(base: Project, mode: PiApplyMode, surface: P
     surface.signal?.throwIfAborted();
     await presentation?.beforeApply(project, next);
     surface.signal?.throwIfAborted();
+    // 사용자가 지금 맵을 칠하거나 드래그·팬하는 중이면 제스처가 끝날 때까지 체크포인트 반영을 양보한다.
+    await waitForMapGestureIdle(surface.signal);
+    surface.signal?.throwIfAborted();
     adoptSpatialToolProof(next, checkpoint.spatialProof, project);
     const result = await applyProposedProject(next, {
       humanEdits: presentation?.humanEdits,
-      base: authority, baseline, source: "agent-milestone",
+      base: ensureAuthority().base, baseline: ensureAuthority().baseline, source: "agent-milestone",
       summary: checkpoint.label, toolNames: [checkpoint.toolName],
       mapDestructionApproved: !!rawLoss || !!loss || mode === "yolo" || mode === "auto",
       skipSnapshot: mode !== "step" && count > 0,
       snapshotLabel: `AI ${checkpoint.label}`, snapshotMapId: surface.getCurrentMapId(),
       rebase: { lineage: project },
+      ownedProposal: true,
       ...(surface.focus ? { focus: surface.focus } : {}),
+      ...(presentation?.lockRegion ? { lockRegion: presentation.lockRegion } : {}),
       onApplied: applied => {
         project = applied.commitProject ?? applied.applied;
         // Invoked at the actual mutation boundary, before subscribers can edit the store.
-        ({ base: authority, baseline } = captureApplyAuthority(project));
+        captured = captureApplyAuthority(project);
         count++;
       },
     });
@@ -136,8 +145,8 @@ export function createPiPublication(base: Project, mode: PiApplyMode, surface: P
   return {
     get project() { return project; },
     get count() { return count; },
-    get authority() { return authority; },
-    get baseline() { return baseline; },
+    get authority() { return ensureAuthority().base; },
+    get baseline() { return ensureAuthority().baseline; },
     publish(checkpoint: PiProjectCheckpoint): Promise<Project> {
       const next = queue.then(() => publish(checkpoint));
       // 거부된 발행 하나가 줄을 막지 않게 한다. `queue = next` 였을 때는 한 번 거부되면 뒤의 모든 발행이

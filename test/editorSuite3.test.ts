@@ -558,12 +558,26 @@ describe("editScene", () => {
         cancelCameraFocus() {}, renderStateKey: () => "", viewChromeKey: () => "", cameraViewKey: () => "",
       });
       prototype.redraw.call(scene);
-      expect(callbacks).toHaveLength(1);
+      expect(callbacks).toHaveLength(2);
       expect(callbacks[0]).toBe(scene.requestTextureRedraw);
+      expect(callbacks[1]).toBe(scene.requestTextureRedraw);
       callbacks[0]();
+      callbacks[1]();
       scene.requestTextureRedraw();
       frame();
       expect(scene.redraw).toHaveBeenCalledTimes(1);
+    });
+    it("loads bundled chipset textures on scope:'map' changes when the map tileset texture is missing", async () => {
+      const { store } = await import("@/project/store");
+      const current = store.getCurrent();
+      const mapId = Object.keys(current.maps)[0]!;
+      Object.assign(scene, {
+        mapId: () => mapId,
+        textures: { exists: () => false },
+      });
+      scene.redrawForStoreChange({ scope: "map", mapId });
+      expect(bundled.ensureBundledProjectTextures).toHaveBeenCalledTimes(1);
+      expect(tilesets.ensureUploadedTilesetTextures).toHaveBeenCalledTimes(1);
     });
     it("cancels queued redraw and ignores late completions after disposal", () => {
       const lateCompletion = scene.requestTextureRedraw;

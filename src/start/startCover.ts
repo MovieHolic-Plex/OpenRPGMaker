@@ -44,7 +44,7 @@ function bundledChipsetUrl(textureKey: string): string | null {
 }
 
 /** 이식 재료 시트 — 편집기(tileGraftImageCache)처럼 색상키 칩셋은 투명색을 뺀 뒤 붙인다. */
-async function graftSource(textureKey: string): Promise<TilesetCanvasImage | null> {
+async function graftSource(textureKey: string): Promise<HTMLImageElement | HTMLCanvasElement | null> {
   const url = bundledChipsetUrl(textureKey);
   if (!url) return null;
   const image = await loadImage(url);

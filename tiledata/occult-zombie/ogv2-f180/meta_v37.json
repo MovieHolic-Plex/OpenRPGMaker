@@ -1,0 +1,207 @@
+[
+  {
+    "id": "oz-f18-prop-sotdae-spirit-poles",
+    "name": "당산 솟대 세 기둥",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 4,
+    "tags": [
+      "occult-zombie",
+      "shaman",
+      "sotdae",
+      "village",
+      "shrine",
+      "totem",
+      "folk-horror"
+    ],
+    "description": "이끼 낀 당산 돌무더기 기단 위에 새끼 금줄과 오방색 명주 천으로 묶어 세우고 하늘을 향해 솟은 목각 오리 세 마리를 얹은 당산 솟대 세 기둥."
+  },
+  {
+    "id": "oz-f18-prop-stone-pagoda-cairn",
+    "name": "서낭당 돌탑·오방천",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "shaman",
+      "cairn",
+      "seonangdang",
+      "obang",
+      "shrine",
+      "mountain"
+    ],
+    "description": "고갯마루 자연석을 층층이 쌓아 올리고 붉은·노란·파란·흰·초록 오방색 무속 천을 감아 매듭지은 뒤 하단에 메밥·정화수 놋그릇과 촛불을 바친 서낭당 돌탑."
+  },
+  {
+    "id": "oz-f18-prop-onggi-jangdokdae",
+    "name": "부적 봉인 장독대 옹기열",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "onggi",
+      "jangdokdae",
+      "talisman",
+      "village",
+      "sealed",
+      "jars"
+    ],
+    "description": "이끼 낀 화강석 장독대 석축 위에 뚜껑이 선명한 유약 옹기 대독 3개와 소독 2개를 배치하고 새끼 금줄·숯·고추와 무문자 백지 봉인 부적으로 밀봉한 장독대 옹기열."
+  },
+  {
+    "id": "oz-f18-prop-exhuma-burial-mound",
+    "name": "파묘된 흉지 봉분과 목관",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "exhuma",
+      "grave",
+      "burial-mound",
+      "coffin",
+      "stake",
+      "salt-circle"
+    ],
+    "description": "절개된 산소 잔디 봉분과 황토 구덩이 위로 흑철 띠와 붉은 줄에 묶인 기괴한 경사 목관과 녹슨 쇠말뚝, 파헤쳐진 흙더미·삽, 굵은소금 결계 원이 드러난 파묘 흉지 봉분(비석 무문자)."
+  },
+  {
+    "id": "oz-f18-prop-bamboo-obscura-grove",
+    "name": "부적 걸린 음산한 대나무 숲",
+    "type": "organic",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "occult-zombie",
+      "bamboo",
+      "grove",
+      "forest",
+      "talisman",
+      "mist",
+      "mountain"
+    ],
+    "description": "짙은 녹색 마디가 선명한 산중 왕대나무 군락 사이로 새끼줄에 매단 무문자 백지·황지 부적과 무당 방울이 흔들리고 하단에 냉기 어린 이끼 바위가 깔린 음산한 대나무 숲."
+  },
+  {
+    "id": "oz-f18-prop-gut-offering-table",
+    "name": "야외 굿판 제물상",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "gut",
+      "ritual",
+      "offering-table",
+      "shaman",
+      "exorcism",
+      "altar"
+    ],
+    "description": "돗자리 위 교자상에 촛불 켜진 쌍촛대, 사과·배 고임 접시, 수직으로 숟가락을 꽂은 고봉 메밥, 명주실 감은 통북어와 제주잔을 차린 3/4 야외 굿판 제물상."
+  },
+  {
+    "id": "oz-f18-prop-ritual-fire-brazier",
+    "name": "퇴마 소지 무쇠 화로",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "brazier",
+      "fire",
+      "exorcism",
+      "talisman",
+      "ritual",
+      "iron"
+    ],
+    "description": "세 발 달린 묵직한 무쇠 화로 안에서 노란 무문자 부적 소지가 기괴한 주홍·진홍 불길에 말려 타오르며 잿더미와 불티가 피어오르는 퇴마 소지 무쇠 화로."
+  },
+  {
+    "id": "oz-f18-prop-straw-effigy-stake",
+    "name": "주술 짚인형(제웅) 말뚝",
+    "type": "small_prop",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "effigy",
+      "straw-doll",
+      "jeung",
+      "curse",
+      "stake",
+      "shaman"
+    ],
+    "description": "굵은소금과 팥을 두른 결계 고리 안쪽 나무 말뚝에 붉은 명주실과 놋쇠 침으로 결박해 꽂아 둔 불길한 주술 짚인형(제웅) 쌍."
+  },
+  {
+    "id": "oz-f18-prop-five-color-flags",
+    "name": "무당 오방신장기 꽂이",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "shaman",
+      "flags",
+      "obang",
+      "banners",
+      "gut",
+      "ritual"
+    ],
+    "description": "돌로 눌러 고정한 목재·대나무 꽂이틀에 청·홍·황·백·흑 오방색 무문자 비단 신장기 다섯 자루가 산바람에 나부끼는 무당 오방신장기 꽂이."
+  },
+  {
+    "id": "oz-f18-prop-cursed-scarecrow",
+    "name": "폐경지 기괴한 허수아비",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "scarecrow",
+      "cursed",
+      "crow",
+      "field",
+      "village",
+      "talisman"
+    ],
+    "description": "메마른 폐경지 위에 찢어진 삿갓과 어두운 비옷을 걸치고 가슴에 무문자 노란 부적이 못 박힌 채 어깨에 붉은 눈 까마귀가 내려앉은 기괴한 허수아비."
+  },
+  {
+    "id": "oz-f18-prop-granite-tombstone-pair",
+    "name": "이끼 낀 무연고 비석 쌍",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "tombstone",
+      "stele",
+      "grave",
+      "moss",
+      "granite",
+      "abandoned"
+    ],
+    "description": "가첨석 지붕 비석과 모서리가 깨진 원수비 한 쌍에 무문자 기하 테두리 홈과 이끼만 남고 앞쪽에 낮은 화강석 상석과 향로석을 놓은 무연고 비석 쌍."
+  },
+  {
+    "id": "oz-f18-prop-salt-ash-ward-line",
+    "name": "굵은소금·팥 결계선",
+    "type": "ground_deco",
+    "place": "ground",
+    "w": 3,
+    "h": 1,
+    "tags": [
+      "occult-zombie",
+      "salt",
+      "adzuki",
+      "ward",
+      "threshold",
+      "ground",
+      "exorcism"
+    ],
+    "description": "악귀와 부정한 기운의 침입을 막기 위해 문턱과 길목의 흙·잿더미 위로 하얀 굵은소금 무더기와 붉은 팥알을 길게 뿌려 놓은 보행 가능 결계선."
+  }
+]

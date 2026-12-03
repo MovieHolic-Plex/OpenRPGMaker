@@ -282,9 +282,11 @@
 }
 
 /* ── 도트 적 시트(src/assets/pixelEnemySheets.ts) ───────────────────────────────────────
-   48·64·96px 셀 3×3 을 아군 전투 도트와 같은 2배로 그린다(인라인 base-width/height = cell×2). 내용 이미지(원본 통짜 그림)는 상자 밖으로 밀고 배경으로 칸을 그린다.
-   칸은 런타임이 인라인 background-position 으로 고르고(data-pixel-cell), 대기 칸만 여기 루프가 a→b→c→b 로 돈다.
-   이동(뛰기·날기)은 battleRetroMotion 의 Web Animations translate 가 맡는다 — 노드의 transform·animation 슬롯과 겹치지 않는다. */
+   48·64·96·128·192px 셀을 아군 전투 도트와 같은 2배로 그린다(인라인 base-width/height = cell×2). 내용 이미지(원본 통짜 그림)는 상자 밖으로 밀고 배경으로 칸을 그린다.
+   칸은 런타임이 인라인 background-position 으로 고르고(data-pixel-cell), 대기 중에는 옥토패스 트래블러 2 문법(OT-B)으로
+   idle_a 한 칸을 고정한 채 발바닥 기준 3.8초 초미세 호흡(부유·비행형은 3초 느린 둥실)만 얹어 정→동 대비를 살린다.
+   행동(공격·스킬·피격·방어·쓰러짐) 때는 5×4(20칸) 풀 모션이 1:1 픽셀로 그대로 재생된다.
+   이동(뛰기·날기)은 battleRetroMotion 의 Web Animations translate 가 바깥 노드에 맡는다. */
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style][data-battle-skin-family][data-battle-layout] .battle-enemy .battle-enemy-image[data-pixel-sheet] {
   object-position: -99999px -99999px;
   background-image: var(--pixel-enemy-url);
@@ -294,12 +296,30 @@
   image-rendering: pixelated;
   animation: none;
   scale: 1;
+  translate: 0 0;
+  transform-origin: 50% 100%;
   transition: none;
 }
+/* 지상형 대기(OT-B): 프레임은 idle_a 고정, 3.8초 주기의 초미세 호흡만 개체별 시간차(--breathe-delay)로 적용. */
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style][data-battle-skin-family][data-battle-layout] .battle-enemy:not(.defeated) .battle-enemy-image[data-pixel-sheet][data-pixel-cell="idle"] {
-  animation: retro-pixel-enemy-idle var(--pixel-enemy-idle-ms, 880ms) infinite;
+  background-position: 0% 0%;
+  animation: retro-pixel-enemy-breathe 3800ms ease-in-out infinite;
   animation-delay: var(--breathe-delay, 0ms);
 }
+/* 공중 부유·비행형 대기(OT-B): 프레임은 idle_a 고정, 3초 주기로 부드럽게 4px 둥실. */
+.battle-scene[data-battle-motion="retro"][data-battle-ui-style][data-battle-skin-family][data-battle-layout] .battle-enemy:is([data-pixel-enemy="float"], [data-pixel-enemy="swoop"]):not(.defeated) .battle-enemy-image[data-pixel-sheet][data-pixel-cell="idle"] {
+  animation: retro-pixel-enemy-float 3000ms ease-in-out infinite;
+  animation-delay: var(--breathe-delay, 0ms);
+}
+@keyframes retro-pixel-enemy-breathe {
+  0%, 100% { scale: 1 1; }
+  50% { scale: 1.008 1.018; }
+}
+@keyframes retro-pixel-enemy-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -4px; }
+}
+/* 파티원 도트 시트(아래 .battle-party-pixel)용 3×3 a→b→c→b 대기 루프 유지. */
 @keyframes retro-pixel-enemy-idle {
   0% { background-position: 0% 0%; animation-timing-function: steps(1, end); }
   25% { background-position: 50% 0%; animation-timing-function: steps(1, end); }
@@ -307,64 +327,32 @@
   75% { background-position: 50% 0%; animation-timing-function: steps(1, end); }
   100% { background-position: 0% 0%; }
 }
-/* 16칸(4×4) 적 시트: 배경 400%, 한 칸 = 33.333%. 대기 루프는 같은 a→b→c→b(칸 0·1·2). 칸 번호 계약은 pixelEnemySheets.ts PIXEL_ENEMY_CELL_INDEX. */
+/* 16칸(4×4) 적 시트: 배경 400%. 대기 중에는 idle_a(0% 0%) 고정 + OT-B 호흡, 빈사(weak)는 weak 칸 고정. */
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style][data-battle-skin-family][data-battle-layout] .battle-enemy[data-pixel-grid="4x4"] .battle-enemy-image[data-pixel-sheet] {
   background-size: 400% 400%;
 }
-.battle-scene[data-battle-motion="retro"][data-battle-ui-style][data-battle-skin-family][data-battle-layout] .battle-enemy[data-pixel-grid="4x4"]:not(.defeated) .battle-enemy-image[data-pixel-sheet][data-pixel-cell="idle"] {
-  animation-name: retro-pixel-enemy-idle-16;
-}
-@keyframes retro-pixel-enemy-idle-16 {
-  0% { background-position: 0% 0%; animation-timing-function: steps(1, end); }
-  25% { background-position: 33.333% 0%; animation-timing-function: steps(1, end); }
-  50% { background-position: 66.667% 0%; animation-timing-function: steps(1, end); }
-  75% { background-position: 33.333% 0%; animation-timing-function: steps(1, end); }
-  100% { background-position: 0% 0%; }
-}
-/* HP 25% 이하(16칸 시트의 weak 칸 13 = 열 1·행 3): weak ↔ idle_b 를 대기 한 칸 길이의 두 배로 번갈아 숨이 가쁜 대기. */
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style][data-battle-skin-family][data-battle-layout] .battle-enemy[data-pixel-grid="4x4"][data-pixel-weak="true"]:not(.defeated) .battle-enemy-image[data-pixel-sheet][data-pixel-cell="idle"] {
-  animation-name: retro-pixel-enemy-weak-16;
+  background-position: 33.333% 100%;
+  animation-duration: 2800ms;
 }
-@keyframes retro-pixel-enemy-weak-16 {
-  0% { background-position: 33.333% 100%; animation-timing-function: steps(1, end); }
-  62% { background-position: 33.333% 0%; animation-timing-function: steps(1, end); }
-  100% { background-position: 33.333% 100%; }
-}
-/* 20칸(5×4) 적 시트: 배경 500% 400%, 한 칸 = 가로 25% · 세로 33.333%. 대기 루프는 같은 a→b→c→b(칸 0·1·2). 칸 번호 계약은 PIXEL_ENEMY_CELL_INDEX. */
+/* 20칸(5×4) 적 시트: 배경 500% 400%. 대기 중에는 idle_a 고정 + OT-B 호흡(부유형은 둥실).
+   HP 25% 이하(weak 칸 13 = 열 3·행 2)는 weak 자세 고정, HP 50% 이하(enrage)는 windup 깜빡임 대신 약간 빠른 호흡만 적용. */
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style][data-battle-skin-family][data-battle-layout] .battle-enemy[data-pixel-grid="5x4"] .battle-enemy-image[data-pixel-sheet] {
   background-size: 500% 400%;
 }
-.battle-scene[data-battle-motion="retro"][data-battle-ui-style][data-battle-skin-family][data-battle-layout] .battle-enemy[data-pixel-grid="5x4"]:not(.defeated) .battle-enemy-image[data-pixel-sheet][data-pixel-cell="idle"] {
-  animation-name: retro-pixel-enemy-idle-20;
-}
-@keyframes retro-pixel-enemy-idle-20 {
-  0% { background-position: 0% 0%; animation-timing-function: steps(1, end); }
-  25% { background-position: 25% 0%; animation-timing-function: steps(1, end); }
-  50% { background-position: 50% 0%; animation-timing-function: steps(1, end); }
-  75% { background-position: 25% 0%; animation-timing-function: steps(1, end); }
-  100% { background-position: 0% 0%; }
-}
-/* 20칸 시트의 HP 25% 이하(weak 칸 13 = 열 3·행 2) · HP 50% 이하(enrage 칸 19 = 열 4·행 3): 각 칸 ↔ idle_b 를 번갈아. */
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style][data-battle-skin-family][data-battle-layout] .battle-enemy[data-pixel-grid="5x4"][data-pixel-weak="true"]:not(.defeated) .battle-enemy-image[data-pixel-sheet][data-pixel-cell="idle"] {
-  animation-name: retro-pixel-enemy-weak-20;
-}
-@keyframes retro-pixel-enemy-weak-20 {
-  0% { background-position: 75% 66.667%; animation-timing-function: steps(1, end); }
-  62% { background-position: 25% 0%; animation-timing-function: steps(1, end); }
-  100% { background-position: 75% 66.667%; }
+  background-position: 75% 66.667%;
+  animation-duration: 2800ms;
 }
 .battle-scene[data-battle-motion="retro"][data-battle-ui-style][data-battle-skin-family][data-battle-layout] .battle-enemy[data-pixel-grid="5x4"][data-pixel-enrage="true"]:not(.defeated) .battle-enemy-image[data-pixel-sheet][data-pixel-cell="idle"] {
-  animation-name: retro-pixel-enemy-enrage-20;
+  animation-duration: 2800ms;
 }
-@keyframes retro-pixel-enemy-enrage-20 {
-  0% { background-position: 100% 100%; animation-timing-function: steps(1, end); }
-  62% { background-position: 25% 0%; animation-timing-function: steps(1, end); }
-  100% { background-position: 100% 100%; }
-}
-/* 흰 점멸 예비동작·10px 찌르기는 도트 칸이 대신한다. */
+/* 행동 비트 중에는 대기 호흡·부유를 끄고 1:1 픽셀로 5×4 모션을 재생한다. */
 .battle-scene[data-battle-motion="retro"][data-battle-motion="retro"][data-battle-ui-style] .battle-enemy-group .battle-enemy[data-pixel-enemy][data-retro-beat],
 .battle-scene[data-battle-motion="retro"][data-battle-motion="retro"][data-battle-ui-style] .battle-enemy-group .battle-enemy[data-pixel-enemy][data-retro-beat] .battle-enemy-image {
   animation: none;
+  scale: 1;
+  translate: 0 0;
 }
 /* 돌진 중에는 아군 앞으로 겹쳐 그린다. */
 .battle-scene[data-battle-motion="retro"][data-battle-motion="retro"][data-battle-ui-style] .battle-enemy-group:has(.battle-enemy[data-pixel-enemy][data-retro-reach="melee"]) {
@@ -405,12 +393,11 @@
 /* 녹은 슬라임·떨어진 박쥐는 제 색으로 남긴다(기본 dead 포즈의 탈색을 끈다). */
 .battle-scene[data-battle-motion="retro"][data-battle-motion="retro"] .battle-enemy[data-pixel-enemy][data-battle-pose="dead"] { filter: none; }
 @media (prefers-reduced-motion: reduce) {
-  .battle-scene[data-battle-motion="retro"][data-battle-ui-style][data-battle-skin-family][data-battle-layout] .battle-enemy:not(.defeated) .battle-enemy-image[data-pixel-sheet][data-pixel-cell="idle"] { animation: none; }
-  .battle-scene[data-battle-motion="retro"][data-battle-ui-style][data-battle-skin-family][data-battle-layout] .battle-enemy[data-pixel-grid="4x4"]:not(.defeated) .battle-enemy-image[data-pixel-sheet][data-pixel-cell="idle"] { animation: none; }
+  .battle-scene[data-battle-motion="retro"][data-battle-ui-style][data-battle-skin-family][data-battle-layout] .battle-enemy:not(.defeated) .battle-enemy-image[data-pixel-sheet][data-pixel-cell="idle"],
+  .battle-scene[data-battle-motion="retro"][data-battle-ui-style][data-battle-skin-family][data-battle-layout] .battle-enemy:is([data-pixel-enemy="float"], [data-pixel-enemy="swoop"]):not(.defeated) .battle-enemy-image[data-pixel-sheet][data-pixel-cell="idle"] { animation: none; scale: 1; translate: 0 0; }
   .battle-scene[data-battle-motion="retro"][data-battle-ui-style][data-battle-skin-family][data-battle-layout] .battle-enemy[data-pixel-grid="4x4"][data-pixel-weak="true"]:not(.defeated) .battle-enemy-image[data-pixel-sheet][data-pixel-cell="idle"] { animation: none; background-position: 33.333% 100%; }
-  .battle-scene[data-battle-motion="retro"][data-battle-ui-style][data-battle-skin-family][data-battle-layout] .battle-enemy[data-pixel-grid="5x4"]:not(.defeated) .battle-enemy-image[data-pixel-sheet][data-pixel-cell="idle"] { animation: none; }
   .battle-scene[data-battle-motion="retro"][data-battle-ui-style][data-battle-skin-family][data-battle-layout] .battle-enemy[data-pixel-grid="5x4"][data-pixel-weak="true"]:not(.defeated) .battle-enemy-image[data-pixel-sheet][data-pixel-cell="idle"] { animation: none; background-position: 75% 66.667%; }
-  .battle-scene[data-battle-motion="retro"][data-battle-ui-style][data-battle-skin-family][data-battle-layout] .battle-enemy[data-pixel-grid="5x4"][data-pixel-enrage="true"]:not(.defeated) .battle-enemy-image[data-pixel-sheet][data-pixel-cell="idle"] { animation: none; background-position: 100% 100%; }
+  .battle-scene[data-battle-motion="retro"][data-battle-ui-style][data-battle-skin-family][data-battle-layout] .battle-enemy[data-pixel-grid="5x4"][data-pixel-enrage="true"]:not(.defeated) .battle-enemy-image[data-pixel-sheet][data-pixel-cell="idle"] { animation: none; background-position: 0% 0%; }
   .battle-scene[data-battle-motion="retro"][data-battle-motion="retro"][data-battle-ui-style] .battle-enemy.defeated .battle-enemy-image[data-pixel-sheet] { animation: none; opacity: 0; }
 }
 

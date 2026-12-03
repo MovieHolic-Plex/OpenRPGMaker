@@ -393,8 +393,7 @@ function buildTown(draft: Project, args: Record<string, unknown>): ToolExecResul
     const existing = draft.maps[mapId]!;
     if (existing.tilesetId !== BEODEUL_TILESET_ID && !kitsOf(readTileset(draft.tilesets, existing.tilesetId)).has("bd-block-res-20x13")) {
       throw new ToolError(
-        `맵 ${mapId} 는 버들항 타일셋이 아니다(${existing.tilesetId}). author_beodeul_town 은 버들항 맵에서만 쓴다. ` +
-          "버들항으로 바꾸려면 사용자에게 칩셋 변경(ask_tileset_change)을 먼저 물어라.",
+        `맵 ${mapId} 는 버들항 타일셋이 아니다(${existing.tilesetId}). author_beodeul_town 은 버들항 맵에서만 쓴다 — mapId 를 생략해 새 버들항 맵으로 짓거나 다른 시공 도구를 써라.`,
         { code: "beodeul-tileset-required", mapId },
       );
     }

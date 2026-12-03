@@ -20,9 +20,17 @@ export const FACE_FAMILY_LABELS: Readonly<Record<FaceFamilyId, string>> = {
   other: "기타 번들 얼굴",
 };
 
-const CREATURE_FACE_STEM = /^(?:monster-|people2-(?:dog|cat|rooster|sheep|cow|horse|tiger|lion)-)/u;
+const CREATURE_FACE_STEM = /^(?:monster-|people2-(?:dog|cat|rooster|sheep|cow|horse|tiger|lion)-|wz-cre-|ud-|ub-|veh-|mon-|rtp-animal-)/u;
 /** `generated-faceset-missing-people-NN` 중 사람이 아닌 칸(하피·기계 병사·마족·고양이). */
 const GENERATED_PEOPLE_CREATURE_CELLS: ReadonlySet<string> = new Set(["11", "12", "13", "15"]);
+/** `generated-faceset-missing-wizarding*` 중 사람이 아닌 작은 생물 5칸(부엉이 3종·맨드레이크·초콜릿 개구리). */
+const GENERATED_WIZARDING_CREATURE_IDS: ReadonlySet<string> = new Set([
+  "generated-faceset-missing-wizarding2-14",
+  "generated-faceset-missing-wizarding2-15",
+  "generated-faceset-missing-wizarding3-00",
+  "generated-faceset-missing-wizarding3-01",
+  "generated-faceset-missing-wizarding3-02",
+]);
 
 export interface VisualFamilyContext {
   /** 프로젝트에 사용자가 올리거나 생성해 등록한 자산(없으면 업로드 판정을 건너뛴다). */
@@ -45,11 +53,14 @@ export function faceFamilyOf(project: VisualFamilyContext | undefined, resourceI
   if (partyMatch) {
     return partyMatch[1] === "people" ? "fantasy-people-face" : "fantasy-creature-face";
   }
-  if (/^generated-faceset-missing-fantasy-people\d+-(\d+)$/u.test(id)) {
-    return "fantasy-people-face";
+  if (/^generated-faceset-missing-(?:fantasy-people|heroes|wizarding)\d+-(\d+)$/u.test(id)) {
+    return GENERATED_WIZARDING_CREATURE_IDS.has(id) ? "fantasy-creature-face" : "fantasy-people-face";
   }
   if (/^generated-faceset-missing-scarloxy-people\d+-(\d+)$/u.test(id)) {
     return "scarloxy-face";
+  }
+  if (/^generated-faceset-missing-undead(?:-boss)?\d+-(\d+)$/u.test(id)) {
+    return "fantasy-creature-face";
   }
   match = /^easyrpg-faceset-(actor1|actor2|people1|people2|monster)-(\d+)$/u.exec(id);
   if (match) {

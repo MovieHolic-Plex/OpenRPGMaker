@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { createBlankProject } from "@/project/defaults/blankProject";
 import { buildV2SystemPrompt } from "@/ai/v2/prompt/systemPrompt";
-import { PLACE_SPEC_INDEX, placeSpecCards, placeSpecKindOf } from "@/ai/v2/prompt/placeSpecs";
+import { PLACE_SPEC_INDEX, PLACE_STYLE_CARD, placeSpecCards, placeSpecKindOf } from "@/ai/v2/prompt/placeSpecs";
 import { editOnlyRequest } from "@/ai/v2/request/readers";
 import { exposeV2Tools } from "@/ai/v2/tools/toolExposure";
 import { INTERIOR_CARD } from "@/ai/v2/place/builders/interior";
@@ -18,6 +18,7 @@ import { stepGoal, wordlessLine } from "@/ai/v2/story/playerLines";
 import { captionLines } from "@/editor/tools/blueprintOpening";
 import { normalizeStepText } from "@/project/gameBlueprint";
 import { isolateTimers } from "./mergedTeardown";
+import { declared, wholeGame } from "./support/declare";
 
 describe("aiV2LeanPrompt", () => {
   isolateTimers();
@@ -40,12 +41,14 @@ describe("aiV2LeanPrompt", () => {
     it("place-building and whole-game requests keep the full cards; so does a bare description on an empty project", () => {
       const built = builtProject();
       expect(editOnlyRequest(built, task)).toBe(true);
-      expect(editOnlyRequest(built, "마을에 대장간 하나 추가해 줘")).toBe(false);
-      expect(editOnlyRequest(built, "새 맵에 동굴을 만들어 줘")).toBe(false);
-      expect(editOnlyRequest(built, "방탈출 게임 하나 만들어 줘")).toBe(false);
-      // 빈 프로젝트라도 시킨 일이 분명한 작은 요청은 작은 일이다(2026-11-11 B3). 묘사뿐인 글은 첫 장소를 짓는 시작으로 본다.
-      expect(editOnlyRequest(createBlankProject(), task)).toBe(true);
+      // 2026-11-30 §10 1번: 장소 짓기·게임 하나는 모델의 선언(declare_turn)이 정한다 — 낱말로 고르지 않는다.
+      expect(editOnlyRequest(built, "마을에 대장간 하나 추가해 줘")).toBe(true);
+      expect(editOnlyRequest(built, declared("마을에 대장간 하나 추가해 줘", { scope: "place" }))).toBe(false);
+      expect(editOnlyRequest(built, declared("새 맵에 동굴을 만들어 줘", { scope: "place" }))).toBe(false);
+      expect(editOnlyRequest(built, wholeGame("방탈출 게임 하나 만들어 줘", { oneRoom: true }))).toBe(false);
+      // 빈 프로젝트는 선언 전에 첫 장소를 짓는 차림이다(§11 — 상태가 정한다). 모델이 작은 일(edit)을 선언하면 작은 일이다.
       expect(editOnlyRequest(createBlankProject(), "폐업 직전 태엽 장난감 가게")).toBe(false);
+      expect(editOnlyRequest(createBlankProject(), declared("상점 주인 한 명 세워 줘", { scope: "edit", jobs: ["people"] }))).toBe(true);
       const sys = buildV2SystemPrompt(built, built.startMapId, "마을에 대장간 하나 추가해 줘").join("\n");
       expect(sys).toContain(INTERIOR_CARD);
       expect(sys).not.toContain(PLACE_SPEC_INDEX);
@@ -63,8 +66,10 @@ describe("aiV2LeanPrompt", () => {
       expect(placeSpecKindOf(undefined)).toBeUndefined();
       const project = createBlankProject();
       const cards = placeSpecCards("interior", project, project.startMapId, task);
-      expect(cards[0]).toBe(INTERIOR_CARD);
-      expect(cards[1]).toContain("[Interior catalog");
+      // 장소 명세 카드는 화풍 카드(style·preset 은 모델이 고른다)부터 — 그다음 실내 카드와 칩셋 목록.
+      expect(cards[0]).toBe(PLACE_STYLE_CARD);
+      expect(cards[1]).toBe(INTERIOR_CARD);
+      expect(cards[2]).toContain("[Interior catalog");
     });
     it("edit-only requests load place-building verbs on demand", () => {
       const project = builtProject();
@@ -153,7 +158,7 @@ describe("aiV2PlayCheck", () => {
     }
     return project;
   };
-  const WHOLE_GAME = "마을과 던전이 있는 모험 게임을 만들어 줘";
+  const WHOLE_GAME = wholeGame("마을과 던전이 있는 모험 게임을 만들어 줘");
   describe("v2 finish gate: the game must play through to an ending", () => {
     it("raises a play problem when the auto-play cannot reach the ending", () => {
       const problems = playProblems(load("endingSwitchUnset"));

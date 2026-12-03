@@ -141,34 +141,34 @@ describe("characterMaking", () => {
       expect(faces(ctx.project, "ev_weapon").every((command) => command.appearanceId === appearanceId)).toBe(true);
     });
 
-    // FantasyPeople 1–4 는 #5463/#5474 로 짝 얼굴이 생겼다 — 얼굴 없는 칩 시험은 아직 얼굴이 없는 23번 장을 쓴다.
+    // FantasyPeople 1–25 · Heroes1 · Wizarding 1–5 · ScarloxyPeople 1–18 · Undead 1–2 는 모두 짝 얼굴·흉상·전신이 채워졌다 — 얼굴 없는 칩 시험은 얼굴이 없는 ActorPoses2#0(낚시하는 주인공 포즈)을 쓴다.
     it("칩은 맞는데 짝 얼굴이 없는 사람은 걷기 칩 없이 얼굴만 그린다", async () => {
       const base = createBlankProject();
       const ctx: ToolContext = { project: structuredClone(base) };
-      villager(ctx, "ev_bard", "떠돌이 음유시인", "charset:tex_oprn_charset_fantasy_people23:5");
+      villager(ctx, "ev_knight", "마을 어부", "charset:tex_oprn_charset_actor_poses2:0");
       const targets = facelessFitCharacters(ctx.project, base);
-      expect(targets.map((t) => t.eventId)).toEqual(["ev_bard"]);
+      expect(targets.map((t) => t.eventId)).toEqual(["ev_knight"]);
       const started: string[] = [];
       const [made] = await makeCharacters(targets, { ctx, runTool: (c, n, a) => runTool(c, n, a, { dryRun: false }), chipsLeft: 5, faceOnly: true, startChip: async (id) => { started.push(id); }, drawFace: async () => drew("appearance-face_t6") });
       expect(started).toEqual([]);
       expect(made!.faceResourceId).toBe("appearance-face_t6");
-      expect(ctx.project.database.characterAppearances!.find((app) => app.id === made!.appearanceId)!.charset?.resourceId).toBe("tex_oprn_charset_fantasy_people23");
+      expect(ctx.project.database.characterAppearances!.find((app) => app.id === made!.appearanceId)!.charset?.resourceId).toBe("tex_oprn_charset_actor_poses2");
     });
 
     it("같은 칩을 입은 사람 여럿은 한 외형·한 얼굴을 나눠 쓴다", async () => {
       const base = createBlankProject();
       const ctx: ToolContext = { project: structuredClone(base) };
-      villager(ctx, "ev_bard1", "떠돌이 음유시인 A", "charset:tex_oprn_charset_fantasy_people23:5");
-      villager(ctx, "ev_bard2", "떠돌이 음유시인 B", "charset:tex_oprn_charset_fantasy_people23:5");
+      villager(ctx, "ev_knight1", "마을 어부 A", "charset:tex_oprn_charset_actor_poses2:0");
+      villager(ctx, "ev_knight2", "마을 어부 B", "charset:tex_oprn_charset_actor_poses2:0");
       const targets = facelessFitCharacters(ctx.project, base);
       expect(targets).toHaveLength(1);
       let draws = 0;
       const seenTargets: unknown[] = [];
       const [made] = await makeCharacters(targets, { ctx, runTool: (c, n, a) => runTool(c, n, a, { dryRun: false }), chipsLeft: 5, faceOnly: true, drawFace: async (args) => { draws += 1; seenTargets.push(args.appearancePortrait); return drew("appearance-face_t7"); } });
       expect(draws).toBe(1);
-      expect((seenTargets[0] as { charset?: { resourceId: string; characterIndex: number } }).charset).toEqual({ resourceId: "tex_oprn_charset_fantasy_people23", characterIndex: 5 });
+      expect((seenTargets[0] as { charset?: { resourceId: string; characterIndex: number } }).charset).toEqual({ resourceId: "tex_oprn_charset_actor_poses2", characterIndex: 0 });
       const wearing = ctx.project.maps[ctx.project.startMapId]!.events.filter((event) => event.pages?.some((page) => page.graphic?.appearanceId === made!.appearanceId));
-      expect(wearing.map((event) => event.id).sort()).toEqual(["ev_bard1", "ev_bard2"]);
+      expect(wearing.map((event) => event.id).sort()).toEqual(["ev_knight1", "ev_knight2"]);
     });
 
     it("걷기 칩 시작이 실패하거나 경로가 없으면 외형 연결을 되돌리고 새 얼굴을 그리지 않는다", async () => {
@@ -202,10 +202,10 @@ describe("characterMaking", () => {
       expect(ctx.project.database.characterAppearances ?? []).toHaveLength(0);
     });
 
-    it("대응표에 행이 없는 번들 차셋(FantasyPeople·Heroes)과 공용 흉상 파생도 짝 대조를 통과하지 않는다", () => {
-      expect(reviewedCharsetFaceRow("tex_oprn_charset_fantasy_people23", 0)?.status).toBe("no-face");
-      expect(reconcileFaceWithCharset("easyrpg-faceset-people1-03", "tex_oprn_charset_fantasy_people23", 0).faceResourceId).toBeNull();
-      expect(reconcileSharedFaceWithCharset("easyrpg-faceset-people1-03", "tex_oprn_charset_heroes1", 0).faceResourceId).toBeNull();
+    it("대응표에 행이 없는 번들 차셋(ActorPoses1·2)과 공용 흉상 파생도 짝 대조를 통과하지 않는다", () => {
+      expect(reviewedCharsetFaceRow("tex_oprn_charset_actor_poses1", 0)?.status).toBe("no-face");
+      expect(reconcileFaceWithCharset("easyrpg-faceset-people1-03", "tex_oprn_charset_actor_poses1", 0).faceResourceId).toBeNull();
+      expect(reconcileSharedFaceWithCharset("easyrpg-faceset-people1-03", "tex_oprn_charset_actor_poses2", 0).faceResourceId).toBeNull();
       expect(reconcileSharedFaceWithCharset("shared-purple-mage-expressions-bust-base", "tex_easyrpg_charset_people5", 6).faceResourceId).toBe("generated-faceset-missing-party-people-07");
       expect(reconcileSharedFaceWithCharset("shared-people1-old-man-expressions-bust-base", "tex_easyrpg_charset_people1", 6).faceResourceId).toBe("shared-people1-old-man-expressions-bust-base");
     });
@@ -224,7 +224,7 @@ describe("characterMaking", () => {
     it("resolveActorAppearance·repairFaceMatches·placeSpeakerFace·pointFacesAtAppearance 가 외형·다른 화자 경계를 지킨다", () => {
       const project = createBlankProject();
       project.database.characterAppearances = [
-        { id: "app_fp", name: "영웅", description: "", charset: { resourceId: "tex_oprn_charset_fantasy_people23", characterIndex: 0 } },
+        { id: "app_fp", name: "영웅", description: "", charset: { resourceId: "tex_oprn_charset_actor_poses1", characterIndex: 0 } },
         { id: "app_old", name: "노인", description: "", charset: { resourceId: "tex_easyrpg_charset_people1", characterIndex: 6 } },
       ];
       project.database.actors[0]!.appearanceId = "app_fp";

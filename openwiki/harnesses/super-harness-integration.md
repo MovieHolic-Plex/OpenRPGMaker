@@ -35,12 +35,9 @@ python3 src/harnesses/super-harness/unified.py serve --port 18315 --legacy-port 
 | `SUPER_HARNESS_CODE_ROOT` | 선택적 공간 코드 체크아웃; 기본 통합 코드 ROOT |
 | `PROP_HARNESS_DATA`, `HIP_DATA`, `HIP_DB`, `SUPER_HARNESS_DATA` | 기존 정본 SQLite 위치를 유지 |
 
-2026-10-04 운영 코드: `/home/main/z-project/rpg-zzu-super-harness-unified`.
-기물 콘텐츠는 `/home/main/z-project/rpg-zzu-interior-v34b`에 유지한다. 미커밋 후보 파일을 옮기거나 버리지 않는다.
-전환 초기에 다른 세션의 공간 코드를 `SUPER_HARNESS_CODE_ROOT`로 연결했다.
-그 세션의 최신 수정(#2073)이 main에 들어온 뒤 통합 브랜치에 병합했고, 최종 서비스에서는 override를 제거했다.
-현재 기물·공간 코드 모두 위 통합 체크아웃에서 실행한다. 기존 공간 체크아웃 소스는 수정하지 않았다.
-다른 세션이 서비스를 재시작해도 systemd drop-in의 통합 ExecStart가 유지된다.
+운영 환경에서는 `super-harness.service`가 현재 배포 체크아웃에서 기물·공간 코드를 함께 실행하며,
+기물 콘텐츠 체크아웃은 `PROP_HARNESS_CONTENT_ROOT` 환경변수로 지정해 미커밋 후보 파일을 옮기거나 버리지 않고 보존한다.
+다른 세션이 서비스를 재시작해도 systemd drop-in의 통합 `ExecStart`가 유지된다.
 
 공간 DB, 기물 DB, 선택 DB, 공용 DB는 도메인별 기존 파일을 유지한다.
 서비스 통합을 이유로 DB 테이블을 합치거나 초기화하지 않는다. paused 값과 선택/이력/판 번호가 그대로 이어져야 한다.
@@ -177,15 +174,12 @@ SQLite 사본에 저장→재조회와 낡은 해시 거부를 확인했다. 서
 
 사용자가 키워드 하나에서 공간·타일·캐릭터·필요한 몬스터/장면을 전문 하네스로 배정하고,
 슈퍼하네스 한 화면에서 실제 데모와 Allow/Deny만 보는 방향을 확인했다.
-구현 전 계약·현재 결손·이관 순서·완료 근거는
-[`docs/superpowers/specs/2026-10-05-unified-harness-production.md`](../../docs/superpowers/specs/2026-10-05-unified-harness-production.md).
 공통 registry, 작업 의존 관계, native 선택 영수증, 공용 판본, 정본 설치 증거를 연결한다.
 현재 직접 그림 실행 어댑터는 interior-props/modern-chipset 두 종이며 전체 하네스 통합이 끝났다는 뜻은 아니다.
 
-
 공통 목록의 첫 연결은 구현했다: `npm run harness -- list`가 정본 registry에서
 `src/harnesses/catalog.json`도 생성하고, 슈퍼하네스 기획/재료/그림 준비 프롬프트가
-같은 목록과 장르 범위를 읽는다. 현재 생성 결과는 등록된 10종이다.
+같은 목록과 장르 범위를 읽는다. 현재 등록된 하네스는 총 27종이다(`src/harnesses/INDEX.md`).
 이 변경은 native 실행 어댑터를 추가하거나 기존 작업/선택/공용 등록 상태를 변경하지 않는다.
 
 

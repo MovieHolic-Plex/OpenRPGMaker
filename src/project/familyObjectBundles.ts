@@ -4,11 +4,14 @@
 // 찍을 때 그 킷 칸만 대상 타일셋에 이식(tileGrafts)하므로 저장 형식은 그대로다. 근거: ~/claude-viz/beodeul-style-survey.html (a)안.
 import { BEODEUL_OBJECT_KIT_PREFIX } from "@/assets/beodeulPlaceableObjects";
 import { beodeulObjectFamilyKits, installBeodeulObjectKit } from "./defaults/beodeulPlaceableObjects";
-import { tilesetFamily } from "./tilesetFamily";
+import { tilesetEraGroup, type MapEraGroupId } from "./mapSettingIntent";
+import { tilesetArtStyleGroup, type ArtStyleGroupId } from "./tilesetArtStyleGroup";
 import type { Project, SectionStructureKitDef, TilesetDef } from "./types";
 
 export interface FamilyObjectBundle {
   readonly family: string;
+  readonly artStyle?: ArtStyleGroupId;
+  readonly era?: MapEraGroupId;
   readonly label: string;
   readonly kitPrefix: string;
   kits(): readonly SectionStructureKitDef[];
@@ -16,12 +19,22 @@ export interface FamilyObjectBundle {
 }
 
 export const FAMILY_OBJECT_BUNDLES: readonly FamilyObjectBundle[] = [
-  { family: "oprn-atlas", label: "버들항풍 기물", kitPrefix: BEODEUL_OBJECT_KIT_PREFIX, kits: beodeulObjectFamilyKits, install: installBeodeulObjectKit },
+  {
+    family: "oprn-atlas",
+    artStyle: "beodeul",
+    era: "medieval-fantasy",
+    label: "버들항풍 기물",
+    kitPrefix: BEODEUL_OBJECT_KIT_PREFIX,
+    kits: beodeulObjectFamilyKits,
+    install: installBeodeulObjectKit,
+  },
 ];
 
 export function familyObjectBundlesFor(project: Pick<Project, "tilesets">, tilesetId: string): FamilyObjectBundle[] {
   const tileset = project.tilesets[tilesetId];
   if (!tileset || tileset.tileSize !== 16) return [];
-  const family = tilesetFamily(project, tilesetId);
-  return FAMILY_OBJECT_BUNDLES.filter(bundle => bundle.family === family);
+  const artStyle = tilesetArtStyleGroup(tileset);
+  if (!artStyle) return [];
+  const era = tilesetEraGroup(tileset);
+  return FAMILY_OBJECT_BUNDLES.filter((bundle) => bundle.artStyle === artStyle && (!bundle.era || bundle.era === era));
 }

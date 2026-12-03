@@ -30,11 +30,13 @@ The probe routes a portable full-campaign copy into `player.html` / `exportEntry
 
 Do not call it complete campaign validation: canonical save/reload and final compiled export belong to the supervisor. No gates/Vitest/typecheck suites are needed or authorized by this probe.
 
-### 2026-10-04 evidence receipt
+## Tile tone, opening, title art, and cast (`emeraldMonsterStyle.ts` / `Opening` / `TitleArt`)
 
-`/tmp/oprn-emerald-20261004/surfaces-browser-fresh/SUMMARY.md` and `report.json` record the full72map/60species portable factory export. Native six-slot party, independent stats/current-PP summary, bag context/use/target and actual medicine HP/inventory mutation were reached. Fight/moves/currentPP and Bag/items used the actual battle DOM. The viewport was960×640 with a480×320 scene inside the game host; editor chrome0, page errors0, HTTP errors0. The probe moves away from the lab NPC before directly launching the QA battle so Enter cannot trigger a separate field conversation. This direct scene launch is session preparation, not proof of encounter frequency or campaign progression. Art at this snapshot is the existing authored front/back fallback; new shared creature icons/assets are a separate integration.
-
-The previous revision25 portable file failed before title because17 authored battle animations referenced absent pixel-fx resources; the receipt is `/tmp/oprn-emerald-20261004/raw-v25-boot-failure/failure.json`. This surface probe uses the new portable factory export and does not normalize or claim to repair that old loading failure. Compatibility belongs to its dedicated loader change.
+- **Tile tone (2026-10-06):** New campaigns stay on the bright `monster_*` kit (`oprn-monster` family); `createMonsterExpedition` and `build_monster_game` repair no longer call `configureEmeraldMonsterTiles`. Projects already on `emerald_monster_*` (`oprn-monster-emerald` family) keep them; `tilesetFamily.ts` prevents mixing the two kits or beodeul (`oprn-atlas`). `configureEmeraldMonsterTiles` (manual adoption via `scripts/content/adopt-emerald-monster.mjs`) swaps map tileset IDs while preserving raster indices, events, passability, priority, terrain, kits, and groups. The Emerald *style* profile (`meta.oprnMonsterStyle` in `src/project/emeraldMonsterStyle.ts`) is independent of tile tone.
+- **Animatic opening (`src/project/emeraldMonsterOpening.ts`, 2026-10-18):** Authors 6 layered `animatic` scenes (4.5 s each, Enter advances: dawn island pan → route 1 grass peek → lab greeting → starter stage → gym face-off → town departure via `src/project/emeraldMonsterOpeningShots.ts`). Backdrops are baked to `public/assets/emerald-monster/opening/*.png` (`scripts/content/monsters/bake_opening_backdrops.mts`, resolved in `src/assets/emeraldOpeningBackdrops.ts`); actors use campaign charsets at exact 2×. Continue never replays the new-game opening. On `build_monster_game(mode:repair)`, `upgradeLegacyEmeraldMonsterOpening` upgrades legacy generator still-books (keeping professor name and edited text, leaving custom portraits/pose strips untouched).
+- **Legacy professor bust (`oprn_emerald_professor_bust`):** Bundled `public/assets/emerald-monster/professor-bust.png` (122×97 → 244×194 at 2×) resolved in `generatedAssetResourceResolver.ts` (no image bytes in project JSON). On the 480×320 stage all elements sit on the 2 px grid (`bindIntegerArtScale`, Galmuri9 18 px, 2 px integer borders).
+- **Title key art (`src/project/emeraldMonsterTitleArt.ts`):** `configureEmeraldMonsterTitle` installs the original star-antlered stag illustration (`public/assets/emerald-monster/title-prompt.txt`, 1536×1024 fitted to 480×320 with pixelated sampling, provenance in `title-provenance.json`) and compact keyboard menu while keeping title music, sounds, and save availability. Theme variants select by `startTheme`: `coast` keeps the stag; `meadow`/default, `desert`, and `snow` use 240×160 coordinate pixel art from `scripts/content/monster-title-art.py` (`MONSTER_TITLE_ART_IDS[theme]`).
+- **Field cast & creature/effect compatibility:** `src/project/emeraldMonsterCast.ts` (`configureEmeraldMonsterCast`) registers role slots only over stock RTP/Scarloxy graphics without touching custom charsets or events. `src/project/emeraldMonsterCreatureArt.ts` (`configureEmeraldMonsterCreatureArt`) registers only species-referenced front/back/32 px icon resources (repair preserves existing art unless `replaceCreatureArt: true`). `legacyPixelEffectAssets.ts` retains legacy `pixel-fx-*` IDs in the built-in resolver so older projects load cleanly.
 
 ## Shipping icon dependencies
 
@@ -97,8 +99,7 @@ The Emerald field menu/party/bag and shop use the human-approved field-kit mint,
 cream and dark-green palette. The right command window is192logical pixels wide
 (left288in480×320), with the native controller and save behavior unchanged.
 `oprnMenuSounds` selects the three approved cues, so menu transitions keep the
-existing map BGM source alive. This is a scoped change to the Emerald opt-in CSS;
-see `pokemon-like-field-kit.md` for approval, canonical adoption and player proof.
+existing map BGM source alive. This is a scoped change to the Emerald opt-in CSS.
 
 ## 전투 개편 (2026-10-07, 사용자 「전투는 형편없다」)
 

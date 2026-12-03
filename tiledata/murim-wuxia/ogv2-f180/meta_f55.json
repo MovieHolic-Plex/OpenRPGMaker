@@ -1,0 +1,111 @@
+[
+  {
+    "id": "mu-f18-in-silk-embroidery-frame",
+    "name": "강남 화류목 봉황비단 자수틀과 비단실 바구니",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "murim",
+      "wuxia",
+      "indoor",
+      "furniture",
+      "silk",
+      "embroidery",
+      "jiangnan"
+    ],
+    "description": "구름무늬 신발 다리와 하단 비단 두루마리 선반을 갖춘 강남 화류목 가대 위에 청자빛·진홍 비단을 팽팽히 매어 금빛·진홍 봉황을 수놓은 경사형 자수틀, 오색 명주 실패 대바구니와 붉은 비단 방석 화류목 좌돈을 함께 배치한 규방·비단방 가구"
+  },
+  {
+    "id": "mu-f18-in-medicinal-herb-bath-tub",
+    "name": "황동테 삼나무 내공회복 약목욕통과 수건걸이",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "murim",
+      "wuxia",
+      "indoor",
+      "furniture",
+      "bath-tub",
+      "medicinal-herb",
+      "qi-recovery"
+    ],
+    "description": "리벳 박힌 황동 테 두 줄과 사자고리 손잡이를 두른 향기로운 삼나무 입욕통 안에 김이 모락모락 피어오르는 비취빛 약탕물과 붉은 장미·모란 꽃잎, 면포 약첩 주머니를 띄우고 화류목 수건·약초 걸이와 삼나무 발판을 곁들인 무림 내공회복 약욕탕"
+  },
+  {
+    "id": "mu-f18-in-eighteen-arms-polearm-rack",
+    "name": "문파 무기고 화류목 십팔반병기가",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "murim",
+      "wuxia",
+      "indoor",
+      "furniture",
+      "armory",
+      "weapon-rack",
+      "polearms"
+    ],
+    "description": "용뿔 금장 가로보와 중량감 있는 화류목 받침대를 갖춘 문파 무기고 병기가에 청룡언월도, 붉은 말총 홍영창, 강호 호두쌍구 한 쌍, 금과추 철퇴, 삼지창(당파)을 가지런히 세워 거치한 십팔반병기가"
+  },
+  {
+    "id": "mu-f18-in-porcelain-washstand-mirror",
+    "name": "화류목 연화동경 세면경대와 청화백자 대야",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "murim",
+      "wuxia",
+      "indoor",
+      "furniture",
+      "vanity",
+      "bronze-mirror",
+      "porcelain-washstand"
+    ],
+    "description": "봉황·구름 조각 화류목 받침대에 얹은 팔엽 연화문 황동 거울(동경), 맑은 물을 담은 경덕진 청화백자 세숫대야, 주칠 연지합과 비취 옥비녀, 하단 선반의 백자 주전자와 연분홍 수건을 갖춘 귀족·기방 세면 화장 경대"
+  },
+  {
+    "id": "mu-f18-in-ironwood-secret-coffer",
+    "name": "은자 원보·옥패·무공비급 철목 문파 보물궤",
+    "type": "furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "murim-wuxia",
+      "murim",
+      "wuxia",
+      "indoor",
+      "furniture",
+      "treasury",
+      "sycee",
+      "secret-manual"
+    ],
+    "description": "황동 용무늬 띠장식과 배목 자물쇠를 두른 묵직한 화류·철목 보물궤 뚜껑이 열려 배 모양 은자(마제은 원보) 더미, 붉은 술 달린 비취 장문령 옥패, 남색 비단 표지 무공비급 두루마리가 가득 넘쳐흐르는 문파 내고 비급궤"
+  },
+  {
+    "id": "mu-f18-in-crossed-swords-plaque-hang",
+    "name": "금운문 화류목 비취장검·구환금배도 교차 벽걸이패",
+    "type": "furniture",
+    "w": 4,
+    "h": 2,
+    "hang": true,
+    "tags": [
+      "murim-wuxia",
+      "murim",
+      "wuxia",
+      "indoor",
+      "furniture",
+      "wall-plaque",
+      "jian",
+      "broadsword"
+    ],
+    "description": "글자 없이 순수 황금 여의운문(如意雲紋)과 중앙 비취 연화 문장을 상감한 화류목 벽걸이 명패 위에 비취 자루 양날 장검(검)과 황금 고리 아홉 개가 달린 구환금배도(도)를 붉은 검수·도수와 함께 교차 전시한 무관·정파 대청 벽장식"
+  }
+]

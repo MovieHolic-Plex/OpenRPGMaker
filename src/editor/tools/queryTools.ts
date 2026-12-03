@@ -15,12 +15,18 @@ import { lintExamineEvents } from "@/ai/v2/judge/examineLint";
 import { lintAudioVariety, lintBattleSeSlots } from "@/ai/v2/judge/audioVarietyLint";
 import { lintOriginalIpNames } from "@/project/lint/originalIpLint";
 import { SHARED_PORTRAIT_ASSETS, findSharedPortrait, sharedExpressionSetIdOf, sharedPortraitExpressionsOfSet, sharedPortraitReferenceNote } from "@/assets/sharedPortraitAssets";
-import { activeGenreLockVisualCatalog } from "@/project/genreLockVisuals";
 import { facePresentationForResource } from "@/project/facePresentation";
-import { GHOST_WORDS, jrpgHeroesCharsetHint, PERSON_WORDS, queryNpcGraphics, unmatchedNpcGraphicTerms } from "@/assets/charsetQuery";
+import {
+  appearancePortraitOptions,
+  appearancePresentationForResource,
+  appearancePrimaryPortrait,
+  findAppearanceForCharset,
+} from "@/project/characterAppearances";
+import { storeAutoSearchActive } from "@/assetStore/storeAccess";
+import { expandCharsetQuerySynonyms, GHOST_WORDS, jrpgHeroesCharsetHint, PERSON_WORDS, queryNpcGraphics, unmatchedNpcGraphicTerms } from "@/assets/charsetQuery";
 import { findCharsetSemantic } from "@/assets/charsetSemantics";
 import { sharedCharsetRow, sharedCharacterGraphicsCatalog } from "@/project/sharedCharacterFaceResolver";
-import { faceReferenceMetadata, isAuthorableFaceReference } from "@/project/faceReferenceMetadata";
+import { faceReferenceMetadata, isAuthorableFaceReference, withFaceProfileIndex } from "@/project/faceReferenceMetadata";
 import { charsetFrameIndex } from "@/assets/easyrpgRtp";
 import { listDatabaseResourceOptions } from "@/editor/resourceOptions";
 import { searchResources, type ResourceSearchKind, type ResourceSearchResult } from "@/assets/resourceSearch";
@@ -537,62 +543,232 @@ function searchPartyBattlers(project: Project, query: string): Pick<ResourceSear
  * 예전엔 조수가 본 얼굴 목록이 "Actor2 얼굴 4 · EasyRPG" 같은 이름뿐이라 번호로 찍었다(2026-09-28 전수 조사).
  * 업로드·생성 얼굴은 DB 피커와 같은 목록에서 이름·id 로 찾는다.
  */
-function searchFacesets(project: Project, query: string): Pick<ResourceSearchResult, "id" | "label" | "description">[] {
-  const needle = query.trim().toLocaleLowerCase();
-  const browse = needle.length === 0 || needle === "*" || needle === "all" || needle === "전체";
-  const reviewedCharacterGraphics = sharedCharacterGraphicsCatalog();
-  const pairedSprites = new Map<string, string[]>();
-  const pairedNotes = new Map<string, string[]>();
-  for (const row of reviewedCharacterGraphics.mappings) {
-    if (row.status !== "mapped" || !row.faceResourceId) continue;
-    const override = project.charsetLabels?.find(label => label.textureKey === row.textureKey && label.characterIndex === row.characterIndex && label.label.trim());
-    const label = override?.label.trim() ?? findCharsetSemantic(row.textureKey, row.characterIndex)?.label ?? row.label;
-    pairedSprites.set(row.faceResourceId, [...(pairedSprites.get(row.faceResourceId) ?? []), `${row.textureKey}#${row.characterIndex} ${label} (${row.quality})`]);
-    if (row.quality !== "exact") pairedNotes.set(row.faceResourceId, [...(pairedNotes.get(row.faceResourceId) ?? []), row.note]);
+type StaticPortraitSearchRow = {
+  readonly id: string;
+  readonly setId: string;
+  readonly name: string;
+  readonly description: string;
+  readonly haystack: string;
+  readonly isBase: boolean;
+};
+
+const EXPRESSION_QUERY_RE = /smile|happy|content|surprised|embarrassed|doubtful|serious|annoyed|angry|sad|crying|worried|determined|shy|wink|눈웃음|기쁨|웃음|흐뭇|놀람|당황|의심|진지|짜증|분노|화남|슬픔|울음|걱정|결의|수줍|윙크/iu;
+
+let cachedStaticPortraitRows: StaticPortraitSearchRow[] | null = null;
+function staticSharedPortraitSearchRows(): readonly StaticPortraitSearchRow[] {
+  if (!cachedStaticPortraitRows) {
+    cachedStaticPortraitRows = SHARED_PORTRAIT_ASSETS.map((asset) => {
+      const look = faceLookText(asset.id);
+      const otherExprs = sharedPortraitExpressionsOfSet(asset.setId).filter((expression) => expression !== "base").join("·");
+      const exprGuide = otherExprs
+        ? `얼굴 바꾸기에 이 id 를 쓰면 이어지는 대사의 emotion(happy·sad·angry·surprised)이 같은 인물의 표정 그림으로 바꾼다. 다른 표정은 끝의 -base 를 ${otherExprs} 로 바꾼다.`
+        : "이 인물의 기본 표정(base) 초상.";
+      const description = `${look ? `${look} ` : ""}${sharedPortraitReferenceNote(asset.setId)} ${asset.mode === "full" ? "전신 — 대사 창 뒤에 크게 선다" : "흉상 — 대사 창 옆 초상"}. ${exprGuide}`;
+      return {
+        id: asset.id,
+        setId: asset.setId,
+        name: asset.name,
+        description,
+        haystack: `${asset.id} ${asset.name} ${look ?? ""} ${asset.mode === "full" ? "전신 full body 초상 portrait" : "흉상 bust 초상 portrait"}`.toLowerCase(),
+        isBase: asset.id.endsWith("-base"),
+      };
+    });
   }
-  const bundled = reviewedCharacterGraphics.faces.filter(face => !project.assets.uploaded?.[face.resourceId] && isAuthorableFaceReference(face.resourceId, project)).map((face) => {
-    const paired = pairedSprites.get(face.resourceId) ?? [];
-    const metadata = faceReferenceMetadata(face.resourceId, face.label, project);
-    const traits = metadata.searchTerms.join(" ");
-    return {
-      id: face.resourceId,
-      label: metadata.name,
-      // 그림 설명(나이·종류·외형)을 맨 앞에 — 설명은 240자에서 잘린다(2026-10-25 J35: 이름표만 보고 노인 얼굴을 「젊은 제페토」에게 줬다).
-      description: `${metadata.description} ${paired.length > 0
-        ? `짝 걷기 그림: ${paired.join(", ")}. ${(pairedNotes.get(face.resourceId) ?? []).join(" ")}`
-        : "짝 걷기 그림 없음 — 걷기 그림과 같은 인물인지 직접 확인하고 쓴다."}`.trim(),
-      haystack: `${face.resourceId} ${metadata.name} ${traits} ${metadata.description} ${paired.join(" ")}`.toLocaleLowerCase(),
-    };
-  });
-  const bundledIds = new Set(bundled.map((face) => face.id));
-  const others = listDatabaseResourceOptions("faceset", project)
-    .filter((option) => !bundledIds.has(option.id) && (!SHARED_PORTRAIT_ASSETS.some(asset => asset.id === option.id) || Boolean(project.assets.uploaded?.[option.id])))
-    .map((option) => ({ id: option.id, label: option.name, description: faceReferenceMetadata(option.id, option.name, project).description || "업로드·생성 얼굴", haystack: `${option.id} ${option.name} ${(option.searchTerms ?? []).join(" ")}`.toLocaleLowerCase() }));
-  // 공용 흉상·전신도 전체 둘러보기에 포함한다. 기본 20칸에 얼굴만 차면 조수는 큰 초상을 보지 못한다.
-  const portraits = SHARED_PORTRAIT_ASSETS.filter(asset => !project.assets.uploaded?.[asset.id]).map((asset) => ({
-    id: asset.id,
-    label: faceReferenceMetadata(asset.id, asset.name, project).name,
-    description: `${faceLookText(asset.id) ? `${faceLookText(asset.id)} ` : ""}${sharedPortraitReferenceNote(asset.setId)} ${asset.mode === "full" ? "전신 — 대사 창 뒤에 크게 선다" : "흉상 — 대사 창 옆 초상"}. 얼굴 바꾸기에 이 id 를 쓰면 이어지는 대사의 emotion(happy·sad·angry·surprised)이 같은 인물의 표정 그림으로 바꾼다. 다른 표정은 끝의 -base 를 ${sharedPortraitExpressionsOfSet(asset.setId).filter((expression) => expression !== "base").join("·")} 로 바꾼다.`,
-    haystack: `${asset.id} ${asset.name} ${faceLookText(asset.id) ?? ""} ${asset.mode === "full" ? "전신 full body 초상 portrait" : "흉상 bust 초상 portrait"}`.toLocaleLowerCase(),
-  }));
-  const basePortraits = portraits.filter(asset => asset.id.endsWith("-base"));
-  const terms = needle.split(/\s+/).filter(Boolean);
-  const candidates = browse
-    ? Array.from({ length: Math.max(bundled.length, basePortraits.length) }, (_, i) => [bundled[i], basePortraits[i]])
-      .flat().filter((face): face is (typeof bundled)[number] => face !== undefined).concat(others, portraits.filter(asset => !asset.id.endsWith("-base")))
-    : [...bundled, ...others, ...portraits];
-  const seen = new Set<string>();
-  return candidates
-    .filter((face) => browse || terms.every((term) => face.haystack.includes(term)))
-    .filter((face) => {
-      if (seen.has(face.id)) return false;
-      seen.add(face.id);
-      return true;
-    })
-    .map(({ haystack: _haystack, ...face }) => face);
+  return cachedStaticPortraitRows;
 }
 
-function faceForNpcGraphic(textureKey: string, characterIndex: number): { readonly resourceId: string; readonly quality: string } | null {
+/** 브라우징(query:"*") 시 구 EasyRPG 목록이나 특정 팩 하나만 상위 20칸을 채우지 않도록 팩별로 라운드 로빈 교차 배치한다. */
+function interleaveByPack<T extends { readonly id: string }>(items: readonly T[]): T[] {
+  const bucketOf = (id: string): string => {
+    if (id.includes("fantasy-people") || id.startsWith("shared-fp-")) return "fantasy-people";
+    if (id.includes("heroes") || id.startsWith("shared-hr-")) return "heroes";
+    if (id.includes("wizarding") || id.startsWith("shared-wz-")) return "wizarding";
+    if (id.includes("scarloxy-people") || id.startsWith("shared-sc-")) return "scarloxy";
+    if (id.startsWith("shared-modern-")) return "modern";
+    return "classic";
+  };
+  const order = ["fantasy-people", "classic", "heroes", "wizarding", "scarloxy", "modern"] as const;
+  const buckets = new Map<string, T[]>(order.map((k) => [k, []]));
+  for (const item of items) buckets.get(bucketOf(item.id))!.push(item);
+  const lists = order.map((k) => buckets.get(k)!).filter((list) => list.length > 0);
+  const out: T[] = [];
+  const max = Math.max(0, ...lists.map((list) => list.length));
+  for (let i = 0; i < max; i += 1) {
+    for (const list of lists) {
+      if (i < list.length) out.push(list[i]!);
+    }
+  }
+  return out;
+}
+
+function searchFacesets(project: Project, query: string): Pick<ResourceSearchResult, "id" | "label" | "description">[] {
+  return withFaceProfileIndex(project.resourceProfiles, () => {
+    const needle = query.trim().toLowerCase();
+    const browse = needle.length === 0 || needle === "*" || needle === "all" || needle === "전체";
+    const terms = browse ? [] : needle.split(/\s+/).filter(Boolean);
+    // 리소스 id 형태(하이픈/밑줄 포함, 예: shared-people1-boy-expressions-full-wink)는 동의어 확장을 하지 않는다 —
+    // id 안의 "boy" 가 "소년" 으로 확장되어 다른 인물 350건이 섞이는 것을 막는다.
+    const expandedTerms = terms.map((term) => (/[-_]/u.test(term) ? [term] : expandCharsetQuerySynonyms(term)));
+    const matchesTerms = (haystack: string) => browse || expandedTerms.every((alts) => alts.some((alt) => haystack.includes(alt)));
+    const wantsExpression = !browse && EXPRESSION_QUERY_RE.test(needle);
+    const reviewedCharacterGraphics = sharedCharacterGraphicsCatalog();
+    const pairedSprites = new Map<string, string[]>();
+    const pairedTagsByFaceId = new Map<string, string[]>();
+    const pairedSpritesBySetId = new Map<string, string[]>();
+    const pairedTagsBySetId = new Map<string, string[]>();
+    const pairedNotes = new Map<string, string[]>();
+    for (const row of reviewedCharacterGraphics.mappings) {
+      if (row.status !== "mapped" || !row.faceResourceId) continue;
+      const override = project.charsetLabels?.find(label => label.textureKey === row.textureKey && label.characterIndex === row.characterIndex && label.label.trim());
+      const semantic = findCharsetSemantic(row.textureKey, row.characterIndex);
+      const label = override?.label.trim() ?? semantic?.label ?? row.label;
+      const pairText = `${row.textureKey}#${row.characterIndex} ${label} (${row.quality})`;
+      pairedSprites.set(row.faceResourceId, [...(pairedSprites.get(row.faceResourceId) ?? []), pairText]);
+      const extraTags = semantic ? [semantic.label, ...semantic.tags].join(" ") : label;
+      pairedTagsByFaceId.set(row.faceResourceId, [...(pairedTagsByFaceId.get(row.faceResourceId) ?? []), extraTags]);
+      const setId = sharedExpressionSetIdOf(row.faceResourceId);
+      if (setId) {
+        pairedSpritesBySetId.set(setId, [...(pairedSpritesBySetId.get(setId) ?? []), pairText]);
+        pairedTagsBySetId.set(setId, [...(pairedTagsBySetId.get(setId) ?? []), extraTags]);
+      }
+      if (row.quality !== "exact") pairedNotes.set(row.faceResourceId, [...(pairedNotes.get(row.faceResourceId) ?? []), row.note]);
+    }
+    const uploaded = project.assets.uploaded;
+    // 프로젝트 외형 레코드(스토어 캐릭터 팩·char-gen-v2·공방)에 묶인 초상도 짝 걷기 그림의 라벨·태그·설명으로 검색되게 색인한다.
+    const appearanceInfoByPortraitId = new Map<string, { label: string; pairText: string; extraTags: string; isExpression: boolean }>();
+    for (const record of project.database.characterAppearances ?? []) {
+      const cs = record.charset;
+      const override = cs
+        ? project.charsetLabels?.find((label) => label.textureKey === cs.resourceId && label.characterIndex === cs.characterIndex)
+        : undefined;
+      const label = override?.label?.trim() || record.name;
+      const pairText = cs ? `${cs.resourceId}#${cs.characterIndex} ${label} (프로젝트 외형 ${record.id})` : `프로젝트 외형 ${record.id}`;
+      const extraTags = [record.name, record.description, override?.label ?? "", ...(override?.tags ?? []), override?.appearance ?? ""].filter(Boolean).join(" ");
+      const baseIds = new Set<string>([
+        record.face?.resourceId,
+        record.bust?.resourceId,
+        record.full?.resourceId,
+        record.portraitExpressions?.face?.base,
+        record.portraitExpressions?.bust?.base,
+        record.portraitExpressions?.full?.base,
+      ].filter((id): id is string => Boolean(id)));
+      const register = (id: string | undefined, isExpression: boolean) => {
+        if (!id || appearanceInfoByPortraitId.has(id)) return;
+        appearanceInfoByPortraitId.set(id, { label, pairText, extraTags, isExpression });
+      };
+      for (const id of baseIds) register(id, false);
+      for (const exprMap of [record.portraitExpressions?.face, record.portraitExpressions?.bust, record.portraitExpressions?.full]) {
+        for (const [exprKey, id] of Object.entries(exprMap ?? {})) {
+          if (id) register(id, exprKey !== "base" && exprKey !== "neutral" && !baseIds.has(id));
+        }
+      }
+    }
+    const bundledRaw = reviewedCharacterGraphics.faces.filter(face => !uploaded?.[face.resourceId] && isAuthorableFaceReference(face.resourceId, project)).map((face) => {
+      const paired = pairedSprites.get(face.resourceId) ?? [];
+      const pairedTags = (pairedTagsByFaceId.get(face.resourceId) ?? []).join(" ");
+      const metadata = faceReferenceMetadata(face.resourceId, face.label, project);
+      const traits = metadata.searchTerms.join(" ");
+      return {
+        id: face.resourceId,
+        label: metadata.name,
+        // 그림 설명(나이·종류·외형)을 맨 앞에 — 설명은 240자에서 잘린다(2026-10-25 J35: 이름표만 보고 노인 얼굴을 「젊은 제페토」에게 줬다).
+        description: `${metadata.description} ${paired.length > 0
+          ? `짝 걷기 그림: ${paired.join(", ")}. ${(pairedNotes.get(face.resourceId) ?? []).join(" ")}`
+          : "짝 걷기 그림 없음 — 걷기 그림과 같은 인물인지 직접 확인하고 쓴다."}`.trim(),
+        haystack: `${face.resourceId} ${metadata.name} ${traits} ${metadata.description} ${paired.join(" ")} ${pairedTags}`.toLowerCase(),
+      };
+    });
+    const bundled = browse ? interleaveByPack(bundledRaw) : bundledRaw;
+    const bundledIds = new Set(bundled.map((face) => face.id));
+    type FaceRow = { id: string; label: string; description: string; haystack: string };
+    const uploadedBase: FaceRow[] = [];
+    const uploadedExpr: FaceRow[] = [];
+    const otherBundledBase: FaceRow[] = [];
+    const otherBundledExpr: FaceRow[] = [];
+    const othersSeen = new Set<string>();
+    const isBundledExpressionVariant = (id: string): boolean => /-expressions-(?:0[1-9]|1\d)$/u.test(id);
+    const pushOther = (id: string, name: string, searchTerms: readonly string[] | undefined) => {
+      if (bundledIds.has(id) || othersSeen.has(id)) return;
+      if (findSharedPortrait(id) && !uploaded?.[id]) return;
+      othersSeen.add(id);
+      const isUploaded = Boolean(uploaded?.[id]);
+      const appInfo = appearanceInfoByPortraitId.get(id);
+      const baseDesc = faceReferenceMetadata(id, name, project).description || "업로드·생성 얼굴";
+      const description = appInfo ? `${baseDesc} 짝 걷기 그림: ${appInfo.pairText}.`.trim() : baseDesc;
+      const haystack = `${id} ${name} ${(searchTerms ?? []).join(" ")} ${appInfo?.extraTags ?? ""} ${appInfo?.pairText ?? ""}`.toLowerCase();
+      if (!matchesTerms(haystack)) return;
+      const item: FaceRow = { id, label: appInfo ? `${appInfo.label} (${name})` : name, description, haystack };
+      if (isUploaded) {
+        if (appInfo?.isExpression) uploadedExpr.push(item);
+        else uploadedBase.push(item);
+      } else if (appInfo?.isExpression || isBundledExpressionVariant(id)) {
+        otherBundledExpr.push(item);
+      } else {
+        otherBundledBase.push(item);
+      }
+    };
+    for (const option of listDatabaseResourceOptions("faceset", project)) {
+      pushOther(option.id, option.name, option.searchTerms);
+    }
+    // 스토어 캐릭터 팩·외형 레코드의 흉상·전신 초상은 kind:"picture" 로 저장된다 — faceset 검색·portraitMode:'bust'|'full' 에서도 찾히게 포함한다.
+    for (const [portraitId, appInfo] of appearanceInfoByPortraitId.entries()) {
+      const asset = uploaded?.[portraitId];
+      if (!asset) continue;
+      pushOther(portraitId, asset.name || appInfo.label, undefined);
+    }
+    const uploadedOthers = wantsExpression ? [...uploadedBase, ...uploadedExpr] : uploadedBase;
+    const otherBundled = wantsExpression ? [...otherBundledBase, ...otherBundledExpr] : [...otherBundledBase, ...otherBundledExpr];
+    // 공용 흉상·전신도 짝 걷기 그림의 태그·라벨을 함께 검색한다.
+    // 표정 파생(16종)이 한 인물당 16칸을 차지해 다른 인물(FantasyPeople·Wizarding·Scarloxy 등)을 밀어내지 않도록
+    // 표정을 명시한 질의가 아니면 -base 초상을 먼저 보여 준다.
+    const portraits: { id: string; label: string; description: string; haystack: string; isBase: boolean }[] = [];
+    for (const row of staticSharedPortraitSearchRows()) {
+      if (uploaded?.[row.id]) continue;
+      const pairedTags = (pairedTagsBySetId.get(row.setId) ?? []).join(" ");
+      const pairedList = pairedSpritesBySetId.get(row.setId) ?? [];
+      const fullHaystack = pairedTags ? `${row.haystack} ${pairedList.join(" ")} ${pairedTags}`.toLowerCase() : row.haystack;
+      if (!browse && !matchesTerms(fullHaystack)) continue;
+      portraits.push({
+        id: row.id,
+        label: faceReferenceMetadata(row.id, row.name, project).name,
+        description: pairedList.length > 0 ? `${row.description} 짝 걷기 그림: ${pairedList.join(", ")}.` : row.description,
+        haystack: fullHaystack,
+        isBase: row.isBase,
+      });
+    }
+    const basePortraitsRaw = portraits.filter(asset => asset.isBase);
+    const exprPortraits = portraits.filter(asset => !asset.isBase);
+    const basePortraits = browse ? interleaveByPack(basePortraitsRaw) : basePortraitsRaw;
+    const orderedPortraits = wantsExpression ? portraits : [...basePortraits, ...exprPortraits];
+    // 프로젝트에 직접 넣은 업로드/스토어/char-gen-v2 초상(uploadedBase)만 번들보다 맨 앞에 두고,
+    // 번들 표정 시트(shared-*-expressions-00..15)가 기본 짝 얼굴(easyrpg/FantasyPeople)을 가리지 않게 뒤에 둔다.
+    const candidates = browse
+      ? [
+          ...uploadedBase,
+          ...Array.from({ length: Math.max(bundled.length, basePortraits.length) }, (_, i) => [bundled[i], basePortraits[i]])
+            .flat().filter((face): face is (typeof bundled)[number] => face !== undefined),
+          ...otherBundledBase,
+          ...uploadedExpr,
+          ...exprPortraits,
+          ...otherBundledExpr,
+        ]
+      : [...uploadedOthers, ...bundled, ...orderedPortraits, ...otherBundled, ...(wantsExpression ? [] : uploadedExpr)];
+    const seen = new Set<string>();
+    return candidates
+      .filter((face) => matchesTerms(face.haystack))
+      .filter((face) => {
+        if (seen.has(face.id)) return false;
+        seen.add(face.id);
+        return true;
+      })
+      .map(({ haystack: _haystack, ...face }) => ({ id: face.id, label: face.label, description: face.description }));
+  });
+}
+
+function faceForNpcGraphic(project: Project, textureKey: string, characterIndex: number): { readonly resourceId: string; readonly quality: string } | null {
+  const appearance = findAppearanceForCharset(project, textureKey, characterIndex);
+  const fromAppearance = appearancePrimaryPortrait(appearance, "face");
+  if (fromAppearance) return { resourceId: fromAppearance.resourceId, quality: "exact" };
   const row = sharedCharsetRow(textureKey, characterIndex);
   return row?.status === "mapped" && row.faceResourceId ? { resourceId: row.faceResourceId, quality: row.quality } : null;
 }
@@ -605,7 +781,7 @@ function jrpgHeroesHintForNpcList(project: Project, query: string | undefined): 
 
 const listNpcGraphics: ToolDefinition = {
   name: "list_npc_graphics",
-  description: "NPC/캐릭터셋 후보의 실제 칩 이미지를 번호 순서로 보여주고 이름·외형·selectionId·nativeGraphic과 검토된 짝 얼굴(face)을 조회한다. 실제 그림을 보고 원하는 외형의 selectionId 또는 nativeGraphic을 그대로 쓴다. portraitOptions는 원본 얼굴에서 파생한 초상 후보다. 복장·장식 차이는 note를 확인한다. query는 자유 질의 가능(예: 할머니, 골렘, 기사). 상위 20개를 반환한다. battleSheet:true 인 칸은 옆모습 전투 그림이 있는 인물이라 주인공·동료(파티 배우)로 먼저 고른다 — query \"전투 그림\" 으로 찾는다. "
+  description: "NPC/캐릭터셋 후보의 실제 칩 이미지를 번호 순서로 보여주고 이름·외형·selectionId·nativeGraphic과 1:1 검토된 짝 얼굴(face)·흉상/전신 초상(portraitOptions)을 함께 조회한다. 프로젝트에 넣은 char-gen-v2·스토어·업로드 캐릭터가 있으면 최우선으로 표시되고, 번들 FantasyPeople 200종·ScarloxyPeople 126종·Wizarding 35종·Heroes1 8종·Modern 24종·Undead 16종·EasyRPG RTP 등 풍부한 직업·역할별 캐릭터가 모두 짝 얼굴·흉상·전신 초상과 함께 들어 있으므로, 구체적 역할·외형(예: 대장장이, 약초사, 길드 접수원, 주점 웨이트리스, 성기사, 연금술사, 도서관 사서, 어부, 음유시인, 해적 선장, 할머니, 좀비)으로 검색해 실제 그림을 보고 selectionId 또는 nativeGraphic을 그대로 쓴다. 상위 20개를 반환한다. "
     + "이름 있는 새 인물인데 보여준 칸 중 요청한 생김새(머리 색·길이, 수염, 머리쓰개, 옷 색)와 맞는 것이 없으면 가장 가까운 칸으로 놓고 find_tools 로 generate_walk_chip 을 찾아 불러 그 인물의 걷기 칩을 만든다(수 분, 기다리지 않는다).",
   mode: "read",
   parameters: {
@@ -622,33 +798,42 @@ const listNpcGraphics: ToolDefinition = {
     const query = personGhost ? rawQuery!.replace(new RegExp(GHOST_WORDS.source, "giu"), " ").replace(/\s+/gu, " ").trim() : rawQuery;
     const found = queryNpcGraphics(query, 20, project.charsetLabels);
     const partial = !!query && found.some((match) => unmatchedNpcGraphicTerms(query, match.entry).length > 0);
-    const matches = found.map((match) => ({
-      selectionId: `charset:${match.entry.textureKey}:${match.entry.characterIndex}`,
-      textureKey: match.entry.textureKey,
-      characterIndex: match.entry.characterIndex,
-      label: match.entry.label,
-      gender: match.entry.gender,
-      age: match.entry.age,
-      tags: match.entry.tags,
-      ...(match.entry.appearance ? { appearance: match.entry.appearance } : {}),
-      // 이 그림의 검토된 짝 얼굴. null 이면 맞는 얼굴이 없다 — 다른 얼굴을 붙이지 말 것.
-      face: faceForNpcGraphic(match.entry.textureKey, match.entry.characterIndex),
-      portraitOptions: (() => {
-        const face = faceForNpcGraphic(match.entry.textureKey, match.entry.characterIndex);
-        if (!face) return [];
-        if (project.assets.uploaded?.[face.resourceId]) return [{ mode: "face", resourceId: face.resourceId, note: "사용자 업로드 그림" }];
-        const setId = sharedExpressionSetIdOf(face.resourceId);
-        // 현대 연애 칩의 짝은 48px 얼굴이 아니라 흉상 base 다 — 같은 그림을 「face」로 한 번 더 싣지 않는다.
-        return [...(findSharedPortrait(face.resourceId) ? [] : [{ mode: "face", resourceId: face.resourceId }]), ...SHARED_PORTRAIT_ASSETS
-          .filter((asset) => asset.setId === setId && asset.expression === "base")
-          .map((asset) => ({ mode: asset.mode, resourceId: asset.id, note: sharedPortraitReferenceNote(asset.setId) }))];
-      })(),
-      nativeGraphic: {
-        sprite: { type: match.entry.spriteType ?? "bundled", id: match.entry.textureKey },
-        direction: "down",
-        pattern: charsetFrameIndex({ characterIndex: match.entry.characterIndex, direction: "down", pattern: 1 }),
-      },
-    }));
+    const matches = found.map((match) => {
+      const appearance = findAppearanceForCharset(project, match.entry.textureKey, match.entry.characterIndex);
+      const face = faceForNpcGraphic(project, match.entry.textureKey, match.entry.characterIndex);
+      return {
+        selectionId: `charset:${match.entry.textureKey}:${match.entry.characterIndex}`,
+        textureKey: match.entry.textureKey,
+        characterIndex: match.entry.characterIndex,
+        label: match.entry.label,
+        gender: match.entry.gender,
+        age: match.entry.age,
+        tags: match.entry.tags,
+        ...(match.entry.appearance ? { appearance: match.entry.appearance } : {}),
+        ...(appearance ? { appearanceId: appearance.id } : {}),
+        // 이 그림의 검토된 짝 얼굴. null 이면 맞는 얼굴이 없다 — 다른 얼굴을 붙이지 말 것.
+        face,
+        portraitOptions: (() => {
+          if (appearance) {
+            const opts = appearancePortraitOptions(appearance);
+            if (opts.length > 0) return opts;
+          }
+          if (!face) return [];
+          if (project.assets.uploaded?.[face.resourceId]) return [{ mode: "face", resourceId: face.resourceId, note: "사용자 업로드 그림" }];
+          const setId = sharedExpressionSetIdOf(face.resourceId);
+          // 현대 연애 칩의 짝은 48px 얼굴이 아니라 흉상 base 다 — 같은 그림을 「face」로 한 번 더 싣지 않는다.
+          return [...(findSharedPortrait(face.resourceId) ? [] : [{ mode: "face", resourceId: face.resourceId }]), ...SHARED_PORTRAIT_ASSETS
+            .filter((asset) => asset.setId === setId && asset.expression === "base")
+            .map((asset) => ({ mode: asset.mode, resourceId: asset.id, note: sharedPortraitReferenceNote(asset.setId) }))];
+        })(),
+        nativeGraphic: {
+          sprite: { type: match.entry.spriteType ?? "bundled", id: match.entry.textureKey },
+          direction: "down",
+          pattern: charsetFrameIndex({ characterIndex: match.entry.characterIndex, direction: "down", pattern: 1 }),
+          ...(appearance ? { appearanceId: appearance.id } : {}),
+        },
+      };
+    });
     const label = query && query.trim().length > 0 ? `"${query}"` : "기본";
     return {
       summary: `NPC 그래픽 ${matches.length}개 조회(${label})`,
@@ -656,9 +841,9 @@ const listNpcGraphics: ToolDefinition = {
         matches,
         ...(personGhost ? { ghostHint: "유령인 사람이다: 위 사람 칩(외형이 맞는 것)을 고르고 그 이벤트 페이지 graphic 에 blendMode:'add' 를 더해 반투명 빛으로 그린다. 흰 시트 유령 몬스터 칩(easyrpg monster1 「유령」)은 만화풍 이불 유령이라 사람 유령에 쓰지 않는다." } : {}),
         ...(partial
-          ? { partial: `모든 낱말이 맞는 칸이 없어 가장 많이 맞는 칸을 보였다 — 각 칸의 appearance 를 읽고 가장 가까운 것을 놓는다. 이름 있는 인물이면 그다음 find_tools 로 generate_walk_chip 을 찾아 그 생김새 설명으로 부른다(외형을 만들어 잇고 수 분 뒤 새 걷기 칩으로 바꾼다 — 기다리지 않는다). 보고에 «맞는 그림 없음 — 걷기 칩 만드는 중»을 적는다.` } : {}),
+          ? { partial: `모든 낱말이 맞는 칸이 없어 가장 많이 맞는 칸을 보였다 — 각 칸의 appearance 를 읽고 가장 가까운 것을 놓는다.${storeAutoSearchActive() ? " 스토어 자동 검색이 켜져 있으므로 store_search{query, kind:\"character\"} 로 어울리는 캐릭터 팩을 먼저 찾아볼 수 있다." : ""} 이름 있는 인물이면 그다음 find_tools 로 generate_walk_chip 을 찾아 그 생김새 설명으로 부른다(외형을 만들어 잇고 수 분 뒤 새 걷기 칩으로 바꾼다 — 기다리지 않는다). 보고에 «맞는 그림 없음 — 걷기 칩 만드는 중»을 적는다.` } : {}),
         ...(matches.length === 0 && query && query.trim().length > 0
-          ? { hint: "0건이다. 검색어는 낱말 하나로(예: 여학생, 남학생, 카페 점원, 교수, 정장) 줄이거나 query 를 생략해 기본 후보를 본다. 여러 낱말을 공백으로 이으면 모두 맞아야 한다." }
+          ? { hint: `0건이다. 검색어는 낱말 하나로(예: 여학생, 남학생, 카페 점원, 교수, 정장) 줄이거나 query 를 생략해 기본 후보를 본다. 여러 낱말을 공백으로 이으면 모두 맞아야 한다.${storeAutoSearchActive() ? " 스토어 자동 검색이 켜져 있으므로 store_search{query, kind:\"character\"} 로 에셋 스토어에서 찾아볼 수도 있다." : ""}` }
           : jrpgHeroesHintForNpcList(project, query)),
       },
     };
@@ -705,7 +890,15 @@ const listResources: ToolDefinition = {
     let all: Pick<ResourceSearchResult, "id" | "label" | "description">[];
     if (kind === "faceset") {
       all = searchFacesets(project, args.query);
-      if (args.portraitMode !== undefined) all = all.filter((face) => facePresentationForResource(face.id) === args.portraitMode);
+      if (args.portraitMode !== undefined) {
+        all = all.filter((face) => (appearancePresentationForResource(project, face.id) ?? facePresentationForResource(face.id)) === args.portraitMode);
+        const qNorm = args.query.trim().toLowerCase();
+        if (qNorm === "" || qNorm === "*" || qNorm === "all" || qNorm === "전체") {
+          const uploadedFaces = all.filter((face) => Boolean(project.assets.uploaded?.[face.id]));
+          const bundledFaces = all.filter((face) => !project.assets.uploaded?.[face.id]);
+          all = [...uploadedFaces, ...interleaveByPack(bundledFaces)];
+        }
+      }
     } else if (kind === "battler") {
       all = searchPartyBattlers(project, args.query);
     } else if (kind === "windowskin") {
@@ -764,13 +957,6 @@ const listResources: ToolDefinition = {
         if (exactSheets.size) all = raw.filter(row => exactSheets.has(row.nativeGraphic.sprite.id));
         else all.push(...raw);
       }
-    }
-    // 장르 잠금(조수 실행 중): 얼굴·몬스터·전투 배경 검색은 허용 계열 그림만 보여 준다(허용 밖 그림은 목록에서 아예 빠진다).
-    const visualFilter = activeGenreLockVisualCatalog();
-    if (visualFilter) {
-      if (kind === "faceset") all = all.filter((entry) => visualFilter.face(entry.id));
-      else if (kind === "monster") all = all.filter((entry) => visualFilter.battler(entry.id));
-      else if (kind === "backdrop") all = all.filter((entry) => visualFilter.backdrop(entry.id.replace(/^backdrop:/u, "")));
     }
     const matches = all.slice(offset, offset + limit).map(match =>
       match.description === undefined

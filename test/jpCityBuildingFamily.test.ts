@@ -79,9 +79,9 @@ describe("jp_city building family", () => {
     }
 
     it("builds the r6 request with new-family buildings only and stands the requested shops itself", () => {
-      // 모델이 실제로 보낸 인자 그대로(r6b-jpcity calls.json #6)
-      const { ctx, res, composed, map, kits, plan } = build("game-a", { type: "street", name: "역 앞 상점가", style: "jp-modern", size: "small", salt: 7191,
-        features: ["상점가", "konbini", "ramen", "서점", "police box", "vending", "bench", "lamp", "post box"], hints: { length: "short", shops: "conbini,ramen,books" } });
+      // r6b-jpcity calls.json #6 의 요청을 feature id 로(2026-12-01 부터 가게·소품은 정확한 id — 「서점」「police box」 같은 이름을 읽지 않는다) + 역전 판(preset).
+      const { ctx, res, composed, map, kits, plan } = build("game-a", { type: "street", name: "역 앞 상점가", style: "jp-modern", preset: "station_plaza", size: "small", salt: 7191,
+        features: ["konbini", "ramen", "furuhon", "koban", "vending", "bench", "lamp", "post-box"], hints: { length: "short", shops: "konbini,ramen" } });
       expect(res.ok, res.summary).toBe(true);
       expect(composed.tool).toBe("compose_jp_city_street");
       expect((composed.data as { streetKind?: string }).streetKind).toBe("ekimae");
@@ -89,10 +89,10 @@ describe("jp_city building family", () => {
       expect(kits.length).toBeGreaterThanOrEqual(10);
       expect(kits.filter((k) => !k.startsWith("jp-bldg-f-"))).toEqual([]);
       for (const id of composed.args.shops as string[]) expect(kits, id).toContain(id);
-      expect(res.missingArt.filter((m) => /못 세움|모르는 낱말/.test(m))).toEqual([]);
+      expect(res.missingArt.filter((m) => /못 세움|feature id 가 아니다/.test(m))).toEqual([]);
       // 구성기가 세운 라멘집 문이 실내로 이어진다
       const ramen = plan.placed.find((p) => p.kit?.id === "jp-bldg-f-ramen")!;
-      const inner = JP_CITY_BUILDER.build({ ctx, calls: [], call: (tool: string, args: Record<string, unknown>) => runTool(ctx, tool, args, { dryRun: false }) } as unknown as BuildRun, { type: "house", name: "라멘집", style: "jp-modern", zones: [{ kind: "ramen" }], salt: 3 } as unknown as PlaceSpec);
+      const inner = JP_CITY_BUILDER.build({ ctx, calls: [], call: (tool: string, args: Record<string, unknown>) => runTool(ctx, tool, args, { dryRun: false }) } as unknown as BuildRun, { type: "house", name: "라멘집", style: "jp-modern", preset: "ramen", salt: 3 } as unknown as PlaceSpec);
       expect(inner.ok, inner.summary).toBe(true);
       const link = runTool(ctx, "link_jp_city_interior", { mapId: map.id, door: { x: ramen.x + ramen.doors[0]!, y: ramen.foot }, interiorMapId: inner.mapIds[0] }, { dryRun: false });
       expect(link.ok, link.summary).toBe(true);
@@ -100,9 +100,9 @@ describe("jp_city building family", () => {
 
     it("builds town districts and the village form with the new family too", () => {
       for (const [key, spec, kind] of [
-        ["game-e", { type: "street", name: "역전 거리", style: "jp-modern", size: "large", salt: 5, features: ["station", "bakery", "izakaya", "bank"] }, "ekimae"],
-        ["game-f", { type: "village", name: "신사 앞 마을", style: "jp-modern", size: "large", salt: 6, features: ["shrine", "sushi", "greengrocer", "koban"] }, "tera-machi"],
-        ["game-b", { type: "street", name: "오피스 거리", style: "jp-modern", size: "medium", salt: 7, features: ["office district", "cafe"] }, "zakkyo"],
+        ["game-e", { type: "street", name: "역전 거리", style: "jp-modern", preset: "station_plaza", size: "large", salt: 5, features: ["pan", "izakaya", "ginko"] }, "ekimae"],
+        ["game-f", { type: "village", name: "신사 앞 마을", style: "jp-modern", preset: "torii_shrine_precinct", size: "large", salt: 6, features: ["sushi", "yaoya", "koban"] }, "tera-machi"],
+        ["game-b", { type: "street", name: "오피스 거리", style: "jp-modern", preset: "business_district", size: "medium", salt: 7, features: ["kissa"] }, "zakkyo"],
       ] as const) {
         const { res, composed, kits } = build(key, spec);
         expect(res.ok, res.summary).toBe(true);
@@ -129,8 +129,8 @@ describe("jp_city building family", () => {
         expect(tiles.filter((t) => !blocked(t)), id).toEqual([]);
       }
       // 실제 호출 길(새 거리): 새 건물의 지붕 칸은 모두 막힌 칸이고, 시작 칸은 큰 걷는 덩이의 길 칸이다
-      const { ctx, map, plan } = build("game-a", { type: "street", name: "역 앞 상점가", style: "jp-modern", size: "small", salt: 7191,
-        features: ["상점가", "konbini", "ramen", "서점", "police box", "vending", "bench", "lamp", "post box"], hints: { length: "short", shops: "conbini,ramen,books" } });
+      const { ctx, map, plan } = build("game-a", { type: "street", name: "역 앞 상점가", style: "jp-modern", preset: "station_plaza", size: "small", salt: 7191,
+        features: ["konbini", "ramen", "furuhon", "koban", "vending", "bench", "lamp", "post-box"], hints: { length: "short", shops: "konbini,ramen" } });
       const roofs: string[] = [];
       for (const p of plan.placed) {
         if (!p.kit?.id.startsWith("jp-bldg-f-")) continue;
@@ -169,7 +169,7 @@ describe("jp_city building family", () => {
     });
 
     // 오너 2026-11-16 «에셋들을 되게 자유롭게 쓰는 방향»: 벽을 기본값으로 — 실제로 있으면 세우고, 없으면 가장 가까운 것으로 세우고 알리고, 거절은 게임이 깨질 때만.
-    it("stands a building asked by kit id whatever its family, and the nearest kit for a name no kit has", () => {
+    it("stands a building asked by kit id whatever its family; the builder reports a name that is not a kit id", () => {
       expect(sceneKitNear("jp-bldg-shop-ramen")).toMatchObject({ how: "exact", kit: { id: "jp-bldg-shop-ramen" } });
       expect(sceneKitNear("kit:jp_city/jp-bldg-f-jinja")).toMatchObject({ how: "exact", kit: { id: "jp-bldg-f-jinja" } });
       for (const [word, id] of [["conbini", "konbini"], ["books", "furuhon"], ["bookshop", "furuhon"], ["ramen bar", "ramen"], ["coffee", "kissa"], ["liquor store", "sake"]] as const) {
@@ -177,16 +177,16 @@ describe("jp_city building family", () => {
       }
       expect(sceneKitNear("zzz")).toBeUndefined();
 
+      // 빌더는 feature 를 키트 id·꼬리로만 받는다(2026-12-01 — 이름·가까운 이름으로 찾지 않는다). 가까운 키트 찾기는 도구(compose_jp_city_street)를 바로 부를 때만.
       const { res, composed, kits } = build("game-a", { type: "street", name: "역 앞 상점가", style: "jp-modern", size: "medium", salt: 7191,
-        features: ["상점가", "ramen", "hospital", "jp-bldg-shop-fish", "bookshop", "noodle bar"], hints: { shops: "conbini" } });
+        features: ["ramen", "byoin", "jp-bldg-shop-fish", "kit:jp_city/jp-bldg-f-furuhon", "noodle bar"], hints: { shops: "konbini" } });
       expect(res.ok, res.summary).toBe(true);
       expect(composed.args.shops).toEqual(["jp-bldg-f-ramen", "jp-bldg-f-byoin", "jp-bldg-shop-fish", "jp-bldg-f-furuhon", "jp-bldg-f-konbini"]);
       for (const id of composed.args.shops as string[]) expect(kits, id).toContain(id);
       // 구성기가 스스로 고른 건물은 여전히 새 가족뿐이다 — 옛 건물은 id 로 청한 그 한 채
       expect(kits.filter((k) => !k.startsWith("jp-bldg-f-"))).toEqual(["jp-bldg-shop-fish"]);
-      expect(res.warnings.join("\n")).toMatch(/'conbini' .*jp-bldg-f-konbini/);
       expect(res.missingArt.join("\n")).not.toMatch(/종합병원/);
-      expect(res.missingArt.join("\n")).toMatch(/noodle bar/);
+      expect(res.missingArt.join("\n")).toMatch(/noodle bar\(거리 feature id 가 아니다/);
       expect(res.summary).toMatch(/jp-bldg-f-<이름>/);
     }, 180_000);
 

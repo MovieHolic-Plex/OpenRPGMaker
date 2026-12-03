@@ -1,0 +1,125 @@
+[
+  {
+    "id": "se-f18-in-wall-shoin-fusuma",
+    "name": "다이묘 성곽 쇼인 알현실 금박 노송·백학 후스마 실내 벽체",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sengoku-edo",
+      "sengoku",
+      "edo",
+      "interior",
+      "wall",
+      "shoin",
+      "fusuma",
+      "kinpaku",
+      "pine",
+      "crane",
+      "seamless"
+    ],
+    "description": "금장 쿠기카쿠시 못가리개를 박은 3/4 노송나무(히노키) 상단 인방보와 구름 투조 란마(欄間) 교창 아래 흑옻칠 가모이·시키이 미닫이 홈틀을 두고, 가노파 화풍의 푸른 노송과 단정학 두 마리를 무문자로 그려 넣은 금박 후스마 미닫이문 2짝을 배치한 좌우 심리스 쇼인 알현실 벽체."
+  },
+  {
+    "id": "se-f18-in-wall-machiya-shoji",
+    "name": "에도 마치야·다실 백색 와시 쇼지 창호·후지산 도코노마 실내 벽체",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sengoku-edo",
+      "edo",
+      "interior",
+      "wall",
+      "machiya",
+      "tearoom",
+      "shoji",
+      "tokonoma",
+      "mount-fuji",
+      "andon",
+      "seamless"
+    ],
+    "description": "그을린 대나무 하지막창(下地窓)과 주라쿠 황토 상단벽 아래 은은한 댓잎 그림자가 비치는 순백 와시(和紙) 쇼지 격자 미닫이문과 옹이 결 도코바시라 기둥을 세우고, 우측 오목한 도코노마 감실 안에 무문자 수묵 후지산·일출 족자와 동백 화병·사각 종이 안돈(行灯)을 배치한 좌우 심리스 실내 벽체."
+  },
+  {
+    "id": "se-f18-in-daimyo-aibiki-dais",
+    "name": "다이묘 알현 다다미 상단 좌대·아이비키 교의·군바이·가몬 군기대",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sengoku-edo",
+      "sengoku",
+      "edo",
+      "interior",
+      "furniture",
+      "daimyo",
+      "tatami",
+      "aibiki",
+      "kyosoku",
+      "gunbai",
+      "kamon"
+    ],
+    "description": "적금 비단 다다미베리 테두리와 흑칠 금구 기단을 두른 3/4 조단(上段) 다다미 연단 위로 접이식 아이비키 진중 교의, 곡선 흑옻칠 팔걸이 교소쿠(脇息), 흑칠 삼보 위 황금 군바이 지휘 부채를 갖추고 좌우에 무문자 황금 마름모 가몬(家紋) 남색 비단 실내 군기대를 세운 다이묘 알현 좌대."
+  },
+  {
+    "id": "se-f18-in-gusoku-samurai-armor-stand",
+    "name": "전국 도세이구소쿠 사무라이 갑주 장식대·요로이비쓰 함·카타나카케",
+    "type": "furniture",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "sengoku-edo",
+      "sengoku",
+      "edo",
+      "interior",
+      "furniture",
+      "armor",
+      "gusoku",
+      "kabuto",
+      "katana",
+      "samurai"
+    ],
+    "description": "기하학 황금 태양륜 가몬이 새겨진 흑칠 요로이비쓰(鎧櫃) 갑주함 위로 웅장한 황금 쿠와가타 뿔 장식 스지카부토 투구·주홍 멘포 안면구·노도와 목가리개·진홍/남색 비단 오도시 오소데 견갑과 오케가와도 동갑을 거치하고, 우측에 우치가타나·와키자시 대소도를 얹은 2단 흑칠 카타나카케 도검걸이를 결합한 무가 갑주 장식대."
+  },
+  {
+    "id": "se-f18-in-kinbyobu-tiger-pine-screen",
+    "name": "가노파 노송·맹호도 6폭 금박 병풍 (킨뵤부)",
+    "type": "furniture",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "sengoku-edo",
+      "sengoku",
+      "edo",
+      "interior",
+      "furniture",
+      "screen",
+      "folding-screen",
+      "kinbyobu",
+      "tiger",
+      "pine"
+    ],
+    "description": "황금 모서리 금구와 경첩을 박은 3/4 지그재그 흑옻칠 6폭 병풍 틀 안에 눈부신 금박(金箔) 바탕과 구름 안개 위로 수묵 기암절벽에서 뻗어 나온 천년 노송과 푸른 대나무 숲에 몸을 낮춘 줄무늬 맹호를 무문자 파노라마로 역동감 있게 그려낸 6폭 금병풍."
+  },
+  {
+    "id": "se-f18-in-chado-irori-hearth-set",
+    "name": "다도 이로리 화로·지자이카기 물고기 걸이·무쇠 차가마·말차 다구 세트",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sengoku-edo",
+      "edo",
+      "interior",
+      "furniture",
+      "irori",
+      "hearth",
+      "chagama",
+      "matcha",
+      "tea-ceremony",
+      "zabuton"
+    ],
+    "description": "느티나무와 화강석 테두리로 마감한 3/4 사각 바닥 이로리 화로와 붉게 타오르는 비장탄 숯불·삼발이 고토쿠 위로 조각 목제 잉어 추 달린 대나무 지자이카기(自在鉤)에 무쇠 아라레 차가마 솥을 걸어 김을 피워 올리고, 좌우 남색·진홍 비단 자부톤 방석과 거품 낸 말차 다완·나쓰메 차통·대나무 차센 솔·숯바구니를 함께 구성한 다도 화로 세트."
+  }
+]

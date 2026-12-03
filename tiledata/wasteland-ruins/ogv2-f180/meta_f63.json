@@ -1,0 +1,122 @@
+[
+  {
+    "id": "wl-f18-in-railcar-diner-booth",
+    "name": "폐허 객차 식당 청테이프 수선 진홍 비닐·크롬 부스 테이블",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "wasteland-ruins",
+      "indoor",
+      "furniture",
+      "diner",
+      "railcar",
+      "booth",
+      "vinyl",
+      "chrome",
+      "duct-tape"
+    ],
+    "description": "갈라진 틈으로 노란 스펀지가 드러난 진홍 비닐 좌석을 은색 청테이프로 덧대 수선하고, 크롬 몰딩 포마이카 중앙 식탁 위로 케첩·머스터드 소스통, 양철 식판, 민트색 머그컵을 차려낸 황무지 객차 다이너 부스."
+  },
+  {
+    "id": "wl-f18-in-diner-grill-counter",
+    "name": "황무지 객차 식당 철판 그릴·퍼콜레이터·병뚜껑 금전등록기 카운터",
+    "type": "furniture",
+    "w": 5,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "wasteland-ruins",
+      "indoor",
+      "furniture",
+      "diner",
+      "counter",
+      "flat-top-grill",
+      "percolator",
+      "bottle-cap",
+      "stools"
+    ],
+    "description": "녹슨 리벳 보강판과 청록 법랑 띠를 두른 스테인리스 객차 카운터 상판에 패티·계란이 익어가는 평철판 그릴, 유리 커피 퍼콜레이터, 파이 돔, 병뚜껑이 가득 담긴 구식 금전등록기와 전면 크롬 회전 스툴 3개를 갖춘 식당 카운터."
+  },
+  {
+    "id": "wl-f18-in-engine-hoist-gantry",
+    "name": "폐차 정비고 A프레임 체인 호이스트 V8 엔진 인양기·적색 공구함",
+    "type": "furniture",
+    "w": 4,
+    "h": 4,
+    "hang": false,
+    "tags": [
+      "wasteland-ruins",
+      "indoor",
+      "furniture",
+      "garage",
+      "mechanic",
+      "engine-hoist",
+      "v8-engine",
+      "drip-pan",
+      "tool-chest"
+    ],
+    "description": "경고 빗금 강철 I빔 A프레임 갠트리 체인 호이스트에 핀 밸브커버·크롬 에어클리너를 갖춘 V8 엔진 블록을 매달고, 하단 폐유 받이 팬과 렌치·소켓이 놓인 바퀴 달린 적색 4단 공구함을 함께 배치한 황무지 정비고 설비."
+  },
+  {
+    "id": "wl-f18-in-ammo-reloading-bench",
+    "name": "생존자 총기상 주물 탄피 프레스·황동 약협 탄약 재장전 작업대",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "wasteland-ruins",
+      "indoor",
+      "furniture",
+      "armory",
+      "gunsmith",
+      "reloading-bench",
+      "ammo-press",
+      "brass-casings",
+      "pegboard"
+    ],
+    "description": "실톱·캘리퍼스·렌치가 걸린 타공판 공구 걸이와 두꺼운 원목 상판 위로 주물 단발 탄피 성형 프레스, 황동 약협 트레이, 화약 호퍼·깔때기, 천평 저울, 조준경 소총을 물린 건바이스 및 하단 화약통·탄약통을 갖춘 재장전 작업대."
+  },
+  {
+    "id": "wl-f18-in-weapon-cage-locker",
+    "name": "황동 자물쇠 용접 철망 무기고 소총·방탄조끼·탄약상자 보관장",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "wasteland-ruins",
+      "indoor",
+      "furniture",
+      "armory",
+      "weapon-locker",
+      "mesh-cage",
+      "rifles",
+      "combat-armor",
+      "ammo-crate"
+    ],
+    "description": "상단에 군용 철모와 적색 경보등을 얹은 앵글 강철·다이아몬드 철망 이중문 캐비닛 내부에 4정의 소총 거치대, 흉갑 방탄조끼, 국방색 군용 탄약 상자들을 수납하고 중앙 쇠사슬과 묵직한 황동 자물쇠로 잠근 무기고 보관장."
+  },
+  {
+    "id": "wl-f18-in-jukebox-tube-amp",
+    "name": "개조 전쟁 전 아치형 네온 주크박스·진공관 앰프·혼 스피커",
+    "type": "furniture",
+    "w": 2,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "wasteland-ruins",
+      "indoor",
+      "furniture",
+      "diner",
+      "jukebox",
+      "neon",
+      "vacuum-tube",
+      "amplifier",
+      "horn-speaker"
+    ],
+    "description": "주황·청록 아치형 네온관과 45회전 레코드 턴테이블 창이 빛나는 전쟁 전 원목 주크박스 옆으로 3구의 주황빛 진공관 헤드 앰프와 황동 나팔 혼 스피커·우퍼 캐비닛을 굵은 케이블로 직결해 개조한 황무지 주크박스."
+  }
+]

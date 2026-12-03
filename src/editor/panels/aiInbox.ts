@@ -11,7 +11,10 @@ import { mapRunQueue } from "@/editor/aiMapRunQueue";
 import { el } from "@/util/dom";
 import { dismissPresence, needsUser, subscribeAiPresence, type Presence } from "./aiPresence";
 
-export function createAiInbox(options: { readonly openLogs: () => void }): { root: HTMLElement; dispose(): void } {
+export function createAiInbox(options: {
+  readonly openLogs: () => void;
+  readonly shouldSuppress?: (presence: Presence) => boolean;
+}): { root: HTMLElement; refresh(): void; dispose(): void } {
   const list = el("div", { class: "ai-inbox-list" });
   const count = el("span", { class: "ai-inbox-count" });
   const root = el("section", {
@@ -62,20 +65,28 @@ export function createAiInbox(options: { readonly openLogs: () => void }): { roo
         el("h4", { text: `${presence.action} — ${presence.name}${where}` }),
         ...(presence.note ? [el("p", { text: presence.note, attrs: { translate: "no" } })] : []),
         el("div", { class: "ai-inbox-actions", children: [
-          el("button", { class: "ai-inbox-btn", text: "기록 보기", attrs: { type: "button" }, on: { click: () => options.openLogs() } }),
+          el("button", { class: "ai-inbox-btn", text: "최근 로그 복사", attrs: { type: "button" }, on: { click: () => options.openLogs() } }),
           el("button", { class: "ai-inbox-btn", text: "확인했어요", attrs: { type: "button" }, dataset: { testid: "ai-inbox-dismiss" }, on: { click: () => dismissPresence(presence.id) } }),
         ] }),
       ],
     });
   };
 
-  const off = subscribeAiPresence(presences => {
+  let latestPresences: readonly Presence[] = [];
+  const render = (): void => {
     // 대화창 앞 턴의 검토·실패는 대화 속 카드(변경안 카드·오류 카드)가 이미 같은 버튼과 원인을 갖고 있다 — 여기서 되풀이하지 않는다(B안 1단계).
-    // 받은함에 남는 것: 대화 카드가 없는 일 = 다른 맵에서 도는 실행·영역 작업의 확인과 실패.
-    const items = presences.filter(needsUser).filter(presence => presence.source !== "chat");
+    // 리드 화면을 보는 동안 리드가 위임한 워커도 대화 속 인라인 행이 직접 보여 주므로 받은함에서 중복으로 띄우지 않는다.
+    const items = latestPresences
+      .filter(needsUser)
+      .filter((presence) => presence.source !== "chat")
+      .filter((presence) => !options.shouldSuppress?.(presence));
     root.hidden = items.length === 0;
     count.textContent = items.length ? String(items.length) : "";
     list.replaceChildren(...items.map(card));
+  };
+  const off = subscribeAiPresence(presences => {
+    latestPresences = presences;
+    render();
   });
-  return { root, dispose: off };
+  return { root, refresh: render, dispose: off };
 }

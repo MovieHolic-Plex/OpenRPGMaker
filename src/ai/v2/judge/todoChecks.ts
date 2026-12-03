@@ -27,6 +27,8 @@ export type { TodoCheckContext };
 
 export function runTodoCheck(project: Project, check: TodoCheck, ctx: TodoCheckContext = {}): CheckResult {
   if (check.kind === "none") return { pass: true, detail: t("판정자 확인 항목", "judged by a reviewer, not by machine") };
+  // 바란 장치 선언 — 그 장치가 게임에 있나는 끝맺음 게임 검사가 본다(judge/gameAskedChecks 등). 항목 자체는 선언으로 통과한다.
+  if (check.kind === "asked") return { pass: true, detail: t(`바란 장치 «${check.what}» — 끝맺음 게임 검사가 확인`, `asked feature «${check.what}» — verified by the finish game checks`) };
   const gone = missingRefs(project, ctx.refs);
   if (gone.length) return { pass: false, detail: t(`묶인 대상 사라짐: ${gone.slice(0, 4).join(", ")} — 지워졌거나 다른 id 로 다시 만들어졌다`, `bound target gone: ${gone.slice(0, 4).join(", ")} — deleted, or rebuilt with another id`) };
   const sc = scopeOf(check, ctx);

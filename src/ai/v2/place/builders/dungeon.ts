@@ -2,7 +2,9 @@
 // 명세 낱말(한·영)을 도구 손잡이(type·direction·gimmick·troops·inspiration)로 옮기고, 도구가 손잡이로 못 하는 것만
 // 기존 도구(upsert_enemy·upsert_troop·place_field_enemy·place_chest·remove_event)로 뒤에서 채운다:
 // 층마다 보이는 적 수, 가장 깊은 곳 상자, 보스 그림이 잡몹·수문장과 다르게.
-import { isBlankMap } from "@/editor/tools/mapEmptiness";
+import { blankCurrentMap } from "../placeTarget";
+import { findGiantBossCharsetAsset, giantBossMatchesEnemy, giantBossPageGraphic, matchGiantBossCharset } from "@/assets/giantBossCharsets";
+import { fitGiantBossPlacement } from "@/project/giantBossPlacement";
 import { ensureBossRest, ensureHealingAccess } from "../../story/healingAccess";
 import { DUNGEON_TYPES, type DungeonType } from "@/editor/dungeonKit/types";
 import { isPassable } from "@/project/collision";
@@ -22,7 +24,7 @@ export const DUNGEON_CARD =
   "[Dungeon/cave type:dungeon|cave] Beodeul chipset. theme = exactly one of: forest · swamp · volcano · ice · pyramid · tower · otherworld (demon realm) · castle · catacomb · temple (ruins) · " +
   "mine · sewer · labyrinth · cave · sunken (drowned temple) · hideout (bandit cave); omitted = chosen per game. size small|medium|large, floors 1–5 (towers go up, the rest go down; the boss is in the innermost room of the last floor). " +
   "features: name foes that should appear here (늑대 wolf · 유령 ghost · 미라 mummy · 전갈 scorpion · 눈알 eyeball · 갑옷 armor · 박쥐 bat) and bosses (히드라 hydra · 붉은 용 red dragon · 얼음 용 ice dragon · 대마법사 archmage · 마계의 군주 demon lord). Leave place names in name. " +
-  "Also supports boss · chests · enemies, trap devices (sand trap), bridge, magic circle, lever, ice slide, minecart, flooded (flooded room), goblin lair. " +
+  "Also supports boss · chests · enemies · empty (no foes), trap devices (sand trap), bridge, magic circle, lever, ice slide, minecart, flooded (flooded room), goblin lair. " +
   "You design the floor: spec.dungeonDesign = {entrance side, rooms[{id, role(entrance·boss·treasure·lake·camp·shrine·hall·grotto), size, shape(blob·cavern·long·shaft·ring·twin), at spot in the map, water(none·pool·lake·stream), features}], links[{from,to,kind}]} — vocabulary and sample pictures in dungeon_parts; the function only fixes overlap, paths and reachability (a call without a design is sent back once). " +
   "hints: variant (another layout) · direction (up|down) · gimmick · inspiration (a game name, e.g. «like Elden Ring»). For towers pick each floor yourself: floorShapes «cross,spiral,hall» (bottom floor first — middle ring·gallery·cross·spiral·twin, top ring·hall·observatory), floorGimmicks «none,teleporter» (middle-floor devices lever·bridge·teleporter·minecart·iceslide·sandpit·none). Fix with edit_place set.dungeonDesign (the whole fixed design) · variant · features — single props cannot be edited.";
 
@@ -33,7 +35,6 @@ const TYPES: readonly DungeonType[] = DUNGEON_TYPES;
 
 interface DungeonState { readonly args: Record<string, unknown>; readonly seed?: number; readonly variant?: number; readonly floors: readonly string[] }
 
-const words = (spec: PlaceSpec): string => [spec.name, spec.style, spec.theme, ...(spec.features ?? []), ...Object.values(spec.hints ?? {}).map(String)].join(" ").toLowerCase();
 const num = (v: unknown): number | undefined => (typeof v === "number" && Number.isFinite(v) ? v : undefined);
 
 /**
@@ -72,19 +73,15 @@ export function dungeonArgs(spec: PlaceSpec, keepType?: DungeonType): DungeonPla
   const args: Record<string, unknown> = {};
   const missing: string[] = [];
   const warnings: string[] = [];
-  const text = words(spec);
   const kind = pickDungeonKind(spec, keepType);
   const type: DungeonType = KIND_FLAGS[kind]?.type ?? (kind as DungeonType);
   const feats = new Set((spec.features ?? []).map(token));
   args.type = type;
   if (spec.size) args.size = spec.size;
   const floors = Math.max(1, Math.min(5, Math.round(spec.floors ?? 1)));
-  const upWords = /tower|탑|꼭대기|위층|top\s*floor|summit/.test(text);
-  const downWords = /지하|아래층|맨\s*아래|basement|underground|below/.test(text);
-  if (floors > 1) { args.floors = floors; args.direction = type === "tower" || (upWords && !downWords) ? "up" : "down"; }
-  else if (upWords && type !== "tower") warnings.push("탑이지만 floors 가 1 이다 — 층수를 주면 위로 오른다");
-  const empty = /no.?enem|적\s*없|빈\s*던전|empty/.test(text);
-  args.populate = !empty;
+  // 층 방향·적 없음은 이름 낱말로 읽지 않는다(AUDIT §7): 탑은 위로, 나머지는 아래로 — hints.direction 이 덮는다. 적 없는 던전은 features «empty»(또는 hints.populate:false).
+  if (floors > 1) { args.floors = floors; args.direction = type === "tower" ? "up" : "down"; }
+  args.populate = !(feats.has("empty") || feats.has("no enemies"));
   if (KIND_FLAGS[kind]?.flag === "flooded" || feats.has("flooded") || feats.has("flooded room")) {
     if (["cave", "volcano", "ice", "forest", "swamp", "otherworld", "labyrinth"].includes(type)) warnings.push(`${type} 은 물에 잠기지 않는다(flooded 는 방 문법 던전만) — 무시했다`);
     else args.flooded = true;
@@ -101,7 +98,6 @@ export function dungeonArgs(spec: PlaceSpec, keepType?: DungeonType): DungeonPla
     if (type === "cave") args.lair = true;
     else warnings.push("고블린 소굴은 동굴 type 에서만 된다 — 무시했다");
   }
-  if (/torch|횃불|door|문\s*지정/.test(text)) warnings.push("조각(문·횃불) 지정은 못 한다 — 도구가 알아서 놓는다");
   for (const [key, value] of Object.entries(spec.hints ?? {})) {
     // 스키마 칸을 0·빈 값으로 다 채우는 모델(terra)이 있다 — 빈 값은 「안 줬다」로 읽는다. 마을의 hints.layout(자리 객체)이 던전 layout(배치 가족 낱말)으로
     // 넘어가 author_dungeon 인자 검증에 걸렸다(2026-10-30 dd1030 terra 같은 요청 3판 모두 실패).
@@ -117,7 +113,7 @@ export function dungeonArgs(spec: PlaceSpec, keepType?: DungeonType): DungeonPla
   // 적·보스는 features 에서만 읽는다. 이름의 「마왕성」이나 설계의 boss 역할은 적 종을 지정하지 않는다.
   let rest = [...feats].join(" ");
   let boss: [string, string] | undefined;
-  for (const [re, id, name] of BOSS_WORDS) if (re.test(rest)) { boss ??= [id, name]; rest = rest.replace(new RegExp(re.source, "g"), " "); }
+  for (const [re, id, name] of BOSS_WORDS) if (re.test(rest)) { boss ??= [id, name]; rest = rest.replace(new RegExp(re.source, re.unicode ? "giu" : "gi"), " "); }
   const foes: string[] = [];
   for (const [re, id] of FOE_WORDS) if (re.test(rest)) { if (!foes.includes(id)) foes.push(id); rest = rest.replace(new RegExp(re.source, "g"), " "); }
   // 조수가 설계한 층(2026-10-29): 방·길·입구 쪽은 설계 그대로 도구에 넘긴다 — 함수는 조화(겹침·길·도달)만 하고 「고침:」으로 알린다.
@@ -138,9 +134,7 @@ export function dungeonArgs(spec: PlaceSpec, keepType?: DungeonType): DungeonPla
 function targetMapId(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): string | undefined {
   if (previous?.result.mapIds[0]) return previous.result.mapIds[0];
   if (spec.mapId) return spec.mapId;
-  const cur = run.ctx.currentMapId ? run.ctx.project.maps[run.ctx.currentMapId] : undefined;
-  if (cur && cur.tilesetId === BEODEUL_TILESET && isBlankMap(cur)) return cur.id;
-  return undefined;
+  return blankCurrentMap(run, spec, (cur) => cur.tilesetId === BEODEUL_TILESET);
 }
 
 interface FloorRoom { id: string; kind: string; x: number; y: number; w: number; h: number }
@@ -177,64 +171,80 @@ const isBoss = (id: string): boolean => /_boss$|_guardian$/.test(id);
  * 큰 몸이 벽을 뚫고 보이거나 플레이어가 몸 위를 걸어 지나가지 않게 한다. 몸 여섯 칸이 모두 걸을 수 있는 바닥이고 다른 이벤트가 없으며
  * 발밑 줄을 막아도 전에 닿던 칸이 모두 닿는 자리여야 한다 — 지금 자리가 안 되면 같은 방(없으면 4칸 안)에서 가장 가까운 자리로 옮긴다.
  */
-export function enlargeBoss(run: BuildRun, mapId: string, d: Record<string, unknown> | undefined, eventRe: RegExp, scale: number, warnings: string[], allowMove = true): string | undefined {
+export function enlargeBoss(run: BuildRun, mapId: string, d: Record<string, unknown> | undefined, eventRe: RegExp, scale: number, warnings: string[], allowMove = true, bossHint?: string): string | undefined {
   const project = run.ctx.project;
   const map = project.maps[mapId];
   const ev = map?.events.find((e) => eventRe.test(e.id));
   if (!map || !ev || !(ev.pages ?? []).some((pg) => pg.graphic?.sprite)) return undefined;
-  const w = map.width;
   const front = (d?.entryStair as { front?: Pt } | null | undefined)?.front ?? (d?.entrance as Pt | undefined);
-  let start: Pt | undefined = project.startMapId === mapId && project.startPos ? { x: project.startPos.x, y: project.startPos.y } : front ? { x: front.x, y: front.y } : undefined;
-  let reach = start ? terrainReachability(project, map, start) : undefined;
-  // 장치(다리·레버·마법진)로만 이어지는 보스방은 입구에서 땅으로 안 닿는다 — 그때는 보스 자리가 속한 덩이 안에서 보스에서 가장 먼 칸을 기준으로 잰다.
-  if (!reach || !reach[ev.y * w + ev.x]) {
-    const local = terrainReachability(project, map, { x: ev.x, y: ev.y });
-    let far: Pt | undefined, best = -1;
-    for (let k = 0; k < local.length; k++) if (local[k]) { const x = k % w, y = Math.floor(k / w), dd = Math.abs(x - ev.x) + Math.abs(y - ev.y); if (dd > best) { best = dd; far = { x, y }; } }
-    start = far; reach = far ? local : undefined;
-  }
-  const occupied = new Set(map.events.filter((e) => e.id !== ev.id).map((e) => e.y * w + e.x));
-  const free = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < map.height && isPassable(project, map, x, y) && !occupied.has(y * w + x)
-    && (map.upperTiles?.[y * w + x] ?? -1) < 0;
-  const stillConnected = (bx: number, by: number): boolean => {
-    if (!reach || !start) return true;
-    const blocked = new Set([bx - 1, bx, bx + 1].map((x) => by * w + x));
-    if (blocked.has(start.y * w + start.x)) return false;
-    const seen = new Uint8Array(reach.length);
-    const q = [start]; seen[start.y * w + start.x] = 1;
-    for (let i = 0; i < q.length; i++) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
-      const x = q[i]!.x + dx, y = q[i]!.y + dy, k = y * w + x;
-      if (x < 0 || y < 0 || x >= w || y >= map.height || seen[k] || !reach[k] || blocked.has(k)) continue;
-      seen[k] = 1; q.push({ x, y });
-    }
-    // 보스 앞(발밑 줄 아래 한 칸)에 설 수 있어야 싸움을 건다.
-    for (let k = 0; k < reach.length; k++) if (reach[k] && !blocked.has(k) && !seen[k]) return false;
-    return [bx - 1, bx, bx + 1].some((x) => seen[(by + 1) * w + x]) || seen[by * w + bx - 2] === 1 || seen[by * w + bx + 2] === 1;
-  };
-  const fits = (x: number, y: number) => [-1, 0, 1].every((dx) => free(x + dx, y) && free(x + dx, y - 1)) && stillConnected(x, y);
+  const bossTroopId = JSON.stringify(ev).match(/troop_[a-z0-9_]+/)?.[0];
+  const bossTroop = project.database.troops.find((t) => t.id === bossTroopId);
+  const bossLeadId = bossTroop?.members?.[0]?.enemyId ?? bossTroop?.enemyIds?.[0];
+  const bossLead = project.database.enemies.find((e) => e.id === bossLeadId);
+  const bossTroopName = bossTroop?.name ?? "";
+  const genericEventName = /^(?:보스|던전\s*보스|수문장|중간\s*보스|필드\s*적|적|boss|guardian|enemy)$/iu;
+  const primaryBossLabel = (bossHint ?? "").trim()
+    || (ev.name && !genericEventName.test(ev.name.trim()) ? ev.name.trim() : "")
+    || bossTroopName.trim();
+  const rawMatchedGiant = matchGiantBossCharset(primaryBossLabel, { bossContext: Boolean(bossHint) });
+  const matchedGiant = rawMatchedGiant && (Boolean(bossHint) || !bossLead || giantBossMatchesEnemy(rawMatchedGiant.characterIndex, bossLead))
+    ? rawMatchedGiant
+    : undefined;
+  const giantMeta = (ev.pages ?? []).map((pg) => findGiantBossCharsetAsset(pg.graphic?.sprite?.id)).find(Boolean) ?? matchedGiant?.asset;
+  const targetFp = giantMeta ? giantMeta.footprint : { width: 3, height: 2 };
+  const targetRows = giantMeta ? giantMeta.passRows : 1;
   const room = roomsOf(d).find((r) => inRoom(r, ev));
-  let at: Pt | undefined = fits(ev.x, ev.y) ? { x: ev.x, y: ev.y } : undefined;
-  if (!at && allowMove) {
-    const cands: (Pt & { dd: number })[] = [];
-    for (let y = 1; y < map.height - 1; y++) for (let x = 1; x < w - 1; x++) {
-      const dd = Math.abs(x - ev.x) + Math.abs(y - ev.y);
-      if ((room ? inRoom(room, { x, y }) && inRoom(room, { x: x - 1, y: y - 1 }) && inRoom(room, { x: x + 1, y }) : dd <= 4) && fits(x, y)) cands.push({ x, y, dd });
-    }
-    cands.sort((a, b) => a.dd - b.dd);
-    for (const c of cands.slice(0, 6)) {
-      const moved = run.call("move_event", { mapId, eventId: ev.id, x: c.x, y: c.y });
-      const now = run.ctx.project.maps[mapId]?.events.find((e) => e.id === ev.id);
-      if (moved.ok && now && now.x === c.x && now.y === c.y) { at = c; break; }
+  const baseOpts = {
+    footprint: targetFp,
+    passRows: targetRows,
+    ignoreEventId: ev.id,
+    seedHint: front,
+    allowedBounds: room
+      ? { left: room.x, right: room.x + room.w - 1, top: room.y, bottom: room.y + room.h - 1 }
+      : undefined,
+  };
+  let fit = fitGiantBossPlacement(project, map, { x: ev.x, y: ev.y }, {
+    ...baseOpts,
+    allowMove,
+    maxMoveDist: room ? Math.max(map.width, map.height) : 4,
+  });
+  if (fit.moved) {
+    const moved = run.call("move_event", { mapId, eventId: ev.id, x: fit.x, y: fit.y });
+    const now = run.ctx.project.maps[mapId]?.events.find((e) => e.id === ev.id);
+    if (!(moved.ok && now && now.x === fit.x && now.y === fit.y)) {
+      const anchor = now ? { x: now.x, y: now.y } : { x: ev.x, y: ev.y };
+      fit = fitGiantBossPlacement(run.ctx.project, run.ctx.project.maps[mapId]!, anchor, { ...baseOpts, allowMove: false });
     }
   }
-  if (!at) { warnings.push(`보스(${ev.name ?? ev.id}): 3×2 몸이 들어갈 빈 바닥이 없어 1칸 크기 그대로 둔다`); return undefined; }
+  const fellBackToSingleTile = fit.footprint.width === 1 && fit.footprint.height === 1;
   const cur = run.ctx.project.maps[mapId]!.events.find((e) => e.id === ev.id)!;
+  if (fellBackToSingleTile && !giantMeta) {
+    warnings.push(`보스(${ev.name ?? ev.id}): ${targetFp.width}×${targetFp.height} 몸이 들어갈 빈 바닥이 없어 1칸 크기 그대로 둔다`);
+    return undefined;
+  }
+  let intendedPages = 0;
+  let patchedPages = 0;
   (cur.pages ?? []).forEach((page, pageIndex) => {
     if (!page.graphic?.sprite) return;
-    const res = run.call("patch_event_page", { mapId, eventId: cur.id, pageIndex, set: { graphic: { ...page.graphic, scale, scaleMode: "auto" }, footprint: { width: 3, height: 2 }, passRows: 1 } });
-    if (!res.ok) warnings.push(`보스 크게 그리기 실패: ${String(res.summary).slice(0, 140)}`);
+    intendedPages += 1;
+    const nextGraphic = findGiantBossCharsetAsset(page.graphic.sprite.id)
+      ? { ...page.graphic, scale: 1, scaleMode: "auto" }
+      : matchedGiant
+        ? giantBossPageGraphic(matchedGiant.characterIndex, page.graphic.direction ?? "down", matchedGiant.asset.textureKey)
+        : { ...page.graphic, scale, scaleMode: "auto" };
+    const patchSet: Record<string, unknown> = { graphic: nextGraphic, footprint: fit.footprint, passRows: fit.passRows };
+    if (fit.cutsPassage) patchSet.overlapForbidden = false;
+    const res = run.call("patch_event_page", { mapId, eventId: cur.id, pageIndex, set: patchSet });
+    if (res.ok) patchedPages += 1;
+    else warnings.push(`보스 크게 그리기 실패: ${String(res.summary).slice(0, 140)}`);
   });
-  return `${cur.name ?? cur.id} ${scale}배·몸 3×2 (${at.x},${at.y})`;
+  if (patchedPages === 0) return undefined;
+  if (fellBackToSingleTile) {
+    warnings.push(`보스(${ev.name ?? ev.id}): ${targetFp.width}×${targetFp.height} 몸이 들어갈 빈 바닥이 없어 1칸 충돌로 둔다`);
+    return undefined;
+  }
+  const partialNote = patchedPages < intendedPages ? ` (일부 ${patchedPages}/${intendedPages} 페이지만 반영)` : "";
+  return `${cur.name ?? cur.id} ${giantMeta ? 1 : scale}배·몸 ${fit.footprint.width}×${fit.footprint.height} (${fit.x},${fit.y})${partialNote}`;
 }
 
 /** 층마다 보이는 적 수·가장 깊은 곳 상자를 맞춘다(도구 손잡이가 없는 것만). */
@@ -400,7 +410,8 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   else if (relink) base.entrance = { fromMapId: relink.fromMapId, x: relink.x, y: relink.y };
   const gateAt = base.entrance as { x: number; y: number } | undefined;
   const firstCall = run.calls.length;
-  const wanted = words(spec);
+  // 요청 확인은 명세 칸만 본다(이름 낱말 아님): features 의 장치·적·보스와 계획(plan.foes·plan.boss).
+  const feats = new Set((spec.features ?? []).map(token));
   const wantsFoes = args.populate !== false;
   const wantsChest = args.populate !== false;
   let usedTroops: Record<string, unknown> | undefined;
@@ -421,7 +432,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
     const keyHash = spec.variety ? [...`${spec.variety}|${spec.name}`].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 17) : undefined;
     const seed0 = num(args.seed) ?? (keyHash !== undefined ? keyHash % 90000 : (nameHash + (spec.salt ?? Math.floor(Math.random() * 90000))) % 90000);
     let best = undefined as { seed: number; score: number; gimmick?: unknown; twin?: Twin } | undefined;
-    const requestedLever = /레버|lever/.test(wanted) || spec.hints?.gimmick === "lever" || spec.hints?.puzzle === "lever";
+    const requestedLever = feats.has("lever") || spec.hints?.gimmick === "lever" || spec.hints?.puzzle === "lever";
     // 생성물끼리 유사도 관문(structureSimilarity.ts): 시험판 맵이 이 게임에 이미 있는 맵과 구조가 VARIETY_GATE 이상 같으면 그 씨앗은 뒤로 미루고,
     // 모든 씨앗이 걸리면 코드가 고른 문법을 다른 문법으로 한 번 바꿔 다시 지어 본다(모델이 준 설계·문법은 바꾸지 않는다).
     const before = new Set(Object.keys(run.ctx.project.maps));
@@ -517,14 +528,27 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   const placedTroops = floors.flatMap((id) => (project.maps[id]?.events ?? []).filter((e) => isFoe(e.id)).flatMap((e) => JSON.stringify(e).match(/troop_[a-z0-9_]+/g)?.slice(0, 1) ?? []));
   const givenField = ((usedTroops as { field?: string[] } | undefined)?.field ?? []);
   const fieldTroops = [...new Set([...givenField, ...placedTroops])];
-  if (!fieldTroops.length && /박쥐|bat|해골|거미|고블린|슬라임|늑대|좀비|유령/u.test(wanted)) warnings.push("요청한 적 그룹을 찾지 못했다");
+  if (!fieldTroops.length && plan.foes.length > 0) warnings.push("요청한 적 그룹을 찾지 못했다");
   topUp(into, floors, floorData, fieldTroops, wantsFoes, wantsChest, type === "tower" || (args.direction === "up" && floors.length > 1), warnings);
   if (into !== run) { run.calls.push(...into.calls); run.ctx.project = into.ctx.project; }
   // 보스만 크게(2.5배). 중간 수문장은 파티와 같은 크기로 둔다 — 2배로 키운 24px 칩은 도트가 뭉툭해져
   // 16px 파티 옆에서 확대한 그림으로 읽혔다(2026-10-25 심사 J23 jrpg-herb 동굴 수문장).
   {
     const lastIdx = floors.length - 1;
-    const big = enlargeBoss(run, floors[lastIdx]!, floorData[lastIdx], /_boss$/, 2.5, warnings);
+    const bEv = run.ctx.project.maps[floors[lastIdx]!]?.events.find((e) => /_boss$/.test(e.id));
+    const bTroopId = bEv ? JSON.stringify(bEv).match(/troop_[a-z0-9_]+/)?.[0] : undefined;
+    const bTroop = run.ctx.project.database.troops.find((t) => t.id === bTroopId);
+    const bLead = bTroop?.members?.[0]?.enemyId ?? bTroop?.enemyIds?.[0];
+    const bEnemy = run.ctx.project.database.enemies.find((e) => e.id === bLead);
+    const reqShort = plan.boss?.[0]?.replace(/^enemy_/, "");
+    const rawHint = plan.boss && bLead && (bLead === plan.boss[0] || bLead === `enemy_v2_boss_${reqShort}`)
+      ? plan.boss[1]
+      : (bEnemy?.name ?? bTroop?.name);
+    const hintGiant = matchGiantBossCharset(rawHint, { bossContext: true });
+    const hint = hintGiant && bEnemy && !giantBossMatchesEnemy(hintGiant.characterIndex, bEnemy)
+      ? undefined
+      : rawHint;
+    const big = enlargeBoss(run, floors[lastIdx]!, floorData[lastIdx], /_boss$/, 2.5, warnings, true, hint);
     if (big) warnings.push(`보스를 크게: ${big}`);
   }
   // 보스 그림 확인: 보스가 잡몹·수문장과 같은 그림이면 보고한다.
@@ -534,7 +558,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
     const bossTroop = JSON.stringify(bossEv).match(/troop_[a-z0-9_]+/)?.[0];
     const others = floors.flatMap((id) => (run.ctx.project.maps[id]?.events ?? []).filter((e) => isFoe(e.id) || /_guardian$/.test(e.id))).map((e) => art(run.ctx.project, JSON.stringify(e).match(/troop_[a-z0-9_]+/)?.[0]));
     if (others.includes(art(run.ctx.project, bossTroop))) warnings.push("보스 그림이 잡몹·수문장 그림과 같다");
-  } else if (/boss|보스|주인|군주|용|히드라|대마법사/u.test(wanted)) warnings.push("보스를 놓지 못했다");
+  } else if (plan.boss || feats.has("boss")) warnings.push("보스를 놓지 못했다");
   // 적을 둔 던전인데 이 게임에 회복할 길이 하나도 없으면 시작 맵에 회복의 샘·시작 회복약(2026-10-29 vm1 flash jrpg 「전투 못 이김」).
   let healNote = "";
   try { const heal = ensureHealingAccess(run); if (heal.length) healNote = ` · 회복 길을 넣었다: ${heal.join(", ")}`; } catch { /* 회복 넣기 실패는 던전을 깨지 않는다 */ }

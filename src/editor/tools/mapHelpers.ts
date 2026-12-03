@@ -149,8 +149,8 @@ export function floodFill(map: GameMap, start: Point, tile: number): Point[] {
  * 2층 채우기는 (1층, 2층) 쌍이 시작 칸과 같은 칸으로만 번진다 — 2층이 비어 있으면 모든 칸이 -1 이라
  * 2층만 보면 물·벽·길까지 맵 전체가 이어진다(「이 풀밭에 풀 장식」이 맵 전체가 된다).
  */
-export function floodFillCells(map: GameMap, start: Point, tile: number, layer: TileLayerNo = 1): Point[] {
-  if (!inMapBounds(map, start.x, start.y)) return [];
+export function floodFillCells(map: GameMap, start: Point, tile: number, layer: TileLayerNo = 1, allow?: (x: number, y: number) => boolean): Point[] {
+  if (!inMapBounds(map, start.x, start.y) || (allow && !allow(start.x, start.y))) return [];
   const startIndex = start.y * map.width + start.x;
   const source = layerTileAt(map, layer, startIndex);
   const ground = layer === 2 ? layerTileAt(map, 1, startIndex) : null;
@@ -163,7 +163,7 @@ export function floodFillCells(map: GameMap, start: Point, tile: number, layer: 
     const key = `${point.x},${point.y}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    if (!inMapBounds(map, point.x, point.y)) continue;
+    if (!inMapBounds(map, point.x, point.y) || (allow && !allow(point.x, point.y))) continue;
     const index = point.y * map.width + point.x;
     if (layerTileAt(map, layer, index) !== source) continue;
     if (ground !== null && layerTileAt(map, 1, index) !== ground) continue;

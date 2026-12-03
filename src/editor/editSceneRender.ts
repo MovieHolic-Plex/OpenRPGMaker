@@ -13,7 +13,7 @@ import { layerTileAt, shadowAt } from "@/project/mapLayers";
 import { tileStackAt } from "@/project/mapOverlayTiles";
 import { store, type ProjectChangeCell } from "@/project/store";
 import { renderWalkEncounterOverlay } from "@/editor/walkEncounterOverlay";
-import { repaintEditGrid } from "@/editor/editSceneViewChrome";
+import { LAYER_DIM_TINT, repaintEditGrid } from "@/editor/editSceneViewChrome";
 import { invalidateCullingWindow, resetCullableTiles, trackCullableTile, untrackCullableTile } from "@/player/playSceneTileCulling";
 import { mapTileSize } from "@/project/tileGeometry";
 import type { GameMap, MapId } from "@/project/types";
@@ -22,6 +22,7 @@ import { RELIEF_MAX_LEVEL } from "@/project/relief/types";
 import { reliefPaintsCell } from "@/project/relief/screen";
 import { prepareReliefRead, reliefGroundAvailable, reliefTilesetImage } from "./reliefGroundSurface";
 import { ensureTilesetTexture } from "./tilesetImage";
+import { renderEditSceneSignboards } from "./editSceneSignboards";
 import { cellLift, reliefLiftField } from "@/project/relief/screen";
 import { terrainReachability } from "@/project/terrainReachability";
 import { renderTerrainDesignOverlay } from "./terrainDesignOverlay";
@@ -309,6 +310,14 @@ function renderTiles(context: EditSceneRenderContext, map: GameMap, mapOnlyCaptu
       tileObjectsUpdated += renderTileCellLayer(context, map, activeLayer, "upper", x, y).length;
     }
   }
+  tileObjectsUpdated += renderEditSceneSignboards(
+    context.scene,
+    context.upperTileLayer,
+    map,
+    tileset,
+    window,
+    activeLayer === "lower" ? 0.55 : 1,
+  );
   return tileObjectsUpdated;
 }
 
@@ -366,7 +375,7 @@ function renderTileCellLayer(
   const i = y * map.width + x;
   const tileSize = mapTileSize(map, tileset);
   if (layer === "lower") {
-    // 비활성 레이어의 실물을 눈으로 분리한다(2026-09-21). upper 에서는 물들인 회록,
+    // 비활성 레이어의 실물을 눈으로 분리한다(2026-09-21). upper 에서는 중립 딤 틴트(LAYER_DIM_TINT),
     // event 에서도 0.62 로 내린다 — 이벤트 배지만 선명하면 배지가 어디에 떠 있는지가 즉시 읽힌다.
     const lowerAlpha = activeLayer === "upper" ? 0.58 : activeLayer === "event" ? 0.62 : 1;
     const lower = map.lowerTiles[i];
@@ -375,7 +384,7 @@ function renderTileCellLayer(
     if (lower >= 0 && !ownsGround && !reliefPaintsCell(map.relief, x, y)) {
       const lowerTile = createChipsetTileObject(context.scene, map, tileset, x, y, lower);
       lowerTile.setAlpha(lowerAlpha);
-      if (activeLayer === "upper") tintIfPossible(lowerTile, 0xc8d9bf);
+      if (activeLayer === "upper") tintIfPossible(lowerTile, LAYER_DIM_TINT);
       addTileObject(context, objects, lowerTile, 0, "lower", x, y);
     } else if (lower < 0) {
       addTileObject(context, objects, createEmptyTile(context.scene, x, y, tileSize, context.backgroundPreview === true), 0, "lower", x, y);
@@ -384,7 +393,7 @@ function renderTileCellLayer(
       for (const stackedLower of tileStackAt(map, "lower", i)) {
         const lowerTile = createChipsetTileObject(context.scene, map, tileset, x, y, stackedLower);
         lowerTile.setAlpha(lowerAlpha);
-        if (activeLayer === "upper") tintIfPossible(lowerTile, 0xc8d9bf);
+        if (activeLayer === "upper") tintIfPossible(lowerTile, LAYER_DIM_TINT);
         addTileObject(context, objects, lowerTile, 1, "lower", x, y);
       }
       // 2층·그림자 — 게임과 같은 순서(1층 → 1층 스택 → 2층 → 그림자). 2층은 합성 없이 칩 그대로.
@@ -392,7 +401,7 @@ function renderTileCellLayer(
       if (overlay >= 0) {
         const overlayTile = createRawChipsetTileObject(context.scene, map, tileset, x, y, overlay);
         overlayTile.setAlpha(lowerAlpha);
-        if (activeLayer === "upper") tintIfPossible(overlayTile, 0xc8d9bf);
+        if (activeLayer === "upper") tintIfPossible(overlayTile, LAYER_DIM_TINT);
         addTileObject(context, objects, overlayTile, 1, "lower", x, y);
       }
       const bits = shadowAt(map, i);
@@ -408,20 +417,20 @@ function renderTileCellLayer(
     const upper = map.upperTiles[i];
     if (upper >= 0) {
       const upperTile = createChipsetTileObject(context.scene, map, tileset, x, y, upper);
-      if (dimUpper) tintIfPossible(upperTile, 0xc8d9bf);
+      if (dimUpper) tintIfPossible(upperTile, LAYER_DIM_TINT);
       // depth 2 was too close to lower(0); keep upper clearly above lower stacks for canopy preview
       addTileObject(context, objects, upperTile, 20, "upper", x, y);
     }
     for (const stackedUpper of tileStackAt(map, "upper", i)) {
       const upperTile = createChipsetTileObject(context.scene, map, tileset, x, y, stackedUpper);
-      if (dimUpper) tintIfPossible(upperTile, 0xc8d9bf);
+      if (dimUpper) tintIfPossible(upperTile, LAYER_DIM_TINT);
       addTileObject(context, objects, upperTile, 21, "upper", x, y);
     }
     // 4층 — 3층 스택 위, 합성 없이 칩 그대로.
     const overlay = layerTileAt(map, 4, i);
     if (overlay >= 0) {
       const overlayTile = createRawChipsetTileObject(context.scene, map, tileset, x, y, overlay);
-      if (dimUpper) tintIfPossible(overlayTile, 0xc8d9bf);
+      if (dimUpper) tintIfPossible(overlayTile, LAYER_DIM_TINT);
       addTileObject(context, objects, overlayTile, 21, "upper", x, y);
     }
   }
@@ -730,14 +739,16 @@ export function syncSelectionOverlay(
   // 경계가 배경에 묻혀 어디까지 골랐는지 보이지 않았다. 어느 지형 위에서도 한쪽은 대비를 낸다.
   // 마칭앤츠 애니메이션은 쓰지 않는다 — 이 편집기는 매 프레임 작업으로 렉을 겪은 이력이 있고,
   // 정적 이중선으로 목적(경계 판독)은 달성된다.
-  const outline = scene.add.rectangle(x, y, w, h, 0x3bc9db, 0.12);
+  // 방향 C(2026-11-30, 시안 mock-C): 강조 파랑(--accent #1A6FE0) 2px 선 + 옅은 파랑 바탕, 바깥은 흰 3px 로 받친다
+  // (어두운 지형 위에서도 경계가 보인다). 크기 배지(region-size-badge)도 같은 파랑이다.
+  const outline = scene.add.rectangle(x, y, w, h, 0x1a6fe0, 0.14);
   outline.setOrigin(0, 0);
-  outline.setStrokeStyle(4, 0x10333a, 0.75);
+  outline.setStrokeStyle(4, 0xffffff, 0.55);
   layer.add(outline);
 
   const inner = scene.add.rectangle(x, y, w, h, 0x000000, 0);
   inner.setOrigin(0, 0);
-  inner.setStrokeStyle(2, 0x7fe7f5, 1);
+  inner.setStrokeStyle(2, 0x1a6fe0, 1);
   layer.add(inner);
 }
 

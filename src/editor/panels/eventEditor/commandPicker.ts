@@ -10,7 +10,11 @@ import {
   type M2CommandPickerPage,
   type M2RuntimeContext,
 } from "@/project/eventCommands/m2Catalog";
-import { M2_COMMAND_PICKER_GROUP_ORDER, mapScreenNativeSurfaceGroup } from "@/project/eventCommands/m2PickerLayout";
+import {
+  M2_COMMAND_PICKER_GROUP_ORDER,
+  mapScreenNativeSurfaceGroup,
+  quickAuthoringNativeSurfaceGroup,
+} from "@/project/eventCommands/m2PickerLayout";
 import type { Command } from "@/project/types";
 import { clearChildren, el } from "@/util/dom";
 import { t } from "@/i18n";
@@ -114,13 +118,24 @@ function nativeCommandEntry(
  */
 function pickerGroupForDescriptor(descriptor: CommandPresentationDescriptor): M2CommandPickerGroup {
   const label = commandPresentationGroupLabel(descriptor.group);
-  if (descriptor.page !== 3) return label;
-  return mapScreenNativeSurfaceGroup(descriptor.kind) ?? label;
+  if (descriptor.page === 1) return quickAuthoringNativeSurfaceGroup(descriptor.kind) ?? label;
+  if (descriptor.page === 3) return mapScreenNativeSurfaceGroup(descriptor.kind) ?? label;
+  return label;
 }
 
 // These commands are absent from the RM2k3 catalog. Their explicit picker data only
 // preserves ordering; presentation and runtime behavior come from the descriptor.
 const NATIVE_ONLY_LAYOUT = [
+  ["readDocument", 6],
+  ["speechBubble", 7],
+  ["toastNotification", 8],
+  ["inputText", 9],
+  ["actionGauge", 10],
+  ["inspectHotspot", 11],
+  ["combinationLock", 12],
+  ["radialChoiceWheel", 13],
+  ["setStringVariable", 14],
+  ["setSelfSwitch", 15],
   ["setLighting", 110],
   ["addLight", 111],
   ["removeLight", 112],
@@ -129,6 +144,17 @@ const NATIVE_ONLY_LAYOUT = [
   // 동영상은 연출 탭(3)의 어니매이션 바로 다음 자리를 잡는다. 런타임이 editorOnly 인 동안은
   // descriptor.selectable 이 false 라 그리드에 직접 노출되지 않고 검색 안내로만 보인다.
   ["playMovie", 115],
+  ["floatingText", 116],
+  ["locationBanner", 117],
+  ["impactFrame", 118],
+  ["bossIntroCard", 119],
+  ["scrollingText", 120],
+  ["crisisCountdown", 121],
+  ["setEventGraphicPattern", 122],
+  ["pushPullObject", 123],
+  ["characterLeap", 124],
+  ["throwProjectile", 125],
+  ["visionCone", 126],
   ["ending", 109],
   ["craftRecipe", 211],
   ["openCraftShop", 215],

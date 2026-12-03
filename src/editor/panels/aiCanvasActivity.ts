@@ -1,6 +1,7 @@
 import type { PiAgentEvent } from "@/ai/piAgent/protocol";
 import { isAiLiveCanvasEnabled, subscribeAiLiveCanvas } from "@/editor/aiLiveCanvas";
 import { narrateAiActivity } from "@/editor/aiActivityNarration";
+import { isMapGestureActive, subscribeMapGesture } from "@/editor/mapGestureState";
 import type { Project } from "@/project/types";
 import { el } from "@/util/dom";
 import { bindActivityLevel, getActivityLevel } from "./aiActivityPreference";
@@ -81,14 +82,16 @@ export function createCanvasActivity(getProject: () => Project): CanvasActivity 
     toggle.setAttribute("aria-expanded", String(!folded));
   });
   const syncVisibility = (): void => {
-    root.hidden = !isAiLiveCanvasEnabled() || getActivityLevel() === "none";
+    const nextHidden = !isAiLiveCanvasEnabled() || getActivityLevel() === "none";
+    if (root.hidden !== nextHidden) root.hidden = nextHidden;
   };
   bindActivityLevel(root, syncVisibility);
   const unsubscribe = subscribeAiLiveCanvas(syncVisibility);
   host.append(root);
   const timer = setInterval(() => {
+    if (root.hidden) return;
     const seconds = Math.floor((performance.now() - started) / 1000);
-    clock.textContent = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+    setText(clock, `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`);
   }, 1000);
 
   const describe = (activity: Activity, done = false, ok = true) => {
@@ -101,14 +104,20 @@ export function createCanvasActivity(getProject: () => Project): CanvasActivity 
     const tileset = tilesetId ? project.tilesets[tilesetId] : undefined;
     return { label: narration.action, target: narration.target || tileset?.name || tilesetId || "" };
   };
+  const setText = (node: HTMLElement, text: string): void => {
+    if (node.textContent === text) return;
+    const only = node.firstChild;
+    if (only && only.nodeType === 3 && only === node.lastChild) (only as Text).data = text;
+    else node.textContent = text;
+  };
   const show = (nextPhase: string, nextAction: string, nextTarget = target): void => {
-    phase = nextPhase;
-    root.dataset.phase = phase;
-    if (action !== nextAction) { action = nextAction; status.textContent = action; }
+    if (phase !== nextPhase) { phase = nextPhase; root.dataset.phase = phase; }
+    if (action !== nextAction) { action = nextAction; setText(status, action); }
     if (target !== nextTarget) {
       target = nextTarget;
-      location.setAttribute("translate", target ? "no" : "yes");
-      location.textContent = target || "프로젝트";
+      const translateVal = target ? "no" : "yes";
+      if (location.getAttribute("translate") !== translateVal) location.setAttribute("translate", translateVal);
+      setText(location, target || "프로젝트");
     }
   };
   const ensureWorker = (id: string): Worker => {
@@ -127,6 +136,7 @@ export function createCanvasActivity(getProject: () => Project): CanvasActivity 
   };
   const pendingWorkers = (): Worker[] => [...workers.values()].filter(worker => worker.phase !== "done" && worker.phase !== "failed");
   const pendingCount = (): number => active.size + pendingWorkers().filter(worker => !latestFor(worker.id)).length;
+  let lastWorkersSig = "";
   const renderWorkers = (): void => {
     const pending = pendingWorkers();
     // Keep ongoing workers first; completed workers remain visible as context.
@@ -134,24 +144,36 @@ export function createCanvasActivity(getProject: () => Project): CanvasActivity 
       const calls = [...active.values()].filter(item => item.agentId === worker.id);
       return calls.length ? calls.map(current => ({ worker, current })) : [{ worker, current: undefined }];
     }), ...[...workers.values()].filter(worker => !pending.includes(worker)).map(worker => ({ worker, current: undefined }))];
-    parallel.hidden = ordered.length < 2;
-    root.classList.toggle("has-parallel-work", !parallel.hidden);
-    remaining.hidden = ordered.length <= 4;
-    if (parallel.hidden) { parallel.replaceChildren(); return; }
-    parallel.replaceChildren(...ordered.slice(0, 4).map(({ worker, current }) => {
+    const hideParallel = ordered.length < 2;
+    if (parallel.hidden !== hideParallel) parallel.hidden = hideParallel;
+    if (root.classList.contains("has-parallel-work") !== !hideParallel) root.classList.toggle("has-parallel-work", !hideParallel);
+    const hideRemaining = ordered.length <= 4;
+    if (remaining.hidden !== hideRemaining) remaining.hidden = hideRemaining;
+    if (hideParallel) {
+      if (lastWorkersSig !== "") { lastWorkersSig = ""; parallel.replaceChildren(); }
+      return;
+    }
+    const items = ordered.slice(0, 4).map(({ worker, current }) => {
       const rowPhase = current ? toolPhase(current.name) : worker.phase;
       const description = current ? describe(current) : undefined;
       const name = worker.label || worker.mapName || (worker.mapId ? getProject().maps[worker.mapId]?.name ?? worker.mapId : "");
-      return el("li", { class: `is-${rowPhase}`, dataset: { agentId: worker.id, toolCallId: current?.callId ?? "" }, children: [
-        el("span", { class: "ai-canvas-worker-signal", text: rowPhase === "done" ? "✓" : rowPhase === "failed" || rowPhase === "attention" ? "!" : "•", attrs: { "aria-hidden": "true" } }),
-        el("div", { children: [
-          el("div", { class: "ai-canvas-worker-name", text: name || `작업 ${worker.number}`, attrs: name ? { translate: "no" } : {} }),
-          el("div", { class: "ai-canvas-worker-action", text: description?.label ?? workerAction(worker) }),
-          ...(description?.target && description.target !== name ? [el("div", { class: "ai-canvas-worker-target", text: description.target, attrs: { translate: "no" } })] : []),
-        ] }),
-      ] });
-    }));
-    remaining.textContent = `추가 작업 ${Math.max(0, ordered.length - 4)}개`;
+      return { worker, current, rowPhase, description, name, actionText: description?.label ?? workerAction(worker) };
+    });
+    const sig = JSON.stringify(items.map((i) => [i.worker.id, i.current?.callId ?? "", i.rowPhase, i.name, i.actionText, i.description?.target ?? ""]));
+    if (sig !== lastWorkersSig) {
+      lastWorkersSig = sig;
+      parallel.replaceChildren(...items.map(({ worker, current, rowPhase, description, name, actionText }) => el("li", {
+        class: `is-${rowPhase}`, dataset: { agentId: worker.id, toolCallId: current?.callId ?? "" }, children: [
+          el("span", { class: "ai-canvas-worker-signal", text: rowPhase === "done" ? "✓" : rowPhase === "failed" || rowPhase === "attention" ? "!" : "•", attrs: { "aria-hidden": "true" } }),
+          el("div", { children: [
+            el("div", { class: "ai-canvas-worker-name", text: name || `작업 ${worker.number}`, attrs: name ? { translate: "no" } : {} }),
+            el("div", { class: "ai-canvas-worker-action", text: actionText }),
+            ...(description?.target && description.target !== name ? [el("div", { class: "ai-canvas-worker-target", text: description.target, attrs: { translate: "no" } })] : []),
+          ] }),
+        ],
+      })));
+    }
+    setText(remaining, `추가 작업 ${Math.max(0, ordered.length - 4)}개`);
   };
   const showActive = (): void => {
     renderWorkers();
@@ -169,9 +191,62 @@ export function createCanvasActivity(getProject: () => Project): CanvasActivity 
     show(toolPhase(latest.name), concurrent > 1 ? `동시에 ${concurrent}개 작업 중` : text.label, concurrent > 1 ? "" : text.target);
   };
 
+  let pendingRaf = 0;
+  let gestureUnsub: (() => void) | null = null;
+  let recentDirty = false;
+  let pendingAttention: { label: string; target: string } | null = null;
+  const flushUi = (): void => {
+    pendingRaf = 0;
+    if (disposed) return;
+    if (root.isConnected && isMapGestureActive()) {
+      scheduleUi();
+      return;
+    }
+    if (recentDirty) {
+      recentDirty = false;
+      setText(count, `처리한 작업 ${processed}건`);
+      recent.replaceChildren(...history.map(item => el("li", {
+        class: item.ok ? "is-ok" : "is-failed", children: [
+          el("span", { class: "ai-canvas-activity-result", text: item.ok ? "✓" : "!", attrs: { "aria-hidden": "true" } }),
+          el("span", { class: "ai-canvas-activity-recent-label", text: item.label }),
+          el("span", { class: "ai-canvas-activity-recent-target", text: item.target, attrs: { translate: "no" } }),
+        ],
+      })));
+    }
+    showActive();
+    if (pendingAttention) {
+      const att = pendingAttention;
+      pendingAttention = null;
+      const onlyWorker = workers.size === 1 ? workers.values().next().value : undefined;
+      if (!active.size && onlyWorker?.phase === "attention") show("attention", att.label, att.target);
+    }
+  };
+  const scheduleUi = (): void => {
+    if (root.isConnected && isMapGestureActive()) {
+      if (!gestureUnsub) {
+        gestureUnsub = subscribeMapGesture((on) => {
+          if (on) return;
+          gestureUnsub?.();
+          gestureUnsub = null;
+          scheduleUi();
+        });
+      }
+      return;
+    }
+    if (root.isConnected && typeof requestAnimationFrame === "function") {
+      if (!pendingRaf) pendingRaf = requestAnimationFrame(flushUi);
+      return;
+    }
+    flushUi();
+  };
+
   const dispose = (): void => {
     if (disposed) return;
     disposed = true;
+    gestureUnsub?.();
+    gestureUnsub = null;
+    if (pendingRaf && typeof cancelAnimationFrame === "function") cancelAnimationFrame(pendingRaf);
+    pendingRaf = 0;
     clearInterval(timer);
     unsubscribe();
     root.remove();
@@ -195,14 +270,16 @@ export function createCanvasActivity(getProject: () => Project): CanvasActivity 
         worker.mapId = event.mapId ?? undefined;
         worker.mapName = event.mapName ?? undefined;
         worker.phase = "thinking";
-        showActive();
+        pendingAttention = null;
+        scheduleUi();
       } else if (event.type === "tool_start") {
         const worker = ensureWorker(agentId);
         const args = event.args && typeof event.args === "object" ? event.args as Record<string, unknown> : {};
         worker.phase = toolPhase(event.name);
         if (!worker.mapId && typeof args.mapId === "string") worker.mapId = args.mapId;
         active.set(keyFor(event.id), { agentId, callId: event.id, name: event.name, args });
-        showActive();
+        pendingAttention = null;
+        scheduleUi();
       } else if (event.type === "tool_end") {
         const key = keyFor(event.id);
         const activity = active.get(key);
@@ -216,34 +293,31 @@ export function createCanvasActivity(getProject: () => Project): CanvasActivity 
         history.push({ ...text, ok: event.ok });
         if (history.length > 3) history.shift();
         processed += 1;
-        count.textContent = `처리한 작업 ${processed}건`;
-        recent.replaceChildren(...history.map(item => el("li", {
-          class: item.ok ? "is-ok" : "is-failed", children: [
-            el("span", { class: "ai-canvas-activity-result", text: item.ok ? "✓" : "!", attrs: { "aria-hidden": "true" } }),
-            el("span", { class: "ai-canvas-activity-recent-label", text: item.label }),
-            el("span", { class: "ai-canvas-activity-recent-target", text: item.target, attrs: { translate: "no" } }),
-          ],
-        })));
-        showActive();
-        if (!event.ok && !active.size && workers.size === 1) show("attention", text.label, text.target);
+        recentDirty = true;
+        pendingAttention = !event.ok && !active.size && workers.size === 1 ? text : null;
+        scheduleUi();
       } else if (event.type === "start" || event.type === "turn") {
         const worker = ensureWorker(agentId);
         if (!latestFor(agentId)) worker.phase = "thinking";
-        showActive();
+        pendingAttention = null;
+        scheduleUi();
       } else if (event.type === "error") {
         ensureWorker(agentId).phase = "attention";
-        showActive();
+        pendingAttention = null;
+        scheduleUi();
       } else if (event.type === "done") {
         if (raw.type === "done") {
           active.clear();
           for (const worker of workers.values()) if (worker.phase !== "failed") worker.phase = "done";
         } else clearWorker(agentId);
         ensureWorker(agentId).phase = event.stoppedEarly ? "failed" : "done";
-        showActive();
+        pendingAttention = null;
+        scheduleUi();
       } else if (event.type === "agent_done") {
         clearWorker(event.agentId);
         ensureWorker(event.agentId).phase = event.ok ? "done" : "failed";
-        showActive();
+        pendingAttention = null;
+        scheduleUi();
       }
     },
   };

@@ -172,7 +172,10 @@ const placeSearchContainers: ToolDefinition = {
     const map = requireMap(draft, mapId);
     const list = Array.isArray(args.containers) ? args.containers : [];
     if (!list.length) throw new ToolError("containers 가 비었습니다.");
-    const used = new Set(Object.values(draft.maps).flatMap((m) => m.events.map((e) => e.id)));
+    const used = new Set<string>();
+    for (const m of Object.values(draft.maps)) {
+      for (let i = 0; i < m.events.length; i += 1) used.add(m.events[i]!.id);
+    }
     const taken = new Set(map.events.map((e) => `${e.x},${e.y}`));
     const warnings: string[] = [];
     const placed: string[] = [];
@@ -343,7 +346,10 @@ const placeInteractivePropsTool: ToolDefinition = {
     const map = requireMap(draft, mapId);
     const list = Array.isArray(args.props) ? args.props : [];
     if (!list.length) throw new ToolError("props 가 비었습니다.");
-    const used = new Set(Object.values(draft.maps).flatMap((m) => m.events.map((e) => e.id)));
+    const used = new Set<string>();
+    for (const m of Object.values(draft.maps)) {
+      for (let i = 0; i < m.events.length; i += 1) used.add(m.events[i]!.id);
+    }
     const takenAnchors = new Set(map.events.map((e) => `${e.x},${e.y}`));
     const occupiedPassageRects: FootprintRect[] = [];
     for (const existing of map.events) {

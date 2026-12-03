@@ -143,12 +143,19 @@ export function settlePeopleChipLock(before: Project, draft: Project, args: { to
   );
 }
 
+/** EasyRPG RTP 2등신 골격을 공유하는 rtp-people 과 fantasy-people 은 같은 화풍으로 함께 허용한다. */
+function isCompatiblePeopleFamily(locked: PeopleChipFamilyId, candidate: CharsetFamilyId): boolean {
+  if (candidate === locked) return true;
+  return (locked === "rtp-people" && candidate === "fantasy-people")
+    || (locked === "fantasy-people" && candidate === "rtp-people");
+}
+
 /** 조수 실행 중 그림 검색·기본 선택을 그 계열 사람 칩(+ 사람이 아닌 칩)으로 좁히는 필터 — 검색어로 고르면 기본 계열에서 나온다. 계열이 없으면 undefined. */
 export function peopleChipCatalogFilter(project: LockProject, userOnly = false): ((entry: { readonly textureKey: string }) => boolean) | undefined {
   const family = peopleChipLockFamily(project);
   // userOnly: 사용자가 고른 계열만 좁힌다 — 저절로 정해진 계열은 기본값이라, 제 손으로 계열을 가려 고르는 쪽(조수 v2 의 사람 고르기)은 다른 계열의 꼭 맞는 칩도 본다.
   if (!family || (userOnly && normalizePeopleChipLock(project.system.peopleChipLock)?.by !== "user")) return undefined;
-  return (entry) => { const of = charsetFamilyOf(project, entry.textureKey); return !isPeopleChipFamily(of) || of === family; };
+  return (entry) => { const of = charsetFamilyOf(project, entry.textureKey); return !isPeopleChipFamily(of) || isCompatiblePeopleFamily(family, of); };
 }
 
 /** 시스템 프롬프트 한 줄. 장르 잠금이 캐릭터를 맡으면 null. */

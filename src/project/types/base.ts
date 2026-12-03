@@ -377,11 +377,19 @@ export interface StructureKitRow {
 // workshop: 공방에서 그려 고른 기물을 칩셋에 구운 물체(project/workshopTiles.ts).
 export type StructureKitLearnedFrom = "user-paint" | "db-authored" | "interior-catalog" | "pack-preset" | "workshop";
 
-// 구조물 부위(2026-08, kit-parts 제안 §06·§07) — 타일을 바꾸지 않는 인스턴스 힌트.
-// 좌표는 킷 원점 기준 상대(dx,dy) — 시공 시점에 origin을 더해 절대좌표가 된다.
-// 입구의 워프 칸은 dy + h - 1 행이라는 규약으로 고정한다(별도 warpCell 필드 없음).
-// 부위는 힌트일 뿐이다 — 시공은 이벤트를 심지 않고, 워프는 별 툴 콜이 절대좌표를 보고 만든다.
-export type StructureKitPartKind = "entrance" | "sign" | "anchor" | "window";
+// 구조물 부위(2026-08, kit-parts 제안 §06·§07; 2026-11 상호작용·점원·좌석·탑승 확장) — 타일을 바꾸지 않는 인스턴스 힌트.
+// 좌표는 킷 원점 기준 상대(dx,dy) — 시공 시점에 origin을 더해 절대좌표가 된다(`src/project/kitSemantics.ts`).
+// 입구(`entrance`)의 워프 칸은 dy + h - 1 행이라는 규약으로 고정한다.
+// 부위는 힌트일 뿐이다 — 시공은 이벤트를 심지 않고, 워프·NPC·조사 이벤트는 별 툴 콜이 절대좌표를 보고 만든다.
+export type StructureKitPartKind =
+  | "entrance" // 건물·문·계단의 출입구(맨 아랫줄 dy+h-1 이 문/워프 칸, approach 또는 (dx, dy+h)가 문앞)
+  | "interact" // 간판·자판기·카운터 전면·화덕·모루 등 플레이어가 조사/상호작용하는 칸
+  | "keeper"   // 카운터·가판대 뒤에서 점원/주인 NPC 가 서는 칸
+  | "seat"     // 의자·벤치·침대 등 앉거나 눕는 칸
+  | "board"    // 마차·배·차량 등 탑승/승하차 칸
+  | "sign"     // 간판·게시판 그림 칸
+  | "anchor"   // 기준점/기상·착지 앵커
+  | "window";  // 창문
 
 export interface StructureKitPart {
   id: string;
@@ -390,6 +398,10 @@ export interface StructureKitPart {
   dy: number;
   w: number;
   h: number;
+  /** 플레이어가 이 부위에 접근해 조사·진입·탑승하기 위해 서는 상대 좌표(킷 원점 기준). 생략 시 entrance/interact 는 (dx, dy + h) 바로 남쪽 칸. */
+  approach?: { readonly dx: number; readonly dy: number };
+  /** 플레이어(또는 keeper NPC)가 이 부위에서 바라보는 방향. */
+  facing?: Dir;
   note?: string;
 }
 
@@ -653,9 +665,11 @@ export interface TilesetDef {
 // 이웃 판정 범위: 4방향(상하좌우) 또는 8방향(대각 포함).
 export type AutotileNeighborhood = 4 | 8;
 
-// 타일셋 타일 애니메이션 스트립 정의(가로 연속 프레임). TilesetDef.animationStrips 참조.
+// 타일셋 타일 애니메이션 스트립 정의(가로 연속 프레임 또는 baseTile + tailTile 꼬리 연속 프레임). TilesetDef.animationStrips 참조.
 export interface TilesetAnimationStrip {
   baseTile: number;
+  /** 생략 시 baseTile..baseTile+frames-1 연속, 지정 시 0번 프레임=baseTile, 1..frames-1번 프레임=tailTile..tailTile+frames-2. */
+  tailTile?: number;
   frames: number;
   fps: number;
 }

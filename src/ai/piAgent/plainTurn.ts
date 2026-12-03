@@ -15,7 +15,7 @@ import { decideWiden, widenToolNames, type WidenDecision } from "@/ai/vagueWiden
 import { rememberWiden, widenHistory } from "@/ai/vagueWidenHistory";
 import type { WidenSubject } from "@/ai/vagueWidenCatalog";
 import type { RoleModel } from "@/ai/modelRoles";
-import { buildSessionRegistryTools, SCENE_SETTING_NOTE, SCENE_SETTING_PATTERN } from "@/ai/sessionToolExposure";
+import { buildSessionRegistryTools } from "@/ai/sessionToolExposure";
 import { monsterAssetsAllowed, toolHiddenByMonsterLock } from "@/project/genreLockMonsterAssets";
 import { stripMonsterKitMentions } from "@/ai/intentDeclaration";
 import { isLivedMap } from "@/editor/tools/livedMap";
@@ -375,10 +375,9 @@ export async function classifyPlainPiTurn(input: PlainPiTurnInput): Promise<Plai
         ...(snowNorth ? SNOW_NORTH_EXPOSED_TOOLS : []),
         ...villageTypeExposedTools(villageType),
         ...(villagePool ? villagePool.entry.tools : []),
-        ...(widen ? [...widenToolNames(widen.modifier), "build_from_plan", "generate_missing_object"] : []),
+        ...(widen ? [...widenToolNames(widen.modifier), "build_from_plan"] : []),
         ...(requestsOpeningProduction(text) || requestsFullGameOpeningProduction(text) || isRomanceGameRequest(text) ? OPENING_ANIMATIC_AUTHORING_TOOLS : []),
       ])];
-      if (SCENE_SETTING_PATTERN.test(text)) intentNote = intentNote ? `${intentNote}\n\n${SCENE_SETTING_NOTE}` : SCENE_SETTING_NOTE;
       if (widen) intentNote = intentNote ? `${widen.note}\n\n${intentNote}` : widen.note;
       else if (input.hasUserImages) intentNote = intentNote ? `${ATTACHED_PICTURE_NOTE}\n\n${intentNote}` : ATTACHED_PICTURE_NOTE;
       if ((requestsOpeningProduction(text) || requestsFullGameOpeningProduction(text) || isRomanceGameRequest(text)) && !(intentNote ?? "").includes("create_opening_animatic_shot")) {

@@ -7,6 +7,7 @@ import type { PiTeamSpec } from "@/ai/piAgent/teamSpec";
 import { commitChangeset, runTool } from "@/editor/tools";
 import { createBlankProject } from "@/project/defaults";
 import type { Project } from "@/project/types";
+import { buildWelcomeFreeTextPrompt } from "@/editor/welcomeGenrePresets";
 import { runPiTeam, teamTimeoutLeftMs, type RunPiTeamOptions } from "../scripts/lib/piTeamRuntime";
 
 function seeded(): Project {
@@ -132,11 +133,12 @@ describe("첫 MVP 팀원 차례 상한", () => {
       } });
       return seen;
     };
+    // 첫 MVP 는 첫 화면 요청(앱 표지 «사용자 의도:»)이다 — 낱말로 게임 하나를 짐작하지 않는다(§10 1번).
     // 첫 MVP 팀은 프로젝트 작업을 받지 않는다(r7: 관문 거절 뒤 팀장이 맡긴 프로젝트 작업이 효과음까지 만들며 7분 넘게 돌았다).
-    expect(await run("용사가 마을에서 출발해 숲 너머 동굴의 마물을 물리치는 모험 게임을 만들어 줘.")).toEqual({ projectRejected: 1, map: 60 });
+    expect(await run(buildWelcomeFreeTextPrompt("용사가 마을에서 출발해 숲 너머 동굴의 마물을 물리치는 모험 게임을 만들어 줘."))).toEqual({ projectRejected: 1, map: 60 });
     expect(await run("마을에 여관을 하나 더 지어 줘")).toEqual({ project: 300, map: 300 });
     // 오프닝을 명시로 요청한 첫 판은 프로젝트 작업(오프닝 제작)을 받는다 — 마지막 오프닝 관문이 그 영수증을 본다.
-    expect(await run("용사가 마을에서 출발해 동굴의 마물을 물리치는 모험 게임을 오프닝까지 만들어 줘.")).toEqual({ project: 30, map: 60 });
+    expect(await run(buildWelcomeFreeTextPrompt("용사가 마을에서 출발해 동굴의 마물을 물리치는 모험 게임을 오프닝까지 만들어 줘."))).toEqual({ project: 30, map: 60 });
   }, 60_000);
 });
 
@@ -145,7 +147,7 @@ describe("첫 MVP 팀장의 세계 뼈대", () => {
   const plan = { nodes: [{ mapId: "map_town", role: "town", width: 20, height: 15 }, { mapId: "map_cave", role: "dungeon", width: 20, height: 15 }], edges: [] };
   it("빈 프로젝트의 게임 하나 요청은 팀장이 build_world 로 장소 맵을 만들고 그 맵에 담당을 바로 배정한다", async () => {
     const assigned: string[] = [];
-    const done = await runPiTeam({ ...request(seeded()), task: "용사가 마을에서 출발해 동굴의 마물을 물리치는 모험 게임을 만들어 줘." }, { runAgent: async (child, options) => {
+    const done = await runPiTeam({ ...request(seeded()), task: buildWelcomeFreeTextPrompt("용사가 마을에서 출발해 동굴의 마물을 물리치는 모험 게임을 만들어 줘.") }, { runAgent: async (child, options) => {
       if (options.extraTools?.some((t) => t.name === "assign_map_agent")) {
         const world = options.extraTools.find((t) => t.name === "build_world")!;
         await world.execute("call", { plan });
@@ -165,7 +167,7 @@ describe("첫 MVP 팀장의 세계 뼈대", () => {
   it("미리 지은 맵 담당은 생성기 없는 도구만 받고, 팀장이 finish 없이 끝나도 런타임이 마무리한다", async () => {
     const toolLists: (readonly string[] | undefined)[] = [];
     const reports: string[] = [];
-    await runPiTeam({ ...request(seeded()), task: "용사가 마을에서 출발해 동굴의 마물을 물리치는 모험 게임을 만들어 줘." }, { onEvent: (event) => { if (event.type === "team_report") reports.push(event.text); }, runAgent: async (child, options) => {
+    await runPiTeam({ ...request(seeded()), task: buildWelcomeFreeTextPrompt("용사가 마을에서 출발해 동굴의 마물을 물리치는 모험 게임을 만들어 줘.") }, { onEvent: (event) => { if (event.type === "team_report") reports.push(event.text); }, runAgent: async (child, options) => {
       if (options.extraTools?.some((t) => t.name === "assign_map_agent")) {
         await options.extraTools.find((t) => t.name === "build_world")!.execute("call", { plan });
         await callTool(options.extraTools, "assign_map_agent", { mapId: "map_town", task: "짓는다" });

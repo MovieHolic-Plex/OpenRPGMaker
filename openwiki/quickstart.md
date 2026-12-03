@@ -7,14 +7,13 @@
 
 ## 0. 여기서 에이전트가 실제로 헤매는 이유
 
-위키 크기 세 줄은 `openwiki/INDEX.md` 머리글과 그 주의 표(2026-10-26)다. `src` 줄은 2026-08-30 실측이다.
+위키 크기·절 좌표는 `openwiki/INDEX.md` 머리글이 정본이다(2026-11-30 정리 기준). `src` 파일 수는 2026-11-30 실측이다.
 
 | 사실 | 그래서 벌어지는 일 | 대응 |
 |---|---|---|
-| 위키가 187쪽 · 7194KB · 약 2,108,898 토큰 | 큰 페이지를 통째로 읽으면 `editor-ai-panel.md` 하나만 약 21만 토큰이다 | `openwiki/INDEX.md` 의 절 좌표로 잘라 읽는다. 머리글이 크기 정본이다 |
-| 30쪽이 읽기 도구 상한 50KB 를 넘고, 8쪽은 가장 큰 절도 넘는다 | `read` 가 **조용히 잘려서** 못 본 절을 "위키에 없다" 로 착각한다 | 잘리는 쪽 목록은 INDEX 상단. 절이 상한을 넘으면 그 절을 줄 번호로 더 자른다. `grep -n` → `offset` |
-| 7쪽에 EUC-KR 모지바케 71줄 | 지시문이 `誘몃씪踰?` 처럼 깨져 읽을 수 없다 | 그 줄의 **파일 경로만** 믿고 의미는 소스에서 확인. 목록은 INDEX 「한국어 산문이 깨진 페이지」 |
-| `src` 1,579파일(편집기만 602) · 코드+CSS 약 79.5만 줄 | 이름만 보고 파일을 찾다가 턴을 태운다 | 아래 3절 기능→파일 표에서 진입점을 먼저 고른다 |
+| 위키가 144쪽 · ~4,060KB · 약 1,195,000 토큰 | 큰 페이지를 통째로 읽으면 `assistant-v2.md` 하나만 ~7만 토큰이다 | `openwiki/INDEX.md` 의 절 좌표로 잘라 읽는다. 머리글이 크기 정본이다 |
+| 17쪽이 읽기 도구 상한 50KB 를 넘는다 (절 단위는 모두 50KB 미만) | `read` 가 **조용히 잘려서** 못 본 절을 "위키에 없다" 로 착각한다 | 잘리는 쪽 목록은 INDEX 상단. 절 번호로 잘라 읽으면 전부에 닿는다(`grep -n` → `offset`) |
+| `src` 6,314파일(편집기 1,764) | 이름만 보고 파일을 찾다가 턴을 태운다 | 아래 3절 기능→파일 표에서 진입점을 먼저 고른다 |
 | 전체 `npm run typecheck` 는 기준선부터 빨간불(test/ 타입 에러) | 자기 변경이 만든 실패와 원래 있던 실패를 구분 못 한다 | `npm run typecheck:app` 과 `npm run gates` 만 게이트로 쓴다 (2절) |
 | 워크트리에 `node_modules` 가 없을 수 있다 | `npm run typecheck` 가 **전역 tsc 7** 로 떨어져 `baseUrl has been removed` 같은 가짜 설정 오류를 뱉는다 | 1절에서 워크트리를 먼저 보정한다 |
 
@@ -68,7 +67,7 @@ Node.js 24 LTS와 npm을 설치하고, 본인에게 쓰기 권한이 있는 체�
 처음에는 프로젝트 폴더를 선택한다. 기존 `project.sqlite` 폴더는 열고, 없는 새 폴더는 초기화한다.
 기존 일반 폴더에는 빈 프로젝트를 덮어 만들지 않는다.
 
-- `npm run setup:local`: 개인 경로를 `.oprn-local.json`(0600, gitignored)에 저장한다.
+- `npm run setup:local`: 개인 경로를 로컬 설정 파일(.oprn-local.json, 0600, gitignored)에 저장한다.
   기존 `.env*`나 프로젝트 데이터를 덮어쓰지 않는다.
 - `npm run mac:launch -- --project-dir /path/to/project --no-open`: 경로를 명시하고 브라우저 자동 열기를 생략한다.
   경로 우선순위는 명령 인자 > `OPRN_PROJECT_DIR` > 개인 설정이다.
@@ -112,7 +111,7 @@ Git에는 카탈로그·검색어·해시만, 그림은 `stills-v1` Release에 �
 |---|---|---|---|
 | `npm run typecheck:app` | `src` 만 (`tsconfig.app.json`) | **0 에러 / exit 0** — 초록 | 코드 바꿨으면 항상 |
 | `npm run typecheck` | `src` + `test` 전체 | **빨간불** (`test/` 타입 에러 다수, exit 2) | 게이트로 쓰지 마라. 자기가 만진 테스트 파일만 눈으로 확인 |
-| `npm test` | Vitest 유닛/계약 **전체** | 약 **21,894건**(2,093 파일) 중 실패 83건, **1,715 s(28분 35초)** (2026-09-14 실측, 이 박스는 공유라 loadavg 49~71 — 한산하면 더 짧다). 워커 힙은 스크립트가 8GB 로 깐다 | 최종 게이트에서만. 반복 중에는 쓰지 마라 |
+| `npm test` | Vitest 유닛/계약 **전체** | `.omo/gates-baseline.json` 기준 **21,636건**(1,601 파일; 2026-10-26 기준선, CI 전용). 워커 힙은 스크립트가 8GB 로 깐다 | 최종 게이트에서만. 반복 중에는 쓰지 마라 |
 | ↑ **워커 수가 시간을 지배한다** | 40파일·301케이스 고정 실측 (2026-09-16) | **W1 121.7s / W2 70.4s / W4 51.0s / W8 41.0s / W16 39.3s / W32 41.1s** — 8에서 포화. 케이스 수·통과 수는 모든 워커 수에서 동일(301 passed) | 게이트(`verify-gates.mjs`)는 `--maxWorkers=8` 을 명시한다. 32로 올려도 이득 없고, vitest 가 ~9.4GiB 로 OOM-kill 된 전례가 있다 |
 | `npm run test:changed` | HEAD 대비 **import 영향만** (`--changed`) | **254 s**(454 파일, 변경 6건) ↔ **1,247 파일에서 30분 초과 미완**(변경 3건 — 코어 모듈이면 전파가 전부에 가깝다) | 편집 중 반복. 잎 모듈을 만졌을 때만 이득 |
 | `npm test -- test/<name>.test.ts` | 파일 지정 | **16 s** (고정비 ≈16 s: 워커 스폰 + 앱 모듈 그래프) | 방금 만진 파일 하나 |
@@ -152,9 +151,9 @@ Git에는 카탈로그·검색어·해시만, 그림은 `stills-v1` Release에 �
 | 이벤트가 게임에서 다르게 동작한다 | `src/player/interpreter/`, `src/player/interpreter/commandCatalog.ts` |
 | 데이터베이스 창·탭·레코드 편집 | `src/editor/panels/database.ts`, `src/editor/panels/databaseSystemView.ts`, `src/editor/databaseActions.ts` |
 | DB 레코드 스키마·필드 | `src/project/types/database.ts`, `src/project/databaseRecordModel.ts`, `src/project/io/shapeDatabaseFields.ts` |
-| AI 조수 패널 UI·도크·컴포저 | `src/editor/panels/aiChatPanel.ts`(3,400줄), `src/editor/panels/aiComposer.ts`, `src/editor/panels/aiPanelLayout.ts`, `src/editor/panels/aiProposalCard.ts` |
-| AI 스튜디오(장면 레일·모니터·브리핑·덱) | `src/editor/panels/aiStudioShell.ts`, `src/styles/database/tabs-b-assistant-panel/08-studio-mode-start-screen.css`. 배치 기록은 `openwiki/editor-ai-panel.md` 「스튜디오 3분할」(3552행)부터 |
-| AI 턴·툴 호출·컨텍스트 | `src/ai/assistantSession.ts`(5,433줄 — 클래스만 남았다), `src/ai/session/*`(순수 표면 14모듈), `src/ai/llmClient.ts`, `src/ai/contextBuilder.ts`, `src/ai/approvalPolicy.ts` |
+| AI 조수 패널 UI·도크·컴포저 | `src/editor/panels/aiChatPanel.ts`(~5,973줄), `src/editor/panels/aiComposer.ts`, `src/editor/panels/aiPanelLayout.ts`, `src/editor/panels/aiProposalCard.ts` |
+| AI 스튜디오(장면 레일·모니터·브리핑·덱) | `src/editor/panels/aiStudioShell.ts`, `src/styles/database/tabs-b-assistant-panel/08-studio-mode-start-screen.css`. 배치·스레드 기록은 `openwiki/editor-ai-panel.md` |
+| AI 턴·툴 호출·컨텍스트 | `src/ai/assistantSession.ts`(~5,828줄 — 클래스만 남았다), `src/ai/session/*`(순수 표면 15모듈), `src/ai/llmClient.ts`, `src/ai/contextBuilder.ts`, `src/ai/approvalPolicy.ts` |
 | AI 툴 추가·수정 | `src/editor/tools/toolRegistry.ts` + `src/editor/tools/*` |
 | 우클릭 영역 작업(AI 로 영역 채우기) | `src/editor/panels/regionTaskModal.ts`, `src/editor/regionTask/*` |
 | 저장·불러오기·자동저장·원격 지속성 | `src/project/store.ts`, `src/editor/saveActions.ts`, `src/project/persistence/electronRepository.ts`, `electron/main/dispatch.ts` |
@@ -165,6 +164,7 @@ Git에는 카탈로그·검색어·해시만, 그림은 `stills-v1` Release에 �
 | 플레이 화면 부팅·모드 전환 | `src/app/mode.ts`, `src/player/player.ts`, `src/player/createPlayGame.ts`, `src/main.ts` |
 | 전투 상태이상 추가·해제·턴 경과 | `openwiki/state-system.md`, `src/battle/battleStates.ts`, `src/project/types/database.ts` |
 | 실시간 액션 전투·필드 스폰 | `openwiki/runtime-action-combat.md`, `src/player/playSceneActionCombat.ts`, `src/player/playSceneFieldSpawns.ts` |
+| 심리스 현장 커맨드 전투·합체기·거대보스 | `openwiki/runtime-field-command.md`, `src/player/playSceneFieldCommand.ts`, `src/battle/fieldCommandPhysics.ts`, `src/project/fieldCommandCombat.ts` |
 | 전투 규칙·턴·보상 | `src/battle/runtime.ts`, `src/battle/types.ts` |
 | 전투 화면 DOM·스킨 | `src/player/battleFieldDom.ts`, `src/styles/runtime/battle/`, `src/styles/runtime/battle-skins/` |
 | 대화창·문장 표시 | `src/player/dialogue.ts`, `src/player/dialoguePresentation.ts`, `src/player/dialoguePagination.ts` |
@@ -173,7 +173,7 @@ Git에는 카탈로그·검색어·해시만, 그림은 `stills-v1` Release에 �
 | 테스트 플레이 창 | `src/editor/panels/testPlayModal.ts` |
 | 색·토큰·테마(라이트 기본·다크) | `src/styles/tokens.css`, `src/styles/base/theme.css`, `src/styles/index.css` |
 | 웹 게임 내보내기 | `src/project/webExport.ts`, `vite.player.config.ts` |
-| 커뮤니티 사이트(공유, 현재 미운영) | 아카이브된 [OpenRPGMaker-community](https://github.com/MovieHolic-Plex/OpenRPGMaker-community) + `openwiki/community-service.md` |
+| 커뮤니티 사이트(공유, 현재 미운영) | 아카이브된 [OpenRPGMaker-community](https://github.com/MovieHolic-Plex/OpenRPGMaker-community) + `openwiki/service-boundaries.md` |
 
 두 가지 경계만 어기지 마라. **편집기는 저작 데이터(`project`)를, 런타임은 세션 상태(`session`)를 만진다.**
 그리고 `src/styles` 는 표현만 소유한다 — 동작을 CSS 로 우회하지 않는다.
@@ -187,8 +187,8 @@ Git에는 카탈로그·검색어·해시만, 그림은 `stills-v1` Release에 �
 - 위키 유지: 구조 검사는 `npm run openwiki:verify`, 좌표 재생성은 `npm run openwiki:index`.
 - 페이지는 대부분 **날짜가 붙은 실측 기록**이다. 같은 주제에 여러 날짜가 있으면 **최신 날짜가 정본**이고,
   소스와 어긋나면 소스가 이긴다 — 고친 뒤 그 페이지도 같은 변경에서 갱신한다.
-- 문서가 이름을 부르는 파일이 없을 수도 있다(INDEX 기준 1,868건). 대개 의도적으로 삭제된 모듈의 기록이다.
-  `git log --diff-filter=D -- '*<파일명>'` 로 삭제 커밋을 확인하면 30초에 끝난다. 목록은 INDEX 에 있다.
+- 문서가 이름을 부르는 파일이 없을 수도 있다. 대개 의도적으로 삭제된 모듈의 기록이나 런타임 생성 산출물이다.
+  `git log --diff-filter=D -- '*<파일명>'` 로 삭제 커밋을 확인하면 30초에 끝난다. 최신 목록은 `openwiki/INDEX.md` 에 있다.
 
 ## 5. 끝났다고 말할 수 있는 조건
 

@@ -27,6 +27,7 @@ import type { StorePackManifest } from "@/assetStore/format";
 import { runToolAsync } from "@/editor/tools/asyncToolRunner";
 import { createEmptyToolProject } from "@/editor/tools/emptyProject";
 import { isolateTimers } from "./mergedTeardown";
+import { declared, wholeGame } from "./support/declare";
 import { findNpcGraphicMatches } from "@/assets/charsetQuery";
 import { lookMismatches, pristineFantasyHero, titleBackdropMismatch } from "@/ai/v2/judge/lookChecks";
 import { charsetFrameIndex } from "@/assets/easyrpgRtp";
@@ -63,14 +64,14 @@ describe("gameChecks", () => {
     describe("story ESC menu (J39)", () => {
       it("a non-combat game start gets the story menu; a battle game keeps the default", () => {
         const story = createBlankProject() as Project;
-        expect(applyStorySetupDefaults(story, "폐업 직전 장난감 가게 회상 스토리 게임")).toContain("ESC 메뉴 이야기용");
+        expect(applyStorySetupDefaults(story, wholeGame("폐업 직전 장난감 가게 회상 스토리 게임", { genre: "recall" }))).toContain("ESC 메뉴 이야기용");
         const commands = fieldMenu(story)!.entries.map((e) => e.command);
         expect(commands).not.toContain("skills");
         expect(commands).not.toContain("equipment");
         expect(commands).toContain("save");
 
         const battle = createBlankProject() as Project;
-        applyStorySetupDefaults(battle, "보스와 전투가 있는 게임");
+        applyStorySetupDefaults(battle, wholeGame("보스와 전투가 있는 게임", { foes: true, boss: true }));
         expect(battle.meta.oprnFieldMenu).toBeUndefined();
       });
 
@@ -172,18 +173,22 @@ describe("gameChecks", () => {
         expect(resolveMapBgm(project, "m")).toMatchObject({ kind: "play", resourceId: "calm" });
       });
     });
+    // 2026-11-30 §10 1번: 음악만인지는 낱말이 아니라 모델의 선언(scope audio · audio music)이 정한다. 선언 없는 글은 음악만이 아니다.
     describe("music-only requests", () => {
+      const musicOnlyTurn = { scope: "audio", audio: "music" } as const;
+      declared("아오오니 느낌으로 추격 음악", musicOnlyTurn);
+      declared("투더문처럼 잔잔하게 엔딩곡", musicOnlyTurn);
+      declared("추격자 만들고 추격 음악", { scope: "edit", audio: "music", topics: ["chase"] });
       it.each([
-        ["아오오니 느낌으로 추격 음악", true],
-        ["투더문처럼 잔잔하게 엔딩곡", true],
-        ["테일즈런너처럼 신나는 거 마을에 깔아 줘", true],
-        ["배경음악 추가해 줘", true],
-        ["엔딩곡 만들어 줘", true],
-        ["보스 만들고 보스곡 넣어 줘", false],
-        ["추격자 만들고 추격 음악", false],
-        ["마을을 만들고 배경음악 깔아 줘", false],
-        ["파판처럼 마을 만들어", false],
-      ] as const)("「%s」 music-only = %s", (task, expected) => {
+        ["아오오니 느낌으로 추격 음악", musicOnlyTurn, true],
+        ["배경음악 추가해 줘", musicOnlyTurn, true],
+        ["엔딩곡 만들어 줘", musicOnlyTurn, true],
+        ["보스 만들고 보스곡 넣어 줘", { scope: "edit", boss: true, audio: "music" }, false],
+        ["마을을 만들고 배경음악 깔아 줘", { scope: "place", audio: "music" }, false],
+        ["파판처럼 마을 만들어", { scope: "place" }, false],
+        ["테일즈런너처럼 신나는 거 마을에 깔아 줘", undefined, false],
+      ] as const)("「%s」 music-only = %s", (task, turn, expected) => {
+        if (turn) declared(task, turn);
         expect(musicOnly(task)).toBe(expected);
       });
 
@@ -227,9 +232,9 @@ describe("gameChecks", () => {
       it("counts an existing triggerEnding elsewhere in the project for an ending request", () => {
         const before = withBossEnding();
         const after = structuredClone(before);
-        expect(gameLines(before, after, "엔딩 장면 다듬어 줘").join("\n")).not.toMatch(/triggerEnding 명령이 없다/u);
+        expect(gameLines(before, after, "엔딩 장면 다듬어 줘", new Set(["ending"] as const)).join("\n")).not.toMatch(/triggerEnding 명령이 없다/u);
         const empty = createBlankProject();
-        expect(gameLines(empty, structuredClone(empty), "엔딩 장면 다듬어 줘").join("\n")).toMatch(/triggerEnding 명령이 없다/u);
+        expect(gameLines(empty, structuredClone(empty), "엔딩 장면 다듬어 줘", new Set(["ending"] as const)).join("\n")).toMatch(/triggerEnding 명령이 없다/u);
       });
     });
   });
@@ -323,7 +328,9 @@ describe("gameChecks", () => {
 
         const talky = structuredClone(before);
         talky.maps[mapId]!.events.push({ id: "ev_guard", name: "경비", x: 5, y: 5, pages: [{ conditions: [], trigger: "action", commands: [{ kind: "text", body: "!" }] }] } as unknown as GameEvent);
-        expect(gameLines(before, talky, "경비가 시야에 들면 「!」 하고 쫓아오게").join(" ")).toContain("쫓는 움직임");
+        expect(gameLines(before, talky, "경비가 시야에 들면 「!」 하고 쫓아오게", new Set(["chaser_behavior"] as const)).join(" ")).toContain("쫓는 움직임");
+        // 요청 낱말만으로는 검사하지 않는다 — 할 일 선언(asked chaser_behavior)이 있어야 본다.
+        expect(gameLines(before, talky, "경비가 시야에 들면 「!」 하고 쫓아오게").join(" ")).not.toContain("쫓는 움직임");
       });
     });
     describe("태어난 뒤 잠깐의 유예", () => {
@@ -437,12 +444,12 @@ describe("gameChecks", () => {
 
       it("a script that calls game.shake satisfies the shake check", () => {
         const after = withScriptEvent(before, "await game.shake(6, 40);");
-        expect(gameLines(before, after, shakeTask).some((p) => p.includes("흔들림"))).toBe(false);
+        expect(gameLines(before, after, shakeTask, new Set(["shake"] as const)).some((p) => p.includes("흔들림"))).toBe(false);
       });
 
       it("a script without a shake still gets the shake check", () => {
         const after = withScriptEvent(before, "await game.showMessage('clunk');");
-        expect(gameLines(before, after, shakeTask).some((p) => p.includes("흔들림"))).toBe(true);
+        expect(gameLines(before, after, shakeTask, new Set(["shake"] as const)).some((p) => p.includes("흔들림"))).toBe(true);
       });
 
       it("the cheat sheet lists helper types, so field names are not guessed", () => {
@@ -622,7 +629,7 @@ describe("gameChecks", () => {
         const before = createBlankProject();
         const after = structuredClone(before);
         after.system.battleBgmResourceId = "store_chase";
-        expect(gameLines(before, after, "아오오니 느낌으로 추격 음악 넣어줘").join("\n")).toMatch(/role:'chase'/u);
+        expect(gameLines(before, after, "아오오니 느낌으로 추격 음악 넣어줘", new Set(["chase_music"] as const)).join("\n")).toMatch(/role:'chase'/u);
       });
     });
   });
@@ -737,15 +744,18 @@ describe("lookChecks", () => {
         const hero = p.database.actors.find((a) => a.id === "actor_hero") ?? p.database.actors[0]!;
         hero.characterResourceId = "easyrpg-charset-actor1";
         hero.characterIndex = 0;
-        expect(pristineHeroLines(p, "현대 카페 연애 이야기")).toHaveLength(1);
-        expect(pristineHeroLines(p, "용사의 모험 이야기")).toEqual([]);
+        // 데이터만 본다(2026-11-30 AUDIT 6.7): 기본 판타지 칩셋 맵이면 지적하지 않고, 현대 칩셋 맵이면 지적한다.
+        expect(pristineHeroLines(p)).toEqual([]);
+        const start = p.maps[p.startMapId]!;
+        start.tilesetId = "jp_city";
+        expect(pristineHeroLines(p)).toHaveLength(1);
 
         const applied = applyStorySetupDefaults(p, "폐업 직전 장난감 가게 회상 스토리 게임", true);
         expect(applied.some((line) => line.includes("주인공 차림"))).toBe(true);
         const after = p.database.actors.find((a) => a.id === hero.id)!;
         expect(after.characterResourceId).not.toBe("easyrpg-charset-actor1");
         expect(after.initialEquipment?.weapon).not.toBe("equip_sword");
-        expect(pristineHeroLines(p, "현대 카페 연애 이야기")).toEqual([]);
+        expect(pristineHeroLines(p)).toEqual([]);
       });
     });
   });

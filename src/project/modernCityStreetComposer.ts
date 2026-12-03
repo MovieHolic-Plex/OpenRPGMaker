@@ -31,7 +31,7 @@ export interface MCDistrict {
   /** 게임 열쇠(같은 게임 = 같은 순서) · 그 게임이 이미 쓴 종류 id — 종류 고르기에만 쓴다. */
   readonly key?: string; readonly used?: readonly string[];
 }
-export interface MCStreetSpec { readonly width: number; readonly height: number; readonly seed?: number; readonly shops?: readonly string[]; readonly district?: MCDistrict }
+export interface MCStreetSpec { readonly width: number; readonly height: number; readonly seed?: number; readonly shops?: readonly string[]; readonly district?: MCDistrict; readonly traffic?: boolean }
 /** 지하철 출구 하나: 번호·입구 덩어리 왼쪽 위 칸·계단 칸(막힘, 문 이벤트 자리)·발판(계단 바로 아래 걸을 칸). */
 export interface MCSubwayExit { readonly n: number; readonly at: MCCell; readonly stair: MCCell; readonly step: MCCell }
 export interface MCStreetResult {
@@ -57,14 +57,19 @@ export const MODERN_CITY_STREET_MAX = { w: 120, h: 100 } as const;
 const MUST: readonly string[][] = [["conv"], ["office", "office-wide", "mid4"], ["hospital"], ["cafe"], ["bank"], ["apartment", "apt-balcony", "balcony2", "low3"], ["mid6", "hotel", "dept"]];
 /** 한 맵에 하나뿐인 랜드마크(옥상 헬기장 병원·백화점·호텔·관공서·타워) — 둘이 서면 복제한 거리로 보인다(R6 VQA: 헬기장 병원 셋). 나머지 종류는 둘까지. */
 const ONE_PER_MAP: ReadonlySet<string> = new Set(["hospital", "dept", "hotel", "police", "fire", "post", "tower10", "tower10b", "school"]);
+const CARBON_MODERN_BLDS: ReadonlySet<string> = new Set([
+  "mc-bld-conv-A", "mc-bld-conv-B", "mc-bld-cafe-A", "mc-bld-shop-A", "mc-bld-office-A", "mc-bld-low3-A",
+  "mc-bld-bank-A", "mc-bld-mid4-C", "mc-bld-hospital-A", "mc-bld-apt-balcony-A", "mc-bld-hotel-A", "mc-bld-office-wide-C",
+]);
 function typeLimit(type: string): number { return ONE_PER_MAP.has(type) ? 1 : 2; }
 
 
 /** 띠 한 칸(가로 도로 북쪽) 정면 건물 줄. */
-function frontage(b: Board, r: () => number, x0: number, x1: number, accessY: number, maxH: number, counts: Map<string, number>, queue: string[][], wishes: string[], landmark?: { type: string; x: number }) {
+function frontage(b: Board, r: () => number, x0: number, x1: number, accessY: number, maxH: number, counts: Map<string, number>, queue: string[][], wishes: string[], landmark?: { type: string; x: number }, korean = false) {
   const all = b.pal.buildingKits();
   const byType = new Map<string, string[]>();
   for (const id of all) { const t = mcBuildingType(id); if (!MC_BUILDING_TYPES[t]) continue; (byType.get(t) ?? byType.set(t, []).get(t)!).push(id); }
+  if (korean) for (const [t, ids] of byType) { const carbon = ids.filter((id) => CARBON_MODERN_BLDS.has(id)); if (carbon.length) byType.set(t, carbon); }
   let x = x0 + (r() < 0.5 ? 0 : 1), prev = "";
   const fitsKit = (id: string, at: number) => { const k = b.kit(id); return k.height <= maxH && at + k.width - 1 <= x1 && b.fits(id, at, accessY - k.height, ["walk", "ground"]); };
   // 랜드마크: 이 블록에서 정한 자리(landmark.x)까지는 보통 건물로 채우고, 그 자리에 랜드마크를 세운 뒤 이어 간다.
@@ -151,9 +156,11 @@ function park(b: Board, r: () => number, x0: number, y0: number, x1: number, y1:
     const x = x0 + Math.floor(r() * Math.max(1, w - 4)), y = y0 + Math.floor(r() * Math.max(1, h - 5));
     if (b.prop("mc-prop-park-tree-a", x, y, ["park"], 1)) break;
   }
-  const trees = b.pal.kit("mc-prop-keyaki-a")
-    ? ["mc-prop-keyaki-a", "mc-prop-keyaki-b", "mc-prop-ginkgo-big-a", "mc-prop-blossom-a", "mc-prop-blossom-b", "mc-prop-conifer-a"]
-    : ["mc-prop-blossom-a", "mc-prop-blossom-b", "mc-prop-ginkgo-a", "mc-prop-ginkgo-b", "mc-prop-street-tree-a", "mc-prop-conifer-a"];
+  const trees = b.pal.kit("mc-prop-kr-zelkova-a")
+    ? ["mc-prop-keyaki-a", "mc-prop-keyaki-b", "mc-prop-kr-zelkova-a", "mc-prop-kr-ginkgo-autumn", "mc-prop-kr-cherry-spring", "mc-prop-conifer-a"]
+    : b.pal.kit("mc-prop-keyaki-a")
+      ? ["mc-prop-keyaki-a", "mc-prop-keyaki-b", "mc-prop-ginkgo-big-a", "mc-prop-blossom-a", "mc-prop-blossom-b", "mc-prop-conifer-a"]
+      : ["mc-prop-blossom-a", "mc-prop-blossom-b", "mc-prop-ginkgo-a", "mc-prop-ginkgo-b", "mc-prop-street-tree-a", "mc-prop-conifer-a"];
   let n = 0;
   for (let tries = 0; tries < 80 && n < Math.max(4, Math.floor(w * h / 28)); tries++) {
     const x = x0 + Math.floor(r() * (w - 1)), y = y0 + 2 + Math.floor(r() * Math.max(1, h - 3));
@@ -203,7 +210,10 @@ function roadsideVerge(b: Board, r: () => number, y0: number, y1: number) {
       if (kind === "garden") {
         const cx = lx0 + Math.floor((ix1 - lx0) / 2);
         for (let y = y0; y <= y1; y++) for (const X of [cx, cx + 1]) if (X <= ix1) paveAt(X, y);   // 보도에서 드는 오솔길
-        const big = h >= 6 ? ["mc-prop-park-tree-a", "mc-prop-keyaki-a", "mc-prop-keyaki-b", "mc-prop-ginkgo-big-a"] : h >= 5 ? ["mc-prop-keyaki-a", "mc-prop-keyaki-b", "mc-prop-ginkgo-big-a"] : ["mc-prop-blossom-a", "mc-prop-blossom-b", "mc-prop-ginkgo-a"];
+        const compactTrees = b.pal.kit("mc-prop-kr-street-zelkova-s")
+          ? ["mc-prop-kr-street-zelkova-s", "mc-prop-kr-street-ginkgo-s", "mc-prop-kr-street-pine"]
+          : ["mc-prop-blossom-a", "mc-prop-blossom-b", "mc-prop-ginkgo-a"];
+        const big = h >= 6 ? ["mc-prop-park-tree-a", "mc-prop-keyaki-a", "mc-prop-keyaki-b", ...(b.pal.kit("mc-prop-kr-zelkova-a") ? ["mc-prop-kr-zelkova-a", "mc-prop-kr-ginkgo-autumn", "mc-prop-kr-cherry-spring"] : ["mc-prop-ginkgo-big-a"])] : h >= 5 ? ["mc-prop-keyaki-a", "mc-prop-keyaki-b", ...(b.pal.kit("mc-prop-kr-zelkova-a") ? ["mc-prop-kr-zelkova-a", "mc-prop-kr-ginkgo-autumn", "mc-prop-kr-cherry-spring"] : ["mc-prop-ginkgo-big-a"])] : compactTrees;
         tryProp(big, lx0, cx - 1, y1, ["park"], 0);
         tryProp(big, cx + 2, ix1, y1, ["park"], 0);
         if (h >= 5) for (let X = lx0; X + 1 <= ix1; X += 2) if (X + 1 < cx || X > cx + 1) b.prop(pick(r, ["mc-prop-hedge-a", "mc-prop-hedge-b"]), X, y0, ["park"]);
@@ -374,7 +384,7 @@ export function composeModernCityStreet(spec: MCStreetSpec, pal: MCPalette): MCS
     for (const gx of [...(gaps.get(k) ?? []), k.x1 + 1]) {
       const to = gx - 1;
       const lm = lmX >= from && lmX + 5 <= to && landmarkType ? { type: landmarkType, x: lmX } : undefined;
-      if (to - from + 1 >= 4) frontage(b, r, from, to, k.accessY, k.accessY - k.y0, counts, queue, wishes, lm);
+      if (to - from + 1 >= 4) frontage(b, r, from, to, k.accessY, k.accessY - k.y0, counts, queue, wishes, lm, Boolean(district.korean));
       if (gx <= k.x1) exitGaps.push({ x: gx, accessY: k.accessY });
       from = gx + 5;
     }
@@ -486,7 +496,7 @@ export function composeModernCityStreet(spec: MCStreetSpec, pal: MCPalette): MCS
   ];
   const rotatedMix = DEFAULT_MODERN_CAR_MIX.map((_, i) => DEFAULT_MODERN_CAR_MIX[(i + Math.abs(seed)) % DEFAULT_MODERN_CAR_MIX.length]!);
   const transit = {
-    routes: autoTrafficRoutes(roadBands, { width: W, height: H }, {
+    routes: spec.traffic === false ? [] : autoTrafficRoutes(roadBands, { width: W, height: H }, {
       vehicles: rotatedMix,
       busVehicle: "mc-veh-bus-a",
       drive: "right",

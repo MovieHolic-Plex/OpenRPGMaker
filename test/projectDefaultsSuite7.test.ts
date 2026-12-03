@@ -154,6 +154,7 @@ describe("mapRole", () => {
     describe("map role", () => {
       it("accepts only known kinds", () => {
         expect(isMapRoleKind("town")).toBe(true);
+        expect(isMapRoleKind("world")).toBe(true);
         expect(isMapRoleKind("castle")).toBe(false);
         expect(isMapRoleKind(undefined)).toBe(false);
       });
@@ -173,6 +174,9 @@ describe("mapRole", () => {
         expect(runTool(ctx as never, "set_map_properties", { mapId, mapRole: "dungeon" }).ok).toBe(true);
         expect(ctx.project.maps[mapId]!.mapRole).toBe("dungeon");
         expect(runTool(ctx as never, "set_map_properties", { mapId, mapRole: "castle" }).ok).toBe(false);
+        expect(runTool(ctx as never, "set_map_properties", { mapId, mapRole: "world" }).ok).toBe(true);
+        expect(ctx.project.maps[mapId]!.mapRole).toBe("world");
+        expect(ctx.project.maps[mapId]!.bgm).toMatchObject({ mode: "custom", resourceId: "oprn-bgm-world-field" });
         expect(runTool(ctx as never, "set_map_properties", { mapId, mapRole: "auto" }).ok).toBe(true);
         expect(ctx.project.maps[mapId]!.mapRole).toBeUndefined();
       });
@@ -302,13 +306,16 @@ describe("mapRole", () => {
       });
     });
     describe("자료집 AI 적 생성", () => {
-      it("목록 안 id 는 그대로, 목록 밖 id 는 이름 조각으로, 그래도 없으면 슬라임으로", () => {
+      it("목록 안 id 는 그대로, 목록 밖 id 는 이름 조각으로, 그래도 없으면 비슬라임 표준 도트 몬스터로 결정적 폴백", () => {
         expect(parseGeneratedRecord("enemy", '{"name":"서슬 늑대","monsterResourceId":"generated-enemy-wolf-grey"}').monsterResourceId)
           .toBe("generated-enemy-wolf-grey");
         expect(parseGeneratedRecord("enemy", '{"name":"동굴 박쥐","monsterResourceId":"bat"}').monsterResourceId)
           .toMatch(/^generated-enemy-bat/);
+        const fallback = parseGeneratedRecord("enemy", '{"name":"이름없는 것","monsterResourceId":"quux"}').monsterResourceId;
+        expect(PIXEL_ENEMY_PORTRAIT_URLS[fallback!]).toBeTruthy();
+        expect(fallback).not.toBe("generated-enemy-slime-green");
         expect(parseGeneratedRecord("enemy", '{"name":"이름없는 것","monsterResourceId":"quux"}').monsterResourceId)
-          .toBe("generated-enemy-slime-green");
+          .toBe(fallback);
       });
     });
     describe("몬스터 그림 생성 금지", () => {

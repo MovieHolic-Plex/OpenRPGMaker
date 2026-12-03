@@ -20,6 +20,30 @@ import type { FieldSpawnDef } from "./project";
 import type { RoguelikeRunCondition } from "../roguelikeRun";
 import type { RelationshipCondition, RelationshipState } from "../relationshipState";
 import type { EmoteKind } from "@/project/emotes";
+import type {
+  ActionGaugeStyle,
+  DocumentStyle,
+  ImpactFrameFlashColor,
+  ImpactFramePreset,
+  LocationBannerTheme,
+  PushPullDirection,
+  PushPullMode,
+  SpeechBubbleMood,
+  StringVariableOp,
+} from "@/project/expansionCommands";
+import type {
+  BossIntroTheme,
+  CrisisCountdownMode,
+  CrisisCountdownStyle,
+  InspectHotspotItem,
+  LockPuzzleMode,
+  ProjectileStyle,
+  ScrollBackdropStyle,
+  ToastTone,
+  VisionConeColor,
+  VisionConeMode,
+} from "@/project/expansionCommandsV3";
+import type { FloatingTextTone } from "@/project/floatingText";
 import type { PixelFxSpec } from "./database";
 
 
@@ -622,6 +646,179 @@ export type Command =
   | { kind: "showAnimation"; target: ShowAnimationTarget; animationId: BattleAnimationId; wait?: boolean }
   // 정수리 이모트: 대사창을 열지 않고 감정만 보여준다. emote 어휘는 @/project/emotes 가 소유한다.
   | { kind: "showEmote"; target: EmoteTarget; emote: EmoteKind; durationMs?: number }
+  // 머리 위 문구 표시: 대사창을 열지 않고 인물·칸 위에 짧은 팝업 문구(+1 약초, 열쇠 필요 등)를 띄운다.
+  | {
+      kind: "floatingText";
+      text: string;
+      target: ShowAnimationTarget;
+      tone?: FloatingTextTone;
+      durationMs?: number;
+      wait?: boolean;
+    }
+  // 2차 확장 이벤트 커맨드 8종
+  | {
+      kind: "setStringVariable";
+      stringVariableId: string;
+      op: StringVariableOp;
+      value?: string;
+    }
+  | {
+      kind: "inputText";
+      stringVariableId: string;
+      prompt?: string;
+      placeholder?: string;
+      defaultValue?: string;
+      maxLength?: number;
+      allowCancel?: boolean;
+      cancelSwitchId?: string;
+    }
+  | {
+      kind: "readDocument";
+      title: string;
+      subtitle?: string;
+      style?: DocumentStyle;
+      pages: string[];
+    }
+  | {
+      kind: "actionGauge";
+      label: string;
+      durationMs?: number;
+      style?: ActionGaugeStyle;
+      allowCancel?: boolean;
+      resultSwitchId?: string;
+    }
+  | {
+      kind: "locationBanner";
+      title: string;
+      eyebrow?: string;
+      subtitle?: string;
+      theme?: LocationBannerTheme;
+      durationMs?: number;
+      wait?: boolean;
+    }
+  | {
+      kind: "speechBubble";
+      text: string;
+      target: ShowAnimationTarget;
+      mood?: SpeechBubbleMood;
+      durationMs?: number;
+      wait?: boolean;
+    }
+  | {
+      kind: "pushPullObject";
+      targetEventId?: string;
+      mode?: PushPullMode;
+      direction?: PushPullDirection;
+      steps?: number;
+      speed?: number;
+      passabilityCheck?: boolean;
+      successSwitchId?: string;
+      goalX?: number;
+      goalY?: number;
+      goalSwitchId?: string;
+      wait?: boolean;
+    }
+  | {
+      kind: "impactFrame";
+      preset?: ImpactFramePreset;
+      hitstopMs?: number;
+      flashColor?: ImpactFrameFlashColor;
+      shakeIntensity?: number;
+      durationMs?: number;
+      wait?: boolean;
+    }
+  | {
+      kind: "inspectHotspot";
+      title: string;
+      subtitle?: string;
+      hotspots: InspectHotspotItem[];
+      allowCancel?: boolean;
+      completedSwitchId?: string;
+    }
+  | {
+      kind: "combinationLock";
+      prompt?: string;
+      mode?: LockPuzzleMode;
+      answer: string;
+      allowCancel?: boolean;
+      successSwitchId?: string;
+    }
+  | {
+      kind: "characterLeap";
+      target: EmoteTarget;
+      dx: number;
+      dy: number;
+      heightPx?: number;
+      durationMs?: number;
+      passabilityCheck?: boolean;
+      dustEffect?: boolean;
+      wait?: boolean;
+    }
+  | {
+      kind: "throwProjectile";
+      from: EmoteTarget;
+      to: ShowAnimationTarget;
+      style?: ProjectileStyle;
+      arcHeightPx?: number;
+      durationMs?: number;
+      hitSwitchId?: string;
+      wait?: boolean;
+    }
+  | {
+      kind: "toastNotification";
+      title: string;
+      subtitle?: string;
+      tone?: ToastTone;
+      durationMs?: number;
+      grantItemId?: string;
+      grantCount?: number;
+      grantGold?: number;
+      wait?: boolean;
+    }
+  | {
+      kind: "bossIntroCard";
+      title: string;
+      epithet?: string;
+      subtitle?: string;
+      theme?: BossIntroTheme;
+      durationMs?: number;
+      wait?: boolean;
+    }
+  | {
+      kind: "radialChoiceWheel";
+      prompt?: string;
+      upLabel: string;
+      rightLabel: string;
+      downLabel?: string;
+      leftLabel?: string;
+      variableId: string;
+      allowCancel?: boolean;
+    }
+  | {
+      kind: "scrollingText";
+      heading?: string;
+      body: string;
+      backdrop?: ScrollBackdropStyle;
+      speedPxPerSec?: number;
+      skippable?: boolean;
+    }
+  | {
+      kind: "visionCone";
+      targetEventId?: string;
+      mode?: VisionConeMode;
+      rangeTiles?: number;
+      angleDeg?: number;
+      color?: VisionConeColor;
+      detectedSwitchId?: string;
+    }
+  | {
+      kind: "crisisCountdown";
+      mode?: CrisisCountdownMode;
+      label?: string;
+      durationSec?: number;
+      style?: CrisisCountdownStyle;
+      expireSwitchId?: string;
+    }
   // 동영상 리소스는 아직 ResourceKind 에 없다(다른 레인이 확장 중) — 지금은 리소스 id 문자열만 받는다.
   | { kind: "playMovie"; resourceId: string; wait?: boolean; skippable?: boolean }
   | {

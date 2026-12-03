@@ -32,13 +32,22 @@ export function resolveScarloxyPeopleCharsetUrl(resourceId: string): string | nu
   return asset ? `/${asset.path}` : null;
 }
 
+function normalizeScarloxyAge(age: string | null): CharsetAge | undefined {
+  if (age === "child" || age === "youth" || age === "middle" || age === "elder") return age;
+  if (age === "adult") return "middle";
+  return undefined;
+}
+
 /** 조수가 이름·직업·외형으로 찾는 라벨(charsetSemantics 에 합쳐진다). 외형 문장은 명단의 desc. */
-export const SCARLOXY_PEOPLE_CHARSET_SEMANTICS: readonly CharsetSemanticEntry[] = CHARACTERS.map((c) => ({
-  textureKey: `tex_oprn_charset_scarloxy_people${c.sheet}`,
-  characterIndex: c.index,
-  label: c.name,
-  ...(c.gender ? { gender: c.gender } : {}),
-  ...(c.age ? { age: c.age } : {}),
-  tags: [...new Set([c.name, c.genre, c.role, c.id, ...c.tags])],
-  appearance: c.desc,
-}));
+export const SCARLOXY_PEOPLE_CHARSET_SEMANTICS: readonly CharsetSemanticEntry[] = CHARACTERS.map((c) => {
+  const age = normalizeScarloxyAge(c.age);
+  return {
+    textureKey: `tex_oprn_charset_scarloxy_people${c.sheet}`,
+    characterIndex: c.index,
+    label: c.name,
+    ...(c.gender ? { gender: c.gender } : {}),
+    ...(age ? { age } : {}),
+    tags: [...new Set([c.name, c.genre, c.role, c.id, ...c.tags])],
+    appearance: c.desc,
+  };
+});

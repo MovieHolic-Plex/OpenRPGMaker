@@ -646,8 +646,7 @@
   color: var(--text-3);
 }
 
-.palette-tile-tip,
-.palette-hover-caption {
+.palette-tile-tip {
   position: fixed;
   z-index: 80;
   margin: 0;
@@ -662,13 +661,7 @@
   white-space: nowrap;
 }
 
-.palette-hover-caption {
-  background: var(--accent-muted);
-  color: var(--accent);
-}
-
-.palette-tile-tip[hidden],
-.palette-hover-caption[hidden] {
+.palette-tile-tip[hidden] {
   display: none;
 }
 
@@ -714,3 +707,33 @@
 }
 .palette-frequent-star.is-on { color: var(--accent); }
 .palette-recent-tile { position: relative; }
+
+/* ── 방향 C(2026-11-30, 시안 mock-C.png) ─────────────────────────────────────────────
+   머리 줄 「바닥 타일」 + 검색·⋯ · 칩 한 줄(가로 스크롤, 고른 칩은 진한 채움) · 자주 쓰는 타일은 ⋯ 메뉴 맨 위. */
+.palette-head-title {
+  color: var(--text-2);
+  flex: 1 1 auto;
+  font: 650 12px/1 var(--font-ui);
+  min-width: 0;
+  overflow: hidden;
+  padding-left: 4px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.palette-recent-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 6px 2px;
+}
+
+.palette-more-heading {
+  color: var(--text-3);
+  font: 500 11px/1 var(--font-ui);
+}
+
+.palette-more-menu .palette-recent-tiles {
+  flex-wrap: wrap;
+  overflow: visible;
+}

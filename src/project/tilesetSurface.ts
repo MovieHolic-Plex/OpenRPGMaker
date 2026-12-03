@@ -48,7 +48,68 @@ export const SURFACES: Readonly<Record<string, SurfaceDecl>> = {
   prehistoric: { road: { tags: ["흙길", "다리"] } },
   sengoku_edo: { road: { tags: ["흙길", "돌길"] } },
   murim_wuxia: { road: { tags: ["흙길", "돌길", "산길", "청석"] } },
-  steampunk_city: { road: { tags: ["길", "도로", "보도", "포석"] } },
+  gothic_manor: { road: { tags: ["길", "포석", "판석", "흙길", "묘지 다진 흙바닥", "젖은 밤안개 성채 판석 바닥"] } },
+  farm_valley: {
+    road: { tags: ["길", "흙길", "포석", "농장 다진 흙길 오토타일 (목초지 잔디 위)", "농장 돌포석 마당 오토타일 (목초지 잔디 위)", "다진 농장 황토 흙길", "농장 마당 둥근 돌포석"] },
+    lay: [
+      { group: "fm-at-dirt-on-grass", material: "농장 다진 흙길 오토타일 (목초지 잔디 위)" },
+      { group: "fm-at-cobble-on-grass", material: "농장 돌포석 마당 오토타일 (목초지 잔디 위)" },
+    ],
+  },
+  hunter_gate: {
+    road: { tags: ["길", "도로", "광장", "헌터 협회 화강석 광장 오토타일 (도심 아스팔트 위)", "심연 던전 현무암 길 오토타일 (마정석 암반 위)", "도심 통제 구역 아스팔트 도로", "헌터 협회 광장 화강석 바닥", "차원 던전 내부 암회색 현무암 판석"] },
+    lay: [
+      { group: "hg-at-plaza-on-asphalt", material: "헌터 협회 화강석 광장 오토타일 (도심 아스팔트 위)" },
+      { group: "hg-at-slate-on-cavern", material: "심연 던전 현무암 길 오토타일 (마정석 암반 위)" },
+    ],
+  },
+  occult_zombie: {
+    road: { tags: ["길", "도로", "보도", "격리 구역 보도블록 오토타일 (골목 아스팔트 위)", "신당 황토 마당 오토타일 (골목 아스팔트 위)", "음산한 골목 젖은 아스팔트 바닥", "격리 구역 회색 보도블록 바닥", "무당집 뒷산 황토 마당 바닥"] },
+    lay: [
+      { group: "oz-at-pave-on-asphalt", material: "격리 구역 보도블록 오토타일 (골목 아스팔트 위)" },
+      { group: "oz-at-earth-on-asphalt", material: "신당 황토 마당 오토타일 (골목 아스팔트 위)" },
+    ],
+  },
+  steampunk_city: {
+    road: {
+      tags: [
+        "길",
+        "도로",
+        "보도",
+        "포석",
+        "그을음 낀 빅토리아 화강암 포석",
+        "헤링본 적벽돌 광장 포장",
+        "화강암 연석 포석길 (공원 잔디 위)",
+        "화강암 연석 포석길 (석탄재 마당 위)",
+        "빅토리아 적벽돌 광장 (화강암 포석 위)",
+        "석탄재 공업 오솔길 (공원 잔디 위)",
+      ],
+    },
+    lay: [
+      { group: "sp-v2-at-cobble-on-turf", material: "화강암 연석 포석길 (공원 잔디 위)" },
+      { group: "sp-v2-at-brick-on-cobble", material: "빅토리아 적벽돌 광장 (화강암 포석 위)" },
+    ],
+  },
+  cyberpunk_city: {
+    road: {
+      tags: [
+        "도로",
+        "길",
+        "보도",
+        "포석",
+        "사이버 폴리머 보도 판석",
+        "젖은 도심 아스팔트 도로",
+        "구룡 뒷골목 노후 콘크리트 판석",
+        "사이버 보도 연석 오토타일 (젖은 아스팔트 바탕)",
+        "구룡 골목 콘크리트 오토타일 (젖은 아스팔트 바탕)",
+        "메가코프 기하 광장 타일 오토타일 (사이버 보도 바탕)",
+      ],
+    },
+    lay: [
+      { group: "cp-v1-at-sidewalk-on-tarmac", material: "사이버 보도 연석 오토타일 (젖은 아스팔트 바탕)" },
+      { group: "cp-v1-at-alley-on-tarmac", material: "구룡 골목 콘크리트 오토타일 (젖은 아스팔트 바탕)" },
+    ],
+  },
   pirate_isles: {
     road: { tags: ["길", "포석", "부두", "방파제"] },
     lay: [{ group: "pi-at-sandpath", material: "packed sand village path autotile sheet over grass, 47 varia" }, { group: "pi-at-path", material: "packed dirt jungle path autotile sheet over grass, 47 varian" }],
@@ -71,7 +132,7 @@ export const SURFACES: Readonly<Record<string, SurfaceDecl>> = {
     ],
   },
   joseon_baram: {
-    road: { tags: ["road64", "road16", "fld_trail32", "slab_edge16", "slab", "slab_dirt"] },
+    road: { tags: ["road64", "road16", "fld_trail32", "slab_edge16", "slab", "slab_dirt", "흙길", "돌길", "도로"] },
     stairs: { tags: ["in_stairs_wood_3", "in_stairs_wood_2", "in_stairs_stone_3", "in_stairs_down", "bank_stairs"] },
     lay: [
       { group: "jb_road64_autotile", material: "조선 흙길 (4변형)" }, { group: "jb_road16_autotile", material: "조선 흙길" },

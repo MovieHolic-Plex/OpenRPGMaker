@@ -8,6 +8,7 @@ import { bindSpaceBlueprintToolLookup } from "@/editor/spacePresetCatalog";
 import { MAP_EMPTINESS_TOOLS } from "./mapEmptiness";
 import { OPENING_ANIMATIC_TOOLS } from "./openingAnimaticTools";
 import { OPENING_DIRECTOR_TOOLS } from "./openingDirectorTools";
+import { OPENING_3D_TOOLS } from "./opening3dTools";
 import { OPENING_STAGE_TOOLS } from "./openingStageTools";
 import { MUSIC_AUTHORING_TOOLS } from './musicAuthoringTools';
 import { NPC_PATROL_TOOLS } from './npcPatrolTools';
@@ -81,6 +82,7 @@ import { MYSTERY_CASE_TOOLS } from "./mysteryCaseTool";
 import { NARRATIVE_HORROR_TEMPLATE_TOOLS } from "./narrativeHorrorTemplateTools";
 import { CUTSCENE_ART_TOOLS } from "./cutsceneArtTools";
 import { WORLD_TERRAIN_TOOLS } from "./worldTerrainTools";
+import { AUTHOR_WORLD_MAP_TOOL } from "./authorWorldMapTool";
 import { WORLD_VARIANT_TOOLS } from "./worldVariantTools";
 import { WORLD_ATLAS_TOOLS } from "./worldAtlasTools";
 import { WORLDMAP_ICON_TOOLS } from "./worldmapIconTools";
@@ -94,6 +96,7 @@ import { LIFE_FLOWER_TOOLS } from "./lifeFlowerTools";
 import { GENRE_DEVICE_TOOLS } from "./genreDeviceTools";
 import { LIGHTING_TOOLS } from "./lightingTools";
 import { ACTION_TOOLS } from "./actionTools";
+import { FIELD_COMMAND_TOOLS } from "./fieldCommandTools";
 import { PROJECT_WIKI_TOOLS } from "./projectWikiTools";
 import { MAP_TOOLS } from "./mapTools";
 import { LAYER_TOOLS } from "./layerTools";
@@ -106,6 +109,7 @@ import { GENRE_LOCK_TOOLS } from "./genreLockTools";
 import { WILD_ROUTE_TOOLS } from "./wildRouteTool";
 import { PALETTE_PRESET_TOOLS } from "./palettePresetTools";
 import { PLAY_TOOLS } from "./playTools";
+import { QA_TOOLS } from "./qaTools";
 import { PLACEMENT_TOOLS } from "./placementTools";
 import { QUERY_TOOLS } from "./queryTools";
 import { QUEST_TOOLS } from "./questTools";
@@ -138,9 +142,13 @@ import { WIZARDING_WORLD_TOOLS } from "./wizardingWorldTools";
 import { PIRATE_ISLES_TOOLS } from "./pirateIslesTools";
 import { SENGOKU_EDO_TOOLS } from "./sengokuEdoTools";
 import { MURIM_WUXIA_TOOLS } from "./murimWuxiaTools";
+import { FARM_VALLEY_TOOLS } from "./farmValleyTools";
+import { HUNTER_GATE_TOOLS } from "./hunterGateTools";
+import { OCCULT_ZOMBIE_TOOLS } from "./occultZombieTools";
 import { JOSEON_DOOR_TOOLS } from "./joseonInteriorLink";
 import { SKY_ISLAND_TOOLS } from "./skyIslandTools";
 import { STEAMPUNK_CITY_TOOLS } from "./steampunkCityTools";
+import { CYBERPUNK_CITY_TOOLS } from "./cyberpunkCityTools";
 import { SF_STATION_TOOLS } from "./sfStationTools";
 import { WASTELAND_TOOLS } from "./wastelandTools";
 import { GOTHIC_PLACE_TOOLS } from "./gothicPlaceTools";
@@ -204,7 +212,6 @@ import { TILESET_CHANGE_TOOLS } from "./tilesetChangeTools";
 import { STORE_TOOLS } from "./storeTools";
 import { STORE_ICON_TOOLS } from "./storeIconTools";
 import { TIMED_ESCAPE_TOOLS } from "./timedEscapeTools";
-import { OBJECT_GEN_TOOLS } from "./objectGenTool";
 import { SCENE_SETTING_TOOLS } from "./sceneSettingTools";
 import { withoutClosedLifeTools } from "./lifeSimClosure";
 
@@ -337,12 +344,18 @@ export const TOOL_REGISTRY: readonly ToolDefinition[] = withoutClosedLifeTools(t
   ...withDomain(SENGOKU_EDO_TOOLS, "tile"),
   // 무림 강호(murim_wuxia) 야외 구성(명문정파 본산·강호 객잔 거리·죽림 은거지·무관·강남 사합원·마교 총단)과 건물 문 ↔ 실내 이음. murim_wuxia 맵에서만 동작한다.
   ...withDomain(MURIM_WUXIA_TOOLS, "tile"),
+  // 농장·목장(farm_valley)·헌터 게이트(hunter_gate)·K-오컬트 좀비(occult_zombie) 결정론 구성기 및 건물 문 ↔ 실내 이음.
+  ...withDomain(FARM_VALLEY_TOOLS, "tile"),
+  ...withDomain(HUNTER_GATE_TOOLS, "tile"),
+  ...withDomain(OCCULT_ZOMBIE_TOOLS, "tile"),
   // 조선(joseon_baram) 등록 장소 마을·도성의 건물 문 ↔ 실내 방 이음(문 표 src/project/defaults/joseonDoors.json). 조선 칩셋 맵에서만 동작한다.
   ...withDomain(JOSEON_DOOR_TOOLS, "tile"),
   // 하늘섬(sky_island) 구성기 — 마을·신전 섬·비공정 부두·섬 사슬·실내 방 한 장(섬·건물·다리·소품, 도달 검사)과 건물 문 ↔ 실내 이음. sky_island 맵에서만 동작한다.
   ...withDomain(SKY_ISLAND_TOOLS, "tile"),
   // 스팀펑크 도시(steampunk_city) 구성기 — 거리·공장역·운하 부두·실내 여섯 가지를 한 번에 짓고(배치·통행은 구성기), 건물 문 ↔ 실내를 잇는다.
   ...withDomain(STEAMPUNK_CITY_TOOLS, "tile"),
+  // 사이버펑크 네온 시티(cyberpunk_city) 구성기 — 네온 대로·야시장·구룡 뒷골목·메가코프 광장·운하 부두·사이버 몰을 짓고 건물 문 ↔ 실내를 잇는다.
+  ...withDomain(CYBERPUNK_CITY_TOOLS, "tile"),
   // JRPG 한 고장 분량 — 마을 집 문 ↔ 여관·상점·장로 실내, 가장자리 ↔ 가도(보이는 적·상자), 가도 끝 ↔ 던전(중간 보스·수호자)을 하위 도구로 잇는다.
   ...withDomain(JRPG_VOLUME_TOOLS, "tile"),
   // 크로노 트리거·FF6 한 장 — 거점 장면 + 실내·장면·던전 갈래 + NPC·퀘스트·사건 컷신·시간의 문을 하위 도구로 묶는다.
@@ -377,6 +390,7 @@ export const TOOL_REGISTRY: readonly ToolDefinition[] = withoutClosedLifeTools(t
   ...withDomain(TERRAIN_TOOLS, "map"),
   ...withDomain(MAP_LOCATION_TOOLS, "map"),
   ...withDomain(ACTION_TOOLS, "map"),
+  ...withDomain(FIELD_COMMAND_TOOLS, "map"),
   ...withDomain(MAP_GEN_TOOLS, "map").map(retireEasyRpgGenerator),
   ...withDomain(WILD_ROUTE_TOOLS, "map"),
   ...withDomain(EVENT_TOOLS, "event"),
@@ -410,6 +424,7 @@ export const TOOL_REGISTRY: readonly ToolDefinition[] = withoutClosedLifeTools(t
   ...withDomain(NARRATIVE_HORROR_TEMPLATE_TOOLS, "event"),
   ...withDomain(CUTSCENE_ART_TOOLS, "event"),
   ...withDomain(WORLD_TERRAIN_TOOLS, "world"),
+  AUTHOR_WORLD_MAP_TOOL,
   ...withDomain(WORLD_VARIANT_TOOLS, "world"),
   ...withDomain(WORLD_ATLAS_TOOLS, "world"),
   ...withDomain(WORLDMAP_ICON_TOOLS, "world"),
@@ -457,7 +472,6 @@ export const TOOL_REGISTRY: readonly ToolDefinition[] = withoutClosedLifeTools(t
   ...TILESET_CHANGE_TOOLS,
   ...STORE_TOOLS,
   ...STORE_ICON_TOOLS,
-  ...OBJECT_GEN_TOOLS,
   ...TILE_ASSEMBLY_GUIDE_TOOLS,
   ...INTERIOR_PLACEMENT_TOOLS,
   ...KIT_AREA_TOOLS,
@@ -490,6 +504,7 @@ export const TOOL_REGISTRY: readonly ToolDefinition[] = withoutClosedLifeTools(t
   ...withDomain(CINEMATIC_TOOLS, "system"),
   ...withDomain(OPENING_ANIMATIC_TOOLS, "system"),
   ...withDomain(OPENING_DIRECTOR_TOOLS, "system"),
+  ...withDomain(OPENING_3D_TOOLS, "system"),
   ...withDomain(OPENING_STAGE_TOOLS, "system"),
   ...withDomain(MUSIC_AUTHORING_TOOLS, 'system'),
   ...withDomain(GAME_SYSTEM_AUTHORING_TOOLS, 'system'),
@@ -514,6 +529,7 @@ export const TOOL_REGISTRY: readonly ToolDefinition[] = withoutClosedLifeTools(t
   ...withDomain(ORIGINAL_MUSIC_TOOLS, 'system'),
   ...withDomain(EXPORT_TOOLS, "system"),
   ...withDomain(PLAY_TOOLS, "system"),
+  ...withDomain(QA_TOOLS, "system"),
   ...withDomain(QUERY_TOOLS, "map"),
   ...MAP_EMPTINESS_TOOLS,
   // Documentation tools belong to the system domain for explicitly scoped callers.

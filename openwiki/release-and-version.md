@@ -8,12 +8,12 @@
 
 | 축 | 현재 값 | 무엇의 약속인가 | 정본 위치 |
 |---|---|---|---|
-| **앱 버전** | `0.1.0` | 도구 OPRN Studio 자체의 릴리스 | `package.json` → 빌드가 주입 |
+| **앱 버전** | `package.json` 기준(현재 `0.469.0`) | 도구 OPRN Studio 자체의 릴리스 | `package.json` → 빌드가 주입 |
 | 프로젝트 문서 스키마 | `SCHEMA_VERSION` = 4 | 저장 파일 포맷 호환 | `src/project/types/base.ts`, `projects.schema_version` |
-| 로컬 스토어 포맷 | 설계 중 | SQLite 레이아웃 | `docs/superpowers/specs/2026-09-15-oprn-local-sqlite-store-design.md` (`meta.format_version`) |
+| 로컬 스토어 포맷 | SQLite 정본(`meta.format_version`) | SQLite 레이아웃 | [storage-retirement.md](storage-retirement.md) |
 | 발행 게임 버전 | 자동 `1.0` → `1.1` … | **사용자가 만든 게임**의 릴리스 | 스토어 게임은 스토어 서버가 매긴다(`store_game_versions`). 발행 대화상자의 버전 칸은 비우면 자동, 적으면 그 번호 (`src/editor/panels/publishingDialog.ts`) |
 
-앱 `0.1.0` 과 게임 `1.0` 은 다른 물건이다. 앱 버전을 올렸다고 사용자 게임 버전이 바뀌지 않는다.
+앱 버전(예: `0.469.0`)과 게임 버전(`1.0`)은 다른 물건이다. 앱 버전을 올렸다고 사용자 게임 버전이 바뀌지 않는다. 아래 빌드 식별자·절차 예시의 `0.1.0`/`0.2.0` 은 형식 설명용 예시다.
 
 ### 스토어 「바로 플레이」 게임 판본 (2026-10-23)
 
@@ -22,7 +22,7 @@
 - 판본마다 내용 해시·시각·「무엇이 바뀌었나」(맵·이벤트·캐릭터 더함/바꿈/뺌 — `src/project/storeGameRelease.ts` `projectChangeSummary`, 글은 작가가 고친다)를 남긴다.
 - 판본 폴더 `<게임 호스트>/<slug>/<판본>/` 는 한 번 쓰면 바뀌지 않는다(DB 트리거 + 디스크 원자 이름 바꾸기). 옛 판본도 계속 플레이할 수 있고, 「지금 판본」 되돌리기는 버튼 하나다.
 - 세이브는 게임+판본 이름(`oprn-export:store:<slug>@<판본>`)에 둔다. 새 판본을 처음 열 때 옛 판본 세이브가 있으면 호환 안내와 함께 이어서 할지 묻는다(`src/player/storeGameHost.ts`).
-- 서버 계약은 비공개 저장소 OpenRPGMaker-store `src/games.ts`, 데모 게시는 `npm run store:publish-game`(`openwiki/asset-store.md` 「바로 플레이 게임」).
+- 서버 계약은 비공개 저장소 OpenRPGMaker-store (src/games.ts), 데모 게시는 `npm run store:publish-game`(`openwiki/asset-store.md` 「바로 플레이 게임」).
 
 ## 릴리스 버전은 왜 매 머지가 아닌가
 
@@ -182,35 +182,40 @@ DISPLAY=:78 xwininfo -root -tree | grep -i oprn   # 1272x766 창이 잡히면 �
   true single binary 가 아니라 NSIS 자동 해제 래퍼다. 2026-11-24 부터 기본 다운로드는 설치판이고 portable 은 보조다
   (위 «윈도우 기본 다운로드는 NSIS 설치판이다»). 폴더째 쓸 일이 있으면 로컬에서 `--win zip` 을 따로 준다.
 
-### 순수 Node ESM AI 워커 (`dist-electron/ai-worker.mjs`) — Bun 실행파일·`pi_natives` 제거 (2026-11-28, 옛 방식은 2026-11-26)
+### 순수 Node ESM AI 워커 (dist-electron/ai-worker.mjs) — Bun 실행파일·`pi_natives` 제거 (2026-11-28, 옛 방식은 2026-11-26)
 
 2026-11-28 부터 `@oh-my-pi/*` 의존성을 완전히 제거하고 공식 `@earendil-works/pi-ai` · `@earendil-works/pi-agent-core` 로 이관했다.
-앱의 채팅·Pi 실행은 `scripts/build-ai-worker.ts` 가 `esbuild` 로 묶은 단일 ESM 번들 **`dist-electron/ai-worker.mjs`** (약 30MB, 플랫폼 공용) 가 한다.
+앱의 채팅·Pi 실행은 `scripts/build-ai-worker.ts` 가 `esbuild` 로 묶은 단일 ESM 번들 **dist-electron/ai-worker.mjs** (빌드 산출물, 약 30MB, 플랫폼 공용)가 한다.
 
 - **Bun 단일 실행파일(`oh-my-pi-worker[.exe]`, 160~166MB)과 Windows Rust 애드온(`pi_natives.win32-x64-baseline.node`, 138MB)이 완전히 사라졌다.**
-  패키징된 Electron 앱에서는 Electron 바이너리 자체(`process.execPath`, `ELECTRON_RUN_AS_NODE=1`)가 `dist-electron/ai-worker.mjs` 를 직접 실행한다 (`scripts/lib/ohMyPiPiAi.mjs`).
+  패키징된 Electron 앱에서는 Electron 바이너리 자체(`process.execPath`, `ELECTRON_RUN_AS_NODE=1`)가 빌드 산출물 dist-electron/ai-worker.mjs 를 직접 실행한다 (`scripts/lib/ohMyPiPiAi.mjs`).
   로그인은 여전히 Node 쪽 `aiAuthRuntime.ts` 라 워커 없이 된다. 개발 모드에서 소스(`scripts/oh-my-pi-worker.ts`)로 띄울 때는 `bun` 또는 `vite-node` 로 실행한다.
 - 큰 JSON(64KB 이상, 번들 타일셋·참고문서 등 154개·≈150MB)은 번들에 박지 않고 `dist-electron/worker-data/<저장소 상대 경로>` 에
   둔다. 빌드 플러그인이 그 import 를 `scripts/lib/workerData.ts` 의 `readWorkerJson()` 호출로 바꾸고, 워커는 **`import.meta.url` 옆
   `worker-data`**(또는 `OPRN_WORKER_DATA_DIR`, `process.argv[1]` 옆, `process.execPath` 옆)에서 읽는다.
-  `scripts/electron-builder.config.mjs` 는 `dist-electron/ai-worker.mjs` 와 `dist-electron/worker-data/**` 를 `asarUnpack` 한다.
+  `scripts/electron-builder.config.mjs` 는 빌드 산출물 dist-electron/ai-worker.mjs 와 `dist-electron/worker-data/**` 를 `asarUnpack` 한다.
   파일이 없으면 워커가 한 줄(«조수 워커 자료를 읽지 못했습니다(파일이 없습니다): <경로>. 앱 설치가 깨졌을 수 있습니다 …»)을 남기고
   코드 78 로 끝나며, 호스트가 그 줄을 조수 오류로 보인다.
-- 메인 프로세스의 프로젝트 코어(`dist-electron/project-core.cjs`)도 같은 폴더·같은 경로 규칙으로 큰 JSON 을 읽는다(`build-electron.mjs` 의
+- 메인 프로세스의 프로젝트 코어(빌드 산출물 dist-electron/project-core.cjs)도 같은 폴더·같은 경로 규칙으로 큰 JSON 을 읽는다(`build-electron.mjs` 의
   `externalDataJson`, `join(__dirname, "worker-data", <경로>)`). Electron 의 fs 가 `app.asar/dist-electron/worker-data` 를 풀린 폴더로 이어 준다.
   그래서 번들 타일셋 JSON 이 코어·워커에 한 벌만 있다(코어 123MB → 5.1MB). 폴더는 `build-electron.mjs` 가 처음에 비우고 코어·워커가 채운다.
   렌더러(`dist/assets`)의 JSON 은 vite 가 따로 굽는 것이라 아직 따로 있다.
-- **옛 방식(2026-09-27~11-26, 기록 보존):** `Bun.build --compile` 로 `oh-my-pi-worker[.exe]` 와 `pi_natives.*.node` 를 플랫폼별로 굽고 `linux.files`/`win.files` 로 상대 OS 바이너리를 뺐다. 이제는 플랫폼 공용 `ai-worker.mjs` 하나만 실으므로 플랫폼별 워커 제외가 필요 없다.
+- **옛 방식(2026-09-27~11-26, 기록 보존):** `Bun.build --compile` 로 `oh-my-pi-worker[.exe]` 와 `pi_natives.*.node` 를 플랫폼별로 굽고 `linux.files`/`win.files` 로 상대 OS 바이너리를 뺐다. 이제는 플랫폼 공용 ai-worker.mjs 하나만 실으므로 플랫폼별 워커 제외가 필요 없다.
 - **주의: 워커 스크립트 경로 지연 계산.** `scripts/lib/ohMyPiPiAi.mjs` 의 `startWorker()` 는 CJS 로 번들된 Electron 메인에서 `import.meta` 가 `{}` 이므로,
   `new URL("../oh-my-pi-worker.ts", import.meta.url)` 은 소스 워커 분기에서만 지연 평가한다.
-- 검증: 패키지에서 꺼낸 `dist-electron/ai-worker.mjs` 를 **빈 HOME** 으로 `ELECTRON_RUN_AS_NODE=1 electron dist-electron/ai-worker.mjs` (또는 `node dist-electron/ai-worker.mjs`) 로 띄워 `READY <port>` 가 나오는지 본다.
+- **호스트 모듈의 저장소 뿌리 (2026-11-30).** 함수 안으로 미뤄도 CJS 번들에서 `fileURLToPath(import.meta.url)` 을 부르면 그 기능이 던진다 —
+  조수의 캐릭터 만들기(`workshopGen.mjs`)가 `The "path" argument … Received undefined` 로 실패했다. 그래서 `scripts/lib/hostRepoRoot.mjs` 의
+  `hostRepoRoot(import.meta.url)` 하나로 찾는다: `OPRN_REPO_ROOT` → 모듈 URL → 둘 다 없으면 그 변수 이름을 담아 던진다. Electron 메인은
+  `OPRN_REPO_ROOT ??= app.getAppPath()` 를 정하고, 패키지에는 `tiledata/gen-kits.lock.json`·`worldmap-kit.lock.json` 을 싣는다.
+  `build-electron.mjs` 검사(`unguardedImportMetaReads`)는 최상위 읽기뿐 아니라 함수 안의 맨 읽기도 막는다 — `hostRepoRoot(…)`·존재 확인·`try` 바로 안만 통과.
+- 검증: 패키지에서 꺼낸 dist-electron/ai-worker.mjs 를 **빈 HOME** 으로 `ELECTRON_RUN_AS_NODE=1 electron dist-electron/ai-worker.mjs` (또는 `node dist-electron/ai-worker.mjs`) 로 띄워 `READY <port>` 가 나오는지 본다.
   앱 전체는 Playwright `_electron` 으로 `linux-unpacked/oprn` 을 띄워 렌더러에서
   `window.oprn.companionOrigin + "/v1/chat/completions"` 를 `x-oprn-companion-token` 헤더로 부른다.
 
 ### 필요할 때 받는 자산 (2026-11-23, app-size-2)
 
 공용 초상(`assets/shared/portraits`)과 장소 내려받기(`assets/region-references/*.oprn.json`)는 데스크톱 패키지에 다 싣지 않는다.
-`bake:demos` 다음에 `scripts/desktop-ondemand-assets.mjs` 가 그 파일을 `dist` 에서 빼고 `dist/ondemand-assets.json` 에
+`bake:demos` 다음에 `scripts/desktop-ondemand-assets.mjs` 가 그 파일을 `dist` 에서 빼고 빌드 산출물 dist/ondemand-assets.json 에
 경로마다 크기·SHA-256 과 받을 곳(`raw.githubusercontent.com/MovieHolic-Plex/OpenRPGMaker/<빌드 커밋>/public/`)을 적는다.
 앱의 `app://` 처리기는 없는 파일을 만나면 `electron/main/assetsOnDemand.ts` 로 받아 해시를 확인하고
 `<userData>/asset-cache/<sha256>.<확장자>` 에 둔다(BGM 의 `bgmOnDemand.ts` 와 같은 캐시 코드). 렌더러 주소는 그대로다.
@@ -222,6 +227,8 @@ DISPLAY=:78 xwininfo -root -tree | grep -i oprn   # 1272x766 창이 잡히면 �
 
 그다음 `scripts/desktop-png-optimize.mjs` 가 패키지에 남은 `dist` PNG 를 oxipng(고정 판, SHA-256 확인)로 무손실 재압축한다.
 저장소 원본은 그대로다(그림 해시를 쓰는 관문과 웹 빌드가 원본을 본다). 2026-11-23 실측: 초상 밖 PNG 8,860장 188.0MB → 124.7MB, RGBA 화소 차이 0.
+
+**`public/` 체크아웃·패키징 완결성 가드 (2026-12-01):** `mdc2` 셀프호스티드 러너는 잡 사이에 작업 폴더를 남기므로, `ci-fast`·`ci-related-tests` 가 남긴 `.git/info/sparse-checkout`(`!public/**`, `!*.png`, `!public/assets/shared/**`)이 `desktop-release` 로 누수되면 `public/` 전체가 빠진 359MB 패키지가 오류 없이 발행됐다(v0.478~v0.486 실측). 모든 `mdc2` 워크플로(`desktop-release`·`auto-release`·`security-audit` 포함)는 `actions/checkout` 직전에 `$GITHUB_WORKSPACE` 를 비우고(`scripts/check-self-hosted-workflows.test.mjs` 로 강제), `desktop-release.yml` 과 `scripts/release-desktop.mjs` 는 `scripts/verify-desktop-dist.mjs` 로 체크아웃 직후(`--stage checkout`: `git ls-files public/` 전부 실존)와 패키징 직전(`--stage dist`: 모든 `public/` 추적 파일이 `dist/` 또는 `ondemand-assets.json` 으로 커버 + PNG 0개 차단)을 이중 검증한다. `desktop-ondemand-assets.mjs`·`desktop-png-optimize.mjs` 도 추적 자산 누락·PNG 0개를 즉시 실패 처리한다.
 
 ## 앱 자동 업데이트 (2026-11-24, app-auto-update)
 
@@ -235,9 +242,8 @@ DISPLAY=:78 xwininfo -root -tree | grep -i oprn   # 1272x766 창이 잡히면 �
   아이콘을 누르면 중앙 업데이트 대화상자(560px)로 이번 버전의 주요 변경 사항(릴리스 노트 최대 10개 요약·전체 링크)과 진행 상태를 먼저 보여 준다.
   조수가 한가하면 「지금 업데이트」 한 번으로 창 닫기와 같은 저장(`src/main.ts` flushForClose) 뒤 바로 재시작하고, 조수가 작업 중이면 「작업 마치고 업데이트」(대화상자를 닫고 완료 시 자동 저장·재시작, 언제든 예약 취소 가능) 또는 「지금 강제로 업데이트」(작업 중단 후 즉시 저장·재시작)를 직접 고른다.
   안 누르면 앱을 끌 때 설치한다. 설정 「일반·언어」 의 「자동 업데이트」 하나로 끈다. 재시작 뒤 바뀐 점도 중앙 완료 대화상자(520px)로 한 번 안내한다.
-- 밀린 여러 버전: 업데이트는 늘 최신 한 판으로 바로 간다(`latest.yml` 이 최신만 가리킨다). 변경 내역은 GitHub 릴리스 목록(`releases?per_page=30`)에서
-  현재 판 초과·최신 이하를 모아(`summarizeReleaseNotesRange`) 버전마다 제목 줄(`## v0.425`, 새 것부터·판당 5줄·전체 40줄, 넘치면 오래된 판부터 잘림)로 보인다.
-  밀린 판이 하나면 제목 없이 옛 동작 그대로다. 못 읽으면(오프라인·속도 제한) 피드의 최신 한 판 노트가 남는다. 재시작 뒤 안내(`pending.lines`, 최대 45줄)도 같은 목록이다.
+- 밀린 여러 버전: 업데이트는 늘 최신 한 판으로 바로 간다(`latest.yml` 이 최신만 가리킨다). **이미 `ready` 상태에 들어간 뒤에도**(앱을 오래 켜 둔 사이 15~30분 주기로 새 릴리스가 여럿 쌓인 경우) 15분 자동 확인과 수동 확인이 `releases/latest` JSON 으로 더 새 판 여부를 먼저 가볍게 확인하고, 더 새 판이 있으면 기존 `ready` 에 갇히지 않고 최신 판으로 바로 갈아탄다(`shouldRefreshPreparedUpdate`). 이때 `electron-updater` 가 이전 `ready` 판 완료 시 `cacheDir/current.blockmap` 에 복사해 둔 중간 판 blockmap 을 비워(`clearStaleCachedBlockMap`), 설치된 구버전 `installer.exe` 와의 차등 체크섬 불일치(665MB 전체 재다운로드 폴백)를 막는다. 변경 내역은 GitHub 릴리스 목록(`releases?per_page=100`)에서 현재 판 초과·최신 이하를 모아(`summarizeReleaseNotesRangeDetailed`) 버전마다 제목 줄(`## v0.425`, 새 것부터·판당 5줄·전체 40줄)과 통합 버전 수·생략 버전 수(`v0.420 → v0.462 · 42개 버전 통합`)를 함께 보이고, 여러 판이면 전체 릴리스 목록 링크로 잇는다.
+  밀린 판이 하나면 제목 없이 옛 동작 그대로다. 못 읽으면(오프라인·속도 제한) 피드의 최신 한 판 노트가 남는다. 재시작 뒤 안내(`pending`, 최대 45줄·`fromVersion`·통합 버전 수 포함)도 같은 목록이다.
   e2e(`OPRN_UPDATE_E2E`)는 이 조회를 건너뛴다. 데이터 형식이 판마다 바뀌면 첫 실행 마이그레이션이 여러 판을 건너뛰어도 이어 올려야 한다(이 문서는 보장하지 않는다).
 - 버전 표시: 화면 오른쪽 아래 구석에 `v<APP_VERSION>` 이 작게(10px·투명도 .45·클릭 통과) 항상 떠 있다 — 시작 화면·편집기·플레이 공통,
   사용자 스크린샷만 봐도 판을 안다. `src/app/versionTag.ts`(testid `app-version-tag`), 진입점 `src/main.ts` 가 한 번 단다. 커밋·빌드 시각은 도움말 버전 줄·`window.__oprnVersion()`.
@@ -250,7 +256,7 @@ DISPLAY=:78 xwininfo -root -tree | grep -i oprn   # 1272x766 창이 잡히면 �
   `linux.artifactName` 을 `OPRN.Studio-${version}.${ext}` 로 고정했다. AppImage 의 차등 받기는 파일 안 blockmap 을 쓴다
   (별도 `.blockmap` 은 NSIS 만).
 - 물려주는 환경 변수: electron-updater 는 새 AppImage·NSIS 설치기를 이 실행의 `process.env` 로 띄운다. 메인이 실행 중에 쓴
-  `OPRN_OH_MY_PI_WORKER_BIN`·`OPRN_OH_MY_PI_WORKER_SCRIPT`·`OPRN_RENDERER_DIR` 는 `installAppUpdate` 가 켜질 때 값으로 돌린다
+  순수 Node ESM 워커 경로 `OPRN_OH_MY_PI_WORKER_SCRIPT`(dist-electron/ai-worker.mjs)·`OPRN_RENDERER_DIR` 및 레거시 `OPRN_OH_MY_PI_WORKER_BIN` 는 `installAppUpdate` 가 켜질 때 값으로 돌린다
   (`APP_UPDATE_RUNTIME_PATH_ENV`). 안 돌리면 AppImage 새 판이 옛 마운트의 조수 워커·렌더러를 쓰고 옛 마운트가 풀리지 않는다
   (2026-11-26 v0.419→0.420 실측). 윈도 설치판은 설치 폴더가 같아 같은 경로의 새 파일을 가리켜 드러나지 않았다.
   e2e 가 새 판 `start` 기록의 물려받은 값이 없고 경로가 자기 `resourcesPath` 안인지 본다(`linux-click-own-paths`).
@@ -258,7 +264,18 @@ DISPLAY=:78 xwininfo -root -tree | grep -i oprn   # 1272x766 창이 잡히면 �
   (`releaseAssets.mjs` `requiredUpdateAssets`, `UPDATE_FEED_SINCE` — desktop-release.yml 의 jq `feed()` 와 같은 판). 이름은 바꾸지 않고
   올린다(README 고정 이름과 겹치지 않는다). 그 전 판은 요구하지 않는다 — 옛 빌드 설정은 이 파일을 만들지 못한다.
 - 검증: CI `app-update-e2e`(`scripts/qa/app-update-e2e.mjs`)가 실제 AppImage 0.0.1 → 로컬 generic 서버 → 0.0.2 교체·재시작과
-  NSIS `latest.yml`·sha512·blockmap 을 본다. 실제 윈도 업데이트는 사람이 윈도에서 확인한다.
+  NSIS `latest.yml`·sha512·blockmap·Setup NSIS CRC32 무결성을 본다. 실제 윈도 업데이트는 사람이 윈도에서 확인한다.
+
+### 언인스톨러·손상 설치 복구 (2026-11-30)
+
+윈도 설치판(`oneClick: true`, `scripts/electron-builder.config.mjs`)은 `build/installer.nsh` 커스텀 훅으로 손상된 설치에서도 삭제·재설치가 막히지 않게 처리한다.
+
+- **잔여 프로세스 종료 (`customCheckAppRunning`·`customUnInstall`):** 자동 업데이트(`--updated`)에서는 `nsProcess::_FindProcess` 로 기존 `OPRN Studio.exe` 가 스스로 종료될 때까지 최대 3초 대기한 뒤, 남은 `OPRN Studio.exe` 를 `/T` 없이 종료한다(`/T` 트리 종료는 앱이 띄운 설치기 본인까지 사살할 수 있어 금지). 설치 폴더·`agents` 아래 잔여 프로세스는 WMI(`Get-CimInstance`) 없이 64비트 `Sysnative` PowerShell 의 `[System.Diagnostics.Process]::GetProcesses()` 로 정리하며, 모든 `nsExec::Exec` 에 `/TIMEOUT=5000`(또는 `attrib` 10000ms)을 강제해 무한 대기를 차단한다.
+- **구버전 언인스톨러 행 우회 및 손상 설치 자가 복구 (`customCheckAppRunning`·`customUnInstallCheck`):** 재설치·업그레이드 시 구버전 `Uninstall OPRN Studio.exe` 를 타임아웃 없는 `ExecWait` 로 띄우면 구버전 WMI 행이나 `SpiderBanner` 뒤 숨은 모달 `MessageBox` 에 걸릴 수 있다. 설치기는 `KeepShortcuts` 판정 직전 `UninstallString` 만 비워 구버전 언인스톨러 루프를 우회하고, 직후 `customUnInstallCheck` 에서 기존 `$INSTDIR` 를 동일 볼륨 O(1) 이름 변경(`$INSTDIR.old-<tick>`)으로 즉시 비운 뒤 정리·재부팅 예약한다. 압축 해제 직전 `${DriveSpace}` 로 여유 공간(<2,200MB)을 점검하고, 단계별 `SpiderBanner` 문구 갱신과 `%LOCALAPPDATA%\oprn-updater\install.log` 진단 로그를 남긴다.
+- **잠긴 파일 격리·재부팅 예약 (`customRemoveFiles`):** 먼저 외부 프로세스 없이 고속 `RMDir /r` 을 시도하고, 남는 파일이 있을 때만 제한 재시도(최대 3회·`attrib /TIMEOUT=10000`) 후 `%TEMP%\oprn-uninstall-pending-*` 로 격리·`/REBOOTOK` 예약한다. 자동 업데이트(`--updated`) 언인스톨러 경로도 최대 2회 원자적 재시도 후 즉시 격리 폴백한다.
+- **완전 정리 및 데이터 보호 (`customUnInit`·`OPRN_CLEAN_ARTIFACTS`):** 일반 제거 시 `HKCU\Software\Classes\oprn` 프로토콜 핸들러, `%LOCALAPPDATA%\oprn-updater`(700MB~1.4GB), 바로 가기, 임시 폴더를 정리하고, 대화형 프롬프트(또는 `--purge`/`--delete-app-data`) 선택 시 `%APPDATA%\OPRN Studio`·`%APPDATA%\oprn`·`%LOCALAPPDATA%\OPRN Studio`(에이전트 CLI)까지 제거한다. `문서\OPRN Games` 프로젝트 폴더는 절대 삭제하지 않는다.
+- **설치기 자체 제거 및 단독 복구 도구:** 기본 언인스톨러가 손상돼도 `OPRN.Studio-Setup.exe --uninstall` (완전 삭제는 `--uninstall --purge` 또는 `/UNINSTALL --purge`) 로 즉시 삭제할 수 있다. 단독 경량 복구 언인스톨러(`build/standalone-uninstaller.nsi` → `npm run build:uninstaller`, ~70KB)와 무설치 스크립트(`scripts/uninstall-oprn.ps1`·`scripts/uninstall-oprn.sh`)도 함께 제공한다.
+- **NSIS CRC32 빌드 검증:** `scripts/nsis-wine-shim/extract-uninstaller.cjs` 가 추출 직후 `FH_FLAGS_UNINSTALL` 과 CRC32(`512..crcOffset`)를 검증해, 윈도 실행 시 `"Installer integrity check has failed"` 로 깨진 언인스톨러가 릴리스에 실리지 않게 막는다 (`test/nsisUninstaller.test.mjs`).
 
 ## 커밋 메시지가 릴리스 노트의 원고다
 
@@ -281,11 +298,10 @@ DISPLAY=:78 xwininfo -root -tree | grep -i oprn   # 1272x766 창이 잡히면 �
 
 ## 아직 안 한 것
 
-- **release-please(GitHub Actions)**: 이 저장소의 Actions 는 꺼져 있어(enabled=false) 쓸 수 없다. 대신 아래 로컬 자동화가 같은 의미를 한다 — 켜게 되면 그대로 쓸 수 있다.
-  커밋 규약은 이미 있어 그대로 동작한다.
-- **업데이터·채널**: 데스크톱 패키징 뒤. stable/beta/nightly 는 프리릴리스 태그(`0.2.0-beta.1`)로 가른다.
+- **release-please 전환 여부**: GitHub Actions 는 현재 활성 상태이며 아래 `auto-release.yml` · `desktop-release.yml` 이 자체 릴리스 자동화를 수행한다. `release-please` 는 도입하지 않고 자체 스크립트(`scripts/release-auto.mjs` · `scripts/release-scheduled.mjs`)로 유지한다.
+- **릴리스 채널 분리**: 현재 단일 latest 자동 업데이트 채널만 운영한다. stable/beta/nightly 분리는 프리릴리스 태그로 확장 예정.
 - **아티팩트 매니페스트의 도구 버전**: 내보낸 플레이어(sdk-manifest.json)에 아직 앱 버전이 안 들어간다.
-- **CHANGELOG 링크**: 저장소 URL 이 정해지면 버전 제목에 compare 링크를 붙인다.
+- **CHANGELOG 링크**: 버전 제목에 compare 링크를 붙이는 작업은 미적용.
 
 ## 검증
 
@@ -381,7 +397,8 @@ npm run release:auto -- --dry-run    # 계획만 (아무것도 쓰지 않음)
 
 **사전 차단 및 자가 복구 가드 (2026-11-29):**
 - **PR 조건부 `bake:demos` 가드 (`.github/workflows/ci-fast.yml`)**: 데모·번들 타일셋(`*Tileset.json` 등)·직렬화·충돌 코어 파일을 건드린 PR 에서만 `bake-flagship-demos.mjs --no-bgm --no-cache` 를 돌려 데모 굽기 깨짐이 `main` 으로 들어오는 일을 머지 전에 막는다(무관한 일반 PR 은 0초 스킵).
-- **실패 초안 자동 복구 (`evaluateDraftRecovery` · `scripts/release-scheduled.mjs`)**: `desktop-release` 실패·디스패치 누락으로 `draft` 초안이 남아 있을 때 `hold-release` 가 없고 새 `ci-fast` 초록 `origin/main` 커밋이 감지되면(커밋 SHA 당 최대 1회) `desktop-release -f tag=<초안> -f source_ref=<mainSha>` 를 자동 디스패치해 무인 복구한다.
+- **실패 초안 자동 복구 (`evaluateDraftRecovery` · `scripts/release-scheduled.mjs`)**: `desktop-release` 실패·디스패치 누락으로 `draft` 초안이 남아 있을 때 `hold-release` 가 없고 새 `ci-fast` 초록 `origin/main` 커밋이 감지되면(커밋 SHA 당 최대 1회) `desktop-release -f tag=<초안> -f source_ref=<mainSha>` 를 자동 디스패치해 무인 복구한다. 직전 실패가 코드 오류가 아닌 셀프호스트 러너 통신 끊김(`isRunnerDisconnectJob`: 실패 스텝 0 + 러너 통신 끊김 annotation)이면 새 커밋을 기다리지 않고 초안당 최대 1회(`draft-recovery-disconnect` 마커·실패 횟수 이중 상한) 5분 회차에서 즉시 재시도한다(2026-12-02).
+- **빨간 `main` PR 생성 차단 및 뒤처진 실패 자동 PR 자가 복구 (`decideAutoRelease` · `evaluateStaleAutoReleasePrRecovery`, 2026-12-01)**: `origin/main` 의 `ci-fast` 가 이미 실패(취소 제외) 상태이면 깨진 커밋 위에 `release/next` PR 을 열지 않고 다음 회차로 보류한다. 이미 열린 `auto-release` 라벨 PR 이 실패·방치된 뒤 새 초록 `origin/main` 커밋이 들어오면(사람 PR·`hold-release`·진행 중 워크플로 없음·생성 5분 경과 확인) 자동으로 닫고 같은 회차에서 새 릴리스를 재개한다.
 
 판정만 보려면: `node scripts/release-scheduled.mjs --dry-run` (로컬, gh 인증) 또는
 `gh workflow run auto-release.yml` (수동 실행의 기본이 건조 실행이다).

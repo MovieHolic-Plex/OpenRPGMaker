@@ -1,0 +1,2900 @@
+{
+  "count": 50,
+  "kits": [
+    {
+      "kit_id": "bd-v5-bld-witch-atelier",
+      "ko_name": "버들항 세계관 건물 · 숲속 마녀의 은신 아틀리에 5×5",
+      "short_label": "마녀 은신아틀리에",
+      "pack": "I",
+      "width": 5,
+      "height": 5,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [
+        [
+          2,
+          4
+        ]
+      ],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [
+        {
+          "id": "door",
+          "dx": 2,
+          "dy": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "building",
+        "건물",
+        "마녀",
+        "은신처",
+        "아틀리에",
+        "오두막",
+        "변경용병",
+        "잿빛마녀",
+        "천년여정",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "forest",
+        "village",
+        "숲",
+        "마을"
+      ],
+      "description": "이끼 낀 급경사 지붕과 돌굴뚝 연기, 창백한 푸른 마력 창불, 약초 화분이 놓인 숲속 마녀의 은신 아틀리에(8프레임, 정문 출입).",
+      "worker": "w01_buildings_witch_guild.py"
+    },
+    {
+      "kit_id": "bd-v5-bld-mercenary-guild",
+      "ko_name": "버들항 세계관 건물 · 변방 용병·모험가 길드회관 6×5",
+      "short_label": "용병 길드회관",
+      "pack": "I",
+      "width": 6,
+      "height": 5,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [
+        [
+          3,
+          4
+        ]
+      ],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [
+        {
+          "id": "door",
+          "dx": 3,
+          "dy": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "building",
+        "건물",
+        "길드",
+        "용병길드",
+        "모험가길드",
+        "회관",
+        "변경용병",
+        "백전용병",
+        "천년여정",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "village",
+        "town",
+        "마을",
+        "도시"
+      ],
+      "description": "석조 1층 아치와 반목조 2층, 교차 쌍검 방패 문장 현판과 입구 양옆 횃불이 타오르는 미지의 이대륙 개척 용병·모험가 길드 회관(8프레임).",
+      "worker": "w01_buildings_witch_guild.py"
+    },
+    {
+      "kit_id": "bd-v5-bld-frontier-inn",
+      "ko_name": "버들항 세계관 건물 · 국경 반목조 여관·주점 6×5",
+      "short_label": "국경 여관·주점",
+      "pack": "I",
+      "width": 6,
+      "height": 5,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [
+        [
+          2,
+          4
+        ]
+      ],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [
+        {
+          "id": "door",
+          "dx": 2,
+          "dy": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "building",
+        "건물",
+        "여관",
+        "주점",
+        "선술집",
+        "inn",
+        "tavern",
+        "변경용병",
+        "천년여정",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "village",
+        "town",
+        "마을",
+        "도시"
+      ],
+      "description": "따뜻한 호박빛 격자창과 맥주통, 흔들리는 등롱과 굴뚝 연기가 피어오르는 국경 여행자 여관 겸 주점(8프레임, 정문 출입).",
+      "worker": "w01_buildings_witch_guild.py"
+    },
+    {
+      "kit_id": "bd-v5-palisade-wall-ew",
+      "ko_name": "버들항 방벽 · 개척지 통나무 목책 가로벽 3×2",
+      "short_label": "통나무 목책(가로)",
+      "pack": "L",
+      "width": 3,
+      "height": 2,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "wall",
+        "fence",
+        "목책",
+        "성책",
+        "방벽",
+        "울타리",
+        "전초기지",
+        "변경용병",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "village",
+        "camp",
+        "마을",
+        "야영"
+      ],
+      "description": "끝을 뾰족하게 깎은 굵은 통나무를 밧줄과 철띠로 엮어 세운 개척지·군영 가로 방어 목책.",
+      "worker": "w01_buildings_witch_guild.py"
+    },
+    {
+      "kit_id": "bd-v5-palisade-wall-ns",
+      "ko_name": "버들항 방벽 · 개척지 통나무 목책 세로벽 1×3",
+      "short_label": "통나무 목책(세로)",
+      "pack": "L",
+      "width": 1,
+      "height": 3,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "wall",
+        "fence",
+        "목책",
+        "성책",
+        "방벽",
+        "울타리",
+        "전초기지",
+        "변경용병",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "village",
+        "camp",
+        "마을",
+        "야영"
+      ],
+      "description": "전초기지·변경 마을 좌우 경계를 둘러싸는 세로 통나무 방어 목책.",
+      "worker": "w01_buildings_witch_guild.py"
+    },
+    {
+      "kit_id": "bd-v5-bld-mage-sanctum-tower",
+      "ko_name": "버들항 세계관 건물 · 마법사 서고·성소 원탑 4×6",
+      "short_label": "마법사 서고탑",
+      "pack": "I",
+      "width": 4,
+      "height": 6,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [
+        [
+          2,
+          5
+        ]
+      ],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [
+        {
+          "id": "door",
+          "dx": 2,
+          "dy": 5,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "building",
+        "건물",
+        "마법탑",
+        "서고",
+        "마법사협회",
+        "탑",
+        "천년여정",
+        "괴물사냥꾼",
+        "변경용병"
+      ],
+      "themes": [
+        "town",
+        "castle",
+        "ruin",
+        "도시",
+        "성",
+        "유적"
+      ],
+      "description": "청회색 슬레이트 원뿔 지붕과 황금 천구의 첨탑에서 12프레임 마력광이 맥동하는 마법사 서고·협회 원탑(정문 출입).",
+      "worker": "w02_buildings_tower_keep.py"
+    },
+    {
+      "kit_id": "bd-v5-bld-ruined-keep-watch",
+      "ko_name": "버들항 세계관 건물 · 허물어진 고대 요새 망루 5×5",
+      "short_label": "고대 요새망루",
+      "pack": "I",
+      "width": 5,
+      "height": 5,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [
+        [
+          2,
+          4
+        ]
+      ],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [
+        {
+          "id": "door",
+          "dx": 2,
+          "dy": 4,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "building",
+        "건물",
+        "요새",
+        "성채",
+        "망루",
+        "폐허",
+        "북방고성",
+        "괴물사냥꾼",
+        "천년여정",
+        "변경용병"
+      ],
+      "themes": [
+        "ruin",
+        "castle",
+        "mountain",
+        "유적",
+        "성",
+        "산"
+      ],
+      "description": "반쯤 무너진 흉벽과 담쟁이 덩굴, 아치형 철문 옆 화로 불빛이 타오르는 북방 고성·북부 유적풍 석조 요새 망루(8프레임).",
+      "worker": "w02_buildings_tower_keep.py"
+    },
+    {
+      "kit_id": "bd-v5-bld-checkpoint-gate",
+      "ko_name": "버들항 세계관 구조물 · 국경 검문소·추격대 관문 5×4",
+      "short_label": "국경 검문관문",
+      "pack": "I",
+      "width": 5,
+      "height": 4,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "structure",
+        "관문",
+        "검문소",
+        "성문",
+        "마녀사냥",
+        "통행증",
+        "변경용병",
+        "괴물사냥꾼",
+        "천년여정"
+      ],
+      "themes": [
+        "village",
+        "field",
+        "camp",
+        "마을",
+        "필드",
+        "야영"
+      ],
+      "description": "양쪽 석조·목조 경비 초소 사이로 철창살 성문이 들려 있어 가운데 통로로 통과할 수 있는 국경·마녀추격대 검문 관문(8프레임 횃불).",
+      "worker": "w02_buildings_tower_keep.py"
+    },
+    {
+      "kit_id": "bd-v5-palisade-watchtower",
+      "ko_name": "버들항 방벽 · 개척지 통나무 망루 초소 2×4",
+      "short_label": "통나무 망루초소",
+      "pack": "L",
+      "width": 2,
+      "height": 4,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "structure",
+        "망루",
+        "초소",
+        "목책",
+        "전초기지",
+        "변경용병",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "camp",
+        "village",
+        "야영",
+        "마을"
+      ],
+      "description": "사다리와 판자 전망대 위 화로 경계불이 타오르는 개척지·용병 야영지 통나무 감시 망루(8프레임).",
+      "worker": "w02_buildings_tower_keep.py"
+    },
+    {
+      "kit_id": "bd-v5-stairs-ruin-wide",
+      "ko_name": "버들항 지형구조 · 이끼 낀 고대 성소 돌계단 2×2",
+      "short_label": "고대 성소돌계단",
+      "pack": "J",
+      "width": 2,
+      "height": 2,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "star_cells": [],
+      "lower_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "stairs",
+        "계단",
+        "돌계단",
+        "성소",
+        "유적",
+        "단차",
+        "천년여정",
+        "괴물사냥꾼",
+        "변경용병"
+      ],
+      "themes": [
+        "ruin",
+        "mountain",
+        "castle",
+        "유적",
+        "산",
+        "성"
+      ],
+      "description": "양옆 낮은 소맷돌과 이끼 낀 넓은 디딤돌로 단차를 잇는 고대 유적·성소 통행 돌계단(2×2).",
+      "worker": "w02_buildings_tower_keep.py"
+    },
+    {
+      "kit_id": "bd-v5-tree-northern-pine",
+      "ko_name": "버들항 생태수목 · 북부 고원 설원 대왕전나무 3×4",
+      "short_label": "설원 대왕전나무",
+      "pack": "J",
+      "width": 3,
+      "height": 4,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "tree",
+        "나무",
+        "침엽수",
+        "전나무",
+        "설원나무",
+        "북부고원",
+        "북해군도",
+        "천년여정",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "snow",
+        "mountain",
+        "forest",
+        "설원",
+        "산",
+        "숲"
+      ],
+      "description": "짙은 청록 솔잎 층마다 하얀 만년설이 소복이 내려앉은 북부 고원·북해군도 설산 전나무(3×4).",
+      "worker": "w03_biome_trees.py"
+    },
+    {
+      "kit_id": "bd-v5-tree-autumn-birch",
+      "ko_name": "버들항 생태수목 · 여정길 황금 단풍 자작나무 3×4",
+      "short_label": "황금 단풍자작나무",
+      "pack": "J",
+      "width": 3,
+      "height": 4,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "tree",
+        "나무",
+        "단풍나무",
+        "자작나무",
+        "가을숲",
+        "낙엽",
+        "천년여정",
+        "괴물사냥꾼",
+        "변경용병"
+      ],
+      "themes": [
+        "forest",
+        "field",
+        "숲",
+        "필드"
+      ],
+      "description": "하얀 수피 줄기 위로 황금·호박빛 가을 잎사귀가 풍성하게 우거지고 금빛 낙엽이 8프레임으로 흩날리는 자작나무.",
+      "worker": "w03_biome_trees.py"
+    },
+    {
+      "kit_id": "bd-v5-tree-swamp-willow",
+      "ko_name": "버들항 생태수목 · 안개늪지 늪지 수양고목과 안개불 3×4",
+      "short_label": "늪지 수양고목",
+      "pack": "J",
+      "width": 3,
+      "height": 4,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "tree",
+        "나무",
+        "수양버들",
+        "늪지나무",
+        "고목",
+        "안개늪지",
+        "괴물사냥꾼",
+        "변경용병"
+      ],
+      "themes": [
+        "swamp",
+        "forest",
+        "늪",
+        "숲"
+      ],
+      "description": "기괴하게 뒤틀린 뿌리와 늘어진 이끼 덩굴 사이로 창백한 늪지 도깨비불이 8프레임 깜빡이는 안개늪지풍 수양고목.",
+      "worker": "w03_biome_trees.py"
+    },
+    {
+      "kit_id": "bd-v5-tree-mana-ancient",
+      "ko_name": "버들항 생태수목 · 미지의 이대륙 발광 마력고목 4×4",
+      "short_label": "발광 마력고목",
+      "pack": "J",
+      "width": 4,
+      "height": 4,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "tree",
+        "나무",
+        "신목",
+        "마력고목",
+        "발광나무",
+        "이대륙",
+        "변경용병",
+        "천년여정"
+      ],
+      "themes": [
+        "forest",
+        "ruin",
+        "숲",
+        "유적"
+      ],
+      "description": "거대한 고목 줄기의 청록 마력 수액 맥과 푸른 잎사귀 군락에서 별빛 포자가 12프레임 숨 쉬듯 피어오르는 이대륙 원시 마력고목.",
+      "worker": "w03_biome_trees.py"
+    },
+    {
+      "kit_id": "bd-v5-gallows-tree-dark",
+      "ko_name": "버들항 생태수목 · 전장 까마귀 고사목·밧줄나무 3×4",
+      "short_label": "전장 까마귀고사목",
+      "pack": "J",
+      "width": 3,
+      "height": 4,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "tree",
+        "나무",
+        "고사목",
+        "전장나무",
+        "까마귀",
+        "다크판타지",
+        "괴물사냥꾼",
+        "변경용병"
+      ],
+      "themes": [
+        "field",
+        "ruin",
+        "swamp",
+        "필드",
+        "유적",
+        "늪"
+      ],
+      "description": "잎이 다 떨어진 잿빛 고사목 가지에 끊어진 밧줄과 붉은 천 조각이 바람에 흔들리고 까마귀가 앉아 있는 전장 이정표 고목(8프레임).",
+      "worker": "w03_biome_trees.py"
+    },
+    {
+      "kit_id": "bd-v5-cliff-cave-lair",
+      "ko_name": "버들항 지형구조 · 마수 소굴 바위절벽 동굴입구 4×3",
+      "short_label": "마수 절벽동굴",
+      "pack": "J",
+      "width": 4,
+      "height": 3,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [
+        [
+          2,
+          2
+        ]
+      ],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [
+        {
+          "id": "mouth",
+          "dx": 2,
+          "dy": 2,
+          "w": 1,
+          "h": 1
+        }
+      ],
+      "tags": [
+        "cave",
+        "동굴",
+        "동굴입구",
+        "던전입구",
+        "마수소굴",
+        "절벽",
+        "변경용병",
+        "괴물사냥꾼",
+        "천년여정"
+      ],
+      "themes": [
+        "mountain",
+        "forest",
+        "산",
+        "숲"
+      ],
+      "description": "거친 층암 절벽과 백골 흔적 사이로 어두운 동굴 아치 안쪽에서 안개와 괴수의 안광이 8프레임 번뜩이는 던전·마수굴 입구.",
+      "worker": "w04_caves_bridges_piers.py"
+    },
+    {
+      "kit_id": "bd-v5-crag-arch-overpass",
+      "ko_name": "버들항 지형구조 · 협곡 자연 암석 바위아치문 4×3",
+      "short_label": "자연 바위아치문",
+      "pack": "J",
+      "width": 4,
+      "height": 3,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "rock",
+        "arch",
+        "바위문",
+        "협곡",
+        "절벽",
+        "고개",
+        "변경용병",
+        "천년여정",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "mountain",
+        "field",
+        "산",
+        "필드"
+      ],
+      "description": "산악 가도와 협곡 입구를 가로지르며 가운데 두 칸으로 걸어 통과할 수 있는 이끼 낀 거대 자연 암석 아치문.",
+      "worker": "w04_caves_bridges_piers.py"
+    },
+    {
+      "kit_id": "bd-v5-bridge-stone-ew",
+      "ko_name": "버들항 다리 · 고대 이끼 석조 아치교(동서) 4×3",
+      "short_label": "고대 석조다리(가로)",
+      "pack": "J",
+      "width": 4,
+      "height": 3,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "lower_cells": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "surface": "bridge",
+      "entrances": [],
+      "tags": [
+        "bridge",
+        "다리",
+        "돌다리",
+        "아치교",
+        "강다리",
+        "천년여정",
+        "괴물사냥꾼",
+        "변경용병"
+      ],
+      "themes": [
+        "village",
+        "field",
+        "ruin",
+        "마을",
+        "필드",
+        "유적"
+      ],
+      "description": "강과 계곡 수역 위를 동서로 가로지르는 이끼 낀 고대 석조 아치 다리(가운데 포석 상판 통행 가능).",
+      "worker": "w04_caves_bridges_piers.py"
+    },
+    {
+      "kit_id": "bd-v5-bridge-rope-ns",
+      "ko_name": "버들항 다리 · 협곡 통나무·밧줄 출렁다리(남북) 3×4",
+      "short_label": "밧줄 출렁다리(세로)",
+      "pack": "J",
+      "width": 3,
+      "height": 4,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "star_cells": [],
+      "lower_cells": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "surface": "bridge",
+      "entrances": [],
+      "tags": [
+        "bridge",
+        "다리",
+        "출렁다리",
+        "나무다리",
+        "협곡다리",
+        "변경용병",
+        "괴물사냥꾼",
+        "천년여정"
+      ],
+      "themes": [
+        "mountain",
+        "forest",
+        "swamp",
+        "산",
+        "숲",
+        "늪"
+      ],
+      "description": "양쪽 통나무 말뚝과 굵은 마닐라 밧줄 난간 사이 널판 상판으로 강·늪을 남북 횡단하는 개척지 출렁다리.",
+      "worker": "w04_caves_bridges_piers.py"
+    },
+    {
+      "kit_id": "bd-v5-wooden-jetty-pier",
+      "ko_name": "버들항 포구 · 강가·해안 나룻배 목조 잔교 3×2",
+      "short_label": "목조 선착잔교",
+      "pack": "L",
+      "width": 3,
+      "height": 2,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "star_cells": [],
+      "lower_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "surface": "water",
+      "entrances": [],
+      "tags": [
+        "pier",
+        "jetty",
+        "잔교",
+        "부두",
+        "선착장",
+        "포구",
+        "변경용병",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "coast",
+        "village",
+        "해안",
+        "마을"
+      ],
+      "description": "물 위에 말뚝을 박고 참나무 상판과 계류 밧줄 기둥을 얹은 선착장 잔교(윗줄 판자 보행 가능).",
+      "worker": "w04_caves_bridges_piers.py"
+    },
+    {
+      "kit_id": "bd-v5-earth-spears-crater",
+      "ko_name": "버들항 변경용병 · 대지마술 거대 석창 격돌지 3×3",
+      "short_label": "대지마술 석창",
+      "pack": "K",
+      "width": 3,
+      "height": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "변경용병",
+        "잿빛마녀",
+        "대지마술",
+        "바위창",
+        "석창",
+        "전투흔적",
+        "마법흔적",
+        "천년여정",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "field",
+        "ruin",
+        "mountain",
+        "필드",
+        "유적",
+        "산"
+      ],
+      "description": "『변경 용병과 잿빛 마녀』 잿빛 마녀풍 대지 마술로 지면이 갈라지며 대각선으로 날카롭게 솟구친 3연발 거대 암석 창과 12프레임 청회색 마력 잔광.",
+      "worker": "w05_witch_mercenary_combat.py"
+    },
+    {
+      "kit_id": "bd-v5-earth-wall-shield",
+      "ko_name": "버들항 변경용병 · 대지마술 융기 암석방벽 3×2",
+      "short_label": "융기 암석방벽",
+      "pack": "K",
+      "width": 3,
+      "height": 2,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "wall",
+        "변경용병",
+        "잿빛마녀",
+        "대지마술",
+        "바위벽",
+        "엄폐물",
+        "전투흔적"
+      ],
+      "themes": [
+        "field",
+        "mountain",
+        "필드",
+        "산"
+      ],
+      "description": "전투 중 대지를 급격히 융기시켜 적의 브레스와 화살을 막아낸 톱니 모양 다층 암석 방벽.",
+      "worker": "w05_witch_mercenary_combat.py"
+    },
+    {
+      "kit_id": "bd-v5-slain-behemoth-carcass",
+      "ko_name": "버들항 변경용병 · 토벌된 이대륙 거대마수 사체 4×3",
+      "short_label": "토벌 거대마수사체",
+      "pack": "K",
+      "width": 4,
+      "height": 3,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "변경용병",
+        "백전용병",
+        "마수",
+        "몬스터사체",
+        "토벌",
+        "이대륙",
+        "괴물사냥꾼",
+        "천년여정"
+      ],
+      "themes": [
+        "forest",
+        "field",
+        "mountain",
+        "숲",
+        "필드",
+        "산"
+      ],
+      "description": "두꺼운 흑청색 갑각과 거대한 뿔을 지닌 이대륙 대형 마수가 쓰러져 용병의 검이 꽂혀 있고 푸른 마석 증기가 8프레임 피어오르는 토벌 현장.",
+      "worker": "w05_witch_mercenary_combat.py"
+    },
+    {
+      "kit_id": "bd-v5-monster-butcher-table",
+      "ko_name": "버들항 변경용병 · 마수 소재 해체·갈무리 작업대 3×2",
+      "short_label": "마수 해체작업대",
+      "pack": "K",
+      "width": 3,
+      "height": 2,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "변경용병",
+        "용병길드",
+        "마수해체",
+        "소재",
+        "가죽",
+        "수렵",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "village",
+        "camp",
+        "마을",
+        "야영"
+      ],
+      "description": "길드 해체장의 통나무 도마 탁자 위에 거대 마수 뿔·비늘·발톱과 해체용 대도, 가죽 건조 틀이 놓인 소재 갈무리 작업대.",
+      "worker": "w05_witch_mercenary_combat.py"
+    },
+    {
+      "kit_id": "bd-v5-magic-stone-scales",
+      "ko_name": "버들항 변경용병 · 마석(魔石) 천칭 감정·환전대 2×2",
+      "short_label": "마석 감정천칭대",
+      "pack": "K",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "변경용병",
+        "마석",
+        "감정대",
+        "천칭",
+        "환전",
+        "길드",
+        "보석",
+        "천년여정"
+      ],
+      "themes": [
+        "village",
+        "town",
+        "마을",
+        "도시"
+      ],
+      "description": "벨벳 덮개 감정 탁자 위 정밀 황동 천칭 저울에 푸른·붉은 원석 마석과 금화 주머니, 돋보기가 놓여 12프레임 반짝이는 마석 거래대.",
+      "worker": "w05_witch_mercenary_combat.py"
+    },
+    {
+      "kit_id": "bd-v5-mercenary-twinblades-camp",
+      "ko_name": "버들항 변경용병 · 용병 쌍인검·회전숫돌 야영석 3×2",
+      "short_label": "쌍인검·숫돌야영",
+      "pack": "K",
+      "width": 3,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "변경용병",
+        "백전용병",
+        "용병",
+        "쌍검",
+        "쌍인검",
+        "숫돌",
+        "야영",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "camp",
+        "field",
+        "village",
+        "야영",
+        "필드",
+        "마을"
+      ],
+      "description": "백전노장 용병(백전노장)의 실전용 무장식 쌍인검 두 자루와 잿빛 여행 망토·동전 주머니, 불티가 8프레임 튀는 회전 숫돌 정비대.",
+      "worker": "w06_witch_mercenary_frontier.py"
+    },
+    {
+      "kit_id": "bd-v5-witch-ash-atelier",
+      "ko_name": "버들항 변경용병 · 회색마녀 마술연구대·고깔걸이 3×2",
+      "short_label": "회색마녀 연구대",
+      "pack": "K",
+      "width": 3,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "변경용병",
+        "잿빛마녀",
+        "마녀",
+        "연금술",
+        "지팡이",
+        "연구대",
+        "천년여정"
+      ],
+      "themes": [
+        "forest",
+        "village",
+        "숲",
+        "마을"
+      ],
+      "description": "잿빛 여행 로브와 마녀 모자 걸이, 보석 박힌 고목 지팡이, 고대 시약병과 재·창백한 마력 불꽃이 12프레임 일렁이는 마녀의 연구 탁자.",
+      "worker": "w06_witch_mercenary_frontier.py"
+    },
+    {
+      "kit_id": "bd-v5-witch-hunt-wanted-pillar",
+      "ko_name": "버들항 변경용병 · 마녀수배령·추격대 경고석주 1×2",
+      "short_label": "마녀수배 경고석주",
+      "pack": "K",
+      "width": 1,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "변경용병",
+        "마녀사냥",
+        "수배전단",
+        "경고판",
+        "석주",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "village",
+        "town",
+        "field",
+        "마을",
+        "도시",
+        "필드"
+      ],
+      "description": "구대륙 마녀 토벌대의 붉은 봉인 수배 양피지가 단검으로 꽂혀 바람에 펄럭이고 철제 화로불이 타오르는 가도 경고 석주(8프레임).",
+      "worker": "w06_witch_mercenary_frontier.py"
+    },
+    {
+      "kit_id": "bd-v5-frontier-command-tent",
+      "ko_name": "버들항 변경용병 · 용병단·탐사대 대형 야전천막 4×3",
+      "short_label": "용병단 대형천막",
+      "pack": "K",
+      "width": 4,
+      "height": 3,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "structure",
+        "tent",
+        "천막",
+        "막사",
+        "용병단",
+        "야영지",
+        "개척대",
+        "변경용병",
+        "괴물사냥꾼",
+        "천년여정"
+      ],
+      "themes": [
+        "camp",
+        "field",
+        "야영",
+        "필드"
+      ],
+      "description": "밧줄 말뚝과 창·방패 거치대를 두른 두꺼운 황토·가죽 야전 본부 천막. 열린 천막 자락이 흔들리고 안쪽 등불이 비친다(8프레임).",
+      "worker": "w06_witch_mercenary_frontier.py"
+    },
+    {
+      "kit_id": "bd-v5-continent-dock-crane",
+      "ko_name": "버들항 변경용병 · 이대륙 항구 목조 하역크레인 3×3",
+      "short_label": "항구 하역크레인",
+      "pack": "K",
+      "width": 3,
+      "height": 3,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "structure",
+        "항구",
+        "크레인",
+        "부두",
+        "화물",
+        "이대륙",
+        "개척항",
+        "변경용병",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "coast",
+        "village",
+        "해안",
+        "마을"
+      ],
+      "description": "미지의 이대륙 개척 항구에서 원정 물자 상자와 오크통 그물망을 도르래 밧줄에 매달아 흔들며 올리는 대형 목조 크레인(8프레임).",
+      "worker": "w06_witch_mercenary_frontier.py"
+    },
+    {
+      "kit_id": "bd-v5-guild-reception-counter",
+      "ko_name": "버들항 변경용병 · 모험가 의뢰접수·정산 카운터 3×2",
+      "short_label": "길드 접수카운터",
+      "pack": "K",
+      "width": 3,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "길드",
+        "접수대",
+        "카운터",
+        "의뢰",
+        "보수정산",
+        "변경용병",
+        "천년여정",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "village",
+        "town",
+        "마을",
+        "도시"
+      ],
+      "description": "줄무늬 차양 아래 의뢰 장부·깃펜·보수 금화 상자·모래시계와 등불이 놓인 용병·모험가 길드 노천 접수 카운터(8프레임).",
+      "worker": "w07_guild_modular_ruins.py"
+    },
+    {
+      "kit_id": "bd-v5-ancient-continent-stele",
+      "ko_name": "버들항 변경용병 · 이대륙 고대 마술문명 비석 2×3",
+      "short_label": "이대륙 고대비석",
+      "pack": "K",
+      "width": 2,
+      "height": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "유적",
+        "비석",
+        "고대문명",
+        "이대륙",
+        "마술비석",
+        "변경용병",
+        "천년여정"
+      ],
+      "themes": [
+        "ruin",
+        "forest",
+        "유적",
+        "숲"
+      ],
+      "description": "덩굴에 잠식된 흑요석·청동 기하학 부조판에서 청록색 고대 술식 문양이 12프레임 순차 점등되는 이대륙 선주민 유적 비석.",
+      "worker": "w07_guild_modular_ruins.py"
+    },
+    {
+      "kit_id": "bd-v5-ruin-wall-ew",
+      "ko_name": "버들항 유적담장 · 이끼 백대리석 유적 가로벽 3×2",
+      "short_label": "유적 돌담장(가로)",
+      "pack": "L",
+      "width": 3,
+      "height": 2,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "wall",
+        "유적벽",
+        "돌담",
+        "성소벽",
+        "폐허담장",
+        "천년여정",
+        "괴물사냥꾼",
+        "변경용병"
+      ],
+      "themes": [
+        "ruin",
+        "castle",
+        "유적",
+        "성"
+      ],
+      "description": "담쟁이와 푸른 달맞이꽃가 군데군데 피어난 고대 백대리석·회색 석조 유적 가로 담장(성소·폐허 구획 조립용).",
+      "worker": "w07_guild_modular_ruins.py"
+    },
+    {
+      "kit_id": "bd-v5-ruin-wall-ns",
+      "ko_name": "버들항 유적담장 · 이끼 백대리석 유적 세로벽 1×3",
+      "short_label": "유적 돌담장(세로)",
+      "pack": "L",
+      "width": 1,
+      "height": 3,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "wall",
+        "유적벽",
+        "돌담",
+        "성소벽",
+        "폐허담장",
+        "천년여정",
+        "괴물사냥꾼",
+        "변경용병"
+      ],
+      "themes": [
+        "ruin",
+        "castle",
+        "유적",
+        "성"
+      ],
+      "description": "고대 유적과 엘프 성소의 좌우 경계를 구획하는 이끼 낀 백대리석 세로 석조 담장.",
+      "worker": "w07_guild_modular_ruins.py"
+    },
+    {
+      "kit_id": "bd-v5-ruin-wall-breach",
+      "ko_name": "버들항 유적담장 · 무너진 석조 유적 통로벽 3×2",
+      "short_label": "유적 무너진통로",
+      "pack": "L",
+      "width": 3,
+      "height": 2,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "wall",
+        "유적벽",
+        "통로",
+        "폐허입구",
+        "천년여정",
+        "괴물사냥꾼",
+        "변경용병"
+      ],
+      "themes": [
+        "ruin",
+        "castle",
+        "유적",
+        "성"
+      ],
+      "description": "양옆 부서진 석조 기둥 사이 가운데 칸이 허물어져 걸어 드나들 수 있는 고대 유적 진입 통로 담장.",
+      "worker": "w07_guild_modular_ruins.py"
+    },
+    {
+      "kit_id": "bd-v5-iron-cemetery-fence",
+      "ko_name": "버들항 울타리 · 고딕 연철 창살·석주 울타리 3×2",
+      "short_label": "연철 창살울타리",
+      "pack": "L",
+      "width": 3,
+      "height": 2,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "fence",
+        "철책",
+        "창살울타리",
+        "묘지울타리",
+        "성소울타리",
+        "괴물사냥꾼",
+        "천년여정",
+        "변경용병"
+      ],
+      "themes": [
+        "ruin",
+        "village",
+        "castle",
+        "유적",
+        "마을",
+        "성"
+      ],
+      "description": "석조 기둥 사이로 뾰족한 흑철 창살이 늘어선 묘지·저택·성소 경계 울타리.",
+      "worker": "w08_enclosures_sanctum_deep.py"
+    },
+    {
+      "kit_id": "bd-v5-stone-balustrade-ew",
+      "ko_name": "버들항 난간 · 엘프 성소 백대리석 석조난간 3×1",
+      "short_label": "성소 백석난간",
+      "pack": "L",
+      "width": 3,
+      "height": 1,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "fence",
+        "난간",
+        "석조난간",
+        "발코니",
+        "광장난간",
+        "천년여정",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "castle",
+        "ruin",
+        "town",
+        "성",
+        "유적",
+        "도시"
+      ],
+      "description": "깎아 세운 호리병 모양 동자기둥을 잇는 우아한 백대리석 테라스·성소 난간.",
+      "worker": "w08_enclosures_sanctum_deep.py"
+    },
+    {
+      "kit_id": "bd-v5-escort-wagon-camp",
+      "ko_name": "버들항 변경용병 · 용병 호위 행상마차 진영 4×2",
+      "short_label": "용병 호위마차",
+      "pack": "L",
+      "width": 4,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "마차",
+        "호위의뢰",
+        "행상마차",
+        "화물마차",
+        "변경용병",
+        "천년여정",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "field",
+        "camp",
+        "village",
+        "필드",
+        "야영",
+        "마을"
+      ],
+      "description": "철제 보강 화물 마차에 방패와 철궤·식량 포대가 실려 있고 마차 앞 등불이 밤바람에 흔들리는 용병 호위 의뢰 행상 마차(8프레임).",
+      "worker": "w08_enclosures_sanctum_deep.py"
+    },
+    {
+      "kit_id": "bd-v5-sleeping-stone-demon",
+      "ko_name": "버들항 천년여정 · 봉인 석화 고대마족 흉상 2×3",
+      "short_label": "석화 마족봉인상",
+      "pack": "M",
+      "width": 2,
+      "height": 3,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "천년여정",
+        "마족",
+        "봉인석상",
+        "보스봉인",
+        "유적",
+        "변경용병"
+      ],
+      "themes": [
+        "forest",
+        "ruin",
+        "dungeon",
+        "숲",
+        "유적",
+        "던전"
+      ],
+      "description": "수십 년간 돌로 굳어 이끼에 덮인 뿔 달린 고대 대마족 석상. 균열 사이로 검보랏빛·금빛 불길한 마력이 12프레임 새어 나온다.",
+      "worker": "w08_enclosures_sanctum_deep.py"
+    },
+    {
+      "kit_id": "bd-v5-ring-lotus-shrine",
+      "ko_name": "버들항 천년여정 · 은빛 거울연꽃 은빛 수반성소 2×2",
+      "short_label": "거울연꽃 연꽃수반",
+      "pack": "M",
+      "width": 2,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "천년여정",
+        "거울연꽃",
+        "거울연꽃",
+        "성소",
+        "수반",
+        "추억"
+      ],
+      "themes": [
+        "ruin",
+        "village",
+        "garden",
+        "유적",
+        "마을",
+        "정원"
+      ],
+      "description": "'영원한 사랑' 꽃말의 은백색 거울연꽃(거울연꽃 모티프) 조각과 맑은 거울 수면이 12프레임 별빛을 반사하는 성소 수반.",
+      "worker": "w08_enclosures_sanctum_deep.py"
+    },
+    {
+      "kit_id": "bd-v5-dungeon-treasure-vault",
+      "ko_name": "버들항 천년여정 · 미궁 최심부 황금상자·마도서단상 3×2",
+      "short_label": "미궁 황금보물단상",
+      "pack": "M",
+      "width": 3,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "천년여정",
+        "미궁",
+        "던전보상",
+        "보물상자",
+        "마도서",
+        "유적"
+      ],
+      "themes": [
+        "dungeon",
+        "ruin",
+        "던전",
+        "유적"
+      ],
+      "description": "카펫 깔린 석조 단상 중앙의 화려한 진짜 황금 보물상자와 고대 마도서·성배가 12프레임 찬란한 광채를 뿜는 미궁 공략 보상 단상.",
+      "worker": "w09_journey_hunter_props.py"
+    },
+    {
+      "kit_id": "bd-v5-mage-bookshelf-ruin",
+      "ko_name": "버들항 천년여정 · 유적 석조 마도서서가·부유서판 3×2",
+      "short_label": "유적 마도서서가",
+      "pack": "M",
+      "width": 3,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "서가",
+        "책장",
+        "마도서",
+        "도서관",
+        "천년여정",
+        "변경용병",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "ruin",
+        "dungeon",
+        "castle",
+        "유적",
+        "던전",
+        "성"
+      ],
+      "description": "덩굴 낀 석조·참나무 아치 책장에 형형색색 마도서와 두루마리가 꽂혀 있고 마력 두루마리 하나가 8프레임 허공에 떠 있는 서고 유적.",
+      "worker": "w09_journey_hunter_props.py"
+    },
+    {
+      "kit_id": "bd-v5-travel-horse-tether",
+      "ko_name": "버들항 여정 · 여물통과 매어둔 여행마(여행군마) 2×2",
+      "short_label": "여물통과 여행마",
+      "pack": "M",
+      "width": 2,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "말",
+        "군마",
+        "여행마",
+        "여행군마",
+        "마구간",
+        "여물통",
+        "괴물사냥꾼",
+        "변경용병",
+        "천년여정"
+      ],
+      "themes": [
+        "village",
+        "camp",
+        "field",
+        "마을",
+        "야영",
+        "필드"
+      ],
+      "description": "나무 여물통과 말뚝에 매인 안장·안장가방 얹은 밤색 여행마가 고개와 꼬리를 8프레임으로 자연스럽게 까딱이며 쉬는 풍경.",
+      "worker": "w09_journey_hunter_props.py"
+    },
+    {
+      "kit_id": "bd-v5-woodchop-stack-axe",
+      "ko_name": "버들항 여정 · 산장 장작더미와 도끼 그루터기 2×2",
+      "short_label": "장작더미·도끼터",
+      "pack": "M",
+      "width": 2,
+      "height": 2,
+      "frames": 1,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "장작",
+        "도끼",
+        "그루터기",
+        "산장",
+        "오두막",
+        "천년여정",
+        "괴물사냥꾼",
+        "변경용병"
+      ],
+      "themes": [
+        "forest",
+        "village",
+        "snow",
+        "숲",
+        "마을",
+        "설원"
+      ],
+      "description": "은신처·산장 처마 옆에 차곡차곡 쌓인 통나무 장작가리와 쇠도끼가 꽂힌 참나무 장작패기 그루터기.",
+      "worker": "w09_journey_hunter_props.py"
+    },
+    {
+      "kit_id": "bd-v5-griffin-trophy-cart",
+      "ko_name": "버들항 괴물사냥꾼 · 괴물사냥꾼 대형 괴수전리품 수레 3×2",
+      "short_label": "괴수 전리품수레",
+      "pack": "M",
+      "width": 3,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "괴물사냥꾼",
+        "변경용병",
+        "그리핀",
+        "전리품",
+        "괴물사냥",
+        "수레",
+        "의뢰완료"
+      ],
+      "themes": [
+        "village",
+        "field",
+        "camp",
+        "마을",
+        "필드",
+        "야영"
+      ],
+      "description": "쇠사슬과 그물로 묶인 거대 익수(그리핀·와이번풍) 부리 머리와 날개 깃털을 싣고 등불이 흔들리는 괴물 토벌 증명 손수레(8프레임).",
+      "worker": "w09_journey_hunter_props.py"
+    },
+    {
+      "kit_id": "bd-v5-alchemist-herb-garden",
+      "ko_name": "버들항 연금 · 약초꾼 목틀 연금약초 재배화단 3×2",
+      "short_label": "연금 약초화단",
+      "pack": "M",
+      "width": 3,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "약초밭",
+        "화단",
+        "연금술",
+        "약초꾼",
+        "마녀",
+        "괴물사냥꾼",
+        "천년여정",
+        "변경용병"
+      ],
+      "themes": [
+        "village",
+        "forest",
+        "마을",
+        "숲"
+      ],
+      "description": "마녀·약초꾼 오두막 앞 나무 틀 화단에 보라색 제비꽃·노란 황금약초·붉은 약초가 줄지어 자라며 바람에 8프레임 흔들리고 물뿌리개가 놓인 화단.",
+      "worker": "w10_markets_feast_forge.py"
+    },
+    {
+      "kit_id": "bd-v5-dwarven-anvil-forge",
+      "ko_name": "버들항 대장간 · 드워프 모루·담금질통·적열검 2×2",
+      "short_label": "드워프 모루작업대",
+      "pack": "M",
+      "width": 2,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "모루",
+        "대장간",
+        "드워프",
+        "장인",
+        "검제작",
+        "괴물사냥꾼",
+        "천년여정",
+        "변경용병"
+      ],
+      "themes": [
+        "village",
+        "town",
+        "마을",
+        "도시"
+      ],
+      "description": "묵직한 무쇠 모루 위 벌겋게 달아오른 대검 검신에서 열기가 8프레임 맥동하고 망치·집게·수증기 나는 물통이 놓인 무기 장인 작업대.",
+      "worker": "w10_markets_feast_forge.py"
+    },
+    {
+      "kit_id": "bd-v5-tavern-outdoor-feast",
+      "ko_name": "버들항 주점 · 용병·모험가 야외 통나무 연회탁자 3×2",
+      "short_label": "모험가 연회탁자",
+      "pack": "M",
+      "width": 3,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "식탁",
+        "연회석",
+        "주점탁자",
+        "용병",
+        "모험가",
+        "변경용병",
+        "천년여정",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "village",
+        "town",
+        "camp",
+        "마을",
+        "도시",
+        "야영"
+      ],
+      "description": "여관·길드 마당의 긴 통나무 식탁 위에 거대한 뼈다귀 구운 고기(천년여정 함박·로스트풍)와 거품 맥주잔들, 촛불·김이 8프레임 피어오르는 연회석.",
+      "worker": "w10_markets_feast_forge.py"
+    },
+    {
+      "kit_id": "bd-v5-guild-weapon-stall",
+      "ko_name": "버들항 상점 · 변경 용병 무기·갑주 차양노점 3×2",
+      "short_label": "용병 무기노점",
+      "pack": "M",
+      "width": 3,
+      "height": 2,
+      "frames": 8,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "stall",
+        "노점",
+        "무기상",
+        "방어구",
+        "용병장비",
+        "변경용병",
+        "괴물사냥꾼",
+        "천년여정"
+      ],
+      "themes": [
+        "village",
+        "town",
+        "마을",
+        "도시"
+      ],
+      "description": "붉은·황토 천막 차양 아래 대검·쌍검·석궁·사슬갑옷 흉갑이 진열되고 검신 광택과 차양 술이 8프레임 흔들리는 변경 무기 노점.",
+      "worker": "w10_markets_feast_forge.py"
+    },
+    {
+      "kit_id": "bd-v5-arcane-curio-stall",
+      "ko_name": "버들항 상점 · 마도구·마석·포션 행상 차양노점 3×2",
+      "short_label": "마도구·마석노점",
+      "pack": "M",
+      "width": 3,
+      "height": 2,
+      "frames": 12,
+      "fps": 8,
+      "passable_cells": [],
+      "star_cells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "lower_cells": [],
+      "surface": "land",
+      "entrances": [],
+      "tags": [
+        "prop",
+        "stall",
+        "노점",
+        "마도구상",
+        "마석상",
+        "연금상점",
+        "변경용병",
+        "천년여정",
+        "괴물사냥꾼"
+      ],
+      "themes": [
+        "village",
+        "town",
+        "마을",
+        "도시"
+      ],
+      "description": "남색 별무늬 차양 아래 발광 마석 결정, 수상한 마도구, 형형색색 포션 병과 고서적이 진열되어 12프레임 신비롭게 반짝이는 마도구 노점.",
+      "worker": "w10_markets_feast_forge.py"
+    }
+  ]
+}

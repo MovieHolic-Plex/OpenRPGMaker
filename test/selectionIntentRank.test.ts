@@ -9,7 +9,8 @@ import { analyzeSelectionIntent } from "@/editor/selectionIntentRank";
 import { buildNpcArchetypePrompt, NPC_ARCHETYPES, recommendedNpcArchetypes } from "@/editor/selectionNpcArchetypes";
 import { buildDirectArchetypePrompt, DIRECT_ARCHETYPES, recommendedDirectArchetypes } from "@/editor/selectionDirectArchetypes";
 import { buildEncounterArchetypePrompt, ENCOUNTER_ARCHETYPES, recommendedEncounterArchetypes } from "@/editor/selectionEncounterArchetypes";
-import { renderSelectionActionChips } from "@/editor/selectionActionChips";
+import { userText } from "@/ai/v2/request/text";
+import { focusSelectionActionPrompt, renderSelectionActionChips } from "@/editor/selectionActionChips";
 import { AI_CONFIG_STORAGE_KEY, defaultAiConfig } from "@/ai/llmClient";
 import { getTool } from "@/editor/tools/toolRegistry";
 import { v2ToolPool } from "@/ai/v2/request/toolGroups";
@@ -93,20 +94,30 @@ describe("renderSelectionActionChips — 컨텍스트 우선순위 HUD & 구역 
     resetMapEditHistory();
   });
 
-  it("초기에는 1줄 컴팩트 HUD만 보이고 서랍은 접혀 있으며, 구역 태그·NPC 서랍·Ctrl+C 복사가 동작한다", () => {
+  it("초기에는 입력창이 먼저 보이고 서랍은 접혀 있으며, 구역 태그·NPC 서랍·Ctrl+C 복사가 동작한다", () => {
     const mapId = store.getCurrent().startMapId;
     const handoff = vi.fn();
     const bar = renderSelectionActionChips({ mapId, x: 2, y: 2, width: 4, height: 3 }, handoff);
     document.body.append(bar);
 
-    // 1줄 컴팩트 HUD: 1·2·3 + 4 조수 지시
+    // 입력창이 먼저, 빠른 동작 버튼은 보조 줄
+    const composer = bar.querySelector<HTMLElement>("[data-testid='selection-chip-composer']")!;
+    const prompt = bar.querySelector<HTMLTextAreaElement>("[data-testid='selection-chip-prompt']")!;
+    expect(composer.hidden).toBe(false);
+    expect(prompt).toBeTruthy();
+    expect(bar.querySelector("[data-testid='selection-chip-ai-toggle']")).toBeFalsy();
     expect(bar.querySelector("[data-testid='selection-context-row']")).toBeTruthy();
     expect(bar.querySelector("[data-testid='selection-chip-quick-npc']")).toBeTruthy();
     expect(bar.querySelector("[data-testid='selection-chip-quick-direct']")).toBeTruthy();
     expect(bar.querySelector("[data-testid='selection-chip-quick-encounter']")).toBeTruthy();
-    expect(bar.querySelector("[data-testid='selection-chip-ai-toggle']")).toBeTruthy();
+    expect(bar.querySelector(".selection-action-context-btn.is-top")).toBeNull();
+    expect(bar.querySelector(".selection-action-context-btn.is-active")).toBeNull();
+    const first = bar.firstElementChild as HTMLElement | null;
+    expect(first?.classList.contains("selection-action-drawer-composer") || first?.dataset.testid === "selection-chip-composer").toBe(true);
+    focusSelectionActionPrompt(bar);
+    expect(document.activeElement).toBe(prompt);
 
-    // 초기 서랍과 더보기 팝오버는 접혀 있다
+    // 아키타입 서랍과 더보기 팝오버는 접혀 있다
     const drawer = bar.querySelector<HTMLElement>("[data-testid='selection-drawer']")!;
     expect(drawer.hidden).toBe(true);
     const morePop = bar.querySelector<HTMLElement>("[data-testid='selection-more-popover']")!;
@@ -160,6 +171,7 @@ describe("renderSelectionActionChips — 컨텍스트 우선순위 HUD & 구역 
     expect(zoneBtn.classList.contains("is-saved")).toBe(true);
     expect(zoneBtn.dataset.zoneSource).toBe("location");
     expect(drawer.hidden).toBe(true);
+    expect(composer.hidden).toBe(false);
   });
 
   it("조수에게 넘기기가 성공했을 때만 onHandedOff 를 불러 바를 내리게 한다 — 빈 입력은 바를 남긴다", () => {
@@ -172,7 +184,6 @@ describe("renderSelectionActionChips — 컨텍스트 우선순위 HUD & 구역 
       const handedOff = vi.fn();
       const bar = renderSelectionActionChips({ mapId, x: 2, y: 2, width: 4, height: 3 }, handoff, () => undefined, handedOff);
       document.body.append(bar);
-      bar.querySelector<HTMLButtonElement>("[data-testid='selection-chip-ai-toggle']")!.click();
       const prompt = bar.querySelector<HTMLTextAreaElement>("[data-testid='selection-chip-prompt']")!;
       const enter = () => prompt.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
 
@@ -265,7 +276,7 @@ describe("renderSelectionActionChips — 컨텍스트 우선순위 HUD & 구역 
       userMemo: "레버를 당기면 북쪽 비밀 통로 개방",
     });
     expect(directPrompt).toContain("「얼음 유적 홀」 (저장된 구역 태그)");
-    expect(directPrompt).toContain("author_map_puzzle");
+    expect(directPrompt).toContain("compile_puzzle");
     expect(directPrompt).toContain("서리 봉인");
     expect(directPrompt).toContain("현대 자동차");
     expect(directPrompt).toContain("레버를 당기면 북쪽 비밀 통로 개방");
@@ -287,6 +298,16 @@ describe("renderSelectionActionChips — 컨텍스트 우선순위 HUD & 구역 
     expect(encPrompt).toContain("configure_time_system");
     expect(encPrompt).toContain("서리 봉인");
     expect(encPrompt).toContain("밤에만 나오는 서리 유령 무리");
+  });
+
+  // 2026-11-30: 사냥터 명세의 「chase 여부를 설정」이 추격 요청으로 읽혀 «요청은 추격인데 추격자가 없다» 가 났다.
+  it("조우 아키타입의 작업 명세는 의도 메모라 사용자 글(userText)에 들지 않는다 — 요청 낱말 추격 판정은 2026-11-30 지웠다", () => {
+    const project = createBlankProject();
+    const map = project.maps[project.startMapId]!;
+    const prompt = buildEncounterArchetypePrompt({ archetypeId: "hunting_ground", project, map, selection: { x: 13, y: 5, width: 6, height: 9 }, zone: null, suggestedCell: null, zoneLabel: "빈 들판", zoneSaved: false });
+    expect(prompt).toContain("chase 여부");
+    expect(userText(prompt)).toContain("사냥터 무리");
+    expect(userText(prompt)).not.toContain("chase 여부");
   });
 
   it("모든 드래그 아키타입의 권장 도구는 실제 레지스트리/v2 풀에 존재하고 닫힌 생활 도구나 원시 이벤트 명령 이름을 섞지 않는다", () => {

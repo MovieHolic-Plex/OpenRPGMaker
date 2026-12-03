@@ -1,25 +1,37 @@
 // panels/structurePlacementContextMenu.ts
-// 맵에 찍힌 구조물 배치의 우클릭 메뉴 — 다시 찍기 · 지우기 · 킷 편집.
+// 맵에 찍힌 기물(구조물 배치)의 우클릭 메뉴 —
+// 기물 선택·복제·앞뒤·타일로 풀기 · 기물 편집(통행·층·카운터·지점) · AI 변형(공방) · 상호작용 이벤트 · 삭제 · 스포이트.
 //
-// 우클릭은 이미 임자가 있다: 드래그는 영역 선택 + 영역 AI, 이벤트 레이어의 탭은 이벤트 메뉴,
-// 타일 레이어의 탭은 스포이트다. 그래서 이 메뉴는 **배치를 덮은 칸을 탭했을 때만** 열고,
-// 스포이트를 메뉴 마지막 항목으로 남겨 기존 동작을 빼앗지 않는다. 배치가 없는 칸은 예전처럼 곧장 스포이트.
+// 구시대 「킷 편집 — <이름>」(480칸 타일 조립 모달)은 현대 기물 편집기(structureObjectEditorDialog)로 교체했다.
+// 우클릭 드래그는 영역 선택 + 영역 AI, 이벤트 레이어 탭은 이벤트 메뉴, 배치가 없는 타일 탭은 스포이트를 유지한다.
 
+import { editorState } from "@/editor/editorState";
+import { canEditMap, mapEditLockNotice } from "@/editor/mapEditLocks";
+import { editSurfacePatch, isObjectEditMode } from "@/editor/objectEditMode";
 import {
   openMapContextMenu,
   type MapContextMenuItem,
   type MapContextMenuPoint,
 } from "@/editor/panels/mapContextMenu";
 import {
+  duplicateStructureObject,
+  reorderStructureObject,
+  unpackStructureObject,
+} from "@/editor/structureObjectActions";
+import {
+  resolvePlacementEventAnchor,
+  structurePlacementNeedsRestamp,
+} from "@/editor/structureObjectEditorModel";
+import {
   eraseStructurePlacement,
   findStructureKit,
   restampStructurePlacement,
 } from "@/editor/structurePlacementActions";
-import { canEditMap, mapEditLockNotice } from "@/editor/mapEditLocks";
 import { showConfirm } from "@/editor/ui/modal";
-import { structurePlacementAt } from "@/project/structurePlacements";
 import { store } from "@/project/store";
-import type { MapId, StructureKitDef, StructurePlacement } from "@/project/types";
+import { structureReorderPlan } from "@/project/structureObjectEdit";
+import { structurePlacementAt, structurePlacementsOf } from "@/project/structurePlacements";
+import type { MapId, SectionStructureKitDef, StructureKitDef, StructurePlacement } from "@/project/types";
 import { toast } from "@/util/toast";
 
 export interface StructurePlacementMenuTarget {
@@ -42,14 +54,14 @@ export function structurePlacementForTarget(target: StructurePlacementMenuTarget
   return structurePlacementAt(map, target.x, target.y);
 }
 
-function kitFor(mapId: MapId, placement: StructurePlacement): StructureKitDef | undefined {
+function kitFor(mapId: MapId, placement: StructurePlacement): SectionStructureKitDef | undefined {
   const project = store.getCurrent();
   const map = project.maps[mapId];
   if (!map) return undefined;
   return findStructureKit(project.tilesets[map.tilesetId], placement.kitId);
 }
 
-/** 등록 킷은 킷 편집기를 바로 열 수 있다. 내장 파라메트릭 킷은 편집 대상이 아니라 앨범만 열어 준다. */
+/** 등록 킷은 현대 기물 편집기를 바로 열 수 있다. */
 function isRegisteredKit(mapId: MapId, kitId: string): boolean {
   const project = store.getCurrent();
   const map = project.maps[mapId];
@@ -61,9 +73,9 @@ export function overpaintConfirmMessage(placement: StructurePlacement, kit: Stru
   return [
     `'${kit.name ?? kit.id}' 배치를 찍은 뒤 그 자리 타일이 바뀐 것 같습니다 — 덧칠했거나 다른 도구가 지나갔습니다.`,
     "",
-    `그래도 킷의 현재 모습으로 덮어쓸까요? (${placement.x},${placement.y}) 부터 ${placement.w}×${placement.h}`,
+    `그래도 기물의 현재 모습으로 복원할까요? (${placement.x},${placement.y}) 부터 ${placement.w}×${placement.h}`,
     "",
-    "덮어쓴 뒤에도 Ctrl+Z 로 되돌릴 수 있습니다.",
+    "복원한 뒤에도 Ctrl+Z 로 되돌릴 수 있습니다.",
   ].join("\n");
 }
 
@@ -71,44 +83,116 @@ export function structurePlacementMenuItems(
   request: OpenStructurePlacementContextMenuRequest,
   placement: StructurePlacement,
 ): readonly MapContextMenuItem[] {
+  const project = store.getCurrent();
+  const map = project.maps[request.mapId];
   const kit = kitFor(request.mapId, placement);
   const orphan = kit === undefined;
   const kitLabel = kit?.name ?? placement.kitId;
-  return [
-    {
+  const placements = map ? structurePlacementsOf(map) : [];
+  const canFront = !orphan && structureReorderPlan(placements, placement.id, "front") !== null;
+  const canBack = !orphan && structureReorderPlan(placements, placement.id, "back") !== null;
+  const needsRestamp = Boolean(map && kit && structurePlacementNeedsRestamp(map, placement, kit));
+  const eventAnchor = map
+    ? resolvePlacementEventAnchor(map, placement, kit, { x: request.x, y: request.y })
+    : null;
+  const state = editorState.get();
+  const alreadySelected = isObjectEditMode(state) && state.selectedStructureId === placement.id;
+
+  const items: MapContextMenuItem[] = [];
+
+  // 1) 기물 배치 조작 묶음 (기물 모드 액션 바와 일관)
+  if (!alreadySelected) {
+    items.push({
+      action: () => selectPlacementInObjectMode(placement.id),
+      icon: "select",
+      id: "structure-select",
+      label: "기물 선택 (이동)",
+      testId: "structure-placement-select",
+    });
+  }
+  items.push({
+    action: () => runDuplicate(request.mapId, placement.id),
+    disabled: orphan,
+    icon: "copy",
+    id: "structure-duplicate",
+    label: "복제",
+    shortcut: "Ctrl+D",
+    testId: "structure-placement-duplicate",
+  });
+  if (canFront) {
+    items.push({
+      action: () => runReorder(request.mapId, placement.id, "front"),
+      icon: "layers",
+      id: "structure-front",
+      label: "앞으로 보내기",
+      testId: "structure-placement-front",
+    });
+  }
+  if (canBack) {
+    items.push({
+      action: () => runReorder(request.mapId, placement.id, "back"),
+      icon: "layers",
+      id: "structure-back",
+      label: "뒤로 보내기",
+      testId: "structure-placement-back",
+    });
+  }
+  items.push({
+    action: () => runUnpack(request.mapId, placement.id),
+    icon: "grid",
+    id: "structure-unpack",
+    label: "타일로 풀기",
+    testId: "structure-placement-unpack",
+  });
+
+  // 2) 현대 기물 편집 · AI 변형 · 상호작용 이벤트
+  items.push({
+    action: () => void openObjectEditor(request.mapId, placement, { x: request.x, y: request.y }),
+    disabled: orphan,
+    icon: "database",
+    id: "structure-edit-kit",
+    label: orphan ? `기물 편집 (삭제됨: ${kitLabel})` : `기물 편집 — ${kitLabel}`,
+    separatorBefore: true,
+    testId: "structure-placement-edit-kit",
+  });
+  if (eventAnchor) {
+    items.push({
+      action: () => void runPlacementEvent(request.mapId, placement.id, { x: request.x, y: request.y }),
+      icon: "event",
+      id: "structure-event",
+      label: eventAnchor.existingEvent ? "연결된 이벤트 편집..." : "상호작용 이벤트 붙이기...",
+      testId: "structure-placement-event",
+    });
+  }
+  if (needsRestamp) {
+    items.push({
       action: () => void runRestamp(request.mapId, placement),
-      disabled: orphan,
       icon: "rectangle",
       id: "structure-restamp",
-      // 고아 배치는 재시공만 막고 지우기는 살려 둔다.
-      label: orphan ? "이 구조물 다시 찍기 (킷 없음)" : "이 구조물 다시 찍기",
+      label: "원래 모습으로 복원",
       testId: "structure-placement-restamp",
-    },
-    {
-      action: () => runErase(request.mapId, placement),
-      icon: "eraser",
-      id: "structure-erase",
-      label: "이 자리 지우기",
-      testId: "structure-placement-erase",
-    },
-    {
-      action: () => void openKitEditor(request.mapId, placement),
-      disabled: orphan,
-      icon: "database",
-      id: "structure-edit-kit",
-      label: orphan ? `킷 편집 (삭제됨: ${kitLabel})` : `킷 편집 — ${kitLabel}`,
-      separatorBefore: true,
-      testId: "structure-placement-edit-kit",
-    },
-    {
-      action: () => request.onPickTile(),
-      icon: "dropper",
-      id: "structure-pick-tile",
-      label: "이 타일 스포이트",
-      separatorBefore: true,
-      testId: "structure-placement-pick-tile",
-    },
-  ];
+    });
+  }
+
+  // 3) 삭제 · 스포이트
+  items.push({
+    action: () => runErase(request.mapId, placement),
+    icon: "eraser",
+    id: "structure-erase",
+    label: "기물 삭제",
+    separatorBefore: true,
+    shortcut: "Del",
+    testId: "structure-placement-erase",
+  });
+  items.push({
+    action: () => request.onPickTile(),
+    icon: "dropper",
+    id: "structure-pick-tile",
+    label: "이 타일 스포이트",
+    testId: "structure-placement-pick-tile",
+  });
+
+  return items;
 }
 
 /**
@@ -123,10 +207,59 @@ export function openStructurePlacementContextMenu(request: OpenStructurePlacemen
   openMapContextMenu({
     items: structurePlacementMenuItems(request, placement),
     mapId: request.mapId,
-    mapName: `${map.name} 구조물 (${placement.x},${placement.y})`,
+    mapName: `${map.name} 기물 (${placement.x},${placement.y})`,
     point: request.point,
   });
   return true;
+}
+
+function selectPlacementInObjectMode(placementId: string): void {
+  const currentTool = editorState.get().tool;
+  editorState.set({
+    ...editSurfacePatch("objects"),
+    ...(currentTool === "relief" || currentTool === "eyedropper" ? { tool: "paint" } : {}),
+    activePaletteStamp: null,
+    activeInteractivePropId: null,
+    selectedStructureId: placementId,
+  });
+}
+
+function runDuplicate(mapId: MapId, placementId: string): void {
+  const result = duplicateStructureObject(mapId, placementId);
+  if (!result.ok) {
+    if (result.message) toast(result.message, "error");
+    return;
+  }
+  const currentTool = editorState.get().tool;
+  editorState.set({
+    ...editSurfacePatch("objects"),
+    ...(currentTool === "relief" || currentTool === "eyedropper" ? { tool: "paint" } : {}),
+    activePaletteStamp: null,
+    activeInteractivePropId: null,
+    selectedStructureId: result.placementId,
+  });
+  if (result.message) toast(result.message, "ok");
+}
+
+function runReorder(mapId: MapId, placementId: string, direction: "front" | "back"): void {
+  const result = reorderStructureObject(mapId, placementId, direction);
+  if (!result.ok) {
+    if (result.message) toast(result.message, "error");
+    return;
+  }
+  if (result.message) toast(result.message, "ok");
+}
+
+function runUnpack(mapId: MapId, placementId: string): void {
+  const result = unpackStructureObject(mapId, placementId);
+  if (!result.ok) {
+    if (result.message) toast(result.message, "error");
+    return;
+  }
+  if (editorState.get().selectedStructureId === placementId) {
+    editorState.set({ selectedStructureId: null });
+  }
+  if (result.message) toast(result.message, "ok");
 }
 
 async function runRestamp(mapId: MapId, placement: StructurePlacement): Promise<void> {
@@ -137,33 +270,33 @@ async function runRestamp(mapId: MapId, placement: StructurePlacement): Promise<
   const result = await restampStructurePlacement(mapId, placement.id, {
     confirmOverpaint: ({ placement: target, kit }) =>
       showConfirm({
-        title: "구조물 다시 찍기",
+        title: "기물 원래 모습으로 복원",
         message: overpaintConfirmMessage(target, kit),
-        confirmLabel: "덮어쓰기",
+        confirmLabel: "복원",
       }),
   });
   switch (result.kind) {
     case "restamped":
       toast(
         result.resized
-          ? `구조물을 다시 찍었습니다 — 킷 크기가 ${result.placement.w}×${result.placement.h} 로 바뀌어 좌상단을 유지했습니다.`
-          : "구조물을 킷의 현재 모습으로 다시 찍었습니다.",
+          ? `기물을 복원했습니다 — 크기가 ${result.placement.w}×${result.placement.h} 로 바뀌어 좌상단을 유지했습니다.`
+          : "기물을 원래 모습으로 복원했습니다.",
         "ok",
       );
       return;
     case "cancelled":
       return;
     case "kit-missing":
-      toast(`킷이 삭제돼 다시 찍을 수 없습니다: ${result.kitId}. 지우기는 됩니다.`, "error");
+      toast(`기물 정의가 삭제돼 복원할 수 없습니다: ${result.kitId}. 삭제는 가능합니다.`, "error");
       return;
     case "out-of-bounds":
-      toast(`킷이 커져서 맵 경계를 넘습니다 — 건너뛰었습니다 (${result.rect.w}×${result.rect.h} 필요).`, "error");
+      toast(`기물이 커져서 맵 경계를 넘습니다 — 건너뛰었습니다 (${result.rect.w}×${result.rect.h} 필요).`, "error");
       return;
     case "blocked":
-      toast(`킷이 커져서 이웃 구조물 ${result.blockedBy.length}개와 부딪힙니다 — 건너뛰었습니다.`, "error");
+      toast(`기물이 커져서 이웃 기물 ${result.blockedBy.length}개와 부딪힙니다 — 건너뛰었습니다.`, "error");
       return;
     case "not-found":
-      toast("구조물 배치를 찾을 수 없습니다.", "error");
+      toast("기물 배치를 찾을 수 없습니다.", "error");
   }
 }
 
@@ -174,32 +307,52 @@ function runErase(mapId: MapId, placement: StructurePlacement): void {
   }
   const result = eraseStructurePlacement(mapId, placement.id);
   if (result.kind === "not-found") {
-    toast("구조물 배치를 찾을 수 없습니다.", "error");
+    toast("기물 배치를 찾을 수 없습니다.", "error");
     return;
+  }
+  if (editorState.get().selectedStructureId === placement.id) {
+    editorState.set({ selectedStructureId: null });
   }
   toast(
     result.skipped > 0
-      ? `구조물을 지우고 ${result.restored}칸을 되돌렸습니다 — 나중에 찍은 구조물이 덮은 ${result.skipped}칸은 그대로 뒀습니다.`
-      : `구조물을 지우고 ${result.restored}칸을 찍기 전 타일로 되돌렸습니다.`,
+      ? `기물을 지우고 ${result.restored}칸을 되돌렸습니다 — 나중에 찍은 기물이 덮은 ${result.skipped}칸은 그대로 뒀습니다.`
+      : `기물을 지우고 ${result.restored}칸을 놓기 전 타일로 되돌렸습니다.`,
     "ok",
   );
 }
 
 /**
- * 킷 편집 창은 **동적 import** 로 연다. 이 메뉴는 맵 캔버스(EditScene)가 정적으로 물고 있어서,
- * 데이터베이스 모달을 정적으로 끌어오면 캔버스 모듈 그래프에 DB 탭 전체가 딸려 온다
- * (모듈 로드 시점에 window.localStorage 를 읽는 탭이 있어 헤드리스 로드가 깨진다).
+ * 현대 기물 편집 창은 **동적 import** 로 연다. 이 메뉴는 맵 캔버스(EditScene)가 정적으로 물고 있어서,
+ * DB/공방 모듈을 정적으로 끌어오면 캔버스 모듈 그래프가 불필요하게 커진다.
  */
-async function openKitEditor(mapId: MapId, placement: StructurePlacement): Promise<void> {
+async function openObjectEditor(
+  mapId: MapId,
+  placement: StructurePlacement,
+  clickedCell: { readonly x: number; readonly y: number },
+): Promise<void> {
   const map = store.getCurrent().maps[mapId];
   if (!map) return;
   if (isRegisteredKit(mapId, placement.kitId)) {
-    const { openStructureKitEditor } = await import("@/editor/panels/structureKitEditorDialog");
-    openStructureKitEditor(map.tilesetId, placement.kitId, () => {});
+    const { openStructureObjectEditor } = await import("@/editor/panels/structureObjectEditorDialog");
+    openStructureObjectEditor({
+      tilesetId: map.tilesetId,
+      kitId: placement.kitId,
+      mapId,
+      placementId: placement.id,
+      clickedCell,
+    });
     return;
   }
-  // 내장 파라메트릭 킷은 프로젝트 데이터가 아니라 편집기가 없다 — 앨범(데이터베이스 구조물 탭)을 연다.
   const { openDatabaseModal } = await import("@/editor/panels/databaseModal");
   openDatabaseModal("structureKits");
-  toast("내장 킷은 직접 편집할 수 없습니다 — [부품 보관함] 탭에서 복제해 쓰세요.", "info");
+  toast("내장 기물은 직접 편집할 수 없습니다 — [부품 보관함] 탭에서 복제해 쓰세요.", "info");
+}
+
+async function runPlacementEvent(
+  mapId: MapId,
+  placementId: string,
+  clickedCell: { readonly x: number; readonly y: number },
+): Promise<void> {
+  const { openPlacementInteractionEvent } = await import("@/editor/panels/structureObjectEditorDialog");
+  await openPlacementInteractionEvent(mapId, placementId, clickedCell);
 }

@@ -13,9 +13,8 @@
 - 흐름: 후보 5장(방향 A~E) → 깨짐 검사(크기·투명 배경·위 패딩·접지선) → 고치기 ≤2 → 자기 점검 1 → 독립 검수(vision) → 꼭대기 면 판정(가구 윗면 3행 미만 = FRONT) → 다시 그리기(시도 ≤3) → 사람이 고른다.
 - 팔레트: `editor/v5Palette.json`(v5.pal 램프 29개에서 생성) + 그림자 2색 + 지금 그림에만 있는 색(own:N).
 - 기준 그림: 이 프로젝트에서 고른 같은 분류 후보 → 닮은 기물(refs) → 같은 분류 원본(`editor/viewFail.json` 의 3/4 위반 원본·벽면 걸이·바닥 무늬 제외).
-- 예시: `public/assets/harnesses/interior-props/examples/`(good-*·bad-*, 원본은 `examples/`).
-- 저장: 이 기기 IndexedDB `oprn-workshop`. 칩셋에 굽기는 2단계(`docs/superpowers/specs/2026-10-02-workshop-editor-design.md`).
-- 데이터 다시 만들기: `docs/superpowers/plans/2026-10-02-workshop-editor.md` Task 5 Step 1.
+- 예시: `public/assets/harnesses/interior-props/examples/`(합격/불합격 표본, 원본은 `examples/`).
+- 저장: 이 기기 IndexedDB `oprn-workshop`. 칩셋에 굽기 및 에디터 공방 구조·데이터 재생성은 [editor-workshop.md](../editor-workshop.md)를 따른다.
 
 ## 서버 하네스의 파생 (2026-10-04)
 
@@ -46,7 +45,7 @@
   라이브러리 `oprn-hand-interior-harness`, 타일셋 `shared_hand_interior_harness`.
   `projectDefaults:true`라 같은 호스트의 새/기존 프로젝트가 공용 목록을 로드할 때 자동 설치한다.
   이미 열린 편집기는 다시 열어 최신 공용 목록을 읽는다.
-- 이전 공용 판본의 사양/시트/예제 칸을 `baselines/<revision>/`에 **게시 전에** 보존한다.
+- 이전 공용 판본의 사양/시트/예제 칸을 데이터 폴더의 `baselines/<revision>/`에 **게시 전에** 보존한다.
   다음 굽기는 공용 DB의 실제 판본에 해당하는 자료로 번호를 고정한다. 새 칸은 뒤에 붙인다.
   필요한 이전 자료가 없으면 게시를 중단한다(번호를 임의로 재배치하지 않는다).
 - 라이브러리 CAS 트랜잭션 저장 뒤 같은 행을 다시 열어 해시를 확인한다.
@@ -96,3 +95,16 @@ Super-harness는 후보별 원래 draw/review/review2 단계와 attempt, 그림�
 검수 pack의 `native-hosts.json`에 실제 PNG 경로·해시를 보존하고 검수 프롬프트에도 제공한다.
 이전 `v5.png` 빈 자리나 옛 맥락 이미지로 실제 접촉을 반려·승인하지 않는다.
 누락·실패·순환 의존성은 원본을 보존한 기술 실패로 보고한다. 생성 준비자는 이 seed와 코드도 배치 승인 자료에 묶는다.
+
+## 마을 기물 300종 배치 (`town_batch.py`)
+
+현대 90 · 중세 RPG 90 · 시간여행 판타지 60 · 증기마도 판타지 60, 총 300종 고유 마을 기물의 정본 목록은
+`harness-data/interior-props/town-300.txt`, 실행기는 `src/harnesses/interior-props/town_batch.py`다.
+
+```bash
+python3 src/harnesses/interior-props/town_batch.py validate|register|queue|status|watch
+```
+
+- `validate`는 90/90/60/60 수량·기존 목록 충돌·크기/윗면/대형 blockout/참고 id를 검사한다.
+- `register`는 `new/items.json`을 백업 후 원자 추가하고, `queue`는 종류별 후보 2개(총 600후보/300판)를 시대 교차 순서로 대기열에 넣는다(429 전송 실패는 `watch`가 지수 백오프로 최대 5회 재시도, 품질 FAIL 덮어쓰기 금지).
+- **공용 DB·조수 연동**: 인간 선택 확정 전에는 공용 배포하지 않으며, 확정된 킷만 `shared-content.sqlite`의 `oprn-hand-interior-harness`(`shared_hand_interior_harness`, `projectDefaults:true`)에 `사용자 선택`·`슈퍼하네싱` 태그로 자동 게시된다. `list_spatial_designs`는 동일 적합도에서 사용자 선택 기물을 우선 반환하며, 실내 골조(`build_hand_interior_room`) 뒤 `stamp_object`로 배치한다.

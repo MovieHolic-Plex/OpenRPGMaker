@@ -5,7 +5,7 @@
   "textureKey": "tex_monster_climate",
   "name": "몬스터 수집 기후 · OPRN 손 도트",
   "path": "assets/monster-kit/monster-climate.png",
-  "count": 2560,
+  "count": 2576,
   "tilesPerRow": 16,
   "tileSize": 16,
   "run": "v7"
@@ -16,7 +16,7 @@
   "textureKey": "tex_monster_coast",
   "name": "몬스터 수집 해안 · OPRN 손 도트",
   "path": "assets/monster-kit/monster-coast.png",
-  "count": 2544,
+  "count": 2816,
   "tilesPerRow": 16,
   "tileSize": 16,
   "run": "v7"
@@ -27,7 +27,7 @@
   "textureKey": "tex_monster_dungeon",
   "name": "몬스터 수집 던전 · OPRN 손 도트",
   "path": "assets/monster-kit/monster-dungeon.png",
-  "count": 1952,
+  "count": 2096,
   "tilesPerRow": 16,
   "tileSize": 16,
   "run": "u101"
@@ -38,7 +38,7 @@
   "textureKey": "tex_monster_gyms",
   "name": "몬스터 수집 체육관 · OPRN 손 도트",
   "path": "assets/monster-kit/monster-gyms.png",
-  "count": 2208,
+  "count": 2304,
   "tilesPerRow": 16,
   "tileSize": 16,
   "run": "g1"
@@ -49,7 +49,7 @@
   "textureKey": "tex_monster_overworld",
   "name": "몬스터 수집 야외 · OPRN 손 도트 (Scarloxy 화풍 연구)",
   "path": "assets/monster-kit/monster-overworld.png",
-  "count": 2272,
+  "count": 2400,
   "tilesPerRow": 16,
   "tileSize": 16,
   "run": "j10"
@@ -60,7 +60,7 @@
   "textureKey": "tex_monster_rooms",
   "name": "몬스터 수집 실내 · OPRN 손 도트",
   "path": "assets/monster-kit/monster-rooms.png",
-  "count": 1392,
+  "count": 1648,
   "tilesPerRow": 16,
   "tileSize": 16,
   "run": "m17"
@@ -71,7 +71,7 @@
   "textureKey": "tex_monster_wild",
   "name": "몬스터 수집 야생 · OPRN 손 도트",
   "path": "assets/monster-kit/monster-wild.png",
-  "count": 2064,
+  "count": 2096,
   "tilesPerRow": 16,
   "tileSize": 16,
   "run": "v7"

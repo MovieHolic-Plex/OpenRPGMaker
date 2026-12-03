@@ -146,6 +146,7 @@ export interface RuntimeStateSnapshot extends LifeRuntimeSnapshot {
   readonly player: { readonly x: number; readonly y: number };
   readonly switches: Record<string, boolean>;
   readonly variables: Record<string, number>;
+  readonly stringVariables?: Record<string, string>;
   readonly timers: Record<string, number>;
   readonly timerActive: Record<string, boolean>;
   readonly flags: Record<string, boolean>;
@@ -576,7 +577,10 @@ export class RuntimeDomOverlay {
     }
     // 섞기 방식이 바뀌면 그 방식의 층으로 옮긴다(슬롯·트윈 상태는 그대로).
     if (slot.container.parentElement !== layer) layer.append(slot.container);
+    const prevMedia = slot.img ?? slot.sprite;
     this.syncPictureMedia(slot, picture, project, actorGraphic);
+    const currentMedia = slot.img ?? slot.sprite;
+    const mediaReplaced = !created && prevMedia !== currentMedia;
     slot.container.style.zIndex = String(20 + pictureZIndex(picture.pictureId));
     const duration = picture.durationMs ?? 0;
     const transitionRequested = takePendingPictureTransition(picture);
@@ -588,20 +592,24 @@ export class RuntimeDomOverlay {
       slot.durationMs = duration;
       slot.easing = picture.easing;
       slot.displayed = from;
-      applyPictureTransform(slot.container, from);
+      applyPictureTransform(slot.container, from, currentMedia);
     } else if (duration > 0 && transitionRequested && !pictureTransformsEqual(slot.to, target)) {
       slot.from = slot.displayed;
       slot.to = target;
       slot.startedAt = this.pictureNow();
       slot.durationMs = duration;
       slot.easing = picture.easing;
+      if (mediaReplaced) applyPictureTransform(slot.container, slot.displayed, currentMedia);
     } else if (created || !pictureTransformsEqual(slot.to, target) || (duration <= 0 && slot.durationMs > 0)) {
       // 정지한 픽처는 목표가 같으면 스타일을 다시 쓰지 않는다(매 프레임 불리는 경로다).
       slot.from = target;
       slot.to = target;
       slot.durationMs = 0;
       slot.displayed = target;
-      applyPictureTransform(slot.container, target);
+      applyPictureTransform(slot.container, target, currentMedia);
+    } else if (mediaReplaced) {
+      // 이미지↔actor 스프라이트 교체로 미디어 노드가 바뀌면 현재 회전·변환을 새 노드에 다시 입힌다(진행 중 트윈은 유지).
+      applyPictureTransform(slot.container, slot.displayed, currentMedia);
     }
   }
 
@@ -691,7 +699,7 @@ export class RuntimeDomOverlay {
       if (slot.durationMs <= 0) continue;
       const progress = tweenProgress(now - slot.startedAt, slot.durationMs);
       slot.displayed = interpolatePictureTransform(slot.from, slot.to, easedTweenProgress(progress, slot.easing));
-      applyPictureTransform(slot.container, slot.displayed);
+      applyPictureTransform(slot.container, slot.displayed, slot.img ?? slot.sprite);
       if (progress >= 1) {
         slot.durationMs = 0;
         slot.from = slot.to;
@@ -709,7 +717,7 @@ export class RuntimeDomOverlay {
       slot.displayed = slot.to;
       slot.durationMs = 0;
       slot.from = slot.to;
-      applyPictureTransform(slot.container, slot.to);
+      applyPictureTransform(slot.container, slot.to, slot.img ?? slot.sprite);
     }
   }
 
@@ -810,10 +818,18 @@ function pictureLayerFor(host: HTMLElement, blendMode: BlendModeName | undefined
   return layer;
 }
 
-function applyPictureTransform(container: HTMLElement, transform: PictureTransform): void {
+function applyPictureTransform(container: HTMLElement, transform: PictureTransform, media?: HTMLElement | null): void {
   container.style.left = `${transform.x}px`;
   container.style.top = `${transform.y}px`;
-  container.style.transform = pictureCssTransform(transform);
+  // scale 은 왼쪽 위 기준(배경·좌표 규약 유지), 회전은 그림 자체 중심(transform-origin: center)으로 돌려
+  // 날아가며 구를 때 왼쪽 위 꼭짓점을 축으로 크게 빙글빙글 흔들리지 않게 한다.
+  if (media && Math.abs(transform.rotation) > 0.001) {
+    container.style.transform = pictureCssTransform({ ...transform, rotation: 0 });
+    media.style.transform = `rotate(${Math.round(transform.rotation * 1000) / 1000}deg)`;
+  } else {
+    container.style.transform = pictureCssTransform(transform);
+    if (media && media.style.transform) media.style.transform = "";
+  }
   container.style.opacity = String(pictureCssOpacity(transform));
 }
 

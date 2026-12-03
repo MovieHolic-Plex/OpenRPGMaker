@@ -1,9 +1,7 @@
 import type { ActivityEntry, ActivityTrace } from "@/ai/activityTrace";
 import { loadAiConfig } from "@/ai/llmClient";
-import { loadActivityTilesetAtlas } from "@/ai/toolImageCanvas";
 import { focusEditorRegion } from "@/editor/editorReferenceNavigation";
-import { renderRegionSnapshot } from "@/editor/regionSnapshot";
-import { tilesetBaseImageUrl } from "@/editor/tilesetImage";
+import { renderSharedMapStage } from "./mapThumbnail";
 import { store } from "@/project/store";
 import type { GameMap, Project } from "@/project/types";
 import { el } from "@/util/dom";
@@ -177,12 +175,15 @@ export interface PipelineHeaderHandle {
 
 export function createPipelineHeader(): PipelineHeaderHandle {
   const statusEl = el("span", { class: "ai-act-pipeline-status" });
+  const summaryHint = el("span", { class: "ai-act-pipeline-hint", text: "단계" });
+  const top = el("summary", {
+    class: "ai-act-pipeline-top",
+    dataset: { testid: "ai-activity-pipeline-toggle" },
+    children: [statusEl, summaryHint],
+  });
   const modelBadge = el("span", { class: "ai-act-badge is-model", dataset: { testid: "ai-activity-model-badge" } });
   const statsBadge = el("span", { class: "ai-act-badge is-stats", dataset: { testid: "ai-activity-stats-badge" } });
-  const top = el("div", {
-    class: "ai-act-pipeline-top",
-    children: [statusEl, el("div", { class: "ai-act-pipeline-badges", children: [modelBadge, statsBadge] })],
-  });
+  const badgesRow = el("div", { class: "ai-act-pipeline-badges", children: [modelBadge, statsBadge] });
 
   const stepEls = PIPELINE_STAGES.map((stage, idx) =>
     el("li", {
@@ -197,31 +198,40 @@ export function createPipelineHeader(): PipelineHeaderHandle {
   const stepsList = el("ol", { class: "ai-act-pipeline-steps", children: stepEls });
   const barFill = el("div", { class: "ai-act-pipeline-fill" });
   const bar = el("div", { class: "ai-act-pipeline-bar", attrs: { "aria-hidden": "true" }, children: [barFill] });
+  const body = el("div", { class: "ai-act-pipeline-body", children: [badgesRow, stepsList, bar] });
 
-  const root = el("div", {
+  const root = el("details", {
     class: "ai-act-pipeline",
     dataset: { testid: "ai-activity-pipeline" },
-    children: [top, stepsList, bar],
+    children: [top, body],
   });
 
+  let lastSignature = "";
   return {
     root,
     update(trace: ActivityTrace): void {
       const state = derivePipelineState(trace);
-      statusEl.textContent = state.statusText;
-      modelBadge.textContent = `⚡ ${state.modelLabel}`;
-      statsBadge.textContent = `턴 ${state.turnCount} · 도구 ${state.toolCount}회`;
+      const signature = `${state.activeStage}|${state.isFinished ? 1 : 0}|${state.statusText}|${state.modelLabel}|${state.turnCount}|${state.toolCount}`;
+      if (signature === lastSignature) return;
+      lastSignature = signature;
+      if (statusEl.textContent !== state.statusText) statusEl.textContent = state.statusText;
+      const modelText = `⚡ ${state.modelLabel}`;
+      if (modelBadge.textContent !== modelText) modelBadge.textContent = modelText;
+      const statsText = `턴 ${state.turnCount} · 도구 ${state.toolCount}회`;
+      if (statsBadge.textContent !== statsText) statsBadge.textContent = statsText;
       root.classList.toggle("is-running", !state.isFinished);
       root.classList.toggle("is-done", state.isFinished);
 
       stepEls.forEach((stepEl, idx) => {
         const isDone = state.isFinished ? idx <= state.activeStage : idx < state.activeStage;
         const isActive = !state.isFinished && idx === state.activeStage;
-        stepEl.className = `ai-act-pipeline-step${isDone ? " is-done" : isActive ? " is-active" : " is-pending"}`;
+        const nextClass = `ai-act-pipeline-step${isDone ? " is-done" : isActive ? " is-active" : " is-pending"}`;
+        if (stepEl.className !== nextClass) stepEl.className = nextClass;
       });
 
       const pct = state.isFinished ? 100 : (state.activeStage + 1) * 24;
-      barFill.style.width = `${pct}%`;
+      const nextWidth = `${pct}%`;
+      if (barFill.style.width !== nextWidth) barFill.style.width = nextWidth;
     },
   };
 }
@@ -257,8 +267,9 @@ function resolveMapTarget(entry: ActivityEntry, args: Record<string, unknown>, p
     : typeof out?.mapId === "string" && out.mapId.trim()
       ? out.mapId.trim()
       : null;
-  const summaryMapMatch = /\b(map_[\w-]+)\b/u.exec(entry.summary);
-  const mapId = rawMapId ?? summaryMapMatch?.[1] ?? (MAP_PREVIEW_TOOLS.has(entry.name) ? project?.startMapId ?? null : null);
+  const summaryMapIds = [...entry.summary.matchAll(/\b(map_[\w-]+)\b/gu)].map((match) => match[1]!);
+  const summaryMapId = summaryMapIds.find((id) => id !== "map_blank_start") ?? summaryMapIds[0] ?? null;
+  const mapId = rawMapId ?? summaryMapId ?? (MAP_PREVIEW_TOOLS.has(entry.name) ? project?.startMapId ?? null : null);
   const map = mapId && project?.maps?.[mapId] ? project.maps[mapId]! : null;
 
   if (out?.rect && typeof out.rect.x === "number" && typeof out.rect.y === "number") {
@@ -471,9 +482,13 @@ function drawProceduralMapPreview(
   const cellW = W / mw;
   const cellH = H / mh;
 
-  // Draw lower & upper tiles silhouette immediately
-  for (let y = 0; y < mh; y++) {
-    for (let x = 0; x < mw; x++) {
+  // Draw lower & upper tiles silhouette immediately (subsample very large maps so sync preview stays <1ms)
+  const stepX = mw > 64 ? Math.ceil(mw / 64) : 1;
+  const stepY = mh > 48 ? Math.ceil(mh / 48) : 1;
+  const drawW = Math.ceil(cellW * stepX);
+  const drawH = Math.ceil(cellH * stepY);
+  for (let y = 0; y < mh; y += stepY) {
+    for (let x = 0; x < mw; x += stepX) {
       const idx = y * mw + x;
       const lower = map.lowerTiles[idx] ?? 0;
       const upper = map.upperTiles?.[idx] ?? -1;
@@ -485,24 +500,26 @@ function drawProceduralMapPreview(
       } else {
         ctx.fillStyle = "#4b8b3b";
       }
-      ctx.fillRect(x * cellW, y * cellH, Math.ceil(cellW), Math.ceil(cellH));
+      ctx.fillRect(x * cellW, y * cellH, drawW, drawH);
     }
   }
 
-  // Subtle tile grid lines
-  ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
-  ctx.lineWidth = 0.5;
-  for (let x = 1; x < mw; x++) {
-    ctx.beginPath();
-    ctx.moveTo(x * cellW, 0);
-    ctx.lineTo(x * cellW, H);
-    ctx.stroke();
-  }
-  for (let y = 1; y < mh; y++) {
-    ctx.beginPath();
-    ctx.moveTo(0, y * cellH);
-    ctx.lineTo(W, y * cellH);
-    ctx.stroke();
+  // Subtle tile grid lines only when cells are large enough to stay legible
+  if (cellW >= 4 && cellH >= 4) {
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+    ctx.lineWidth = 0.5;
+    for (let x = 1; x < mw; x++) {
+      ctx.beginPath();
+      ctx.moveTo(x * cellW, 0);
+      ctx.lineTo(x * cellW, H);
+      ctx.stroke();
+    }
+    for (let y = 1; y < mh; y++) {
+      ctx.beginPath();
+      ctx.moveTo(0, y * cellH);
+      ctx.lineTo(W, y * cellH);
+      ctx.stroke();
+    }
   }
 
   // Start position marker
@@ -571,32 +588,36 @@ export function createInlineMinimap(entry: ActivityEntry, scope: TargetScopeInfo
 
   const tileset = project.tilesets[map.tilesetId];
   if (tileset) {
-    const snapshotProject = structuredClone({ tilesets: { [tileset.id]: tileset } }) as Project;
-    const snapshotMap = structuredClone(map);
     const highlight = scope.rect;
-    void (async () => {
-      try {
-        let atlas: HTMLImageElement | HTMLCanvasElement | undefined;
-        if (tileset.tileGrafts?.length) {
-          const baseUrl = tilesetBaseImageUrl(tileset);
-          if (baseUrl) atlas = await loadActivityTilesetAtlas(tileset, baseUrl, new Map());
-        }
-        const rendered = await renderRegionSnapshot(
-          snapshotProject,
-          snapshotMap,
-          { x: 0, y: 0, width: snapshotMap.width, height: snapshotMap.height },
-          { targetWidth: 180, image: atlas },
-        );
-        const ctx = canvas.getContext("2d");
-        if (!ctx) return;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.imageSmoothingEnabled = false;
-        ctx.drawImage(rendered, 0, 0, canvas.width, canvas.height);
-        drawHighlightOverlay(ctx, snapshotMap.width, snapshotMap.height, canvas.width, canvas.height, highlight);
-      } catch {
-        // Keep the synchronous procedural map preview if tileset image loading fails in headless/test environments.
-      }
-    })();
+    const renderReal = (): void => {
+      if (!canvas.isConnected) return;
+      void renderSharedMapStage(map, tileset)
+        .then((rendered) => {
+          if (!rendered || !canvas.isConnected) return;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(rendered, 0, 0, canvas.width, canvas.height);
+          const cellW = canvas.width / Math.max(1, map.width);
+          const cellH = canvas.height / Math.max(1, map.height);
+          for (const ev of map.events ?? []) {
+            ctx.fillStyle = "rgba(21, 170, 191, 0.9)";
+            ctx.beginPath();
+            ctx.arc((ev.x + 0.5) * cellW, (ev.y + 0.5) * cellH, Math.max(2, Math.min(cellW, cellH) * 0.32), 0, Math.PI * 2);
+            ctx.fill();
+          }
+          drawHighlightOverlay(ctx, map.width, map.height, canvas.width, canvas.height, highlight);
+        })
+        .catch(() => {
+          // Keep the synchronous procedural map preview if tileset image loading fails in headless/test environments.
+        });
+    };
+    if (typeof window !== "undefined" && typeof window.setTimeout === "function") {
+      window.setTimeout(renderReal, 0);
+    } else {
+      renderReal();
+    }
   }
 
   const rawCaption = scope.rect
@@ -704,40 +725,80 @@ export function buildRichToolExtras(
   if (entry.kind !== "tool") return null;
   const scope = extractTargetScope(entry, level);
   const breakdown = extractActionBreakdown(entry, level);
-  const minimap = createInlineMinimap(entry, scope, level);
-  const inspector = level === "trace" ? null : createInspectorDrawer(entry, openedSet);
+  const hasMinimap = MAP_PREVIEW_TOOLS.has(entry.name) && Boolean(scope?.mapId) && canRenderCanvas2d();
+  const args = unwrapArgs(entry);
+  const hasMeaningfulSummary = Boolean(entry.summary) && entry.summary !== "실행 중";
+  const hasInspector = level !== "trace" && (Object.keys(args).length > 0 || entry.output !== undefined || (level !== "brief" && hasMeaningfulSummary));
 
-  if (!scope && !breakdown && !minimap && !inspector) return null;
+  if (!scope && !breakdown && !hasMinimap && !hasInspector) return null;
 
-  const children: HTMLElement[] = [];
-  if (scope) {
-    const chip = el("button", {
-      class: "ai-act-scope-chip",
-      dataset: { testid: "ai-activity-scope-chip" },
-      attrs: { type: "button", title: scope.mapId ? "클릭하여 해당 맵·좌표로 화면 이동" : scope.label },
-      text: scope.label,
-      on: {
-        click: (ev) => {
-          ev.stopPropagation();
-          if (!scope.mapId) return;
-          const r = scope.rect ?? { x: 0, y: 0, width: 20, height: 15 };
-          focusEditorRegion({ mapId: scope.mapId, x: r.x, y: r.y, w: r.width, h: r.height }, { highlight: true });
+  const cardKey = `rich:${entry.id}`;
+  const strippedScope = scope
+    ? scope.label.replace(/\s*\(\d+\s*[×x,]\s*\d+\)(?:\s*\d+\s*[×x]\s*\d+)?/gu, "").replace(/\s*·\s*$/u, "").trim()
+    : "";
+  const rawCleanScope = /\b(?:map|ev)_[0-9a-z_-]{4,}\b/iu.test(strippedScope) ? "" : strippedScope;
+  const cleanScope = rawCleanScope.length > 28 ? `${rawCleanScope.slice(0, 28)}…` : rawCleanScope;
+  const summaryEl = el("summary", {
+    class: "ai-act-rich-summary",
+    dataset: { testid: "ai-activity-rich-toggle" },
+    text: cleanScope ? `세부 내용 · ${cleanScope}` : "세부 내용",
+  });
+  const body = el("div", { class: "ai-act-rich-body" });
+  let filled = false;
+  const fill = (): void => {
+    if (filled) return;
+    filled = true;
+    if (scope) {
+      const chip = el("button", {
+        class: "ai-act-scope-chip",
+        dataset: { testid: "ai-activity-scope-chip" },
+        attrs: { type: "button", title: scope.mapId ? "클릭하여 해당 맵·좌표로 화면 이동" : scope.label },
+        text: scope.label,
+        on: {
+          click: (ev) => {
+            ev.stopPropagation();
+            if (!scope.mapId) return;
+            const r = scope.rect ?? { x: 0, y: 0, width: 20, height: 15 };
+            focusEditorRegion({ mapId: scope.mapId, x: r.x, y: r.y, w: r.width, h: r.height }, { highlight: true });
+          },
         },
-      },
-    });
-    children.push(el("div", { class: "ai-act-chip-row", children: [chip] }));
-  }
-  if (breakdown) {
-    children.push(
-      el("div", {
-        class: "ai-act-action-detail",
-        dataset: { testid: "ai-activity-action-detail" },
-        text: breakdown,
-      }),
-    );
-  }
-  if (minimap) children.push(minimap);
-  if (inspector) children.push(inspector);
+      });
+      body.append(el("div", { class: "ai-act-chip-row", children: [chip] }));
+    }
+    if (breakdown) {
+      body.append(
+        el("div", {
+          class: "ai-act-action-detail",
+          dataset: { testid: "ai-activity-action-detail" },
+          text: breakdown,
+        }),
+      );
+    }
+    const minimap = createInlineMinimap(entry, scope, level);
+    if (minimap) body.append(minimap);
+    const inspector = level === "trace" ? null : createInspectorDrawer(entry, openedSet);
+    if (inspector) body.append(inspector);
+  };
 
-  return el("div", { class: "ai-act-rich-card", dataset: { testid: "ai-activity-rich-card" }, children });
+  const details = el("details", {
+    class: "ai-act-rich-card",
+    dataset: { testid: "ai-activity-rich-card" },
+    children: [summaryEl, body],
+  }) as HTMLDetailsElement;
+
+  if (openedSet.has(cardKey)) {
+    details.open = true;
+    fill();
+  }
+  details.addEventListener("toggle", () => {
+    if (!details.isConnected) return;
+    if (details.open) {
+      openedSet.add(cardKey);
+      fill();
+    } else {
+      openedSet.delete(cardKey);
+    }
+  });
+
+  return details;
 }

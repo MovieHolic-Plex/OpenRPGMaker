@@ -187,8 +187,10 @@ export function paintTilesBulk(
     .filter(group => !options.preservePattern || group.id.startsWith('worldmap-brush-'));
   // 정확 배치는 나무 짝 보정도 지난다 — 안 그러면 y=0 밑동은 지워지고, 밑동 위 칸에는
   // 수관이 강제로 심겨 "고른 칸만 바꾼다"는 계약이 그 자리에서 깨진다(OPRN-OUT-017).
+  // repairTreePairsOnMap 은 combined_town 전용이다 — 비-combined_town(버들항 81,664칸 등)에서
+  // resolveForestCanopyReplacementExemptTileIds 를 먼저 평가해 수만 라벨을 훑는 낭비를 막는다.
   const repairTrees = !options.preservePattern && !exactPlacement
-    && !lowerTerrainOnly && editsNeedTreePairRepair(edits);
+    && !lowerTerrainOnly && Boolean(tileset && isCombinedTownTileset(tileset)) && editsNeedTreePairRepair(edits);
 
   store.updateMapTiles(mapId, (m) => {
     const lowerPoints: RoadPoint[] = [];
@@ -360,10 +362,12 @@ export function eraseTilesBulk(
       });
     }
     for(const group of upperGroups)shapeAutotileGroupAround(autotileGroupLayerView(m,group),group,eraseEdits.filter(edit=>edit.layer==='upper'));
-    // 의도적으로 짝을 지운 뒤에는 수관을 다시 심지 않도록, 남은 고아 밑동만 정리
-    repairTreePairsOnMap(m, tileset, {
-      canopyReplacementExemptTileIds: resolveForestCanopyReplacementExemptTileIds(current, { storeProject: true }),
-    });
+    // 의도적으로 짝을 지운 뒤에는 수관을 다시 심지 않도록, 남은 고아 밑동만 정리 (combined_town 전용)
+    if (tileset && isCombinedTownTileset(tileset)) {
+      repairTreePairsOnMap(m, tileset, {
+        canopyReplacementExemptTileIds: resolveForestCanopyReplacementExemptTileIds(current, { storeProject: true }),
+      });
+    }
   }, {
     cells: writes.flatMap((write) => changedTileCellsForEdit(mapId, write.layer, [{ x: write.x, y: write.y }], shapeAutotile || upperGroups.length>0)),
   });
@@ -583,8 +587,8 @@ export function fillTile(mapId: MapId, layer: TileLayer, x: number, y: number, n
     for (const point of fillPlan.points) setTileSafe(m, fillPlan.layer, point.x, point.y, newTile);
     for (const group of lowerGroups) shapeAutotileGroupAround(m, group, fillPlan.points);
     for (const group of upperGroups) shapeAutotileGroupAround(autotileGroupLayerView(m, group), group, fillPlan.points);
-    // 하위 지형 채우기는 상위(수관 등)를 재작성하지 않는다.
-    if (fillPlan.layer === "upper" || !isLowerTerrainTile(tileset, newTile)) {
+    // 하위 지형 채우기는 상위(수관 등)를 재작성하지 않는다 (combined_town 전용).
+    if (tileset && isCombinedTownTileset(tileset) && (fillPlan.layer === "upper" || !isLowerTerrainTile(tileset, newTile))) {
       repairTreePairsOnMap(m, tileset, {
         canopyReplacementExemptTileIds: resolveForestCanopyReplacementExemptTileIds(current, { storeProject: true }),
       });

@@ -53,7 +53,7 @@
 | **선물**(건네면 하나 줄고 호감이 오른다) | `presentItem.consume` · `system.giftSystem` | `configure_game_systems`(선물 시스템) | 없음 | `gift-affection-starter` · `giftReacts` | **N · U** |
 | 호감이 차야 되는 **고백 → 엔딩** | 엔딩 조건 `friendshipAtLeast` | `define_ending` | 나중 | `confess-ending-starter` · `affectionEnding` | — (호감 쌓기는 위 N) |
 | **N일 기한** 엔딩 | `timeSystem.onDayEnd` — `src/player/playSceneTime.ts` | `set_deadline_ending` | 없음 | `deadline-ending-starter` · `deadlineEnding` | **U · W**(시간 시스템이 꺼져 있으면 거절한다 — 스스로 켜야 한다) |
-| 연애 기본값(호감 하트 HUD · 관계 메뉴 · 하루 루프) | `system.socialLoop` | `apply_romance_preset` | 없음 — 게임 하나 요청의 낱말(`ROMANCE_SETUP_WORDS`)이 맞을 때만 `genreDefaults.ts` 가 깐다 | — | **U** |
+| 연애 기본값(호감 하트 HUD · 관계 메뉴 · 하루 루프) | `system.socialLoop` | `apply_romance_preset` | 없음 — 이 턴의 선언이 `genre:"romance"` 이고 게임 시작(빈 프로젝트의 첫 장소 또는 scope wholeGame)일 때만 `genreDefaults.ts` 가 깐다 | — | **U** |
 | 선택으로 갈리는 **여러 엔딩** | `triggerEnding` | `define_ending` | 나중 | `two-endings-starter` · `choiceEndings` | — |
 | 쌓인 깃발(누구와 얘기했나)로 갈리는 엔딩 | 조건 `all`/`switch`/`variable` | 이벤트 명령 | 처음 | `ending-by-talks-starter` · `flagsEnding` | — |
 | 대사 기록(백로그) · 오토 · 스킵 | `src/project/dialogueSystem.ts` | `set_dialogue_system` | 없음 | `backlog-on-built` · `projectField` | **U** |
@@ -142,162 +142,46 @@
 장치 56줄 가운데 **U 29 · W 13 · N 7 · R 3**(한 줄에 둘이 겹치면 둘 다 센다 · 빈틈 없음 12줄).
 셋째 묶음의 일 36가지 가운데 빈틈이 있는 줄을 재는 것이 27가지, 지금도 닿는 길을 재는 것이 9가지다.
 
-## Terra 기준선 — 수리 전의 셋째 묶음 (실모델, main `03a604e917`, 2026-11-11)
+## 셋째 묶음 실모델 측정 요약 (2026-11-11~12)
 
-`~/z-project/assistant-fable-runs/smalljobs/set3-base-03a604e917/` · 쪽 `~/claude-viz/assistant-small-jobs-set3.html`. Terra high · v2 · 일마다 새 픽스처 한 턴 · 상한 10분.
+`harness-data/assistant-capability/small-jobs-3.json` (36건, 기계 판정 기준 · 화면 미검증) 전/후 요약:
 
-**통과 25/36** · 불합격 10 · 시간 초과 1. 도구 호출 741(오류 52), 중앙값 16호출 · 2.8분 · 입력 385k 토큰. 판정은 저장 문서의 기계 검사다 — 화면은 보지 않았다(화면 미검증).
-
-| 원인 | 건 | 일 | 모델이 한 것 |
-|---|---|---|---|
-| 그 장치의 도구가 v2 에 없다(**U**) | 8 | `action-map` · `storage-chest` · `crop-turnip` · `fishing` · `deadline-ending` · `trap-checkpoint` · `lock-door-key` · `capture-on-blank` | `load_tools` 로 찾다가 «그 기능을 켜는 도구를 확인할 수 없다»고 보고(2건)하거나 아이템 · 이벤트로 흉내(작물: 아이템만 7번 · 기한: 공통 이벤트 손 조립 · 잠긴 문: 이동 이벤트 손 수정) |
-| 장치 요청이 장소 짓기 · 게임 하나로 읽혔다(분류) | 3 | `farm-plot` · `action-slimes` · `life-petals` | 장소 · 게임 도구 27~59개가 실림. 밭은 타일 찍기로 끝 · 슬라임은 놓였지만 맵이 액션 전투가 아님 · 꽃잎 체력은 3번째 호출에 됐는데 게임 하나의 끝맺음을 68호출 돌다 맵 「동쪽 들판」을 지우고 시간 초과 |
-
-**모델 없는 닿기 표가 실모델 결과를 맞혔다**(출발점의 8 · 14 · 14): 손 정답의 도구가 모두 처음부터 실린 8건은 **8 통과** · 일부가 나중(`load_tools`)인 14건은 **13 통과** · 닿지 않는 도구가 있던 14건은 **4 통과**
-(첫 몬스터 고르기 · 트레이너 · 대사 기록 · 게이지 — 다른 도구로 돌아갔다). 불합격 10건이 모두 «닿지 않음»에서 나왔다.
-통과한 일도 싸지 않다 — 이벤트 명령을 손으로 조립한다: 얘기한 사람 수로 갈리는 엔딩 42호출 · 선물 36 · 고백 32 · 두 엔딩 32 · 열쇠 뒤 추격 28 · 증거 내밀기 27 · 밤 시간표 26 · 제한 시간 25.
-
-실행 사고 둘(쪽의 「판정에 대해 알아 둘 것」): 첫 실행은 실행 중에 같은 체크아웃의 소스를 고쳐 버렸다 — 조수 일꾼은 빌드가 아니라 소스에서 돈다(`set3-contaminated-03a604e917/`, 기준선이 아니다).
-`accuse-ending-starter` 첫 시도는 편집기 기동에서 죽어(SQLite «database is locked», 모델 호출 0) 그 일만 한 번 다시 돌렸다.
+| 회차 / 모델 | 통과 | 주요 변화 및 원인 |
+|---|---|---|
+| Terra high 기준선 (`03a604e917`) | 25/36 | 도구 미노출(U) 8건 · 분류 오인 3건 실패. 모델 없는 닿기 표(처음 8→8/8, 나중 14→13/14, 없음 14→4/14)가 실모델 결과를 그대로 예측. |
+| Terra high 1차 수리 후 (`63fc86119c`) | **32/36** | 호출 741→653 · 입력 토큰 16.4M→13.7M. 미통과 11건 중 9건 해소(꽃잎 체력 68→16호출). 남은 4건(기한 엔딩 · 포획 · 은신처 · 시야 트레이너)은 조수 경로(`createPiToolset` + 칩 관문) 거절로 드러남. |
+| Haiku 5.5 high (`local-cli:claude`, #4630 전→후) | 21/36 → **29/36** | 호출 921→778 · 환산 비용 $1.52→$0.93. 첫째 묶음 지킴이 12건은 11/12 유지. |
+| Haiku 5.5 high 3차 수리 후 (#4643, 부분 10건) | **8/10** (전 6/10) | 기한 엔딩 · 시야 트레이너 · 포획 모두 통과. 남은 실패는 은신처(한 호출 배치 도구 부재)와 빈 시작 맵 삭제 이슈(#4648 대상). |
 
 ## 첫 수리 — 내놓기 · 계약 다섯 · 분류 셋 (2026-11-11, 재고 표는 그 전 상태다)
 
-재고 표의 U·W 가운데 작은 것부터 고쳤다. 표의 「v2」 칸은 고치기 전 값이고, 이 절이 지금 값이다.
+재고 표의 U·W 가운데 작은 것부터 고쳤다. 모델 없는 닿기(36건): 처음부터 다 실림 8 → **27**, 나중에(`load_tools`) 14 → 8, v2 어디에도 없음 14 → **1**(`starter-pick-blank`, 몬스터 잠금), 작은 일(`edit`) 분류 33 → **36**, 처음 도구 20개 초과 3 → 0.
 
-**모델 없이 본 닿기(셋째 묶음 36건, `classifyRequest` + `exposeV2Tools`, 몬스터 잠금 신호는 실제 세션과 같게):**
+- **내놓은 도구 열다섯**(`request/toolGroups.ts V2_GENRE_TOOLS`, 영어 글 `tools/toolTextEn.ts`):
+  `place_trap` · `lock_door` · `place_storage_chest` · `create_farm_plot` · `define_crop` · `upsert_fish_species` · `configure_fishing` · `set_deadline_ending` · `set_dialogue_system` · `set_action_combat` · `make_action_enemy` · `configure_monster_system` · `give_starter_monsters` · `place_trainer` · `manage_flag_slot`.
+- **장치 주제**(`request/topics.ts DEVICE_TOPICS`, `upsert_event` 보다 먼저 실림):
+  `trap` · `lockDoor` · `storage` · `farm` · `fishing` · `deadline` · `readingAids` · `actionCombat` · `monsters` · `starter` · `trainer` · `codeLock` · `gauge` · `hidePush` · `chase` · `lifePetals` · `craft` · `sellPrice`, `time`(`configure_time_system` · `set_npc_schedule`).
+- **큰 하위 스키마 걷기**(`hide`): `make_chase_scene.onTouch`, `compile_puzzle.onSolve.beats`, `make_action_enemy` 의 `actionProfile.extraAttacks` · `spawn.graphic`, `upsert_item.item.equipmentProfile`. `compile_puzzle` 영어 글도 실제 4종(`switch-sequence` · `password` · `item-gate` · `push-switches`)으로 재작성.
+- **계약 다섯**(도구 자신 수정):
+  - `define_crop`: `seasons` 생략 시 기본 사계절.
+  - `set_deadline_ending`: 시간 시스템 미활성 시 기본 시계(6시~새벽 2시, 강제 취침) 자동 활성 + 영어 알림.
+  - `make_action_enemy`: `spawn.troopId` 생략 시 단일 적 트룹 생성 + 맵 액션 전투 자동 활성.
+  - `compile_puzzle` `password`: 1~6자리 숫자는 숫자 입력, 정답 위치 고정 금지, 무그림 칸 반짝임 + 영어 알림.
+  - `configure_object_behavior`: `pageId` 생략 시 첫 페이지 대상.
+- **분류 셋**: 장치 주제가 맞을 때 `BECOMES_A_MAP`(「…맵으로 만들고/바꿔」)·`AS_LOCATION`(「마을 빈 땅에 밭을」)을 장소 짓기에서 내리고, 기존 프로젝트의 `INTO_A_GAME`(「…게임으로 만들어 줘」)은 고치기(`edit`)로 분류(`request/place.ts`, `request/scope.ts`, `request/intent.ts`).
+- **몬스터 잠금 유지**: `configure_monster_system` · `give_starter_monsters` · `place_trainer` 는 역방향 장르 잠금(`src/project/genreLockMonsterAssets.ts`)을 유지한다.
 
-| | 전(main `03a604e917`) | 후 |
-|---|---|---|
-| 손 정답 도구가 처음부터 다 실린 일 | 8 | **27** |
-| 일부는 나중에(`load_tools`) | 14 | 8 |
-| v2 어디에도 없는 도구가 든 일 | 14 | **1** (`starter-pick-blank` — 아래 「몬스터 잠금」) |
-| 작은 일(`edit`)로 갈린 일 | 33 | **36** |
-| 처음 싣는 도구 20개를 넘는 일 | 3 (58 · 26 · 50개) | 0 |
+## 셋째 수리 — 조수 경로(`createPiToolset` + 칩 관문) 보정 (2026-11-12)
 
-나중에 닿는 8건은 큰 도구가 정답인 일이다: `define_ending`(1.2만 자 — 엔딩 넷 · 기한 엔딩의 엔딩 정의) · `set_project_settings`(1.3만 자 — 배고픔 게이지의 `fieldHud.widgets`) ·
-`upsert_event`(은신처 · 밀기의 손 풀이 한 갈래 — 그 일의 도구 `configure_object_behavior` 는 처음부터 실린다).
-앞 묶음: 첫 묶음 30건 가운데 처음 싣는 도구가 달라진 일 2(자리가 남아 `add_event_page` · `find_empty_ground` 가 더 실렸다), 둘째 묶음 35건 가운데 1(`item-new-built` — 아래). 범위가 달라진 일 0.
+칩 관문(`src/ai/piAgent/charsetSelectionGate.ts`)과 장르 잠금은 유지한 채, 도구 자체가 고른 칩과 계약 경계만 보정했다:
 
-**내놓은 도구 열다섯**(`request/toolGroups.ts V2_GENRE_TOOLS` — 풀에만 둔다: 이름 호출 · `load_tools` 로 닿고, 작은 일은 장치 주제가 맞을 때 처음부터):
-`place_trap` · `lock_door` · `place_storage_chest` · `create_farm_plot` · `define_crop` · `upsert_fish_species` · `configure_fishing` · `set_deadline_ending` · `set_dialogue_system` ·
-`set_action_combat` · `make_action_enemy` · `configure_monster_system` · `give_starter_monsters` · `place_trainer` · `manage_flag_slot`. 영어 글은 `tools/toolTextEn.ts`(한글 없음 — 한 호출의 모양 · 먼저 불러야 하는 것 · 쓰지 말아야 할 때).
-
-**장치 주제**(`request/topics.ts DEVICE_TOPICS` — 그 장치를 짓는 도구가 따로 있는 주제. 장르 이름은 들지 않고 장치 낱말만):
-`trap` · `lockDoor` · `storage` · `farm` · `fishing` · `deadline` · `readingAids` · `actionCombat` · `monsters` · `starter` · `trainer` · `codeLock` · `gauge` · `hidePush` · `chase` · `lifePetals` · `craft` · `sellPrice`.
-장치 주제의 도구는 사건 쓰기(`upsert_event`, 실린 모양 1.2만 자)보다 먼저 실린다 — 글자 상한(3.4만 자)에서 밀리면 모델은 이벤트 명령으로 손 조립한다. `time` 주제도 도구를 받는다(`configure_time_system` · `set_npc_schedule`).
-
-**큰 하위 스키마 걷기**(`hide` — 도구는 그대로 받는다): `make_chase_scene.onTouch`(9천 자, 죽이지 않는 추격자의 장면) → 실린 모양 1.1만 → 3천 자대 ·
-`compile_puzzle.onSolve.beats`(8천 자) → 9.6천 → 2천 자대 · `make_action_enemy` 의 `actionProfile.extraAttacks` · `spawn.graphic` · `upsert_item.item.equipmentProfile`(1.3천 자 — 무기 · 방어구는 `upsert_equipment`).
-`compile_puzzle` 의 영어 글은 종류를 틀리게 적고 있었다(「code-lock, push-block and more」 — 실제는 `switch-sequence` · `password` · `item-gate` · `push-switches`). 종류마다 한 호출의 모양으로 다시 썼다.
-
-**`item-new-built`(둘째 묶음, main 에서도 실패하던 닿기)** — `a56e62967a`(비울 수 없는 enum 에 `none`)가 `upsert_event` · `upsert_item` 에 47자씩 더해, 「새 아이템 … 가격은 30G」에서 `upsert_item` 이 상한 3.4만 자를 **40자** 넘겨 밀렸다
-(늘 싣는 것 9,884 + `upsert_event` 12,204 + `run_scene_test` 2,991 + `get_database_records` 892 + `upsert_troop` 3,156 = 29,127, 여기에 4,913). 상한은 그대로 두고 `upsert_item` 의 장비 칸을 걷어 3,632자로 — 여유 1,241자.
-
-**계약 다섯**(도구 자신을 고쳤다 — 한 호출로 되고, 거절 대신 스스로 채우고, 알림은 영어):
-
-| 도구 | 전 | 후 |
-|---|---|---|
-| `define_crop` | `seasons` 가 없으면 새 작물 거절 | 새 작물의 기본은 사계절 |
-| `set_deadline_ending` | 시간 시스템이 꺼져 있으면 거절(`time-system-required`) | 기본 시계로 켠다(6시~새벽 2시 · 하루 끝에 저절로 잠든다) + 영어 알림 |
-| `make_action_enemy` | 적 → 트룹(`upsert_troop`) → 스폰 → 맵 옵트인(`set_action_combat`) 네 호출. 트룹이 없거나 맵이 옵트인이 아니면 거절 · 주의 글 | `spawn.troopId` 생략 = 그 적 하나짜리 트룹을 만든다 · 그 맵을 액션 전투로 켠다 + 영어 알림. 검사가 다 지난 뒤에만 쓴다 |
-| `compile_puzzle` `password` | 0 으로 시작하는 숫자 답은 선택지로 · 선택지의 **맞는 글자가 늘 첫 칸** · 그림 없는 칸이면 말없이 투명 | 숫자 1~6자리는 숫자 입력 · 보기 다섯은 같은 종류의 이어진 글자이고 맞는 자리는 답 · 자리 번호로 정한다 · 그 칸에 물건 타일이 없으면 가까이서 반짝이고 영어 알림 |
-| `configure_object_behavior` | `pageId` 필수(읽으러 한 번 더 부른다) | 생략 = 첫 페이지 |
-
-**분류 셋**(낱말 목록을 늘리지 않았다 — 문장의 꼴과 프로젝트 상태로):
-
-- 「…을/를 … **맵으로** 만들고/바꿔」 — 있는 장소가 무엇이 되는지를 말한다. 「맵」은 장소 종류가 아니라 그 장소를 다시 가리킨다(`request/place.ts BECOMES_A_MAP`).
-- 「마을 빈 땅**에** 밭을」 — 장소 낱말이 «어디에» 자리에 왔다(`AS_LOCATION`). 지을 것이 장소면(「마을에 집을 지어 줘」) 그 낱말이 따로 맞는다.
-  둘 다 **장치 주제가 맞은 요청에만** 쓴다(`intent.ts` — 장치를 짓는 도구가 따로 있을 때만 장소 짓기에서 내린다). 「여관에 침대를 더 추가해 줘」처럼 장소 동사가 맡는 일은 종전대로 장소 짓기다.
-- 「… **게임으로** 만들어 줘」 — 게임은 만든 결과다. **지은 것이 있는 프로젝트**에서는 그 게임을 고치라는 말이고(작은 일), 빈 프로젝트에서는 게임 하나다(`scope.ts INTO_A_GAME` + `intent.ts reshape`).
-  청사진을 요구하는 관문(`tools/context.ts`)과 세계 고르기(`request/world.ts`)도 프로젝트를 같이 본 판정(`buildsWholeGame`)을 읽는다 — 글만 본 판정을 쓰면 고치기 요청에 청사진을 요구한다.
-
-**몬스터 잠금은 그대로다.** `configure_monster_system` · `give_starter_monsters` · `place_trainer` 는 역방향 장르 잠금(`src/project/genreLockMonsterAssets.ts`)의 몬스터 전용 도구다 —
-몬스터 수집 게임이거나 그 요청 턴(`isMonsterRequestTurn`)에만 보인다. 「야생 몬스터를 잡을 수 있게」 · 「트레이너 … 몬스터 배틀」은 그 턴으로 읽혀 도구가 실리고,
-「박사 … 몬스터 세 마리 중에 한 마리」(`starter-pick-blank`)는 읽히지 않아 `give_starter_monsters` 가 안 보인다. 잠금의 낱말은 이 줄기에서 고치지 않았다 — 그 일은 `giveMonster` 명령으로 손 조립하거나 되물어야 한다.
-
-## Terra «후» — 첫 수리의 머리에서 다시 잰 셋째 묶음 (`63fc86119c`, 2026-11-12)
-
-깨끗한 떼어 낸 체크아웃에서 Terra high + v2 로 36가지를 다시 돌렸다(`~/z-project/assistant-fable-runs/smalljobs/set3-after-63fc86119c/`, 기반 오류 0 · 시간 초과 0 · 재시도 없음).
-이 표는 Terra 끼리만 견준다 — 뒤의 측정은 Haiku 5.5 high 이고 두 모델의 수치를 한 칸에 놓지 않는다.
-
-| | 전 `03a604e917` | 후 `63fc86119c` |
-|---|---|---|
-| 통과 | 25/36 | **32/36** |
-| 호출 합 · 중앙값 | 741 · 16 | 653 · 17 |
-| 입력 토큰 | 16.4M | 13.7M |
-| 곁 수정이 적힌 일 | 21 | 17 |
-| 도구 오류 | 52 | 58 |
-
-- 못 넘던 11건 가운데 **9건이 통과**했다(함정 체크포인트 · 꽃잎 체력 · 밭 · 순무 · 낚시 · 창고 상자 · 잠긴 문 · 액션 맵 · 액션 슬라임). 꽃잎 체력은 시간 초과 68호출 → 16호출.
-- **그대로 2건** — 기한 엔딩 · 빈 프로젝트의 포획. **뒷걸음 2건** — 은신처 · 시야 트레이너. 넷 다 «도구가 풀에 없다»의 한 겹 아래다(아래 절).
-- 둘 다 통과한 23건의 호출은 461 → 433 으로 사실상 같다. 좁은 도구(#4635)는 이 머리에 없다.
-- 화면은 보지 않았다(기계 판정). 일마다의 표: `~/z-project/assistant-fable-runs/genre-tools/set3-before-after.md`.
-
-## 셋째 수리 — 도구가 닿은 뒤에 드러난 겹 (2026-11-12, «후» 실행의 머리에는 없다)
-
-도구가 닿자 다음 겹이 보였다. 모두 **조수 경로(`createPiToolset` + 칩 관문)에서만** 나는 거절이라 `runTool` 만 부르는 시험 · 닿기 표에는 안 잡혔다 —
-정답 풀이를 조수 경로로 부르는 탐침(`~/z-project/assistant-fable-runs/genre-tools/piPathProbe.mts`)이 그것을 본다(57풀이 중 18이 거절 · 숨김. 대부분은 정답 풀이가 «안 본 칩»을 직접 적어서이고 그것은 관문이 옳다).
-
-| 일 | 실행에서 본 것 | 고친 것 |
-|---|---|---|
-| 기한 엔딩 | `set_deadline_ending` 이 `tiers:[{endingId, friendshipAtLeast:0}]` 를 «마지막 항목은 문턱 없이»로 일곱 번 거절. 싼 모델은 선택 칸을 0 으로 채워 보낸다 | 0 이하의 문턱은 문턱 없는 기본 결말로 읽는다. 기본 결말 뒤의 같은 엔딩 겹침은 걷어 낸다(다른 엔딩이면 여전히 거절) — `endingTools.ts` |
-| 빈 프로젝트의 포획 | `configure_monster_system` 이 여섯 번 «캐릭터 그림 선택을 되돌렸습니다». 장르 잠금이 출연진 칩을 수집 게임 출연진으로 갈아 끼웠는데 칩 관문은 그것을 모델의 선택으로 읽었다 | `choosesOwnGraphic: true` — 이 도구는 칩 인자가 없다 |
-| 시야 트레이너 | `place_trainer` 가 처음부터 실리자 모델이 그것만 열 번 불렀고, 배우 칩으로 아홉 번 거절됐다. 얇은 몬스터 도구가 빈 프로젝트에서 처음 불리면 `toolRunner` 가 잠금을 걸고 잠금이 배우 칩을 바꾼다 | 그 호출에서 잠금이 바꾼 배우 칩(`toolRunner.ts`)과 `graphic` 을 안 줬을 때 도구가 고른 조련사 칩(`trainerTools.ts`)을 `noteToolChosenGraphic` 으로 관문에 알린다 |
-| 은신처 | 모델이 통을 사람이 선 칸 위에 찍었고 `stamp_object` 는 경고만 했다. 모델이 경고를 따라 사람을 옮겨 판정이 «시키지 않은 옮김»으로 떨어졌다 | `onOverlap:"nearest"` 는 사람이 선 칸(그림 칸 전부)도 비켜 찍고 «그 사람은 옮기지 않았다»고 알린다. 기본(`refuse`) · `replace` 는 그대로 — `sharedObjectTools.ts` |
-
-Haiku 로 같은 묶음을 다시 재자(아래 «Haiku» 절) 다섯째가 나왔다:
-
-| 일 | 실행에서 본 것 | 고친 것 |
-|---|---|---|
-| 기한 엔딩(Haiku) | `set_deadline_ending` 은 한 호출에 됐다. 그 도구의 경고(«forceSleep 을 켜거나…»)를 따라 모델이 `configure_time_system{enabled, forceSleep:true}` 를 부르자 하루 끝 연결(`onDayEnd`)이 사라졌다 — 그 도구가 안 보낸 칸을 기본값으로 되돌렸다 | 이미 켜진 시계에서는 보낸 칸만 바뀐다(배속 · 하루 끝 시각 · 계절 길이 · 강제 취침 · `onDayEnd`). 처음부터 다시 잡으려면 끄고 다시 켠다 — `timeTools.ts` |
-
-**관문도 잠금도 풀지 않았다.** 칩 관문(`src/ai/piAgent/charsetSelectionGate.ts`)은 한 줄도 바꾸지 않았다 — 모델이 보지 않은 칩을 직접 적으면 지금도 되돌린다(`test/piGateToolChosenChips.test.ts` 가 그 줄을 지킨다).
-바뀐 것은 «이 칩은 모델이 고르지 않았다»를 도구 쪽이 알리는 기존 통로(`toolChosenGraphics.ts`)를 두 곳 더 쓴 것뿐이다. 종 그림에 대한 장르 잠금의 거절(`place_trainer` 에 금지 그림을 물려받은 종을 주면)은 그대로다.
-
-남는 것: 은신처의 뒷걸음이 #4630 의 도구 목록 때문인지는 표본 하나로 말할 수 없다(두 실행의 처음 목록은 `configure_object_behavior` 하나만 다르고, 모델의 길은 `find_empty_ground` 를 먼저 불렀느냐에서 갈렸다).
-`place_storage_chest` 는 그림 인자가 없는데 표시가 빠져 있었다 — `place_chest` · `place_savepoint` 와 같이 `choosesOwnGraphic: true` 를 붙였다. `make_chase_scene` 은 `graphic:{query}` 로 고른 칩이 관문에 한 번 걸린다(실행에서는 한 호출 더 쓰고 통과) — 낱말로 고른 칩을 모델의 선택으로 볼지는 관문의 계약이라 건드리지 않았다.
-
-## Haiku — 같은 묶음을 Claude Haiku 5.5 high 로 (2026-11-12, 이 뒤의 측정은 Haiku)
-
-Terra 측정을 접은 뒤(오너 결정 2026-11-12) 셋째 묶음을 Haiku 로 전 · 후 다시 쟀다. **Haiku 는 Pi 고리가 아니라 Claude Code 고리(`local-cli:claude`)로 돈다** —
-도구 풀과 처음 목록은 같은 함수(`toolExposure.ts`)가 정하지만, 이 고리는 목록을 얼려 두고 `load_tools` 가 스키마를 글로 돌려준 뒤 `call_tool{name,args}` 로 부른다.
-그래서 **통과 · 까닭의 갈래는 Terra 와 견줄 수 있고 호출 수 · 토큰 · 시간은 견주지 않는다.** 돌리는 법 · 기록에서 모델을 확인하는 법은 `~/z-project/assistant-fable-runs/HAIKU-RUN.md` «small-jobs».
-
-| | 전 main `00a1e0603f` | 후 #4630 머리 `2575cd8fdb` |
-|---|---|---|
-| 통과 | 21/36 | **29/36** |
-| 환산 비용(CLI 보고 · 구독 한도 사용) | $1.52 | $0.93 |
-| 호출 합 | 921 | 778 |
-| 곁 수정이 적힌 일 | 22 | 17 |
-
-- 전의 15건 가운데 **10건이 통과**했다. 남은 5건과 뒷걸음 2건(기한 엔딩 · 시야 트레이너 — Terra 와 같은 두 일)의 까닭은 넷이다:
-  1. **시작 저장본의 빈 맵 「동쪽 들판」이 지워진다**(암호 금고 · 꽃잎 체력 · 엔딩 표지판 — 셋 다 요청한 것은 지었다). main 의 «빈 시작 맵 치우기»(`blankStart.ts retireSeedStart`, #4623)가
-     픽스처의 둘째 맵(id `map_blank_start`, 바닥 한 가지 · 이벤트 없음)을 새 프로젝트의 자리표시로 읽는다. 시작 맵은 다른 맵이고 그 맵은 이름까지 붙은 사용자의 맵이다. 이 줄기의 변경과 무관하고 전에도 네 일에 같은 줄이 있다 — 여기서 고치지 않았다(#4648 이 고친다).
-  2. 장르 잠금 · 도구가 고른 칩을 칩 관문이 되돌린다(포획 · 트레이너) — Terra 와 같다. 위 «셋째 수리».
-  3. 시계를 다시 설정하자 기한 판정 연결이 끊겼다(기한 엔딩) — 위 «셋째 수리»의 다섯째 줄. Terra 의 0 문턱 거절은 Haiku 에서는 나지 않았다(문턱 칸을 비워 보냈다).
-  4. 은신처: 모델이 그림이 없다고 보고 `draw_object` 로 그리기 카드를 올린 뒤 아무것도 놓지 않았다. 전에도 불합격이고 까닭이 다르다(투명 이벤트).
-- 전의 깨진 두 일(부하 급등 때의 시간 초과 · 편집기 기동 실패 — 모델 결과가 아니다)은 그 둘만 다시 돌렸다. 실행 폴더의 `disclosures.json` 에 적었다.
-- 쪽: `~/claude-viz/assistant-small-jobs-set3-haiku.html` · 표 `~/z-project/assistant-fable-runs/genre-tools/set3-haiku-before-after.md`. 화면은 보지 않았다.
-
-**첫째 묶음 지킴이(12건)** — #4630 이 첫째 묶음에 바꾼 것은 도구 글뿐이라(분류는 30건 모두 같다) 30건을 두 번 돌리지 않고, `upsert_item` 글이 바뀐 8건과 `load_tools` 목록만 길어진 4건을 전 · 후로 쟀다:
-main 11/12 · #4630 11/12, 같은 한 건(나무 꾸미기 — 위 1번 「동쪽 들판」)만 불합격. 호출 209 → 169 · 환산 $0.32 → $0.15(한 번씩이라 «나빠지지 않았다»로만 읽는다). 일 목록 `smalljobs/set1-haiku-12.txt`.
-
-**셋째 수리(#4643) 뒤 — 불합격 넷 + 이웃 여섯만**(같은 고리 · 같은 모델 · 동시 2, 머리 `dac9c1cd04`):
-
-| 일 | 전 main | #4630 | #4643 |
-|---|---|---|---|
-| 기한 엔딩 | 통과 | 불합격 | **통과** |
-| 시야 트레이너(빈 판) | 통과 | 불합격 | **통과** |
-| 포획(빈 판) | 불합격 | 불합격 | **통과** |
-| 은신처 | 불합격 | 불합격 | 불합격 |
-| 보관 상자 · 스타터 고르기 · 자고 다음 날 · 밤 일정 · 바위 밀기 | 4/5 | 5/5 | 5/5 |
-| 암호 금고 | 불합격 | 불합격 | 불합격(「동쪽 들판」 — #4648 이 고친다) |
-| 합 | 6/10 | 5/10 | **8/10** |
-| 환산 비용 | — | $0.17 | $0.19 |
-
-- 은신처는 그대로다: 통 그림을 못 놓자(`place_object` 「놓을 자리가 없다」) `draw_object` 그리기 카드를 올리고 끝냈다 — 숨는 장치를 물건과 한 번에 **놓는** 도구가 없다(아래 «남은 것» 1).
-- 보관 상자는 첫 실행에서 요청이 입력창에 남은 채 보내지지 않았다(모델 호출 0 — 하네스 쪽 깨짐). 그 일만 다시 돌렸고 첫 기록은 `jobs/storage-chest-starter.broken-unsent-1` 에 남겼다.
-- 「동쪽 들판」 세 일(암호 금고 · 꽃잎 체력 · 엔딩 표지판)과 첫째 묶음의 나무 꾸미기는 #4648 이 main 에 들어간 뒤 그 넷만 다시 잰다.
+| 대상 | 보정 내용 |
+|---|---|
+| `set_deadline_ending` (`endingTools.ts`) | 0 이하 문턱은 기본 결말로 해석하고 중복 기본 결말 정리. |
+| `configure_monster_system` / `place_storage_chest` | 칩 인자가 없으므로 `choosesOwnGraphic: true` 표시. |
+| `place_trainer` (`toolRunner.ts` · `trainerTools.ts`) | 잠금·기본 선택 칩을 `noteToolChosenGraphic`(`toolChosenGraphics.ts`)으로 관문에 통지. |
+| `stamp_object` (`sharedObjectTools.ts`) | `onOverlap:"nearest"` 가 사람이 선 칸을 비켜 찍도록 보정. |
+| `configure_time_system` (`timeTools.ts`) | 이미 켜진 시계에서는 전달한 필드만 갱신(`onDayEnd` 보존). |
 
 ## 둘째 수리 — 좁은 도구 넷 (2026-11-12)
 
@@ -317,7 +201,7 @@ main 11/12 · #4630 11/12, 같은 한 건(나무 꾸미기 — 위 1번 「동�
 게임 카드(`prompt/gameCard.ts`)의 호감 · 타이머 · 내밀기 줄이 손 조립 대신 이 도구를 먼저 가리킨다(세 줄을 줄여 써서 게임 하나의 지시문은 늘지 않는다(−7자, 열쇠·건네기 요청은 +25자) — 상한 테스트 `aiV2PromptBudget` 그대로).
 
 **잰 것(모델 없음)**: 셋째 묶음의 일곱 일(`evidence-present` · `affection-grows` · `gift-affection` · `confess-ending` · `affection-two-pages` · `time-limit` · `hunger-hud`)에 «좁은 도구 한 호출» 풀이를 다른 모양의 정답으로 더했고(21 → 28개),
-그 한 호출(고백은 엔딩 정의 + 한 호출)이 일마다의 판정을 통과한다(자기검사 36/36, `test/genreDeviceTools.test.ts`). 일곱 일 모두 그 도구가 처음부터 실린다. 닿기 합계(27 · 8 · 1)는 그대로다 — 손 정답은 여전히 `patch_event_page` 라서다.
+그 한 호출(고백은 엔딩 정의 + 한 호출)이 일마다의 판정을 통과한다(자기검사 36/36). 일곱 일 모두 그 도구가 처음부터 실린다. 닿기 합계(27 · 8 · 1)는 그대로다 — 손 정답은 여전히 `patch_event_page` 라서다.
 실모델로는 아직 재지 않았다 — 호출 수가 주는지는 다음 Terra 실행이 말한다.
 
 ## 남은 것(차례)
@@ -395,7 +279,7 @@ interface GameBlueprintLoop {
 
 - **등뼈는 그대로다.** 고리는 두 단계 사이에 걸리고 고리의 목표가 다음 단계의 `needs` 다 — 그래서 지금의 사슬 깊이 · 닿기 · 잠김 글 검사가 그대로 돈다. 걷기 검사(`walkBlueprint`)는 잠긴 단계에서 「그 고리를 `goal` 번 돈다」 한 걸음만 더한다.
 - **장르 낱말이 필요 없다.** 「연애 게임」을 낱말로 알지 않는다 — 청사진에 `raise` 고리가 있으면 관계 메뉴와 호감 표시를 깔고, `survive` 가 있으면 공포 HUD · 어둠을, `grow` 가 있으면 시계를 깐다.
-  `genreDefaults.ts` 의 `ROMANCE_SETUP_WORDS` · `request/genre.ts` 의 공포 · 퍼즐 · 몬스터 낱말은 고리 종류를 읽는 것으로 하나씩 바꿀 수 있다.
+  `request/genre.ts` 의 공포 · 퍼즐 · 몬스터 낱말은 고리 종류를 읽는 것으로 하나씩 바꿀 수 있다.
 - **싼 모델의 몫은 작다.** 고리 하나에 칸 여섯 안팎, 고르는 값은 enum, 숫자는 기본값이 있다. 대사는 지금처럼 `build_blueprint_path` 의 단계 글로 따로 준다.
 - **엔딩 여럿**은 `endings[]` 의 `when` 으로 — 빌더가 엔딩마다 정의하고 마지막 단계의 이벤트가 위에서부터 조건을 보아 부른다. 선택으로 갈리는 엔딩은 지금의 `choice` 단계가 `{choice}` 로 가리킨다.
 
@@ -431,3 +315,18 @@ interface GameBlueprintLoop {
 
 **설계에 돌려줄 것 셋.** ① 고리의 목표가 다음 단계의 관문이면 «무엇이 남았나» 글도 같은 선언에서 나와야 한다(관문과 글이 다른 층에서 나오면 mystery 처럼 어긋난다). ② `raise` 를 넣을 때 같은 사람의 단계들이 그 사람의 이벤트 하나에 모이는지 사슬 빌더와 같이 본다 — 고리만 넣으면 겹친 사람은 그대로다.
 ③ 고리가 있어도 판정의 필수 부품(전투 · 퍼즐 · 인물 · 보상)은 채워지지 않는다 — 고리 종류마다 무엇이 그 부품을 대신하는지(연애의 «도전» = 호감 문턱 · 추리의 «퍼즐» = 지목)를 판정 기준과 맞춰야 재미 점수가 움직인다.
+
+## 장르 기본값은 선언만 읽는다 (2026-12-01, 하네스 걷기 §10 6번 · AUDIT 4.6)
+
+`genreDefaults.ts` 는 요청 글의 「게임」「연애」「전투」「용사」「소녀」 낱말(`GAME_SETUP_WORDS` · `ROMANCE_SETUP_WORDS` · `BATTLE_WORDS` · `SWORD_HERO_WORDS` · `HEROINE_WORDS`)을 읽지 않는다. 낱말 표는 지웠다.
+`declare_turn` 에 `hero` 칸(주인공 성별 female·male · 나이 child·young·old)과 `genre` 칸(adventure · romance · horror · mystery · recall · warm · puzzle · monster, 모르는 값은 버린다)을 더했다.
+
+| 기본값 | 예전 (낱말) | 지금 (선언) |
+|---|---|---|
+| 게임 시작인가 | 「게임」 낱말 또는 빈 프로젝트 | 빈 프로젝트의 첫 장소 또는 `scope:"wholeGame"` |
+| 연애 기본값 | 연애 낱말 | `genre:"romance"` |
+| 이야기 HUD · 이야기 ESC 메뉴를 건너뛰는 전투 | 전투 낱말 | `foes` · `boss` · `encounters` 또는 주제 battle · boss · fieldEnemy |
+| 검사 주인공 그대로 | 용사 · 모험 낱말 | `genre:"adventure"`(주인공 모습을 선언하지 않았을 때) |
+| 주인공 차림 | 소녀 · 여자 낱말이면 젊은 여성 | 선언의 `hero: {gender, age}` — female: child 소녀 · young 젊은 여성 · old 할머니, male: 소년 · 청년 남성 · 할아버지(`heroQuery`). 없으면 청년 남성. 현대 게임도 선언한 모습이 현대 기본 칩(남성)보다 먼저다 |
+
+선언이 없는 턴은 기본값(scope edit)이라 빈 프로젝트가 아니면 아무것도 깔지 않는다. 시험 `test/aiV2GenreDefaultsDeclared.test.ts`.

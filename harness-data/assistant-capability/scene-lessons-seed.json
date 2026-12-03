@@ -1414,6 +1414,22 @@
     "Existing indoor exits, dialogues, and craft shop triggers remain intact"
    ],
    "lint0": []
+  },
+  {
+   "id": "field-command-sluice-moat-and-giant-boss",
+   "label": "수문 해자 연쇄 감전과 3×3 룬 거신병 현장 커맨드 결전",
+   "port": 19584,
+   "lessons": ["field-command-water-chain", "giant-boss-3x3-multiparts", "change-tile-sluice-gate"],
+   "prompt": "수문 해자 맵과 봉인 제단 맵을 이어서 심리스 현장 커맨드 전투로 꾸며 줘. 수문 해자에는 전도성 얕은 물 도랑과 돌기둥 엄폐물을 깔고 바위 대게·전기 뱀장어 편대를 배치한 뒤, 레버를 당기면 차단석 타일이 길로 열리게 해 줘. 봉인 제단에는 3×3 거대 보스 『태고의 룬 거신병』을 다부위 파괴·과부하 차징 브레이크 사양으로 세우고 3인 삼각 합체기까지 쓸 수 있게 해 줘.",
+   "requirements": [
+    "system.fieldCommand is enabled with terrainPhysics preset, conductive shallow water cells (waterDepth=1), and solid cover pillars",
+    "the sluice lever executes changeTile to open the blocked bridge cells and sets a persistent switch",
+    "the sanctum boss uses a 3x3 native giant boss walking charset with fieldBoss multi-part and charge-lock configuration while party actors learn 2- and 3-hero spatial combo skills"
+   ],
+   "lint0": [
+    "scene-map-no-bgm",
+    "scene-transfer-pair"
+   ]
   }
  ]
 }

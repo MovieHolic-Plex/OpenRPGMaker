@@ -6,6 +6,7 @@ import { type DungeonType } from "@/editor/dungeonKit/types";
 import type { EnemyRecord, Project } from "@/project/types";
 import type { BuildRun } from "../../shared/types";
 import { bossArtInUse, currentFoe, distinctBossFoe, hasCurrentArt, namedFoe } from "../../story/currentFoes";
+import { GIANT_BOSS_FOE_PATTERNS } from "@/assets/giantBossCharsets";
 import { artGapLine } from "@/project/artGap";
 
 /** 적 낱말 → 데이터베이스 적 id(보이는 잡몹). 「불 속성」처럼 종이 없는 말은 주제 적에 맡긴다. */
@@ -24,8 +25,9 @@ export const FOE_WORDS: readonly [RegExp, string][] = [
 
 /** 보스 낱말 → [적 id, 보스 이름]. 잡몹 낱말과 겹치지 않는 보스급만. 그림은 맵에서 잡몹과 구별되는 것으로 골랐다(1배 그림 대조, 2026-10-23). */
 export const BOSS_WORDS: readonly [RegExp, string, string][] = [
+  ...GIANT_BOSS_FOE_PATTERNS,
   [/히드라|hydra/, "enemy_hydra_three", "늪의 히드라"], [/얼음\s*용|빙룡|청룡|ice\s*dragon|frost\s*dragon|blue\s*dragon/, "enemy_dragon_blue", "빙굴의 얼음 용"],
-  [/붉은\s*용|화룡|red\s*dragon|fire\s*dragon/, "enemy_dragon_red", "화산의 붉은 용"], [/본\s*드래곤|뼈\s*용|bone\s*dragon/, "enemy_dragon_bone", "본 드래곤"],
+  [/붉은\s*용|화룡|red\s*dragon|fire\s*dragon/, "enemy_dragon_red", "화산의 붉은 용"], [/본\s*드래곤|뼈\s*용/, "enemy_dragon_bone", "본 드래곤"],
   // 피라미드 왕: 금빛 머리 장식의 본 드래곤 그림이 맵에서 파라오처럼 읽힌다(수정 골렘은 갈색 덩어리로 묘실 바닥에 묻혔다).
   [/파라오|pharaoh|왕의\s*묘실|왕묘|묘실의?\s*왕|tomb\s*king|mummy\s*king|미라\s*왕/, "enemy_dragon_bone", "왕묘의 파라오"],
   [/마왕|군주|demon\s*lord|overlord|archdemon/, "enemy_demon_lord", "마계의 군주"],
@@ -169,8 +171,8 @@ export function planTroops(run: BuildRun, plan: DungeonPlan, toolArgs: Record<st
   const kin = plan.boss ? undefined : plan.foes.map((id) => KIN_BOSS[id]).find((v) => !!v);
   const want: [string, string] = plan.boss ? [plan.boss[0], plan.boss[1]] : kin ?? [theme.boss, theme.bossName ?? ""];
   const resolvedBoss = drawn(want[0], !!plan.boss);
-  const keepsNamedArt = plan.boss && resolvedBoss?.enemyId === want[0];
-  let boss: [string, string] = [resolvedBoss?.enemyId ?? want[0], want[1]];
+  const keepsNamedArt = Boolean(plan.boss && resolvedBoss?.enemyId === want[0]);
+  let boss: [string, string] = [resolvedBoss?.enemyId ?? want[0], !plan.boss || keepsNamedArt ? want[1] : ""];
   if (!keepsNamedArt && (taken.has(lookGroup(boss[0])) || blob(boss[0]))) {
     const type = String(toolArgs.type) as DungeonType;
     const alt = [BOSS_FALLBACK[type], ["enemy_demon_lord", "깊은 곳의 마왕"] as [string, string], ["enemy_behemoth_horn", "베히모스"] as [string, string], ["enemy_dragon_blue", ""] as [string, string], ["enemy_wolf_dire", ""] as [string, string]]

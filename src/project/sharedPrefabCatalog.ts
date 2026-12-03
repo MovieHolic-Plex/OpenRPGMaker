@@ -268,6 +268,7 @@ function detachSharedArraysForMutation(target: TilesetDef): void {
   target.terrain = [...target.terrain];
   if (target.tileMeta) target.tileMeta = [...target.tileMeta];
   if (target.tileGrafts) target.tileGrafts = [...target.tileGrafts];
+  if (target.animationStrips) target.animationStrips = [...target.animationStrips];
   if (target.structureKits) target.structureKits = [...target.structureKits];
 }
 
@@ -279,6 +280,31 @@ export function sharedPrefabSourceReady(entry: Pick<SharedPrefabEntry, "sourceTi
 export function preloadSharedPrefabSource(entry: Pick<SharedPrefabEntry, "sourceTilesetId">): Promise<void> | null {
   if (entry.sourceTilesetId === BEODEUL_OBJECTS_SOURCE_ID) return null;
   return preloadBundledTilesetDefinitions([entry.sourceTilesetId]);
+}
+
+/**
+ * 프리팹 id(`shared:...`, `kit:...`, 원본 `kitId`) 또는 정확한 이름으로 후보 원본 타일셋 id 들을 찾는다.
+ * 브라우저 지연 로딩(`prepare`)에서 `bundledTilesetById` 동기 XHR 폴백 없이 미리 읽어 둘 때 쓴다.
+ */
+export function findSharedPrefabSourceTilesetIds(rawQuery: string): string[] {
+  const q = rawQuery.trim();
+  if (!q || !sharedPrefabCatalogReady()) return [];
+  const pools = allEntriesByStyle();
+  const matched = new Set<string>();
+  for (const list of [pools.beodeul, pools.monster]) {
+    for (const entry of list) {
+      if (entry.sourceTilesetId === BEODEUL_OBJECTS_SOURCE_ID) continue;
+      if (
+        entry.installedKitId === q
+        || entry.kitId === q
+        || `kit:${entry.sourceTilesetId}/${entry.kitId}` === q
+        || entry.title === q
+      ) {
+        matched.add(entry.sourceTilesetId);
+      }
+    }
+  }
+  return [...matched];
 }
 
 /**

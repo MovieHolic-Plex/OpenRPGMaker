@@ -35,6 +35,25 @@ Give each Carbon Medium (`thought_level: medium`) worker:
    - `id`, exact pixel dimensions (`16×16`, `32×16`, `16×32`, `32×32`, `48×32`, `32×64`, etc. — always multiples of 16).
    - Specific architectural/material details (top plane, props on top, front face texture, legs/plinth, contact shadow) so the sprite reads unmistakably at 1×.
 
+## Urban / Modern City Standards (CRITICAL — Truck · Keyaki Tree · Korean Facade Standard)
+
+When generating **modern urban / Korean city buildings, vehicles, or street trees**, anchor strictly to the Urban Gold Standards in `references/` (`index.json#urbanStandards`):
+
+1. **Unified City Vehicle Scale Table (Anchored to `mc-prop-kr-porter-blue-r` `5×2` & `mc-prop-kr-porter-nose` `2×3`)**
+   - Never mix mismatched legacy footprints (`5×3` balloon sedans, `3×3` bloated front cars, or `5×2` compressed city buses). Enforce `urbanClass` in `spec.json` / `--urban-class`:
+     - `bike-side`: **`2×2`** (`32×32`) · `bike-nose`: **`1×2`** (`16×32`)
+     - `car-side` (승용차·세단·택시·경찰차·SUV 가로 측면 3/4): **`4×2`** (`64×32` px, body length `56–62px` — strictly 1 step smaller than a `5×2` 1-ton truck!)
+     - `car-nose` (승용차·택시·SUV 세로 정면/후면 주차): **`2×3`** (`32×48` px, body width `26–28px` — fits inside a `3×3` bay with side clearance; never `3×3`!)
+     - `truck-side` (1톤 화물트럭·봉고·승합밴·구급차 가로 측면 3/4): **`5×2`** (`80×32` px, `references/mc-prop-kr-porter-blue-r.png` gold standard: 30–35% visible cab roof & cargo bed/tarp top, diagonal glass reflection, bed ribs, wheel arches + rims, solid contact shadow)
+     - `truck-nose` (1톤 트럭·승합밴 세로 정면/후면 주차): **`2×3`** (`32×48` px, `references/mc-prop-kr-porter-nose.png` gold standard)
+     - `bus-side` (마을·시내 간선버스·소방차 가로 측면 3/4): **`6×2`** (`96×32` px) or **`7×3`** (`112×48` px) · `bus-nose`: **`2×4`** (`32×64` px, `references/mc-c-campus-school-bus.png`)
+2. **Clustered Foliage Street Tree Standard (Anchored to `mc-c-city-tree-keyaki` `3×4`)**
+   - Read `references/mc-c-city-tree-keyaki.png` (`3×4`, `48×64` px) before drawing any urban tree (`tree-boulevard` = **`3×4`**, `tree-sidewalk` = **`2×3`**).
+   - **NEVER** draw smooth circular/oval gradient "lollipop" balls with dark outlines (`fillEllipse` / radial distance ramp). Sculpt 5–9 overlapping multi-lobed leaf clusters (`2–5px` cluster tufts across 4–5 ramp tones: sunlit top-left crown, mid-tone leaf pockets, deep cool-shadow recesses between lobes), textured furrowed bark trunk with root flare or granite/cast-iron tree grate base, and solid 2-step contact shadow.
+3. **Korean / Modern Urban Building Facade & Signage Standard (Anchored to `mc-bld-kr-cafe` `4×6` & `mc-bld-kr-cinema` `6×9`)**
+   - **Bold, Crisp Readable Korean Fascia Signage (`12–15px` signboard band, `9×10` Hangul pixel glyphs + 1px drop shadow):** Follow `references/mc-bld-kr-cafe.png` (`봄날커피`) and `references/mc-bld-kr-cinema.png` (`별빛시네마`) — draw clear, high-contrast Korean shop/civic signs (`9w×10h` crisp Hangul syllables inside a framed `12–15px` fascia band) that read unmistakably at 1×. **NEVER** shrink Korean signs down to cramped `6–8px` unreadable squiggles, and never leave commercial buildings completely signless.
+   - **Zero Flat Vector-Box Anti-Pattern & Rich 3/4 Rooftop Depth:** Never draw legacy ruler-flat monochrome rectangular boxes (flat grey slabs with a plain grey box AC, featureless horizontal teal stripes without mullions/sills, or signless grey storefronts) or harsh white `X` diagonals across every window pane. Always sculpt a 3/4 recessed roof slab + parapet coping (`20–30%` top depth) with realistic rooftop equipment (AC condensers, vents, skylight, water tank, or terrace rail), articulated brick/granite/louver/mullion courses, and warm interior showcase depth behind 1F glass storefronts.
+
 ## Terrain & Indoor Floor Low-Contrast Rules (CRITICAL — Beodeul Standard)
 
 When using `object-gen-v2` to produce **outdoor terrains, 47-blob autotiles, or indoor floors** (`"place": "ground"` in `spec.json`):
@@ -49,10 +68,12 @@ When using `object-gen-v2` to produce **outdoor terrains, 47-blob autotiles, or 
      - **Meadow grass & turf:** `lawn[2..4]` + `moss[3]` (`#3d7b39`, `#4b8c3c`, `#768644`, `#5c9c3d` — `10.3 ΔL` span, clustered in `2–4px` Beodeul `737`-style runs so `adj_oklab_dl ~ 1.4`; **never** use 1px hash pepper noise or giant smooth sine/camo splotches).
      - **Snowfields & marble:** adjacent `coolwhite`/`white` upper steps (`#c4cad6` `83.8` .. `#eef2f2` `95.8`, `<= 12.0 ΔL`).
      - **Oak planks & walnut parquet:** interleaved `darkwood` + `wood` neighbors (`#462a28` `31.9`, `#4a2e2c` `33.5`, `#5c3a30` `38.6`, `#633f2e` `40.5`, `#744e3c` `46.1`, `#7e5536` `48.7` — `16.8 ΔL`).
-3. **Preserve Crisp Beodeul Architectural Shapes (Zero Camo Blobs)**:
-   - Draw `64×64` (`4×4` toroidal-seamless) stone/plank courses at Beodeul human scale (`8px` course/board height = 2 courses per 16px tile), staggered vertical joints, partial top-edge highlight (`~6%` of pixels, never a 4-sided bright box), and 1px mortar only `1 step (3–4 ΔL)` darker than the slab body.
-   - For 47-blob autotiles on `lowerTiles`, fill outer pixels beyond the 3D stone curb / wavy snowbank / scalloped shoreline (`Depression`) with the **exact 16×16-periodic base ground weave** so edge tiles merge seamlessly with zero rectangular halo (`av=0`, `opaque=256`).
-   - In `spec.json`, set `"place": "ground"` on all terrains/floors (and `"passage": "blocked"` on water terrains like lakes/canals) so `pack` places them on `lower` while preserving water collision.
+3. **Preserve Crisp Beodeul Architectural Shapes, Shared-Seam 4×4 (`objectgen_v2.terrain`), Zero Wrong Halo & 1-Cycle Carbon 4 Medium Adversarial VQA (`2026-12-01`)**:
+   - Draw `64×64` (`4×4` `16×16` sub-cells `b00..b15`) stone/plank/ripple/magma-plate textures at Beodeul human scale (`8px` course/board height = 2 courses per 16px tile; crisp `2–5px` water glints; polygonal basalt magma crust plates — **NEVER** `sin/cos` contour amoeba splotches!).
+   - **Shared-Seam & Phase-Locked Animation Law (`FRAME_SEAM == 0`, `FLOW_DESYNC == 0`):** Every sub-cell `b00..b15` MUST share exact 16px-periodic RGBA border pixels on `x in {0,15}` and `y in {0,15}` while varying interior pixels (`2..13`). Border masks (`m != 255`) sample `b00` at 1:1 scale (never 4× downsampled!). For animated liquids (`<id>-f0..f{N-1}.png`), standing vats/ponds/bogs/canals/springs MUST use closed harmonic orbital sway (`0..2..0` px, zero conveyor-belt scroll), and flowing streams MUST advect interior `b01..b15` wavelets at the exact same velocity vector as `b00` (`verify-terrain --liquid` enforces `loop_wrap_ratio` in `[0.65, 1.32]`, `inner_border_motion_ratio <= 1.55`, `subcell_motion_ratio` in `[0.75, 1.35]`, and `max_flow_delta <= 1` with zero opposite-sign jerks).
+   - **Zero Forced Meadow-Grass Halo:** Liquids (`synthesize_basin_47`, `inset=0` 3/4 north retaining wall `4–5px` + `1–2px` E/W/S stone/rock lip) and stone/paved/earth/sand/snow slabs (`synthesize_curb_47`, `inset=0` 3/4 bevel curb) MUST NOT bake green meadow grass around their edges so they sit cleanly on stone, dirt, snow, or dungeon floors. Use `synthesize_turf_47` ONLY for meadow grass/flower/clover/heather turf variants.
+   - **Mandatory 1-Cycle `gemini-4-carbon (medium)` Adversarial VQA (`--require-vqa`):** Render dual-context (grass + stone) composite QA cards via `render_dual_context_qa_card` (5×4 pool/plaza + 2-wide channel + L-bend + frame strip), run an independent `gemini-4-carbon` (`thought_level: "medium"`) adversarial VQA pass checking all 5 failure modes (`FRAME_SEAM`, `STUTTER_16PX`, `WRONG_HALO`, `AMOEBA_BLOB`, `FLAT_34_BANK`), redraw any item scoring `< 8.0` or `FAIL` in 1 cycle, and pass `object-gen-v2 verify-terrain <dir> --manifest <manifest.json> --require-vqa <vqa.json>`.
+   - In `spec.json`, set `"place": "ground"` on all terrains/floors (and `"passage": "blocked"` on water/liquid terrains) so `pack` places them on `lower` while preserving liquid collision.
 
 ## Verification & Packing Commands
 
@@ -60,8 +81,11 @@ When using `object-gen-v2` to produce **outdoor terrains, 47-blob autotiles, or 
 # Validate every 1x object PNG against locked palette & binary alpha
 object-gen-v2 verify <pieces_dir> --palette palettes/fable-city.json --no-pure-black
 
-# Validate terrains & indoor floors (enforce low-contrast caps!)
-object-gen-v2 verify <terrain_pieces_dir> --palette palettes/fable-city.json --no-pure-black --max-oklab-dl 20.0 --max-adj-dl 3.2
+# Validate walkable land terrains: exact shared-seam 4x4 + low-contrast caps + SHA-bound Carbon 4 Medium VQA receipt
+object-gen-v2 verify-terrain <ground_masters_dir> --palette palettes/fable-city.json --manifest <ground_manifest.json> --require-vqa <ground_vqa.json>
+
+# Validate animated liquids (magma / water): exact shared-seam 4x4 (--liquid skips ground contrast caps) + SHA-bound VQA receipt
+object-gen-v2 verify-terrain <liquid_masters_dir> --liquid --palette palettes/fable-city.json --manifest <liquid_manifest.json> --require-vqa <liquid_vqa.json>
 
 # Generate 4x contact sheets (20 sprites per sheet) + optional Before/After HTML
 object-gen-v2 sheet <pieces_dir> --out <qa_dir> [--html] [--before-dir <old_x1_dir>]

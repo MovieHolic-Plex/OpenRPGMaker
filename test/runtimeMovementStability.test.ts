@@ -217,6 +217,37 @@ describe("주인공 걷기 — RPG Maker 식 프레임 정량화", () => {
   // RPG Maker 는 걸음을 시간이 아니라 프레임으로 가른다(MV: 2^speed/256 타일/프레임 → 보통 속도 16프레임/칸).
   // 걸음은 항상 프레임 경계에서 끝나고, 안 걷고 있을 때만 그 프레임의 입력으로 다음 걸음을 시작한다.
   // 「남은 시간 이월」·「걸음 이어 붙이기」는 존재하지 않는다. 이 프로젝트는 160ms 걸음 = 10 논리 프레임(60Hz).
+  it("월드맵은 한 칸이 20프레임이고 마을로 나가면 10프레임으로 돌아온다", () => {
+    const harness = movementHarness();
+    harness.scene.map.mapRole = "world";
+    harness.hold({ dir: "right", x: 1 });
+    harness.tick(10);
+    expect(harness.scene.tileX).toBe(5);
+    expect(harness.scene.moving).toBe(true);
+    harness.tick(10);
+    expect(harness.scene.tileX).toBe(6);
+    expect(harness.scene.moving).toBe(false);
+    expect(harness.scene.moveDurationMs).toBe(160);
+    harness.scene.map.mapRole = "field";
+    harness.tick(10);
+    expect(harness.scene.tileX).toBe(7);
+    expect(harness.scene.moving).toBe(false);
+  });
+
+  it("월드맵 대시와 비행선은 느린 걸음 위에 배율이 곱해져 10프레임에 한 칸이다", () => {
+    const dash = movementHarness();
+    dash.scene.map.mapRole = "world";
+    dash.hold({ dir: "right", x: 1, dash: true });
+    dash.tick(10);
+    expect(dash.scene.tileX).toBe(6);
+    const ship = movementHarness();
+    ship.scene.map.mapRole = "world";
+    ship.scene.session.vehicle = { boardedId: "airship", positions: {} };
+    ship.hold({ dir: "right", x: 1 });
+    ship.tick(10);
+    expect(ship.scene.tileX).toBe(6);
+  });
+
   it("10 논리 프레임이면 정확히 한 칸을 마치고 칸 경계에 서 있다 — 다음 걸음은 다음 프레임에 시작한다", () => {
     const harness = movementHarness();
     harness.hold({ dir: "right", x: 1 });

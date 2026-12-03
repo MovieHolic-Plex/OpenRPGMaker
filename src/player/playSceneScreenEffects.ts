@@ -390,3 +390,77 @@ function upsertScreenLayer(host: HTMLElement, background: string, mode: string):
 function removeScreenLayer(host: HTMLElement): void {
   host.querySelector("[data-testid='runtime-screen-effect']")?.remove();
 }
+
+type PictureShakeState = {
+  rafId: number;
+  readonly cancel: () => void;
+};
+const activePictureShakes = new WeakMap<HTMLElement, PictureShakeState>();
+
+/**
+ * 픽처 레이어(.picture-layer)도 카메라 흔들림과 함께 흔든다.
+ * Phaser `cameras.main.shake` 는 캔버스만 흔들어, 배경 그림이 화면을 덮는 컷신(트럭 충돌 등)이나
+ * 맵 위 픽처 배우에서는 흔들림이 0px 로 보이지 않았다.
+ */
+export function shakePictureLayers(
+  scene: PlaySceneContext,
+  intensity: number,
+  durationMs: number,
+  direction: "both" | "horizontal" | "vertical" = "both"
+): () => void {
+  const host = overlayHost(scene);
+  if (!host || durationMs <= 0) return () => undefined;
+  activePictureShakes.get(host)?.cancel();
+  const layers = (): HTMLElement[] => [...host.querySelectorAll<HTMLElement>(".picture-layer")];
+  const clear = (): void => {
+    for (const layer of layers()) {
+      if (layer.style.transform) layer.style.transform = "";
+    }
+  };
+  const safeIntensity = Number.isFinite(intensity) ? Math.max(1, Math.min(10, intensity)) : 3;
+  const amp = Math.max(2, Math.min(14, Math.round(safeIntensity * 1.1)));
+  const start = nowMs();
+  let stopped = false;
+  const state: PictureShakeState = {
+    rafId: 0,
+    cancel: () => {
+      if (stopped) return;
+      stopped = true;
+      if (state.rafId !== 0 && typeof cancelAnimationFrame === "function") {
+        cancelAnimationFrame(state.rafId);
+        state.rafId = 0;
+      }
+      if (activePictureShakes.get(host) === state) activePictureShakes.delete(host);
+      clear();
+    },
+  };
+  activePictureShakes.set(host, state);
+  const apply = (elapsed: number): void => {
+    const t = Math.max(0, Math.min(1, elapsed / durationMs));
+    const damp = (1 - t) * (1 - t);
+    // 첫 프레임부터 강한 충격이 느껴지도록 코사인(t=0 → +1)으로 시작하고 감쇠시킨다.
+    const dx = direction === "vertical" ? 0 : Math.round(Math.cos(elapsed * 0.068) * amp * damp);
+    const dy = direction === "horizontal" ? 0 : Math.round(Math.sin(elapsed * 0.089 + 0.7) * amp * 0.75 * damp);
+    const value = dx === 0 && dy === 0 ? "" : `translate(${dx}px, ${dy}px)`;
+    for (const layer of layers()) {
+      if (layer.style.transform !== value) layer.style.transform = value;
+    }
+  };
+  apply(0);
+  if (typeof requestAnimationFrame !== "function") {
+    state.cancel();
+    return () => undefined;
+  }
+  const tick = (): void => {
+    if (stopped || activePictureShakes.get(host) !== state) return;
+    const elapsed = nowMs() - start;
+    if (elapsed >= durationMs) {
+      state.cancel();
+      return;
+    }
+    apply(elapsed);
+    state.rafId = requestAnimationFrame(tick);
+  };
+  state.rafId = requestAnimationFrame(tick);
+  return state.cancel;
+}

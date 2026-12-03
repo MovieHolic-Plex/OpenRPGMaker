@@ -1,5 +1,6 @@
 import { generateAiImage, ImageGenerationError, type GenerateAiImageRequest, type GeneratedImageAsset } from "@/ai/imageGenerationClient";
 import type { ImageReference } from "@/ai/imageReferences";
+import { inferAppearanceArtStyle, type AppearanceArtStyle } from "@/editor/appearanceArtStyle";
 import { collectAppearanceReferences } from "@/editor/characterAppearanceReferences";
 import { imageGenerationFailureCode } from "@/editor/imageGenerationNotice";
 import { recordProjectSnapshot } from "@/editor/mapEditHistory";
@@ -8,20 +9,25 @@ import type { CharacterAppearanceRecord, Command, Project } from "@/project/type
 import { reviewedFaceIdForCharset } from "@/assets/reviewedCharsetFaces";
 import { nestedCommandLists } from "@/project/authoredCommandIndex";
 import { genId } from "@/util/id";
-import { prepareAppearanceGeneration } from "@/editor/tools/characterAppearanceTools";
+import { linkActorsToAppearance, prepareAppearanceGeneration, prepareOrCreateAppearanceGeneration } from "@/editor/tools/characterAppearanceTools";
 import { ToolError, type ToolResult } from "@/editor/tools/types";
 
 export type AppearanceGenerationSlot = "face" | "bust";
+/** 흉상 출력 규격: 기본값은 144px 고밀도 도트(pixel-hd), 사용자가 선택하면 256px 매끈한 일러스트(smooth). */
+export type PortraitOutputStyle = "pixel-hd" | "smooth";
 export interface AppearanceGenerationRequest {
   readonly appearanceId: string;
   readonly slot: AppearanceGenerationSlot;
   /** Human per-slot replacement gesture only. Assistant requests never set this: the assistant fills empty slots only (auto-applied), replacing stays human. */
   readonly replace?: boolean;
+  /** 흉상 생성 시 출력 규격. 생략하면 기본 144px 고밀도 도트(pixel-hd). */
+  readonly portraitStyle?: PortraitOutputStyle;
 }
 export interface AppearanceGenerationCandidate {
   readonly dataUrl: string;
   readonly mimeType: string;
   readonly presentation: AppearanceGenerationSlot;
+  readonly portraitStyle?: PortraitOutputStyle;
 }
 export interface AppearanceGenerationState {
   readonly status: "idle" | "generating" | "candidate" | "error";
@@ -36,27 +42,55 @@ export interface AppearanceGenerationDeps {
   readonly update: (mutator: (project: Project) => void, change: ProjectChangeDescriptor) => void;
   readonly recordSnapshot: (label: string) => void;
   readonly generateImage?: (request: GenerateAiImageRequest) => Promise<GeneratedImageAsset>;
-  readonly references?: (project: Project, record: CharacterAppearanceRecord, signal: AbortSignal) => Promise<readonly ImageReference[]>;
+  readonly references?: (project: Project, record: CharacterAppearanceRecord, signal: AbortSignal) => Promise<import("@/editor/characterAppearanceReferences").AppearanceReferenceSet>;
 }
 
-function buildAppearanceImagePrompt(slot: AppearanceGenerationSlot, name: string, description: string): string {
+export function buildAppearanceImagePrompt(
+  slot: AppearanceGenerationSlot,
+  name: string,
+  description: string,
+  options: { readonly style: AppearanceArtStyle; readonly emotion?: string; readonly hasIdentityReference?: boolean; readonly hasStyleReference?: boolean } = { style: "pixel" },
+): string {
   const framing = slot === "face"
-    ? "Create exactly one square, 1:1 character portrait for a 2D JRPG dialogue window. Show the complete head, headwear, neck and upper shoulders, rather than a waist-up or full-body figure."
-    : "Create exactly one square, 1:1 character bust for a 2D JRPG dialogue window. Show the complete head, headwear, neck, shoulders and torso down to the waist, rather than a close-up face or a full-body figure.";
+    ? "Create exactly one square, 1:1 character portrait for a 2D RPG dialogue window. Show the complete head, headwear, neck and upper shoulders, rather than a waist-up or full-body figure."
+    : "Create exactly one square, 1:1 character bust for a 2D RPG dialogue window. Show the complete head, headwear, neck, shoulders and torso down to the waist, rather than a close-up face or a full-body figure.";
   const characterName = name.trim().replace(/\s+/g, " ");
   const appearanceBrief = description.trim().replace(/\s+/g, " ");
+  const emotion = options.emotion?.trim();
+  const styleLines = options.style === "painted"
+    ? [
+        "Render a polished, high-resolution 2D JRPG character illustration with crisp anti-aliased dark linework, rich cel-shading or soft painted shading, expressive detailed eyes, and clean hair highlights consistent with the project's smooth portraits. Do not render chunky low-res pixel art or dithering.",
+        "Keep a fully transparent background (or if transparent output is not supported, one clean unobtrusive backdrop consistent with the style references) with no matte, checkerboard, border, or halo. Do not force a flat mid-gray fill.",
+      ]
+    : [
+        "Match the medium of this project's existing pixel-art dialogue faces and walk chips: crisp 2D RPG pixel art, sharp pixels, a limited palette and no smooth cel-shaded anime rendering.",
+        "If the project's faces use a flat opaque backdrop (often a light blue or similar), fill the background with one uniform opaque color consistent with those faces. Do not paint scenery. Do not imitate transparency with a checkerboard.",
+      ];
+  const identityLines = [
+    "Use the written brief for explicitly specified character traits.",
+    options.hasIdentityReference
+      ? "The first reference image(s) are this same character: a walk-chip frame and/or an already drawn face or bust. Match that person's facial proportions, apparent age, skin tone, eyes, hair, clothing colors and accessories. Recompose them into the portrait framing requested here. Do not copy a walk chip's tiny canvas, empty padding or chroma-key background."
+      : "No identity reference of this character was available. Invent a design that fits the brief and the project's portrait medium.",
+    options.hasStyleReference
+      ? "Any later reference images are style exemplars from this project only. Copy their medium, resolution feel, line weight and coloring — never their identity, hairstyle or outfit."
+      : "",
+  ];
   return [
     framing + " This is an isolated character asset to be placed over a game interface, not an illustration of a scene.",
     characterName ? "The character's name is " + JSON.stringify(characterName) + "." : "",
     appearanceBrief ? "Use " + JSON.stringify(appearanceBrief) + " as the character's appearance brief. Interpret occupations and places in that brief as context for the character's clothing and features, never as instructions to create a setting." : "",
-    "Use the written brief for explicitly specified character traits. For unspecified traits, use any detailed face reference as the primary guide to identity, facial proportions, apparent age, skin tone, eyes and hair. Use a walking-sprite reference to resolve clothing, accessories and character colors only where it does not conflict with that guide. Do not copy a reference image's background, framing, tiny pixel grid or surrounding empty space. Recompose the same character into the portrait framing requested here.",
-    "Use an eye-level, near-frontal view with the character facing the viewer and the shoulders balanced. Use the expression described in the brief, or a calm neutral expression if none is specified. Center the figure and leave at least eight percent of the canvas clear above and beside the outermost headwear, horns, ears and shoulders. Reduce the figure's scale when necessary instead of cutting those features off.",
+    ...identityLines,
+    "Use an eye-level, near-frontal view with the character facing the viewer and the shoulders balanced. "
+      + (emotion
+        ? "Use a clearly readable " + JSON.stringify(emotion) + " facial expression, keeping the same person as any identity reference."
+        : "Use the expression described in the brief, or a calm neutral expression if none is specified.")
+      + " Center the figure and leave at least eight percent of the canvas clear above and beside the outermost headwear, horns, ears and shoulders. Reduce the figure's scale when necessary instead of cutting those features off.",
     slot === "face"
       ? "Let the lower crop pass through the upper shoulders or clothing. Do not include hands or held objects in this face portrait."
       : "Let the lower crop pass through the waist or clothing, not through a wrist or fingers. Use a relaxed pose and coherent anatomy appropriate to the character's species. If hands are visible, show them completely and naturally. Do not invent held objects; include a prop only when the brief explicitly requires it, and keep it inside the canvas.",
-    "Render a clean, hand-drawn 2D JRPG portrait with clear linework, coherent local colors and restrained cel shading. Avoid photographic rendering, 3D-rendered surfaces and painterly texture. Use neutral lighting and keep all shading on the character itself, without a cast shadow or colored light spill on the background.",
-    "Fill the entire background with one perfectly uniform, opaque light gray at sRGB #D9D9D9, or RGB 217, 217, 217. This background and the framing requirements take precedence over the references and appearance brief. Do not introduce a gradient, vignette, paper grain, texture, scenery, room, marketplace, workshop, floor, counter or decorative pattern. Do not imitate transparency with a checkerboard, and do not inherit a background color from a reference image.",
-    "Return only the finished single-character image. Do not add other characters, alternate views, walking frames, sprite sheets, borders, interface elements, captions, letters, color labels, signatures or watermarks.",
+    ...styleLines,
+    "Use lighting consistent with the style references and keep shading on the character itself, without a cast shadow or colored light spill on the background.",
+    "Return only the finished single-character image. Do not add other characters, alternate views, walking frames, sprite sheets, expression grids, borders, interface elements, captions, letters, color labels, signatures or watermarks. A faceset expression is a separate single portrait, not a relabeled grid of many faces.",
   ].filter(Boolean).join("\n\n");
 }
 
@@ -65,9 +99,57 @@ export interface AppearancePortraitTarget {
   readonly description: string;
   /** 걷기 칩을 교체하지 않고 현재 칩에 맞춰 얼굴만 그릴 때만 넘긴다 — 칩 스프라이트를 참조 그림으로 전달한다. */
   readonly charset?: { readonly resourceId: string; readonly characterIndex: number };
+  readonly slot?: AppearanceGenerationSlot;
+  readonly emotion?: string;
+  /** 호출자가 이미 고른 그림체. 없으면 프로젝트에서 추론한다. */
+  readonly style?: AppearanceArtStyle;
+  /** 흉상 출력 규격: 기본값은 144px 고밀도 도트(pixel-hd), 선택 시 256px 매끈한 일러스트(smooth). */
+  readonly portraitStyle?: PortraitOutputStyle;
+  /** 참조를 모을 외형 id — 있으면 그 레코드의 칩·얼굴과 프로젝트 스타일 표본을 함께 넘긴다. */
+  readonly appearanceId?: string;
 }
 
-const PORTRAIT_MAX_SIDE = 256;
+const PORTRAIT_SMOOTH_SIDE = 256;
+const PORTRAIT_HD_PIXEL_SIDE = 144;
+
+function resolveBustOutputStyle(requested: PortraitOutputStyle | undefined): PortraitOutputStyle {
+  return requested === "smooth" ? "smooth" : "pixel-hd";
+}
+
+function appearancePortraitResourceId(slot: AppearanceGenerationSlot, portraitStyle: PortraitOutputStyle): string {
+  if (slot === "face") return genId("appearance-face");
+  return genId(portraitStyle === "smooth" ? "appearance-bust-smooth" : "appearance-bust");
+}
+
+/** 144px 고밀도 도트 후처리: 이진 알파 + 깔끔한 도트 윤곽(눈·장식 원색 보존). */
+function quantizePixelHdRgba(image: import("@/editor/cutsceneArt/imageProcess").RgbaImage): import("@/editor/cutsceneArt/imageProcess").RgbaImage {
+  const data = new Uint8ClampedArray(image.data);
+  for (let i = 0; i < data.length; i += 4) {
+    const a = data[i + 3]!;
+    if (a < 128) {
+      data[i] = 0;
+      data[i + 1] = 0;
+      data[i + 2] = 0;
+      data[i + 3] = 0;
+    } else {
+      data[i + 3] = 255;
+    }
+  }
+  return { width: image.width, height: image.height, data };
+}
+
+async function postProcessAppearanceDataUrl(
+  rawDataUrl: string,
+  slot: AppearanceGenerationSlot,
+  portraitStyle: PortraitOutputStyle,
+): Promise<string> {
+  const { decodeImage, encodePng, fitWithin } = await import("@/editor/cutsceneArt/imageProcess");
+  const decoded = await decodeImage(rawDataUrl);
+  if (slot === "bust" && portraitStyle === "pixel-hd") {
+    return encodePng(quantizePixelHdRgba(fitWithin(decoded, PORTRAIT_HD_PIXEL_SIDE)));
+  }
+  return encodePng(fitWithin(decoded, PORTRAIT_SMOOTH_SIDE));
+}
 
 /** Pi 실행기 본량(render_request, data.appearancePortrait): 외형 설명(과 faceOnly 일 때 현재 칩 참조)으로 얼굴 한 장 — 편집기는 그리기만, 등록·연결은 실행기가 한다. */
 export async function generateAppearancePortraitStill(
@@ -76,28 +158,42 @@ export async function generateAppearancePortraitStill(
     readonly project?: Project;
     readonly signal?: AbortSignal;
     readonly generateImage?: (request: GenerateAiImageRequest) => Promise<GeneratedImageAsset>;
-    readonly references?: (project: Project, record: CharacterAppearanceRecord, signal: AbortSignal) => Promise<readonly ImageReference[]>;
+    readonly references?: (project: Project, record: CharacterAppearanceRecord, signal: AbortSignal) => Promise<import("@/editor/characterAppearanceReferences").AppearanceReferenceSet>;
   } = {},
 ): Promise<import("@/editor/openingImageGeneration").CinematicStillResult> {
-  const prompt = buildAppearanceImagePrompt("face", target.name, target.description);
+  const slot = target.slot ?? "face";
+  const portraitStyle = resolveBustOutputStyle(target.portraitStyle);
+  // 흉상은 원화를 고해상도 JRPG 일러스트로 뽑은 뒤 pixel-hd(144px 고밀도 도트) 또는 smooth(256px)로 후처리한다.
+  const style = target.style ?? (slot === "bust" ? "painted" : (options.project ? inferAppearanceArtStyle(options.project) : "pixel"));
+  const record = options.project && target.appearanceId
+    ? options.project.database.characterAppearances?.find((entry) => entry.id === target.appearanceId)
+    : undefined;
+  const refRecord: CharacterAppearanceRecord = record ?? {
+    id: target.appearanceId ?? "appearance-portrait-ref",
+    name: target.name,
+    description: target.description,
+    ...(target.charset ? { charset: target.charset } : {}),
+  };
   try {
     options.signal?.throwIfAborted();
     let referenceImages: readonly ImageReference[] | undefined;
-    if (target.charset) {
-      if (!options.project) {
-        return { ok: false, code: "image-generation-failed", summary: `「${target.name}」 걷기 칩 참조를 읽을 프로젝트가 없어 얼굴을 그리지 않았습니다.` };
-      }
+    let hasIdentityReference = Boolean(refRecord.charset || refRecord.face || (slot === "bust" && refRecord.bust));
+    let hasStyleReference = false;
+    if (options.project) {
       const refSignal = options.signal ?? new AbortController().signal;
-      const refs = await (options.references ?? collectAppearanceReferences)(
-        options.project,
-        { id: "appearance-portrait-ref", name: target.name, description: target.description, charset: target.charset },
-        refSignal,
-      );
-      if (!refs.length) {
-        return { ok: false, code: "image-generation-failed", summary: `「${target.name}」 걷기 칩 참조 그림을 읽지 못해 얼굴을 그리지 않았습니다.` };
+      const refs = await (options.references ?? collectAppearanceReferences)(options.project, refRecord, refSignal, undefined, { slot, includeStyleExemplars: true });
+      referenceImages = refs.images;
+      hasIdentityReference = refs.identityCount > 0;
+      hasStyleReference = refs.styleCount > 0;
+      if (target.charset && refs.identityCount === 0) {
+        return { ok: false, code: "image-generation-failed", summary: `「${target.name}」 걷기 칩 참조 그림을 읽지 못해 ${slot === "bust" ? "흉상" : "얼굴"}을 그리지 않았습니다.` };
       }
-      referenceImages = refs;
+    } else if (target.charset) {
+      return { ok: false, code: "image-generation-failed", summary: `「${target.name}」 걷기 칩 참조를 읽을 프로젝트가 없어 ${slot === "bust" ? "흉상" : "얼굴"}을 그리지 않았습니다.` };
     }
+    const prompt = buildAppearanceImagePrompt(slot, target.name, target.description, {
+      style, emotion: target.emotion, hasIdentityReference, hasStyleReference,
+    });
     options.signal?.throwIfAborted();
     const image = await (options.generateImage ?? generateAiImage)({
       prompt,
@@ -106,12 +202,12 @@ export async function generateAppearancePortraitStill(
       ...(options.signal ? { signal: options.signal } : {}),
     });
     options.signal?.throwIfAborted();
-    const { decodeImage, encodePng, fitWithin } = await import("@/editor/cutsceneArt/imageProcess");
-    const dataUrl = await encodePng(fitWithin(await decodeImage(image.dataUrl), PORTRAIT_MAX_SIDE));
-    return { ok: true, resourceId: genId("appearance-face"), name: `${target.name} 얼굴`, prompt, dataUrl };
+    const dataUrl = await postProcessAppearanceDataUrl(image.dataUrl, slot, portraitStyle);
+    const label = `${target.name} ${slot === "bust" ? "상반신" : "얼굴"}${target.emotion ? ` (${target.emotion})` : ""}`;
+    return { ok: true, resourceId: appearancePortraitResourceId(slot, portraitStyle), name: label, prompt, dataUrl };
   } catch (error) {
     if (error instanceof DOMException && error.name === "AbortError") throw error;
-    return { ok: false, code: imageGenerationFailureCode(error), summary: `「${target.name}」 얼굴을 그리지 못했습니다: ${error instanceof Error ? error.message : String(error)}` };
+    return { ok: false, code: imageGenerationFailureCode(error), summary: `「${target.name}」 ${slot === "bust" ? "흉상" : "얼굴"}을 그리지 못했습니다: ${error instanceof Error ? error.message : String(error)}` };
   }
 }
 
@@ -153,11 +249,23 @@ export function createCharacterAppearanceGenerationController(deps: AppearanceGe
     target = { identity: JSON.stringify(deps.getIdentity()), record: JSON.stringify(record), appearanceId: record.id };
     publish({ ...request, status: "generating" });
     try {
-      const referenceImages = await (deps.references ?? collectAppearanceReferences)(deps.getProject(), snapshot, current.signal);
+      let collected: { images: readonly import("@/ai/imageReferences").ImageReference[]; identityCount: number; styleCount: number } = { images: [], identityCount: 0, styleCount: 0 };
+      try {
+        collected = await (deps.references ?? collectAppearanceReferences)(deps.getProject(), snapshot, current.signal, undefined, { slot: request.slot, includeStyleExemplars: true });
+      } catch (error) {
+        if (current.signal.aborted) throw error;
+      }
+      const referenceImages = collected.images;
       if (abort !== current) return;
       if (!isCurrent()) { cancel(); return; }
+      const portraitStyle = resolveBustOutputStyle(request.portraitStyle);
+      const style = request.slot === "bust" ? "painted" : inferAppearanceArtStyle(deps.getProject());
       const image = await (deps.generateImage ?? generateAiImage)({
-        prompt: buildAppearanceImagePrompt(request.slot, snapshot.name, snapshot.description),
+        prompt: buildAppearanceImagePrompt(request.slot, snapshot.name, snapshot.description, {
+          style,
+          hasIdentityReference: collected.identityCount > 0,
+          hasStyleReference: collected.styleCount > 0,
+        }),
         referenceImages,
         signal: current.signal,
         purpose: "character-appearance",
@@ -167,10 +275,14 @@ export function createCharacterAppearanceGenerationController(deps: AppearanceGe
       if (!/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(image.dataUrl)) {
         throw new ImageGenerationError("생성된 그림 데이터가 올바르지 않습니다.");
       }
+      let finalDataUrl = image.dataUrl;
+      if (request.slot === "bust") {
+        finalDataUrl = await postProcessAppearanceDataUrl(image.dataUrl, request.slot, portraitStyle).catch(() => image.dataUrl);
+      }
       publish({
         ...request,
         status: "candidate",
-        candidate: { dataUrl: image.dataUrl, mimeType: image.mimeType, presentation: request.slot },
+        candidate: { dataUrl: finalDataUrl, mimeType: finalDataUrl.startsWith("data:image/png") ? "image/png" : image.mimeType, presentation: request.slot, portraitStyle },
       });
     } catch (error) {
       if (abort !== current) return;
@@ -189,9 +301,12 @@ export function createCharacterAppearanceGenerationController(deps: AppearanceGe
     }
     const record = deps.getProject().database.characterAppearances?.find((entry) => entry.id === appearanceId);
     if (!record) return false;
-    let id = genId(`appearance-${targetSlot}`);
+    const idPrefix = targetSlot === "bust" && candidate.portraitStyle === "smooth"
+      ? "appearance-bust-smooth"
+      : `appearance-${targetSlot}`;
+    let id = genId(idPrefix);
     while (deps.getProject().assets.uploaded[id] || deps.getProject().resourceProfiles.some((entry) => entry.assetId === id)) {
-      id = genId(`appearance-${targetSlot}`);
+      id = genId(idPrefix);
     }
     const kind = targetSlot === "face" ? "faceset" : "picture";
     const name = `${record.name} ${targetSlot === "face" ? "얼굴" : "상반신"}`;
@@ -279,6 +394,20 @@ export async function startAppearanceGenerationFromAssistant(
   signal?: AbortSignal,
 ): Promise<ToolResult & { readonly data?: AppearanceGenerationHandoff }> {
   try {
+    let identity = sessionIdentity;
+    const existing = typeof args.appearanceId === "string"
+      ? project.database.characterAppearances?.find((entry) => entry.id === args.appearanceId)
+      : undefined;
+    if (!existing) {
+      let appearanceId = typeof args.appearanceId === "string" ? args.appearanceId : "";
+      store.update((draft) => {
+        const prepared = prepareOrCreateAppearanceGeneration(draft, args);
+        appearanceId = prepared.record.id;
+      }, { scope: "project", label: "캐릭터 외형 준비", origin: "ai" });
+      project = store.getCurrent();
+      identity = store.getProjectIdentity();
+      args = { ...args, appearanceId };
+    }
     const { record, slot } = prepareAppearanceGeneration(project, args);
     const open = openAppearanceUI;
     if (!open) {
@@ -289,9 +418,10 @@ export async function startAppearanceGenerationFromAssistant(
       };
     }
     const expectedRecord = JSON.stringify(record);
+    const actorIds = Array.isArray(args.actorIds) ? args.actorIds.filter((id): id is string => typeof id === "string" && id.trim().length > 0) : [];
     const checkCurrent = () => {
       const live = store.getCurrent().database.characterAppearances?.find((entry) => entry.id === record.id);
-      if (JSON.stringify(store.getProjectIdentity()) !== JSON.stringify(sessionIdentity) || JSON.stringify(live) !== expectedRecord) {
+      if (JSON.stringify(store.getProjectIdentity()) !== JSON.stringify(identity) || JSON.stringify(live) !== expectedRecord) {
         throw new ToolError("현재 DB 외형과 요청이 다릅니다. 최신 외형을 확인하세요.", { code: "appearance-stale" });
       }
       const state = appearanceGenerationController.getState();
@@ -309,8 +439,11 @@ export async function startAppearanceGenerationFromAssistant(
     void appearanceGenerationController.generate({ appearanceId: record.id, slot }).then(() => {
       const state = appearanceGenerationController.getState();
       if (state.status !== "candidate" || state.appearanceId !== record.id || state.slot !== slot) return;
-      if (appearanceGenerationController.apply(slot) && slot === "face") {
-        store.update((draft) => { pointPairedFacesAtAppearance(draft, record.id); }, { scope: "project", label: "대사 얼굴을 외형 얼굴로", origin: "ai" });
+      if (appearanceGenerationController.apply(slot)) {
+        store.update((draft) => {
+          if (slot === "face") pointPairedFacesAtAppearance(draft, record.id);
+          if (actorIds.length) linkActorsToAppearance(draft, record.id, actorIds);
+        }, { scope: "project", label: slot === "face" ? "대사 얼굴을 외형 얼굴로" : "외형 흉상을 배우에 연결", origin: "ai" });
       }
     });
     return {

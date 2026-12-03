@@ -13,7 +13,8 @@ export type PlaceType =
   | "dungeon" // 던전·탑·지하 묘지·신전(층 여럿 가능)
   | "cave" // 동굴(작은 던전)
   | "street" // 현대 일본 거리·골목(jp_city)
-  | "house"; // 현대 일본 집 실내(jp_city 실내) — 판타지 집 안은 interior
+  | "house" // 현대 일본 집 실내(jp_city 실내) — 판타지 집 안은 interior
+  | "world"; // 월드맵(바다·대륙·숲·산맥, 마을·던전 입구)
 
 type PlaceSize = "small" | "medium" | "large";
 
@@ -60,8 +61,10 @@ export interface PlaceSpec {
   readonly variety?: string;
   /** 던전 바깥 문(make_place·make_game 이 넣는다, 모델은 쓰지 않는다): 들어오는 바깥 맵과 그 맵의 세계 방향 가장자리 길 칸 — author_dungeon entrance 로 바로 잇는다(dungeonGates.ts). */
   readonly gate?: { readonly fromMapId: string; readonly x: number; readonly y: number };
-  /** 화풍·문화권 낱말: fantasy(기본) · jp-modern · wizarding · sengoku · modern-city … 카드가 고를 수 있는 값을 준다. */
+  /** 화풍 id(place/placeStyles.ts PLACE_STYLES — fantasy(기본) · joseon · kr-modern · jp-modern · wizarding · sengoku · modern · monster) 또는 world:<세계>:<종류> · pool:<칩셋>. 모델이 고른다 — 코드는 이름·요청 낱말로 고르지 않는다. */
   readonly style?: string;
+  /** 그 화풍의 미리 짜인 판 id(조선 gungnae·inn, 마법 학교 great-hall·quidditch, 한국 거리 district·실내 program, 일본 region·program …). 모델이 고른다 — 없으면 그 화풍의 기본 판. */
+  readonly preset?: string;
   /** 던전·동굴 주제: cave · catacomb · castle · temple · volcano · ice · mine … */
   readonly theme?: string;
   readonly size?: PlaceSize;
@@ -84,6 +87,10 @@ export interface PlaceSpec {
   readonly program?: import("@/project/settlementProgram").SettlementProgram;
   /** 이미 있는 맵을 그 자리에서 다시 지을 때(고치기·「이 방을」). 생략하면 빌더가 정한다(빈 시작 맵이면 그 맵). */
   readonly mapId?: string;
+  /** 어느 맵에 짓나(place/placeTarget.ts): current = 지금 보는 빈 맵을 크기에 맞춰 그 위에, new = 새 맵. 안 적으면 지금 맵이 빈 맵이면 current, 아니면 new. */
+  readonly target?: "current" | "new";
+  /** 맵 크기(칸). 크기를 스스로 정하는 빌더(마을·거리·지형)가 쓴다 — 실내·던전 등은 배치가 크기를 정하고 쓰지 않았다고 알린다. */
+  readonly mapSize?: { readonly w: number; readonly h: number };
   /** 카드가 알려 준 빌더 손잡이(물·지붕·형태 등). 모르는 키는 빌더가 무시하고 경고한다. 씨앗(seed)은 모델이 쓰지 않는다 — make_place 가 버리고 요청·게임 열쇠로 정한다. */
   readonly hints?: Readonly<Record<string, string | number | boolean>>;
   /** (던전·동굴) 조수가 설계한 층 — 방(역할·크기·모양·자리·물·특징)·잇는 길·입구 쪽. 형식 src/editor/dungeonKit/designLayout.ts DungeonDesign. 함수는 조화·검사만. */
@@ -94,6 +101,8 @@ export interface PlaceSpec {
   readonly dungeonLayout?: import("@/editor/dungeonKit/bboxFloor").BboxDungeonLayout;
   /** (코드 지형 마을, 칸 배치 bbox) 조수가 칸 단위로 쓴 마을 배치 — 형식 src/editor/tools/bboxVillage.ts BBOX_VILLAGE_FORMAT. */
   readonly villageLayout?: import("@/editor/tools/bboxVillage").BboxVillageLayout;
+  /** (평면 칩셋 마을, 얇은 캔버스 배치 — 2026-12-01 조선 탈빌더) 모델이 좌표·곡선 길·강·건물·소품을 직접 쓴 배치 — 형식 src/editor/tools/villageCanvas.ts VILLAGE_CANVAS_FORMAT. */
+  readonly villageCanvas?: import("@/editor/tools/villageCanvas").VillageCanvasLayout;
 }
 
 /** 고치기 패치 — edit_place 의 인자. 명세의 그 부분만 바꾼 뒤 같은 빌더로 다시 짓는다. */
@@ -187,8 +196,10 @@ export interface PersonSpec {
   readonly where?: string;
   readonly at?: { readonly x: number; readonly y: number };
   readonly mapId?: string;
-  /** 외형 낱말(경비병·노인·소녀…). 빌더가 캐릭터 목록에서 고른다. */
+  /** 외형 낱말(경비병·노인·소녀…). chip 을 주지 않을 때 빌더가 캐릭터 목록에서 고른다. */
   readonly looks?: string;
+  /** [Available NPC chips] 목록에서 직접 고른 칩 id(예: "actor2#6", "fp1#2", "people2#7" 또는 업로드 textureKey#index). */
+  readonly chip?: string;
   /** 대사: 처음 말 걸 때 / 두 번째부터(선택). 줄 여럿이면 배열. */
   readonly firstTalk?: readonly string[];
   readonly laterTalk?: readonly string[];
@@ -201,10 +212,16 @@ export interface PersonSpec {
 export interface EventSpec {
   readonly kind: "cutscene" | "talk" | "trigger";
   readonly mapId?: string;
-  /** 언제: 게임 시작 자동 재생 / 칸을 밟으면 / 말을 걸면. */
-  readonly when?: "game-start" | "enter" | "touch" | "talk";
+  /** 언제: 게임 시작 자동 재생 / 맵 진입 / 특정 구역 접근(보편적 컷신 기본) / 단일 1칸 밟기 / 말을 걸면. */
+  readonly when?: "game-start" | "enter" | "area" | "touch" | "talk";
   readonly where?: string;
   readonly at?: { readonly x: number; readonly y: number };
+  /** when:'area' 일 때 대상 기존 명명 로케이션 ID 또는 이름. 생략 시 where 로 매칭하거나 자동 구역 생성. */
+  readonly location?: string;
+  /** when:'area' 일 때 직접 지정하는 트리거 구역 사각형({x,y,w,h,name?}). */
+  readonly area?: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly name?: string };
+  /** when:'area' 로 자동 구역을 만들 때 중심 기준 반경(1~4칸, 기본 1 = 3×3 이상 또는 길목 폭). */
+  readonly radius?: number;
   /** 이 NPC(이름)와 대화가 끝나면 이어서 재생 — 그 NPC 의 말 걸기 끝에 붙는다(한 번만). */
   readonly after?: string;
   /** after 장면 뒤 그 NPC 가 하는 말(없으면 원래 대사). */
@@ -244,7 +261,22 @@ export type EventBeat =
   | { readonly do: "emote"; readonly who: string; readonly emote: string }
   | { readonly do: "music"; readonly action?: "bgm" | "se" | "bgs" | "stop" | "fade"; readonly query?: string }
   /** 플레이어가 고르는 말 — 갈래마다 대답 대사와 결과(돈·물건). 흥정·설득·고백처럼 고른 말에 따라 반응이 달라야 할 때. */
-  | { readonly do: "choose"; readonly who?: string; readonly text?: string; readonly options: readonly ChooseOption[] };
+  | { readonly do: "choose"; readonly who?: string; readonly text?: string; readonly options: readonly ChooseOption[] }
+  /** 두 인물 이상 근접 다툼·결투·동시 난투 연출(pace·mood·style로 가벼운 투닥거림부터 느리고 진지한 검극·일섬·다인 난투까지). */
+  | {
+    readonly do: "clash";
+    readonly a?: string;
+    readonly b?: string;
+    /** 3명 이상 동시 난투극 참가 인물 목록(주면 모두 가까이 모여 동시에 격돌). */
+    readonly fighters?: readonly string[];
+    readonly rounds?: number;
+    readonly style?: "duel" | "brawl" | "shove" | "cross";
+    readonly pace?: "slow" | "normal" | "fast";
+    readonly mood?: "comic" | "serious" | "heavy" | "desperate";
+    readonly finisher?: "none" | "knockback" | "kneelA" | "kneelB" | "fallA" | "fallB";
+  }
+  /** 파티클 효과(sparkle·magic·heal·fire·smoke·dust·explosion·splash·paper·petals). */
+  | { readonly do: "particles"; readonly who?: string; readonly preset: string; readonly ms?: number };
 interface ChooseOption {
   readonly label: string;
   /** 고른 뒤 대사 — 「이름: 대사」 또는 그냥 대사(choose 의 who 가 말한다). */

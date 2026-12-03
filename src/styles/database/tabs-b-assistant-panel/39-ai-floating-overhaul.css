@@ -169,7 +169,7 @@ html[data-ai-render="heavy"] .ai-right-dock .ai-chat-panel.is-workspace.is-left-
   flex: 0 0 auto;
 }
 
-.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-actions button:not(.ai-status-jobs-entry):not(.ai-workspace-log-trigger):not(.ai-deck-wide-open):not(.ai-suggestion-peek-header) {
+.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-actions button:not(.ai-status-jobs-entry):not(.ai-deck-wide-open):not(.ai-suggestion-peek-header) {
   width: 28px;
   height: 28px;
   padding: 0;
@@ -181,7 +181,7 @@ html[data-ai-render="heavy"] .ai-right-dock .ai-chat-panel.is-workspace.is-left-
   background: transparent;
 }
 
-.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-actions button:not(.ai-status-jobs-entry):not(.ai-workspace-log-trigger):not(.ai-deck-wide-open):not(.ai-suggestion-peek-header):hover {
+.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-actions button:not(.ai-status-jobs-entry):not(.ai-deck-wide-open):not(.ai-suggestion-peek-header):hover {
   background: var(--bg-hover);
   color: var(--text-1);
 }
@@ -208,7 +208,6 @@ html[data-ai-render="heavy"] .ai-right-dock .ai-chat-panel.is-workspace.is-left-
 .ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-state,
 .ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-quota-chip,
 .ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-context-meter,
-.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-actions .ai-workspace-log-trigger,
 .ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-actions .ai-suggestion-peek-header,
 .ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-actions .ai-deck-wide-open,
 .ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-chat-resize-handle {
@@ -454,8 +453,9 @@ html[data-ai-render="heavy"] .ai-right-dock .ai-chat-panel.is-workspace.is-left-
 /* 8. 우하단 플로팅 「✦ 조수」 퀵 오픈 알약 (조수가 접혀 있을 때 표시) */
 .floating-ai-pill {
   position: absolute;
-  right: 14px;
-  bottom: 34px;
+  /* 방향 C: 오른쪽 아래는 배율 알약 [지도 | − 200% +] 자리다(bottom 20 · 높이 46) — 알약은 그 위에 선다. */
+  right: 18px;
+  bottom: 76px;
   z-index: 36;
   display: inline-flex;
   align-items: center;

@@ -12,7 +12,7 @@ import { tileStackAt } from "@/project/mapOverlayTiles";
 import { tileBackingTile } from "@/editor/tileLayerPolicy";
 import type { GameMap, TilesetDef } from "@/project/types";
 
-export type TilesetCanvasImage = HTMLImageElement | HTMLCanvasElement;
+export type TilesetCanvasImage = HTMLImageElement | HTMLCanvasElement | ImageBitmap;
 
 
 export class MapTileDrawError extends Error {
@@ -38,18 +38,23 @@ export function drawMapTileLayers(
 export function drawMapTileLayer(
   context: CanvasRenderingContext2D, image: TilesetCanvasImage, map: GameMap,
   tileset: TilesetDef, layer: "lower" | "upper", scale: number,
+  rowRange?: { readonly start: number; readonly end: number },
 ): void {
-  drawLayer(context, image, map, tileset, layer === "lower" ? map.lowerTiles : map.upperTiles, scale);
-  drawStackLayer(context, image, map, tileset, layer, scale);
+  const startRow = Math.max(0, rowRange?.start ?? 0);
+  const endRow = Math.min(map.height, rowRange?.end ?? map.height);
+  const startIndex = startRow * map.width;
+  const endIndex = endRow * map.width;
+  drawLayer(context, image, map, tileset, layer === "lower" ? map.lowerTiles : map.upperTiles, scale, startIndex, endIndex);
+  drawStackLayer(context, image, map, tileset, layer, scale, startIndex, endIndex);
   // 2층(lower)·4층(upper)은 합성·받침 없이 칩 그대로. 옛 맵에는 칸이 없어 아무것도 안 그린다.
   const overlayLayer = layer === "lower" ? 2 : 4;
-  for (let index = 0; index < map.width * map.height; index += 1) {
+  for (let index = startIndex; index < endIndex; index += 1) {
     const overlay = layerTileAt(map, overlayLayer, index);
     if (overlay >= 0) drawRawTile(context, image, tileset, overlay, index % map.width, Math.floor(index / map.width), scale);
   }
   if (layer !== "lower" || !map.shadowBits) return;
   const size = tileset.tileSize * scale;
-  for (let index = 0; index < map.width * map.height; index += 1) {
+  for (let index = startIndex; index < endIndex; index += 1) {
     drawShadowQuarters(context, index % map.width, Math.floor(index / map.width), size, shadowAt(map, index));
   }
 }
@@ -62,6 +67,11 @@ export function drawMapTileCell(context: CanvasRenderingContext2D, image: Tilese
   const overlay = layerTileAt(map, layer === "lower" ? 2 : 4, index);
   if (overlay >= 0) drawRawTile(context, image, tileset, overlay, x, y, scale);
   if (layer === "lower") drawShadowQuarters(context, x, y, tileset.tileSize * scale, shadowAt(map, index));
+}
+
+/** 1층 기본 지면(받침·호수/지형 쿼터 오토타일 포함)만 그린다. 2층 오버레이·스택·그림자 비트는 제외한다(높이 지형 가장자리 연장 채움용). */
+export function drawMapLowerBaseCell(context: CanvasRenderingContext2D, image: TilesetCanvasImage, map: GameMap, tileset: TilesetDef, x: number, y: number, scale: number): void {
+  drawBaseTile(context, image, map, tileset, map.lowerTiles, y * map.width + x, scale);
 }
 
 /** 그림자 조각(칸의 ¼)마다 반투명 검정 사각형. bit0 왼위·bit1 오른위·bit2 왼아래·bit3 오른아래. size = 그려지는 칸 크기(px). */
@@ -83,8 +93,10 @@ function drawStackLayer(
   tileset: TilesetDef,
   layer: "lower" | "upper",
   scale: number,
+  startIndex: number,
+  endIndex: number,
 ): void {
-  for (let index = 0; index < map.width * map.height; index += 1) {
+  for (let index = startIndex; index < endIndex; index += 1) {
     const x = index % map.width;
     const y = Math.floor(index / map.width);
     for (const tile of tileStackAt(map, layer, index)) drawRawTile(context, image, tileset, tile, x, y, scale);
@@ -98,8 +110,11 @@ function drawLayer(
   tileset: TilesetDef,
   tiles: readonly number[],
   scale: number,
+  startIndex: number,
+  endIndex: number,
 ): void {
-  for (let index = 0; index < tiles.length; index += 1) {
+  const limit = Math.min(tiles.length, endIndex);
+  for (let index = startIndex; index < limit; index += 1) {
     drawBaseTile(context, image, map, tileset, tiles, index, scale);
   }
 }

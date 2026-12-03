@@ -1,10 +1,64 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { isAbsolute, join, relative, resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dirname, "../../../..");
 const SUBREPO = join(ROOT, "harness/object-gen-v2");
 const DEFAULT_PALETTE = join(SUBREPO, "palettes/fable-city.json");
+
+const GENRE_PALETTES = [
+  "hunter-gate",
+  "gothic-manor",
+  "occult-zombie",
+  "murim-wuxia",
+  "farm-valley",
+  "wasteland-ruins",
+  "sky-island",
+  "prehistoric",
+  "snow-north",
+  "sengoku-edo",
+  "pirate-isles",
+] as const;
+
+const VALUE_FLAGS = new Set([
+  "--palette",
+  "--out",
+  "--urban-class",
+  "--max-oklab-dl",
+  "--max-adj-dl",
+  "--vqa-dir",
+]);
+
+function extractStageTarget(args: string[]): string | undefined {
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i]!;
+    if (VALUE_FLAGS.has(a)) {
+      i++;
+      continue;
+    }
+    if (a.startsWith("-")) continue;
+    return a;
+  }
+  return undefined;
+}
+
+function resolveGenrePalette(args: string[]): string {
+  const target = extractStageTarget(args);
+  if (!target) return DEFAULT_PALETTE;
+  const absTarget = isAbsolute(target) ? resolve(target) : resolve(ROOT, target);
+  const relTarget = relative(ROOT, absTarget).replaceAll("\\", "/");
+  if (relTarget.startsWith("..")) return DEFAULT_PALETTE;
+  const segments = relTarget.split("/").filter(Boolean);
+  for (const seg of segments) {
+    for (const g of GENRE_PALETTES) {
+      if (seg === g || seg === g.replace("-", "_") || seg.startsWith(`${g}-`)) {
+        const candidate = join(SUBREPO, "palettes", `${g}.json`);
+        if (existsSync(candidate)) return candidate;
+      }
+    }
+  }
+  return DEFAULT_PALETTE;
+}
 
 function runPy(args: string[]): number {
   const res = spawnSync("python3", ["-m", "objectgen_v2.cli", ...args], {
@@ -45,19 +99,26 @@ export async function run(argv: string[]): Promise<number> {
 
   if (stage === "init-batch") {
     const hasPal = hasPaletteArg(rest);
-    return runPy(["init-batch", ...(hasPal ? rest : [...rest, "--palette", DEFAULT_PALETTE])]);
+    return runPy(["init-batch", ...(hasPal ? rest : [...rest, "--palette", resolveGenrePalette(rest)])]);
   }
 
   if (stage === "verify") {
     const hasPal = hasPaletteArg(rest);
-    const isTerrain = rest.includes("--terrain");
-    const defaultPal = isTerrain ? join(SUBREPO, "palettes/beodeul-ground.json") : DEFAULT_PALETTE;
     const hasNoBlack = rest.includes("--no-pure-black");
     return runPy([
       "verify",
       ...rest,
-      ...(hasPal ? [] : ["--palette", defaultPal]),
+      ...(hasPal ? [] : ["--palette", resolveGenrePalette(rest)]),
       ...(hasNoBlack ? [] : ["--no-pure-black"]),
+    ]);
+  }
+
+  if (stage === "verify-terrain") {
+    const hasPal = hasPaletteArg(rest);
+    return runPy([
+      "verify-terrain",
+      ...rest,
+      ...(hasPal ? [] : ["--palette", resolveGenrePalette(rest)]),
     ]);
   }
 
@@ -188,7 +249,7 @@ for b in seed["batches"]:
             "height": im.height,
             "pixelSha256": p_sha,
             "fileSha256": f_sha,
-            "generatorScript": script_of.get(f"{b['id']}:{stem}"),
+            "generatorScript": s_it.get("generatorScript") or script_of.get(f"{b['id']}:{stem}"),
             "promptBrief": s_it.get("description") or s_it.get("name") or stem,
             "packRef": pack_ref,
         })

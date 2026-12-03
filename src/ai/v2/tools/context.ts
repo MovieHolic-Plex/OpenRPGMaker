@@ -9,15 +9,15 @@ import { buildsWholeGame } from "../request/readers";
 import { applyBlueprintAssembly } from "@/project/blueprintAssembly";
 import { designBlueprint, walkBlueprint } from "../story/blueprint";
 import { blueprintDesignerFromEnv } from "../shared/env";
-import { smallJobCardKinds } from "../prompt/systemPrompt";
+import { smallJobCardKinds, stylePromptCards } from "../prompt/systemPrompt";
 import { projectBrief } from "../prompt/projectBrief";
-import { placeSpecCards, type PlaceSpecKind } from "../prompt/placeSpecs";
+import { placeSpecCards, STYLE_SPEC_KINDS, type PlaceSpecKind } from "../prompt/placeSpecs";
 import { leanPromptFor } from "../request/readers";
 import { createBuildRun } from "../shared/buildRun";
 import { localizeVillagePoolSpec } from "../../villageChipsetPool";
 import { builderFor } from "../place/builders";
-import { localizeCultureSpec } from "../place/builders/joseon";
-import { localizePlaceSpec, MODERN_KR_BUILDER } from "../place/builders/modernCity";
+import { stableHash } from "../place/builders/joseon";
+import { placeStyleOf } from "../place/placeStyles";
 import { namedVillageSpec } from "../place/builders/village";
 import { layoutGiven } from "../place/interiorLayout";
 import { parseWorldStyle, type WorldSetting } from "../place/world";
@@ -52,22 +52,24 @@ import { hasRoomKit } from "../judge/placeFix";
 import { linkAtRoadMouths } from "../place/roadMouths";
 import { LINK_SIDES, repairCap, text, see, seenPayload, withImages, recordWrite, nextStep } from "./support";
 import { keepRelaidMapId, renameIdIn } from "../place/keepMapId";
-import { chipsetCatalog, effectiveSpec, interiorTilesetFor } from "../place/interiorCatalog";
-import { INTERIOR_WORDS } from "../request/place";
-import { HAND_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
+import { chipsetCatalog, chipsetCatalogForSpec, effectiveSpec, interiorTilesetFor } from "../place/interiorCatalog";
+import { HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
 
 /** createV2Tools 에서 뗀 것 — task · run · localizeNewPlace · requestWorld · freshStart · lean · epoch · specShown …. (makeVerbContext) */
 export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
   const task = env.request.task;
   const run = createBuildRun(env.ctx);
+  // 새 장소 명세 다듬기 — 모델이 고른 화풍·판(style·preset·hints.kind)은 그대로 두고, 요청·이름 낱말로 화풍을 덧붙이지 않는다(2026-11-30 오너 «LLM 이 judge»).
+  // 하는 일: 조선·마법 학교 판에 요청 열쇠(같은 요청 = 같은 판), 버들항 마을 종류의 바닷가 맞춤, 화풍을 비운 마을의 칩셋 풀.
   const localizeNewPlace = (spec: PlaceSpec): PlaceSpec => {
     const taskText = String(task ?? "");
-    const localized = localizeCultureSpec(localizePlaceSpec(spec, taskText), taskText, run.ctx.project);
-    if (localized.type !== "village") return localized;
-    // A village spec with a Korean city style can fall through to the village builder, which only knows the Beodeul catalog.
-    const beodeul = builderFor(localized)?.id === "village" && !MODERN_KR_BUILDER.accepts({ ...localized, type: "street" });
-    const named = beodeul ? namedVillageSpec(localized) : undefined;
-    return named ?? localizeVillagePoolSpec(localized, run.ctx.project, String(env.request.projectKey ?? env.ctx.project.meta.title ?? ""), taskText);
+    const style = placeStyleOf(spec);
+    const keyed = style === "joseon" || style === "wizarding" || style === "steampunk" || style === "cyberpunk" ? { ...spec, hints: { ...(spec.hints ?? {}), requestKey: stableHash(taskText || spec.name) } } : spec;
+    if (keyed.type !== "village") return keyed;
+    // 한국 현대 화풍 마을은 버들항 종류 표를 쓰지 않는다(마을 빌더가 받아도 버들항 종류 이름을 붙이지 않는다).
+    const beodeul = builderFor(keyed)?.id === "village" && style !== "kr-modern";
+    const named = beodeul ? namedVillageSpec(keyed) : undefined;
+    return named ?? localizeVillagePoolSpec(keyed, run.ctx.project, String(env.request.projectKey ?? env.ctx.project.meta.title ?? ""));
   };
   // 이 게임의 세계(world.ts) — 청사진이 있으면 청사진이 정한 것, 없으면 요청·프로젝트 열쇠로 고른 것. 지시문(prompt.ts)의 세계 카드와 같은 답이다.
   const requestWorld = (): WorldSetting | undefined => worldForRequest(env.ctx.project, env.request.projectKey ? String(env.request.projectKey) : undefined, String(task ?? ""));
@@ -80,19 +82,27 @@ export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
   // 실행기(대화 번호를 주는 env)에서만 막는다 — 모델 없는 시험·덤프 도구는 예전처럼 바로 짓는다.
   // 지시문이 이미 실은 카드(작은 일의 사람 카드)는 준 것으로 센다 — 전에는 «상점 주인 세워 줘» 의 첫 add_people 이 같은 카드를 돌려주느라 한 번을 버렸다.
   const inPrompt = new Set<PlaceSpecKind>(lean ? smallJobCardKinds(env.ctx.project, String(task ?? "")) : []);
-  const specShown = (kind: PlaceSpecKind) => !lean || !env.contextEpoch || inPrompt.has(kind) || session.specsShown.get(kind) === epoch();
+  let readCard: { id: string; epoch: number } | undefined;
+  const specShown = (kind: PlaceSpecKind) => !lean || !env.contextEpoch || inPrompt.has(kind)
+    || smallJobCardKinds(env.ctx.project, String(task ?? "")).includes(kind)
+    || session.specsShown.get(kind) === epoch();
   const showSpecs = (kinds: readonly PlaceSpecKind[]): string => {
     for (const kind of kinds) session.specsShown.set(kind, epoch());
+    const readId = kinds.includes("interior") ? interiorTilesetFor(env.ctx.project, env.ctx.currentMapId)?.id : undefined;
+    if (readId) readCard = { id: readId, epoch: epoch() };
     return kinds.flatMap((kind) => placeSpecCards(kind, env.ctx.project, env.ctx.currentMapId, String(task ?? ""), String(env.request.projectKey ?? ""))).join("\n\n");
   };
   // 실내 목록 카드: 지시문은 턴을 시작할 때의 맵으로 카드를 고른다(빈 프로젝트면 v5) — 그 턴에 버들항 마을을 지으면 그 문 뒤 집 안은 버들항 표로 검사된다.
   // 모델이 실제로 받은 카드의 칩셋을 적어 두고, 다른 표로 검사될 장소에는 그 표의 카드를 먼저 준다(2026-11-16 r6: 첫 두 장소가 v5 낱말로 세 번 거절됐다).
   const startMap = env.ctx.project.maps[env.ctx.currentMapId ?? env.ctx.project.startMapId];
-  const promptCardTileset = !lean && (INTERIOR_WORDS.test(String(task ?? "")) || startMap?.tilesetId === HAND_INTERIOR_TILESET_ID) ? interiorTilesetFor(env.ctx.project, env.ctx.currentMapId)?.id : undefined;
-  const interiorCardShown = (tilesetId: string): boolean => tilesetId === promptCardTileset || session.interiorCards.get(tilesetId) === epoch();
-  /** 그 칩셋의 목록 카드 글 — 준 것으로 적는다. 방 표가 없는 칩셋이면 undefined. */
+  const promptCardTileset = !lean && startMap?.tilesetId === HAND_INTERIOR_TILESET_ID ? interiorTilesetFor(env.ctx.project, env.ctx.currentMapId)?.id : undefined;
+  // 모델이 본 실내 목록의 칩셋 — 지시문이 실은 것, 없으면 이번 대화에 read_specs interior 로 읽은 것(그때의 맵 기준).
+  const shownCardTileset = (): string | undefined => promptCardTileset ?? (readCard?.epoch === epoch() ? readCard.id : undefined);
+  const interiorCardShown = (tilesetId: string): boolean => tilesetId === shownCardTileset() || session.interiorCards.get(tilesetId) === epoch();
+  /** 그 칩셋의 목록 카드 글 — 준 것으로 적는다. 프로젝트에 아직 없는 번들 실내 칩셋(빈 프로젝트)도 사양에서 바로 만든다. */
   const showInteriorCard = (tilesetId: string): string | undefined => {
-    const card = chipsetCatalog(env.ctx.project.tilesets[tilesetId], String(task ?? ""), String(env.request.projectKey ?? ""));
+    const card = chipsetCatalog(env.ctx.project.tilesets[tilesetId], String(task ?? ""), String(env.request.projectKey ?? ""))
+      ?? chipsetCatalogForSpec(tilesetId, HAND_INTERIOR_SPECS[tilesetId], String(task ?? ""), String(env.request.projectKey ?? ""));
     if (card) session.interiorCards.set(tilesetId, epoch());
     return card;
   };
@@ -102,6 +112,18 @@ export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
   const specGate = (verb: string, kind: PlaceSpecKind | undefined) => {
     if (!kind || specShown(kind)) return undefined;
     return withSpecText({ ok: false, notFailure: true, summary: `Not done yet (not a failure): this is your first ${verb} for «${kind}» in this conversation, so its spec follows. Read it, then call ${verb} again following it. Next time read specs up front with read_specs.` }, showSpecs([kind]));
+  };
+  // 화풍 관문: 모델이 조선·마법 학교 화풍을 처음 고르면 그 화풍의 판 목록(preset id)을 먼저 준다 — 판을 고르는 것은 모델이고, 목록은 낱말이 아니라 고른 화풍이 부른다.
+  // 지시문이 이미 실었으면(지금 맵이 그 칩셋) 준 것으로 센다. 대화 번호를 주는 실행기에서만 막는다(모델 없는 시험은 바로 짓는다).
+  const promptStyles = stylePromptCards(env.ctx.project, env.ctx.currentMapId);
+  const styleGate = (verb: string, style: string | undefined, spec?: Partial<PlaceSpec>) => {
+    const kind = STYLE_SPEC_KINDS.find((k) => k === style);
+    // 이미 spec.layout 을 작성해 보냈으면(또는 kr-modern interior 를 직접 설계하려는 경우) 프리셋 목록으로 되돌려 보내지 않는다.
+    if (spec && (layoutGiven(spec.layout) || (kind === "kr-modern" && spec.type === "interior" && !spec.preset))) return undefined;
+    // 한국·일본 현대 판 목록은 street 카드(read_specs·specGate)에도 들어 있다 — 그걸 받았으면 준 것으로 센다.
+    const viaStreet = (kind === "kr-modern" || kind === "jp-modern") && session.specsShown.get("street") === epoch();
+    if (!kind || !env.contextEpoch || (promptStyles as ReadonlySet<string>).has(kind) || viaStreet || session.specsShown.get(kind) === epoch()) return undefined;
+    return withSpecText({ ok: false, notFailure: true, summary: `Not done yet (not a failure): this is your first ${verb} with style «${kind}» in this conversation, so its presets follow. If a preset fits, pick spec.preset (and optional zones[].kind) and call ${verb} again WITHOUT spec.layout — one call builds the full place. Only if no preset fits, call find_pieces({style:"${kind}"}) for that chipset's floors/walls/objects and pass spec.layout.` }, showSpecs([kind]));
   };
   const problemCount = (seen: Seen | undefined, mapIds: readonly string[], reviewLayoutSpace: boolean) => !seen ? Infinity
     : seen.checks.filter((c) => !c.ok && mapIds.includes(c.mapId) && (!reviewLayoutSpace || c.id !== "bare-floor")).length
@@ -238,7 +260,8 @@ export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
     // 집 안도 짓는 바깥 칩셋(버들항)의 마을을 지었는데 지시문의 실내 카드가 다른 칩셋의 것이면, 이 마을의 문 뒤 집 안이 쓰는 표의 카드를 여기서 준다 —
     // 모델이 첫 실내를 쓰기 전에 닿는다. 지시문에 실내 카드가 없던 턴은 첫 실내 make_place 가 준다(verbs/place.ts).
     const builtTileset = isOutdoor(spec) ? env.ctx.project.tilesets[env.ctx.project.maps[result.mapIds[0] ?? ""]?.tilesetId ?? ""] : undefined;
-    const houseCard = builtTileset && promptCardTileset && builtTileset.id !== promptCardTileset && effectiveSpec(builtTileset)?.looks && !interiorCardShown(builtTileset.id) ? showInteriorCard(builtTileset.id) : undefined;
+    const shown = shownCardTileset();
+    const houseCard = builtTileset && shown && builtTileset.id !== shown && effectiveSpec(builtTileset)?.looks && !interiorCardShown(builtTileset.id) ? showInteriorCard(builtTileset.id) : undefined;
     const done = withImages({ ok: true, mapIds: result.mapIds, summary: result.summary, warnings: result.warnings, missingArt: result.missingArt, ...seenPayload(seenNow), ...(zones.length ? { zones } : {}), round: rounds, next: nextStep(seenNow, rounds, designedFloor ? "dungeon" : (spec.zones ?? []).some((z) => !!z.design), repairCap(spec), result.mapIds.some((id) => hasRoomKit(env.ctx.project, id))) }, seenNow);
     if (houseCard) done.content.splice(1, 0, { type: "text", text: `Interiors behind this place's doors are checked against chipset ${builtTileset!.id}, not the [Interior catalog] card in your instructions — that card's floor, wall and piece ids are rejected here. Write every spec.layout for these houses with the ids of this card:\n${houseCard}` });
     return done;
@@ -313,7 +336,6 @@ export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
     return withImages({ ok: result.ok, summary: result.summary, warnings: result.warnings, missingArt: result.missingArt, eventIds: result.eventIds, ...(zones.length ? { zones } : {}),
       ...(seen ? { machineChecks: npcProblems.length ? npcProblems.map((c) => c.detail) : "사람·출입 검사 통과" } : {}),
       next: result.ok ? (npcProblems.length ? "where 낱말이나 at 칸을 바꿔 다시 부른다." : "통과.")
-        : /이미 (칩셋에 )?있다/u.test(result.summary) ? "칩셋에 이름이 같은 물건이 있다 — inspect 그림이나 이름으로 보아 요청과 같은 물건이면 그 id 를 place_object 로 놓고, 요청과 다른 물건(재질·장치가 다름)이면 draw_object 에 notThese:[그 id 들] 을 넣어 다시 부른다(새로 그린다). 이름만 바꿔 다시 부르지 않는다."
         : "명세를 고쳐 다시 부르거나 못 하는 것을 보고한다." }, seen, 1);
   };
   // 청사진 먼저(2026-10-28): 게임 하나를 만드는 요청이면 짓기 전에 write_blueprint 로 목표·핵심 경로·엔딩을 쓴다.
@@ -451,7 +473,7 @@ export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
         }
     return notes.join(" / ");
   };
-  return { env, session, task, run, localizeNewPlace, requestWorld, freshStart, lean, interiorCardShown, showInteriorCard, specShown, showSpecs, withSpecText, specGate, outsideBuilt, noteLayoutPlace, finishPlace, finishContent, designed, noteAssembly, blueprintGate, wantsBattle, runBlueprintPath, linkChild };
+  return { env, session, task, run, localizeNewPlace, requestWorld, freshStart, lean, interiorCardShown, showInteriorCard, specShown, showSpecs, withSpecText, specGate, styleGate, outsideBuilt, noteLayoutPlace, finishPlace, finishContent, designed, noteAssembly, blueprintGate, wantsBattle, runBlueprintPath, linkChild };
 }
 
 export type VerbContext = ReturnType<typeof makeVerbContext>;

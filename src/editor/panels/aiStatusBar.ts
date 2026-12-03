@@ -67,6 +67,16 @@ export function mountAiStatusBar(): () => void {
   /** 칩 한 개 약 150px, 요약·시간·「작업 기록」·「멈춤」 약 300px. 폭이 좁으면 +N 으로 접는다(칩이 잘려 읽히지 않는 것보다 낫다). */
   const budgetFor = (width: number): number => Math.max(1, Math.min(MAX_CHIPS, Math.floor((width - 300) / 150)));
 
+  /** 하단 상태 줄 표시 스위치 — #5328(우측 팀 날개) + 2026-11-28(지도 위 시공 배지 팝오버)로 비활성화. */
+  const bottomBarEnabled = false;
+  if (!bottomBarEnabled) {
+    root.hidden = true;
+    return () => {
+      offSummaryEntry();
+      root.remove();
+    };
+  }
+
   /**
    * 앉히기·폭 읽기는 프레임 시작에 한 번으로 모은다(render 도 같은 묶음).
    *
@@ -107,7 +117,7 @@ export function mountAiStatusBar(): () => void {
   function openLogs(): void {
     // 로그·내려받기는 오른쪽 AI 창이 이미 갖고 있다 — 입구만 여기로 모은다.
     document.querySelector<HTMLElement>(".ai-collapsed-restore")?.click();
-    document.querySelector<HTMLElement>(".ai-workspace-log-trigger")?.click();
+    document.querySelector<HTMLElement>("[data-testid='ai-workspace-log-copy']")?.click();
   }
 
   function openFor(id: string, chip: HTMLElement): void {
@@ -121,9 +131,6 @@ export function mountAiStatusBar(): () => void {
     if (!wing) return false;
     return presences.length > 0 && presences.every((p) => p.source === "chat");
   };
-
-  /** 하단 상태 줄 표시 스위치 — #5328(우측 팀 날개) + 2026-11-28(지도 위 시공 배지 팝오버)로 비활성화. */
-  const bottomBarEnabled = false;
 
   function renderNow(box: { left: number; width: number; rect: DOMRect } | null): void {
     const live = summarizeJobs(presences);

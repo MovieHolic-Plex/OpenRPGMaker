@@ -68,15 +68,11 @@ it("localizes both AI settings surfaces, including their disclosures and Advance
   await inspect(editor);
 
   async function inspect(root: HTMLElement): Promise<void> {
-    const otherWays = byId(root, "ai-settings-other-ways").closest("details")!;
-    otherWays.open = true;
-    const localPrograms = byId<HTMLDetailsElement>(root, "ai-settings-local-programs");
-    localPrograms.open = true;
-    localPrograms.dispatchEvent(new Event("toggle"));
-    await vi.waitFor(() => expect(byId(root, "ai-settings-chatgpt-account").hidden).toBe(false));
+    const addAccount = byId<HTMLDetailsElement>(root, "ai-settings-add-account");
+    addAccount.open = true;
     await vi.waitFor(() => expectEnglish(root));
 
-    for (const pane of ["model", "work", "display", "usage", "account"]) {
+    for (const pane of ["work", "account"]) {
       byId(root, `ai-settings-tab-${pane}`).click();
       expect(byId(root, `ai-settings-pane-${pane}`).hidden).toBe(false);
       await vi.waitFor(() => expectEnglish(root));

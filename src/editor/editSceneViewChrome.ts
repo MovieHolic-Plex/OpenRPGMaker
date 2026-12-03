@@ -8,7 +8,9 @@ import { mapTileSize } from "@/project/tileGeometry";
 import { store } from "@/project/store";
 import type { GameMap } from "@/project/types";
 
-const LAYER_DIM_TINT = 0xc8d9bf;
+// 비활성 레이어 딤 틴트. 이전 회록(0xc8d9bf)은 B 채널을 25% 깎아 흰·은회색 현대 건물이
+// 누런 연두빛으로 변색되므로 중립 쿨그레이로 낮춘다.
+export const LAYER_DIM_TINT = 0xd4d8e0;
 const CHECKER_DARK = 0x15171c;
 const CHECKER_LIGHT = 0x1a1d23;
 const DEFAULT_GRID_COLOR = 0xffffff;

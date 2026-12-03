@@ -131,7 +131,11 @@ export function commandRuntimeSupportDescriptor(
       case "shop": case "inn": case "ending": case "returnToTitle": case "inputNumber": case "presentItem":
       case "enterHeroName": case "callMapEvent": case "cutsceneControl": case "checkpointSave":
       case "triggerEnding": case "setLighting": case "addLight": case "removeLight":
-      case "showEmote": case "setWeather": case "addFollower": case "removeFollower":
+      case "showEmote": case "floatingText": case "locationBanner": case "impactFrame":
+      case "setStringVariable": case "inputText": case "readDocument": case "actionGauge": case "speechBubble": case "pushPullObject":
+      case "inspectHotspot": case "combinationLock": case "characterLeap": case "throwProjectile": case "toastNotification":
+      case "bossIntroCard": case "radialChoiceWheel": case "scrollingText": case "visionCone": case "crisisCountdown":
+      case "setWeather": case "addFollower": case "removeFollower":
       case "giveMonster": case "evolveMonster": case "openChest": case "advanceTime":
       case "setTime": case "sleepUntilMorning": case "craftRecipe": case "openCraftShop": case "applyItemUpgrade":
       case "equipTool": case "changeLifeSkillExp": case "moveMonster": case "openSaveMenu": case "planSchedule": case "runSchedule": case "script": case "pluginCommand":

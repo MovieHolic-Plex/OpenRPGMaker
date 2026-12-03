@@ -179,6 +179,7 @@ export interface EditorState {
   // 붙여넣기 미리보기 모드 — 클립보드 고스트가 커서를 추종하고 클릭으로 확정.
   pastePreview: { x: number; y: number } | null;
   showGrid: boolean;
+  showPortalBadges: boolean;
   showLayoutBboxes: boolean;
   /** Prototype WFC fill is running on the worker. */
   wfcBusy: boolean;
@@ -269,6 +270,7 @@ class EditorStateStore {
     clipboard: null,
     pastePreview: null,
     showGrid: true,
+    showPortalBadges: true,
     showLayoutBboxes: false,
     wfcBusy: false,
     wfcSerial: 0,
@@ -369,10 +371,24 @@ const PALETTE_REFRESH_KEYS = [
   "pendingEventCoordinate",
 ] as const satisfies readonly (keyof EditorState)[];
 
+const EVENT_ONLY_PALETTE_KEYS: ReadonlySet<keyof EditorState> = new Set<keyof EditorState>([
+  "selectedEventId",
+  "selectedEventPageId",
+  "pendingEventCoordinate",
+]);
+
 /** 좌측 타일 팔레트(이벤트 레이어일 때는 이벤트 목록)가 다시 그려져야 하는 통지인가. */
 export function editorStateNeedsPaletteRefresh(previous: EditorState, next: EditorState): boolean {
   if (previous === next) return false;
-  return PALETTE_REFRESH_KEYS.some((key) => previous[key] !== next[key]);
+  return PALETTE_REFRESH_KEYS.some((key) => {
+    if (previous[key] === next[key]) return false;
+    // 이벤트 선택 필드는 이벤트 레이어 목록에서만 읽는다. 오브젝트/타일 레이어에서
+    // 상호작용 기물을 놓거나 되돌릴 때 selectedEventId 가 바뀌어도 팔레트/기물 시트를 다시 짓지 않는다.
+    if (EVENT_ONLY_PALETTE_KEYS.has(key) && previous.layer !== "event" && next.layer !== "event") {
+      return false;
+    }
+    return true;
+  });
 }
 
 /**
@@ -398,6 +414,9 @@ export function editorStateChangedOnlySelectedTileAndLayer(previous: EditorState
 const PAINT_PICK_KEYS: ReadonlySet<keyof EditorState> = new Set<keyof EditorState>([
   "selectedTile",
   "activePaletteStamp",
+  "activeInteractivePropId",
+  "reliefDoodad",
+  "upperEditUnit",
   "paintShape",
   "brushSize",
   "tool",
@@ -413,6 +432,7 @@ const EVENT_EDITOR_IGNORED_KEYS: ReadonlySet<keyof EditorState> = new Set<keyof 
   ...CANVAS_OVERLAY_EDITOR_KEYS,
   "zoom",
   "showGrid",
+  "showPortalBadges",
   "showLayoutBboxes",
   "selectedTile",
   "activePaletteStamp",
@@ -474,6 +494,43 @@ export function editorStateChangedOnlyPaintPick(previous: EditorState, next: Edi
     if (previous[key] !== next[key] && !PAINT_PICK_KEYS.has(key)) return false;
   }
   return true;
+}
+
+const SMART_PALETTE_PICK_KEYS: ReadonlySet<keyof EditorState> = new Set<keyof EditorState>([
+  ...CANVAS_OVERLAY_EDITOR_KEYS,
+  "selectedTile",
+  "activePaletteStamp",
+  "activeInteractivePropId",
+  "autoConnectMode",
+  "paintShape",
+  "tool",
+  "layer",
+]);
+
+/**
+ * 스마트 팔레트(브러시·오브젝트 카드·바닥↔상위 전환)에서 시트 구조는 그대로 두고
+ * 선택/활성 표시·제목·붓 옵션만 제자리에서 바꿀 수 있는 상태 변화인가.
+ */
+export function editorStateChangedOnlySmartPalettePick(previous: EditorState, next: EditorState): boolean {
+  if (
+    previous === next
+    || previous.layer === "event"
+    || next.layer === "event"
+    || previous.upperEditUnit !== next.upperEditUnit
+    || (next.layer === "upper" && next.upperEditUnit === "object")
+    || previous.tool !== next.tool
+    || next.tool === "relief"
+    || next.tool === "wfc"
+  ) {
+    return false;
+  }
+  let changed = false;
+  for (const key of Object.keys(next) as (keyof EditorState)[]) {
+    if (previous[key] === next[key]) continue;
+    if (!SMART_PALETTE_PICK_KEYS.has(key)) return false;
+    changed = true;
+  }
+  return changed;
 }
 
 /**

@@ -1,8 +1,11 @@
 import type { Project } from "../types";
-import { projectWireView } from "./serialize";
+import { deserialize, deserializeParsed, projectWireView } from "./serialize";
 import { isBundledTilesetDiffView, materializeLazyBundledTileset } from "../bundledTilesetDiff";
+import { isFreshBundledTileset, isPendingLazyTileset } from "../bundledTilesetLazy";
 import { pendingDefaultTilesetBuilder } from "../defaults/lazyDefaultTilesets";
 import { isStoreOwnedEntry } from "../projectClone";
+import { REFERENCE_OWNER_MARKER } from "../referenceOwnership";
+import { jsonEqual } from "../../util/structuralJson";
 
 /**
  * 타일셋·업로드 자산 사전의 JSON 을 항목별로 기억해 조립한다. 결과는 `JSON.stringify` 와 글자까지 같다.
@@ -69,6 +72,131 @@ export function stringifySharedDictionary(dictionary: unknown): string | undefin
     if (piece !== undefined) parts.push(`${JSON.stringify(key)}:${piece}`);
   }
   return `{${parts.join(",")}}`;
+}
+
+const LARGE_ARRAY_JSON_SLICE = 4096;
+
+/** Yield `JSON.stringify(entry)` field-by-field (and slice large arrays) so streaming hashers can yield without 300ms stalls. */
+function* entryJsonPieces(entry: unknown): Generator<string, void, undefined> {
+  if (entry === null || typeof entry !== "object" || hasToJson(entry)) {
+    const text = JSON.stringify(entry) as string | undefined;
+    if (text !== undefined) yield text;
+    return;
+  }
+  if (!isPlainRecord(entry)) {
+    const text = pieceOf(entry);
+    if (text !== undefined) yield text;
+    return;
+  }
+  const cached = fieldPieces.get(entry);
+  if (cached) {
+    yield "{";
+    for (let i = 0; i < cached.length; i += 1) {
+      if (i > 0) yield ",";
+      yield cached[i]!;
+    }
+    yield "}";
+    return;
+  }
+  materializeLazyBundledTileset(entry);
+  const fields: string[] = [];
+  const keys: string[] = [];
+  yield "{";
+  let first = true;
+  for (const key of Object.keys(entry)) {
+    const val = entry[key];
+    if (val === undefined || typeof val === "function" || typeof val === "symbol") continue;
+    const keyPrefix = `${JSON.stringify(key)}:`;
+    if (Array.isArray(val) && val.length > LARGE_ARRAY_JSON_SLICE && !hasToJson(val)) {
+      let hasElementToJson = false;
+      for (let i = 0; i < val.length; i += 1) {
+        const item = val[i];
+        if (item !== null && typeof item === "object" && hasToJson(item)) {
+          hasElementToJson = true;
+          break;
+        }
+      }
+      if (!hasElementToJson) {
+        const head = `${first ? "" : ","}${keyPrefix}[`;
+        yield head;
+        first = false;
+        const arrParts: string[] = [`${keyPrefix}[`];
+        for (let start = 0; start < val.length; start += LARGE_ARRAY_JSON_SLICE) {
+          const chunk = JSON.stringify(val.slice(start, start + LARGE_ARRAY_JSON_SLICE));
+          const inner = chunk.slice(1, -1);
+          const piece = start > 0 ? `,${inner}` : inner;
+          arrParts.push(piece);
+          yield piece;
+        }
+        arrParts.push("]");
+        yield "]";
+        fields.push(arrParts.join(""));
+        keys.push(key);
+        continue;
+      }
+    }
+    const text = JSON.stringify(val) as string | undefined;
+    if (text === undefined) continue;
+    const field = `${keyPrefix}${text}`;
+    fields.push(field);
+    keys.push(key);
+    yield `${first ? "" : ","}${field}`;
+    first = false;
+  }
+  fieldPieces.set(entry, fields);
+  fieldKeys.set(entry, keys);
+  yield "}";
+}
+
+/**
+ * `stringifySharedDictionary(dictionary)` 를 이어 붙이면 되는 조각을 항목·필드 하나씩 낸다 — 글 하나로 잇지 않는다.
+ * 부르는 쪽이 조각 사이에서 양보할 수 있게 한다(heavyWire 해시).
+ */
+export function* sharedDictionaryJsonPieces(dictionary: unknown): Generator<string, void, undefined> {
+  if (!isPlainRecord(dictionary)) {
+    const text = JSON.stringify(dictionary) as string | undefined;
+    if (text !== undefined) yield text;
+    return;
+  }
+  let first = true;
+  yield "{";
+  for (const key of Object.keys(dictionary)) {
+    const val = dictionary[key];
+    if (val === undefined || typeof val === "function" || typeof val === "symbol") continue;
+    let yielded = false;
+    for (const part of entryJsonPieces(val)) {
+      if (!yielded) {
+        yield `${first ? "" : ","}${JSON.stringify(key)}:`;
+        yielded = true;
+        first = false;
+      }
+      yield part;
+    }
+  }
+  yield "}";
+}
+
+/** `stringifyAssets(assets)` 를 이어 붙이면 되는 조각. 업로드 사전은 항목 하나씩 낸다. */
+export function* assetsJsonPieces(assets: unknown): Generator<string, void, undefined> {
+  if (!isPlainRecord(assets)) {
+    const text = JSON.stringify(assets) as string | undefined;
+    if (text !== undefined) yield text;
+    return;
+  }
+  let first = true;
+  yield "{";
+  for (const key of Object.keys(assets)) {
+    if (key === "uploaded" && isPlainRecord(assets[key])) {
+      yield `${first ? "" : ","}${JSON.stringify(key)}:`;
+      yield* sharedDictionaryJsonPieces(assets[key]);
+    } else {
+      const piece = JSON.stringify(assets[key]) as string | undefined;
+      if (piece === undefined) continue;
+      yield `${first ? "" : ","}${JSON.stringify(key)}:${piece}`;
+    }
+    first = false;
+  }
+  yield "}";
 }
 
 /** `JSON.stringify(project.assets)` 와 같은 글. 업로드 사전만 항목별로 기억한다. */
@@ -199,17 +327,24 @@ export function serializeReusingSharedDictionaries(project: Project): string {
 const roundtripPassed = new WeakSet<object>();
 
 /** 왕복을 통과한 문서의 타일셋·업로드 자산 항목을 기억한다. 검사가 통과한 **뒤에만** 부른다. */
-export function markRoundtripPassed(project: Project): void {
+export function markRoundtripPassed(project: Project, excludeTilesetIds?: ReadonlySet<string>): void {
   const tilesets = project.tilesets ?? {};
   for (const id of Object.keys(tilesets)) {
+    if (excludeTilesetIds?.has(id)) continue;
     if (pendingDefaultTilesetBuilder(tilesets, id)) continue;
     const entry = tilesets[id];
     if (isPlainRecord(entry)) roundtripPassed.add(entry);
   }
   // Owned-reference wire views have their own immutable identity. They passed
   // the same boundary and must not disable reuse solely because of that wrapper.
-  for (const entry of Object.values(roundtripWireView(project).tilesets)) if (isPlainRecord(entry)) roundtripPassed.add(entry);
+  for (const [id, entry] of Object.entries(roundtripWireView(project).tilesets)) {
+    if (excludeTilesetIds?.has(id)) continue;
+    if (isPlainRecord(entry)) roundtripPassed.add(entry);
+  }
   for (const entry of Object.values(project.assets?.uploaded ?? {})) if (isPlainRecord(entry)) roundtripPassed.add(entry);
+  if (isPlainRecord(project.database)) roundtripPassed.add(project.database);
+  if (isPlainRecord(project.assets)) roundtripPassed.add(project.assets);
+  for (const map of Object.values(project.maps ?? {})) if (isPlainRecord(map)) roundtripPassed.add(map);
 }
 
 /** Passed immutable entries omit only independently validated reference documents.
@@ -257,7 +392,7 @@ function roundtripTilesetPiece(entry: unknown): string | undefined {
   for (let index = 0; index < fields.length; index += 1) {
     const key = keys[index]!;
     const field = fields[index]!;
-    if (key === "referenceDocuments") continue;
+    if (key === "referenceDocuments" || key === REFERENCE_OWNER_MARKER) continue;
     const value = entry[key];
     if (PER_TILE_ARRAY_FIELDS.has(key) && Array.isArray(value)) {
       parts.push(`${JSON.stringify(key)}:[${new Array<string>(value.length).fill("null").join(",")}]`);
@@ -324,4 +459,176 @@ export function serializeForRoundtripCheck(project: Project): string {
     if (piece !== undefined) parts.push(`${JSON.stringify(key)}:${piece}`);
   }
   return `{${parts.join(",")}}`;
+}
+
+/**
+ * Fast roundtrip check for `projectLint.checkRoundtrip`.
+ * Already-validated immutable tilesets (or untouched fresh bundled tilesets) skip redundant multi-MB
+ * JSON stringify/parse/validateTileset churn, then get shallow-copied back into the parsed tree so
+ * every cross-reference, spatial authoring, and referenceOwner check still runs on real tileset data.
+ * Any new, modified, or unverified tileset — and all maps, DB, system, session, assets — go through
+ * the full JSON.stringify -> JSON.parse -> validateProjectV4 roundtrip.
+ */
+export function runFastRoundtripCheck(project: Project, unchangedBaseline?: Project): ReadonlySet<string> {
+  const baselineSkipped = new Set<string>();
+  const view = roundtripWireView(project);
+  if (hasToJson(view) || !isPlainRecord(view.tilesets)) {
+    deserialize(serializeForRoundtripCheck(project));
+    return baselineSkipped;
+  }
+  const reusable = new Map<string, Record<string, unknown>>();
+  const skipValidatedTilesetIds = new Set<string>();
+  const reusedMaps = new Map<string, Record<string, unknown>>();
+  const skipValidatedMapIds = new Set<string>();
+  const baselineTilesets = unchangedBaseline?.tilesets as Record<string, unknown> | undefined;
+  const baselineMaps = unchangedBaseline?.maps as Record<string, unknown> | undefined;
+  const noRemovedBaselineMaps = Boolean(
+    unchangedBaseline
+    && baselineMaps
+    && Object.keys(baselineMaps).every((id) => {
+      const baseMap = baselineMaps[id] as { width?: unknown; height?: unknown } | undefined;
+      const curMap = project.maps[id];
+      return Boolean(curMap && (!baseMap || (curMap.width === baseMap.width && curMap.height === baseMap.height)));
+    })
+    && (project.commonEvents === unchangedBaseline.commonEvents
+      || jsonEqual(project.commonEvents, unchangedBaseline.commonEvents)),
+  );
+  let reusedDatabase: Record<string, unknown> | null = null;
+  let reusedAssets: Record<string, unknown> | null = null;
+  let reusedBattleAnimations: unknown[] | null = null;
+  let reusedResourceProfiles: unknown[] | null = null;
+  const parts: string[] = [];
+  for (const key of Object.keys(view)) {
+    const value = view[key];
+    let piece: string | undefined;
+    if (key === "resourceProfiles" && Array.isArray(value) && unchangedBaseline && value === (unchangedBaseline.resourceProfiles as unknown) && value.length > 0) {
+      // resourceProfiles is read-only during deserialize/validateResourceProfiles/collectResourceIds.
+      reusedResourceProfiles = value;
+      piece = "[]";
+    } else if (key === "database" && isPlainRecord(value) && unchangedBaseline) {
+      const curTypeChart = project.system?.typeChart?.types;
+      const baseTypeChart = unchangedBaseline.system?.typeChart?.types;
+      const sameTypeChart = curTypeChart === baseTypeChart || jsonEqual(curTypeChart, baseTypeChart);
+      if (noRemovedBaselineMaps && sameTypeChart && value === (unchangedBaseline.database as unknown)) {
+        reusedDatabase = { ...value };
+        piece = "{}";
+      } else {
+        const animations = value.battleAnimations;
+        const baselineAnimations = (unchangedBaseline.database as unknown as Record<string, unknown> | undefined)?.battleAnimations;
+        if (Array.isArray(animations) && animations === baselineAnimations && animations.length > 0) {
+          // battleAnimations is read-only during deserialize/validateProjectReferences and accounts for
+          // ~90% of database JSON size. Keep all other database tables on the full roundtrip path.
+          reusedBattleAnimations = animations;
+          piece = JSON.stringify({ ...value, battleAnimations: [] });
+        } else {
+          piece = JSON.stringify(value);
+        }
+      }
+    } else if (key === "maps" && isPlainRecord(value) && noRemovedBaselineMaps && baselineMaps) {
+      const mapParts: string[] = [];
+      for (const mapId of Object.keys(value)) {
+        const mapEntry = value[mapId];
+        if (isPlainRecord(mapEntry) && mapEntry === baselineMaps[mapId]) {
+          reusedMaps.set(mapId, { ...mapEntry });
+          skipValidatedMapIds.add(mapId);
+          mapParts.push(`${JSON.stringify(mapId)}:null`);
+          continue;
+        }
+        const text = JSON.stringify(mapEntry);
+        if (text !== undefined) mapParts.push(`${JSON.stringify(mapId)}:${text}`);
+      }
+      piece = `{${mapParts.join(",")}}`;
+    } else if (key === "tilesets" && isPlainRecord(value)) {
+      const referencedTilesetIds = new Set<string>();
+      for (const map of Object.values(project.maps)) {
+        if (map?.tilesetId) referencedTilesetIds.add(map.tilesetId);
+      }
+      const tilesetParts: string[] = [];
+      for (const id of Object.keys(value)) {
+        if (pendingDefaultTilesetBuilder(project.tilesets, id) && !referencedTilesetIds.has(id)) continue;
+        const entry = value[id];
+        const full = (project.tilesets as Record<string, unknown>)[id];
+        const candidate = isBundledTilesetDiffView(entry) && isPlainRecord(full) && !Object.hasOwn(full, "terrainTemplates")
+          ? full
+          : entry;
+        const eligible = isPlainRecord(candidate)
+          && !Object.hasOwn(candidate, "terrainTemplates")
+          && !isPendingLazyTileset(candidate)
+          && !isBundledTilesetDiffView(candidate);
+        const alreadyVerified = eligible
+          && (roundtripPassed.has(candidate) || (isPlainRecord(full) && roundtripPassed.has(full)) || isFreshBundledTileset(full));
+        const unchangedFromBaseline = !alreadyVerified && eligible
+          && baselineTilesets !== undefined
+          && isPlainRecord(full)
+          && baselineTilesets[id] === full
+          && isStoreOwnedEntry(full);
+        if (alreadyVerified || unchangedFromBaseline) {
+          if (unchangedFromBaseline) baselineSkipped.add(id);
+          const source = isPlainRecord(full) ? full : candidate;
+          const shallow: Record<string, unknown> = { ...source };
+          delete shallow[REFERENCE_OWNER_MARKER];
+          if (Array.isArray(shallow.palettePresets)) {
+            shallow.palettePresets = (shallow.palettePresets as unknown[]).map((p) => (isPlainRecord(p) ? { ...p } : p));
+          }
+          reusable.set(id, shallow);
+          skipValidatedTilesetIds.add(id);
+          tilesetParts.push(`${JSON.stringify(id)}:null`);
+          continue;
+        }
+        const text = roundtripTilesetPiece(candidate);
+        if (text !== undefined) tilesetParts.push(`${JSON.stringify(id)}:${text}`);
+      }
+      piece = `{${tilesetParts.join(",")}}`;
+    } else if (key === "assets" && isPlainRecord(value)) {
+      if (unchangedBaseline && value === (unchangedBaseline.assets as unknown)) {
+        reusedAssets = { ...value };
+        piece = "{}";
+      } else {
+        const inner: string[] = [];
+        for (const assetKey of Object.keys(value)) {
+          const uploaded = value[assetKey];
+          const assetPiece = assetKey === "uploaded" && isPlainRecord(uploaded)
+            ? `{${Object.keys(uploaded).flatMap((id) => {
+              const entry = uploaded[id] as Record<string, unknown>;
+              const text = isPlainRecord(entry) && roundtripPassed.has(entry)
+                ? JSON.stringify({ id: entry.id, kind: entry.kind, name: entry.name, meta: entry.meta, ref: entry.ref })
+                : pieceOf(entry);
+              return text === undefined ? [] : [`${JSON.stringify(id)}:${text}`];
+            }).join(",")}}`
+            : JSON.stringify(uploaded);
+          if (assetPiece !== undefined) inner.push(`${JSON.stringify(assetKey)}:${assetPiece}`);
+        }
+        piece = `{${inner.join(",")}}`;
+      }
+    } else piece = JSON.stringify(value);
+    if (piece !== undefined) parts.push(`${JSON.stringify(key)}:${piece}`);
+  }
+  const raw = `{${parts.join(",")}}`;
+  const parsed = JSON.parse(raw) as Record<string, unknown>;
+  if (reusedResourceProfiles) {
+    parsed.resourceProfiles = reusedResourceProfiles;
+  }
+  if (reusedDatabase) {
+    parsed.database = reusedDatabase;
+  } else if (reusedBattleAnimations && isPlainRecord(parsed.database)) {
+    (parsed.database as Record<string, unknown>).battleAnimations = reusedBattleAnimations;
+  }
+  if (reusedAssets) {
+    parsed.assets = reusedAssets;
+  }
+  if (reusedMaps.size > 0 && isPlainRecord(parsed.maps)) {
+    const parsedMaps = parsed.maps as Record<string, unknown>;
+    for (const [mapId, shallow] of reusedMaps) parsedMaps[mapId] = shallow;
+  }
+  if (reusable.size > 0 && isPlainRecord(parsed.tilesets)) {
+    const parsedTilesets = parsed.tilesets as Record<string, unknown>;
+    for (const [id, shallow] of reusable) parsedTilesets[id] = shallow;
+  }
+  deserializeParsed(parsed, {
+    skipValidatedTilesetIds,
+    ...(reusedDatabase ? { skipValidatedDatabase: true } : {}),
+    ...(reusedAssets ? { skipValidatedAssets: true } : {}),
+    ...(skipValidatedMapIds.size > 0 ? { skipValidatedMapIds } : {}),
+  });
+  return baselineSkipped;
 }

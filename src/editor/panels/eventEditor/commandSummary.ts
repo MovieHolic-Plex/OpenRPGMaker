@@ -29,6 +29,26 @@ import { eventDisplayName } from "@/project/eventDisplayName";
 import { shortRecordName } from "@/editor/shortRecordName";
 import { PLAYER_MOVE_TARGET } from "@/project/moveRouteTarget";
 import { EMOTE_LABELS } from "@/project/emotes";
+import {
+  ACTION_GAUGE_STYLE_LABELS,
+  DOCUMENT_STYLE_LABELS,
+  IMPACT_FRAME_PRESET_LABELS,
+  LOCATION_BANNER_THEME_LABELS,
+  PUSH_PULL_DIRECTION_LABELS,
+  PUSH_PULL_MODE_LABELS,
+  SPEECH_BUBBLE_MOOD_LABELS,
+  STRING_VARIABLE_OP_LABELS,
+} from "@/project/expansionCommands";
+import {
+  BOSS_INTRO_THEME_LABELS,
+  CRISIS_COUNTDOWN_STYLE_LABELS,
+  LOCK_PUZZLE_MODE_LABELS,
+  PROJECTILE_STYLE_LABELS,
+  SCROLL_BACKDROP_LABELS,
+  TOAST_TONE_LABELS,
+  VISION_CONE_COLOR_LABELS,
+} from "@/project/expansionCommandsV3";
+import { floatingTextToneLabel } from "@/project/floatingText";
 import type { Command, SwitchValue, VariableOperand } from "@/project/types";
 import { scriptSourceHash } from "@/project/script/types";
 
@@ -394,6 +414,124 @@ const commandSummaryPartHandlers: CommandSummaryPartHandlers = {
     valuePart(EMOTE_LABELS[cmd.emote]),
     plainPart(" / "),
     valuePart(emoteTargetSummary(cmd.target))
+  ),
+  floatingText: (cmd) => commandLine(
+    "머리 위 문구 표시",
+    valuePart(cmd.text.trim() || "(빈 문구)"),
+    plainPart(" / "),
+    valuePart(floatingTextToneLabel(cmd.tone)),
+    plainPart(" · "),
+    valuePart(animationTargetSummary(cmd.target)),
+    ...(cmd.wait ? [plainPart(" / "), valuePart("대기")] : [])
+  ),
+  setStringVariable: (cmd) => commandLine(
+    "문자열 변수 조작",
+    valuePart(cmd.stringVariableId || "(변수 미지정)"),
+    plainPart(" "),
+    valuePart(STRING_VARIABLE_OP_LABELS[cmd.op]),
+    ...(cmd.op !== "clear" ? [plainPart(" "), valuePart(`"${cmd.value ?? ""}"`)] : [])
+  ),
+  inputText: (cmd) => commandLine(
+    "암호 · 문자열 입력",
+    valuePart(cmd.stringVariableId || "(변수 미지정)"),
+    ...(cmd.prompt?.trim() ? [plainPart(" / "), valuePart(cmd.prompt.trim())] : [])
+  ),
+  readDocument: (cmd) => commandLine(
+    "문서 · 쪽지 열람",
+    valuePart(cmd.title.trim() || "(제목 없음)"),
+    plainPart(" · "),
+    valuePart(`${DOCUMENT_STYLE_LABELS[cmd.style ?? "parchment"]} (${cmd.pages?.length || 1}쪽)`)
+  ),
+  actionGauge: (cmd) => commandLine(
+    "시전 · 채집 게이지",
+    valuePart(cmd.label.trim() || ACTION_GAUGE_STYLE_LABELS[cmd.style ?? "gather"]),
+    plainPart(" · "),
+    valuePart(`${cmd.durationMs ?? 1500}ms`)
+  ),
+  locationBanner: (cmd) => commandLine(
+    "장소 · 챕터 배너",
+    ...(cmd.eyebrow?.trim() ? [valuePart(cmd.eyebrow.trim()), plainPart(" — ")] : []),
+    valuePart(cmd.title.trim() || "(제목 없음)"),
+    plainPart(" · "),
+    valuePart(LOCATION_BANNER_THEME_LABELS[cmd.theme ?? "classic"])
+  ),
+  speechBubble: (cmd) => commandLine(
+    "필드 말풍선 대사",
+    valuePart(cmd.text.trim() || "(빈 대사)"),
+    plainPart(" / "),
+    valuePart(SPEECH_BUBBLE_MOOD_LABELS[cmd.mood ?? "normal"]),
+    plainPart(" · "),
+    valuePart(animationTargetSummary(cmd.target))
+  ),
+  pushPullObject: (cmd) => commandLine(
+    "오브젝트 밀기 · 당기기",
+    valuePart(PUSH_PULL_MODE_LABELS[cmd.mode ?? "push"]),
+    plainPart(" · "),
+    valuePart(PUSH_PULL_DIRECTION_LABELS[cmd.direction ?? "fromPlayer"]),
+    plainPart(" "),
+    valuePart(`${cmd.steps ?? 1}칸`)
+  ),
+  impactFrame: (cmd) => commandLine(
+    "타격 정지 · 임팩트 연출",
+    valuePart(IMPACT_FRAME_PRESET_LABELS[cmd.preset ?? "hit"]),
+    plainPart(" · "),
+    valuePart(`정지 ${cmd.hitstopMs ?? 110}ms / 진동 ${cmd.shakeIntensity ?? 6}`)
+  ),
+  inspectHotspot: (cmd) => commandLine(
+    "장면 포인트 조사",
+    valuePart(cmd.title.trim() || "(제목 없음)"),
+    plainPart(" · "),
+    valuePart(`핀 ${cmd.hotspots?.length || 1}곳`)
+  ),
+  combinationLock: (cmd) => commandLine(
+    "다이얼 · 자물쇠 퍼즐",
+    valuePart(LOCK_PUZZLE_MODE_LABELS[cmd.mode ?? "digits"]),
+    plainPart(" · 정답 "),
+    valuePart(`"${cmd.answer}"`)
+  ),
+  characterLeap: (cmd) => commandLine(
+    "점프 · 포물선 도약",
+    valuePart(animationTargetSummary(cmd.target)),
+    plainPart(" · "),
+    valuePart(`(${cmd.dx >= 0 ? `+${cmd.dx}` : cmd.dx}, ${cmd.dy >= 0 ? `+${cmd.dy}` : cmd.dy})칸 / 높이 ${cmd.heightPx ?? 20}px`)
+  ),
+  throwProjectile: (cmd) => commandLine(
+    "투사체 · 원거리 투척",
+    valuePart(PROJECTILE_STYLE_LABELS[cmd.style ?? "arrow"]),
+    plainPart(" · "),
+    valuePart(`${animationTargetSummary(cmd.from)} → ${animationTargetSummary(cmd.to)}`)
+  ),
+  toastNotification: (cmd) => commandLine(
+    "획득 · 알림 토스트",
+    valuePart(cmd.title.trim() || "(빈 알림)"),
+    plainPart(" · "),
+    valuePart(TOAST_TONE_LABELS[cmd.tone ?? "item"])
+  ),
+  bossIntroCard: (cmd) => commandLine(
+    "보스 · 강적 등장 컷인",
+    ...(cmd.epithet?.trim() ? [valuePart(cmd.epithet.trim()), plainPart(" — ")] : []),
+    valuePart(cmd.title.trim() || "(이름 없음)"),
+    plainPart(" · "),
+    valuePart(BOSS_INTRO_THEME_LABELS[cmd.theme ?? "boss"])
+  ),
+  radialChoiceWheel: (cmd) => commandLine(
+    "4방향 행동 선택 휠",
+    recordPart("variable", cmd.variableId),
+    plainPart(" · "),
+    valuePart([cmd.upLabel, cmd.rightLabel, cmd.downLabel, cmd.leftLabel].filter(Boolean).join(" / "))
+  ),
+  scrollingText: (cmd) => commandLine(
+    "서사 · 스태프롤 스크롤",
+    ...(cmd.heading?.trim() ? [valuePart(cmd.heading.trim()), plainPart(" · ")] : []),
+    valuePart(SCROLL_BACKDROP_LABELS[cmd.backdrop ?? "dim"])
+  ),
+  visionCone: (cmd) => commandLine(
+    "경비 시야각 콘 표시",
+    valuePart(cmd.mode === "disable" ? "해제" : `${VISION_CONE_COLOR_LABELS[cmd.color ?? "amber"]} · ${cmd.rangeTiles ?? 4}칸 / ${cmd.angleDeg ?? 70}°`)
+  ),
+  crisisCountdown: (cmd) => commandLine(
+    "위기 탈출 카운트다운",
+    valuePart(cmd.mode === "stop" ? "정지" : `${cmd.label?.trim() || "카운트다운"} · ${cmd.durationSec ?? 45}초 (${CRISIS_COUNTDOWN_STYLE_LABELS[cmd.style ?? "danger"]})`)
   ),
   showPicture: (cmd) =>
     commandLine(

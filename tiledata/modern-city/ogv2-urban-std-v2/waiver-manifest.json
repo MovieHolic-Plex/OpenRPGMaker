@@ -1,0 +1,195 @@
+{
+  "note": "object-gate owner-waive manifest for owner-ogv2-urban-std-v2-2026-11-30 (Urban Standard 38 sprites: 12 legacy replacements + 4 new KR buildings + 8 vehicles + 6 trees + 8 KR cool-stone ground tiles).",
+  "items": [
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-olive.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_blds/mc-bld-kr-olive"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-vet.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_blds/mc-bld-kr-vet"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-bookcafe.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_blds/mc-bld-kr-bookcafe"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-kr-firestation.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_blds/mc-bld-kr-firestation"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-conv-A.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-conv-A"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-conv-B.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-conv-B"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-cafe-A.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-cafe-A"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-shop-A.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-shop-A"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-office-A.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-office-A"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-low3-A.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-low3-A"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-bank-A.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-bank-A"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-mid4-C.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-mid4-C"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-hospital-A.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-hospital-A"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-apt-balcony-A.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-apt-balcony-A"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-hotel-A.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-hotel-A"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-bld-office-wide-C.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_legacy_replace/mc-bld-office-wide-C"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-sedan-white-r.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_props/mc-prop-kr-sedan-white-r"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-sedan-black-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_props/mc-prop-kr-sedan-black-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-taxi-orange-r.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_props/mc-prop-kr-taxi-orange-r"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-suv-navy-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_props/mc-prop-kr-suv-navy-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-bongo-white-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_props/mc-prop-kr-bongo-white-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-city-bus-r.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_props/mc-prop-kr-city-bus-r"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-sedan-gray-nose.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_props/mc-prop-kr-sedan-gray-nose"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-taxi-orange-nose.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_urban_std_props/mc-prop-kr-taxi-orange-nose"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-zelkova-a.png",
+      "kind": "organic",
+      "label": "modern_city/ogv2_urban_std_props/mc-prop-kr-zelkova-a"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-ginkgo-autumn.png",
+      "kind": "organic",
+      "label": "modern_city/ogv2_urban_std_props/mc-prop-kr-ginkgo-autumn"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-cherry-spring.png",
+      "kind": "organic",
+      "label": "modern_city/ogv2_urban_std_props/mc-prop-kr-cherry-spring"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-street-zelkova-s.png",
+      "kind": "organic",
+      "label": "modern_city/ogv2_urban_std_props/mc-prop-kr-street-zelkova-s"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-street-ginkgo-s.png",
+      "kind": "organic",
+      "label": "modern_city/ogv2_urban_std_props/mc-prop-kr-street-ginkgo-s"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-street-pine.png",
+      "kind": "organic",
+      "label": "modern_city/ogv2_urban_std_props/mc-prop-kr-street-pine"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-pave-check.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_urban_std_ground/mc-prop-kr-pave-check"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-pave-grey.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_urban_std_ground/mc-prop-kr-pave-grey"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-pave-granite.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_urban_std_ground/mc-prop-kr-pave-granite"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-pave-red.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_urban_std_ground/mc-prop-kr-pave-red"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-plaza-stone.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_urban_std_ground/mc-prop-kr-plaza-stone"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-market-floor.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_urban_std_ground/mc-prop-kr-market-floor"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-tactile-strip.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_urban_std_ground/mc-prop-kr-tactile-strip"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-urban-std-v2/pieces/mc-prop-kr-play-floor.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_urban_std_ground/mc-prop-kr-play-floor"
+    }
+  ]
+}

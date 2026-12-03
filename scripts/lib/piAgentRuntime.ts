@@ -93,13 +93,14 @@ import { buildToolCapabilityIndex } from "../../src/ai/toolCapabilityIndex.ts";
 import { exportSpatialToolProof } from "../../src/editor/tools/spatialToolState.ts";
 import { createDeltaRelay } from "../../src/ai/piAgent/deltaRelay.ts";
 import { applyMapDeltas, diffMapsForDelta } from "../../src/ai/piAgent/mapDelta.ts";
+import { absorbForeignChanges, absorbForeignMapChanges, hasForeignMapChanges } from "../../src/ai/piAgent/runLedger.ts";
 import { buildPiAgentSystemPrompt } from "../../src/ai/piAgent/systemPrompt.ts";
+import { buildLeadSystemPrompt, createLeadOrchestratorTools, LEAD_READ_TOOL_NAMES } from "../../src/ai/piAgent/leadOrchestrator.ts";
 import { gameDesignBriefContext } from "../../src/project/gameDesignBrief.ts";
 import { isModelStallError, isTransientProviderStreamError, modelStallFailure, modelStallLimits, PI_PROVIDER_STREAM_RETRY_LIMIT, providerStreamResumePrompt, withModelStallLimits } from "../../src/ai/piAgent/providerRetry.ts";
 import { assertSafeOpenAiCompatUrl, explainOpenAiCompatRunError, guardedOpenAiCompatFetch, openAiCompatStreamDeadlines, shapeOpenAiCompatCall } from "./openAiCompatModel.ts";
 import { isOpenAiCompatProviderId } from "../../src/ai/openAiCompat.ts";
 import { PLAN_EXECUTION_REKICK, ULTRABRAIN_PLAN_HEADING } from "../../src/ai/piAgent/planExecution.ts";
-import { WHOLE_GAME_REKICKS, thinGameSign, unbuiltGameSigns, wholeGameRekickPrompt, widenGamePrompt } from "../../src/ai/v2/judge/wholeGameRekick.ts";
 import { wantsWholeGame } from "../../src/ai/v2/request/readers.ts";
 import { applyLookDefaults } from "../../src/ai/v2/story/shipDefaults.ts";
 import { DIALOGUE_POLISH_FAMILIES, DIALOGUE_POLISH_MAX_ROUNDS, DIALOGUE_POLISH_ROUND_TOKENS, DIALOGUE_POLISH_ROUND_TURNS, DIALOGUE_POLISH_TOOLS, baseDialogueTexts, dialoguePolishHookEnabled, dialoguePolishPairs, dialoguePolishReportText, dialoguePolishRewriteGate, dialoguePolishRoundPrompt, dialoguePolishWanted, emptyMeaningTally, emptyPolishReport, isRunWrittenText, lintPolishLines, noteDialoguePolishCall, runWrittenDialogueLines, screenPolishEdits, type DialoguePolishPair, type DialoguePolishReport } from "../../src/ai/piAgent/dialoguePolishHook.ts";
@@ -120,7 +121,10 @@ import type { ToolContext, ToolResult } from "../../src/editor/tools/types.ts";
 import { runTool } from '../../src/editor/tools/index.ts';
 import { ITEM_ICON_AUTO_WALL_MS, ITEM_ICON_MAX_ATTEMPTS, ITEM_ICON_RUN_BUDGET, ITEM_ICON_TOOL, iconRecordOf, livePlaceholderIcons, prepareItemIconTargets } from '../../src/editor/tools/itemIconTools.ts';
 import { drawItemIcons, itemIconSummary } from './piItemIcons.ts';
-import { APPEARANCE_GENERATION_TOOL, prepareAppearanceGeneration } from '../../src/editor/tools/characterAppearanceTools.ts';
+import { APPEARANCE_GENERATION_TOOL, linkActorsToAppearance, prepareOrCreateAppearanceGeneration } from '../../src/editor/tools/characterAppearanceTools.ts';
+import { defaultDialogueExpressions, inferAppearanceArtStyle, projectUsesExpressionSets } from '../../src/editor/appearanceArtStyle.ts';
+import { APPEARANCE_IMAGE_ASSET_HINT } from '../../src/editor/assistantPortraitPolicy.ts';
+import { pointPairedFacesAtAppearance } from '../../src/editor/characterAppearanceGeneration.ts';
 import { characterBrief, characterRoleOf } from '../../src/ai/characterFit.ts';
 import { CHARACTER_MAKE_WALL_MS, characterMakeSummary, drawFaces, eventsWearing, facelessFitCharacters, facelessNewAppearances, makeCharacters, misfitCharacters } from './piCharacterMaking.ts';
 import { runToolDefinition } from '../../src/editor/tools/toolRunner.ts';
@@ -944,22 +948,26 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
   // Workers do not run browser boot; load the same host-wide region catalog for AI tools.
   const { preparePiWorkerSharedContent } = await import('./piWorkerSharedContent');
   await preparePiWorkerSharedContent();
-  if (request.smallTask) return runPiSmallTask(request, request.smallTask, options);
+  if (request.smallTask && request.leadOrchestrator !== true) return runPiSmallTask(request, request.smallTask, options);
+  const isLeadOrchestrator = request.leadOrchestrator === true;
+  const isReadOnly = request.readOnly === true || options.readOnlyTools === true || isLeadOrchestrator;
   setupTimer.mark("sharedCatalogs");
   const emit = (event: PiAgentEvent) => options.onEvent?.({ ...event, at: event.at ?? Date.now() });
-  // 워커에는 브라우저 fetch 경로가 없다 — 컷신 배우/배경 그림도 오프닝 그림과 같은 이미지 경로로 만든다("fetch() URL is invalid" 실측).
-  // «/assets/…» 번들 그림(캐릭터셋 걷기 프레임)도 워커에는 fetch 가 없어 저장소 public/ 에서 읽는다.
-  setCutsceneAssetFetcher(async url => `data:image/png;base64,${readBundledAsset(joinBundledAsset(process.cwd(), 'public', url.replace(/^\/+/u, '').split('?')[0]!)).toString('base64')}`);
   const workerKeyFor = (provider: string) => options.providerApiKeys?.[provider] ?? (provider === request.provider ? options.apiKey : undefined);
-  setCutsceneArtGenerator(createWorkerImageGenerator(request, workerKeyFor));
   // 로컬 CLI 엔진: LLM 루프는 사용자의 CLI 가 돈다. 우리는 키를 쥐지 않는다(내부 보조 글 생성도 같은 CLI 로).
   const localCli = localCliIdOf(request.provider);
-  // 도트(컷신 style:game 소품·아이콘·generate_pixel_art)는 이미지 모델이 아니라 도트 저작 모델(텍스트)이 찍는다.
-  setDotTextChat(localCli && !request.pixelModel
-    ? async (messages, signal) => ({ text: await localCliChat(localCli, request.model)(messages, signal), model: request.model ?? "", provider: request.provider })
-    : createWorkerDotTextChat(request, workerKeyFor));
+  if (!isLeadOrchestrator) {
+    // 워커에는 브라우저 fetch 경로가 없다 — 컷신 배우/배경 그림도 오프닝 그림과 같은 이미지 경로로 만든다("fetch() URL is invalid" 실측).
+    // «/assets/…» 번들 그림(캐릭터셋 걷기 프레임)도 워커에는 fetch 가 없어 저장소 public/ 에서 읽는다.
+    setCutsceneAssetFetcher(async url => `data:image/png;base64,${readBundledAsset(joinBundledAsset(process.cwd(), 'public', url.replace(/^\/+/u, '').split('?')[0]!)).toString('base64')}`);
+    setCutsceneArtGenerator(createWorkerImageGenerator(request, workerKeyFor));
+    // 도트(컷신 style:game 소품·아이콘·generate_pixel_art)는 이미지 모델이 아니라 도트 저작 모델(텍스트)이 찍는다.
+    setDotTextChat(localCli && !request.pixelModel
+      ? async (messages, signal) => ({ text: await localCliChat(localCli, request.model)(messages, signal), model: request.model ?? "", provider: request.provider })
+      : createWorkerDotTextChat(request, workerKeyFor));
+  }
   const base = request.project;
-  const lockRegion = mapRunRegion(request);
+  const lockRegion = isLeadOrchestrator ? null : mapRunRegion(request);
   const turnStartMapIds = lockRegion ? new Set(Object.keys(base.maps)) : undefined;
   // 지금 보는 맵·승인 계열은 실행기의 칩셋 계열 검사와 create_map 기본 칩셋이 읽는다(ToolContext 주석).
   const ctx: ToolContext = {
@@ -969,14 +977,16 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     ...(request.approvedTilesetFamilies?.length ? { approvedTilesetFamilies: [...request.approvedTilesetFamilies] } : {}),
     assistantRun: true,
     // 몬스터 자산 역방향 잠금: 이 요청이 몬스터 수집 요청이면 이 턴만 몬스터 도구·자산이 풀린다(워커 입구가 채운다, 없으면 task 로 판정).
-    monsterTurn: request.monsterTurn ?? isMonsterRequestTurn(request.task),
+    monsterTurn: isLeadOrchestrator ? false : (request.monsterTurn ?? isMonsterRequestTurn(request.task)),
     // 게임 열쇠: 놓기 도구가 같은 종류의 다른 그림(킷 변형)을 이 게임 것으로 고른다 — 한 게임은 한 모습(project/kitLook.ts).
     ...(request.projectKey ? { lookKey: String(request.projectKey) } : {}),
     // 다른 게임들이 이미 쓴 겉모습 — 겉모습을 처음 고를 때 덜 쓴 선택지를 먼저 고른다(없으면 열쇠 해시만).
     ...(Array.isArray(request.lookTaken) && request.lookTaken.length ? { lookTaken: request.lookTaken } : {}),
   };
-  setClientEditHistory(request.editHistory ?? []);
-  setPlanGrid(request.planGrid ?? null);
+  if (!isLeadOrchestrator) {
+    setClientEditHistory(request.editHistory ?? []);
+    setPlanGrid(request.planGrid ?? null);
+  }
   setupTimer.mark("clone");
   const referenceGate = new PiTilesetReferenceGate();
   // 큰 참고 그림은 손실 없을 때만 정수 배율로 줄여 보낸다(D5) — 두 엔진 공통. 관문은 줄인 그 그림의 전달을 확인한다.
@@ -998,29 +1008,32 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
   // 배열 교체(setTools)는 진행 중 루프에 닿지 않는다(컨텍스트가 같은 배열을 잡고 있어서다).
   const tools: PiToolShape[] = [];
   const exposed = new Set<string>();
-  const monsterGameProduction = new PiMonsterGameProduction(!options.v2 && !request.readOnly && !options.readOnlyTools && (requestsEmeraldMonsterGame(request.task) || classifyMonsterGameRequest(request.task) === 'campaign'), request.task);
-  const gameSystemProduction = new PiGameSystemProduction(!options.v2);
+  const monsterGameProduction = new PiMonsterGameProduction(!isLeadOrchestrator && !options.v2 && !isReadOnly && (requestsEmeraldMonsterGame(request.task) || classifyMonsterGameRequest(request.task) === 'campaign'), request.task);
+  const gameSystemProduction = new PiGameSystemProduction(!isLeadOrchestrator && !options.v2);
   // 채팅 한 줄 연애 게임 요청 — 도구 목록이 고정된 팀 하위 실행은 제외(팀은 finish 게이트가 한다).
-  const romanceProduction = new PiRomanceProduction(!request.readOnly && !options.readOnlyTools && !options.toolNames && !options.subscribeTeamMessages, request.task);
+  const romanceProduction = new PiRomanceProduction(!isLeadOrchestrator && !isReadOnly && !options.toolNames && !options.subscribeTeamMessages, request.task);
   const npcLayoutProduction = new PiNpcLayoutProduction();
-  const openingProduction = new PiOpeningProduction(!options.v2 && !request.readOnly && !options.readOnlyTools && !monsterGameProduction.requested && (request.openingProduction ?? requestsOpeningProduction(request.task)), request.task);
-  const interiorCompletion = new PiInteriorCompletion(!request.readOnly && !options.readOnlyTools && !!options.interiorRequirements, options.interiorRequirements);
+  const openingProduction = new PiOpeningProduction(!isLeadOrchestrator && !options.v2 && !isReadOnly && !monsterGameProduction.requested && (request.openingProduction ?? requestsOpeningProduction(request.task)), request.task);
+  const interiorCompletion = new PiInteriorCompletion(!isLeadOrchestrator && !isReadOnly && !!options.interiorRequirements, options.interiorRequirements);
   // 묶음 실행이면 호출 시점에 묶음 밖 맵 변경을 거부한다(병합의 「범위 밖 변경 버림」은 최후 안전망으로 남는다).
   // 계약 범위거나 호출자가 병합한다고 알린 실행(mapBundleMerge)이면 켠다 — 판정은 piMapScopeGuard 한 곳.
-  const scopeGuard = piMapScopeGuard(request);
+  const scopeGuard = isLeadOrchestrator ? {} : piMapScopeGuard(request);
+  const effectiveToolNames = isLeadOrchestrator ? LEAD_READ_TOOL_NAMES : options.toolNames;
   // 몬스터 프로젝트가 아니고 이번 요청도 몬스터 수집 요청이 아니면 포켓몬식 전용 도구는 선언·능력 색인·find_tools 어디에도 나오지 않는다(실행기도 이름 호출을 거부한다).
   const allowedDefinitions = selectPiToolDefinitions(undefined, {
-    readOnly: request.readOnly || options.readOnlyTools, toolNames: options.toolNames,
+    readOnly: isReadOnly, toolNames: effectiveToolNames,
   }).filter(tool => !toolHiddenByMonsterLock(ctx.project, tool.name, ctx));
   // find_tools 는 레지스트리 전체를 찾는다 — 결과를 이 실행의 경계로 걸러 「찾았는데 못 부르는」 이름을 막는다.
   const allowedNames = new Set(allowedDefinitions.map(tool => tool.name));
   // 공간 시공 실행인가 — 선언 모델이 고른 첫 노출 도구로 판정한다. 목록이 없으면(전체 카탈로그) 모른다고 보고 싣는다.
   // 공간 규칙·밑그림 도구는 대사·가격·이름 고치기에도 매번 실렸다(2026-10-07 조수 시험: 호출마다 약 6만 토큰).
-  const spatialWork = !request.initialToolNames || request.initialToolNames.some((name) => {
-    const definition = allowedDefinitions.find(tool => tool.name === name);
-    const domains: readonly string[] = definition?.domains ?? [];
-    return domains.includes("tile") || domains.includes("world") || (domains.includes("map") && definition?.mode === "write");
-  });
+  const spatialWork = isLeadOrchestrator
+    ? false
+    : !request.initialToolNames || request.initialToolNames.some((name) => {
+      const definition = allowedDefinitions.find(tool => tool.name === name);
+      const domains: readonly string[] = definition?.domains ?? [];
+      return domains.includes("tile") || domains.includes("world") || (domains.includes("map") && definition?.mode === "write");
+    });
   const findToolsCallable = (name: string): boolean => allowedNames.has(name);
   // event_command_assist 는 안에서 LLM 을 한 번 더 부른다 — 워커에는 편집기 동반 서비스가 없으니 이 실행의 제공자로 보낸다.
   // 내부 보조 호출(1배 확인표 판정자·독립 비평가·컷신 판정 등)의 사용량 — 조수 루프 사용량과 따로 모아 done 통계에 넣는다(2026-10-22: 판정 토큰이 합계에서 빠져 있었다).
@@ -1046,7 +1059,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
   };
   const shapeFor = (name: string): PiToolShape | undefined => {
     if (PI_PRESENTATION_GENERATORS.some(generator => generator === name)) {
-      if (request.readOnly || options.readOnlyTools) return undefined;
+      if (isReadOnly) return undefined;
       const definition = allowedDefinitions.find(tool => tool.name === name);
       if (!definition) return undefined;
       return wrapTool(createPiPresentationTool(definition, ctx, request, { ...options, onCall: recordCall, openingProduction,
@@ -1065,8 +1078,8 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
         : undefined;
     }
     const shape = resolvePiToolShape(ctx, name, {
-      readOnly: request.readOnly || options.readOnlyTools,
-      toolNames: options.toolNames,
+      readOnly: isReadOnly,
+      toolNames: effectiveToolNames,
       onCall: recordCall,
       referenceGate,
       charsetGate,
@@ -1089,14 +1102,16 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
   // 완성 뒤 대사 윤문 고리(dialoguePolishHook.ts)의 관문 상태 — 스킬을 읽었나는 실행 전체에서, 장면 문맥은 윤문 차례 안에서 센다.
   const dialoguePolishState = { skillRead: false, contextRead: false };
   const recordCall = (record: PiToolCallRecord): void => {
-    noteDialoguePolishCall(dialoguePolishState, record.name, record.args, record.result.ok);
-    openingProduction.record(record.name, record.result.ok, ctx.project, record.args);
-    gameSystemProduction.record(record.name, record.result, ctx.project);
-    monsterGameProduction.record(record.name, record.result, ctx.project);
-    npcLayoutProduction.record(record.name,record.result,ctx.project);
-    // 체크포인트 사이에 쓰기가 여러 번이면(단계 적용·비배타 도구) 같은 맵 기록을 순서대로 잇는다.
-    if (record.constructionLogs?.length) pendingConstructionLogs = mergeConstructionLogs([...(pendingConstructionLogs ?? []), ...record.constructionLogs]);
-    interiorCompletion.record(ctx.project, record);
+    if (!isLeadOrchestrator) {
+      noteDialoguePolishCall(dialoguePolishState, record.name, record.args, record.result.ok);
+      openingProduction.record(record.name, record.result.ok, ctx.project, record.args);
+      gameSystemProduction.record(record.name, record.result, ctx.project);
+      monsterGameProduction.record(record.name, record.result, ctx.project);
+      npcLayoutProduction.record(record.name,record.result,ctx.project);
+      // 체크포인트 사이에 쓰기가 여러 번이면(단계 적용·비배타 도구) 같은 맵 기록을 순서대로 잇는다.
+      if (record.constructionLogs?.length) pendingConstructionLogs = mergeConstructionLogs([...(pendingConstructionLogs ?? []), ...record.constructionLogs]);
+      interiorCompletion.record(ctx.project, record);
+    }
     try { options.onToolCall?.(record); } catch { /* recording must never change the run */ }
     if (record.toolCallId) pendingSummaries.set(record.toolCallId, { ok: record.result.ok, summary: trimText(record.result.summary, 400), result: activityPayload(record.result), visuals: record.visuals });
     // find_tools 수확 — 발견된 이름을 다음 턴 요청부터 실제로 선언한다(세션의 에스컬레이션 이식).
@@ -1112,8 +1127,12 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       }
     }
   };
-  const incremental = !!request.applyMode && request.applyMode !== "review" && !request.readOnly && !options.readOnlyTools && !!options.onCheckpoint;
+  const incremental = !isLeadOrchestrator && !!request.applyMode && request.applyMode !== "review" && !isReadOnly && !!options.onCheckpoint;
   let accepted = snapshotProjectKeepingHeavy(ctx.project);
+  // 실행별 변경 장부(runLedger.ts): «이번 실행이 바꾼 것» 을 재는 기준선. 체크포인트 ACK 에 섞여 온 남의 맵 변경을 여기에도 옮겨
+  // 기준선↔ctx.project 비교(사람 만들기·배치·실내 검사·v2 끝맺음 관문)가 이 실행의 몫만 보게 한다. 시공 표시 섀도우도 같이 옮긴다.
+  let runBase = base;
+  let absorbIntoGhostShadow: ((sent: Project, ack: Project) => void) | undefined;
   // 편집기에 그림을 청할 때 줄은 «마지막 적용본»(accepted) 과 비교해 줄인다 — 처음 요청과 비교하면 마을이 타일셋을 한 번 바꾼 뒤로
   // 그림마다 그 타일셋(버들항 26.8MB)이 실려 한 장 왕복이 약 21초였다(2026-11-25 draft-10min). accepted 는 부르는 순간의 값을 읽는다.
   const renderToEditor: RunPiAgentOptions["renderToolImage"] = options.renderToolImage
@@ -1167,6 +1186,10 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       // ACK 는 같은 모양으로 돌아온다 — 뺀 타일셋은 이쪽 사본에서 다시 붙인다.
       const merged = restoreCheckpointProject(project, published ?? project, unchangedKeys, wire.unchangedTilesetIds);
       ckSlow("after onCheckpoint+restore");
+      if (hasForeignMapChanges(project.maps, merged.maps)) {
+        runBase = absorbForeignChanges(runBase, project, merged);
+        absorbIntoGhostShadow?.(project, merged);
+      }
       ctx.project = merged;
       accepted = snapshotProjectKeepingHeavy(merged);
       ownHeavyForInPlaceEdits();
@@ -1393,7 +1416,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
   const failedWalkChipEventKeys = new Set<string>();
   const failedWalkChipAppearanceIds = new Set<string>();
   // 얼굴 그림 수(실행당 상한 — 한 장이 생성 브로커 한 번, 모델 호출과 실행 끝이 같이 쓴다).
-  const PORTRAIT_RUN_BUDGET = 6;
+  const PORTRAIT_RUN_BUDGET = 12;
   let portraitDraws = 0;
   const wrapCoreTool = (tool: PiToolShape): PiToolShape => !incremental && !lockRegion && !['show_map_region', 'show_spatial_design', 'inspect_interior_layout', 'show_opening_image', 'generate_opening_image', 'generate_map_background', 'generate_image_asset', 'run_ffmpeg', 'generate_opening_layer', 'preview_opening_animatic', 'preview_opening_reference', 'show_title_opening', 'list_npc_graphics', 'list_resources', 'generate_walk_chip', ITEM_ICON_TOOL, APPEARANCE_GENERATION_TOOL].includes(tool.name) ? tool : ({ ...tool,
     async execute(id, params, signal) {
@@ -1455,6 +1478,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
           // 그림이 영영 오지 않는다는 사실을 바로 알리고 실제로 만드는 도구로 보낸다.
           const kind = (params as { kind?: unknown }).kind;
           const failure = { ok: false, summary: 'generate_image_asset 은 이 조수 실행에서 그림을 만들지 않습니다(아무것도 생성·등록되지 않았고 나중에 도착하지도 않습니다). '
+            + APPEARANCE_IMAGE_ASSET_HINT
             + (kind === 'backdrop' ? '맵 뒤 하늘·지평선 배경은 generate_map_background 로 만들어 바로 연결하세요. ' : '')
             + '타이틀 화면은 generate_title_art, 오프닝 그림은 generate_opening_image, 도트 아이콘·소품은 author_pixel_art 를 쓰세요. 그림이 없으면 없다고 보고하세요.' };
           recordCall({ toolCallId: id, name: tool.name, args: params, result: failure });
@@ -1533,36 +1557,100 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
           if (!execution.ok) throw new Error(execution.summary);
           result = { content: [{ type: 'text', text: JSON.stringify(execution) }], details: execution };
         } else if (tool.name === APPEARANCE_GENERATION_TOOL) {
-          // 외형의 빈 얼굴·흉상 칸을 그려 바로 채운다. 레지스트리 run 은 ui-required 만 돌려주고 Pi 에서는 아무도 그리지 않았다(2026-11-05 레인 assistant-make-characters).
-          // 채운 칸은 바꾸지 않는다(prepareAppearanceGeneration 이 거부) — 교체는 사람만 한다.
-          const { record, slot } = prepareAppearanceGeneration(ctx.project, { slot: 'face', ...(params as Record<string, unknown>) });
-          if (slot !== 'face') throw new Error('이 조수 실행은 외형의 빈 얼굴(face) 칸만 그립니다 — slot 을 빼고 다시 부르세요. 흉상은 캐릭터 외형 DB 에서 사람이 그립니다.');
+          // 얼굴·흉상 칸을 그려 바로 채운다. 외형이 없으면 name 으로 만들고, replace: true 면 기존 칸도 교체한다.
+          const { record, slot, expressions, replace, portraitStyle, created } = prepareOrCreateAppearanceGeneration(ctx.project, { slot: 'face', ...(params as Record<string, unknown>) });
           if (!options.generateOpeningImage) throw new Error('그림 생성 경로가 없습니다(편집기 연결 필요). 얼굴을 그리지 못했습니다 — 그렸다고 보고하지 마세요.');
           if (failedWalkChipAppearanceIds.has(record.id)) {
-            throw new Error(`외형 ${record.id} 의 걷기 칩 생성이 실패해 원래 칩과 다른 얼굴을 붙이지 않았습니다.`);
+            throw new Error(`외형 ${record.id} 의 걷기 칩 생성이 실패해 원래 칩과 다른 초상을 붙이지 않았습니다.`);
           }
-          if (portraitDraws >= PORTRAIT_RUN_BUDGET) throw new Error(`이번 실행에서 얼굴을 이미 ${PORTRAIT_RUN_BUDGET}장 그렸습니다(상한). 이 인물은 짝 얼굴로 두고 보고에 적으세요.`);
-          portraitDraws += 1;
-          const events = eventsWearing(ctx.project, base, record.id, { includeExisting: true });
-          // 걷기 칩 생성이 진행 중인 외형이면 임시 번들 칩을 참조 그림으로 넘기지 않는다(임시 칩과 다른 새 인물을 그리는 중이므로).
+          const requested = [...expressions];
+          if (requested.length === 0 && slot === 'face' && !record.face && projectUsesExpressionSets(ctx.project)) {
+            requested.push(...defaultDialogueExpressions());
+          }
+          const emotions: Array<string | undefined> = requested.length ? requested : [undefined];
           const useCharsetRef = Boolean(record.charset) && !startedWalkChipAppearanceIds.has(record.id);
           const charsetIds = useCharsetRef && record.charset?.resourceId ? [record.charset.resourceId] : [];
-          const [outcome] = await drawFaces([{
-            target: { mapId: events[0]?.mapId ?? '', eventId: events[0]?.eventId ?? '', name: record.name, role: { rule: { role: /$^/u, label: '인물', looks: [], brief: '' }, elder: false, child: false }, why: '' },
-            appearanceId: record.id,
-            description: record.description || record.name,
-            chipStarted: startedWalkChipAppearanceIds.has(record.id),
-            faceOnly: true,
-            ...(useCharsetRef && record.charset ? { charset: record.charset } : {}),
-            events,
-          }], {
-            ctx, runTool: (c, n, a) => runTool(c, n, a), drawFace: (args, s) => options.generateOpeningImage!(openingImageProject(ctx.project, charsetIds), args, s), ...(signal ?? options.signal ? { signal: signal ?? options.signal } : {}),
-          });
-          const execution = outcome?.faceResourceId
-            ? { ok: true, summary: `${record.name} 얼굴(${outcome.faceResourceId})을 그려 외형 ${record.id} 의 ${slot === 'face' ? '얼굴' : '얼굴(흉상 대신)'} 칸에 넣고, 이 외형을 쓰는 이벤트 대사 얼굴을 외형으로 돌렸습니다.`, data: { status: 'generated', appearanceId: record.id, resourceId: outcome.faceResourceId } }
-            : { ok: false, summary: `${record.name} 얼굴을 그리지 못했습니다: ${outcome?.reason ?? ''} 짝 얼굴이 그대로입니다.` };
-          const uploaded = outcome?.faceDataUrl ? await activityThumbnail(outcome.faceDataUrl).catch(() => undefined) : undefined;
-          recordCall({ toolCallId: id, name: tool.name, args: params, result: execution, ...(uploaded && outcome?.faceResourceId ? { visuals: [{ kind: 'asset' as const, title: `${record.name} 얼굴`, caption: '새로 그린 얼굴', phase: 'read' as const, target: `resource:${outcome.faceResourceId}`, resourceId: outcome.faceResourceId, uploaded }] } : {}) });
+          // 흉상(bust)은 고해상도 JRPG 원화를 그린 뒤 portraitStyle('pixel-hd' 144px 고밀도 도트 기본 / 'smooth' 256px)로 후처리한다.
+          const style = slot === 'bust' ? 'painted' : inferAppearanceArtStyle(ctx.project);
+          const actorIds = Array.isArray((params as { actorIds?: unknown }).actorIds)
+            ? (params as { actorIds: unknown[] }).actorIds.filter((id): id is string => typeof id === 'string' && id.trim().length > 0)
+            : [];
+          const made: { resourceId: string; emotion?: string; dataUrl?: string }[] = [];
+          const failures: string[] = [];
+          for (const emotion of emotions) {
+            const key = (emotion ?? 'base').toLowerCase();
+            const existingMap = slot === 'face' ? record.portraitExpressions?.face : record.portraitExpressions?.bust;
+            if (!replace && emotion && existingMap?.[emotion]) continue;
+            if (!replace && !emotion && record[slot] && requested.length > 0) continue;
+            if (portraitDraws >= PORTRAIT_RUN_BUDGET) {
+              failures.push(`이번 실행에서 얼굴·흉상을 이미 ${PORTRAIT_RUN_BUDGET}장 그렸습니다(상한).`);
+              break;
+            }
+            portraitDraws += 1;
+            let still: CinematicStillResult;
+            try {
+              still = await options.generateOpeningImage(openingImageProject(ctx.project, charsetIds), {
+                prompt: `${record.name} portrait`,
+                name: `${record.name} ${slot === 'bust' ? '상반신' : '얼굴'}`,
+                appearancePortrait: {
+                  name: record.name,
+                  description: record.description || record.name,
+                  slot,
+                  style,
+                  portraitStyle,
+                  appearanceId: record.id,
+                  ...(emotion ? { emotion } : {}),
+                  ...(useCharsetRef && record.charset ? { charset: record.charset } : {}),
+                },
+              }, signal ?? options.signal);
+            } catch (error) {
+              if ((signal ?? options.signal)?.aborted) throw error;
+              still = { ok: false, code: 'image-generation-failed', summary: error instanceof Error ? error.message : String(error) };
+            }
+            const prefix = slot === 'bust' ? 'appearance-bust' : 'appearance-face';
+            if (!still.ok || !still.resourceId.startsWith(prefix) || !still.dataUrl?.startsWith('data:image/')) {
+              failures.push(still.ok ? '생성기가 초상 그림을 돌려주지 않았습니다' : (still.summary ?? '생성 실패'));
+              continue;
+            }
+            if (/^data:image\/svg/i.test(still.dataUrl)) {
+              failures.push('생성된 그림이 SVG 라서 등록하지 않았습니다');
+              continue;
+            }
+            const kind = slot === 'face' ? 'faceset' : 'picture';
+            const applied = runTool(ctx, 'upsert_resource', { resource: { id: still.resourceId, name: still.name, kind, dataUrl: still.dataUrl } });
+            if (!applied.ok) { failures.push(applied.summary); continue; }
+            const draft = cloneProjectSharingSharedDictionaries(ctx.project);
+            const live = draft.database.characterAppearances?.find((entry) => entry.id === record.id);
+            if (!live) { failures.push('그리는 동안 외형이 지워졌습니다'); continue; }
+            const isBase = !emotion || key === 'neutral' || key === 'base';
+            if (isBase && (replace || !live[slot])) live[slot] = { resourceId: still.resourceId };
+            if (emotion) {
+              const sets = live.portraitExpressions ?? (live.portraitExpressions = {});
+              const map = { ...(sets[slot] ?? {}), [emotion]: still.resourceId };
+              if (isBase) map.base = still.resourceId;
+              sets[slot] = map;
+            }
+            if (slot === 'face') pointPairedFacesAtAppearance(draft, record.id);
+            if (actorIds.length) linkActorsToAppearance(draft, record.id, actorIds);
+            ctx.project = draft;
+            Object.assign(record, live);
+            made.push({ resourceId: still.resourceId, emotion, dataUrl: still.dataUrl });
+          }
+          const slotLabel = slot === 'bust' ? '흉상' : '얼굴';
+          const execution = made.length
+            ? {
+                ok: true,
+                summary: `${record.name} ${slotLabel}${made.length > 1 ? ` ${made.length}장` : ''}을 그려 외형 ${record.id} 에 넣었습니다.${created ? ' 외형 레코드를 새로 만들었습니다.' : ''} 배우는 appearanceId 로 잇습니다.${failures.length ? ` 일부 실패: ${failures.join(' / ')}` : ''}`,
+                data: { status: failures.length ? 'partial' : 'generated', appearanceId: record.id, slot, resourceIds: made.map((item) => item.resourceId), expressions: made.map((item) => item.emotion ?? 'base') },
+              }
+            : { ok: false, summary: `${record.name} ${slotLabel}을 그리지 못했습니다: ${failures.join(' / ') || '산출이 없습니다'}. 임시 그림은 등록하지 않았습니다.` };
+          const visuals: ActivityVisual[] = [];
+          for (const item of made) {
+            if (!item.dataUrl) continue;
+            const uploaded = await activityThumbnail(item.dataUrl).catch(() => undefined);
+            if (uploaded) visuals.push({ kind: 'asset', title: `${record.name} ${slotLabel}${item.emotion ? ` (${item.emotion})` : ''}`, caption: '새로 그린 초상', phase: 'read', target: `resource:${item.resourceId}`, resourceId: item.resourceId, uploaded });
+          }
+          recordCall({ toolCallId: id, name: tool.name, args: params, result: execution, ...(visuals.length ? { visuals } : {}) });
           if (!execution.ok) throw new Error(execution.summary);
           result = { content: [{ type: 'text', text: JSON.stringify(execution) }], details: execution };
         } else if (tool.name === 'generate_walk_chip' && walkChipStarts >= WALK_CHIP_RUN_BUDGET) {
@@ -1726,11 +1814,13 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     },
   });
   const registryTools = createPiToolset(ctx, {
-    domains: request.initialToolNames ? undefined : request.toolDomains,
-    readOnly: request.readOnly || options.readOnlyTools,
-    toolNames: request.initialToolNames
-      ? allowedDefinitions.filter(tool => request.initialToolNames!.includes(tool.name) || TILESET_REFERENCE_READ_TOOLS.some(name => name === tool.name)).map(tool => tool.name)
-      : options.toolNames,
+    domains: isLeadOrchestrator || request.initialToolNames ? undefined : request.toolDomains,
+    readOnly: isReadOnly,
+    toolNames: isLeadOrchestrator
+      ? LEAD_READ_TOOL_NAMES
+      : request.initialToolNames
+        ? allowedDefinitions.filter(tool => request.initialToolNames!.includes(tool.name) || TILESET_REFERENCE_READ_TOOLS.some(name => name === tool.name)).map(tool => tool.name)
+        : options.toolNames,
     onCall: recordCall,
     referenceGate,
     charsetGate,
@@ -1738,10 +1828,74 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     eventAssistChat: eventAssistChat as never,
     ...scopeGuard,
   });
+  const stripLeadOptionalNulls = (tool: PiToolShape, rawParams: unknown): unknown => {
+    if (!rawParams || typeof rawParams !== "object" || Array.isArray(rawParams)) return rawParams;
+    const schema = tool.parameters as { required?: readonly string[] } | undefined;
+    const required = new Set(schema?.required ?? []);
+    return Object.fromEntries(
+      Object.entries(rawParams as Record<string, unknown>).filter(([key, value]) => !(value === null && !required.has(key))),
+    );
+  };
+  const leadToolSummary = (name: string, details: unknown): string => {
+    const rec = details && typeof details === "object" ? (details as Record<string, unknown>) : {};
+    if (name === "delegate_worker") {
+      const title = typeof rec.title === "string" ? rec.title : "";
+      const workerId = typeof rec.workerId === "string" ? rec.workerId : "";
+      const mapLabel = typeof rec.mapName === "string" && rec.mapName
+        ? rec.mapName
+        : (typeof rec.mapId === "string" ? rec.mapId : "프로젝트 전체");
+      return `워커 위임: ${title || workerId} (${mapLabel})`;
+    }
+    if (name === "list_workers") {
+      const count = typeof rec.count === "number" ? rec.count : 0;
+      const total = typeof rec.total === "number" ? rec.total : count;
+      return `워커 ${count}건 조회 (전체 ${total}건)`;
+    }
+    if (name === "inspect_worker") {
+      const worker = rec.worker && typeof rec.worker === "object" ? (rec.worker as Record<string, unknown>) : {};
+      const title = typeof worker.title === "string" ? worker.title : (typeof worker.workerId === "string" ? worker.workerId : "");
+      const status = typeof worker.status === "string" ? worker.status : "";
+      return `워커 상세 조회: ${title}${status ? ` (${status})` : ""}`;
+    }
+    if (name === "cancel_worker") {
+      const workerId = typeof rec.workerId === "string" ? rec.workerId : "";
+      return `워커 취소 요청: ${workerId}`;
+    }
+    return "";
+  };
+  const wrapLeadTool = (tool: PiToolShape): PiToolShape => withConcurrency({
+    ...tool,
+    prepareArguments(rawParams: unknown) {
+      const cleaned = stripLeadOptionalNulls(tool, rawParams);
+      return validateToolArguments(tool as never, { type: "toolCall", id: "prepare", name: tool.name, arguments: cleaned as Record<string, unknown> } as never);
+    },
+    async execute(id, params, signal) {
+      const cleaned = stripLeadOptionalNulls(tool, params);
+      try {
+        const result = await tool.execute(id, cleaned, signal);
+        pendingSummaries.set(id, {
+          ok: true,
+          summary: trimText(leadToolSummary(tool.name, result.details), 400),
+          result: result.details,
+        });
+        return result;
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        pendingSummaries.set(id, { ok: false, summary: trimText(message, 400), result: { ok: false, error: message } });
+        throw error;
+      }
+    },
+  } as PiToolShape);
+  const leadTools = isLeadOrchestrator
+    ? createLeadOrchestratorTools(ctx.project, request.leadWorkers ?? [], (action) => {
+        emit({ type: "lead_action", action });
+      }).map(wrapLeadTool)
+    : [];
   // 레지스트리 쪽 web_search 는 순수 핸드오프라 네트워크가 없다 — 아래 실제 실행 셰이프가 대신한다.
   // 둘을 함께 선언하면 같은 이름이 두 번 나가고 어느 쪽이 도는지가 순서에 달린다.
   tools.push(
     ...registryTools.filter(tool => tool.name !== WEB_SEARCH_TOOL && !PI_PRESENTATION_GENERATORS.some(name => name === tool.name)).map(wrapTool),
+    ...leadTools,
     ...(options.extraTools ?? []).map(withConcurrency),
   );
   // v2 동사 — wrapTool 을 거쳐 쓰기마다 체크포인트(실시간 적용·시공 재생)가 v1 과 같은 길로 간다.
@@ -1817,12 +1971,13 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     const lazy = options.v2?.lazyTool?.(name);
     if (lazy) declare(wrapTool(lazy));
   };
-  const canGenerateImages = !request.readOnly && !options.readOnlyTools && await hasCodexImageAuth(workerKeyFor(DEFAULT_IMAGE_PROVIDER_ID));
+  const canGenerateImages = !isLeadOrchestrator && !isReadOnly && await hasCodexImageAuth(workerKeyFor(DEFAULT_IMAGE_PROVIDER_ID));
   const resolvedModelId = String((model as { id?: unknown }).id ?? "").trim()
     || getOhMyPiProvider(request.provider)?.defaultModel?.trim()
     || undefined;
   const v2Env: PiAssistantV2Env | undefined = options.v2 ? {
     ctx, request, emit, record: recordCall,
+    runBase: () => runBase,
     ...(resolvedModelId ? { modelId: resolvedModelId } : {}),
     requireToolNextTurn: (toolName?: string) => { if (toolName) ensureV2Tool(toolName); forceToolTurn = toolName ?? true; },
     preferToolNextTurn: (toolName: string, reminder: string) => { ensureV2Tool(toolName); softPref = { id: `v2-next-${++softSeq}`, toolName, reminder, served: 0, reminded: false }; },
@@ -1882,18 +2037,18 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
   if (openingProduction.requested) for (const name of openingProduction.inGame ? IN_GAME_OPENING_TOOLS : ['plan_opening', 'show_opening_image', 'get_opening', 'review_opening', 'list_opening_media', 'generate_opening_image', 'set_opening', 'edit_opening', 'get_animatic_capabilities', 'get_opening_references', 'preview_opening_reference', 'configure_opening_entry', 'create_opening_animatic_shot', 'place_opening_background', 'upsert_opening_layer', 'remove_opening_layer', 'animate_opening_layer', 'apply_opening_motion', 'animate_opening_camera', 'set_opening_transition', 'upsert_opening_audio_cue', 'remove_opening_audio_cue', 'retime_opening_shot', 'inspect_opening_timeline', 'preview_opening_animatic', 'generate_opening_layer', 'set_opening_pixel_grid', 'set_opening_region_loop', 'upsert_opening_light_fx', 'upsert_opening_emote', 'set_opening_caption', 'apply_opening_walk', 'place_opening_charset_actor', 'get_opening_direction', 'make_opening_storybook', 'get_music_composer', 'compose_music', 'get_music_score', 'set_game_audio', 'generate_title_art', 'get_title_screen', 'set_title_screen', 'show_title_opening', 'run_ffmpeg', 'generate_original_bgm', 'generate_original_se', 'script_cutscene', 'script_cutscene_staged', 'read_directing_guide', 'show_map_region', 'upsert_event']) {
     const shape = shapeFor(name); if (shape) declare(shape);
   }
-  if (!openingProduction.requested && !request.readOnly && !options.readOnlyTools && (romanceProduction.requested || requestsFullGameOpeningProduction(request.task) || /plan_opening|set_opening|create_opening_animatic_shot|set_opening_pixel_grid|오프닝|opening\b/iu.test(request.task))) {
+  if (!isLeadOrchestrator && !openingProduction.requested && !isReadOnly && (romanceProduction.requested || requestsFullGameOpeningProduction(request.task) || /plan_opening|set_opening|create_opening_animatic_shot|set_opening_pixel_grid|오프닝|opening\b/iu.test(request.task))) {
     for (const name of OPENING_ANIMATIC_AUTHORING_TOOLS) { const shape = shapeFor(name); if (shape) declare(shape); }
   }
-  if (monsterGameProduction.requested) for (const name of MONSTER_GAME_INITIAL_TOOLS) { const shape=shapeFor(name);if(shape)declare(shape); }
-  if (/npc|주민|인물|배치|순찰|움직/iu.test(request.task)) for(const name of ['read_npc_layout','configure_npc_patrol']) {const shape=shapeFor(name);if(shape)declare(shape);}
-  if (GAME_SYSTEM_REQUEST_PATTERN.test(request.task)) for (const name of ['read_game_systems','set_sell_prices','configure_shop_presentation','configure_field_menu','set_dialogue_system','set_vn_extras','set_vn_look','configure_monster_campaign','configure_monster_system','review_game_systems','get_music_composer','compose_music','get_music_score','set_game_audio']) { const shape = shapeFor(name); if(shape) declare(shape); }
-  for (const name of PI_PRESENTATION_GENERATORS) {
+  if (!isLeadOrchestrator && monsterGameProduction.requested) for (const name of MONSTER_GAME_INITIAL_TOOLS) { const shape=shapeFor(name);if(shape)declare(shape); }
+  if (!isLeadOrchestrator && /npc|주민|인물|배치|순찰|움직/iu.test(request.task)) for(const name of ['read_npc_layout','configure_npc_patrol']) {const shape=shapeFor(name);if(shape)declare(shape);}
+  if (!isLeadOrchestrator && GAME_SYSTEM_REQUEST_PATTERN.test(request.task)) for (const name of ['read_game_systems','set_sell_prices','configure_shop_presentation','configure_field_menu','set_dialogue_system','set_vn_extras','set_vn_look','configure_monster_campaign','configure_monster_system','review_game_systems','get_music_composer','compose_music','get_music_score','set_game_audio']) { const shape = shapeFor(name); if(shape) declare(shape); }
+  if (!isLeadOrchestrator) for (const name of PI_PRESENTATION_GENERATORS) {
     if (!registryTools.some(tool => tool.name === name)) continue;
     const shape = shapeFor(name);
     if (shape) declare(shape);
   }
-  if (allowedDefinitions.some(tool => tool.name === WEB_SEARCH_TOOL)) {
+  if (!isLeadOrchestrator && allowedDefinitions.some(tool => tool.name === WEB_SEARCH_TOOL)) {
     // Codex 자격이 없어도 선언한다 — 툴이 실패 이유를 말하는 편이 "없는 툴" 보다 정직하다.
     declare(wrapTool(createWebSearchTool({ codexApiKey: options.codexApiKey, onCall: recordCall })));
   }
@@ -1907,7 +2062,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       return { content: [{ type: "text", text: "단계가 적용되었습니다. 다음 단계로 진행하세요." }] };
     },
   }));
-  if (!request.readOnly && !options.readOnlyTools && spatialWork) tools.push(withConcurrency({
+  if (!isLeadOrchestrator && !isReadOnly && spatialWork) tools.push(withConcurrency({
     name: "set_build_spec", label: "공간 밑그림",
     description: "시공 전에 맵 위에 영역과 순서를 표시하는 밑그림을 제출한다. 타일을 변경하거나 시공을 승인하지 않는다. 실제 배치는 별도 쓰기 도구로 실행한다.",
     parameters: SET_BUILD_SPEC_TOOL.function.parameters,
@@ -1937,9 +2092,9 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
   // 요청 특징 확인표(featureReview.ts) — 짓기 턴에서 조수가 적고, 끝에 실행기가 1배 그림으로 항목마다 확인한다.
   // 팀 하위 실행(도구 목록 고정)·몬스터 캠페인·오프닝 제작은 각자 완료 검사가 따로 있어 뺀다.
   // 다듬기 모드(request.polish) — 이미 지은 맵을 1배 검토→고치기로 더 오래 다듬는다. 짓기 턴이 아니어도 켠다.
-  const polish = request.polish && !request.readOnly ? request.polish : undefined;
-  const featureReviewEnabled = (!request.readOnly && !options.readOnlyTools && spatialWork && !options.toolNames
-    && !monsterGameProduction.requested && !openingProduction.requested) || !!polish;
+  const polish = !isLeadOrchestrator && request.polish && !isReadOnly ? request.polish : undefined;
+  const featureReviewEnabled = !isLeadOrchestrator && ((!isReadOnly && spatialWork && !options.toolNames
+    && !monsterGameProduction.requested && !openingProduction.requested) || !!polish);
   const featureChecklist = new PiFeatureChecklist();
   const emitFeatureChecklist = (ok = true) => {
     const snapshot = featureChecklist.snapshot();
@@ -1965,7 +2120,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     : selectedWriter && !writerKeyFor(selectedWriter) && selectedWriter.provider !== request.provider
     ? (request.roleModels?.deep ?? { provider: request.provider, model: String((model as { id?: string }).id ?? request.model ?? ""), thinkingLevel: "medium" as const })
     : selectedWriter;
-  if (writer && !options.toolNames) {
+  if (!isLeadOrchestrator && writer && !options.toolNames) {
     const writerTool = createWriterTool(writer, completeProvider,
       writerKeyFor(writer),
       gameDesignBriefContext(base.gameDesignBrief));
@@ -1974,9 +2129,15 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
   }
   const systemPrompt = request.systemPrompt
     ? [...request.systemPrompt]
-    : buildPiAgentSystemPrompt(base, request.mapIds, request.scopeStrict !== false, { spatialWork, request: request.task, ...(request.projectKey ? { variation: { projectKey: String(request.projectKey), request: request.task } } : {}) });
+    : isLeadOrchestrator
+      ? buildLeadSystemPrompt(ctx.project, {
+          currentMapId: request.currentMapId,
+          selection: request.leadSelection,
+          workers: request.leadWorkers,
+        })
+      : buildPiAgentSystemPrompt(base, request.mapIds, request.scopeStrict !== false, { spatialWork, request: request.task, ...(request.projectKey ? { variation: { projectKey: String(request.projectKey), request: request.task } } : {}) });
   // v2 는 낱말별 v1 지시(없는 도구 이름을 부른다)를 싣지 않는다 — 지시문은 v2 카드가 정한다.
-  if (!options.v2) {
+  if (!options.v2 && !isLeadOrchestrator) {
   if (openingProduction.requested) systemPrompt.push(OPENING_PRODUCTION_PROMPT);
   if (monsterGameProduction.requested) systemPrompt.push(MONSTER_GAME_PRODUCTION_PROMPT + monsterScaleNote(request.task), EMERALD_MONSTER_AUTHORING_GUIDE);
   else if (isEmeraldMonsterStyle(base)) systemPrompt.push(EMERALD_MONSTER_AUTHORING_GUIDE);
@@ -1992,13 +2153,13 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
   }
   // 읽기 전용은 툴 목록으로 강제된다(options.readOnlyTools). 이 한 줄은 모델이 "왜 답만 하는지" 알게 한다 —
   // 이유를 모르면 쓰기를 시도하며 턴을 태운다.
-  if (request.readOnly) systemPrompt.push(READ_ONLY_INSTRUCTION);
-  if (!request.readOnly && !options.readOnlyTools && spatialWork) systemPrompt.push("집·마을처럼 여러 영역을 시공할 때는 먼저 set_build_spec으로 실제 좌표와 buildOrder를 제출하여 사용자가 맵에서 밑그림을 보게 하라. 밑그림은 타일 배치가 아니다. 제출 후 반드시 실제 시공 도구를 실행하라. 단순 한 영역 칠하기는 도구 좌표로 작업 영역을 표시하므로 생략할 수 있다.");
+  if (request.readOnly && !isLeadOrchestrator) systemPrompt.push(READ_ONLY_INSTRUCTION);
+  if (!isLeadOrchestrator && !isReadOnly && spatialWork) systemPrompt.push("집·마을처럼 여러 영역을 시공할 때는 먼저 set_build_spec으로 실제 좌표와 buildOrder를 제출하여 사용자가 맵에서 밑그림을 보게 하라. 밑그림은 타일 배치가 아니다. 제출 후 반드시 실제 시공 도구를 실행하라. 단순 한 영역 칠하기는 도구 좌표로 작업 영역을 표시하므로 생략할 수 있다.");
   if (featureReviewEnabled) systemPrompt.push(FEATURE_CHECKLIST_SYSTEM_PROMPT);
   if (polish) systemPrompt.push(featurePolishSystemPrompt(polish));
   if (incremental && request.applyMode === "step") systemPrompt.push("작업을 지형, 건물·길, NPC·이벤트 등 의미 있는 단계로 나누고 각 단계를 끝낼 때 반드시 finish_stage를 호출하라. 승인 결과를 받기 전 다음 단계의 쓰기 도구를 호출하지 마라. 도구 호출마다 승인받지 말고 작업 단위로 묶어라.");
-  if (request.applyMode === "yolo") systemPrompt.push("YOLO: 별도 검수·승인 요청 없이 요청한 변경을 최대한 실행하라. 사용자 범위와 데이터 형식은 지켜라.");
-  if (writer && tools.some(tool => tool.name === "consult_writer")) systemPrompt.push("You are Deep, responsible for careful implementation and validation. For multi-scene story, lore, or quest prose, consult_writer delegates authorship to Writer. Pass relevant context, then apply its output using project tools. For a single NPC or short greeting/shop/inn lines, write the dialogue directly in place_npc without calling consult_writer. Do not call Writer for mechanical work.");
+  if (!isLeadOrchestrator && request.applyMode === "yolo") systemPrompt.push("YOLO: 별도 검수·승인 요청 없이 요청한 변경을 최대한 실행하라. 사용자 범위와 데이터 형식은 지켜라.");
+  if (!isLeadOrchestrator && writer && tools.some(tool => tool.name === "consult_writer")) systemPrompt.push("You are Deep, responsible for careful implementation and validation. For multi-scene story, lore, or quest prose, consult_writer delegates authorship to Writer. Pass relevant context, then apply its output using project tools. For a single NPC or short greeting/shop/inn lines, write the dialogue directly in place_npc without calling consult_writer. Do not call Writer for mechanical work.");
   const apiKey = options.providerApiKeys ? options.providerApiKeys[request.provider] : options.apiKey;
   // 사고 강도는 여기서 한 번 낮춘다 — 레인·팀·CLI 호출자가 자기 요청을 짜도 antigravity 실행이 죽지 않게 한다.
   // 실측(2026-09-26): "off" 를 보내면 HTTP 200 스트림에 error 이벤트 `Thinking effort off is not supported by
@@ -2054,7 +2215,9 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
   // 미노출 툴 호출 구제 — 축소 노출(core+도메인) 아래서 모델이 find_tools 없이 곧바로 이름을
   // 쳐도, 레지스트리에 있고 실행 경계(readOnly·toolNames) 안이면 실제로 실행된다.
   // 경계 밖 이름은 undefined → 평범한 "tool not found" 결과가 모델의 자가수정을 돌린다.
+  const fallbackWrapped = new Map<string, PiToolShape>();
   const resolveFallbackTool = (name: string) => {
+    if (isLeadOrchestrator) return tools.find((tool) => tool.name === name);
     // 완성 뒤 윤문 차례에는 윤문 도구 밖의 이름을 풀지 않는다(dialoguePolishHook.ts — 그 차례는 글만 고친다).
     if (polishBudget && !DIALOGUE_POLISH_TOOLS.includes(name)) return undefined;
     // v2: 필요할 때 싣는 사본(영어·같은 감싸개)을 먼저 — 이름으로 바로 부른 호출은 그 자리에서 싣고 실행한다. 없는 이름은 영어 거절 글.
@@ -2062,7 +2225,13 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       const lazy = options.v2.lazyTool?.(name);
       if (lazy) { ensureV2Tool(name); return tools.find((tool) => tool.name === name); }
       const v1 = shapeFor(name);
-      if (v1) { if (!exposed.has(name)) declare(v1); return v1; }
+      if (v1) {
+        // 할 일 감싸개로 한 번만 싼다 — call_tool 로 부른 옛 도구도 writeTools 에 실제 이름으로 남는다.
+        const shaped = fallbackWrapped.get(name) ?? options.v2.wrapFallback?.(v1) ?? v1;
+        fallbackWrapped.set(name, shaped);
+        if (!exposed.has(name)) declare(shaped);
+        return shaped;
+      }
       const text = options.v2.unknownToolText?.(name);
       return text ? { name, label: name, description: text, parameters: { type: "object", additionalProperties: true }, async execute() { throw new Error(text); } } as PiToolShape : undefined;
     }
@@ -2070,13 +2239,18 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     if (shape && !exposed.has(name)) declare(shape);
     return shape;
   };
-  const localLoopSystemPrompt = [
-    "너는 OPRN 에디터(RPG 제작 도구)의 조수다. 프로젝트는 oprn MCP 서버의 도구로만 읽고 고친다. 파일·셸·웹 도구는 없다.",
-    cliToolFreezeOn()
-      ? `${CLI_LAZY_TOOLS_LINE} When done, briefly tell the user in Korean what you changed.`
-      : "find_tools 로 찾은 도구는 다음 단계부터 도구 목록에 나타난다(이름 앞에 CLI 가 붙이는 접두가 있을 수 있다). 끝나면 사용자에게 한국어로 무엇을 바꿨는지 짧게 보고한다.",
-    ...systemPrompt,
-  ];
+  const localLoopSystemPrompt = isLeadOrchestrator
+    ? [
+        "너는 OPRN 에디터(RPG 제작 도구)의 상주 리드 오케스트레이터다. 프로젝트 조회와 워커 위임·관리는 oprn MCP 서버에 직접 제공된 도구로만 수행한다. 파일·셸·웹 도구는 없다.",
+        ...systemPrompt,
+      ]
+    : [
+        "너는 OPRN 에디터(RPG 제작 도구)의 조수다. 프로젝트는 oprn MCP 서버의 도구로만 읽고 고친다. 파일·셸·웹 도구는 없다.",
+        cliToolFreezeOn()
+          ? `${CLI_LAZY_TOOLS_LINE} When done, briefly tell the user in Korean what you changed.`
+          : "find_tools 로 찾은 도구는 다음 단계부터 도구 목록에 나타난다(이름 앞에 CLI 가 붙이는 접두가 있을 수 있다). 끝나면 사용자에게 한국어로 무엇을 바꿨는지 짧게 보고한다.",
+        ...systemPrompt,
+      ];
   const sessionKey = request.sessionKey;
   const sessionReuseEnabled = Boolean(localCli) && engineSessionReuseOn({ OPRN_ENGINE_SESSION: process.env.OPRN_ENGINE_SESSION });
   const sessionDecision = decideSessionResume({
@@ -2263,14 +2437,17 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
   //
   // 섀도우를 한 번만 복제하고 증분으로 따라가는 이유: 툴마다 전체를 다시 복제하면 43맵 프로젝트에서
   // 툴 호출 하나가 수십 MB 복제가 된다. 여기서는 diff 가 어차피 훑는 것만 훑고, 적용은 바뀐 칸뿐이다.
-  let ghostShadow = structuredClone(base.maps ?? {}) as Record<string, GameMap>;
+  let ghostShadow = isLeadOrchestrator ? ({} as Record<string, GameMap>) : (structuredClone(base.maps ?? {}) as Record<string, GameMap>);
   const emitMapDelta = (): number => {
+    if (isLeadOrchestrator) return 0;
     const changes = diffMapsForDelta(ghostShadow, ctx.project.maps ?? {});
     if (changes.length === 0) return 0;
     ghostShadow = applyMapDeltas(ghostShadow, changes);
     emit({ type: "map_delta", maps: changes });
     return changes.length;
   };
+  // 남의 변경(체크포인트 ACK)은 섀도우에 조용히 옮긴다 — 다시 흘리면 사람 편집이 AI 시공으로 보이고 따라가기 카메라가 그쪽으로 간다.
+  absorbIntoGhostShadow = (sent, ack) => { ghostShadow = absorbForeignMapChanges(ghostShadow, sent.maps, ack.maps); };
   const repeats = new PiRepeatBreaker();
   const toolArgs = new Map<string, unknown>();
   const unsubscribe = agent.subscribe((event: { type: string; [key: string]: unknown }) => {
@@ -2294,7 +2471,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       }
       // 읽기 전용 턴(계획·질문)은 턴 상한에 걸리면 아무 말도 못 하고 죽는다(2026-10-12: 계획 턴이 읽기만 30번 하다 첫 제작 전체가 중단).
       // 상한 가까이에서 한 번 «지금 쓰라» 고 알린다 — 읽은 것은 이미 모델의 기록에 있다.
-      if (request.readOnly && maxTurns >= 10 && turns === Math.floor(maxTurns * 0.75)) {
+      if (request.readOnly && !isLeadOrchestrator && maxTurns >= 10 && turns === Math.floor(maxTurns * 0.75)) {
         agent.steer({ role: "user", content: [{ type: "text", text: `[턴 예산] 읽기 턴이 ${maxTurns - turns}번 남았다. 더 읽지 말고 지금까지 읽은 것으로 결과(계획)를 작성해 끝내라. 부족한 정보는 가정으로 적고 실행 턴이 다시 읽는다.` }], timestamp: Date.now() });
       }
       if (turns > maxTurns) {
@@ -2680,36 +2857,10 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     await promptResuming(userImages.images.length ? `${firstText}\n\n${userImagesPromptNote(userImages.images.length)}` : firstText, userImages.images);
     // 계획을 받은 실행 턴이 쓰기 0건으로 끝나면 한 번만 되민다(planExecution.ts — 계획 턴의 「읽기 전용」 자기소개를
     // 지금 턴 얘기로 읽고 계획만 다시 써서 끝낸 실측). 계획 없는 턴(질문·짧은 수정)은 건드리지 않는다.
-    if (!fatal && !rejected && !request.readOnly && !options.readOnlyTools && request.task.includes(ULTRABRAIN_PLAN_HEADING)
+    if (!isLeadOrchestrator && !fatal && !rejected && !isReadOnly && request.task.includes(ULTRABRAIN_PLAN_HEADING)
       && changedProjectKeys(base, ctx.project).length === 0 && turns < maxTurns && !options.signal?.aborted) {
       emit({ type: "execution_status", name: "plan_execution_rekick", ok: false, summary: "계획만 다시 쓰고 바뀐 것 없이 끝나 실행을 한 번 더 요청합니다." });
       await promptResuming(PLAN_EXECUTION_REKICK);
-    }
-    // 게임 하나를 만드는 요청인데 뼈대(「기억의 조각 → 첫 구간 끝」)만 남았거나 엔딩이 하나도 없이 «확인하겠습니다» 같은 말로 턴이 끝났다
-    // (2026-10-25 Salad S3: 58판 중 9판이 뼈대만 남긴 채 끝났다 — 오류 없이 모델이 다음 할 일을 말하고 멈췄다). 최대 3번 이어 짓게 한다.
-    if (!options.v2 && !fatal && !rejected && !request.readOnly && !options.readOnlyTools && wantsWholeGame(request.task)) {
-      for (let kick = 1; kick <= WHOLE_GAME_REKICKS && turns < maxTurns && !fatal && !rejected && !options.signal?.aborted; kick++) {
-        const missing = unbuiltGameSigns(ctx.project, request.task);
-        if (!missing.length) break;
-        const beforeKick = ctx.project;
-        emit({ type: "execution_status", name: "whole_game_rekick", ok: false, summary: `게임이 아직 다 지어지지 않아 이어 짓게 합니다(${kick}/${WHOLE_GAME_REKICKS}): ${missing.join(" / ").slice(0, 300)}` });
-        await promptResuming(wholeGameRekickPrompt(missing));
-        if (kick > 1 && changedProjectKeys(beforeKick, ctx.project).length === 0) break;
-      }
-      // 다 지어졌는데(엔딩·맵·회복) 너무 얇으면 한 번 넓혀 짓게 한다 — 실측(2026-11-05 gpt-only-game 1~7차): 「학교 연애」·「좀비 생존」이 매번 맵 1장·이벤트 1~4개로 끝났다.
-      // 한 번만 민다(너비는 취향이라 없어도 끝낼 수 있는 게임이다). 더 급한 이어 짓기 신호가 남아 있으면 미룬다.
-      // 턴이 40 이상 남았을 때만 넓힌다 — 상한 가까이에서 넓히면 문을 못 잇은 맵이 남는다.
-      const thin = turns <= maxTurns - 40 && !fatal && !rejected && !options.signal?.aborted && !unbuiltGameSigns(ctx.project, request.task).length ? thinGameSign(ctx.project, request.task) : undefined;
-      if (thin) {
-        emit({ type: "execution_status", name: "whole_game_widen", ok: false, summary: `게임이 얇아 한 번 넓혀 짓게 합니다: ${thin}` });
-        await promptResuming(widenGamePrompt(thin));
-        // 넓히다 끊긴 것(엔딩 출구·문)이 있으면 한 번 더 이어 짓는다.
-        const broken = turns < maxTurns && !fatal && !rejected && !options.signal?.aborted ? unbuiltGameSigns(ctx.project, request.task) : [];
-        if (broken.length) {
-          emit({ type: "execution_status", name: "whole_game_rekick", ok: false, summary: `넓힌 뒤 게임이 다시 덜 지어졌다 — 이어 짓게 합니다: ${broken.join(" / ").slice(0, 300)}` });
-          await promptResuming(wholeGameRekickPrompt(broken));
-        }
-      }
     }
     // v2 할 일 고리(src/ai/v2/loop): 모델이 멈출 때마다 afterMain 이 열린 항목·기계 확인 ✗·관문·비평·화면 검수를 보고 숨은 재주입 글을 돌려준다.
     // 같은 대화로 이어 돈다(로컬 CLI 도 같은 세션). 멈춤 규칙(묶음당 8·진척 없음 2·서명 같음·ask_user)은 afterMain 안에 있다.
@@ -2766,7 +2917,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       emit({ type: 'execution_status', name: 'cutscene.review.judged', ok: critique.verdict === 'accept', summary: critique.verdict === 'unjudged' ? `독립 판정 불가(${critique.fix}) — 합격으로 보고하지 않습니다` : `독립 판정자(${critique.judge}) ${critique.verdict === 'accept' ? '합격' : '불합격'}: ${Object.entries(critique.scores).map(([k, v]) => `${k} ${v}`).join(', ')}${critique.fix ? ` — ${critique.fix}` : ''}`, data: critique });
     };
     let previousOpeningIssues = '';
-    for (let attempt = 0; !options.v2 && !fatal && !rejected && attempt < (openingProduction.inGame ? 3 : openingProduction.requiresPixelAnimatic ? 4 : 2) && turns < maxTurns && !options.signal?.aborted; attempt++) {
+    for (let attempt = 0; !isLeadOrchestrator && !options.v2 && !fatal && !rejected && attempt < (openingProduction.inGame ? 3 : openingProduction.requiresPixelAnimatic ? 4 : 2) && turns < maxTurns && !options.signal?.aborted; attempt++) {
       await reviewInGameCutscene();
       const issues = [...openingProduction.inspect(ctx.project, base),...gameSystemProduction.inspect(ctx.project),...npcLayoutProduction.inspect(ctx.project),...monsterGameProduction.inspect(ctx.project),...romanceProduction.inspect(ctx.project)], signature = JSON.stringify(issues);
       if (!issues.length || (signature === previousOpeningIssues && !openingProduction.inGame && !openingProduction.requiresPixelAnimatic)) break;
@@ -2780,7 +2931,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     }
     // 인게임 컷신은 고치기를 3번까지만 한다 — 판정자 지적을 따라 값을 이리저리 돌리는 루프가 턴 상한까지 이어졌다(gen-28: 97턴, 끝내 불합격).
     // 남은 문제는 더 고치게 하지 않고 사용자에게 있는 그대로 보고하게 한다.
-    if ((openingProduction.inGame || openingProduction.requiresPixelAnimatic) && !fatal && !rejected && turns < maxTurns && !options.signal?.aborted) {
+    if (!isLeadOrchestrator && (openingProduction.inGame || openingProduction.requiresPixelAnimatic) && !fatal && !rejected && turns < maxTurns && !options.signal?.aborted) {
       await reviewInGameCutscene();
       const left = openingProduction.inspect(ctx.project, base);
       if (left.length) {
@@ -2945,22 +3096,13 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
         longestRepair = Math.max(longestRepair, Date.now() - repairStarted);
       }
       if (featureChecklist.roundCount) { featureChecklist.finish(); emitFeatureChecklist(featureChecklist.latest()?.verdicts.every((v) => v.state === "pass") ?? false); }
-      // 고치기 두르기가 지은 게임을 되돌릴 수 있다 — 이어 짓기 신호를 한 번 더 본다(위 이어 짓기는 두르기 전에 돈다).
-      // 실측(2026-11-05 gpt-only-game 좀비 생존 4차): 확인표 고치기에서 author_dungeon{rebuild:true} 가 엔딩 출구 포함 이벤트 8개를 지웠다.
-      if (!options.v2 && !fatal && !rejected && turns < maxTurns && !options.signal?.aborted && wantsWholeGame(request.task)) {
-        const missing = unbuiltGameSigns(ctx.project, request.task);
-        if (missing.length) {
-          emit({ type: "execution_status", name: "whole_game_rekick", ok: false, summary: `고치기 뒤 게임이 다시 덜 지어졌다 — 이어 짓게 합니다: ${missing.join(" / ").slice(0, 300)}` });
-          await promptResuming(wholeGameRekickPrompt(missing));
-        }
-      }
     }
     // v1 게임 하나를 만드는 요청: 모델이 끝내 안 고른 겉모습 기본값(전투 곡·전투 배경·파티 모습·창 모양·게임 오버)을 v2 끝맺음과 같은 규칙으로 채운다.
     // 실측(2026-11-05 gpt-only-game 5차, Terra 혼자): 다섯 판 모두 엔딩까지 플레이됐지만 네 판이 편집기 기본 전투 곡·배경·게임 오버를 그대로 냈다.
     // 맵 범위 실행(scopeStrict + mapIds)은 체크포인트가 그 맵만 합친다 — system·database·meta 채움이 사라지므로 부르지 않는다.
     const mapScoped = request.scopeStrict !== false && request.mapIds.length > 0;
     // 턴 상한으로 멈췄어도 채운다 — 실측(2026-11-05 gpt-only-game 6차 고양이): 200턴을 다 쓴 게임이 끝까지 플레이되는데 창 모양·전투 메뉴가 기본으로 남았다.
-    if (!options.v2 && !mapScoped && (!fatal || stoppedAtTurnCap) && !rejected && !request.readOnly && !options.readOnlyTools && !options.signal?.aborted && wantsWholeGame(request.task)) {
+    if (!isLeadOrchestrator && !options.v2 && !mapScoped && (!fatal || stoppedAtTurnCap) && !rejected && !isReadOnly && !options.signal?.aborted && wantsWholeGame(request.task)) {
       // v1 은 database 등을 accepted 와 참조로 공유한다(ownHeavyForInPlaceEdits 는 v2 전용) — 제자리로 고치면 마지막 체크포인트가 변경을 못 본다.
       // 채우기가 만지는 네 키(system·maps·database·meta)만 복제한 초안에 적용한다.
       const draft: Project = { ...ctx.project, system: structuredClone(ctx.project.system), maps: structuredClone(ctx.project.maps), database: structuredClone(ctx.project.database), meta: structuredClone(ctx.project.meta) };
@@ -2972,8 +3114,8 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     // 사람이 고르지 않는다(2026-11-05 오너: 「이제 사람이 고르지 않아. AI 가 해야함」). 이어 짓기가 다 끝난 뒤라 이름·삭제가 확정됐고,
     // 마지막 체크포인트 전이라 연결이 함께 발행된다. 팀 구성원은 리드가 맡는다. 두 번 실패한 레코드는 대신 쓴 그림으로 남긴다.
     const iconMapScoped = request.scopeStrict !== false && request.mapIds.length > 0;
-    if (options.generateOpeningImage && !options.subscribeTeamMessages && !iconMapScoped && !(scopeGuard.scopeMapIds?.length && !scopeGuard.scopeAllowsSystem)
-      && (!fatal || stoppedAtTurnCap) && !rejected && !request.readOnly && !options.readOnlyTools && !options.signal?.aborted) {
+    if (!isLeadOrchestrator && options.generateOpeningImage && !options.subscribeTeamMessages && !iconMapScoped && !(scopeGuard.scopeMapIds?.length && !scopeGuard.scopeAllowsSystem)
+      && (!fatal || stoppedAtTurnCap) && !rejected && !isReadOnly && !options.signal?.aborted) {
       const pending = livePlaceholderIcons(ctx.project).filter(entry => entry.mark.attempts < ITEM_ICON_MAX_ATTEMPTS).slice(0, ITEM_ICON_RUN_BUDGET);
       if (pending.length) {
         const say = (summary: string) => emit({ type: 'execution_status', name: 'item.icon.progress', ok: true, summary });
@@ -2985,10 +3127,10 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       }
       // 역할과 맞지 않는 번들 칩으로 선 이름 붙은 사람(「무기점 주인」이 여관 앞치마 칩)을 만든다 — 걷기 칩은 공방 작업, 얼굴은 생성 브로커.
       // 모델이 generate_walk_chip 으로 만든 외형도 얼굴이 없으면 여기서 그린다(도구 응답 45초를 막지 않는다). 사람이 고르거나 적용하지 않는다.
-      const misfits = misfitCharacters(ctx.project, base).filter(entry => !failedWalkChipEventKeys.has(`${entry.mapId}/${entry.eventId}`));
+      const misfits = misfitCharacters(ctx.project, runBase).filter(entry => !failedWalkChipEventKeys.has(`${entry.mapId}/${entry.eventId}`));
       const chipsLeft = Math.max(0, WALK_CHIP_RUN_BUDGET - walkChipStarts);
-      const faceless = facelessNewAppearances(ctx.project, base, failedWalkChipAppearanceIds, startedWalkChipAppearanceIds);
-      if (misfits.length || faceless.length || facelessFitCharacters(ctx.project, base).length) {
+      const faceless = facelessNewAppearances(ctx.project, runBase, failedWalkChipAppearanceIds, startedWalkChipAppearanceIds);
+      if (misfits.length || faceless.length || facelessFitCharacters(ctx.project, runBase).length) {
         const say = (summary: string) => emit({ type: 'execution_status', name: 'character.make.progress', ok: true, summary });
         const deadline = Date.now() + CHARACTER_MAKE_WALL_MS;
         const deps = {
@@ -3006,7 +3148,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
         } : undefined;
         const facesLeft = () => Math.max(0, PORTRAIT_RUN_BUDGET - portraitDraws);
         const countedDraw = (args: Record<string, unknown>, signal?: AbortSignal) => {
-          if (facesLeft() <= 0) return Promise.resolve({ ok: false as const, code: 'budget', summary: `이번 실행의 얼굴 상한 ${PORTRAIT_RUN_BUDGET}장을 다 썼다` });
+          if (facesLeft() <= 0) return Promise.resolve({ ok: false as const, code: 'budget', summary: `이번 실행의 얼굴·흉상 상한 ${PORTRAIT_RUN_BUDGET}장을 다 썼다` });
           portraitDraws += 1;
           return deps.drawFace(args, signal);
         };
@@ -3014,7 +3156,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
         const madeIds = new Set(made.flatMap(o => o.appearanceId ? [o.appearanceId] : []));
         const faces = await drawFaces(faceless.filter(job => !madeIds.has(job.appearanceId)), { ...deps, drawFace: countedDraw });
         // 칩은 역할에 맞는데 검토된 짝 얼굴이 없어 대사창에 얼굴이 없는 사람(REFMAP 칩 대부분) — 외형을 잇고 얼굴만 그린다.
-        const fitFaceless = facelessFitCharacters(ctx.project, base);
+        const fitFaceless = facelessFitCharacters(ctx.project, runBase);
         const faceOnlyCap = facesLeft();
         const faceOnly = fitFaceless.length ? await makeCharacters(fitFaceless, { ...deps, drawFace: countedDraw, chipsLeft: faceOnlyCap, faceOnly: true }) : [];
         const outcomes = [...made, ...faces, ...faceOnly];
@@ -3028,15 +3170,15 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     // 구성기가 구역마다 쓰임을 정해 깐 맵(composed-layout 표식, 예: compose_steampunk_city_map)도 뺀다 — inspectPiLayoutQuality 가 isComposedLayoutMap 으로 스스로 건너뛴다.
     // 전체 몬스터 게임도 뺀다 — 맵은 검수된 공용 캠페인이 깔고(포켓몬 마을·센터는 원래 트였고 대칭이다), 고칠 도구가 없어
     // 조수가 repair 를 한 번 더 부른 뒤 「마지막 변경 뒤 read/review_monster_game」 완료 검사에 걸려 실행 실패로 끝났다(2026-10-06 실측).
-    if (!options.v2 && !fatal && !rejected && !request.readOnly && turns < maxTurns && !options.signal?.aborted && !conceptSkipsLayoutQuality(request.task) && !monsterGameProduction.requested) {
+    if (!isLeadOrchestrator && !options.v2 && !fatal && !rejected && !isReadOnly && turns < maxTurns && !options.signal?.aborted && !conceptSkipsLayoutQuality(request.task) && !monsterGameProduction.requested) {
       const describe = (issues: typeof layout) => issues.map(i => `${i.mapId} ${i.problems.join(", ")}`).join(" / ");
       // 1배 특징 확인을 거친 맵은 빈 바닥(보정된 자)까지 그 루프가 봤다 — 옛 권고를 한 번 더 돌리지 않는다.
-      let layout = inspectPiLayoutQuality(ctx.project, base, request.mapIds, reviewedMapIds);
+      let layout = inspectPiLayoutQuality(ctx.project, runBase, request.mapIds, reviewedMapIds);
       // 권고는 한 번뿐이다(팩 세트 맵 check_pack_map 재권고는 2026-10-07 팩 프리셋과 함께 지웠다).
       if (layout.length && turns < maxTurns && !options.signal?.aborted) {
         emit({ type: "execution_status", name: "layout_quality", ok: false, summary: `배치 품질 기준 미달 — 한 번 더 고칩니다: ${describe(layout)}`, data: layout });
         await promptResuming(piLayoutRepairPrompt(layout));
-        layout = inspectPiLayoutQuality(ctx.project, base, request.mapIds, reviewedMapIds);
+        layout = inspectPiLayoutQuality(ctx.project, runBase, request.mapIds, reviewedMapIds);
         emit({ type: "execution_status", name: "layout_quality", ok: layout.length === 0,
           summary: layout.length ? `배치 품질 수리 뒤에도 기준 미달: ${describe(layout)}` : "배치 품질 기준 통과", data: layout });
         // 다시 잰 숫자는 조수가 모른다 — 수리 턴의 보고가 「이상 없음」으로 끝났다(2026-10-11 사막 2건). 미달이면 고치게 하지 않고 보고에 적게만 한다.
@@ -3044,8 +3186,8 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       }
     }
     let previousInteriorIssues = '';
-    for (let attempt = 0; !fatal && !rejected && attempt < 2; attempt++) {
-      const problems = interiorCompletion.inspect(ctx.project, base);
+    for (let attempt = 0; !isLeadOrchestrator && !fatal && !rejected && attempt < 2; attempt++) {
+      const problems = interiorCompletion.inspect(ctx.project, runBase);
       const signature = JSON.stringify(problems);
       if (!problems.length || signature === previousInteriorIssues || turns >= maxTurns || options.signal?.aborted) break;
       previousInteriorIssues = signature;
@@ -3056,8 +3198,8 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     }
     // 완성 뒤 대사 윤문 고리(src/ai/piAgent/dialoguePolishHook.ts) — 다른 완료 검사·고치기가 다 끝난 맨 끝에서 돈다(그 단계들도 글을 쓴다).
     // 드래그 선택 영역 직행(lockRegion)은 명시 요청(request.dialoguePolish === true)이 없는 한 별도 대사 윤문 라운드를 돌리지 않는다.
-    if (!fatal && !rejected && !options.signal?.aborted && (!lockRegion || request.dialoguePolish === true) && dialoguePolishHookEnabled({
-      requested: request.dialoguePolish, readOnly: request.readOnly || options.readOnlyTools, teamMember: !!options.subscribeTeamMessages,
+    if (!isLeadOrchestrator && !fatal && !rejected && !options.signal?.aborted && (!lockRegion || request.dialoguePolish === true) && dialoguePolishHookEnabled({
+      requested: request.dialoguePolish, readOnly: isReadOnly, teamMember: !!options.subscribeTeamMessages,
       featurePolish: !!polish, env: process.env.OPRN_DIALOGUE_POLISH_HOOK,
     })) {
       dialoguePolishReport = await runDialoguePolishHook();
@@ -3099,17 +3241,17 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
     emit({ type: "execution_status", name: "run.no_answer", ok: false, summary: note });
     emit({ type: "assistant", text: note });
   }
-  const interiorProblems = interiorCompletion.inspect(ctx.project, base);
+  const interiorProblems = isLeadOrchestrator ? [] : interiorCompletion.inspect(ctx.project, runBase);
   if (interiorProblems.length) emit({ type: 'error', message: '실내 미완료: ' + JSON.stringify(interiorProblems) });
   const done: PiAgentDoneEvent = {
     ...(monsterGameProduction.requested ? { monsterGameProduction: { issues: monsterGameProduction.inspect(ctx.project), playbackVerified: false as const } } : {}),
     ...(gameSystemProduction.requested ? { gameSystemProduction: { issues: gameSystemProduction.inspect(ctx.project), playbackVerified: false as const } } : {}),
     ...(openingProduction.requested ? { openingProduction: { issues: openingProduction.inspect(ctx.project, base), playbackVerified: false as const } } : {}),
-    interiorCompletion: interiorProblems,
+    ...(isLeadOrchestrator ? {} : { interiorCompletion: interiorProblems }),
     type: "done",
     ...(dialoguePolishReport ? { dialoguePolish: dialoguePolishReport } : {}),
     ...(fatal ? { stoppedEarly: fatal } : {}),
-    project: ctx.project,
+    project: isLeadOrchestrator ? base : ctx.project,
     stats: { ms: Date.now() - started, turns, toolCalls, toolErrors, ...(usage ? { usage } : {}), ...(localLoop ? (() => { const local = localLoop.stats(); return { engine: local.engine, billing: local.billing, ...(local.costUsd !== undefined ? { costUsd: local.costUsd } : {}),
       exposure: { systemChars: local.weight.systemChars, toolsListed: local.weight.listCount, listChars: local.weight.listChars, listChanged: local.listChanged,
         ...(local.weight.systemSections ? { systemSections: local.weight.systemSections } : {}), ...(local.weight.listTop ? { listTop: local.weight.listTop } : {}), ...(local.weight.firstList ? { firstList: local.weight.firstList } : {}),
@@ -3117,9 +3259,9 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       ...(sideUsage.calls ? { review: { ...sideUsage, totalTokens: sideUsage.input + sideUsage.output + sideUsage.cacheRead + sideUsage.cacheWrite } } : {}),
       ...(leadUsage.calls ? { lead: { ...leadUsage, model: split?.lead.model, totalTokens: leadUsage.input + leadUsage.output + leadUsage.cacheRead + leadUsage.cacheWrite } } : {}) },
     ...(localLoop ? { session: { reused: Boolean(resumeSessionId), ...(localLoop.conversationId() ? { conversationId: localLoop.conversationId()! } : {}), ...(sessionDecision.kind === "fresh" ? { skippedReason: sessionDecision.reason } : {}) } } : {}),
-    changedKeys: changedProjectKeys(base, ctx.project),
+    changedKeys: isLeadOrchestrator ? [] : changedProjectKeys(base, ctx.project),
     // 정본 증거는 이 프로세스 안에만 살아 있다 — 브라우저 수용 게이트가 쓸 수 있게 다이제스트로 내보낸다.
-    spatialProof: exportSpatialToolProof(ctx.project),
+    spatialProof: isLeadOrchestrator ? null : exportSpatialToolProof(ctx.project),
   };
   // 다음 워커 실행이 같은 지시문·도구·모델이면 이 대화를 이어 쓸 수 있게 남긴다(piEngineSessions.ts).
   if (localLoop && sessionKey) {

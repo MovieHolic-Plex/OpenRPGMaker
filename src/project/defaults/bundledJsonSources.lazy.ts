@@ -18,6 +18,10 @@ import sengokuEdoTilesetUrl from "@/assets/sengokuEdoTileset.json?url";
 import murimWuxiaTilesetUrl from "@/assets/murimWuxiaTileset.json?url";
 import modernCampusTilesetUrl from "@/assets/modernCampusTileset.json?url";
 import steampunkCityTilesetUrl from "@/assets/steampunkCityTileset.json?url";
+import cyberpunkCityTilesetUrl from "@/assets/cyberpunkCityTileset.json?url";
+import farmValleyTilesetUrl from "@/assets/farmValleyTileset.json?url";
+import hunterGateTilesetUrl from "@/assets/hunterGateTileset.json?url";
+import occultZombieTilesetUrl from "@/assets/occultZombieTileset.json?url";
 import snowNorthTilesetUrl from "@/assets/snowNorthTileset.json?url";
 import desertEastTilesetUrl from "@/assets/desertEastTileset.json?url";
 import prehistoricTilesetUrl from "@/assets/prehistoricTileset.json?url";
@@ -53,6 +57,10 @@ const URLS: Record<BundledJsonKey, string> = {
   murimWuxiaTileset: murimWuxiaTilesetUrl,
   modernCampusTileset: modernCampusTilesetUrl,
   steampunkCityTileset: steampunkCityTilesetUrl,
+  cyberpunkCityTileset: cyberpunkCityTilesetUrl,
+  farmValleyTileset: farmValleyTilesetUrl,
+  hunterGateTileset: hunterGateTilesetUrl,
+  occultZombieTileset: occultZombieTilesetUrl,
   snowNorthTileset: snowNorthTilesetUrl,
   desertEastTileset: desertEastTilesetUrl,
   prehistoricTileset: prehistoricTilesetUrl,
@@ -80,17 +88,37 @@ export const BUNDLED_JSON_LAZY = true;
 
 const warned = new Set<string>();
 
+const JSON_FETCH_ATTEMPTS = 3;
+const JSON_RETRY_BASE_MS = 350;
+
+function isRetryableStatus(status: number): boolean {
+  return status === 429 || status === 408 || status >= 500;
+}
+
 /** 미리 읽지 않은 자료를 동기로 물었을 때만 온다 — 같은 자산을 동기 XHR 로 읽는다. */
 export function bundledJsonSync<K extends BundledJsonKey>(key: K): BundledJsonData[K] {
   if (!warned.has(key)) {
     warned.add(key);
     console.warn(`[bundled-json] ${key} 를 미리 읽지 않아 동기로 읽습니다 — 이 길이 잦으면 preloadBundledJson 을 앞에서 await 하세요.`);
   }
-  const xhr = new XMLHttpRequest();
-  xhr.open("GET", URLS[key], false);
-  xhr.send();
-  if (xhr.status !== 200 && xhr.status !== 0) throw new Error(`번들 자료 ${key} 를 읽지 못했습니다 (HTTP ${xhr.status})`);
-  return JSON.parse(xhr.responseText) as BundledJsonData[K];
+  let lastStatus = 0;
+  let lastError: unknown = null;
+  for (let attempt = 0; attempt < JSON_FETCH_ATTEMPTS; attempt += 1) {
+    try {
+      const xhr = new XMLHttpRequest();
+      xhr.open("GET", URLS[key], false);
+      xhr.send();
+      if (xhr.status === 200 || xhr.status === 0) {
+        return JSON.parse(xhr.responseText) as BundledJsonData[K];
+      }
+      lastStatus = xhr.status;
+      if (!isRetryableStatus(xhr.status)) break;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  if (lastError) throw lastError;
+  throw new Error(`번들 자료 ${key} 를 읽지 못했습니다 (HTTP ${lastStatus})`);
 }
 
 let reader: BundledJsonReader | null = null;
@@ -102,7 +130,24 @@ export function setBundledJsonReader(next: BundledJsonReader | null): void {
 
 export async function loadBundledJsonEntry<K extends BundledJsonKey>(key: K, onBytes?: (bytes: number) => void): Promise<BundledJsonData[K]> {
   if (reader) return JSON.parse(await reader(URLS[key], onBytes ?? (() => undefined))) as BundledJsonData[K];
-  const response = await fetch(URLS[key]);
-  if (!response.ok) throw new Error(`번들 자료 ${key} 를 읽지 못했습니다 (HTTP ${response.status})`);
-  return (await response.json()) as BundledJsonData[K];
+  let lastError: unknown = null;
+  for (let attempt = 0; attempt < JSON_FETCH_ATTEMPTS; attempt += 1) {
+    let response: Response | null = null;
+    let bodyText: string | null = null;
+    try {
+      response = await fetch(URLS[key]);
+      if (response.ok) bodyText = await response.text();
+    } catch (error) {
+      lastError = error;
+      if (attempt + 1 >= JSON_FETCH_ATTEMPTS) throw error;
+      await new Promise((resolve) => setTimeout(resolve, JSON_RETRY_BASE_MS * (attempt + 1)));
+      continue;
+    }
+    if (bodyText !== null) return JSON.parse(bodyText) as BundledJsonData[K];
+    const httpError = new Error(`번들 자료 ${key} 를 읽지 못했습니다 (HTTP ${response.status})`);
+    if (!isRetryableStatus(response.status) || attempt + 1 >= JSON_FETCH_ATTEMPTS) throw httpError;
+    lastError = httpError;
+    await new Promise((resolve) => setTimeout(resolve, JSON_RETRY_BASE_MS * (attempt + 1)));
+  }
+  throw lastError ?? new Error(`번들 자료 ${key} 를 읽지 못했습니다`);
 }

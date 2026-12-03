@@ -85,7 +85,7 @@ JOSEON_REPORT_ONLY=1 bash scripts/content/rebuild-joseon.sh              # 실�
 `src/project/defaults/joseonBaram.ts`(`createJoseonBaramTileset`·`ensureJoseonBaramTileset`·`ensureJoseonBaramReferences`) ·
 `src/project/defaults/defaultAssets.ts`(import·`ensureBundledTilesets` 블록·create 분기) · `src/project/tilesetHarness/combinedTown.ts`(합본 마을 계열 제외) ·
 `src/project/tilesetFamily.ts`(`oprn-joseon`) · `src/project/regionReferences.ts`·`regionReferenceSnapshots.ts`·`joseonPlaceReferences.ts`·`regionReferences/joseon-village.json`(장소 카드 15장: 마을 20호·국내성·국내성 원작 규모·사냥터·동굴·실내 방 6·궁 내부 4; 스냅숏 청크 1.72MB, 동적 import 라 장소를 깔 때만 받는다) ·
-`test/bundledTilesetIdParity.test.ts`(생성자 표 한 줄).
+`test/projectDefaultsSuite4.test.ts`(생성자 표 한 줄).
 
 `ensureJoseonBaramTileset` 규칙: 타일셋이 없으면 만들고, 칸 수가 번들과 다르고 더 적으면 표(통행·메타·그룹·오토타일·키트)를 교체한다(**저자가 만든 키트·묶음·오토타일 — 번들 id 가 아닌 것 — 은 교체 뒤에도 남긴다**, 옛 번호가 불변이라 저자 맵이 안 깨진다). 칸 수가 같으면 빠진 키트와 `jb-` 키트·참고문서만 번들 것으로 되돌리고 저자가 쓴 것은 건드리지 않는다. **번들보다 칸이 많으면 건드리지 않는다.**
 
@@ -175,7 +175,7 @@ BFS 는 `save-joseon-baram.mjs` 가 **엔진 `canMove`** 로 돌린다(`storage-
 
 ## 조수 v2 가 짓는 길 (2026-10-28)
 
-조수 v2 `make_place` 는 조선 낱말(조선·한양·사극·고려·한옥·저잣거리·포도청·주막…)이 요청이나 명세에 있으면 이 칩셋의 등록 장소를 가져온다(`src/ai/v2/place/builders/joseon.ts`): 마을 → 마을 20호(+저잣거리·장터면 `dress_joseon_market`), 실내 → 이름 낱말로 방 6·궁 4 중 하나, 동굴·사냥터. 새 판을 짓지 않고 등록 장소를 그대로 쓰므로 같은 마을이 판마다 같다. 자세한 규칙은 `openwiki/assistant-v2.md`.
+조수 v2 `make_place` 는 모델이 `spec.style:"joseon"` 을 적으면 이 칩셋의 등록 장소를 가져온다(`src/ai/v2/place/builders/joseon.ts`). **2026-11-30(#5563)부터 이름·요청 낱말(조선·한양·주막…)로 고르지 않는다** — 화풍도 판도 모델이 명세 필드로 고른다. 판은 `spec.preset`: 바깥(village·street) → 마을 20호·국내성 등(없으면 요청 열쇠 해시로 하나, `features:["market"]` 면 `dress_joseon_market`), 실내 → 방 6·궁 4 판 id(없으면 민가, 둘째 방부터 `zones[].kind`), 동굴·던전 → 동굴·사냥터(없으면 동굴). 모르는 판 id 는 기본으로 짓고 판 목록을 경고로 돌려준다. 판 목록 카드(`JOSEON_CARD`)는 그 화풍을 처음 쓸 때 화풍 관문(`tools/context.ts` `styleGate`)이 준다. 새 판을 짓지 않고 등록 장소를 그대로 쓰므로 같은 마을이 판마다 같다. 자세한 규칙은 `openwiki/assistant-v2.md`.
 
 ## 건물 문 ↔ 방 잇기 `link_joseon_interior` (2026-10-30)
 
@@ -191,7 +191,7 @@ BFS 는 `save-joseon-baram.mjs` 가 **엔진 `canMove`** 로 돌린다(`storage-
 
 ## 한계
 
-- 실내 방 맵(민가·주막·대장간·약방·서당·관아·궁 4장)과 사냥터·동굴은 있다. 건물 문 ↔ 방은 위 `link_joseon_interior` 로 잇는다. 사냥터 굴 입구 ↔ 동굴, 마을 가장자리 ↔ 사냥터는 통로라 `create_transfer_pair` 로 건다. 주민 NPC 만(마을 20호 20명·국내성 21명·국내성 원작 규모 40명·사냥터·방 몇 명), 몬스터는 `extra.json.spawns` 자리 좌표뿐이다. 장소 적대 검수 점수는 3~5/10 대에 머문다(검수 결과 요약은 `tiledata/joseon-field/QA_ROUND1.md`·`tiledata/joseon-interior/QA_ROUND1~2.md`).
+- 실내 방 맵(민가·주막·대장간·약방·서당·관아·궁 4장)과 사냥터·동굴은 있다. 건물 문 ↔ 방은 위 `link_joseon_interior` 로 잇는다. 사냥터 굴 입구 ↔ 동굴, 마을 가장자리 ↔ 사냥터는 통로라 `create_transfer_pair` 로 건다. 주민 NPC 만(마을 20호 20명·국내성 21명·국내성 원작 규모 40명·사냥터·방 몇 명), 몬스터는 `extra.json.spawns` 자리 좌표뿐이다. 장소 적대 검수 점수는 3~5/10 대에 머문다(검수 결과 요약은 `tiledata/joseon-field/QA_ROUND1.md`·`tiledata/joseon-interior/QA_ROUND1.md`·`tiledata/joseon-interior/QA_ROUND2.md`).
 - 주민 칩(2026-10-30): 장소 스냅숏 주민은 `extra.json` 의 Actor1 칩 번호로 싣는데, 조선 검수에서 반려된 Actor1 #1(파란 머리)·#7(마법사 모자)은 `save-joseon-baram.mjs` `NPC_REPLACE` 가 People1 #5(갈색 머리 평민)·People4 #4(대머리 초록 저고리)로 바꿔 싣는다. 마을 20호 10명·국내성 5/10명·사냥터·실내 b판 각 1명. 스냅숏·내려받기 JSON 은 같은 표로 소급했다(그림 칩만 바뀌고 좌표·대사·이벤트 id 는 그대로). 젊은 조선 여인 칩은 아직 없다.
 - 공용 DB(`shared-content.sqlite`) 게시와 사용자 프로젝트 반영은 하지 않았다 — 소급 적용은 별도 `register-*`/게시 작업이다.
 - 장소 카드 내려받기 JSON 은 각 약 4.4MB(전부 `database` 3.7MB 와 가벼운 타일셋 표; 타일셋 조각·참고문서는 열 때 번들이 되살린다). 14장 합 약 62MB.

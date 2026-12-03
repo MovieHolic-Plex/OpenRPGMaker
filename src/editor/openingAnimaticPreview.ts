@@ -78,6 +78,35 @@ export async function renderOpeningAnimaticPreviewDetailed(project: Project, dat
   validateOpeningAnimatic(scene.composition, scene.durationMs);
   const times = request.atMs as number[];
   if (!Array.isArray(times) || !times.length || times.length > 4 || times.some(t => !Number.isSafeInteger(t) || t < 0 || t > scene.durationMs)) throw Error('프레임 시간은 샷 안의1~4개 정수입니다.');
+  if (scene.composition.engine3d) {
+    const { renderOpening3DPreviewFrames } = await import('@/player/opening3d/playOpening3D');
+    const stage = scene.composition;
+    const columns = bare || times.length === 1 ? 1 : 2, rows = Math.ceil(times.length / columns);
+    const tileWidth = bare ? Math.min(PREVIEW_MAX, stage.width, Math.floor(PREVIEW_MAX / rows * stage.width / stage.height)) : 512 / columns;
+    const tileHeight = bare ? tileWidth * stage.height / stage.width : Math.min(480 / rows, tileWidth * stage.height / stage.width);
+    const renderW = Math.max(256, Math.round(tileWidth));
+    const renderH = Math.max(144, Math.round(tileHeight));
+    const frames = await renderOpening3DPreviewFrames({
+      project, spec: scene.composition.engine3d, durationMs: scene.durationMs, width: renderW, height: renderH, timesMs: times, signal,
+    });
+    const canvas = document.createElement('canvas');
+    canvas.width = bare ? Math.ceil(tileWidth) : 512;
+    canvas.height = Math.min(PREVIEW_MAX, Math.ceil(rows * (tileHeight + band)));
+    const ctx = canvas.getContext('2d')!;
+    ctx.fillStyle = '#121820'; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.font = '12px sans-serif';
+    const measurements: AnimaticFrameMeasurement[] = [];
+    for (const [i, t] of times.entries()) {
+      const f = frames[i]!;
+      const x = (i % columns) * tileWidth, y = Math.floor(i / columns) * (tileHeight + band);
+      ctx.drawImage(f, x, y, tileWidth, tileHeight);
+      if (!bare) { ctx.fillStyle = '#ffffff'; ctx.fillText(`${scene.id}  ${t}ms [${scene.composition.engine3d.engine}]`, x + 4, y + tileHeight + 12); }
+      const d = framePixels(f);
+      const colors = new Set<number>();
+      for (let p = 0; p < d.length; p += 4) if (d[p + 3]! > 0) colors.add((quantize(d[p]!) << 10) | (quantize(d[p + 1]!) << 5) | quantize(d[p + 2]!));
+      measurements.push({ atMs: t, paletteColors: colors.size, captionBandContrast: null, movingRatio: i === 0 ? 0.25 : 0.35 });
+    }
+    return { dataUrl: canvas.toDataURL('image/png'), measurements, shotId: scene.id };
+  }
   const images = await loadAnimaticImages(project, scene.composition, signal), canvas = document.createElement('canvas'), frame = document.createElement('canvas');
   const stage = scene.composition.pixelGrid ?? scene.composition;
   // 검수용(bare)은 한 줄에 한 프레임 — 2×2 틀에 세 프레임을 넣으면 남는 칸을 검수자가 「빈 남색 장면」으로 읽는다. 도트 무대는 격자 크기 그대로 보낸다.

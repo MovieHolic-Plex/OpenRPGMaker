@@ -38,6 +38,7 @@ export interface CharacterAppearanceRecord {
    * 스토어 캐릭터 팩(char-gen)의 칩↔초상 짝이 이리로 들어온다(2026-10-20).
    */
   portraitExpressions?: {
+    face?: Partial<Record<string, string>>;
     bust?: Partial<Record<string, string>>;
     full?: Partial<Record<string, string>>;
   };
@@ -371,6 +372,8 @@ export interface SkillRecord {
   movePriority?: number;
   /** 실시간 액션 전투에서 캐스트 가능한 액션 스킬. 생략 시 턴제 전용. */
   actionSkill?: ActionSkillProfile;
+  /** 현장 커맨드 전투(fieldCommand) 전용 공간 도형·이동·넉백·엄폐 규격. 생략 시 scope/area 로부터 자동 추론. */
+  fieldSkill?: FieldSkillProfile;
   /** 연계기(듀얼·트리플·4인 테크): 함께 쓰는 배우 2~4명(시전자 포함, COMBO_MAX_ACTORS). 모두 준비돼야 쓸 수 있고 각자 MP·턴을 소비한다. */
   comboActorIds?: ActorId[];
   /**
@@ -564,6 +567,71 @@ export interface ActionWeaponProfile {
   swingCooldownMs?: number;
   /** 스윙 데미지 가산. 생략 시 0. */
   swingDamageBonus?: number;
+}
+
+export type FieldCommandPreset = "classic" | "tacticalMove" | "terrainPhysics";
+export type FieldCommandMapMode = FieldCommandPreset | "off";
+export type FieldSkillShape = "single" | "selfCircle" | "targetCircle" | "ray" | "cone";
+export type FieldSkillMoveUser = "none" | "leapAdjacent" | "dashThrough";
+export type FieldSkillDisplace = "none" | "pullCenter" | "knockback";
+export type FieldSkillLineOfSight = "wallBlocks" | "ignoreWalls";
+export type FieldSkillComboZone = "none" | "cross" | "betweenLine" | "triangle";
+export type FieldSkillElement = "physical" | "fire" | "ice" | "lightning" | "arcane";
+export type FieldBossBreakEffect = "atkDown" | "breathNarrow" | "groggyShock" | "stopRepair" | "shatterShield";
+
+export interface EnemyFieldBossPart {
+  partId: string;
+  label: string;
+  offsetX: number;
+  offsetY: number;
+  /** 보스 최대 HP 대비 부위 내구도 %(5~100). isCore=true 면 파괴 불가 약점 코어. */
+  hpPercent?: number;
+  isCore?: boolean;
+  breakEffect: FieldBossBreakEffect;
+}
+
+export interface EnemyFieldBossProfile {
+  widthTiles: number;
+  heightTiles: number;
+  chargeTitle?: string;
+  chargeKind?: "cone" | "slam";
+  chargeLocks?: FieldSkillElement[];
+  magmaCrystals?: number;
+  /** 크로노식 반격 태세(마사&무네·니즈벨): 지정 시 보스가 물리 반격 태세에 들어가며, 이 속성(또는 합체기)으로 타격해야 반격 태세가 깨지고 경직된다. */
+  counterBreakerElement?: FieldSkillElement;
+  parts?: EnemyFieldBossPart[];
+}
+
+export interface FieldSkillProfile {
+  shape: FieldSkillShape;
+  /** 사거리(타일). 기본 5. */
+  rangeTiles: number;
+  /** 직선 폭(ray) 또는 원형 반경(circle/cone). 기본 1.8. */
+  radiusTiles: number;
+  /** 시전자 위치 이동(도약 강타 · 관통 돌진). */
+  moveUser?: FieldSkillMoveUser;
+  /** 적 위치 강제 변위(인력 몰이 · 넉백). */
+  displace?: FieldSkillDisplace;
+  displaceTiles?: number;
+  /** 옵션 ③에서 기둥·벽 시야 차폐 여부. */
+  lineOfSight?: FieldSkillLineOfSight;
+  /** 합체기 실좌표 도형(X교차 · 사이직선 · 3인 삼각결계). */
+  comboZone?: FieldSkillComboZone;
+  /** 지형 연쇄 반응 속성(lightning = 수면 감전 연쇄, ice = 차징 브레이크 등). */
+  element?: FieldSkillElement;
+  /** 보스 차징(브레스·대지강타) 캔슬 가능 여부. */
+  breaksCharge?: boolean;
+}
+
+export interface SystemFieldCommandCombat {
+  enabled: boolean;
+  preset?: FieldCommandPreset;
+  moveRadiusTiles?: number;
+  terrainPhysics?: boolean;
+  wallSlamBonusPercent?: number;
+  waterChainLightning?: boolean;
+  lavaHazardPercent?: number;
+  enemyRoamRadius?: number;
 }
 
 export interface ActionSkillProfile {
@@ -855,6 +923,8 @@ export interface EnemyRecord {
   actions: EnemyActionPattern[];
   /** 실시간 액션 전투용 필드 프로필. 생략 시 턴제 전용 적. */
   actionProfile?: EnemyActionProfile;
+  /** 현장 커맨드 전투용 거대 보스 다부위·차징 락·발판 규격. 생략 시 맵 이벤트 크기 기준 기본값 사용. */
+  fieldBoss?: EnemyFieldBossProfile;
   /** 소속 진영 id(project.factions.defs). 생략 시 예약 진영 enemy — 기존 프로젝트와 동일하게 플레이어만 적대한다. */
   factionId?: string;
   stateRates: Record<string, ActorRateGrade>;
@@ -870,6 +940,11 @@ export interface EnemyRecord {
    * 생략 = 스킨 규칙대로 보인다.
    */
   hideHp?: boolean;
+  /**
+   * 보스 표지 — upsert_enemy{role:"boss"} 가 적는다(role:"normal" 이면 지운다). 판정(적 개성 검사 등)이 이름 낱말 대신 이 칸을 읽는다.
+   * 생략 = 일반 적(쓰러짐 연출 bossSink·hideHp 도 보스로 친다).
+   */
+  role?: "boss";
 }
 
 export interface EnemyStealItem {
@@ -2322,6 +2397,8 @@ export interface SystemRecords {
   uiLook?: string;
   /** 대화창 스타일(project/dialogueStyles.ts). 생략 = glass(지금까지의 유리 창). */
   dialogueStyle?: import("@/project/dialogueStyles").DialogueStyleId;
+  /** 공용 초상화·AI 흉상 기본 화풍. 생략/'pixel-hd' = 144px 고밀도 도트(기본·추천), 'smooth' = 256px 매끈한 일러스트. */
+  portraitStyle?: "pixel-hd" | "smooth";
   /** 게임 전체 기본 대화 방식(box = 하단 상자, balloon = 캐릭터 머리 위 말풍선). 생략 = box. 내레이션·표지판 등은 자동으로 box. */
   dialogueContainer?: import("@/project/dialogueStyles").ProjectDialogueContainerId;
   /** 대화창 글꼴 — 에디터 UI 글꼴과 따로 간다. 생략 = 스타일이 정한 글꼴. */
@@ -2395,6 +2472,8 @@ export interface SystemRecords {
   timeSystem?: TimeSystemConfig;
   /** Opt-in 실시간 액션 전투 패키지. 생략 시 필드 스폰 접촉은 기존 턴제 전투로 라우팅된다. */
   actionCombat?: SystemActionCombat;
+  /** Opt-in 현장 커맨드 전투(무전환 맵 ATB/턴제 · 프리셋 ①/②/③) 패키지. */
+  fieldCommand?: SystemFieldCommandCombat;
   /** Opt-in tool→world rules. Empty/absent → legacy farm hoe/can only. */
   toolActions?: import("@/project/toolActions").ToolActionRule[];
   /** Opt-in craft recipes. */

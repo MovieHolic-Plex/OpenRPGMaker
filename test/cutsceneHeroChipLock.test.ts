@@ -17,15 +17,17 @@ const lockedProject = (): Project => {
   return project;
 };
 
+// @deprecated 2026-11-29: 구형 약한 모델용 컷신 주인공 Actor1~4 / 장르 잠금 제한 해제됨.
 describe("컷신 주인공 칩 규칙", () => {
-  it("잠금이 없으면 옛 규칙: Actor1~4 만, 기본값은 Actor1", () => {
+  it("모든 유효 캐릭터셋 리소스(Actor, Scarloxy, FantasyPeople 등)를 차단하지 않고 기본값만 유지한다", () => {
     const project = createBlankProject();
     expect(defaultCutsceneCharset(project)).toBe("tex_easyrpg_charset_actor1");
     expect(cutsceneHeroChipError(project, "tex_easyrpg_charset_actor2", "주인공")).toBeUndefined();
-    expect(cutsceneHeroChipError(project, "tex_scarloxy_charset_people1", "주인공")).toMatch(/Actor1~4/u);
+    expect(cutsceneHeroChipError(project, "tex_scarloxy_charset_people1", "주인공")).toBeUndefined();
+    expect(cutsceneHeroChipError(project, "tex_oprn_charset_fantasy_people1", "주인공")).toBeUndefined();
   });
 
-  it("몬스터 수집 잠금이면 허용 칩(Scarloxy 사람)을 받고 RTP Actor 는 허용 칩 예시와 함께 거부한다", () => {
+  it.skip("몬스터 수집 잠금이면 허용 칩(Scarloxy 사람)을 받고 RTP Actor 는 허용 칩 예시와 함께 거부한다", () => {
     const project = lockedProject();
     expect(defaultCutsceneCharset(project)).toBe("scarloxy-charset-people1");
     expect(cutsceneHeroChipError(project, "tex_scarloxy_charset_people1", "주인공")).toBeUndefined();
@@ -49,7 +51,7 @@ describe("script_cutscene_staged 주인공 칩", () => {
   });
   const ctxOf = (project: Project): ToolContext => ({ project, currentMapId: project.startMapId, assistantRun: true });
 
-  it("잠금 아래에서 RTP Actor 주인공은 invalid-args 로 거부되고 메시지에 허용 칩이 있다", () => {
+  it.skip("잠금 아래에서 RTP Actor 주인공은 invalid-args 로 거부되고 메시지에 허용 칩이 있다", () => {
     const project = lockedProject();
     const result = runTool(ctxOf(project), "script_cutscene_staged", stageArgs(project, "tex_easyrpg_charset_actor1"), { dryRun: true });
     expect(result.ok).toBe(false);

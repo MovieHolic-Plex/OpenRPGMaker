@@ -1,5 +1,6 @@
 import { DEFAULT_ELEMENT_RATE_LABELS } from "@/project/actorModel";
 import { normalizeEnemyActionProfile } from "@/project/actionCombat";
+import { normalizeEnemyFieldBossProfile } from "@/project/fieldCommandCombat";
 import { normalizeStealItems } from "@/battle/battleSpecialEffects";
 import { normalizeBattleBackdropAnimation } from "@/project/battleBackdropAnimation";
 import { normalizeBattleBackdropLayers } from "@/project/battleBackdropLayers";
@@ -96,6 +97,10 @@ export function normalizeEnemyRecord(
       const actionProfile = normalizeEnemyActionProfile(record.actionProfile);
       return actionProfile ? { actionProfile } : {};
     })(),
+    ...(() => {
+      const fieldBoss = normalizeEnemyFieldBossProfile(record.fieldBoss);
+      return fieldBoss ? { fieldBoss } : {};
+    })(),
     ...(typeof record.factionId === "string" && record.factionId.length > 0 ? { factionId: record.factionId } : {}),
     stateRates: record.stateRates === undefined
       ? { state_death: "C" }
@@ -111,6 +116,7 @@ export function normalizeEnemyRecord(
     })(),
     ...(normalizeEnemyCollapseEffect(record.collapseEffect) ? { collapseEffect: normalizeEnemyCollapseEffect(record.collapseEffect) } : {}),
     ...(record.hideHp === true ? { hideHp: true } : {}),
+    ...(record.role === "boss" ? { role: "boss" as const } : {}),
   };
 }
 

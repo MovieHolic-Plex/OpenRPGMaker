@@ -100,7 +100,7 @@
 - 사진은 호스트 작업 폴더(`~/.cache/oprn/workshop-gen/<job>/`)에만 있고 묶음에는 들어가지 않는다.
 - lock: char-gen `b1efe55`(그림 → 글로 그리기 → 그림 없음 순으로 내려간다 — 그림 도구가 아예 없으면 글 묘사도 건너뛴다, 수염·모자 거르기). 처음 붙일 때는 `39dd8ab`(계약 동사에 `photo` 추가).
 - 시험:
-  - 호스트: `test/workshop/workshopGenPhoto.test.ts`(가짜 char-gen·CLI 로 picking → pick → done, 입력 거절, `--no-picture` 를 넘기지 않음, `photoPicture` 전달).
+  - 호스트:.
   - 실화면: `scripts/qa/workshop-photo-capture.mjs`(PHOTO=사진 경로, 사진은 저장소에 두지 않는다).
 
 ### 지형 = 빠르게(기본) 또는 새로 그리기(「자세히」)
@@ -275,7 +275,7 @@
 처음부터 그린 나무·덤불·꽃밭은 판마다 6번(m4~m9) 새 Opus 3명 다수결에서 major 1~2 가 남았다(공·상자·버섯·줄무늬 수관, 빽빽한 잎 / 색종이 꽃). 감독 결정으로 출발점을 바꿨다.
 
 - **고르기** `ogPickBase(item)`(= object-gen `bases.pick`): 자연물이고 이름이 `BASE_KIND_WORDS`(꽃밭 → 덤불 → 바위 → 나무 순)에 맞으면, object-gen `anchors/oprn-beodeul-bases/set.json` 에서 같은 종류 중 캔버스(가로 × 세로−padTop)에 들어가는 것을 고른다. `prefer` 낱말이 맞는 것이 먼저이고, 그다음은 큰 것이다. 동물·먹거리처럼 종류가 없으면 처음부터 그린다.
-- **출발 그림**은 버들항 칩셋의 정확한 화소다. 2×3 나무는 버들항 2×2 수관 둘(bd-tree-132848 뒤, bd-tree-47e17a 앞)을 넓은잎나무 B(bd-tree-1e09f0)의 줄기·뿌리 위에 놓은 합성이고, object-gen `scripts/make_bases.py` 가 만든다.
+- **출발 그림**은 버들항 칩셋의 정확한 화소다. 2×3 나무는 버들항 2×2 수관 둘(bd-tree-132848 뒤, bd-tree-47e17a 앞)을 넓은잎나무 B(bd-tree-1e09f0)의 줄기·뿌리 위에 놓은 합성이고, object-gen 레포의 `make_bases.py` 가 만든다.
 - **팔레트**: 실행기 `palette(item)` 가 정의 팔레트 뒤에 출발 그림의 색을 붙인다(`ogPaletteWithBase` — 앞 키의 뜻은 그대로).
 - **엔진**: 처음 그리는 장이면 `runner.base(item, env)` 의 격자(`ogBaseGrid`, 아래 가운데에 놓음)가 첫 시도의 `previousGrid` 다. 지시문은 첫 시도에서 「Your previous grid」 대신 원본 `prompts.BASE_ORGANIC` 을 쓴다(고칠 것만 고치고 잎·돌 화소는 그대로, 열매·꽃·다시 칠하기·윤곽 1~3px). 장에는 `run.base` 가 남는다.
 - **출처**: 굽기(`bakeWorkshopPick` 의 `base`)가 설명서 `provenance.base` 에 출발 그림 id 와 칩셋 칸 id 를 적는다(`ObjectSpec` 검사도 이 칸을 받는다).
@@ -303,7 +303,6 @@
 - **알아서 고르기 = 블라인드 검수 → 고르기** — 조수 카드의 「알아서 고르기」는 검수 통과 후보가 둘 이상이면 object-gen picker(`objectgen/picker.py`)를 옮긴 고르기 호출 한 번(`picker.ts`)으로 고른다. 사람 선택(`review.pick`)이 아니다.
 - **3/4 관문 조언 배지** — 다 그린 후보마다 object-gate 와 같은 지시문(`OBJECT_GATE_RUBRIC`)·기준 그림(`public/assets/harnesses/object-gate/view34-*.png`)·측정 글(`facts.ts`)로 판정자 1번을 부르고 `decideObjectGate` 로 pass/refer/fail(`gateAdvice.ts`, `run.gate`). 배지 `gateBadge(run)`(`src/editor/workshop/gateBadge.ts`, 「3/4 통과 / 애매 / 미달 · 윗면 N행」). **넣기를 막지 않는다** — 미보정 1표라 object-gate 영수증이 아니다. 굽기는 설명서 `review.vqa`(`judge: workshop-object-gate-advice/<kind>`, `calibrated:false`)에 적는다. 공방 그림은 여전히 「3/4 관문 미통과」이고 스토어·공용은 접두사로 막힌다.
 
-
 ## 작업 줄 — 여러 개를 함께 그리기 (2026-10-21)
 
 모든 생성 작업(공방 물건 폼 · 조수 `generate_missing_object` · char-gen/tile-gen/object-gen 묶음 가져오기)이 **한 줄**에 선다. 다운로드 관리자처럼 오른쪽 아래 알약(「공방 작업 · N개 진행」)을 누르면 판이 열리고, 편집은 그대로 계속한다.
@@ -326,7 +325,7 @@
 
 공방이 생성기 저장소의 **어느 커밋**을 따르는지 lock 파일로 못 박는다(선례: 월드맵 키트 `worldmap-kit:sync`).
 
-- **현재 상태(2026-10-22)**: 새 물건(object-gen 흐름)의 그리기·고치기·검수·고르기·참고 그림 글은 모두 `genKits/object-gen.json`(lock 고정 커밋에서 뽑은 원문 상수 + 견본 `set.json`)에서 읽는다(`objectGenFlow.kitValue`·`referencePrompt.ts`·`picker.PICK_RUNS`). 손 사본 `objectGenKit.json`·`scripts/content/extract-objectgen-kit.py` 는 지웠다. **그래서 object-gen 저장소를 고치고 lock 을 올리면(`-- --bump object-gen`) 다음 빌드부터 공방 지시문·판정 기준이 그 커밋 것이 된다.** 남은 예외: 시트에 이미 있는 그림을 고치는 옛 판(`interior-props/editor/prompts.ts`·`map-objects/editor/prompts.ts`)은 모노레포 하네스 글이고 object-gen 과 무관, 견본 없는 실행기용 짧은 `picker.PICKER_PROMPT` 는 편집기 자체 문장. char-gen·tile-gen(비공개)은 글을 공개 모노레포로 옮기지 않는다 — 지시문·판정 기준은 사용자 컴퓨터의 그 저장소 안에서 돈다. 대신 부탁 글 끝에 lock 커밋을 적어(`generators.generatorPinLine`) 사용자 에이전트가 같은 판으로 맞추게 하고, `fingerprint` 파일(char-gen `prompts.py`·`judge.py`·`quality.py`·`verify.py`, tile-gen `prompts.py`·`vqa.py`·`checks.py`·`gate.py`)의 sha256 지문을 `kits.json` 에 남겨 lock 을 올릴 때 「지시문·판정 기준이 바뀌었다」가 diff·`--drift` 에 보이게 한다.
+- **현재 상태(2026-10-22)**: 새 물건(object-gen 흐름)의 그리기·고치기·검수·고르기·참고 그림 글은 모두 `genKits/object-gen.json`(lock 고정 커밋에서 뽑은 원문 상수 + 견본 `set.json`)에서 읽는다(`objectGenFlow.kitValue`·`referencePrompt.ts`·`picker.PICK_RUNS`). 손 사본 `objectGenKit.json`· 는 지웠다. **그래서 object-gen 저장소를 고치고 lock 을 올리면(`-- --bump object-gen`) 다음 빌드부터 공방 지시문·판정 기준이 그 커밋 것이 된다.** 남은 예외: 시트에 이미 있는 그림을 고치는 옛 판(`interior-props/editor/prompts.ts`·`map-objects/editor/prompts.ts`)은 모노레포 하네스 글이고 object-gen 과 무관, 견본 없는 실행기용 짧은 `picker.PICKER_PROMPT` 는 편집기 자체 문장. char-gen·tile-gen(비공개)은 글을 공개 모노레포로 옮기지 않는다 — 지시문·판정 기준은 사용자 컴퓨터의 그 저장소 안에서 돈다. 대신 부탁 글 끝에 lock 커밋을 적어(`generators.generatorPinLine`) 사용자 에이전트가 같은 판으로 맞추게 하고, `fingerprint` 파일(char-gen `prompts.py`·`judge.py`·`quality.py`·`verify.py`, tile-gen `prompts.py`·`vqa.py`·`checks.py`·`gate.py`)의 sha256 지문을 `kits.json` 에 남겨 lock 을 올릴 때 「지시문·판정 기준이 바뀌었다」가 diff·`--drift` 에 보이게 한다.
 - lock: `tiledata/gen-kits.lock.json` — 저장소마다 `repo`·`visibility`·`branch`·`commit`(40자)·`contract`(파일별 꼭 있어야 할 글·CLI 동사)·`vendor`(공개 저장소만: 뽑을 파이썬 모듈 상수·글 파일·그림).
 - `npm run gen-kits:sync` — `.gen-kits/<kit>.git`(bare, gitignore)에 받고 `git show` 로 읽는다. object-gen(공개)은 모듈 상수(`scripts/lib/gen-kits-extract.py`, ast 로 대문자 상수만)·글 파일을 `src/harnesses/_core/workshop/genKits/object-gen.json` 으로, 기준 그림을 `public/assets/gen-kits/object-gen/` 로 뽑는다. 비공개(char-gen·tile-gen)는 계약만 검사하고 **글을 뽑지 않는다**(공개 모노레포로 새지 않게 — 비공개에 vendor 를 달면 거절). 요약 `genKits/kits.json`.
 - `-- --check`(생성물이 lock 과 같은지·계약, 다르면 exit 1) · `-- --drift [--json] [--strict]`(lock 과 각 저장소 main 의 차이: 커밋 목록·편집기가 따르는 파일·상수 이름 차이·main 에서 계약이 깨지는지) · `-- --bump <kit>`(main 으로 올리되 계약이 깨지면 안 올림).

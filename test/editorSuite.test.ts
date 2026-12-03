@@ -76,9 +76,14 @@ describe("editorSuite", () => {
           .toBe("generated-enemy-wolf-grey");
         expect(parseGeneratedRecord("enemy", '{"name":"늑대","monsterResourceId":"mystery-thing"}').monsterResourceId)
           .toBe("generated-enemy-wolf-grey");
-        // Nothing in the id or the name matches: fall back to the slime.
-        expect(parseGeneratedRecord("enemy", '{"name":"정체불명","monsterResourceId":"mystery-thing"}').monsterResourceId)
-          .toBe("generated-enemy-slime-green");
+        // Nothing in the id or the name matches: fall back deterministically to a standard non-slime pixel monster.
+        const fallbackA = parseGeneratedRecord("enemy", '{"name":"정체불명","monsterResourceId":"mystery-thing"}').monsterResourceId;
+        const fallbackARepeat = parseGeneratedRecord("enemy", '{"name":"정체불명","monsterResourceId":"mystery-thing"}').monsterResourceId;
+        const fallbackB = parseGeneratedRecord("enemy", '{"name":"알수없는존재","monsterResourceId":"another-unknown"}').monsterResourceId;
+        expect(fallbackA).toBe(fallbackARepeat);
+        expect(fallbackA).toMatch(/^generated-enemy-/);
+        expect(fallbackA).not.toBe("generated-enemy-slime-green");
+        expect(fallbackB).not.toBe(fallbackA);
       });
 
       it("name 이 없으면 거부한다", () => {

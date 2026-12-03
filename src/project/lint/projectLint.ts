@@ -34,7 +34,6 @@ import { lintBattleStateReach } from "./battleStateReachLint";
 //  - ground-support        (error|warning) 던전 키트 맵: 천장·벽 위에 놓인 물체/이벤트, 바닥에 걸린 벽 횃불(error), 허공을 향한 벽(warning)
 //  - world-graph/world-transfer/world-adjacent:* (error|warning) 선언형 월드 그래프/맵 경계/transfer 정합 문제
 
-import { genreLockViolations } from "@/project/genreLock";
 import { m2CommandById } from "@/project/eventCommands/m2Catalog";
 import { describeShadowedPage, describeUnwrittenSelfSwitchGate, findShadowedPages, findUnwrittenSelfSwitchGates } from "../eventPageShadow";
 import {
@@ -45,6 +44,7 @@ import {
 } from "@/project/eventCommands/runtimeSupport";
 import { CC0_AUDIO_ASSETS, isBrowserPlayableAudioPath } from "@/assets/cc0AudioAssets";
 import { OPRN_BGM_ASSETS } from "@/assets/oprnBgmAssets";
+import { WORLDMAP_BGM_ASSETS } from "@/assets/worldmapBgmAssets";
 import { EASYRPG_RTP_ASSETS } from "@/assets/easyrpgRtp";
 import { autoCropSpriteAsset } from "@/project/farmModel";
 import { exceedsMapDimensionLimit, MAX_TOOL_MAP_DIMENSION } from "@/project/mapSizeLimits";
@@ -53,8 +53,7 @@ import { eventBodyRect, eventCoversPoint, eventPassageRect, overlappingEventPair
 import { rectCells } from "../footprint";
 import { createEventPlacementAnalysis, eventIsMovable, eventRequiresPassableTile, type EventRelocation } from "../eventPlacementRecovery";
 import { playerPassageRect, resolvePlayerBody } from "../playerFootprint";
-import { deserialize } from "../io";
-import { markRoundtripPassed, serializeForRoundtripCheck } from "../io/sharedDictionaryJson";
+import { markRoundtripPassed, runFastRoundtripCheck } from "../io/sharedDictionaryJson";
 import { malformedExtraLayerKeys } from "../mapLayers";
 import { collectProjectReferenceIssues } from "../io/references";
 import { isQuestGraphDef } from "../quest/questDef";
@@ -93,12 +92,14 @@ export interface LintOptions {
   readonly skipRoundtrip?: boolean;
   /** 있으면 클러스터 규칙은 이 맵만 본다. 없으면 프로젝트 전체. */
   readonly clusterMapIds?: readonly string[];
+  /** 커밋 게이트(commitChangeset) 기준 프로젝트 — 같은 스토어 소유 타일셋 참조는 첫 체크포인트 왕복 직렬화를 생략한다. */
+  readonly unchangedBaseline?: Project;
 }
 
 export function projectLint(project: Project, opts: LintOptions = {}): LintIssue[] {
   const issues: LintIssue[] = [];
   const analysis = createEventPlacementAnalysis(project);
-  if (!opts.skipRoundtrip) checkRoundtrip(project, issues);
+  if (!opts.skipRoundtrip) checkRoundtrip(project, issues, opts.unchangedBaseline);
   checkReferences(project, issues);
   checkStartPosition(project, issues);
   checkTransfers(project, issues);
@@ -194,7 +195,7 @@ function checkUnplayableAudio(project: Project, issues: LintIssue[]): void {
 function bundledAudioPath(resourceId: string): string | null {
   const cc0 = CC0_AUDIO_ASSETS.find((asset) => asset.id === resourceId);
   if (cc0) return cc0.path;
-  const oprn = OPRN_BGM_ASSETS.find((asset) => asset.id === resourceId);
+  const oprn = OPRN_BGM_ASSETS.find((asset) => asset.id === resourceId) ?? WORLDMAP_BGM_ASSETS.find((asset) => asset.id === resourceId);
   if (oprn) return oprn.path;
   const rtp = EASYRPG_RTP_ASSETS.find((asset) => asset.id === resourceId);
   return rtp ? rtp.path : null;
@@ -206,7 +207,7 @@ export function warmRoundtripCheck(project: Project): void {
 }
 
 // (a) 직렬화 왕복: serialize→deserialize가 throw하면 error로 수집.
-function checkRoundtrip(project: Project, issues: LintIssue[]): void {
+function checkRoundtrip(project: Project, issues: LintIssue[], unchangedBaseline?: Project): void {
   // 선택 층(2층·4층·그림자)은 불러올 때 길이가 틀리면 경고만 하고 버려지므로 왕복이 던지지 않는다.
   // 저장 쪽에서는 여전히 오류로 잡는다.
   for (const map of Object.values(project.maps)) {
@@ -220,8 +221,8 @@ function checkRoundtrip(project: Project, issues: LintIssue[]): void {
   }
   try {
     // 이미 왕복을 통과한 타일셋·업로드 자산 항목(같은 객체)은 뼈대로, 나머지는 serialize 와 같은 글로 되읽는다(sharedDictionaryJson).
-    deserialize(serializeForRoundtripCheck(project));
-    markRoundtripPassed(project);
+    const baselineSkipped = runFastRoundtripCheck(project, unchangedBaseline);
+    markRoundtripPassed(project, baselineSkipped);
   } catch (cause) {
     issues.push({
       severity: "error",
@@ -403,9 +404,17 @@ function checkEventUnreachable(project: Project, issues: LintIssue[], analysis: 
       }
       const immobile = eventIsMovable(event) && !placement.hasMovementStep(event);
       // 모든 페이지가 자동·병렬 실행이면 플레이어가 닿지 않아도 돈다(장면 분위기 이벤트 등) — 상호작용 자리를 요구하지 않는다.
-      const runsUnattended = (event.pages?.length ? event.pages.map((page) => page.trigger.kind) : [event.trigger.kind])
-        .every((kind) => kind === "auto" || kind === "parallel");
-      if (!immobile && (runsUnattended || placement.hasInteractionPosition(event))) continue;
+      // 구역 진입·이탈(locationTransition) 이벤트는 자기 호스트 칸이 아니라 참조 구역(MapNamedLocation) 안 도달 가능 칸으로 발동한다.
+      const pagesOrRoot = event.pages?.length ? event.pages.map((page) => page.trigger) : [event.trigger];
+      const runsUnattended = pagesOrRoot.every((t) => t.kind === "auto" || t.kind === "parallel");
+      const hasReachableLocation = pagesOrRoot.some((t) => {
+        if (t.kind !== "locationTransition") return false;
+        const loc = (map.locations ?? []).find((l) => l.id === t.locationId);
+        return loc ? placement.hasReachableLocationCell(loc, event.id) : false;
+      });
+      const locationOnly = pagesOrRoot.every((t) => t.kind === "locationTransition");
+      const reachable = runsUnattended || hasReachableLocation || (!locationOnly && placement.hasInteractionPosition(event));
+      if (!immobile && reachable) continue;
       issues.push({
         severity: "warning",
         code: immobile ? "event-immobile" : "event-unreachable",
@@ -1187,10 +1196,6 @@ function checkSystemOptInConsistency(project: Project, issues: LintIssue[]): voi
   const actionCombatMaps = maps.filter((m) => m.actionCombat === true);
  const timeEnabled = system.timeSystem?.enabled === true;
 
-  // 0. 장르 잠금 위반 — 잠금을 켠 뒤 허용 밖 칩셋으로 생긴/바뀐 맵(조수 경로는 거부하지만 손 편집·옛 도구 경로는 못 막는다). 잠금 이전부터 있던 맵은 경고하지 않는다.
-  for (const violation of genreLockViolations(project).filter((entry) => !entry.preexisting)) {
-    issues.push({ severity: "warning", code: "opt-in:genre-lock-violation", mapId: violation.mapId, message: `맵 ${violation.mapId}「${violation.mapName}」이 장르 잠금 밖 칩셋(${violation.tilesetId})을 씁니다 — 허용 계열은 check_genre_lock 로 확인하세요.` });
-  }
   // 오프닝에서 캐릭터를 그림 레이어로 걷게 했다 — 엔진 무대(author_opening_stage)로 할 일이다(오너 2026-11-05).
   for (const walker of openingPictureWalkers(project)) {
     issues.push({ severity: "warning", code: OPENING_PICTURE_WALKERS_CODE, message: `오프닝 장면 ${walker.sceneId} 이 캐릭터를 그림 레이어(${walker.layerIds.join(", ")})로 걷게 합니다 — 실제 맵 위 엔진 무대(author_opening_stage)로 연출하세요.` });
@@ -1247,6 +1252,18 @@ function checkSystemOptInConsistency(project: Project, issues: LintIssue[]): voi
   // 11. action combat maps but system switch off
   if (actionCombatMaps.length > 0 && system.actionCombat?.enabled !== true) {
     issues.push({ severity: "warning", code: "opt-in:action-combat-map-without-system", message: "맵이 액션 전투를 켰으나 시스템 스위치가 꺼져 무시됩니다." });
+  }
+  // 11b. actionCombat + fieldCommand collision on the same map
+  for (const m of maps) {
+    const fcActive = m.fieldCommandPreset ? m.fieldCommandPreset !== "off" : system.fieldCommand?.enabled === true;
+    const acActive = m.actionCombat === true && system.actionCombat?.enabled === true;
+    if (fcActive && acActive) {
+      issues.push({
+        severity: "warning",
+        code: "opt-in:combat-engine-conflict",
+        message: `맵 '${m.name}' 에 실시간 액션 전투와 현장 커맨드 전투가 동시에 켜져 있습니다(전투 이벤트는 현장 커맨드로, 필드 스폰 접촉은 액션 전투로 갈립니다).`,
+      });
+    }
   }
   // 12. craftRecipes but no calling commands
   if ((system.craftRecipes ?? []).length > 0 && craftRecipeCalls === 0) {

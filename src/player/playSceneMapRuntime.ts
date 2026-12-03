@@ -88,6 +88,9 @@ import { applyMapDefaultLighting } from "@/project/lightingRules";
 import { initializeFieldSpawnsForScene } from "@/player/playSceneFieldSpawns";
 import { renderFarmOverlays } from "@/player/playSceneFarming";
 import { renderPlaceableOverlays, syncForageWarnings } from "@/player/playScenePlaceables";
+import { renderPlaySceneSignboards } from "@/player/playSceneSignboards";
+import { runtimeUiLocale } from "@/player/runtimeUiStrings";
+import type { SupportedLocale } from "@/i18n/locale";
 import { eventMayMatchTrigger, initialRuntimeEventPositions,
 runtimeEventViewsForMap,
 type RuntimeEventView, } from "@/project/runtimeEventState"
@@ -123,6 +126,8 @@ interface RenderedTileImage {
 
 /** root display list 에 올린 솔리드 upper 가구 — container removeAll 대상이 아니라 직접 destroy. */
 const rootYSortTiles = new WeakMap<object, Set<RenderedTileImage>>();
+/** 상층(건물·나무·기물) 타일 이미지의 `(칸:슬롯:타일ID)` 식별키 — 모드7 2.5D 입체 팝업이 대체한 파트만 메인 카메라에서 가린다. */
+const upperTileRenderKey = new WeakMap<object, string>();
 const tileWindows = new WeakMap<object, { sync(view: CullViewport): void }>();
 const tileCaptures = new WeakMap<object, RenderedTileImage[]>();
 interface TileAnimationState {
@@ -156,6 +161,7 @@ interface TileLayerSignature {
   readonly relief: number;
   readonly overlays: string;
   readonly crops: unknown;
+  readonly signLocale: SupportedLocale;
 }
 
 const tileLayerSignatures = new WeakMap<object, TileLayerSignature>();
@@ -311,7 +317,15 @@ export function renderTiles<
     renderEventLayer(scene);
     return;
   }
+  const tileContentChanged =
+    !previous
+    || previous.map !== signature.map
+    || previous.tileset !== signature.tileset
+    || previous.textureKey !== signature.textureKey
+    || previous.tilesHash !== signature.tilesHash
+    || previous.relief !== signature.relief;
   tileLayerSignatures.set(host, signature);
+  if (tileContentChanged) bumpMapTileContentRevision(host);
   invalidateSunlight(scene);
   bumpPerfCounter(scene, "tileRebuilds");
   scene.tileLayer.removeAll(true);
@@ -361,9 +375,12 @@ export function renderTiles<
       renderTile(drawingScene, tileset, x, y, map.lowerTiles[index], "lower", pass);
       renderRawTile(drawingScene, tileset, x, y, layerTileAt(map, 2, index), "lower", OVERLAY_LAYER_DEPTH_OFFSET, pass);
     }
-    renderTile(drawingScene, tileset, x, y, map.upperTiles[index], "upper", pass);
-    for (const tile of tileStackAt(map, "upper", index)) renderTile(drawingScene, tileset, x, y, tile, "upper", pass);
-    renderRawTile(drawingScene, tileset, x, y, layerTileAt(map, 4, index), "upper", OVERLAY_LAYER_DEPTH_OFFSET, pass);
+    renderTile(drawingScene, tileset, x, y, map.upperTiles[index], "upper", pass, "u3");
+    const upperStack = tileStackAt(map, "upper", index);
+    for (let stackIdx = 0; stackIdx < upperStack.length; stackIdx += 1) {
+      renderTile(drawingScene, tileset, x, y, upperStack[stackIdx]!, "upper", pass, `s${stackIdx}`);
+    }
+    renderRawTile(drawingScene, tileset, x, y, layerTileAt(map, 4, index), "upper", OVERLAY_LAYER_DEPTH_OFFSET, pass, "u4");
   };
   // The real runtime has a camera and flat Phaser lists. Minimal render oracles
   // without a camera keep the complete-map path.
@@ -393,7 +410,7 @@ export function renderTiles<
           leaders = new Map();
           for (const images of resident.cells.values()) for (const image of images) {
             const animation = (image as RenderedEventSprite).anims as TileAnimationState | undefined;
-            if (image.visible !== false && animation?.currentAnim) leaders.set(animation.currentAnim.key, animation);
+            if (image.visible !== false && animation?.currentAnim) leaders.set(tileAnimationLeaderKey(animation.currentAnim.key), animation);
           }
           tileAnimationLeaders.set(host, leaders);
         }
@@ -434,6 +451,10 @@ export function renderTiles<
   }
   renderFarmOverlays(scene, store.getCurrent().database.crops ?? []);
   renderPlaceableOverlays(scene);
+  renderPlaySceneSignboards(scene, tileset, pass.textureKey, (image) => {
+    bumpPerfCounter(scene, "tileObjectsCreated");
+    trackRootYSortTile(scene, image);
+  });
   renderEvents(scene);
 }
 
@@ -444,6 +465,15 @@ function bumpTileWindowRevision(host: object): void {
 /** 타일 창/렌더가 갱신될 때마다 단조 증가하는 리비전(문 가림 등 타일 의존 패스의 불필요한 매 프레임 스캔 방지). */
 export function tileWindowRevision(host: object): number {
   return tileWindowRevisions.get(host) ?? 0;
+}
+
+const mapTileContentRevisions = new WeakMap<object, number>();
+function bumpMapTileContentRevision(host: object): void {
+  mapTileContentRevisions.set(host, (mapTileContentRevisions.get(host) ?? 0) + 1);
+}
+/** 맵 타일 내용(changeTile·맵 교체·타일셋·높이지형)이 바뀔 때만 증가하는 리비전(카메라 스트리밍은 증가하지 않음). */
+export function mapTileContentRevision(host: object): number {
+  return mapTileContentRevisions.get(host) ?? 0;
 }
 
 /** Called before culling, including after camera jumps, zoom and resize. */
@@ -457,6 +487,7 @@ export function releaseRuntimeTileWindow(host: object): void {
   tileAnimationLeaders.delete(host);
   rootYSortTiles.delete(host);
   tileLayerSignatures.delete(host);
+  mapTileContentRevisions.delete(host);
   resetCullableTiles(host);
 }
 
@@ -466,19 +497,27 @@ function trackMapTile(host: object, image: RenderedTileImage, x: number, y: numb
   else trackCullableTile(host, image, x, y);
 }
 
+const STRIP_PHASE_KEY = /:uploaded_tiles_\d+(?:_t\d+)?_(\d+)_(\d+(?:\.\d+)?)$/u;
+
+function tileAnimationLeaderKey(key: string): string {
+  const match = STRIP_PHASE_KEY.exec(key);
+  return match ? `strip_phase:${match[1]}_${match[2]}` : key;
+}
+
 function playTileAnimation<T extends RenderedEventSprite>(host: object, sprite: T, key: string): T {
   const owner = (sprite as unknown as { scene?: Pick<Phaser.Scene, "anims" | "textures"> }).scene;
   if (owner) ensureTilesetStripAnimation(owner, key);
   sprite.play(key);
   const leaders = tileAnimationLeaders.get(host);
   const animation = sprite.anims as TileAnimationState | undefined;
-  const leader = leaders?.get(key);
+  const leaderKey = tileAnimationLeaderKey(key);
+  const leader = leaders?.get(leaderKey);
   if (animation && animation.currentAnim && leader?.currentAnim && leader.getProgress && animation.setProgress) {
     animation.forward = leader.forward;
     animation.setProgress(leader.getProgress());
     animation.accumulator = leader.accumulator;
     animation.nextTick = leader.nextTick;
-  } else if (animation && animation.currentAnim) leaders?.set(key, animation);
+  } else if (animation && animation.currentAnim) leaders?.set(leaderKey, animation);
   return sprite;
 }
 
@@ -505,6 +544,7 @@ function tileLayerSignature<TImage extends RenderedTileImage, TSprite extends Re
     relief: reliefSignature(map.relief),
     overlays: mapOverlaysSignature(map.id, session),
     crops: project.database.crops,
+    signLocale: runtimeUiLocale(project),
   };
 }
 
@@ -543,6 +583,7 @@ function sameTileLayerSignature(left: TileLayerSignature, right: TileLayerSignat
     && left.relief === right.relief
     && left.overlays === right.overlays
     && left.crops === right.crops
+    && left.signLocale === right.signLocale
   );
 }
 
@@ -655,6 +696,32 @@ export function rootYSortTileImagesAt(scene: object & { sceneHost?: object }, x:
   return out;
 }
 
+/**
+ * 모드7 비행 시점에서 입체 2.5D 빌보드로 대체된 상층 타일 파트만 메인 카메라에서 숨기거나 복원한다.
+ * 같은 칸의 평면 그림자 등 대체되지 않은 다른 상층 파트는 그대로 유지한다.
+ */
+export function setUpperStructureCellsCameraHidden(
+  scene: { sceneHost?: object; upperTileLayer?: { readonly list?: readonly unknown[] } },
+  cameraId: number,
+  hiddenTileKeys: ReadonlySet<string>,
+  hide: boolean,
+): void {
+  const apply = (obj: unknown): void => {
+    if (!obj || typeof obj !== "object") return;
+    const key = upperTileRenderKey.get(obj);
+    if (key === undefined) return;
+    if (hide && !hiddenTileKeys.has(key)) return;
+    const go = obj as { cameraFilter?: number };
+    if (typeof go.cameraFilter !== "number") return;
+    if (hide) go.cameraFilter |= cameraId;
+    else go.cameraFilter &= ~cameraId;
+  };
+  const upperList = scene.upperTileLayer?.list;
+  if (upperList) for (const item of upperList) apply(item);
+  const rootSet = rootYSortTiles.get(scene.sceneHost ?? scene);
+  if (rootSet) for (const item of rootSet) apply(item);
+}
+
 function trackRootYSortTile<TImage extends RenderedTileImage, TSprite extends RenderedEventSprite>(
   scene: RenderTilesSceneContext<TImage, TSprite>,
   image: RenderedTileImage,
@@ -688,6 +755,7 @@ function placeMapTileImage<TImage extends RenderedTileImage, TSprite extends Ren
   layer: "lower" | "upper",
   depthOffset: number,
   pass: TileRenderPass,
+  upperSlot?: string,
 ): void {
   const aboveTile = layer === "upper" && cachedTileValue(pass.above, tile, () => isAlwaysAboveCharacterUpperTile(tileset, tile));
   // 벽면 기물(엘리베이터 문·벽에 박힌 문틀): ★ 이어도 막힌 칸에 얹혀 있고 바로 아래가 밟는 칸(문턱)이면 그 앞에 선 사람의
@@ -696,6 +764,7 @@ function placeMapTileImage<TImage extends RenderedTileImage, TSprite extends Ren
   // 막힌 가구 위 ★(계산대 위 단말 등)도 같은 규칙 — 그 칸은 아무도 밟지 못하니 늘 위에 둘 까닭이 없고, 남쪽 칸 사람 머리를 덮는다.
   const wallFace = aboveTile && (isWallFaceCell(scene.map, tileset, x, y) || starRestsOnSolidFurniture(scene.map, tileset, x, y));
   const alwaysAbove = aboveTile && !wallFace;
+  if (layer === "upper" && upperSlot) upperTileRenderKey.set(image, `${y * scene.map.width + x}:${upperSlot}:${tile}`);
   bumpPerfCounter(scene, "tileObjectsCreated");
   image.setOrigin(0, 0);
   applyTileDepth(pass.size, image, tileset, tile, y, layer, depthOffset);
@@ -769,12 +838,13 @@ function renderTile<TImage extends RenderedTileImage, TSprite extends RenderedEv
   tile: number,
   layer: "lower" | "upper",
   pass: TileRenderPass,
+  upperSlot?: string,
 ): void {
   if (tile < 0) return;
   const textureKey = pass.textureKey;
   // 호수 쿼터 렌더 — 물 블록 배치가 동일한 실내 타일 그림판도 포함.
   if (pass.quarters && cachedTileValue(pass.lakes, tile, () => isLakeAutotileTile(tile, tileset))) {
-    renderLakeAutotile(scene, tileset, textureKey, x, y, layer, pass);
+    renderLakeAutotile(scene, tileset, textureKey, x, y, layer, pass, upperSlot);
     return;
   }
   if (layer === "lower" && pass.quarters) {
@@ -792,7 +862,7 @@ function renderTile<TImage extends RenderedTileImage, TSprite extends RenderedEv
     const backing = scene.add.image(x * pass.size, y * pass.size, textureKey, `tile_${backingTile}`);
     placeMapTileImage(scene, backing, tileset, backingTile, x, y, layer, 0, pass);
   }
-  renderRawTile(scene, tileset, x, y, tile, layer, 0, pass);
+  renderRawTile(scene, tileset, x, y, tile, layer, 0, pass, upperSlot);
 }
 
 /**
@@ -808,6 +878,7 @@ function renderRawTile<TImage extends RenderedTileImage, TSprite extends Rendere
   layer: "lower" | "upper",
   depthOffset: number,
   pass: TileRenderPass,
+  upperSlot?: string,
 ): void {
   if (tile < 0) return;
   const textureKey = pass.textureKey;
@@ -819,7 +890,7 @@ function renderRawTile<TImage extends RenderedTileImage, TSprite extends Rendere
   const image = animationKey
     ? playTileAnimation(rootYSortHost(scene), scene.add.sprite(x * size, y * size, textureKey, `tile_${tile}`), animationKey)
     : scene.add.image(x * size, y * size, textureKey, `tile_${tile}`);
-  placeMapTileImage(scene, image, tileset, tile, x, y, layer, depthOffset, pass);
+  placeMapTileImage(scene, image, tileset, tile, x, y, layer, depthOffset, pass, upperSlot);
 }
 
 /**
@@ -859,6 +930,7 @@ function renderLakeAutotile<TImage extends RenderedTileImage, TSprite extends Re
   y: number,
   layer: "lower" | "upper",
   pass: TileRenderPass,
+  upperSlot?: string,
 ): void {
   for (const part of lakeAutotileQuarterSources(scene.map, x, y, tileset)) {
     const animationKey = quarterAnimationKey(textureKey, part.tile, part.quarter);
@@ -867,7 +939,7 @@ function renderLakeAutotile<TImage extends RenderedTileImage, TSprite extends Re
       ? playTileAnimation(rootYSortHost(scene), scene.add.sprite(x * pass.size + part.offsetX, y * pass.size + part.offsetY, textureKey, frameName), animationKey)
       : scene.add.image(x * pass.size + part.offsetX, y * pass.size + part.offsetY, textureKey, frameName);
     // 쿼터 소스는 맵 셀 좌표 기준 depth 를 공유한다.
-    placeMapTileImage(scene, image, tileset, part.tile, x, y, layer, 0, pass);
+    placeMapTileImage(scene, image, tileset, part.tile, x, y, layer, 0, pass, upperSlot);
   }
 }
 
@@ -1217,6 +1289,7 @@ function runtimeStateSnapshot(scene: PlaySceneContext): RuntimeStateSnapshot {
     player: { x: scene.tileX, y: scene.tileY },
     switches: scene.session.switches,
     variables: scene.session.variables,
+    stringVariables: scene.session.stringVariables,
     timers: scene.session.timers,
     timerActive: runtimeTimerActivity(scene.runtimeTimers),
     flags: scene.session.flags,
@@ -1385,4 +1458,5 @@ export function applyMapOverrides(scene: PlaySceneContext): void {
   if (!scene.session.mapOverrides[scene.getMapId()]) return;
   invalidateTilePassabilityComponents(scene.map);
   applyRuntimeMapOverrides(scene.map, scene.session, standGroundCoverTile(store.getCurrent().tilesets[scene.map.tilesetId]));
+  bumpMapTileContentRevision(scene);
 }

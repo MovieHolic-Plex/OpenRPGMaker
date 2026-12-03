@@ -380,7 +380,7 @@ function endingFigure(project: Project, face: FaceGraphic, role: "hero" | "partn
   const figure = textNode("div", `ending-cg-figure ending-cg-${role}`, "");
   figure.dataset.testid = `ending-cg-${role}`;
   figure.dataset.resourceId = face.resourceId;
-  figure.dataset.portraitRender = sharedPortraitRendering(face.resourceId);
+  figure.dataset.portraitRender = sharedPortraitRendering(face.resourceId, project.system.portraitStyle);
   figure.style.backgroundImage = `url("${url}")`;
   return figure;
 }

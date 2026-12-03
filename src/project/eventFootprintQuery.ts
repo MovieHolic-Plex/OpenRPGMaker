@@ -73,19 +73,57 @@ export function eventAtPoint(map: GameMap, x: number, y: number): GameEvent | un
   return findEventCoveringPoint(map.events, x, y);
 }
 
-/** 몸 사각이 겹치는 이벤트 쌍 — 겹침 경고·lint 가 같은 판정식을 쓴다. */
+/** 몸 사각이 겹치는 이벤트 쌍 — 겹침 경고·lint 가 같은 판정식을 쓴다. 공간 해시로 O(E) 처리. */
 export function overlappingEventPairs(
   events: readonly GameEvent[]
 ): { readonly a: GameEvent; readonly b: GameEvent }[] {
+  const n = events.length;
+  if (n < 2) return [];
   const rects = events.map((event) => ({ event, rect: eventBodyRect(event) }));
-  const pairs: { readonly a: GameEvent; readonly b: GameEvent }[] = [];
-  for (let i = 0; i < rects.length; i += 1) {
-    for (let j = i + 1; j < rects.length; j += 1) {
-      const left = rects[i];
-      const right = rects[j];
-      if (!left || !right) continue;
-      if (rectsOverlap(left.rect, right.rect)) pairs.push({ a: left.event, b: right.event });
+  // 이벤트 수가 적으면 단순 이중 루프가 오버헤드가 더 작다.
+  if (n <= 24) {
+    const pairs: { readonly a: GameEvent; readonly b: GameEvent }[] = [];
+    for (let i = 0; i < n; i += 1) {
+      const left = rects[i]!;
+      for (let j = i + 1; j < n; j += 1) {
+        const right = rects[j]!;
+        if (rectsOverlap(left.rect, right.rect)) pairs.push({ a: left.event, b: right.event });
+      }
+    }
+    return pairs;
+  }
+  const buckets = new Map<string, number[]>();
+  const seenPairs = new Set<number>();
+  const rawPairs: Array<readonly [number, number]> = [];
+  for (let i = 0; i < n; i += 1) {
+    const { rect } = rects[i]!;
+    const minY = Math.floor(rect.top);
+    const maxY = Math.floor(rect.bottom);
+    const minX = Math.floor(rect.left);
+    const maxX = Math.floor(rect.right);
+    for (let y = minY; y <= maxY; y += 1) {
+      for (let x = minX; x <= maxX; x += 1) {
+        const key = `${x},${y}`;
+        let list = buckets.get(key);
+        if (!list) {
+          list = [i];
+          buckets.set(key, list);
+          continue;
+        }
+        for (let k = 0; k < list.length; k += 1) {
+          const prev = list[k]!;
+          const pairKey = prev * n + i;
+          if (!seenPairs.has(pairKey)) {
+            seenPairs.add(pairKey);
+            if (rectsOverlap(rects[prev]!.rect, rect)) {
+              rawPairs.push([prev, i]);
+            }
+          }
+        }
+        list.push(i);
+      }
     }
   }
-  return pairs;
+  rawPairs.sort((p1, p2) => p1[0] - p2[0] || p1[1] - p2[1]);
+  return rawPairs.map(([i, j]) => ({ a: rects[i]!.event, b: rects[j]!.event }));
 }

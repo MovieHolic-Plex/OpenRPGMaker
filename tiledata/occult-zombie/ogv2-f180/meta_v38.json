@@ -1,0 +1,206 @@
+[
+  {
+    "id": "oz-f18-prop-siren-speaker-tower",
+    "name": "재난 경보 확성기 철탑",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 4,
+    "tags": [
+      "occult-zombie",
+      "tall_furniture",
+      "siren",
+      "speaker-tower",
+      "emergency-broadcast",
+      "civil-defense",
+      "quarantine"
+    ],
+    "description": "상단 적색 점멸 경광등과 4방향 리플렉스 혼 확성기, 경사 태양광 패널, 하단 제어함과 황흑 안전 기단을 갖춘 재난 경보 확성기 철탑."
+  },
+  {
+    "id": "oz-f18-prop-biohazard-drum-pallet",
+    "name": "생물재해 밀봉 드럼통 팔레트",
+    "type": "container",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "container",
+      "biohazard",
+      "drum",
+      "barrel",
+      "pallet",
+      "quarantine"
+    ],
+    "description": "목재 팔레트 위에 오렌지 라쳇 벨트로 결박된 황색·암청색 밀봉 생물재해 드럼통 4기와 무문자 기하 삼엽(트레포일) 경고 표식."
+  },
+  {
+    "id": "oz-f18-prop-quarantine-triage-cot",
+    "name": "야외 방역 간이 침상·링거",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "low_furniture",
+      "triage",
+      "cot",
+      "iv-stand",
+      "medical",
+      "quarantine"
+    ],
+    "description": "접이식 올리브 캔버스 야전 간이 침상과 스테인리스 링거 폴대·수액팩, 에메랄드 그린 십자(적색 0화소) 구급 케이스."
+  },
+  {
+    "id": "oz-f18-prop-abandoned-luggage-pile",
+    "name": "피난민 방치 캐리어·배낭 더미",
+    "type": "small_prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "small_prop",
+      "luggage",
+      "suitcase",
+      "backpack",
+      "evacuation",
+      "clutter"
+    ],
+    "description": "긴급 대피 중 거리에 버려진 하드쉘 롤링 캐리어, 반쯤 열린 소형 수트케이스, 침낭 매트 결속 등산 배낭과 쏟아진 생수·손전등 더미."
+  },
+  {
+    "id": "oz-f18-prop-convenience-parasol-set",
+    "name": "편의점 야외 파라솔 플라스틱 테이블",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "low_furniture",
+      "convenience-store",
+      "parasol",
+      "plastic-table",
+      "outdoor-seating",
+      "street"
+    ],
+    "description": "청백 스트라이프 8각 편의점 야외 파라솔과 컵라면이 놓인 원형 플라스틱 테이블, 포개진 파란 의자 및 옆으로 쓰러진 플라스틱 의자."
+  },
+  {
+    "id": "oz-f18-prop-lpg-gas-cylinder-rack",
+    "name": "식당 외벽 프로판 가스통 케이지",
+    "type": "container",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "container",
+      "lpg",
+      "gas-cylinder",
+      "cage",
+      "alley",
+      "exterior"
+    ],
+    "description": "함석 빗물 가림막 철망 케이지 안에 쇠사슬과 자물쇠로 고정된 50kg 회색 LPG 가스통 한 쌍과 동관 자동절체 매니폴드 밸브."
+  },
+  {
+    "id": "oz-f18-prop-ac-outdoor-stack",
+    "name": "상가 외벽 에어컨 실외기 3단",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "tall_furniture",
+      "air-conditioner",
+      "condenser",
+      "alley",
+      "commercial",
+      "exterior"
+    ],
+    "description": "골목 앵글 철제 브래킷 선반에 3단으로 적층 설치된 녹슨 상가 에어컨 실외기 팬 유닛과 보온 냉매 배관·드레인 호스 다발."
+  },
+  {
+    "id": "oz-f18-prop-missing-flyer-board",
+    "name": "실종자 전단 붙은 거리 게시판",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "low_furniture",
+      "bulletin-board",
+      "missing-flyers",
+      "notice-board",
+      "outbreak",
+      "street"
+    ],
+    "description": "청록 지붕 동네 철제 게시판 가득 겹겹이 핀으로 꽂힌 무문자 실루엣 사진·색지 전단들과 바닥에 흩날린 종이 조각."
+  },
+  {
+    "id": "oz-f18-prop-subway-turnstile-row",
+    "name": "지하철 개찰구 게이트열",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "low_furniture",
+      "subway",
+      "turnstile",
+      "metro-gate",
+      "transit",
+      "quarantine"
+    ],
+    "description": "시안·적색 무문자 LED 카드 단말기를 갖춘 브러시드 스테인리스 한국 지하철 개찰구 4기 3통로(정상 플랩·강제 파손 플랩·삼각대 바)."
+  },
+  {
+    "id": "oz-f18-prop-fire-hydrant-hose",
+    "name": "소화전과 풀린 소방호스",
+    "type": "small_prop",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "small_prop",
+      "fire-hydrant",
+      "firehose",
+      "traffic-cone",
+      "disaster",
+      "street"
+    ],
+    "description": "균열 간 콘크리트 보도 위 적색 지상식 소화전과 황동 커플링에서 구불구불 풀려 나온 캔버스 소방호스·관창, 주황 라바콘."
+  },
+  {
+    "id": "oz-f18-prop-manhole-steam-barricade",
+    "name": "열린 맨홀과 안전 펜스",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "low_furniture",
+      "manhole",
+      "sewer",
+      "safety-barricade",
+      "miasma",
+      "street"
+    ],
+    "description": "무거운 주철 뚜껑이 옆으로 밀려 열린 하수구 맨홀 수직구와 접이식 황흑 안전 펜스, 아래에서 피어오르는 어두운 불길한 독기."
+  },
+  {
+    "id": "oz-f18-prop-crow-dead-tree",
+    "name": "까마귀 앉은 고사목",
+    "type": "organic",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "occult-zombie",
+      "organic",
+      "dead-tree",
+      "crow",
+      "geumjul",
+      "occult",
+      "outdoor"
+    ],
+    "description": "뒤틀린 옹이 줄기에 해진 새끼 금줄과 한지 조각이 감겨 있고, 앙상한 가지마다 검은 까마귀 네 마리가 내려앉은 불길한 고사목."
+  }
+]

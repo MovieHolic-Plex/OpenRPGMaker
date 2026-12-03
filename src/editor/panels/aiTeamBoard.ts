@@ -56,6 +56,7 @@ export function createTeamBoard(initial: TeamBoardState, options: { externalRevi
   } else root.append(head, list, foot);
 
   const activity = createActivityView();
+  activity.root.dataset.workActivity = "true";
   root.prepend(activity.root);
   root.dataset.activityBoard = "true";
   details.hidden = true; head.hidden = true; list.hidden = true;
@@ -86,26 +87,36 @@ export function createTeamBoard(initial: TeamBoardState, options: { externalRevi
   const updateTotals = (state: TeamBoardState): void => {
     const sum = teamBoardTotals(state);
     const elapsed = Math.round((Date.now() - startedAt) / 1000);
-    totals.textContent = sum.agents > 0
+    const next = sum.agents > 0
       ? `에이전트 ${sum.agents}${sum.running ? ` (${sum.running} 실행 중)` : ""} · 툴 ${sum.toolCalls}${sum.toolErrors ? ` (실패 ${sum.toolErrors})` : ""} · ${elapsed}초`
       : `${elapsed}초`;
+    if (totals.textContent !== next) totals.textContent = next;
   };
+  let lastFootSignature = "";
+  let lastFootReview: TeamBoardReview | null = null;
   const update = (state: TeamBoardState): void => {
     activity.update(state.trace);
-    root.dataset.phase = state.phase;
-    root.className = `ai-team-board${compact ? " is-compact" : ""} is-${PHASE_TONE[state.phase]}`;
-    phase.textContent = state.phase;
+    if (root.dataset.phase !== state.phase) root.dataset.phase = state.phase;
+    const nextClass = `ai-team-board${compact ? " is-compact" : ""} is-${PHASE_TONE[state.phase]}`;
+    if (root.className !== nextClass) root.className = nextClass;
+    if (phase.textContent !== state.phase) phase.textContent = state.phase;
     updateTotals(state);
     const errors = teamBoardTotals(state).toolErrors;
     const findings = state.agents.reduce((count, agent) => count + (agent.review && !agent.review.ok ? Math.max(1, agent.review.findings.length) : 0), 0);
-    summaryLabel.textContent = ["작업 기록", errors ? `도구 오류 ${errors}건` : "", findings ? `검토 지적 ${findings}건` : ""].filter(Boolean).join(" · ");
+    const nextSummary = ["작업 기록", errors ? `도구 오류 ${errors}건` : "", findings ? `검토 지적 ${findings}건` : ""].filter(Boolean).join(" · ");
+    if (summaryLabel.textContent !== nextSummary) summaryLabel.textContent = nextSummary;
     // Permanently hidden legacy rows have no surface; ActivityView owns the receipts.
+    const level = getActivityLevel();
+    const showReview = state.phase === "검토 대기" && Boolean(review) && !options.externalReview;
+    const footSignature = JSON.stringify([state.report, state.error, showReview, state.reviewChips, !compact ? state.applied : null, level]);
+    if (footSignature === lastFootSignature && review === lastFootReview) return;
+    lastFootSignature = footSignature;
+    lastFootReview = review;
     const footParts: HTMLElement[] = [];
     if (state.report) footParts.push(el("p", { class: "ai-team-report", text: state.report, dataset: { testid: "ai-team-report" } }));
     if (state.error) footParts.push(el("p", { class: "ai-team-error", text: state.error }));
-    if (state.phase === "검토 대기" && review && !options.externalReview) footParts.push(reviewBlock(state));
+    if (showReview) footParts.push(reviewBlock(state));
     if (state.applied && !compact) footParts.push(el("p", { class: "ai-team-applied", text: state.applied, dataset: { testid: "ai-team-applied" } }));
-    const level = getActivityLevel();
     for (const part of footParts) if (part.classList.contains("ai-team-report") || part.classList.contains("ai-team-applied")) part.hidden = level === "none" || level === "brief";
     if (footParts.length > 0) { foot.replaceChildren(...footParts); foot.removeAttribute("hidden"); }
     else { foot.replaceChildren(); foot.setAttribute("hidden", ""); }

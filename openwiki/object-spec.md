@@ -13,7 +13,7 @@
 | 킷 ↔ 설명서 | `src/project/objectSpecKits.ts` | `objectSpecOfKit`(정식 spec → 공방 옛 태그), `specFromLegacyWorkshopTags`, `migrateLegacyWorkshopKit` |
 | 정본 자리 | `SectionStructureKitDef.spec` (`src/project/types/base.ts`) | 기물이 속한 타일셋의 구조 킷 |
 | 스토어 팩 | `StorePackContent.objects[]` (`src/assetStore/format.ts`) = `{tileset, kit, spec}` | `buildPack` 이 킷 spec 에서 만든다(`packObjects`). 넣을 때 킷에 spec 이 없으면 목록에서 붙인다 |
-| object-gen | `schema/objectspec.v1.schema.json`, `types/objectspec.ts`, `objectgen/spec.py` | 같은 계약. 필드를 바꾸면 이쪽과 같이 고친다(tile-gen 사본은 2026-10-21 지형 전환 때 지웠다) |
+| object-gen(외부 비공개 저장소 `MovieHolic-Plex/object-gen`) | `schema/objectspec.v1.schema.json`, `types/objectspec.ts`, `objectgen/spec.py` (외부 레포 경로) | 같은 계약. 필드를 바꾸면 이쪽과 같이 고친다(tile-gen 사본은 2026-10-21 지형 전환 때 지웠다) |
 
 ## 규칙
 
@@ -32,4 +32,15 @@
 
 ## 시험
 
-`test/objectSpec.test.ts` — 검사, 옛 태그 → 설명서, 공방 굽기 spec, 팩 목록·매니페스트 검사.
+`test/projectSuite12.test.ts` (`describe("objectSpec")`) — 검사, 옛 태그 → 설명서, 공방 굽기 spec, 팩 목록·매니페스트 검사.
+
+## 구조 킷 의미 좌표(`parts`) · 통행성(`★`) 매핑 (2026-11-30)
+
+비-1×1 건물·기물·나무의 **문·상호작용 위치**와 **뒤로 통과하는 상층(★)** 은 새 포맷을 만들지 않고 기존 두 정본에 그대로 올린다.
+
+| 층 | 정본 위치 | 규약 |
+|---|---|---|
+| 통행성·상층(★) | `tileset.passability` + `tileset.priority` (`passageMarkForTile`) | `ObjectSpecV1.passage` 와 같은 4글자: `.` 밟음(○) · `X` 막힘(×) · `*` 캐릭터 위 렌더 뒤로 통과(★ — 나무 수관·지붕 처마) · ` ` 빈 칸. 런타임(`playSceneMapRuntime.ts`)은 `★` 상층 타일을 `scene.upperTileLayer` 에 그려 캐릭터를 자연스럽게 덮는다. |
+| 의미 좌표(`parts`) | `SectionStructureKitDef.parts` (`src/project/types/base.ts`) | 상대 좌표 `{ id, kind, dx, dy, w, h, approach?: { dx, dy }, facing?, note? }`. `kind` 는 `entrance`(문 하단 `dy+h-1`), `interact`(카운터 전면·화덕·자판기·간판), `keeper`(점원 자리), `seat`(좌석·침대), `board`(탑승), `sign`, `anchor`, `window`. |
+| 단일 해석기 | `src/project/kitSemantics.ts` | `resolveKitParts`(절대 좌표 + `front` 계산), `kitPassageGrid`, `applyPassageGridToTileset`(공유 타일 보호), `formatNonEntrancePartsNote`. `stamp_tileset_object` · `stamp_object` · `place_object` 가 이 모듈을 통해 `entrances` 와 `parts` 를 함께 반환한다. |
+| Hydrogen 일괄 매핑 CLI | `scripts/content/map-object-semantics.mts` | `gemini-4-hydrogen (medium)` 에 4× 격자+축번호 PNG 를 보내 `oprn-object-semantics/1` `manifest.json` + 4× 오버레이 `review.html` 을 만든다. 예: `bun scripts/content/map-object-semantics.mts --tileset gothic_manor --missing-doors --out /tmp/sem-gothic` (`--trees`, `--kit <id>`, `--dry-inspect` 지원). |

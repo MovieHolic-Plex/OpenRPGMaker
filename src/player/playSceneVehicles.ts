@@ -1,5 +1,6 @@
 // 필드의 탈것: 타기·내리기와 세워 둔 탈것 스프라이트. 통행·착륙·위치 규칙은 project/vehicles.ts.
 // 탑승 중 주인공 그림(playerSpriteResources)과 동료 숨김(playSceneFollowers)은 session.vehicle 에서 파생된다.
+import { isGiantAirshipCharsetTextureKey } from "@/assets/giantAirshipCharsets";
 import { charsetFrameIndex } from "@/assets/easyrpgRtp";
 import { characterSpriteX, characterSpriteY, placeCharacterSprite, updateCharacterDepth } from "@/player/characterDepth";
 import type { Dir } from "@/player/input";
@@ -15,14 +16,17 @@ import { mapTileSize } from "@/project/tileGeometry";
 import {
   airshipCanLand,
   boardedVehicleId,
-  parkedVehicleAt,
+  parkedVehiclesAt,
   setParkedVehicleLocation,
-  vehicleSheet,
+  vehicleCanEnter,
+  vehicleSheetForProject,
   VEHICLE_IDS,
   vehicleCharacterIndex,
   vehicleLocation,
   type VehicleId,
 } from "@/project/vehicles";
+
+const WATERCRAFT_IDS: ReadonlySet<VehicleId> = new Set(["boat", "ship", "raft"]);
 
 type VehicleSprite = Phaser.GameObjects.Sprite;
 const vehicleSprites = new WeakMap<object, Map<VehicleId, VehicleSprite>>();
@@ -41,7 +45,10 @@ export function tryBoardVehicle(scene: PlaySceneContext): boolean {
   if (scene.moving || scene.playerHop || boardedVehicleId(scene.session)) return false;
   const project = store.getCurrent();
   for (const cell of [frontOf(scene), { x: scene.tileX, y: scene.tileY }]) {
-    const id = parkedVehicleAt(project, scene.session, scene.map.id, cell.x, cell.y);
+    // 배·대형선·뗏목은 실제 물 칸에 떠 있을 때만 탈 수 있으며, 같은 칸에 놓인 다른 탈것(예: 비행선)은 건너뛰지 않는다.
+    const id = parkedVehiclesAt(project, scene.session, scene.map.id, cell.x, cell.y).find(
+      (candidate) => !WATERCRAFT_IDS.has(candidate) || vehicleCanEnter(project, scene.map, candidate, cell.x, cell.y),
+    );
     if (!id) continue;
     const parked = scene.session.vehicle?.positions?.[id];
     scene.session.vehicle = { ...(scene.session.vehicle ?? {}), boardedId: id };
@@ -99,7 +106,8 @@ export function syncVehicleSprites(scene: PlaySceneContext): void {
       sprites.delete(id);
       sprite = undefined;
     }
-    if (!location || location.mapId !== scene.map.id || !scene.textures.exists(vehicleSheet(id).textureKey)) {
+    const sheet = vehicleSheetForProject(project, id);
+    if (!location || location.mapId !== scene.map.id || !scene.textures.exists(sheet.textureKey)) {
       sprite?.destroy();
       sprites.delete(id);
       continue;
@@ -108,15 +116,18 @@ export function syncVehicleSprites(scene: PlaySceneContext): void {
     const x = characterSpriteX(location.x, tileSize);
     const y = characterSpriteY(location.y, tileSize);
     if (!sprite) {
-      sprite = scene.add.sprite(x, y, vehicleSheet(id).textureKey, frame);
+      sprite = scene.add.sprite(x, y, sheet.textureKey, frame);
       placeCharacterSprite(sprite, "same");
       sprites.set(id, sprite);
     } else {
-      sprite.setTexture(vehicleSheet(id).textureKey, frame);
+      sprite.setTexture(sheet.textureKey, frame);
       sprite.setPosition(x, y);
       updateCharacterDepth(sprite, "same");
     }
-    sprite.setScale(mapCharacterScale(sprite.width, tileSize, projectReferenceTileSize(project)) * mapCharacterSizeFactor(scene.map));
+    const scale = isGiantAirshipCharsetTextureKey(sheet.textureKey)
+      ? (tileSize / 16) * mapCharacterSizeFactor(scene.map)
+      : mapCharacterScale(sprite.width, tileSize, projectReferenceTileSize(project)) * mapCharacterSizeFactor(scene.map);
+    sprite.setScale(scale);
   }
 }
 

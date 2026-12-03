@@ -19,37 +19,57 @@ export const ONDEMAND_REPO = "MovieHolic-Plex/OpenRPGMaker";
 // 대사창은 초상을 경로가 아니라 리소스 id(shared-<폴더>-expressions-<bust|full>-<표정>)로 고르고, 얼굴(…-expressions-NN)도
 // 전신 베일 프리셋에서 같은 세트의 전신으로 승격한다(src/player/dialogue.ts promoteFaceToFullPortrait). 그래서 데모가
 // 초상 id 나 얼굴·초상 리소스 id 로 그 세트를 쓰는지 본다. 모든 데모에 실리는 얼굴 카탈로그("assetId")는 쓰임이 아니다.
-const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
 // 세트 안에서도 대사 감정이 자동으로 고르는 다섯 표정(SHARED_PORTRAIT_DIALOGUE_EXPRESSIONS)과 데모가 이름으로 부른 표정만 남긴다.
 // 흉상↔전신은 프리셋이 서로 바꿔 부르므로 두 모양을 함께 남긴다. 나머지는 처음 보일 때 받는다.
 const DIALOGUE_EXPRESSIONS = new Set(["base", "happy", "sad", "angry", "surprised"]);
-// 세트(폴더)마다 데모 글을 두 번만 훑는다. 예전에는 초상 파일(2,685장)마다 약 60MB 데모 글에 정규식 두 개를 새로 만들어 돌려
-// 릴리스 단계가 약 3분 걸렸다(2026-11-25 dev-bottlenecks, v0.419 run 45420794518). 판정은 같다:
-// ① 세트를 쓰는가는 같은 정규식 ② 이름으로 부른 표정은 `<세트>-(bust|full)-<표정>"` 를 한 번에 모아 집합으로 본다(표정에는 " 가 없다).
-const portraitSets = new Map();
-const portraitSetUse = (folder, demos) => {
-  let byText = portraitSets.get(demos);
-  if (!byText) { byText = new Map(); portraitSets.clear(); portraitSets.set(demos, byText); }
-  let use = byText.get(folder);
-  if (!use) {
-    const set = escapeRegExp(`shared-${folder}-expressions`);
-    const used = new RegExp(`${set}-(?:bust|full)-|"(?:face|portrait)[A-Za-z]*Id":"${set}`, "u").test(demos);
-    const named = new Set(used ? [...demos.matchAll(new RegExp(`${set}-(?:bust|full)-([^"]*)"`, "gu"))].map((m) => m[1]) : []);
-    use = { used, named };
-    byText.set(folder, use);
+// 데모 JSON(~60MB)을 폴더 309개·장소 72개마다 반복 스캔(총 ~23GB)하던 20초 병목을 없애고
+// 단일 패스 인덱스로 한 번만 훑는다. 판정은 기존과 100% 동일하다:
+// ① shared-<폴더>-expressions-(bust|full)-<표정>" 또는 "(face|portrait)*Id":"shared-<폴더>-expressions
+// ② assets/region-references/...oprn.json 정확 경로 포함 여부
+const PORTRAIT_EXPRESSION_RE = /shared-((?:(?!shared-)[^"/\\\n\r])+?)-expressions-(?:bust|full)-(?:([^"\n\r]*)"|)/gu;
+const PORTRAIT_FIELD_RE = /"(?:face|portrait)[A-Za-z]*Id":"shared-((?:(?!shared-)[^"/\\\n\r])+?)-expressions/gu;
+const REGION_REF_RE = /assets\/region-references\/[^"\\\n\r]+?\.oprn\.json/gu;
+
+let cachedDemoIndex = null;
+function indexDemoReferences(demos) {
+  if (cachedDemoIndex && cachedDemoIndex.demos === demos) return cachedDemoIndex.index;
+  const portraitFolders = new Map();
+  const regionRefs = new Set();
+  const ensureFolder = (folder) => {
+    let entry = portraitFolders.get(folder);
+    if (!entry) {
+      entry = { used: true, named: new Set() };
+      portraitFolders.set(folder, entry);
+    }
+    return entry;
+  };
+  if (typeof demos === "string" && demos.length > 0) {
+    for (const match of demos.matchAll(PORTRAIT_EXPRESSION_RE)) {
+      const entry = ensureFolder(match[1]);
+      if (match[2] !== undefined) entry.named.add(match[2]);
+    }
+    for (const match of demos.matchAll(PORTRAIT_FIELD_RE)) {
+      ensureFolder(match[1]);
+    }
+    for (const match of demos.matchAll(REGION_REF_RE)) {
+      regionRefs.add(match[0]);
+    }
   }
-  return use;
-};
+  const index = { portraitFolders, regionRefs };
+  cachedDemoIndex = { demos, index };
+  return index;
+}
+
 const portraitUsedByDemo = (rel, demos) => {
   const [, , , folder = "", file = ""] = rel.split("/");
-  const use = portraitSetUse(folder, demos);
-  if (!use.used) return false;
+  const use = indexDemoReferences(demos).portraitFolders.get(folder);
+  if (!use) return false;
   const expression = file.replace(/^(?:bust|full)-/u, "").replace(/\.png$/u, "");
   return DIALOGUE_EXPRESSIONS.has(expression) || use.named.has(expression);
 };
 export const ONDEMAND_RULES = [
   { prefix: "assets/shared/portraits/", match: (rel) => rel.endsWith(".png"), usedByDemo: portraitUsedByDemo },
-  { prefix: "assets/region-references/", match: (rel) => rel.endsWith(".oprn.json"), usedByDemo: (rel, demos) => demos.includes(rel) },
+  { prefix: "assets/region-references/", match: (rel) => rel.endsWith(".oprn.json"), usedByDemo: (rel, demos) => indexDemoReferences(demos).regionRefs.has(rel) },
 ];
 
 function arg(name, fallback) {
@@ -96,19 +116,29 @@ function demoText(distDir) {
 export function planOnDemand({ distDir, blobs, demos }) {
   const moved = [];
   const kept = { demo: [], untracked: [] };
+  const seen = new Set();
   for (const rule of ONDEMAND_RULES) {
     const dir = join(distDir, rule.prefix);
     if (!existsSync(dir)) continue;
     for (const file of walk(dir)) {
       const rel = relative(distDir, file).split("\\").join("/");
       if (!rule.match(rel)) continue;
+      seen.add(rel);
       if (rule.usedByDemo(rel, demos)) { kept.demo.push(rel); continue; }
       const bytes = readFileSync(file);
       if (blobs.get(rel) !== blobId(bytes)) { kept.untracked.push(rel); continue; }
       moved.push({ rel, file, bytes: bytes.length, sha256: createHash("sha256").update(bytes).digest("hex") });
     }
   }
-  return { moved, kept };
+  const missing = [];
+  for (const rel of blobs.keys()) {
+    if (seen.has(rel)) continue;
+    if (ONDEMAND_RULES.some((rule) => rel.startsWith(rule.prefix) && rule.match(rel))) {
+      missing.push(rel);
+    }
+  }
+  missing.sort();
+  return { moved, kept, missing };
 }
 
 function main() {
@@ -119,6 +149,10 @@ function main() {
   const onRemote = git(["branch", "-r", "--contains", commit]).trim() || git(["tag", "--points-at", commit]).trim();
   if (!onRemote) process.stderr.write(`warning: ${commit} 가 원격 브랜치·태그에 없다 — 푸시 전까지 앱이 뺀 파일을 받지 못한다\n`);
   const plan = planOnDemand({ distDir, blobs: trackedBlobs(ONDEMAND_RULES.map((r) => r.prefix)), demos: demoText(distDir) });
+  if (plan.missing.length > 0) {
+    const sample = plan.missing.slice(0, 10).join(", ");
+    throw new Error(`ondemand: ${plan.missing.length} git-tracked public asset(s) missing from ${relative(REPO_ROOT, distDir) || "dist"} (sparse-checkout 오염 또는 copyPublicDir 누락 의심): ${sample}`);
+  }
   const total = plan.moved.reduce((sum, item) => sum + item.bytes, 0);
   process.stdout.write(`ondemand: ${plan.moved.length} files ${(total / 1e6).toFixed(1)}MB out of the package; kept ${plan.kept.demo.length} demo-referenced, ${plan.kept.untracked.length} not matching ${commit.slice(0, 9)}\n`);
   if (dry) return;

@@ -1,6 +1,6 @@
 {
   "name": "oprn",
-  "version": "0.456.0",
+  "version": "0.518.0",
   "description": "웹 기반 탑뷰 타일 JRPG 메이커 (MVP)",
   "private": true,
   "license": "SEE LICENSE IN LICENSE.md",
@@ -57,6 +57,7 @@
     "build:app": "vite build --configLoader runner",
     "build:fast": "vite build --configLoader runner",
     "build:electron": "node scripts/build-electron.mjs",
+    "build:uninstaller": "node scripts/build-uninstaller.mjs",
     "build:desktop-game": "node scripts/build-desktop-game.mjs",
     "build:packaged": "vite build --mode packaged --configLoader runner",
     "package": "npm run build:packaged && npm run bake:demos && npm run build:electron && electron-builder --config electron-builder.config.mjs",
@@ -119,6 +120,7 @@
     "gen-kits:check": "node scripts/gen-kits-sync.mjs --check --only object-gen --max-behind 10",
     "object-gate:sync": "node scripts/object-gate-sync.mjs",
     "object-gen-v2:sync": "node scripts/object-gen-v2-sync.mjs",
+    "building-gen:sync": "node scripts/building-gen-sync.mjs",
     "store": "vite-node --script scripts/store/agentStore.mts --",
     "store:publish-buildings": "vite-node --script scripts/store/publish-buildings.mts --",
     "store:publish-bundle": "vite-node --script scripts/store/publish-bundle.mts --",
@@ -136,11 +138,13 @@
     "phaser": "^4.2.1",
     "quickjs-emscripten-core": "0.32.0",
     "tar": "7.5.23",
+    "three": "^0.187.0",
     "typescript5": "npm:typescript@5.9.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
+    "@types/three": "^0.187.0",
     "electron": "^45.3.3",
     "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",

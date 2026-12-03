@@ -1,0 +1,206 @@
+[
+  {
+    "id": "oz-f18-prop-blue-rooftop-tank",
+    "name": "옥상 파란 물탱크",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "prop",
+      "rooftop",
+      "water-tank",
+      "blue",
+      "survival",
+      "korea"
+    ],
+    "description": "앵글 철골 받침대와 콘크리트 기초석 위에 얹힌 한국형 파란색 다각/원통 FRP 옥상 물탱크(상부 점검 맨홀 해치·통기관·수위계·동파방지 보온재 감긴 PVC 배관·빨간 밸브 포함)."
+  },
+  {
+    "id": "oz-f18-prop-rainwater-tarp-collector",
+    "name": "생존자 빗물 집수 천막·물통",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "prop",
+      "rooftop",
+      "survivor",
+      "rainwater",
+      "tarp",
+      "barrel"
+    ],
+    "description": "목재 팔레트 위 4기둥에 경사지게 친 파란 방수포 집수 천막과 PVC 홈통을 통해 빗물을 모으는 파란 플라스틱 드럼통·군용 및 노란 제리캔·사이펀 호스 세트."
+  },
+  {
+    "id": "oz-f18-prop-rooftop-planter-garden",
+    "name": "옥상 스티로폼 텃밭 상자열",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "prop",
+      "rooftop",
+      "garden",
+      "planter",
+      "styrofoam",
+      "survivor"
+    ],
+    "description": "배수 벽돌 위에 나란히 놓인 박스테이프 감긴 흰 스티로폼 상자 2개와 빨간 고무대야에 대파·배추·붉은 고추 지지대를 기르는 옥상 생존자 텃밭 상자열."
+  },
+  {
+    "id": "oz-f18-prop-burning-oil-drum-pair",
+    "name": "폐드럼통 모닥불 화로",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "prop",
+      "alley",
+      "rooftop",
+      "brazier",
+      "fire",
+      "oil-drum"
+    ],
+    "description": "통풍 구멍이 뚫린 녹슨 200L 철제 폐드럼통에서 타오르는 주홍빛 모닥불 화로와 그 옆의 나무 상자 간이의자·쪼갠 폐목재 땔감 더미."
+  },
+  {
+    "id": "oz-f18-prop-alley-recycling-dumpster",
+    "name": "골목 쓰레기 수거함·폐지 리어카",
+    "type": "container",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "prop",
+      "alley",
+      "dumpster",
+      "handcart",
+      "recycling",
+      "korea"
+    ],
+    "description": "묶인 쓰레기봉투가 넘치도록 쌓인 초록색 철제 골목 수거함과 노끈으로 단단히 묶은 폐지 골판지 더미를 실은 두 바퀴 철제 리어카(무문자)."
+  },
+  {
+    "id": "oz-f18-prop-vending-machine-smashed",
+    "name": "유리 깨진 거리 음료 자판기",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "prop",
+      "alley",
+      "street",
+      "vending-machine",
+      "smashed",
+      "ruined"
+    ],
+    "description": "전면 쇼윈도가 파손되어 창백한 내부 형광등이 깜빡이고 바닥에 알루미늄 음료 캔과 유리 파편이 쏟아진 노후 거리 음료 자판기(무문자)."
+  },
+  {
+    "id": "oz-f18-prop-utility-pole-talisman",
+    "name": "부적 붙은 골목 전봇대·가로등",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 4,
+    "tags": [
+      "occult-zombie",
+      "prop",
+      "alley",
+      "utility-pole",
+      "streetlamp",
+      "talisman",
+      "occult"
+    ],
+    "description": "쌍 주상변압기와 엉킨 전선 뭉치, 호박색 나트륨 가로등 암이 달린 콘크리트 골목 전봇대 기둥에 새끼줄과 무문자 기하 주사 부적들이 덕지덕지 붙은 오컬트 거리 소품."
+  },
+  {
+    "id": "oz-f18-prop-payphone-booth-eerie",
+    "name": "불 켜진 괴담 공중전화 부스",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "prop",
+      "street",
+      "payphone",
+      "booth",
+      "eerie",
+      "occult"
+    ],
+    "description": "서늘한 청록빛 천장등과 붉은 기운이 감도는 유리·알루미늄 공중전화 부스 안에서 수화기가 줄에 매달린 채 흔들리는 괴담 거리 소품(무문자)."
+  },
+  {
+    "id": "oz-f18-prop-bus-stop-shelter",
+    "name": "봉쇄된 시내버스 정류장 쉘터",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "structure",
+      "street",
+      "bus-stop",
+      "shelter",
+      "quarantine",
+      "korea"
+    ],
+    "description": "강화유리 지붕과 목재 벤치, 금 간 무문자 컬러 노선도 패널, 정류장 표지 기둥을 갖추고 전면에 황흑 방역 폴리스라인 테이프가 X자로 봉쇄된 시내버스 정류장 쉘터."
+  },
+  {
+    "id": "oz-f18-prop-school-iron-gate",
+    "name": "쇠사슬 감긴 학교 교문",
+    "type": "structure",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "structure",
+      "school",
+      "gate",
+      "chained",
+      "barricade",
+      "quarantine"
+    ],
+    "description": "화강석 갓돌과 외등이 얹힌 양쪽 적벽돌 교문 기둥 사이 아치형 연철 창살문을 굵은 쇠사슬·자물쇠와 대각선 각목 판자·모래주머니로 봉쇄한 고등학교 정문(무문자)."
+  },
+  {
+    "id": "oz-f18-prop-school-statue-plinth",
+    "name": "교정 독서 소녀상 석대",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "prop",
+      "schoolyard",
+      "statue",
+      "plinth",
+      "occult",
+      "korea"
+    ],
+    "description": "이끼 낀 화강석 기단 위에 앉아 책을 읽는 청동 녹청 독서 소녀상과 석대 목에 기괴하게 감긴 붉은 금줄·한지 코사리 장식(무문자)."
+  },
+  {
+    "id": "oz-f18-prop-soccer-goal-barricade",
+    "name": "운동장 축구골대 바리케이드",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "structure",
+      "schoolyard",
+      "soccer-goal",
+      "barricade",
+      "desks",
+      "survivor"
+    ],
+    "description": "그물이 찢어진 흰 철제 학교 운동장 축구골대를 앞으로 끌어내어 교실 목재 책상·걸상 더미와 폐타이어·모래주머니·각목으로 보강한 생존자 바리케이드."
+  }
+]

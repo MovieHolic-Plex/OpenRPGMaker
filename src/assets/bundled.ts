@@ -9,12 +9,16 @@ import {
   type InteractivePropEntry,
 } from "@/project/interactiveProps";
 import { uploadedAssetUrl } from "@/project/persistence/assetAccessors";
+import { isFreshBundledTileset } from "@/project/bundledTilesetLazy";
+import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
+import { isStoreOwnedEntry } from "@/project/projectClone";
 import bundledSheetCounts from "./bundledSheetCounts.json" with { type: "json" };
 import beodeulCitySheet from "./beodeulCitySheet.json" with { type: "json" };
 import beodeulGroundCatalog from './beodeulGroundCatalog.json' with { type: "json" };
 import beodeulForestTrunksCatalog from './beodeulForestTrunks.json' with { type: "json" };
 import { tilesetLookSheetCount } from './tilesetLooks';
 import { activeTileGrafts } from './tileGrafts';
+import { patchGraftedTextureInPlace } from "./tileGraftTexture";
 import { houseSetSheetCount } from './houseSets';
 import { tilesetStandSheetCount } from './tilesetStands';
 import { tilesetWaterSheetCount } from './tilesetWater';
@@ -23,6 +27,7 @@ import beodeulArchitectureCatalog from './beodeulArchitectureCatalog.json' with 
 import beodeulFormsCatalog from './beodeulFormsCatalog.json' with { type: "json" };
 import beodeulOrganicCatalog from './beodeulOrganicCatalog.json' with { type: "json" };
 import beodeulSpiritCatalog from './beodeulSpiritCatalog.json' with { type: "json" };
+import beodeulFantasySheet from "./beodeulFantasySheet.json" with { type: "json" };
 import joseonBaramSheet from "./joseonBaramSheet.json" with { type: "json" };
 import modernCitySheet from "./modernCitySheet.json" with { type: "json" };
 import jpCitySheet from "./jpCitySheet.json" with { type: "json" };
@@ -33,6 +38,10 @@ import murimWuxiaSheet from "./murimWuxiaSheet.json" with { type: "json" };
 import skyIslandSheet from "./skyIslandSheet.json" with { type: "json" };
 import beodeulWavePlacesSheet from "./beodeulWavePlacesSheet.json" with { type: "json" };
 import steampunkCitySheet from "./steampunkCitySheet.json" with { type: "json" };
+import cyberpunkCitySheet from "./cyberpunkCitySheet.json" with { type: "json" };
+import farmValleySheet from "./farmValleySheet.json" with { type: "json" };
+import hunterGateSheet from "./hunterGateSheet.json" with { type: "json" };
+import occultZombieSheet from "./occultZombieSheet.json" with { type: "json" };
 import modernCampusSheet from "./modernCampusSheet.json" with { type: "json" };
 import sfStationSheet from "./sfStationSheet.json" with { type: "json" };
 import wastelandRuinsSheet from "./wastelandRuinsSheet.json" with { type: "json" };
@@ -53,6 +62,7 @@ import {
   CHARSET_FRAME_HEIGHT,
   CHARSET_FRAME_WIDTH,
   CHARSET_SHEET_COLUMNS,
+  decodeCharsetFrameIndex,
 } from "@/assets/easyrpgRtp";
 import {
   chipsetLoadTextureKey,
@@ -69,6 +79,9 @@ import {
   LPC_WOODEN_FURNITURE_TILESET_TEXTURE_KEY,
 } from "@/project/defaults/constants";
 import { CHARSET_ASSETS } from "@/assets/charsetCatalog";
+import { actor1PoseSheetsForIndex } from "@/assets/actorPosesCharsets";
+import { GIANT_BOSS_CHARSET_ASSETS } from "@/assets/giantBossCharsets";
+import { GIANT_AIRSHIP_CHARSET_ASSETS } from "@/assets/giantAirshipCharsets";
 import { vehicleSheet } from "@/project/vehicles";
 import { EASYRPG_PICTURE_ASSETS } from "@/assets/easyrpgRtp";
 import { FARMING_CROP_SPRITE_ASSETS } from "@/assets/farmingSprites";
@@ -160,9 +173,18 @@ export const BUNDLED_REFERENCE_CHIPSET_ASSETS: readonly BundledImageAsset[] = [
   // 버들항 물 그림판(2026-11-14) — 물가 둑·깊은 물 띠·폭포 덧그림 칸이 이식 원본으로 가리키고, 물빛을 고른 게임의 물 칸이 겹쳐 그린다
   // (assets/tilesetWater.ts, 굽기 scripts/content/beodeul-water/bake.py). 쓰는 프로젝트만 싣는다(이식 원본 이름·tileset.look.waterKey 문자열로 찾는다).
   {textureKey:"tex_beodeul_water",path:"assets/beodeul-water/chipset.png",name:"버들항 · 물가 둑·깊은 물·폭포와 게임마다 다른 물빛"},
+  // 버들항 12종 물 색깔 팔레트(2026-12-01) — Carbon(gemini-4-carbon) 8프레임 심리스 물결 시트(12종×8프레임=96칸).
+  // 굽기 scripts/content/beodeul-water/bake_palettes.py, 메타 src/assets/beodeulWaterPalettes.json. 쓰는 프로젝트만 싣는다.
+  {textureKey:"tex_beodeul_water_palettes",path:"assets/beodeul-water-palettes/chipset.png",name:"버들항 · 12종 자연·분위기 물 색깔 팔레트 (8프레임 물결, Carbon 도트)"},
+  // 버들항 나무·덤불 2톤 솔리드 그림자(2026-12-02) — 집·모닥불과 동일한 슬레이트-네이비 톤(RGB 22,26,38 · 알파 142/74) 5종 크기 프리셋(32칸).
+  // 굽기 scripts/content/beodeul-water/bake_tree_shadows.py, 메타 src/assets/beodeulTreeShadows.json. 쓰는 프로젝트만 싣는다.
+  {textureKey:"tex_beodeul_tree_shadows",path:"assets/beodeul-tree-shadows/chipset.png",name:"버들항 · 나무·덤불 2톤 솔리드 그림자"},
   // 버들항 정령 숲 기물(2026-11-16) — 깎아지른 지형의 정령 숲 갈래가 beodeul_city 에 이식할 때 이식 원본으로 가리킨다
   // (project/defaults/beodeulSpirit.ts, 굽기 scripts/content/sheer-terrain/bake_spirit.py). 이식한 프로젝트만 싣는다.
   {textureKey:"tex_beodeul_spirit",path:"assets/beodeul-spirit/chipset.png",name:"버들항 · 정령 숲 기물(큰 활엽수·고목·정령 버섯·꽃)"},
+  // 버들항 판타지 대서사 기물(2026-12-01) — 6대 판타지 서브장르 멀티프레임 기물 66종(bd-v7-kit-*). beodeul_city 가 이식 원본으로 가리킨다
+  // (project/defaults/beodeulFantasy.ts, 굽기 scripts/content/ogv2-beodeul-v7/bake_beodeul_v7.py).
+  {textureKey:"tex_beodeul_fantasy",path:"assets/beodeul-fantasy/chipset.png",name:"버들항 · 판타지 대서사 세계관 기물 66종 (Carbon 도트)"},
 ];
 
 export const BUNDLED_EASYRPG_CHIPSET_ASSETS = [
@@ -211,7 +233,13 @@ export const BUNDLED_EASYRPG_CHIPSET_ASSETS = [
   // 스팀펑크 도시(2026-10) — 자체 잠금 팔레트 손 도트 야외(공장·보일러실·시계탑·연립·가게·배관 도랑·선로·증기 열차·기중기·급수탑·비행선 정박장·운하)와
   // 실내(공방·보일러실·기관실·연구실·여관·선술집)를 48열 16px 칸으로 구운 시트. 칸 번호는 덧붙이기 전용(자리 키 핀).
   // 재생성: scripts/content/steampunk-city/bake_sp.py (object-gate 통과 조각만), 정의는 project/defaults/steampunkCity.ts, openwiki/steampunk-city.md.
-  {textureKey:"tex_steampunk_city",path:"assets/steampunk-city/steampunk-city-chipset.png",name:"스팀펑크 도시 (손 도트)"},
+  {textureKey:"tex_steampunk_city",path:"assets/steampunk-city/steampunk-city-chipset.png",name:"스팀펑크 도시 · 빅토리아 증기·비공정 (Carbon 도트)"},
+  // 사이버펑크 네온 시티(2026-11) — 잠긴 fable-city 팔레트 Carbon Medium 야외(42종 3/4 네온 빌딩·야시장·구룡 뒷골목·메가코프 광장·운하·차량)와 실내(리퍼닥·네온 클럽·넷러너 아지트·캡슐 햅·라멘 바)를 48열 16px 칸으로 구운 독립 시트.
+  // 재생성: scripts/content/ogv2-cyberpunk-v1/bake_cp_v1.py, 정의는 project/defaults/cyberpunkCity.ts.
+  {textureKey:"tex_cyberpunk_city",path:"assets/cyberpunk-city/cyberpunk-city-chipset.png",name:"사이버펑크 네온 시티 · 메가코프 & 뒷골목 (Carbon 도트)"},
+  {textureKey:"tex_farm_valley",path:"assets/farm-valley/farm-valley-chipset.png",name:"농장·목장 힐링 라이프 (Carbon 도트)"},
+  {textureKey:"tex_hunter_gate",path:"assets/hunter-gate/hunter-gate-chipset.png",name:"헌터·현대 던전 게이트 (Carbon 도트)"},
+  {textureKey:"tex_occult_zombie",path:"assets/occult-zombie/occult-zombie-chipset.png",name:"K-오컬트 퇴마 & 도심 격리 (Carbon 도트)"},
   // 현대 학교·캠퍼스(2026-10) — modern3 팔레트 손 도트 야외(교문·담·교사 15종·운동장·교정 소품·바닥·도로)와 실내(교실·복도·도서관·보건실·급식실·기숙사 가구·바닥·벽면)를 48열 16px 칸으로 구운 시트. 칸 번호는 덧붙이기 전용(자리 키 핀).
   // 재생성: scripts/content/modern-campus/bake_mc.py (object-gate 통과 조각만), 정의는 project/defaults/modernCampus.ts, openwiki/modern-campus.md.
   {textureKey:"tex_modern_campus",path:"assets/modern-campus/modern-campus-chipset.png",name:"현대 학교·캠퍼스 (손 도트)"},
@@ -264,12 +292,15 @@ export function bundledChipsetFrameCount(key: string): number {
   if (houseSetSheetCount(key) !== undefined) return houseSetSheetCount(key)!;
   if (tilesetStandSheetCount(key) !== undefined) return tilesetStandSheetCount(key)!;
   if (tilesetWaterSheetCount(key) !== undefined) return tilesetWaterSheetCount(key)!;
+  if (key === "tex_beodeul_water_palettes") return 96;
+  if (key === "tex_beodeul_tree_shadows") return 32;
   if (key === 'tex_beodeul_architecture') return beodeulArchitectureCatalog.count;
   if (key === 'tex_beodeul_forms') return beodeulFormsCatalog.count;
   if (key === 'tex_beodeul_reviewed') return bundledSheetCounts.tex_beodeul_reviewed.count;
   if (key === 'tex_beodeul_massing') return bundledSheetCounts.tex_beodeul_massing.count;
   if (key === 'tex_beodeul_organic') return beodeulOrganicCatalog.count;
   if (key === 'tex_beodeul_spirit') return beodeulSpiritCatalog.count;
+  if (key === "tex_beodeul_fantasy") return beodeulFantasySheet.count;
   if (key === "tex_oprn_atlas_vehicles") return bundledSheetCounts.tex_oprn_atlas_vehicles.count;
   if (key === "tex_beodeul_city") return beodeulCitySheet.count;
   if (key === "tex_joseon_baram") return joseonBaramSheet.count;
@@ -282,6 +313,10 @@ export function bundledChipsetFrameCount(key: string): number {
   if (key === "tex_sky_island") return skyIslandSheet.count;
   if (key === "tex_beodeul_wave_places") return beodeulWavePlacesSheet.count;
   if (key === "tex_steampunk_city") return steampunkCitySheet.count;
+  if (key === "tex_cyberpunk_city") return cyberpunkCitySheet.count;
+  if (key === "tex_farm_valley") return farmValleySheet.count;
+  if (key === "tex_hunter_gate") return hunterGateSheet.count;
+  if (key === "tex_occult_zombie") return occultZombieSheet.count;
   if (key === "tex_modern_campus") return modernCampusSheet.count;
   if (key === "tex_sf_station") return sfStationSheet.count;
   if (key === "tex_wasteland_ruins") return wastelandRuinsSheet.count;
@@ -313,6 +348,8 @@ const EXTRA_BUNDLED_IMAGE_ASSETS = [
   ...BUNDLED_EASYRPG_CHIPSET_ASSETS,
   ...BUNDLED_REFERENCE_CHIPSET_ASSETS,
   ...BUNDLED_EASYRPG_CHARSET_ASSETS,
+  ...GIANT_BOSS_CHARSET_ASSETS,
+  ...GIANT_AIRSHIP_CHARSET_ASSETS,
   ...PLACEABLE_OVERLAY_IMAGE_ASSETS,
 ] as const satisfies readonly BundledImageAsset[];
 
@@ -345,6 +382,10 @@ export function loadBundledAssets(scene: { readonly load: Pick<Phaser.Loader.Loa
     scene.load.image(loadKey, withInlineAsset(asset.path));
   }
   for (const asset of BUNDLED_EASYRPG_CHARSET_ASSETS) {
+    if (usedTextures && !usedTextures.has(asset.textureKey)) continue;
+    scene.load.image(rawCharsetTextureKey(asset.textureKey), withInlineAsset(asset.path));
+  }
+  for (const asset of [...GIANT_BOSS_CHARSET_ASSETS, ...GIANT_AIRSHIP_CHARSET_ASSETS]) {
     if (usedTextures && !usedTextures.has(asset.textureKey)) continue;
     scene.load.image(rawCharsetTextureKey(asset.textureKey), withInlineAsset(asset.path));
   }
@@ -482,22 +523,19 @@ function registerInteractivePropFrames(
   }
 }
 
-/** 호버 미리보기·동적 배치 등에서 단일 상호작용 오브젝트 텍스처를 씬에 싣고 프레임을 등록한다. */
-export function ensureInteractivePropTexture(
+interface DeferredInteractivePropEntry {
+  readonly prop: InteractivePropEntry;
+  readonly project?: Project;
+}
+const deferredInteractivePropLoads = new WeakMap<Phaser.Scene, Map<string, DeferredInteractivePropEntry>>();
+
+function queueInteractivePropImage(
   scene: Phaser.Scene,
+  inFlight: Set<string>,
+  key: string,
   prop: InteractivePropEntry,
   project?: Project,
-  onRegistered?: () => void,
-): boolean {
-  const key = interactivePropSpriteId(prop.id);
-  if (scene.textures.exists(key)) {
-    registerInteractivePropTextureFrames(scene, key, prop);
-    return scene.textures.get(key).has(interactivePropFrameName(0));
-  }
-  const inFlight = bundledLoadsInFlight.get(scene) ?? new Set<string>();
-  bundledLoadsInFlight.set(scene, inFlight);
-  if (onRegistered) registerBundledLoadCallback(scene, key, onRegistered);
-  if (inFlight.has(key)) return false;
+): void {
   inFlight.add(key);
   const finish = (): void => {
     inFlight.delete(key);
@@ -517,7 +555,66 @@ export function ensureInteractivePropTexture(
   scene.load.once(`filecomplete-image-${key}`, onComplete);
   scene.load.on("loaderror", onError);
   scene.load.image(key, withInlineAsset(interactivePropStripUrl(prop, project)));
-  if (!scene.load.isLoading()) scene.load.start();
+}
+
+/** 호버 미리보기·동적 배치 등에서 단일 상호작용 오브젝트 텍스처를 씬에 싣고 프레임을 등록한다. */
+export function ensureInteractivePropTexture(
+  scene: Phaser.Scene,
+  prop: InteractivePropEntry,
+  project?: Project,
+  onRegistered?: () => void,
+): boolean {
+  const key = interactivePropSpriteId(prop.id);
+  if (scene.textures.exists(key)) {
+    registerInteractivePropTextureFrames(scene, key, prop);
+    return scene.textures.get(key).has(interactivePropFrameName(0));
+  }
+  const inFlight = bundledLoadsInFlight.get(scene) ?? new Set<string>();
+  bundledLoadsInFlight.set(scene, inFlight);
+  if (onRegistered) registerBundledLoadCallback(scene, key, onRegistered);
+  if (inFlight.has(key)) return false;
+  // Phaser 로더가 이미 LOADING/PROCESSING 중이면 start() 가 무시되고 list.clear() 로
+  // 파일이 버려질 수 있다 — 씬별 배치에 모아 두었다가 현재 로드가 끝날 때 한꺼번에 시작한다.
+  if (isLoaderBusy(scene)) {
+    inFlight.add(key);
+    let batch = deferredInteractivePropLoads.get(scene);
+    const shouldArm = !batch;
+    if (!batch) {
+      batch = new Map();
+      deferredInteractivePropLoads.set(scene, batch);
+    }
+    batch.set(key, { prop, project });
+    if (shouldArm) {
+      scene.load.once("complete", () => {
+        const pending = deferredInteractivePropLoads.get(scene);
+        deferredInteractivePropLoads.delete(scene);
+        if (!pending || pending.size === 0) return;
+        for (const k of pending.keys()) inFlight.delete(k);
+        if (!isSceneActiveForLoad(scene)) {
+          for (const k of pending.keys()) clearBundledLoadCallbacks(scene, k);
+          return;
+        }
+        let queued = 0;
+        for (const [k, entry] of pending) {
+          if (scene.textures.exists(k)) {
+            registerInteractivePropTextureFrames(scene, k, entry.prop);
+            flushBundledLoadCallbacks(scene, k);
+            continue;
+          }
+          if (isLoaderBusy(scene)) {
+            ensureInteractivePropTexture(scene, entry.prop, entry.project);
+            continue;
+          }
+          queueInteractivePropImage(scene, inFlight, k, entry.prop, entry.project);
+          queued += 1;
+        }
+        if (queued > 0) scene.load.start();
+      });
+    }
+    return false;
+  }
+  queueInteractivePropImage(scene, inFlight, key, prop, project);
+  scene.load.start();
   return false;
 }
 
@@ -617,7 +714,7 @@ function registerTransparentChipsetTexture(scene: Phaser.Scene, asset: BundledIm
 }
 
 function registerEasyRpgCharsetTextures(scene: Phaser.Scene, usedTextures: ReadonlySet<string> | null = null): void {
-  for (const asset of BUNDLED_EASYRPG_CHARSET_ASSETS) {
+  for (const asset of [...BUNDLED_EASYRPG_CHARSET_ASSETS, ...GIANT_BOSS_CHARSET_ASSETS, ...GIANT_AIRSHIP_CHARSET_ASSETS]) {
     if (usedTextures && !usedTextures.has(asset.textureKey)) continue;
     if (scene.textures.exists(asset.textureKey)) continue;
     const rawKey = rawCharsetTextureKey(asset.textureKey);
@@ -640,7 +737,9 @@ function registerEasyRpgCharsetTextures(scene: Phaser.Scene, usedTextures: Reado
       console.error(`[assets] ${asset.textureKey} 텍스처 등록에 실패했습니다.`);
       continue;
     }
-    registerCharsetTextureFrames(texture);
+    const cellW = "cellWidth" in asset && typeof asset.cellWidth === "number" ? asset.cellWidth : CHARSET_FRAME_WIDTH;
+    const cellH = "cellHeight" in asset && typeof asset.cellHeight === "number" ? asset.cellHeight : CHARSET_FRAME_HEIGHT;
+    registerCharsetTextureFrames(texture, cellW, cellH);
   }
 }
 
@@ -685,6 +784,30 @@ export function registerUploadedCharsetTextures(scene: Phaser.Scene, project?: P
 
 /** 씬별 진행 중인 업로드 캐릭셋 로드 키. 같은 자산을 매 store 변경마다 다시 싣지 않기 위한 것. */
 const uploadedCharsetLoadsInFlight = new WeakMap<Phaser.Scene, Set<string>>();
+const uploadedCharsetDeferred = new WeakMap<Phaser.Scene, { waiting: boolean; project: Project; callbacks: Set<() => void> }>();
+
+function isLoaderBusy(scene: Phaser.Scene): boolean {
+  const load = scene.load as { isLoading?: () => boolean };
+  return typeof load.isLoading === "function" && load.isLoading();
+}
+
+/** Phaser.Scenes.SHUTDOWN (8), DESTROYED (9). CREATING(4) 중 호출도 허용한다. */
+const PHASER_SCENE_SHUTDOWN = 8;
+
+function isSceneActiveForLoad(scene: Phaser.Scene): boolean {
+  const sys = (scene as {
+    sys?: {
+      readonly isActive?: () => boolean;
+      readonly settings?: { readonly status?: number };
+      readonly game?: { readonly pendingDestroy?: boolean };
+    };
+  }).sys;
+  if (!sys) return true;
+  if (sys.game?.pendingDestroy) return false;
+  const status = sys.settings?.status;
+  if (typeof status === "number") return status < PHASER_SCENE_SHUTDOWN;
+  return sys.isActive ? sys.isActive() : true;
+}
 
 /**
  * 실행 중인 씬에 **부팅 이후 들어온** 업로드 캐릭터셋을 뒤늦게 실어 준다.
@@ -701,17 +824,47 @@ export function ensureUploadedCharsetTextures(
   registerUploadedCharsetTextures(scene, project);
   const inFlight = uploadedCharsetLoadsInFlight.get(scene) ?? new Set<string>();
   uploadedCharsetLoadsInFlight.set(scene, inFlight);
-  const queued: string[] = [];
+  const pendingAssets: { readonly rawKey: string; readonly url: string }[] = [];
   for (const asset of Object.values(project.assets.uploaded)) {
     if (asset.kind !== "charset") continue;
     if (scene.textures.exists(asset.id)) continue;
     const rawKey = rawCharsetTextureKey(asset.id);
     if (scene.textures.exists(rawKey) || inFlight.has(rawKey)) continue;
+    const url = uploadedAssetUrl(asset);
+    if (!url) continue;
+    pendingAssets.push({ rawKey, url });
+  }
+  if (pendingAssets.length === 0) return;
+  if (isLoaderBusy(scene)) {
+    let deferred = uploadedCharsetDeferred.get(scene);
+    if (!deferred) {
+      deferred = { waiting: false, project, callbacks: new Set() };
+      uploadedCharsetDeferred.set(scene, deferred);
+    }
+    deferred.project = project;
+    if (onRegistered) deferred.callbacks.add(onRegistered);
+    if (!deferred.waiting) {
+      deferred.waiting = true;
+      scene.load.once("complete", () => {
+        deferred!.waiting = false;
+        const latest = deferred!.project;
+        const callbacks = [...deferred!.callbacks];
+        deferred!.callbacks.clear();
+        if (!isSceneActiveForLoad(scene)) {
+          uploadedCharsetDeferred.delete(scene);
+          return;
+        }
+        ensureUploadedCharsetTextures(scene, latest, callbacks.length > 0 ? () => { for (const cb of callbacks) cb(); } : undefined);
+      });
+    }
+    return;
+  }
+  const queued: string[] = [];
+  for (const { rawKey, url } of pendingAssets) {
     inFlight.add(rawKey);
     queued.push(rawKey);
-    scene.load.image(rawKey, uploadedAssetUrl(asset));
+    scene.load.image(rawKey, url);
   }
-  if (queued.length === 0) return;
   scene.load.once("complete", () => {
     for (const rawKey of queued) inFlight.delete(rawKey);
     registerUploadedCharsetTextures(scene, project);
@@ -722,6 +875,80 @@ export function ensureUploadedCharsetTextures(
 
 /** 씬별 진행 중인 번들 텍스처 로드 키. 같은 칩셋을 매 store 변경마다 다시 싣지 않기 위한 것. */
 const bundledLoadsInFlight = new WeakMap<Phaser.Scene, Set<string>>();
+type DeferredBundledLoad = {
+  waiting: boolean;
+  project: Project;
+  callbacks: Set<() => void>;
+  /** null 이면 프로젝트 전체 검사, Set 이면 칩셋 키 단건 로드만 보류. */
+  onlyChipsetKeys: Set<string> | null;
+};
+
+function patchOrInvalidateBakedChipsetTextures(
+  scene: Phaser.Scene,
+  project: Project,
+  loadedChipsetKeys: ReadonlySet<string>,
+): void {
+  if (loadedChipsetKeys.size === 0) return;
+  unusedGraftSourceCache.delete(project);
+  bundledTextureKeyCache.delete(project);
+  registerUploadedTilesets(scene, project);   // 늦게 실린 번들 시트의 저작 스트립
+  // 새 이식 소스가 뒤늦게 실렸으면 기존 띠 캔버스에서 해당 소스 이식만 제자리 패치한다(69MB 전체 재베이크·5띠 texImage2D 회피).
+  // 제자리 패치가 안 되는 텍스처(__look_·미추적·비캔버스)만 지워 다음 프레임에 다시 굽는다.
+  let removedBakedTexture = false;
+  const textureKeys = typeof scene.textures.getTextureKeys === "function" ? scene.textures.getTextureKeys() : [];
+  for (const key of textureKeys) {
+    if (key.includes("__grafts_") && !key.includes("__look_")) {
+      if (patchGraftedTextureInPlace(scene, key, loadedChipsetKeys) !== "rebuild") continue;
+      scene.textures.remove(key);
+      removedBakedTexture = true;
+    } else if (key.includes("__look_")) {
+      scene.textures.remove(key);
+      removedBakedTexture = true;
+    }
+  }
+  // 지운 텍스처를 가리키던 타일 그림은 이번 프레임 그리기에서 원본(source) 없는 프레임을 만나 렌더 루프를
+  // 통째로 멈춘다(이후 맵이 다시 그려지지 않는다). 다음 프레임 예약으로는 늦다 — 같은 틱 안에서 씬이 다시 짓게 알린다.
+  if (removedBakedTexture) scene.events?.emit(BAKED_TILE_TEXTURES_REMOVED_EVENT);
+}
+const bundledLoadsDeferred = new WeakMap<Phaser.Scene, DeferredBundledLoad>();
+const bundledLoadRetryCounts = new WeakMap<Phaser.Scene, Map<string, number>>();
+const bundledLoadRetryTimers = new WeakMap<Phaser.Scene, Map<string, ReturnType<typeof setTimeout>>>();
+const MAX_BUNDLED_TEXTURE_RETRIES = 2;
+const BUNDLED_TEXTURE_RETRY_BASE_MS = 350;
+
+function isRetryableAssetPath(path: string): boolean {
+  const url = withInlineAsset(path);
+  return url.length > 0 && !url.startsWith("data:") && !url.startsWith("blob:");
+}
+
+function scheduleBundledTextureRetry(
+  scene: Phaser.Scene,
+  project: Project,
+  loadKey: string,
+  path: string,
+  onRegistered?: () => void,
+): boolean {
+  if (!isRetryableAssetPath(path) || !isSceneActiveForLoad(scene)) return false;
+  const counts = bundledLoadRetryCounts.get(scene) ?? new Map<string, number>();
+  bundledLoadRetryCounts.set(scene, counts);
+  const current = counts.get(loadKey) ?? 0;
+  if (current >= MAX_BUNDLED_TEXTURE_RETRIES) return false;
+  const timers = bundledLoadRetryTimers.get(scene) ?? new Map<string, ReturnType<typeof setTimeout>>();
+  bundledLoadRetryTimers.set(scene, timers);
+  if (timers.has(loadKey)) return true;
+  const nextAttempt = current + 1;
+  counts.set(loadKey, nextAttempt);
+  const timer = setTimeout(() => {
+    timers.delete(loadKey);
+    if (!isSceneActiveForLoad(scene)) {
+      clearBundledLoadCallbacks(scene, loadKey);
+      return;
+    }
+    ensureBundledProjectTextures(scene, project, onRegistered);
+  }, BUNDLED_TEXTURE_RETRY_BASE_MS * nextAttempt);
+  timers.set(loadKey, timer);
+  return true;
+}
 
 /**
  * 실행 중인 씬에 **부팅 이후 쓰이기 시작한** 번들 칩셋·캐릭터셋·작물 그림을 뒤늦게 실어 준다.
@@ -729,49 +956,102 @@ const bundledLoadsInFlight = new WeakMap<Phaser.Scene, Set<string>>();
  * `loadBundledAssets` 는 preload 한 번뿐이고 그때 프로젝트가 쓰던 텍스처만 싣는다. 실측(2026-09-23):
  * 조수가 새 프로젝트 맵을 숲마을 칩셋으로 바꾸자 편집 캔버스 전체가 Phaser 의 "빠진 텍스처" 빗금으로
  * 그려졌다(`__MISSING tile_1141` 경고 수만 건). 새로고침해야 보이던 것이 이 함수로 그 자리에서 보인다.
+ *
+ * Phaser LoaderPlugin 은 이미 LOADING/PROCESSING 중일 때 `start()` 를 무시하고 `loadComplete()` 에서
+ * `list.clear()` 로 늦게 추가된 파일을 지워 버릴 수 있다. 로더가 바쁘면 현재 배치가 끝난 직후
+ * 새 배치로 시작하고, 일시적 네트워크/429 오류로 실패한 번들 칩셋은 지수 백오프로 자동 재시도한다.
  */
 export function ensureBundledProjectTextures(
   scene: Phaser.Scene,
   project: Project,
-  onRegistered?: () => void
+  onRegistered?: () => void,
+  options?: { readonly onlyChipsetKeys?: readonly string[] }
 ): void {
-  const used = projectBundledTextureKeys(project);
+  const onlyKeys = options?.onlyChipsetKeys;
   const inFlight = bundledLoadsInFlight.get(scene) ?? new Set<string>();
   bundledLoadsInFlight.set(scene, inFlight);
   const chipsets: BundledImageAsset[] = [];
-  const charsetKeys = new Set<string>();
-  const cropIds = new Set<string>();
-  const objectIds = new Set<string>();
+  const charsetAssets: BundledImageAsset[] = [];
+  const cropAssets: { readonly id: string; readonly path: string }[] = [];
+  const objectAssets: { readonly id: string; readonly path: string }[] = [];
   const propEntries = new Map<string, InteractivePropEntry>();
-  const queue = (loadKey: string, path: string): void => {
-    inFlight.add(loadKey);
-    scene.load.image(loadKey, withInlineAsset(path));
-  };
+  const alreadyInFlightKeys: string[] = [];
+
+  if (onlyKeys) {
+    const syncRegisteredKeys = new Set<string>();
+    for (let i = 0; i < onlyKeys.length; i += 1) {
+      const asset = BUNDLED_CHIPSET_BY_KEY.get(onlyKeys[i]!);
+      if (!asset || scene.textures.exists(asset.textureKey)) continue;
+      const loadKey = chipsetLoadTextureKey(asset.textureKey);
+      if (scene.textures.exists(loadKey)) {
+        if (isColorKeyedChipsetTextureKey(asset.textureKey)) {
+          registerTransparentChipsetTexture(scene, asset);
+          if (scene.textures.exists(asset.textureKey)) {
+            registerTilesetTextureFrames(scene, asset.textureKey, bundledChipsetFrameCount(asset.textureKey));
+            syncRegisteredKeys.add(asset.textureKey);
+          }
+        }
+        continue;
+      }
+      if (inFlight.has(loadKey)) {
+        alreadyInFlightKeys.push(loadKey);
+        continue;
+      }
+      chipsets.push(asset);
+    }
+    if (syncRegisteredKeys.size > 0) {
+      patchOrInvalidateBakedChipsetTextures(scene, project, syncRegisteredKeys);
+      onRegistered?.();
+    }
+  } else {
+  const used = projectBundledTextureKeys(project);
+  const syncRegisteredKeys = new Set<string>();
+
   for (const asset of [...BUNDLED_EASYRPG_CHIPSET_ASSETS, ...BUNDLED_REFERENCE_CHIPSET_ASSETS]) {
     if (!used.has(asset.textureKey) || scene.textures.exists(asset.textureKey)) continue;
     const loadKey = chipsetLoadTextureKey(asset.textureKey);
-    if (scene.textures.exists(loadKey) || inFlight.has(loadKey)) continue;
-    markChipsetTextureKey(loadKey, bundledChipsetTileSize(asset.textureKey));
-    queue(loadKey, asset.path);
+    if (scene.textures.exists(loadKey)) {
+      if (isColorKeyedChipsetTextureKey(asset.textureKey)) {
+        registerTransparentChipsetTexture(scene, asset);
+        if (scene.textures.exists(asset.textureKey)) {
+          registerTilesetTextureFrames(scene, asset.textureKey, bundledChipsetFrameCount(asset.textureKey));
+          syncRegisteredKeys.add(asset.textureKey);
+        }
+      }
+      continue;
+    }
+    if (inFlight.has(loadKey)) {
+      alreadyInFlightKeys.push(loadKey);
+      continue;
+    }
     chipsets.push(asset);
   }
-  for (const asset of BUNDLED_EASYRPG_CHARSET_ASSETS) {
+  for (const asset of [...BUNDLED_EASYRPG_CHARSET_ASSETS, ...GIANT_BOSS_CHARSET_ASSETS, ...GIANT_AIRSHIP_CHARSET_ASSETS]) {
     if (!used.has(asset.textureKey) || scene.textures.exists(asset.textureKey)) continue;
     const loadKey = rawCharsetTextureKey(asset.textureKey);
-    if (scene.textures.exists(loadKey) || inFlight.has(loadKey)) continue;
-    queue(loadKey, asset.path);
-    charsetKeys.add(asset.textureKey);
+    if (scene.textures.exists(loadKey)) continue;
+    if (inFlight.has(loadKey)) {
+      alreadyInFlightKeys.push(loadKey);
+      continue;
+    }
+    charsetAssets.push(asset);
   }
   for (const asset of FARMING_CROP_SPRITE_ASSETS) {
-    if (!used.has(asset.id) || scene.textures.exists(asset.id) || inFlight.has(asset.id)) continue;
-    queue(asset.id, asset.path);
-    cropIds.add(asset.id);
+    if (!used.has(asset.id) || scene.textures.exists(asset.id)) continue;
+    if (inFlight.has(asset.id)) {
+      alreadyInFlightKeys.push(asset.id);
+      continue;
+    }
+    cropAssets.push(asset);
   }
   for (const asset of CC0_ICON_ASSETS) {
     if (!used.has(asset.id) || project.assets.sprites[asset.id] || project.assets.uploaded[asset.id]
-      || scene.textures.exists(asset.id) || inFlight.has(asset.id)) continue;
-    queue(asset.id, asset.path);
-    objectIds.add(asset.id);
+      || scene.textures.exists(asset.id)) continue;
+    if (inFlight.has(asset.id)) {
+      alreadyInFlightKeys.push(asset.id);
+      continue;
+    }
+    objectAssets.push(asset);
   }
   for (const id of used) {
     const prop = interactivePropFromSpriteId(id, project);
@@ -781,49 +1061,231 @@ export function ensureBundledProjectTextures(
       continue;
     }
     if (inFlight.has(id)) {
-      if (onRegistered) registerBundledLoadCallback(scene, id, onRegistered);
+      alreadyInFlightKeys.push(id);
       continue;
     }
-    queue(id, interactivePropStripUrl(prop, project));
     propEntries.set(id, prop);
   }
-  if (chipsets.length === 0 && charsetKeys.size === 0 && cropIds.size === 0 && objectIds.size === 0 && propEntries.size === 0) return;
+  if (syncRegisteredKeys.size > 0) {
+    patchOrInvalidateBakedChipsetTextures(scene, project, syncRegisteredKeys);
+    onRegistered?.();
+  }
+  }
+  if (onRegistered && alreadyInFlightKeys.length > 0) {
+    for (const key of alreadyInFlightKeys) registerBundledLoadCallback(scene, key, onRegistered);
+  }
+  if (chipsets.length === 0 && charsetAssets.length === 0 && cropAssets.length === 0 && objectAssets.length === 0 && propEntries.size === 0) return;
+
+  if (isLoaderBusy(scene)) {
+    let deferred = bundledLoadsDeferred.get(scene);
+    if (!deferred) {
+      deferred = { waiting: false, project, callbacks: new Set(), onlyChipsetKeys: onlyKeys ? new Set(onlyKeys) : null };
+      bundledLoadsDeferred.set(scene, deferred);
+    } else {
+      deferred.project = project;
+      if (!onlyKeys) {
+        deferred.onlyChipsetKeys = null;
+      } else if (deferred.onlyChipsetKeys !== null) {
+        for (const key of onlyKeys) deferred.onlyChipsetKeys.add(key);
+      }
+    }
+    if (onRegistered) deferred.callbacks.add(onRegistered);
+    if (!deferred.waiting) {
+      deferred.waiting = true;
+      scene.load.once("complete", () => {
+        const latestProject = deferred!.project;
+        const callbacks = [...deferred!.callbacks];
+        const deferredOnlyKeys = deferred!.onlyChipsetKeys ? [...deferred!.onlyChipsetKeys] : null;
+        bundledLoadsDeferred.delete(scene);
+        if (!isSceneActiveForLoad(scene)) {
+          return;
+        }
+        const notify = callbacks.length > 0 ? () => { for (const cb of callbacks) cb(); } : undefined;
+        ensureBundledProjectTextures(
+          scene,
+          latestProject,
+          notify,
+          deferredOnlyKeys ? { onlyChipsetKeys: deferredOnlyKeys } : undefined,
+        );
+      });
+    }
+    return;
+  }
+
+  const queue = (loadKey: string, path: string): void => {
+    inFlight.add(loadKey);
+    scene.load.image(loadKey, withInlineAsset(path));
+  };
+  const charsetKeys = new Set<string>();
+  const cropIds = new Set<string>();
+  const objectIds = new Set<string>();
+  for (const asset of chipsets) {
+    const loadKey = chipsetLoadTextureKey(asset.textureKey);
+    markChipsetTextureKey(loadKey, bundledChipsetTileSize(asset.textureKey));
+    queue(loadKey, asset.path);
+  }
+  for (const asset of charsetAssets) {
+    queue(rawCharsetTextureKey(asset.textureKey), asset.path);
+    charsetKeys.add(asset.textureKey);
+  }
+  for (const asset of cropAssets) {
+    queue(asset.id, asset.path);
+    cropIds.add(asset.id);
+  }
+  for (const asset of objectAssets) {
+    queue(asset.id, asset.path);
+    objectIds.add(asset.id);
+  }
+  for (const [id, prop] of propEntries) {
+    queue(id, interactivePropStripUrl(prop, project));
+  }
   scene.load.once("complete", () => {
+    const counts = bundledLoadRetryCounts.get(scene);
+    const loadedChipsetKeys = new Set<string>();
+    const loadedChipsetLoadKeys: string[] = [];
+    const failedChipsets: { readonly asset: BundledImageAsset; readonly loadKey: string }[] = [];
     for (const asset of chipsets) {
-      inFlight.delete(chipsetLoadTextureKey(asset.textureKey));
+      const loadKey = chipsetLoadTextureKey(asset.textureKey);
+      inFlight.delete(loadKey);
       if (isColorKeyedChipsetTextureKey(asset.textureKey)) registerTransparentChipsetTexture(scene, asset);
-      if (!scene.textures.exists(asset.textureKey)) continue;
+      if (!scene.textures.exists(asset.textureKey)) {
+        failedChipsets.push({ asset, loadKey });
+        continue;
+      }
+      loadedChipsetKeys.add(asset.textureKey);
+      loadedChipsetLoadKeys.push(loadKey);
+      counts?.delete(loadKey);
       registerTilesetTextureFrames(scene, asset.textureKey, bundledChipsetFrameCount(asset.textureKey));
     }
-    if (chipsets.length > 0) {
-      unusedGraftSourceCache.delete(project);
-      bundledTextureKeyCache.delete(project);
-      registerUploadedTilesets(scene, project);   // 늦게 실린 번들 시트의 저작 스트립
-      // 새 이식 소스가 뒤늦게 실렸으면 기존 부분 베이크 텍스처를 지워 다음 프레임에 다시 굽게 한다.
-      let removedBakedTexture = false;
-      for (const key of scene.textures.getTextureKeys()) {
-        if (key.includes("__grafts_") || key.includes("__look_")) {
-          scene.textures.remove(key);
-          removedBakedTexture = true;
-        }
-      }
-      // 지운 텍스처를 가리키던 타일 그림은 이번 프레임 그리기에서 원본(source) 없는 프레임을 만나 렌더 루프를
-      // 통째로 멈춘다(이후 맵이 다시 그려지지 않는다). 다음 프레임 예약으로는 늦다 — 같은 틱 안에서 씬이 다시 짓게 알린다.
-      if (removedBakedTexture) scene.events.emit(BAKED_TILE_TEXTURES_REMOVED_EVENT);
+    if (loadedChipsetKeys.size > 0) {
+      patchOrInvalidateBakedChipsetTextures(scene, project, loadedChipsetKeys);
     }
-    for (const key of charsetKeys) inFlight.delete(rawCharsetTextureKey(key));
-    for (const id of cropIds) inFlight.delete(id);
-    for (const id of objectIds) inFlight.delete(id);
-    for (const [id, prop] of propEntries) {
-      inFlight.delete(id);
-      registerInteractivePropTextureFrames(scene, id, prop);
-      flushBundledLoadCallbacks(scene, id);
+    // 콜백은 이식 패치·캐시 무효화 이후에 실행해야 합류한 호출자가 갱신된 텍스처를 본다.
+    for (const loadKey of loadedChipsetLoadKeys) flushBundledLoadCallbacks(scene, loadKey);
+    const loadedCharsetLoadKeys: string[] = [];
+    for (const asset of charsetAssets) {
+      const loadKey = rawCharsetTextureKey(asset.textureKey);
+      inFlight.delete(loadKey);
+      if (scene.textures.exists(loadKey)) {
+        counts?.delete(loadKey);
+        loadedCharsetLoadKeys.push(loadKey);
+      } else if (!scheduleBundledTextureRetry(scene, project, loadKey, asset.path, onRegistered)) {
+        clearBundledLoadCallbacks(scene, loadKey);
+      }
     }
     if (charsetKeys.size > 0) registerEasyRpgCharsetTextures(scene, charsetKeys);
+    for (const loadKey of loadedCharsetLoadKeys) flushBundledLoadCallbacks(scene, loadKey);
+
+    const loadedCropIds: string[] = [];
+    for (const asset of cropAssets) {
+      inFlight.delete(asset.id);
+      if (scene.textures.exists(asset.id)) {
+        counts?.delete(asset.id);
+        loadedCropIds.push(asset.id);
+      } else if (!scheduleBundledTextureRetry(scene, project, asset.id, asset.path, onRegistered)) {
+        clearBundledLoadCallbacks(scene, asset.id);
+      }
+    }
     if (cropIds.size > 0) registerFarmingCropFrames(scene, cropIds);
+    for (const id of loadedCropIds) flushBundledLoadCallbacks(scene, id);
+
+    for (const asset of objectAssets) {
+      inFlight.delete(asset.id);
+      if (scene.textures.exists(asset.id)) {
+        counts?.delete(asset.id);
+        flushBundledLoadCallbacks(scene, asset.id);
+      } else if (!scheduleBundledTextureRetry(scene, project, asset.id, asset.path, onRegistered)) {
+        clearBundledLoadCallbacks(scene, asset.id);
+      }
+    }
+    for (const [id, prop] of propEntries) {
+      inFlight.delete(id);
+      if (scene.textures.exists(id)) {
+        counts?.delete(id);
+        registerInteractivePropTextureFrames(scene, id, prop);
+        flushBundledLoadCallbacks(scene, id);
+      } else {
+        clearBundledLoadCallbacks(scene, id);
+      }
+    }
+    for (const { asset, loadKey } of failedChipsets) {
+      if (!scheduleBundledTextureRetry(scene, project, loadKey, asset.path, onRegistered)) {
+        clearBundledLoadCallbacks(scene, loadKey);
+      }
+    }
     onRegistered?.();
   });
   scene.load.start();
+}
+
+function removeAnimationsForTexture(scene: Phaser.Scene, textureKey: string): void {
+  const anims = scene.anims as unknown as {
+    remove?: (key: string) => unknown;
+    anims?: { entries?: Record<string, unknown> };
+  } | undefined;
+  if (!anims || typeof anims.remove !== "function") return;
+  const prefix = `${textureKey}:`;
+  const keys = new Set<string>();
+  const entries = anims.anims?.entries;
+  if (entries && typeof entries === "object") {
+    for (const key of Object.keys(entries)) {
+      if (key.startsWith(prefix) || (textureKey === TEX_TILESET && CHIPSET_ANIMATION_STRIPS.some((s) => key === s.key || key.startsWith(`${s.key}_`)))) {
+        keys.add(key);
+      }
+    }
+  }
+  for (const strip of CHIPSET_ANIMATION_STRIPS) {
+    keys.add(chipsetAnimationKey(textureKey, strip.key));
+    for (const quarter of TILE_QUARTERS) {
+      keys.add(chipsetAnimationKey(textureKey, `${strip.key}_${quarter.name}`));
+    }
+  }
+  for (const key of keys) {
+    if (scene.anims.exists(key)) anims.remove(key);
+  }
+}
+
+/**
+ * preload 단계에서 일시적 네트워크/429 오류로 실패해 플레이스홀더로 대체된 번들 칩셋을 복구한다.
+ * 플레이스홀더 텍스처와 그 프레임을 붙잡고 있는 애니메이션을 먼저 지우고 `ensureBundledProjectTextures` 의
+ * 재시도 경로로 다시 받아 프레임·애니메이션을 복원한다.
+ * `onRecovered` 에는 이번 복구에서 실제로 텍스처가 복원된 번들 칩셋 키(원본·raw loadKey 포함) 집합이 전달된다.
+ */
+export function recoverFailedBundledChipsets(
+  scene: Phaser.Scene,
+  project: Project,
+  failedLoadKeys: Iterable<string>,
+  onRecovered: (recoveredKeys: ReadonlySet<string>) => void,
+): void {
+  const byLoadKey = new Map<string, BundledImageAsset>();
+  for (const asset of [...BUNDLED_EASYRPG_CHIPSET_ASSETS, ...BUNDLED_REFERENCE_CHIPSET_ASSETS]) {
+    byLoadKey.set(asset.textureKey, asset);
+    byLoadKey.set(chipsetLoadTextureKey(asset.textureKey), asset);
+  }
+  const targetAssets: BundledImageAsset[] = [];
+  const seenTextureKeys = new Set<string>();
+  for (const failedKey of failedLoadKeys) {
+    const asset = byLoadKey.get(failedKey);
+    if (!asset || seenTextureKeys.has(asset.textureKey)) continue;
+    seenTextureKeys.add(asset.textureKey);
+    removeAnimationsForTexture(scene, asset.textureKey);
+    const loadKey = chipsetLoadTextureKey(asset.textureKey);
+    if (scene.textures.exists(loadKey)) scene.textures.remove(loadKey);
+    if (loadKey !== asset.textureKey && scene.textures.exists(asset.textureKey)) scene.textures.remove(asset.textureKey);
+    targetAssets.push(asset);
+  }
+  if (targetAssets.length === 0) return;
+  bundledLoadRetryCounts.get(scene)?.clear();
+  ensureBundledProjectTextures(scene, project, () => {
+    const recovered = new Set<string>();
+    for (const asset of targetAssets) {
+      if (scene.textures.exists(asset.textureKey)) {
+        recovered.add(asset.textureKey);
+        recovered.add(chipsetLoadTextureKey(asset.textureKey));
+      }
+    }
+    if (recovered.size > 0) onRecovered(recovered);
+  });
 }
 
 function uploadedSourceWidth(source: HTMLImageElement | HTMLCanvasElement): number {
@@ -859,8 +1321,46 @@ function projectBundledTextureKeys(project: Project): Set<string> {
   for (const asset of BUNDLED_EASYRPG_CHARSET_ASSETS) {
     if (strings.has(asset.id) || strings.has(asset.textureKey)) keys.add(asset.textureKey);
   }
+  for (const asset of [...GIANT_BOSS_CHARSET_ASSETS, ...GIANT_AIRSHIP_CHARSET_ASSETS]) {
+    if (strings.has(asset.id) || strings.has(asset.textureKey)) keys.add(asset.textureKey);
+  }
+  // Actor1(0~7) 파티 인물을 쓰는 프로젝트는 해당 인물의 런타임 자동 포즈(액션 전투·점프·밀기·빙판 슬라이드) 시트를 함께 적재한다.
+  if (keys.has("tex_easyrpg_charset_actor1")) {
+    const actor1Indices = new Set<number>([0]);
+    for (const actor of project.database.actors ?? []) {
+      const resId = actor.characterResourceId;
+      if (!resId || resId === "easyrpg-charset-actor1" || resId === "tex_easyrpg_charset_actor1") {
+        actor1Indices.add(actor.characterIndex ?? 0);
+      }
+    }
+    for (const map of Object.values(project.maps ?? {})) {
+      for (const event of map.events ?? []) {
+        const refId = event.sprite?.id;
+        if (refId === "easyrpg-charset-actor1" || refId === "tex_easyrpg_charset_actor1") {
+          for (let i = 0; i < 8; i += 1) actor1Indices.add(i);
+        }
+        for (const page of event.pages ?? []) {
+          const g = page.graphic;
+          const sid = g?.sprite?.id;
+          if (sid === "easyrpg-charset-actor1" || sid === "tex_easyrpg_charset_actor1") {
+            const p = g?.pattern;
+            if (typeof p === "number" && Number.isFinite(p)) actor1Indices.add(decodeCharsetFrameIndex(p).characterIndex);
+            else for (let i = 0; i < 8; i += 1) actor1Indices.add(i);
+          }
+        }
+      }
+    }
+    for (const idx of actor1Indices) {
+      const sheets = actor1PoseSheetsForIndex(idx);
+      if (!sheets) continue;
+      keys.add(sheets.dailyTextureKey);
+      keys.add(sheets.minigameTextureKey);
+      keys.add(sheets.combatTextureKey);
+      keys.add(sheets.exploreTextureKey);
+    }
+  }
   // 탈것 그림은 system.vehicles 가 있으면 쓴다(id 만 저장하므로 문자열 수집에 안 걸린다).
-  for (const vehicle of project.system.vehicles ?? []) keys.add(vehicleSheet(vehicle.id).textureKey);
+  for (const vehicle of project.system.vehicles ?? []) keys.add(vehicleSheet(vehicle.id, vehicle).textureKey);
   // 자동 배선된 작물 그래픽은 프로젝트 문자열에 없다(저장하지 않는다) — 그래서 해석해서 더한다.
   const cropAssetIds = new Set<string>();
   for (const crop of project.database.crops ?? []) {
@@ -939,18 +1439,30 @@ export function unusedGraftSourceTextureKeysForProject(project: Project): Readon
 export function unusedGraftSourceTextureKeys(project: Project, strings: ReadonlySet<string>): Set<string> {
   const numbers = new Set<number>();
   collectProjectNumbers({ ...project, tilesets: {}, assets: {}, resourceProfiles: [] }, numbers);
-  for (const tileset of Object.values(project.tilesets)) {
+  const hasPending = hasPendingDefaultTilesets(project.tilesets);
+  const referencedTilesets: TilesetDef[] = [];
+  for (const id of Object.keys(project.tilesets)) {
+    if (!strings.has(id)) continue;
+    if (hasPending && pendingDefaultTilesetBuilder(project.tilesets, id)) continue;
+    const tileset = project.tilesets[id];
+    if (!tileset) continue;
+    referencedTilesets.push(tileset);
     for (const strip of tileset.animationStrips ?? []) {
-      if (!numbers.has(strip.baseTile)) continue;
-      for (let frame = 0; frame < strip.frames; frame += 1) numbers.add(strip.baseTile + frame);
+      const members: number[] = [strip.baseTile];
+      if (strip.tailTile !== undefined) {
+        for (let frame = 1; frame < strip.frames; frame += 1) members.push(strip.tailTile + frame - 1);
+      } else {
+        for (let frame = 1; frame < strip.frames; frame += 1) members.push(strip.baseTile + frame);
+      }
+      if (!members.some((tileId) => numbers.has(tileId))) continue;
+      for (const tileId of members) numbers.add(tileId);
     }
   }
   const outside = new Set<string>();
   collectProjectStrings({ ...project, resourceProfiles: [], tilesets: {} }, outside);
   const keep = new Set<string>();
   const candidates = new Set<string>();
-  for (const tileset of Object.values(project.tilesets)) {
-    if (!strings.has(tileset.id)) continue;
+  for (const tileset of referencedTilesets) {
     if (tileset.image?.type === "bundled") keep.add(tileset.image.id);
     const grafts = activeTileGrafts(tileset);
     for (const graft of grafts) (numbers.has(graft.targetTile) ? keep : candidates).add(graft.sourceChipset);
@@ -960,7 +1472,48 @@ export function unusedGraftSourceTextureKeys(project: Project, strings: Readonly
   return candidates;
 }
 
-const graftUseCache = new WeakMap<object, readonly { readonly targetTile: number; readonly sourceChipset: string }[]>();
+type GraftUseIndex = {
+  readonly graftsRef: unknown;
+  readonly graftsLength: number;
+  readonly sources: readonly string[];
+  readonly tileToSource: ReadonlyMap<number, string>;
+  readonly stripFramesByTile: ReadonlyMap<number, readonly number[]>;
+};
+const graftUseCache = new WeakMap<object, GraftUseIndex>();
+
+function graftUseIndexForTileset(tileset: TilesetDef): GraftUseIndex {
+  const graftsRef = tileset.tileGrafts;
+  const graftsLength = graftsRef?.length ?? 0;
+  let entry = graftUseCache.get(tileset);
+  if (!entry || entry.graftsRef !== graftsRef || entry.graftsLength !== graftsLength) {
+    const tileToSource = new Map<number, string>();
+    const sourceSet = new Set<string>();
+    for (const graft of activeTileGrafts(tileset)) {
+      if (!BUNDLED_CHIPSET_TEXTURE_KEYS.has(graft.sourceChipset)) continue;
+      tileToSource.set(graft.targetTile, graft.sourceChipset);
+      sourceSet.add(graft.sourceChipset);
+    }
+    const stripFramesByTile = new Map<number, number[]>();
+    for (const strip of tileset.animationStrips ?? []) {
+      const members: number[] = [strip.baseTile];
+      if (strip.tailTile !== undefined) {
+        for (let frame = 1; frame < strip.frames; frame += 1) members.push(strip.tailTile + frame - 1);
+      } else {
+        for (let frame = 1; frame < strip.frames; frame += 1) members.push(strip.baseTile + frame);
+      }
+      if (members.length < 2) continue;
+      for (let i = 0; i < members.length; i += 1) {
+        const frame = members[i]!;
+        let list = stripFramesByTile.get(frame);
+        if (!list) { list = []; stripFramesByTile.set(frame, list); }
+        for (let j = 0; j < members.length; j += 1) list.push(members[j]!);
+      }
+    }
+    entry = { graftsRef, graftsLength, sources: [...sourceSet], tileToSource, stripFramesByTile };
+    graftUseCache.set(tileset, entry);
+  }
+  return entry;
+}
 
 /**
  * 이 맵이 타일셋의 이식 칸을 쓰는데 그 이식의 번들 소스 칩셋이 아직 씬에 없는가 — 편집 중 이식 칸을 처음 칠했을 때
@@ -972,37 +1525,107 @@ export function mapNeedsUnloadedGraftSources(map: GameMap, tileset: TilesetDef, 
 
 /** 맵이 쓰는 이식 칸 가운데 소스 칩셋이 아직 안 실린 것들의 소스 키(중복 없음). */
 export function unloadedGraftSourcesForMap(map: GameMap, tileset: TilesetDef, loaded: (textureKey: string) => boolean): string[] {
-  let grafts = graftUseCache.get(tileset);
-  if (!grafts) {
-    grafts = activeTileGrafts(tileset)
-      .filter((graft) => BUNDLED_CHIPSET_TEXTURE_KEYS.has(graft.sourceChipset))
-      .map((graft) => ({ targetTile: graft.targetTile, sourceChipset: graft.sourceChipset }));
-    graftUseCache.set(tileset, grafts);
-  }
-  if (grafts.length === 0) return [];
-  const numbers = new Set<number>();
-  collectProjectNumbers(map, numbers);
-  const missing = new Set<string>();
-  for (const graft of grafts) {
-    if (missing.has(graft.sourceChipset)) continue;
-    if (numbers.has(graft.targetTile) && !loaded(graft.sourceChipset) && !loaded(rawChipsetTextureKey(graft.sourceChipset))) {
-      missing.add(graft.sourceChipset);
+  const { sources, tileToSource, stripFramesByTile } = graftUseIndexForTileset(tileset);
+  if (sources.length === 0) return [];
+  // 맵에 실제로 놓인 타일의 이식 소스만 먼저 추린 뒤 loaded() 를 호출한다 — 버들항처럼 소스 1,778개인
+  // 타일셋에서 매 칠하기마다 scene.textures.exists() 를 3,556번 호출하는 비용(25ms)을 0~10회로 줄인다.
+  const usedSources = new Set<string>();
+  const addTile = (tile: number): void => {
+    if (tile < 0) return;
+    const source = tileToSource.get(tile);
+    if (source !== undefined) usedSources.add(source);
+    const stripFrames = stripFramesByTile.get(tile);
+    if (stripFrames) {
+      for (let i = 0; i < stripFrames.length; i += 1) {
+        const s = tileToSource.get(stripFrames[i]!);
+        if (s !== undefined) usedSources.add(s);
+      }
+    }
+  };
+  const scanArray = (arr: readonly number[] | undefined): void => {
+    if (!arr) return;
+    for (let i = 0; i < arr.length; i += 1) addTile(arr[i]!);
+  };
+  const scanStacks = (stacks: Record<string, readonly number[]> | undefined): void => {
+    if (!stacks) return;
+    for (const key in stacks) {
+      if (Object.prototype.hasOwnProperty.call(stacks, key)) scanArray(stacks[key]);
+    }
+  };
+  scanArray(map.lowerTiles);
+  scanArray(map.upperTiles);
+  scanArray(map.lowerOverlayTiles);
+  scanArray(map.upperOverlayTiles);
+  scanStacks(map.lowerTileStacks);
+  scanStacks(map.upperTileStacks);
+  for (const event of map.events ?? []) {
+    for (const page of event.pages ?? []) {
+      const tileId = (page.graphic as { readonly tileId?: number } | undefined)?.tileId;
+      if (typeof tileId === "number") addTile(tileId);
     }
   }
-  return [...missing];
+  if (usedSources.size === 0) return [];
+  const missing: string[] = [];
+  for (const source of usedSources) {
+    if (!loaded(source) && !loaded(rawChipsetTextureKey(source))) missing.push(source);
+  }
+  return missing;
 }
 
-const BUNDLED_CHIPSET_TEXTURE_KEYS: ReadonlySet<string> = new Set([...BUNDLED_EASYRPG_CHIPSET_ASSETS, ...BUNDLED_REFERENCE_CHIPSET_ASSETS].map((asset) => asset.textureKey));
+const BUNDLED_CHIPSET_BY_KEY: ReadonlyMap<string, BundledImageAsset> = new Map(
+  [...BUNDLED_EASYRPG_CHIPSET_ASSETS, ...BUNDLED_REFERENCE_CHIPSET_ASSETS].map((asset) => [asset.textureKey, asset] as const),
+);
+const BUNDLED_CHIPSET_TEXTURE_KEYS: ReadonlySet<string> = new Set(BUNDLED_CHIPSET_BY_KEY.keys());
 
 function collectProjectNumbers(value: unknown, out: Set<number>): void {
   if (typeof value === "number") { out.add(value); return; }
-  if (Array.isArray(value)) { for (const item of value) collectProjectNumbers(item, out); return; }
-  if (typeof value !== "object" || value === null) return;
-  for (const child of Object.values(value)) collectProjectNumbers(child, out);
+  if (value === null || typeof value !== "object") return;
+  if (Array.isArray(value)) {
+    for (let i = 0; i < value.length; i += 1) {
+      const item = value[i];
+      if (typeof item === "number") out.add(item);
+      else if (item !== null && typeof item === "object") collectProjectNumbers(item, out);
+    }
+    return;
+  }
+  const record = value as Record<string, unknown>;
+  for (const key in record) {
+    if (!Object.prototype.hasOwnProperty.call(record, key)) continue;
+    const child = record[key];
+    if (typeof child === "number") out.add(child);
+    else if (child !== null && typeof child === "object") collectProjectNumbers(child, out);
+  }
 }
 
-function collectProjectStrings(value: unknown, out: Set<string>): void {
-  collectPlayStrings(value, out, "");
+const MAP_NUMERIC_ONLY_PLAY_KEYS = new Set([
+  "lowerTiles",
+  "upperTiles",
+  "lowerTileStacks",
+  "upperTileStacks",
+  "lowerOverlayTiles",
+  "upperOverlayTiles",
+  "shadowBits",
+  // 아래 편집·레이아웃 메타 필드는 런타임 에셋 ID 를 담지 않는다 — 36맵·수천 배치 프로젝트에서
+  // collectPlayStrings 가 structurePlacements[].before 배열을 재귀 순회하던 수백 ms 병목을 제거한다.
+  "structurePlacements",
+  "doodadGroups",
+  "relief",
+  "terrainDesign",
+  "layoutPlan",
+  "planningItems",
+]);
+
+const TILESET_NUMERIC_ONLY_PLAY_KEYS = new Set([
+  "passability",
+  "priority",
+  "terrain",
+]);
+
+const tilesetPlayStringCache = new WeakMap<object, readonly string[]>();
+const eventsPlayStringCache = new WeakMap<object, { readonly length: number; readonly strings: readonly string[] }>();
+
+function collectProjectStrings(value: unknown, out: Set<string>, parentKey = ""): void {
+  collectPlayStrings(value, out, parentKey);
 }
 
 /**
@@ -1012,28 +1635,75 @@ function collectProjectStrings(value: unknown, out: Set<string>): void {
 export function collectPlayReferencedStrings(project: Project): Set<string> {
   const strings = new Set<string>();
   collectProjectStrings({ ...project, resourceProfiles: [], tilesets: {} }, strings);
-  for (const tileset of Object.values(project.tilesets)) {
-    if (!strings.has(tileset.id)) continue;
-    collectProjectStrings(tileset, strings);
+  for (const id of Object.keys(project.tilesets)) {
+    if (!strings.has(id)) continue;
+    const tileset = project.tilesets[id];
+    if (!tileset) continue;
+    const immutable = isStoreOwnedEntry(tileset) || Object.isFrozen(tileset) || isFreshBundledTileset(tileset);
+    if (immutable) {
+      let cached = tilesetPlayStringCache.get(tileset);
+      if (!cached) {
+        const local = new Set<string>();
+        collectProjectStrings(tileset, local, "__tileset__");
+        cached = [...local];
+        tilesetPlayStringCache.set(tileset, cached);
+      }
+      for (let i = 0; i < cached.length; i += 1) strings.add(cached[i]!);
+    } else {
+      collectProjectStrings(tileset, strings, "__tileset__");
+    }
   }
   return strings;
 }
 
-function collectPlayStrings(value: unknown, out: Set<string>, key: string): void {
-  // 적·종족 도감의 필드 그림 id. 전투 초상은 전투 DOM 이 그때 받고,
-  // 맵에 깔린 스폰만 fieldSpawnMonsterResourceIds 가 다시 넣는다.
-  if (key === "monsterResourceId" || key === "uploaded") return;
+function collectPlayStrings(value: unknown, out: Set<string>, parentKey: string): void {
   if (typeof value === "string") {
     out.add(value);
     return;
   }
+  if (value === null || typeof value !== "object") return;
   if (Array.isArray(value)) {
-    for (const item of value) collectPlayStrings(item, out, key);
+    for (let i = 0; i < value.length; i += 1) {
+      const item = value[i];
+      if (typeof item === "string") out.add(item);
+      else if (item !== null && typeof item === "object") collectPlayStrings(item, out, "");
+    }
     return;
   }
-  if (typeof value !== "object" || value === null) return;
-  for (const [childKey, child] of Object.entries(value)) {
-    collectPlayStrings(child, out, childKey);
+  const record = value as Record<string, unknown>;
+  const isMapDictionary = parentKey === "maps";
+  for (const childKey in record) {
+    if (!Object.prototype.hasOwnProperty.call(record, childKey)) continue;
+    const child = record[childKey];
+    if (isMapDictionary) {
+      // Keys in project.maps are arbitrary user map IDs (e.g. "terrain", "priority", "uploaded"); never drop a map entry by key name.
+      if (child !== null && typeof child === "object") collectPlayStrings(child, out, "__map__");
+      continue;
+    }
+    if (parentKey === "assets" && childKey === "uploaded") continue;
+    // 적·종족 도감의 필드 그림 id. 전투 초상은 전투 DOM 이 그때 받고,
+    // 맵에 깔린 스폰만 fieldSpawnMonsterResourceIds 가 다시 넣는다.
+    if (childKey === "monsterResourceId" && typeof child === "string") continue;
+    if (parentKey === "__map__" && MAP_NUMERIC_ONLY_PLAY_KEYS.has(childKey)) continue;
+    if (parentKey === "__map__" && childKey === "events" && Array.isArray(child)) {
+      const canCacheEvents = isStoreOwnedEntry(value) || isStoreOwnedEntry(child) || Object.isFrozen(child);
+      if (canCacheEvents) {
+        let cached = eventsPlayStringCache.get(child);
+        if (!cached || cached.length !== child.length) {
+          const local = new Set<string>();
+          collectPlayStrings(child, local, "events");
+          cached = { length: child.length, strings: [...local] };
+          eventsPlayStringCache.set(child, cached);
+        }
+        for (let i = 0; i < cached.strings.length; i += 1) out.add(cached.strings[i]!);
+      } else {
+        collectPlayStrings(child, out, "events");
+      }
+      continue;
+    }
+    if (parentKey === "__tileset__" && TILESET_NUMERIC_ONLY_PLAY_KEYS.has(childKey) && Array.isArray(child)) continue;
+    if (typeof child === "string") out.add(child);
+    else if (child !== null && typeof child === "object") collectPlayStrings(child, out, childKey);
   }
 }
 
@@ -1051,17 +1721,21 @@ function fieldSpawnMonsterResourceIds(project: Project): readonly string[] {
   return ids;
 }
 
-function registerCharsetTextureFrames(texture: Phaser.Textures.Texture): void {
+function registerCharsetTextureFrames(
+  texture: Phaser.Textures.Texture,
+  cellWidth: number = CHARSET_FRAME_WIDTH,
+  cellHeight: number = CHARSET_FRAME_HEIGHT,
+): void {
   for (let frameIndex = 0; frameIndex < CHARSET_FRAME_COUNT; frameIndex += 1) {
     const column = frameIndex % CHARSET_SHEET_COLUMNS;
     const row = Math.floor(frameIndex / CHARSET_SHEET_COLUMNS);
     texture.add(
       frameIndex,
       0,
-      column * CHARSET_FRAME_WIDTH,
-      row * CHARSET_FRAME_HEIGHT,
-      CHARSET_FRAME_WIDTH,
-      CHARSET_FRAME_HEIGHT
+      column * cellWidth,
+      row * cellHeight,
+      cellWidth,
+      cellHeight
     );
   }
 }

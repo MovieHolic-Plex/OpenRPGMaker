@@ -513,3 +513,449 @@
   flex-direction: column;
   gap: 6px;
 }
+
+/* ── 8. macOS Settings 톤 통일 (AI 설정 창과 같은 색감·레일·카드·세그먼트·그린 스위치) ── */
+
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) {
+  --db-macos-canvas: color-mix(in srgb, var(--bg-inset) 94%, var(--text-1));
+  --db-macos-sidebar: color-mix(in srgb, var(--bg-inset) 97.5%, var(--text-1));
+  --db-macos-titlebar: var(--bg-inset);
+  --db-macos-sep: color-mix(in srgb, var(--border-default) 65%, transparent);
+  background: var(--db-macos-canvas);
+  border: 0;
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .database-modal-backdrop .database-modal-window:has(.db-shared-workspace) {
+    --db-macos-canvas: var(--bg-base);
+    --db-macos-sidebar: var(--bg-well);
+    --db-macos-titlebar: var(--bg-raised);
+    --db-macos-sep: var(--border-default);
+  }
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body > .db-body.db-shared-workspace,
+.database-modal-backdrop .database-modal-window .database-modal-body :is(
+  .db-system-form,
+  .db-system-section-body,
+  .db-system-panel,
+  .db-terms-form,
+  .db-utility-form,
+  .db-parity-form,
+  .db-overview-dashboard,
+  .db-overview-wrap,
+  .db-ws-detail,
+  .oprn-record-detail-pane,
+  .db-common-event-detail-pane,
+  .db-catalog-detail,
+  .db-studio-inspector-pane
+),
+.database-modal-backdrop .database-modal-window .database-modal-body :is(
+  .oprn-record-actors,
+  .oprn-record-classes,
+  .oprn-record-skills,
+  .oprn-record-items,
+  .oprn-record-equipment,
+  .oprn-record-enemies,
+  .db-inventory-catalog
+) :is(.oprn-record-detail-pane, .db-catalog-detail, .db-studio-inspector-pane) {
+  --db-record-pane-bg: var(--db-macos-canvas);
+  background: var(--db-macos-canvas);
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-system-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 헤더: AI 설정 타이틀바와 같은 차분한 바탕 + 헤어라인 경계 + macOS 닫기 점 */
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-modal-header {
+  background: var(--db-macos-titlebar);
+  border-bottom: 1px solid var(--db-studio-border-subtle);
+  padding: 0 12px 0 16px;
+}
+
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-modal-heading h2 {
+  font-size: var(--font-13);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-modal-crumb {
+  border-left-color: var(--db-studio-border-subtle);
+  font-size: var(--font-12);
+}
+
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-ai-toggle {
+  background: var(--db-studio-surface);
+  border: 1px solid var(--db-studio-border-subtle);
+  border-radius: var(--radius-s);
+  box-shadow: none;
+  height: 28px;
+}
+
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-modal-controls .database-modal-close {
+  border-radius: var(--radius-s);
+  color: var(--black-soft);
+  display: grid;
+  height: 28px;
+  place-items: center;
+  width: 28px;
+}
+
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-modal-controls .database-modal-close::before {
+  background: var(--window-close-fill);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 0.5px var(--border-default);
+  content: "";
+  grid-area: 1 / 1;
+  height: 12px;
+  width: 12px;
+}
+
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-modal-controls .database-modal-close svg {
+  grid-area: 1 / 1;
+  height: 9px;
+  visibility: hidden;
+  width: 9px;
+}
+
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-modal-controls .database-modal-close:is(:hover, :focus-visible) {
+  background: transparent;
+  color: var(--black-soft);
+}
+
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-modal-controls .database-modal-close:is(:hover, :focus-visible) svg {
+  visibility: visible;
+}
+
+/* 왼쪽 사이드바 레일: AI 설정과 동일한 부드러운 틴트 + 스쿼클 아이콘 배지 + 중립 필 활성행 */
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs {
+  background: var(--db-macos-sidebar);
+  border-right: 1px solid var(--db-studio-border-subtle);
+  gap: 2px;
+}
+
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs::before,
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab-group {
+  background: var(--db-macos-sidebar);
+}
+
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs::before {
+  border-bottom: 1px solid var(--db-studio-border-subtle);
+}
+
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab-search {
+  background-color: var(--db-studio-surface);
+  border: 1px solid var(--db-studio-border-subtle);
+  border-radius: var(--radius-s);
+  box-shadow: none;
+}
+
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab {
+  border-radius: var(--radius-s);
+  gap: 8px;
+}
+
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab:hover:not(.active) {
+  background: var(--bg-hover);
+  color: var(--db-studio-text-1);
+}
+
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab.active {
+  background: var(--bg-active);
+  color: var(--db-studio-text-1);
+  font-weight: 600;
+}
+
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab > .db-tab-icon {
+  background: color-mix(in srgb, var(--text-3) 72%, var(--bg-raised));
+  border-radius: var(--radius-s);
+  box-sizing: border-box;
+  color: var(--white-soft);
+  flex: 0 0 22px;
+  height: 22px;
+  opacity: 1;
+  padding: 3.5px;
+  width: 22px;
+}
+
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab.active > .db-tab-icon {
+  background: var(--db-studio-accent);
+  color: var(--db-studio-on-accent);
+  opacity: 1;
+}
+
+.database-modal-backdrop .database-modal-window:has(.db-shared-workspace) .database-modal-body > .db-tabs > .db-tab.active[data-count]::after {
+  color: var(--db-studio-text-2);
+}
+
+/* 시스템 구획 보조 레일도 같은 톤으로 정리 */
+.database-modal-backdrop .database-modal-window .database-modal-body .db-system-section-nav {
+  background: var(--db-macos-sidebar);
+  border-right: 1px solid var(--db-studio-border-subtle);
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-system-section-button.active {
+  background: var(--bg-active);
+  border-color: transparent;
+  color: var(--db-studio-text-1);
+  font-weight: 600;
+}
+
+/* 묶음 카드: 쿨 그레이 바탕 위 순백 무테두리 인셋 카드 (AI 설정 카드와 동일한 시각 계층) */
+.database-modal-backdrop .database-modal-window .database-modal-body :is(
+  .db-ws-card,
+  fieldset,
+  .oprn-db-fieldset,
+  .db-panel,
+  .db-class-panel,
+  .db-advanced-panel,
+  .db-state-panel,
+  .db-system-studio-card,
+  .db-system-summary-card,
+  .db-overview-stage-card,
+  .db-overview-entry-card,
+  .db-overview-card,
+  .db-overview-quote,
+  .db-overview-details,
+  .db-item-ws details,
+  .db-item-ws .db-item-effect-box
+) {
+  background: var(--db-studio-surface);
+  border: 0;
+  border-radius: var(--radius-m);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--black-soft) 4%, transparent);
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-actor-studio-workspace .actor-section-panel > .actor-panel {
+  background: var(--db-studio-surface);
+  border: 0;
+  border-radius: var(--radius-m);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--black-soft) 4%, transparent);
+}
+
+/* 카드 내부 행 구분선: AI 설정과 같은 얇은 헤어라인 */
+.database-modal-backdrop .database-modal-window .database-modal-body :is(.db-ws-card, fieldset, .db-panel, .db-class-panel, .db-advanced-panel) > .db-field + .db-field,
+.database-modal-backdrop .database-modal-window .database-modal-body .db-ws-card-body > .db-field + .db-field {
+  border-top: 1px solid var(--db-macos-sep);
+  padding-top: 8px;
+}
+
+/* 폼 입력·셀렉트: AI 설정의 또렷한 둥근 컨트롤 박스(보통 ▾)와 동일한 질감
+   studio-v2.part-3 의 :not(:focus):not(:hover):not(:disabled) 특이성을 맞춰 평상시에도 선명한 칸을 유지한다. */
+.database-modal-backdrop .database-modal-window .database-modal-body .db-field :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):where(:not(.db-number-stepper input)),
+  textarea
+):not(:disabled),
+.database-modal-backdrop .database-modal-window .database-modal-body .db-field :is(
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):where(:not(.db-number-stepper input)),
+  textarea
+):not(:focus):not(:hover):not(:disabled) {
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-s);
+  box-shadow: none;
+  box-sizing: border-box;
+  min-height: 30px;
+  min-width: 0;
+  padding: 4px 10px;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-field :is(select, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"])[data-select-spec-placeholder]):not(:disabled),
+.database-modal-backdrop .database-modal-window .database-modal-body .db-field :is(select, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"])[data-select-spec-placeholder]):not(:focus):not(:hover):not(:disabled) {
+  background-color: var(--bg-inset);
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentColor 50%),
+    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: right 12px center, right 7px center;
+  background-repeat: no-repeat;
+  background-size: 5px 5px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-s);
+  box-shadow: none;
+  box-sizing: border-box;
+  min-height: 30px;
+  min-width: 0;
+  padding-bottom: 4px;
+  padding-left: 10px;
+  padding-right: 26px;
+  padding-top: 4px;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-field .db-number-stepper:not(:disabled),
+.database-modal-backdrop .database-modal-window .database-modal-body .db-field .db-number-stepper:not(:focus-within):not(:hover) {
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-s);
+  min-height: 30px;
+}
+
+/* 레코드 목록 창: 깨끗한 흰 면 + 헤어라인 구분 + 둥근 중립 선택 행 */
+.database-modal-backdrop .database-modal-window .database-modal-body :is(.db-ws-list-pane, .oprn-record-list-pane, .db-list-pane) {
+  background: var(--db-studio-surface);
+  border-right: 1px solid var(--db-studio-border-subtle);
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body :is(.db-list-row, .db-ws-row, .db-actor-table-row) {
+  border-radius: var(--radius-s);
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body :is(
+  .db-list-row.active,
+  .db-ws-row.active,
+  .db-actor-table-row.active,
+  .db-ws-row[aria-selected="true"],
+  .db-ws-row[aria-current="true"]
+) {
+  background: var(--bg-active);
+  color: var(--db-studio-text-1);
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body :is(.db-list-row.active, .db-ws-row.active, .db-actor-table-row.active) :is(.db-list-name, .db-ws-row-name) {
+  color: var(--db-studio-text-1);
+  font-weight: 600;
+}
+
+/* 상단 보기 바(.db-party-subviews) & 상세 섹션 탭(.db-ws-section-tabs): AI 설정과 같은 세그먼트 컨트롤 */
+.database-modal-backdrop .database-modal-window .database-modal-body .db-party-subviews {
+  background: var(--db-macos-canvas);
+  border-bottom: 1px solid var(--db-studio-border-subtle);
+  display: flex;
+  gap: 2px;
+  padding: 8px 14px;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-party-subviews > button {
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-s);
+  color: var(--db-studio-text-2);
+  font-size: var(--font-12);
+  font-weight: 500;
+  min-height: 28px;
+  padding: 4px 12px;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-party-subviews > button:hover:not(.active):not([aria-current="page"]) {
+  background: var(--bg-hover);
+  color: var(--db-studio-text-1);
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-party-subviews > button:is(.active, [aria-selected="true"], [aria-current="page"]) {
+  background: var(--db-studio-surface);
+  box-shadow: var(--shadow-control);
+  color: var(--db-studio-text-1);
+  font-weight: 600;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-ws-section-tabs {
+  align-self: flex-start;
+  background: var(--control-bg-hover);
+  border-bottom: 0;
+  border-radius: var(--radius-s);
+  display: inline-flex;
+  gap: 2px;
+  margin-bottom: 10px;
+  padding: 2px;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-ws-section-tabs > .db-ws-section-tab {
+  background: transparent;
+  border: 0;
+  border-bottom: 0;
+  border-radius: calc(var(--radius-s) - 1px);
+  box-shadow: none;
+  color: var(--db-studio-text-2);
+  font-size: var(--font-12);
+  font-weight: 500;
+  min-height: 26px;
+  padding: 4px 12px;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-ws-section-tabs > .db-ws-section-tab:hover:not(.active):not([aria-selected="true"]) {
+  color: var(--db-studio-text-1);
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-ws-section-tabs > .db-ws-section-tab:is(.active, [aria-selected="true"]) {
+  background: var(--db-studio-surface);
+  border-bottom: 0;
+  box-shadow: var(--shadow-control);
+  color: var(--db-studio-text-1);
+  font-weight: 600;
+}
+
+/* 모든 토글·체크박스: AI 설정과 동일한 38×22 macOS 그린 필 스위치(--success-indicator) */
+.database-modal-backdrop .database-modal-window .database-modal-body .db-system-form .db-field:has(.db-toggle-input) {
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body .db-toggle-thumb {
+  display: none;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body input[type="checkbox"]:not(.db-batch-check):not(.db-table-check),
+.database-modal-backdrop .database-modal-window .database-modal-body input.db-toggle-input,
+.database-modal-backdrop .database-modal-window .database-modal-body .db-toggle-switch > input.db-toggle-input,
+.database-modal-backdrop .database-modal-window .database-modal-body .db-system-form input.db-toggle-input {
+  appearance: none;
+  background-color: var(--control-bg-active);
+  border: 0;
+  border-radius: 11px;
+  box-shadow: none;
+  cursor: pointer;
+  flex: 0 0 38px;
+  height: 22px;
+  margin: 0;
+  min-height: 22px;
+  min-width: 38px;
+  padding: 0;
+  position: relative;
+  transition: background-color 140ms ease;
+  vertical-align: middle;
+  width: 38px;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body input[type="checkbox"]:not(.db-batch-check):not(.db-table-check)::after {
+  content: none;
+  display: none;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body input[type="checkbox"]:not(.db-batch-check):not(.db-table-check)::before,
+.database-modal-backdrop .database-modal-window .database-modal-body input.db-toggle-input::before,
+.database-modal-backdrop .database-modal-window .database-modal-body .db-toggle-switch > input.db-toggle-input::before,
+.database-modal-backdrop .database-modal-window .database-modal-body .db-system-form input.db-toggle-input::before {
+  background: var(--white-soft);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: var(--shadow-control);
+  content: "";
+  display: block;
+  height: 18px;
+  left: 2px;
+  position: absolute;
+  top: 2px;
+  transition: transform 140ms ease;
+  width: 18px;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body input[type="checkbox"]:not(.db-batch-check):not(.db-table-check):checked,
+.database-modal-backdrop .database-modal-window .database-modal-body input.db-toggle-input:checked,
+.database-modal-backdrop .database-modal-window .database-modal-body .db-toggle-switch > input.db-toggle-input:checked,
+.database-modal-backdrop .database-modal-window .database-modal-body .db-system-form input.db-toggle-input:checked {
+  background-color: var(--success-indicator);
+  border: 0;
+}
+
+.database-modal-backdrop .database-modal-window .database-modal-body input[type="checkbox"]:not(.db-batch-check):not(.db-table-check):checked::before,
+.database-modal-backdrop .database-modal-window .database-modal-body input.db-toggle-input:checked::before,
+.database-modal-backdrop .database-modal-window .database-modal-body .db-toggle-switch > input.db-toggle-input:checked::before,
+.database-modal-backdrop .database-modal-window .database-modal-body .db-system-form input.db-toggle-input:checked::before {
+  border: 0;
+  transform: translateX(16px);
+}

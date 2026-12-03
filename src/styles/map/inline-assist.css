@@ -1,7 +1,7 @@
 /* src/styles/map/inline-assist.css
    캔버스 인라인 어시스트 — 선택 액션 칩, 제안 인라인 승인, 영역 작업 진행 배지. */
 
-/* 선택 영역 액션 바 (안 B — 초미니멀 4버튼 1줄 HUD + 펼침 서랍 + 더보기 팝오버).
+/* 선택 영역 액션 바 — 입력창이 먼저, 빠른 동작 버튼은 그 아래.
    position 없으면 flex 형제로 캔버스를 밀고 left/top이 무시된다. */
 .selection-action-chips,
 .selection-action-chips.build-palette-floating {
@@ -31,6 +31,113 @@
   box-shadow: var(--shadow-pop), 0 0 0 3px var(--accent-muted);
 }
 
+/* 드래그 직후: 프롬프트 입력창만 한 줄로 먼저 뜨고, 글자 없는 미니 글리프 독이 바 위에 떠 있다(타이핑 시 자동 숨김). */
+.selection-action-chips.is-prompt-first {
+  gap: 6px;
+  min-width: min(360px, calc(100vw - 16px));
+  padding: 6px;
+}
+
+.selection-action-glyph-dock {
+  align-items: center;
+  backdrop-filter: var(--glass-blur-panel);
+  background: var(--bg-glass);
+  border: 0.5px solid color-mix(in srgb, var(--text-1) 10%, transparent);
+  border-radius: 999px;
+  bottom: calc(100% + 8px);
+  box-shadow: var(--shadow-pop);
+  display: inline-flex;
+  gap: 2px;
+  left: 50%;
+  opacity: 1;
+  padding: 3px 5px;
+  position: absolute;
+  transform: translateX(-50%);
+  transition: opacity 120ms ease, transform 120ms ease;
+  z-index: 245;
+}
+
+.selection-action-chips.is-typing .selection-action-glyph-dock,
+.selection-action-chips.has-overlay .selection-action-glyph-dock {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+}
+
+.selection-action-glyph-sep {
+  background: color-mix(in srgb, var(--text-1) 12%, transparent);
+  flex: 0 0 auto;
+  height: 14px;
+  margin: 0 2px;
+  width: 1px;
+}
+
+.selection-action-glyph-dock .selection-action-glyph-btn {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  color: var(--text-2);
+  cursor: pointer;
+  display: inline-flex;
+  flex: 0 0 auto;
+  height: 28px;
+  justify-content: center;
+  max-width: none;
+  min-width: 30px;
+  padding: 0;
+  transition: background 100ms ease, color 100ms ease;
+  width: 30px;
+}
+
+.selection-action-glyph-dock .selection-action-glyph-btn > svg {
+  display: block;
+  height: 15px;
+  width: 15px;
+}
+
+.selection-action-glyph-dock .selection-action-glyph-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: transparent;
+  color: var(--text-1);
+}
+
+.selection-action-glyph-dock .selection-action-glyph-btn:focus-visible {
+  box-shadow: var(--focus-ring);
+  outline: none;
+}
+
+.selection-action-glyph-dock .selection-action-glyph-btn.is-active,
+.selection-action-glyph-dock .selection-action-glyph-btn.is-active:hover,
+.selection-action-glyph-dock .selection-action-glyph-btn.is-open,
+.selection-action-glyph-dock .selection-action-glyph-btn.is-open:hover,
+.selection-action-glyph-dock .selection-action-glyph-btn.is-saved {
+  background: var(--accent-muted);
+  border: 0;
+  color: var(--accent);
+}
+
+.selection-action-chips.is-prompt-first .selection-action-drawer-composer {
+  background: var(--bg-hover);
+  border: 1px solid var(--border-default);
+  border-radius: 10px;
+  gap: 4px;
+  padding: 2px 4px 2px 8px;
+}
+
+.selection-action-chips.is-prompt-first .selection-action-drawer-composer:focus-within {
+  background: var(--bg-surface);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border-default));
+}
+
+.selection-action-chips.is-prompt-first .selection-action-compact-row {
+  padding: 0 1px;
+}
+
+.selection-action-chips.is-prompt-first .selection-action-drawer {
+  margin-top: 0;
+}
+
 @keyframes selection-action-in {
   from { opacity: 0; transform: translateY(3px) scale(0.985); }
   to { opacity: 1; transform: none; }
@@ -38,6 +145,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .selection-action-chips { animation: none; }
+  .selection-action-glyph-dock { transition: none; }
 }
 
 /* 1줄 메인 컴팩트 HUD 행 */
@@ -86,12 +194,6 @@
 .selection-action-context-btn:hover:not(:disabled) {
   border-color: var(--border-default);
   color: var(--text-1);
-}
-
-.selection-action-context-btn.is-top {
-  background: var(--accent-muted);
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--border-default));
-  color: var(--accent);
 }
 
 .selection-action-context-btn.is-ai-toggle {
@@ -238,6 +340,37 @@
   background: var(--accent-muted);
   border-color: color-mix(in srgb, var(--accent) 45%, var(--border-default));
   color: var(--accent);
+}
+
+.selection-action-cat-actions {
+  align-items: center;
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 4px;
+}
+
+.selection-action-drawer-close {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  color: var(--text-3);
+  cursor: pointer;
+  display: inline-flex;
+  height: 22px;
+  justify-content: center;
+  padding: 0;
+  width: 22px;
+}
+
+.selection-action-drawer-close:hover {
+  background: var(--bg-hover);
+  color: var(--text-1);
+}
+
+.selection-action-drawer-close > svg {
+  height: 13px;
+  width: 13px;
 }
 
 .selection-action-instant-btn {
@@ -717,12 +850,14 @@
 .region-size-badge {
   /* 토큰만 쓴다 — `var(--x, #hex)` 폴백도 예산 게이트가 하드코딩 hex 로 센다.
      --text-1 은 정의된 잉크색이고, 캔버스 위에서 흰 글자를 받칠 만큼 어둡다. */
-  background: color-mix(in srgb, var(--text-1) 82%, transparent);
-  border-radius: 999px;
+  /* 방향 C(시안 mock-C): 선택 사각형과 같은 강조 파랑 · 흰 굵은 글자 · 둥근 6px. */
+  background: var(--accent);
+  border-radius: 6px;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--text-1) 22%, transparent);
   color: var(--on-accent);
-  font: 600 11px/1 var(--font-ui, system-ui, sans-serif);
+  font: 650 12px/1 var(--font-ui, system-ui, sans-serif);
   font-variant-numeric: tabular-nums;
-  padding: 4px 8px;
+  padding: 4px 7px;
   pointer-events: none;
   position: absolute;
   white-space: nowrap;

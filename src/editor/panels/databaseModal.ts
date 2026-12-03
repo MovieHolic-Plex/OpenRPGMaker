@@ -33,6 +33,7 @@ import { disposeDatabaseCinematicsIn } from "@/editor/panels/databaseCinematicVi
 import { inventoryCatalogSession, selectedRecordIdForSession, setSelectedRecordId } from "@/editor/panels/databaseRecordViewSession";
 import { invalidateFarmSpatialConfirmationContext } from "@/editor/panels/databaseFarmSpatialView";
 import { isStructureKitEditorOpen } from "@/editor/panels/structureKitEditorDialog";
+import { isStructureObjectEditorOpen } from "@/editor/panels/structureObjectEditorDialog";
 import { DATABASE_APPLY_BUTTON_HINT, DATABASE_FOOTER_ACTION_TEST_IDS, databaseFooterStatus, type DatabaseFooterStatus } from "@/editor/panels/databaseWorkbench";
 import {
   createEditorModalDirtyCloseController,
@@ -372,7 +373,7 @@ export function openDatabaseModal(initialTab?: DatabaseTab, options?: DatabaseMo
     // 구조물 편집기가 떠 있으면 undo/redo 를 통째로 넘긴다. undo 는 프로젝트를 갈아치우므로
     // 편집기가 보고 있던 킷이 사라지고, 그 뒤의 칠하기가 전부 헛일이 된다.
     // (편집기를 닫은 다음에는 평소대로 되돌릴 수 있다.)
-    if (isStructureKitEditorOpen()) return;
+    if (isStructureKitEditorOpen() || isStructureObjectEditorOpen()) return;
     // undo/redo 후에도 부분 갱신 경로를 타서 스크롤/선택/검색 상태를 보존한다.
     if (handleHistoryHotkey(event)) {
       refreshDatabasePanel(body);
@@ -382,14 +383,20 @@ export function openDatabaseModal(initialTab?: DatabaseTab, options?: DatabaseMo
   // ── 열린 모달의 실시간 갱신(M7): AI(채팅 패널)나 외부 경로가 store 를 바꾸면
   // 열린 모달을 부분 갱신한다(undo 경로와 같은 refreshDatabasePanel — 스크롤/선택/검색 보존).
   let modalClosed = false;
+  let isParked = parkingModal;
+  let staleWhileParked = false;
   let refreshQueued = false;
   const scheduleModalRefresh = (): void => {
+    if (isParked) {
+      staleWhileParked = true;
+      return;
+    }
     // rAF 디바운스 1회: 한 프레임에 여러 emit(연속 store.update)이 와도 재렌더는 한 번.
     if (refreshQueued) return;
     refreshQueued = true;
     const run = (): void => {
       refreshQueued = false;
-      if (modalClosed) return;
+      if (modalClosed || isParked) return;
       clearDeferredSpatial();
       // 프레임 시점 재판정: blur/change 커밋이 유발한 갱신은 구독 시점엔 activeElement 가
       // <body> 여도, rAF 까지 오면 다음 필드로 포커스가 정착해 있다. 편집 중이면 보류로 전환.
@@ -474,6 +481,10 @@ export function openDatabaseModal(initialTab?: DatabaseTab, options?: DatabaseMo
       return;
     }
     if (change.scope !== "database" && change.scope !== "project") return;
+    if (isParked) {
+      staleWhileParked = true;
+      return;
+    }
     syncUndoButton();
     // 연결 칸은 읽기 전용이라 편집 중에도 다시 그려도 입력을 빼앗지 않는다.
     connections.paint(getDatabaseActiveTab());
@@ -909,8 +920,15 @@ export function openDatabaseModal(initialTab?: DatabaseTab, options?: DatabaseMo
         backdrop.removeAttribute("aria-hidden");
         backdrop.dataset.testid = "database-modal";
         backdrop.classList.remove("is-parked");
+        isParked = false;
         setDatabasePreviewSurfaceActive(backdrop, true);
         activeModal = handle;
+        if (staleWhileParked) {
+          staleWhileParked = false;
+          syncUndoButton();
+          refreshDatabasePanel(body);
+          connections.paint(getDatabaseActiveTab());
+        }
         if (showOptions?.onClose && handle) handle.onClose.add(showOptions.onClose);
         document.addEventListener("keydown", handleModalKeyDown);
         document.addEventListener("keydown", handleHistoryKeyDown);

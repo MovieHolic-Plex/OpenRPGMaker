@@ -1,10 +1,12 @@
 // 장소 짓기 동사(make_place·edit_place·review_layout)의 인자 스키마 — 방 설계·구역·힌트·칸 배치·칸 배치 고침.
 import type { PlaceType } from "../shared/types";
 import { DUNGEON_LAYOUT_SCHEMA, VILLAGE_LAYOUT_SCHEMA, bboxPlacesOn } from "../place/builders/placeLayout";
+import { VILLAGE_CANVAS_SCHEMA } from "@/editor/tools/villageCanvas";
 import { DUNGEON_DESIGN_SCHEMA } from "../place/dungeonParts";
 import { SHEER_KIND_IDS } from "../place/sheerKindLines";
+import { PLACE_STYLES } from "../place/placeStyles";
 
-const PLACE_TYPES: PlaceType[] = ["interior", "village", "dungeon", "cave", "street", "house"];
+const PLACE_TYPES: PlaceType[] = ["interior", "village", "dungeon", "cave", "street", "house", "world"];
 
 export const SIZE = { type: "string", enum: ["small", "medium", "large"] };
 
@@ -168,12 +170,18 @@ export const LAYOUT_PATCH_SCHEMA = { type: "object", description: "applied to yo
     entrance: LAYOUT_SCHEMA.properties.entrance, rooms: LAYOUT_SCHEMA.properties.rooms, wall_items: LAYOUT_SCHEMA.properties.wall_items, objects: LAYOUT_SCHEMA.properties.objects, carpets: LAYOUT_SCHEMA.properties.carpets, rails: LAYOUT_SCHEMA.properties.rails, daises: LAYOUT_SCHEMA.properties.daises, floor_zones: LAYOUT_SCHEMA.properties.floor_zones, required: LAYOUT_SCHEMA.properties.required } },
 } };
 
+/** 화풍 — 모델이 고른다(코드는 이름·낱말로 고르지 않는다). 구조 있는 값(world:…·pool:…)도 받아 enum 대신 설명으로 준다. */
+export const PLACE_STYLE_SCHEMA = { type: "string", description: `style id, you choose it: ${PLACE_STYLES.map((st) => `${st.id} (${st.about})`).join(" · ")}; or world:<world>:<kind> from the world card. Omit for fantasy (a village with no style, theme or hints.kind lets the game pick its chipset). Never inferred from the name.` };
+/** 그 화풍의 미리 짜인 판 — 화풍 카드의 id. */
+export const PLACE_PRESET_SCHEMA = { type: "string", description: "prepared layout id of the chosen style (from that style's card: e.g. joseon gungnae · inn, wizarding quidditch · dorm, kr-modern district or program id, jp-modern region · shotengai · program id). Omit for the style's default. Never inferred from the name." };
+
 export const PLACE_SPEC_SCHEMA = {
   type: "object",
   properties: {
-    type: { type: "string", enum: PLACE_TYPES },
+    type: { type: "string", enum: PLACE_TYPES, description: "world = overworld (ocean, continents, forests, mountains, town and dungeon entrances, world-map music and half walk speed). Use world when the user wants a world map." },
     name: { type: "string" },
-    style: { type: "string" },
+    style: PLACE_STYLE_SCHEMA,
+    preset: PLACE_PRESET_SCHEMA,
     theme: { type: "string" },
     size: SIZE,
     zones: { type: "array", items: ZONE_SCHEMA },
@@ -184,9 +192,12 @@ export const PLACE_SPEC_SCHEMA = {
     entrance: { type: "string", description: "(interior room graph) zones[].id of the room with the south exit — it must be the southernmost room" },
     exits: { type: "array", items: { type: "string", enum: ["south", "north", "east", "west"] } },
     mapId: { type: "string", description: "only to rebuild an existing map in place" },
+    target: { type: "string", enum: ["current", "new"], description: "current: build on the open map if it is empty, resized to fit · new: a new map. Omitted: current when the open map is empty, else new" },
+    mapSize: { type: "object", properties: { w: { type: "integer" }, h: { type: "integer" } }, required: ["w", "h"], description: "map size in cells (outdoor village · street · terrain); interiors and dungeons take theirs from the layout" },
     hints: HINTS_SCHEMA,
     dungeonDesign: DUNGEON_DESIGN_SCHEMA,
     floorDesigns: { type: "array", items: DUNGEON_DESIGN_SCHEMA, description: "(multi-floor dungeon) a design per floor (bottom floor first)" },
+    villageCanvas: VILLAGE_CANVAS_SCHEMA,
     ...(bboxPlacesOn() ? { dungeonLayout: DUNGEON_LAYOUT_SCHEMA, villageLayout: VILLAGE_LAYOUT_SCHEMA } : {}),
   },
   required: ["type", "name"],

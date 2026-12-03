@@ -655,8 +655,15 @@ function syncEnemyGroup(field: HTMLElement, snapshot: BattleSnapshot, presentati
   syncBigBossScene(field, group as HTMLElement, Boolean(presentation?.onField));
   const onFieldPositions = onFieldEnemyPositions(group as HTMLElement, snapshot, presentation?.onField);
   // 쓰기 전에 한 번에 읽는다(적마다 읽고 쓰면 레이아웃을 적 수만큼 다시 계산한다).
-  const plateFloors = presentation?.onField ? undefined : enemyPlateFloors(field, group as HTMLElement, snapshot);
-  const positions = onFieldPositions ?? spreadRetroEnemyRow(group as HTMLElement, snapshot, bigSheetSeats(field, group as HTMLElement, snapshot, resolveEnemyRowPositions(snapshot, snapshot.enemies), plateFloors));
+  const persistentPlates = hasPersistentEnemyPlates(field);
+  const plateFloors = presentation?.onField || !persistentPlates ? undefined : enemyPlateFloors(field, group as HTMLElement, snapshot);
+  const seated = onFieldPositions
+    ? undefined
+    : bigSheetSeats(field, group as HTMLElement, snapshot, resolveEnemyRowPositions(snapshot, snapshot.enemies), plateFloors).map((pos, index) => {
+      const floor = plateFloors?.get(snapshot.enemies[index]!.id);
+      return floor !== undefined && pos.y > floor ? { x: pos.x, y: floor } : pos;
+    });
+  const positions = onFieldPositions ?? spreadRetroEnemyRow(group as HTMLElement, snapshot, seated!, persistentPlates);
   for (const [index, enemy] of snapshot.enemies.entries()) {
     let node = group.querySelector<HTMLElement>(`[data-testid="${enemy.id}"]`);
     const form = presentedForm(enemy, presentation);
@@ -678,7 +685,7 @@ function syncEnemyGroup(field: HTMLElement, snapshot: BattleSnapshot, presentati
     const floor = plateFloors?.get(enemy.id);
     const fitted = presentation?.onField ? positions[index]! : fitBattleEnemy(field, node, positions[index], floor);
     const position = floor !== undefined && fitted.y > floor ? { x: fitted.x, y: floor } : fitted;
-    if (presentation?.onField) fitNodeToFieldSprite(node, ".battle-enemy-image", presentation.onField);
+    if (presentation?.onField) fitNodeToFieldSprite(node, ".battle-enemy-image", presentation.onField, index);
     // 옮겨진 적: 새 좌표로 미끄러지게 이동 시간을 노드에 싣는다(01-scene-base.css 의 left/top 트랜지션).
     if (enemy.moved && node.dataset.battleMoveSequence !== String(enemy.moved.sequence)) {
       node.dataset.battleMoveSequence = String(enemy.moved.sequence);
@@ -696,6 +703,17 @@ function syncEnemyGroup(field: HTMLElement, snapshot: BattleSnapshot, presentati
  * 피격·숨쉬기 애니메이션에 흔들리지 않고, 같은 적·같은 그룹 크기면 그룹에 적어 둔 값을 다시 쓴다.
  * 그림이 아직 없는 적(새로 생긴 노드)은 다음 동기화에서 잰다. 옮겨진 적(moved)은 손대지 않는다.
  */
+/** 전투 꾸미기가 적 이름표·HP 를 상시 표시하는지(대상 고르기 일시 툴팁은 진형 계산에서 제외한다). */
+function hasPersistentEnemyPlates(scope: HTMLElement): boolean {
+  const scene = scope.closest<HTMLElement>(".battle-scene");
+  return scene?.dataset.lookNames === "on" || scene?.dataset.lookEnemyHp === "on";
+}
+
+/** 아군 첫째 자리(x=222) 왼쪽 경계 — 화면 폭·zoom 이 작아도 적 상자가 아군 스프라이트를 덮지 않는 최대 x. */
+function retroEnemyMaxX(unitX: number): number {
+  return Math.max(164, Math.min(206, Math.round(222 - 40 / unitX)));
+}
+
 /** 적 이름표(.battle-enemy-chrome)의 아래끝이 발 기준점에서 몇 저작 단위(160 = 전장 높이) 아래인가. 노드마다 한 번 재고 적어 둔다. */
 function enemyPlateDrop(node: HTMLElement, unitY: number): number | undefined {
   const cached = node.dataset.plateDropPx;
@@ -775,23 +793,29 @@ function bigSheetSeats(field: HTMLElement, group: HTMLElement, snapshot: BattleS
   const halves = others.map((index) => (nodes[index]!.querySelector<HTMLElement>(".battle-enemy-image")?.offsetWidth ?? 0) / 2 / unitX);
   const lo = Math.min(...others.map((index, k) => next[index]!.x - halves[k]!));
   const hi = Math.max(...others.map((index, k) => next[index]!.x + halves[k]!));
-  // 진형 벌리기의 오른쪽 한계(206, 아군 앞)를 넘지 않는 만큼만 민다. 모자라면 남은 겹침은 진형 벌리기가 푼다.
-  const shift = Math.max(0, Math.min(wall + 2 - lo, 206 - hi));
+  // 진형 벌리기의 오른쪽 한계(아군 앞)를 넘지 않는 만큼만 민다. 모자라면 남은 겹침은 진형 벌리기가 푼다.
+  const shift = Math.max(0, Math.min(wall + 2 - lo, retroEnemyMaxX(unitX) - hi));
   for (const index of others) next[index]!.x += shift;
   return next;
 }
 
-function spreadRetroEnemyRow(group: HTMLElement, snapshot: BattleSnapshot, positions: readonly { x: number; y: number }[]): readonly { x: number; y: number }[] {
+function spreadRetroEnemyRow(
+  group: HTMLElement,
+  snapshot: BattleSnapshot,
+  positions: readonly { x: number; y: number }[],
+  persistentPlates = hasPersistentEnemyPlates(group),
+): readonly { x: number; y: number }[] {
   if (activeSkin().motionStyle !== "retro" || positions.length < 2 || snapshot.enemies.some((enemy) => enemy.moved)) return positions;
   const width = group.offsetWidth;
   const height = group.offsetHeight;
   if (!(width > 0 && height > 0)) return positions;
-  const key = `${width}x${height}|${snapshot.enemies.map((enemy, i) => `${enemy.id}@${positions[i]?.x},${positions[i]?.y}`).join(";")}`;
+  const unitX = width / 320;
+  const unitY = height / 160;
+  const maxX = retroEnemyMaxX(unitX);
+  const key = `${width}x${height}|${persistentPlates ? 1 : 0}|${maxX}|${snapshot.enemies.map((enemy, i) => `${enemy.id}@${positions[i]?.x},${positions[i]?.y}`).join(";")}`;
   if (group.dataset.formationKey === key && group.dataset.formation) {
     try { return JSON.parse(group.dataset.formation) as { x: number; y: number }[]; } catch { /* 다시 잰다 */ }
   }
-  const unitX = width / 320;
-  const unitY = height / 160;
   let complete = true;
   const boxes = snapshot.enemies.map((enemy): FormationBox | undefined => {
     const image = group.querySelector<HTMLElement>(`[data-testid="${enemy.id}"] .battle-enemy-image`);
@@ -802,6 +826,7 @@ function spreadRetroEnemyRow(group: HTMLElement, snapshot: BattleSnapshot, posit
     // 등록되지 않은 그림(업로드)은 칸 전체를 상자로 본다.
     const [l, t, r, b] = battleContactBounds(url, "idle") ?? [0, 0, 1, 1];
     const sprite = { left: (l - 0.5) * w / unitX, right: (r - 0.5) * w / unitX, top: -(1 - t) * h / unitY, bottom: -(1 - b) * h / unitY };
+    if (!persistentPlates) return sprite;
     // 이름표도 상자에 넣는다 — 뒷줄 적의 이름표가 앞줄 적 그림 위에 얹혔다(이세계 고딩 첫인상 리뷰 2026-10-30, 「말랑 슬라임 1」).
     const node = image.closest<HTMLElement>(".battle-enemy");
     const chrome = node?.querySelector<HTMLElement>(".battle-enemy-chrome");
@@ -815,9 +840,9 @@ function spreadRetroEnemyRow(group: HTMLElement, snapshot: BattleSnapshot, posit
     const half = (chrome.offsetWidth * plateScale) / 2 / unitX;
     return { left: Math.min(sprite.left, -half), right: Math.max(sprite.right, half), top: sprite.top, bottom: Math.max(sprite.bottom, drop) };
   });
-  // 이름표가 상자에 들어가면 겹침 허용폭을 거의 없앤다 — 그림은 가장자리가 투명해 조금 겹쳐도 되지만 이름표 판은 모서리째 겹쳐 보인다.
-  const withPlates = snapshot.enemies.some((enemy) => group.querySelector<HTMLElement>(`[data-testid="${enemy.id}"]`)?.dataset.plateDropPx !== undefined);
-  const spread = spreadEnemyFormation(positions, boxes, withPlates ? { allowed: 0 } : {});
+  // 이름표가 상자에 들어가면 같은 줄 겹침 허용폭을 없앤다 — 그림은 가장자리가 투명해 조금 겹쳐도 되지만 이름표 판은 모서리째 겹쳐 보인다.
+  const withPlates = persistentPlates && snapshot.enemies.some((enemy) => group.querySelector<HTMLElement>(`[data-testid="${enemy.id}"]`)?.dataset.plateDropPx !== undefined);
+  const spread = spreadEnemyFormation(positions, boxes, withPlates ? { maxX, allowed: 0 } : { maxX });
   if (complete) {
     group.dataset.formationKey = key;
     group.dataset.formation = JSON.stringify(spread);
@@ -1355,37 +1380,51 @@ function placeOnFieldActors(group: HTMLElement, anchors: OnFieldAnchors): void {
   for (const [index, node] of [...group.querySelectorAll<HTMLElement>(":scope > .battle-actor")].entries()) {
     const position = onFieldPointToAuthored(onFieldPartyPoint(anchors, index), anchors.canvas, group);
     if (!position) continue;
+    if (index > 0 && node.dataset.onfieldFanout !== "true") {
+      node.dataset.onfieldFanout = "true";
+    }
     positionBattleNode(node, position.x, position.y);
     node.style.setProperty("--battle-depth", String(1 + Math.round(position.y / 16)));
     fitNodeToFieldSprite(node, ".battle-actor-sprite", anchors);
   }
 }
 
-/** 필드 위 전투에서 배틀러가 서 있는 캐릭터 키(화면 px). 필드 캐릭터(24×32 charset)는 1.5칸 남짓이다. */
+/** 필드 위 전투에서 인간형 배틀러(24×32 charset)가 서 있는 기본 타일 키. */
 const ON_FIELD_SPRITE_TILES = 1.5;
 
+function resolveOnFieldTargetTiles(node: HTMLElement, anchors: OnFieldAnchors, enemyIndex?: number): number {
+  if (enemyIndex === undefined) return ON_FIELD_SPRITE_TILES;
+  const scaleVar = Number(node.style.getPropertyValue("--battle-enemy-scale")) || 1;
+  // 주 심볼(단일 보스 또는 첫 적)에 필드 실측 체급(3×3=3, 3×9=9, 10×10=10)이 있으면 1:1 픽셀 비례를 그대로 보존한다.
+  if (enemyIndex === 0 && anchors.enemySpriteTiles && anchors.enemySpriteTiles > ON_FIELD_SPRITE_TILES) {
+    return anchors.enemySpriteTiles * Math.max(1, scaleVar);
+  }
+  const pixelCell = Number(node.dataset.pixelEnemyCell) || 0;
+  const baseTiles = pixelCell >= 192 ? 4.5 : pixelCell >= 128 ? 3.0 : ON_FIELD_SPRITE_TILES;
+  return baseTiles * Math.max(0.5, scaleVar);
+}
+
 /**
- * 필드 위 전투: 배틀러를 필드 캐릭터 크기로 줄인다. 전투 시트는 전투장 비율(파티 ~120px, 큰 적 ~200px)이라
- * 그대로 두면 필드 스프라이트 3배 크기로 겹친다. 스킨마다 크기를 정하는 방식이 달라서(변수·transform) 노드에
- * 독립 CSS `scale` 을 발끝 앵커 기준으로 건다 — transform 과 곱해지므로 어느 스킨에서든 같다.
- * 스프라이트 사각형을 한 번 재서 정한다; 그림이 아직 안 그려졌으면(높이 0) 다음 동기화에서 다시 잰다.
+ * 필드 위 전투: 인간형·소형 배틀러는 필드 캐릭터 크기(1.5칸)에 맞추고, 다중 타일 거대 몬스터(3×3 · 3×9 · 10×10)는
+ * 필드 스프라이트 실측 체급(enemySpriteTiles)을 그대로 보존해 강제 축소하지 않는다.
+ * 노드의 독립 CSS `scale` 을 발끝 앵커(0 0) 기준으로 걸어 어느 스킨에서든 발끝이 타일에 정확히 닿는다.
  */
-function fitNodeToFieldSprite(node: HTMLElement, spriteSelector: string, anchors: OnFieldAnchors): void {
+function fitNodeToFieldSprite(node: HTMLElement, spriteSelector: string, anchors: OnFieldAnchors, enemyIndex?: number): void {
   if (node.dataset.onFieldFitted === "true") return;
   const sprite = node.querySelector<HTMLElement>(spriteSelector);
   const canvas = anchors.canvas.getBoundingClientRect();
   const height = sprite?.getBoundingClientRect().height ?? 0;
   if (!(height > 0) || !(canvas.height > 0)) return;
-  const target = anchors.tileFy * canvas.height * ON_FIELD_SPRITE_TILES;
-  // 원점 0 0 = 노드의 left/top = 발끝 앵커다. 노드는 transform: translate(-50%, -100%) 로 발끝을 그 점에 맞추는데,
-  // 개별 scale 은 transform 과 곱해져 그 이동량까지 줄인다. 원점을 앵커 점에 두면 발끝이 제자리에 남는다.
-  const scaleVal = Number(Math.min(1, target / height).toFixed(4));
+  const targetTiles = resolveOnFieldTargetTiles(node, anchors, enemyIndex);
+  const target = anchors.tileFy * canvas.height * targetTiles;
+  const maxScale = targetTiles > ON_FIELD_SPRITE_TILES ? 4 : 1;
+  const scaleVal = Number(Math.min(maxScale, target / height).toFixed(4));
   node.style.transformOrigin = "0 0";
   node.style.scale = String(scaleVal);
   const chrome = node.querySelector<HTMLElement>(".battle-enemy-chrome");
-  if (chrome && scaleVal > 0 && scaleVal < 1) {
+  if (chrome && scaleVal > 0 && scaleVal !== 1) {
     chrome.style.transformOrigin = "50% 100%";
-    chrome.style.scale = String(Number(Math.min(2.2, 1 / scaleVal).toFixed(4)));
+    chrome.style.scale = String(Number(Math.max(0.45, Math.min(2.2, 1 / scaleVal)).toFixed(4)));
   }
   node.dataset.onFieldFitted = "true";
 }

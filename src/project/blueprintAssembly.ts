@@ -82,7 +82,7 @@ const STRONG_SCORE = 6;
 const HORROR_PREMISE = /공포|호러|귀신|유령|괴담|좀비|horror/iu;
 const HORROR_ART = /공포|기괴|핏자국|괴물/u;
 
-/** 그림 설명의 풍토 낱말 — 이야기에 같은 계열 낱말이 없으면 «다른 이야기 그림»이라 타이틀에서 뺀다(shipChecks offPremiseArt 와 같은 표). */
+/** 그림 설명의 풍토 낱말 — 이야기에 같은 계열 낱말이 없으면 «다른 이야기 그림»이라 타이틀에서 뺀다(조립 쪽 표 — 출하 검사의 같은 표는 2026-11-30 지웠다, 그림↔이야기는 화면 검수). */
 const SETTING_CLASH: readonly { readonly art: RegExp; readonly premise: RegExp }[] = [
   { art: /눈 덮인|설원|겨울|눈 쌓인|winter|snow|얼음|오로라/iu, premise: /눈|겨울|설원|얼음|빙|크리스마스|winter|snow|ice/iu },
   { art: /사막|모래|피라미드|desert|오아시스/iu, premise: /사막|모래|피라미드|오아시스|desert/iu },

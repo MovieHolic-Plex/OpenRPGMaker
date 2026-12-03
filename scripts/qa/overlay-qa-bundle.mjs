@@ -178,7 +178,7 @@ function restoreUnpacked(unpacked, backup) {
 function isUnpackedPayload(path) {
   if (/^dist\/assets\/.*\.(png|jpg|jpeg|webp)$/s.test(path)) return true;
   if (!path.startsWith("dist-electron/")) return false;
-  return path.startsWith("dist-electron/agent-npm/") || path.startsWith("dist-electron/worker-data/") ||
+  return path.startsWith("dist-electron/agent-npm/") || path === "dist-electron/agent-npm.tgz" || path.startsWith("dist-electron/worker-data/") ||
     /^(ai-worker\.mjs|oh-my-pi-worker.*|pi_natives.*\.node|oprn-agent-mode-mcp\.mjs)$/s.test(basename(path));
 }
 
@@ -227,6 +227,10 @@ function mirrorBundle(bundle, app, unpacked, backup, marker, mirrored) {
     }
   }
 
+  if (files.has("dist-electron/agent-npm.tgz")) {
+    rmSync(join(unpacked, "dist-electron", "agent-npm"), { recursive: true, force: true });
+    rmSync(join(app, "dist-electron", "agent-npm"), { recursive: true, force: true });
+  }
   for (const [path, mode] of files) {
     const dest = join(unpacked, path);
     unpackedParent(dirname(dest));

@@ -1,0 +1,104 @@
+[
+  {
+    "id": "mu-sign-ko-escort-hq",
+    "name": "용문표국 한글 목각 현판 (오버레이)",
+    "type": "sign_overlay",
+    "w": 3,
+    "h": 1,
+    "hang": true,
+    "tags": [
+      "murim",
+      "wuxia",
+      "간판",
+      "현판",
+      "한국어",
+      "용문표국"
+    ],
+    "description": "용문표국 본채 대문 픽토그램 본체의 sign 슬롯(dx=2, dy=4)에 덧씌우는 주칠 금자 한국어('용문표국') 목각 현판 플레이트."
+  },
+  {
+    "id": "mu-sign-ko-grand-inn",
+    "name": "태백객잔 한글 목각 현판 (오버레이)",
+    "type": "sign_overlay",
+    "w": 3,
+    "h": 1,
+    "hang": true,
+    "tags": [
+      "murim",
+      "wuxia",
+      "간판",
+      "현판",
+      "한국어",
+      "태백객잔"
+    ],
+    "description": "강호 이층 대주루 객잔 픽토그램 본체의 sign 슬롯(dx=2, dy=5)에 덧씌우는 삼나무 금자 한국어('태백객잔') 목각 현판 플레이트."
+  },
+  {
+    "id": "mu-sign-ko-courtesan-pavilion",
+    "name": "취홍루 한글 화방 현판 (오버레이)",
+    "type": "sign_overlay",
+    "w": 3,
+    "h": 1,
+    "hang": true,
+    "tags": [
+      "murim",
+      "wuxia",
+      "간판",
+      "현판",
+      "한국어",
+      "취홍루"
+    ],
+    "description": "강남 화방 기루 픽토그램 본체의 sign 슬롯(dx=2, dy=4)에 덧씌우는 자단목 모란 금자 한국어('취홍루') 목각 현판 플레이트."
+  },
+  {
+    "id": "mu-sign-ko-black-market",
+    "name": "귀시암방 한글 암시장 현판 (오버레이)",
+    "type": "sign_overlay",
+    "w": 3,
+    "h": 1,
+    "hang": true,
+    "tags": [
+      "murim",
+      "wuxia",
+      "간판",
+      "현판",
+      "한국어",
+      "귀시암방"
+    ],
+    "description": "귀시 암시장 비밀 전당포 픽토그램 본체의 sign 슬롯(dx=1, dy=2)에 덧씌우는 초목 청동록 한국어('귀시암방') 현판 플레이트."
+  },
+  {
+    "id": "mu-sign-ko-medicine-hall",
+    "name": "약왕당 한글 약방 현판 (오버레이)",
+    "type": "sign_overlay",
+    "w": 3,
+    "h": 1,
+    "hang": true,
+    "tags": [
+      "murim",
+      "wuxia",
+      "간판",
+      "현판",
+      "한국어",
+      "약왕당"
+    ],
+    "description": "약왕곡 약초 공방 픽토그램 본체의 sign 슬롯(dx=1, dy=2)에 덧씌우는 비취 금자 한국어('약왕당') 목각 현판 플레이트."
+  },
+  {
+    "id": "mu-sign-ko-shanmen",
+    "name": "천하제일문 한글 산문 현판 (오버레이)",
+    "type": "sign_overlay",
+    "w": 3,
+    "h": 1,
+    "hang": true,
+    "tags": [
+      "murim",
+      "wuxia",
+      "간판",
+      "현판",
+      "한국어",
+      "천하제일문"
+    ],
+    "description": "명문정파 산문·장경각 픽토그램 본체의 sign 슬롯(dx=1, dy=6)에 덧씌우는 군청 금자 한국어('천하제일문') 대현판 플레이트."
+  }
+]

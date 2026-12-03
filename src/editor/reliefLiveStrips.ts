@@ -46,6 +46,7 @@ export interface ReliefLiveStripsHost {
 export interface ReliefLiveStripsStats {
   readonly mode: "clear" | "same" | "window" | "full";
   readonly strips: number;
+  readonly more?: boolean;
 }
 
 export class ReliefLiveStrips {
@@ -82,13 +83,13 @@ export class ReliefLiveStrips {
   }
 
   /** relief 를 그린다. 같은 맵 크기·절벽 양식이면 바뀐 창만 다시 굽는다(평지에 처음 칠할 때도). */
-  sync(relief: ReliefData | undefined, tileSize: number, forceFull = false, ground?: ReliefGroundSurface): ReliefLiveStripsStats {
-    const stats = this.syncInner(relief, tileSize, forceFull, ground);
+  sync(relief: ReliefData | undefined, tileSize: number, forceFull = false, ground?: ReliefGroundSurface, budgetMs?: number): ReliefLiveStripsStats {
+    const stats = this.syncInner(relief, tileSize, forceFull, ground, budgetMs);
     this.counts[stats.mode]++;
     return stats;
   }
 
-  private syncInner(relief: ReliefData | undefined, tileSize: number, forceFull: boolean, ground?: ReliefGroundSurface): ReliefLiveStripsStats {
+  private syncInner(relief: ReliefData | undefined, tileSize: number, forceFull: boolean, ground?: ReliefGroundSurface, budgetMs?: number): ReliefLiveStripsStats {
     if (!relief || reliefIsFlat(relief)) {
       this.clear();
       return { mode: "clear", strips: 0 };
@@ -113,24 +114,25 @@ export class ReliefLiveStrips {
     if (forceFull && (relief.width > 96 || relief.height > 96)) throw new RangeError("Full relief reference is limited to 96×96 QA fixtures");
     const reference = forceFull ? renderRelief(scene.grids.eff, scene.opts) : undefined;
     const view = this.viewport();
-    const patch = this.image.sync(scene, revision, view, reference, plan === "same" ? [] : plan?.windows);
-    this.viewKey = this.pageViewKey(view);
+    const patch = this.image.sync(scene, revision, view, reference, plan === "same" ? [] : plan?.windows, forceFull ? undefined : budgetMs);
+    this.viewKey = patch.more ? "" : this.pageViewKey(view);
     this.scene = scene; this.revision = revision; this.groundSignature = ground?.signature;
     if (ground !== this.groundSurface || groundChanged || !this.groundCells) this.groundCells = ground?.cells.slice();
     this.groundSurface = ground;
     if (patch.shift) for (const strip of this.strips.values()) { strip.y0 += patch.shift; strip.y1 += patch.shift; }
     const updated = forceFull ? this.rebuildAll() : this.redrawRects(patch.rows, patch.rects);
-    return { mode: !patch.rects.length ? "same" : forceFull || !plan ? "full" : "window", strips: updated };
+    return { mode: !patch.rects.length ? "same" : forceFull || !plan ? "full" : "window", strips: updated, ...(patch.more ? { more: true } : {}) };
   }
 
-  /** Camera movement only prepares newly resident pages, using retained inputs. */
-  syncView(): void {
-    if (!this.image || !this.scene) return;
+  /** Camera movement only prepares newly resident pages, using retained inputs. Returns true if more bands remain for next frame. */
+  syncView(): boolean {
+    if (!this.image || !this.scene) return false;
     const view = this.viewport(), key = this.pageViewKey(view);
-    if (key === this.viewKey) return;
-    const patch = this.image.sync(this.scene, this.revision, view);
-    this.viewKey = key;
+    if (key === this.viewKey) return false;
+    const patch = this.image.sync(this.scene, this.revision, view, undefined, undefined, 8);
+    this.viewKey = patch.more ? "" : key;
     if (patch.rects.length) this.redrawRects(patch.rows, patch.rects);
+    return patch.more;
   }
 
   private pageViewKey(view: ReliefPageView | undefined): string {
@@ -178,15 +180,7 @@ export class ReliefLiveStrips {
   private rebuildAll(): number {
     const image = this.image!;
     const boxes = new Map<number, [number, number, number, number]>();
-    image.visit({ x0: 0, y0: 0, x1: image.PW, y1: image.SH }, (sx, sy, row, p) => {
-      const k = this.stripKey(row, p, Math.floor(sx / COLUMN));
-      const box = boxes.get(k);
-      if (!box) boxes.set(k, [sx, sy, sx + 1, sy + 1]);
-      else {
-        box[0] = Math.min(box[0], sx); box[1] = Math.min(box[1], sy);
-        box[2] = Math.max(box[2], sx + 1); box[3] = Math.max(box[3], sy + 1);
-      }
-    });
+    image.collectStripBoxes({ x0: 0, y0: 0, x1: image.PW, y1: image.SH }, COLUMN, this.columns(), boxes);
     for (const [k, strip] of this.strips) if (!boxes.has(k)) { this.destroyStrip(strip); this.strips.delete(k); }
     let added = false;
     for (const [k, box] of boxes) added = this.drawStrip(k, box[0], box[1], box[2], box[3], true) || added;
@@ -197,19 +191,12 @@ export class ReliefLiveStrips {
   /** 창 덮어쓰기 뒤: 덮어쓴 사각형들에 걸린 (줄, 띠, 열 묶음)만 다시 올린다. */
   private redrawRects(rows: ReadonlySet<number>, rects: readonly { x0: number; y0: number; x1: number; y1: number }[]): number {
     const image = this.image!;
+    const cols = this.columns();
     // 덮어쓴 사각형 안 새 화소의 상자 — 띠 상자는 이것과 옛 상자의 합집합으로 넓힌다
     const fresh = new Map<number, [number, number, number, number]>();
     const keys = new Set<number>();
     for (const { x0, y0, x1, y1 } of rects) {
-      image.visit({ x0, y0, x1, y1 }, (sx, sy, row, p) => {
-        const k = this.stripKey(row, p, Math.floor(sx / COLUMN));
-        const box = fresh.get(k);
-        if (!box) fresh.set(k, [sx, sy, sx + 1, sy + 1]);
-        else {
-          box[0] = Math.min(box[0], sx); box[1] = Math.min(box[1], sy);
-          box[2] = Math.max(box[2], sx + 1); box[3] = Math.max(box[3], sy + 1);
-        }
-      });
+      image.collectStripBoxes({ x0, y0, x1, y1 }, COLUMN, cols, fresh);
       const c0 = (x0 / COLUMN) | 0, c1 = ((x1 - 1) / COLUMN) | 0;
       for (const row of rows) for (const p of [1, 2]) for (let c = c0; c <= c1; c++) keys.add(this.stripKey(row, p, c));
     }
@@ -245,12 +232,7 @@ export class ReliefLiveStrips {
     const dst = scratch.subarray(0, tw * th);
     dst.fill(0);
     const pixels = new ImageData(new Uint8ClampedArray(dst.buffer, 0, tw * th * 4), tw, th);
-    let any = false;
-    image.visit({ x0, y0, x1, y1 }, (sx, sy, owner, part, rgba) => {
-      if (part !== p || owner !== row) return;
-      dst[(sy - y0) * tw + sx - x0] = rgba;
-      any = true;
-    });
+    const any = image.copyStripPixels({ x0, y0, x1, y1 }, row, p, dst, tw);
     if (!any) {
       if (strip) { this.destroyStrip(strip); this.strips.delete(k); }
       return false;

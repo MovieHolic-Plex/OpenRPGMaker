@@ -12,9 +12,32 @@ export type AppUpdateState =
   | { readonly kind: "idle" }
   | { readonly kind: "checking" }
   | { readonly kind: "up-to-date"; readonly checkedAt: number }
-  | { readonly kind: "downloading"; readonly version: string; readonly percent?: number; readonly releaseNotes?: readonly string[] }
-  | { readonly kind: "ready"; readonly version: string; readonly releaseNotes?: readonly string[] }
-  | { readonly kind: "available"; readonly version: string; readonly downloadUrl: string; readonly releaseNotes?: readonly string[] }
+  | {
+      readonly kind: "downloading";
+      readonly version: string;
+      readonly percent?: number;
+      readonly releaseNotes?: readonly string[];
+      readonly versionCount?: number;
+      readonly omittedVersionCount?: number;
+      readonly moreThanFetched?: boolean;
+    }
+  | {
+      readonly kind: "ready";
+      readonly version: string;
+      readonly releaseNotes?: readonly string[];
+      readonly versionCount?: number;
+      readonly omittedVersionCount?: number;
+      readonly moreThanFetched?: boolean;
+    }
+  | {
+      readonly kind: "available";
+      readonly version: string;
+      readonly downloadUrl: string;
+      readonly releaseNotes?: readonly string[];
+      readonly versionCount?: number;
+      readonly omittedVersionCount?: number;
+      readonly moreThanFetched?: boolean;
+    }
   | { readonly kind: "error"; readonly message: string };
 
 export interface AppUpdateButtonView {
@@ -31,6 +54,9 @@ export interface AppUpdateIndicatorView {
   readonly label: string;
   readonly tooltip: string;
   readonly notes: readonly string[];
+  readonly versionCount: number | null;
+  readonly omittedVersionCount: number;
+  readonly moreThanFetched: boolean;
   readonly releaseUrl: string;
   readonly action: "install" | "download" | "info";
 }
@@ -44,6 +70,10 @@ export interface AppUpdateStatus {
 
 export interface AppUpdateWhatsNew {
   readonly version: string;
+  readonly fromVersion?: string;
+  readonly versionCount?: number;
+  readonly omittedVersionCount?: number;
+  readonly moreThanFetched?: boolean;
   readonly lines: readonly string[];
 }
 
@@ -95,7 +125,7 @@ export function appUpdateModeFor(input: {
  * electron-updater 는 새 판(AppImage)·설치기(NSIS)를 이 실행의 process.env 로 띄운다. AppImage 는 판마다 마운트 경로가 달라
  * 새 판이 옛 마운트의 조수 워커·렌더러 폴더를 썼고, 옛 마운트가 풀리지 않았다(2026-11-26 v0.419→0.420 실측).
  */
-export const APP_UPDATE_RUNTIME_PATH_ENV = ["OPRN_OH_MY_PI_WORKER_BIN", "OPRN_OH_MY_PI_WORKER_SCRIPT", "OPRN_RENDERER_DIR"] as const;
+export const APP_UPDATE_RUNTIME_PATH_ENV = ["OPRN_OH_MY_PI_WORKER_BIN", "OPRN_OH_MY_PI_WORKER_SCRIPT", "OPRN_RENDERER_DIR", "OPRN_REPO_ROOT"] as const;
 
 export type AppUpdateLaunchEnv = Readonly<Record<(typeof APP_UPDATE_RUNTIME_PATH_ENV)[number], string | undefined>>;
 
@@ -121,11 +151,43 @@ export function releasesLatestPageUrl(): string {
   return `https://github.com/${APP_UPDATE_REPO.owner}/${APP_UPDATE_REPO.repo}/releases/latest`;
 }
 
+export function releasesListPageUrl(): string {
+  return `https://github.com/${APP_UPDATE_REPO.owner}/${APP_UPDATE_REPO.repo}/releases`;
+}
+
 export function releasePageUrl(version: string): string {
   const plain = String(version).replace(/^v/i, "").trim();
   return plain
     ? `https://github.com/${APP_UPDATE_REPO.owner}/${APP_UPDATE_REPO.repo}/releases/tag/v${encodeURIComponent(plain)}`
     : releasesLatestPageUrl();
+}
+
+/**
+ * 이미 내려받아 설치 대기(`ready`) 중인 버전보다 더 새로운 정식 릴리스가 나왔는지 판정한다.
+ * 30분 주기 릴리스 환경에서 앱을 켜 둔 채 시간이 흘러도 중간 버전에 갇히지 않고 최신 판으로 바로 갈아타기 위해 쓴다.
+ */
+export function shouldRefreshPreparedUpdate(preparedVersion: string, latestVersion: string | null | undefined): boolean {
+  if (!latestVersion) return false;
+  return compareSemver(latestVersion, preparedVersion) > 0;
+}
+
+/** 대화상자 버전 배지 문구(`v0.420 → v0.462 · 42개 버전 한 번에 업데이트`). */
+export function appUpdateVersionJumpLabel(input: {
+  readonly currentVersion?: string | null;
+  readonly targetVersion: string;
+  readonly versionCount?: number | null;
+  readonly moreThanFetched?: boolean;
+}): string {
+  const to = shortVersion(input.targetVersion);
+  const from = input.currentVersion ? shortVersion(input.currentVersion) : null;
+  const base = from ? `v${from} → v${to}` : `v${to}`;
+  const count = typeof input.versionCount === "number" && Number.isFinite(input.versionCount) && input.versionCount > 1
+    ? Math.floor(input.versionCount)
+    : null;
+  if (count === null) return base;
+  return input.moreThanFetched
+    ? `${base} · ${count}+개 버전 통합`
+    : `${base} · ${count}개 버전 통합`;
 }
 
 export function isSafeReleaseDownloadUrl(url: string): boolean {
@@ -186,32 +248,49 @@ export function appUpdateIndicatorView(state: AppUpdateState): AppUpdateIndicato
   switch (state.kind) {
     case "ready": {
       const version = shortVersion(state.version);
+      const versionCount = typeof state.versionCount === "number" && state.versionCount > 0 ? state.versionCount : null;
+      const omittedVersionCount = typeof state.omittedVersionCount === "number" && state.omittedVersionCount > 0 ? state.omittedVersionCount : 0;
+      const moreThanFetched = state.moreThanFetched === true;
+      const multiSuffix = versionCount && versionCount > 1 ? ` (${moreThanFetched ? `${versionCount}+` : versionCount}개 버전 통합)` : "";
       return {
         kind: "ready",
         version,
         percent: null,
         label: `새 버전 v${version} 준비됨 · 변경 사항 보기`,
-        tooltip: `새 버전 v${version} 이 준비됐어요. 눌러서 변경 사항을 확인하고 업데이트해요.`,
+        tooltip: `새 버전 v${version}${multiSuffix} 이 준비됐어요. 한 번의 재시작으로 바로 최신 버전이 적용돼요.`,
         notes: state.releaseNotes ?? [],
-        releaseUrl: releasePageUrl(state.version),
+        versionCount,
+        omittedVersionCount,
+        moreThanFetched,
+        releaseUrl: versionCount && versionCount > 1 ? releasesListPageUrl() : releasePageUrl(state.version),
         action: "install",
       };
     }
     case "available": {
       const version = shortVersion(state.version);
+      const versionCount = typeof state.versionCount === "number" && state.versionCount > 0 ? state.versionCount : null;
+      const omittedVersionCount = typeof state.omittedVersionCount === "number" && state.omittedVersionCount > 0 ? state.omittedVersionCount : 0;
+      const moreThanFetched = state.moreThanFetched === true;
+      const multiSuffix = versionCount && versionCount > 1 ? ` (${moreThanFetched ? `${versionCount}+` : versionCount}개 버전 통합)` : "";
       return {
         kind: "available",
         version,
         percent: null,
         label: `새 버전 v${version} 있음 · 변경 사항 보기`,
-        tooltip: `새 버전 v${version} 이 있어요. 눌러서 변경 사항을 확인하고 내려받아요.`,
+        tooltip: `새 버전 v${version}${multiSuffix} 이 있어요. 눌러서 변경 사항을 확인하고 내려받아요.`,
         notes: state.releaseNotes ?? [],
-        releaseUrl: releasePageUrl(state.version),
+        versionCount,
+        omittedVersionCount,
+        moreThanFetched,
+        releaseUrl: versionCount && versionCount > 1 ? releasesListPageUrl() : releasePageUrl(state.version),
         action: "download",
       };
     }
     case "downloading": {
       const version = shortVersion(state.version);
+      const versionCount = typeof state.versionCount === "number" && state.versionCount > 0 ? state.versionCount : null;
+      const omittedVersionCount = typeof state.omittedVersionCount === "number" && state.omittedVersionCount > 0 ? state.omittedVersionCount : 0;
+      const moreThanFetched = state.moreThanFetched === true;
       const pct = typeof state.percent === "number" && Number.isFinite(state.percent)
         ? Math.max(0, Math.min(100, Math.round(state.percent)))
         : null;
@@ -224,7 +303,10 @@ export function appUpdateIndicatorView(state: AppUpdateState): AppUpdateIndicato
           ? `새 버전 v${version} 을 내려받고 있어요 (${pct}%). 눌러서 변경 사항을 볼 수 있어요.`
           : `새 버전 v${version} 을 내려받고 있어요. 눌러서 변경 사항을 볼 수 있어요.`,
         notes: state.releaseNotes ?? [],
-        releaseUrl: releasePageUrl(state.version),
+        versionCount,
+        omittedVersionCount,
+        moreThanFetched,
+        releaseUrl: versionCount && versionCount > 1 ? releasesListPageUrl() : releasePageUrl(state.version),
         action: "info",
       };
     }
@@ -332,6 +414,74 @@ export function releaseNoteHeadingText(line: string): string {
 
 export type ReleaseFeedEntry = { readonly tag_name?: unknown; readonly body?: unknown; readonly draft?: unknown; readonly prerelease?: unknown };
 
+export interface ReleaseNotesRangeSummary {
+  readonly lines: string[];
+  /** currentVersion 초과 · latestVersion 이하 구간의 정식 릴리스 총 개수(변경 줄이 비어 있는 판 포함). */
+  readonly versionCount: number;
+  /** 줄 수 한도로 목록에서 생략된 이전 릴리스 개수(노트가 있었는데 잘린 판 수). */
+  readonly omittedVersionCount: number;
+  /** 요청 상한(fetchedLimit)만큼 다 차고도 가장 오래된 항목이 currentVersion 보다 높아, 더 오래된 릴리스가 남아 있을 수 있음. */
+  readonly moreThanFetched: boolean;
+}
+
+/**
+ * 밀린 중간 버전들의 변경과 버전 수 통계를 함께 모은다(GitHub 릴리스 목록 → 현재 판 초과·최신 판 이하, 새 것부터).
+ * 둘 이상이면 버전마다 제목 줄(`## v0.425`)을 앞세우고, 하나뿐이면 제목 없이 그 줄만 준다(옛 동작과 같다).
+ */
+export function summarizeReleaseNotesRangeDetailed(
+  releases: readonly ReleaseFeedEntry[],
+  currentVersion: string,
+  latestVersion: string,
+  options: { readonly perVersionMax?: number; readonly totalMax?: number; readonly fetchedLimit?: number } = {},
+): ReleaseNotesRangeSummary {
+  const perVersionMax = options.perVersionMax ?? 5;
+  const totalMax = options.totalMax ?? 40;
+  const seenVersions = new Set<string>();
+  const picked: { version: string; items: string[] }[] = [];
+  let oldestPublishedVersion: string | null = null;
+
+  for (const release of releases) {
+    if (release.draft === true || release.prerelease === true) continue;
+    const version = typeof release.tag_name === "string" ? release.tag_name.replace(/^v/i, "").trim() : "";
+    if (!version || !parseSemver(version)) continue;
+    if (oldestPublishedVersion === null || compareSemver(version, oldestPublishedVersion) < 0) {
+      oldestPublishedVersion = version;
+    }
+    if (compareSemver(version, currentVersion) <= 0 || compareSemver(version, latestVersion) > 0) continue;
+    if (seenVersions.has(version)) continue;
+    seenVersions.add(version);
+    const items = summarizeReleaseNotes(release.body, perVersionMax);
+    if (items.length > 0) picked.push({ version, items });
+  }
+
+  picked.sort((a, b) => compareSemver(b.version, a.version));
+  const moreThanFetched = typeof options.fetchedLimit === "number"
+    && options.fetchedLimit > 0
+    && releases.length >= options.fetchedLimit
+    && oldestPublishedVersion !== null
+    && compareSemver(oldestPublishedVersion, currentVersion) > 0;
+
+  if (picked.length === 0) {
+    return { lines: [], versionCount: seenVersions.size, omittedVersionCount: 0, moreThanFetched };
+  }
+  if (picked.length === 1) {
+    return { lines: picked[0].items, versionCount: seenVersions.size, omittedVersionCount: 0, moreThanFetched };
+  }
+  const lines: string[] = [];
+  let includedVersions = 0;
+  for (const entry of picked) {
+    if (lines.length > 0 && lines.length + 1 + entry.items.length > totalMax) break;
+    lines.push(`${RELEASE_NOTE_HEADING_PREFIX}v${shortVersion(entry.version)}`, ...entry.items);
+    includedVersions += 1;
+  }
+  return {
+    lines,
+    versionCount: seenVersions.size,
+    omittedVersionCount: Math.max(0, picked.length - includedVersions),
+    moreThanFetched,
+  };
+}
+
 /**
  * 밀린 중간 버전들의 변경을 한 목록으로 모은다(GitHub 릴리스 목록 → 현재 판 초과·최신 판 이하, 새 것부터).
  * 둘 이상이면 버전마다 제목 줄(`## v0.425`)을 앞세우고, 하나뿐이면 제목 없이 그 줄만 준다(옛 동작과 같다).
@@ -344,26 +494,7 @@ export function summarizeReleaseNotesRange(
   latestVersion: string,
   options: { readonly perVersionMax?: number; readonly totalMax?: number } = {},
 ): string[] {
-  const perVersionMax = options.perVersionMax ?? 5;
-  const totalMax = options.totalMax ?? 40;
-  const picked: { version: string; items: string[] }[] = [];
-  for (const release of releases) {
-    if (release.draft === true || release.prerelease === true) continue;
-    const version = typeof release.tag_name === "string" ? release.tag_name.replace(/^v/i, "").trim() : "";
-    if (!version || compareSemver(version, currentVersion) <= 0 || compareSemver(version, latestVersion) > 0) continue;
-    if (picked.some((entry) => entry.version === version)) continue;
-    const items = summarizeReleaseNotes(release.body, perVersionMax);
-    if (items.length > 0) picked.push({ version, items });
-  }
-  picked.sort((a, b) => compareSemver(b.version, a.version));
-  if (picked.length === 0) return [];
-  if (picked.length === 1) return picked[0].items;
-  const lines: string[] = [];
-  for (const entry of picked) {
-    if (lines.length > 0 && lines.length + 1 + entry.items.length > totalMax) break;
-    lines.push(`${RELEASE_NOTE_HEADING_PREFIX}v${shortVersion(entry.version)}`, ...entry.items);
-  }
-  return lines;
+  return summarizeReleaseNotesRangeDetailed(releases, currentVersion, latestVersion, options).lines;
 }
 
 function releaseNotesText(notes: unknown): string {

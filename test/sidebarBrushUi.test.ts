@@ -5,7 +5,7 @@ import { renderTilePalette } from "@/editor/panels/tilePalette";
 import { resetSmartPaletteForTests } from "@/editor/panels/tilePaletteSmart";
 import { resetTileToolbarMenusForTests } from "@/editor/panels/tileToolbarMenus";
 import { makeGridPalette } from "@/editor/panels/tilePaletteGrid";
-import { createBlankProject } from "@/project/defaults";
+import { combinedTownTileset, createBlankProject } from "@/project/defaults";
 import { store } from "@/project/store";
 
 describe("sidebar brush and source gestures", () => {
@@ -20,16 +20,16 @@ describe("sidebar brush and source gestures", () => {
   function pointer(target: EventTarget, type: string, pointerId = 1): void {
     target.dispatchEvent(new PointerEvent(type, { bubbles: true, button: 0, pointerId, pointerType: "mouse" }));
   }
-  function custom(): void {
+  function custom(imageId = "gesture-fixture", count = 12): void {
     const project = store.getCurrent();
     const map = project.maps[project.startMapId];
     if (!map) throw new Error("Missing map");
     const tileset = project.tilesets[map.tilesetId];
     if (!tileset) throw new Error("Missing tileset");
     store.replace({ ...project, tilesets: { ...project.tilesets, [tileset.id]: {
-      ...tileset, kind: "custom", count: 12, tilesPerRow: 4,
-      image: { type: "bundled", id: "gesture-fixture" },
-      priority: Array.from({ length: 12 }, (_, i) => i % 2 ? "upper" : "lower"),
+      ...tileset, kind: "custom", count, tilesPerRow: 4,
+      image: { type: "bundled", id: imageId },
+      priority: Array.from({ length: count }, (_, i) => i % 2 ? "upper" : "lower"),
     } } });
     renderTilePalette(host);
   }
@@ -82,8 +82,9 @@ describe("sidebar brush and source gestures", () => {
   });
   it("F5 retains the representative as pressed roving cell for an unmatched selected variant", () => {
     const project = store.getCurrent();
-    const tileset = Object.values(project.tilesets)[0];
-    if (!tileset) throw new Error("Missing tileset");
+    // 423(모래 변형)·363(대표) 은 합본 마을 칸이다. 새 프로젝트 첫 타일셋은 버들항이라 정의를 직접 쓴다(#5185).
+    void project;
+    const tileset = combinedTownTileset();
     const onSelectTile = vi.fn();
     const sheet = makeGridPalette({ tileset, layer: "lower", selectedTile: 423, visibleTiles: new Set(), onSelectTile });
     const cell = sheet.querySelector('[data-tile-index="363"]');
@@ -130,7 +131,10 @@ describe("sidebar brush and source gestures", () => {
     custom();
     const old = node("chipset-tile-1");
     pointer(old, "pointerdown");
-    renderTilePalette(host);
+    // 팔레트는 시트 열쇠(타일셋 id·칸 수·열 수·보기)가 같으면 칸을 그대로 둔다(tilePalette.ts paintSheetRetainKey) —
+    // 그림만 바꾸면 같은 칸이다. 칸 수를 바꿔 실제 교체 시트를 만든다(#5185).
+    custom("gesture-fixture-replacement", 16);
+    expect(node("chipset-tile-1")).not.toBe(old);
     pointer(node("chipset-tile-6"), "pointerup");
     expect(editorState.get()).toMatchObject({ selectedTile: 0, activePaletteStamp: null });
     pointer(node("chipset-tile-2"), "pointerdown");

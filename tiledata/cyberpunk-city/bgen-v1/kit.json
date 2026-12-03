@@ -1,0 +1,1285 @@
+{
+  "kitId": "cyberpunk-city-bgen-v1",
+  "title": "사이버펑크 시티(cyberpunk_city) 조립형 중·대형(L·XL) 건축 키트 v1",
+  "summary": "메가코프 아콜로지·구룡 캡슐합·사이버 야시장·트라우마 클리닉·신디케이트 클럽 5종 조립 키트",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/building-gen/palettes/fable-city.json",
+  "partsDir": "parts",
+  "assembledDir": "assembled",
+  "tags": [
+    "cyberpunk",
+    "neon",
+    "buildings",
+    "modular",
+    "3/4",
+    "building-gen"
+  ],
+  "parts": [
+    {
+      "id": "cp_deck_nw",
+      "name": "사이버 루프데크 북서",
+      "file": "cp_deck_nw.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "cp_deck_n",
+      "name": "사이버 루프데크 북측",
+      "file": "cp_deck_n.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "cp_deck_ne",
+      "name": "사이버 루프데크 북동",
+      "file": "cp_deck_ne.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "cp_deck_w",
+      "name": "사이버 루프데크 서측",
+      "file": "cp_deck_w.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "cp_deck_c",
+      "name": "사이버 루프데크 중앙",
+      "file": "cp_deck_c.png",
+      "role": "deck_fill",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "cp_deck_e",
+      "name": "사이버 루프데크 동측",
+      "file": "cp_deck_e.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "cp_deck_sw",
+      "name": "사이버 루프데크 남서",
+      "file": "cp_deck_sw.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "cp_deck_s",
+      "name": "사이버 루프데크 남측",
+      "file": "cp_deck_s.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "cp_deck_se",
+      "name": "사이버 루프데크 남동",
+      "file": "cp_deck_se.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "cp_wall_corp_l",
+      "name": "메가코프 다크스틸 외벽 좌측",
+      "file": "cp_wall_corp_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "cp_wall_corp_mA",
+      "name": "메가코프 시안 커튼월 중앙 A",
+      "file": "cp_wall_corp_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "cp_wall_corp_mB",
+      "name": "메가코프 마젠타 커튼월 중앙 B",
+      "file": "cp_wall_corp_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "cp_wall_corp_r",
+      "name": "메가코프 다크스틸 외벽 우측",
+      "file": "cp_wall_corp_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "cp_wall_hab_l",
+      "name": "구룡 캡슐합 외벽 좌측",
+      "file": "cp_wall_hab_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "cp_wall_hab_mA",
+      "name": "구룡 캡슐창·실외기 외벽 중앙 A",
+      "file": "cp_wall_hab_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "cp_wall_hab_mB",
+      "name": "구룡 배관·넷러너창 외벽 중앙 B",
+      "file": "cp_wall_hab_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "cp_wall_hab_r",
+      "name": "구룡 캡슐합 외벽 우측",
+      "file": "cp_wall_hab_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "cp_wall_1f_l",
+      "name": "사이버 1층 어두운 기단벽 좌측",
+      "file": "cp_wall_1f_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "cp_wall_1f_mA",
+      "name": "사이버 1층 네온키오스크 기단벽 A",
+      "file": "cp_wall_1f_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "cp_wall_1f_mB",
+      "name": "사이버 1층 보안셔터 기단벽 B",
+      "file": "cp_wall_1f_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "cp_wall_1f_r",
+      "name": "사이버 1층 어두운 기단벽 우측",
+      "file": "cp_wall_1f_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "cp_sign_holo_3w",
+      "name": "사이버 홀로그램 픽토그램 현판 3w",
+      "file": "cp_sign_holo_3w.png",
+      "role": "prop_addon",
+      "w": 3,
+      "h": 1
+    },
+    {
+      "id": "cp_sign_trauma_2w",
+      "name": "트라우마 시안·에메랄드 십자 네온 현판",
+      "file": "cp_sign_trauma_2w.png",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "cp_portal_arcology_5w",
+      "name": "메가코프·신디케이트 네온 대문 5w",
+      "file": "cp_portal_arcology_5w.png",
+      "role": "grand_portal",
+      "w": 5,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "cp_portal_bazaar_4w",
+      "name": "사이버 야시장 전자상가 아치문 4w",
+      "file": "cp_portal_bazaar_4w.png",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "cp_canopy_trauma_4w",
+      "name": "트라우마 AV 구급 돌출 캐노피 4w",
+      "file": "cp_canopy_trauma_4w.png",
+      "role": "canopy_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "cp_col_chrome_3h",
+      "name": "사이버 크롬 통기둥 3h",
+      "file": "cp_col_chrome_3h.png",
+      "role": "porch_column",
+      "w": 1,
+      "h": 3,
+      "minShaftPx": 40
+    },
+    {
+      "id": "cp_arcade_nightmarket_4w",
+      "name": "1층 개방 홀로그램 전자상가 아케이드",
+      "file": "cp_arcade_nightmarket_4w.png",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "cp_skybridge_kowloon_4w",
+      "name": "2층 배관·네온 철골 구름다리",
+      "file": "cp_skybridge_kowloon_4w.png",
+      "role": "skybridge",
+      "w": 4,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "cp_crown_holo_spire_4w",
+      "name": "사이버 안테나·홀로그램 타워 크라운",
+      "file": "cp_crown_holo_spire_4w.png",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 12
+    }
+  ],
+  "compounds": [
+    {
+      "id": "cp-bgen-megacorp-arcology-spire",
+      "name": "메가코프 네온 아콜로지 타워",
+      "topology": "asymmetric_tower_l",
+      "tier": "xlarge",
+      "w": 15,
+      "h": 12,
+      "door": {
+        "dx": 2,
+        "dy": 11,
+        "w": 3,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 2,
+        "dy": 8,
+        "w": 3,
+        "h": 1
+      },
+      "labels": {
+        "ko": "메가코프 타워",
+        "en": "MEGACORP",
+        "ja": "メガコープ",
+        "zh": "巨企生态塔"
+      },
+      "description": "비대칭 고층 사이버 안테나·홀로그램 크라운과 다크 스틸 커튼월, 시안·마젠타 네온 루프데크를 결합한 메가코프 본사 아콜로지.",
+      "tags": [
+        "cyberpunk",
+        "megacorp",
+        "arcology",
+        "skyscraper",
+        "neon"
+      ],
+      "passableCells": [
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          14,
+          11
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 6,
+          "y": 5,
+          "w": 9,
+          "h": 2,
+          "nw": "cp_deck_nw",
+          "n": "cp_deck_n",
+          "ne": "cp_deck_ne",
+          "w_edge": "cp_deck_w",
+          "center": "cp_deck_c",
+          "e_edge": "cp_deck_e",
+          "sw": "cp_deck_sw",
+          "s": "cp_deck_s",
+          "se": "cp_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 7,
+          "w": 9,
+          "left": "cp_wall_corp_mA",
+          "mids": [
+            "cp_wall_corp_mA",
+            "cp_wall_corp_mB"
+          ],
+          "right": "cp_wall_corp_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 6,
+          "y": 8,
+          "w": 9,
+          "left": "cp_wall_1f_mA",
+          "mids": [
+            "cp_wall_1f_mA",
+            "cp_wall_1f_mB"
+          ],
+          "right": "cp_wall_1f_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "h": 3,
+          "nw": "cp_deck_nw",
+          "n": "cp_deck_n",
+          "ne": "cp_deck_ne",
+          "w_edge": "cp_deck_w",
+          "center": "cp_deck_c",
+          "e_edge": "cp_deck_e",
+          "sw": "cp_deck_sw",
+          "s": "cp_deck_s",
+          "se": "cp_deck_se"
+        },
+        {
+          "part": "cp_crown_holo_spire_4w",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 7,
+          "left": "cp_wall_corp_l",
+          "mids": [
+            "cp_wall_corp_mA",
+            "cp_wall_corp_mB"
+          ],
+          "right": "cp_wall_corp_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 7,
+          "left": "cp_wall_corp_l",
+          "mids": [
+            "cp_wall_corp_mA",
+            "cp_wall_corp_mB"
+          ],
+          "right": "cp_wall_corp_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 7,
+          "left": "cp_wall_1f_l",
+          "mids": [
+            "cp_wall_1f_mA",
+            "cp_wall_1f_mB"
+          ],
+          "right": "cp_wall_1f_r"
+        },
+        {
+          "part": "cp_portal_arcology_5w",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cp_sign_holo_3w",
+          "x": 2,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "cp-bgen-kowloon-skybridge-hab",
+      "name": "구룡 네온 캡슐합 스카이브리지 블록",
+      "topology": "skybridge_twin",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 1,
+        "dy": 9,
+        "w": 3,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 1,
+        "dy": 6,
+        "w": 3,
+        "h": 1
+      },
+      "labels": {
+        "ko": "구룡 캡슐합",
+        "en": "KOWLOON HAB",
+        "ja": "九龍カプセル棟",
+        "zh": "九龙胶囊楼"
+      },
+      "description": "1층 젖은 야시장 뒷골목이 관통하고 2층 냉각 배관·네온 철골 구름다리로 이어진 고밀도 구룡 캡슐 아파트 단지.",
+      "tags": [
+        "cyberpunk",
+        "kowloon",
+        "hab-block",
+        "skybridge",
+        "slums"
+      ],
+      "passableCells": [
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "nw": "cp_deck_nw",
+          "n": "cp_deck_n",
+          "ne": "cp_deck_ne",
+          "w_edge": "cp_deck_w",
+          "center": "cp_deck_c",
+          "e_edge": "cp_deck_e",
+          "sw": "cp_deck_sw",
+          "s": "cp_deck_s",
+          "se": "cp_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "cp_wall_hab_l",
+          "mids": [
+            "cp_wall_hab_mA",
+            "cp_wall_hab_mB"
+          ],
+          "right": "cp_wall_hab_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "cp_wall_hab_l",
+          "mids": [
+            "cp_wall_hab_mA",
+            "cp_wall_hab_mB"
+          ],
+          "right": "cp_wall_hab_r"
+        },
+        {
+          "part": "cp_portal_arcology_5w",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_sign_holo_3w",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 2,
+          "w": 5,
+          "h": 3,
+          "nw": "cp_deck_nw",
+          "n": "cp_deck_n",
+          "ne": "cp_deck_ne",
+          "w_edge": "cp_deck_w",
+          "center": "cp_deck_c",
+          "e_edge": "cp_deck_e",
+          "sw": "cp_deck_sw",
+          "s": "cp_deck_s",
+          "se": "cp_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 5,
+          "left": "cp_wall_hab_l",
+          "mids": [
+            "cp_wall_hab_mA",
+            "cp_wall_hab_mB"
+          ],
+          "right": "cp_wall_hab_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 5,
+          "left": "cp_wall_1f_l",
+          "mids": [
+            "cp_wall_1f_mA",
+            "cp_wall_1f_mB"
+          ],
+          "right": "cp_wall_1f_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 5,
+          "left": "cp_wall_hab_l",
+          "mids": [
+            "cp_wall_hab_mA",
+            "cp_wall_hab_mB"
+          ],
+          "right": "cp_wall_hab_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 8,
+          "w": 5,
+          "left": "cp_wall_1f_l",
+          "mids": [
+            "cp_wall_1f_mA",
+            "cp_wall_1f_mB"
+          ],
+          "right": "cp_wall_1f_r"
+        },
+        {
+          "part": "cp_skybridge_kowloon_4w",
+          "x": 5,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "cp-bgen-nightmarket-tech-arcade",
+      "name": "사이버 야시장 전자상가 아케이드",
+      "topology": "arcade_hall",
+      "tier": "large",
+      "w": 12,
+      "h": 9,
+      "door": {
+        "dx": 5,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "사이버 전자상가",
+        "en": "TECH ARCADE",
+        "ja": "電脳市場",
+        "zh": "赛博电子城"
+      },
+      "description": "1층 개방형 홀로그램 노점 기둥 아케이드와 상층 넷러너 서버·부품 도매층을 적층한 사이버 야시장 전자상가.",
+      "tags": [
+        "cyberpunk",
+        "nightmarket",
+        "arcade",
+        "electronics",
+        "netrunner"
+      ],
+      "passableCells": [
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          8
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "h": 2,
+          "nw": "cp_deck_nw",
+          "n": "cp_deck_n",
+          "ne": "cp_deck_ne",
+          "w_edge": "cp_deck_w",
+          "center": "cp_deck_c",
+          "e_edge": "cp_deck_e",
+          "sw": "cp_deck_sw",
+          "s": "cp_deck_s",
+          "se": "cp_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "cp_wall_hab_l",
+          "mids": [
+            "cp_wall_hab_mA",
+            "cp_wall_hab_mB"
+          ],
+          "right": "cp_wall_hab_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "cp_deck_nw",
+          "n": "cp_deck_n",
+          "ne": "cp_deck_ne",
+          "w_edge": "cp_deck_w",
+          "center": "cp_deck_c",
+          "e_edge": "cp_deck_e",
+          "sw": "cp_deck_sw",
+          "s": "cp_deck_s",
+          "se": "cp_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 8,
+          "left": "cp_wall_corp_l",
+          "mids": [
+            "cp_wall_corp_mA",
+            "cp_wall_corp_mB"
+          ],
+          "right": "cp_wall_corp_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "cp_wall_hab_l",
+          "mids": [
+            "cp_wall_hab_mA",
+            "cp_wall_hab_mB"
+          ],
+          "right": "cp_wall_hab_r"
+        },
+        {
+          "part": "cp_arcade_nightmarket_4w",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cp_arcade_nightmarket_4w",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "cp_portal_bazaar_4w",
+          "x": 4,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "cp-bgen-trauma-ripperdoc-clinic",
+      "name": "트라우마 리퍼닥 응급 클리닉",
+      "topology": "canopy_annex",
+      "tier": "large",
+      "w": 12,
+      "h": 9,
+      "door": {
+        "dx": 5,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "트라우마 클리닉",
+        "en": "RIPPERDOC",
+        "ja": "リパードク医院",
+        "zh": "创伤义体诊所"
+      },
+      "description": "AV 구급차 돌출 캐노피와 크롬 통기둥, 시안·에메랄드 십자 맥박 네온 픽토그램을 갖춘 사이버웨어 응급 수술 클리닉.",
+      "tags": [
+        "cyberpunk",
+        "clinic",
+        "ripperdoc",
+        "trauma",
+        "hospital"
+      ],
+      "passableCells": [
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          8
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "h": 2,
+          "nw": "cp_deck_nw",
+          "n": "cp_deck_n",
+          "ne": "cp_deck_ne",
+          "w_edge": "cp_deck_w",
+          "center": "cp_deck_c",
+          "e_edge": "cp_deck_e",
+          "sw": "cp_deck_sw",
+          "s": "cp_deck_s",
+          "se": "cp_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "nw": "cp_deck_nw",
+          "n": "cp_deck_n",
+          "ne": "cp_deck_ne",
+          "w_edge": "cp_deck_w",
+          "center": "cp_deck_c",
+          "e_edge": "cp_deck_e",
+          "sw": "cp_deck_sw",
+          "s": "cp_deck_s",
+          "se": "cp_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "cp_wall_corp_l",
+          "mids": [
+            "cp_wall_corp_mA",
+            "cp_wall_corp_mB"
+          ],
+          "right": "cp_wall_corp_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "cp_wall_1f_l",
+          "mids": [
+            "cp_wall_1f_mA",
+            "cp_wall_1f_mB"
+          ],
+          "right": "cp_wall_1f_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "h": 2,
+          "nw": "cp_deck_nw",
+          "n": "cp_deck_n",
+          "ne": "cp_deck_ne",
+          "w_edge": "cp_deck_w",
+          "center": "cp_deck_c",
+          "e_edge": "cp_deck_e",
+          "sw": "cp_deck_sw",
+          "s": "cp_deck_s",
+          "se": "cp_deck_se"
+        },
+        {
+          "part": "cp_canopy_trauma_4w",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_col_chrome_3h",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cp_col_chrome_3h",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "cp_sign_trauma_2w",
+          "x": 5,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "cp-bgen-syndicate-club-courtyard",
+      "name": "신디케이트 신스 나이트클럽 중정",
+      "topology": "courtyard_u",
+      "tier": "large",
+      "w": 13,
+      "h": 10,
+      "door": {
+        "dx": 5,
+        "dy": 6,
+        "w": 3,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 3,
+        "w": 3,
+        "h": 1
+      },
+      "labels": {
+        "ko": "신디케이트 클럽",
+        "en": "SYNTH CLUB",
+        "ja": "シンセクラブ",
+        "zh": "辛迪加夜店"
+      },
+      "description": "ㄷ자 시안·마젠타 네온 VIP 라운지 윙이 중앙 홀로그램 대기 중정과 보안 게이트를 감싸는 언더월드 신스 나이트클럽.",
+      "tags": [
+        "cyberpunk",
+        "nightclub",
+        "syndicate",
+        "courtyard",
+        "lounge"
+      ],
+      "passableCells": [
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 13,
+          "h": 3,
+          "nw": "cp_deck_nw",
+          "n": "cp_deck_n",
+          "ne": "cp_deck_ne",
+          "w_edge": "cp_deck_w",
+          "center": "cp_deck_c",
+          "e_edge": "cp_deck_e",
+          "sw": "cp_deck_sw",
+          "s": "cp_deck_s",
+          "se": "cp_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "h": 6,
+          "nw": "cp_deck_nw",
+          "n": "cp_deck_n",
+          "ne": "cp_deck_ne",
+          "w_edge": "cp_deck_w",
+          "center": "cp_deck_c",
+          "e_edge": "cp_deck_e",
+          "sw": "cp_deck_sw",
+          "s": "cp_deck_s",
+          "se": "cp_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 10,
+          "y": 0,
+          "w": 3,
+          "h": 6,
+          "nw": "cp_deck_nw",
+          "n": "cp_deck_n",
+          "ne": "cp_deck_ne",
+          "w_edge": "cp_deck_w",
+          "center": "cp_deck_c",
+          "e_edge": "cp_deck_e",
+          "sw": "cp_deck_sw",
+          "s": "cp_deck_s",
+          "se": "cp_deck_se"
+        },
+        {
+          "part": "cp_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "cp_deck_n",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "cp_deck_c",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "cp_deck_c",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "cp_deck_c",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "cp_deck_c",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 7,
+          "left": "cp_wall_corp_mB",
+          "mids": [
+            "cp_wall_corp_mA",
+            "cp_wall_corp_mB"
+          ],
+          "right": "cp_wall_corp_mB"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 7,
+          "left": "cp_wall_1f_mA",
+          "mids": [
+            "cp_wall_1f_mA",
+            "cp_wall_1f_mB"
+          ],
+          "right": "cp_wall_1f_mA"
+        },
+        {
+          "part": "cp_portal_arcology_5w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cp_sign_holo_3w",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "cp_wall_corp_l",
+          "mids": [
+            "cp_wall_corp_mA",
+            "cp_wall_corp_mB"
+          ],
+          "right": "cp_wall_corp_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "left": "cp_wall_1f_l",
+          "mids": [
+            "cp_wall_1f_mA",
+            "cp_wall_1f_mB"
+          ],
+          "right": "cp_wall_1f_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 3,
+          "left": "cp_wall_corp_l",
+          "mids": [
+            "cp_wall_corp_mA",
+            "cp_wall_corp_mB"
+          ],
+          "right": "cp_wall_corp_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 3,
+          "left": "cp_wall_1f_l",
+          "mids": [
+            "cp_wall_1f_mA",
+            "cp_wall_1f_mB"
+          ],
+          "right": "cp_wall_1f_r"
+        }
+      ]
+    }
+  ]
+}

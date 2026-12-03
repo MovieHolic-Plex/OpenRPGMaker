@@ -252,7 +252,7 @@ async function mapBackgrounds(page: Page, id: string, log: Log): Promise<Backgro
     return [[0.25, 0.25], [0.5, 0.5], [0.75, 0.25]].map(([x, y]) => Array.from(ctx.getImageData(Math.floor(img.width * x!), Math.floor(img.height * y!), 1, 1).data).slice(0, 3));
   }, image.toString("base64"));
   // 열린 조수 위에서는 상단 「조수」 가 걷힌다(버튼 줄이기 2회차) — 접혀 있을 때만 연다.
-  if (await page.getByTestId("ai-panel").evaluate((n) => n.classList.contains("is-collapsed")).catch(() => false)) await page.getByTestId("topbar-assistant").click();
+  if (await page.getByTestId("ai-panel").evaluate((n) => n.classList.contains("is-collapsed")).catch(() => false)) await page.getByTestId("canvas-command-open-assistant").click();
   const backgrounds = [...pixels.map((rgb, i) => ({ name: `actual-map-sample-${i}`, rgb })), { name: "dark-bound", rgb: [0, 0, 0] }, { name: "light-bound", rgb: [255, 255, 255] }, { name: "representative-grass", rgb: [65, 120, 45] }, { name: "representative-water", rgb: [40, 90, 160] }, { name: "representative-sand", rgb: [215, 190, 135] }];
   log.push({ action: "map-background-sampling-and-analytical-bounds", backgrounds });
   return backgrounds;
@@ -319,9 +319,9 @@ test.describe("adjustable assistant glass - real editor", () => {
           await focusEvidence(button, log);
         }
         await page.getByTestId("ai-collapse").press("Enter");
-        // 접힌 조수는 띠를 남기지 않는다 — 다시 여는 길은 상단바 「조수」 단추다(2026-11 목업).
+        // 접힌 조수는 띠를 남기지 않는다 — 다시 여는 길은 아래 바의 ✦ 단추다(방향 C, 2026-11-30).
         await expect(page.getByTestId("ai-collapsed-restore")).toBeHidden();
-        const pill = page.getByTestId("topbar-assistant");
+        const pill = page.getByTestId("canvas-command-open-assistant");
         await expect(pill).toBeVisible();
         const pillStyle = await pill.evaluate(node => ({ opacity: getComputedStyle(node).opacity, background: getComputedStyle(node).backgroundColor }));
         expect(pillStyle.opacity).toBe("1");
@@ -336,6 +336,7 @@ test.describe("adjustable assistant glass - real editor", () => {
         if (await page.getByTestId("editor-ai-sidebar").evaluate((n) => n.classList.contains("is-collapsed")).catch(() => false)) {
           await page.getByTestId("left-column-restore").click();
         }
+        await page.locator(".map-item.active [data-testid^='map-thread-count-'], [data-testid^='map-thread-count-']").first().click();
         const history = page.locator("[data-testid^='ai-thread-row-']").filter({ hasText: "GLASS_P2_LONG_TRANSCRIPT" }).first();
         await expect(history).toBeVisible();
         await screenshot(page, `${id}-history`, log);

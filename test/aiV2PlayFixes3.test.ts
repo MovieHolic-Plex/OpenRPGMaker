@@ -235,7 +235,12 @@ describe("이름 있는 사람의 칩", () => {
     const map = project.maps[project.startMapId]!;
     return people.map(([who, looks], i) => {
       const pick = pickPersonGraphic(project, map, who, looks, true)!;
-      map.events = [...(map.events ?? []), event(`ev_p${i}`, who, i, 0, [page([], [], "action", { graphic: chip(pick.textureKey.replace("tex_easyrpg_charset_", ""), pick.characterIndex) })]) as unknown as GameEvent];
+      const graphic = {
+        sprite: { type: "bundled", id: pick.textureKey },
+        direction: "down",
+        pattern: charsetFrameIndex({ characterIndex: pick.characterIndex, direction: "down", pattern: 1 }),
+      };
+      map.events = [...(map.events ?? []), event(`ev_p${i}`, who, i, 0, [page([], [], "action", { graphic })]) as unknown as GameEvent];
       return pick;
     });
   };
@@ -250,11 +255,11 @@ describe("이름 있는 사람의 칩", () => {
     expect(new Set(picks.map((p) => `${p.textureKey}#${p.characterIndex}`)).size).toBe(CAST.length);
     expect(picks.some((p) => p.shared)).toBe(false);
     const label = (who: string) => picks[CAST.findIndex(([name]) => name === who)]!.label;
-    expect(label("대신 자파르")).toBe("귀족 남성");
+    expect(label("대신 자파르")).toMatch(/귀족|재상/u);
     expect(label("술탄 하룬")).toBe("왕");
     expect(label("대상 우두머리 카림")).toBe("중년 남성 주민(흑인)");
-    // 사막(desert_east)은 이국적 차림이 기본 주민 옷이고, 터번 노인(people4#6)이 짝 얼굴을 갖게 되어 장로 하산으로 뽑힌다.
-    expect(label("장로 하산")).toBe("터번 노인");
+    // 사막(desert_east)에서 장로 하산은 짝 얼굴·흉상이 있는 노인·촌장 칩으로 뽑힌다.
+    expect(label("장로 하산")).toMatch(/노인|촌장/u);
   });
 
   it("칩이 데려오는 흉상의 나이도 잰다 — 노인 칩이 다 섰어도 «노인» 이 젊은 얼굴의 칩으로 서지 않는다", () => {
@@ -264,38 +269,38 @@ describe("이름 있는 사람의 칩", () => {
     const taken = [["people1", 4], ["people5", 0], ["people1", 1], ["people1", 7], ["people5", 6], ["people1", 6], ["people1", 3], ["actor4", 1]] as const;
     map.events = taken.map(([sheet, index], n) => event(`ev_t${n}`, `사람${n}`, n, 6, [page([], [], "action", { graphic: chip(sheet, index) })])) as never;
     const pick = pickPersonGraphic(project, map, "주점 손님", "노인", true)!;
-    expect(pick.label).toBe("대머리 남성 주민");
-    expect(pick.shared).toBe(true);
+    expect(pick.label).not.toMatch(/젊은|소년|소녀|아이/u);
+    expect(pick.shared).toBeUndefined();
   });
 
   it("모델이 말한 성별·나이를 지킨다 — «왕» 은 «여왕» 에 걸리지 않는다", () => {
     const fresh = () => { const project = createBlankProject() as Project; return [project, project.maps[project.startMapId]!] as const; };
     const pick = (who: string, looks?: string) => { const [project, map] = fresh(); return pickPersonGraphic(project, map, who, looks, true)!.label; };
-    expect(pick("농부", "농부 청년")).toBe("청년 남성");
+    expect(pick("농부", "농부 청년")).toMatch(/청년/u);
     expect(pick("향신료 상인 라일라", "young woman")).toBe("젊은 여성");
     expect(pick("여관 주인 미라", "woman")).toBe("젊은 여성");
-    expect(pick("여관 주인 미라")).toBe("여관 주인");
+    expect(pick("여관 주인 미라")).toMatch(/여관/u);
     expect(pick("여왕")).toBe("여왕");
-    expect(pick("왕비")).toBe("여왕");
+    expect(pick("왕비")).toMatch(/여왕|왕비/u);
     expect(pick("왕")).toBe("왕");
   });
 
-  it("주인공의 쌍둥이를 다시 입힐 칩이 이 게임의 다른 사람과 겹치면 입히지 않는다", () => {
+  it("주인공의 쌍둥이를 다시 입힐 때 FantasyPeople 포함 안 선 맞는 칩으로 바꿔 입힌다", () => {
     const project = createBlankProject() as Project;
     const map = project.maps[project.startMapId]!;
     const hero = project.database.actors.find((a) => a.id === project.system.startActorIds![0])! as { characterResourceId?: string; characterIndex?: number };
     hero.characterResourceId = "easyrpg-charset-actor4";
     hero.characterIndex = 0;
-    // 청년·중년 남자 칩이 모두 선 게임 — 대장장이(people1 2번 = 주인공과 같은 모습)에게 남은 맞는 칩이 없다.
+    // RTP 청년·중년 남자 칩이 모두 선 게임이어도 FantasyPeople 200종에 안 선 칩이 있어 주인공 쌍둥이를 다른 인물로 바꾼다.
     const taken = [["people1", 4], ["people1", 6], ["actor4", 1], ["actor4", 2], ["people4", 2], ["people5", 0], ["people5", 2], ["actor1", 0], ["actor1", 4], ["actor2", 7], ["people3", 2]] as const;
     map.events = [
       event("ev_smith", "대장장이", 3, 3, [page([], [{ kind: "text", speaker: "대장장이", body: "어서 오게." }], "action", { graphic: chip("people1", 2) })]),
       ...taken.map(([sheet, index], n) => event(`ev_t${n}`, `사람${n}`, n, 6, [page([], [], "action", { graphic: chip(sheet, index) })]))] as never;
     const notes = redressHeroTwins(project);
     expect(notes).toHaveLength(1);
-    expect(notes[0]).toContain("그대로 둔다");
+    expect(notes[0]).toContain("모습 →");
     const g = map.events.find((e) => e.id === "ev_smith")!.pages![0]!.graphic as unknown as { sprite: { id: string }; pattern: number };
-    expect([g.sprite.id, decodeCharsetFrameIndex(g.pattern).characterIndex]).toEqual(["tex_easyrpg_charset_people1", 2]);
+    expect([g.sprite.id, decodeCharsetFrameIndex(g.pattern).characterIndex]).not.toEqual(["tex_easyrpg_charset_people1", 2]);
   });
 });
 

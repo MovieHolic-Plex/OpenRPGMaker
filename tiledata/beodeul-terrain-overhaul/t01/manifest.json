@@ -1,0 +1,229 @@
+{
+  "terrains": [
+    {
+      "id": "beodeul_water_clear_brook",
+      "frames": 8,
+      "fps": 8,
+      "style": "natural",
+      "flowMode": "flow",
+      "qaCard": "qa/beodeul_water_clear_brook.png",
+      "qaCardSha256": "9dff95431116d39da2add609546c5d45fbbd03058b5472dd336dd39b1735f1df",
+      "sha256": "9dff95431116d39da2add609546c5d45fbbd03058b5472dd336dd39b1735f1df",
+      "masters": [
+        "masters/beodeul_water_clear_brook-f0.png",
+        "masters/beodeul_water_clear_brook-f1.png",
+        "masters/beodeul_water_clear_brook-f2.png",
+        "masters/beodeul_water_clear_brook-f3.png",
+        "masters/beodeul_water_clear_brook-f4.png",
+        "masters/beodeul_water_clear_brook-f5.png",
+        "masters/beodeul_water_clear_brook-f6.png",
+        "masters/beodeul_water_clear_brook-f7.png"
+      ],
+      "masterSha256s": {
+        "masters/beodeul_water_clear_brook-f0.png": "6130d920e5b9797237117e04a9f2dea63e8eb95e03dfcc6d2dc8da8fd3525557",
+        "masters/beodeul_water_clear_brook-f1.png": "3f1e3dc91fe16f4ecdbd4019df840a0314d8119679690c7a01cbcd574d3905be",
+        "masters/beodeul_water_clear_brook-f2.png": "51cd1feb71a748ce5ea0e5495e3ec73bd016fb936eb278db8a5010317950717e",
+        "masters/beodeul_water_clear_brook-f3.png": "119e5e40ce83e72904bb47546b53efd07707f1163d723bb0b39977e4958facb6",
+        "masters/beodeul_water_clear_brook-f4.png": "c62b27d0d2e7b278d791184d37cb420f0bd8def11849ae50d65517b524394b73",
+        "masters/beodeul_water_clear_brook-f5.png": "2f01d0cf5d86fabecf2a792fc1e56b3307f0b033af01b2a3e2cbdd5770752c2c",
+        "masters/beodeul_water_clear_brook-f6.png": "d2d8a5a87ea3dc781923d64616d19d63ccd192ce646a7def0f5ca7bd61edc5c1",
+        "masters/beodeul_water_clear_brook-f7.png": "6af681c76e5a931cd1d7396d563a1c4a4c983acaa6c44dc72d8032fe164a6106"
+      },
+      "cellsSha256": "4e61d0dd97b2835b7f1f06a684ca8e7d7590cd837adaa1ebeecadc77875b9b14"
+    },
+    {
+      "id": "beodeul_water_deep_sea",
+      "frames": 8,
+      "fps": 8,
+      "style": "natural",
+      "flowMode": "calm",
+      "qaCard": "qa/beodeul_water_deep_sea.png",
+      "qaCardSha256": "fdb9edda2c91954d174a7a5cf2d2b134bf5b41140a9189db74256c66aeca80d2",
+      "sha256": "fdb9edda2c91954d174a7a5cf2d2b134bf5b41140a9189db74256c66aeca80d2",
+      "masters": [
+        "masters/beodeul_water_deep_sea-f0.png",
+        "masters/beodeul_water_deep_sea-f1.png",
+        "masters/beodeul_water_deep_sea-f2.png",
+        "masters/beodeul_water_deep_sea-f3.png",
+        "masters/beodeul_water_deep_sea-f4.png",
+        "masters/beodeul_water_deep_sea-f5.png",
+        "masters/beodeul_water_deep_sea-f6.png",
+        "masters/beodeul_water_deep_sea-f7.png"
+      ],
+      "masterSha256s": {
+        "masters/beodeul_water_deep_sea-f0.png": "d047a72c4fbe6cc5eda09c4a192857c1b864f5f8b9719c7bc98ffbf8e62c39fa",
+        "masters/beodeul_water_deep_sea-f1.png": "1e8ec4f63e2808c3f0b67b34376d50fb0406730ce02a126963729015ced6685a",
+        "masters/beodeul_water_deep_sea-f2.png": "1037af368cadef0c77556f7c76514b39d0022aa8c17fff338d8140e295caa889",
+        "masters/beodeul_water_deep_sea-f3.png": "b51aded9985b8d89c43171af84d591a029393a3d0093c6500fde0318fefb841f",
+        "masters/beodeul_water_deep_sea-f4.png": "fcd613593baa0057eb1722b4d2cc1d0be8f285d899822b04584892dafe6558b4",
+        "masters/beodeul_water_deep_sea-f5.png": "5032440f9a18126b0786d4980951aa76e62ee5f21313e6254e222f2f0bea93f0",
+        "masters/beodeul_water_deep_sea-f6.png": "1efc417c158d6d6b8a50d119a60bcb596e45db24388d1c9d0246c1c1f8f14cef",
+        "masters/beodeul_water_deep_sea-f7.png": "7b3b0225634f5c625ead0d650db51800d99cba3e91c04cce5d376742765d0a22"
+      },
+      "cellsSha256": "5768abe35fd7cdda5d06c3bf5fc1223eeaa7ea8e9571f8aa09d2f6a622dc7e31"
+    },
+    {
+      "id": "beodeul_water_jade_pond",
+      "frames": 8,
+      "fps": 8,
+      "style": "ashlar",
+      "flowMode": "calm",
+      "qaCard": "qa/beodeul_water_jade_pond.png",
+      "qaCardSha256": "51094424dabf53e8f09320e2f7c70700ef0d899a0cf1cb6319b3904edb24dbf6",
+      "sha256": "51094424dabf53e8f09320e2f7c70700ef0d899a0cf1cb6319b3904edb24dbf6",
+      "masters": [
+        "masters/beodeul_water_jade_pond-f0.png",
+        "masters/beodeul_water_jade_pond-f1.png",
+        "masters/beodeul_water_jade_pond-f2.png",
+        "masters/beodeul_water_jade_pond-f3.png",
+        "masters/beodeul_water_jade_pond-f4.png",
+        "masters/beodeul_water_jade_pond-f5.png",
+        "masters/beodeul_water_jade_pond-f6.png",
+        "masters/beodeul_water_jade_pond-f7.png"
+      ],
+      "masterSha256s": {
+        "masters/beodeul_water_jade_pond-f0.png": "bd25baa06abc107fe4fd567fb3470cc2510ebfd249ba84a2f30d88a7cf7b7d03",
+        "masters/beodeul_water_jade_pond-f1.png": "8b1b1f5d90cfd2d196ed16f4051ab2a46992d83e6475d5e16afe60d9565bc3e3",
+        "masters/beodeul_water_jade_pond-f2.png": "373aa23370b2089f21e832668959157970ab16436cd05119b293ebdd224eeb52",
+        "masters/beodeul_water_jade_pond-f3.png": "e667bd90e71114b95945908311fea6c59ca3b81c283a6b2b5191502f90461c86",
+        "masters/beodeul_water_jade_pond-f4.png": "a23a1e5cd45f916faae5332f005767683c34ccb5ceb14ce8721082ad4c575866",
+        "masters/beodeul_water_jade_pond-f5.png": "acf1722639182f95db76ed35320f4adbd92d6081d1299f28041378ae0ecb6402",
+        "masters/beodeul_water_jade_pond-f6.png": "ddb989e5a50060b44738bbcb944de1cb8fbc12da635315032c4564ebdc1ac495",
+        "masters/beodeul_water_jade_pond-f7.png": "157128739229f78d4599a3a00ddd1f1673b418f30d1f056db7aa7b110b546238"
+      },
+      "cellsSha256": "b87c41b01cf0e9833d03537602706634d5864fab49bf0c631889664702d5637e"
+    },
+    {
+      "id": "beodeul_water_marsh_bog",
+      "frames": 8,
+      "fps": 8,
+      "style": "natural",
+      "flowMode": "calm",
+      "qaCard": "qa/beodeul_water_marsh_bog.png",
+      "qaCardSha256": "a36da206d0b63147e17066d0ae362771d167e47aef2f16575cc6269110e2e21d",
+      "sha256": "a36da206d0b63147e17066d0ae362771d167e47aef2f16575cc6269110e2e21d",
+      "masters": [
+        "masters/beodeul_water_marsh_bog-f0.png",
+        "masters/beodeul_water_marsh_bog-f1.png",
+        "masters/beodeul_water_marsh_bog-f2.png",
+        "masters/beodeul_water_marsh_bog-f3.png",
+        "masters/beodeul_water_marsh_bog-f4.png",
+        "masters/beodeul_water_marsh_bog-f5.png",
+        "masters/beodeul_water_marsh_bog-f6.png",
+        "masters/beodeul_water_marsh_bog-f7.png"
+      ],
+      "masterSha256s": {
+        "masters/beodeul_water_marsh_bog-f0.png": "b6ee5a99fa136d9f72e357612cac52bb4dcdaeea5026fb17960147485e6220a8",
+        "masters/beodeul_water_marsh_bog-f1.png": "7ef39028c5f1862cd90efd0998f608d865b4279bdb3d2efd6f5f2fd87628b5c3",
+        "masters/beodeul_water_marsh_bog-f2.png": "24ad78940308081a67b022ce6b593188e0df534c6bfd78404ee1fd9e31eda17a",
+        "masters/beodeul_water_marsh_bog-f3.png": "237f9626d9145fc8e83c3f553bac4c983493550bb83cb71651965443a12cecb1",
+        "masters/beodeul_water_marsh_bog-f4.png": "861d57ca064dcf843c83df647cd5218a9d8e06440cef042ccdd849ecb8b8b701",
+        "masters/beodeul_water_marsh_bog-f5.png": "e2754e0f4237006fcf64503890c534d379f417bfa8be1ce324f601f3fc4c6561",
+        "masters/beodeul_water_marsh_bog-f6.png": "4d7b6008e61664791ffbefaeca302b1aac53f38ad7f23fb19e8bd5808423bce0",
+        "masters/beodeul_water_marsh_bog-f7.png": "982e4d758ba486f7387345bb6dd0f5d2b08c2f1aec96f2c446bc5afe04efb821"
+      },
+      "cellsSha256": "6f85d7ac92413bf2b1c51a02908968b497519fe76af38ed8f448bdfadcf7d955"
+    },
+    {
+      "id": "beodeul_water_surf_foam",
+      "frames": 8,
+      "fps": 8,
+      "style": "natural",
+      "flowMode": "calm",
+      "qaCard": "qa/beodeul_water_surf_foam.png",
+      "qaCardSha256": "4ce9e4ef71d6e141a21c82c03cdf8eb2564e1b9473713f5d0601bf8c55064595",
+      "sha256": "4ce9e4ef71d6e141a21c82c03cdf8eb2564e1b9473713f5d0601bf8c55064595",
+      "masters": [
+        "masters/beodeul_water_surf_foam-f0.png",
+        "masters/beodeul_water_surf_foam-f1.png",
+        "masters/beodeul_water_surf_foam-f2.png",
+        "masters/beodeul_water_surf_foam-f3.png",
+        "masters/beodeul_water_surf_foam-f4.png",
+        "masters/beodeul_water_surf_foam-f5.png",
+        "masters/beodeul_water_surf_foam-f6.png",
+        "masters/beodeul_water_surf_foam-f7.png"
+      ],
+      "masterSha256s": {
+        "masters/beodeul_water_surf_foam-f0.png": "9154edf970bdd97d34dc1f794dba497c7ef08721c2499b476fa8034ea47a63a8",
+        "masters/beodeul_water_surf_foam-f1.png": "09af643c14c76cd87a0a452374ce7c2bbebf863654d7cf9bf05575aeccca6880",
+        "masters/beodeul_water_surf_foam-f2.png": "61a7f6bf08521629545fbdacc2bb84c8c7d0beef11643e0dba7c89137307ab9e",
+        "masters/beodeul_water_surf_foam-f3.png": "a039acb4794aef1ebc4885e7efd34a87789f69993f2b5b361f1ed22dcd550d82",
+        "masters/beodeul_water_surf_foam-f4.png": "6ef80e14aea7716c73aae5fc6719f6142e3a3f687a6d94cd2737d12a05fffce9",
+        "masters/beodeul_water_surf_foam-f5.png": "f4869f6b3b345f9bc41f9ebfc9d19281f984057492f434f64a941c5a500d021a",
+        "masters/beodeul_water_surf_foam-f6.png": "088e35191259ce13c8af2bdc82a846b2837fda4aec52eaa3e66224c45be3c1ae",
+        "masters/beodeul_water_surf_foam-f7.png": "97ddbf8de8c8a544f019cb26a1dace77dc87c827ec62dc0b011d6bce0b8c86c2"
+      },
+      "cellsSha256": "f7afb6a92110764f5800a8aea808a6f9f5487a1b4d78b406159584ac1ac8dcc0"
+    },
+    {
+      "id": "beodeul_water_mountain_rapid",
+      "frames": 8,
+      "fps": 8,
+      "style": "natural",
+      "flowMode": "flow",
+      "qaCard": "qa/beodeul_water_mountain_rapid.png",
+      "qaCardSha256": "68438afcb7e156abb9d6de2f637f8809d32680513089776993552f956389abfb",
+      "sha256": "68438afcb7e156abb9d6de2f637f8809d32680513089776993552f956389abfb",
+      "masters": [
+        "masters/beodeul_water_mountain_rapid-f0.png",
+        "masters/beodeul_water_mountain_rapid-f1.png",
+        "masters/beodeul_water_mountain_rapid-f2.png",
+        "masters/beodeul_water_mountain_rapid-f3.png",
+        "masters/beodeul_water_mountain_rapid-f4.png",
+        "masters/beodeul_water_mountain_rapid-f5.png",
+        "masters/beodeul_water_mountain_rapid-f6.png",
+        "masters/beodeul_water_mountain_rapid-f7.png"
+      ],
+      "masterSha256s": {
+        "masters/beodeul_water_mountain_rapid-f0.png": "7236c470d5c757bc625bbf7319de6640b94f76d6531b870e191a8f7fc4595c2d",
+        "masters/beodeul_water_mountain_rapid-f1.png": "1ff49f99e0e3383932f109d27c6773081499b5ae1b63fac68c207fe8ffa130cd",
+        "masters/beodeul_water_mountain_rapid-f2.png": "7d2c18895fa1aa94a6c4d377316683ffd2a9f130d871e171a85358af0fab96b8",
+        "masters/beodeul_water_mountain_rapid-f3.png": "6811ddafe66bbb41f76c82aa175512dff6b5d63bc2b13a6f94b51f1486654558",
+        "masters/beodeul_water_mountain_rapid-f4.png": "383cf038f5327977db47580c8a5b5700d9324c11c59b632b9b9a41c6da1beec7",
+        "masters/beodeul_water_mountain_rapid-f5.png": "5c2771474385cf132df11bdefe9424c2f8217bf5d032d451b2037dc2f8ddf274",
+        "masters/beodeul_water_mountain_rapid-f6.png": "1e711d9d23efbbbc9305fdb10a1ee596782884525869e39487337724a581d44a",
+        "masters/beodeul_water_mountain_rapid-f7.png": "4d4f6a3c3726f0ef9f91ac5e76bae41b4807fc1a7b5106bebc6a42d6748b7d37"
+      },
+      "cellsSha256": "f33f10b4cefd3d4d5883e4389d5166246942fa3d5bd3ad8c9aa1c1685d4afd14"
+    },
+    {
+      "id": "beodeul_water_hot_spring",
+      "frames": 12,
+      "fps": 8,
+      "style": "natural",
+      "flowMode": "calm",
+      "qaCard": "qa/beodeul_water_hot_spring.png",
+      "qaCardSha256": "d978545f4977c1f6bc418c7c3eed72bf619b6bc3ce9a79925a79ee2d96c84075",
+      "sha256": "d978545f4977c1f6bc418c7c3eed72bf619b6bc3ce9a79925a79ee2d96c84075",
+      "masters": [
+        "masters/beodeul_water_hot_spring-f0.png",
+        "masters/beodeul_water_hot_spring-f1.png",
+        "masters/beodeul_water_hot_spring-f2.png",
+        "masters/beodeul_water_hot_spring-f3.png",
+        "masters/beodeul_water_hot_spring-f4.png",
+        "masters/beodeul_water_hot_spring-f5.png",
+        "masters/beodeul_water_hot_spring-f6.png",
+        "masters/beodeul_water_hot_spring-f7.png",
+        "masters/beodeul_water_hot_spring-f8.png",
+        "masters/beodeul_water_hot_spring-f9.png",
+        "masters/beodeul_water_hot_spring-f10.png",
+        "masters/beodeul_water_hot_spring-f11.png"
+      ],
+      "masterSha256s": {
+        "masters/beodeul_water_hot_spring-f0.png": "dd1d0d71f6b93c41670336ef906e117d1e90d4e7bb88f0502f120cd988767dc4",
+        "masters/beodeul_water_hot_spring-f1.png": "a12305bc546d8e16c216e457ba7f2787b16b5627aab0ad953e70a61377136d65",
+        "masters/beodeul_water_hot_spring-f2.png": "7fdbd1682ef1af1c50ced3a1656d4361a4c9c031bb5f69dc0ec80217f7ab8f60",
+        "masters/beodeul_water_hot_spring-f3.png": "51de9ccca58fa7563c2291f84b0d93170b10e61cba8979d6270ed99337ac50f7",
+        "masters/beodeul_water_hot_spring-f4.png": "7b2bac19586acff6999a5a000e46820e96a1c7e0c9a60daa33f6c7f5c18ebc95",
+        "masters/beodeul_water_hot_spring-f5.png": "96745414ec9b8f6182e444f8eeb08341817162b04659a97c967777ed3cd1be7f",
+        "masters/beodeul_water_hot_spring-f6.png": "5353957d5fbd2334ae058188bcfd47306c08a7dce6c6a9cb119eee04a9af4623",
+        "masters/beodeul_water_hot_spring-f7.png": "2dad91a5992e39f528bfa060c6af8914d569f7bd538ba8895d9037da3ff3f913",
+        "masters/beodeul_water_hot_spring-f8.png": "462a7081722a7eaaab397648e0b0cb229a6617265e1d2d9aa611e63acd63f830",
+        "masters/beodeul_water_hot_spring-f9.png": "9d97c0af10dc4f4561f4a69a969cb7d96dffefe04c3237c2acbd0443c9c54c93",
+        "masters/beodeul_water_hot_spring-f10.png": "2319f6accd02ab2dee1ab5b21f4d4445f209c2adee57ee1dbd759a0c47e01bef",
+        "masters/beodeul_water_hot_spring-f11.png": "d08f8995b3244e3e384c7d21f31a3c96003ea3bd6b926cd74e65030f8098989f"
+      },
+      "cellsSha256": "4a70f0e9be68becb2373b171ef9185d52c2c420f2fbd066ae1abc9db57b9b79f"
+    }
+  ]
+}

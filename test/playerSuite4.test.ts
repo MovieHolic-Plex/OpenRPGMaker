@@ -447,6 +447,41 @@ describe("playInputBlocker", () => {
       expect(activations).toBe(1);
     });
 
+    it("lets real mouse clicks reach shop, inn/commerce, gift, chest, schedule, game-over, number-input, and dialogue choice buttons", () => {
+      const cases = [
+        ["runtime-shop-overlay", "runtime-shop-menu-choice"],
+        ["runtime-commerce-overlay", "commerce-stay"],
+        ["runtime-gift-overlay", "runtime-gift-item"],
+        ["runtime-chest-overlay", "runtime-chest-take"],
+        ["runtime-schedule-overlay", "runtime-schedule-card"],
+        ["game-over-panel", "game-over-choice"],
+        ["number-input-box", "number-input-ok"],
+      ] as const;
+      for (const [containerClass, buttonClass] of cases) {
+        const container = document.createElement("div");
+        container.className = containerClass;
+        const btn = document.createElement("button");
+        btn.className = buttonClass;
+        const label = document.createElement("span");
+        btn.append(label);
+        container.append(btn);
+        for (const target of [btn, label]) {
+          expect(shouldBlockPlayPointerEvent({ type: "pointerdown", target })).toBe(false);
+          expect(shouldBlockPlayPointerEvent({ type: "click", detail: 1, target })).toBe(false);
+        }
+        // 호버·끌기는 여전히 막힌다 — 클릭/누름만 통과시킨다.
+        expect(shouldBlockPlayPointerEvent({ type: "mousemove", target: label })).toBe(true);
+      }
+      // 대사 선택지(data-play-input-owner="play-ui")의 안쪽 span 도 즉시 클릭 가능하다.
+      const choiceBtn = document.createElement("button");
+      choiceBtn.className = "choice-btn";
+      choiceBtn.dataset.playInputOwner = "play-ui";
+      const choiceText = document.createElement("span");
+      choiceBtn.append(choiceText);
+      expect(shouldBlockPlayPointerEvent({ type: "pointerdown", target: choiceText })).toBe(false);
+      expect(shouldBlockPlayPointerEvent({ type: "click", detail: 1, target: choiceText })).toBe(false);
+    });
+
     it("prevents dispatched mouse clicks from changing state but allows keyboard-synthetic clicks", () => {
       const root = document.createElement("div");
       const cleanup = installPlayPointerBlocker(root);

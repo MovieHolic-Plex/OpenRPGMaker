@@ -7,15 +7,22 @@ import { withHandInteriorEdit } from "@/editor/handInterior/edit";
 import { fitStairTransfers } from "@/project/stairs/fit";
 import { findPlacedStairs } from "@/project/stairs/detect";
 import { describeSpecStairEntrance } from "@/project/stairs/contract";
-import { buildHandInteriorLayers, roomSpecOf, HAND_INTERIOR_SPEC, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, JP_INTERIOR_SPEC, JP_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_SPEC, WIZARDING_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_SPEC, SENGOKU_INTERIOR_TILESET_ID, MURIM_INTERIOR_SPEC, MURIM_INTERIOR_TILESET_ID, CAMPUS_INTERIOR_SPEC, MODERN_CITY_INTERIOR_SPEC, MODERN_CITY_INTERIOR_TILESET_ID, HandInteriorError, VEHICLE_DOORS, type HandInteriorInput, type HandInteriorLayers, type HandInteriorSpec } from "@/editor/handInterior/builder";
+import { buildHandInteriorLayers, roomSpecOf, HAND_INTERIOR_SPEC, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, JP_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_TILESET_ID, MURIM_INTERIOR_TILESET_ID, STEAMPUNK_INTERIOR_TILESET_ID, CYBERPUNK_INTERIOR_TILESET_ID, FARM_VALLEY_INTERIOR_TILESET_ID, HUNTER_GATE_INTERIOR_TILESET_ID, OCCULT_ZOMBIE_INTERIOR_TILESET_ID, CAMPUS_INTERIOR_TILESET_ID, GOTHIC_INTERIOR_TILESET_ID, MODERN_CITY_INTERIOR_TILESET_ID, HandInteriorError, VEHICLE_DOORS, type HandInteriorInput, type HandInteriorLayers, type HandInteriorSpec } from "@/editor/handInterior/builder";
 import { roomIndex, roomParts, searchParts, fullRow, shortRow } from "@/editor/handInterior/parts";
 import { handInteriorShapeFromPlan, nearestOpening, PLAIN_BOX_MIN_CELLS, type HandInteriorShape } from "@/editor/handInterior/shape";
 import { createAtlasBiomeInteriorTileset, ensureAtlasBiomeInteriorCurrent } from "@/project/defaults/atlasBiomeInterior";
 import { createSengokuEdoTileset, ensureSengokuEdoTileset } from "@/project/defaults/sengokuEdo";
 import { createMurimWuxiaTileset, ensureMurimWuxiaTileset } from "@/project/defaults/murimWuxia";
+import { createSteampunkCityTileset, ensureSteampunkCityTileset } from "@/project/defaults/steampunkCity";
+import { createCyberpunkCityTileset, ensureCyberpunkCityTileset } from "@/project/defaults/cyberpunkCity";
+import { createFarmValleyTileset, ensureFarmValleyTileset } from "@/project/defaults/farmValley";
+import { createHunterGateTileset, ensureHunterGateTileset } from "@/project/defaults/hunterGate";
+import { createOccultZombieTileset, ensureOccultZombieTileset } from "@/project/defaults/occultZombie";
 import { createJpCityTileset, ensureJpCityTileset } from "@/project/defaults/jpCity";
 import { createWizardingWorldTileset, ensureWizardingWorldTileset } from "@/project/defaults/wizardingWorld";
 import { createModernCityTileset, ensureModernCityTileset } from "@/project/defaults/modernCity";
+import { createModernCampusTileset, ensureModernCampusTileset } from "@/project/defaults/modernCampus";
+import { createGothicManorTileset, ensureGothicManorTileset } from "@/project/defaults/gothicManor";
 import { kitHandObjects } from "@/project/roomKit";
 import { passabilityOf } from "@/project/collision";
 import { readMap, readTileset } from "@/project/lazyTilesetRead";
@@ -26,6 +33,8 @@ import type { Command, GameEvent, GameMap, Project, TilesetDef } from "@/project
 import { workshopHandObjects } from "@/project/workshopTiles";
 import { referenceOwner } from "@/project/tilesetReferences";
 import { handInteriorPlanExits } from '@/editor/handInterior/exits';
+import { activeToolLockRegion } from "./types";
+import { describeEraDriftWarning } from "@/project/mapSettingIntent";
 import { withComposedRooms } from '@/editor/handInterior/rooms';
 import { ROOM_GRAPH_TAG, roomGraphDrafts, type RoomGraphDecl } from '@/editor/handInterior/designAreaRecord';
 import { layoutAscii, layoutCandidates, LayoutError, type LayoutCandidate, type LayoutRequest } from '@/editor/handInterior/layout';
@@ -49,7 +58,7 @@ import { handInteriorCompositionLint } from "@/editor/handInterior/compositionLi
 // 바닥·벽면·천장 id 를 enum 으로 연다 — 자유 문자열이면 모델이 wood·stone·brick 처럼 그럴듯한 이름을 지어
 // 「바닥 "wood" 이 없다」로 거부된 뒤 다시 부른다(2026-10-05 헤드리스 스트레스 13판 중 4판).
 // 두 칩셋 id 를 합친 enum 이다 — 고른 칩셋에 없는 id 는 조립기가 그 칩셋의 목록과 함께 거부한다.
-const uniq = (pick: (s: HandInteriorSpec) => object) => [...new Set([HAND_INTERIOR_SPEC, JP_INTERIOR_SPEC, WIZARDING_INTERIOR_SPEC, SENGOKU_INTERIOR_SPEC, MURIM_INTERIOR_SPEC, CAMPUS_INTERIOR_SPEC, MODERN_CITY_INTERIOR_SPEC].flatMap((s) => Object.keys(pick(s))))];
+const uniq = (pick: (s: HandInteriorSpec) => object) => [...new Set(Object.values(HAND_INTERIOR_SPECS).flatMap((s) => Object.keys(pick(s))))];
 // 칩셋 사양(손 도트·jp_city·마법 학교·캠퍼스) id 를 합친 enum 이다 — 고른 칩셋에 없는 id 는 조립기가 그 칩셋의 목록과 함께 거부한다.
 // 타일셋 「방 짓기」 탭에서 사용자가 만든 역할표(src/project/roomKit.ts)는 바닥 floor · 벽면 wall · 천장 default 하나씩이다.
 const FLOOR_IDS = [...uniq((s) => s.floors), "floor"];
@@ -109,6 +118,13 @@ function inferTileset(project: Project, args: Record<string, unknown>): string {
   if (nameWantsJp) return JP_INTERIOR_TILESET_ID;
   if (nameWantsCampus) return "modern_campus";
   if (nameWantsModernCity) return MODERN_CITY_INTERIOR_TILESET_ID;
+  // 드래그 영역 작업 중 tileset 인자를 생략한 경우 startMapId(빈 시작 맵일 수 있음)보다 활성 바깥 맵의 칩셋 시대를 우선한다.
+  const activeLock = activeToolLockRegion(project);
+  const activeMap = activeLock ? project.maps[activeLock.mapId] : undefined;
+  if (activeMap) {
+    if (HAND_INTERIOR_SPECS[activeMap.tilesetId]) return activeMap.tilesetId;
+    if (/^(?:beodeul_city|joseon_baram)/iu.test(activeMap.tilesetId)) return HAND_INTERIOR_TILESET_ID;
+  }
   const startMap = project.maps[project.startMapId];
   if (startMap && INFER_IDS.includes(startMap.tilesetId) && startMap.tilesetId !== HAND_INTERIOR_TILESET_ID) {
     return startMap.tilesetId;
@@ -139,7 +155,7 @@ function pickTileset(project: Project, args: Record<string, unknown>): string {
   return t;
 }
 /** 칩셋 정의를 프로젝트에 두고(없으면 번들 사본) 최신으로 맞춘다. 번들 밖 칩셋(스토어 사본 등)은 그대로 쓴다. */
-function ensureInteriorTileset(draft: Project, id: string): TilesetDef | undefined {
+export function ensureInteriorTileset(draft: Project, id: string): TilesetDef | undefined {
   if (!HAND_INTERIOR_SPECS[id]) return draft.tilesets[id];
   if (id === JP_INTERIOR_TILESET_ID) {
     if (!draft.tilesets[id]) draft.tilesets[id] = createJpCityTileset();
@@ -153,9 +169,30 @@ function ensureInteriorTileset(draft: Project, id: string): TilesetDef | undefin
   } else if (id === MURIM_INTERIOR_TILESET_ID) {
     if (!draft.tilesets[id]) draft.tilesets[id] = createMurimWuxiaTileset();
     else ensureMurimWuxiaTileset(draft.tilesets[id]!);
+  } else if (id === STEAMPUNK_INTERIOR_TILESET_ID) {
+    if (!draft.tilesets[id]) draft.tilesets[id] = createSteampunkCityTileset();
+    else ensureSteampunkCityTileset(draft.tilesets[id]!);
+  } else if (id === CYBERPUNK_INTERIOR_TILESET_ID) {
+    if (!draft.tilesets[id]) draft.tilesets[id] = createCyberpunkCityTileset();
+    else ensureCyberpunkCityTileset(draft.tilesets[id]!);
+  } else if (id === FARM_VALLEY_INTERIOR_TILESET_ID) {
+    if (!draft.tilesets[id]) draft.tilesets[id] = createFarmValleyTileset();
+    else ensureFarmValleyTileset(draft.tilesets[id]!);
+  } else if (id === HUNTER_GATE_INTERIOR_TILESET_ID) {
+    if (!draft.tilesets[id]) draft.tilesets[id] = createHunterGateTileset();
+    else ensureHunterGateTileset(draft.tilesets[id]!);
+  } else if (id === OCCULT_ZOMBIE_INTERIOR_TILESET_ID) {
+    if (!draft.tilesets[id]) draft.tilesets[id] = createOccultZombieTileset();
+    else ensureOccultZombieTileset(draft.tilesets[id]!);
   } else if (id === MODERN_CITY_INTERIOR_TILESET_ID) {
     if (!draft.tilesets[id]) draft.tilesets[id] = createModernCityTileset();
     else ensureModernCityTileset(draft.tilesets[id]!);
+  } else if (id === CAMPUS_INTERIOR_TILESET_ID) {
+    if (!draft.tilesets[id]) draft.tilesets[id] = createModernCampusTileset();
+    else ensureModernCampusTileset(draft.tilesets[id]!);
+  } else if (id === GOTHIC_INTERIOR_TILESET_ID) {
+    if (!draft.tilesets[id]) draft.tilesets[id] = createGothicManorTileset();
+    else ensureGothicManorTileset(draft.tilesets[id]!);
   } else if (!draft.tilesets[id]) draft.tilesets[id] = createAtlasBiomeInteriorTileset();
   else ensureAtlasBiomeInteriorCurrent(draft, id);
   return draft.tilesets[id];
@@ -818,6 +855,7 @@ export const BUILD_HAND_INTERIOR_ROOM_TOOL: ToolDefinition = {
       links: { type: "array", description: "이동 이벤트(계단·문): 이 맵의 x,y 에 닿으면 toMapId 의 toX,toY 로", items: { type: "object", properties: {
         x: { type: "integer" }, y: { type: "integer" }, toMapId: { type: "string" }, toX: { type: "integer" }, toY: { type: "integer" }, direction: { type: "string", enum: ["up", "down", "left", "right"] },
       }, required: ["x", "y", "toMapId", "toX", "toY"], additionalProperties: false } },
+      noAutoDoormat: { type: "boolean", description: "true 면 2칸 남쪽 출구에 자동 발깔개(doormat)를 삽입하지 않는다(spec.layout 직접 배치용)." },
     }),
     // floor·wall 은 layout 없이 plan·rooms 로 직접 지을 때만 필수다 — 도구가 run() 에서 확인한다(layout 이면 방 견본이 정한다).
     required: [],
@@ -837,6 +875,16 @@ export const BUILD_HAND_INTERIOR_ROOM_TOOL: ToolDefinition = {
     const mapName = typeof args.name === "string" && args.name.trim()
       ? args.name.trim()
       : (typeof args.mapId === "string" ? draft.maps[args.mapId]?.name ?? "" : "");
+    // 비차단 시대 참고: 드래그 영역 작업 중 바깥 맵/집과 시대가 어긋나는 실내 칩셋이면 에러 없이 참고 메모만 남긴다.
+    const lockForEra = activeToolLockRegion(draft);
+    const outerMapForEra = lockForEra ? draft.maps[lockForEra.mapId] : undefined;
+    if (outerMapForEra && outerMapForEra.id !== args.mapId) {
+      const hitPlacement = (outerMapForEra.structurePlacements ?? []).find(
+        (p) => p.x < lockForEra!.x + lockForEra!.width && p.x + p.w > lockForEra!.x && p.y < lockForEra!.y + lockForEra!.height && p.y + p.h > lockForEra!.y,
+      );
+      const eraNote = describeEraDriftWarning(draft, outerMapForEra.tilesetId, tilesetId, hitPlacement?.kitId);
+      if (eraNote) fitNotes.push(eraNote);
+    }
     const briefText = [draft.gameDesignBrief?.summary, draft.gameDesignBrief?.interview?.concept, draft.gameDesignBrief?.interview?.notes].filter(Boolean).join("\n");
     if (tilesetId === "modern_campus") {
       const isSchool = /교실|학생회|고등학교|중학교|학급/u.test(mapName);
@@ -980,8 +1028,9 @@ export const BUILD_HAND_INTERIOR_ROOM_TOOL: ToolDefinition = {
     if (!tileset) throw new ToolError(`타일셋 ${tilesetId} 이 없다`, { code: "tileset-not-found" });
     const shape = handInteriorShapeFromPlan((args as unknown as HandInteriorInput).plan ?? []);
     // 틈=문 맞춤·문 앞 매트는 손 도트 실내(판타지) 문법이다. 일본 집·스토어 칩셋은 문을 기물(door·sidedoor)로 단다.
+    // noAutoDoormat === true(LLM spec.layout 직접 설계)면 자동 발깔개 삽입(withDoormat)만 건너뛰고, 명시적 doormat 경고는 유지한다.
     const fitsGapDoors = tilesetId === HAND_INTERIOR_TILESET_ID;
-    let input = fitsGapDoors ? withDoormat(args as unknown as HandInteriorInput, shape) : args as unknown as HandInteriorInput;
+    let input = fitsGapDoors && args.noAutoDoormat !== true ? withDoormat(args as unknown as HandInteriorInput, shape) : args as unknown as HandInteriorInput;
     let furnished: ReturnType<typeof furnishRooms>["perRoom"] | undefined;
     let vignetteRooms: ReturnType<typeof furnishWithVignettes>["perRoom"] | undefined;
     let designRooms: ReturnType<typeof furnishFromDesign>["perRoom"] | undefined;

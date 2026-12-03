@@ -8,6 +8,7 @@ import type { Project } from "@/project/types";
 import type { TodoItem } from "../todo/types";
 import { eventListLine, findMapId } from "./argGuard";
 import { nameScore } from "../todo/names";
+import { findNpcGraphicMatches } from "@/assets/charsetQuery";
 
 type Obj = Record<string, unknown>;
 export interface NextCall {
@@ -78,7 +79,7 @@ export function skeletonFor(verb: string, mapId?: string, extra: Obj = {}): Obj 
     case "create_transfer_pair": return { a: { mapId: m, x: "<x>", y: "<y>" }, b: { mapId: "<destination mapId>", x: "<x>", y: "<y>" }, ...extra };
     case "make_place": return { type: "<interior|village|dungeon|cave>", name: "<place name>", ...extra };
     case "add_people": return { mapId: m, people: [{ role: "<role>", name: "<name>", where: "<spot word>", firstTalk: ["<line>"] }], ...extra };
-    case "add_event": return { event: { kind: "cutscene", mapId: m, when: "touch", beats: [{ do: "say", who: "<speaker>", text: "<line>" }] }, ...extra };
+    case "add_event": return { event: { kind: "cutscene", mapId: m, when: "area", where: "<zone or landmark>", beats: [{ do: "say", who: "<speaker>", text: "<line>" }] }, ...extra };
     case "get_event": return { mapId: m, eventId: "<eventId>", ...extra };
     case "inspect": return { mapId: m, ...extra };
     case "list_npc_graphics": return { query: "<the look you want, e.g. 'skeleton knight'>", ...extra };
@@ -100,7 +101,14 @@ export function nextAfterFailure(tool: string, args: unknown, failure: string, p
   if (look && has("list_npc_graphics")) {
     const copy = tool === "upsert_actor" ? "that row's selectionId charset:<sheet>:<slot> as characterResourceId:'<sheet>', characterIndex:<slot>"
       : tool === "place_field_enemy" ? "that row's selectionId into graphic.selectionId" : "that row's nativeGraphic into graphic (patch_event_page set.graphic)";
-    return { verb: "list_npc_graphics", exact: true, args: { query: look[1] }, why: `choose the look from the real pictures, then copy ${copy} — never type slot or pattern numbers` };
+    // 찾을 말은 모델이 원한 생김새(role·graphic.query)다 — 거절된 칩 이름으로 찾으면 그 엉뚱한 칩이 1순위로 돌아온다(2026-11-30 「여관 안주인 아주머니」).
+    const graphic = isObj(a.graphic) ? a.graphic : {};
+    // 그림 목록이 실제로 찾는 말을 고른다 — 역할 낱말(「행상인」)이 목록에 없으면 생김새(graphic.query 「merchant」)로, 둘 다 없을 때만 거절된 칩 이름.
+    const asked = [a.role, graphic.query].filter((v): v is string => typeof v === "string" && v.trim().length > 0).map((v) => v.trim());
+    // 다 맞는 낱말(whole)이 먼저, 그다음 list_npc_graphics 가 실제로 쓰는 부분 맞춤으로 무언가 나오는 낱말.
+    const wanted = asked.find((term) => findNpcGraphicMatches(term, project.charsetLabels, true).length > 0)
+      ?? asked.find((term) => findNpcGraphicMatches(term, project.charsetLabels).length > 0);
+    return { verb: "list_npc_graphics", exact: true, args: { query: wanted ?? look[1] }, why: `choose the look from the real pictures, then copy ${copy} — never type slot or pattern numbers` };
   }
   // 이동 칸 잇기 — 문앞이 막힘: doorAt 을 빼고 부르면 도구가 걸어 닿는 가장 가까운 칸으로 옮겨 잇는다.
   if (tool === "create_transfer_pair" && /안전한 출입구를 만들 수 없|봉쇄|겹칩니다|doorAt/u.test(body)) {
@@ -109,7 +117,17 @@ export function nextAfterFailure(tool: string, args: unknown, failure: string, p
   }
   if (tool === "upsert_troop" && /최소 1마리/u.test(body)) {
     const troop = isObj(a.troop) ? a.troop : a;
-    const enemies = ((project.database?.enemies ?? []) as { id: string; name?: string }[]).slice(0, 4).map((e) => e.id);
+    const allEnemies = (project.database?.enemies ?? []) as { id: string; name?: string; monsterResourceId?: string }[];
+    const nonSlime = allEnemies.filter((e) => !/(?:slime|ooze|슬라임|점액)/iu.test(`${e.id} ${e.name ?? ""}`));
+    const seenArt = new Set<string>();
+    const enemies: string[] = [];
+    for (const e of [...nonSlime, ...allEnemies]) {
+      const art = e.monsterResourceId || e.id;
+      if (seenArt.has(art)) continue;
+      seenArt.add(art);
+      enemies.push(e.id);
+      if (enemies.length >= 4) break;
+    }
     return { verb: tool, args: { troop: { id: troop.id ?? "<troop id>", name: troop.name ?? "<name>", enemyIds: [enemies[0] ?? "<enemy id>"] } }, why: `put at least one enemy id in enemyIds (omit members instead of sending it empty) — enemy candidates: ${enemies.join(", ")}` };
   }
   if (/이벤트를 찾을 수 없습니다|존재하지 않는 이벤트/u.test(body)) {

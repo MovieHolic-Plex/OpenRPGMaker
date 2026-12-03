@@ -3,11 +3,17 @@ import type { PiAgentEvent, PiAgentRequest } from "@/ai/piAgent/protocol";
 import type { PiToolCallRecord, PiToolShape, ResolvePiToolOptions } from "@/ai/piAgent/toolAdapter";
 import type { ImageReference } from "@/ai/imageReferences";
 import type { ToolContext } from "@/editor/tools/types";
+import type { Project } from "@/project/types";
 
 /** 조수 v2 가 runPiAgent 에 끼우는 두 갈고리. 환경은 이 실행의 사본·기록·보조 호출·1배 렌더를 그대로 넘긴다. */
 export interface PiAssistantV2Env {
   readonly ctx: ToolContext;
   readonly request: PiAgentRequest;
+  /**
+   * 실행별 변경 장부의 기준선(src/ai/piAgent/runLedger.ts) — 실행 시작 사본에 체크포인트 ACK 로 섞여 온 남의 맵 변경을 옮긴 것.
+   * «이번 실행이 바꾼 것» 을 재는 판정은 request.project 대신 이것과 비교한다(runBaseOf). 없으면 request.project.
+   */
+  readonly runBase?: () => Project;
   readonly emit: (event: PiAgentEvent) => void;
   /** 쓰기 기록 — 시공 재생 단계(constructionLogs)를 다음 체크포인트에 싣고 tool_end 요약을 채운다. */
   readonly record: (record: PiToolCallRecord) => void;
@@ -107,6 +113,11 @@ export interface PiAssistantV2Hooks {
    * undefined 면 unknownToolText 로 영어 거절 글을 준다.
    */
   readonly lazyTool?: (name: string) => PiToolShape | undefined;
+  /**
+   * v2 묶음에 없고 옛(v1) 도구로만 풀린 이름 — 실행기가 그 도구를 할 일 감싸개로 한 번 싸서 싣는다.
+   * 그래야 call_tool·이름 직접 호출로 부른 쓰기도 loop.writeTools 에 실제 이름으로 남아 «하나도 안 바뀜» 관문이 본다.
+   */
+  readonly wrapFallback?: (tool: PiToolShape) => PiToolShape;
   /** 없는 도구 이름을 부른 호출에 돌려줄 영어 글. */
   readonly unknownToolText?: (name: string) => string;
   /** 목록에 없는 도구(call_tool 로 부른다)의 매개변수 글 — 로컬 CLI 고리가 인자 모양 거절에 붙인다(toolExposure.ts callSchema). */
@@ -136,4 +147,9 @@ export function blueprintDesignerFromEnv(): BlueprintDesigner | undefined {
   const [provider, model, effort] = raw.split("|");
   if (!provider || !model) return undefined;
   return { provider, model, ...(effort === "low" || effort === "medium" || effort === "high" ? { effort } : {}) };
+}
+
+/** «이번 실행이 바꾼 것» 을 잴 기준선 — 장부가 있으면 그것, 없으면 실행 시작 사본. */
+export function runBaseOf(env: Pick<PiAssistantV2Env, "request" | "runBase">): Project {
+  return env.runBase?.() ?? env.request.project;
 }

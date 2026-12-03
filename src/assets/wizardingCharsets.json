@@ -7,300 +7,300 @@
    "name": "노년 지팡이 장인",
    "space": "wandshop",
    "spaceName": "다이애건 앨리 지팡이 가게",
-   "desc": "노년 지팡이 장인 — 데모에서 승인된 native 걷기 시트.",
+   "desc": "헝클어진 은백색 머리와 깔끔한 흰 수염, 짙은 차콜 롱 코트 아래 흰 셔츠와 짙은 조끼, 허리에 갈색 가죽 작업 앞치마를 두른 노년 지팡이 장인",
    "sheet": 1,
    "index": 0,
-   "source": "native"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-trial-student",
    "name": "지팡이 시험 학생",
    "space": "wandshop",
    "spaceName": "다이애건 앨리 지팡이 가게",
-   "desc": "지팡이 시험 학생 — 데모에서 승인된 native 걷기 시트.",
+   "desc": "짙은 밤색 헝클어진 단발, 검은 마법학교 망토 로브 아래 회색 니트 조끼와 흰 셔츠, 진홍 넥타이 차림의 소년 학생",
    "sheet": 1,
    "index": 1,
-   "source": "native"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-potions-master",
    "name": "마법약 교사",
    "space": "potions",
    "spaceName": "지하 마법약 교실",
-   "desc": "마법약 교사 — 데모에서 승인된 native 걷기 시트.",
+   "desc": "창백한 피부와 어깨까지 내려오는 칠흑빛 생머리, 발목까지 오는 검은 하이칼라 단추 로브와 검은 망토 차림의 엄격한 마법약 교수",
    "sheet": 1,
    "index": 2,
-   "source": "native"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-potions-student",
    "name": "마법약 학생",
    "space": "potions",
    "spaceName": "지하 마법약 교실",
-   "desc": "마법약 학생 — 데모에서 승인된 native 걷기 시트.",
+   "desc": "밝은 갈색 단발, 짙은 회남색 마법학교 로브 아래 크림색 니트 조끼와 갈색 리본 타이 차림의 마법약 수업 학생",
    "sheet": 1,
    "index": 3,
-   "source": "native"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-potions-assistant",
    "name": "마법약 조교",
    "space": "potions",
    "spaceName": "지하 마법약 교실",
-   "desc": "마법약 조교 — 데모에서 승인된 native 걷기 시트.",
+   "desc": "갈색 머리를 위로 올림머리 번으로 묶은 여성 조교, 이끼빛 초록 셔츠 위 갈색 가죽 마법약 앞치마와 어두운 바지 차림",
    "sheet": 1,
    "index": 4,
-   "source": "native"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-student-gryffindor",
    "name": "그리핀도르 학생",
    "space": "shared",
    "spaceName": "공용(성채·공통 가구)",
-   "desc": "그리핀도르 학생 — 검은 로브·붉은+금 넥타이·로브 안감",
+   "desc": "따뜻한 적갈색 곱슬 단발, 붉은 안감의 검은 마법학교 로브와 진홍+금색 줄무늬 넥타이·회색 니트 조끼 차림의 그리핀도르 학생",
    "sheet": 1,
    "index": 5,
-   "source": "characters_a"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-student-slytherin",
    "name": "슬리데린 학생",
    "space": "shared",
    "spaceName": "공용(성채·공통 가구)",
-   "desc": "슬리데린 학생 — 검은 로브·녹+은 넥타이·로브 안감",
+   "desc": "단정하게 빗은 금발 머리, 초록 안감의 검은 마법학교 로브와 에메랄드 녹색+은색 줄무늬 넥타이 차림의 슬리데린 학생",
    "sheet": 1,
    "index": 6,
-   "source": "characters_a"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-student-ravenclaw",
    "name": "래번클로 학생",
    "space": "shared",
    "spaceName": "공용(성채·공통 가구)",
-   "desc": "래번클로 학생 — 검은 로브·청+청동 넥타이·로브 안감",
+   "desc": "긴 밤갈색 생머리의 여학생, 푸른 안감의 검은 마법학교 로브와 남청색+청동색 줄무늬 넥타이·어두운 주름치마 차림의 래번클로 학생",
    "sheet": 1,
    "index": 7,
-   "source": "characters_a"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-student-hufflepuff",
    "name": "후플푸프 학생",
    "space": "shared",
    "spaceName": "공용(성채·공통 가구)",
-   "desc": "후플푸프 학생 — 검은 로브·황+흑 넥타이·로브 안감",
+   "desc": "다정한 짙은 갈색 단발, 노란 안감의 검은 마법학교 로브와 황금빛 노랑+검은 줄무늬 넥타이 차림의 후플푸프 학생",
    "sheet": 2,
    "index": 0,
-   "source": "characters_a"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-professor",
    "name": "교수",
    "space": "shared",
    "spaceName": "공용(성채·공통 가구)",
-   "desc": "긴 보라 로브·뾰족 모자·흰 수염, 금 단추 줄.",
+   "desc": "길고 풍성한 흰 수염과 은발, 금빛 테두리가 들어간 보라색 뾰족 마법사 모자와 금 단추 줄이 달린 긴 보라색 마법사 로브 차림의 대교수",
    "sheet": 2,
    "index": 1,
-   "source": "characters_a"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-caretaker",
    "name": "성 관리인",
    "space": "shared",
    "spaceName": "공용(성채·공통 가구)",
-   "desc": "누더기 갈색 코트·낡은 모자·등불을 든 관리인.",
+   "desc": "회갈색 헝클어진 머리의 중노년 성 관리인, 낡은 갈색 작업 모자와 누더기 갈색 롱 코트를 입고 오른손에 따뜻한 황금빛 등불을 든 모습",
    "sheet": 2,
    "index": 2,
-   "source": "characters_a"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-librarian",
    "name": "사서",
    "space": "shared",
    "spaceName": "공용(성채·공통 가구)",
-   "desc": "머리를 높이 묶은 회색 로브·안경·책.",
+   "desc": "짙은 밤색 머리를 높게 올림머리 번으로 묶고 안경을 쓴 사서 여성, 차분한 청회색 롱 로브와 흰 칼라 차림에 갈색 고서를 품은 모습",
    "sheet": 2,
    "index": 3,
-   "source": "characters_a"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-owlpost-student",
    "name": "부엉이 우편 담당 학생",
    "space": "shared",
    "spaceName": "공용(성채·공통 가구)",
-   "desc": "검은 로브·편지 묶음을 안은 학생.",
+   "desc": "단정한 금발 단발, 검은 마법학교 로브를 입고 가슴 앞에 붉은 밀랍 인장이 찍힌 편지 묶음을 안은 학생",
    "sheet": 2,
    "index": 4,
-   "source": "characters_a"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-winter-postman",
    "name": "겨울 마법 우편 배달원",
    "space": "shared",
    "spaceName": "공용(성채·공통 가구)",
-   "desc": "두꺼운 푸른 망토·붉은 목도리·털모자·우편 가방.",
+   "desc": "흰 털 귀마개가 달린 갈색 털모자와 진홍색 목도리, 흰 털 테두리의 두꺼운 남청색 겨울 망토 코트와 갈색 크로스 우편 가방을 멘 배달원",
    "sheet": 2,
    "index": 5,
-   "source": "characters_a"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-potions-apron",
    "name": "마법약 앞치마 학생",
    "space": "shared",
    "spaceName": "공용(성채·공통 가구)",
-   "desc": "로브 위 가죽 앞치마·걷어붙인 소매.",
+   "desc": "밝은 주황갈색 헝클어진 머리, 소매를 걷어붙인 회색 셔츠 위에 짙은 갈색 가죽 앞치마(앞주머니에 초록 약병)를 맨 실습 학생",
    "sheet": 2,
    "index": 6,
-   "source": "characters_a"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-gear-mechanic",
    "name": "기어 정비사",
    "space": "shared",
    "spaceName": "공용(성채·공통 가구)",
-   "desc": "푸른 작업복·이마 위 고글·렌치.",
+   "desc": "짙은 갈색 숏컷 이마 위에 황동 고글을 얹고, 회색 셔츠 위 남색 멜빵 작업복과 가죽 공구 벨트를 차고 오른손에 은색 렌치를 든 시계탑 정비사",
    "sheet": 2,
    "index": 7,
-   "source": "characters_a"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-carriage-guide",
    "name": "마차 승차 안내인",
    "space": "shared",
    "spaceName": "공용(성채·공통 가구)",
-   "desc": "제모·검은 코트·붉은 허리띠·등불.",
+   "desc": "은회색 머리에 금장 띠가 두른 검은 제모, 금 단추 검은 롱 코트와 진홍 허리띠 차림으로 오른손에 밝은 등불을 든 승차 안내인",
    "sheet": 3,
    "index": 0,
-   "source": "characters_a"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-travel-student",
    "name": "여행 망토 학생",
    "space": "shared",
    "spaceName": "공용(성채·공통 가구)",
-   "desc": "후드 달린 녹색 여행 망토·트렁크 손잡이.",
+   "desc": "짙은 숲녹색 후드 달린 여행 망토를 머리에 쓰고 갈색 머리가 앞쪽으로 보이며 오른손에 갈색 가죽 여행 트렁크를 든 학생",
    "sheet": 3,
    "index": 1,
-   "source": "characters_a"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-earmuff-student",
    "name": "귀마개 약초학 학생",
    "space": "greenhouse",
    "spaceName": "온실(맨드레이크)",
-   "desc": "큰 털 귀마개·목도리·가죽 장갑을 낀 약초학 학생",
+   "desc": "짙은 갈색 머리 양옆에 커다란 흰 털 귀마개, 황토색 두꺼운 목도리, 어두운 회남색 코트와 갈색 가죽 장갑을 낀 약초학 학생",
    "sheet": 3,
    "index": 2,
-   "source": "characters_b"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-greenhouse-professor",
    "name": "온실 담당 교수",
    "space": "greenhouse",
    "spaceName": "온실(맨드레이크)",
-   "desc": "흙 묻은 초록 망토와 챙 처진 낡은 모자의 약초학 교수",
+   "desc": "은회색 단발에 챙이 넓게 처진 낡은 갈색 원예 모자, 흙이 살짝 묻은 숲녹색 망토 로브와 가죽 허리 파우치 차림의 온실 교수",
    "sheet": 3,
    "index": 3,
-   "source": "characters_b"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-night-healer",
    "name": "야간 치료사",
    "space": "infirmary",
    "spaceName": "병동",
-   "desc": "흰 앞치마·간호 모자에 등불을 든 병동 야간 치료사",
+   "desc": "따뜻한 금갈색 단발 위에 붉은 십자 문양의 흰 간호 모자, 남색 제복 위 깨끗한 흰 앞치마 차림으로 오른손에 등불을 든 병동 치료사",
    "sheet": 3,
    "index": 4,
-   "source": "characters_b"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-bandaged-patient",
    "name": "붕대 환자",
    "space": "infirmary",
    "spaceName": "병동",
-   "desc": "머리와 팔에 붕대를 감은 줄무늬 잠옷 환자(빨간 슬리퍼)",
+   "desc": "뾰족한 주황금발 이마에 흰 붕대를 감고, 하늘색-흰색 줄무늬 병동 잠옷에 팔 붕대와 빨간 슬리퍼를 신은 환자",
    "sheet": 3,
    "index": 5,
-   "source": "characters_b"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-quidditch-gryffindor",
    "name": "퀴디치 선수 (그리핀도르)",
    "space": "quidditch",
    "spaceName": "퀴디치 선수 터널·경기장",
-   "desc": "진홍 경기복에 금띠, 팔·무릎 보호대, 등에 빗자루",
+   "desc": "적갈색 뻗친 머리에 노란 머리띠, 금색 허리띠가 들어간 진홍색 퀴디치 경기복과 갈색 팔·무릎 보호대, 등 뒤에 대각선 빗자루를 멘 선수",
    "sheet": 3,
    "index": 6,
-   "source": "characters_b"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-quidditch-slytherin",
    "name": "퀴디치 선수 (슬리데린)",
    "space": "quidditch",
    "spaceName": "퀴디치 선수 터널·경기장",
-   "desc": "녹색 경기복에 은띠, 이마 위 고글, 보호대, 등에 빗자루",
+   "desc": "금발 머리 이마 위 은테 고글, 은색 띠가 들어간 에메랄드 녹색 퀴디치 경기복과 가죽 팔·무릎 보호대, 등 뒤에 빗자루를 멘 선수",
    "sheet": 3,
    "index": 7,
-   "source": "characters_b"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-quidditch-ravenclaw",
    "name": "퀴디치 선수 (래번클로)",
    "space": "quidditch",
    "spaceName": "퀴디치 선수 터널·경기장",
-   "desc": "청색 경기복에 청동띠, 가죽 모자, 보호대, 등에 빗자루",
+   "desc": "검은 단발 위 갈색 가죽 비행 모자, 청동색 띠가 들어간 남청색 퀴디치 경기복과 가죽 팔·무릎 보호대, 등 뒤에 빗자루를 멘 선수",
    "sheet": 4,
    "index": 0,
-   "source": "characters_b"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-quidditch-hufflepuff",
    "name": "퀴디치 선수 (후플푸프)",
    "space": "quidditch",
    "spaceName": "퀴디치 선수 터널·경기장",
-   "desc": "노랑 경기복에 검은 띠, 보호대, 등에 빗자루",
+   "desc": "짙은 갈색 뻗친 머리에 검은 머리띠, 검은 띠가 들어간 황금 노란색 퀴디치 경기복과 가죽 보호대, 등 뒤에 빗자루를 멘 선수",
    "sheet": 4,
    "index": 1,
-   "source": "characters_b"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-boat-guide",
    "name": "보트 안내인",
    "space": "boathouse",
    "spaceName": "검은 호수 보트 창고",
-   "desc": "덩치 큰 털 코트에 수염, 등불을 든 사냥터지기풍 보트 안내인",
+   "desc": "덩치 크고 풍성한 짙은 갈색 곱슬 장발과 턱수염, 밝은 털 칼라가 달린 두꺼운 갈색 사냥터지기풍 롱 코트와 가죽 버클 벨트 차림으로 오른손에 등불을 든 거구 보트 안내인",
    "sheet": 4,
    "index": 2,
-   "source": "characters_b"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-rowing-student",
    "name": "노 젓는 학생",
    "space": "boathouse",
    "spaceName": "검은 호수 보트 창고",
-   "desc": "소매를 걷은 셔츠에 조끼, 노를 든 학생",
+   "desc": "단정한 금발 단발, 소매를 걷은 흰 셔츠 위에 숲녹색 조끼와 어두운 바지를 입고 오른손에 긴 나무 노를 짚고 선 학생",
    "sheet": 4,
    "index": 3,
-   "source": "characters_b"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-honeydukes-packer",
    "name": "허니듀크 포장 작업자",
    "space": "honeydukes",
    "spaceName": "허니듀크 지하 창고",
-   "desc": "분홍 줄무늬 앞치마와 매듭 두건의 사탕 가게 포장 작업자",
+   "desc": "갈색 머리에 분홍색 매듭 두건을 두르고, 갈색 블라우스 위 분홍-흰 세로 줄무늬 사탕가게 앞치마를 입은 작업자",
    "sheet": 4,
    "index": 4,
-   "source": "characters_b"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-chr-wand-clerk",
    "name": "마법 상점 직원",
    "space": "wandshop",
    "spaceName": "다이애건 앨리 지팡이 가게",
-   "desc": "보라 조끼에 놋 소매 고정 밴드를 찬 지팡이 가게 직원(귀 뒤에 지팡이)",
+   "desc": "짙은 갈색 단발 귀 뒤에 얇은 지팡이를 꽂고, 소매에 놋 밴드를 찬 흰 셔츠 위 자주빛 보라 조끼와 회색 바지 차림의 상점 직원",
    "sheet": 4,
    "index": 5,
-   "source": "characters_b"
+   "source": "char-gen-v2/easyrpg"
   },
   {
    "id": "wz-cre-owl-barn",

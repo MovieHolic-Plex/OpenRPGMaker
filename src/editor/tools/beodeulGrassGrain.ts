@@ -21,9 +21,10 @@ import { layerTileAt, setLayerTileAt } from "@/project/mapLayers";
 import { translateTiles } from "@/project/objectStamp";
 import type { GameMap, Project } from "@/project/types";
 import { protectedHouseCells } from "./houseProtection";
-import { ToolError, type ToolDefinition } from "./types";
+import { activeToolLockRegion, ToolError, type ToolDefinition } from "./types";
 
 const GRASS = 737;
+const PLATEAU_GRASS_TILES = new Set([7528, 4618]);
 const WOODLAND_GRASS = (forestComposer as unknown as { ground: { woodlandGrass?: number } }).ground.woodlandGrass ?? -1;
 
 type Area = { readonly x: number; readonly y: number; readonly w: number; readonly h: number };
@@ -57,11 +58,12 @@ const noise = (x: number, y: number, grid: number, seed: number): number => {
 const inArea = (area: Area | undefined, x: number, y: number): boolean => !area || (x >= area.x && y >= area.y && x < area.x + area.w && y < area.y + area.h);
 
 /** 풀 결을 걷는다(area 를 주면 그 안만). 걷은 칸 수. 다른 2층 그림(그림자·둑·풀밭 얼룩)은 건드리지 않는다. */
-export function clearBeodeulGrassGrain(project: Project, map: GameMap, area?: Area): number {
+export function clearBeodeulGrassGrain(project: Project, map: GameMap, area?: Area, shouldClear?: (cell: number) => boolean): number {
   const grain = standGrainTile(readTileset(project.tilesets, map.tilesetId));
   let n = 0;
   for (let c = 0; c < map.width * map.height; c += 1) {
     if (!inArea(area, c % map.width, Math.floor(c / map.width))) continue;
+    if (shouldClear && !shouldClear(c)) continue;
     if (grain(layerTileAt(map, 2, c))) { setLayerTileAt(map, 2, c, -1); n += 1; }
   }
   return n;
@@ -78,7 +80,7 @@ export function pruneBeodeulGrassGrain(project: Project, map: GameMap): number {
   const grain = standGrainTile(ts);
   let grafts: Map<number, { sourceChipset: string; sourceTile: number }> | undefined;
   const grassy = (tile: number): boolean => {
-    if (tile === GRASS) return true;
+    if (tile === GRASS || PLATEAU_GRASS_TILES.has(tile)) return true;
     grafts ??= new Map((ts.tileGrafts ?? []).map((g) => [g.targetTile, g] as const));
     const g = grafts.get(tile);
     return !!g && g.sourceChipset === "tex_beodeul_ground" && g.sourceTile === WOODLAND_GRASS;
@@ -94,6 +96,58 @@ export function layBeodeulGrassGrainForLook(project: Project, mapId: string, see
   const look = ts ? activeTilesetLook(ts) : undefined;
   if (!map || !ts || !look?.grain) return { cells: 0, variants: 0, drift: 0, sprigs: 0 };
   return layBeodeulGrassGrain(project, map, look.grain, { seed, ground: tilesetLookGround(ts.id, look) });
+}
+
+/**
+ * 버들항 맵에 물(fill_region)이나 야외 나무·소품(stamp_object)을 배치한 직후,
+ * 그 주변 풀밭(737)에 2층 풀 결(짙은 그늘 띠·풀 포기·들꽃·통칸 변형)을 부드럽게 덧입힌다.
+ * - 이미 2층에 그림자·물가 둑·길 가장자리가 있는 칸은 건너뛴다.
+ * - 1층 타일 번호(737)·통행·이벤트·보호 구역은 한 글자도 바꾸지 않는다.
+ * - 맵 고정 시드((W*131+H*17)|0)로 해시하므로 인접한 배치의 주변 결이 경계 이음선 없이 자연스럽게 이어진다.
+ */
+export function featherBeodeulGrassAround(
+  project: Project,
+  map: GameMap,
+  bounds: Area,
+  options?: {
+    readonly margin?: number;
+    readonly lock?: { readonly mapId: string; readonly x: number; readonly y: number; readonly width: number; readonly height: number };
+  },
+): BeodeulGrassGrainReport {
+  const empty: BeodeulGrassGrainReport = { cells: 0, variants: 0, drift: 0, sprigs: 0 };
+  const ts = project.tilesets[map.tilesetId];
+  const table = ts ? tilesetStandTableFor(ts.id) : undefined;
+  if (!ts || !table?.grain || ts.image.type !== "bundled" || ts.image.id !== table.image) return empty;
+  const look = activeTilesetLook(ts);
+  if (!look?.grain || !table.grains?.[look.grain]) return empty;
+  const margin = Math.max(1, Math.min(8, options?.margin ?? 4));
+  let x0 = Math.max(0, Math.floor(bounds.x) - margin);
+  let y0 = Math.max(0, Math.floor(bounds.y) - margin);
+  let x1 = Math.min(map.width, Math.ceil(bounds.x + bounds.w) + margin);
+  let y1 = Math.min(map.height, Math.ceil(bounds.y + bounds.h) + margin);
+  if (options?.lock && options.lock.mapId === map.id) {
+    x0 = Math.max(x0, options.lock.x);
+    y0 = Math.max(y0, options.lock.y);
+    x1 = Math.min(x1, options.lock.x + options.lock.width);
+    y1 = Math.min(y1, options.lock.y + options.lock.height);
+  }
+  if (x1 <= x0 || y1 <= y0) return empty;
+  const area: Area = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  const ground = tilesetLookGround(ts.id, look);
+  if (Object.isFrozen(ts) || Object.isFrozen(ts.passability)) {
+    const copy = structuredClone(ts);
+    if (Object.isFrozen(project.tilesets)) project.tilesets = { ...project.tilesets, [map.tilesetId]: copy };
+    else project.tilesets[map.tilesetId] = copy;
+  }
+  const seed = (map.width * 131 + map.height * 17) | 0;
+  const W = map.width;
+  const ramps = map.relief?.ramps;
+  const excluded = new Set<number>(map.events.map((e) => e.y * W + e.x));
+  for (const cell of protectedHouseCells(map)) excluded.add(cell.y * W + cell.x);
+  const meta = (ts.tileMeta ?? []) as unknown as ({ tags?: string[] } | undefined)[];
+  const isStructureTag = (tile: number): boolean => tile >= 0 && (meta[tile]?.tags ?? []).some((t) => t === "building" || t === "door" || t === "wall" || t === "town_wall" || t === "bridge" || t === "cliff");
+  clearBeodeulGrassGrain(project, map, area, (c) => !ramps?.[c] && !excluded.has(c) && !isStructureTag(layerTileAt(map, 3, c)) && !isStructureTag(layerTileAt(map, 4, c)));
+  return layBeodeulGrassGrain(project, map, look.grain, { seed, area, ...(ground ? { ground } : {}) });
 }
 
 /**
@@ -124,6 +178,10 @@ export function layBeodeulGrassGrain(project: Project, map: GameMap, mixId: stri
     return v;
   };
   const groundTag = (tile: number, ...names: string[]): boolean => tile >= 0 && (meta[tile]?.tags ?? []).some((t) => names.includes(t));
+  const waterTiles = new Set<number>();
+  for (const g of ts.tileGroups ?? []) if (g.role === "water") for (const t of g.tileIds) waterTiles.add(t);
+  for (const g of ts.autotileGroups ?? []) if (/^beodeul_(?:water|canal|lakeshore)_/u.test(g.id)) for (const t of g.memberTileIds) waterTiles.add(t);
+  for (const g of ts.tileGrafts ?? []) if (g.sourceChipset === "tex_beodeul_water_palettes") waterTiles.add(g.targetTile);
   const ramps = map.relief?.ramps, levels = map.relief?.levels;
   const lv = (c: number): number => levels?.[c] ?? 0;
   const events = new Set(options.underEvents ? [] : map.events.map((e) => e.y * W + e.x));
@@ -135,7 +193,7 @@ export function layBeodeulGrassGrain(project: Project, map: GameMap, mixId: stri
   const lush = new Uint8Array(n), worn = new Uint8Array(n), home = new Uint8Array(n);
   for (let c = 0; c < n; c += 1) {
     const x = c % W, y = (c - x) / W, l1 = layerTileAt(map, 1, c), k3 = thing(layerTileAt(map, 3, c)), k4 = thing(layerTileAt(map, 4, c));
-    if (k3 === 1 || k4 === 1 || k3 === 3 || groundTag(l1, "water")) lush[c] = 1;
+    if (k3 === 1 || k4 === 1 || k3 === 3 || waterTiles.has(l1) || groundTag(l1, "water")) lush[c] = 1;
     if (k3 === 2 || k4 === 2) home[c] = 1;
     if (groundTag(l1, "road", "plaza")) worn[c] = 1;
     if (levels) {
@@ -143,7 +201,7 @@ export function layBeodeulGrassGrain(project: Project, map: GameMap, mixId: stri
       if (y + 1 < H && lv(c + W) < lv(c)) worn[c] = 1;      // 절벽 위 끝(남쪽이 낮다)
     }
     if (!inArea(area, x, y) || layerTileAt(map, 2, c) >= 0 || ramps?.[c] || events.has(c) || k3 === 2 || k4 === 2) continue;
-    kind[c] = l1 === GRASS ? 1 : woodland(l1) ? 2 : 0;
+    kind[c] = (l1 === GRASS || PLATEAU_GRASS_TILES.has(l1)) ? 1 : woodland(l1) ? 2 : 0;
   }
   /** 씨앗 칸에서 여덟 방향으로 번지는 거리(같은 단 안에서만, cap 칸까지 — 그 너머는 cap + 1). */
   const spread = (src: Uint8Array, cap: number): Uint8Array => {
@@ -312,7 +370,15 @@ export const BEODEUL_GRASS_TOOLS: readonly ToolDefinition[] = [{
     if (!table?.grain || ts.image.type !== "bundled" || ts.image.id !== table.image) throw new ToolError("버들항(beodeul_city) 맵만 지원합니다 — 다른 칩셋의 바닥은 fill_region 재료로 칠하세요.", { code: "unsupported-tileset", mapId });
     const kind = args.kind === undefined ? "mix" : String(args.kind);
     const raw = args.area as Record<string, unknown> | undefined;
-    const area = raw ? { x: Math.floor(Number(raw.x)), y: Math.floor(Number(raw.y)), w: Math.floor(Number(raw.w)), h: Math.floor(Number(raw.h)) } : undefined;
+    const lock = activeToolLockRegion(project);
+    const lockRect = lock && lock.mapId === map.id ? { x: lock.x, y: lock.y, w: lock.width, h: lock.height } : undefined;
+    let area = raw ? { x: Math.floor(Number(raw.x)), y: Math.floor(Number(raw.y)), w: Math.floor(Number(raw.w)), h: Math.floor(Number(raw.h)) } : lockRect;
+    if (area && lockRect) {
+      const x0 = Math.max(area.x, lockRect.x), y0 = Math.max(area.y, lockRect.y);
+      const x1 = Math.min(area.x + area.w, lockRect.x + lockRect.w), y1 = Math.min(area.y + area.h, lockRect.y + lockRect.h);
+      if (x1 <= x0 || y1 <= y0) throw new ToolError(`area 가 선택 잠금 영역 (${lockRect.x},${lockRect.y}) ${lockRect.w}×${lockRect.h} 밖입니다.`, { code: "out-of-lock-region", mapId });
+      area = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+    }
     if (area && !(area.w > 0 && area.h > 0 && area.x < map.width && area.y < map.height && area.x + area.w > 0 && area.y + area.h > 0)) throw new ToolError(`area 가 맵(${map.width}×${map.height}) 밖입니다.`, { code: "out-of-bounds", mapId });
     const look = activeTilesetLook(ts), ground = tilesetLookGround(ts.id, look);
     const seed = Number.isFinite(Number(args.seed)) ? Math.floor(Number(args.seed)) : (map.width * 131 + map.height * 17 + (area ? area.x * 7 + area.y * 13 : 0)) | 0;

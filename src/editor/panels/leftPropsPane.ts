@@ -6,7 +6,7 @@ import { resolveCurrentMapId } from "@/editor/mapSelection";
 import { selectInteractivePropBrush, selectPaletteStamp } from "@/editor/panels/tileToolbarActions";
 import { createInteractivePropStripPreview } from "@/editor/panels/eventEditor/interactivePropPicker";
 import { searchInteractiveProps } from "@/project/interactiveProps";
-import { isTileCellChange, store } from "@/project/store";
+import { isEventOnlyMapChange, isTileCellChange, store } from "@/project/store";
 import type { TilesetDef } from "@/project/types";
 import { el } from "@/util/dom";
 
@@ -54,11 +54,45 @@ export function createLeftPropsPane(): { root: HTMLElement; show(): void; dispos
   let query = "";
   let noResults: HTMLElement | null = null;
   let results: HTMLElement | null = null;
+  let ungroupedGrid: HTMLElement | null = null;
+  let ungroupedEntries: readonly PropRecommendation[] = [];
+  let ungroupedPrefix = "";
+  let ungroupedShownCount = 0;
+  let moreButton: HTMLButtonElement | null = null;
   let lastTileset: TilesetDef | undefined;
+  let lastMapId: string | null = null;
   let lastContext: string | null = null;
   let selectionKey: string | null = null;
   let queued = false;
   let disposed = false;
+  const deferredThumbs = new WeakMap<Element, () => void>();
+  let thumbObserver: IntersectionObserver | null = null;
+
+  function resetThumbObserver(): void {
+    thumbObserver?.disconnect();
+    thumbObserver = typeof IntersectionObserver === "function"
+      ? new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const run = deferredThumbs.get(entry.target);
+          if (run) {
+            deferredThumbs.delete(entry.target);
+            thumbObserver?.unobserve(entry.target);
+            run();
+          }
+        }
+      }, { root, rootMargin: "240px 0px" })
+      : null;
+  }
+
+  function scheduleThumbs(target: HTMLElement, populate: () => void, eager: boolean): void {
+    if (eager || !thumbObserver) {
+      populate();
+      return;
+    }
+    deferredThumbs.set(target, populate);
+    thumbObserver.observe(target);
+  }
 
   function current() {
     const project = store.getCurrent();
@@ -131,7 +165,7 @@ export function createLeftPropsPane(): { root: HTMLElement; show(): void; dispos
     }) as HTMLButtonElement;
   }
 
-  function groupSection({ group, entries }: ReturnType<typeof groupProps>["groups"][number], searching: boolean): HTMLDetailsElement {
+  function groupSection({ group, entries }: ReturnType<typeof groupProps>["groups"][number], searching: boolean, eagerThumbs: boolean): HTMLDetailsElement {
     const grid = el("div", { class: "left-props-grid" });
     const body = el("div", { class: "left-props-group-body" });
     let count = 0;
@@ -144,18 +178,23 @@ export function createLeftPropsPane(): { root: HTMLElement; show(): void; dispos
       count += PAGE_SIZE;
       more.hidden = count >= entries.length;
     }
-    // 접힌 묶음도 무엇이 들었는지 보이게 — 머리에 앞 기물 세 개를 작은 그림으로 단다(글자 목록만으로는 고를 수 없다).
+    const sourceTileset = tileset!;
+    let thumbsPainted = false;
     const thumbs = el("span", {
       class: "left-props-group-thumbs", attrs: { "aria-hidden": "true" },
-      children: entries.slice(0, 3).map(({ choice }) => {
+    });
+    const populateThumbs = () => {
+      if (thumbsPainted || thumbs.hidden) return;
+      thumbsPainted = true;
+      thumbs.append(...entries.slice(0, 3).map(({ choice }) => {
         const stamp = choice.stamp;
         return renderTileCellsToCanvas({
-          tileset: tileset!, widthTiles: stamp.width, heightTiles: stamp.height, cells: stamp.cells,
+          tileset: sourceTileset, widthTiles: stamp.width, heightTiles: stamp.height, cells: stamp.cells,
           scale: Math.min(1.5, 26 / (16 * Math.max(stamp.width, stamp.height))),
           backgroundTile: null, transparentBackground: true,
         });
-      }),
-    });
+      }));
+    };
     const details = el("details", {
       class: "left-props-group", dataset: { propGroup: group.id },
       children: [el("summary", { children: [
@@ -166,6 +205,8 @@ export function createLeftPropsPane(): { root: HTMLElement; show(): void; dispos
       ] }), body],
       on: { toggle: () => {
         if (!results?.contains(details)) return;
+        thumbs.hidden = details.open;
+        if (!details.open && !thumbsPainted) populateThumbs();
         if (details.open && !count) appendPage();
         if (searching) return;
         if (details.open) openGroups.add(group.id);
@@ -176,27 +217,51 @@ export function createLeftPropsPane(): { root: HTMLElement; show(): void; dispos
     details.open = searching || openGroups.has(group.id);
     // 닫히면 머리 그림을 보이고, 열면 아래 카드가 같은 그림이라 감춘다.
     thumbs.hidden = details.open;
-    details.addEventListener("toggle", () => { thumbs.hidden = details.open; });
     if (details.open) appendPage();
+    else scheduleThumbs(details, populateThumbs, eagerThumbs);
     return details;
   }
 
+  function appendUngroupedPage(): void {
+    const nextLimit = visibleCount + pageSizeFor(root);
+    visibleCount = nextLimit;
+    const nextSlice = ungroupedEntries.slice(ungroupedShownCount, visibleCount);
+    if (nextSlice.length > 0) {
+      if (!ungroupedGrid && results) {
+        ungroupedGrid = el("div", {
+          class: "left-props-grid", attrs: { role: "group", "aria-label": "기물 목록" },
+        });
+        results.append(ungroupedGrid);
+      }
+      if (ungroupedGrid) {
+        ungroupedGrid.append(...nextSlice.map(entry => card(entry, ungroupedPrefix)));
+      }
+      ungroupedShownCount += nextSlice.length;
+    }
+    if (moreButton) moreButton.hidden = ungroupedShownCount >= ungroupedEntries.length;
+  }
+
   function fillGrid(): void {
+    resetThumbObserver();
     const filtered = filterProps(choices, undefined, query);
     const { groups, ungrouped } = groupProps(filtered);
+    ungroupedEntries = ungrouped;
     const shown = ungrouped.slice(0, visibleCount);
-    const prefix = commonWordPrefix(shown.filter(entry => !entry.choice.beodeul).map(entry => entry.choice.name));
+    ungroupedShownCount = shown.length;
+    ungroupedPrefix = commonWordPrefix(shown.filter(entry => !entry.choice.beodeul).map(entry => entry.choice.name));
     const searching = Boolean(query.trim());
     const interactive = interactiveSection(searching);
-    results?.replaceChildren(...groups.map(group => groupSection(group, searching)),
+    ungroupedGrid = shown.length
+      ? el("div", {
+          class: "left-props-grid", attrs: { role: "group", "aria-label": "기물 목록" },
+          children: shown.map(entry => card(entry, ungroupedPrefix)),
+        })
+      : null;
+    results?.replaceChildren(...groups.map((group, idx) => groupSection(group, searching, idx < 4)),
       ...(interactive ? [interactive] : []),
-      ...(shown.length ? [el("div", {
-        class: "left-props-grid", attrs: { role: "group", "aria-label": "기물 목록" },
-        children: shown.map(entry => card(entry, prefix)),
-      })] : []));
+      ...(ungroupedGrid ? [ungroupedGrid] : []));
     if (noResults) noResults.hidden = filtered.length !== 0 || interactive !== null;
-    const more = root.querySelector<HTMLButtonElement>("[data-testid='left-props-more']");
-    if (more) more.hidden = visibleCount >= ungrouped.length;
+    if (moreButton) moreButton.hidden = ungroupedShownCount >= ungrouped.length;
     selectionKey = null;
     syncSelection();
   }
@@ -258,11 +323,18 @@ export function createLeftPropsPane(): { root: HTMLElement; show(): void; dispos
     const next = current();
     const key = next.map ? `${next.map.id}|${next.map.width}x${next.map.height}|${next.map.tileSize}|${propRecommendationContext(next.map)}` : "";
     if (next.tileset === lastTileset && key === lastContext) { syncSelection(); return; }
+    const sameMap = Boolean(next.map?.id && next.map.id === lastMapId);
+    const prevScrollTop = sameMap ? root.scrollTop : 0;
     lastTileset = tileset = next.tileset;
+    lastMapId = next.map?.id ?? null;
     lastContext = key;
     if (contextKey !== key) visibleCount = pageSizeFor(root);
     contextKey = key;
     results = null;
+    ungroupedGrid = null;
+    ungroupedEntries = [];
+    ungroupedShownCount = 0;
+    moreButton = null;
     if (!next.map || !tileset) {
       root.replaceChildren(el("p", { class: "left-props-empty", text: "맵을 열면 이 맵에서 쓸 기물을 볼 수 있습니다." }));
       return;
@@ -281,14 +353,16 @@ export function createLeftPropsPane(): { root: HTMLElement; show(): void; dispos
     });
     noResults = el("p", { class: "left-props-empty", text: "검색 결과가 없습니다.", dataset: { testid: "left-props-no-results" } });
     results = el("div", { class: "left-props-results" });
+    moreButton = el("button", {
+      class: "btn left-props-more", attrs: { type: "button" }, text: "다른 기물 더 보기", dataset: { testid: "left-props-more" },
+      on: { click: appendUngroupedPage },
+    }) as HTMLButtonElement;
     root.replaceChildren(
       el("div", { class: "left-props-browser", children: [search] }),
-      noResults, results, el("button", {
-        class: "btn left-props-more", attrs: { type: "button" }, text: "다른 기물 더 보기", dataset: { testid: "left-props-more" },
-        on: { click: () => { visibleCount += pageSizeFor(root); fillGrid(); } },
-      }),
+      noResults, results, moreButton,
     );
     fillGrid();
+    if (prevScrollTop > 0) root.scrollTop = prevScrollTop;
   }
 
   function schedule(): void {
@@ -298,7 +372,25 @@ export function createLeftPropsPane(): { root: HTMLElement; show(): void; dispos
     if (typeof requestAnimationFrame === "function") requestAnimationFrame(run);
     else queueMicrotask(run);
   }
-  const unsubscribeEditor = editorState.subscribe(() => { clearForeignStamp(); schedule(); });
-  const unsubscribeStore = store.subscribe((_project, change) => { clearForeignStamp(); if (!isTileCellChange(change)) schedule(); });
-  return { root, show: render, dispose: () => { disposed = true; unsubscribeEditor(); unsubscribeStore(); } };
+  let lastObservedEditor = editorState.get();
+  const unsubscribeEditor = editorState.subscribe((state) => {
+    const prev = lastObservedEditor;
+    lastObservedEditor = state;
+    if (state.currentMapId !== prev.currentMapId || state.activePaletteStamp !== prev.activePaletteStamp) {
+      clearForeignStamp();
+    }
+    if (
+      state.currentMapId === prev.currentMapId
+      && state.activePaletteStamp === prev.activePaletteStamp
+      && state.activeInteractivePropId === prev.activeInteractivePropId
+      && state.layer === prev.layer
+    ) return;
+    schedule();
+  });
+  const unsubscribeStore = store.subscribe((_project, change) => {
+    if (isTileCellChange(change) || isEventOnlyMapChange(change)) return;
+    clearForeignStamp();
+    schedule();
+  });
+  return { root, show: render, dispose: () => { disposed = true; thumbObserver?.disconnect(); thumbObserver = null; unsubscribeEditor(); unsubscribeStore(); } };
 }

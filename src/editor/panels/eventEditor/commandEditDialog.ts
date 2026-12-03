@@ -280,6 +280,17 @@ const M2_SOUND_REQUIRED = new Set(["m2-061-play-bgm", "m2-065-play-se"]);
 
 function silentBlankProblem(command: Command): string | null {
   if (command.kind === "playAudio" && !String(command.resourceId ?? "").trim()) return "재생할 소리를 고르세요.";
+  if (command.kind === "floatingText" && !String(command.text ?? "").trim()) return "표시할 문구를 적으세요.";
+  if (command.kind === "setStringVariable" && !String(command.stringVariableId ?? "").trim()) return "문자열 변수 ID를 적으세요.";
+  if (command.kind === "inputText" && !String(command.stringVariableId ?? "").trim()) return "저장할 문자열 변수 ID를 적으세요.";
+  if (command.kind === "readDocument" && !String(command.title ?? "").trim()) return "문서 제목을 적으세요.";
+  if (command.kind === "actionGauge" && !String(command.label ?? "").trim()) return "표시 문구를 적으세요.";
+  if (command.kind === "locationBanner" && !String(command.title ?? "").trim()) return "장소·챕터 제목을 적으세요.";
+  if (command.kind === "speechBubble" && !String(command.text ?? "").trim()) return "말풍선 대사를 적으세요.";
+  if (command.kind === "inspectHotspot" && !String(command.title ?? "").trim()) return "조사 화면 제목을 적으세요.";
+  if (command.kind === "toastNotification" && !String(command.title ?? "").trim()) return "알림 문구를 적으세요.";
+  if (command.kind === "bossIntroCard" && !String(command.title ?? "").trim()) return "보스·강적 본명을 적으세요.";
+  if (command.kind === "scrollingText" && !String(command.body ?? "").trim()) return "스크롤 본문을 적으세요.";
   if (command.kind !== "m2Command") return null;
   const field = (key: string): string => String(command.fields[key] ?? "").trim();
   if (M2_ACTOR_TARGET_REQUIRED.has(command.commandId) && !field("target")) return "바꿀 주인공을 고르세요.";

@@ -23,6 +23,7 @@ export interface DeckRail {
   /** 상태 문장 슬롯 — 기존 `ai-status` 엘리먼트를 append 한다. */
   readonly statusSlot: HTMLElement;
   setContext(mapName: string | null): void;
+  setRoleName(name: string): void;
   setState(state: DeckState): void;
 }
 
@@ -59,6 +60,7 @@ function assertNever(value: never): never {
 
 export function createDeckRail(): DeckRail {
   const dot = el("span", { class: "ai-deck-rail-dot", attrs: { "aria-hidden": "true", title: `조수 상태: ${STATE_LABEL.idle}` }, dataset: { aiState: "idle" } });
+  const nameEl = el("span", { class: "ai-deck-rail-name", text: NAME });
   const ctx = el("span", { class: "ai-deck-rail-ctx", dataset: { testid: "ai-deck-rail-ctx" } });
   const statusSlot = el("span", { class: "ai-deck-rail-state" });
   const actions = el("div", { class: "ai-deck-rail-actions", attrs: { role: "toolbar", "aria-label": "AI 도구" } });
@@ -68,7 +70,7 @@ export function createDeckRail(): DeckRail {
     children: [
       el("div", {
         class: "ai-deck-rail-who",
-        children: [dot, el("span", { class: "ai-deck-rail-name", text: NAME }), ctx],
+        children: [dot, nameEl, ctx],
       }),
       statusSlot,
       el("span", { class: "ai-deck-rail-spacer", attrs: { "aria-hidden": "true" } }),
@@ -85,10 +87,14 @@ export function createDeckRail(): DeckRail {
       if (mapName) ctx.title = mapName;
       else ctx.removeAttribute("title");
     },
+    setRoleName: (name) => {
+      const next = name.trim() || NAME;
+      if (nameEl.textContent !== next) nameEl.textContent = next;
+    },
     setState: (state) => {
       root.dataset.aiState = state;
       dot.dataset.aiState = state;
-      dot.title = `조수 상태: ${STATE_LABEL[state]}`;
+      dot.title = `${nameEl.textContent || NAME} 상태: ${STATE_LABEL[state]}`;
     },
   };
 }

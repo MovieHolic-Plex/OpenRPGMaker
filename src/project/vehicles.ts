@@ -8,6 +8,11 @@
 //   - 초코보는 걷는 칸 + 숲 / 광산 수레는 레일만 / 뗏목은 강·얕은 물만(vehicleCanEnter 의 주석 참고).
 //   - 비행선은 충돌을 무시하고, 내릴 때만 발밑 지형의 vehiclePassage.airshipLand 를 본다(지형 기록 없는 보통 땅은 착륙 가능).
 // 둘 다 없는 프로젝트(system.vehicles 생략, session.vehicle 없음)는 기존 동작과 같다.
+import {
+  GIANT_AIRSHIP_CHARSET_RESOURCE_ID,
+  GIANT_AIRSHIP_CHARSET_TEXTURE_KEY,
+  GIANT_AIRSHIP_MAX_CHARACTER_INDEX,
+} from "@/assets/giantAirshipCharsets";
 import { inBounds, isPassable } from "@/project/collision";
 import { terrainRecordAt } from "@/project/terrainAt";
 import type { Dir, GameMap, MapId, Project } from "@/project/types";
@@ -16,38 +21,71 @@ export const VEHICLE_IDS = ["boat", "ship", "airship", "chocobo", "cart", "raft"
 export type VehicleId = (typeof VEHICLE_IDS)[number];
 
 /**
- * 탈것 그림(기존 걷기 칩 재사용 — 새 도트 없음). 2026-10-15 이전 세 가지(소형선·대형선·비행선)는 Vehicles 시트였고,
+ * 탈것 그림(기존 걷기 칩 재사용 + 3×3 대형 비행선 시트 GiantAirships1). 2026-10-15 이전 세 가지(소형선·대형선·비행선)는 Vehicles 시트였고,
  * 초코보는 Animal 시트의 말(칸 5), 광산 수레는 Vehicles 의 무한궤도 차(칸 5, 임시 — 전용 수레 도트 필요), 뗏목은 Vehicles 의 쪽배(칸 0)를 쓴다.
+ * 비행선에 size:"giant" 를 주면 48×48 네이티브 3×3 대형 비행선 시트(GiantAirships1, 칸 0~3)를 쓴다.
  */
 export const VEHICLE_CHARSET_RESOURCE_ID = "easyrpg-charset-vehicles";
 export const VEHICLE_CHARSET_TEXTURE_KEY = "tex_easyrpg_charset_vehicles";
 export const ANIMAL_CHARSET_RESOURCE_ID = "easyrpg-charset-animal";
 export const ANIMAL_CHARSET_TEXTURE_KEY = "tex_easyrpg_charset_animal";
 export const DEFAULT_VEHICLE_CHARACTER_INDEX: Readonly<Record<VehicleId, number>> = { boat: 0, ship: 1, airship: 2, chocobo: 5, cart: 5, raft: 0 };
+export const DEFAULT_GIANT_AIRSHIP_CHARACTER_INDEX = 0;
 
-export function vehicleSheet(id: VehicleId): { readonly resourceId: string; readonly textureKey: string } {
+export function vehicleSheet(
+  id: VehicleId,
+  config?: Pick<VehicleConfig, "size">,
+): { readonly resourceId: string; readonly textureKey: string } {
+  if (id === "airship" && config?.size === "giant") {
+    return { resourceId: GIANT_AIRSHIP_CHARSET_RESOURCE_ID, textureKey: GIANT_AIRSHIP_CHARSET_TEXTURE_KEY };
+  }
   return id === "chocobo"
     ? { resourceId: ANIMAL_CHARSET_RESOURCE_ID, textureKey: ANIMAL_CHARSET_TEXTURE_KEY }
     : { resourceId: VEHICLE_CHARSET_RESOURCE_ID, textureKey: VEHICLE_CHARSET_TEXTURE_KEY };
 }
 
+export function vehicleSheetForProject(
+  project: Pick<Project, "system">,
+  id: VehicleId,
+): { readonly resourceId: string; readonly textureKey: string } {
+  return vehicleSheet(id, vehicleConfig(project, id));
+}
+
+export function isGiantAirshipConfig(project: Pick<Project, "system">, id: VehicleId): boolean {
+  return id === "airship" && vehicleConfig(project, id)?.size === "giant";
+}
+
 export interface VehicleConfig {
   id: VehicleId;
-  /** Vehicles 캐릭터 시트의 칸(0~7). */
+  /** 탈것 캐릭터 시트의 칸(일반 0~7, 대형 비행선 0~3). */
   characterIndex: number;
   /** 처음 세워 둔 맵과 칸. 생략하면 Set Vehicle Location 전까지 어디에도 없다. */
   mapId?: MapId;
   x?: number;
   y?: number;
   /**
+   * 비행선 크기(비행선 전용, 선택). "giant" 이면 48×48 네이티브 3×3 대형 비행선 시트(GiantAirships1, 칸 0~3)를 쓴다.
+   * 생략 = 기존 1칸(24×32 Vehicles 시트) 그대로(저장 JSON 에도 필드가 없다).
+   */
+  size?: VehicleSize;
+  /**
    * 비행 시점(비행선 전용, 선택). "mode7" 이면 비행선을 탄 동안 멀리 보기 + 원근 필터(playSceneMode7.ts).
    * 생략 = 기존 탑뷰 그대로(저장 JSON 에도 필드가 없다).
    */
   flightView?: FlightView;
+  /**
+   * 비행선 기본 순항 고도(비행선 mode7 전용, 선택). "high" 이면 이륙 시 구름 바다 위 고공으로 상승.
+   * 생략 = "low"(마을 상공 저공). 비행 중 E/PageUp(상승)·Q/PageDown(하강)으로 실시간 전환 가능.
+   */
+  flightAltitude?: FlightAltitude;
 }
 
+export const VEHICLE_SIZES = ["giant"] as const;
+export type VehicleSize = (typeof VEHICLE_SIZES)[number];
 export const FLIGHT_VIEWS = ["mode7"] as const;
 export type FlightView = (typeof FLIGHT_VIEWS)[number];
+export const FLIGHT_ALTITUDES = ["low", "high"] as const;
+export type FlightAltitude = (typeof FLIGHT_ALTITUDES)[number];
 
 export interface VehicleLocation {
   mapId: MapId;
@@ -82,17 +120,23 @@ export function normalizeVehicleConfigs(value: unknown): VehicleConfig[] | undef
     if (!entry || typeof entry !== "object") continue;
     const record = entry as Record<string, unknown>;
     if (!isVehicleId(record.id)) continue;
+    const size = record.id === "airship" && record.size === "giant" ? ("giant" as const) : undefined;
+    const maxIndex = size === "giant" ? GIANT_AIRSHIP_MAX_CHARACTER_INDEX : 7;
+    const defaultIndex = size === "giant" ? DEFAULT_GIANT_AIRSHIP_CHARACTER_INDEX : DEFAULT_VEHICLE_CHARACTER_INDEX[record.id];
     const characterIndex = typeof record.characterIndex === "number" && Number.isFinite(record.characterIndex)
-      ? Math.min(7, Math.max(0, Math.trunc(record.characterIndex)))
-      : DEFAULT_VEHICLE_CHARACTER_INDEX[record.id];
+      ? Math.min(maxIndex, Math.max(0, Math.trunc(record.characterIndex)))
+      : defaultIndex;
     const placed = typeof record.mapId === "string" && record.mapId
       && typeof record.x === "number" && Number.isFinite(record.x)
       && typeof record.y === "number" && Number.isFinite(record.y);
     const flightView = record.id === "airship" && record.flightView === "mode7" ? ("mode7" as const) : undefined;
+    const flightAltitude = record.id === "airship" && record.flightAltitude === "high" ? ("high" as const) : undefined;
     byId.set(record.id, {
       id: record.id,
       characterIndex,
+      ...(size ? { size } : {}),
       ...(flightView ? { flightView } : {}),
+      ...(flightAltitude ? { flightAltitude } : {}),
       ...(placed ? { mapId: record.mapId as string, x: Math.trunc(record.x as number), y: Math.trunc(record.y as number) } : {}),
     });
   }
@@ -122,7 +166,12 @@ export function vehicleConfig(project: Pick<Project, "system">, id: VehicleId): 
 }
 
 export function vehicleCharacterIndex(project: Pick<Project, "system">, id: VehicleId): number {
-  return vehicleConfig(project, id)?.characterIndex ?? DEFAULT_VEHICLE_CHARACTER_INDEX[id];
+  const cfg = vehicleConfig(project, id);
+  if (id === "airship" && cfg?.size === "giant") {
+    const raw = cfg.characterIndex ?? DEFAULT_GIANT_AIRSHIP_CHARACTER_INDEX;
+    return Math.min(GIANT_AIRSHIP_MAX_CHARACTER_INDEX, Math.max(0, Math.trunc(raw)));
+  }
+  return cfg?.characterIndex ?? DEFAULT_VEHICLE_CHARACTER_INDEX[id];
 }
 
 export function boardedVehicleId(session: Pick<VehicleSession, "vehicle">): VehicleId | undefined {
@@ -142,18 +191,28 @@ export function vehicleLocation(project: Pick<Project, "system">, session: Vehic
   return undefined;
 }
 
-/** 이 맵 (x,y) 에 세워 둔(타지 않은) 탈것. */
-export function parkedVehicleAt(project: Pick<Project, "system">, session: VehicleSession, mapId: MapId, x: number, y: number): VehicleId | undefined {
-  return VEHICLE_IDS.find((id) => {
+/** 이 맵 (x,y) 에 세워 둔(타지 않은) 모든 탈것(VEHICLE_IDS 순서). */
+export function parkedVehiclesAt(project: Pick<Project, "system">, session: VehicleSession, mapId: MapId, x: number, y: number): VehicleId[] {
+  return VEHICLE_IDS.filter((id) => {
     if (boardedVehicleId(session) === id) return false;
     const location = vehicleLocation(project, session, id);
     return location?.mapId === mapId && location.x === x && location.y === y;
   });
 }
 
+/** 이 맵 (x,y) 에 세워 둔(타지 않은) 탈것. */
+export function parkedVehicleAt(project: Pick<Project, "system">, session: VehicleSession, mapId: MapId, x: number, y: number): VehicleId | undefined {
+  return parkedVehiclesAt(project, session, mapId, x, y)[0];
+}
+
 export function setParkedVehicleLocation(session: Pick<VehicleSession, "vehicle">, id: VehicleId, location: VehicleLocation): void {
   session.vehicle ??= {};
   session.vehicle.positions = { ...(session.vehicle.positions ?? {}), [id]: { ...location } };
+}
+
+function liveTerrainRecordAt(project: Project, map: GameMap, x: number, y: number) {
+  const tile = map.lowerTiles[y * map.width + x];
+  return terrainRecordAt(project, { mapId: map.id, x, y }, typeof tile === "number" ? tile : undefined);
 }
 
 /**
@@ -166,7 +225,7 @@ export function setParkedVehicleLocation(session: Pick<VehicleSession, "vehicle"
 export function vehicleCanEnter(project: Project, map: GameMap, id: VehicleId, x: number, y: number): boolean {
   if (!inBounds(map, x, y)) return false;
   if (id === "airship") return true;
-  const record = terrainRecordAt(project, { mapId: map.id, x, y })?.record;
+  const record = liveTerrainRecordAt(project, map, x, y)?.record;
   const passage = record?.vehiclePassage;
   switch (id) {
     case "boat": return passage ? passage.boat === true : isWaterTagged(project, map, x, y);
@@ -215,7 +274,7 @@ export function isRailTile(project: Pick<Project, "tilesets">, map: GameMap, x: 
  */
 export function airshipCanLand(project: Project, map: GameMap, x: number, y: number): boolean {
   if (!inBounds(map, x, y) || !isPassable(project, map, x, y)) return false;
-  const terrain = terrainRecordAt(project, { mapId: map.id, x, y });
+  const terrain = liveTerrainRecordAt(project, map, x, y);
   return terrain ? terrain.record.vehiclePassage.airshipLand === true : true;
 }
 

@@ -34,8 +34,8 @@ export const RETRO_ENEMY_FORMATIONS: Readonly<Record<number, readonly { readonly
     { name: "diagonal", seats: [[-44, -24], [0, 0], [44, 24]] },
   ],
   4: [
-    { name: "diamond", seats: [[-44, 0], [0, -26], [0, 26], [44, 0]] },
     { name: "stagger", seats: [[-36, -22], [12, -22], [-12, 22], [36, 22]] },
+    { name: "diamond", seats: [[-44, 0], [0, -26], [0, 26], [44, 0]] },
     { name: "arrow", seats: [[-48, -26], [-48, 26], [-2, -12], [40, 14]] },
   ],
   5: [
@@ -99,7 +99,19 @@ const RETRO_SIDEVIEW: SkinBattlerPlacement = {
 };
 
 export const BATTLER_PLACEMENTS: Record<BattleSkinId, SkinBattlerPlacement> = {
-  pokemon: { partyFacing: "back", partyMax: 1, partyScale: 1.25, enemy: (i, n) => (n <= 1 ? { x: 239, y: 92 } : { x: 250 - i * 58, y: 100 - (i % 2) * 14 }), party: () => ({ x: 76, y: 152 }) },
+  pokemon: {
+    partyFacing: "back",
+    partyMax: 1,
+    partyScale: 1.25,
+    enemy: (i, n) => (
+      n <= 1
+        ? { x: 239, y: 92 }
+        : n <= 3
+          ? { x: 250 - i * 58, y: 100 - (i % 2) * 14 }
+          : { x: Math.round(268 - (i * 156) / (n - 1)), y: 100 - (i % 2) * 14 }
+    ),
+    party: () => ({ x: 76, y: 152 }),
+  },
   // 도트 측면 전투의 독립 접지·간격 계약.
   retro2003: RETRO_SIDEVIEW,
 };
@@ -225,21 +237,26 @@ export interface FormationBox {
 /** 저작 좌표계(0..320)에서 적 상자가 항상 지켜야 하는 화면 안쪽 여백. */
 const SCREEN_EDGE_X = 2;
 const SCREEN_RIGHT_X = 318;
+/** 앞줄·뒷줄로 구분되는 발 y 간격(저작 단위 0..160). 이 이상 떨어지면 서로 다른 깊이 줄이다. */
+const ROW_SEPARATION_Y = 20;
 
 /**
  * 도트 측면 진형을 그림 상자로 벌린다(battle-feel r3). 진형 자리는 고정 오프셋이라 정수 배율로 그림이 커지면
  * (640×360 = 1.33배) 같은 열의 앞뒤 적이 겹쳤다(녹화 실측: 늑대 다리를 도깨비불이 덮었다).
- * 세로로 겹치는 두 상자의 가로 겹침이 좁은 쪽 폭의 `allowed` 를 넘으면 두 자리를 좌우로 반씩 민다.
- * 다 벌린 뒤 무리 전체를 원래 무게중심으로 되돌리고, 상자가 [minX, maxX] 를 넘지 않게 민다.
+ * 같은 줄(|dy| < 20)은 `allowed` 이하로 가로를 벌리고, 앞뒤 다른 줄(|dy| >= 20)은 원근 겹침(`crossRowAllowed`)을
+ * 허용해 4~5마리 진형이 1열 가로줄로 터지지 않게 유지한다.
+ * 다 벌린 뒤 무리 전체가 `[minX, maxX]` 를 넘으면 상대 배치를 유지한 채 구역 안으로 비례 압축해
+ * 작은 화면·4:3·세로 화면에서도 적이 아군 진영을 침범하거나 왼쪽 화면 밖으로 잘리지 않게 한다.
  */
 export function spreadEnemyFormation(
   seats: readonly { readonly x: number; readonly y: number }[],
   boxes: readonly (FormationBox | undefined)[],
-  options: { readonly minX?: number; readonly maxX?: number; readonly allowed?: number } = {},
+  options: { readonly minX?: number; readonly maxX?: number; readonly allowed?: number; readonly crossRowAllowed?: number } = {},
 ): { x: number; y: number }[] {
   const minX = options.minX ?? 8;
   const maxX = options.maxX ?? 206;
   const allowed = options.allowed ?? 0.12;
+  const crossRowAllowed = options.crossRowAllowed ?? 0.55;
   const xs = seats.map((seat) => seat.x);
   const ys = seats.map((seat) => seat.y);
   const live = boxes.map((box, i) => (box && Number.isFinite(xs[i]!) ? i : -1)).filter((i) => i >= 0);
@@ -253,7 +270,8 @@ export function spreadEnemyFormation(
       const vertical = Math.min(ys[a]! + A.bottom, ys[b]! + B.bottom) - Math.max(ys[a]! + A.top, ys[b]! + B.top);
       if (vertical <= 0.08 * Math.min(A.bottom - A.top, B.bottom - B.top)) continue;
       const overlap = Math.min(xs[a]! + A.right, xs[b]! + B.right) - Math.max(xs[a]! + A.left, xs[b]! + B.left);
-      const limit = allowed * Math.min(A.right - A.left, B.right - B.left);
+      const pairAllowed = Math.abs(ys[a]! - ys[b]!) < ROW_SEPARATION_Y ? allowed : Math.max(allowed, crossRowAllowed);
+      const limit = pairAllowed * Math.min(A.right - A.left, B.right - B.left);
       if (overlap <= limit + 0.5) continue;
       const push = (overlap - limit) / 2;
       // 왼쪽(같으면 뒷줄)이 왼쪽으로, 다른 쪽이 오른쪽으로.
@@ -267,10 +285,28 @@ export function spreadEnemyFormation(
   const shift = centre - live.reduce((sum, i) => sum + xs[i]!, 0) / live.length;
   let lo = Infinity, hi = -Infinity;
   for (const i of live) { xs[i] = xs[i]! + shift; lo = Math.min(lo, xs[i]! + boxes[i]!.left); hi = Math.max(hi, xs[i]! + boxes[i]!.right); }
+  const zoneWidth = Math.max(1, maxX - minX);
+  if (hi - lo > zoneWidth) {
+    const xMean = live.reduce((sum, i) => sum + xs[i]!, 0) / live.length;
+    let k = 1;
+    for (const a of live) {
+      for (const b of live) {
+        const dx = xs[b]! - xs[a]!;
+        if (dx <= 0) continue;
+        const avail = zoneWidth - (boxes[b]!.right - boxes[a]!.left);
+        k = Math.min(k, Math.max(0, avail) / dx);
+      }
+    }
+    for (const i of live) xs[i] = xMean + (xs[i]! - xMean) * k;
+    lo = Infinity;
+    hi = -Infinity;
+    for (const i of live) {
+      lo = Math.min(lo, xs[i]! + boxes[i]!.left);
+      hi = Math.max(hi, xs[i]! + boxes[i]!.right);
+    }
+  }
   let nudge = lo < minX ? Math.min(minX - lo, Math.max(0, maxX - hi)) : hi > maxX ? -Math.min(hi - maxX, Math.max(0, lo - minX)) : 0;
-  // 상자(그림 + 이름표) 무리가 [minX, maxX] 보다 넓으면 위 보정이 0 이 되어 왼쪽 끝 적이 화면 밖(음수 x → 0 으로 잘림)에 남았다
-  // (폴른 스타 1.37 QA-FS137-001: 도깨비불 넷·사냥개지기 무리의 맨 왼쪽 이름표·HP 가 1440x900 에서 -139px, 390x844 에서 -38px).
-  // 이 경우에도 화면 안(왼쪽 SCREEN_EDGE_X)이 아군 앞 한계(maxX)보다 먼저다 — 한계를 넘는 만큼은 오른쪽 끝이 아군 쪽으로 겹친다.
+  // 단일 초대형 상자가 [minX, maxX] 자체보다 넓을 때도 화면 왼쪽 안쪽(SCREEN_EDGE_X)을 우선 지킨다(QA-FS137-001).
   if (lo + nudge < SCREEN_EDGE_X) nudge = Math.min(SCREEN_EDGE_X - lo, Math.max(0, SCREEN_RIGHT_X - hi));
   return seats.map((seat, i) => ({ x: Math.round((xs[i]! + (live.includes(i) ? nudge : 0)) * 10) / 10, y: seat.y }));
 }

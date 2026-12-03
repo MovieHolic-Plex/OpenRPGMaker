@@ -42,6 +42,7 @@ import { BGM_CATALOG } from "@/assets/bgmCatalog";
 import { CC0_MUSIC_ASSETS, CC0_SOUND_ASSETS } from "@/assets/cc0AudioAssets";
 import { EASYRPG_MUSIC_ASSETS, EASYRPG_SOUND_ASSETS } from "@/assets/easyrpgRtp";
 import { OPRN_BGM_ASSETS } from "@/assets/oprnBgmAssets";
+import { WORLDMAP_BGM_ASSETS } from "@/assets/worldmapBgmAssets";
 import { SE_CATALOG } from "@/assets/seCatalog";
 import { moodTagsForAsset } from "@/assets/resourceMoodTags";
 import { searchResources } from "@/assets/resourceSearch";
@@ -264,7 +265,7 @@ describe("editorPanelsSuite", () => {
       const panel = renderAiChatPanel();
       document.body.append(panel);
       const delegate = panel.querySelector<HTMLButtonElement>("[data-testid='ai-export']");
-      const action = panel.querySelector<HTMLButtonElement>("[data-testid='ai-command-menu-export']");
+      const action = panel.querySelector<HTMLButtonElement>("[data-testid='ai-more-export']");
       if (!delegate || !action) throw new Error("export controls missing");
       expect(delegate.disabled).toBe(false);
       const underlay = document.createElement("div");
@@ -927,6 +928,31 @@ describe("editorPanelsSuite", () => {
         const end = stream.root.querySelector("[data-testid=ai-run-stream-end]")?.textContent ?? "";
         expect(end).toContain("맵 1장 바뀜 · 도구 1번");
         expect(stream.root.textContent).toContain("fill_region");
+        const tech = stream.root.querySelector<HTMLDetailsElement>("[data-testid=ai-run-row-tech]");
+        expect(tech?.open).toBe(false);
+        expect(stream.root.querySelector(".ai-run-row-name")?.textContent).not.toContain("fill_region");
+      });
+
+      it("preserves disclosure open state and keyboard focus across live row rebuilds even before toggle fires", async () => {
+        const stream = createAiRunStream({ live: createAiLiveStatus({ baseProject: base }) });
+        document.body.append(stream.root);
+        try {
+          stream.event({ type: "agent_event", agentId: "map_1", event: { type: "tool_start", id: "t1", name: "fill_region", args: { mapId: "map_1" } } } as never);
+          await new Promise((resolve) => setTimeout(resolve, 60));
+          const beforeTech = stream.root.querySelector<HTMLDetailsElement>("[data-testid=ai-run-row-tech]")!;
+          const beforeToggle = beforeTech.querySelector<HTMLElement>(".ai-run-row-tech-toggle")!;
+          // Simulate a click setting open=true before the async toggle task runs, while focused.
+          beforeTech.open = true;
+          beforeToggle.focus();
+          stream.event({ type: "agent_event", agentId: "map_1", event: { type: "tool_end", id: "t1", name: "fill_region", ok: true, summary: "연못 12칸", durationMs: 320 } } as never);
+          stream.finish(true);
+          const afterTech = stream.root.querySelector<HTMLDetailsElement>("[data-testid=ai-run-row-tech]")!;
+          const afterToggle = afterTech.querySelector<HTMLElement>(".ai-run-row-tech-toggle")!;
+          expect(afterTech.open).toBe(true);
+          expect(document.activeElement).toBe(afterToggle);
+        } finally {
+          stream.root.remove();
+        }
       });
     });
   });
@@ -1180,7 +1206,7 @@ describe("editorPanelsSuite", () => {
 
       it.each(["music", "sound"] as const)("preserves builtin ordering and tags for %s", kind => {
         const sources = {
-          music: [...BGM_CATALOG, ...CC0_MUSIC_ASSETS, ...OPRN_BGM_ASSETS, ...EASYRPG_MUSIC_ASSETS],
+          music: [...BGM_CATALOG, ...CC0_MUSIC_ASSETS, ...OPRN_BGM_ASSETS, ...WORLDMAP_BGM_ASSETS, ...EASYRPG_MUSIC_ASSETS],
           sound: [...SE_CATALOG, ...CC0_SOUND_ASSETS, ...EASYRPG_SOUND_ASSETS],
         };
         const ids = [...new Set(sources[kind].map(entry => entry.id))];

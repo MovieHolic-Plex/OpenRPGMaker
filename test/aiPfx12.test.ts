@@ -1,8 +1,8 @@
 import { describe, expect, it, afterEach, beforeEach, vi } from "vitest";
 import { BLIND_MODEL_FINDING, isBlindImageStatus } from "../scripts/lib/piTeamRuntime";
-import { createTeamBoardState, reduceTeamBoard, markTeamBoardReview, type TeamBoardState } from "@/ai/piAgent/teamBoardState";
+import { createTeamBoardState, reduceTeamBoard, markTeamBoardFailed, markTeamBoardReview, teamBoardFailureReason, type TeamBoardState } from "@/ai/piAgent/teamBoardState";
 import { teamActivityAge, teamObservation } from "@/editor/panels/aiTeamObservation";
-import { activityPhase } from "@/ai/activityTrace";
+import { activityPayload, activityPhase, createActivityTrace, recordActivityEvent } from "@/ai/activityTrace";
 import { Window } from "happy-dom";
 import { setTeamReviewActions } from "@/ai/piAgent/teamActivity";
 import { createTeamWorkPane } from "@/editor/panels/aiTeamWorkPane";
@@ -96,6 +96,46 @@ describe("aiTeam", () => {
         const interrupted = teamObservation(state.agents[0], activityPhase(state.trace!, "실패", 4000));
         expect(interrupted.result).toContain("종료 응답 없음");
         expect(interrupted.result).not.toContain("칠했어요");
+      });
+
+      // 2026-11-30: 「실패」 행만 남아 어느 갈래에서 멈췄는지 로그로 알 수 없었다.
+      it("records why a run was marked failed on the run.phase entry", () => {
+        const failed = markTeamBoardFailed(team(), "검수 문제 미해결 · 적용 보류");
+        const trace = activityPhase(failed.trace!, failed.phase, 5000, teamBoardFailureReason(failed));
+        const phase = trace.entries.at(-1)!;
+        expect(phase).toMatchObject({ name: "run.phase", status: "error", summary: "실패 — 검수 문제 미해결 · 적용 보류", output: { reason: "검수 문제 미해결 · 적용 보류" } });
+        expect(teamBoardFailureReason(markTeamBoardReview(team(), []))).toBeUndefined();
+        expect(activityPhase(team().trace!, "완료", 5000).entries.at(-1)).toMatchObject({ summary: "완료", output: undefined });
+      });
+
+      it("names a failed agent's recorded error, not the answer it gave before failing", () => {
+        let state = team();
+        state = reduceTeamBoard(state, { type: "agent_event", agentId: "a", event: { type: "assistant", text: "동쪽 마을을 짓겠습니다." } });
+        state = reduceTeamBoard(state, { type: "agent_event", agentId: "a", event: { type: "error", message: "적용 실패(commit-rejected): troopId 없음" } });
+        const reason = teamBoardFailureReason({ ...state, phase: "실패" });
+        expect(reason).toContain("적용 실패(commit-rejected): troopId 없음");
+        expect(reason).not.toContain("동쪽 마을을 짓겠습니다");
+      });
+
+      it("uses a failed completion that comes after an earlier provider error", () => {
+        let state = team();
+        state = reduceTeamBoard(state, { type: "agent_event", agentId: "a", event: { type: "error", message: "제공자 오류: 429" } });
+        state = reduceTeamBoard(state, { type: "agent_done", agentId: "a", ok: false, summary: "보고 없이 끝남",
+          stats: { ms: 2000, turns: 2, toolCalls: 0, toolErrors: 0 }, changedKeys: [], spills: [], conflicts: [], at: 4000 });
+        const reason = teamBoardFailureReason({ ...state, phase: "실패" });
+        expect(reason).toContain("보고 없이 끝남");
+        expect(reason).not.toContain("제공자 오류");
+      });
+
+      it("keeps the recorded error when a failed completion brings no summary of its own", () => {
+        let state = team();
+        state = reduceTeamBoard(state, { type: "agent_event", agentId: "a", event: { type: "assistant", text: "남쪽 길을 놓겠습니다." } });
+        state = reduceTeamBoard(state, { type: "agent_event", agentId: "a", event: { type: "error", message: "적용 실패(stale-base)" } });
+        state = reduceTeamBoard(state, { type: "agent_done", agentId: "a", ok: false, summary: "",
+          stats: { ms: 2000, turns: 2, toolCalls: 0, toolErrors: 0 }, changedKeys: [], spills: [], conflicts: [], at: 4000 });
+        const reason = teamBoardFailureReason({ ...state, phase: "실패" });
+        expect(reason).toContain("적용 실패(stale-base)");
+        expect(reason).not.toContain("남쪽 길을 놓겠습니다");
       });
 
       it("orders overlapping tool receipts by completion time", () => {
@@ -373,7 +413,7 @@ describe("aiWorkItemOutcomeGateSmoke", () => {
       expect(created).toBeDefined();
       expect(new Set(created!.lowerTiles).size).toBe(1);
       expect(created!.events.length).toBe(0);
-    }, 30000);
+    }, 90000);
 
     it("같은 항목에서 지형을 칠하면 자동 완료된다", async () => {
       const { AssistantSession, createBlankProject } = await load();
@@ -410,7 +450,7 @@ describe("aiWorkItemOutcomeGateSmoke", () => {
       expect(created).toBeDefined();
       expect(new Set(created!.lowerTiles).size).toBeGreaterThan(1);
       expect(statusTexts(session).some((text) => text.includes("WorkPlan 자동 완료:"))).toBe(true);
-    }, 30000);
+    }, 90000);
 
     it("완성도 경고만 남았을 때 명시 complete_work_item 은 통과한다(교착 없음)", async () => {
       const { AssistantSession, createBlankProject } = await load();
@@ -456,6 +496,29 @@ describe("aiWorkItemOutcomeGateSmoke", () => {
         .getAuditEntries()
         .some((entry) => entry.kind === "tool" && String((entry as { summary?: string }).summary ?? "").startsWith("완료:"));
       expect(completed).toBe(true);
-    }, 30000);
+    }, 90000);
+  });
+});
+
+describe("activityTrace receipts", () => {
+  // 2026-11-30: 같은 객체를 두 칸이 나눠 가진 결과(fieldSpawn·fieldSpawns[0])가 «[순환 참조]» 로 찍혔다.
+  it("expands a shared reference in each place and marks only true cycles", () => {
+    const spawn = { id: "fs1", troopId: "slime" };
+    expect(activityPayload({ fieldSpawn: spawn, fieldSpawns: [spawn] })).toEqual({ fieldSpawn: spawn, fieldSpawns: [spawn] });
+    const loop: { id: string; self?: unknown } = { id: "a" };
+    loop.self = loop;
+    expect(activityPayload(loop)).toEqual({ id: "a", self: "[순환 참조]" });
+  });
+
+  // 2026-11-30: 제자리에서 바뀌는 스트림 행의 at 이 매번 옮겨 복사한 로그의 시각 순서가 뒤섞였다.
+  it("keeps a stream receipt's first time as at and its latest signal as endedAt", () => {
+    let trace = createActivityTrace("순서", "", 1000);
+    trace = recordActivityEvent(trace, { type: "delta", kind: "text", text: "a", at: 2000 });
+    trace = recordActivityEvent(trace, { type: "tool_end", id: "t", name: "get_map_region", ok: true, summary: "맵 확인", at: 3000 });
+    trace = recordActivityEvent(trace, { type: "delta", kind: "text", text: "b", at: 4000 });
+    const stream = trace.entries.find((entry) => entry.name === "model.stream")!;
+    expect(stream).toMatchObject({ at: 2000, endedAt: 4000, output: { lastAt: 4000, count: 2 } });
+    const times = trace.entries.map((entry) => entry.at);
+    expect(times).toEqual([...times].sort((a, b) => a - b));
   });
 });

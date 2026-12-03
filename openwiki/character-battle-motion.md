@@ -38,7 +38,7 @@
 
 ## 그림의 접촉점
 
-`scripts/content/measure-battle-contact-bounds.py`는 278개 배포 시트(사람 74, 비인간 파티 64, 적 140)의
+`scripts/content/measure-battle-contact-bounds.py`는 188개 배포 시트(`charset-battlers` 76, `party-pixel` 64, `pixel-enemies` 48)의
 idle/strike/attack 알파 경계와 SHA-256을 `src/assets/battleContactBounds.json`에 기록한다.
 그림을 바꾸면 이 스크립트로 다시 측정한다. 실제 PNG는 수정하지 않는다.
 독립 원화 `charset-battler-silver-swordswoman`(2026-10-03)도 이 접촉 경계 표에 등록되어 있다.
@@ -54,5 +54,4 @@ idle/strike/attack 알파 경계와 SHA-256을 `src/assets/battleContactBounds.j
 반동 0~2, 접촉 보정 -20~24px로 제한한다. `normalizeActorRecord`/`normalizeActorPatch`와
 `normalizeEquipmentRecord`, 조수 DB 입력 스키마에 연결되어 JSON 로드·저장·재로드를 통과한다.
 
-증거와 재현 명령은 [캐릭터 동작 확인](../verify-shots/character-motion/SUMMARY.md)을 본다.
-공용 코드와 QA fixture 작업이며 사용자 프로젝트 SQLite에 콘텐츠를 작성한 작업이 아니다.
+공용 코드와 QA fixture 계약이며 사용자 프로젝트 SQLite에 콘텐츠를 직접 작성하지 않는다.

@@ -27,6 +27,9 @@
   border-radius: 50%;
   background: var(--accent);
   animation: ai-status-live-pulse 1.4s ease-in-out infinite;
+  will-change: opacity;
+  transform: translateZ(0);
+  contain: strict;
 }
 .ai-status-live.is-finished .ai-status-live-signal { animation: none; background: var(--text-3); }
 .ai-status-live-line {
@@ -90,7 +93,7 @@
 }
 .ai-status-live-step-thumb canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 .ai-status-live-step-arrow { color: var(--text-3); }
-@keyframes ai-status-live-pulse { 50% { opacity: .35; } }
+@keyframes ai-status-live-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .ai-status-live-signal { animation: none; } }
 
 /* 작업 스트림 카드(목업 v4, qa1124). 조수 색은 막대·점·테두리에만 쓰고 글자는 늘 --text-1/2/3 이다. */
@@ -175,11 +178,16 @@
 .ai-run-row-name { display: flex; flex-wrap: wrap; align-items: baseline; min-width: 0; font-weight: var(--font-weight-semibold); overflow-wrap: anywhere; }
 .ai-run-row.is-tool .ai-run-row-name > span:not(.ai-run-row-raw) { white-space: nowrap; }
 .ai-run-row-who { margin-right: var(--space-1); color: var(--text-3); font-weight: normal; font-size: var(--font-size-xs); }
-.ai-run-row-raw { margin-left: var(--space-1); color: var(--text-3); font-family: var(--font-mono); font-size: var(--font-size-xs); font-weight: normal; }
+.ai-run-row-raw { color: var(--text-3); font-family: var(--font-mono); font-size: var(--font-size-xs); font-weight: normal; overflow-wrap: anywhere; }
 .ai-run-row-ms { color: var(--text-3); font-family: var(--font-mono); font-size: var(--font-size-xs); }
 .ai-run-row-args,
-.ai-run-row-result { grid-column: 3 / 5; overflow-wrap: anywhere; font-size: var(--font-size-xs); }
+.ai-run-row-result { overflow-wrap: anywhere; font-size: var(--font-size-xs); }
 .ai-run-row-args { color: var(--text-2); }
+.ai-run-row-tech { grid-column: 3 / 5; margin-top: 2px; }
+.ai-run-row-tech-toggle { color: var(--text-3); font-size: var(--font-size-xs); cursor: pointer; user-select: none; }
+.ai-run-row-tech-toggle:hover { color: var(--text-1); }
+.ai-run-row-tech-toggle:focus-visible { outline: var(--focus-outline); outline-offset: 1px; border-radius: var(--radius-s); }
+.ai-run-row-tech-body { display: flex; flex-direction: column; gap: 2px; margin-top: 3px; padding: 4px 7px; border-radius: var(--radius-s); background: var(--bg-surface); }
 .ai-run-stream-end { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); padding: var(--space-2); border-radius: var(--radius-s); background: var(--success-muted); }
 .ai-run-stream-end.is-failed { background: var(--danger-muted); }
 .ai-run-stream-end span { color: var(--text-2); font-size: var(--font-size-xs); }

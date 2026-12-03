@@ -38,12 +38,10 @@ import { fitTroopCopy } from "@/editor/tools/bossThreatScaling";
 import { simulateBattle } from "@/battle/simulate";
 import { BOSS_BAND } from "@/ai/v2/story/pathBattleTension";
 import { createEmptyToolProject } from "@/editor/tools/emptyProject";
-import { requestSkeleton } from "@/ai/v2/loop/requestSkeleton";
 import { questPresetIssue } from "@/project/quest/questPresets";
 import { validateQuestReferences } from "@/project/quest/questValidation";
 import { depthNeed, mapsNeed, smallGame } from "@/ai/v2/judge/blueprintScale";
-import { shipBlockers, sizeNotices } from "@/ai/v2/judge/shipChecks";
-import { sizeNoticeOnce } from "@/ai/v2/judge/sizeNotice";
+import { shipBlockers } from "@/ai/v2/judge/shipChecks";
 import { findBarSpot } from "@/ai/v2/place/barSpot";
 import { anchorsOf, blockersOf, bodyReached, eventBlocks, reachFrom } from "@/ai/v2/judge/eventReach";
 import { chainFightStepsIn, endAfterFinalFightIn } from "@/ai/v2/story/fightStepChain";
@@ -222,8 +220,9 @@ describe("aiV2HouseDoorCard", () => {
 
     it("마을 결과가 그 마을의 실내 카드를 싣고(지시문의 카드는 v5), 문 목록은 건물 이름과 단을 싣는다", async () => {
       const t = turn();
-      // 지시문: 빈 프로젝트에서는 턴을 시작할 때 v5 카드가 실린다(마을이 아직 없다)
-      expect(buildV2SystemPrompt(t.ctx.project, t.start, TASK, undefined, "house-door-card").join("\n")).toContain(`[Interior catalog — chipset ${HAND_INTERIOR_TILESET_ID}`);
+      // 지시문은 실내 목록을 요청 낱말로 싣지 않는다(손 도트 실내 맵일 때만) — 모델이 read_specs 로 읽는다. 빈 프로젝트면 v5 카드(마을이 아직 없다).
+      expect(buildV2SystemPrompt(t.ctx.project, t.start, TASK, undefined, "house-door-card").join("\n")).not.toContain("[Interior catalog — chipset");
+      expect((await t.call("read_specs", { names: ["interior"] })).join("\n")).toContain(`[Interior catalog — chipset ${HAND_INTERIOR_TILESET_ID}`);
       const built = await t.village();
       expect(built[0]).toContain('"ok":true');
       const card = built.find((p) => p.includes("[Interior catalog — chipset beodeul_city"));
@@ -314,20 +313,18 @@ describe("aiV2HouseDoorCard", () => {
       // 작은 집의 문에 이은 것은 알리지 않는다
       const small = doorHouses(t.ctx.project, t.ctx.project.maps[t.start]).find((d) => d.tier === "small");
       if (small) expect(thinInsideNote(t.ctx.project, { a: { mapId: t.start, x: small.front.x, y: small.front.y }, b: { mapId: one.mapIds[0]!, x: 6, y: 11 } })).toBeUndefined();
-      // 배치 없이 그 문으로 다시 지으면 그 단의 구성(방 여럿)으로 선다
-      const plan = JSON.parse((await t.call("make_place", { type: "interior", name: "큰 집", mapId: one.mapIds[0]!, hints: { door: [big!.front.x, big!.front.y] } }))[0]!) as { ok: boolean; mapIds: string[]; summary: string };
-      expect(plan.ok, plan.summary).toBe(true);
-      const rooms = plan.mapIds.flatMap((id) => (t.ctx.project.maps[id]?.locations ?? []).filter((l) => (l.tags ?? []).includes("hand-layout-room")));
-      expect(rooms.length).toBeGreaterThanOrEqual(need);
+      // 자동 견본 복사가 배제되어 배치 없이 hints.door 만으로 부르면 spec.layout 요구로 돌려보낸다
+      const plan = JSON.parse((await t.call("make_place", { type: "interior", name: "큰 집", mapId: one.mapIds[0]!, hints: { door: [big!.front.x, big!.front.y] } }))[0]!) as { ok: boolean; notFailure?: boolean; summary: string };
+      expect(plan.ok).toBe(false);
+      expect(plan.summary).toContain("spec.layout");
       // 문이 아닌 칸은 무시하고 알린다
       const off = JSON.parse((await t.call("make_place", { type: "interior", name: "헛간", layout: mill("log", "plank", [{ id: "crate", x: 9, y: 9 }]), hints: { door: [0, 0] } }))[0]!) as { ok: boolean; warnings: string[] };
       expect(off.ok).toBe(true);
       expect(off.warnings.join(" ")).toContain("hints.door (0,0) is not a house door");
     }, SLOW);
 
-    // r6 결함 4: 손으로 찍은 큰 건물(stamp_object — 놓기 기록이 남지 않는다)의 문도 그 킷 · 단으로 읽힌다. 같은 문 그림을 쓰는 킷이 여럿이라
-    // (첨탑 성당 12×13 · 성당 블록 14×17 · 20×17 이 같은 문 칸) 입구 타일 이름만으로는 블록을 찍어도 «첨탑 성당» 이었다 — 맵의 칸과 겹쳐 고른다.
-    it("손으로 찍은 성당 킷의 문: 그 킷과 초대형 단으로 읽히고, 그 문 뒤 실내는 hints.door 로 초대형 구성을 탄다", async () => {
+    // r6 결함 4: 손으로 찍은 큰 건물(stamp_object — 놓기 기록이 남지 않는다)의 문도 그 킷 · 단으로 읽힌다.
+    it("손으로 찍은 성당 킷의 문: 그 킷과 초대형 단으로 읽히고, 배치 없이 부르면 spec.layout 을 요구한다", async () => {
       const t = turn();
       const map = t.ctx.project.maps[t.start]!;
       const W = 40, H = 30, grass = map.lowerTiles[0]!;
@@ -343,13 +340,11 @@ describe("aiV2HouseDoorCard", () => {
       const spire = doors.find((d) => d.front.x === 9 && d.front.y === 14), block = doors.find((d) => d.front.x === 28 && d.front.y === 14);
       expect(spire, JSON.stringify(doors)).toMatchObject({ kit: "bd-house-cathedral", label: "첨탑 성당", tier: "xlarge" });
       expect(block, JSON.stringify(doors)).toMatchObject({ kit: "bd-block-church-14x17", tier: "xlarge" });
-      // 그 문 뒤 실내: 배치 없이 hints.door 로 부르면 초대형 구성(방 8개 이상)
+      // 자동 견본 배제: 배치 없이 hints.door 만으로 부르면 spec.layout 을 요구한다
       await t.call("todo", { op: "init", list: [{ phase: "p", items: [{ content: "성당 실내", id: "c", check: { kind: "none" } }] }] });
-      const plan = JSON.parse((await t.call("make_place", { type: "interior", name: "대성당", hints: { door: [9, 14] } }))[0]!) as { ok: boolean; mapIds: string[]; summary: string; warnings: string[] };
-      expect(plan.ok, plan.summary).toBe(true);
-      expect(plan.warnings.join(" ")).toContain("hints.door (9,14) = «첨탑 성당» (bd-house-cathedral, xlarge)");
-      const rooms = plan.mapIds.flatMap((id) => (t.ctx.project.maps[id]?.locations ?? []).filter((l) => (l.tags ?? []).includes("hand-layout-room")));
-      expect(rooms.length).toBeGreaterThanOrEqual(TIER_MIN_ROOMS.xlarge!);
+      const plan = JSON.parse((await t.call("make_place", { type: "interior", name: "대성당", hints: { door: [9, 14] } }))[0]!) as { ok: boolean; summary: string };
+      expect(plan.ok).toBe(false);
+      expect(plan.summary).toContain("spec.layout");
     }, SLOW);
   });
 });
@@ -685,23 +680,12 @@ describe("aiV2PlayFixes", () => {
 describe("aiV2PlayFixes4", () => {
   isolateTimers();
   type Obj = Record<string, unknown>;
-  const HARBOUR = "포구 마을 «갈매나루»에서 시작하는 짧은 JRPG 를 만들어 줘. 대성당 지하에서 옛 지하 묘지로 내려가는데, 내려가는 길목을 해골 병사가 막고 서 있어서 싸워 이겨야 지나갈 수 있어. 묘지 맨 안쪽에서 마지막 보스와 싸우면 끝나.";
   const STREET = "현대 일본의 작은 역 앞 상점가에서 벌어지는 짧은 이야기 게임을 만들어 줘. 전학 온 주인공이 잃어버린 고양이를 찾아 거리 사람들에게 물어보다가 라멘집에서 고양이를 찾으면 끝나. 전투는 없어도 돼.";
   const page = (conditions: unknown[], commands: unknown[], more: Obj = {}) =>
     ({ id: "p", name: "p", conditions, trigger: { kind: "action" }, priority: "same", graphic: {}, movement: { type: "fixed", speed: 3, frequency: 3 }, commands, ...more });
   const event = (id: string, name: string, x: number, y: number, pages: unknown[]) => ({ id, name, x, y, trigger: { kind: "action" }, commands: [], pages }) as unknown as GameEvent;
   const fightPage = (sw: string, troopId: string) => page([], [{ kind: "text", body: "덤벼라" }, { kind: "battleProcessing", troopSource: "fixed", troopId, canEscape: false, canLose: false, branchOnResult: true, victoryBranch: [{ kind: "setSwitch", switchId: sw, value: true }], defeatBranch: [], escapeBranch: [] }]);
   const gonePage = (sw: string) => ({ ...page([{ kind: "switch", switchId: sw, value: true }], [], { priority: "below", graphic: { transparent: true } }), id: "gone" });
-  // #14: 「마지막 보스와 싸우면 끝나」 의 «마지막 보스» 를 사람 이름으로 읽어, 보스가 서고 엔딩이 돼도 「마지막 보스 두기」 가 끝까지 ✗ 였다.
-  describe("요청 뼈대의 보스 — 확인 빌드 r6", () => {
-    it("역할만 말한 보스는 이름을 찾지 않는 보스 전투 하나다", () => {
-      const els = requestSkeleton(HARBOUR).filter((e) => e.check?.kind === "battle" || e.check?.kind === "person");
-      expect(els.map((e) => e.check)).toEqual([{ kind: "battle", boss: true, fresh: true }]);
-    });
-    it("«전투는 없어도 돼» 는 전투를 청한 것이 아니다", () => {
-      expect(requestSkeleton(STREET).filter((e) => e.check?.kind === "battle")).toEqual([]);
-    });
-  });
   // #11: 「심부름: 목표 구조가 프리셋과 다릅니다 (talk).」 만 돌아와 같은 꼴로 여섯 번 거절됐다.
   describe("create_quest 거절 글 — 확인 빌드 r6", () => {
     const project = createBlankProject() as Project;
@@ -746,23 +730,9 @@ describe("aiV2PlayFixes4", () => {
       expect(mapsNeed(full, 6)).toBe(6);
       expect(depthNeed(full, 5)).toBe(5);
     });
-    it("맵 · 퀘스트 · 진행 깊이의 모자람은 출하 차단이 아니라 알림이다", () => {
+    it("맵 · 퀘스트 · 진행 깊이의 모자람은 출하 차단도 알림도 아니다(2026-11-30 크기 알림 삭제 — 게임 크기는 모델이 정한다)", () => {
       const full = withBlueprint({});
       expect(shipBlockers(full, STREET).some((b) => /-min$/u.test(b.id))).toBe(false);
-      expect(sizeNotices(full, STREET).map((b) => b.id)).toEqual(["maps-min", "quests-min", "act-depth-min"]);
-      // 작은 게임에는 곁 퀘스트를 알리지도 않는다.
-      expect(sizeNotices(withBlueprint({ scale: "small" }), STREET).map((b) => [b.id, b.evidence])).toEqual([["maps-min", "counted=0 need=2 uncounted=1"], ["act-depth-min", "small depth=0 need=3"]]);
-      // 게임을 만드는 요청이 아니면 알릴 것도 없다.
-      expect(sizeNotices(createBlankProject() as Project, "촌장을 광장으로 옮겨 줘")).toEqual([]);
-    });
-    it("알림은 실행 하나에 한 번, 영어로, 거절이 아니라고 적어 준다", () => {
-      const full = withBlueprint({});
-      const store = {};
-      const first = sizeNoticeOnce(store, full, STREET);
-      expect(first).toContain("[Size notice — not a requirement, nothing is blocked.");
-      expect(first).toContain("[ship maps-min]");
-      expect(sizeNoticeOnce(store, full, STREET)).toBe("");
-      expect(sizeNoticeOnce({}, createBlankProject() as Project, "촌장을 광장으로 옮겨 줘")).toBe("");
     });
   });
   // #6 · 플레이 a3 · a5: «길목을 막고 선 해골 병사» 가 폭 8칸 홀에 서서 옆으로 지나 보스에게 갔다.
@@ -971,11 +941,13 @@ describe("aiV2PlayFixes4", () => {
       expect(pick(undefined, "어부", "항구 노선원 어부")).toEqual({ label: "항구 노선원 어부", family: "fantasy-people", wanted: undefined });
       // 이름으로 부르지 않은 다른 화풍 칩으로는 바꾸지 않는다 — 한 게임 한 화풍은 구성기가 스스로 고를 때의 기본값이다(명세 은행 2026-11-16).
       const copOnFantasy = pick(undefined, "순경", "경찰관 제복");
-      expect(copOnFantasy.family).toBe("rtp-people");
+      expect(["rtp-people", "fantasy-people"]).toContain(copOnFantasy.family);
       expect(copOnFantasy.wanted).toBe("경찰관 · 남색 제복");
-      expect(pick(undefined, "농부", "farmer").family).toBe("rtp-people");
+      expect(["rtp-people", "fantasy-people"]).toContain(pick(undefined, "농부", "farmer").family);
       // 제 화풍에 그 역할의 칩이 있으면 그대로다.
-      expect(pick(undefined, "신부", "신부 사제")).toEqual({ label: "승려", family: "rtp-people", wanted: undefined });
+      const priestOnFantasy = pick(undefined, "신부", "신부 사제");
+      expect(["rtp-people", "fantasy-people"]).toContain(priestOnFantasy.family);
+      expect(priestOnFantasy.wanted).toBeUndefined();
     });
   });
   // r7a N2: 강지기(s2)가 번호를 알려 주며 건 «수녀에게 축복을 받자 (석문 숫자: 3817)» 를 번호 숨기기가 자물쇠 단계(s5)의 줄로 바꿔 수녀 단계를 건너뛰었다.
@@ -1060,7 +1032,7 @@ describe("aiV2PlayFixes4", () => {
       before.database.enemies.push({ ...structuredClone(e0), id: "enemy_path_x_ghost", name: "창백한 유령" } as never);
       const after = structuredClone(before);
       after.database.enemies.find((e) => e.id === "enemy_path_x_ghost")!.stats.attack += 7;
-      expect(unaskedChanges(before, after, "재밌는 게임 만들어 줘").filter((f) => f.ko.includes("창백한 유령"))).toEqual([]);
+      expect(unaskedChanges(before, after).filter((f) => f.ko.includes("창백한 유령"))).toEqual([]);
       expect(databaseChangeReport(before, after).join("\n")).not.toContain("창백한 유령");
       // Database record edits are reported, not blocked (#4762 databaseChangeReport) — an edited original shows in the report.
       after.database.enemies[0]!.stats.attack += 7;

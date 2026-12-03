@@ -44,7 +44,7 @@ async function boot(page: Page): Promise<void> {
 
 async function ready(page: Page): Promise<void> {
   const guest = page.getByTestId("login-guest");
-  await page.locator("[data-testid='login-guest']:visible, [data-testid='ai-input']:visible, [data-testid='topbar-assistant']:visible")
+  await page.locator("[data-testid='login-guest']:visible, [data-testid='ai-input']:visible, [data-testid='canvas-command-open-assistant']:visible")
     .first().waitFor({ state: "visible", timeout: 60_000 });
   if (await guest.isVisible()) await guest.click();
   await expect(page.getByTestId("login-modal")).toBeHidden();
@@ -163,7 +163,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
       await expect(page.getByTestId("ai-deck")).toBeHidden();
       // 접힌 조수는 띠를 남기지 않는다 — 상단바 「조수」 단추로 연다(2026-11 목업).
       await expect(page.getByTestId("ai-collapsed-restore")).toBeHidden();
-      await page.getByTestId("topbar-assistant").click();
+      await page.getByTestId("canvas-command-open-assistant").click();
       await expect(page.getByTestId("ai-input")).toBeVisible();
     });
 
@@ -201,15 +201,9 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
 
     test("F6 topbar settings immediately synchronize panel", async ({ page }) => {
       await openTopbarAiSettings(page);
-      // Both full autonomy and display preferences are in Advanced and save on change.
       await openAdvancedAiSettings(page);
-      await choose(page, "ai-config-autonomy", "최대");
       await choose(page, "ai-font-size", "크게");
       await expect(page.getByTestId("ai-panel")).toHaveAttribute("data-ai-font-size", "large");
-      await expect(page.getByTestId("ai-composer-autonomy")).toHaveValue("max");
-      await page.getByTestId("ai-background-opacity").focus();
-      await page.keyboard.press("End");
-      expect(await page.getByTestId("ai-panel").evaluate((n) => n.style.getPropertyValue("--ai-background-opacity"))).toBe("100%");
       await page.getByTestId("ai-settings-close").click();
       // 2026-11 톱바 개편: AI 설정의 집은 ⌘K 명령이다 — 닫으면 창이 사라진다(열어 준 팔레트 입력칸은 이미 없다).
       await expect(page.getByTestId("ai-settings-modal")).toBeHidden();
@@ -223,8 +217,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
       expect(inside).toBe(true);
       await page.keyboard.press("Tab");
       await expect(page.getByTestId("ai-settings-close")).toBeFocused();
-      // The select and settings each own one Escape(겹쳐 뜨는 고급 시트는 2026-11-23 에 없앴다).
-      await page.getByTestId("ai-settings-tab-display").click();
+      await page.getByTestId("ai-settings-tab-work").click();
       await page.locator("[data-custom-select-for='ai-font-size']").click();
       await expect(page.locator(".event-custom-select-options")).toBeVisible();
       await page.keyboard.press("Escape");
@@ -240,7 +233,6 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
         else {
           await page.getByTestId("ai-command-menu-toggle").click();
           await page.getByTestId("ai-command-menu-settings").click();
-          await page.getByTestId("ai-assistant-settings-model").click();
         }
         await expect(page.getByTestId("ai-settings-modal")).toBeVisible();
         expect(await page.getByTestId("ai-settings-section-temperature").count()).toBe(0);
@@ -249,15 +241,7 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
       }
     });
 
-    test("F9 empty export gives visible feedback", async ({ page }) => {
-      await page.getByTestId("ai-command-menu-toggle").click();
-      await page.getByTestId("ai-command-menu-settings").click();
-      await page.getByTestId("ai-command-menu-advanced").evaluate((node) => { (node as HTMLDetailsElement).open = true; });
-      await page.getByTestId("ai-command-menu-export").click();
-      await expect(page.locator(".toast")).toBeVisible();
-    });
-
-    test("F1 F9 long conversation keeps menu reachable and export functional", async ({ page }) => {
+    test("F1 long conversation keeps menu reachable and new chat + thread restore functional", async ({ page }) => {
       const sentinel = "UI-FIX-TRANSCRIPT-END";
       await page.route("**/v1/chat/completions", async (route) => {
         const request = route.request().postDataJSON();
@@ -289,22 +273,12 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
       const box = await geometry(page.getByTestId("ai-command-menu"));
       expect(box.y).toBeGreaterThanOrEqual(0);
       expect(box.bottom).toBeLessThanOrEqual(viewport.height);
-      await page.getByTestId("ai-command-menu-settings").click();
-      await page.getByTestId("ai-command-menu-advanced").evaluate((node) => { (node as HTMLDetailsElement).open = true; });
-      const [download] = await Promise.all([
-        page.waitForEvent("download"),
-        page.getByTestId("ai-command-menu-export").click(),
-      ]);
-      expect(download.suggestedFilename()).toBe("ai-session-audit.json");
-      expect(await download.failure()).toBeNull();
-      await download.delete();
-      // 메뉴 항목(내보내기)을 누르면 메뉴가 닫힌다 — 「새 대화」 도 ⋯ 메뉴 안이므로 다시 연다(버튼 줄이기 2회차).
-      await page.getByTestId("ai-command-menu-toggle").click();
       await page.getByTestId("ai-new-chat").click();
-      // 이전 스레드는 왼쪽 열 스레드 목록에서 고른다.
+      // 이전 스레드는 왼쪽 열 맵 줄의 대화 개수 배지 팝오버에서 고른다(방향 B).
       if (await page.getByTestId("editor-ai-sidebar").evaluate((n) => n.classList.contains("is-collapsed")).catch(() => false)) {
         await page.getByTestId("left-column-restore").click();
       }
+      await page.locator(".map-item.active [data-testid^='map-thread-count-'], [data-testid^='map-thread-count-']").first().click();
       await page.locator("[data-testid^='ai-thread-row-']").filter({ hasText: "UI_FIX_TRANSCRIPT" }).first().click();
       await expect(page.getByTestId("ai-chat-log")).toContainText(sentinel);
     });

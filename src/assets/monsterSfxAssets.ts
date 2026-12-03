@@ -3,7 +3,7 @@
  *
  * 만드는 법: `scripts/content/monster-sfx/` — 텍스트 모델(Argon)이 합성기 패치(JSON)를 쓰고, `synth.py` 가 펄스·삼각·
  * 웨이브·LFSR 잡음으로 렌더한다. 녹음·샘플·원작 멜로디는 쓰지 않았다. 패치·모델·검사 수치는
- * `public/assets/monster-sfx/manifest.json`. 문서: `openwiki/monster-sfx.md`.
+ * `public/assets/monster-sfx/manifest.json`. 문서: `openwiki/se-catalog.md`.
  *
  * 이 파일은 id↔파일 표와 장르 판정(순수 함수)만 둔다. 재생은 `player/monsterSfx.ts`.
  */

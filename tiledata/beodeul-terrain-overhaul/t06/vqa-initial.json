@@ -1,0 +1,60 @@
+{
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "cycle": 1,
+  "items": [
+    {
+      "id": "beodeul_ter_labyrinth_moss_slab",
+      "verdict": "FAIL",
+      "score": 6.0,
+      "sha256": "a061bb544689453921e736fc1829a8f5fb52e5a06774de7d14a244152ce8740b",
+      "defects": [
+        "B00_LANDMARK_REPEAT",
+        "FRAME_SEAM"
+      ],
+      "fix_prescription": "Remove the conspicuous 2-3px olive-green moss tuft at the upper mortar T-junction and the dark pit dot inside the upper-right block of b00 — both stamp mechanically every 16px down both columns of the 2-wide vertical road and across all 14 perimeter tiles of the 5x4 patch while the 3x2 m==255 center has only ~2 moss specks total (creating a visible mossy outer frame around a bare center). Also widen the vertical mortar stagger in b00 from ~2px to a proper ~4px running-bond offset so b00 stops looking like near-stacked 8x8 squares, and place sparse muted-olive moss wisps exclusively inside m==255 mortar joints with matching slab scale across the b00/m==255 seam."
+    },
+    {
+      "id": "beodeul_ter_abyss_basalt_ledge",
+      "verdict": "PASS",
+      "score": 8.8,
+      "sha256": "011ab04daf1142094dbc1c2e12c276c7e34d8c4328444947a0ed91a34e51074d",
+      "defects": [],
+      "fix_prescription": ""
+    },
+    {
+      "id": "beodeul_ter_citadel_ash_brick",
+      "verdict": "FAIL",
+      "score": 6.4,
+      "sha256": "18101993f79c647b72af0659c7c90950802fe5554396f334066cce405050120e",
+      "defects": [
+        "B00_LANDMARK_REPEAT",
+        "FRAME_SEAM"
+      ],
+      "fix_prescription": "Eliminate the dark 1-2px pinhole/pit dot stamped inside the upper-left brick face of b00 and soften the contrasting light-left/dark-right brick pair on the bottom course of b00. Currently that dark pinhole repeats in a strict 16x16 grid down the 2-wide vertical road (two columns of 6 identical dots) and around the 1-tile perimeter, contrasting against the cleaner m==255 interior where pits are sparse. Keep b00 brick faces completely smooth and landmark-free, reserving subtle 1px weathering chips strictly for 2-3 bricks inside m==255."
+    },
+    {
+      "id": "beodeul_ter_obsidian_altar_tile",
+      "verdict": "FAIL",
+      "score": 5.8,
+      "sha256": "9130c068c08ac4a59f918a616630737256e88ba776498bd4b55e85fced0a5b49",
+      "defects": [
+        "B00_LANDMARK_REPEAT",
+        "DUNGEON_CRAFT",
+        "FRAME_SEAM"
+      ],
+      "fix_prescription": "Replace the high-frequency 2x2 grid of 8x8 waffle-button sub-tiles (which turns the 5x4 patch into a busy 80-cell chocolate-bar button grid with bright L-highlights every 8px, broken by only a single jarring 16x8 merged cell in m==255) with broader, calmer 16x16 or staggered 16x8 polished obsidian sanctum slabs using a restrained, low-contrast bevel sheen. Also remove the brighter violet/purple corner glint on the top-right 8x8 cell of b00 (which repeats every 16px down the 2-wide road) and avoid isolated single-pixel purple rune dots in m==255 corners; keep any muted indigo/violet sanctum inlay subtle, sparse, and strictly inside m==255."
+    },
+    {
+      "id": "beodeul_ground_corrupt_miasma",
+      "verdict": "FAIL",
+      "score": 4.2,
+      "sha256": "f293921de049915520c35584e0ba0653d19174accfb839ba28f852588975ea2e",
+      "defects": [
+        "B00_LANDMARK_REPEAT",
+        "FRAME_SEAM",
+        "DUNGEON_CRAFT"
+      ],
+      "fix_prescription": "Completely redesign b00 to eliminate the unmistakable diagonal S-crack, the full-width top horizontal crack line (which cuts across row 3 below the 3x2 center and creates 16px ladder rungs down the 2-wide road), and the 4 magenta-crimson dots that stamp identically every 16px across all road and perimeter tiles. Build b00 from calm, seamless, landmark-free irregular polygonal demon-slate plates (~2x2 staggered polygons per 16x16 tile with zero magenta pixels) whose cracks align seamlessly in scale and position with m==255. Remove all harsh isolated 1px magenta/crimson scratch speckles inside black fissures; restrict any miasma tint to a very muted, low-contrast dark-plum/violet recessed mortar glow on 1-2 subtle joints strictly inside m==255."
+    }
+  ]
+}

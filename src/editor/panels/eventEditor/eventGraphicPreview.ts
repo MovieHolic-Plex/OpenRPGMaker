@@ -1,5 +1,7 @@
 import type { CharsetPickerAsset } from "@/assets/charsetCatalog";
-import { applyCharsetFrameCrop, charsetFrameCropPosition } from "@/assets/charsetFrameCrop";
+import { applyCharsetFrameCrop, charsetFrameCropPosition, type CharsetCellDimensions } from "@/assets/charsetFrameCrop";
+import { isGiantBossCharsetTextureKey } from "@/assets/giantBossCharsets";
+import { isGiantAirshipCharsetTextureKey } from "@/assets/giantAirshipCharsets";
 import {
   decodeCharsetFrameIndex,
   type CharsetFrameSelection,
@@ -87,12 +89,17 @@ function renderEventGraphicElement(
   const animate = isMovingMovement(movementType);
   if (animate) markMovingPreview(preview, movementType);
   const frameIndex = resource.frameIndex;
+  const cellW = resource.asset.cellWidth ?? CELL_PX;
+  const cellH = resource.asset.cellHeight ?? CELL_PY;
+  const charsetScale = fitSpriteToCell && (cellW > CELL_PX || cellH > CELL_PY)
+    ? scale * Math.min(CELL_PX / cellW, CELL_PY / cellH)
+    : scale;
   applyCharsetPreviewStyle({
     target: preview,
     asset: resource.asset,
     selection: decodeCharsetFrameIndex(frameIndex),
     frameIndex,
-    scale,
+    scale: charsetScale,
     animate,
   });
   return preview;
@@ -134,13 +141,16 @@ export type FootprintPreviewLayout = {
 export function footprintPreviewLayout(input: {
   readonly footprint: CharacterFootprint;
   readonly scale?: number;
+  readonly clampScale?: boolean;
   readonly tileSize?: number;
   readonly spriteWidth?: number;
   readonly spriteHeight?: number;
   readonly centerOnFootprint?: boolean;
   readonly origin?: { readonly x: number; readonly y: number };
 }): FootprintPreviewLayout {
-  const scale = normalizeCharacterScale(input.scale);
+  const scale = input.clampScale === false
+    ? (typeof input.scale === "number" && Number.isFinite(input.scale) && input.scale > 0 ? input.scale : 1)
+    : normalizeCharacterScale(input.scale);
   const tileSize = input.tileSize ?? TILE_PX;
   const { width, height } = input.footprint;
   const bodyW = width * tileSize;
@@ -193,17 +203,20 @@ export function renderFootprintPreview(input: {
   const tileSize = input.tileSize ?? TILE_PX;
   const resource = eventGraphicPreviewResource(store.getCurrent(), input.graphic);
   const baseScale = eventGraphicRenderScale(input.graphic, tileSize);
-  const scale = normalizeCharacterScale(
-    resource?.kind === "sprite" && resource.propTileScale ? baseScale * (tileSize / 16) : baseScale,
-  );
-  const layout = footprintPreviewLayout({ footprint: input.footprint, scale, tileSize: input.tileSize,
+  const scale = resource?.kind === "sprite" && resource.propTileScale ? baseScale * (tileSize / TILE_PX) : baseScale;
+  const layout = footprintPreviewLayout({ footprint: input.footprint, scale, clampScale: false, tileSize: input.tileSize,
     ...(resource?.kind === "sprite"
       ? {
         spriteWidth: resource.frame.width,
         spriteHeight: resource.frame.height,
         ...(resource.propTileScale ? { centerOnFootprint: true, origin: resource.origin } : {}),
       }
-      : {}),
+      : resource?.kind === "charset" && (resource.asset.cellWidth || resource.asset.cellHeight)
+        ? {
+          spriteWidth: resource.asset.cellWidth ?? CELL_PX,
+          spriteHeight: resource.asset.cellHeight ?? CELL_PY,
+        }
+        : {}),
   });
   const { zoom } = layout;
   const host = document.createElement("div");
@@ -252,9 +265,26 @@ export function eventGraphicRenderScale(graphic: EventPageGraphic, tileSize: num
   const resolved = resolveEventAppearanceGraphic(store.getCurrent(), graphic);
   const resource = eventGraphicPreviewResource(store.getCurrent(), resolved);
   const scale = normalizeCharacterScale(resolved.scale);
+  if (resource?.kind === "charset" && (isGiantBossCharsetTextureKey(resource.asset.textureKey) || isGiantAirshipCharsetTextureKey(resource.asset.textureKey))) {
+    return scale * (tileSize / TILE_PX);
+  }
   if (resource?.kind === "charset") return characterRenderScale(CELL_PX, tileSize, resolved, projectReferenceTileSize(store.getCurrent()));
   if (resource?.kind === "sprite" && resource.fitSize) return scale * resource.fitSize / Math.max(resource.frame.width, resource.frame.height);
   return scale;
+}
+
+/**
+ * `pageFootprint` 배율 입력창에 표시할 편집 배율.
+ * 16px 격자 기반 거대 보스·대형 비행선은 렌더 시 `tileSize / 16` 이 자동 곱해지므로,
+ * 입력창에는 저작 배율(`scale`)을 그대로 보여 수동 배율 토글 시 `tileSize / 16` 이 중복 저장되지 않게 한다.
+ */
+export function eventGraphicEditableScale(graphic: EventPageGraphic, tileSize: number): number {
+  const resolved = resolveEventAppearanceGraphic(store.getCurrent(), graphic);
+  const resource = eventGraphicPreviewResource(store.getCurrent(), resolved);
+  if (resource?.kind === "charset" && (isGiantBossCharsetTextureKey(resource.asset.textureKey) || isGiantAirshipCharsetTextureKey(resource.asset.textureKey))) {
+    return normalizeCharacterScale(resolved.scale);
+  }
+  return eventGraphicRenderScale(graphic, tileSize);
 }
 
 function clampRows(rows: number, height: number): number {
@@ -277,21 +307,32 @@ type CharsetPreviewStyle = {
 
 function applyCharsetPreviewStyle(style: CharsetPreviewStyle): void {
   const { target, asset, selection, frameIndex, scale, animate } = style;
+  const cellSize: CharsetCellDimensions | undefined =
+    asset.cellWidth || asset.cellHeight ? { cellWidth: asset.cellWidth, cellHeight: asset.cellHeight } : undefined;
   target.dataset.slot = String(selection.characterIndex);
   target.dataset.direction = selection.direction;
   target.dataset.pattern = String(frameIndex);
   target.dataset.walkPattern = String(selection.pattern);
-  applyCharsetFrameCrop(target, asset.path, selection, scale);
-  if (animate) setWalkingFrameProperties(target, selection, scale);
+  applyCharsetFrameCrop(target, asset.path, selection, scale, cellSize);
+  if (animate) setWalkingFrameProperties(target, selection, scale, cellSize);
 }
 
-function setWalkingFrameProperties(target: HTMLElement, selection: CharsetFrameSelection, scale: number): void {
-  setStyleVar(target, "--event-graphic-frame-a", backgroundPositionForFrame({ ...selection, pattern: 0 }, scale));
-  setStyleVar(target, "--event-graphic-frame-b", backgroundPositionForFrame({ ...selection, pattern: 2 }, scale));
+function setWalkingFrameProperties(
+  target: HTMLElement,
+  selection: CharsetFrameSelection,
+  scale: number,
+  cellSize?: CharsetCellDimensions,
+): void {
+  setStyleVar(target, "--event-graphic-frame-a", backgroundPositionForFrame({ ...selection, pattern: 0 }, scale, cellSize));
+  setStyleVar(target, "--event-graphic-frame-b", backgroundPositionForFrame({ ...selection, pattern: 2 }, scale, cellSize));
 }
 
-function backgroundPositionForFrame(selection: CharsetFrameSelection, scale: number): string {
-  return charsetFrameCropPosition(selection, scale);
+function backgroundPositionForFrame(
+  selection: CharsetFrameSelection,
+  scale: number,
+  cellSize?: CharsetCellDimensions,
+): string {
+  return charsetFrameCropPosition(selection, scale, cellSize);
 }
 
 function setStyleVar(target: HTMLElement, name: string, value: string): void {

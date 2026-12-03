@@ -157,6 +157,8 @@ function mapToolCalls(town: string, blank: string): Array<[string, Record<string
     ["place_lift", { mapId: town, x: 20, y: 20, direction: "up", distance: 2, toMapId: blank, toX: 12, toY: 12 }],
     ["set_action_combat", { enabled: true }],
     ["make_action_enemy", { enemyId: "enemy_slime", actionProfile: { contactDamage: 1, moveIntervalMs: 400 } }],
+    ["set_field_command_combat", { enabled: true, preset: "terrainPhysics", mapId: blank, mapMode: "terrainPhysics" }],
+    ["author_field_command_scene", { mapId: blank, preset: "terrainPhysics" }],
     ["create_map", { id: "map_trap_room", name: "덫 방", width: 20, height: 15 }],
     ["author_map_puzzle", { mapId: "map_trap_room", presetId: "lever_secret_passage", x: 10, y: 7 }],
     ["create_map", { id: "map_trap_route", name: "덫 길", width: 20, height: 15 }],
@@ -207,6 +209,7 @@ const MAP_TOOLS_NOT_CALLED: Readonly<Record<string, string>> = {
   edit_world_terrain: "월드맵 빌드가 필요하다",
   derive_world_variant: "월드맵이 필요하다",
   link_world_entrance: "월드맵이 필요하다",
+  author_world_map: "맵 하나를 통째로 새로 까는 월드맵 전용 도구 — 시공은 authorWorldMap 시험이 본다",
   build_sheer_terrain: "깎아지른 지형 그림(setSheerArt)을 시험이 넣어야 한다 — 시공은 streetWalkers 시험이 본다",
 };
 
@@ -365,7 +368,6 @@ describe("스토어와 공유하는 타일셋·업로드 자산 항목을 얼린
 
     const scripted: Record<string, unknown> = {
       edit_place: { patch: { mapId, set: { name: "시장 마을", size: "medium", floors: 1, features: ["plaza", "market stalls"] }, addAnchors: [{ zone: "광장", what: "우물", near: at }], variant: 1, dressing: 1 } },
-      draw_object: { object: { what: "시장 노점", mapId, at } },
       place_object: { mapId, objectId, at },
       dress_room: { mapId, at, purpose: "잡화점" },
       move_object: { mapId, edits: [{ at, to: { x: at.x + 1, y: at.y } }] },
@@ -389,7 +391,7 @@ describe("스토어와 공유하는 타일셋·업로드 자산 항목을 얼린
     expect(hits).toEqual([]);
     expect(watch.seen).toEqual([]);
     // 덫이 헛돌지 않는다: 장소가 섰고, 짓기·고치기·물건 동사가 다 불렸다.
-    for (const name of ["edit_place", "draw_object", "place_object", "dress_room", "move_object", "add_people", "add_event", "add_scene", "write_blueprint"]) expect(said.has(name), name).toBe(true);
+    for (const name of ["edit_place", "place_object", "dress_room", "move_object", "add_people", "add_event", "add_scene", "write_blueprint"]) expect(said.has(name), name).toBe(true);
     expect(called).toBeGreaterThanOrEqual(15);
     expectStoreEntriesUntouched();
   });

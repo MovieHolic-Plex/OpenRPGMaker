@@ -47,6 +47,13 @@ export function recordSmallTask(collection: SmallTaskCollection, id: string): HT
   return smallTaskButton(() => dbTarget(store.getCurrent(), collection, id));
 }
 
+/** ⌘K 「조수: 작은 일 맡기기」 — 캔버스 알약의 단추가 사라진 뒤(방향 C) 같은 창을 지금 맵·선택 이벤트로 연다. */
+export function openCanvasSmallTask(anchor: HTMLButtonElement): void {
+  const state = editorState.get();
+  openCapsule(anchor, mapTarget(store.getCurrent(), state.currentMapId, state.layer === "event" ? state.selectedEventId : null,
+    state.layer === "event" ? state.selectedEventPageId : null));
+}
+
 let dismiss: (() => void) | undefined;
 function smallTaskButton(readTarget: () => SmallTaskTarget | null): HTMLButtonElement {
   const button = el("button", { class: "small-task-trigger", dataset: { testid: "small-task-open" }, text: "조수에게 맡기기", attrs: { type: "button", "aria-haspopup": "dialog" } });
@@ -86,8 +93,21 @@ function openCapsule(anchor: HTMLButtonElement, target: SmallTaskTarget | null):
       box.style.marginLeft = `${Math.max(8, Math.min(bounds.width - box.offsetWidth - 8, r.left - bounds.left))}px`;
       return;
     }
+    const hasAnchorBox = r.width > 0 || r.height > 0;
+    if (!hasAnchorBox) {
+      // 안 D: 슬림 하단 바가 숨어 앵커 박스가 비어 있으면 캔버스 하단 중앙(없으면 뷰포트 하단 중앙)에 연다.
+      const hostRect = anchor.closest<HTMLElement>(".canvas-area")?.getBoundingClientRect();
+      const centerX = hostRect && hostRect.width > 0 ? (hostRect.left + hostRect.right) / 2 : innerWidth / 2;
+      const bottomY = hostRect && hostRect.height > 0 ? hostRect.bottom : innerHeight;
+      box.style.left = `${Math.max(8, Math.min(innerWidth - box.offsetWidth - 8, centerX - box.offsetWidth / 2))}px`;
+      box.style.top = `${Math.max(8, Math.min(innerHeight - box.offsetHeight - 8, bottomY - box.offsetHeight - 24))}px`;
+      return;
+    }
     box.style.left = `${Math.max(8, Math.min(innerWidth - box.offsetWidth - 8, r.left))}px`;
-    box.style.top = `${Math.max(8, Math.min(innerHeight - box.offsetHeight - 8, r.bottom + 6))}px`;
+    // 아래 한 줄 바(방향 C)처럼 화면 아래에 붙은 입구면 위로 연다.
+    const below = r.bottom + 6;
+    const top = below + box.offsetHeight + 8 > innerHeight ? r.top - box.offsetHeight - 6 : below;
+    box.style.top = `${Math.max(8, Math.min(innerHeight - box.offsetHeight - 8, top))}px`;
   };
   place();
   window.addEventListener("resize", place, { signal: owner.signal });

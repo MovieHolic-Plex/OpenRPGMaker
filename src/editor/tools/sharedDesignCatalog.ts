@@ -5,6 +5,7 @@
 //   생성 건물·집 외형·마을 소품 + 파이프라인이 뽑은 tiledata/*/shared-objects.json(가구·탈것·표지물 등), 생성기 scripts/content/build-shared-object-catalog.mjs) + 이 프로젝트 타일셋의 다른 구조 킷·
 //   도안 있는 타일 그룹 → stamp_object.
 import { isRetiredInteriorPlace, isRetiredInteriorTileset } from "@/project/retiredInteriorTilesets";
+import { isRetiredObject } from "@/project/retiredObjects";
 import catalog from "@/assets/sharedObjectCatalog.json" with { type: "json" };
 import { describeStairContract, stairContractOf } from "@/project/stairs/contract";
 import { REGION_REFERENCES, PLACE_REFERENCES } from "@/project/regionReferences";
@@ -117,12 +118,19 @@ export function sharedPlaces(): SharedPlaceEntry[] {
 const coveredKit = (kitId: string) => kitId.startsWith("dewbank:");
 const coveredGroup = (groupId: string) => groupId.startsWith("bare-trees:") || groupId.startsWith("climate-terrain:") || groupId.startsWith("atlas-vehicles:");
 
+const isRetiredCatalogPiece = (tilesetId: string, pieceId: string): boolean =>
+  tilesetId === "wizarding_world" && isRetiredObject(tilesetId, pieceId);
+
 function kitObjects(tileset: TilesetDef): SharedObjectEntry[] {
-  return (tileset.structureKits ?? []).filter(kit => kit.kind === "section" && !coveredKit(kit.id) && !kit.ai?.supersededBy).map(kit => {
+  return (tileset.structureKits ?? []).filter(kit => kit.kind === "section" && !coveredKit(kit.id) && !kit.ai?.supersededBy && !isRetiredCatalogPiece(tileset.id, kit.id)).map(kit => {
     const label = `${kit.id} ${kit.name}`;
     const extra = [
       ...(/분수|우물|수반|fountain|well/iu.test(label) ? ["분수", "분수대", "우물", "fountain"] : []),
       ...(/벤치|긴의자|bench/iu.test(label) ? ["벤치", "의자", "bench"] : []),
+      ...(/초가|thatch|minka|hut|오두막|농가/iu.test(label) ? ["초가", "초가집", "오두막", "thatch", "hut"] : []),
+      ...(/기와|한옥|giwa|hanok/iu.test(label) ? ["기와집", "한옥", "hanok"] : []),
+      ...(/꽃|화단|flower|garden/iu.test(label) ? ["꽃밭", "화단", "정원", "flower"] : []),
+      ...(/울타리|담장|fence|hedge/iu.test(label) ? ["울타리", "담장", "fence"] : []),
     ];
     const stair = stairContractOf(tileset.id, kit as { id: string });
     return {
@@ -134,7 +142,7 @@ function kitObjects(tileset: TilesetDef): SharedObjectEntry[] {
 }
 
 function groupObjects(tileset: TilesetDef): SharedObjectEntry[] {
-  return (tileset.tileGroups ?? []).filter(group => group.previewMap && group.previewMap.width > 0 && !coveredGroup(group.id)).map(group => ({
+  return (tileset.tileGroups ?? []).filter(group => group.previewMap && group.previewMap.width > 0 && !coveredGroup(group.id) && !isRetiredCatalogPiece(tileset.id, group.id)).map(group => ({
     id: `group:${tileset.id}/${group.id}`, kind: "object" as const, name: group.name || group.id, category: "project-group" as const, tilesetId: tileset.id,
     width: group.previewMap!.width, height: group.previewMap!.height, tags: [tileset.name, group.role ?? ""].filter(Boolean),
     use: `stamp_object({objectId:'group:${tileset.id}/${group.id}', mapId, x, y}) — 그룹 도안 그대로`,

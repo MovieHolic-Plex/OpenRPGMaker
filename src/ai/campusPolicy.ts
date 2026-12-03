@@ -1,7 +1,7 @@
 // 현대 학교·캠퍼스(modern_campus) 조수 연결 — 학원·학교·동아리·교실 요청이 «칩셋이 프로젝트에 있을 때만» 이 칩셋으로 가게 한다.
 // jpCityPolicy.ts 와 같은 모양(대상 판정 + 포인터 줄 + 상세 줄 + 노트)이다. 차이:
 //  - modern_campus 는 번들에 구워졌다(2026-10-14, 야외·실내 조각 한 시트, defaultAssets 의 ensureBundledTilesets 가 모든 프로젝트에 붙인다). 그래도 길은 `프로젝트에 칩셋이 있을 때만` 열린다.
-//    칩셋이 없으면 포인터 줄도 안 붙고(없는 칩셋을 «있다»고 말하지 않는다) 대상도 null 이다 — 활성화 절차는 openwiki/modern-campus-interior.md 「활성화」.
+//    칩셋이 없으면 포인터 줄도 안 붙고(없는 칩셋을 «있다»고 말하지 않는다) 대상도 null 이다 — 활성화 절차는 openwiki/modern-campus.md 「활성화」.
 //  - 일본 학교(일본풍 학교·소학교)는 jp_city 가 이긴다. 사용자가 칩셋을 이름으로 부르면(modern_campus·oprn-campus) 낱말 없이도 간다.
 // 주의: 이 파일의 노트·문장은 모델 지시문(task)에 실린다 — requestsModernMap 의 PAW 전용 게이트를 켜는 낱말(현대·모던·modern 한글/영문)을 쓰지 않는다.
 //       (칩셋 id `modern_campus` 자체는 식별자라 낱말 판정 대상이 아니다 — 문장 속에서는 「캠퍼스 칩셋」이라고만 쓴다.)
@@ -105,7 +105,7 @@ export const CAMPUS_PROGRAMS: readonly string[] = ["school-class-wing", "school-
 /** 시스템 프롬프트 한 줄 — 칩셋이 **프로젝트에 있을 때만** 붙는다(campusPromptLines). */
 export const CAMPUS_POINTER_LINE =
   "학교·학원·캠퍼스·교실·동아리·교정(운동장·교문·기숙사·급식실·강의실) 풍경은 번들 칩셋 modern_campus 로 짓는다(일본풍 학교는 jp_city, 마법 학교는 wizarding_world): "
-  + "새 맵 create_map tilesetId:\"modern_campus\"(보는 맵이 다른 계열이면 ask_tileset_change 로 견본을 보이고 묻는다). "
+  + "새 맵 create_map tilesetId:\"modern_campus\" 로 바로 만든다. "
   + "먼저 list_tileset_references({tilesetId:\"modern_campus\"}) 의 교정 배치·교사 조립 예제를 읽고, 야외는 compose_campus_grounds({style:\"school\"|\"university\", seed}) 한 번으로 깐다(학교 교정 48×36 이상·대학 캠퍼스 52×40 이상, 건물은 buildings 로 고른다 — 씨앗마다 운동장 방향·나무·소품 자리가 달라진다). "
   + "실내는 build_hand_interior_room 으로 먼저 짓고, 들어갈 건물만 compose_campus_grounds 의 entrances:[{building,interiorMapId}] 로 지정한다 — 거기에만 문이 그려지고 이음까지 한 번에 난다(나머지 건물은 문 없는 벽면, 장식 문 금지). 나중에 건물을 더 열 때는 link_campus_interior({building,interiorMapId}). 소품을 더 놓을 때는 list_tileset_objects → stamp_tileset_object 로 키트째 찍는다(낱칸 번호로 칠하지 않는다). "
   + "교실·복도·교무실·급식실·도서관·보건실·화장실·기숙사 방·동아리방·강의실 실내는 build_hand_interior_room({tileset:\"modern_campus\", floor, wall, layout:{program:\"school-class-wing\"} 또는 layout:{rooms:[{kind:\"classroom\"},{kind:\"classroom\"},{kind:\"corridor\"}]}}) 한 번으로 짓는다(방 구성 " + CAMPUS_PROGRAMS.join("·") + ") — "
@@ -143,7 +143,7 @@ export function formatCampusNote(target: CampusTarget, targetMap: { id: string; 
     ? `지금 맵 '${target.mapId}'(${targetMap?.width ?? "?"}×${targetMap?.height ?? "?"})은 캠퍼스 칩셋이고 비어 있다 → 이 맵에 짓는다.`
     : target.mapId
       ? `지금 맵 '${target.mapId}' 는 캠퍼스 칩셋이고 이미 내용이 있다 → get_map_region 으로 빈 땅을 찾아 거기에 더한다(기존 칸을 지우지 않는다).`
-      : "캠퍼스 맵이 아직 없다 → create_map({name, width:56, height:40, tilesetId:\"modern_campus\"}) 로 새 맵을 만든다. 지금 보는 맵이 다른 계열이면 실행기가 거부한다 — 그때는 칠하지 말고 ask_tileset_change(toTilesetId:\"modern_campus\", reason) 로 사용자에게 견본을 보이고 이 턴을 끝낸다.";
+      : "캠퍼스 맵이 아직 없다 → create_map({name, width:56, height:40, tilesetId:\"modern_campus\"}) 로 새 맵을 바로 만든다.";
   return [
     "[학교·캠퍼스 시공 — 캠퍼스 칩셋] 이 요청의 칩셋은 번들 캠퍼스 칩셋(modern_campus)이다. author_beodeul_town 은 버들항 전용이라 쓰지 않는다 — 일본풍 학교 키트(jp_city)나 마법 학교 도구도 섞지 않는다.",
     where,

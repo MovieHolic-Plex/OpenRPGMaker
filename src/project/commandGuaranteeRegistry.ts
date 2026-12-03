@@ -118,6 +118,24 @@ export const COMMAND_GUARANTEES = {
   wait: guarantee("controlFlow", { ...playerPause, support: troopFull }),
   inputWait: guarantee("dialogue", { ...playerPause, support: troopFull }),
   inputNumber: guarantee("dialogue", playerPause),
+  inputText: guarantee("dialogue", { ...playerPause, quick: true, ...mapCommonFull }),
+  readDocument: guarantee("dialogue", { ...playerPause, quick: true, ...mapCommonFull }),
+  actionGauge: guarantee("dialogue", { ...playerPause, quick: true, ...mapCommonFull }),
+  speechBubble: guarantee("dialogue", {
+    executionOwner: "player",
+    completion: "conditionalPause",
+    quick: true,
+    ...mapCommonFull,
+  }),
+  inspectHotspot: guarantee("dialogue", { ...playerPause, quick: true, ...mapCommonFull }),
+  combinationLock: guarantee("dialogue", { ...playerPause, quick: true, ...mapCommonFull }),
+  radialChoiceWheel: guarantee("dialogue", { ...playerPause, quick: true, ...mapCommonFull }),
+  toastNotification: guarantee("dialogue", {
+    executionOwner: "player",
+    completion: "conditionalPause",
+    quick: true,
+    ...mapCommonFull,
+  }),
   // label/gotoLabel/loop/breakLoop: battleEvents.ts pc 기반 프레임 머신이 페이지 로컬로
   // 실제 실행(Step 3 2026-08-20). 라벨 탐색은 맵 gotoLabel(stack.ts)과 동형(활성 프레임 스택).
   label: guarantee("controlFlow", { support: troopFull }),
@@ -126,6 +144,7 @@ export const COMMAND_GUARANTEES = {
   breakLoop: guarantee("controlFlow", { support: troopFull }),
   setSwitch: guarantee("state", { quick: true, support: troopFull }),
   setVariable: guarantee("state", { quick: true, support: troopFull }),
+  setStringVariable: guarantee("state", { quick: true, ...mapCommonFull }),
   // timer: battleEvents.ts 가 배틀 이벤트 timers state 를 실제 변경(Step 3, write-back 포함).
   timer: guarantee("time", { ...playerPause, quick: true, support: troopFull }),
   advanceTime: guarantee("time", { ...playerPause, direct: false, quick: true, support: scopedPartial }),
@@ -138,7 +157,31 @@ export const COMMAND_GUARANTEES = {
     quick: true,
   }),
   moveEvent: guarantee("map", { ...playerPause, quick: true }),
-  setEventGraphicPattern: guarantee("map", { ...playerPause, direct: false, ...mapCommonFull }),
+  pushPullObject: guarantee("map", {
+    executionOwner: "player",
+    completion: "conditionalPause",
+    quick: true,
+    ...mapCommonFull,
+  }),
+  characterLeap: guarantee("map", {
+    executionOwner: "player",
+    completion: "conditionalPause",
+    quick: true,
+    ...mapCommonFull,
+  }),
+  throwProjectile: guarantee("map", {
+    executionOwner: "player",
+    completion: "conditionalPause",
+    quick: true,
+    ...mapCommonFull,
+  }),
+  visionCone: guarantee("map", {
+    executionOwner: "player",
+    completion: "continue",
+    quick: true,
+    ...mapCommonFull,
+  }),
+  setEventGraphicPattern: guarantee("map", { ...playerPause, ...mapCommonFull }),
   changeTile: guarantee("map", playerPause),
   callCommonEvent: guarantee("controlFlow", { support: troopFull }),
   callMapEvent: guarantee("controlFlow", { direct: false, support: scopedPartial }),
@@ -224,6 +267,41 @@ export const COMMAND_GUARANTEES = {
   showAnimation: guarantee("media", { ...playerPause, quick: true, support: troopFull }),
   // showEmote: 슬이 정수리 스프라이트를 띄우고 직시 재개한다(대기 없음).
   showEmote: guarantee("media", { ...playerPause, quick: true }),
+  floatingText: guarantee("media", {
+    executionOwner: "player",
+    completion: "conditionalPause",
+    quick: true,
+    support: { map: "full", common: "full", troop: "partial" },
+  }),
+  locationBanner: guarantee("media", {
+    executionOwner: "player",
+    completion: "conditionalPause",
+    quick: true,
+    ...mapCommonFull,
+  }),
+  impactFrame: guarantee("media", {
+    executionOwner: "player",
+    completion: "conditionalPause",
+    quick: true,
+    ...mapCommonFull,
+  }),
+  bossIntroCard: guarantee("media", {
+    executionOwner: "player",
+    completion: "conditionalPause",
+    quick: true,
+    ...mapCommonFull,
+  }),
+  scrollingText: guarantee("media", {
+    ...playerPause,
+    quick: true,
+    ...mapCommonFull,
+  }),
+  crisisCountdown: guarantee("media", {
+    executionOwner: "player",
+    completion: "continue",
+    quick: true,
+    ...mapCommonFull,
+  }),
   showPicture: guarantee("media", { ...playerPause, quick: true }),
   erasePicture: guarantee("media", playerPause),
   // playAudio/stopAudio: battleEvents.ts 가 호스트 오디오 콜백으로 실제 실행(troop-full).
@@ -283,9 +361,8 @@ export const COMMAND_GUARANTEES = {
   // 스냅샷에 실제 기록하고 전투 종료 시 세션에 되돌려 쓴다(troop-full, Step 2 2026-08-20).
   // map/common 도 commandCatalog.ts 가 셀프 스위치를 실제로 기록한다(full). troop 저작 표면은 개별 선언.
   setSelfSwitch: guarantee("state", {
-    direct: false,
+    quick: true,
     troopAuthoring: true,
-    indirectAuthoring: true,
     support: { map: "full", common: "full", troop: "full" },
   }),
   m2Command: guarantee("compatibility", {

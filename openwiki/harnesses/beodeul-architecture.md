@@ -8,7 +8,7 @@
 
 사용자가 다른 2D 게임의 건물 형태 연구를 모두 반영하라고 요청했다. 기존 `beodeul_architecture` 여섯 집과 city 시트는 유지하며, 같은 하네스의 `forms.py`가 별도 `beodeul_forms` 시트를 만든다. seed.structuralFamilies = long/narrow/wing/inn/smithy/warehouse. 원본 도트를 1:1 조립하고 창문 일부/기초/짧은 그림자만 직접 저작한다. 폭/높이/용마루 방향/별채 처마/현관/작업장/하역 차양을 구분한다.
 
-build는 기존 하네스 빌드 다음에 새 구조를 패킹한다. validate는 source 시트 해시, 여섯 구조 전체 픽셀/시트 재조립/단일 entrance 메타를 검사한다. review는 `qa-runs/harnesses/beodeul-architecture/structural-families-review.png`를 원본의 정확한 3배로 만든다. 실제 도안과 마을 그림을 열어 입구·지붕 조립 접점·벽 콘셉트를 확인해야 한다. 단일 entrance 메타 자체는 눈으로 보이는 중복 문 제거의 근거가 아니다.
+build는 기존 하네스 빌드 다음에 새 구조를 패킹한다. validate는 source 시트 해시, 여섯 구조 전체 픽셀/시트 재조립/단일 entrance 메타를 검사한다. review는 실행 산출물(gitignore)인 `qa-runs/harnesses/beodeul-architecture/structural-families-review.png`를 원본의 정확한 3배로 만든다. 실제 도안과 마을 그림을 열어 입구·지붕 조립 접점·벽 콘셉트를 확인해야 한다. 단일 entrance 메타 자체는 눈으로 보이는 중복 문 제거의 근거가 아니다.
 
 source 16px/16열/544칸, `src/assets/beodeulFormsCatalog.json`, `public/assets/beodeul-forms/chipset.png`. `createBeodeulFormsTileset`은 본체6/그림자6/기초6 키트를 만든다. `ensureBeodeulForms`는 새/기존 city에 이식과 번들 참고문서를 추가한다. `scripts/content/lib/beodeul-forms-village.mts` + `author-beodeul-forms.mts`가 새 50×50 지도 16동/다리2/모든 문앞 도로 경로를 만든다. 외장 마을이며 시설 기능/실내/문 전이는 별도다. 자료 원본 `tiledata/beodeul-forms`, 준비 스크립트 `prepare-beodeul-forms-references.mts`, 저장/재로드 근거 `verify-shots/beodeul-forms`.
 

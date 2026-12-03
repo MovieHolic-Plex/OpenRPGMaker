@@ -46,12 +46,13 @@ const FS_HUMAN_ART_16: readonly { readonly from: string; readonly to: string }[]
   { from: "charset-battler-actor1-3", to: "generated-enemy-sarah" },
   { from: "charset-battler-people3-7", to: "generated-enemy-inq-spearman" },
   { from: "charset-battler-actor3-1", to: "generated-enemy-flagellant" },
-  { from: "charset-battler-actor3-2", to: "generated-enemy-bandit-mask" },
+  { from: "charset-battler-actor3-2", to: "generated-enemy-cult-fanatic" },
   { from: "charset-battler-actor2-0", to: "generated-enemy-bandit-mask" },
   { from: "charset-battler-actor1-6", to: "generated-enemy-cult-preacher" },
   { from: "charset-battler-people4-4", to: "generated-enemy-flagellant" },
   { from: "charset-battler-actor2-3", to: "generated-enemy-inq-soldier" },
   { from: "charset-battler-actor4-2", to: "generated-enemy-inq-spearman" },
+  { from: "charset-battler-fs-valen", to: "generated-enemy-valen" },
 ];
 
 export function applyFallenMonsterArt16(project: Project): void {

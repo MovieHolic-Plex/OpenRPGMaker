@@ -35,9 +35,9 @@
 /* 영역을 모를 때(도구가 아직 칸을 만지지 않은 구간)는 지도 왼쪽 위에 이름표만 쌓는다. */
 .ai-map-region.is-cornered { position: static; display: inline-flex; border: 0; background: none; box-shadow: none; animation: none; margin: 0 6px 6px 0; }
 .ai-map-region.is-cornered .ai-map-region-tag { position: static; margin: 0; border-radius: 6px; max-width: 320px; }
-.ai-map-presence:has(.is-cornered) { display: flex; flex-wrap: wrap; align-content: flex-start; padding: 10px 12px 0 56px; }
-.ai-map-presence:has(.is-cornered) .ai-map-region:not(.is-cornered) { position: absolute; }
-@keyframes ai-presence-pulse { 50% { background: color-mix(in srgb, var(--tone) 18%, transparent); } }
+.ai-map-presence.has-cornered { display: flex; flex-wrap: wrap; align-content: flex-start; padding: 10px 12px 0 56px; }
+.ai-map-presence.has-cornered .ai-map-region:not(.is-cornered) { position: absolute; }
+@keyframes ai-presence-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.72; } }
 
 /* ── 지도 아래 상태 줄 ── */
 .ai-status-bar { position: fixed; z-index: var(--z-popover, 60); display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 8px 6px 10px; box-sizing: border-box; background: color-mix(in srgb, var(--bg-raised, #fff) 97%, transparent); border: 1px solid var(--border-default); border-radius: 12px; box-shadow: var(--shadow-pop, 0 6px 24px rgba(20, 30, 60, .22)); color: var(--text-1); font-size: 13px; }
@@ -60,8 +60,8 @@
 .ai-status-dot[data-state="review"] { background: var(--warning, #d9840d) !important; }
 .ai-status-dot[data-state="failed"] { background: var(--danger, #d92d20) !important; }
 .ai-status-dot[data-state="waiting"] { background: var(--text-3) !important; }
-.ai-status-dot.is-pulse { animation: ai-status-dot-pulse 1.4s ease-in-out infinite; }
-@keyframes ai-status-dot-pulse { 50% { opacity: .35; } }
+.ai-status-dot.is-pulse { animation: ai-status-dot-pulse 1.4s ease-in-out infinite; will-change: opacity; contain: strict; }
+@keyframes ai-status-dot-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 .ai-status-elapsed { color: var(--text-3); font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ai-status-btn { padding: 5px 10px; border: 1px solid var(--border-default); border-radius: var(--radius-s, 6px); background: var(--bg-raised, #fff); color: var(--text-1); font: 13px var(--font-ui); cursor: pointer; white-space: nowrap; }
 .ai-status-btn:hover { background: var(--bg-inset); }
@@ -217,7 +217,7 @@ html:not([data-ai-activity-level="detail"]):not([data-ai-activity-level="trace"]
 /* 진행 중인 카드에서도 「중지」가 보인다 — 지도 아래 상태 줄의 「■ 멈춤」이 접힌 뒤의 유일한 대화 쪽 중지. */
 .ai-work-inline.has-activity[data-state="running"] > .ai-work-inline-head[aria-expanded] ~ .ai-work-inline-actions { display: flex; margin-top: 8px; }
 /* 간단히 보기에서 실패 원인은 한 번만 — 기록 줄에 원인이 이미 있으면 카드 아래쪽 빨간 되풀이 줄은 접는다. 자세히 보기는 그대로. */
-html:not([data-ai-activity-level="detail"]):not([data-ai-activity-level="trace"]) .ai-work-inline:has(.ai-activity-entry.is-error) .ai-team-error { display: none; }
+html:not([data-ai-activity-level="detail"]):not([data-ai-activity-level="trace"]) .ai-work-inline.has-activity-error .ai-team-error { display: none; }
 .ai-work-inline-undone { color: var(--text-2); font-size: var(--font-size-sm); align-self: center; }
 .ai-work-inline[data-undone="1"] { opacity: 0.8; }
 /* 검토·초안 상태의 상자와 이름표는 도크 상태와 무관하게 늘 보인다 — 드래그로 시킨 영역의 「확인 입구」다(2026-10-16).
@@ -287,3 +287,184 @@ html:not([data-ai-activity-level="detail"]):not([data-ai-activity-level="trace"]
 .ai-status-job-acts { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
 .ai-status-job-acts:empty { display: none; }
 @media (prefers-reduced-motion: reduce) { .ai-status-dot.is-pulse, .ai-map-region.is-pulse, .ai-status-pop-pulse.is-pulse, .ai-status-spinner { animation: none; } }
+
+/* 방향 C(2026-11-30, 시안 mock-C-working): 지도 위 표시는 「◌ 집 짓는 중」 한 조각이다.
+   번호·이름·펼침 화살표는 누르면 뜨는 작업 팝오버가 말한다(그 DOM 은 그대로 있다). 조각은 상자 위에 떠 있고 상자는 점선. */
+body.has-canvas-command-bar .ai-map-region:not(.is-cornered) { border-style: dashed; border-width: 1.5px; }
+body.has-canvas-command-bar .ai-map-region:not(.is-cornered) .ai-map-region-tag { top: -32px; height: 24px; padding: 0 10px 0 7px; border-radius: 12px; gap: 6px; box-shadow: 0 4px 12px color-mix(in srgb, var(--tone) 35%, transparent); }
+body.has-canvas-command-bar .ai-map-region-tag .ai-map-region-dot,
+body.has-canvas-command-bar .ai-map-region-tag b,
+body.has-canvas-command-bar .ai-map-region-tag .ai-map-region-sep,
+body.has-canvas-command-bar .ai-map-region-tag .ai-status-map-caret { display: none; }
+body.has-canvas-command-bar .ai-map-region-tag::before { content: ""; flex: none; width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; border: 2px solid color-mix(in srgb, #fff 35%, transparent); border-top-color: #fff; }
+body.has-canvas-command-bar .ai-map-region[data-state="working"] .ai-map-region-tag::before { animation: ai-presence-tag-spin 0.9s linear infinite; will-change: transform; }
+@keyframes ai-presence-tag-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { body.has-canvas-command-bar .ai-map-region-tag::before { animation: none; } }
+
+/* ── 맵 캔버스 왼쪽 위 병렬 AI 아이콘 도크(aiMapPresence) ──
+   한 맵에서 여러 AI 가 동시에 일할 때 작업별 색·상태 점/스피너 아이콘을 최대 4개(+N) 나란히 띄운다.
+   누르면 해당 AI 의 공용 작업 상세 팝오버(.ai-status-pop)를 열고, 넘치면 작업 목록을 연다. */
+.ai-status-map-corner-hidden.is-cornered { display: none; }
+.ai-status-map-dock {
+  position: absolute; left: 14px; top: 12px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-raised) 92%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-pop);
+  pointer-events: auto;
+  transition: left 140ms ease;
+}
+.ai-status-map-dock[hidden] { display: none; }
+.ai-status-map-dock[data-offset="minimap"] { left: 234px; }
+.ai-status-map-icon {
+  --tone: var(--tone-0);
+  position: relative; flex: 0 0 auto;
+  display: grid; place-items: center;
+  width: 26px; height: 26px; padding: 0; margin: 0; box-sizing: border-box;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--tone) 42%, transparent);
+  background: color-mix(in srgb, var(--tone) 13%, var(--bg-raised));
+  color: var(--tone);
+  cursor: pointer; appearance: none;
+  transition: transform 120ms ease, border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease;
+}
+.ai-status-map-icon[data-tone="1"] { --tone: var(--tone-1); }
+.ai-status-map-icon[data-tone="2"] { --tone: var(--tone-2); }
+.ai-status-map-icon[data-tone="3"] { --tone: var(--tone-3); }
+.ai-status-map-icon[data-state="review"] { --tone: var(--warning); background: var(--tone); border-color: var(--tone); color: var(--on-accent); }
+.ai-status-map-icon[data-state="failed"] { --tone: var(--danger); background: var(--tone); border-color: var(--tone); color: var(--on-accent); }
+.ai-status-map-icon[data-state="draft"] { background: color-mix(in srgb, var(--tone) 18%, var(--bg-raised)); border-color: var(--tone); }
+.ai-status-map-icon:hover { transform: translateY(-1px); border-color: var(--tone); box-shadow: 0 2px 8px color-mix(in srgb, var(--tone) 26%, transparent); }
+.ai-status-map-icon:focus-visible { outline: var(--focus-outline); outline-offset: 2px; }
+.ai-status-map-icon[aria-expanded="true"] { border-color: var(--tone); box-shadow: 0 0 0 2px color-mix(in srgb, var(--tone) 34%, transparent); }
+.ai-status-map-icon-glyph {
+  position: relative; display: grid; place-items: center;
+  width: 14px; height: 14px; box-sizing: border-box;
+  font: 700 11px/1 var(--font-ui);
+}
+.ai-status-map-icon[data-state="working"] .ai-status-map-icon-glyph {
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--tone) 26%, transparent);
+  border-top-color: var(--tone);
+  animation: ai-presence-tag-spin 0.9s linear infinite;
+  will-change: transform;
+  contain: layout style;
+}
+.ai-status-map-icon[data-state="working"] .ai-status-map-icon-glyph::after {
+  content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--tone);
+}
+.ai-status-map-icon[data-state="waiting"] .ai-status-map-icon-glyph {
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 1.5px dashed var(--tone);
+  animation: ai-status-dot-pulse 1.6s ease-in-out infinite;
+  will-change: opacity;
+  contain: layout style;
+}
+.ai-status-map-more {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  height: 24px; min-width: 26px; padding: 0 7px; margin: 0; box-sizing: border-box;
+  border: 1px solid var(--border-default); border-radius: 999px;
+  background: var(--bg-inset); color: var(--text-2);
+  font: 700 11.5px/1 var(--font-ui); font-variant-numeric: tabular-nums;
+  cursor: pointer; appearance: none;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.ai-status-map-more:hover { background: var(--bg-raised); color: var(--text-1); border-color: var(--text-3); }
+.ai-status-map-more:focus-visible { outline: var(--focus-outline); outline-offset: 2px; }
+.ai-status-map-more[data-attention="true"] {
+  border-color: color-mix(in srgb, var(--warning) 55%, transparent);
+  background: var(--warning-muted);
+  color: var(--warning);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-status-map-icon[data-state="working"] .ai-status-map-icon-glyph,
+  .ai-status-map-icon[data-state="waiting"] .ai-status-map-icon-glyph { animation: none; }
+}
+
+/* ── 리드 오케스트레이터 위임·보고 카드 & 워커 → 리드 복귀 띠 ── */
+.ai-status-back-to-lead {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 6px 10px; border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-inset); font: 600 12px/1.3 var(--font-ui); color: var(--text-2);
+}
+.ai-status-back-to-lead[hidden] { display: none; }
+.ai-status-back-to-lead-btn {
+  display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px;
+  border: 1px solid var(--border-default); border-radius: 999px;
+  background: var(--bg-raised); color: var(--accent);
+  font: 600 12px/1.3 var(--font-ui); cursor: pointer;
+}
+.ai-status-back-to-lead-btn:hover { background: var(--accent-muted); border-color: var(--accent); }
+.ai-status-back-to-lead-btn:focus-visible { outline: var(--focus-outline); }
+.ai-status-lead-card {
+  display: grid; gap: 3px; margin: 0; padding: 5px 8px;
+  border: 1px solid transparent; border-radius: 7px;
+  background: color-mix(in srgb, var(--bg-inset) 65%, transparent);
+  color: var(--text-1); font-size: 12px;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+.ai-status-lead-card + .ai-status-lead-card { margin-top: -8px; }
+.ai-status-lead-card:hover { background: var(--bg-inset); border-color: var(--border-subtle); }
+.ai-status-lead-card[data-state="review"] {
+  background: color-mix(in srgb, var(--warning-muted) 60%, transparent);
+  border-color: color-mix(in srgb, var(--warning) 28%, transparent);
+}
+.ai-status-lead-card[data-state="failed"] {
+  background: color-mix(in srgb, var(--danger-muted) 60%, transparent);
+  border-color: color-mix(in srgb, var(--danger) 28%, transparent);
+}
+.ai-status-lead-card[data-state="cancelled"] { opacity: .68; }
+.ai-status-lead-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.ai-status-lead-dot {
+  width: 6px; height: 6px; border-radius: 50%; flex: 0 0 auto; background: var(--accent);
+}
+.ai-status-lead-card[data-state="running"] .ai-status-lead-dot {
+  animation: ai-status-dot-pulse 1.5s ease-in-out infinite;
+}
+.ai-status-lead-card[data-state="done"] .ai-status-lead-dot { background: var(--success); }
+.ai-status-lead-card[data-state="review"] .ai-status-lead-dot { background: var(--warning); }
+.ai-status-lead-card[data-state="failed"] .ai-status-lead-dot { background: var(--danger); }
+.ai-status-lead-card[data-state="cancelled"] .ai-status-lead-dot { background: var(--text-3); }
+.ai-status-lead-title {
+  font-weight: 500; font-size: 12px; color: var(--text-1);
+  flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.ai-status-lead-scope {
+  flex: 0 1 auto; max-width: 88px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding: 0; border: 0; background: transparent; color: var(--text-3); font-size: 11px; font-weight: 500;
+}
+.ai-status-lead-scope.is-clickable { cursor: pointer; font-family: inherit; }
+.ai-status-lead-scope.is-clickable:hover { color: var(--accent); text-decoration: underline; }
+.ai-status-lead-badge {
+  flex: 0 0 auto; padding: 0 2px;
+  color: var(--text-3); font-size: 11px; font-weight: 500;
+}
+.ai-status-lead-card[data-state="running"] .ai-status-lead-badge { color: var(--accent); }
+.ai-status-lead-card[data-state="done"] .ai-status-lead-badge { color: var(--success); }
+.ai-status-lead-card[data-state="review"] .ai-status-lead-badge { color: var(--warning); font-weight: 600; }
+.ai-status-lead-card[data-state="failed"] .ai-status-lead-badge { color: var(--danger); font-weight: 600; }
+.ai-status-lead-card[data-state="cancelled"] .ai-status-lead-badge { color: var(--text-3); }
+.ai-status-lead-detail { margin: 0; padding-left: 12px; color: var(--text-2); font-size: 11.5px; line-height: 1.4; overflow-wrap: anywhere; }
+.ai-status-lead-detail[hidden] { display: none; }
+.ai-status-lead-actions { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 2px; }
+.ai-status-btn.is-compact { padding: 1px 6px; font-size: 10.5px; border-radius: 5px; }
+.ai-status-btn.is-lead-ghost {
+  border-color: transparent; background: transparent; color: var(--text-3);
+  padding: 1px 5px; font-size: 11px; font-weight: 500;
+}
+.ai-status-btn.is-lead-ghost:hover { background: var(--bg-hover); color: var(--text-1); }
+.ai-status-btn.is-lead-ghost.is-stop:hover { color: var(--danger); }
+.ai-status-lead-thinking {
+  display: inline-flex; align-items: center; gap: 7px; margin: 0; padding: 2px 4px;
+  color: var(--text-3); font-size: 12px; line-height: 1.4;
+}
+.ai-status-lead-thinking-dot {
+  width: 6px; height: 6px; border-radius: 50%; flex: 0 0 auto; background: var(--accent);
+  animation: ai-status-dot-pulse 1.4s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-status-lead-card[data-state="running"] .ai-status-lead-dot,
+  .ai-status-lead-thinking-dot { animation: none; }
+}

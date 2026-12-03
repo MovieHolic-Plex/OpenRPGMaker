@@ -1,0 +1,257 @@
+[
+  {
+    "id": "oz-ter-alley-asphalt",
+    "name": "음산한 골목 젖은 아스팔트 바닥",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "occult-zombie",
+      "terrain",
+      "asphalt",
+      "alley",
+      "wet"
+    ],
+    "description": "빗물 웅덩이와 미세 균열이 얽힌 음산한 뒷골목 젖은 아스팔트 바닥"
+  },
+  {
+    "id": "oz-ter-quarantine-pave",
+    "name": "격리 구역 회색 보도블록 바닥",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "occult-zombie",
+      "terrain",
+      "pavement",
+      "quarantine",
+      "sidewalk"
+    ],
+    "description": "격리 통제선 아래 깔린 낡은 한국식 회색 인터로킹 보도블록 바닥"
+  },
+  {
+    "id": "oz-ter-shrine-earth",
+    "name": "무당집 뒷산 황토 마당 바닥",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "occult-zombie",
+      "terrain",
+      "earth",
+      "shrine",
+      "courtyard"
+    ],
+    "description": "비질 자국과 잔자갈이 남은 무당집 뒷산 다져진 황토 마당 바닥"
+  },
+  {
+    "id": "oz-ter-ward-tile",
+    "name": "폐병원 스산한 청회색 리놀륨 실내 타일",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "occult-zombie",
+      "terrain",
+      "indoor",
+      "hospital",
+      "linoleum"
+    ],
+    "description": "들것 바퀴 흔적이 스민 폐병원의 스산한 청회색 리놀륨 실내 바닥 타일"
+  },
+  {
+    "id": "oz-ter-shrine-wood",
+    "name": "신당 고목 마루 실내 바닥",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "occult-zombie",
+      "terrain",
+      "indoor",
+      "wood",
+      "shrine"
+    ],
+    "description": "세월의 결과 촛농 그을음이 밴 신당 고목 우물마루 실내 바닥"
+  },
+  {
+    "id": "oz-ter-stagnant-canal",
+    "name": "오염된 검푸른 배수로 물",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "passage": "blocked",
+    "tags": [
+      "occult-zombie",
+      "terrain",
+      "water",
+      "canal",
+      "blocked"
+    ],
+    "description": "탁한 물결이 고여 흐르지 않는 오염된 검푸른 방역 배수로 물"
+  },
+  {
+    "id": "oz-bld-abandoned-hospital",
+    "name": "폐쇄된 종합병원 본관",
+    "type": "building",
+    "w": 9,
+    "h": 9,
+    "signSlot": {
+      "dx": 2,
+      "dy": 6,
+      "w": 5,
+      "h": 1
+    },
+    "tags": [
+      "occult-zombie",
+      "building",
+      "hospital",
+      "quarantine",
+      "talisman",
+      "korean"
+    ],
+    "description": "판자로 못질된 병실 창문과 부적, 파란 옥상 물탱크, 에메랄드 의료 십자·심전도(ECG)·병상 픽토그램 간판이 있는 폐병원 본관"
+  },
+  {
+    "id": "oz-bld-shaman-shrine",
+    "name": "당산 신당 무당 점집",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "signSlot": {
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "occult-zombie",
+      "building",
+      "shaman",
+      "shrine",
+      "occult",
+      "korean"
+    ],
+    "description": "오방기 대나무 신장대와 청사초롱, 장독대, 황금 연꽃·삼족오·무구 방울 목각 현판이 걸린 기와 점집"
+  },
+  {
+    "id": "oz-bld-looted-mart",
+    "name": "약탈당한 동네 마트",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "signSlot": {
+      "dx": 1,
+      "dy": 3,
+      "w": 5,
+      "h": 1
+    },
+    "tags": [
+      "occult-zombie",
+      "building",
+      "mart",
+      "looted",
+      "zombie",
+      "korean"
+    ],
+    "description": "비틀려 반쯤 내려온 셔터와 깨진 통유리, 엎어진 쇼핑카트와 카트·사과·음료병 바구니 픽토그램 간판이 있는 약탈당한 동네 마트"
+  },
+  {
+    "id": "oz-bld-old-redbrick-villa",
+    "name": "부적 봉인된 적벽돌 다세대 빌라",
+    "type": "building",
+    "w": 6,
+    "h": 7,
+    "tags": [
+      "occult-zombie",
+      "building",
+      "villa",
+      "redbrick",
+      "talisman",
+      "korean"
+    ],
+    "description": "옥상 녹색 우레탄 방수층과 빨래줄, 전기 계량기함, 방범창, 한 세대 창문을 노란 부적으로 겹겹이 봉인한 낡은 한국 다세대 적벽돌 빌라"
+  },
+  {
+    "id": "oz-bld-military-checkpoint",
+    "name": "군 방역 격리구역 검문소",
+    "type": "structure",
+    "w": 7,
+    "h": 5,
+    "signSlot": {
+      "dx": 2,
+      "dy": 1,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "occult-zombie",
+      "structure",
+      "military",
+      "checkpoint",
+      "quarantine",
+      "korean"
+    ],
+    "description": "모래주머니 벙커와 위장막 초소, 차단봉, 생물재해(☣)·정지 팔각 방패 픽토그램 갠트리가 설치된 군 방역 검문소"
+  },
+  {
+    "id": "oz-bld-subway-shelter-entrance",
+    "name": "지하철 대피소 계단 입구",
+    "type": "structure",
+    "w": 5,
+    "h": 5,
+    "signSlot": {
+      "dx": 1,
+      "dy": 2,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "occult-zombie",
+      "structure",
+      "subway",
+      "shelter",
+      "quarantine",
+      "korean"
+    ],
+    "description": "모래주머니 바리케이드와 휴대용 발전기가 둘러싼 지하철 전동차·대피 방패·화살표 픽토그램 캐노피 계단 입구"
+  },
+  {
+    "id": "oz-bld-decon-medical-tent",
+    "name": "야전 제독 방역 에어텐트",
+    "type": "building",
+    "w": 6,
+    "h": 5,
+    "tags": [
+      "occult-zombie",
+      "building",
+      "tent",
+      "medical",
+      "decon",
+      "biohazard"
+    ],
+    "description": "공기주입식 방역 에어텐트와 외부 고압 산소통, 생물재해(☣)·제독 샤워 물방울·에메랄드 의료 십자 표식이 붙은 야전 진료소"
+  },
+  {
+    "id": "oz-bld-sealed-ancestral-祠",
+    "name": "금줄과 부적으로 봉인된 산속 폐사당",
+    "type": "building",
+    "w": 5,
+    "h": 5,
+    "tags": [
+      "occult-zombie",
+      "building",
+      "ancestral",
+      "shrine",
+      "talisman",
+      "sealed"
+    ],
+    "description": "이끼 낀 기와지붕 아래 사당 목문이 굵은 금줄과 수십 장의 노란 부적으로 겹겹이 봉인된 산속 폐사당"
+  }
+]

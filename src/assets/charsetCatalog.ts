@@ -12,8 +12,13 @@ import { HEROES_CHARSET_ASSETS } from "@/assets/heroesCharsets";
 import { FANTASY_PEOPLE_CHARSET_ASSETS } from "@/assets/fantasyPeopleCharsets";
 import { MODERN_CHARSET_ASSETS } from "@/assets/modernCharsets";
 import { SCARLOXY_PEOPLE_CHARSET_ASSETS } from "@/assets/scarloxyPeopleCharsets";
+import { UNDEAD_CHARSET_ASSETS } from "@/assets/undeadCharsets";
 import { WIZARDING_CHARSET_ASSETS } from "@/assets/wizardingCharsets";
+import { JOSEON_CHARSET_ASSETS } from "@/assets/joseonCharsets";
 import { FALLEN_MIRROR_CHARSET_ASSETS } from "@/assets/fallenMirrorCharsets";
+import { ACTOR_POSES_CHARSET_ASSETS } from "@/assets/actorPosesCharsets";
+import { GIANT_BOSS_CHARSET_ASSETS } from "@/assets/giantBossCharsets";
+import { GIANT_AIRSHIP_CHARSET_ASSETS } from "@/assets/giantAirshipCharsets";
 import type { UploadedAsset } from "@/project/types";
 import { uploadedAssetUrl } from "@/project/persistence/assetAccessors";
 
@@ -23,12 +28,15 @@ export const CHARSET_ASSETS: readonly EasyRpgCharsetAsset[] = [
   ...SCARLOXY_CHARSET_ASSETS,
   ...FARMING_ANIMAL_CHARSET_ASSETS,
   ...OPRN_MONSTER_CHARSET_ASSETS,
+  ...UNDEAD_CHARSET_ASSETS,
   ...HARNESS_MONSTER_CHARSET_ASSETS,
   ...WIZARDING_CHARSET_ASSETS,
+  ...JOSEON_CHARSET_ASSETS,
   ...HEROES_CHARSET_ASSETS,
   ...MODERN_CHARSET_ASSETS,
   ...SCARLOXY_PEOPLE_CHARSET_ASSETS,
   ...FALLEN_MIRROR_CHARSET_ASSETS,
+  ...ACTOR_POSES_CHARSET_ASSETS,
 ];
 
 /**
@@ -40,6 +48,9 @@ export interface CharsetPickerAsset {
   readonly path: string;
   readonly fileName: string;
   readonly group: string;
+  readonly cellWidth?: number;
+  readonly cellHeight?: number;
+  readonly occupiedSlots?: readonly number[];
 }
 
 /** uploaded charset 자산을 피커용 아이템으로 변환 */
@@ -54,7 +65,7 @@ function uploadedCharsetToPickerAsset(asset: UploadedAsset): CharsetPickerAsset 
 
 /**
  * 프로젝트 상태 기반 통합 캐릭터칩 목록.
- * 번들(EasyRPG RTP + Scarloxy + Farming) + 자료 보관함에서 업로드한 charset을 합친다.
+ * 번들(EasyRPG RTP + Scarloxy + Farming + 거대 보스 3×3) + 자료 보관함에서 업로드한 charset을 합친다.
  * NPC 그래픽 피커, 이벤트 커맨드 에디터 등 모든 charset 선택 UI가 이 함수를 사용한다.
  */
 export function projectCharsetAssets(project: {
@@ -63,7 +74,7 @@ export function projectCharsetAssets(project: {
   const uploadedCharsets = Object.values(project.assets.uploaded)
     .filter((asset) => asset.kind === "charset")
     .map(uploadedCharsetToPickerAsset);
-  return [...CHARSET_ASSETS, ...uploadedCharsets];
+  return [...CHARSET_ASSETS, ...GIANT_BOSS_CHARSET_ASSETS, ...GIANT_AIRSHIP_CHARSET_ASSETS, ...uploadedCharsets];
 }
 
 export function findCharsetAsset(idOrTextureKey: string): EasyRpgCharsetAsset | undefined {

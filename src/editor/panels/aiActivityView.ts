@@ -8,6 +8,7 @@ import { ACTIVITY_APPLIED_SUMMARY, ACTIVITY_APPLYING_SUMMARY, activityText, type
 import { activityArchiveFailed, readActivityArchive, retainActivityTrace } from "@/ai/activityTraceArchive";
 import { bindActivityLevel, createActivityLevelControl, getActivityLevel } from "./aiActivityPreference";
 import { toolBriefLabel, toolGroup, toolLabel } from "./aiToolLabels";
+import { isMapGestureActive, subscribeMapGesture } from "@/editor/mapGestureState";
 import { friendlyExecutionError, GENERIC_EXECUTION_ERROR } from "@/ai/piAgent/userFacingCopy";
 
 export interface ActivityView { root: HTMLElement; update(trace: ActivityTrace | undefined, actor?: string): void }
@@ -120,13 +121,84 @@ export function createActivityView(options: { archive?: boolean; historical?: bo
   } } });
   const controls = el("div", { class: "ai-activity-filters", children: [search, filter, actorFilter, latest, exportButton] });
   root.append(pipeline.root, meta, controls, more, columns, list, notice);
+  const setText = (node: HTMLElement, text: string): void => {
+    if (node.textContent === text) return;
+    const only = node.firstChild;
+    if (only && only.nodeType === 3 && only === node.lastChild) (only as Text).data = text;
+    else node.textContent = text;
+  };
+  let watchedDetails: HTMLDetailsElement | null = null;
+  let pendingRenderFrame = 0;
+  let pendingRenderTimer: ReturnType<typeof setTimeout> | null = null;
+  let lastRenderedAt = 0;
+  let gestureUnsub: (() => void) | null = null;
+  const onWatchedDetailsToggle = (): void => {
+    if (watchedDetails && watchedDetails.open) {
+      watchedDetails.removeEventListener("toggle", onWatchedDetailsToggle);
+      watchedDetails = null;
+      render();
+    }
+  };
+  const deferIfCollapsedOrHidden = (): boolean => {
+    if (!root.isConnected || typeof root.closest !== "function") return false;
+    const closed = root.closest("details:not([open])") as HTMLDetailsElement | null;
+    if (closed) {
+      if (watchedDetails !== closed) {
+        watchedDetails?.removeEventListener("toggle", onWatchedDetailsToggle);
+        watchedDetails = closed;
+        closed.addEventListener("toggle", onWatchedDetailsToggle);
+      }
+      return true;
+    }
+    if (root.parentElement?.closest("[hidden]")) return true;
+    return false;
+  };
+  const scheduleRender = (): void => {
+    if (root.isConnected && isMapGestureActive()) {
+      if (!gestureUnsub) {
+        gestureUnsub = subscribeMapGesture((on) => {
+          if (on) return;
+          gestureUnsub?.();
+          gestureUnsub = null;
+          scheduleRender();
+        });
+      }
+      return;
+    }
+    if (root.isConnected && typeof requestAnimationFrame === "function") {
+      if (pendingRenderFrame || pendingRenderTimer !== null) return;
+      const now = typeof performance !== "undefined" ? performance.now() : Date.now();
+      const wait = lastRenderedAt > 0 ? 120 - (now - lastRenderedAt) : 0;
+      const queueFrame = (): void => {
+        if (pendingRenderFrame) return;
+        pendingRenderFrame = requestAnimationFrame(() => {
+          pendingRenderFrame = 0;
+          if (root.isConnected && isMapGestureActive()) { scheduleRender(); return; }
+          lastRenderedAt = typeof performance !== "undefined" ? performance.now() : Date.now();
+          render();
+        });
+      };
+      if (wait > 16) {
+        pendingRenderTimer = setTimeout(() => {
+          pendingRenderTimer = null;
+          queueFrame();
+        }, wait);
+      } else {
+        queueFrame();
+      }
+      return;
+    }
+    render();
+  };
   let lastRowsSignature = "";
   let lastRender: { trace: ActivityTrace; actor?: string; level: string; shown: number; severity: string; selectedActor: string; query: string; failed: boolean; length: number } | undefined;
   function render(): void {
     const level = getActivityLevel();
-    root.dataset.level = level;
-    root.hidden = level === "none" || !trace;
+    if (root.dataset.level !== level) root.dataset.level = level;
+    const shouldHideRoot = level === "none" || !trace;
+    if (root.hidden !== shouldHideRoot) root.hidden = shouldHideRoot;
     if (!trace || level === "none") return;
+    if (deferIfCollapsedOrHidden()) return;
     const current = trace;
     const failed = activityArchiveFailed(current.id);
     if (lastRender && lastRender.trace === current && lastRender.length === current.entries.length
@@ -143,13 +215,18 @@ export function createActivityView(options: { archive?: boolean; historical?: bo
       if (!actors.includes(selectedActor)) selectedActor = "";
       actorFilter.value = selectedActor;
     }
-    actorFilter.hidden = Boolean(actor) || actors.length < 2;
-    meta.hidden = level !== "trace"; controls.hidden = level !== "trace"; columns.hidden = level !== "trace";
-    root.dataset.member = String(Boolean(actor));
+    const hideActorFilter = Boolean(actor) || actors.length < 2;
+    if (actorFilter.hidden !== hideActorFilter) actorFilter.hidden = hideActorFilter;
+    const hideTraceChrome = level !== "trace";
+    if (meta.hidden !== hideTraceChrome) meta.hidden = hideTraceChrome;
+    if (controls.hidden !== hideTraceChrome) controls.hidden = hideTraceChrome;
+    if (columns.hidden !== hideTraceChrome) columns.hidden = hideTraceChrome;
+    const nextMember = String(Boolean(actor));
+    if (root.dataset.member !== nextMember) root.dataset.member = nextMember;
     // 팀원 상세에서도 4단계 파이프라인 머리를 보인다 — 그 팀원의 기록만으로 단계를 센다.
     pipeline.update(actor ? { ...current, entries: index.byActor.get(actor) ?? [] } : current);
     const metaText = `실행 기록 · ${current.entries.length}건 · ${current.phase}`;
-    if (meta.textContent !== metaText) meta.textContent = metaText;
+    setText(meta, metaText);
     const source = actor ? index.byActor.get(actor) ?? [] : current.entries;
     const candidates = options.historical ? source.map(entry => entry.status === "running"
       ? { ...entry, status: "info" as const, summary: `${entry.summary} · 종료 응답 미수집` } : entry) : source;
@@ -237,7 +314,8 @@ export function createActivityView(options: { archive?: boolean; historical?: bo
     const soloActor = actor ? true : actors.filter(id => id !== "system").length <= 1;
     const total = rows.length;
     if (level !== "brief") rows = rows.slice(-shown);
-    more.hidden = level === "brief" || total <= shown;
+    const hideMore = level === "brief" || total <= shown;
+    if (more.hidden !== hideMore) more.hidden = hideMore;
     const rowSignature = (entry: ActivityEntry): string => JSON.stringify([level, soloActor, entry.status, entry.endedAt, entry.summary, entry.at, entry.durationMs, entry.name, actorLabel(current, entry.actor), entry.visuals?.map(v => v.id)]);
     const rowsSignature = JSON.stringify([current.id, current.startedAt, rows.length ? rows.map(entry => [entry.id, rowSignature(entry)]) : [current.phase, query, severity]]);
     if (rowsSignature !== lastRowsSignature) {
@@ -324,13 +402,19 @@ export function createActivityView(options: { archive?: boolean; historical?: bo
       }
       for (const node of Array.from(list.children)) if (!keep.has(node as HTMLElement)) node.remove();
       if (!rows.length) list.replaceChildren(el("p", { class: "ai-activity-meta", text: query || severity !== "all" ? "일치하는 기록이 없어요." : `${current.phase} · 다음 실행 신호를 기다리고 있어요.` }));
+      const hasRenderedError = rows.some((entry) => {
+        const shownStatus = level === "brief" && entry.kind === "tool" && entry.status === "error" ? "info" : entry.status;
+        return shownStatus === "error";
+      });
+      root.closest(".ai-work-inline")?.classList.toggle("has-activity-error", hasRenderedError);
     }
     const recent = candidates[candidates.length - 1];
     const warnings = [options.historical ? `이전 실행 기록 · 마지막 기록 상태: ${current.phase}` : "", current.dropped ? `보존 상한으로 이전 ${current.dropped}건이 제외됐어요.` : "", activityArchiveFailed(current.id) ? "기기에 기록을 저장하지 못했어요. 현재 화면에서 내려받을 수 있어요." : ""];
     if (level === "brief" && recent && ["turn", "delta", "heartbeat"].includes(recent.kind) && !["완료", "적용됨", "검토 대기", "실패", "중단", "버림"].includes(current.phase)) warnings.unshift("생각하는 중…");
     const warningText = warnings.filter(Boolean).join(" ");
-    if (notice.textContent !== warningText) notice.textContent = warningText;
-    notice.hidden = !warningText;
+    setText(notice, warningText);
+    const hideNotice = !warningText;
+    if (notice.hidden !== hideNotice) notice.hidden = hideNotice;
   }
   search.addEventListener("input", () => { query = search.value.toLowerCase(); render(); });
   actorFilter.addEventListener("change", () => { selectedActor = actorFilter.value; render(); });
@@ -340,7 +424,7 @@ export function createActivityView(options: { archive?: boolean; historical?: bo
     if (trace?.id !== next?.id || actor !== memberActor) { shown = 50; opened.clear(); }
     trace = next; actor = memberActor;
     if (trace?.entries.length && options.archive !== false) retainActivityTrace(trace);
-    render();
+    scheduleRender();
   } };
 }
 

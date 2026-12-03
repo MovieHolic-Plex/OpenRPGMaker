@@ -12,8 +12,11 @@ import { HEROES_CHARSET_SEMANTICS } from "@/assets/heroesCharsets";
 import { FANTASY_PEOPLE_CHARSET_SEMANTICS } from "@/assets/fantasyPeopleCharsets";
 import { MODERN_CHARSET_SEMANTICS } from "@/assets/modernCharsets";
 import { SCARLOXY_PEOPLE_CHARSET_SEMANTICS } from "@/assets/scarloxyPeopleCharsets";
+import { UNDEAD_CHARSET_SEMANTICS } from "@/assets/undeadCharsets";
 import { WIZARDING_CHARSET_SEMANTICS } from "@/assets/wizardingCharsets";
+import { JOSEON_CHARSET_SEMANTICS } from "@/assets/joseonCharsets";
 import { FALLEN_MIRROR_CHARSET_SEMANTICS } from "@/assets/fallenMirrorCharsets";
+import { ACTOR_POSES_CHARSET_SEMANTICS } from "@/assets/actorPosesCharsets";
 import type { CharsetLabelOverride } from "@/project/types";
 
 export type CharsetGender = "male" | "female" | "none";
@@ -104,6 +107,26 @@ const CHARSET_SEMANTICS_RAW: readonly CharsetSemanticEntry[] = [
     [5, "지니", ["몬스터", "정령", "연기", "djinn"], { gender: "none" }],
     [6, "키메라", ["몬스터", "사자", "뱀", "chimera"], { gender: "none" }],
     [7, "타락 천사", ["몬스터", "날개", "검은 날개", "dark angel"], { gender: "none" }],
+  ]),
+  ...sheet("tex_easyrpg_charset_monster7", [
+    [0, "동굴 박쥐", ["몬스터", "박쥐", "흡혈박쥐", "비행", "날개", "bat"], { gender: "none" }],
+    [1, "거대 말벌", ["몬스터", "벌", "말벌", "독침", "비행", "hornet", "bee"], { gender: "none" }],
+    [2, "과부 거미", ["몬스터", "거미", "독거미", "절지류", "spider"], { gender: "none" }],
+    [3, "모래 전갈", ["몬스터", "전갈", "집게", "독침", "사막", "scorpion"], { gender: "none" }],
+    [4, "뿔 딱정벌레", ["몬스터", "딱정벌레", "곤충", "뿔", "갑충", "beetle"], { gender: "none" }],
+    [5, "칼날 사마귀", ["몬스터", "사마귀", "곤충", "낫", "mantis"], { gender: "none" }],
+    [6, "화염 지네", ["몬스터", "지네", "독충", "불", "centipede"], { gender: "none" }],
+    [7, "병정 개미", ["몬스터", "개미", "군체", "곤충", "ant"], { gender: "none" }],
+  ]),
+  ...sheet("tex_easyrpg_charset_monster8", [
+    [0, "거대 시궁쥐", ["몬스터", "쥐", "시궁쥐", "하수도", "rat"], { gender: "none" }],
+    [1, "바위 대게", ["몬스터", "게", "대게", "해변", "등딱지", "crab"], { gender: "none" }],
+    [2, "육상 상어", ["몬스터", "상어", "피라냐", "물고기", "수생", "shark", "piranha"], { gender: "none" }],
+    [3, "심해 오징어", ["몬스터", "오징어", "크라켄", "촉수", "바다", "squid"], { gender: "none" }],
+    [4, "전기 뱀장어", ["몬스터", "뱀장어", "전기", "번개", "수생", "eel"], { gender: "none" }],
+    [5, "부유하는 마검", ["몬스터", "마검", "부유검", "검", "무기", "flying sword"], { gender: "none" }],
+    [6, "모래 지렁이", ["몬스터", "지렁이", "샌드웜", "사막", "땅속", "sand worm"], { gender: "none" }],
+    [7, "부유하는 눈", ["몬스터", "눈알", "마안", "비홀더", "촉수", "floating eye", "beholder"], { gender: "none" }],
   ]),
 
   // tex_easyrpg_charset_people1 — 일반 마을 주민.
@@ -300,7 +323,7 @@ function withAppearance(entry: CharsetSemanticEntry): CharsetSemanticEntry {
   return { ...entry, appearance };
 }
 
-export const CHARSET_SEMANTICS: readonly CharsetSemanticEntry[] = [...CHARSET_SEMANTICS_RAW, ...WIZARDING_CHARSET_SEMANTICS, ...HEROES_CHARSET_SEMANTICS, ...FANTASY_PEOPLE_CHARSET_SEMANTICS, ...MODERN_CHARSET_SEMANTICS, ...SCARLOXY_PEOPLE_CHARSET_SEMANTICS, ...FALLEN_MIRROR_CHARSET_SEMANTICS].map(withAppearance);
+export const CHARSET_SEMANTICS: readonly CharsetSemanticEntry[] = [...CHARSET_SEMANTICS_RAW, ...WIZARDING_CHARSET_SEMANTICS, ...JOSEON_CHARSET_SEMANTICS, ...HEROES_CHARSET_SEMANTICS, ...FANTASY_PEOPLE_CHARSET_SEMANTICS, ...MODERN_CHARSET_SEMANTICS, ...SCARLOXY_PEOPLE_CHARSET_SEMANTICS, ...UNDEAD_CHARSET_SEMANTICS, ...FALLEN_MIRROR_CHARSET_SEMANTICS, ...ACTOR_POSES_CHARSET_SEMANTICS].map(withAppearance);
 
 export function findCharsetSemantic(textureKey: string, characterIndex: number): CharsetSemanticEntry | undefined {
   return [...CHARSET_SEMANTICS, ...sharedCharacterSemantics()].find((entry) => entry.textureKey === textureKey && entry.characterIndex === characterIndex);

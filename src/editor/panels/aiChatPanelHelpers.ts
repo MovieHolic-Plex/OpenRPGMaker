@@ -74,7 +74,7 @@ export function shouldShowStatusInChat(text: string): boolean {
 
 /** 조회성(읽기) 툴 — 펼친 도구 목록에서 줄여 보여 쓰기 작업 위주로 읽히게 한다. */
 export function isReadOnlyToolNoise(name: string): boolean {
-  return /^(get_|list_|show_|query_|analyze_|tile_query|lint_)/u.test(name);
+  return /^(get_|list_|show_|query_|analyze_|tile_query|lint_|inspect_worker$|delegate_worker$|cancel_worker$)/u.test(name);
 }
 
 export function displayUserAuditText(text: string): string {

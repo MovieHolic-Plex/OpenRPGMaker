@@ -70,7 +70,12 @@ def build_store_pack(
     for item in items:
         pid = item["id"]
         png_path = pieces_dir / f"{pid}.png"
-        rep = verify_sprite(png_path, allowed, forbid_pure_black=True)
+        rep = verify_sprite(
+            png_path,
+            allowed,
+            forbid_pure_black=True,
+            urban_class=item.get("urbanClass"),
+        )
         if not rep.ok:
             raise ValueError(f"{pid} failed verification: {', '.join(rep.errors)}")
         im = Image.open(png_path).convert("RGBA")
@@ -127,11 +132,18 @@ def build_store_pack(
                 passability.append(dict(pass_flag))
                 priority.append(prio)
                 terrain.append(0)
+                item_role = (
+                    "building"
+                    if item.get("type") == "building"
+                    else "terrain"
+                    if item.get("type") == "terrain"
+                    else "prop"
+                )
                 tile_meta.append(
                     {
                         "label": f"{name} ({x + 1},{y + 1})",
                         "description": f"Part of kit {pid}. Stamp as a whole kit.",
-                        "role": "building" if item.get("type") == "building" else "prop",
+                        "role": item_role,
                         "passage": passage,
                         "defaultLayer": home,
                         "tags": list(item.get("tags", [])),
@@ -147,6 +159,14 @@ def build_store_pack(
                     row_upper.append(tid)
             kit_rows.append({"tiles": row_lower, "upperTiles": row_upper})
 
+        kit_role = (
+            "building"
+            if item.get("type") == "building"
+            else "terrain"
+            if item.get("type") == "terrain"
+            else "prop"
+        )
+        kit_repeat = item.get("repeatability") or ("repeat" if kit_role == "terrain" else "fixed")
         structure_kits.append(
             {
                 "id": pid,
@@ -161,8 +181,8 @@ def build_store_pack(
                     "description": item.get("description") or f"{name} — generated with object-gen-v2 (Carbon Medium 1-pass).",
                     "placementRules": item.get("rule", ""),
                     "tags": list(dict.fromkeys(list(item.get("tags", [])) + list(item.get("words", [])))),
-                    "role": "building" if item.get("type") == "building" else "prop",
-                    "repeatability": "fixed",
+                    "role": kit_role,
+                    "repeatability": kit_repeat,
                     "layerHome": "lower" if decal else "upper",
                     "origin": "ai",
                     "confidence": "high",

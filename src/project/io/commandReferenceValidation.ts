@@ -416,6 +416,25 @@ function validateCommandReferences(command: Command, context: ReferenceContext):
       assert(context.animationIds.has(command.animationId) || isBuiltinFieldFxId(command.animationId), `showAnimation: animationId가 존재하지 않습니다: ${command.animationId}`);
       return;
     case "showEmote":
+    case "floatingText":
+    case "setStringVariable":
+    case "inputText":
+    case "readDocument":
+    case "actionGauge":
+    case "locationBanner":
+    case "speechBubble":
+    case "pushPullObject":
+    case "impactFrame":
+    case "inspectHotspot":
+    case "combinationLock":
+    case "characterLeap":
+    case "throwProjectile":
+    case "toastNotification":
+    case "bossIntroCard":
+    case "radialChoiceWheel":
+    case "scrollingText":
+    case "visionCone":
+    case "crisisCountdown":
       return;
     case "shop": {
       // 상점은 아이템 탭과 장비 탭을 함께 진열한다 — 예전에는 items 만 대조해서

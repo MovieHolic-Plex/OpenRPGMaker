@@ -8,7 +8,7 @@ import { validateProjectV1, validateProjectV2, validateProjectV4 } from "./shape
 import { restoreOwnedReferenceDocuments, reuseTilesetsView, withoutOwnedReferenceDocuments } from "../referenceOwnership";
 import { BundledTilesetRefError, restoreBundledTilesetRefs } from "../bundledTilesetRefs";
 import { BundledTilesetDiffError, bundledTilesetDiffView, bundledTilesetDiffViewForPendingDefault, restoreBundledTilesetDiffs } from "../bundledTilesetDiff";
-import { pendingDefaultTilesetBuilder } from "../defaults/lazyDefaultTilesets";
+import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder, registerLazyDefaultTileset, type LazyDefaultTilesetBuilder } from "../defaults/lazyDefaultTilesets";
 
 function omitRetiredTerrainTemplates<T extends object>(owner: T): T | Record<string, unknown> {
   // 버려진 키가 없으면 같은 객체를 돌려준다 — 매번 새 객체를 만들면 저장 비교의 같은-객체 단축이 깨져
@@ -36,31 +36,68 @@ export function projectWireView(project: Project, options?: { readonly keepRefer
   let tilesets: Record<string, unknown> | null = null;
   let parts: Map<string, unknown> | null = null;
   const keys = Object.keys(project.tilesets);
-  for (let index = 0; index < keys.length; index += 1) {
-    const id = keys[index];
-    if (diff && pendingDefaultTilesetBuilder(project.tilesets, id)) {
-      const pendingView = bundledTilesetDiffViewForPendingDefault(id);
-      if (pendingView !== undefined) {
-        if (!parts) {
-          parts = new Map();
-          for (let earlier = 0; earlier < index; earlier += 1) parts.set(keys[earlier], project.tilesets[keys[earlier]]);
-        }
-        parts.set(id, pendingView);
-        continue;
+  const hasPending = hasPendingDefaultTilesets(project.tilesets);
+  let lazyParts: Map<string, LazyDefaultTilesetBuilder> | null = null;
+  const ensureParts = (current: Map<string, unknown> | null, upTo: number): Map<string, unknown> => {
+    if (current) return current;
+    const next = new Map<string, unknown>();
+    for (let earlier = 0; earlier < upTo; earlier += 1) {
+      const earlierId = keys[earlier]!;
+      if (hasPending && pendingDefaultTilesetBuilder(project.tilesets, earlierId)) {
+        const prevLazy = lazyParts?.get(earlierId);
+        if (prevLazy) next.set(earlierId, prevLazy);
+      } else {
+        next.set(earlierId, project.tilesets[earlierId]);
       }
     }
-    const tileset = project.tilesets[id];
+    return next;
+  };
+  for (let index = 0; index < keys.length; index += 1) {
+    const id = keys[index]!;
+    if (hasPending && pendingDefaultTilesetBuilder(project.tilesets, id)) {
+      if (diff) {
+        const pendingView = bundledTilesetDiffViewForPendingDefault(id);
+        if (pendingView !== undefined) {
+          parts = ensureParts(parts, index);
+          parts.set(id, pendingView);
+          continue;
+        }
+      }
+      // 아직 정의 JSON 을 읽지 않은 지연 기본 타일셋은 깨우지 않고 read-through 지연 게터로 유지한다.
+      // JSON.stringify 는 접근 시 실제 값을 그대로 내고, contentDigest/primeSharedEntryDigests 는 O(1) 구운 요약으로 통과한다.
+      const readThrough: LazyDefaultTilesetBuilder = () => {
+        const tileset = project.tilesets[id]!;
+        const base = omitRetiredTerrainTemplates(tileset);
+        return (diff ? bundledTilesetDiffView(id, tileset, base) : undefined)
+          ?? (strip ? withoutOwnedReferenceDocuments(id, tileset, base) : base);
+      };
+      if (!lazyParts) lazyParts = new Map();
+      lazyParts.set(id, readThrough);
+      parts = ensureParts(parts, index);
+      parts.set(id, readThrough);
+      continue;
+    }
+    const tileset = project.tilesets[id]!;
     const base = omitRetiredTerrainTemplates(tileset);
     const view = (diff ? bundledTilesetDiffView(id, tileset, base) : undefined)
       ?? (strip ? withoutOwnedReferenceDocuments(id, tileset, base) : base);
     if (view === tileset) { if (parts) parts.set(id, view); continue; }
-    if (!parts) {
-      parts = new Map();
-      for (let earlier = 0; earlier < index; earlier += 1) parts.set(keys[earlier], project.tilesets[keys[earlier]]);
-    }
+    parts = ensureParts(parts, index);
     parts.set(id, view);
   }
-  if (parts) tilesets = reuseTilesetsView(project.tilesets as Record<string, unknown>, parts);
+  if (parts) {
+    if (lazyParts && lazyParts.size > 0) {
+      const out: Record<string, unknown> = {};
+      for (const [id, part] of parts) {
+        const lazy = lazyParts.get(id);
+        if (lazy && part === lazy) registerLazyDefaultTileset(out, id, lazy);
+        else out[id] = part;
+      }
+      tilesets = out;
+    } else {
+      tilesets = reuseTilesetsView(project.tilesets as Record<string, unknown>, parts);
+    }
+  }
   return {
     ...omitRetiredTerrainTemplates(project),
     tilesets: tilesets ?? project.tilesets,
@@ -107,7 +144,15 @@ export function deserialize(raw: string): Project {
  * Validate a value that JSON.parse (or a structuredClone of one) already owns.
  * Current-schema loads adopt that tree instead of cloning it again.
  */
-export function deserializeParsed(parsed: unknown): Project {
+export function deserializeParsed(
+  parsed: unknown,
+  options?: {
+    readonly skipValidatedTilesetIds?: ReadonlySet<string>;
+    readonly skipValidatedDatabase?: boolean;
+    readonly skipValidatedAssets?: boolean;
+    readonly skipValidatedMapIds?: ReadonlySet<string>;
+  },
+): Project {
   const data = requireRecord("project", parsed);
   const version = requireNumber("version", data.version);
   // 내보낸 게임은 번들 타일셋을 참조로 싣는다(bundledTilesetRefs.ts) — 검사 전에 번들 정의로 되돌린다.
@@ -121,7 +166,16 @@ export function deserializeParsed(parsed: unknown): Project {
   // v3 는 얼굴 짝(시트 id + faceIndex)을 들고 있다 — 낱장 얼굴 id 로 바꾼 뒤 검사한다.
   if (version === 3) return migrateV3toV4(data);
   if (version === SCHEMA_VERSION) {
-    const project = validateProjectV4(decodeCinematicWire(data as unknown as Project) as unknown as typeof data, { adoptParsed: true });
+    const project = validateProjectV4(
+      decodeCinematicWire(data as unknown as Project) as unknown as typeof data,
+      {
+        adoptParsed: true,
+        ...(options?.skipValidatedTilesetIds ? { skipValidatedTilesetIds: options.skipValidatedTilesetIds } : {}),
+        ...(options?.skipValidatedDatabase ? { skipValidatedDatabase: true } : {}),
+        ...(options?.skipValidatedAssets ? { skipValidatedAssets: true } : {}),
+        ...(options?.skipValidatedMapIds ? { skipValidatedMapIds: options.skipValidatedMapIds } : {}),
+      },
+    );
     // 저장본에서 뺀 번들·공용 참고문서를 되돌린다 — 정규화 전에 되돌려야 「로드가 프로젝트를 바꿨다」로 세지 않는다.
     restoreOwnedReferenceDocuments(project);
     return project;

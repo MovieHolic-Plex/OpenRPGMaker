@@ -84,6 +84,13 @@ function agentNpmCli(): string | null {
     join(__dirname, "agent-npm", "bin", "npm-cli.js"),
   ].find((candidate) => existsSync(candidate)) ?? null;
 }
+function agentNpmArchive(): string | null {
+  return [
+    join(process.resourcesPath ?? "", "app.asar.unpacked", "dist-electron", "agent-npm.tgz"),
+    join(app.getAppPath(), "dist-electron", "agent-npm.tgz"),
+    join(__dirname, "agent-npm.tgz"),
+  ].find((candidate) => existsSync(candidate)) ?? null;
+}
 function requireAgentHost(): AgentHost {
   if (agentHost) return agentHost;
   const script = agentMcpScript();
@@ -95,6 +102,7 @@ function requireAgentHost(): AgentHost {
     installer: {
       agentsDir: agentsInstallDir(),
       npmCli: agentNpmCli(),
+      npmArchive: agentNpmArchive(),
       nodeCommand: process.execPath,
       nodeEnv: { ELECTRON_RUN_AS_NODE: "1" },
     },
@@ -1129,6 +1137,9 @@ export async function startApp(boot: BootContext): Promise<void> {
   if (openedAtBoot) dismissSplash();
   mainMark("windowCreated");
   boot.setRetry(() => { if (!firstWindow.isDestroyed()) loadWindowContent(firstWindow); });
+  // 호스트 모듈(scripts/lib/*)은 이 번들(CJS)에서 import.meta.url 이 없어 자기 위치로 저장소를 못 찾는다 — 앱 경로를 물려준다
+  // (scripts/lib/hostRepoRoot.mjs). 없으면 조수의 캐릭터 만들기·공방 생성기가 'path … Received undefined' 로 죽는다.
+  process.env.OPRN_REPO_ROOT ??= app.getAppPath();
   const workerBundle = [
     process.env.OPRN_OH_MY_PI_WORKER_BIN,
     join(process.resourcesPath ?? "", "app.asar.unpacked", "dist-electron", "ai-worker.mjs"),

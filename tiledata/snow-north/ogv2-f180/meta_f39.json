@@ -1,0 +1,110 @@
+[
+  {
+    "id": "sn-f18-prop-war-horn-signal-platform",
+    "name": "청동 테 상아 걀라르호른 설원 망루 신호대",
+    "type": "prop",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "snow-north",
+      "prop",
+      "outdoor",
+      "watch",
+      "war-horn",
+      "gjallarhorn",
+      "platform",
+      "viking"
+    ],
+    "description": "순백의 눈이 소복이 내려앉은 다크 가문비나무 파수 망루 갑판과 받침대 위에 청동 장식 띠를 두른 거대한 곡선형 상아 전투 뿔나팔(걀라르호른)이 거치된 북방 신호대."
+  },
+  {
+    "id": "sn-f18-prop-ice-block-cutting-sled",
+    "name": "빙하 얼음 블록 적재 통나무 썰매·양손 얼음톱",
+    "type": "prop",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "snow-north",
+      "prop",
+      "outdoor",
+      "quarry",
+      "ice-sled",
+      "ice-block",
+      "ice-saw",
+      "tongs"
+    ],
+    "description": "철제 날을 덧댄 빙하 채빙용 통나무 썰매 위에 반투명한 청백색 각얼음 블록들이 층층이 쌓여 있고 강철 양손 얼음톱과 무쇠 얼음 집게가 기대어 놓인 채빙 썰매."
+  },
+  {
+    "id": "sn-f18-prop-mead-barrel-pyramid",
+    "name": "눈 덮인 무쇠 테 참나무 벌꿀술 오크통 피라미드",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "snow-north",
+      "prop",
+      "outdoor",
+      "camp",
+      "mead",
+      "barrel",
+      "cask",
+      "viking"
+    ],
+    "description": "무쇠 테를 두른 북방 참나무 벌꿀술(미드) 오크통 세 개를 피라미드형으로 쌓아 순백 눈더미가 얹히고 황동 수도꼭지와 유약 도기 술병이 곁들여진 야영지 술통 더미."
+  },
+  {
+    "id": "sn-f18-prop-husky-feeding-trough",
+    "name": "썰매개 연어 사료 여물통·가죽 하네스 걸이 기둥",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "snow-north",
+      "prop",
+      "outdoor",
+      "camp",
+      "husky",
+      "kennel",
+      "trough",
+      "salmon"
+    ],
+    "description": "붉은 북방 연어 토막이 담긴 가문비나무 썰매개 여물통과 물동이 옆으로 눈 모자를 쓴 말뚝에 황동 버클 가죽 하네스가 걸려 있는 썰매개 사육장 기물."
+  },
+  {
+    "id": "sn-f18-prop-snow-barricade-cheval",
+    "name": "눈더미 철촉 가문비 거마창 바리케이드·원형 방패",
+    "type": "prop",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "snow-north",
+      "prop",
+      "outdoor",
+      "watch",
+      "barricade",
+      "cheval-de-frise",
+      "shield",
+      "defense"
+    ],
+    "description": "휘몰아친 순백 눈더미 속에 박힌 무쇠 창촉 가문비나무 X자 거마창 바리케이드와 정면에 결속된 무쇠 엄보(보스) 바이킹 원형 방패 방어물."
+  },
+  {
+    "id": "sn-f18-prop-viking-burial-cairn",
+    "name": "룬 대검·날개 투구 피오르 돌무지 전사 케언",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "prop",
+      "outdoor",
+      "viking",
+      "cairn",
+      "memorial",
+      "broadsword",
+      "winged-helm"
+    ],
+    "description": "순백의 눈을 뒤집어쓴 피오르 화강암 전사 돌무지(케언) 정상에 서리 기하 문양 대검이 수직으로 꽂혀 있고 날개 달린 철제 투구와 얼음꽃이 피어난 북방 추모비."
+  }
+]

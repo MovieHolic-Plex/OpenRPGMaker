@@ -1,0 +1,1164 @@
+{
+  "kitId": "snow-north-bgen-v1",
+  "title": "북방 설원·바이킹(snow-north) 조립형 중·대형(L·XL) 5종 건축 키트 v1",
+  "summary": "바이킹 용머리 미드홀·서리 봉화대 망루·설산 노천온천 산장·빙석 요새관·모피광산 길드 5종 북방 랜드마크",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/building-gen/palettes/snow-north.json",
+  "partsDir": "parts",
+  "assembledDir": "assembled",
+  "tags": [
+    "snow-north",
+    "viking",
+    "nordic",
+    "modular",
+    "3/4",
+    "building-gen"
+  ],
+  "parts": [
+    {
+      "id": "sn_roof_nordic_l",
+      "name": "sn_roof_nordic_l",
+      "file": "sn_roof_nordic_l.png",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 24
+    },
+    {
+      "id": "sn_roof_nordic_r",
+      "name": "sn_roof_nordic_r",
+      "file": "sn_roof_nordic_r.png",
+      "role": "roof_right",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 24
+    },
+    {
+      "id": "sn_roof_nordic_mA",
+      "name": "sn_roof_nordic_mA",
+      "file": "sn_roof_nordic_mA.png",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3
+    },
+    {
+      "id": "sn_roof_nordic_mB",
+      "name": "sn_roof_nordic_mB",
+      "file": "sn_roof_nordic_mB.png",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3
+    },
+    {
+      "id": "sn_crown_dragon_2w",
+      "name": "sn_crown_dragon_2w",
+      "file": "sn_crown_dragon_2w.png",
+      "role": "crown",
+      "w": 2,
+      "h": 2,
+      "projection": "pavilion_34",
+      "minSideEavePx": 10
+    },
+    {
+      "id": "sn_gable_valley_4w",
+      "name": "sn_gable_valley_4w",
+      "file": "sn_gable_valley_4w.png",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 2
+    },
+    {
+      "id": "sn_gable_slope_4w",
+      "name": "sn_gable_slope_4w",
+      "file": "sn_gable_slope_4w.png",
+      "role": "gable_slope",
+      "w": 4,
+      "h": 1
+    },
+    {
+      "id": "sn_gable_dragon_4w",
+      "name": "sn_gable_dragon_4w",
+      "file": "sn_gable_dragon_4w.png",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2
+    },
+    {
+      "id": "sn_wall_spruce_l",
+      "name": "sn_wall_spruce_l",
+      "file": "sn_wall_spruce_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "sn_wall_hearth_mA",
+      "name": "sn_wall_hearth_mA",
+      "file": "sn_wall_hearth_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "sn_wall_shield_mB",
+      "name": "sn_wall_shield_mB",
+      "file": "sn_wall_shield_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "sn_wall_spruce_r",
+      "name": "sn_wall_spruce_r",
+      "file": "sn_wall_spruce_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "sn_wall_basalt_l",
+      "name": "sn_wall_basalt_l",
+      "file": "sn_wall_basalt_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "sn_wall_basalt_m",
+      "name": "sn_wall_basalt_m",
+      "file": "sn_wall_basalt_m.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "sn_wall_basalt_r",
+      "name": "sn_wall_basalt_r",
+      "file": "sn_wall_basalt_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "sn_plinth_basalt_m",
+      "name": "sn_plinth_basalt_m",
+      "file": "sn_plinth_basalt_m.png",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "grounded": true
+    },
+    {
+      "id": "sn_beacon_tower_top",
+      "name": "sn_beacon_tower_top",
+      "file": "sn_beacon_tower_top.png",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "radial_34"
+    },
+    {
+      "id": "sn_beacon_drum_base",
+      "name": "sn_beacon_drum_base",
+      "file": "sn_beacon_drum_base.png",
+      "role": "tower_base",
+      "w": 4,
+      "h": 3,
+      "projection": "radial_34",
+      "minEllipseSagPx": 10,
+      "grounded": true
+    },
+    {
+      "id": "sn_chimney_hearth",
+      "name": "sn_chimney_hearth",
+      "file": "sn_chimney_hearth.png",
+      "role": "chimney_topdown",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "sn_portal_meadhall_4w",
+      "name": "sn_portal_meadhall_4w",
+      "file": "sn_portal_meadhall_4w.png",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "sn_portal_citadel_4w",
+      "name": "sn_portal_citadel_4w",
+      "file": "sn_portal_citadel_4w.png",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "sn_porch_deck_m",
+      "name": "sn_porch_deck_m",
+      "file": "sn_porch_deck_m.png",
+      "role": "porch_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "sn_porch_col",
+      "name": "sn_porch_col",
+      "file": "sn_porch_col.png",
+      "role": "porch_column",
+      "w": 1,
+      "h": 3,
+      "minShaftPx": 46
+    },
+    {
+      "id": "sn_stair_nordic_4w",
+      "name": "sn_stair_nordic_4w",
+      "file": "sn_stair_nordic_4w.png",
+      "role": "terrace_stair",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "sn_arcade_hotspring_4w",
+      "name": "sn_arcade_hotspring_4w",
+      "file": "sn_arcade_hotspring_4w.png",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "sn_arcade_guild_4w",
+      "name": "sn_arcade_guild_4w",
+      "file": "sn_arcade_guild_4w.png",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "sn_terrace_icewall_2w",
+      "name": "sn_terrace_icewall_2w",
+      "file": "sn_terrace_icewall_2w.png",
+      "role": "wall_fence",
+      "w": 2,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "sn_piloti_portico_4w",
+      "name": "sn_piloti_portico_4w",
+      "file": "sn_piloti_portico_4w.png",
+      "role": "piloti_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    }
+  ],
+  "compounds": [
+    {
+      "id": "sn-bgen-viking-dragon-meadhall",
+      "name": "바이킹 용머리 대연회장 미드홀",
+      "topology": "cruciform_portico",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 11,
+      "door": {
+        "dx": 7,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 7,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "용머리 미드홀",
+        "en": "MEADHALL",
+        "ja": "竜頭の大広間",
+        "zh": "龙头蜜酒厅"
+      },
+      "description": "설원 눈더미가 쌓인 급경사 교차박공 위에 황금 참나무 용머리 용마루 장식이 솟고, 붉은 방패와 화로 불빛이 타오르는 바이킹 대연회장.",
+      "tags": [
+        "snow",
+        "viking",
+        "meadhall",
+        "dragon",
+        "nordic"
+      ],
+      "passableCells": [
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          9
+        ],
+        [
+          15,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          10
+        ]
+      ],
+      "stamps": [
+        {
+          "part": "sn_crown_dragon_2w",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "sn_chimney_hearth",
+          "x": 8,
+          "y": 0
+        },
+        {
+          "part": "sn_crown_dragon_2w",
+          "x": 12,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 16,
+          "left": "sn_roof_nordic_l",
+          "mids": [
+            "sn_roof_nordic_mA",
+            "sn_roof_nordic_mB"
+          ],
+          "right": "sn_roof_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 16,
+          "left": "sn_wall_spruce_l",
+          "mids": [
+            "sn_wall_hearth_mA",
+            "sn_wall_shield_mB"
+          ],
+          "right": "sn_wall_spruce_r"
+        },
+        {
+          "part": "sn_piloti_portico_4w",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "sn_wall_hearth_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sn_wall_shield_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sn_plinth_basalt_m",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "sn_plinth_basalt_m",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "sn_wall_shield_mB",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "sn_wall_hearth_mA",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "sn_plinth_basalt_m",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "sn_plinth_basalt_m",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "sn_piloti_portico_4w",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "macro": "gable_wing",
+          "x": 6,
+          "y": 1,
+          "valley": "sn_gable_valley_4w",
+          "slope": "sn_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "sn_gable_dragon_4w"
+        },
+        {
+          "part": "sn_portal_meadhall_4w",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sn_stair_nordic_4w",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "sn_porch_col",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sn_porch_col",
+          "x": 9,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "sn-bgen-frost-beacon-watchkeep",
+      "name": "서리 봉화대 성채 망루",
+      "topology": "asymmetric_tower_l",
+      "tier": "large",
+      "w": 13,
+      "h": 10,
+      "door": {
+        "dx": 4,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "서리 봉화성채",
+        "en": "BEACON KEEP",
+        "ja": "霜の烽火砦",
+        "zh": "霜火烽燧堡"
+      },
+      "description": "거대한 주황빛 신호 화톳불이 타오르는 3/4 원통형 현무암 성가퀴 망루와 설원 석조 성벽 본채가 결합된 북방 봉화 요새.",
+      "tags": [
+        "snow",
+        "fortress",
+        "watchtower",
+        "beacon",
+        "nordic"
+      ],
+      "passableCells": [
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "stamps": [
+        {
+          "part": "sn_chimney_hearth",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "sn_roof_nordic_l",
+          "mids": [
+            "sn_roof_nordic_mA",
+            "sn_roof_nordic_mB"
+          ],
+          "right": "sn_roof_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "sn_wall_basalt_l",
+          "mids": [
+            "sn_wall_basalt_m",
+            "sn_wall_shield_mB"
+          ],
+          "right": "sn_wall_basalt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "sn_wall_basalt_l",
+          "mids": [
+            "sn_wall_basalt_m"
+          ],
+          "right": "sn_wall_basalt_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "sn_plinth_basalt_m",
+          "mids": [
+            "sn_plinth_basalt_m"
+          ],
+          "right": "sn_plinth_basalt_m"
+        },
+        {
+          "part": "sn_portal_citadel_4w",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sn_beacon_drum_base",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "sn_beacon_drum_base",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "sn_beacon_drum_base",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "sn_beacon_drum_base",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "sn_beacon_tower_top",
+          "x": 9,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "sn-bgen-hotspring-timber-lodge",
+      "name": "설산 온천 통나무 산장",
+      "topology": "canopy_annex",
+      "tier": "large",
+      "w": 12,
+      "h": 9,
+      "door": {
+        "dx": 3,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 4,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "설산 온천산장",
+        "en": "ONSEN LODGE",
+        "ja": "雪山温泉山荘",
+        "zh": "雪山温泉山庄"
+      },
+      "description": "고드름 맺힌 눈 처마 캐노피와 전경 통나무 통기둥 베란다 옆에 김이 피어오르는 노천 청록 온천탕 별관이 붙은 설산 휴양 산장.",
+      "tags": [
+        "snow",
+        "hotspring",
+        "onsen",
+        "lodge",
+        "inn"
+      ],
+      "passableCells": [
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "stamps": [
+        {
+          "part": "sn_chimney_hearth",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "sn_roof_nordic_l",
+          "mids": [
+            "sn_roof_nordic_mA",
+            "sn_roof_nordic_mB"
+          ],
+          "right": "sn_roof_nordic_r"
+        },
+        {
+          "part": "sn_wall_spruce_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "sn_wall_hearth_mA",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sn_portal_meadhall_4w",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sn_wall_hearth_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sn_wall_spruce_r",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "macro": "porch_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "sn_porch_deck_m",
+          "mids": [
+            "sn_porch_deck_m"
+          ],
+          "right": "sn_porch_deck_m",
+          "stairPart": "sn_stair_nordic_4w",
+          "stairDx": 2,
+          "stairDy": 1
+        },
+        {
+          "part": "sn_porch_col",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "sn_porch_col",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sn_porch_col",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sn_porch_col",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 4,
+          "left": "sn_wall_spruce_l",
+          "mids": [
+            "sn_wall_hearth_mA",
+            "sn_wall_shield_mB"
+          ],
+          "right": "sn_wall_spruce_r"
+        },
+        {
+          "part": "sn_arcade_hotspring_4w",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "macro": "gable_wing",
+          "x": 8,
+          "y": 1,
+          "valley": "sn_gable_valley_4w",
+          "slope": "sn_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "sn_gable_dragon_4w"
+        }
+      ]
+    },
+    {
+      "id": "sn-bgen-jarl-ice-citadel",
+      "name": "북방 야를의 빙석 요새관",
+      "topology": "terrace_acropolis",
+      "tier": "large",
+      "w": 13,
+      "h": 10,
+      "door": {
+        "dx": 5,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 3,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "빙석 요새관",
+        "en": "ICE CITADEL",
+        "ja": "氷石の城塞",
+        "zh": "冰石要塞"
+      },
+      "description": "푸른 빙하 얼음기둥과 현무암으로 쌓은 2단 성채 축대와 광폭 계단 위에 철징 성문과 용머리 보루가 솟은 북방 야를의 통치 요새.",
+      "tags": [
+        "snow",
+        "citadel",
+        "jarl",
+        "terrace",
+        "ice"
+      ],
+      "passableCells": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ]
+      ],
+      "stamps": [
+        {
+          "part": "sn_crown_dragon_2w",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "sn_crown_dragon_2w",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 1,
+          "w": 9,
+          "left": "sn_roof_nordic_l",
+          "mids": [
+            "sn_roof_nordic_mA",
+            "sn_roof_nordic_mB"
+          ],
+          "right": "sn_roof_nordic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 9,
+          "left": "sn_wall_basalt_l",
+          "mids": [
+            "sn_wall_basalt_m"
+          ],
+          "right": "sn_wall_basalt_r"
+        },
+        {
+          "macro": "gable_wing",
+          "x": 4,
+          "y": 1,
+          "valley": "sn_gable_valley_4w",
+          "slope": "sn_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "sn_gable_dragon_4w"
+        },
+        {
+          "part": "sn_portal_citadel_4w",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sn_terrace_icewall_2w",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "sn_terrace_icewall_2w",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "sn_stair_nordic_4w",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sn_terrace_icewall_2w",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "sn_terrace_icewall_2w",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "sn_terrace_icewall_2w",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "sn_terrace_icewall_2w",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "sn_stair_nordic_4w",
+          "x": 4,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "sn-bgen-pine-guild-courtyard",
+      "name": "설원 모피·광산 길드 중정",
+      "topology": "courtyard_u",
+      "tier": "large",
+      "w": 13,
+      "h": 9,
+      "door": {
+        "dx": 6,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 6,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "설원 모피길드",
+        "en": "NORTH GUILD",
+        "ja": "北方の猟鉱組合",
+        "zh": "雪原皮矿公会"
+      },
+      "description": "모피 건조대와 푸른 빙정석 광차 아케이드가 놓인 ㄷ자 가문비나무 익랑이 화로 중정을 감싸는 설원 모피·광산 길드 본부.",
+      "tags": [
+        "snow",
+        "guild",
+        "mining",
+        "fur",
+        "courtyard"
+      ],
+      "passableCells": [
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 0,
+          "w": 7,
+          "left": "sn_roof_nordic_l",
+          "mids": [
+            "sn_roof_nordic_mA",
+            "sn_roof_nordic_mB"
+          ],
+          "right": "sn_roof_nordic_r"
+        },
+        {
+          "part": "sn_wall_spruce_l",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sn_arcade_guild_4w",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sn_wall_spruce_r",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "macro": "gable_wing",
+          "x": 0,
+          "y": 1,
+          "valley": "sn_gable_valley_4w",
+          "slope": "sn_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "sn_gable_dragon_4w"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "sn_wall_spruce_l",
+          "mids": [
+            "sn_wall_hearth_mA",
+            "sn_wall_shield_mB"
+          ],
+          "right": "sn_wall_spruce_r"
+        },
+        {
+          "part": "sn_arcade_guild_4w",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "macro": "gable_wing",
+          "x": 9,
+          "y": 1,
+          "valley": "sn_gable_valley_4w",
+          "slope": "sn_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "sn_gable_dragon_4w"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 4,
+          "left": "sn_wall_spruce_l",
+          "mids": [
+            "sn_wall_shield_mB",
+            "sn_wall_hearth_mA"
+          ],
+          "right": "sn_wall_spruce_r"
+        },
+        {
+          "part": "sn_arcade_guild_4w",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "sn_portal_meadhall_4w",
+          "x": 5,
+          "y": 6
+        }
+      ]
+    }
+  ]
+}

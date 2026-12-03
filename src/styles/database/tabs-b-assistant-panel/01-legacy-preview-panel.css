@@ -9,14 +9,14 @@
   overflow: auto;
   z-index: 30;
 }
-body:has(.right-panel) .ai-assistant-panel {
+body.has-right-panel .ai-assistant-panel {
   display: none;
 }
 .ai-assistant-panel.is-dragging {
   box-shadow: var(--shadow-modal);
 }
-body:has(.database-modal-backdrop:not(.is-parked)) .ai-assistant-panel,
-body:has(.database-modal-backdrop:not(.is-parked)) .right-panel {
+body.has-open-database-modal .ai-assistant-panel,
+body.has-open-database-modal .right-panel {
   display: none;
 }
 .ai-assistant-header {

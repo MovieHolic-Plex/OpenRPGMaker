@@ -661,9 +661,9 @@ export function mountReliefToolbar(canvasArea: HTMLElement): () => void {
         root = paletteRoot;
       }
     }
-    sidePanel.hidden = !visible;
+    if (sidePanel.hidden !== !visible) sidePanel.hidden = !visible;
     const tileSurface = root?.querySelector<HTMLElement>(":scope > .palette-work-shell");
-    if (tileSurface) tileSurface.hidden = visible;
+    if (tileSurface && tileSurface.hidden !== visible) tileSurface.hidden = visible;
   };
   activeReliefSide = { panel: sidePanel, sync: syncSide };
   const dock = el("div", { class: "relief-bar-dock", children: [hint] });
@@ -676,7 +676,7 @@ export function mountReliefToolbar(canvasArea: HTMLElement): () => void {
   const sync = (state: EditorState): void => {
     const visible = state.tool === "relief" && state.layer !== "event";
     activeReliefSide?.sync(state);
-    host.hidden = !visible;
+    if (host.hidden !== !visible) host.hidden = !visible;
     if (!visible) return;
     designButton.classList.toggle("is-active", state.terrainDesignOpen);
     designButton.setAttribute("aria-pressed", String(state.terrainDesignOpen));

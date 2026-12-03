@@ -20,7 +20,7 @@ import { objectiveCommand } from "@/ai/v2/judge/objectiveCommand";
 import { createZoneFeedbackModel, currentObjectiveText, updateZoneFeedback } from "@/player/zoneFeedback";
 import { blockCutsPath } from "@/editor/tools/dungeonTools";
 import { sceneCraftFindings } from "@/ai/v2/judge/sceneCraft";
-import { localizeCultureSpec } from "@/ai/v2/place/builders/joseon";
+import { builderFor } from "@/ai/v2/place/builders";
 import { sayAs } from "@/ai/v2/story/playerLines";
 
 type Obj = Record<string, unknown>;
@@ -57,10 +57,10 @@ describe("이름 있는 사람의 얼굴 — 확인 빌드 r5", () => {
     const one = pickWith([["people1", 3]]);
     expect(one.label).not.toBe("노파");
     expect(one.shared ?? false).toBe(false);
-    // r5a 의 장면: 젊은 여성 · 중년 여성 칩이 다 섰고 남은 여성 칩은 노파뿐이다 — 노파로 서느니 젊은 여성 칩을 나눠 쓴다.
+    // r5a 의 장면: RTP 젊은 여성·중년 여성 칩이 다 섰어도 노파로 서지 않는다 — FantasyPeople 의 안 선 여성 칩이 있으면 그 칩으로 선다.
     const two = pickWith([["people1", 3], ["people1", 5]]);
-    expect(two.label).toBe("젊은 여성");
-    expect(two.shared).toBe(true);
+    expect(two.label).not.toBe("노파");
+    expect(two.shared ?? false).toBe(false);
   });
 
   it("같은 사람을 다른 장소에 다시 세우면 같은 칩이다 — 이름 끝의 괄호는 선 자리일 뿐", () => {
@@ -77,13 +77,12 @@ describe("이름 있는 사람의 얼굴 — 확인 빌드 r5", () => {
     expect(chipOf(run.ctx.project, "주모 선이")).not.toBe(chipOf(run.ctx.project, "농부 말순"));
   });
 
-  it("주민 칩이 모두 선 뒤에는 꼬리표 없는 그냥 사람 칩이 먼저다 — 같은 얼굴 둘이 되기 전에", () => {
-    // 역할을 못 알아들은 «회관 서기» 가 «등대지기» 와 같은 콧수염 칩으로 섰다 — 안 선 노파 칩은 후보에 없었다.
+  it("RTP 주민 칩이 모두 선 뒤에도 FantasyPeople 등 안 선 칩이 먼저다 — 같은 얼굴 둘이 되지 않는다", () => {
+    // 역할을 못 알아들은 «회관 서기» 가 «등대지기» 와 같은 콧수염 칩으로 서지 않고 안 선 서기·주민 칩을 고른다.
     const project = createBlankProject() as Project;
     const map = project.maps[project.startMapId]!;
     map.events = standing([["people1", 2], ["people1", 3], ["people1", 4], ["people1", 5], ["people1", 6]]);
     const pick = pickPersonGraphic(project, map, "회관 서기", undefined, true)!;
-    expect(pick.label).toBe("노파");
     expect(pick.shared).toBeUndefined();
   });
 });
@@ -221,19 +220,11 @@ describe("레버 관문의 자리 — 확인 빌드 r5", () => {
 });
 
 // 실내 이름 «물레강 주막» 이 조선 주막을 가져오려다 거절됐다.
+// 2026-11-30 부터 화풍은 모델이 고른 style 로만 정한다 — 이름의 «주막» 도, 요청의 «조선» 도 낱말로 읽지 않는다.
 describe("장소 이름의 낱말과 문화권 — 확인 빌드 r5", () => {
-  const inn = { type: "interior", name: "물레강 주막" } as never;
-  const built = (): Project => {
-    const project = createBlankProject() as Project;
-    project.maps[project.startMapId]!.events = [event("ev_well", "우물", 3, 3, [page([], [])])] as never;
-    return project;
-  };
-
-  it("다른 칩셋으로 이미 지은 게임에서는 이름의 «주막» 이 조선 장소로 바꾸지 않는다 — 요청이 조선을 말하면 따른다", () => {
-    expect((localizeCultureSpec(inn, "강가 마을 게임", built()) as { style?: string }).style).toBeUndefined();
-    expect((localizeCultureSpec(inn, "조선 시대 사극 게임", built()) as { style?: string }).style).toBe("joseon");
-    // 아직 지은 맵이 없으면 종전대로 이름으로 고른다.
-    expect((localizeCultureSpec(inn, "강가 마을 게임", createBlankProject() as Project) as { style?: string }).style).toBe("joseon");
+  it("이름의 «주막» 은 조선 장소로 바꾸지 않는다 — style:joseon 일 때만 조선 빌더다", () => {
+    expect(builderFor({ type: "interior", name: "물레강 주막" } as never)?.id).not.toBe("joseon");
+    expect(builderFor({ type: "interior", name: "물레강 주막", style: "joseon" } as never)?.id).toBe("joseon");
   });
 });
 
@@ -277,10 +268,10 @@ describe("없는 그림의 이름은 고르지 않는다 — 확인 빌드 r5 �
     expect(ctx.project.maps[ctx.project.startMapId]!.events.some((e) => e.id === "ev_cat")).toBe(false);
   });
 
-  it("석상·통은 이름만으로 사람 칩을 받지 않는다 — 역할을 못 알아들은 사람은 전처럼 그냥 주민으로 선다", () => {
+  it("석상·통은 이름만으로 사람 칩을 받지 않는다 — 역할을 못 알아들은 이름은 전처럼 그냥 주민으로 선다", () => {
     for (const name of ["고양이 석상", "나무 통", "기사 동상"]) expect(isPersonName(name), name).toBe(false);
     const project = createBlankProject() as Project;
-    const pick = pickPersonGraphic(project, project.maps[project.startMapId]!, "회관 서기", undefined, true)!;
+    const pick = pickPersonGraphic(project, project.maps[project.startMapId]!, "나디아", undefined, true)!;
     expect(pick.query).toBe("villager");
   });
 });

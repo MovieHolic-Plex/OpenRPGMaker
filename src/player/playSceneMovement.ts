@@ -18,8 +18,9 @@ import { advancePursuitDoors, currentHidingInteraction, isPlayerHiding, pushObje
 import { refreshRuntimeEntities } from "./playSceneMapRuntime";
 import { conditionWaitScenes } from "@/player/runtimeConditionWait";
 import { canMoveFootprint, inBounds, isPassable, ledgeDirectionAt } from "@/project/collision";
+import { qaGodModeForScene, qaNoclipForScene, qaNoEncountersForScene } from "@/player/qaRuntimeControls";
 import { slideAfterStep, slideRuleAt } from "@/project/slideTiles";
-import { counterReachTarget } from "@/project/counterTiles";
+import { findActionableEventAt, findActionEventAcrossCounter } from "@/player/counterActionTarget";
 import { objectClusterAt } from "@/project/objectFootprint";
 import { loopStepTarget, wrapLoopPosition } from "@/project/mapLoop";
 // 경로 세팅은 잎 모듈에 있다(가벼운 소비자가 이 파일 전체를 끌어오지 않도록) — 기존
@@ -84,9 +85,11 @@ import { interactionPromptLabel } from "@/player/zoneFeedback";
 import { tryActionCombatSwing, tryActionSkillCast, updateActionSkillCharge } from "@/player/playSceneActionCombat";
 import { applyBattleDefeat } from "@/player/playSceneDefeat";
 import { boardedVehicleId, vehicleCanEnter, vehicleSpeedFactor } from "@/project/vehicles";
+import { isWorldPaceMap, WORLD_MAP_STEP_FRAMES } from "@/project/worldMapPace";
 import { tryBoardVehicle, tryGetOffVehicle } from "@/player/playSceneVehicles";
 import { applySideViewLanding, isSideViewMap, planSideViewTick, resolveSideViewSettings, sideViewGridFor, sideViewStateFor } from "@/player/sideViewPhysics";
 import { playProjectSeCue } from "@/player/seCuePlayback";
+import { applyPlayerHopAutoPose, restorePlayerBasePose, syncPlayerAutoPose } from "@/player/playerAutoPose";
 
 type ActionEventSceneContext = Pick<
   PlaySceneContext,
@@ -217,10 +220,12 @@ function framesForDuration(durationMs: number): number {
   return Math.max(1, Math.round(durationMs / LOGIC_TICK_MS));
 }
 
-function stepFrames(scene: Pick<PlaySceneContext, "dashing" | "moveDurationMs" | "playerRoute" | "session">, durationFactor = 1): number {
+function stepFrames(scene: Pick<PlaySceneContext, "dashing" | "map" | "moveDurationMs" | "playerRoute" | "session">, durationFactor = 1): number {
   const pluginSpeed = getSessionPluginHost(scene.session)?.modifyMoveSpeed(1, scene.dashing) ?? 1;
   const baseFrames = framesForDuration((scene.playerRoute?.moveDurationMs ?? scene.moveDurationMs) / (scene.dashing ? DASH_SPEED_FACTOR : 1) / vehicleSpeedFactor(scene.session) / pluginSpeed);
-  return durationFactor === 1 ? baseFrames : Math.max(1, Math.round(baseFrames * durationFactor));
+  // 프레임을 먼저 자른 뒤 두 배로 늘린다. 160ms(10프레임)가 19프레임으로 줄어들지 않게.
+  const paced = isWorldPaceMap(scene.map) ? baseFrames * WORLD_MAP_STEP_FRAMES : baseFrames;
+  return durationFactor === 1 ? paced : Math.max(1, Math.round(paced * durationFactor));
 }
 
 function playerReliefStepMotion(
@@ -261,6 +266,7 @@ function tickPlayerMovement(scene: PlaySceneContext, input: InputState, cutscene
   } else if (scene.playerHop) {
     advancePlayerStationaryHopFrame(scene);
   } else if (!doorWalkInActive(scene)) {
+    restorePlayerBasePose(scene);
     // 문간으로 걸어 들어가는 동안은 그 걸음 그림을 덮지 않는다(playSceneDoorEntry.walkIntoDoorway).
     scene.player.setFrame(scene.playerSprite.idleFrameFor(scene.facing));
     // 걷기 주기는 **멈출 때** 처음으로 돌아간다. 걸음마다 되돌리면 160ms 걸음에서 패턴 0·1 만 반복돼
@@ -268,6 +274,7 @@ function tickPlayerMovement(scene: PlaySceneContext, input: InputState, cutscene
     scene.walkFrame = 0;
     scene.walkTimer = 0;
   }
+  syncPlayerAutoPose(scene);
 }
 
 /**
@@ -353,6 +360,7 @@ function advancePlayerStepFrame(scene: PlaySceneContext): void {
     if (hopState) {
       // 착지(land 자리) — 자리가 비면 무음. 낙하 등장(countsAsStep:false)도 땅에 닿으면 같은 소리.
       playProjectSeCue("land", project);
+      restorePlayerBasePose(scene);
       scene.player.setFrame(scene.playerSprite.idleFrameFor(scene.facing));
       finishHop(scene, PLAYER_SHADOW_KEY, scene.player, scene.player.x, scene.player.y, hopState.hop);
       scene.playerHop = null;
@@ -377,7 +385,9 @@ function advancePlayerStepFrame(scene: PlaySceneContext): void {
   updateCharacterDepth(scene.player, "same");
   if (hopState) {
     // 공중에서는 걸음을 젓지 않는다. 리프트는 setFrame 뒤에 얹어야 원점이 살아남는다.
-    scene.player.setFrame(scene.playerSprite.idleFrameFor(scene.facing));
+    if (!applyPlayerHopAutoPose(scene, scene.moveProgress)) {
+      scene.player.setFrame(scene.playerSprite.idleFrameFor(scene.facing));
+    }
     applyHopFrame(
       scene,
       PLAYER_SHADOW_KEY,
@@ -390,16 +400,19 @@ function advancePlayerStepFrame(scene: PlaySceneContext): void {
     return;
   }
   if (pushFrames && scene.moveElapsedFrames <= 2) {
+    restorePlayerBasePose(scene);
     scene.player.setFrame(scene.playerSprite.idleFrameFor(scene.facing));
     return;
   }
   scene.walkTimer += LOGIC_TICK_MS;
-  const walkFrameMs = pushFrames ? 120 : WALK_FRAME_MS / (scene.dashing ? DASH_SPEED_FACTOR : 1);
+  const worldPace = isWorldPaceMap(scene.map) ? WORLD_MAP_STEP_FRAMES / vehicleSpeedFactor(scene.session) : 1;
+  const walkFrameMs = pushFrames ? 120 : WALK_FRAME_MS * worldPace / (scene.dashing ? DASH_SPEED_FACTOR : 1);
   while (scene.walkTimer >= walkFrameMs) {
     // 남은 시간을 버리지 않고 이월한다 — 프레임 길이와 무관하게 패턴 주기가 일정하다.
     scene.walkTimer -= walkFrameMs;
     scene.walkFrame = (scene.walkFrame + 1) % scene.playerSprite.walkFrameCount;
   }
+  restorePlayerBasePose(scene);
   scene.player.setFrame(scene.playerSprite.walkFrameFor(scene.facing, scene.walkFrame));
 }
 
@@ -415,11 +428,16 @@ function advancePlayerStationaryHopFrame(scene: PlaySceneContext): void {
   scene.player.x = groundX;
   scene.player.y = groundY;
   updateCharacterDepth(scene.player, "same");
-  scene.player.setFrame(scene.playerSprite.idleFrameFor(scene.facing));
   if (hopState.elapsedFrames < totalFrames) {
-    applyHopFrame(scene, PLAYER_SHADOW_KEY, scene.player, groundX, groundY, hopState.hop, hopState.elapsedFrames / totalFrames);
+    const progress = hopState.elapsedFrames / totalFrames;
+    if (!applyPlayerHopAutoPose(scene, progress)) {
+      scene.player.setFrame(scene.playerSprite.idleFrameFor(scene.facing));
+    }
+    applyHopFrame(scene, PLAYER_SHADOW_KEY, scene.player, groundX, groundY, hopState.hop, progress);
     return;
   }
+  restorePlayerBasePose(scene);
+  scene.player.setFrame(scene.playerSprite.idleFrameFor(scene.facing));
   finishHop(scene, PLAYER_SHADOW_KEY, scene.player, groundX, groundY, hopState.hop);
   scene.playerHop = null;
 }
@@ -854,9 +872,17 @@ function performAction(
     return true;
   }
   const delta = directionDelta(scene.facing);
-  const tx = scene.tileX + delta.x;
-  const ty = scene.tileY + delta.y;
-  const event = findRuntimeEventInScene(scene, tx, ty, "action") ?? findEventAcrossCounter(scene, world.project, tx, ty, delta) ?? findWalkerLeaving(scene, world.project, tx, ty) ?? findEventOnFacedObject(scene, world.project, tx, ty) ?? findFieldFoeFacing(scene, tx, ty);
+  const playerBody = resolvePlayerBody(world.project, scene.session);
+  const playerRect = footprintBounds(scene.tileX, scene.tileY, playerBody.footprint);
+  // 1x1 에서는 (tileX + delta.x, tileY + delta.y) 와 항등이고, 2x2·3x3 큰 몸은 자기 몸 안쪽이 아닌 선행 모서리 앞 칸을 본다.
+  const tx = delta.x < 0 ? playerRect.left - 1 : delta.x > 0 ? playerRect.right + 1 : scene.tileX;
+  const ty = delta.y < 0 ? playerRect.top - 1 : delta.y > 0 ? playerRect.bottom + 1 : scene.tileY;
+  const event = findActionableEventAt(scene, world.project, tx, ty)
+    ?? findActionEventAcrossCounter(scene, world.project, tx, ty, delta)
+    ?? findRuntimeEventInScene(scene, tx, ty, "action")
+    ?? findWalkerLeaving(scene, world.project, tx, ty)
+    ?? findEventOnFacedObject(scene, world.project, tx, ty)
+    ?? findFieldFoeFacing(scene, tx, ty);
   if (event) {
     if (event.page?.interaction?.kind === 'hiding') {
       const hid = toggleHiding(world, event);
@@ -997,29 +1023,6 @@ function findEventOnFacedObject(
   return best;
 }
 
-/**
- * RPG Maker 카운터 속성: 정면 칸이 카운터·탁자(tileset.counterTiles, 없으면 이름표 기본값)면 그 너머 칸의 조사 이벤트를 찾는다.
- * 카운터 뒤 상점 주인·식탁 건너편 사람에게 말을 거는 길이다. 연속 카운터는 최대 두 칸 넘는다(`@/project/counterTiles`).
- */
-function findEventAcrossCounter(
-  scene: ActionEventSceneContext,
-  project: ReturnType<typeof store.getCurrent>,
-  tx: number,
-  ty: number,
-  delta: { readonly x: number; readonly y: number },
-): RuntimeEventView | undefined {
-  const tileset = project.tilesets[scene.map.tilesetId];
-  let found: RuntimeEventView | undefined;
-  counterReachTarget(tileset, scene.map, { x: tx, y: ty }, delta, (x, y) => {
-    const view = findRuntimeEventInScene(scene, x, y, "action");
-    // 카운터 너머 손이 닿는 것은 사람뿐이다(상점 주인·식탁 건너편). 기물은 건너서 열리면 안 된다.
-    if (!view || !view.sprite) return false;
-    found = view;
-    return true;
-  });
-  return found;
-}
-
 function attemptLifeInteraction(scene: ActionEventSceneContext, x: number, y: number): boolean {
   const result = interactWithLifeField(store.getCurrent(), scene.session, { mapId: scene.map.id, x, y });
   if (result.kind === "unhandled") return false;
@@ -1155,7 +1158,7 @@ function transitRectBlocked(scene: Pick<PlaySceneContext, "map">, rect: { left: 
 }
 
 export function playerCanStep(
-  scene: Pick<PlaySceneContext, "map" | "tileX" | "tileY"> & Partial<Pick<PlaySceneContext, "session">>,
+  scene: Pick<PlaySceneContext, "map" | "tileX" | "tileY"> & Partial<Pick<PlaySceneContext, "session" | "game">>,
   body: PlayerBody,
   dx: number,
   dy: number
@@ -1163,6 +1166,9 @@ export function playerCanStep(
   const project = store.getCurrent();
   const toX = scene.tileX + dx;
   const toY = scene.tileY + dy;
+  if (qaNoclipForScene(scene)) {
+    return inBounds(scene.map, toX, toY);
+  }
   return canMoveFootprint(
     project,
     scene.map,
@@ -1180,20 +1186,13 @@ export function playerCanStep(
   ));
 }
 
-/**
- * 목적지에서 주인공의 **통행 사각**을 막는 이벤트. 1x1 이면 목적지 한 칸 질의와 같다(항등).
- *
- * 몸 사각이 아니라 통행 사각인 이유: passRows 로 열어 둔 상체 칸에는 NPC 가 실제로 들어와
- * 서 있을 수 있고(그게 사각을 둘로 쪼갠 목적이다), 그걸 막힘으로 세면 주인공이 자기 상체에
- * 갇힌다. 선행 모서리만 보지 않고 목적지 사각 전체를 보는 것은 워프 착지 검사
- * (resolveFootprintLanding)와 같은 판정을 쓰기 위한 것이고, 더 막는 쪽이 fail-closed 다.
- */
 export function findBlockingEventForPlayerBody(
-  scene: Pick<PlaySceneContext, "map" | "session" | "eventPositions">,
+  scene: Pick<PlaySceneContext, "map" | "session" | "eventPositions"> & Partial<Pick<PlaySceneContext, "game">>,
   body: PlayerBody,
   x: number,
   y: number
 ): RuntimeEventView | undefined {
+  if (qaNoclipForScene(scene)) return undefined;
   return findBlockingEventOverlappingRect(
     store.getCurrent(),
     scene.map,
@@ -1244,6 +1243,7 @@ let encounterStepCounter = 0;
 let encounterAccumulator = 0;
 
 export function applyTerrainStepDamage(scene: PlaySceneContext): boolean {
+  if (qaGodModeForScene(scene)) return false;
   const terrain = terrainRecordAt(store.getCurrent(), { mapId: scene.map.id, x: scene.tileX, y: scene.tileY });
   const damage = terrain?.record.damage ?? 0;
   if (damage <= 0) return false;
@@ -1255,6 +1255,7 @@ export function applyTerrainStepDamage(scene: PlaySceneContext): boolean {
 
 export function maybeTriggerRandomEncounter(scene: PlaySceneContext): void {
   if (scene.running) return; // 이미 전투/이벤트 진행 중이면 무시
+  if (qaNoEncountersForScene(scene)) return;
   // 도망 뒤 무적 걸음·벌레퇴치: 걸음마다 남은 수를 줄인다(조우율이 0인 마을 걸음도 센다). 효과가 끝난 걸음엔 문장을 띄운다.
   const guard = tickEncounterGuard(scene.session);
   if (guard.expiredItemId !== undefined) {

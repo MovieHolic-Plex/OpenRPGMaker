@@ -1,0 +1,142 @@
+[
+  {
+    "id": "hg-f18-prop-press-camera-van",
+    "name": "게이트 현장 취재 중계차",
+    "type": "vehicle",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "vehicle",
+      "van",
+      "press"
+    ],
+    "description": "위성 안테나와 카메라 마스트를 얹은 헌터 게이트 생중계 방송 밴"
+  },
+  {
+    "id": "hg-f18-prop-broadcast-tripod-rig",
+    "name": "헌터 레이드 생중계 카메라",
+    "type": "prop",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "prop",
+      "camera",
+      "broadcast"
+    ],
+    "description": "삼각대 위에 거치된 대구경 망원 방송 카메라와 케이블 드럼"
+  },
+  {
+    "id": "hg-f18-prop-mana-barrier-pylon",
+    "name": "이동식 마력 결계 파일런",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "prop",
+      "pylon",
+      "mana-barrier"
+    ],
+    "description": "푸른 마정석 코어와 3중 억제 링으로 마기를 차단하는 이동식 결계 파일런"
+  },
+  {
+    "id": "hg-f18-prop-awakened-statue-plinth",
+    "name": "초대 S급 헌터 영웅 동상",
+    "type": "landmark",
+    "w": 2,
+    "h": 4,
+    "tags": [
+      "hunter-gate",
+      "landmark",
+      "statue",
+      "plaza"
+    ],
+    "description": "화강석 좌대 위에서 대검을 치켜든 초대 S급 헌터 황금 청동 기념상"
+  },
+  {
+    "id": "hg-f18-prop-guild-flagpole-trio",
+    "name": "메이저 길드 깃대 열주",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "hunter-gate",
+      "prop",
+      "flagpole",
+      "guild"
+    ],
+    "description": "화강석 기단 위에 네이비·크림슨·시안 3대 길드 배너가 나부끼는 깃대 열주"
+  },
+  {
+    "id": "hg-f18-prop-mana-turret-empl",
+    "name": "자동 마력포 방어 포탑",
+    "type": "structure",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "structure",
+      "turret",
+      "defense"
+    ],
+    "description": "모래주머니 진지 위에 설치된 쌍열 마력 캐논 자동 방어 포탑"
+  },
+  {
+    "id": "hg-f18-prop-monster-corpse-cage",
+    "name": "포획 마수 합금 수송 케이지",
+    "type": "container",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "container",
+      "cage",
+      "monster"
+    ],
+    "description": "마력 레이저 창살 너머 생포된 마수의 안광이 빛나는 티타늄 수송 케이지"
+  },
+  {
+    "id": "hg-f18-prop-academy-archery-target",
+    "name": "아카데미 마력 사격 표적대",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "prop",
+      "target",
+      "academy"
+    ],
+    "description": "마력 화살이 꽂힌 2연장 원형 과녁과 화살통 거치대"
+  },
+  {
+    "id": "hg-f18-prop-mana-fountain-plaza",
+    "name": "협회 광장 부유 마정석 분수대",
+    "type": "landmark",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "hunter-gate",
+      "landmark",
+      "fountain",
+      "plaza"
+    ],
+    "description": "시안빛 수면 위로 거대 마정석 결정이 부유하는 협회 본부 광장 분수대"
+  },
+  {
+    "id": "hg-f18-prop-hazmat-suit-rack",
+    "name": "고농도 마기 방호복 거치대",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "tall_furniture",
+      "hazmat",
+      "gear"
+    ],
+    "description": "게이트 진입 전 착용하는 3벌의 항마 방호복·헬멧 철제 거치대"
+  }
+]

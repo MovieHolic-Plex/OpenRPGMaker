@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "description": "Gold-standard 3/4 modular multi-mass building references (depth-stepped wings, ^ valley roof joins, monumental 2-storey portals, zero black ink outlines).",
+  "references": [
+    {
+      "id": "manor",
+      "file": "manor.png",
+      "topology": "courtyard_u",
+      "highlights": ["depth-0 forward gable_front wings", "^ diagonal valley roof join into ridge_side roof", "open central forecourt ground", "material-own shading without black ink lines"]
+    },
+    {
+      "id": "thouse",
+      "file": "thouse.png",
+      "topology": "cruciform_portico",
+      "highlights": ["projecting central gable wing", "receding north-south ridge with top-left light", "stepped ground line"]
+    },
+    {
+      "id": "gatehouse",
+      "file": "gatehouse.png",
+      "topology": "monumental_portal",
+      "highlights": ["2-storey recessed arch double gate (40x52px)", "staggered ashlar masonry without dark grid lines", "walkable top parapet"]
+    },
+    {
+      "id": "great-hall",
+      "file": "great-hall.png",
+      "topology": "canopy_annex",
+      "highlights": ["rooftop central crown tower", "projecting entrance canopy", "tall rhythmic lancet windows"]
+    }
+  ]
+}

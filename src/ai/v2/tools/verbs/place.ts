@@ -1,16 +1,17 @@
 // 장소 동사 — build_places(세계 장소 한 번에) · make_place · edit_place · review_layout · find_pieces.
 import { doorHouseAt, doorHouseForName } from "../../place/doorHouse";
 import { placeFactKey } from "../../place/placeGuess";
-import { adoptGrownLayout } from "../../place/builders/interiorTierLayout";
 import type { PiToolShape, PiToolExecResult } from "@/ai/piAgent/toolAdapter";
 import { interiorCatalogCard, placeSpecKindOf } from "../../prompt/placeSpecs";
-import { INTERIOR_WORDS } from "../../request/place";
 import { hasLayout, layoutDeclNote } from "../../place/builders/interiorLayoutBuild";
 import { LAYOUT_FORMAT, LAYOUT_TAG, applyLayoutPatch, layoutGiven, layoutPatchIsEmpty, patchedWholeLayout, type InteriorLayout, type LayoutPatch } from "../../place/interiorLayout";
 import { layoutReviewRounds, REVIEWS_TAG } from "../../place/layoutReview";
-import { effectiveSpec, findPieces, gameInteriorTable, interiorTilesetFor } from "../../place/interiorCatalog";
-import { HAND_INTERIOR_TILESET_ID, roomSpecOf } from "@/editor/handInterior/builder";
+import { findPieces, gameInteriorTable, resolveInteriorSpec } from "../../place/interiorCatalog";
+import { HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, roomSpecOf } from "@/editor/handInterior/builder";
+import { JOSEON_TILESET_ID, wantsJoseonCanvas } from "../../place/builders/joseon";
+import { villageCanvasCatalog } from "@/editor/tools/villageCanvas";
 import { builderFor } from "../../place/builders";
+import { PLACE_STYLE_IDS, unknownPlaceStyle } from "../../place/placeStyles";
 import { isComposedWorld, parseWorldStyle, pickWorld, spareKind, worldKind, worldOf, worldPlaceSpec } from "../../place/world";
 import type { GameBlueprintPlace } from "@/project/gameBlueprint";
 import { villageLayoutGuide, cleanLayoutHint, villageArgs, villageMapSize, villageKindsLine, fixUnknownVillageKind, COAST_TERRAIN_NOTE, WALLED_BUILDINGS_LINE, VILLAGE_BUILDINGS_LINE, askedBuildingWords } from "../../place/builders/village";
@@ -32,8 +33,9 @@ import { dungeonArgs } from "../../place/builders/dungeon";
 import { buildsHandInterior, designMissingRooms } from "../../place/designRooms";
 import { dropModelSeed } from "../../place/modelSeed";
 import { V2_MAX_REPAIR_ROUNDS } from "../../turn/session";
-import { SIZE, ROOM_DESIGN_SCHEMA, ZONE_SCHEMA, CONNECTIONS_SCHEMA, HINTS_SCHEMA, LAYOUT_SCHEMA, LAYOUT_PATCH_SCHEMA, PLACE_SPEC_SCHEMA, POINT } from "../placeSchema";
-import { OPP_SIDE, LAYOUT_BOUNCES, repairCap, HAND_LAYOUT_ROOM_TAG, text, INTERIOR_PLACE, CLEAR_DUNGEON, renderMap, recordWrite, adoptInterior, applyPatch, dropPatchFill, withSetupDefaults, placeVariety } from "../support";
+import { SIZE, ROOM_DESIGN_SCHEMA, ZONE_SCHEMA, CONNECTIONS_SCHEMA, HINTS_SCHEMA, LAYOUT_SCHEMA, LAYOUT_PATCH_SCHEMA, PLACE_SPEC_SCHEMA, PLACE_STYLE_SCHEMA, PLACE_PRESET_SCHEMA, POINT } from "../placeSchema";
+import { authorWorldMap } from "@/project/authorWorldMap";
+import { OPP_SIDE, repairCap, HAND_LAYOUT_ROOM_TAG, text, renderMap, recordWrite, adoptInterior, applyPatch, dropPatchFill, withSetupDefaults, placeVariety } from "../support";
 import { PAST_DESIGN_NOTE, composedRefusal, layoutPatchRefusal, noDesignRefusal, notRelaidRefusal } from "../placeMemory";
 import { runTodoItemCheck } from "../../judge/todoChecks";
 import { COVERABLE } from "../../loop/builderCover";
@@ -44,11 +46,12 @@ import { walkStart } from "../../place/cells";
 import { reachableCells } from "../../judge/eventReach";
 import type { VerbContext } from "../context";
 import { keptPlaceResult } from "../../place/keepMapId";
+import { withPlaceTarget } from "../../place/placeTarget";
 import { assignStoreBgmToNewMaps, type AutoStoreBgmMapHint } from "../../place/autoStoreBgm";
 
 /** createV2Tools 에서 뗀 것 — buildWorldPlaces · buildWorld · makePlace · editPlace · reviewLayout · findPiecesVerb. (placeVerbs) */
 export function placeVerbs(c: VerbContext) {
-  const { env, session, task, run, localizeNewPlace, freshStart, lean, specShown, specGate, outsideBuilt, noteLayoutPlace, finishPlace, finishContent, blueprintGate, interiorCardShown, showInteriorCard } = c;
+  const { env, session, task, run, localizeNewPlace, freshStart, lean, specShown, specGate, styleGate, outsideBuilt, noteLayoutPlace, finishPlace, finishContent, blueprintGate, interiorCardShown, showInteriorCard } = c;
   // 세계 짓기(world.ts): 청사진 장소 목록을 그 세계의 구성기로 한 번에 짓고 잇는다 — 모델은 장소 이름·종류만 정한다.
   // add 로 장소를 더할 수 있다(세는 맵이 모자랄 때). 종류를 못 읽으면 아직 덜 쓴 종류를 준다(막다른 길을 만들지 않는다).
   const buildWorldPlaces = async (toolCallId: string, verb: string, args: unknown, add: readonly { name?: unknown; kind?: unknown; from?: unknown; indoor?: boolean; danger?: boolean }[]): Promise<PiToolExecResult> => {
@@ -57,17 +60,32 @@ export function placeVerbs(c: VerbContext) {
     if (!bp0 || !world) return text({ ok: false, summary: "No blueprint with a world yet — call write_blueprint first (places:[{name, kind}] from the [World of this game] card)." });
     const places: GameBlueprintPlace[] = [...(bp0.places ?? [])];
     const adjusted: string[] = [];
+    let bpChanged = false;
     for (const raw of add) {
       const name = typeof raw.name === "string" ? raw.name.trim().slice(0, 60) : "";
-      if (!name || places.some((pl) => pl.name === name)) continue;
+      if (!name) continue;
+      const existingIdx = places.findIndex((pl) => pl.name === name);
+      if (existingIdx >= 0) {
+        const asked = typeof raw.kind === "string" ? worldKind(world, raw.kind) : undefined;
+        const existing = places[existingIdx]!;
+        if (asked && asked.id !== existing.kind) {
+          if (blueprintMapFor(env.ctx.project, name)) {
+            return text({ ok: false, summary: `«${name}» already stands as kind «${existing.kind}» and cannot be rebuilt as «${asked.id}». Call make_place or build_places with a new place name for kind «${asked.id}».` });
+          }
+          places[existingIdx] = { ...existing, kind: asked.id };
+          bpChanged = true;
+        }
+        continue;
+      }
       const asked = typeof raw.kind === "string" ? worldKind(world, raw.kind) : undefined;
       const used = places.map((pl) => pl.kind);
       const kind = asked ?? spareKind(world, used, { ...(raw.indoor !== undefined ? { indoor: raw.indoor } : {}), ...(raw.danger ? { danger: true } : {}) });
       if (!asked) adjusted.push(`«${name}» → ${kind.id}${typeof raw.kind === "string" && raw.kind.trim() ? ` (unknown kind «${raw.kind}»)` : ""}`);
       const from = typeof raw.from === "string" && places.some((pl) => pl.name === raw.from) ? raw.from : undefined;
       places.push({ name, kind: kind.id, ...(from ? { from } : {}) });
+      bpChanged = true;
     }
-    if (places.length !== (bp0.places?.length ?? 0)) env.ctx.project = { ...env.ctx.project, gameBlueprint: { ...bp0, places } };
+    if (bpChanged) env.ctx.project = { ...env.ctx.project, gameBlueprint: { ...bp0, places } };
     const before = new Set(Object.keys(env.ctx.project.maps));
     const notes = await session.buildPlaces!();
     const project = env.ctx.project;
@@ -115,7 +133,7 @@ export function placeVerbs(c: VerbContext) {
   };
   const makePlace: PiToolShape = {
     name: "make_place", label: "장소 짓기", concurrency: "exclusive",
-    description: "Build a place (interior, village, dungeon, cave, street, house) from one spec. Do not write cells, coordinates or tile numbers — the function builds it and returns the 1x picture, machine checks and an independent critique."
+    description: "Build a place from one spec. type world builds an overworld (ocean, continents, forests, mountains, town and dungeon entrances, world-map music, half walk speed) — use it for a world map. Other types: interior, village, dungeon, cave, street, house. Do not write cells, coordinates or tile numbers."
       + (bboxPlacesOn() ? " Exception: for a dungeon floor (type dungeon) and a village on code terrain the first call returns a card asking for your exact cell layout (spec.dungeonLayout / spec.villageLayout) — then write it as the card says." : ""),
     parameters: { type: "object", properties: { spec: PLACE_SPEC_SCHEMA }, required: ["spec"] },
     async execute(id, params) {
@@ -123,13 +141,35 @@ export function placeVerbs(c: VerbContext) {
       { const said = (params as { spec?: Partial<PlaceSpec> })?.spec; if (said?.name && said.type) session.notePlaceFact(said.name, { kind: said.type }); }
       const gate = await blueprintGate();
       if (gate) return text(gate);
-      // 구성기 세계의 게임이면 장소는 그 세계의 종류로 짓는다 — 다른 칩셋(버들항 마을·동굴)이 섞이지 않게 make_place 도 세계 짓기로 보낸다.
       {
         const asked = (params as { spec?: Partial<PlaceSpec> })?.spec;
-        if (isComposedWorld(worldOf(env.ctx.project)) && asked?.name && !parseWorldStyle(asked.style)) {
+        if (asked?.type === "world") {
+          if (asked.mapId) return text({ ok: false, summary: `A world map is a new map. make_place type world does not rebuild ${asked.mapId} in place — omit mapId.` });
+          const name = asked.name?.trim() || "세계";
+          try {
+            const made = authorWorldMap(run.ctx.project, { name });
+            const spec: PlaceSpec = { ...asked, type: "world", name };
+            return finishPlace(id, "make_place", params, spec, "world-map", {
+              ok: true, mapIds: [made.worldMapId, made.townMapId, made.dungeonMapId],
+              entrance: { mapId: made.worldMapId, x: made.start.x, y: made.start.y },
+              summary: made.summary, warnings: [], missingArt: [], calls: [],
+            }, 0);
+          } catch (error) {
+            return text({ ok: false, summary: error instanceof Error ? error.message : String(error) });
+          }
+        }
+      }
+      // 구성기 세계의 게임이면 장소는 그 세계의 종류로 짓는다 — 다른 칩셋(버들항 마을·동굴)이 섞이지 않게 make_place 도 세계 짓기로 보낸다.
+      // 모델이 style:"world:<이 게임 세계>:<종류>" 로 부른 호출도 손 도트 실내 설계로 튕기지 않고 해당 종류로 바로 짓는다.
+      {
+        const asked = (params as { spec?: Partial<PlaceSpec> })?.spec;
+        const world = worldOf(env.ctx.project);
+        const styled = parseWorldStyle(asked?.style);
+        if (isComposedWorld(world) && asked?.name && (!styled || styled.world.id === world.id)) {
           if (blueprintMapFor(env.ctx.project, asked.name) && !(env.ctx.project.gameBlueprint?.places ?? []).some((pl) => pl.name === asked.name)) return text({ ok: false, summary: `«${asked.name}» already stands and this world's maps are laid by composers in one pass — it is not rebuilt. Add another place with build_places{add:[{name, kind}]}.` });
-          const indoor = asked.type === "interior" || asked.type === "house";
-          return buildWorldPlaces(id, "make_place", params, [{ name: asked.name, indoor, danger: asked.type === "dungeon" || asked.type === "cave" }]);
+          const indoor = styled ? !!styled.kind.indoor : asked.type === "interior" || asked.type === "house";
+          const danger = styled ? !!styled.kind.danger : asked.type === "dungeon" || asked.type === "cave";
+          return buildWorldPlaces(id, "make_place", params, [{ name: asked.name, ...(styled ? { kind: styled.kind.id } : {}), indoor, danger }]);
         }
       }
       // 청사진 없이도: 손댄 맵이 구성기 세계의 칩셋이면(낱말 없는 마을이 칩셋 풀에서 그 세계로 지어졌다) 뒤이은 새 장소는 그 세계의 종류로 짓는다.
@@ -138,7 +178,9 @@ export function placeVerbs(c: VerbContext) {
         const asked = (params as { spec?: Partial<PlaceSpec> })?.spec;
         // 그 세계의 실내 종류를 화풍으로 적어 온 호출(world:<세계>:<방>)도 여기서 짓는다 — 종전 길은 방을 짓기만 하고 집 문에 잇지 않았다.
         const styled = parseWorldStyle(asked?.style);
-        const lived = asked?.name && !env.ctx.project.gameBlueprint && !String(asked.style ?? "").startsWith("pool:") ? pickWorld(env.ctx.project, undefined, "") : undefined;
+        const joseonOutdoor = asked?.style?.trim().toLowerCase() === "joseon" && (asked.type === "village" || asked.type === "street");
+        const skipWorldHijack = !!asked?.villageCanvas || joseonOutdoor;
+        const lived = !skipWorldHijack && asked?.name && !env.ctx.project.gameBlueprint && !String(asked.style ?? "").startsWith("pool:") ? pickWorld(env.ctx.project, undefined, "") : undefined;
         const world = !styled || (styled.kind.indoor && styled.world === lived) ? lived : undefined;
         // 그 세계의 종류로 이미 선 장소에 손 도트 칸 배치나 다른 종류가 또 오면 다시 짓지 않는다(계열 거절 · 한 번에 짓는 맵) — 선 맵을 돌려주고 쓰지 않았다고 알린다.
         const stands = lived && asked?.name ? blueprintMapFor(env.ctx.project, asked.name) : undefined;
@@ -147,10 +189,10 @@ export function placeVerbs(c: VerbContext) {
         if (stands && lived && (standsAs ? layoutGiven(asked?.layout) || styled : styled && stands.tilesetId === lived.tilesetId)) return text({ ok: true, mapIds: [stands.id], summary: `«${stands.name}» already stands${standsAs ? ` as the «${standsAs.kind.id}» kind of ${standsAs.world.name}` : ` in ${lived.name}`} (${stands.id}, ${stands.width}×${stands.height}). ${layoutGiven(asked?.layout) ? "The cell layout you sent was not used: this project's maps use that chipset and cell layouts belong to another one." : "It is laid by a composer in one pass and is not rebuilt as another kind — for a place of another kind call make_place with another place name and that style."} Put single things in it with place_object, add_people or move_event.` });
         if (world && asked?.name && !blueprintMapFor(env.ctx.project, asked.name) && !(asked.mapId && env.ctx.project.maps[asked.mapId])) {
           const want = styled ? { indoor: true, danger: !!styled.kind.danger } : { indoor: asked.type === "interior" || asked.type === "house", danger: asked.type === "dungeon" || asked.type === "cave" };
-          // 종류: 장소 이름·테마가 그 세계 종류의 이름을 말하면 그것, 실내면 그 세계의 살림집(home)이나 가장 작은 방(오두막·선실 — 누구의 집·가게로도 읽힌다), 아니면 덜 쓴 종류.
-          const said = `${asked.name} ${asked.theme ?? ""}`.toLowerCase();
+          // 종류: 모델이 style world:<세계>:<종류> 로 고른 것, 아니면 실내는 그 세계의 살림집(home)이나 가장 작은 방(오두막·선실 — 누구의 집·가게로도 읽힌다), 바깥은 덜 쓴 종류.
+          // 장소 이름·테마 낱말로 종류를 고르지 않는다(2026-11-30) — 결과 끝에 다른 종류의 style 값을 알려 모델이 고르게 한다.
           const fits = world.kinds.filter((k) => !!k.indoor === want.indoor && !!k.danger === want.danger);
-          const named = styled?.kind ?? fits.find((k) => said.includes(k.id.replace(/-/gu, " ")) || k.ko.split(/\s+/u).some((w) => w.length >= 2 && said.includes(w)));
+          const named = styled?.kind;
           // 실내 종류가 없는 세계(전국·SF 정거장)의 실내 요청을 바깥 종류로 짓지 않는다 — «촌장 집» 이 농촌 마을 한 장으로 서고 장소 확인은 ✓ 였다.
           if (want.indoor && !fits.length) {
             recordArtGaps(session, [{ chipset: world.tilesetId, want: "indoor-kind", wanted: "실내 종류", where: asked.name, standIn: "none", by: "make_place" }]);
@@ -169,13 +211,15 @@ export function placeVerbs(c: VerbContext) {
             const built = builder.build(run, spec);
             // 실내 종류는 이 세계의 바깥 장소 집 문에 바로 단다 — 잇기를 모델에게 넘기면 그 동사가 요청의 도구 목록에 없을 수 있다.
             const linked = built.ok && kind.indoor ? linkWorldRoom(c, world, kind, spec, built) : "";
-            const note = `«${asked.name}» was built as the «${kind.id}» kind of ${world.name} (${kind.about}): this project's maps use that chipset, so other chipsets and your own cell layout are not mixed in.${others ? ` For a place of another kind, call make_place with another place name and style ${others}.` : ""}${linked}`;
+            const note = `«${asked.name}» was built as the «${kind.id}» kind of ${world.name} (${kind.about}): keep props and buildings in this map's chipset era unless the user explicitly asked to mix another style/era (for explicitly requested extra buildings/objects, look up with list_spatial_designs and stamp with stamp_object).${others ? ` For a place of another kind, call make_place with another place name and style ${others}.` : ""}${linked}`;
             return finishPlace(id, "make_place", params, spec, builder.id, withSetupDefaults({ ...built, warnings: [note, ...built.warnings] }, builder.id, run.ctx.project, String(task ?? ""), freshStart, session.stageWrites), 0);
           }
         }
       }
       const specFirst = specGate("make_place", placeSpecKindOf((params as { spec?: PlaceSpec })?.spec?.type));
       if (specFirst) return specFirst;
+      const styleFirst = styleGate("make_place", (params as { spec?: PlaceSpec })?.spec?.style?.trim().toLowerCase(), (params as { spec?: PlaceSpec })?.spec);
+      if (styleFirst) return styleFirst;
       // 같은 요청 → 같은 맵을 막는다(2026-10-23 다양성: 역전 상점가가 v1·v2·4차·5차 모두 화소까지 같았다). 고치기는 기록된 명세의 salt 를 물려받는다.
       // 씨앗은 모델이 정하지 않는다 — 요청·게임 열쇠(variety)로 빌더가 정한다(2026-10-29: terra 가 seed 0·1·2 를 채워 동굴 8장이 세 무리로 같았다).
       const raw0 = (params as { spec: PlaceSpec }).spec;
@@ -188,16 +232,8 @@ export function placeVerbs(c: VerbContext) {
       // 없는 맵 id 는 버리고 새 맵에 짓는다 — flash 가 타일셋 id(beodeul_city)를 mapId 로 보내 「맵이 없습니다」로 한 채도 못 지었다(2026-10-29 b5 강가 마을).
       // 빈 mapId("" — 엄격 스키마가 채운 칸)도 «안 줬다» 다: 그대로 두면 같은 방을 다시 보낼 때마다 같은 이름의 새 맵이 생겼다(2026-11-11 map-vqa 깔기 재생: 「무기 가게」 5장).
       if (spec.mapId !== undefined && !run.ctx.project.maps[spec.mapId]) { const { mapId: _gone, ...rest } = spec; spec = rest; }
-      // 실내형 장소(감옥·여관·가게·서재…)는 요청이 던전을 분명히 말하지 않으면 실내 칸 배치 길로 짓는다(2026-10-31 감독 결정 — 성 지하 감옥 4판이
-      // 모두 던전 경로로 지어져 실내 안내가 닿지 않았다). 던전·미궁·동굴 낱말이 요청에 있거나 모델이 dungeonDesign 을 쓴 판은 그대로 둔다.
-      if ((spec.type === "dungeon" || spec.type === "cave") && !spec.dungeonDesign && !spec.floorDesigns?.length) {
-        const req = String(task ?? "");
-        const placeText = `${spec.name} ${spec.theme ?? ""}`;
-        if (INTERIOR_PLACE.test(`${placeText} ${req}`) && !CLEAR_DUNGEON.test(req) && !CLEAR_DUNGEON.test(placeText)) {
-          spec = { ...spec, type: "interior" };
-          keptNoteEarly = `"${spec.name}" is an interior place (not a dungeon crawl), so it is built on the interior path — write spec.layout for it.`;
-        }
-      }
+      // 장소 종류(type)·화풍(style)·판(preset)은 모델이 적은 그대로 짓는다 — 예전에는 이름·요청 낱말(감옥·여관…)로 던전을 실내로 바꿨다(2026-11-30 걷어냄).
+      { const unknown = unknownPlaceStyle(spec); if (unknown) keptNoteEarly = `style «${unknown}» is not a style id — built as fantasy. Style ids: ${PLACE_STYLE_IDS.join(", ")} (or world:<world>:<kind> · pool:<chipset>).`; }
       // 이 장소로 청한 명세를 적어 둔다(거절돼도 남는다) — 끝맺음이 이 장소를 대신 지을 때 종류를 이름으로 추측하지 않고 이것을 쓴다(place/placeGuess.placeSpecFor).
       session.notePlaceFact(spec.name ?? "", { asked: spec });
       // A layout for a unique blueprint place can replace the assistant's existing
@@ -265,20 +301,20 @@ export function placeVerbs(c: VerbContext) {
       // mapId 가 와도(엄격 스키마 모델은 지금 맵 id 를 채워 보낸다 — 4회차 terra 서재) 한 번은 돌려보낸다.
       // A named door can request the tier plan. An older zones draft still
       // needs the layout card when a village's own chipset supplies the room art.
-      const zoneDraft = !spec.exterior?.asked && !!spec.zones?.length
-        && !!gameInteriorTable(run.ctx.project, run.ctx.currentMapId) && builderFor(spec)?.id === "interior";
-      if (spec.type === "interior" && !hasLayout(spec) && (buildsHandInterior(run.ctx.project, spec) || zoneDraft)
-        && (session.designBounced.get(spec.name) ?? 0) < LAYOUT_BOUNCES) {
-        // 세 번까지 돌려보낸다 — 한 번만 돌려보내면 terra 가 같은 zones/design 을 다시 보내 옛 설계 길로 지어졌다(4회차 terra-high 12판 중 6판).
+      // Also bounce layout-only themed interiors (sengoku, murim, campus, gothic, modern) so they receive their real chipset catalog and build via spec.layout.
+      // 자동 견본 복사 배제(2026-12-02): interiorBuilder 로 가는 실내는 hints.door 여부·반복 횟수와 무관하게
+      // 반드시 LLM 이 직접 작성한 spec.layout 을 요구한다(3회 바운스 뒤 자동 견본 폴백 및 designMissingRooms 경로 차단).
+      const requiresDirectInteriorLayout = (spec.type === "interior" || spec.type === "house") && !hasLayout(spec) && builderFor(spec)?.id === "interior"
+        && (buildsHandInterior(run.ctx.project, spec)
+          || !!gameInteriorTable(run.ctx.project, run.ctx.currentMapId)
+          || !!HAND_INTERIOR_SPECS[layoutTableOf(env.ctx.project, spec, env.ctx.currentMapId)]);
+      if (requiresDirectInteriorLayout) {
         const bounces = (session.designBounced.get(spec.name) ?? 0) + 1;
         session.designBounced.set(spec.name, bounces);
-        // 재료(기물 이름표·견본 배치)를 같이 돌려준다 — 되돌려 보내기를 «실패»로 읽고 짓기를 그만둔 모델이 있었다(2026-10-29 flash 「마법사의 서재」).
-        // 칩셋 목록 카드가 지시문에 없었으면(실내 낱말 없는 요청) 여기서 한 번 싣는다.
-        // 바깥 칩셋의 표(버들항)로 검사될 장소면 그 표의 카드를 준다 — 지시문의 카드가 다른 칩셋의 것일 수 있다(턴을 시작한 뒤 마을이 섰다).
         const table = layoutTableOf(env.ctx.project, spec, env.ctx.currentMapId);
         const ownTable = table !== HAND_INTERIOR_TILESET_ID;
-        const cardShown = ownTable ? interiorCardShown(table) : lean ? specShown("interior") : INTERIOR_WORDS.test(String(task ?? "")) || env.ctx.project.maps[env.ctx.currentMapId ?? ""]?.tilesetId === HAND_INTERIOR_TILESET_ID;
-        return text({ ok: false, notFailure: true, ...(cardShown ? {} : { catalog: (ownTable ? showInteriorCard(table) : undefined) ?? interiorCatalogCard(env.ctx.project, env.ctx.currentMapId, String(task ?? ""), String(env.request.projectKey ?? "")) }), summary: `Not built yet (not a failure) — you design "${spec.name}" cell by cell.${bounces > 1 ? ` This is reminder ${bounces}/${LAYOUT_BOUNCES}: hand-pixel interiors are built from spec.layout; zones, design and anchors are not used for them — send the place with spec.layout and nothing in zones.` : ""} Call make_place again with spec.layout: ${LAYOUT_FORMAT}. Ids are in the [Interior catalog] card; the grid rules are in the interior card. One place is one map with the rooms it needs (an inn: hall, kitchen, stairs, guest rooms; a jail: guard room, corridor, cells). Code lays the layout exactly and checks it.`,
+        const cardShown = ownTable ? interiorCardShown(table) : lean ? specShown("interior") : interiorCardShown(HAND_INTERIOR_TILESET_ID);
+        return text({ ok: false, notFailure: true, ...(cardShown ? {} : { catalog: (ownTable ? showInteriorCard(table) : undefined) ?? interiorCatalogCard(env.ctx.project, env.ctx.currentMapId, String(task ?? ""), String(env.request.projectKey ?? "")) }), summary: `Not built yet (not a failure) — automatic room-template copying is disabled; you design "${spec.name}" cell by cell with spec.layout.${bounces > 1 ? ` Reminder ${bounces}: hand-pixel interiors always require spec.layout (zones, design, preset, and auto-templates are disabled).` : ""} Call make_place again with spec.layout: ${LAYOUT_FORMAT}. Ids are in the [Interior catalog] card (or call find_pieces); the grid rules are in the interior card. One place is one map with the rooms it needs (an inn: hall, kitchen, stairs, guest rooms; a jail: guard room, corridor, cells). Code lays your layout exactly and checks it.`,
           });
       }
       const builder = builderFor(spec);
@@ -286,6 +322,9 @@ export function placeVerbs(c: VerbContext) {
         session.missingArt.add(`${spec.name}(${spec.type}${spec.style ? `·${spec.style}` : ""}) — 이 종류를 짓는 빌더가 없다`);
         return text({ ok: false, summary: `${spec.type}${spec.style ? `(${spec.style})` : ""} 을 짓는 빌더가 없다. 다른 type 으로 바꾸거나 사용자에게 못 한다고 알린다.` });
       }
+      // 어느 맵·어떤 크기(AUDIT §11, 빌더 공통 한 곳): target new 는 새 맵, current·안 적음은 지금 보는 빈 맵 — 빌더가 place/placeTarget.ts 한 규칙으로 읽는다.
+      // mapSize 는 크기를 스스로 정하는 빌더에 hints.width·height 로 건넨다 — 모델이 hints 에 직접 적은 크기가 먼저다. 그 밖의 빌더는 쓰지 않았다고 알린다.
+      { const placed = withPlaceTarget(spec, builder.id); spec = placed.spec; if (placed.note) keptNote = [keptNote, placed.note].filter(Boolean).join(" "); }
       // 던전·동굴도 조수가 설계한다(방 설계와 같은 원칙): dungeonDesign 없이 오면 장소마다 한 번 되돌려 보낸다. 다시 없이 오면 함수 배치로 짓는다.
       if (builder.id === "dungeon") {
         const sc = screenDungeonSpec(spec, run.ctx.project.maps, session.dungeonBounced);
@@ -379,7 +418,20 @@ export function placeVerbs(c: VerbContext) {
           if (kept) spec = { ...spec, hints: { ...(spec.hints ?? {}), terrainSeed: kept.terrainSeed, width: kept.width, height: kept.height } };
         }
       }
-      const designed = hasLayout(spec) ? { spec, notes: [] as string[] } : await designMissingRooms(env, spec, "make_place 설계 빈 방");
+      // 조선 야외 마을·거리(2026-12-01 탈빌더 캔버스): 정적 스냅샷 복붙 대신 모델이 spec.villageCanvas 로 직접 짓는다.
+      // styleGate 가 아직 카탈로그를 주지 않았고(예: 이미 joseon_baram 맵 위), preset 도 명시하지 않았으면 한 번 카탈로그와 함께 돌려보낸다.
+      if (builder.id === "joseon" && wantsJoseonCanvas(spec) && env.contextEpoch && !(spec.mapId && session.places.has(spec.mapId)) && !layoutSession(session).cards.has(`joseon-canvas:${spec.name}`)) {
+        layoutSession(session).cards.add(`joseon-canvas:${spec.name}`);
+        const ts = run.ctx.project.tilesets[JOSEON_TILESET_ID];
+        const catalog = ts ? villageCanvasCatalog(ts) : "";
+        return text({
+          ok: false,
+          notFailure: true,
+          summary: `Not built yet (not a failure) — author "${spec.name}" yourself cell by cell in spec.villageCanvas instead of copying a static Joseon snapshot. Call make_place again with style:"joseon" and spec.villageCanvas (width, height, baseMaterial?, surfaces[{material, rects?, ellipses?, paths?}], wallRings?, bridges?, buildings[], stamps[]). Use preset:"gungnae" | "gungnae-full" | "village" | "field" ONLY if the user explicitly asked for a built-in reference map.`,
+          ...(catalog ? { catalog } : {}),
+        });
+      }
+      const designed = (hasLayout(spec) || spec.type === "interior") ? { spec, notes: [] as string[] } : await designMissingRooms(env, spec, "make_place 설계 빈 방");
       if (doorNote) keptNote = [keptNote, doorNote].filter(Boolean).join(" ");
       spec = designed.spec;
       env.emit({ type: "execution_status", name: "v2.build", ok: true, summary: `${spec.name} 짓는 중(${builder.id})` });
@@ -401,17 +453,12 @@ export function placeVerbs(c: VerbContext) {
         if (!result.ok && /^Rejected:/u.test(result.summary)) { session.layoutRejects.set(spec.name, layoutTries + 1); for (const k of keys) session.pendingLayouts.set(k, spec); }
         else if (result.ok) { session.layoutRejects.delete(spec.name); for (const [k, v] of [...session.pendingLayouts]) if (v.name === spec.name || keys.includes(k)) session.pendingLayouts.delete(k); }
       }
-      // 칸 배치가 거절되면 짓지 않고 문제 목록(칸 좌표)을 돌려준다 — 고칠 횟수가 다 차면 배치 없이 옛 빌더로 짓는다.
+      // 칸 배치가 거절되면 자동 빌더로 몰래 대체하지 않고 문제 목록(칸 좌표)을 그대로 돌려준다 — 모델이 직접 배치를 고친다(2026-12-02).
       const bboxState = result.state as { bbox?: "dungeon" | "village"; rejected?: string[] } | undefined;
       if (!result.ok && bboxState?.bbox && bboxState.rejected) {
         const ls = layoutSession(session);
         const n = (ls.rejects.get(spec.name) ?? 0) + 1; ls.rejects.set(spec.name, n);
-        if (n <= LAYOUT_REPAIRS) return layoutRejectText(bboxState.bbox, spec, bboxState.rejected, LAYOUT_REPAIRS - n);
-        const { dungeonLayout: _dl, villageLayout: _vl, ...plain } = spec;
-        spec = plain as PlaceSpec;
-        const fallback = builderFor(spec)!;
-        result = fallback.build(run, spec);
-        result = { ...result, warnings: [`Your ${bboxState.bbox} layout was rejected ${n} times (${bboxState.rejected.slice(0, 3).join(" | ")}) — built by the automatic builder instead.`, ...result.warnings] };
+        return layoutRejectText(bboxState.bbox, spec, bboxState.rejected, Math.max(0, LAYOUT_REPAIRS - n));
       }
       result = withSetupDefaults(result, builder.id, run.ctx.project, String(task ?? ""), freshStart, session.stageWrites);
       if (keptNote || designed.notes.length) result = { ...result, warnings: [...(keptNote ? [keptNote] : []), ...designed.notes, ...result.warnings] };
@@ -426,10 +473,10 @@ export function placeVerbs(c: VerbContext) {
       if (result.ok && builder.id === "village" && DUNGEON_PLACE_WORD.test(String(task ?? "")) && ![...session.places.values()].some((r) => r.builder === "dungeon")) {
         const mapId = result.mapIds[0]; const side = requestedDungeonSide(String(task ?? ""));
         const KO = { north: "북", south: "남", east: "동", west: "서" } as const;
-        if (mapId) result = { ...result, warnings: [...result.warnings, `요청에 들어가는 장소(동굴·던전)가 있다 — 그림 한 장(draw_object)이나 마을 앵커가 아니라 make_place type "cave"(또는 "dungeon")로 짓는다. 이 마을(${mapId})을 지은 뒤 바로 부르면 짓기가 마을${side ? ` ${KO[side]}쪽 가장자리 길 끝` : "의 그 방향 가장자리 길"} 칸에 바깥 문을 잇는다${side ? `(던전 설계 entrance 는 마을에서 들어오는 쪽 = ${OPP_SIDE[side]})` : ""}.`] };
+        if (mapId) result = { ...result, warnings: [...result.warnings, `요청에 들어가는 장소(동굴·던전)가 있다 — 마을 앵커가 아니라 make_place type "cave"(또는 "dungeon")로 짓는다. 이 마을(${mapId})을 지은 뒤 바로 부르면 짓기가 마을${side ? ` ${KO[side]}쪽 가장자리 길 끝` : "의 그 방향 가장자리 길"} 칸에 바깥 문을 잇는다${side ? `(던전 설계 entrance 는 마을에서 들어오는 쪽 = ${OPP_SIDE[side]})` : ""}.`] };
       }
-      // 크기 단 겉의 문 뒤에서 모델의 배치를 본채로 두고 방을 붙여 키웠으면 기록의 명세는 키운 배치다 — 다음 고침이 그림의 좌표로 닿는다(interiorTierLayout.ts).
-      const placed = await finishPlace(id, "make_place", params, adoptGrownLayout(spec, result), builder.id, result, 0);
+      // 자동 견본·티어 덧붙이기 배제(2026-12-02): 모델의 spec 을 그대로 기록한다.
+      const placed = await finishPlace(id, "make_place", params, spec, builder.id, result, 0);
       // 그 게임의 집 안 표(버들항) 카드를 이 대화에서 아직 못 받았으면 첫 실내 결과에 싣는다 — 다음 실내부터 그 표의 id 로 쓴다(이번 것은 바꿔 깔았다, 2026-11-17 r8 D2).
       if (spec.type === "interior" && result.ok) {
         const game = gameInteriorTable(env.ctx.project, env.ctx.currentMapId);
@@ -448,7 +495,7 @@ export function placeVerbs(c: VerbContext) {
     description: "Rebuild a built (or existing) place with the same builder, changing only part of its spec. Pass critic-major coordinates as addAnchors.near. 1 round per map (interiors laid from spec.layout: several rounds — layoutPatch or set.layout). For a room you designed with design, put the whole fixed design in patch.design (dressing is not for designed rooms).",
     parameters: { type: "object", properties: { patch: { type: "object", properties: {
       mapId: { type: "string", description: "map id to fix (inside patch)" },
-      set: { type: "object", properties: { layout: LAYOUT_SCHEMA, name: { type: "string" }, style: { type: "string" }, theme: { type: "string" }, size: SIZE, floors: { type: "number" }, features: { type: "array", items: { type: "string" } }, exits: { type: "array", items: { type: "string", enum: ["south", "north", "east", "west"] } }, hints: HINTS_SCHEMA, dungeonDesign: DUNGEON_DESIGN_SCHEMA, connections: CONNECTIONS_SCHEMA, entrance: { type: "string", description: "(interior room graph) entrance room id" }, ...(bboxPlacesOn() ? { dungeonLayout: DUNGEON_LAYOUT_SCHEMA, villageLayout: VILLAGE_LAYOUT_SCHEMA } : {}) } },
+      set: { type: "object", properties: { layout: LAYOUT_SCHEMA, name: { type: "string" }, style: PLACE_STYLE_SCHEMA, preset: PLACE_PRESET_SCHEMA, theme: { type: "string" }, size: SIZE, floors: { type: "number" }, features: { type: "array", items: { type: "string" } }, exits: { type: "array", items: { type: "string", enum: ["south", "north", "east", "west"] } }, hints: HINTS_SCHEMA, dungeonDesign: DUNGEON_DESIGN_SCHEMA, connections: CONNECTIONS_SCHEMA, entrance: { type: "string", description: "(interior room graph) entrance room id" }, ...(bboxPlacesOn() ? { dungeonLayout: DUNGEON_LAYOUT_SCHEMA, villageLayout: VILLAGE_LAYOUT_SCHEMA } : {}) } },
       zones: { type: "array", items: ZONE_SCHEMA, description: "(interior) the whole new zone list for this floor — replaces the old rooms (use it to re-plan a room graph; send set.connections with it)" },
       ...(bboxPlacesOn() ? { layoutReview: { type: "string", description: "(place laid from your cell layout) finish one self-critique round without changes: what you checked and why it is good" } } : {}),
       addZones: { type: "array", items: ZONE_SCHEMA },
@@ -576,7 +623,8 @@ export function placeVerbs(c: VerbContext) {
         }
         return res;
       }
-      const builder = builderFor(newLayout ? applyPatch(record.spec, patch) : record.spec)!;
+      const builder = builderFor(newLayout ? applyPatch(record.spec, patch) : record.spec);
+      if (!builder) return text({ ok: false, summary: `${patch.mapId} has no place builder. A world map (type world) is built once with make_place and is not rebuilt by edit_place.` });
       // 거절은 기록이 있던 자리에 한 바퀴로 적는다 — 앞 턴의 기록을 «이번 턴에 지은 것»으로 옮기지 않는다.
       const keepRecord = (r: PlaceRecord) => { for (const mapId of r.result.mapIds) (fromPast ? session.pastPlaces : session.places).set(mapId, r); };
       if (builder.onePass) {
@@ -617,7 +665,7 @@ export function placeVerbs(c: VerbContext) {
             }
             if (placed.length) {
               const summary = `Placed on the standing map (not re-laid, no repair round used): ${placed.join(" · ")}. Each stands on free ground without cutting a walking path.`
-                + (missed.length ? ` Not placed — no chipset object with that name, or no free ground for it: ${missed.map((w) => `«${w}»`).join(", ")}; draw_object({"object":{"what":<name>,"mapId":"${patch.mapId}"}}) asks the workshop for it.` : "");
+                + (missed.length ? ` Not placed — no chipset object with that name, or no free ground for it: ${missed.map((w) => `«${w}»`).join(", ")}; search the asset store (store_search) or pick the nearest existing object.` : "");
               return finishContent(id, "edit_place", params, { ok: true, mapIds: [patch.mapId], summary, warnings: [], missingArt: [], calls: run.calls.slice(from) });
             }
           }
@@ -633,14 +681,17 @@ export function placeVerbs(c: VerbContext) {
       const floor = Math.max(1, record.result.mapIds.indexOf(patch.mapId) + 1);
       const onlyAnchors = floor === 1 && !!patch.addAnchors?.length && !patch.set && !patch.addZones?.length && !patch.removeZones?.length && !patch.addFeatures?.length && !patch.removeFeatures?.length && patch.variant === undefined && patch.seed === undefined && patch.dressing === undefined;
       let spec = applyPatch(record.spec, patch, floor);
-      // 고치며 더한 구역·설계 없던 방도 모델이 설계한다(원래 방을 지키는 keep 구역은 빼고).
-      const redesigned = onlyAnchors || builder.id !== interiorBuilder.id || hasLayout(spec) ? undefined : await designMissingRooms(env, spec, "edit_place 설계 빈 방");
+      const effectiveBuilder = spec.type === "interior" && hasLayout(spec) ? interiorBuilder : builder;
+      const prevForBuild = effectiveBuilder.id === record.builder ? record : undefined;
+      if (!prevForBuild) spec = { ...spec, mapId: patch.mapId };
+      // 자동 견본·designMissingRooms 폴백 배제(2026-12-02): 실내는 spec.layout / layoutPatch 로만 고친다.
+      const redesigned = (onlyAnchors || effectiveBuilder.id === interiorBuilder.id || hasLayout(spec)) ? undefined : await designMissingRooms(env, spec, "edit_place 설계 빈 방");
       if (redesigned) spec = redesigned.spec;
       const layoutTries = hasLayout(spec) ? session.layoutRejects.get(spec.name) ?? 0 : 0;
       if (hasLayout(spec)) spec = { ...spec, hints: { ...(spec.hints ?? {}), layoutRepairsLeft: 2 - layoutTries } };
       env.emit({ type: "execution_status", name: "v2.repair", ok: true, summary: `${spec.name} 고치는 중(${record.rounds + 1}바퀴)` });
       const before = { project: env.ctx.project, record, seen: new Map(record.result.mapIds.map((m) => [m, session.seen.get(m)!] as const).filter(([, v]) => !!v)) };
-      const built = onlyAnchors && builder.id === interiorBuilder.id ? interiorAddAnchors(run, record, patch.addAnchors!) : builder.build(run, spec, record);
+      const built = onlyAnchors && prevForBuild && effectiveBuilder.id === interiorBuilder.id ? interiorAddAnchors(run, record, patch.addAnchors!) : effectiveBuilder.build(run, spec, prevForBuild);
       if (hasLayout(spec)) { if (!built.ok && /^Rejected:/u.test(built.summary)) session.layoutRejects.set(spec.name, layoutTries + 1); else if (built.ok) session.layoutRejects.delete(spec.name); }
       const rejectedLayout = (built.state as { bbox?: "dungeon" | "village"; rejected?: string[] } | undefined);
       if (!built.ok && rejectedLayout?.bbox && rejectedLayout.rejected) {
@@ -649,7 +700,7 @@ export function placeVerbs(c: VerbContext) {
       }
       const notes = [...shellNote, ...(redesigned?.notes ?? []), ...(fromPast ? [PAST_DESIGN_NOTE] : [])];
       const result = notes.length ? { ...built, warnings: [...notes, ...built.warnings] } : built;
-      const fixed = await finishPlace(id, "edit_place", params, adoptGrownLayout(spec, result), builder.id, result, record.rounds + 1, before.seen.size ? before : undefined);
+      const fixed = await finishPlace(id, "edit_place", params, spec, effectiveBuilder.id, result, record.rounds + 1, before.seen.size ? before : undefined);
       // 다시 지으며 새 id 가 됐다가 옛 id 로 되돌려진 맵이면(place/keepMapId.ts) 끝난 뒤의 id 로 읽는다.
       const laid = keptPlaceResult(session, result);
       noteLayoutPlace(spec, laid);
@@ -705,24 +756,26 @@ export function placeVerbs(c: VerbContext) {
   // 실내 칸 배치 목록 조회(2026-10-31 bbox-walls-5·bbox-chipsets 2회차): 목록 카드는 범주별 id 만 싣고, 크기·놓는 자리·쓰인 방은 여기서 범주 하나씩 본다.
   const findPiecesVerb: PiToolShape = {
     name: "find_pieces", label: "실내 기물 찾기", concurrency: "shared",
-    description: "Look up interior catalog pieces for spec.layout: every piece of one category (or the pieces matching some words), each with footprint, where it goes (objects / wall_items row), art rise, the example rooms it is used in and what it goes with. Use it to furnish rooms with varied, purposeful pieces beyond the suggested slice.",
+    description: "Look up interior catalog pieces (plus valid floor/wall ids, categories, and Korean/English descriptions) for spec.layout. Always pass style (e.g. 'kr-modern', 'modern', 'jp-modern', 'cyberpunk', 'steampunk', 'wizarding', 'sengoku', 'murim', 'campus', 'gothic', 'fantasy') or tileset (e.g. 'modern_city', 'jp_city', 'cyberpunk_city', 'murim_wuxia', 'sengoku_edo', 'modern_campus', 'gothic_manor') when designing a non-fantasy theme on a blank project.",
     parameters: { type: "object", properties: {
-      category: { type: "string", description: "a category name from the [Interior catalog] card, e.g. home, kitchen, study, decor (empty = all categories)" },
-      tags: { type: "array", items: { type: "string" }, description: "optional English words to match in ids, e.g. [\"shelf\", \"barrel\"]" },
+      style: { type: "string", description: "optional place style id (kr-modern · modern · jp-modern · cyberpunk · steampunk · wizarding · sengoku · murim · campus · gothic · fantasy) — selects that theme's interior chipset instead of fantasy v5" },
+      tileset: { type: "string", description: "optional exact interior tileset id (modern_city · jp_city · cyberpunk_city · steampunk_city · wizarding_world · murim_wuxia · sengoku_edo · modern_campus · gothic_manor · atlas_biome_interior, or an installed store tileset)" },
+      category: { type: "string", description: "a category name from that chipset's table (empty = all categories)" },
+      tags: { type: "array", items: { type: "string" }, description: "optional Korean or English words to match against id, name (ko), description, tags, and placement rules, e.g. [\"철물\", \"선반\", \"counter\", \"rack\"]" },
     }, required: [] },
     async execute(_id, params) {
-      const p = params as { category?: string; tags?: string[] };
-      const t = interiorTilesetFor(env.ctx.project, env.ctx.currentMapId);
-      const S = effectiveSpec(t);
-      if (!t || !S) return text({ ok: false, summary: "This project has no interior chipset with a room table." });
-      const r = findPieces(S, String(p.category ?? ""), Array.isArray(p.tags) ? p.tags : []);
-      const format = "id | footprint WxH (x,y = top-left) | category | where it goes | art rise | used in example rooms | goes with";
+      const p = params as { style?: string; tileset?: string; category?: string; tags?: string[] };
+      const resolved = resolveInteriorSpec(env.ctx.project, { style: p.style, tileset: p.tileset, currentMapId: env.ctx.currentMapId });
+      if (!resolved) return text({ ok: false, summary: `No interior room table found for ${p.tileset ?? p.style ?? "this project"}.` });
+      const r = findPieces(resolved.spec, String(p.category ?? ""), Array.isArray(p.tags) ? p.tags : []);
+      const format = "id (ko) | footprint WxH (x,y = top-left) | category | where it goes | art rise | description | spot | used in | goes with";
+      const tip = "Use these exact ids directly in make_place spec.layout (walls + rooms + wall_items + objects); do NOT use list_spatial_designs or kit: ids for spec.layout rooms. Furnish densely like a real lived-in space (typically 20–35+ pieces for a medium shop/room: wall-mounted windows/signs/shelves + perimeter fixtures + center aisles/counters/tables + corner props; keep bare floor low).";
       // 표에 없는 갈래: 전부를 «맞았다» 고 돌려주지 않는다 — 갈래 목록 · 가까운 갈래 · 그 낱말이 든 기물만.
-      if (r.unknownCategory) return text({ ok: true, chipset: t.id, category: r.unknownCategory.asked, matched: r.total, shown: r.lines.length,
-        summary: `No category "${r.unknownCategory.asked}" in this chipset's table.${r.unknownCategory.near.length ? ` Nearest categories: ${r.unknownCategory.near.join(", ")}.` : ""} ${r.lines.length ? `Pieces whose words match "${r.unknownCategory.asked}" are listed` : `No piece matches "${r.unknownCategory.asked}" either`} — call find_pieces again with one of the categories.`,
-        categories: r.categories, ...(r.lines.length ? { format, pieces: r.lines } : {}) });
-      return text({ ok: true, chipset: t.id, category: p.category ?? "", matched: r.total, shown: r.lines.length, format,
-        pieces: r.lines, ...(r.lines.length ? {} : { categories: r.categories }) });
+      if (r.unknownCategory) return text({ ok: true, chipset: resolved.id, floors: r.floors, walls: r.walls, categories: r.categories, category: r.unknownCategory.asked, matched: r.total, shown: r.lines.length,
+        summary: `No category "${r.unknownCategory.asked}" in ${resolved.id}'s table.${r.unknownCategory.near.length ? ` Nearest categories: ${r.unknownCategory.near.join(", ")}.` : ""} ${r.lines.length ? `Pieces whose words match "${r.unknownCategory.asked}" are listed` : `No piece matches "${r.unknownCategory.asked}" either`} — call find_pieces again with one of the categories.`,
+        tip, ...(r.lines.length ? { format, pieces: r.lines } : {}) });
+      return text({ ok: true, chipset: resolved.id, floors: r.floors, walls: r.walls, categories: r.categories, category: p.category ?? "", matched: r.total, shown: r.lines.length, format, tip,
+        pieces: r.lines });
     },
   };
   return { buildWorld, makePlace, editPlace, reviewLayout, findPiecesVerb };

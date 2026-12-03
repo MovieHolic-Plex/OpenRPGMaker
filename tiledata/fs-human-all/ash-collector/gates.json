@@ -1,0 +1,80 @@
+{
+ "kind": "motion20",
+ "ok": true,
+ "errors": [],
+ "warnings": [],
+ "facts": {
+  "size": [
+   640,
+   512
+  ],
+  "cell": 128,
+  "hover": 22,
+  "colours": 13,
+  "bottoms": [
+   102,
+   102,
+   102,
+   102,
+   102,
+   102,
+   102,
+   102,
+   124,
+   102,
+   102,
+   102,
+   102,
+   102,
+   102,
+   102,
+   102,
+   102,
+   102,
+   102
+  ],
+  "idleShiftPx": {
+   "01": 4,
+   "12": 5,
+   "02": 9
+  },
+  "idleXorPx": {
+   "01": 1016,
+   "12": 1031,
+   "02": 1557
+  },
+  "attackVsHitXor": 2902,
+  "deadHeight": [
+   37,
+   82
+  ],
+  "wolf": {
+   "colors": 13,
+   "outlineColors": 13,
+   "smallSpecksPer100": 32.0,
+   "uniform2x2": 0.19,
+   "outlineInner": 0.91,
+   "lumLevels": 12,
+   "w": 100,
+   "h": 83
+  }
+ },
+ "pixelSha": "c19c01c6099f09194140867a10a4d45bcdc3eb53901497716451a74fd6f2ee6b",
+ "convert": {
+  "th": 80,
+  "ncol": 16,
+  "key": "magenta",
+  "flip": true,
+  "scale": 3.875,
+  "idleBRebuilt": false,
+  "downscaler": "vendor/unfake (unfake-cli 1.4.0) downscale -m mode --no-elastic"
+ },
+ "tried": [
+  {
+   "th": 80,
+   "ncol": 16,
+   "ok": true,
+   "errors": []
+  }
+ ]
+}

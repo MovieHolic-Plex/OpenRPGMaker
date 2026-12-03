@@ -1,3 +1,5 @@
+import { LOCALE_CHANGED_EVENT } from "@/i18n";
+import { RUNTIME_LOCALE_CHANGED_EVENT } from "@/player/runtimeUiStrings";
 import { syncSessionWithDeviceRecords } from "@/player/deviceRecords";
 import { cancelSceneMovieOverlays } from "@/player/playSceneMovies";
 import { safeLocalStorage } from "@/player/saveSlots";
@@ -21,8 +23,10 @@ import { clearAllSceneEmotes, syncSceneEmotes } from "@/player/playSceneEmotes";
 import { getLoadedPhaser } from "@/app/phaserRuntime";
 import {
   loadBundledAssets,
+  recoverFailedBundledChipsets,
   registerBundledFrames,
 } from "@/assets/bundled";
+import { isFieldCommandEnabled } from "@/project/fieldCommandCombat";
 import type { BattleResult } from "@/battle/runtime";
 import { store } from "@/project/store";
 import { resolvePlayerBody } from "@/project/playerFootprint";
@@ -35,7 +39,7 @@ import { RuntimeDomOverlay } from "@/player/runtimeDom";
 import { AUDIO_HANDOFF_REGISTRY_KEY, resumeAudioState, stopAllAudio } from "@/player/audio";
 import { startMapBgm, startMapBgs } from "@/player/mapBgm";
 import { ensureTilesetTexture } from "@/editor/tilesetImage";
-import type { GameMap, MapId, MoveCommand, TilesetDef, Trigger } from "@/project/types";
+import type { GameMap, MapId, MoveCommand, Project, TilesetDef, Trigger } from "@/project/types";
 import type { RuntimeEventPositions, RuntimeEventView } from "@/project/runtimeEventState"
 import {
   type AutonomousMover,
@@ -57,6 +61,7 @@ import {
   refreshRuntimeSurfaces as refreshSceneRuntimeSurfaces,
   refreshRuntimeEntities as refreshSceneRuntimeEntities,
   fireAutoTriggers as fireSceneAutoTriggers,
+  invalidateTileLayer,
   syncRuntimeTileWindow,
   releaseRuntimeTileWindow,
 } from "@/player/playSceneMapRuntime";
@@ -142,6 +147,9 @@ import {
 import { recordPlayBootDiagnostic } from "@/player/playBootDiagnostics";
 import { diagnosticToken } from "@/util/diagnosticObserver";
 import { createRuntimePerfCounters, type RuntimePerfCounters } from "@/player/runtimePerfCounters";
+import { qaGodModeForScene, qaSpeedForScene } from "@/player/qaRuntimeControls";
+import { syncPlaySceneQaOverlay } from "@/player/playSceneQaOverlay";
+import { recoverAll } from "@/project/sessionActorCommands";
 import { onRegistryValue } from "@/player/registryReady";
 import { syncDialogueCameraLift } from "@/player/dialogueCameraLift";
 import { initScenePlugins, rebindScenePlugins, updateScenePlugins } from "@/player/plugins/playScenePlugins";
@@ -257,7 +265,7 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
       }
     };
     this.load.on("progress", reportProgress);
-    this.load.on("loaderror", (file: Phaser.Loader.File) => {
+    const onPreloadError = (file: Phaser.Loader.File): void => {
       const failure = { key: file.key, url: typeof file.url === "string" ? file.url : file.src };
       if (this.failedAssetLoads.length >= MAX_FAILED_ASSETS) this.failedAssetLoads.shift();
       this.failedAssetLoads.push(failure);
@@ -267,6 +275,10 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
         ok: false,
         detail: `에셋 로드 실패: ${failure.key} (${failure.url})`,
       }, undefined, diagnosticOwner);
+    };
+    this.load.on("loaderror", onPreloadError);
+    this.load.once("complete", () => {
+      this.load.off("loaderror", onPreloadError);
     });
     reportProgress(0);
     loadBundledAssets(this, store.getCurrent());
@@ -284,6 +296,26 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     context.fillRect(0, 0, 8, 8);
     context.fillRect(8, 8, 8, 8);
     this.textures.addCanvas(key, canvas);
+  }
+
+  private recoverFailedPreloadChipsets(project: Project): void {
+    if (this.failedAssetLoads.length === 0) return;
+    recoverFailedBundledChipsets(
+      this,
+      project,
+      this.failedAssetLoads.map((entry) => entry.key),
+      (recoveredKeys) => {
+        if (!this.sys.isActive()) return;
+        for (let i = this.failedAssetLoads.length - 1; i >= 0; i -= 1) {
+          if (recoveredKeys.has(this.failedAssetLoads[i]!.key)) {
+            this.failedAssetLoads.splice(i, 1);
+          }
+        }
+        // 같은 맵·타일셋 서명이라도 교체된 텍스처로 타일 객체를 다시 짓도록 서명 캐시를 무효화한다.
+        invalidateTileLayer(this);
+        this.renderTiles();
+      },
+    );
   }
 
   create(): void {
@@ -323,6 +355,7 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     this.syncHandSlotChip();
     this.playerSprite = resolvePlayerSpriteResource(project, this.session);
     this.loadMap(this.session.currentMapId, { preserveErasedEvents: true, applyDefaultLighting: false, applyMapBgm: false });
+    this.recoverFailedPreloadChipsets(project);
     this.tileX = this.session.x;
     this.tileY = this.session.y;
     // 저장(또는 QA 체크포인트)에 남은 방향으로 선다. 없으면 기본 아래.
@@ -431,6 +464,19 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     const releaseCulling = (): void => releaseRuntimeTileWindow(this);
     this.events.once("shutdown", releaseCulling);
     this.events.once("destroy", releaseCulling);
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      const onLocaleChanged = (): void => {
+        if (this.map) this.renderTiles();
+      };
+      window.addEventListener(LOCALE_CHANGED_EVENT, onLocaleChanged);
+      window.addEventListener(RUNTIME_LOCALE_CHANGED_EVENT, onLocaleChanged);
+      const detachLocale = (): void => {
+        window.removeEventListener(LOCALE_CHANGED_EVENT, onLocaleChanged);
+        window.removeEventListener(RUNTIME_LOCALE_CHANGED_EVENT, onLocaleChanged);
+      };
+      this.events.once("shutdown", detachLocale);
+      this.events.once("destroy", detachLocale);
+    }
     initScenePlugins(this, Boolean(this.game.registry.get("initialSession")));
     // player.ts 로딩 오버레이가 create 완료를 기다릴 수 있게 신호.
     reportStage("ready");
@@ -458,27 +504,40 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     }
     this.sunlightLayer?.sync(this.map, store.getCurrent().tilesets[this.map.tilesetId]);
     this.perfCounters.frames += 1;
-    updatePlayScene(this, deltaMs);
+    // 에디터 테스트 실행 QA 배속(1×/2×/4×). 일반 출하 빌드에서는 qaSpeedForScene 이 항상 1.
+    const speed = qaSpeedForScene(this);
+    const scaledDeltaMs = speed === 1 ? deltaMs : Math.min(deltaMs * speed, 160);
+    if (qaGodModeForScene(this)) {
+      const vitals = this.session.actorVitals;
+      for (const actorId of this.session.partyActorIds) {
+        const v = vitals[actorId];
+        if (v && (v.hp < v.maxHp || v.mp < v.maxMp)) {
+          recoverAll(this.session, undefined);
+          break;
+        }
+      }
+    }
+    updatePlayScene(this, scaledDeltaMs);
     // FF6 식 동료 표시(companions.display "scenesOnly") — 이야기 장면이 열리고 닫힐 때 동료를 세우고 숨긴다.
     syncFollowerSceneVisibility(this);
     syncTerrainWater(this, this.map);
     syncTerrainVision(this, this.map, this.tileX, this.tileY, store.getCurrent().tilesets[this.map.tilesetId]);
-    updateGameTime(this, deltaMs);
-    tickNpcSchedules(this, isGameTimePausedForRuntime(this), deltaMs);
-    updateWeather(this, deltaMs);
-    updateCloudShadows(this, deltaMs);
-    updateTransit(this, deltaMs);
-    updateTimeTint(this, deltaMs);
-    updateLighting(this, deltaMs);
-    updateMapBackground(this, deltaMs);
+    updateGameTime(this, scaledDeltaMs);
+    tickNpcSchedules(this, isGameTimePausedForRuntime(this), scaledDeltaMs);
+    updateWeather(this, scaledDeltaMs);
+    updateCloudShadows(this, scaledDeltaMs);
+    updateTransit(this, scaledDeltaMs);
+    updateTimeTint(this, scaledDeltaMs);
+    updateLighting(this, scaledDeltaMs);
+    updateMapBackground(this, scaledDeltaMs);
     updateScreenDistortion(this);
     updateWaterFx(this);
     updatePostFx(this);
-    updateMode7(this, deltaMs);
+    updateMode7(this, scaledDeltaMs);
     updateFieldStaging(this);
     updateForegroundAndRimLight(this);
-    updatePixelFx(this, deltaMs);
-    updateScenePlugins(this, deltaMs);
+    updatePixelFx(this, scaledDeltaMs);
+    updateScenePlugins(this, scaledDeltaMs);
     this.dialogueCameraLifted = syncDialogueCameraLift(
       this,
       this.game.registry.get("dialogueHost") as HTMLElement | undefined,
@@ -488,13 +547,14 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     const tileView = runtimeCameraTileView(this.cameras.main);
     syncRuntimeTileWindow(this, tileView);
     syncTileCulling(this, tileView, mapTileSize(this.map));
+    syncPlaySceneQaOverlay(this, tileView);
     // 이벤트 마커는 화면 좌표로 놓여야 한다 — 카메라를 반영하지 않으면 무대의 스크롤 영역이
     // 맵 크기만큼 부풀고, 마커 클릭이 무대를 스크롤시켜 재생 화면이 검게 된다(runtimeDom 주석).
     this.runtimeDom.syncCameraOffset(this.cameras.main.scrollX, this.cameras.main.scrollY);
     syncSceneEmotes(this);
     // ★ 기물 뒤에 몸이 가려지면 반투명 실루엣(playerOcclusionGhost.ts).
     syncPlayerOcclusionGhost(this);
-    if (this.zoneFeedback) syncPlaySceneZoneFeedback(this, this.zoneFeedback, deltaMs);
+    if (this.zoneFeedback) syncPlaySceneZoneFeedback(this, this.zoneFeedback, scaledDeltaMs);
     this.syncHandSlotChip();
     if (this.minimap) {
       syncMinimapPosition(this.minimap, this.tileX, this.tileY, this.map);
@@ -688,10 +748,23 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     this.events.once("destroy", abort);
     const session = this.session;
     const startedAt = performance.now();
-    return import("@/player/playSceneBattle").then(({ playBattle }) => {
-      if (controller.signal.aborted || this.session !== session || isCurrent?.() === false) return null;
-      return playBattle(this, step, startedAt, isCurrent);
-    }).then((result) => {
+    const currentProject = store.getCurrent();
+    const useFieldCommand =
+      isFieldCommandEnabled(currentProject, this.map)
+      && currentProject.system.battleParty !== "monsters"
+      && currentProject.system.monsterBattleParty !== true;
+    const isBattleCurrent = (): boolean =>
+      !controller.signal.aborted && this.session === session && isCurrent?.() !== false;
+    const runner = useFieldCommand
+      ? import("@/player/playSceneFieldCommand").then(({ playFieldCommandBattle }) => {
+          if (!isBattleCurrent()) return null;
+          return playFieldCommandBattle(this, step, isBattleCurrent);
+        })
+      : import("@/player/playSceneBattle").then(({ playBattle }) => {
+          if (!isBattleCurrent()) return null;
+          return playBattle(this, step, startedAt, isBattleCurrent);
+        });
+    return runner.then((result) => {
       // 도망쳤다 — 곁에 있던 다른 추격자가 곧바로 새 전투를 열지 못하게 도주 유예를 건다(@/player/chaseSpawnGrace).
       // 접촉 전투·풀숲 조우·필드 스폰 전투가 모두 이 길로 끝난다.
       if (result === "escape" && this.session === session) startEscapeGrace(session, { mapId: this.map.id, x: this.tileX, y: this.tileY });
@@ -828,6 +901,7 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     const project = store.getCurrent();
     this.playerSprite = resolvePlayerSpriteResource(project, this.session);
     this.loadMap(this.session.currentMapId, { preserveErasedEvents: true, applyDefaultLighting: false, applyMapBgm: false });
+    this.recoverFailedPreloadChipsets(project);
     void this.syncMinimap();
     this.tileX = this.session.x;
     this.tileY = this.session.y;
@@ -857,6 +931,15 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     if (!this.session.audio.bgs) startMapBgs(project, this.session, this.session.currentMapId);
     this.refreshRuntimeSurfaces();
     syncFollowerSprites(this);
+  }
+
+  /**
+   * F5 고속 재시작(Hot Reset): WebGL 컨텍스트·텍스처·프레임을 버리지 않고
+   * 새 세션과 초기 맵·자동 실행 트리거만 즉시 재장전한다.
+   */
+  hotRestart(session: PlaySession): void {
+    this.applySession(session);
+    void this.fireAutoTriggersWhenReady();
   }
 
   hasCheckpoint(): boolean {

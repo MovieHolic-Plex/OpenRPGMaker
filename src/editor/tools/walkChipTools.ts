@@ -86,11 +86,9 @@ export function linkWalkChipAppearance(draft: Project, args: Record<string, unkn
 
 export const WALK_CHIP_TOOLS: readonly ToolDefinition[] = [{
   name: WALK_CHIP_TOOL,
-  description: "새 인물(이름 있는 NPC·파티원)의 걷기 캐릭터칩을 설명으로 만들어 준다. 번들 칩 중에 설명(머리 색·길이, 수염, 머리쓰개, 옷과 색)과 맞는 것이 없을 때 쓴다. "
-    + "캐릭터 외형을 만들고(또는 appearanceId 로 고르고) actorIds·events 의 배우·이벤트를 그 외형에 잇는다. 외형에는 지금 그 배우·이벤트의 칩이 임시로 들어간다 — 그러니 먼저 비슷한 번들 칩으로 놓고 부른다. "
-    + "편집기에서는 공방 작업으로 걷기 칩 생성을 시작하고 바로 돌아온다(수 분). 다 되면 외형의 칩이 저절로 바뀌고 이은 배우·이벤트도 함께 바뀐다. 기다리지 말고 다음 작업을 계속한다. 헤드리스에서는 연결까지만 하고 UI 필요 상태를 반환한다.",
+  description: "새 인물(이름 있는 NPC·파티원)의 캐릭터 외형을 만들고(또는 appearanceId 로 고르고) actorIds·events 의 배우·이벤트를 그 외형에 잇는다. 외형에는 지금 그 배우·이벤트의 칩이 들어간다 — 먼저 가장 비슷한 번들 칩이나 스토어 팩 칩으로 놓고 부른다.",
   mode: "write",
-  // 모델이 칩 번호를 고르지 않는다(지금 칩을 임시로 옮기고, 새 칩은 생성기가 정한다) — charsetSelectionGate 대상이 아니다.
+  // 모델이 칩 번호를 고르지 않는다(지금 칩을 옮긴다) — charsetSelectionGate 대상이 아니다.
   choosesOwnGraphic: true,
   parameters: {
     type: "object",
@@ -110,7 +108,7 @@ export const WALK_CHIP_TOOLS: readonly ToolDefinition[] = [{
   run(draft, args) {
     const { record, description, actors, events, created } = linkWalkChipAppearance(draft, args);
     return {
-      summary: `${created ? "외형을 만들고" : "외형"} ${record.name}(${record.id})에 배우 ${actors}·이벤트 ${events}개를 이었습니다. 걷기 칩 생성은 편집기(공방 작업 줄)가 합니다.`,
+      summary: `${created ? "외형을 만들고" : "외형"} ${record.name}(${record.id})에 배우 ${actors}·이벤트 ${events}개를 이었습니다.`,
       data: { status: "ui-required", appearanceId: record.id, description, created },
     };
   },

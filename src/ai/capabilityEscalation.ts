@@ -54,6 +54,8 @@ const ESCALATION_COMPANIONS: Readonly<Record<string, readonly string[]>> = {
   list_wizarding_spaces: ["build_wizarding_space"],
   build_gothic_place: ["list_gothic_places"],
   list_gothic_places: ["build_gothic_place"],
+  generate_character_appearance: ["upsert_character_appearance", "upsert_actor", "list_assistant_skills"],
+  upsert_character_appearance: ["generate_character_appearance", "upsert_actor"],
 };
 
 function hasSearchableWord(text: string): boolean {

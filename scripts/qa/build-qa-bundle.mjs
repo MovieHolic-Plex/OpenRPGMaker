@@ -81,7 +81,7 @@ async function collect(withDemos, withWorker, changedPublic) {
   const excluded = (file) =>
     file.endsWith(".d.mts") ||
     (!withDemos && file === "dist/demos") ||
-    (!withWorker && /^dist-electron\/(?:ai-worker\.mjs|oh-my-pi-worker[^/]*|pi_natives[^/]*\.node|agent-npm|worker-data)$/.test(file));
+    (!withWorker && /^dist-electron\/(?:ai-worker\.mjs|oh-my-pi-worker[^/]*|pi_natives[^/]*\.node|agent-npm(?:\.tgz)?|worker-data)$/.test(file));
 
   async function walk(dir) {
     for (const entry of await readdir(join(root, dir), { withFileTypes: true })) {
@@ -162,7 +162,7 @@ async function main() {
   if (withWorker) required.push(
     "dist-electron/ai-worker.mjs",
     "dist-electron/worker-data/src/assets/beodeulCityTileset.json",
-    "dist-electron/agent-npm/bin/npm-cli.js",
+    "dist-electron/agent-npm.tgz",
   );
   for (const file of required) {
     if (!files.includes(file)) throw new Error(`Missing QA bundle input: ${file}`);

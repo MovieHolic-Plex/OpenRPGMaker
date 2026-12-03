@@ -2,8 +2,9 @@
 // 할 일 고리(loop/gates.ts)가 이 문제들을 gate·critic 항목으로 덧붙인다. 2026-11-11 리팩토링 R2: verbs.ts 끝에 있던 것을 옮겼다.
 import { sceneCraftProblems } from "./sceneCraft";
 import { shipBlockers } from "./shipChecks";
-import { asksSettingOnly, asksStoreOnly, asksToBeTold, buildsWholeGame } from "../request/readers";
-import type { PiAssistantV2Env } from "../shared/env";
+import { buildsWholeGame } from "../request/readers";
+import { askedFeatures, NO_ASKS, type TodoAsk } from "../todo/types";
+import { runBaseOf, type PiAssistantV2Env } from "../shared/env";
 import { type StageWrites } from "../shared/stageWrites";
 import type { Project } from "@/project/types";
 import { audioOnly } from "../request/readers";
@@ -22,6 +23,9 @@ import { findingKey, findingLine, tagged, type Finding } from "./finding";
 import { findingEn, refNames, type RefNames } from "./findingEn";
 import { endsAtMvp } from "./blueprintScale";
 import { jsonEqual } from "@/util/structuralJson";
+
+/** 안 바뀌어도 정상인 쓰기 도구 — 설정(이미 기본값일 수 있다)·스토어 평가/답글/소식 카드. */
+const NO_CHANGE_OK = (name: string): boolean => name === "set_project_settings" || /^store_(game|review)_/u.test(name);
 
 /** 음악 요청의 일감인 게임 검사 — 나머지(이미 있던 위협·출하 차단 등)는 음악만 바라는 요청에서 참고다. */
 const MUSIC_WORK: ReadonlySet<string> = new Set(["음악", "효과음", "실행", "부작용"]);
@@ -55,18 +59,18 @@ export function gateProblems(findings: readonly Finding[], names?: RefNames): V2
  * leftovers = 고치기 상한에 닿아 보고로만 갈 장소 문제, missing = 그림·부품이 없어 못 한 것. 사용자에게 물은 실행은 비운다.
  */
 /** 게임 내용 검사(날씨·엔딩·상태·물건·깃발·부작용 + 전투 + 출하 차단). before = 요청 시작 저장본. */
-function gameFindings(before: Project, after: Project, task: string, writes?: StageWrites): Finding[] {
+function gameFindings(before: Project, after: Project, task: string, writes?: StageWrites, asked: ReadonlySet<TodoAsk> = NO_ASKS): Finding[] {
   const game: Finding[] = [];
-  try { game.push(...gameContentProblems(before, after, task), ...unaskedChanges(before, after, task, writes)); } catch { game.length = 0; }
+  try { game.push(...gameContentProblems(before, after, task, asked), ...unaskedChanges(before, after, writes, asked)); } catch { game.length = 0; }
   // 끝까지 깰 수 있는 전투인가(2026-10-25 판정 J55·J4): 회복 수단 없음·시키지 않은 무작위 조우·첫 구역이 너무 센 조우.
-  try { game.push(...combatProblems(before, after, task)); } catch { /* 검사 실패는 무시 */ }
+  try { game.push(...combatProblems(before, after, task, asked)); } catch { /* 검사 실패는 무시 */ }
   // 새로 둔 보이는 적을 시작 파티로 재기(2026-10-30 omo-fr-o: 「약한 몬스터」 숲에 승률 93% 무리를 두어 판정자가 졌다) — 청사진 길 밖 전투까지.
   try { game.push(...fieldBattleStrain(before, after, task)); } catch { /* 검사 실패는 무시 */ }
   // 장면 손질(2026-10-31 서사): 새로 쓴 장면의 반복 대사·대사 속 이름·한두 줄짜리 장면·멈춘 화면·혼잣말 대화·제자리 못 찾는 사람.
   try { game.push(...sceneCraftProblems(before, after, task)); } catch { /* 검사 실패는 무시 */ }
   // 출하 차단(2026-10-25 사용자 규칙): 게임을 만드는 요청이면 편집기 기본값·한 줄 엔딩이 남은 채 «다 됐다»고 하지 못한다.
   try {
-    game.push(...shipBlockers(after, task).filter((b) => b.id !== "combat-no-healing" /* combatProblems no-healing 이 같은 것을 짚는다 */)
+    game.push(...shipBlockers(after, task, asked).filter((b) => b.id !== "combat-no-healing" /* combatProblems no-healing 이 같은 것을 짚는다 */)
       .map((b) => tagged("ship", b.id, `${b.message} 고치지 못하면 «완성»이라고 쓰지 말고 남은 기본값으로 보고한다.`, { evidence: b.evidence })));
   } catch { /* 검사 실패는 무시 */ }
   return game;
@@ -110,25 +114,29 @@ export function v2GateProblems(session: V2Session, env?: PiAssistantV2Env): { pr
   const missing = [...session.missingArt];
   const fixable = open.filter((o) => o.rounds < o.cap);
   // 게임 내용 검사(날씨·엔딩·상태·물건 고르기·깃발·부작용) — 요청 낱말과 실제로 바뀐 이벤트를 맞댄다.
-  let game: Finding[] = env ? gameFindings(env.request.project, env.ctx.project, env.request.task, session.stageWrites) : [];
+  // 요청 대조 검사는 할 일 목록이 선언한 바란 장치(todo check kind:"asked")만 읽는다 — 요청 글 낱말을 맞추지 않는다(2026-11-30 하네스 걷기 §10 4번).
+  let game: Finding[] = env ? gameFindings(runBaseOf(env), env.ctx.project, env.request.task, session.stageWrites, askedFeatures(session.todo.items)) : [];
   // 변주 카드의 구조 장치·순서(2026-11-26 variant-remeasure) — 카드 씨앗이 프로젝트 열쇠라 env 가 있을 때만 잰다.
-  if (env) try { game.push(...variationStructureProblems(env.request.project, env.ctx.project, env.request.task, env.request.projectKey ? String(env.request.projectKey) : undefined)); } catch { /* 검사 실패는 무시 */ }
+  if (env) try { game.push(...variationStructureProblems(runBaseOf(env), env.ctx.project, env.request.task, env.request.projectKey ? String(env.request.projectKey) : undefined)); } catch { /* 검사 실패는 무시 */ }
   // 첫 판 MVP 는 엔딩을 만들지 않는다 — 요청 글(첫 화면 지시문)의 «엔딩» 낱말로 엔딩을 요구하지 않는다(judge/blueprintScale.endsAtMvp).
   if (env && endsAtMvp(env.ctx.project)) game = game.filter((g) => g.id !== "엔딩");
   // 아무것도 안 바꾸고 «도구가 없다»며 끝내기(2026-10-24 g3-edit-move: 대장장이 옮기기를 묻기만 했다, g3-apple-count: 그림 카드만 남겼다).
   // 설정이 이미 기본값(켜짐)이면 set_project_settings 가 아무것도 안 바꾸는 것이 맞다(2026-10-25 데모 과업: 탭 걷기·팡파레·빠른 달려들기는 기본 켜짐).
-  const settingOnly = asksSettingOnly(env?.request.task ?? "");
   // 스토어 평가 읽기·답글·소식 카드는 프로젝트를 바꾸지 않는 것이 맞다(2026-10-25).
-  // «내 게임 평가에 답글 달아 줘»처럼 «게임» 낱말이 섞여도 만들기·고치기 동사가 없으면 스토어 일로 본다.
-  const storeOnly = asksStoreOnly(env?.request.task ?? "");
+  // 요청 낱말(설정·스토어·질문)로 가르지 않고 이 턴이 부른 쓰기 도구로 잰다(2026-11-30): 설정·스토어 도구만 불렀으면 안 바뀌어도 정상이다.
   // «아무것도 안 바꿨다» 는 이 턴이 한 일로 잰다 — 요청 낱말(「정리해서」「보여 줘」)이 아니라(2026-11-16 db-review B #2 #10: 「…정리해서 지워 줘」가 질문으로 갈려
   // 아무것도 안 하고 끝나도 판정이 없었다). 쓰기 도구를 하나라도 불렀는데 프로젝트가 그대로면 짚고, 묻기만 한 턴(쓰기 호출 0)은 짚지 않는다.
   // 용어(meta.terms)·제목(meta)도 바뀐 것으로 센다 — 용어만 고친 턴이 «하나도 안 바뀜» 으로 막혔다.
-  const triedWrite = session.loop.writeCalls > 0;
-  if (env && !settingOnly && !storeOnly && (!asksToBeTold(env.request.task) || triedWrite)) {
+  // 설정·스토어 도구만 부른 턴 — 자동 플레이 검사도 걸지 않는다.
+  const settingsOrStoreOnly = session.loop.writeTools.size > 0 && [...session.loop.writeTools].every(NO_CHANGE_OK);
+  // 쓰기를 부르지 않은 턴도 할 일에 기계 확인 항목(무엇을 바꾸겠다는 선언)을 적었으면 짚는다 — 묻기만 하고 끝낸 턴(2026-10-24 g3-edit-move).
+  const projectWrites = [...session.loop.writeTools].filter((name) => !NO_CHANGE_OK(name));
+  const plannedChange = session.todo.items.some((i) => i.source === "model" && i.status !== "dropped" && i.check && i.check.kind !== "none" && i.check.kind !== "asked");
+  const triedWrite = projectWrites.length > 0;
+  if (env && (triedWrite || plannedChange)) {
     const pick = (p: typeof env.ctx.project) => [p.maps, p.database, p.endings ?? null, p.commonEvents ?? null, p.switches, p.variables, p.startMapId, p.startPos ?? null, p.system ?? null, p.dialogueDesk ?? null, p.meta ?? null, p.session ?? null, p.quests ?? null, (p as { characters?: unknown }).characters ?? null, (p as { worldCanon?: unknown }).worldCanon ?? null];
     try {
-      if (jsonEqual(pick(env.request.project), pick(env.ctx.project))) game.push(tagged("game", "실행", "이 요청으로 맵·데이터가 하나도 바뀌지 않았다. 묻거나 «도구가 없다»·«도구 호출 횟수 초과»라고 끝내지 말고 실행한다(도구 호출 횟수 제한은 없다 — 2026-10-29 3c Argon 이 room_parts 한 번 뒤 «호출 횟수 초과»라며 짓지 않았다). 장소·방은 make_place(방은 zones[].design 을 채워서)로 짓는다. 있는 NPC·물건은 move_event·upsert_event·patch_event_page 로 고치고, 새 것은 add_people·add_event·upsert_event 로 만든다. 꼭 맞는 그림이 없으면 가장 비슷한 기존 그림·물건으로 두고 보고에 적는다(아이템·이벤트·대사는 그림과 상관없이 만든다)."));
+      if (jsonEqual(pick(runBaseOf(env)), pick(env.ctx.project))) game.push(tagged("game", "실행", "이 요청으로 맵·데이터가 하나도 바뀌지 않았다. 묻거나 «도구가 없다»·«도구 호출 횟수 초과»라고 끝내지 말고 실행한다(도구 호출 횟수 제한은 없다 — 2026-10-29 3c Argon 이 room_parts 한 번 뒤 «호출 횟수 초과»라며 짓지 않았다). 장소·방은 make_place(방은 zones[].design 을 채워서)로 짓는다. 있는 NPC·물건은 move_event·upsert_event·patch_event_page 로 고치고, 새 것은 add_people·add_event·upsert_event 로 만든다. 꼭 맞는 그림이 없으면 가장 비슷한 기존 그림·물건으로 두고 보고에 적는다(아이템·이벤트·대사는 그림과 상관없이 만든다)."));
     } catch { /* 비교 실패는 무시 */ }
   }
   // 음악만 바라는 요청: 음악 밖 지적(이미 있던 체크포인트 위협·출하 차단…)은 일감이 아니다 — 한 바퀴를 더 돌리지 않고 기록에만 남긴다.
@@ -140,7 +148,7 @@ export function v2GateProblems(session: V2Session, env?: PiAssistantV2Env): { pr
   // 작은 수정·음악 요청 턴이 «게임으로 시작한 프로젝트»의 옛 맵 화면 그림 때문에 막히지 않게: 이번 턴이 게임 하나를 짓는 일(buildsWholeGame — 이어 하기 턴도)이거나 시작 저장본에는 없던 map-view 일 때만.
   if (env && (buildsWholeGame(env.ctx.project, env.request.task) || mapViewArtProblems(env.request.project, session, !!env.generateImage, env.request.task).length === 0)) game.push(...mapViewArtProblems(env.ctx.project, session, !!env.generateImage, env.request.task));
   const problems: V2GateProblem[] = [
-    ...gateProblems([...game, ...(env && !settingOnly && !storeOnly ? autoPlayFindings(env.ctx.project, env.request.task) : [])], env ? refNames(env.ctx.project, env.request.project) : undefined),
+    ...gateProblems([...game, ...(env && !settingsOrStoreOnly ? autoPlayFindings(env.ctx.project, env.request.task) : [])], env ? refNames(env.ctx.project, env.request.project) : undefined),
     // 열쇠는 맵(과 장소/컷신)마다 하나 — 고칠 때마다 문제 글이 바뀌어도 같은 항목이 다시 열려 시도 상한(3)이 센다.
     ...fixable.map((o) => ({ key: `place:${o.mapId}:${o.name.includes("컷신(") ? "stage" : "place"}`, text: `${o.name}(${o.mapId}) 고치기 — ${placeFixVerbs(session, env?.ctx.project, o.mapId)}, 컷신은 add_event: ${o.problems.slice(0, 5).join(" / ")}`,
       source: o.problems.some((p) => p.startsWith("[비평")) ? "critic" as const : "gate" as const })),

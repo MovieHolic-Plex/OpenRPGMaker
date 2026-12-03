@@ -42,8 +42,8 @@ const STEP_SCHEMA: JsonSchema = {
     actor: { type: "string" }, to: PLACE_SCHEMA,
     from: { type: "string", enum: ["left", "right", "top", "bottom"], description: "enter: 들어오는 화면 가장자리" },
     exitTo: { type: "string", enum: ["left", "right", "top", "bottom"], description: "exit: 나가는 가장자리" },
-    ms: { type: "number", minimum: 0 }, ease: { type: "string", enum: ["linear", "in", "out", "inout"] }, anim: { type: "string", enum: ["walk", "bob"], description: "walk: 캐릭터셋 걷기 프레임 교체 / bob: 걷기 프레임이 없는 그림(생성 소품·몬스터)이 발걸음 박자로 위아래 출렁이며 나아감" },
-    pose: { type: "string" }, spin: { type: "number" }, intensity: { type: "number" },
+    ms: { type: "number", minimum: 0 }, ease: { type: "string", enum: ["linear", "in", "out", "inout"] }, anim: { type: "string", enum: ["walk", "bob", "none"], description: "walk: 캐릭터셋 걷기 프레임 교체 / bob: 걷기 프레임이 없는 생물·기계가 발걸음 박자로 출렁임 / none: 탈것처럼 출렁임 없이 매끄럽게 미끄러짐(탈것·빠른 이동은 생략해도 자동 none)" },
+    pose: { type: "string" }, spin: { type: "number" }, intensity: { type: "number" }, axis: { type: "string", enum: ["both", "horizontal", "vertical"], description: "shake 흔들 축(충돌은 horizontal, 기본 both)" },
     speaker: { type: "string" }, text: { type: "string" }, context: { type: "string", enum: ["speech", "narration", "thought", "whisper", "shout"] }, autoAdvance: { type: "boolean" },
     position: { type: "string", enum: ["auto", "top", "center", "bottom"], description: "say 대화창 위치. 생략=auto: 지금 화면의 인물·그림을 가리지 않는 쪽(위/아래)을 도구가 고른다. 고정하려면 top·center·bottom. 흉상·전신 초상이 있는 줄은 위치와 상관없이 항상 아래로 나온다(초상 없는 줄만 이 설정을 따른다)." },
     resourceId: { type: "string", description: "se/bgm 리소스 id" },
@@ -145,7 +145,16 @@ const scriptCutsceneStaged: ToolDefinition = {
       actors: { type: "array", items: ACTOR_SCHEMA },
       steps: { type: "array", items: STEP_SCHEMA },
       eventId: { type: "string" }, x: { type: "integer" }, y: { type: "integer" },
-      trigger: { type: "string", enum: ["auto", "action"], description: "기본 auto(한 번만)" },
+      trigger: { type: "string", enum: ["auto", "action", "locationEnter", "locationLeave"], description: "기본 auto(한 번만; locationId/area를 주면 locationEnter). 특정 구역 진입 시 재생은 locationEnter + locationId 또는 area." },
+      locationId: { type: "string", description: "locationEnter/locationLeave 대상 명명 로케이션 ID 또는 이름." },
+      area: {
+        type: "object",
+        description: "locationEnter/locationLeave 구역을 한 번에 생성({x,y,w,h,name?}).",
+        properties: { x: { type: "integer" }, y: { type: "integer" }, w: { type: "integer", minimum: 1 }, h: { type: "integer", minimum: 1 }, name: { type: "string" } },
+        required: ["x", "y", "w", "h"],
+        additionalProperties: false,
+      },
+      once: { type: "boolean", description: "한 번만 재생 여부(auto·locationEnter·locationLeave 기본 true)" },
       skippable: { type: "boolean" },
     },
   },
@@ -302,8 +311,25 @@ const scriptCutsceneStaged: ToolDefinition = {
       if (error instanceof StageError) throw new ToolError(error.message, { code: "stage-invalid" });
       throw error;
     }
-    const trigger = args.trigger === "action" ? "action" : "auto";
-    const cutsceneArgs: Raw = { _composedByStageTool: true, mapId: map.id, beats: result.beats, skippable: args.skippable !== false, trigger, ...(trigger === "auto" ? { once: true } : {}) };
+    const hasAreaTarget = (typeof args.locationId === "string" && args.locationId.trim().length > 0) || (args.area !== undefined && args.area !== null);
+    const trigger = args.trigger === "action"
+      ? "action"
+      : args.trigger === "locationEnter" || args.trigger === "locationLeave"
+        ? args.trigger
+        : hasAreaTarget && args.trigger !== "auto"
+          ? "locationEnter"
+          : "auto";
+    const once = args.once === false ? false : args.once === true || trigger === "auto" || trigger === "locationEnter" || trigger === "locationLeave";
+    const cutsceneArgs: Raw = {
+      _composedByStageTool: true,
+      mapId: map.id,
+      beats: result.beats,
+      skippable: args.skippable !== false,
+      trigger,
+      once,
+      ...(typeof args.locationId === "string" && args.locationId.trim() ? { locationId: args.locationId.trim() } : {}),
+      ...(args.area && typeof args.area === "object" ? { area: args.area } : {}),
+    };
     if (typeof args.eventId === "string" && args.eventId.trim()) cutsceneArgs.eventId = args.eventId.trim();
     if (typeof args.x === "number") cutsceneArgs.x = Math.trunc(args.x);
     if (typeof args.y === "number") cutsceneArgs.y = Math.trunc(args.y);

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "oz-f18-bld-rooftop-survivor-shack",
+    "name": "옥상 생존자 판자 농성캠프",
+    "type": "building",
+    "w": 6,
+    "h": 5,
+    "signSlot": {
+      "dx": 1,
+      "dy": 2,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "occult-zombie",
+      "building",
+      "rooftop",
+      "survivor",
+      "shack",
+      "shelter",
+      "camp"
+    ],
+    "description": "폐타이어로 누른 파란 방수포·함석 지붕(높이 38%)과 태양광 패널, 무문자 방식 1 신호탄 별·전파 구조 픽토그램 배너(dx=1..4, dy=2), 빗물통·모래주머니·보강 철문을 갖춘 옥상 생존자 판자 농성캠프."
+  },
+  {
+    "id": "oz-f18-bld-bamboo-hermit-hut",
+    "name": "깊은 산 부적 도사 초막",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "signSlot": {
+      "dx": 2,
+      "dy": 3,
+      "w": 2,
+      "h": 1
+    },
+    "tags": [
+      "occult-zombie",
+      "building",
+      "hermit",
+      "shaman",
+      "hut",
+      "talisman",
+      "mountain"
+    ],
+    "description": "이끼 낀 돌과 토기 굴뚝이 얹힌 두툼한 볏짚 초가·기와 처마 지붕(높이 40%), 무문자 기하 붉은 주사선 부적이 도배된 황토벽, 방식 1 팔괘경 픽토그램 현판(dx=2..3, dy=3), 창호 격자문과 처마 밑 표주박·약초 다발을 갖춘 깊은 산 부적 도사 초막."
+  },
+  {
+    "id": "oz-f18-str-crimson-hongsalmun",
+    "name": "금줄 처진 붉은 홍살문",
+    "type": "structure",
+    "w": 5,
+    "h": 5,
+    "tags": [
+      "occult-zombie",
+      "structure",
+      "gate",
+      "hongsalmun",
+      "shrine",
+      "geumjul",
+      "sacred"
+    ],
+    "description": "조각 주춧돌 위에 세운 좌우 주칠 원기둥(dx=0, dx=4)과 홍살·태극 삼지창 상부 인방, 한지 코사리·솔가지·숯을 꿴  새끼 금줄을 두르고 중앙 통로(x=24..55, y=36..79)를 100% 투명하게 비운 붉은 홍살문."
+  },
+  {
+    "id": "oz-f18-str-overpass-barricade",
+    "name": "고가도로 콘크리트 봉쇄 바리케이드",
+    "type": "structure",
+    "w": 6,
+    "h": 4,
+    "tags": [
+      "occult-zombie",
+      "structure",
+      "barricade",
+      "quarantine",
+      "concrete",
+      "overpass",
+      "roadblock"
+    ],
+    "description": "3/4 저지 콘크리트 방호벽과 상단 윤형 철조망, 녹슨 H빔 철골 말뚝, 모래주머니 진지, 무문자 황흑 사선 경고 띠, 태양광 점멸 경광등을 결합한 고가도로 콘크리트 봉쇄 바리케이드."
+  }
+]

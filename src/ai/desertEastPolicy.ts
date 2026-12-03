@@ -115,7 +115,7 @@ export const DESERT_EAST_EXPOSED_TOOLS: readonly string[] = [
 
 export const DESERT_EAST_POINTER_LINE =
   "사막·오아시스·바자르(시장 거리)·피라미드·지구라트·아라비안·실크로드 대상 숙소·사막 궁전 풍경은 번들 칩셋 desert_east(사막·동양풍 손 도트)로 짓는다 — 버들항 author_beodeul_town theme:\"desert\" 는 「로마풍 사막」을 말했을 때만 쓴다: "
-  + "새 맵 create_map tilesetId:\"desert_east\"(보는 맵이 다른 계열이면 ask_tileset_change 로 견본을 보이고 묻는다), 크기는 resize_map 으로 맞춘 뒤 "
+  + "새 맵 create_map tilesetId:\"desert_east\" 로 만들고, 크기는 resize_map 으로 맞춘 뒤 "
   + "compose_desert_east_map({kind:\"oasis\"|\"bazaar\"|\"palace\"|\"pyramid\"|\"caravanserai\", seed}) 한 번으로 땅·길·건물·소품을 깐다(오아시스 48×36·바자르 48×32·궁전 46×38·피라미드 48×36·대상 숙소 40×32 언저리). "
   + "실내(찻집·가게·궁전 알현실·피라미드 묘실·목욕탕·여관)는 desert_east 맵을 하나 더 만들어 compose_desert_east_room({kind:\"teahouse\"|\"shop\"|\"palace_hall\"|\"tomb\"|\"hammam\"|\"inn\"}) 로 짓고 link_desert_east_interior 로 야외 문과 잇는다. "
   + "칸 번호로 칠하지 않는다 — 소품을 더할 때만 list_tileset_objects → stamp_tileset_object(문 접근칸·길은 막지 않는다). 사람은 Actor1 캐릭터 이벤트로 놓는다. "
@@ -150,7 +150,7 @@ export function formatDesertEastNote(target: DesertEastTarget, targetMap: { id: 
     ? `지금 맵 '${target.mapId}'(${targetMap?.width ?? "?"}×${targetMap?.height ?? "?"})은 desert_east 이고 비어 있다 → 크기를 맞춘 뒤 이 맵에 짓는다.`
     : target.mapId
       ? `지금 맵 '${target.mapId}' 는 desert_east 이고 이미 내용이 있다 → 다시 짜려면 compose_desert_east_map(replace:true), 더하려면 빈 땅에 stamp_tileset_object.`
-      : `desert_east 맵이 아직 없다 → create_map({name, width, height, tilesetId:"desert_east"}). 지금 보는 맵이 다른 계열이면 실행기가 거부한다 — 그때는 칠하지 말고 ask_tileset_change(toTilesetId:"desert_east", reason) 로 묻고 이 턴을 끝낸다.`;
+      : `desert_east 맵이 아직 없다 → create_map({name, width, height, tilesetId:"desert_east"}) 로 새 맵을 바로 만든다.`;
   return [
     "[사막·동양풍 시공 — desert_east] 이 요청의 칩셋은 번들 사막·동양풍 칩셋(desert_east)이다. 버들항 author_beodeul_town(theme desert, 로마풍)은 쓰지 않는다.",
     where,

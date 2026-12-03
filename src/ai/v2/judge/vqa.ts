@@ -8,7 +8,8 @@ import { ASSISTANT_CHATGPT_EFFORT, ASSISTANT_CHATGPT_MODEL } from "../../chatgpt
 import { ASSISTANT_CLAUDE_EFFORT, ASSISTANT_CLAUDE_MODEL } from "../../claudeDefault";
 import { roomSpecOf } from "@/editor/handInterior/builder";
 import { BLUEPRINT_OPENING_SHOT_PREFIX } from "@/editor/tools/blueprintOpening";
-import type { Project } from "@/project/types";
+import type { GameMap, Project } from "@/project/types";
+import { jsonEqual } from "@/util/structuralJson";
 import { isProgramRoom, programRoomKind } from "../place/programMark";
 
 export const VQA_MAX_ROUNDS = 3;
@@ -49,13 +50,125 @@ export interface VqaRound {
   readonly problem?: string;
 }
 
+export type VqaScope = "wholeGame" | "mapsOnly";
+
+export interface VqaFocusRegion {
+  readonly mapId: string;
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+export interface VqaShotPlanOptions {
+  /** "wholeGame" (기본) = 타이틀·오프닝·전체 맵 · "mapsOnly" = 이번 턴에 깔거나 바꾼 맵(+선택 영역 확대)만. */
+  readonly scope?: VqaScope;
+  /** 선택 영역 편집 시 수정 구역(주변 여유 포함)을 1배 클로즈업으로 함께 찍는다. */
+  readonly focusRegion?: VqaFocusRegion;
+  /** 이미 계산해 둔 바뀐 맵 id 집합(없으면 captureVqaShots 가 before/after 로 계산한다). */
+  readonly changedMapIds?: ReadonlySet<string>;
+}
+
+/** 맵 화면 렌더에 실제로 보이는 데이터만 뽑는다 — BGM·조우율·대사 텍스트만 바뀐 턴은 제외한다. */
+function mapVisualSnapshot(map: GameMap): unknown {
+  return {
+    width: map.width,
+    height: map.height,
+    tilesetId: map.tilesetId,
+    tileSize: map.tileSize,
+    visualTopOverhangPx: map.visualTopOverhangPx ?? null,
+    lowerTiles: map.lowerTiles,
+    upperTiles: map.upperTiles,
+    lowerOverlayTiles: map.lowerOverlayTiles ?? null,
+    upperOverlayTiles: map.upperOverlayTiles ?? null,
+    shadowBits: map.shadowBits ?? null,
+    lowerTileStacks: map.lowerTileStacks ?? null,
+    upperTileStacks: map.upperTileStacks ?? null,
+    relief: map.relief ?? null,
+    doodadGroups: map.doodadGroups ?? null,
+    defaultLighting: map.defaultLighting ?? null,
+    background: map.background ?? null,
+    worldmapSource: map.worldmapSource ?? null,
+    climate: map.climate ?? null,
+    events: (map.events ?? []).map((ev) => ({
+      id: ev.id,
+      x: ev.x,
+      y: ev.y,
+      sprite: ev.sprite ?? null,
+      pages: (ev.pages ?? []).map((p) => ({
+        graphic: p.graphic,
+        priority: p.priority,
+        footprint: p.footprint ?? null,
+        conditions: p.conditions,
+      })),
+    })),
+  };
+}
+
+/** 기준선 대비 화면(타일·지형·조명·NPC/이벤트 자리·외형)이 새로 생기거나 바뀐 맵 id 집합. */
+export function changedVisualMapIds(before: Project, after: Project): Set<string> {
+  const changed = new Set<string>();
+  for (const [id, map] of Object.entries(after.maps ?? {})) {
+    if (!map) continue;
+    const prev = before.maps?.[id];
+    if (!prev || !jsonEqual(mapVisualSnapshot(prev), mapVisualSnapshot(map))) {
+      changed.add(id);
+    }
+  }
+  return changed;
+}
+
+/**
+ * 512px 렌더 상한에서 최소 ~18~20px/칸 해상도를 보장하는 분할 창 크기와 오버랩(2026-12-02 gpt-6.2-sol 20판 실측):
+ * - ≤26칸(실내·소형 맵): 이미 ≥20px/칸이므로 분할 없이 1장이 문맥·재현율 우세(24×11: 75% vs 50%).
+ * - >26칸(52×40 → 2×2, 72×54 → 3×2): 4칸 오버랩 분할로 재현율 33%→100% · 정상 맵 blocker 오탐 0건.
+ */
+export const VQA_OVERLAP_TILE_SPAN = 26;
+export const VQA_OVERLAP_CELLS = 4;
+
+/** 큰 맵(>26칸)을 4칸 오버랩 격자로 나눈 촬영 창 목록. 소형 맵(≤26×26)은 빈 배열(분할 안 함). */
+export function vqaOverlapGrid(map: Pick<GameMap, "width" | "height">, maxSpan = VQA_OVERLAP_TILE_SPAN, overlap = VQA_OVERLAP_CELLS): Array<{ readonly name: string; readonly x: number; readonly y: number; readonly w: number; readonly h: number }> {
+  const cols = Math.min(3, Math.max(1, Math.ceil(map.width / maxSpan)));
+  const rows = Math.min(3, Math.max(1, Math.ceil(map.height / maxSpan)));
+  if (cols * rows <= 1) return [];
+  const cellW = Math.ceil(map.width / cols);
+  const cellH = Math.ceil(map.height / rows);
+  const halfOv = Math.floor(overlap / 2);
+  const out: Array<{ readonly name: string; readonly x: number; readonly y: number; readonly w: number; readonly h: number }> = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const x0 = Math.max(0, c * cellW - (c > 0 ? halfOv : 0));
+      const y0 = Math.max(0, r * cellH - (r > 0 ? halfOv : 0));
+      const x1 = Math.min(map.width, (c + 1) * cellW + (c + 1 < cols ? overlap - halfOv : 0));
+      const y1 = Math.min(map.height, (r + 1) * cellH + (r + 1 < rows ? overlap - halfOv : 0));
+      out.push({ name: `${cols}×${rows} R${r + 1}C${c + 1}`, x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
+    }
+  }
+  return out;
+}
+
+/** 선택 영역 주변 맥락(길·이웃 건물)이 함께 보이도록 여유 3칸·최소 12×10칸으로 감싼 촬영 구역을 계산한다. */
+function paddedFocusCrop(map: GameMap, focus: VqaFocusRegion): { x: number; y: number; w: number; h: number } | undefined {
+  const pad = 3;
+  const minW = Math.min(map.width, 12);
+  const minH = Math.min(map.height, 10);
+  const rawW = Math.min(map.width, Math.max(minW, Math.max(1, Math.round(focus.width)) + pad * 2));
+  const rawH = Math.min(map.height, Math.max(minH, Math.max(1, Math.round(focus.height)) + pad * 2));
+  if (rawW >= map.width && rawH >= map.height) return undefined;
+  const cx = focus.x + focus.width / 2;
+  const cy = focus.y + focus.height / 2;
+  const x = Math.max(0, Math.min(map.width - rawW, Math.floor(cx - rawW / 2)));
+  const y = Math.max(0, Math.min(map.height - rawH, Math.floor(cy - rawH / 2)));
+  return { x, y, w: rawW, h: rawH };
+}
+
 interface VqaShotPlanItem {
   readonly kind: VqaShot["kind"];
   readonly where: string;
   readonly ref?: string;
   readonly shotId?: string;
   readonly atMs?: number[];
-  /** 맵의 한 구역만 찍는다(오프닝 무대 둘레). */
+  /** 맵의 한 구역만 찍는다(오프닝 무대 둘레 · 선택 영역 클로즈업). */
   readonly region?: { readonly mapId: string; readonly x: number; readonly y: number; readonly w: number; readonly h: number };
 }
 
@@ -64,10 +177,51 @@ const STAGE_VIEW = { w: 24, h: 14 } as const;
 const stageRef = (mapId: string, eventId: string): string => `stage:${mapId}:${eventId}`;
 
 /**
- * 찍을 자리. 이미지는 호출자가 그린다(편집기 렌더 브로커). 차례: 타이틀 → 오프닝 무대 → 모델이 지은 오프닝 장면 → 시작 맵 → 이번 실행에서 바뀐 맵
- * → 나머지 맵 → 끝맺음 단계가 자동으로 지은 맵 조각 오프닝(빌더 몫이라 그림 수 상한에서 맨 뒤로 민다).
+ * 찍을 자리. 이미지는 호출자가 그린다(편집기 렌더 브로커).
+ * - wholeGame(기본): 타이틀 → 오프닝 무대 → 모델이 지은 오프닝 장면 → 시작 맵 → 이번 실행에서 바뀐 맵 → 나머지 맵 → 자동 맵 조각 오프닝 → 목적표 방 표본.
+ * - mapsOnly(단일 장소·맵/영역 편집): 선택 영역 클로즈업(있을 때) → 이번 실행에서 깔거나 바꾼 맵들만.
  */
-export function vqaShotPlan(project: Project, changedMapIds: ReadonlySet<string>): VqaShotPlanItem[] {
+export function vqaShotPlan(project: Project, changedMapIds: ReadonlySet<string>, options?: VqaShotPlanOptions): VqaShotPlanItem[] {
+  const startNote = project.startPos ? ` · 시작 맵 · 주인공은 게임에서만 그려짐, 시작 칸 ${project.startPos.x},${project.startPos.y}` : " · 시작 맵";
+  const mapShot = (id: string): VqaShotPlanItem => { const map = project.maps[id]!; return { kind: "map", where: `맵 «${map.name}» (${map.width}×${map.height}칸${id === project.startMapId ? startNote : ""})`, ref: id }; };
+  if (options?.scope === "mapsOnly") {
+    const plan: VqaShotPlanItem[] = [];
+    const focus = options.focusRegion;
+    const focusMap = focus ? project.maps[focus.mapId] : undefined;
+    if (focus && focusMap) {
+      const crop = paddedFocusCrop(focusMap, focus);
+      if (crop) {
+        plan.push({
+          kind: "map",
+          where: `맵 «${focusMap.name}» 수정 영역 확대 (요청 구역 ${focus.x},${focus.y} ${focus.width}×${focus.height}칸 · 촬영 범위 ${crop.x},${crop.y}~${crop.x + crop.w - 1},${crop.y + crop.h - 1} · 전체 ${focusMap.width}×${focusMap.height}칸)`,
+          ref: focusMap.id,
+          region: { mapId: focusMap.id, ...crop },
+        });
+      }
+    }
+    const targetIds = [...new Set([
+      ...(focusMap ? [focusMap.id] : []),
+      ...[...changedMapIds].filter((id) => Boolean(project.maps[id])),
+    ])];
+    for (const id of targetIds) plan.push(mapShot(id));
+    // 큰 변경 맵(>26칸)은 4칸 오버랩 N등분 클로즈업을 함께 찍어 512px 축소로 인한 세부 결함 누락을 막는다(선택 영역 확대 컷이 이미 집중 커버하는 맵은 중복 분할 생략).
+    for (const id of targetIds) {
+      if (focusMap && id === focusMap.id && plan.some((s) => s.ref === id && s.region)) continue;
+      const map = project.maps[id]!;
+      const tiles = vqaOverlapGrid(map);
+      if (!tiles.length) continue;
+      for (const tile of tiles) {
+        if (plan.length >= VQA_MAX_IMAGES) break;
+        plan.push({
+          kind: "map",
+          where: `맵 «${map.name}» 분할 ${tile.name} (셀 ${tile.x},${tile.y}~${tile.x + tile.w - 1},${tile.y + tile.h - 1} · 4칸 오버랩 · 전체 ${map.width}×${map.height}칸)`,
+          ref: id,
+          region: { mapId: id, x: tile.x, y: tile.y, w: tile.w, h: tile.h },
+        });
+      }
+    }
+    return plan.slice(0, VQA_MAX_IMAGES);
+  }
   const plan: VqaShotPlanItem[] = [];
   const autoOpening: VqaShotPlanItem[] = [];
   const title = project.system.titleScreen?.backgroundResourceId;
@@ -95,9 +249,6 @@ export function vqaShotPlan(project: Project, changedMapIds: ReadonlySet<string>
   const mapIds = Object.keys(project.maps);
   const ordered = [project.startMapId, ...mapIds.filter((id) => changedMapIds.has(id) && id !== project.startMapId), ...mapIds.filter((id) => !changedMapIds.has(id) && id !== project.startMapId)]
     .filter((id, i, all): id is string => Boolean(id && project.maps[id]) && all.indexOf(id) === i);
-  // 맵 그림은 줄여서 간다 — 칸 수를 적어 두지 않으면 검수자가 그림에서 크기를 어림해 «시작 칸이 맵 밖»이라고 한다. 주인공은 편집기 렌더에 없다.
-  const startNote = project.startPos ? ` · 시작 맵 · 주인공은 게임에서만 그려짐, 시작 칸 ${project.startPos.x},${project.startPos.y}` : " · 시작 맵";
-  const mapShot = (id: string): VqaShotPlanItem => { const map = project.maps[id]!; return { kind: "map", where: `맵 «${map.name}» (${map.width}×${map.height}칸${id === project.startMapId ? startNote : ""})`, ref: id }; };
   // 목적표가 지은 방(가게·여관 안)은 맨 뒤에, 방 종류마다 한 장만 — 그림 예산은 청사진의 장소가 먼저 쓴다.
   const kinds = new Set<string>();
   const samples = ordered.filter((id) => { const kind = programRoomKind(project, id); if (kind === undefined || kinds.has(kind)) return false; kinds.add(kind); return true; });
@@ -109,11 +260,25 @@ export function vqaShotPlan(project: Project, changedMapIds: ReadonlySet<string>
 const isAutoOpeningRef = (ref: string | undefined): boolean => !!ref && ref.startsWith(BLUEPRINT_OPENING_SHOT_PREFIX);
 
 /** 검수자에게 보내는 지시. 게임을 만든 이유·조수 보고는 보여 주지 않는다(눈가림) — 요청 원문과 그림만. */
-function vqaPrompt(task: string, shots: readonly VqaShot[], round: number, previous: readonly VqaDefect[]): string {
+function vqaPrompt(task: string, shots: readonly VqaShot[], round: number, previous: readonly VqaDefect[], scope: VqaScope = "wholeGame", maxRounds = VQA_MAX_ROUNDS): string {
+  if (scope === "mapsOnly") {
+    const hasCrops = shots.some((s) => /분할|확대/u.test(s.where));
+    return [
+      "You are an adversarial visual QA reviewer inspecting rendered screenshot(s) of map(s) that an AI assistant just built or edited for a 2D top-down 3/4-view RPG. You did NOT build it. Find concrete visual, layout, or placement defects a player would notice.",
+      `The user's request (Korean, verbatim): «${task.slice(0, 1500)}»`,
+      `Round ${round} of ${maxRounds}. Images, in order: ${shots.map((s, i) => `[${i + 1}] ${s.where}`).join(" · ")}.`,
+      ...(previous.length ? [`Last round you reported these; check whether each is still visible and report it again only if it is:\n${previous.map((d) => `- ${d.where}: ${d.what}`).join("\n")}`] : []),
+      ...(hasCrops ? ["Cropped/tiled shots (marked 분할 or 확대) overlap neighboring regions to show higher tile resolution. Do NOT report objects cut off cleanly at the outer frame edge of a cropped image as defects — only report genuine defects inside the map itself. Report each unique defect ONCE (prefer the zoomed crop image number and its approximate map cell coordinates)."] : []),
+      "Severity rubric (STRICT — follow exactly):\n- \"blocker\": ANY visibly broken/corrupted map asset, invalid placement, or missing requested feature, including: missing/punched-out roof, wall, or floor tiles (grass/checker/black void showing inside a roof or floor); detached/floating roof, wall, or furniture fragments on open ground; severed/half-cut trees or canopies floating without trunks; broken/severed bridges or roads with water cutting into them; characters/NPCs standing inside or overlapping roofs, walls, water, or furniture; doors/stairs/exits blocked by misplaced tiles or obstacles right in front of the doorway; untouched empty/default placeholder tiles where the user asked to build.\n- \"polish\": ONLY minor aesthetic or decorative improvements where nothing is broken, clipped, floating, blocked, or mis-layered.",
+      "Each image label gives the real map size in cells (and for a zoomed/tiled shot, the exact cell range). Never estimate the map size or cell positions from pixels alone.",
+      "Do NOT count: missing title screen, opening cutscene, endings, HUD, or other unrequested maps; missing player character (editor renders do not draw the player sprite); normal villagers standing cleanly on roads/plazas/open floor; normal tree/house shadows; pixel-art style itself; small subjective decoration preferences; objects cut off cleanly at the outer border of a cropped shot.",
+      "If the map looks genuinely clean with no concrete defects, return {\"defects\":[]}. Answer with JSON only: {\"defects\":[{\"image\":<number>,\"where\":\"<spot in that image + approximate cell coords>\",\"what\":\"<the defect in one Korean sentence>\",\"severity\":\"blocker\"|\"polish\"}]}. No more than 12 defects; most important first.",
+    ].join("\n\n");
+  }
   return [
     "You are an adversarial visual QA reviewer for a 2D RPG built by an AI assistant. You did NOT build it. Find concrete defects a player would notice.",
     `The user's request (Korean, verbatim): «${task.slice(0, 1500)}»`,
-    `Round ${round} of ${VQA_MAX_ROUNDS}. Images, in order: ${shots.map((s, i) => `[${i + 1}] ${s.where}`).join(" · ")}.`,
+    `Round ${round} of ${maxRounds}. Images, in order: ${shots.map((s, i) => `[${i + 1}] ${s.where}`).join(" · ")}.`,
     ...(previous.length ? [`Last round you reported these; check whether each is still visible and report it again only if it is:\n${previous.map((d) => `- ${d.where}: ${d.what}`).join("\n")}`] : []),
     "Count as defects (with the exact image and spot): placeholder or editor-default art (generic fields, the default kingdom/sword opening, empty grey blocks); art that contradicts the request (wrong era, setting, characters, genre); unreadable or clipped text; characters standing inside walls, furniture or roofs; doors or exits that lead nowhere visible; rooms that are mostly empty floor; mismatched tile styles; a title that spoils the ending; obviously broken layering (tiles cut off, half trees).",
     "Each map image shows the whole map scaled to fit; its label gives the real size in cells (e.g. 44×36칸) and cell coordinates in labels are cells of that grid. Never estimate the map size or a cell position from pixels. An «오프닝 무대» image is the map area where the opening cutscene plays in the running game (characters walk and talk there); judge what is placed there, not the missing motion.",
@@ -151,6 +316,8 @@ export async function reviewVqaRound(input: {
   readonly previous: readonly VqaDefect[];
   readonly chat: (messages: readonly unknown[], signal?: AbortSignal) => Promise<string>;
   readonly reviewer: string;
+  readonly scope?: VqaScope;
+  readonly maxRounds?: number;
   readonly signal?: AbortSignal;
 }): Promise<VqaRound> {
   const t0 = Date.now();
@@ -158,7 +325,7 @@ export async function reviewVqaRound(input: {
   if (!input.shots.length) return { round: input.round, shots, defects: [], ms: 0, reviewer: input.reviewer, problem: "찍은 그림이 없음 — 검수하지 못함" };
   try {
     const reply = await input.chat([{ role: "user", content: [
-      { type: "text", text: vqaPrompt(input.task, input.shots, input.round, input.previous) },
+      { type: "text", text: vqaPrompt(input.task, input.shots, input.round, input.previous, input.scope ?? "wholeGame", input.maxRounds ?? VQA_MAX_ROUNDS) },
       ...input.shots.map((shot) => ({ type: "image_url", image_url: { url: shot.image } })),
     ] }], input.signal);
     const { defects, problem } = parseVqaReply(reply, input.shots);
@@ -234,6 +401,10 @@ export function vqaFixCall(d: VqaDefect, project?: Project): string | undefined 
   if (kind === "opening") return "restage the opening on the real map with author_opening_stage{mapId, x, y, beats} (people walk and talk there); do not turn the opening off";
   if (kind !== "map" || !ref) return undefined;
   // 빈 방 낱말이 먼저다 — «가구 없이 빈 바닥»은 빈 맵 낱말에도 걸리지만 채울 방이지 지울 맵이 아니다.
+  // 맵 이름(«고립 언덕 여관» 등) 오탐을 막기 위해 what(+좌표)만 지형 결함 패턴에 대조한다.
+  if (TERRAIN_DEFECT.test(spotText(d))) {
+    return `audit_terrain({ mapId: "${ref}" }) → repair_terrain({ mapId: "${ref}" }) (heals broken cliffs, stray invisible walls, autotile seams, water/cliff prop conflicts, and connects unreachable plateaus) then verify with inspect`;
+  }
   if (!SPARSE_ROOM.test(`${d.where} ${d.what}`)) return isEmptyMap(d) ? `build the place with make_place, or remove the unused map with remove_map{mapId:"${ref}"}` : undefined;
   const map = project?.maps[ref];
   const handRoom = !map || !project || !!roomSpecOf(project.tilesets[map.tilesetId]);
@@ -253,6 +424,9 @@ export function vqaDefectLine(d: VqaDefect, index: number, project?: Project): s
 
 /** 「방이 비었다·빈 바닥이 많다」 결함 — 고치기 동사는 dress_room 이다(2026-10-26: 고치기 차례가 stamp_object 로 하나씩 찍다 겹침 거부에 막혀 결함이 1건에서 멈췄다). */
 const SPARSE_ROOM = /빈 바닥|맨바닥|빈 방|텅 빈|empty room|bare floor|(방|실|복도|바닥|공간|교실|room|office|classroom|floor|corridor|hall)[^.。\n]{0,24}(비어|비었|텅|휑|허전|썰렁|empty|bare|sparse|barren)|(비어|비었|텅|휑|허전|썰렁|empty|bare|sparse|barren)[^.。\n]{0,24}(방|실|복도|바닥|공간|room|floor|corridor|hall)/i;
+
+/** 깨진 지형(절벽·오토타일 이음매·물 위 나무/소품·끊긴 계단/다리) 결함 — audit_terrain → repair_terrain 으로 고친다. */
+const TERRAIN_DEFECT = /절벽[^.。\n]{0,20}(깨|잘|끊|열|어긋|고아|부자연)|오토타일|이음매|직각\s*(물가|경계|호숫가)|물\s*위(?!가\s*아니)(?:에|\s)[^.。\n]{0,16}(나무|소품|기물|떠)|고립\s*(고원|언덕)|계단[^.。\n]{0,16}(끊|없|공중)|다리\s*잔재|broken cliff|autotile seam|floating (tree|prop|stair)|unreachable plateau/iu;
 
 /**
  * 고치기 차례의 자기완결 머리글(J78): 고치기 차례는 앞 대화를 비우고 시작한다(로컬 Claude CLI 가 긴 실행 끝에 「Autocompact is thrashing」으로

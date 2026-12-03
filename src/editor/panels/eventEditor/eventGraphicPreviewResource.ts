@@ -1,4 +1,6 @@
 import { findCharsetAsset, projectCharsetAssets, type CharsetPickerAsset } from "@/assets/charsetCatalog";
+import { findGiantBossCharsetAsset } from "@/assets/giantBossCharsets";
+import { findGiantAirshipCharsetAsset } from "@/assets/giantAirshipCharsets";
 import { charsetFrameIndex } from "@/assets/easyrpgRtp";
 import { CC0_ICON_ASSETS, resolveCc0IconAssetUrl } from "@/assets/cc0IconAssets";
 import { eventSpriteFrameForDirection, resolveEventSpriteTexture } from "@/player/eventSpriteResources";
@@ -35,7 +37,9 @@ export function eventGraphicPreviewResource(project: Project, authored: EventPag
   const def = (project.assets.sprites as Partial<typeof project.assets.sprites>)[id];
   const imageId = def?.image.id ?? texture.texture;
   const charset = projectCharsetAssets(project).find(asset => asset.textureKey === imageId)
-    ?? findCharsetAsset(imageId);
+    ?? findCharsetAsset(imageId)
+    ?? findGiantBossCharsetAsset(imageId)
+    ?? findGiantAirshipCharsetAsset(imageId);
   if (charset) {
     const defaultFrame = charsetFrameIndex({ characterIndex: 0, direction: graphic.direction ?? "down", pattern: 1 });
     const frame = eventSpriteFrameForDirection({ ...texture, charset: true, frame: graphic.pattern ?? defaultFrame }, graphic.direction);

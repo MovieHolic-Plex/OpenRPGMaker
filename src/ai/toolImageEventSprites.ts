@@ -3,6 +3,8 @@ import { uploadedSpriteFrame } from "@/project/uploadedSpriteGeometry";
 import { uploadedAssetUrl } from "@/project/persistence/assetAccessors";
 import { mapTileSize } from "@/project/tileGeometry";
 import { findCharsetAsset } from "@/assets/charsetCatalog";
+import { findGiantBossCharsetAsset, giantBossFrameSource } from "@/assets/giantBossCharsets";
+import { findGiantAirshipCharsetAsset, giantAirshipFrameSource } from "@/assets/giantAirshipCharsets";
 import { CC0_ICON_ASSETS, resolveCc0IconAssetUrl } from '@/assets/cc0IconAssets';
 import { generatedMonsterSpriteUrl } from "@/assets/generatedMonsterSprites";
 import {
@@ -291,6 +293,22 @@ function graphicVisual(project: Project, graphic: EventPageGraphic): { imageUrl:
     const frame = uploadedSpriteFrame(asset, graphic.pattern ?? 0);
     const imageUrl = uploadedAssetUrl(asset);
     return frame && imageUrl ? { imageUrl, frame, preserveAlpha: true, origin: spriteFrameOrigin(def) } : null;
+  }
+  const giantId = def?.image.type === "bundled" ? def.image.id : id;
+  const giantBoss = findGiantBossCharsetAsset(giantId);
+  const giantAirship = giantBoss ? undefined : findGiantAirshipCharsetAsset(giantId);
+  const giant = giantBoss ?? giantAirship;
+  if (giant) {
+    const selection = typeof graphic.pattern === "number"
+      ? decodeCharsetFrameIndex(graphic.pattern)
+      : { characterIndex: 0, direction: isCharsetDirection(graphic.direction) ? graphic.direction : "down", pattern: 1 };
+    return {
+      imageUrl: `/${giant.path}`,
+      frame: (giantBoss ? giantBossFrameSource : giantAirshipFrameSource)(selection, giant.cellWidth, giant.cellHeight),
+      preserveAlpha: true,
+      origin: spriteFrameOrigin(def),
+      propTileScale: true,
+    };
   }
   const imageUrl = charsetImageUrl(project, id);
   return imageUrl ? { imageUrl, frame: frameSourceForGraphic(graphic), origin: spriteFrameOrigin(def) } : null;

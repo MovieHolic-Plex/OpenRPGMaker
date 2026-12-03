@@ -8,11 +8,13 @@
 //  - 이름이 문(탈출 문·현관…)이면 그림 「문」 칸에 붙인다 — 그 칸이 길목을 막는 것은 잠긴 문이라 괜찮지만 다른 조사 이벤트를 잃게 하면 안 된다.
 // 옮길 때는 원래 자리에서 가장 가까운, 가구 앞(옆이 못 지나는 물건 칸) 빈 바닥을 고른다.
 import { canMove, isPassable } from "@/project/collision";
+import { counterApproachCells, isCounterTalkablePage } from "@/project/counterTiles";
 import { labelHasWord, labelNames } from "@/project/labelWords";
 import { playerAnchors, sameMapPassages } from "@/editor/tools/transferReachability";
 import type { GameEvent, GameMap, Project } from "@/project/types";
 import { tileLabel } from "../place/cells";
 import { eventBodyRect, eventPassageRect } from "@/project/eventFootprintQuery";
+import { findLocationById } from "@/project/mapNamedLocations";
 
 export type Cell = { x: number; y: number };
 export const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1]] as const;
@@ -136,12 +138,44 @@ export function blockersOf(map: GameMap, except?: string): Set<number> {
   return out;
 }
 
-/** 이벤트 몸 사각의 어느 칸이든 걸어 닿는 칸 곁(또는 위)인가. 1×1 이면 앵커 곁과 같다. */
-export function bodyReached(map: GameMap, reach: Uint8Array, ev: GameEvent): boolean {
+/** 이벤트 몸 사각의 어느 칸이든 걸어 닿는 칸 곁(또는 위)인가. 구역 진입(locationTransition) 이벤트는 그 구역 안의 통행 가능 칸 하나에 닿으면 도달이다. project 를 주면 카운터 너머로 말 걸 수 있는 보이는 NPC 도 도달로 본다. */
+export function bodyReached(map: GameMap, reach: Uint8Array, ev: GameEvent, project?: Project): boolean {
+  const allTriggers = ev.pages?.length ? ev.pages.map((p) => p.trigger) : [ev.trigger];
+  const locTriggers = allTriggers
+    .filter((t): t is { kind: "locationTransition"; locationId: string; transition: "enter" | "leave" } => t?.kind === "locationTransition" && typeof t.locationId === "string");
+  if (locTriggers.length > 0) {
+    for (const t of locTriggers) {
+      const loc = findLocationById(map, t.locationId);
+      if (!loc) continue;
+      for (let y = Math.max(0, loc.y); y < Math.min(map.height, loc.y + loc.h); y++) {
+        for (let x = Math.max(0, loc.x); x < Math.min(map.width, loc.x + loc.w); x++) {
+          if (reach[y * map.width + x]) return true;
+        }
+      }
+    }
+    if (allTriggers.every((t) => t?.kind === "locationTransition")) return false;
+  }
   const rect = eventBodyRect(ev);
   for (let y = rect.top; y <= rect.bottom; y++) for (let x = rect.left; x <= rect.right; x++) {
     if (x < 0 || y < 0 || x >= map.width || y >= map.height) continue;
     if (reach[y * map.width + x] || nextTo(map, reach, { x, y })) return true;
+  }
+  if (project && !invisibleEvent(ev)) {
+    const canTalkAcrossCounter = (ev.pages?.length ?? 0) > 0
+      ? ev.pages!.some((p) => isCounterTalkablePage(p))
+      : isCounterTalkablePage(undefined, ev);
+    if (canTalkAcrossCounter) {
+      const tileset = project.tilesets?.[map.tilesetId];
+      const blockingOthers = (map.events ?? [])
+        .filter((other) => other.id !== ev.id && eventBlocks(other))
+        .map((other) => eventPassageRect(other));
+      const isBlockedStep = blockingOthers.length > 0
+        ? (x: number, y: number): boolean => blockingOthers.some((b) => x >= b.left && x <= b.right && y >= b.top && y <= b.bottom)
+        : undefined;
+      for (const spot of counterApproachCells(tileset, map, rect, isBlockedStep ? { isBlockedStep } : undefined)) {
+        if (reach[spot.y * map.width + spot.x]) return true;
+      }
+    }
   }
   return false;
 }
@@ -164,7 +198,7 @@ export function unreachableEvents(project: Project, mapId: string, eventIds?: re
   const anchors = anchorsOf(project, map);
   if (!anchors.length) return [];
   const reach = reachFrom(project, map, anchors, blockersOf(map));
-  return (map.events ?? []).filter((ev) => (!eventIds || eventIds.includes(ev.id)) && !bodyReached(map, reach, ev)).map((ev) => ev.id);
+  return (map.events ?? []).filter((ev) => (!eventIds || eventIds.includes(ev.id)) && !bodyReached(map, reach, ev, project)).map((ev) => ev.id);
 }
 
 const DOOR_NAME = /문|door|출구|현관|exit|gate/iu;

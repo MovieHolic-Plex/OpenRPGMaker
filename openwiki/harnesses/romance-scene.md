@@ -30,7 +30,7 @@ A narrowly bounded blank-ground check rejects a town interview when over 70% of 
 
 New relation/romance preset defaults use `pixel-cinematic`: square translucent charcoal panels, Galmuri9, compact 25% stage height. Existing authored cream/gold styles are retained. Explicit fonts/styles still take precedence. Long choices wrap and scroll inside the compact panel; keyboard selection scrolls that list only and accounts for the stage scale. Long prose uses native pagination. Actual `player.html` screenshots must accompany map review.
 
-The earlier post-office art comparison was a **coding-agent authored reference scene**, not an AI regeneration success or a universal first-scene template. That manual refinement script has been removed; the stored historical project/evidence remains intact. Its save/reload and shipped-player evidence is indexed in `verify-shots/romance-art/SUMMARY.md` and must not be presented as maker automation proof.
+The earlier post-office art comparison was a **coding-agent authored reference scene**, not an AI regeneration success or a universal first-scene template. That manual refinement script has been removed; the stored historical project/evidence must not be presented as maker automation proof.
 
 ## Maker-owned repair loop (2026-10-04)
 
@@ -64,7 +64,7 @@ node scripts/qa/romance-scene-review.mjs <hydrated-project.json> <owned-host-url
 
 The focused contract script checks production tool dispatch, atomic rejection, schema roundtrip, native runtime paths and adversarial variants. Live QA uses a dedicated host/root, normal New Game interview, real provider, and host persistence. Authored tiles require reading the current canonical reference documents/images first. Game browser evidence must use the dedicated `player.html` QA server, never the editor play shell. Do not confuse fixture execution or JSON roundtrip with live provider success or SQLite reload.
 
-Actual evidence is indexed in `verify-shots/romance-scene/SUMMARY.md`. The final automatic project completed without human content repair; a software-renderer page error prevents calling the full editor UI audit error-free. Package browser QA includes real exported dependencies and disables opening only on an explicitly labelled scene QA copy.
+The final automatic project completed without human content repair; a software-renderer page error prevents calling the full editor UI audit error-free. Package browser QA includes real exported dependencies and disables opening only on an explicitly labelled scene QA copy.
 
 ## 하루 루프 뼈대 `system.socialLoop` (2026-10-16, 현대 연애 병목 감사 2번)
 

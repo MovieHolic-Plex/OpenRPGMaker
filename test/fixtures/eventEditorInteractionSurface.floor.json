@@ -41,6 +41,54 @@
   "classCount": 21,
   "initialTestidCount": 15
  },
+ "inputText": {
+  "probeCount": 7,
+  "reactingCount": 2,
+  "classCount": 17,
+  "initialTestidCount": 20
+ },
+ "readDocument": {
+  "probeCount": 4,
+  "reactingCount": 0,
+  "classCount": 16,
+  "initialTestidCount": 16
+ },
+ "actionGauge": {
+  "probeCount": 5,
+  "reactingCount": 1,
+  "classCount": 17,
+  "initialTestidCount": 20
+ },
+ "speechBubble": {
+  "probeCount": 8,
+  "reactingCount": 0,
+  "classCount": 13,
+  "initialTestidCount": 30
+ },
+ "inspectHotspot": {
+  "probeCount": 5,
+  "reactingCount": 1,
+  "classCount": 16,
+  "initialTestidCount": 15
+ },
+ "combinationLock": {
+  "probeCount": 5,
+  "reactingCount": 1,
+  "classCount": 15,
+  "initialTestidCount": 18
+ },
+ "radialChoiceWheel": {
+  "probeCount": 7,
+  "reactingCount": 1,
+  "classCount": 16,
+  "initialTestidCount": 12
+ },
+ "toastNotification": {
+  "probeCount": 6,
+  "reactingCount": 0,
+  "classCount": 11,
+  "initialTestidCount": 15
+ },
  "label": {
   "probeCount": 1,
   "reactingCount": 0,
@@ -76,6 +124,12 @@
   "reactingCount": 3,
   "classCount": 23,
   "initialTestidCount": 22
+ },
+ "setStringVariable": {
+  "probeCount": 3,
+  "reactingCount": 0,
+  "classCount": 11,
+  "initialTestidCount": 12
  },
  "timer": {
   "probeCount": 3,
@@ -118,6 +172,30 @@
   "reactingCount": 5,
   "classCount": 46,
   "initialTestidCount": 74
+ },
+ "pushPullObject": {
+  "probeCount": 12,
+  "reactingCount": 3,
+  "classCount": 16,
+  "initialTestidCount": 41
+ },
+ "characterLeap": {
+  "probeCount": 8,
+  "reactingCount": 0,
+  "classCount": 11,
+  "initialTestidCount": 21
+ },
+ "throwProjectile": {
+  "probeCount": 11,
+  "reactingCount": 1,
+  "classCount": 16,
+  "initialTestidCount": 28
+ },
+ "visionCone": {
+  "probeCount": 6,
+  "reactingCount": 2,
+  "classCount": 16,
+  "initialTestidCount": 14
  },
  "setEventGraphicPattern": {
   "probeCount": 9,
@@ -340,6 +418,42 @@
   "reactingCount": 0,
   "classCount": 18,
   "initialTestidCount": 26
+ },
+ "floatingText": {
+  "probeCount": 8,
+  "reactingCount": 0,
+  "classCount": 18,
+  "initialTestidCount": 34
+ },
+ "locationBanner": {
+  "probeCount": 6,
+  "reactingCount": 0,
+  "classCount": 12,
+  "initialTestidCount": 20
+ },
+ "impactFrame": {
+  "probeCount": 6,
+  "reactingCount": 0,
+  "classCount": 11,
+  "initialTestidCount": 26
+ },
+ "bossIntroCard": {
+  "probeCount": 6,
+  "reactingCount": 0,
+  "classCount": 10,
+  "initialTestidCount": 14
+ },
+ "scrollingText": {
+  "probeCount": 5,
+  "reactingCount": 0,
+  "classCount": 11,
+  "initialTestidCount": 12
+ },
+ "crisisCountdown": {
+  "probeCount": 5,
+  "reactingCount": 2,
+  "classCount": 15,
+  "initialTestidCount": 13
  },
  "showPicture": {
   "probeCount": 9,

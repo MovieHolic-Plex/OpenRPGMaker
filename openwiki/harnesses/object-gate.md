@@ -1,693 +1,110 @@
 # object-gate — 공용 3/4 시점 오브젝트 게이트
 
-> 상태(2026-10-21): **보정된 Opus 프로필이 아직 없다(v5·v6 rejected — 원본 통과 90% 미달). 아래 판정 규칙은 보정이 통과하면 효력이 생긴다.** **최종 판정 = Opus 5.5 medium 적대적 VQA**(사용자 결정 2026-10-21 — 옵션 A 「사람 허용이 최종」을 대체). 아래 「Opus 최종 판정」 절이 현행이다. 서명된 사람 **거절**은 그대로 최종 차단(덮어쓰기), 사람 **허용**은 선택이고 Opus 판정이 없는 그림에만 효력이 있다. 옛 판정자(Sonnet 5.5 high ×4, 그 전 gemini·gpt) 영수증은 조언이다. 18323 에서 Opus 불합격이 나온 그림은 다시 그린다. (이 아래 옛 절들은 그때그때의 기록이다.)
+> 상태(2026-10-21~): **최종 판정 = Opus 5.5 medium 적대적 VQA**(사용자 결정 2026-10-21, 구 옵션 A 대체). 현재 **보정된 Opus 프로필이 아직 없어**(조건: 확실 위반 100% + 칩셋 원본 ≥90%, v5~v11 rejected) Opus 기록은 출구 효력이 없고, 출구는 서명된 사람·위임 허용(18323)과 오너 면제 규칙으로 돈다. 서명된 사람 **거절**은 Opus 통과·오너 면제를 모두 막는 최종 차단이다. 옛 Sonnet 5.5 high ×4 영수증은 조언이다.
 
-## 던전 기물 화풍 묶음 beodeul_dungeon · 사용자 합격 기둥 · column 규칙 실측 (2026-10-29)
+## 왜 & 구성
 
-**문제:** 동굴 기물(object-gen 그림, `beodeul_city/dungeon-cave/*` 라벨)이 버들항 기본 묶음과 견줘졌다. 돌·수정의 화풍 종류가 organic → `tree` 라 기준이 **마을 나무 둘**(`tree-1a786c`·`tree-d43edd`)이었고, 계단은 `ground`(풀·포장) · `prop` 은 벤치·노점·우물이었다. 회색 돌의 어두운 회색 윤곽이 「무채색 = 스티커」로 깎인 판이 여기서 나왔다.
-
-**바꾼 것(판정자 문구·임계값·프로필은 그대로):**
-- `build_style_ref_sets.py` 에 묶음 `beodeul_dungeon` 을 더했다. 같은 버들항 시트에서 **던전에 이미 출하된 조각** 7개를 `prop` 으로: 하수도 쓰러진 기둥·동굴 잔돌·얼음 수정·오염 수정(큰)·불 수정·화로·상자 더미. 사용자가 「허접하다」고 한 옛 동굴 조각(바다 동굴 석순·돌기둥, 하수도 계단 면)과 새 동굴 기물이 갈아 끼우는 옛 조각(뼈 더미·빛 이끼·빛 버섯)은 기준에서 뺐다. 별칭 `beodeul-dungeon`·`dungeon-cave`.
-- 동굴 기물은 라벨 `beodeul_dungeon/dungeon-cave/<항목>` · `chipset beodeul_dungeon` · 화풍 종류 `prop`(서 있는 물건 — 돌·수정은 나무가 아니다)으로 판정받는다.
-- 이 묶음은 `dungeon-chipset` 하네스 후보(라벨 앞머리 `beodeul_dungeon/`)에도 적용된다. 그 전에는 「묶음 없음」으로 버들항 기본 묶음에 떨어졌다.
-- 프로필 해시는 그대로(`4d8774b517f41638`, 미보정). 칩셋 묶음은 원래 보정 프로필 밖이다. 이 묶음이 효력을 갖는 길은 지금과 같다: 프로필이 보정되기 전까지 영수증은 조언이고, 굽기는 서명된 사람·위임 허용만 연다.
-
-**묶음 점검(조언 판정, `review --no-write`, 데이터 사본):** 사용자가 반려한 옛 동굴 조각 3(석순·돌기둥·빛 버섯) → **3/3 FAIL**. 같은 시트의 다른 던전 출하 조각 5(통·자루 더미·수정 받침대·모닥불·오염 수정) → 4 PASS, 모닥불 1 FAIL(근흑 윤곽·명암 3단).
-
-**사용자 합격 기둥을 보정 원본에:** `calibration/originals-user/` — 부러진 기둥 `beodeul-dungeon-broken-pillar`(화소 해시 `67822819d8a7…`, kind column, 3/4 good · 화풍 good, 등급 A). 사용자 판단(2026-10-29, 감독 전달): 「괜찮았는데」 · 「이 정도면 윗면이 거의 잘 보이는 것 같고, 화풍도 괜찮다」. 판정자가 이것을 떨어뜨리면 그 판정자 설정은 보정에서 진다. 지금 판정자(Sonnet 5.5 high ×4)는 3/4 에서 **front_elevation 3/4, 윗면 2행**으로 떨어뜨린다(부분 보정 실행, 아래). 그러니 지금 문구로는 어떤 임계값으로도 보정을 통과할 수 없다는 뜻이다 — 다음 판정자·문구 개정이 넘어야 할 표본이다.
-
-**column 「윗면 4행·머리판 6px」 규칙이 16×32 에서 과한가 — 실측(부분 보정 `calibrate --only <column 표본>`, 효력 없음):** 판정자 답(4회)을 표본별로 펼쳤다.
-
-| 무리 | 윗면(main_top_rows) | 머리판 돌출(cap−shaft) | reads_as |
-|---|---|---|---|
-| 위임 허용 16×32 기둥 6(출구 표지판 4·뼈 기둥·이정표) | 5 (4~9) | 6, 둥근 판 | three_quarter 4/4 |
-| 사람이 누른 16×32 기둥 2(공원 기둥·도로 반사경) | 0·5·5·0 / 2·4·0·4 | 0 / 10 | 반은 front_elevation |
-| 보정 위반 기둥 12(실내·holdout 의 dwarf·marble·steel·stone·wood·룬석) | **4~5** | 0~4 | 대부분 three_quarter |
-| 사용자 합격 부러진 기둥 | 2 (한 번 6) | 2, 둥글지 않음 | front_elevation 3/4 |
-
-- 윗면 4행은 16×32 에서 과하다고 보기 어렵다: 위임 허용 16×32 기둥 6장은 모두 5행으로 잰다. 사람이 직접 누른 2장과 부러진 기둥은 판정자가 0~2행·정면으로 읽는 회차가 섞인다 — 하한이 아니라 「정면으로 읽힘」이 갈림의 원인이다. 그리고 **위반 기둥도 4~5행이라 윗면 하한은 위반을 가르는 규칙이 아니다.**
-- 위반 기둥 12장을 모두 잡는 것은 **머리판 돌출 ≥ 6** 하나다(돌출 0~4). 16px 폭에서 4 로 낮추면 steel·marble·stone·wood 가 걸러지지 않는다 — 숨김 위반을 놓치므로 낮추지 않는다.
-- 부러진 기둥은 임계값이 아니라 **판정자가 정면 입면으로 읽는 것**(3/4)에 걸린다. 윗면 하한을 2 로 내려도 통과하지 않는다. 고칠 길은 둘 중 하나다: ① 부러진 기둥·말뚝처럼 머리판이 없는 기둥을 위한 종류(예: 「꺾인 끝 윗면」을 증거로 받는 stump)와 그 문구를 새로 만들고 전체 보정을 다시 돈다(약 1만 호출), ② 지금처럼 사람 허용으로 넘긴다. 이번에는 ②로 넘겼고 ①은 제안으로 남긴다.
-
-## 화풍 기준은 후보 칩셋의 묶음으로 (2026-10-23)
-
-**문제:** `review` 의 화풍 반쪽은 칩셋과 상관없이 늘 버들항 기준 그림(`style-refs/<종류>`)과 견줬다. 그래서 jp_city·마법 학교 계단처럼 그 칩셋에서는 정상인 윤곽·명암 방식이 「근흑 윤곽·명암 단계 부족」으로 떨어졌다(#3270 jp 실내 계단 13, #3264 마법 학교 계단 6). 그림의 결함이 아니라 관문의 빈틈이다.
-
-**바꾼 것:**
-- 칩셋 묶음 `harness-data/object-gate/style-refs/sets/<칩셋>/<종류>/<이름>.png` + `manifest.json` 을 `tools/build_style_ref_sets.py` 가 **그 칩셋 번들에 이미 실린 그림**(키트·바닥/벽 타일 그룹)에서 만든다. 지금 묶음: `jp_city` · `wizarding_world` · `atlas_biome_interior` · `joseon_baram` · `modern_city`(별칭 `modern3`). 계단 키트는 기준으로 고르지 않는다. 별칭은 `sets/aliases.json`.
-- 후보의 칩셋 = 묶음 항목 `chipset`(또는 `review --chipset`), 없으면 라벨 앞머리(첫 `/`·공백 앞, 예: `jp_city/interior/…`, `wizarding_world stairs …`).
-- 그 칩셋 묶음에 같은 화풍 종류가 있으면 그것과 견준다. 판정자 문구는 「이 칩셋 출하본이 이 후보의 기준이다 — 지시문의 Beodeul 을 이 기준 그림으로 읽어라」를 덧붙인다.
-- 묶음이 없거나(`beodeul_dungeon` 은 아직 번들 시트가 없다), 칩셋을 모르거나, 그 묶음에 그 종류가 없으면 **버들항 묶음으로 떨어진다**. 영수증에 이유가 남는다.
-- **영수증** `style.refSet = { id, chipset, fallback, reason?, hash }` — 어느 묶음으로 판정했는지. 이 필드가 없는 옛 영수증은 버들항으로 판정한 것이다. 버들항이 아닌 묶음으로 판정해야 하는 그림은 옛 버들항 영수증을 재사용하지 않고 다시 판정한다.
-- **바꾸지 않은 것:** 임계값·판정자·표 수·3/4 지시문·화풍 지시문·보정 프로필. 프로필 해시(`gateProfile`)는 버들항 묶음 매니페스트에만 묶여 그대로 `4d8774b517f41638` 이다. `calibrate` 는 늘 버들항 묶음으로 돈다. 칩셋 묶음의 화풍 답 캐시 키에는 묶음 해시가 섞인다.
-- **버들항 판정 불변 확인:** 버들항 묶음 경로는 문구·기준 그림·답 캐시 키가 바이트까지 예전과 같다. 기존 영수증 695장(버들항·대체)의 기준 그림 목록이 새 코드와 모두 같았다. 버들항 문구로 받아 둔 답 캐시가 있는 jp 계단 12장을 `--chipset beodeul_city --offline` 으로 다시 셌더니 예전 영수증과 판정이 모두 같았다(PASS 2 · FAIL 10).
-- 2026-10-14 결정(「모든 칩셋의 품질 기준 = 버들항」, 아래 v9 절 끝)은 이 절로 대체된다. Opus 최종 판정(`final.mts`)은 v8 부터 같은 칩셋 앵커를 따로 쓰고 있어 바꾸지 않았다.
-- 새 칩셋 묶음을 더하려면 `build_style_ref_sets.py` 의 `SETS` 에 출하 키트·타일 그룹을 넣고 다시 돌린다. 프로필은 바뀌지 않는다.
-- 새 단계 플래그: `review --chipset <칩셋>` · `--no-write`(영수증을 쓰지 않음) · `--offline`(답 캐시만 사용) · `preview --chipset`(비교판 묶음 확인).
-
-## 공방 「한 번에 만들기」 단계 `workshop` (2026-10-23)
-
-편집기 공방의 「한 번에 만들기」 물건은 칩셋에 굽기 전에 이 관문을 지난다. 사람에게 관문을 보이지 않는다(사용자 규칙) — 결과만 「넣음/못 그림」.
-- 입구: `bun src/harnesses/object-gate/node/judge.mts workshop --png <후보> --kind <종류> --name <이름> --label workshop/<…> [--chipset <칩셋>]`.
-  호스트(동반 서비스 `scripts/lib/workshopGate.mjs`, `POST /v1/workshop/gate` → `GET ?jobId=`)가 사용자 컴퓨터의 Claude Code 로그인으로 띄운다. 판정자는 프로필 그대로(Sonnet 5.5 high ×4, 3/4 + 화풍).
-- 판정 = 영수증 `verdict` 그대로. **PASS → 넣음. REFER → 같은 판정자 새 호출 한 번(`referCheck`, 적대적 — pass 이고 `sure` 일 때만 통과)이 정한다. FAIL → 판정 근거(`fix`: 이유 + 3/4·화풍 판정자 근거)로 한 번 다시 그리고, 그래도 아니면 「못 그림」.**
-  임계값·표 수·판정자·프로필은 바꾸지 않았다. 프로필이 미보정이라 이 영수증은 「보정된 관문 통과」가 아니다 — 굽기 기록(`spec.gate`)에 판정·해시·프로필을 그대로 남긴다.
-- 영수증은 저장소가 아니라 `~/.cache/oprn/workshop-gate/receipts/<sha2>/<sha>-<kind>.json`(`OPRN_WORKSHOP_GATE_RECEIPTS`)에 쓴다. 같은 화소·같은 프로필이면 다시 부르지 않는다.
-- 속도: 한 판 안에서 눈 판정(eye) 답을 화소 해시·회차·종류로 나눠 쓴다(`shareEyeAnswers` — 보정과 같은 뜻) → 호출 20 → 11. 실측 한 장 18~32초(REFER 검사 포함).
-
-## 오너 면제 — 판정 없이 넣기로 한 그림 묶음 (오너 결정 2026-11-12)
-
-오너: 「fable 이 만든거는 기계 불합격이라 할지라도 그냥 배치하는 게 맞을거같음. 지금 시간도 토큰도 업승니 ..」 — Fable 5.2 medium 한 방으로 그린 맵 기물 59장을
-Opus 판정·고르는 모델 없이 넣는다. 위임 허용(`/api/decide`)은 AI 영수증이 있어야 해서 이 그림들에 닿지 않는다(영수증을 받으려면 장당 모델 호출 약 10번).
-그래서 관문에 **오너 면제** 기록 종류를 더했다(기록 방식은 오너가 같은 날 「알아서해라」 로 감독에게 위임).
-
-- 기록: `harness-data/object-gate/waivers/<묶음 id>.json`(`oprn-object-gate-owner-waiver/1`) — 오너가 한 말 원문 · 날짜 · 기록한 쪽 · 닿는 출구 · 그림마다 화소 해시·종류·이름·칸 해시.
-  **`npm run harness -- object-gate owner-waive --manifest <json> --batch <id> --owner "<원문>" --decided-at <날짜> --recorded-by "<누가·위임 근거>"` 단계만 쓴다**(모델 호출 없음). 손으로 쓰지 않는다. 목록은 `object-gate waivers`.
-- 효력(TS `ownerWaiverApplies`·`objectGateRefusal`, Python `owner_waiver_applies`·`refusal` — 같은 규칙):
-  - 그림 화소 해시와 종류가 묶음의 그 장과 같아야 한다. 한 화소라도 바뀌면 면제도 풀린다.
-  - 기본 출구는 `bundle` · `shared` · `workshop-local` 이다. **`store` 출구는 그 출구를 적은 오너의 말이 기록된 묶음에만 열린다**(2026-11-15, 아래 「스토어 출구 넓히기」) — 적지 않은 묶음의 그림은 밖으로 나가는 팩에서 여전히 판정이 필요하다.
-  - 서명된 사람 거절(18323)이 있으면 면제도 막힌다. 보정된 Opus 최종 판정이 있는 그림은 그 판정이 최종이다(불합격을 면제로 뒤집지 않는다 — 단계도 그런 그림을 묶음에 넣지 않는다).
-  - 시트 칸 관문(`passingCellIndex`)은 면제된 그림의 칸 해시를 받아 준다(같은 출구 규칙을 지난 것만).
-- **면제는 통과가 아니다.** 완료 보고에는 «3/4 관문 미통과 — 오너 면제(묶음 id)» 로 쓴다. Opus 통과·사람 허용과 섞어 세지 않는다. 스토어로 나가도 같다.
-- **스토어 출구 넓히기 (2026-11-15).** 오너(감독이 전한 말, 글자 그대로): 「스토어는 니가 좀 알아서해라.... 거절이 너무 빡센게 문젠거같은데 흠 .... Fable 이 만든거는 좀 쉽게 통과시키고싶음.」 — 스토어 관문 정책을 감독에게 맡겼고, 감독이 정했다: Fable 5.2 오너 면제 묶음은 스토어 출구도 지난다.
-  - 새 묶음: `owner-waive … --contexts bundle,shared,store` 처럼 `store` 를 적으면 그 묶음은 스토어 출구도 지난다. 기본값(`--contexts` 없음)은 그대로 bundle·shared·workshop-local 이다.
-  - 이미 있는 묶음: 그림을 다시 읽지 않고 출구만 넓힌다 —
-    `npm run harness -- object-gate owner-waive-extend --batch <묶음 id> --contexts store --owner "<그 출구를 연 오너의 말 원문>" --decided-at <날짜> --recorded-by "<누가·위임 근거>"`.
-    묶음 파일에 넓힘 기록(`extensions[]` — 제 오너 문장·날짜·기록한 쪽)이 더해지고 묶음 머리(처음 오너의 말·출구)는 그대로다. 오너의 말 없이는 넓히지 못한다.
-  - **스토어로 넓히는 것은 Fable 묶음(이름이 `fable-` 로 시작)뿐이다** — 오너의 말은 «Fable 이 만든 것» 이다. `owner-jpstreetstairs-2026-11-15` 같은 다른 오너 묶음은 단계가 거절한다.
-  - 그대로인 것: 서명된 사람 거절은 스토어 출구에서도 막는다 · 보정된 Opus 최종 판정이 있으면 그 판정이 최종이다 · 기록 파일을 손으로 쓰지 않는다.
-  - **절차 — 새 Fable 묶음이 main 에 들어온 뒤**: 그 묶음을 위 `owner-waive-extend` 로 넓히고, `npm run -s store:publish-bundle -- --title "<제목>" --dry` 로 걸리는 칸이 없는지 본다(`openwiki/asset-store.md` 「게시기」). 열린 PR 의 묶음은 main 에 들어온 뒤에 넓힌다.
-  - **지금 상태(2026-11-15, PR #4743)**: main 의 `fable-*` 묶음 19개를 스토어 출구로 넓혔다(감독이 오너의 말을 직접 받아 위 단계로 적음 — 넓힘 기록 `extensions` 에 오너 문장·날짜·기록한 쪽). Fable 이 아닌 `owner-jpstreetstairs-2026-11-15`(일본 도시 20칸)는 넓히지 않았다 — 그 칸이 시트에 있는 동안 일본 도시 팩은 스토어 게시에서 거절된다. 뒤에 main 에 들어오는 새 Fable 묶음은 머지 뒤 같은 단계로 따로 넓힌다(넓히기 전에는 그 묶음의 칸이 든 팩이 거절된다).
-- **jp_city 굽기 진입 관문도 오너 면제 기록을 받는다 (2026-11-15)** — 오너: 「일본 칩셋은 왜 여기서 못그린다는거냐. 서명을 ? 오너 면제로 해 그냥 ....」 · 「일본 칩셋은 어떻게든 하게 하고」. 옛 거리 계단 킷 넷(`jp-stage-assembled` 와 부품 `jp-stage-platform` · `jp-side-stair-l` · `jp-side-stair-r`)의 통과는 서명된 사람 허용에 기대는데, 서명을 확인하는 열쇠 파일은 저장소 밖 검토 서버 박스에만 있어 굽는 박스(mdc2)에서는 확인하지 못하고 굽기가 멈췄다. 이제 `gate_kinds.state` 는 도구가 적은 면제 묶음이 그 화소 해시·종류·출구에 닿으면 `waived` 로 받는다(`gate_kinds.owner_waived` — 다른 굽기가 쓰는 `object_gate.owner_waiver_applies` 그대로, 보정된 Opus 최종 판정·서명된 사람 거절이 있으면 닿지 않는다). 면제 기록이 없으면 전과 똑같이 거절한다. 서명 확인·열쇠 다루기는 바뀌지 않았다.
-- `owner-waive` 는 종류 `part`(스스로 판정받지 않고 조립 그림에 실려 다니는 부품)를 **그것이 달린 조립 그림(`partOf`)이 같은 묶음에 있을 때만** 적는다 — 부품만은 여전히 거절한다. 부품 면제는 종류 `part` 로 물을 때만 닿고 시트 칸 색인에는 들어가지 않는다. jp_city 관문은 조립 그림이 면제로 실린 것이면 부품도 같은 묶음에 있어야 덮인 것으로 본다.
-- 이 넷의 3/4 판정은 그대로 «불합격(보류)» 이다. 보고·관문 출력은 «사람 허용 서명을 이 박스에서 확인하지 못함 — 오너 면제» 로 쓴다(묶음 `owner-jpstreetstairs-2026-11-15`). 양쪽 확인: `python3 scripts/content/jp-city/gate_waiver_check.py` · `test/objectGateOwnerWaiver.test.ts`.
-- 새 묶음을 만드는 것은 오너가 그 그림들에 대해 그렇게 말했을 때뿐이다. 감독·에이전트가 관문이 막힌다고 스스로 묶음을 만들지 않는다 — PR 에서 `waivers/` 의 새 파일은 오너의 말 원문과 함께 본다.
-- **Fable 5.2 가 그린 그림은 2026-11-12 부터 오너의 상시 말씀으로 오너 면제로 굽는다** — 오너(질문 창 답): 「구워도 되고 앞으로는 전부 오너 면제다 (FABLE 5.2 는 한번에 다 잘만든다)」. Fable 한 방 그림과 그 조각의 코드 조립에만 닿는다(다른 방법으로 그린 그림은 아니다). 출구는 bundle·shared 이고 스토어에는 그 묶음을 넓혔을 때만 닿으며(「스토어 출구 넓히기」), 서명된 사람 거절은 여전히 막고, 보고는 «3/4 관문 미통과 — 오너 면제» 로 쓴다. 묶음은 여전히 `owner-waive` 단계로만 만든다.
-- 둘째 묶음 `fable-redraw-steampunk-city-2026-11-12`: 189장 — `fable/` 62(스팀펑크 다시 그리기: 한 방 그림·건물 키트 조립·한 방 기물 5) + `recolour/` 127(옛 조각의 색만 팔레트 v3 로 옮긴 것 — Fable 그림이 아니라서 오너에게 따로 물었다: 「같이 구워라」. 옛 해시·옛 판정은 `tiledata/steampunk-city/fable-redraw/recolour-trail.json`). 다른 칩셋에서 같은 경우(모양 그대로 색만 옮김)는 그 칩셋마다 오너에게 묻는다.
-- 묶음 `fable-objects100-beodeul-2026-11-14`: 105장 — 버들항 새 종류 기물(마을 살림·물가와 물 위·농장·숲 바닥·절벽 바위·유적과 묘지, `openwiki/beodeul-city.md` 「새 종류 기물 bd-obj 105종」). 오너가 이 묶음에 대해 «모든 게이트 무시하고 다 추가해도 좋음» 이라 했다 — 판정·후보 고르기 없이 그림이 된 105장을 모두 구웠다. Fable 5.2 medium 한 방(125호출 $11.54), 모양을 코드로 손댄 그림 없음, 기계 검사 불합격 11장 포함. 다시 그린 3장 때문에 같은 묶음을 `--replace` 로 한 번 다시 적었다. 출구 bundle·shared.
-- 묶음 `fable-objects300-beodeul-2026-11-14`: 331장 — 버들항 마을 종류별 기물(마을 종류 38개의 생업 장면 벌과 공통 기물, `openwiki/beodeul-city.md` 「마을 종류별 기물 bd-obj 331종」). 오너의 상시 말씀(Fable 5.2 그림은 전부 오너 면제)으로 적었다. Fable 5.2 medium 한 방(376호출 $35.22), 모양을 코드로 손댄 그림 없음, 기계 검사 불합격 50장 포함. 출구 bundle·shared.
-- 묶음 `fable-variety-desert-east-2026-11-13`: 409장 — desert_east 첫 판 늘리기(`openwiki/desert-east.md` 「첫 판 늘리기」): 같은 종류의 다른 그림 93(그 가운데 2장은 Fable 벽면 그림에 원본 창·벽감 화소를 코드로 얹은 벽면 가족) · 집 9(지붕+벽을 코드로 이음) · 새 기물 7 · 겉모습 재질 칸 334(Fable 재질 칸 14장 + 그 재질로 코드가 만든 모서리 왕 타일). Fable 5.2 medium 한 방(142호출 $13.76). 출구 bundle·shared.
-- 묶음 `fable-story-steampunk-city-2026-11-13`: 6장 — steampunk_city 이야기 기물(기록부 책상 · 정지 레버 · 벽 레버 · 지하 입구 해치 · 방 사이 철문 · 대심장 기관, `openwiki/steampunk-city.md` 「이야기 기물 6종」). Fable 5.2 medium 한 방(7호출), 대심장은 두 조각을 코드로 이음. 출구 bundle·shared.
-- 묶음 `fable-forest-beodeul-2026-11-13`: 85장(처음 45장 — 창살로 읽힌 무화과 3×3 을 빼 44장, 숲 맵 판에서 41장을 더해 같은 묶음을 `--replace` 로 다시 적었다) — 버들항 숲·바닥 다양화의 나무 69장(종류 organic: 수종 열둘과 덤불 여섯 34장 + 같은 수종·같은 크기의 다른 개체 35장), 재질 10장(종류 terrain: 숲 바닥 6 · 풀밭 얼룩 2 · 바닥 2), 한 칸 풀·덤불 띠 6장(종류 organic, 96×16 — 숲 바닥 종류마다 여섯 그림. `openwiki/beodeul-city.md` 「게임마다 다른 숲·바닥」·「숲 맵에서 도장 없애기」). Fable 5.2 medium 한 방, 모양을 코드로 손댄 그림 없음, 기계 검사 불합격 1장 포함(큰 고사리). 출구 bundle·shared.
-- 묶음 `fable-houses-beodeul-2026-11-13`: 384장 — 버들항 집 벌 넷(흰 회벽·슬레이트 / 막돌·초가 / 검은 널벽·너와 / 사암·벽돌·테라코타) × 건물 그림 32장 × 같은 벌 안 변형 3(종류 structure, `openwiki/beodeul-city.md` 「게임마다 다른 집 벌·광장 구성」). 부품은 Fable 5.2 medium 한 방, 건물 그림은 코드가 그 부품을 원본 킷과 같은 칸에 조립한 것(직각 지붕·명암·변형은 코드). 출구 bundle·shared.
-- 묶음 `fable-looks-beodeul-2026-11-12`: 40장 — 버들항 겉모습 그림판의 재질 칸 12장(종류 terrain: 바닥 4 · 길 5 · 광장 3)과 나무 28장(종류 organic: 자작·버들·사과·단풍, `openwiki/beodeul-city.md` 「게임마다 다른 겉모습」). Fable 5.2 medium 한 방, 모양을 코드로 손댄 그림 없음(색만 허용 색에 붙임). 출구 bundle·shared.
-- 묶음 `fable-story-steampunk-city-2026-11-13`: 6장 — steampunk_city 이야기 기물(기록부 책상 · 정지 레버 · 벽 레버 · 지하 입구 해치 · 방 사이 철문 · 대심장 기관, `openwiki/steampunk-city.md` 「이야기 기물 6종」). Fable 5.2 medium 한 방(7호출), 대심장은 두 조각을 코드로 이음. 출구 bundle·shared.
-- 묶음 `fable-variety-beodeul-2026-11-12`: 50장 — 버들항 기물 종류별 변형(우물·벤치·이정표 등 20종류의 다른 그림, `openwiki/beodeul-city.md` 「기물 종류별 변형」). Fable 5.2 medium 한 방, 코드로 손댄 2장(짚가리 둘의 꼭대기를 2화소 내림)과 기계 검사 불합격 1장 포함. 출구 bundle·shared.
-- 첫 묶음 `fable-oneshot-2026-11-12`: 59장(버들항 16 · 사막 8 · 실내 8 · 설원 7 · 스팀펑크 5 · 현대 5 · SF 4 · 해적 2 · 선사 2 · 일본 1 · 하늘섬 1), 기계 검사 불합격 2장 포함.
-- 탐침(모델 없음, 임시 `OBJECT_GATE_DATA`): 면제 전 «영수증이 없다» → 면제 뒤 bundle·shared·workshop-local 통과 · store 거절 · 다른 종류 거절 · 묶음 밖 그림 거절, TS `check` 와 Python `refusal` 이 같은 답. 시험 `test/objectGateOwnerWaiver.test.ts`.
-
-## Opus 최종 판정 (사용자 결정 2026-10-21)
-
-**결정:** 18323 에서 불합격인 그림은 다시 그린다. 최종 판정은 Opus 5.5 medium 이 **적대적 VQA**(검사관)로 한다. 옵션 A(사람 허용이 최종, 2026-10-20)를 대체한다.
-
-**판정기** `src/harnesses/object-gate/node/final.mts`(bun) — `npm run harness -- object-gate final-calibrate | final-review | final-queue | final-status`
-- 호출: `claude -p --model claude-opus-5-5 --effort medium`(빈 임시 폴더, 도구 없음, `--setting-sources ""`). 경로는 셸 환경 그대로 = 이 박스의 로컬 teamclaude/8318 Claude 경로. Argon 아님. 응답 `modelUsage` 가 Opus 가 아니면 멈춘다(다른 모델로 넘어가지 않는다). 할당량·과부하(429/529)는 90초 쉬고 이어 간다.
-- 지시문(`FINAL_SYSTEM`): 검사관 — 그 종류의 올바른 3/4 탑뷰가 **아닌** 이유를 찾는다. 혐의 1 정면 입면도 · 2 윗면이 종류 하한보다 얇음(종류별 하한은 `OBJECT_GATE_KINDS` 그대로) · 2b 좌석: 액자처럼 그린 등판을 좌판으로 읽지 말 것 · 3 큰 부분에 윗면 없음(장식·좌석 등받이 예외) · 4 옆면/아이소 · 5 윗면만 있는 판(앞면 없음) · 6 기둥 머리가 타원 판이 아님 · 7 종류가 틀림(면제 종류·front_prop 거짓 선언) · 8 버들항 화풍 미달(색상은 안 본다 — 명암 단계·윤곽 색·평면 채움·칸 정보량). 애매하면 불합격(`sure:false` → fail).
-- 입력(한 호출): 3/4 안내 그림 · 실제 위반/정상 쌍 · 이 호출의 화풍 종류별 버들항 기준 그림(1배 + 확대) · 후보마다 번호판(1배 + 최대 8배, 1화소 격자·4행마다 밝은 선). **한 호출 6장**, 같은 화풍 종류끼리, 같은 해시는 한 호출에 한 번.
-- **3표 만장일치:** 표마다 다른 묶음 섞기로 따로 부른다. 세 표가 모두 pass 일 때만 pass. 앞 표가 fail 이면 뒤 표는 부르지 않는다(비용). 규칙 v2(한 표)는 같은 위반 그림이 판마다 통과·불합격으로 뒤집혔다.
-- 규칙이 답을 다시 확인한다(`decideFinal`): kind_ok · 3/4 pass · 화풍 pass · 혐의 0 · sure — 하나라도 아니면 fail.
-- 답 캐시 `~/.cache/opus-gate/answers/<프로필>/<해시>-<종류>-<화풍종류>-v<표>.json`(저장소 밖, 중단 후 같은 명령으로 이어 감).
-
-**기록** `harness-data/object-gate/final/<해시 앞 2자>/<화소 해시>.json` — `{schema: "oprn-object-gate-final/1", pixelSha256, kind, styleKind, profileHash, judge, verdict: pass|fail, view34, style, kindOk, sure, reasons, answer(votes 포함), cells}`. 그림 화소 해시·종류·프로필에 묶인다. 최종 프로필 `final-profiles/<해시>.json`(status calibrated|rejected) — **보정된 프로필의 기록만** 출구에서 효력이 있다. 보정 실행 기록 `calibration/final-run-<해시>.json`.
-
-**출구 규칙**(TS `objectGateRefusal` = Python `refusal`; `check`·`require_pass`·`require_all`·시트 칸 관문 `cells.ts`(→ 스토어 `agentStore.mts`)가 같은 함수):
-1. 서명된 사람 거절 → 최종 차단(Opus 통과도 막는다).
-2. 보정된 최종 프로필의 Opus 기록이 있으면 **그 판정이 최종**: pass → 통과, fail → 차단(사람 허용도 뒤집지 않는다. 공방 로컬만 사람 「그래도 넣기」). 요청 종류와 기록 종류가 다르면 차단.
-3. Opus 기록이 없을 때만 옛 규칙: 서명된 사람 허용(이제 선택) 또는 보정된 옛 프로필의 pass. 그래서 #3107 의 사람 허용 4장은 Opus 가 판정하기 전까지 그대로 유효하다(지우지 않았다).
-- 시트 칸 관문은 Opus 통과 기록의 칸 해시도 센다(옛 영수증이 없어도).
-
-**보정**(`final-calibrate`, 기존 보정 표본 전부 — interior·murim·holdout·fresh~fresh5·pairs·style·adv-front-prop):
-- 위반 = 등급 A 3/4 위반 + 적대 시험(adv-front-prop: 위반 그림을 front_prop 으로 거짓 선언) + 강한 라벨 화풍 얕음. **전체 판정으로 하나도 놓치면 안 된다**(숨김 표본 포함).
-- 정상 통과율은 라벨이 보증하는 반쪽으로 센다(3/4 라벨 → 3/4·종류, 화풍 라벨 → 화풍; 옛 보정과 같은 방식). 모두 떨어뜨리는 판정자를 막는 하한 50%. 전체 판정 통과율도 함께 적는다.
-- 판정 기준을 풀어서 통과시키지 않는다. 놓치면 지시문을 더 엄하게 하고 다시 잰다.
-
-**보정 결과**(2026-10-21, 표본 774장 = 위반 217 엄격 + 정상 214 엄격 + 등급 B·C·D·K·U·약한 라벨 따로):
-
-| 규칙 | 프로필 | 확실 위반 잡음 | 정상 통과(라벨 반쪽) | 정상 전체 판정 통과 | 결과 |
-|---|---|---|---|---|---|
-| v1 한 표 | `f3a641ef15d50fe9` | 216/217 (놓침 fresh5/s022 — 액자 같은 등판을 좌판으로 읽음) | (전체 판정으로 셈) 30/214 | 30/214 | rejected |
-| v2 + 좌석 등판 혐의 2b | `87a0d64f39f9af56` | 215/217 (놓침 murim 무기 걸이 A·adv 얇은 목재 — v1 에선 잡음: 판마다 뒤집힘) | 90/214 (42.1%) | 26/214 (12.1%) | rejected |
-| v3 + 3표 만장일치 | `90cff8ccd3acc5a2` | **217/217** | 90/214 (42.1%) | 13/214 (6.1%) | rejected(자체 하한 50%) |
-| v4 + 화풍 혐의를 기준 그림의 질감으로 | `6e1dc91f02c9354e` | **217/217** | 98/214 (45.8%) | 16/214 (7.5%) | rejected(자체 하한 50%) |
-| v4, 자체 하한 삭제 | **`3b8dddb2431e6f61`** | **217/217** | 98/214 (45.8%) | 16/214 (7.5%) | calibrated → **철회**(#3139, 감독: 원본을 안 쟀고 7.5%) |
-| v5 + 칩셋 원본 앵커·화풍은 이름 붙일 불일치만·조건 (b) | `d5a012949e5c615a` | 215/223 | 213/338 (63.0%) | (b) 원본 116/179 (64.8%) | rejected |
-| v6 + 실내 원본은 10-01 전수조사 ok 만·윗면 깊이는 앵커 기준·채운 윗면·천 차양·가까운 종류 허용 | `906489632e461ca6` | 215/223 | 220/317 (69.4%) | (b) 원본 111/158 (70.3%) | rejected |
-| v7 감사(종류 라벨 수정 7·버들항 원본 결함 3·화풍만 반려 5장 (a) 제외)·종류별 틀린 예 1장·표마다 기준 다시 섞기·**3표 과반**·v6 「앵커가 이긴다」 철회 | `0a7de657d3da80f1` | 183/197 | 262/315 (83.2%) | (b) 원본 135/155 (87.1%) | rejected |
-| v8 + 화풍 기준은 같은 칩셋 원본만(없으면 8c·8d 만) · 종류 라벨이 틀리면 가장 가까운 종류로 정정해 판정(front_prop 정정 불가) · 벽 구조물 종류 규칙 | `4639fba0af41af30` | 169/197 | 267/315 (84.8%) | (b) 원본 128/155 (82.6%) | rejected |
-| v9 = v7 + 같은 칩셋 화풍 기준(v8) + 면제 종류로의 정정 금지 + `wall_structure` 종류 + 약한 유형 대조 쌍(쌍과 같은 물건은 채점에서 뺌) + 화소가 같은 블라인드 표본이 위반·애매로 라벨된 버들항 원본 5장 불확실로 | `0b5db6b84dd48c02` | 137/161 | 257/297 (86.5%) | (b) 원본 129/144 (89.6%) | rejected |
-| v10 + 옆으로 놓인 좌석 혐의 2c · 침대 평면판 · 받침 기둥 끝 · 옆 의자 대조 쌍 | `1361c8d95a3d4ca7` | 140/161 | 253/297 (85.2%) | (b) 원본 126/144 (87.5%) | rejected |
-| v11 + 한 호출 3장 | `7c00f78f2d6cad5a` | 142/161 | 244/297 (82.2%) | (b) 원본 126/144 (87.5%) | rejected |
-
-**v7~v11 결론(2026-10-21, 감독 지시의 반복 상한 v11 도달):** 기준 (a) 100%·(b) 90% 를 그대로 두고는 Opus 5.5 medium 판정이 보정되지 않았다. 표 집계(과반·만장일치·종류별 만장일치)를 같은 답으로 바꿔 세어도 둘을 함께 맞추는 조합이 없다 — 판정자가 같은 위반 약 18장(옆으로 놓인 교회 의자 pew_E2/E3, 돌 왕좌, 접이의자 s022, 이발 의자 s047, v5-large 의자 2, 목재 받침 timber_prop, 무기 걸이, 합성 집·나무, gothic q001, potion r0)을 세 표 모두 통과시키고, 원본 약 15장(버들항 판대·통·빵 선반·가로등, 실내 벽 선반·바 의자·세면대·화분)을 떨어뜨린다. 그래서 보정된 Opus 프로필은 없고, 출구는 옛 규칙(서명된 사람 허용·보정된 옛 프로필) 그대로다.
-
-**보정 조건(감독 지시 2026-10-21, v5 부터):** (a) 확실 위반 100% 잡음 **그리고** (b) 알려진 정상 칩셋 원본(버들항 원본 55 · jp_city 사용자 OK 59 · 손 도트 v5 실내 중 10-01 전수조사 ok · object-gen `oprn-interior-v5-large` good 8)의 **전체 판정** 통과 90% 이상. 원본 표본은 `tools/build_originals_calibration.py` 가 판정 전에 고정한다(`calibration/originals.json`). 전수조사가 A·B 로 표시했거나 조사에 없던 v5 조각은 `uncertain-interior`(불확실 — (a)·(b) 어디에도 안 세고 보고만), 궤짝 cabbage·식탁보 cake+pie·화덕 stove 는 결함으로 다시 그리기 목록. 보정 기록에 계열별 (a)/(b)(`families`)·불확실 판정(`uncertain`)을 남긴다.
-
-**현재(2026-10-21): 보정된 Opus 최종 프로필 없음.** v7 원본 묶음별 — 버들항 41/52 · jp_city 58/59 · v5 실내 28/36 · v5-large 8/8. v7 은 과반이라 원본은 올랐지만 위반 14장을 놓쳤다(좌석·교회 의자·돌 왕좌·목재 받침 틀·합성 집 2·gothic q001·v5-large r0 등). 같은 답 캐시로 「두 표 모두 통과」로 세면 원본 120/155 로 떨어진다 — 집계 방식만으로는 두 조건을 함께 못 맞춘다. v8 은 둘 다 나빠졌다: 종류 정정이 장작 묶음·해먹·목재 받침 같은 위반을 면제 종류(organic 등)로 옮겨 통과시켰다(놓침 28). 감사 표 `calibration/audit-2026-10-21.json`, 틀린 예 `originals.json` negatives(판정·집계에서 뺌). v6 원본 묶음별 — 버들항 35/55 · jp_city 47/59 · v5 실내(ok) 21/36 · v5-large 8/8, 놓친 위반 8(v5-large 반려 캐비닛 4 · farm 화풍 2 · gothic q001 · 돌 왕좌 w52-A). 그래서 Opus 기록은 지금 출구에서 효력이 없고 출구는 옛 규칙(서명된 사람 허용·보정된 옛 프로필)으로 돈다. 3b8dddb2 아래 대기열 판정 498장(통과 14)은 무효 — `~/.cache/opus-gate/fails-v4-void.json`.
-
-- 마지막 줄은 v4 와 지시문이 같다 — 답 캐시를 그대로 옮겨 다시 셌다(모델 호출 0). 바뀐 것은 효력 조건뿐: v1~v4 에 내가 둔 「정상 통과 50% 하한」은 사용자 기준(위반 전부 잡기)이 아니어서 뺐다. 위반 기준은 풀지 않았다.
-- 세트별(v4): adv-front-prop 위반 84/84 · holdout 47/47 · fresh4 25/25 · fresh5 16/16 · interior 24/24 · murim 5/5 · style 얕음 8/8. 약한 라벨 화풍 위반은 4/77 이 통과(엄격 기준 밖, 보고만).
-- **정직한 주의 — 매우 엄하다:** 정상 그림의 전체 판정 통과는 7.5% 다. 대부분 화풍 혐의(8)로 떨어지고, 버들항 원본 나무·덤불(fresh3 b3_tree-*)도 「잡음 같은 잎」으로 떨어진다. 그래서 Opus 불합격 목록에는 실제로는 괜찮은 그림이 많이 섞인다 — 다시 그리기 전에 사람이 목록을 훑어야 한다.
-
-
-**18323 화면**(`serve-holds`): 묶음마다 Opus 통과 ✓·불합격 ✗·판정 없음 수, 카드마다 Opus 판정·3/4·화풍·이유(옛 AI 조언은 아래 흐리게). 「Opus」 거르기(불합격 = 다시 그리기 목록). Opus 판정이 있는 그림에는 허용 단추가 없고 「사람 거절(최종)」만 있다.
-
-**대기열 일괄 판정** `final-queue --items <18323 /api/queue 의 items 모음> --index <해시→PNG 경로> --fails ~/.cache/opus-gate/fails.json --summary <요약>`: 그림은 `held-images/` 또는 색인에서 찾고(찾은 그림은 `held-images/` 에 넣어 18323 에 보이게 한다), 묶음 순서대로 판정하며 묶음마다 요약·불합격 목록을 다시 쓴다. 불합격 목록(`fails.json`: sha·batch·label·kind·reasons·source)이 다시 그리기 작업 목록이다 — 다시 그리기는 별도 작업.
-
-OPUS_RUN_NOTE
-
-**감독·에이전트는 이 판정자 밖에서 그림을 통과시키지 않는다.** 기록 파일을 손으로 쓰거나 고치지 않는다(효력은 보정된 프로필·해시 일치로만 생기고, 손으로 쓰면 규칙 위반이다).
-
-## jp_city 굽기: 이미 출하된 그림 동결 (2026-10-21, 감독 결정·사용자 위임)
-
-`bake_jp.py` 의 `gate_kinds.enforce` 는 바뀌지 않은 출하 그림을 다시 판정받으라고 요구하지 않는다. 이것은 「기존 번들 시트는 소급 면제(감사 보고서만), 새 그림만 막는다」(아래 「왜」), 그리고 허용작 재검수 면제와 같은 원칙이다.
-
-- **문제:** 프로필이 ca6aaa9c55194dc5 에서 4d8774b517f41638(미보정)로 바뀌었다. 그 뒤로는 이미 시트에 구워 출하한 그림 309장의 옛 프로필 영수증이 무효가 됐다. 대상은 street_hand 키트, 조립 표본으로 덮인 상가 띠, 시설 실내(hs-/sx-/ox-)다. 그래서 origin/main 의 jp_city 굽기가 통째로 막혔다.
-- **다시 판정하지 않는 이유:** 미보정 프로필로 수천 번 다시 판정해도 아무것도 증명하지 못한다.
-- **동결 목록:** `tiledata/jp-city/gate-grandfathered.json`.
-  - origin/main `a9ff93ba59` 에서 관문이 보던 그림 218장의 화소 해시를 담았다. 대상은 키트 PNG, 조립 표본, 실내 `_gate` PNG다.
-  - 그 해시에 어느 프로필이든 **통과** 영수증이 있는 것만 넣었다. 불합격 영수증 2장과 파일 없음 2장은 `notFrozen` 에 사유와 함께 적었다.
-  - 목록은 `python3 scripts/content/jp-city/gate_grandfather.py freeze` 가 한 번만 썼다. origin/main 체크아웃에서만 돌고, 파일이 이미 있으면 거절한다. **덧붙이기 금지:** 새 그림을 이 목록에 넣으면 관문 우회다.
-- **통과 조건(`gate_kinds.state` 의 상태 `grandfathered`):** 아래 셋을 모두 만족해야 한다.
-  - 지금 그림의 화소 해시가 동결 해시와 같다.
-  - 종류가 같다.
-  - 그 해시의 영수증이 `verdict: pass` 다.
-  - 현재 프로필로 다시 받은 영수증이 불합격이면 그쪽이 이긴다.
-- **한 화소라도 바뀌면 동결이 풀린다.**
-  - 새 그림과 같은 기준을 거쳐야 한다: 서명된 사람 허용, 위임 허용 + Opus VQA 영수증, 또는 보정된 현재 프로필 통과.
-  - 굽기는 `!!! [3/4 관문] 동결 출하본 N개의 화소가 바뀌었다` 를 찍고 사유를 「동결 출하본인데 화소가 바뀌었다(동결 <해시>)」로 바꿔 거절한다(종료 코드 3).
-  - 시험: `jp-ac-unit` 한 화소를 바꾸면 거절된다(통과 165 + 불합격 1).
-- **로그:** 굽기는 「동결 출하본 N + 동결 조립 표본으로 덮인 부품 M · 새 영수증 통과 K」를 찍는다. 처음 잴 때(origin/main) 값은 166 + 143 · 0이었다.
-- **대조:** `python3 scripts/content/jp-city/gate_grandfather.py` 는 모델 호출 없이 지금 체크아웃을 동결 목록과 견준다(그대로 / 바뀜).
-
-## (대체됨) 사람 허용이 최종 (사용자 결정 2026-10-20, 옵션 A) — 2026-10-21 Opus 최종 판정으로 대체
-
-**결정·이유:** AI 판정 보정 2회 실패(v9·v10 rejected), 사용자가 매번 눈으로 판정 → **서명된 사람 허용이 최종**. AI 판정은 1차 거름이자 사람에게 보이는 조언이다. 결정 화면은 `claude-viz/gate-blocked-1.html` 의 옵션 A.
-
-**출구 규칙**(TS `objectGateRefusal` = Python `refusal`; `require_pass`·`require_all`·`check`·시트 칸 관문 `cells.ts`·스토어 관문 `agentStore.mts`·공방 `workshop-local` 이 모두 이 함수를 쓴다):
-1. 그 그림 화소 해시의 영수증이 없으면 막는다(AI 가 한 번은 판정해야 한다). 요청 종류와 영수증 종류가 다르면 막는다.
-2. 서명이 맞는 사람 기록(`approvals/hold/<sha>.json`)이 그 해시·영수증 종류에 묶여 있으면: **허용 → 통과**(프로필 보정 여부·AI 판정과 무관), **거절 → 최종 차단**(공방 「그래도 넣기」도 무효).
-   기록의 `profileHash` 는 사람이 본 조언의 프로필을 적어 둔 것일 뿐 효력 조건이 아니다. 그래서 #3107 에서 v9 프로필로 허용한 4장(유물 진열장·선원 2단 침상·제어반·투구 선반)은 같은 해시·종류의 영수증이 있어 **그대로 유효**하다(다시 서명하지 않았다).
-3. 사람 결정이 없으면 예전 규칙: 보정 프로필의 PASS 만 통과, 그 밖은 막고(공방만 「그래도 넣기」).
-- 손으로 쓴·고친·서명 없는 기록은 없는 것과 같다. 한 화소라도 바뀌면 해시가 달라져 영수증·기록이 모두 없는 것이 된다.
-
-**검토 대기열 화면** `npm run harness -- object-gate serve-holds [--port 18323] [--host 0.0.0.0]` → http://mdc-server:18323/
-- AI 가 판정했고 사람 결정이 없는 모든 그림 — 보류(REFER)·불합격(FAIL)·미보정 프로필의 통과(PASS) — 을 묶음별로 보여 준다. 보정 프로필의 PASS 는 사람 없이 지나가므로 넣지 않는다(숫자만).
-- 그림 1배·4배, 같은 화풍 종류 버들항 기준 그림(4배)·3/4 기준 쌍, AI 판정·이유(조언)를 같이 놓는다. 위에 대기·허용·거절 수, 묶음마다 대기 수와 AI 판정 분포를 보인다. AI 조언으로 거를 수 있다.
-- **「이 묶음 전부 허용」**: 사람이 「N장 전부 허용」 문구를 직접 입력해야 하고, 서버는 화면이 보낸 목록이 서버의 대기 목록과 정확히 같을 때만 받는다. 그림마다 따로 서명 기록을 쓴다(메모 `묶음 허용: <묶음 이름>`).
-- 묶음 = `queue/<id>.json`(`enqueue` 가 쓴다) + 거기 들지 않은 영수증을 표식 앞머리로 나눈 자동 묶음(`auto:<앞머리>`). 자동 묶음의 옛 영수증 대부분은 그림이 저장돼 있지 않아 결정할 수 없다 — 쓰려면 `enqueue` 로 다시 올린다.
-- 서버 확인: 세션 쿠키 + CSRF + 같은 출처, 영수증 존재(없으면 거절), 저장된 그림을 다시 재 해시 확인, 거절된 그림은 다시 결정할 수 없음.
-- `holds` 는 묶음별 현황(대기·허용·거절)을 터미널에 낸다.
-
-**대기열에 올리기** — `npm run harness -- object-gate enqueue --batch items.jsonl --id <묶음 id> --title <묶음 이름> [--note 메모] [--explain-image <png 이름>] [--explain-text 쉬운 설명] [--no-review]`
-
-- **묶음 설명(선택, 2026-10-21):** 사용자가 「뭘 한 건지 모르겠다」고 했다 — 칸 낱장만으로는 무엇을 허용하는지 알 수 없다. `explainImage`(`queue/` 바로 아래 png 파일 이름 — 쓰이는 장면·전후 비교)와 `explainText`(쉬운 말 한 단락: 무엇인지, 어디에 쓰이는지, 허용하면/거절하면 어떻게 되는지)를 묶음 JSON 에 적으면 검토 화면 묶음 머리에 보인다. 다시 `enqueue` 해도 옵션을 안 주면 앞 값을 이어받는다. 효력은 없다(결정은 그림마다 서명 기록).
-- `items.jsonl` 은 `review --batch` 와 같은 형식(`{png, kind, styleKind?, name, label}`, png 는 jsonl 기준 상대 경로 가능).
-- 묶음 목록을 쓰고 `review --advisory` 를 부른다: 같은 해시·종류의 영수증이 어느 프로필로든 있으면 다시 부르지 않고 그림만 저장하며, 눈 호출은 보정과 같은 답 캐시를 쓴다. 판정 규칙·프로필은 그대로다.
-- review 는 이제 판정한 모든 그림을 `held-images/` 에 둔다(예전에는 보류만).
-
-**2026-10-20 처음 올린 묶음:**
-| 묶음 id | 이름 | 그림 | 출처 |
-|---|---|---|---|
-| `seats34-study2-89` | 의자 89 — 사용자 눈 합격 2026-10-20 | 89 (같은 그림 3개짜리 2벌이 있어 그림 85장) | `tiledata/seats34/study2/needs-receipt.json`·`human-verdicts.json` |
-| `modern-city-interior-r16-142` | modern_city 실내 기물 142 (r16) | 142 | `tiledata/modern-city/interior/r16/needs-receipt.json`, 그림은 `grids/<id>.json` 을 화소로 옮긴 것 |
-| `v5-props34` | 손 도트 v5 실내 기물 22 (props34·plus) | 22 | `tiledata/hand-interior/props34/` + `ship bunk 2w`(보류 그림) — #3107 허용 4장 포함 |
-| `jp-roof-47` | jp 지붕 47 — 사용자 눈 OK 2026-10-20 | 47 | #3098 건물 단품(kind `structure`), 그림은 사용자가 본 `claude-viz/jp-depth-pilot-1/*-new.png`, 목록 `~/.cache/jp-depth/needs-receipt-jp-roof-47.json` |
-| `jp-vehicles-12` | jp 탈것 12 — 사용자 OK 2026-10-20 | 12 | #3098 버스 2·승용차 8·트럭 2(kind `box`, 지붕 윗면) |
-
-- 상점가 줄 키트 8개(`row_*`)는 위 47 단품을 화소 그대로 합친 것이라 따로 올리지 않았다. 굽기 관문이 칸 단위로 단품 허용을 알아보지 못하면(정렬이 16px 칸과 어긋나면) 그 8개를 자기 묶음으로 `enqueue` 해 사람이 따로 허용한다.
-- AI 조언(프로필 `4d8774b5`) 분포: 의자 89 = 통과 1·보류 2·불합격 86, modern_city 142 = 통과 16·보류 27·불합격 99, jp 지붕 47 = 통과 3·보류 2·불합격 42, jp 탈것 12 = 불합격 12, v5 22 = 통과 16·보류 4(허용됨)·불합격 2. 사용자가 이미 눈으로 합격한 묶음도 대부분 AI 불합격이다 — 그래서 결정이 사람에게 넘어왔다.
-- **정본이 아닌 데이터 주의:** 오래된 워크트리 `rpg-zzu-object-gate-calib2`(브랜치 `agent/object-gate-v10-seat-backrest`, #3119 로 병합됨)의 `harness-data/object-gate/` 에 커밋 안 된 영수증 58·그림 7장(object-gen 소파·대형 후보 `~/.cache/ogsofa/` 의 조언)이 남아 있다. 정본 데이터가 아니다 — 가져오지 말고, 사용자가 고른 후보만 정본 체크아웃에서 `enqueue` 로 다시 받는다.
-
-**나중에 올릴 것(초안 PR 이 머지되면):** jp_city 지붕(평지붕·철도·고가 키트), inaka, 숲 그림. 그 PR 의 그림 PNG 로 `items.jsonl`(종류는 `structure`·`roof` 화풍 등 그 PR 이 쓰는 값)을 만들어 `enqueue --id jp-city-roofs-<날짜> --title "…"` 처럼 올리고, 화면 주소를 사용자에게 준다. 굽기는 사용자가 허용한 뒤에만.
-
-**감독·에이전트·MCP 도구는 허용·거절하지 않는다.** `enqueue` 와 서버 띄우기, 주소 전달까지만 한다.
-
-**위변조 시험** `npm run harness -- object-gate selftest-holds`(임시 데이터 폴더·임시 키, 모델 호출 없음, 2026-10-20 26/26 통과): 결정 전 AI FAIL·미보정 PASS 차단 · 세션 없는/다른 출처 POST 거절 · **영수증 없는 그림 허용 거절** · 허용 → TS·Python 네 출구와 시트 칸 색인 통과 · 종류 다르게 요청하면 차단 · 기록 내용 수정/가짜 서명/서명 없음 → 차단 · 한 화소 바꾸면 차단 · 다른 프로필로 다시 판정받아도 같은 해시·종류의 허용 유효 · 영수증 종류가 바뀌면 무효 · 거절 → 공방 「그래도 넣기」까지 차단, 다시 허용 거절 · 묶음 허용: 확인 문구 틀림/목록 불일치/세션 없음 거절, **그림마다 따로 서명 기록**, 둘 다 통과.
-
-## 왜
-
-2026-10-08 무림·던전 기물 판에서 윗면 없는 정면 입면도(청동 정·징 틀·무기 걸이·서가·약재장·상자·화로…)가
-하네스 관문과 LLM 검수자를 모두 통과했다. 기존 관문 F 는 작업자가 선언한 `meta['top']` 행만 믿고,
-LLM 검수자 하나·한 번은 일부 증거만 보고 통과시킨다. 실측으로 어느 경로도 그림 자체에서 3/4 시점을 재서 막지 않았다.
-사용자: 「에디터든 어느 하네싱이든 오브젝트를 생성하면 검증 게이트를 거치게끔 해야 한다」.
-
-결정(사용자 승인):
-- 기존 번들 시트는 소급 면제(감사 보고서만), **새 그림만 막는다.**
-- 번들·공용 DB·스토어 출구는 **예외 없이** 막는다.
-- 에디터 공방(사용자 프로젝트 칩셋)만 **사람이** 「그래도 넣기」를 누를 수 있다. 조수·에이전트는 못 누른다.
-
-## 구성
+지도 위에 놓이는 3/4 기물·건물·지형 조각이 정면 입면도·옆면·아이소로 번들·공용 DB·스토어에 들어오는 길을 차단한다.
+- 기존 번들 시트는 소급 면제(기준선), **새 그림만** 막는다.
+- 번들·공용 DB·스토어 출구는 예외 없이 막으며, 에디터 공방(사용자 프로젝트 로컬)만 사람이 직접 「그래도 넣기」를 누를 수 있다.
+- 비-기물(전투 이펙트·초상·트레이너/몬스터 전투 도트·월드맵 아이콘·RM2000 캐릭터 칩)은 3/4 관문 대상이 아니며 각자 전용 하네스가 정본 관문이다.
 
 | 파일 | 역할 |
 |---|---|
-| `src/harnesses/_core/objectGate/rules.ts` | 판정자 지시문, 종류(kind)별 기준, 여러 판정 합치기(`decideObjectGate`), 프로필 |
-| `src/harnesses/_core/objectGate/receipt.ts` | 그림 정규화·화소 해시, 프로필 해시, 영수증 형, 출구 판정 `objectGateRefusal` (브라우저·노드 공용) |
-| `src/harnesses/_core/object_gate/__init__.py` | 굽기 스크립트용 `require_pass(img, kind=, context=, label=)` · `require_all` · `pixel_sha256` — 모델을 부르지 않고 영수증만 본다 |
-| `src/harnesses/object-gate/node/judge.mts` | 판정기(bun): `review` · `calibrate` · `audit` · `preview` |
-| `src/harnesses/object-gate/node/cells.ts` | 시트 칸 관문 — 기준선에도 통과 영수증에도 없는 새 칸을 찾는다 |
-| `src/harnesses/object-gate/node/sheets.ts` | 번들 칩셋·공용 라이브러리 아틀라스 목록 |
-| `harness-data/object-gate/` | `receipts/<sha[:2]>/<sha>.json`, `profiles/<hash>.json`, `calibration/<set>/{labels.json,*.png}`, `calibration/history/` |
+| `src/harnesses/_core/objectGate/rules.ts` | 판정자 지시문, 종류(kind)별 기준, 합산(`decideObjectGate`), 프로필 |
+| `src/harnesses/_core/objectGate/receipt.ts` | 그림 정규화·화소 해시, 프로필 해시, 영수증 형, 출구 판정 `objectGateRefusal` |
+| `src/harnesses/_core/object_gate/__init__.py` | 굽기 스크립트용 `require_pass` · `require_all` · `pixel_sha256` (모델 호출 없음) |
+| `src/harnesses/object-gate/node/final.mts` | Opus 5.5 medium 최종 판정기(`final-calibrate`·`final-review`·`final-queue`·`final-status`) |
+| `src/harnesses/object-gate/node/judge.mts` | 조언/공방 판정기(`review`·`workshop`·`calibrate`·`audit`·`preview`) |
+| `src/harnesses/object-gate/node/cells.ts` · `sheets.ts` · `baseline.ts` | 시트 칸 관문 · 번들 시트 목록 · `baseline-cells.txt` 생성 |
+| `harness-data/object-gate/` | `final/`, `receipts/`, `waivers/`, `approvals/{hold,front_prop}/`, `style-refs/`, `baseline-cells.txt` |
 
-### 저장소 위치 — 개별 저장소 `MovieHolic-Plex/object-gate` (2026-10-20 분리)
+### 개별 저장소 `MovieHolic-Plex/object-gate` 동기화
 
-위 네 경로의 공유 정본은 비공개 저장소 `MovieHolic-Plex/object-gate`(로컬 체크아웃 기본 `~/z-project/object-gate`, 다른 곳이면 `--repo`·`OBJECT_GATE_REPO`)다.
-`git filter-repo` 로 네 경로의 이력(72커밋, 파일 9,183개)을 그대로 옮겼고, 분리 시점 트리 해시가 이 저장소 `a9a8b5456` 과 네 경로 모두 같다.
-object-gen·char-gen·스토어가 같은 관문·같은 영수증을 쓰려고 뗐다.
-
-이 저장소는 **같은 경로에 바이트 그대로 사본**을 둔다(vendored). 그래서 `npm run harness -- object-gate …`, 굽기 스크립트의 `require_pass`,
-스토어 관문(`scripts/store/agentStore.mts`), `serve-holds`(18323), `gate_kinds.enforce` 등 호출자는 하나도 바뀌지 않았다.
-
-| 할 일 | 명령 |
-|---|---|
-| 두 쪽이 같은지 | `npm run object-gate:sync -- status` (같으면 exit 0, 차이 1, 충돌 2) |
-| 여기서 병합된 관문 변경을 올리기 | `npm run object-gate:sync -- export --push` — 항상 `origin/main` 을 내보낸다(미병합 커밋은 안 나간다) |
-| 그 저장소에서 바뀐 것 들이기 | `npm run object-gate:sync -- import` → 커밋 → PR → 병합 → `export` |
-
-- 경로마다 3-way 다. 기준은 그 저장소의 `.monorepo-sync`(마지막으로 내보낸 이 저장소 `origin/main` 커밋). 한쪽만 바뀐 것만 옮기고, 양쪽이 다르게 바뀌면 멈춘다.
-- 스크립트는 git blob 을 그대로 옮긴다. 영수증·승인·보류 결정은 그림 화소 해시·서명에 묶여 있으니 손으로 고치지 않는다.
-- 보류 승인 서명 키(`~/.config/oprn/object-gate-hold.key`)는 두 저장소 어디에도 넣지 않는다.
-- 판정(`review`·`calibrate`)은 아직 이 저장소 안에서만 돈다. 판정기가 `src/assets/bundled`·`_core/manifest`·재검수용 `tiledata` 를 import 하기 때문이다.
-  다른 도구는 그 저장소 체크아웃에서 `OBJECT_GATE_DATA=<체크아웃>/harness-data/object-gate` 로 영수증을 읽고, Python 은 `<체크아웃>/src/harnesses/_core` 를 `sys.path` 에 넣어 `require_pass` 를 쓴다.
-- 왜 사본인가: 네 경로가 흩어져 있어 서브모듈 하나로 덮을 수 없고(심링크+서브모듈이면 `wt create`·기존 워크트리 수십 개가 초기화 전까지 깨진다), 판정기가 이 저장소 모듈을 import 해서 npm/pip 패키지로 떼려면 판정기를 고쳐야 한다(프로필 해시·진행 중 보정과 충돌). 영수증을 커밋하는 PR 흐름(#3107 등)도 그대로 둔다.
-
-## 판정
-
-- (2026-10-14 부터) 판정자 `claude-cli claude-sonnet-5-5`(effort high) 하나 × 네 번 — 판정자 신원·effort 는 프로필 해시에 들어가고 `status` 가 보여 준다. 옛 구성: gemini-4-argon medium×4(10-14 오전, 보정 rejected), gemini-3.8-flash×4(10-13), gpt+gemini×2(10-09). **Sonnet 이 안 되면(할당량·과부하 429/529·응답 모델이 다름) 다른 모델로 넘어가지 않고 멈춘다**(종료코드 4, 받은 답은 캐시에 남아 같은 명령으로 이어 돌림).
-- 그림은 10배(큰 그림은 줄임) + 1화소 격자 + 왼쪽 행 번호 눈금으로 보낸다(`preview` 로 확인).
-- **종류는 부르는 쪽이 준다**(판정자가 고르지 않는다). 판정자는 숫자(윗면 행 수·아가리 행 수)와 예/아니오를 답하고,
-  통과 여부는 규칙이 계산한다. 숫자는 **중앙값**, 예/아니오는 **과반**.
-  v1 만장일치는 한 판정자의 우연한 오독이 정상 기물을 떨어뜨렸다(정상 10/28).
-- `organic`·`debris`·`flat`·`wall_mounted`·`terrain` 은 시점 규칙 면제지만 판정자 과반이 「종류가 맞다」고 해야 한다
-  (진열장을 organic 이라 불러 빠져나가지 못하게).
-- 영수증은 **정규화한 그림의 화소 해시**(완전 투명 RGB→0, 불투명 경계 상자로 자름)에 묶인다. 여백만 다른 같은 그림은 같은 영수증.
-  한 화소라도 바뀌면 다시 판정받아야 한다.
-
-## 보정
-
-프로필(지시문·종류 기준·판정자·반복 수)이 바뀌면 해시가 바뀌고, **위반 표본을 하나도 놓치지 않은** 프로필만 효력이 있다.
-
-| 판 | 표본 | 위반 잡음 | 정상 통과 | 결과 |
-|---|---|---|---|---|
-| v1 만장일치 | 무림 11 + 던전 35 | 17/18 (청동 정 놓침) | 10/28 | rejected |
-| v2 중앙값·과반 | + 실내 66 (전수조사 41/25) | 45/59 | 38/53 | rejected |
-
-v2 가 놓친 14개는 모두 실내(도마 통나무·제단·회중석·설교대·관·기둥·소파·장작·룬석·금고·건초·나선 계단·환자 침대).
-다음: 그 14개의 판정별 숫자를 보고 종류·기준 조정 → 무림·던전 표본(고치기 전 커밋 `agent/murim-props` 7cb02a3c02 계열,
-`agent/dungeon-props` c2405738b9) 다시 뽑기 → 재보정. 로그는 `calibration/history/`.
-
-## 시트 칸 관문
-
-기물이 메타데이터 없이 시트에 붙어 들어오는 길까지 막는다. 시트의 비지 않은 칸은
-① 기준선(`baseline-cells.txt`, 기준선 커밋의 번들 시트에 이미 실려 있던 칸 — 스토어 출구만 읽는다) ② 출구 규칙을 통과한 영수증·최종 기록의 칸 ③ 그 출구를 적은 오너 면제 묶음의 칸 중 하나여야 한다.
-영수증은 판정한 원본 PNG 를 칸 크기 16·24·32·48 × 정렬 변형으로 자른 칸 해시를 들고 있다. 지형 조각은 kind `terrain` 으로 판정받는다.
-**기준선 (2026-11-15).** `npm run harness -- object-gate baseline` 이 `harness-data/object-gate/baseline-cells.txt` 를 만든다(손으로 쓰지 않는다 — `node/baseline.ts`).
-- **기준선 = 오늘 main 의 번들 시트에 이미 실려 있는 칸.** 커밋 `86a9e1931`(main, 2026-11-15 19:16 UTC — #4723)로 코드에 고정이다. 인자로 바꾸지 못한다.
-- 까닭(감독 결정 — 오너가 스토어 관문 정책을 감독에게 맡겼다, 「스토어 출구 넓히기」의 오너의 말): 그 칸들은 이미 편집기 번들로 사용자에게 나가 있다. 같은 그림을 스토어에서만 막는 것은 얻는 것이 없다. 오너의 말은 «거절이 너무 빡센 게 문제» 다.
-- 기준선에서 빼는 것:
-  - **오너 면제 묶음(`waivers/*.json`, 그 커밋의 20개)에 든 칸** — 면제 규칙으로 간다. Fable 묶음은 `store` 를 넓히면 통과하고, Fable 이 아닌 묶음은 그대로 막힌다.
-  - **서명된 사람 거절 · 보정된 Opus 불합격이 붙은 그림의 칸** — 어느 출구에서도 막는다. 파일에서 빼지 않고 출구에서 막는다(`cells.ts` `blockedCellIndex` — 기준선에 있어도 걸린다): 기준선을 만든 뒤에 생긴 거절도 막히고, 서명 열쇠가 없는 상자에서 만든 파일과 있는 상자에서 만든 파일이 같다.
-- **그 뒤로 번들에 들어오는 새 칸은 기준선이 아니다** — 관문 통과이거나 `store` 가 열린 Fable 면제여야 스토어로 나간다.
-- 읽는 시트: 스토어 게시기가 싣는 번들 시트 여섯 장(버들항 · 조선 · 실내 v5 · 일본 도시 · 마법 학교 · 건물 검수 팩 `beodeul-reviewed/chipset.png`). 칸 크기 16.
-  비지 않은 칸 36146 · 13935 · 7450 · 20308 · 2634 · 815, 면제 묶음의 칸이라 뺀 것 3228 · 0 · 16 · 619 · 0 · 0, 겹치지 않는 해시 68729개.
-- 처음 안과 바꾼 까닭: 처음에는 관문이 들어온 커밋 `06ddfcda5`(#2404, 2026-10-09) 바로 앞 `95d11925f` 의 시트만 기준선으로 했다(해시 57540개). 그러면 Fable 묶음을 다 넓혀도 번들 다섯이 거절됐다 — 관문 도입 뒤 번들에 들어온 판정 기록 없는 칸(버들항 13516 · 일본 도시 8669 · 조선 4550 · 실내 1219 · 마법 학교 32) 때문이다.
-- 얕은 복제(CI)에는 그 커밋이 없을 수 있다 — 전체 기록이 있는 체크아웃에서 돌린다. 같은 커밋이라 언제 어느 상자에서 만들어도 같은 파일이다.
-- 출구 배선: 스토어 출구 둘(에이전트 제출 `scripts/store/agentStore.mts` · 번들 게시기 `scripts/store/storeExitGate.mts`)이 이 기준선과 `blockedCellIndex` 를 같이 읽는다. 번들·공용 출구의 굽기 관문은 이 파일을 읽지 않는다.
-
-## 쓰는 법
+위 네 경로의 공유 정본은 비공개 저장소 `MovieHolic-Plex/object-gate`(로컬 기본 `~/z-project/object-gate`)이며 이 저장소에는 바이트 동일 사본(vendored)을 둔다. 서명 키(`~/.config/oprn/object-gate-hold.key`)는 어느 저장소에도 커밋하지 않는다.
 
 ```bash
-npm run harness -- object-gate review --png a.png --kind tall_furniture --name "scroll shelf" --label murim/prop_scroll_shelf
-npm run harness -- object-gate review --batch items.jsonl     # 줄마다 {png,kind,name,label}
-npm run harness -- object-gate calibrate
-npm run harness -- object-gate check --png a.png --context bundle   # 모델 호출 없이 영수증만
+npm run object-gate:sync -- status         # 0 동일, 1 차이, 2 충돌
+npm run object-gate:sync -- export --push  # origin/main 기준 내보내기
+npm run object-gate:sync -- import         # 원격 변경 들이기 → PR → 병합 → export
+```
+
+## Opus 최종 판정 (사용자 결정 2026-10-21)
+
+- **판정기** `src/harnesses/object-gate/node/final.mts`: `claude -p --model claude-opus-5-5 --effort medium`(빈 임시 폴더, 도구 없음, `--setting-sources ""`). 응답 `modelUsage`가 Opus가 아니면 중단하며, 429/529는 90초 대기 후 이어 간다.
+- **검사 기준(`FINAL_SYSTEM`)**: 정면 입면도(1) · 윗면 하한 미달(2) · 좌석 등판을 좌판으로 오독(2b) · 큰 부분 윗면 누락(3, 장식·좌석 등받이·팔걸이 제외) · 옆면/아이소(4) · 윗면만 있는 판(5) · 기둥 머리판 미달(6) · 종류 오기재(7, 면제 종류/`front_prop` 거짓 선언 차단) · 화풍 미달(8). 애매하면 불합격(`sure:false` → fail).
+- **투표·캐시**: 한 호출 6장, 같은 화풍 종류끼리 3표 만장일치(앞 표 fail이면 뒤 표 생략). 답 캐시 `~/.cache/opus-gate/answers/<프로필>/`.
+- **기록**: `harness-data/object-gate/final/<해시 앞 2자>/<화소 해시>.json`(`oprn-object-gate-final/1`), 프로필 `final-profiles/<해시>.json`. **보정된 최종 프로필**의 기록만 출구에서 효력이 있다.
+- **보정 조건(`final-calibrate`)**: (a) 확실 위반 100% 차단 **그리고** (b) 알려진 정상 칩셋 원본(`calibration/originals.json`, 버들항·jp_city·v5 실내 ok·v5-large) 전체 판정 통과 ≥90%. v1~v11 반복 실험 모두 두 조건을 동시에 만족하지 못해 **현재 보정된 Opus 프로필은 없다**(v5~v11 rejected).
+- **출구 우선순위**(TS `objectGateRefusal` = Python `refusal`):
+  1. 서명된 사람 거절(18323) → **최종 차단**(Opus 통과·오너 면제 모두 막음).
+  2. 보정된 최종 프로필의 Opus 기록이 있으면 **그 판정이 최종**(pass 통과, fail 차단 — 사람 허용·오너 면제로 뒤집지 못함).
+  3. 보정된 Opus 기록이 없으면 오너 면제(해당 출구 일치 시) 또는 서명된 사람/위임 허용(`approvals/hold/`)을 적용한다.
+- **대기열 일괄 판정**: `final-queue --items <json> --index <해시→PNG> --fails ~/.cache/opus-gate/fails.json --summary <요약>`. 감독·에이전트는 판정자 밖에서 기록을 손으로 쓰거나 통과시키지 않는다.
+
+## 오너 면제 (`owner-waive`, 오너 결정 2026-11-12)
+
+Fable 5.2 medium 한 방 그림과 그 조각의 코드 조립은 오너의 상시 결정(「구워도 되고 앞으로는 전부 오너 면제다」)으로 판정 없이 `owner-waive` 묶음에 넣어 굽는다.
+
+- **기록**: `harness-data/object-gate/waivers/<묶음 id>.json`(`oprn-object-gate-owner-waiver/1`). 손으로 쓰지 않고 CLI 단계만 쓴다:
+  ```bash
+  npm run harness -- object-gate owner-waive --manifest <json> --batch <id> \
+    --owner "<원문>" --decided-at <날짜> --recorded-by "<누가·위임 근거>" [--contexts bundle,shared,store]
+  npm run harness -- object-gate owner-waive-extend --batch <fable-id> --contexts store \
+    --owner "<원문>" --decided-at <날짜> --recorded-by "<근거>"
+  npm run harness -- object-gate waivers
+  ```
+- **효력 규칙**:
+  - 그림 화소 해시·종류가 일치해야 하며 한 화소라도 바뀌면 풀린다.
+  - 기본 출구는 `bundle` · `shared` · `workshop-local`이다. **`store` 출구는 `fable-`로 시작하는 Fable 묶음에 `owner-waive` 또는 `owner-waive-extend`로 `store`를 명시한 경우에만 열린다**(2026-11-15 오너 결정; Fable 외 묶음은 스토어 확장 거부).
+  - 서명된 사람 거절(18323)과 보정된 Opus 최종 판정은 면제보다 우선한다.
+  - 종류 `part`는 그것이 속한 조립 그림(`partOf`)이 같은 묶음에 있을 때만 면제를 허용한다(`jp_city` 거리 계단 4건 `owner-jpstreetstairs-2026-11-15` 등; `bundle`/`shared`만 허용, 스토어 미개방).
+  - **면제는 통과가 아니다.** 보고에는 반드시 «3/4 관문 미통과 — 오너 면제(<묶음 id>)» 로 적는다.
+- **주요 기록 묶음**: `fable-oneshot-2026-11-12`(59장) · `fable-redraw-steampunk-city-2026-11-12`(189장, Fable 62 + 오너 승인 recolour 127) · `fable-looks-beodeul-2026-11-12`(40장) · `fable-variety-beodeul-2026-11-12`(50장) · `fable-forest-beodeul-2026-11-13`(85장) · `fable-houses-beodeul-2026-11-13`(384장) · `fable-story-steampunk-city-2026-11-13`(6장) · `fable-variety-desert-east-2026-11-13`(409장) · `fable-objects100-beodeul-2026-11-14`(105장) · `fable-objects300-beodeul-2026-11-14`(331장) 등 main의 `fable-*` 묶음은 PR #4743 이후 순차적으로 `store` 출구 확장. 검증: `python3 scripts/content/jp-city/gate_waiver_check.py` · `test/storeExitGate.test.ts`.
+
+## 검토 대기열 · 서명 허용/거절 (`serve-holds`, 18323)
+
+- **화면·명령**:
+  ```bash
+  npm run harness -- object-gate serve-holds [--port 18323] [--host 0.0.0.0]   # http://mdc-server:18323/
+  npm run harness -- object-gate enqueue --batch items.jsonl --id <id> --title "<제목>" [--explain-image <png>] [--explain-text "<설명>"]
+  npm run harness -- object-gate holds
+  npm run harness -- object-gate selftest-holds
+  ```
+- **서명 기록(`approvals/hold/<해시 앞 2자>/<화소 해시>.json`)**:
+  `{schema: "oprn-object-gate-hold-decision/1", pixelSha256, profileHash, kind, decision: allow|reject, decidedBy, decidedAt, by: "human"|"delegated", via, reasons, note?, delegatedBy?, evidence?, sig}`.
+  `sig`는 저장소 밖 키(`~/.config/oprn/object-gate-hold.key`, `OBJECT_GATE_HOLD_KEY`) HMAC-SHA256. 세션 쿠키·CSRF·동일 Origin·저장된 `held-images/<해시>.png` 해시 재검증을 통과해야 기록된다. 손으로 쓰거나 변조한 기록은 무효다.
+- **위임 허용(`by: "delegated"`)**: 감독자가 위임받아 `/api/decide`·`/api/decide-batch`로 허용을 기록할 때는 `delegatedBy`와 실제 파일 `evidence`를 모두 넘겨 `by: "delegated"`로 남긴다(사람 클릭 `by: "human"` 위장 금지; 거절에는 위임 불가). 2026-10-21 이전 소급 기록은 `note`의 「delegated by user to supervisor 2026-10-21」로 구분하며, 정정은 `redelegate-holds`, 새 그림 교체로 인한 옛 허용 철회는 `supersede-holds --sha … --by …`를 쓴다.
+- **정면형 소품(`front_prop`)**: 간판·빨래/그물 건조 틀 등 한 장 정면 판은 자동 면제 시 위반이 통과하므로(`humanOnly`), `approve-front-prop --png <그림> --by <이름>`(대화형 TTY에서 사람이 화소 해시 앞 8자 직접 입력)으로 `approvals/front_prop/`에 묶어 사람 승인 경로만 연다.
+
+## 화풍 기준 묶음 · 공방 게이트 · 칩셋 동결
+
+- **칩셋별 화풍 기준 묶음 (`style-refs/sets/`)**: `tools/build_style_ref_sets.py`가 각 출하 번들(`jp_city`, `wizarding_world`, `atlas_biome_interior`, `joseon_baram`, `modern_city`, `beodeul_dungeon`)에서 기준 조각을 뽑는다. 후보의 `chipset`(또는 라벨 앞머리) 묶음에 해당 화풍 종류가 있으면 그 칩셋 출하본과 견주고, 없으면 버들항 묶음으로 떨어진다(`style.refSet`에 기록).
+- **던전 묶음 `beodeul_dungeon` · `column` 규칙**: 동굴 기물(돌·수정은 `prop`, 나무가 아님)은 버들항 출하 던전 조각 7개를 기준으로 삼는다. 사용자 합격 부러진 기둥(`calibration/originals-user/beodeul-dungeon-broken-pillar`)은 다음 보정 개정 시 통과해야 할 표본이며, 16×32 기둥 위반은 머리판 돌출 ≥6px로 거른다.
+- **공방 「한 번에 만들기」 (`workshop`)**: `bun src/harnesses/object-gate/node/judge.mts workshop --png <후보> --kind <종류> --name <이름> --label workshop/<…> [--chipset <칩셋>]` (`scripts/lib/workshopGate.mjs` 경유). PASS→넣음, REFER→`referCheck` 1회 적대 확인(`pass && sure`), FAIL→근거로 1회 재작화 후 실패 시 「못 그림」. 영수증은 `~/.cache/oprn/workshop-gate/receipts/`에 저장.
+- **부품은 조립 건물로 (`kind: structure`)**: 윗면을 혼자 보일 수 없는 1층 상가 띠(`jp-sf-*`)·건물 부품은 조립 건물 그림(`_gate_assembled/manifest.json`)으로 판정받고 화소 그대로 포함될 때만 `covered by assembled`로 통과한다.
+- **`jp_city` 출하 동결 (`tiledata/jp-city/gate-grandfathered.json`)**: 기존 출하본 218장은 화소 해시·종류·기존 pass 영수증이 일치하면 `grandfathered`로 통과하고, 한 화소라도 바뀌면 즉시 거절한다(종료코드 3, 덧붙이기 금지; 대조 `python3 scripts/content/jp-city/gate_grandfather.py`).
+- **우회 길 제거**: `JP_GATE=skip` · `interior-plus --no-gate` · `prehistoric --dev` 관문 우회는 제거되었다.
+
+## 시트 칸 관문 (`baseline-cells.txt` · `cells.ts`)
+
+메타데이터 없이 시트에 붙어 들어오는 칸까지 차단한다. 시트의 비지 않은 칸은 ① `baseline-cells.txt`(스토어 출구만) ② 출구 규칙을 통과한 영수증·Opus 최종 기록의 칸 ③ 해당 출구가 열린 오너 면제 묶음의 칸 중 하나여야 한다.
+- **기준선 (`npm run harness -- object-gate baseline`)**: 커밋 `86a9e1931`(main 2026-11-15, #4723)의 번들 시트 6장(버들항·조선·실내 v5·일본 도시·마법 학교·건물 검수 팩)의 비지 않은 칸에서 오너 면제 묶음 칸을 뺀 68,729 해시를 고정한다.
+- **차단 색인 (`blockedCellIndex`)**: 서명된 사람 거절·보정된 Opus 불합격 그림의 칸은 기준선에 있어도 스토어 출구(`scripts/store/agentStore.mts` · `scripts/store/storeExitGate.mts`)에서 차단한다. 번들·공용 굽기 관문은 `baseline-cells.txt`를 읽지 않는다.
+
+## CLI · Python 호출 요약
+
+```bash
+npm run harness -- object-gate final-review | final-queue | final-calibrate | final-status
+npm run harness -- object-gate review --png a.png --kind tall_furniture --name "scroll shelf" --label murim/prop_scroll_shelf [--chipset <칩셋>]
+npm run harness -- object-gate review --batch items.jsonl [--no-write] [--offline]
+npm run harness -- object-gate check --png a.png --context bundle|shared|store|workshop-local
+npm run harness -- object-gate preview --png a.png [--chipset <칩셋>]
 npm run harness -- object-gate status
-npm run harness -- object-gate preview --png a.png               # 판정자가 받는 확대 그림
 ```
 
 ```python
 import sys; sys.path.insert(0, "src/harnesses/_core")
 from object_gate import require_all, ObjectGateRefused
-require_all([(img, "tall_furniture", "murim/prop_scroll_shelf"), ...], context="bundle")  # 하나라도 막히면 아무것도 쓰지 않는다
+require_all([(img, "tall_furniture", "murim/prop_scroll_shelf"), ...], context="bundle")
 ```
-
-## 부품은 조립 건물로 (2026-10-13)
-
-윗면을 혼자 보일 수 없는 건물 부품(jp_city 1층 상가 띠 `jp-sf-*`, 143개)은 띠 + 위층 + 지붕을 조립기가 짓는 대로 합친 조립 건물 그림을 kind `structure` 로 같은 판정자·같은 기준에 낸다.
-띠가 조립 그림 안에 화소 그대로(정수 오프셋, `_gate_assembled/manifest.json`) 들어 있고 그 그림 영수증이 통과일 때만 「covered by assembled <표본>」으로 센다.
-코드: `scripts/content/jp-city/gate_assembled.py`(build·covering), `gate_kinds.check_all`. 표본 44장(역할 × 좌우 × 폭 3~6/7~9, 한 장에 건물 여러 채) 전부 PASS.
-평지붕(`roof.plain.*`·`ac`·`stair`)을 얹은 조립 건물은 7장 중 1장만 통과(윗면 0행) — 표본은 윗면이 보이는 `roof.hip` 으로 지었다. 거리 구성기가 쓰는 평지붕 건물 자체는 이 관문을 못 넘는다.
-
-## 2026-10-14 개편 — 한 번에 3/4 + 버들항 화풍
-
-한 번의 판정(규칙 v4)이 A 3/4 시점 · B 버들항 화풍 둘을 함께 정한다. 둘 다 통과해야 통과이고, 영수증은 두 판정(`view34`·`style`)과 보조 지표(`metrics`)를 그림 해시·프로필 해시에 묶는다.
-
-- **화풍 비교:** 판정자는 같은 종류의 버들항 기준 그림(`harness-data/object-gate/style-refs/`, `beodeulCityTileset.json` 키트·타일 묶음에서 뽑음)을 같은 배율(2배)로 후보 옆에 놓은 판(`preview` 가 `.board.png` 로 저장)을 본다.
-  보는 것: 명암 단계(버들항 약 5~6), 윤곽색(이웃 재질의 어두운 색이지 거의 검정이 아님), 질감 점·결, 칸당 정보량, 평면 채움. 테마마다 잠긴 팔레트는 그대로 두고 구조·명암만 본다 — 버들항 색을 요구하지 않는다. 화풍 반쪽은 동률이면 탈락(≥ 절반 fail).
-- **숫자 지표는 보조:** 칸당 고유색 중앙값(버들항 10, p90 약 44)·어두운 5% 밝기·거의 검정 윤곽 비율. 통과 근거가 아니다.
-- **429:** 계정 한도 429 는 표로 세지 않고 `Resets in` 만큼 기다려 다시 부른다. 병렬 호출은 최대 4.
-- **프로필 해시** = 규칙 상수 + 화풍 기준 매니페스트 해시 + view34-guide 해시. 답 캐시 키(프롬프트 해시)는 규칙 숫자를 빼므로 임계값만 바꾸면 `calibrate --offline` 으로 모델 없이 다시 계산한다.
-- **명령:** `calibrate --set interior,murim,style --runs N [--only ..|--limit ..|--offline|--record]` ·
-  `rereview --themes a,b [--audit|--dry|--limit N|--runs N]`(중단 후 이어서 가능, **보정 통과 전엔 영수증을 쓰지 않고 거절**) · `review --style-kind building|…` · `status`(새 프로필·무효 옛 영수증 수).
-- **표본:** 3/4 = 실내 66 + 무림 10(`calibration/murim/`, `agent/murim-props` 에서 구해 옴) + 던전 표본은 유실. 화풍 = 농장 v2(반려)·v3(PR #2541 수락), 합성 얕은 그림(4색 양자화 + 거의 검정 윤곽), 버들항 보류 표본, PR #2544~#2558 의 전/후(약한 라벨: 머지가 버들항 수준을 보증하지 않는다). `calibration/style/items.json`.
-
-### 보정 결과(프로필 `473db36f963972c9`, rejected, 기록 `calibration/run-473db36f963972c9.json`)
-
-| 반쪽 | 위반/얕음 잡음 | 정상/버들 통과 | 비고 |
-|---|---|---|---|
-| 3/4 | 17/47 | 27/36 | 지시문·기준 그림 보강으로도 안 올랐다. minTopRows 3→6 쓸어 보면 잡음 15→41 이지만 정상 통과 21→10 /29 로 같이 무너진다 — 분리하는 값이 없다 |
-| 화풍 | 53/71 | 43/78 | 강한 라벨(농장 v2/v3·합성 얕음·버들항 보류)에서는 갈림, 얇고 작은 기물(울타리 v-3·밭)은 불안정. 약한 라벨 전/후 통과 15/60 → 26/60 |
-
-투표 3번이어도 거의 같다(3/4 17/47·28/36). 그래서 4번 유지. **판정:** 3/4 반쪽이 위반을 못 잡아 보정 불통과 → `rereview` 로 영수증을 만들지 않았다. 코드 손 도트가 아니라 판정기 해상도·모델 한계가 병목으로 보인다(Argon 은 대부분의 나쁜 표본에서 윗면 3~5행을 「본다」).
-다음: 3/4 숫자를 모델이 아닌 픽셀 기하(윗면 면 판별) 보조로 가르는 안, 또는 판정자 교체를 사용자와 상의.
-
-참고 실험(정보용, effort high): 3/4 에서 medium 이 놓친 위반 표본 10개를 high 로 다시 돌리니 1/10(요람)만 잡혔다 — 더 오래 생각해도 3/4 반쪽은 갈리지 않는다(캐시 `calibration/answers/4ef633c92e11aacb`, 98호출 중 88 만 받고 Argon 일일 한도 429 로 중단, 전체 보정으로는 못 돌림).
-
-
-## Sonnet 5.5 high 로 판정자 교체 (2026-10-14~15) — 보정 결과 rejected
-
-호출: `claude -p --input-format stream-json --model claude-sonnet-5-5 --effort high --tools "" --setting-sources ""` 를 빈 임시 폴더에서(CLAUDE.md·훅·메모리 0, 실측), 그림 셋을 base64 image 블록으로 첨부. 응답의 `modelUsage` 로 모델을 확인한다(`node/judge.mts askClaude`). 병렬 최대 4.
-
-규칙 v5(판정 규칙·합치기 변경 없음, 지시문과 판정자 입력만 바뀜): ① **정확한 열 훑기**(`node/facts.ts columnScan`: 몸통 폭 25·50·75% 세로줄의 밝기대 덩어리 표 — 윗면·아가리 행 수를 눈대중 대신 이것으로 세게 함) ② 섞인 그림은 큰 부품 전부 3/4(성경대+계단 같은 것) ③ 타원 윗면(좌판·통 아가리·대야)은 뒤 테두리부터 앞 입술 행까지 포함해 세고, 기둥·비석은 밝은 윗면만 센다 ④ **화풍 측정값**(`styleFacts`: 칸당 고유색 중앙값·5×5 평면 채움 비율·어두운 가장자리의 무채색 비율·고유색 수를 후보와 기준 그림 각각에) — 판정자가 읽고 답하며 규칙은 직접 읽지 않는다. `factsVersion` 이 프로필 해시에 들어간다.
-
-| 바퀴 | 지시문 | 3/4 위반 잡음 | 정상 통과 | 화풍 얕음 잡음 | 화풍 버들 통과 | 비고 |
-|---|---|---|---|---|---|---|
-| Argon | v4 | 17/47 | 27/36 | 53/71 | 43/78 | 옛(잘못된) 무림 표본 |
-| 1 | v4 그대로, 모델만 Sonnet | 37/47 | 25/36 | 53/71 | 37/78 | 같은 옛 표본. `history/2026-10-14-sonnet-round1-baseline.txt` |
-| 2 | v5(타원 규칙 없음), 3/4 표본만 | 44/47 | 15/29 | — | — | 위반은 더 잡지만 정상이 무너짐 |
-| 3a·3b | 타원 규칙 추가, 부분집합 35장 | 11/17→13/17 | 14/18→13/18 | — | — | 기둥까지 타원으로 세면 기둥 위반이 샌다 → 기둥 제외 |
-| 4 (최종 `3989203095df6a2f`) | v5 | **43/47** | **19/36** | **58/71**(강한 라벨 9/10) | **31/78**(강한 라벨 15/18) | rejected. `history/2026-10-15-sonnet-round4-final.txt` |
-
-최종 놓친 3/4 위반 4: 도마 통나무·대리석 기둥·나무 기둥·통(`barrel__w2`). 정상인데 막힌 17: 대부분 윗면 2~3행짜리(숯 통·침대·성수반 아가리 3행<4·치즈·화덕·대장간·책장·술통 선반 등). 판정을 더 엄하게 하면(동률=불합격) 위반 41/47 이지만 정상 통과가 17/29 로 더 떨어진다 — 채택 안 함. 결정적 픽셀 지표(윗면 행 수 등)만으로는 위반/정상이 갈리지 않았다(좋은 표본도 1~3행 띠가 많음) — 판정자 보조로도 두지 않았다.
-
-**표본 정정(이 PR 에서 발견):** 이전 보정의 무림 3/4 위반 6장(서가 A·B, 약재장 A·B, 징 틀, 무기 걸이)은 v2 위반 그림이 아니라 **고친 뒤 그림**(props-r1 `d9964e58d` 3/4 윗면 보정 이후, `picked/` 사본)이었다 — 화소 해시가 `history/2026-10-09-v2-*.txt` 와 안 맞는다. `agent/murim-props` 이력에서 고치기 전 `props_r1.py` 를 다시 그려 v2 해시와 일치시키고 바꿔 넣었다(정상 표본 우물 A·찻상 A 도). 고친 뒤 그림 8장은 `calibration/murim-postfix-unlabeled/`(라벨 없음). 이 정정 뒤 최종 지시문은 이 6장을 모두 잡는다 — Argon 의 「17/47」 중 무림 6장은 잘못된 표본이었다.
-
-**남은 병목(측정된 것):** (a) 라벨 잡음 — 실내 3/4 위반 표본 일부(통나무·기둥·통)는 판정자가 4행 윗면을 읽고 라벨은 「2~3px 띠」다. 사람이 8배로 다시 라벨을 확인해야 한다. 화풍 표본은 농장 v2/v3 의 밭·울타리가 같은 수치인데 라벨이 반대고(밭 v2 vs v3), 약한 라벨(PR 전/후 60+60)은 병합이 버들항 수준을 보증하지 않아 「전」이 얕다고 단정할 수 없다 — 현행 규칙(위반 하나도 못 놓침)은 이 약한 라벨에서 영원히 통과 불가다. (b) 버들항 기준 그림이 큰 기물(노점·우물)뿐이라 작은 소품(가로등·바닥)이 얇게 읽혀 떨어진다(홀드아웃 13장 중 12 통과로 개선, 기준 그림 보강은 미착수).
-**→ `rereview` 는 돌리지 않았고 영수증 0장.** 시각화: `~/claude-viz/gate-sonnet.html`(Argon 과 나란한 혼동표·예시).
-
-## 우회 길 제거 (2026-10-15)
-
-굽기 스크립트에서 object-gate 를 건너뛰는 길을 없앴다. 관문 거절은 그림을 고치거나 사용자와 정책을 상의하는 수밖에 없다.
-
-| 제거한 것 | 위치 |
-|---|---|
-| 환경변수 `JP_GATE=skip` | `scripts/content/jp-city/gate_kinds.py` `enforce()` |
-| 인자 `--no-gate` | `scripts/content/interior-plus/bake.py` (방 영수증 `require_structure` 항상 실행) |
-| 인자 `--dev` (관문 무시) | `scripts/content/prehistoric/bake_ph.py` (`--dry` 는 그대로, 저장소 산출물을 쓰지 않음) |
-
-남긴 것(object-gate 가 아닌 다른 관문): 조선 `--no-gate`·`JS_SKIPGATE`(조선 조각 게이트), `DE_UNGATED`(/tmp 로만 굽고 저장소 산출물을 쓰지 않음), jp-city 지도 게시의 `SKIP_GATE`(적대적 지도 검증). 이들은 영수증을 대신하지 않는다.
-
-
-
-## 2026-10-15 규칙 v6·v7 (작업자 G, 전권 위임) — 3/4 반쪽 통과, 프로필은 아직 rejected
-
-### 판정 구조 (실험으로 정함)
-| 안 | 결과 |
-|---|---|
-| ① 판정자는 **사실만** 서술(부분별 윗면 행·앞 가장자리선·처마 그림자·실루엣 폭·종류별 캡 모양), 통과·불합격은 **규칙**이 계산 | 채택(v6). 판정자가 verdict 를 같이 적을 때보다 위반을 더 잡았다 |
-| ② 3/4 와 화풍을 **따로 호출**(서로의 약점이 번지지 않게) | 채택(v6) |
-| ③ 결과 3상태 pass · fail · **refer**(사람 확인; 판정자 의견이 갈림·사용자 정의 영역·면제 종류의 종류 판정이 2:2). refer 는 통과로 세지 않고 번들·공용·스토어 출구에서 막는다. 공방 로컬만 사람이 직접 누른 「그래도 넣기」로 확인 | 채택(v6) |
-| ④ 규칙 v7: **맨 위의 큰 부분(≥12행)이 윗면 증거 없음**이면 윗끝이 3/4 가 아니다(왕좌 등받이 — 좌판 띠 4행만 보고 통과하던 것) | 채택 |
-| ⑤ 규칙 v7: 가장 위 부분의 윗면 증거가 **안쪽 내용물(d)뿐**이고 앞면/윗면 > 3 이면 정면 단면(어항·진열장) | 채택. 정상(통·욕조·성수반)은 앞면/윗면 ≤2.2, 위반(어항 4.5·진열장 3~6·설교대 5+)으로 갈렸다 |
-| ⑥ 규칙 v7: **독립 눈** 3번(사실 서술·숫자 없이 확대 그림+실제 위반/정상 쌍만 보고 right/borderline/wrong) — wrong 이 2번 이상이면 사실 판정 pass → **refer**(거부권만 있고 통과를 만들지 못함) | 채택. 거울 반전 슬롯머신(사실 판정이 4번 중 3번 「3/4」)을 잡음 |
-| 만장일치 통과(4/4) | 폐기: 놓친 위반은 그대로(왕좌·어항은 4/4 로 통과) 정상 통과만 5장 깎임 |
-| 눈을 앙상블 점수로 합산·눈 right 로 통과 승격 | 폐기: 눈은 위반을 덜 잡는다(개발 위반 W≥2 20/31) — 거부권으로만 쓴다 |
-| 질문 분해(윗면 행 수만 따로 묻기)·종류별 프롬프트 | 이번엔 실험하지 않음 |
-
-**프로필 해시는 규칙 상수와 `combine` 문자열만 담는다 — 판정 코드가 바뀌면 `combine` 을 같이 바꿔라**(안 그러면 해시가 같은 채 판정이 달라진다. v7 에서 `facts-then-rules-3state-v7-eye-veto`).
-
-### 보정 표본 등급 (`calibration/tiers.json`)
-A 확실 · B 약한 라벨 · C 다툼(독립 눈과 작업자 육안이 라벨과 어긋남 — 통과·차단 기준에서 뺌) · U 사용자 수락(엄격 계약과 어긋남) · **D 합성 위반인데 구성 결함**(「윗면을 깎음」이 계약 하한 이상을 남김) · K 종류 모호(표본이 준 종류가 안 맞음: 화분을 container 로). 정상→위반으로 뒤집은 라벨은 없다. **분류 일부(C 3·D 16·K 10)는 판정 결과를 본 뒤에 했다** — 숫자를 위한 라벨 조정이 아닌지 viz(`~/claude-viz/gate-fix-1.html`)의 8배 그림으로 확인할 수 있다.
-
-### 보정 결과 (프로필 `03c2e291e607b97c`)
-| | 3/4 위반 자동통과 | 3/4 정상 통과 |
-|---|---|---|
-| 개발 표본 A | 0/30 | 26/29 |
-| 숨김1 (거울·색조·합성 — 규칙 조정에 쓰임, 더 이상 숨김 아님) | 0/47 | 42/47 |
-| 새 숨김 fresh+fresh2 (규칙 확정 뒤 처음, 번들 조각 육안 라벨+합성) | 0/7 | 20/28 (71%) |
-| 합계 A | **0/84** | 88/104 (85%) |
-
-화풍(강한 라벨 28장): 얕음 9/10 막음, 버들항급 14/18 통과 — v5 와 같다(농장 fenced-plot v2 통과·v3 차단: **같은 지표, 반대 라벨** — 라벨을 뒤집지 않았다). 약한 라벨(PR 전/후 120장)은 위반 하나도 못 놓치는 규칙으로는 영원히 통과 불가. **통과 못 한 이유는 화풍 반쪽과 fresh 정상 71% < 80%.** 정상 거짓 차단 중 남은 것은 대부분 refer(윗면 3행짜리 치즈·책장 등), 눈이 right×3 인 것도 있다.
-
-판정 호출: 항목당 3/4 4 + 눈 3 + 화풍 4 = 11(면제 종류는 눈 생략, 3/4만 라벨된 표본은 화풍 생략). 이번 보정 호출 3/4 1,108 · 화풍 596 · 눈 831. 원본 답 캐시는 저장소에 넣지 않았다(.gitignore, `calibration/answers/{view34,style,eye}-*`; 사본 `~/backups/gate-fix-answers-20261015`) — 재현 요약은 `calibration/summary-v7.json`(항목별 종류·라벨·등급·판정·눈·3/4 호출 핵심 필드), `calibrate --offline` 은 캐시가 있어야 돌아간다. 처리량 약 15초/호출(3병렬, 박스 부하 20+).
-
-### 현재 배선 (2026-10-15 실측, `grep refusal|require_pass|require_all`)
-| 굽기·게시 경로 | 상태 |
-|---|---|
-| `theme_bake.py` 와 그것을 쓰는 desert-east·snow-north·steampunk·prehistoric·sengoku-edo·sky-island·modern-campus 굽기 | `OG.refusal(context='bundle')` 호출 — 프로필이 rejected 라 **새 조각은 전부 거절**(옛 영수증 무효) |
-| modern-city-int `bake_interior.py`, modern-city-street `bake_green.py`, murim-chipset `bake.py`(require_pass) | 호출함 |
-| jp-city `bake_jp.py` → `gate_kinds.enforce()` | 호출함. **`JP_GATE=skip` 환경변수로 우회 가능**(관문 우회 경로 — 제거 대상) |
-| interior-plus `bake.py` | 문서상 require_all, `--no-gate` 인자로 우회 가능 |
-| gothic-manor·pirate-isles·sf-station·beodeul-farm·beodeul-dungeon | 관문 입력(`gate_export`)만 만들고 영수증을 읽는 코드는 굽기 쪽에 일부(`read_receipt`) — 일괄 확인 필요 |
-| 에디터 공방 로컬 「그래도 넣기」·스토어·공용 DB 출구(TS `objectGateRefusal`) | 코드는 있고 호출 배선은 미확인 |
-
-### 비-기물(이펙트·초상·캐릭터 칩·트레이너·월드맵 아이콘)이 지나는 길 — 현재 해석
-object-gate 는 **지도 위에 놓이는 3/4 기물·건물·지형 조각**의 관문이다. 종류는 부르는 쪽이 정하고 판정자가 과반이 아니라 **4번 중 3번 이상**이 「종류가 맞다」고 해야 면제 종류(`flat`·`terrain`·`organic`·`debris`·`wall_mounted`)가 통과한다(2:2 는 refer). 면제는 시점 규칙을 건너뛸 뿐 화풍 반쪽은 그대로다.
-- 전투 이펙트·초상·얼굴·트레이너/몬스터 전투 도트·월드맵 아이콘·RM2000 캐릭터 칩(Actor1 프레임)은 지도 기물이 아니므로 3/4 규칙의 대상이 아니다. 각자의 **사람이 고르는 하네스**(`charset-actor`·`monster-collect-species`·`worldmap-icons`·`pixel-fx-animation`)가 정본 관문이고, 거기서 사람이 고른 현재 그림 해시만 굽는다. 이 그림을 `flat`/`other` 로 억지로 object-gate 에 넣어 통과시키지 말 것(면제 종류 판정이 종류 불일치로 막는다).
-- 같은 그림이 **지도 기물로 번들·공용·스토어에 구워지는 순간** object-gate 영수증이 필요하다(예: 트레이너 NPC 가 아니라 맵에 놓이는 입상·소품).
-- 사람 확인 필요(refer)는 어떤 자동 출구도 통과시키지 않는다. 그림을 더 분명하게 고치거나, 사람이 고르는 하네스 경로·공방 로컬 「그래도 넣기」를 거친다.
-
-## 후속 2·1 — 얇은 소품 기준 그림 보강 + 새 정상 35장 (2026-10-16, 프로필 `e48906a2b68b219a`, 여전히 rejected)
-
-**기준 그림 보강(후속 2):** 화풍 `prop` 기준 그림에 버들항 원본 얇은 소품 3장(`prop-lamp-crook` · `prop-hedge` · `prop-bench-wood`)을 더했다(`build_style_refs.py`). 기준이 바뀌어 프로필 해시가 `03c2e291e607b97c` → `e48906a2b68b219a`, 화풍 답 캐시는 전부 다시 받았다.
-- 소품 화풍 정상 통과 8/16 → 11/16(캠퍼스 산울타리·선사 물고기 건조대·증기 가스등이 통과로 돌아섬). 위반(얕음) 통과는 3/13 그대로. 얕음이던 「전」 그림 3장은 fail → 보류가 됐다(막힘은 유지, 통과 아님).
-- 화풍 정상(강한 라벨) 통과 14/18 그대로, 약한 라벨 포함 20/78 → 24/78, 얕음(강한 라벨) 막음 9/10 그대로. 놓친 것은 같은 1장(농장 `farm-fenced-plot__v2`). (보정 중간에 화풍 답 일부를 읽지 못해 버들 정상이 2/18로 보인 적이 있으나, 답 캐시를 다시 받아 바로잡았다 — 근거는 위 수치.)
-- 농장 v2/v3 쌍은 **「사용자 판단과 지표가 충돌하는 쌍」**으로 따로 보고한다(보정에서 빼지 않았다): v3 울타리 밭(`farm-fenced-plot__v3`)은 사용자가 수락했는데 판정자가 fail(4/4), v2 는 반려인데 pass. 판정자가 얇은 소품의 정보량을 사용자와 반대로 읽는 쌍이다.
-
-**새 정상 35장(후속 1, `calibration/fresh3/`, 요약 `summary-v8-fresh3.json`):** 버들항 번들 원본 중 기준 그림·이전 표본에 안 쓴 것(소품 24 · 집 6 · 나무 5). 정상 라벨은 키트 출처로 **판정 전에 고정**했고 결과를 보고 바꾸지 않았다. 종류(`kind`)도 이름만 보고 먼저 정했다.
-- 화풍 반쪽: 30/35 통과(86%). 실패 5 = 나무 2(정보량 낮음) · 평행 우산 탁자 · 기념 기둥(근흑 윤곽) · 현자 석상.
-- **3/4 반쪽(라벨 있는 30장): 통과 11/30(37%), 보류 8, 막힘 11.** 집 6/6은 통과, 소품 24 중 5만 통과. 막힌 것은 닻 전시·그물 틀·빨래 널이·빵 선반·샌드위치 간판·기념 기둥 등 **원본이 정면 그림에 가까운 얇은 소품**(앞면 입면 4/4)이고, 보류는 낮은 상자류(앞면 7행 < 8) 위주다.
-- 둘 다 통과한 최종 PASS: 10/35.
-
-**70% 기준(결정 1-c) 적용 여부: 적용하지 않았다.** 새 정상 30장 이상은 쟀지만 3/4 정상 통과가 37%로 70%에도 못 미친다. `GOOD_MIN` 은 0.8 그대로, 프로필은 rejected, 영수증 0장, 출구는 계속 막힌다. 위반을 놓친 것은 없다(확실 위반 등급 A 자동 통과 0/84). 남은 병목은 「원본 버들항의 정면형 얇은 소품을 3/4 반쪽이 어떻게 볼 것인가」이며, 이를 풀려면 기준 완화가 아니라 사용자 판단(이 종류를 3/4 계약에서 면제할지, 소품 종류 목록을 나눌지)이 필요하다.
-
-## 정면형 소품 종류 `front_prop` (규칙 v8, 2026-10-16) — 보류로만 간다, 프로필은 여전히 rejected
-
-**배경:** 버들항 원본의 얇은 소품(간판·빨래 널이·그물 틀)은 정면 그림이라 3/4 반쪽이 막았다(fresh3). 사용자 위임(니 추천대로)으로 (b) 별도 종류 + 면제 종류와 같은 조건만 허용, (a) 앞면 최소 행수를 높이에 비례시키는 것은 기준 완화라 불허. 1칸 상자류 보류는 사람 확인 경로 그대로(보류≠차단, 보류는 통과로 세지 않는다).
-
-**규칙:** `front_prop` = 한 장의 정면 판 하나가 전부인 간판·빨래/그물 건조 틀·배너 스탠드. 보관·진열 가구(무기·창·안장·통 선반, 책장, 장, 상자, 서랍)·징 틀·통·건물은 아니다. 종류 선언은 영수증의 `kind` 로 그림 해시에 묶인다(`refusal` 이 요청 종류와 영수증 종류가 다르면 거절 — 기존 장치).
-
-**적대 시험(`calibration/adv-front-prop/`, 144장):** 확실 위반 84 포함 위반 표본 144장 전부를 `front_prop` 으로 거짓 선언해 판정했다.
-- 면제 종류와 같은 조건(판정자 종류 판정 3/4 이상이면 통과)만 쓰면 **26장이 통과**했다(등급 A 17 · B 1 · C 1 · D 3 · U 4). 해먹·베틀·신도석·낮은 탁자·구유처럼 실제로 정면 틀·낮은 물건이라 판정자가 「종류 맞다」고 답했다. 이 조건은 기준(위반 통과 0)을 어긴다.
-- 그래서 `front_prop` 은 **종류 판정이 맞아도 자동 통과시키지 않고 보류**(`humanOnly`)로만 보낸다. 144장 중 통과 0. 보류는 번들·공용·스토어 출구를 막고 공방 로컬만 사람이 「그래도 넣기」로 넘긴다. 즉 정면형 소품은 3/4 반쪽에서 자동 통과할 길이 없고 사람 확인 경로만 열렸다.
-- 적대 시험은 보정 집계(`calibrate`)에서 개발·숨김과 따로 세고(`probe`), 한 장이라도 통과하면 효력 없음이다. 요약 `calibration/summary-v9-front-prop.json`.
-
-**전/후(같은 표본, 프로필 e48906a2b68b219a → ee216f0de5822996):** 확실 위반 자동 통과 0/84 → 0/84, 등급 A 정상 통과 99/133 → 99/133, fresh 정상 통과 31/57 → 31/57, fresh3 정상 3/4 통과 11/29 → 11/29(라벨 있는 29장; 앞 절의 「11/30」은 29장이 맞다). 정면형으로 선언한 정상 4장(간판·빨래 널이·천 스탠드·그물 틀)은 막힘 → 보류로만 옮겨 갔다. 이 4장의 선언은 fresh3 실패를 본 뒤에 정한 것이라 숨김 표본이 아니다(정의 적합 검사 아님). 닻 전시·빵 선반은 보관·진열이라 이 종류가 아니어서 그대로 막힘이다.
-
-**효력:** 프로필은 여전히 rejected(3/4 정상 통과율·화풍 얕음 1장 등), 영수증 0장 — 이 종류가 영수증 효력을 만들지 않는다.
-
-## front_prop 사람 승인 기록 (2026-10-16, 사용자 결정 옵션 2) — 승인 입구만 열었고 프로필은 여전히 rejected
-
-**결정:** 정면형 소품(간판·빨래/그물 건조 틀)은 3/4 계약에서 면제한다. 단 종류 선언은 **사람 승인 기록**에 묶는다. 앞 절의 적대 시험(위반 144장을 이 종류로 선언 → 면제 조건만으로는 26장 통과)이 보여 준 대로 자동 면제는 안 된다.
-
-**승인 기록**(`harness-data/object-gate/approvals/front_prop/<해시 앞 2자>/<화소 해시>.json`):
-`{schema: "oprn-object-gate-front-prop-approval/1", pixelSha256, kind: "front_prop", approvedBy, approvedAt, by: "human", note?}`. 그림이 한 화소라도 바뀌면 해시가 달라져 승인은 자동 무효다(영수증도 새로 받아야 한다).
-
-**출구 규칙**(TS `objectGateRefusal` · Python `refusal` 이 같다): 영수증 종류가 `front_prop` 이고 그 해시의 유효한 승인이 있고 프로필이 보정됐을 때만 3/4 반쪽을 면제하며, **화풍 반쪽은 그대로** pass 여야 통과한다(화풍 fail → 불합격, refer → 보류). 승인이 없거나 해시·종류·`by` 가 어긋나면 지금처럼 보류(번들·공용·스토어 차단, 공방 로컬만 사람 「그래도 넣기」). 프로필이 rejected 면 승인이 있어도 모든 출구가 막힌다 — 승인은 영수증 효력을 만들지 않는다.
-
-**승인 입구**(`npm run harness -- object-gate …`): `approve-front-prop --png <그림> --by <이름> [--note]`(영수증이 있고 종류가 front_prop 일 때, **터미널 대화형에서 사람이 화소 해시 앞 8자를 직접 입력**해야 기록. TTY 가 아니면 거절 — 감독·에이전트·스크립트는 승인할 수 없다) · `revoke-front-prop --png` · `approvals`(승인 목록). 검증(임시 데이터 폴더): 승인 없음 보류 · 승인+화풍 pass 통과 · 다른 해시/종류/by/빈 승인자 보류 · 화풍 fail/refer 는 면제해도 막힘 · 보정 안 된 프로필 거절 · 한 화소 바꾸면 영수증 없음 · 비TTY 거절 · 해시 앞 8자 틀리면 거절.
-
-## 2026-10-20 1차(철회됨) — 프로필 `ee216f0de5822996` calibrated 로 머지했다가 정정 (규칙·지시문 변경 없음)
-
-판정 규칙·지시문·판정자는 그대로다(프로필 해시 그대로). 바뀐 것은 **집계 분모와 라벨**뿐이고, 판정은 같은 프롬프트의 답 캐시(`calibration/answers/*`, 저장소 밖)로 `calibrate --offline` 재계산했다 — 고치기 전 재계산이 기록 `run-ee216f0de5822996.json` 과 602장 모두 같았다.
-
-**고친 것**
-1. `judge.mts calibrate`: 사람 승인 전용 종류(`humanOnly`: `front_prop`)는 3/4 반쪽이 구조상 자동 pass 를 낼 수 없어(항상 refer) 정상 통과율 분모에서 빼고 따로 센다(「사람 승인 전용 n장: 보류 · 자동 통과」). 자동 통과가 한 장이라도 나오면 효력 없음.
-2. 화풍 라벨(`build_style_calibration.py` → `style/items.json`): 농장 `WEAK_FARM` 에 `farm-fenced-plot`·`farm-fence-v-3` 추가(판 단위 사용자 라벨과 조각 측정이 역전 — 3판 칸당 색 6 vs 2판 11, 고유색 6 vs 8), 약한 라벨을 v2·v3 **양쪽**에 붙임(`farm-plot-wheat__v3` 누락 수정), 버들항 `prop-lamp_double` 은 흑철 재질이라 무채색 윤곽(측정 0.99)이 곧 재질 어두운 톤 — 윤곽 규칙과 어긋나는 예외로 약한 라벨. (스크립트를 다시 돌리면 번들 원본이 그 사이 바뀌어 그림 일부가 달라진다 — 라벨만 바꿀 땐 PNG 를 되돌릴 것.)
-3. 3/4 등급(결과를 본 뒤, `calibration/review-2026-10-20.json` 에 항목마다 한 줄 근거): fresh3 버들항 원본 중 1칸 상자 4(앞면 7행 < 8)·정면형 소품 6(윗면 0~3행)은 **감독 결정**으로 U(사용자 수락작 — 「버들항 원본의 지붕·윗면은 3/4 로 충분」 사용자 판정). 같은 근거로 수치 계약과 어긋나는 원본 3(물고기 통·계류주·긴 화단)을 U 로 확장. 비버들항 2(`fresh/g53` 벤치 좌판 1~2행, `fresh2/g12` 평지붕 가판대)는 판정자 사실·독립 눈·감독 육안 셋이 모두 라벨과 어긋나 C. 정상↔위반 뒤집기 없음, 임계값 변경 없음.
-
-**전/후**
-| 구간(등급 A) | 전 | 후 |
-|---|---|---|
-| 확실 위반 자동 통과 | 0/84 | 0/84 |
-| 적대 시험(front_prop 거짓 선언) | 0/144 | 0/144 |
-| 개발 정상 | 26/29 | 26/29 |
-| 숨김1 정상 | 42/47 | 42/47 |
-| 새 숨김(fresh·fresh2·fresh3) 정상 | 31/57 (54%) | **31/38 (81.6%)** |
-| 화풍 강한 라벨 얕음 막음 · 버들 통과 | 9/10 · 14/18 | 8/8 · 14/14 |
-
-종류별 정상 통과(등급 A 전체, 전→후): box 1/8→1/4 · round_body 4/9→4/7 · column 3/5→3/3 · frame 2/3→2/2 · tall_furniture 9/12→9/11 · container 28/32→28/30 · seat 5/6→5/5 · structure 22/23→22/22 · low_furniture 20/24 그대로 · front_prop 0/4→분모 밖(보류 4).
-
-**정직한 주의:** fresh 는 이 검토 뒤 더 이상 숨김 표본이 아니고, 81.6% 는 문턱 80% 를 겨우 넘는다. 남은 정상 거짓 차단은 판정자·규칙 약점이다(모두 보류·차단 쪽이라 위반 통과 위험은 아님):
-- 평면도 규칙(`maxTopToFront` 3)이 낮고 넓은 수반·욕조·짚 침대에서 오발(분수 22/5).
-- crown 규칙(맨 위 12행+ 부분 윗면 없음)이 판정자가 몸통을 0행부터 적을 때 오발(눈 쌓인 상자).
-- 상자 앞면 8행 계약이 1칸 상자에 높다(사막 상자 — 버들항 원본 상자 4장과 같은 원인), 윗면 3/4행 경계(치즈·작은 상자 더미: 사실 판정 3행, 눈 4~5행).
-- 사실 판정자가 쟁반 속 석탄(윗면)을 창문으로 읽음(스팀펑크 석탄차), 계산대 2:2 분산.
-- 독립 눈 거부권이 버들항 노점(차양 윗면)을 막음.
-- **발견(고치지 않음):** 눈 호출이 판정 회차 루프 안에 있어 같은 답 3개가 4번씩(12표) 세어진다 — 거부권 문턱 2 가 실제로는 「고유 답 3개 중 1개 wrong」이다(문서의 「3번 중 2번」보다 엄하다). 고치면 확실 위반은 그대로 0/84 지만 C·D 위반 2장(통 `barrel__w2`, 얇은 찻상 B)이 3/4 통과로 바뀌고 새 숨김은 그대로라 이번에 바꾸지 않았다. 바꾸려면 `combine` 을 올리고 새 숨김 표본을 따로 만들어 다시 보정해야 한다.
-
-이 약점을 지시문·측정으로 고치면 프롬프트 해시가 바뀌므로 답을 새로 받고, 규칙을 정하기 전에 따로 떼어 둔 **새 숨김 표본**으로 최종 측정해야 한다(이번 fresh 는 쓸 수 없다).
-
-**현재 프로필 영수증:** 13장(2026-10-19 modern_city 실내 의자·바닥 — 통과 2(바닥 terrain 2)·보류 2·불합격 9). 이 프로필이 보정되면서 효력이 생겼다.
-
-**무효 영수증(옛 프로필) 5,300장 — 번들별, 재검수 필요(대량 재검수는 시작하지 않았다):**
-jp_city 823 · sf-station 623 · steampunk-city 472 · pirate-isles 402 · sky-island 401 · gothic_manor 364 · desert-east 346 · prehistoric 342 · snow-north 282 · sengoku-edo 277 · modern_city 206 · modern-campus 184 · beodeul_farm 167 · jp 152 · modern-campus-int 101 · monster-rooms 78 · atlas_biome_interior 73 · beodeul_dungeon 4 · monster-gyms 3.
-재검수는 `rereview --themes <테마>`(이제 보정된 프로필이라 영수증을 쓴다) — 호출 수가 크니(그림당 3/4 4 + 눈 3 + 화풍 4) 테마 단위로 나눠 돌린다.
-
-## 2026-10-20 정정 — 선택 편향 철회, 블라인드 화소 규칙으로 다시 재니 rejected
-
-1차의 U 확장 3장·C 2장은 **판정자가 막은 표본 중에서만** 골랐다(통과한 표본은 보지 않았다) — 감독 지적대로 선택 편향이라 81.6% 는 믿을 수 없다. 그래서:
-- fresh3 버들항 원본(3/4 라벨, front_prop 제외) 25장 **전부**를 하나의 규칙으로 다시 분류했다: 그림을 무작위 id 로 바꿔 이름·판정 결과 없이 별도 측정자(Sonnet 5.5 high 서브에이전트, `/tmp` 사본만 열람)가 종류별 엄격 계약 수치(윗면 행·상자 앞면 8행)로 행을 셌다. 윗면 미달(NO_TOP) → U, 충족 → A. 판정 통과 여부와 무관하다 — 판정을 통과한 원본 2장(화분 원형·문앞 화분)도 규칙대로 U, 판정이 막은 원본 5장(나무 화분·현자 석상·계류주·닻 진열대·노점)은 규칙상 윗면이 있어 A 로 남았다. 감독 결정 1차 U 10장 중 3장(닻 진열대·나무 화분·현자 석상)도 이 규칙으로는 A 다.
-- 결과를 보고 고른 C 2장(g53 벤치·g12 가판대)은 판정자 답에 기대 정했으므로 되돌렸다(A).
-- 기록: `calibration/review-2026-10-20.json`(25장 항목별 화소 측정 한 줄), 4배 그림 `calibration/history/2026-10-20-fresh-false-rejects-x4.png`.
-
-**U(블라인드 규칙) 11장:** 빵 선반(선반 판 2행) · 원형 화분(아가리 3행) · 물고기 통(뚜껑 3행) · 기념 기둥(머리 2행) · 문앞 화분(아가리 2~3행) · 양배추 상자(윗면 3·앞면 7) · 생선 상자 둘(윗면 3·앞면 7) · 사과 상자(앞면 7) · 생선 상자(앞면 7) · 긴 화단(흙 2행) · 칼 꽂이 통(3행).
-
-**결과(규칙·임계값 그대로):** 확실 위반 0/84 · 적대 0/144 · 개발 26/29 · 숨김1 42/47 · **새 숨김 29/42 (69%)** · 화풍 강한 라벨 8/8·14/14 → **rejected**. 영수증 효력 없음, 출구는 계속 막힌다.
-
-**남은 새 숨김 정상 거짓 차단 13장(종류별, 4배 그림 위 파일):**
-| 종류 | 표본 | 결과 | 원인(측정) |
-|---|---|---|---|
-| box | g18 상자 더미 · g44 사막 상자 | 보류 | 윗면 3행 < 4 / 앞면 7 < 8 — 1칸 상자 계약 |
-| box | g6 눈 쌓인 상자 | 차단 | crown 규칙 오발(몸통을 0행부터 적음) |
-| column | 계류주 | 보류 | 머리가 타원 판인지 판정자 2:2 |
-| container | 나무 화분 | 차단 | 위 26행이 나무 — crown 규칙 |
-| container | g20 분수 | 차단 | 평면도 규칙(윗면/앞면 22/5) 오발 |
-| figure | 현자 석상 | 차단 | crown 규칙(인물 40행) |
-| frame | 닻 진열대 | 차단 | 닻이 정면 입면, 받침 윗면 2행으로 셈 |
-| low_furniture | 노점(병) | 보류 | 차양 윗면은 사실 판정 통과, 독립 눈 거부권 |
-| low_furniture | g62 계산대 | 보류 | 사실 판정 2:2 |
-| other | g7 석탄차 | 차단 | 쟁반 속 석탄을 창문으로 읽음 |
-| seat | g53 벤치 | 차단 | 좌판 윗면 1행(라벨 다툼 소지) |
-| structure | g12 가판대 | 차단 | 평지붕 정면 띠(라벨 다툼 소지) |
-
-다음: 위 원인(crown·평면도 규칙 오발, 1칸 상자 계약, 판정자 오독)을 지시문·측정으로 고치려면 프롬프트 해시가 바뀌므로 답을 새로 받고, 규칙을 정하기 전에 떼어 둔 **새 숨김 표본**으로 최종 측정해야 한다. 라벨 다툼 소지(g53·g12)는 결과와 무관한 기준으로 다시 정할 때까지 A 로 둔다.
-
-
-## 2026-10-20 규칙 v9 — 판정자 답 근거로 고침 + 얼린 새 숨김 fresh4 로 최종 측정 (프로필 `1db03a95223e5b0b`, rejected)
-
-**판정자 답 이유에서 찾은 계통 실수:**
-- crown 규칙 오발: 나무 화분의 나무, 석상의 인물, 계산대 위 모니터, 분수 물줄기처럼 **물건 위에 얹힌 장식**을 큰 부분으로 적고 윗면이 없다고 셌다.
-- 평면도 규칙(윗면/앞면 ≥ maxTopToFront) 오발: 낮은 수반·침대. 임계값 문제라 손대지 않았다.
-- 3행 대 4행 얇은 윗면(치즈·작은 상자): 계약대로 센 것이라 실수 아님.
-- 독립 눈 거부권: 노점·원탁에서 걸린다. 눈 답 3개가 4배로 복제돼 12표로 세어지므로 사실상 「셋 중 하나만 아니라도 보류」다. 고치면 개발 위반 `slot_machine__w46-A` 가 통과해 그대로 두고 주석만 달았다.
-- 오독: 석탄 쟁반을 창문으로 읽음.
-- 화풍: 기준 그림의 **원색 개수**가 거의 같은 초록 수십 개로 부풀어 있어(버들 풀 26색 → 보이는 단계 3) 새 그림이 「칸 정보량 훨씬 낮음」으로 걸렸다.
-
-**고친 것(임계값·표본 그대로):**
-- 규칙 v9: 장식 부분은 `surfaces` 에 evidence `decor` 로 적고, `all_major_parts_have_top` 에서 뺀다. 물건 자신의 구조는 장식이라 부르지 말 것을 지시문에 명시했다.
-- 화풍 사실 v3(`styleFactsVersion: 3`): 칸당 **보이는 단계**(채널 16단계로 합침)와 근평면 비율(5×5 에 보이는 변화 없음)을 앞에 주고, 원색 개수는 참고로 뒤로 뺐다. 「원색 개수만으로 much_lower 라 하지 말 것」을 명시했다.
-
-**얼린 새 숨김 fresh4** (`calibration/fresh4/`, 커밋 72e474ed7c, 고치기 전에 얼림):
-- 미사용 번들 그림 81장은 무작위 id 로 두 측정자가 화소만 보고 한 줄씩 라벨했다. 일치하면 A, 갈리면 C.
-- 화풍 21장: 버들 원본 바닥 7·소품 8(좋음), 일부러 얕게 만든 대조 6(나쁨).
-- 고치는 동안 판정 결과를 열지 않았다.
-- 「전」은 최종 측정 뒤 같은 표본을 옛 프로필로 `/tmp` 사본에서 잰 값이다.
-
-| fresh4 | 전 v8 | 후 v9 |
-|---|---|---|
-| A 위반 자동통과 | 1/19 | 1/19 (q001 고딕 옷장 — 9행 처마띠를 윗면으로 읽음) |
-| A 정상 통과 | 21/31 | 22/31 (71%) |
-| C 위반 통과 / 정상 통과 | 6/22 · 4/9 | 5/22 · 5/9 |
-| 화풍 얕음 막음 | 6/6 | 6/6 |
-| 화풍 버들 통과 | 8/15 | 11/15 (바닥 1/7 → 4/7) |
-
-후 A 정상 통과를 종류별로 보면 다음과 같다.
-- structure 8/9, low_furniture 7/12, container 4/4, column 1/2, other 1/2, round_body 1/1, seat 0/1.
-- 남은 거짓 차단: 탁자·책상·싱크·병상·회의탁(평면도 규칙·눈 거부권), 부러진 기둥, 바 의자, 크레인, 채소 수레.
-
-조정에 쓴 세트(후, 괄호는 전):
-- 개발 25/29 (26/29), 숨김1 43/47 (42/47), 옛 fresh 31/42 (29/42).
-- 적대 시험 0/144 통과. 화풍 강한 라벨 8/8·14/14.
-- 품질 전 4→13/60, 품질 후 10→17/60, 농장 4→5/10.
-
-**판정: rejected.** 얼린 정상 71% < 80% 이고, 확실 위반 1장이 자동 통과했다. 영수증은 계속 효력이 없다. 기록은 `calibration/summary-v9-frozen.json` 과 `calibration/run-1db03a95223e5b0b.json` 에 있다.
-
-**보정이 아닌 참고 측정(v9 프로필):**
-- jp 숲 r2 13조각: 3/4 13/13, 화풍 0/13. 보이는 단계가 칸당 9~12 인데 버들 나무 기준은 26~29 다. 원색 착시가 아니라 **실제로 잰 차이**다.
-- 실내 의자 기준(사람이 「좋다」고 한 소파·벤치 10, 「나쁘다」 2): 좋은 쪽 1 통과·1 보류·8 차단이고, 그중 7장이 3/4 에서 막혔다. 막힌 이유는 등받이를 「윗면 없는 큰 세로 면」으로 읽은 것이다. 소파 등받이를 허용하려면 계약(좌석 등받이 예외)을 바꿔야 하므로 사용자 결정이 필요하다. 나쁜 쪽 2장은 화풍 차단 또는 보류다.
-- 동·서·북을 보는 의자는 `HUMAN_DEFINED_SEAT_FACINGS` 에 따라 의도대로 refer(사람 확인)로 간다. 다만 자동 통과 길도 사람 승인 기록 길(front_prop 같은)도 없어서 번들에 들어갈 수 없다. 이것은 빈틈이다.
-- 화풍 기준을 칩셋 자기 그림으로 바꾸자는 제안이 있지만, 2026-10-14 사용자 결정(모든 칩셋의 품질 기준 = 버들항)과 충돌한다. 그래서 바꾸지 않았다. → **2026-10-23 대체:** 맨 위 「화풍 기준은 후보 칩셋의 묶음으로」.
-
-## 보류(사람 확인) 승인 길 — 검토 화면 `serve-holds` (2026-10-20 낮, 같은 날 저녁 「사람 허용이 최종」 으로 넓어짐 — 위 절이 현행)
-
-**왜:** 동·서·북을 보는 의자(`HUMAN_DEFINED_SEAT_FACINGS`), 판정자 의견이 갈린 그림, 독립 눈 거부권은 refer(보류)로 간다. 지금까지 보류는 공방 로컬 「그래도 넣기」 밖에 출구가 없어서 번들·공용·스토어에는 영영 못 들어갔다.
-
-**화면:** `npm run harness -- object-gate serve-holds [--port 18323] [--host 0.0.0.0]` → http://mdc-server:18323/
-- 현재 프로필의 보류 영수증을 그림 1배·4배로 보여 준다. 옆에는 같은 화풍 종류의 버들항 기준 그림(4배)과 3/4 기준 쌍을 놓는다.
-- 보류 이유, 종류 뜻, 해시도 함께 보인다. 사람이 이름을 적고 「허용」이나 「거절」을 누른다.
-- 옛 프로필 보류는 보기만 할 수 있다. 결정은 현재 프로필에만 한다.
-- `holds` 는 현황(허용·거절·미결 수)을 보여 준다.
-
-**기록**(`approvals/hold/<해시 앞 2자>/<화소 해시>.json`):
-`{schema: "oprn-object-gate-hold-decision/1", pixelSha256, profileHash, kind, decision: allow|reject, decidedBy, decidedAt, by: "human", via: "review-page", reasons, note?, sig}`
-- `sig` 는 저장소 밖 키(`~/.config/oprn/object-gate-hold.key`, 0600, 서버가 처음 뜰 때 만든다. `OBJECT_GATE_HOLD_KEY` 로 바꿀 수 있다)로 만든 HMAC-SHA256 이다.
-- 서명 대상은 sig 를 뺀 필드의 고정 순서 배열(TS `objectGateHoldPayload` = Python `hold_payload`)이다.
-- **위임 허용(`by: "delegated"`, 2026-10-21):** 사용자가 허용 결정을 감독자에게 위임하고 감독자가 독립 Opus 5.5 medium 적대적 VQA 뒤 같은 검토 API(`/api/decide`·`/api/decide-batch`)로 기록한 허용이다. 요청에 `delegatedBy`(위임한 사람)와 `evidence`(근거 영수증·검수 결과 경로, 실제 파일이어야 한다)를 둘 다 적으면 기록이 `by: "delegated"` + `delegatedBy` + `evidence` 로 남고, 둘 다 없으면 지금처럼 `by: "human"`(사람이 화면에서 누른 클릭)이다. 하나만 있거나 거절이면 서버가 거절한다(위임은 허용만).
-  - 서명 대상에 `delegatedBy`·`evidence` 는 위임 기록에서만 들어간다 — 사람 기록의 서명 문자열은 그대로라 기존 기록이 유효하다. `schema` 이름도 그대로다.
-  - 출구 효력은 사람 허용과 같다: TS `humanDecision`·Python `human_decision` 이 서명 확인, 그림 해시·종류 일치, 비어 있지 않은 `delegatedBy`·`evidence` 를 요구한다. 거절 위에 올라서지 못하고, Opus 최종 판정이 있는 그림에는 사람 허용과 똑같이 효력이 없다. 검토 화면은 「허용됨(위임)」과 위임자를 보여 준다.
-  - **소급 기록은 고치지 않는다.** 2026-10-21 이전에 감독자가 위임받아 검토 API 로 넣은 허용(beodeul-dark-grass-r9 묶음, inaka-handpixel-r14 묶음, astra-centre-mart-kits 묶음 등)은 `by: "human"` 으로 남아 있다. **`note` 에 「delegated by user to supervisor 2026-10-21」 가 들어 있는 기록은 사람 클릭이 아니라 위임이다.** 감사할 때는 이 문구로 가려라(서명이 걸려 있어 `by` 를 사후에 고칠 수 없다).
-  - **정정 단계(2026-10-22):** `object-gate redelegate-holds --sha a,b --delegated-by X --evidence <영수증>` 은 `note`/`decidedBy` 에 이미 「delegated by user」가 적힌 `by:"human"` 허용만 `by:"delegated"` 로 바꿔 다시 서명한다(노트에 정정 사유 덧붙임). 버들항 성벽 그림 6장(r4 다섯·r5 하나)을 이것으로 옮겼다. 다른 소급 기록은 아직 그대로다.
-  - **물러남(superseded):** `object-gate supersede-holds --sha … --by <새 그림 해시|설명> [--at ISO]` 는 허용 기록에 `supersededBy`·`supersededAt` 을 서명해 넣는다. 물러난 허용은 TS·Python 출구에서 효력이 없고(거절은 거절 그대로), 대기열에서 빠지며 `/api/decide` 가 거절한다. 화면은 「물러남(다시 그림: …)」. 그림을 다시 그려 해시가 바뀌면 옛 허용을 이것으로 표시한다.
-- 손으로 쓴 기록이나 고친 기록은 서명이 맞지 않아 없는 것과 같다. 키가 없는 다른 기계에서는 모든 승인이 무효다. 굽기는 이 박스에서 한다.
-
-**서버 확인 사항:**
-- 다른 하네스 고르기 화면과 같이 세션 쿠키와 CSRF 머리글이 맞아야 하고, Origin 이 같은 출처여야 한다.
-- 요청한 해시의 보류 영수증이 있어야 하고, 그 영수증이 현재 프로필이어야 한다.
-- **해시 확인:** review 가 보류 영수증과 함께 저장한 그림(`held-images/<해시>.png`)을 서버가 다시 재서 요청 해시와 같아야 한다. 화면에 보인 그림이 곧 결정이 묶이는 그림이다.
-- 그림 저장이 생기기 전에 만든 옛 보류는 같은 그림으로 review 를 다시 돌리면 캐시 영수증이라도 그림이 저장된다(모델 호출은 없다).
-
-**출구 규칙**(TS `objectGateRefusal` 의 `hold` 입력 = Python `refusal`):
-- 영수증이 refer 이고, 서명이 맞는 기록이 decision allow 이며, 해시·프로필·종류가 영수증과 같을 때만 모든 출구에서 통과한다.
-- 거절 기록이나 무효 기록이면 지금처럼 보류(차단)다.
-- 프로필이 보정되지 않았으면 허용이 있어도 막힌다. 승인은 프로필 효력을 만들지 않는다.
-- 그림이 한 화소라도 바뀌거나 프로필이 바뀌면 영수증·기록이 맞지 않아 다시 결정해야 한다.
-- 세 노드 출구(`check`, 시트 칸 관문 `cells.ts`, Python `require_pass`)가 같은 규칙을 쓴다.
-
-**감독·에이전트·MCP 도구는 결정하지 않는다.** 서버를 띄우고 주소를 사람에게 주는 것까지만 한다. 기록 파일을 쓰거나, 세션을 흉내 내 POST 하거나, 키를 읽어 서명하는 것은 규칙 위반이다.
-
-**검증**(임시 데이터 폴더·임시 키, 2026-10-20). 화면에서 허용을 누르면 두 출구가 모두 통과했고, 아래 경우는 모두 보류(차단)로 남았다.
-
-| 경우 | 결과 |
-|---|---|
-| 화면에서 허용 | TS `check bundle` 통과, Python `refusal` 통과 |
-| 기록의 decidedBy 를 바꿈 | 서명이 깨져 보류 |
-| sig 를 가짜로 바꿈 | 보류 |
-| 세션 없이 curl 로 POST | 서버가 거절 |
-| 한 화소 바꾼 그림 | 영수증 없음 |
-| 화면에서 거절 | TS·Python 모두 보류 |
-| 프로필을 rejected 로 바꿈 | workshop-local 까지 거절 |
-
-## 규칙 v10 — 좌석 등받이·팔걸이 면제 (사용자 결정 2026-10-20, 프로필 `4d8774b517f41638`, rejected)
-
-**결정(사용자, 2026-10-20):**
-- 좌석(의자·소파·벤치·회중석·등받이 있는 걸상)의 등받이와 팔걸이는 「모든 큰 부분에 윗면」 검사에서 뺀다.
-- **앉는 면(좌판)은 여전히 윗면을 보여야 한다.**
-- 나머지와 임계값은 그대로다. seat minTopRows 4, 동·서·북 의자 보류(`HUMAN_DEFINED_SEAT_FACINGS`)도 바뀌지 않았다.
-
-**구현:**
-- 지시문에 「SEAT PARTS (rules v10…)」 절을 넣었다. 종류가 seat 일 때만 등받이·팔걸이를 evidence `seat_back` 으로 적는다. 좌판을 본체로 보고 그 위에서 `main_top_rows` 를 재고, 좌판에 윗면이 없으면 여전히 front_elevation 이다.
-- `all_major_parts_have_top` 정의에서 seat_back 을 뺐다. seat 종류의 뜻도 고쳤다.
-- 코드:
-  - crown 규칙은 seat 종류에서만 seat_back 을 면제한다.
-  - seat 가 아닌 종류가 seat_back 을 쓰면 분명한 3/4 가 아니다.
-  - 독립 눈 지시문에 좌석 절을 넣었다. seat 표본에는 「좌석이다」를 알려 주고 답 캐시를 `-seat` 로 나눈다.
-
-**얼린 새 숨김 fresh5**(커밋 402e51a0b0, v10 판정 전에 얼림):
-- 미사용 번들 그림 90장이다. 이름으로 고른 좌석 50장(jp·현대·손 도트 실내 사양과 테마 키트)과 무작위 다른 물건 40장이다.
-- 두 측정자가 **v10 계약으로** 화소만 보고 한 줄씩 라벨했다. 일치하면 A, 갈리면 C, 둘 다 skip 이면 뺐다. 결과는 78장이다.
-- 「전」은 v9 프로필로 같은 파일을 잰 값이다(`/tmp` 사본).
-
-| | 전 v9 | 후 v10 |
-|---|---|---|
-| fresh5 A 위반 자동통과 | 4/16 | **3/16** (진열창·수술대·접이 의자) |
-| fresh5 A 정상 통과 | 30/41 | 31/41 (76%) |
-| ├ 좌석 정상 / 위반 통과 | 7/15 · 2/11 | 9/15 · 1/11 |
-| └ 다른 물건 정상 / 위반 통과 | 23/26 · 2/5 | 22/26 · 2/5 |
-| fresh4 A 위반 통과 / 정상 통과 | 1/19 · 22/31 | 1/19 · 18/31 (보류 6→10) |
-| 개발 A 위반 막음 | 30/30 | **28/30** — 회중석 `pew__v5`·석좌 `stone_throne` 자동 통과 |
-| 숨김1 A 위반 막음 / 정상 | 47/47 · 43/47 | 45/47 (같은 두 그림) · 42/47 |
-| 옛 fresh 정상 | 31/42 | 28/42 |
-
-다음 둘은 v9 와 같다: 적대 0/144, 화풍 강한 라벨 8/8·14/14.
-
-**좌석 기준 그림(사람이 좋다고 한 10, 나쁘다고 한 2; 보정 아님):**
-- 좋은 쪽은 1 통과, 1 보류, 8 차단이다. 소파·긴 의자는 판정자가 좌판 윗면을 0~2행으로 쟀다. 쿠션을 정면으로 그려 좌판 윗면이 거의 없다는 뜻이다.
-- 나쁜 두 장(팔걸이 의자·`mci-chair-wood-e`)은 여전히 막힌다. 앞의 것은 화풍이 떨어졌고, 뒤의 것은 화풍 불합격에 동쪽을 보는 의자라 3/4 도 보류다.
-
-**왜 나빠졌나:** 등받이를 면제하자 판정자가 얇은 좌판 띠를 너그럽게 셌다(회중석 7~10행을 4행 윗면으로, 석좌 방석 18~21행을 윗면으로). 그래서 확실 위반 두 장이 통과했다. 반대로 사용자가 좋다고 한 소파들은 바뀌지 않은 minTopRows 4 로는 좌판 윗면이 모자란다.
-
-**판정: rejected.** 규칙(계약)은 사용자 결정대로 v10 으로 둔다. 영수증은 계속 효력이 없다. 기록은 `calibration/summary-v10-seatback.json` 과 `run-4d8774b517f41638.json` 에 있다.
-
-**프로필이 바뀌어서 생긴 일:**
-- v9 프로필 `1db03a95223e5b0b` 에서 사람이 허용한 보류 4장(#3107)은 그 프로필에 묶여 있다. 그 프로필도 rejected 라 처음부터 출구를 열지 않았다.
-- (같은 날 저녁 정정) 「사람 허용이 최종」 결정으로 이 4장은 다시 서명하지 않고 그대로 유효하다 — 맨 위 절.

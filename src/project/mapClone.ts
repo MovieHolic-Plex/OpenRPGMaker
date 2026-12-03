@@ -108,12 +108,27 @@ function rewriteCommand(command: Command, context: CloneContext): void {
       command.eventId = remapId(command.eventId, context);
       return;
     case "showAnimation":
+    case "floatingText":
+    case "speechBubble":
       if (typeof command.target === "object" && "eventId" in command.target) {
         command.target = { eventId: remapId(command.target.eventId, context) };
       }
       return;
+    case "pushPullObject":
+    case "visionCone":
+      if (command.targetEventId) {
+        command.targetEventId = remapId(command.targetEventId, context);
+      }
+      return;
     case "showEmote":
+    case "characterLeap":
       if (typeof command.target === "object") command.target = { eventId: remapId(command.target.eventId, context) };
+      return;
+    case "throwProjectile":
+      if (typeof command.from === "object") command.from = { eventId: remapId(command.from.eventId, context) };
+      if (typeof command.to === "object" && "eventId" in command.to) {
+        command.to = { eventId: remapId(command.to.eventId, context) };
+      }
       return;
     case "addLight":
       command.source = { ...command.source, at: remapLightAnchor(command.source.at, context) };

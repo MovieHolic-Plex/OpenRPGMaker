@@ -1,6 +1,6 @@
 // 실내 빌더의 밑받침 — 상태 형, 칩셋 고르기, 방 종류 낱말(resolveKind), 기물 이름 찾기(findPart), 크기·채움 기준 수.
 import { gameInteriorTable } from "../interiorCatalog";
-import { HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, MODERN_CITY_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_TILESET_ID, roomSpecOf, type HandInteriorSpec } from "@/editor/handInterior/builder";
+import { CAMPUS_INTERIOR_TILESET_ID, CYBERPUNK_INTERIOR_TILESET_ID, GOTHIC_INTERIOR_TILESET_ID, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, JP_INTERIOR_TILESET_ID, MODERN_CITY_INTERIOR_TILESET_ID, MURIM_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_TILESET_ID, STEAMPUNK_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_TILESET_ID, type HandInteriorSpec } from "@/editor/handInterior/builder";
 import { roomTemplates } from "@/editor/handInterior/templates";
 import { INTERIOR_BARE_FLOOR_LIMIT } from "@/editor/handInterior/bareFloor";
 import type { PlaceSpec, ZoneSpec } from "../../shared/types";
@@ -8,6 +8,7 @@ import type { Project } from "@/project/types";
 import { type VenueStamp } from "./interiorVenues";
 import { kindServesPurpose, purposeOf } from "../roomPurpose";
 import { exteriorLook } from "./interiorExterior";
+import { placeStyleOf, type PlaceStyleId } from "../placeStyles";
 
 export type Obj = { id: string; x: number; y: number };
 
@@ -17,13 +18,15 @@ export interface Rebuild { rooms: Room[]; connect?: unknown[]; exit?: unknown; o
 
 export interface InteriorState { readonly tilesetId: string; readonly mapId: string; readonly args: Record<string, unknown>; readonly upperMapId?: string; readonly upperArgs?: Record<string, unknown>; readonly placed: readonly { zone: string; what: string; id: string }[]; readonly stamps?: readonly VenueStamp[]; readonly venue?: string; readonly backDoor?: { readonly mapId: string; readonly args: Record<string, unknown> }; readonly adopted?: { readonly tilesetId: string; readonly args: Record<string, unknown>; readonly rooms: readonly { id: string; kind: string }[] } }
 
-/** 화풍 낱말 → 실내 칩셋. 일본 현대 집은 jp 빌더(house)가 맡는다. */
-function tilesetFor(style: string | undefined): string {
-  const s = (style ?? "").toLowerCase();
-  if (/wizard|마법\s*학교|hogwart/u.test(s)) return WIZARDING_INTERIOR_TILESET_ID;
-  if (/sengoku|edo|전국|에도|사무라이/u.test(s)) return SENGOKU_INTERIOR_TILESET_ID;
-  if (/modern|현대|city|도시/u.test(s)) return MODERN_CITY_INTERIOR_TILESET_ID;
-  return HAND_INTERIOR_TILESET_ID;
+/** 화풍 id → 실내 칩셋(표 그대로 — 화풍 글자를 낱말로 읽지 않는다). 일본 현대 집은 jp 빌더(house)가 맡고, 실내 layout 은 jp_city 표를 쓴다. */
+const INTERIOR_TILESET_BY_STYLE: Partial<Record<PlaceStyleId, string>> = {
+  wizarding: WIZARDING_INTERIOR_TILESET_ID, steampunk: STEAMPUNK_INTERIOR_TILESET_ID, cyberpunk: CYBERPUNK_INTERIOR_TILESET_ID,
+  sengoku: SENGOKU_INTERIOR_TILESET_ID, murim: MURIM_INTERIOR_TILESET_ID, campus: CAMPUS_INTERIOR_TILESET_ID, gothic: GOTHIC_INTERIOR_TILESET_ID,
+  modern: MODERN_CITY_INTERIOR_TILESET_ID, "kr-modern": MODERN_CITY_INTERIOR_TILESET_ID, "jp-modern": JP_INTERIOR_TILESET_ID,
+};
+function tilesetFor(spec: PlaceSpec): string {
+  const style = placeStyleOf(spec);
+  return (style && INTERIOR_TILESET_BY_STYLE[style]) ?? HAND_INTERIOR_TILESET_ID;
 }
 
 /**
@@ -34,17 +37,13 @@ function tilesetFor(style: string | undefined): string {
 export function interiorTilesetOf(project: Project, spec: PlaceSpec, parentMapId?: string): { tilesetId: string; note?: string } {
   // 바깥이 «집 안도 짓는 칩셋»이면 그 칩셋 — 화풍 낱말보다 문이 달린 집이 먼저다(interiorExterior.ts).
   const outside = exteriorLook(project, spec, parentMapId);
-  const tilesetId = tilesetFor(spec.style);
+  const tilesetId = tilesetFor(spec);
   if (outside && tilesetId === HAND_INTERIOR_TILESET_ID) return { tilesetId: outside.tileset };
   // 문 뒤를 모르는 실내(지금 맵이 다른 실내 · 빈 맵)도 이 게임에 집 안도 짓는 바깥 칩셋의 마을이 서 있으면 그 칩셋 — 한 게임 한 실내 칩셋(2026-11-17 r8 D2).
   const game = tilesetId === HAND_INTERIOR_TILESET_ID ? gameInteriorTable(project, parentMapId) : undefined;
   if (game) return { tilesetId: game };
   if (tilesetId === HAND_INTERIOR_TILESET_ID) return { tilesetId };
-  const own = roomSpecOf(project.tilesets[tilesetId]);
-  const base = roomSpecOf(project.tilesets[HAND_INTERIOR_TILESET_ID]);
-  const words = (spec.zones ?? []).flatMap((z) => z.anchors ?? []);
-  const hits = (rs: typeof own) => (rs ? words.filter((w) => findPart(rs, w)).length : -1);
-  if (base && words.length && hits(base) > hits(own)) return { tilesetId: HAND_INTERIOR_TILESET_ID, note: `주인공 물건(${words.join("·")})이 ${tilesetId} 에 ${Math.max(0, hits(own))}개, 기본 판타지 실내에 ${hits(base)}개 있어 기본 판타지 실내로 지었다` };
+  // 명시적으로 고른 테마 실내 칩셋(modern_city, wizarding_world 등)은 앵커 단어 수로 조용히 판타지 실내로 덮어쓰지 않고 존중한다.
   return { tilesetId };
 }
 

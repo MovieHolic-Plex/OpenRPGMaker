@@ -8,7 +8,7 @@
 
 | 단계 | 하는 일 | 산출 |
 |---|---|---|
-| `capture` | 프로젝트·맵(또는 트룹 → 그 트룹을 부르는 전투 명령이 있는 맵)·칸 둘레를 **이벤트 없이 타일만** 그린다(`scripts/qa-game/render.mts` 의 `renderMapPng`, 편집기와 같은 타일 그리기). 맵 기본 조명을 입힌다. 시간(전투 전까지의 대사 낱말·조명)·빛·실내/야외·장소 낱말·칩셋 팔레트 24색을 기록 | `capture.png` · `reference.png`(16:9 판, 정수배 확대) · `facts.json` · 원장 판 |
+| `capture` | 프로젝트·맵(또는 트룹 → 그 트룹을 부르는 전투 명령이 있는 맵)·칸 둘레를 **이벤트 없이 타일만** 그린다(`scripts/qa-game/render.mts` 의 `renderMapPng`, 편집기와 같은 타일 그리기). 맵 기본 조명을 입힌다. 시간(전투 전까지의 대사 낱말·조명)·빛·실내/야외·장소 낱말·칩셋 팔레트 24색을 기록 | 실행 출력(`qa-runs/harnesses/battle-backdrop/<판>/`): `capture.png` · `reference.png`(16:9 판, 정수배 확대) · `facts.json` · 원장 판 |
 | `produce` | 캡처를 **참고 그림**으로 이미지 서버(god-tibo-imagen, `monster-collect-species/node/imageSource.ts` 그대로)에 측면 전투 배경을 N장(기본 4) 요청. 후보마다 구도 문구만 바꾼다. 끝나면 바로 `pixelize` | `raw-<글자>.png` · `prompt-<글자>.txt` |
 | `pixelize` | 16:9 가운데 자르기 → 팔레트 = 맵 팔레트 24 + 원본에서 맵 색으로 표현 안 되는 색만 8 → 원본 양자화(OKLab 최근접, 디더링 없음) → 목표 화소 = 블록 가운데 70% 의 **최빈 팔레트 색**(평균 아님 → 중간색·흐림 없음) → 외톨이 점 청소 → 드문 색 제거 → 2배 최근접 저장 | `native-<글자>.png` 320×180 · `stored-<글자>.png` 640×360 |
 | `check` | 기계: 크기·색 8~32·아래 띠 무늬 밀도·밝기(밤이면 위쪽 ≤0.42, 아니면 캡처와 ±0.25). 판정자: 인물·글자·시간·같은 장소·측면 시점·바닥 비었음·도트로 읽힘. 판정은 도트 화소 해시에 묶인다 | 원장 `machine` · `judge` |
@@ -119,10 +119,10 @@ npm run harness -- battle-backdrop build <판> --bundle <키> --ko "<이름>" --
 조수 경로는 한 장을 만들어 바로 건다(사용자의 프로젝트, 편집기에서 보고 바꾼다). 기계 검사 경고는 요약에 붙여 사용자에게 묻게 한다.
 하네스 경로(여러 후보·사람 선택·해시)와 다르다 — 공용 번들·스토어에 올릴 그림은 하네스 경로만 쓴다.
 
-## 판정자
+## `check` 보조 판정자 (필수 Opus `review` 의 하위 참고용)
 
-기본 `claude:sonnet`(`claude -p` 가 Read 로 두 그림을 연다). `BATTLE_BACKDROP_JUDGE=agy:gemini-3.8-flash` 도 된다.
-2026-10-29 agy 개인 할당량 소진(약 71시간)으로 기본을 claude 로 뒀다. 판정은 참고용이다 — 판정 통과 ≠ 합격.
+`check` 단계의 비전 판정자는 기본 `claude:sonnet`(`claude -p` 가 Read 로 두 그림을 연다; `BATTLE_BACKDROP_JUDGE=agy:gemini-3.8-flash` 도 가능, 2026-10-29 agy 할당량 소진으로 기본을 claude 로 둠)이다.
+**이 판정은 사전 필터·참고용일 뿐이며, 출구 관문인 Claude Opus `review` (`pick --best`)를 대신하지 못한다** — `check` 통과 ≠ 합격이다.
 
 ## 알려진 한계
 

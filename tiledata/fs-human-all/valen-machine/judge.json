@@ -1,0 +1,14 @@
+{
+ "pass": true,
+ "wolfLevel": 4,
+ "score": 4,
+ "failed": [],
+ "reason": "The lean dark-steel humanoid has long blue hair, a deep blue cloak and a glowing gold chest seam, and its steel fist punches straight out to the right in the attack and cast_release cells. The hit cell leans back to the left, and dead lies flat with the cloak spread out.",
+ "model": [
+  "claude-opus-5-5"
+ ],
+ "effort": "medium",
+ "hiddenControlsRejected": 1,
+ "pixelSha": "d5d3c40ff16cd37b8d85f8c01ab0944ccf556d81b232aee9a23bb1ad78e2a1fe",
+ "standard": "battle-gen/1"
+}

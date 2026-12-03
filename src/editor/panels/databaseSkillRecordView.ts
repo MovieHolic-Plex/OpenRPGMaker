@@ -1,6 +1,9 @@
 import { statStageEffectText } from "@/battle/statStages";
 import { actionSkillFields } from "./databaseActionSkillForm";
+import { fieldSkillFields } from "./databaseFieldSkillForm";
 import { skillCombatRuleCard, skillInputSequenceFields } from "@/editor/panels/databaseCombatRuleFields";
+import { isActionBattleMode, isFieldBattleMode, isFieldCommandMode } from "@/project/battleMethod";
+import { resolveFieldSkillProfile } from "@/project/fieldCommandCombat";
 // 스킬 탭 인스펙터 (2026-08 모던 개편).
 //
 // 개편 전 문제(감사 H 축 P0): `skillComposer()` 를 폼 맨 앞에 prepend 하는데, 그 안의
@@ -80,6 +83,7 @@ export function renderSkillRecordForm(form: HTMLElement, record: SkillRecord): v
   const retroBody = el("div", { class: "db-skill-retro-slot" });
   const pickerBody = el("div", { class: "db-skill-retro-picker-slot" });
   const actionBody = el("div", { class: "db-skill-action-fields" });
+  const fieldSkillBody = el("div", { class: "db-ws-stack" });
   const iconBody = el("div");
   const renderIconPanel = (): void => {
     const current = currentSkill(record);
@@ -126,6 +130,7 @@ export function renderSkillRecordForm(form: HTMLElement, record: SkillRecord): v
   // 투사체를 켜도 데미지/사거리/탄약 필드가 안 나타나던 문제(개편 전부터 있던 결함) —
   // 효과/상태 패널처럼 이 카드도 토글 후 다시 그린다.
   const renderActionPanel = () => actionBody.replaceChildren(...actionSkillFields(currentSkill(record), renderActionPanel));
+  const renderFieldSkillPanel = () => fieldSkillBody.replaceChildren(...fieldSkillFields(currentSkill(record), renderFieldSkillPanel));
 
   renderEffectPanel();
   renderStatePanel();
@@ -133,8 +138,81 @@ export function renderSkillRecordForm(form: HTMLElement, record: SkillRecord): v
   renderRetroPanel(true);
   renderPickerPanel();
   renderActionPanel();
+  renderFieldSkillPanel();
 
   let composer = skillComposer(currentSkill(record));
+
+  const currentProj = store.getCurrent();
+  const fieldSpace = isFieldBattleMode(currentProj);
+  const fieldMode = isFieldCommandMode(currentProj);
+  const actionMode = isActionBattleMode(currentProj);
+
+  const fieldCommandSkillCard = sectionCard({
+    title: fieldMode ? "현장 커맨드 전술 · 공간 도형" : "현장 커맨드 기술",
+    hint: record.fieldSkill ? "전술 카탈로그 · 11×7 도형 · 엄폐 · 변위 직접 지정" : "전술 카탈로그 선택 또는 스킬 속성 기반 자동 추론",
+    testid: "db-skill-card-field-command",
+    collapsible: !fieldMode,
+    collapsed: fieldMode ? false : !advancedOpen(Boolean(record.fieldSkill)),
+    children: [fieldSkillBody],
+  });
+  if (fieldMode) fieldCommandSkillCard.classList.add("db-ws-span");
+  else if (actionMode || !record.fieldSkill) {
+    fieldCommandSkillCard.hidden = true;
+    fieldCommandSkillCard.style.display = "none";
+  }
+
+  presentationCard = sectionCard({
+    title: "연출",
+    hint: retroStage ? "도트 전투 미리보기 · ▶ 재생을 누르면 효과음도 들립니다" : undefined,
+    testid: "db-skill-card-presentation",
+    children: [retroBody, pickerBody, ...(animationNode ? [animationNode] : []), previewBody],
+  });
+  if (fieldSpace) {
+    presentationCard.hidden = true;
+    presentationCard.style.display = "none";
+  }
+
+  const gen1Card = sectionCard({
+    title: "몬스터 대치 기술",
+    hint: gen1BattleModel() ? "몬스터 대치 전투 전용" : "몬스터 대치 전투 전용 · 이 게임은 사용 안 함",
+    testid: "db-skill-card-gen1",
+    collapsible: true,
+    collapsed: !advancedOpen(gen1BattleModel() || (record.maxPp ?? 0) > 0 || record.gen1CriticalRate === "high" || Boolean(record.moveMotion)),
+    children: [
+      numberField("최대 PP", "db-field-skill-max-pp", record.maxPp ?? 0, (maxPp) =>
+        updateDatabaseRecord("skills", record.id, { maxPp: maxPp > 0 ? maxPp : undefined }), { min: 0, max: 99 }
+      ),
+      el("p", { class: "db-skill-card-note", text: "최대 PP 를 0 으로 두면 사용 횟수 제한이 없습니다." }),
+      selectLiteral("급소율", "db-field-skill-gen1-critical", record.gen1CriticalRate ?? "normal", ["normal", "high"], (gen1CriticalRate) =>
+        updateDatabaseRecord("skills", record.id, { gen1CriticalRate })
+      ),
+      // 비워 두면 효과·대상·이펙트로 자동 판정한다 — 자동 줄에 판정 결과를 같이 보여 준다.
+      selectField("움직임", "db-field-skill-move-motion", record.moveMotion ?? "", [
+        { id: "", name: `자동 (${POKEMON_MOVE_MOTION_LABELS[pokemonMoveMotion({ ...record, moveMotion: undefined })].split(" — ")[0]})` },
+        ...POKEMON_MOVE_MOTIONS.map((id) => ({ id, name: POKEMON_MOVE_MOTION_LABELS[id] })),
+      ], (value) =>
+        updateDatabaseRecord("skills", record.id, { moveMotion: isPokemonMoveMotion(value) ? value : undefined })
+      ),
+    ],
+  });
+  if (fieldSpace) {
+    gen1Card.hidden = true;
+    gen1Card.style.display = "none";
+  }
+
+  const actionCard = sectionCard({
+    title: actionMode ? "실시간 액션 스킬 · 투사체/돌진" : "액션 스킬",
+    hint: record.actionSkill ? "필드에서 근접·돌진·함정·투사체 사용" : (actionMode ? "실시간 액션 전투의 투사체·돌진·쿨타임 판정을 설정합니다" : "필드 액션 · 사용 안 함"),
+    testid: "db-skill-card-action",
+    collapsible: !actionMode,
+    collapsed: actionMode ? false : !advancedOpen(Boolean(record.actionSkill)),
+    children: [actionBody],
+  });
+  if (actionMode) actionCard.classList.add("db-ws-span");
+  else if (fieldMode) {
+    actionCard.hidden = true;
+    actionCard.style.display = "none";
+  }
 
   const stack = el("div", {
     class: "db-ws-stack db-skill-stack",
@@ -165,6 +243,8 @@ export function renderSkillRecordForm(form: HTMLElement, record: SkillRecord): v
           ),
         ],
       }),
+      ...(fieldMode ? [fieldCommandSkillCard] : []),
+      ...(actionMode ? [actionCard] : []),
       battleResourceCard(record),
       sectionCard({
         title: "아이콘",
@@ -201,43 +281,10 @@ export function renderSkillRecordForm(form: HTMLElement, record: SkillRecord): v
       }),
       sectionCard({ title: "효과", hint: "전투에서 대상에게 적용됩니다", testid: "db-skill-card-effect", children: [effectBody] }),
       sectionCard({ title: "상태 변화", testid: "db-skill-card-states", children: [stateBody] }),
-      (presentationCard = sectionCard({
-        title: "연출",
-        hint: retroStage ? "도트 전투 미리보기 · ▶ 재생을 누르면 효과음도 들립니다" : undefined,
-        testid: "db-skill-card-presentation",
-        children: [retroBody, pickerBody, ...(animationNode ? [animationNode] : []), previewBody],
-      })),
-      sectionCard({
-        title: "몬스터 대치 기술",
-        hint: gen1BattleModel() ? "몬스터 대치 전투 전용" : "몬스터 대치 전투 전용 · 이 게임은 사용 안 함",
-        testid: "db-skill-card-gen1",
-        collapsible: true,
-        collapsed: !advancedOpen(gen1BattleModel() || (record.maxPp ?? 0) > 0 || record.gen1CriticalRate === "high" || Boolean(record.moveMotion)),
-        children: [
-          numberField("최대 PP", "db-field-skill-max-pp", record.maxPp ?? 0, (maxPp) =>
-            updateDatabaseRecord("skills", record.id, { maxPp: maxPp > 0 ? maxPp : undefined }), { min: 0, max: 99 }
-          ),
-          el("p", { class: "db-skill-card-note", text: "최대 PP 를 0 으로 두면 사용 횟수 제한이 없습니다." }),
-          selectLiteral("급소율", "db-field-skill-gen1-critical", record.gen1CriticalRate ?? "normal", ["normal", "high"], (gen1CriticalRate) =>
-            updateDatabaseRecord("skills", record.id, { gen1CriticalRate })
-          ),
-          // 비워 두면 효과·대상·이펙트로 자동 판정한다 — 자동 줄에 판정 결과를 같이 보여 준다.
-          selectField("움직임", "db-field-skill-move-motion", record.moveMotion ?? "", [
-            { id: "", name: `자동 (${POKEMON_MOVE_MOTION_LABELS[pokemonMoveMotion({ ...record, moveMotion: undefined })].split(" — ")[0]})` },
-            ...POKEMON_MOVE_MOTIONS.map((id) => ({ id, name: POKEMON_MOVE_MOTION_LABELS[id] })),
-          ], (value) =>
-            updateDatabaseRecord("skills", record.id, { moveMotion: isPokemonMoveMotion(value) ? value : undefined })
-          ),
-        ],
-      }),
-      sectionCard({
-        title: "액션 스킬",
-        hint: record.actionSkill ? "필드에서 근접·돌진·함정·투사체 사용" : "필드 액션 · 사용 안 함",
-        testid: "db-skill-card-action",
-        collapsible: true,
-        collapsed: !advancedOpen(Boolean(record.actionSkill)),
-        children: [actionBody],
-      }),
+      presentationCard,
+      gen1Card,
+      ...(actionMode ? [] : [actionCard]),
+      ...(fieldMode ? [] : [fieldCommandSkillCard]),
     ],
   });
 
@@ -336,9 +383,30 @@ export function skillSentenceFragments(project: Project, record: SkillRecord): {
     ...(record.statStageEffects ?? []).map(statStageEffectText),
   ];
   const states = stateRows.length > 0 ? `${stateRows.join(" · ")}. ` : "";
-  const animation = record.animationId
-    ? `연출: ${project.database.battleAnimations.find((entry) => entry.id === record.animationId)?.name || record.animationId}`
-    : "연출 없음";
+  const animation = (() => {
+    if (isFieldCommandMode(project)) {
+      const fp = resolveFieldSkillProfile(record);
+      const shapeName = fp.comboZone === "triangle"
+        ? "삼각 결계"
+        : fp.comboZone === "betweenLine"
+          ? "아군 사슬"
+          : fp.comboZone === "cross"
+            ? "X자 교차"
+            : fp.shape === "ray"
+              ? "직선 관통"
+              : fp.shape === "cone"
+                ? "부채꼴 방사"
+                : fp.shape === "selfCircle"
+                  ? "주변 회전"
+                  : fp.shape === "targetCircle"
+                    ? "원형 범위"
+                    : "단일 타격";
+      return `현장 도형: ${shapeName} (${fp.rangeTiles}칸)`;
+    }
+    return record.animationId
+      ? `연출: ${project.database.battleAnimations.find((entry) => entry.id === record.animationId)?.name || record.animationId}`
+      : "연출 없음";
+  })();
   return { primary, element, states, animation };
 }
 

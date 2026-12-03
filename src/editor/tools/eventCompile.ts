@@ -3,10 +3,17 @@
 // graphic.query 해석은 charsetQuery의 별칭/자유 질의 매처에 위임한다.
 
 import { fixActorPartyConditions, fixVarConditions } from "@/project/eventCommands/commandFieldAliases";
-import { canonicalizeCommandFieldAlias } from "@/project/eventCommands/commandFieldAliases";
+import { canonicalizeCommandFieldAlias, canonicalizeCommandFieldAliases } from "@/project/eventCommands/commandFieldAliases";
 import { sharedFaceFromEventGraphic, sharedFaceForCharset } from "@/project/sharedCharacterFaceResolver";
+import { appearancePrimaryPortrait, findAppearanceForCharset, getCharacterAppearance, resolveEventAppearanceGraphic } from "@/project/characterAppearances";
 import { EASYRPG_RTP_ASSETS, charsetFrameIndex, decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import { CHARSET_ASSETS } from "@/assets/charsetCatalog";
+import { GIANT_BOSS_CHARSET_ASSETS, findGiantBossCharsetAsset } from "@/assets/giantBossCharsets";
+import {
+  GIANT_AIRSHIP_CHARSET_ASSETS,
+  GIANT_AIRSHIP_MAX_CHARACTER_INDEX,
+  isGiantAirshipCharsetTextureKey,
+} from "@/assets/giantAirshipCharsets";
 import { resolveCc0IconAssetUrl } from "@/assets/cc0IconAssets";
 import { interactivePropFrameIndex, interactivePropFromSpriteId } from "@/project/interactiveProps";
 import { reconcileSharedFaceWithCharset as reconcileFaceWithCharset } from "@/project/sharedCharacterFaceResolver";
@@ -19,6 +26,8 @@ import { stripSpeakerEcho } from "@/project/dialogueSpeakerEcho";
 import { readMap } from "@/project/lazyTilesetRead";
 import type { Command, EventPage, EventPageCondition, EventPageGraphic, FaceGraphic, Project } from "@/project/types";
 import { ToolError } from "./types";
+import { validateLowLevelCommandArray } from "./commandArgs";
+import { nestedCommandLists } from "@/project/authoredCommandIndex";
 import type { SimplePage, SimplePageChoice } from "./types";
 
 const PASSIVE_MOVEMENT: EventPage["movement"] = { type: "fixed", speed: 3, frequency: 3 };
@@ -77,6 +86,8 @@ type EventCompileOptions = {
   readonly face?: FaceGraphic | null;
   /** false면 changeFace를 넣지 않음. 기본 true도 매핑된 얼굴만 삽입한다. */
   readonly injectFace?: boolean;
+  /** 프로젝트 컨텍스트(스토어·char-gen-v2 외형 레코드 자동 초상 매핑용). 생략 시 runTool 스코프 프로젝트 사용. */
+  readonly project?: Pick<Project, "database" | "assets">;
 };
 
 type RecordValue = Record<string, unknown>;
@@ -98,6 +109,8 @@ const KNOWN_CHARSET_TEXTURE_KEYS = [
     ...EASYRPG_RTP_ASSETS.flatMap((asset) => (asset.category === "charset" && "textureKey" in asset ? [asset.textureKey] : [])),
     // 번들 차셋 전부(스칼록시·농장 동물 포함). 빠지면 대응표에 행이 있는 닭·소를 place_npc 가 해석하지 못해 거절했다(2026-09-28).
     ...CHARSET_ASSETS.map((asset) => asset.textureKey),
+    ...GIANT_BOSS_CHARSET_ASSETS.map((asset) => asset.textureKey),
+    ...GIANT_AIRSHIP_CHARSET_ASSETS.map((asset) => asset.textureKey),
     ...searchResources("charset", "*").flatMap((result) => {
       const parsed = parseCharsetSearchId(result.id);
       return parsed ? [parsed.textureKey] : [];
@@ -174,12 +187,35 @@ function resolveCharsetGraphicSelection(textureKey: string, characterIndex: numb
   // 보물상자가 나무 문(object1#0)이 됐다(2026-09-27 전수 조사). 검색 결과의 칸을 함께 쓴다.
   const parsed = parseCharsetSearchId(textureKey) ?? searchedCharsetSelection(textureKey);
   const resolvedTextureKey = resolveCharsetTextureKey(textureKey);
-  const resolvedCharacterIndex = parsed && (characterIndex === undefined || characterIndex === 0) ? parsed.characterIndex : characterIndex ?? 0;
+  const rawIndex = parsed && (characterIndex === undefined || characterIndex === 0) ? parsed.characterIndex : characterIndex ?? 0;
+  const resolvedCharacterIndex = isGiantAirshipCharsetTextureKey(resolvedTextureKey)
+    ? Math.min(GIANT_AIRSHIP_MAX_CHARACTER_INDEX, Math.max(0, Math.trunc(rawIndex)))
+    : rawIndex;
   return { textureKey: resolvedTextureKey, characterIndex: resolvedCharacterIndex };
 }
 
 // textureKey + characterIndex → 아래방향 1프레임 그래픽.
-export function charsetGraphic(textureKey: string, characterIndex: number | undefined = 0): EventPageGraphic {
+// 프로젝트에 업로드·스토어·char-gen-v2 로 등록된 charset 에셋이면 KNOWN_CHARSET_TEXTURE_KEYS 를 거치지 않고 uploaded 로 바로 해석한다.
+export function charsetGraphic(
+  textureKey: string,
+  characterIndex: number | undefined = 0,
+  project?: Pick<Project, "assets" | "charsetLabels">,
+): EventPageGraphic {
+  const proj = project ?? scopedGraphicResolveProject;
+  const parsed = parseCharsetSearchId(textureKey);
+  const rawKey = (parsed?.textureKey ?? textureKey).trim();
+  const idx = parsed && (characterIndex === undefined || characterIndex === 0) ? parsed.characterIndex : characterIndex ?? 0;
+  const isUploaded = Boolean(
+    proj?.assets?.uploaded?.[rawKey]?.kind === "charset"
+    || proj?.charsetLabels?.some((label) => label.spriteType === "uploaded" && label.textureKey === rawKey),
+  );
+  if (isUploaded) {
+    return {
+      sprite: { type: "uploaded", id: rawKey },
+      direction: "down",
+      pattern: charsetFrameIndex({ characterIndex: idx, direction: "down", pattern: 1 }),
+    };
+  }
   const graphic = resolveCharsetGraphicSelection(textureKey, characterIndex);
   return {
     sprite: { type: graphic.textureKey.startsWith(HARNESS_CHARACTER_PREFIX) ? "uploaded" : "bundled", id: graphic.textureKey },
@@ -233,7 +269,14 @@ export function resolveGraphicQuery(query: string, pick?: GraphicQueryResolveOpt
       { code: "graphic-not-found" }
     );
   }
-  return charsetGraphic(entry.textureKey, entry.characterIndex);
+  if (entry.spriteType === "uploaded") {
+    return {
+      sprite: { type: "uploaded", id: entry.textureKey },
+      direction: "down",
+      pattern: charsetFrameIndex({ characterIndex: entry.characterIndex, direction: "down", pattern: 1 }),
+    };
+  }
+  return charsetGraphic(entry.textureKey, entry.characterIndex, pick?.project);
 }
 
 /**
@@ -268,13 +311,22 @@ export function resolveGraphic(spec0: GraphicSpec | undefined, pick?: GraphicQue
   // 빈 칸뿐인 지정은 예전처럼 「그림 없음」(생략과 같다) — 도구마다 생략 기본값이 다르므로 그 판단은 graphicSpecArg 를 쓰는 호출자가 한다.
   if ("transparent" in spec || Object.keys(spec).length === 0) return { transparent: true };
   const looseSpec = spec as unknown as Record<string, unknown>;
+  const activeProject = pick?.project ?? scopedGraphicResolveProject;
+  if (typeof looseSpec.appearanceId === "string" && looseSpec.appearanceId.trim() && activeProject) {
+    const appearanceId = looseSpec.appearanceId.trim();
+    if (getCharacterAppearance(activeProject, appearanceId)?.charset) {
+      const dir = looseSpec.direction;
+      const direction = dir === "up" || dir === "down" || dir === "left" || dir === "right" ? dir : "down";
+      return resolveEventAppearanceGraphic(activeProject, { appearanceId, direction });
+    }
+  }
   if ('selectionId' in spec) {
     const selected = parseCharsetSearchId(spec.selectionId);
     if (!selected || selected.characterIndex < 0 || selected.characterIndex > 7) throw new ToolError('selectionId는 칩 검색 결과의 charset:<시트>:<칸>이어야 합니다.', { code: 'graphic-not-found' });
     if (spec.query && !queryNpcGraphics(spec.query, 100, pick?.overrides).some(match => match.entry.textureKey === selected.textureKey && match.entry.characterIndex === selected.characterIndex)) {
       throw new ToolError(`selectionId ${spec.selectionId}는 요청한 외형 '${spec.query}'의 후보가 아닙니다. 같은 검색 결과의 selectionId를 쓰세요.`, { code: 'graphic-selection-mismatch' });
     }
-    return charsetGraphic(selected.textureKey, selected.characterIndex);
+    return charsetGraphic(selected.textureKey, selected.characterIndex, activeProject);
   }
   if ("query" in spec) return resolveGraphicQuery(spec.query, pick);
   // 모델이 textureKey 대신 resourceId·spriteId 로 적는 일이 잦다(같은 칩 id). 별칭으로 받고, 문자열이 아니면 도구 예외 대신 인자 오류로 알린다(2026-10-16 잠금 누수 감사 #12: `input.trim` TypeError).
@@ -287,7 +339,7 @@ export function resolveGraphic(spec0: GraphicSpec | undefined, pick?: GraphicQue
   // 멀티프레임 상호작용 오브젝트 정식 이벤트 그래픽(`iprop:<id>`).
   if (textureKey !== undefined) {
     const trimmedKey = textureKey.trim();
-    const interactiveProp = interactivePropFromSpriteId(trimmedKey, pick?.project ?? scopedGraphicResolveProject);
+    const interactiveProp = interactivePropFromSpriteId(trimmedKey, activeProject);
     if (interactiveProp) {
       return {
         sprite: { type: "bundled", id: trimmedKey },
@@ -303,7 +355,7 @@ export function resolveGraphic(spec0: GraphicSpec | undefined, pick?: GraphicQue
   }
   const fromPattern = sprite && typeof loose.pattern === "number" ? decodeCharsetFrameIndex(loose.pattern).characterIndex : undefined;
   const index = typeof loose.characterIndex === "number" ? loose.characterIndex : fromPattern;
-  const graphic = charsetGraphic(textureKey, index);
+  const graphic = charsetGraphic(textureKey, index, activeProject);
   const direction = loose.direction;
   return sprite && (direction === "up" || direction === "down" || direction === "left" || direction === "right")
     ? { ...graphic, direction, pattern: charsetFrameIndex({ characterIndex: decodeCharsetFrameIndex(graphic.pattern ?? 0).characterIndex, direction, pattern: 1 }) }
@@ -712,20 +764,34 @@ export function compileSimplePage(
         flipHorizontally: false,
       };
     } else {
-      const face = requested === undefined ? sharedFaceFromEventGraphic(graphic)
-        : requested === null ? null
-        : explicitFaceForGraphic(requested, graphic, name, options.warnings);
-      if (face) {
+      const appearanceProject = options.project ?? scopedGraphicResolveProject;
+      const matchedAppearance = requested === undefined && !graphic.transparent && graphic.sprite?.id && appearanceProject
+        ? findAppearanceForCharset(appearanceProject, graphic.sprite.id, decodeCharsetFrameIndex(typeof graphic.pattern === "number" ? graphic.pattern : 0).characterIndex)
+        : undefined;
+      if (matchedAppearance && appearancePrimaryPortrait(matchedAppearance)) {
         faceCommand = {
           kind: "changeFace",
-          resourceId: face.resourceId,
-          position: face.position ?? "left",
-          flipHorizontally: face.flipHorizontally ?? false,
+          appearanceId: matchedAppearance.id,
+          resourceId: "",
+          position: "left",
+          flipHorizontally: false,
         };
-      } else if (requested === undefined) {
-        options.warnings?.push(
-          `NPC '${name}' 공용 얼굴 매핑 없음(미검토·얼굴 없음 포함) — 얼굴을 자동 추정하지 않습니다.`,
-        );
+      } else {
+        const face = requested === undefined ? sharedFaceFromEventGraphic(graphic)
+          : requested === null ? null
+          : explicitFaceForGraphic(requested, graphic, name, options.warnings);
+        if (face) {
+          faceCommand = {
+            kind: "changeFace",
+            resourceId: face.resourceId,
+            position: face.position ?? "left",
+            flipHorizontally: face.flipHorizontally ?? false,
+          };
+        } else if (requested === undefined) {
+          options.warnings?.push(
+            `NPC '${name}' 공용 얼굴 매핑 없음(미검토·얼굴 없음 포함) — 얼굴을 자동 추정하지 않습니다.`,
+          );
+        }
       }
     }
   }
@@ -747,23 +813,46 @@ export function compileSimplePage(
       cancelBehavior: "choice2",
     });
   }
-  commands.push(...normalizeCommands(page.commands, `${path}.commands`, options.warnings));
+  const authored = normalizeCommands(page.commands, `${path}.commands`, options.warnings);
+  // 모양은 얼굴·대사 줄을 끼우기 전에 본다 — 뒤의 이벤트 검사는 끼운 changeFace 만큼 밀린 번호(commands[2])를 말해
+  // 모델이 자기가 보낸 commands[1] 을 찾지 못했다(2026-11-30 상점 NPC). 아직 컴파일 안 한 스크립트는 뒤 검사가 컴파일한 뒤 본다.
+  // 갈래 안 명령의 별칭(shop.stock → itemIds 등)도 먼저 고친다 — 뒤의 이벤트 검사 경로(normalizeEventCommandArrays)가 하던 재귀 보정을
+  // 이른 모양 검사가 앞질러 갈래 안 상점을 반려하지 않게. 정본 명령은 그대로다.
+  canonicalizeCommandFieldAliases(authored);
+  if (!hasScriptCommand(authored)) validateLowLevelCommandArray(`${path}.commands`, authored);
+  commands.push(...authored);
   // 얼굴은 맨 앞 한 번이 아니라 이 인물이 말하는 줄 바로 앞에만 — 내레이션·다른 화자 줄에 이 인물 얼굴이 남지 않게 한다
   // (2026-10-29 마법학교 천문탑: 「망원경 곁에 파란 모자의 여인이…」 내레이션에 교수 흉상이 떴다). 저자가 직접 넣은 changeFace 가 있으면 그 자리를 따른다.
   const placed = faceCommand && !containsCommandKind(commands, "changeFace") ? placeSpeakerFace(commands, name, faceCommand) : commands;
   const priority = options.priority ?? "same";
   const pageName = typeof page.name === "string" && page.name.trim() ? page.name.trim() : name;
+  const giantBoss = !graphic.transparent ? findGiantBossCharsetAsset(graphic.sprite?.id) : undefined;
+  const compiledGraphic: EventPageGraphic = giantBoss
+    ? { ...graphic, scale: graphic.scale ?? 1, scaleMode: graphic.scaleMode ?? "auto" }
+    : graphic;
   return {
     id,
     name: pageName,
     conditions: normalizeConditions(page.conditions, `${path}.conditions`, options.warnings),
-    graphic,
+    graphic: compiledGraphic,
+    ...(giantBoss ? { footprint: giantBoss.footprint, passRows: giantBoss.passRows } : {}),
     trigger: { kind: "action" },
     priority,
     overlapForbidden: priority === "same",
     movement: options.movement ?? DEFAULT_NPC_MOVEMENT,
     commands: placed,
   };
+}
+
+/** 아직 검사 전 명령이라 갈래 칸이 깨져 있을 수 있다(`choices.options:null`·`loop` 의 body 없음) — 그때는 없다고 보고 모양 검사가 그 칸을 짚게 둔다. */
+function hasScriptCommand(commands: readonly unknown[]): boolean {
+  return commands.some((command) => {
+    if (!command || typeof command !== "object") return false;
+    if ((command as { kind?: unknown }).kind === "script") return true;
+    let branches: readonly unknown[] = [];
+    try { branches = nestedCommandLists(command as Command); } catch { branches = []; }
+    return branches.some((branch) => Array.isArray(branch) && hasScriptCommand(branch));
+  });
 }
 
 function containsCommandKind(commands: readonly Command[], kind: Command["kind"]): boolean {

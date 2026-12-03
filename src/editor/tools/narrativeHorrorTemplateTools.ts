@@ -113,7 +113,16 @@ export const scriptCutscenePreset: ToolDefinition = {
       pictureResourceId: { type: "string", description: "memory_opening 스틸 그림 리소스" },
       bgmResourceId: { type: "string", description: "memory_opening 회상 BGM 리소스" },
       focus: { ...COORD_SCHEMA, description: "{x,y} 대사 동안 카메라가 비출 칸(생략 시 카메라 고정)" },
-      trigger: { type: "string", enum: ["action", "auto"], description: "기본: ending_fade=auto, 나머지=action" },
+      trigger: { type: "string", enum: ["action", "auto", "locationEnter", "locationLeave"], description: "기본: ending_fade=auto, locationId/area 있으면 locationEnter, 나머지=action" },
+      locationId: { type: "string", description: "locationEnter/locationLeave 대상 로케이션 ID 또는 이름" },
+      area: {
+        type: "object",
+        description: "locationEnter/locationLeave 구역 자동 생성({x,y,w,h,name?})",
+        properties: { x: { type: "integer" }, y: { type: "integer" }, w: { type: "integer", minimum: 1 }, h: { type: "integer", minimum: 1 }, name: { type: "string" } },
+        required: ["x", "y", "w", "h"],
+        additionalProperties: false,
+      },
+      once: { type: "boolean", description: "한 번만 재생 여부(auto·locationEnter·locationLeave 기본 true)" },
       requiresSwitches: { type: "array", items: { type: "string" }, description: "이 스위치가 모두 켜졌을 때만 재생(예: 마지막 기억의 메멘토)" },
     },
     required: ["mapId", "preset"],
@@ -188,14 +197,22 @@ export const scriptCutscenePreset: ToolDefinition = {
     }
 
     const lint = lintCutsceneBeats(beats);
-    const trigger = args.trigger === "auto" || args.trigger === "action" ? args.trigger : preset === "ending_fade" ? "auto" : "action";
+    const hasAreaTarget = (typeof args.locationId === "string" && args.locationId.trim().length > 0) || (args.area !== undefined && args.area !== null);
+    const trigger = args.trigger === "auto" || args.trigger === "action" || args.trigger === "locationEnter" || args.trigger === "locationLeave"
+      ? args.trigger
+      : hasAreaTarget
+        ? "locationEnter"
+        : preset === "ending_fade" ? "auto" : "action";
+    const once = args.once === false ? false : args.once === true || trigger === "auto" || trigger === "locationEnter" || trigger === "locationLeave";
     const cutsceneArgs: Record<string, unknown> = {
       mapId: map.id,
       beats,
       skippable: args.skippable !== false,
       trigger,
-      // 자동 재생은 한 번만 — 조건이 계속 맞으면 맵에 들어올 때마다(또는 끝나자마자) 다시 돈다.
-      ...(trigger === "auto" ? { once: true } : {}),
+      // 자동/구역 진입 재생은 한 번만 — 조건이 계속 맞으면 맵에 들어올 때마다(또는 구역 재진입마다) 다시 돈다.
+      once,
+      ...(typeof args.locationId === "string" && args.locationId.trim() ? { locationId: args.locationId.trim() } : {}),
+      ...(args.area && typeof args.area === "object" ? { area: args.area } : {}),
       ...(Array.isArray(args.requiresSwitches) ? { requiresSwitches: args.requiresSwitches } : {}),
     };
     if (typeof args.eventId === "string" && args.eventId.trim()) cutsceneArgs.eventId = args.eventId.trim();

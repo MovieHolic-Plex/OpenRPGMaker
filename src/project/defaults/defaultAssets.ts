@@ -4,6 +4,7 @@ import { WORLDMAP_AUTHORING_TEXTURE, WORLDMAP_AUTHORING_ID, createWorldmapAuthor
 import { BEODEUL_CITY_TEXTURE, createBeodeulCityTileset, ensureBeodeulCityReferences, ensureBeodeulCityTileset, beodeulCityBundledReferenceDocuments } from "./beodeulCity";
 import {ensureBeodeulFacilityKits} from './beodeulFacilities';
 import {BEODEUL_ORGANIC_TEXTURE,createBeodeulOrganicTileset,ensureBeodeulOrganicTileset,ensureBeodeulOrganic} from './beodeulOrganic';
+import { ensureBeodeulFantasy } from "./beodeulFantasy";
 import { ensureBeodeulPlaceableObjects, upgradeBeodeulCrateStackGrafts } from "./beodeulPlaceableObjects";
 import {BEODEUL_FORMS_TEXTURE,createBeodeulFormsTileset,ensureBeodeulFormsTileset,ensureBeodeulForms} from './beodeulForms';
 import {BEODEUL_REVIEWED_TEXTURE,createBeodeulReviewedTileset,ensureBeodeulReviewedTileset,ensureBeodeulReviewed} from './beodeulReviewed';
@@ -24,6 +25,10 @@ import { MURIM_WUXIA_TEXTURE, createMurimWuxiaTileset, ensureMurimWuxiaReference
 import { SKY_ISLAND_TEXTURE, createSkyIslandTileset, ensureSkyIslandReferences, ensureSkyIslandTileset, skyIslandBundledReferenceDocuments } from "./skyIsland";
 import { BEODEUL_WAVE_PLACES_TEXTURE, beodeulWavePlacesBundledReferenceDocuments, createBeodeulWavePlacesTileset, ensureBeodeulWavePlacesReferences, ensureBeodeulWavePlacesTileset } from "./beodeulWavePlaces";
 import { STEAMPUNK_CITY_TEXTURE, createSteampunkCityTileset, ensureSteampunkCityReferences, ensureSteampunkCityTileset, steampunkCityBundledReferenceDocuments } from "./steampunkCity";
+import { CYBERPUNK_CITY_TEXTURE, createCyberpunkCityTileset, ensureCyberpunkCityReferences, ensureCyberpunkCityTileset, cyberpunkCityBundledReferenceDocuments } from "./cyberpunkCity";
+import { FARM_VALLEY_TEXTURE, createFarmValleyTileset, ensureFarmValleyReferences, ensureFarmValleyTileset, farmValleyBundledReferenceDocuments } from "./farmValley";
+import { HUNTER_GATE_TEXTURE, createHunterGateTileset, ensureHunterGateReferences, ensureHunterGateTileset, hunterGateBundledReferenceDocuments } from "./hunterGate";
+import { OCCULT_ZOMBIE_TEXTURE, createOccultZombieTileset, ensureOccultZombieReferences, ensureOccultZombieTileset, occultZombieBundledReferenceDocuments } from "./occultZombie";
 import { MODERN_CAMPUS_TEXTURE, createModernCampusTileset, ensureModernCampusReferences, ensureModernCampusTileset, modernCampusBundledReferenceDocuments } from "./modernCampus";
 import { SF_STATION_TEXTURE, createSfStationTileset, ensureSfStationReferences, ensureSfStationTileset, sfStationBundledReferenceDocuments } from "./sfStation";
 import { WASTELAND_RUINS_TEXTURE, createWastelandRuinsTileset, ensureWastelandRuinsReferences, ensureWastelandRuinsTileset, wastelandRuinsBundledReferenceDocuments } from "./wastelandRuins";
@@ -42,6 +47,7 @@ import type { AssetSet, GameMap, PassFlag, ResourceKind, ResourceProfile, Sprite
 import { CC0_ICON_ASSETS } from "@/assets/cc0IconAssets";
 import { CC0_AUDIO_ASSETS } from "@/assets/cc0AudioAssets";
 import { OPRN_BGM_ASSETS } from "@/assets/oprnBgmAssets";
+import { WORLDMAP_BGM_ASSETS } from "@/assets/worldmapBgmAssets";
 import { BUNDLED_EASYRPG_CHARSET_ASSETS, BUNDLED_EASYRPG_CHIPSET_ASSETS, bundledChipsetSheetHeight, bundledChipsetTilesPerRow, bundledChipsetTileSize, bundledEasyRpgTilesetId } from "@/assets/bundled";
 import { EASYRPG_RTP_ASSETS } from "@/assets/easyrpgRtp";
 import { AUTHORABLE_FACESET_FACE_ASSETS, GENERATED_FACESET_FACE_IDS, LEGACY_FACESET_SHEET_IDS } from "@/assets/facesetFaceAssets";
@@ -233,6 +239,10 @@ const REFERENCE_DOCS_WITHOUT_DEFINITION: Readonly<Record<string, () => TilesetRe
   [MURIM_WUXIA_TEXTURE]: murimWuxiaBundledReferenceDocuments,
   [MODERN_CAMPUS_TEXTURE]: modernCampusBundledReferenceDocuments,
   [STEAMPUNK_CITY_TEXTURE]: steampunkCityBundledReferenceDocuments,
+  [CYBERPUNK_CITY_TEXTURE]: cyberpunkCityBundledReferenceDocuments,
+  [FARM_VALLEY_TEXTURE]: farmValleyBundledReferenceDocuments,
+  [HUNTER_GATE_TEXTURE]: hunterGateBundledReferenceDocuments,
+  [OCCULT_ZOMBIE_TEXTURE]: occultZombieBundledReferenceDocuments,
   [SNOW_NORTH_TEXTURE]: snowNorthBundledReferenceDocuments,
   [DESERT_EAST_TEXTURE]: desertEastBundledReferenceDocuments,
   [PREHISTORIC_TEXTURE]: prehistoricBundledReferenceDocuments,
@@ -316,6 +326,7 @@ export function ensureBundledTilesets(project: { tilesets: Record<string, Tilese
         changed = ensureBeodeulReviewed(project.tilesets[id]) || changed;
         changed = ensureBeodeulMassing(project.tilesets[id]) || changed;
         changed = ensureBeodeulOrganic(project.tilesets[id]) || changed;
+        changed = ensureBeodeulFantasy(project.tilesets[id]) || changed;
         changed = ensureBeodeulPlaceableObjects(project.tilesets[id]) || changed;
       }
       // 조선 · 바람의나라풍 (tiledata/joseon-village): 번들 칸 표와 참고문서를 옛 사본에도 맞춘다.
@@ -367,6 +378,23 @@ export function ensureBundledTilesets(project: { tilesets: Record<string, Tilese
       if (asset.textureKey === STEAMPUNK_CITY_TEXTURE) {
         changed = ensureSteampunkCityTileset(project.tilesets[id], project) || changed;
         changed = ensureSteampunkCityReferences(project.tilesets[id]) || changed;
+      }
+      // 사이버펑크 네온 시티 (cyberpunk_city 굽기): 번들 칸 표·`cp-` 부품·참고문서를 옛 사본에도 맞춘다.
+      if (asset.textureKey === CYBERPUNK_CITY_TEXTURE) {
+        changed = ensureCyberpunkCityTileset(project.tilesets[id], project) || changed;
+        changed = ensureCyberpunkCityReferences(project.tilesets[id]) || changed;
+      }
+      if (asset.textureKey === FARM_VALLEY_TEXTURE) {
+        changed = ensureFarmValleyTileset(project.tilesets[id], project) || changed;
+        changed = ensureFarmValleyReferences(project.tilesets[id]) || changed;
+      }
+      if (asset.textureKey === HUNTER_GATE_TEXTURE) {
+        changed = ensureHunterGateTileset(project.tilesets[id], project) || changed;
+        changed = ensureHunterGateReferences(project.tilesets[id]) || changed;
+      }
+      if (asset.textureKey === OCCULT_ZOMBIE_TEXTURE) {
+        changed = ensureOccultZombieTileset(project.tilesets[id], project) || changed;
+        changed = ensureOccultZombieReferences(project.tilesets[id]) || changed;
       }
       // 현대 학교·캠퍼스 (modern_campus 굽기): 번들 칸 표·`mc-` 부품·참고문서(야외 mc-·실내 mci-)를 옛 사본에도 맞춘다(칸 번호는 덧붙이기 전용).
       if (asset.textureKey === MODERN_CAMPUS_TEXTURE) {
@@ -442,12 +470,42 @@ export function removeLegacyRmTileset(project: { maps: Record<string, GameMap>; 
 
 /** removeLegacySpriteReferences 가 이미 깨끗하다고 확인한 공유 항목(타일셋·업로드 자산 객체). */
 const cleanSharedEntries = new WeakSet<object>();
+const LEGACY_SKIP_KEYS = new Set<string>([
+  "lowerTiles", "upperTiles", "lowerTileStacks", "upperTileStacks", "relief", "shadowTiles",
+  ...(EXTRA_LAYER_KEYS as readonly string[]),
+]);
 
-export function removeLegacySpriteReferences(project: unknown): boolean {
+export function removeLegacySpriteReferences(project: unknown, alreadyCleanBaseline?: unknown): boolean {
   let changed = false;
   // 호스트가 저장마다 부른다. 얼린 가지는 호스트가 저장 행에서 읽은 타일셋 본문이다 — 저장될 때 이미 이 복구를
   // 지났고(같은 규칙으로 수렴), 바꿀 수도 없다. 실측(2026-09-28, 팀 호스트 저장 한 번): 문서 순회 1.2s 중 대부분이 여기였다.
   const seen = new WeakSet<object>();
+  // When replacing store.current with a new snapshot that shares unchanged subtrees (database, maps[id],
+  // assets, resourceProfiles, tilesets) by identity with the already-cleaned baseline, skip re-walking them.
+  if (isRecord(project) && isRecord(alreadyCleanBaseline)) {
+    for (const key in project) {
+      if (!Object.prototype.hasOwnProperty.call(project, key)) continue;
+      const val = project[key];
+      const baseVal = alreadyCleanBaseline[key];
+      if (val !== null && typeof val === "object" && val === baseVal) {
+        seen.add(val);
+      }
+    }
+    if (isRecord(project.maps) && isRecord(alreadyCleanBaseline.maps)) {
+      for (const id in project.maps) {
+        if (!Object.prototype.hasOwnProperty.call(project.maps, id)) continue;
+        const m = project.maps[id];
+        if (m !== null && typeof m === "object" && m === alreadyCleanBaseline.maps[id]) seen.add(m);
+      }
+    }
+    if (isRecord(project.database) && isRecord(alreadyCleanBaseline.database)) {
+      for (const key in project.database) {
+        if (!Object.prototype.hasOwnProperty.call(project.database, key)) continue;
+        const t = project.database[key];
+        if (t !== null && typeof t === "object" && t === alreadyCleanBaseline.database[key]) seen.add(t);
+      }
+    }
+  }
 
   // 타일셋·업로드 자산 항목은 스토어·스냅샷·draft 가 객체째 공유하고 제자리에서 고치지 않는다(projectClone 계약).
   // 한 번 깨끗하다고 본 항목은 다시 훑지 않는다. 왜(2026-09-28 실측, 새 프로젝트 149MB): 편집·적용마다 이 청소가
@@ -483,12 +541,14 @@ export function removeLegacySpriteReferences(project: unknown): boolean {
     if (Array.isArray(value)) {
       for (let index = 0; index < value.length; index += 1) {
         const item = value[index];
-        if (typeof item === "string" && isLegacySpriteReference(item)) {
-          value[index] = DEFAULT_EASYRPG_CHARSET_ID;
-          changed = true;
+        if (typeof item === "string") {
+          if (isLegacySpriteReference(item)) {
+            value[index] = DEFAULT_EASYRPG_CHARSET_ID;
+            changed = true;
+          }
           continue;
         }
-        visit(item);
+        if (item !== null && typeof item === "object") visit(item);
       }
       return;
     }
@@ -505,22 +565,25 @@ export function removeLegacySpriteReferences(project: unknown): boolean {
       }
     }
 
-    for (const key of Object.keys(value)) {
+    for (const key in value) {
+      if (!Object.prototype.hasOwnProperty.call(value, key)) continue;
       // Tile grids are number arrays. Walking every cell looking for a sprite id
       // made heavy-project load scan millions of numbers for a match that cannot occur.
-      if (key === "lowerTiles" || key === "upperTiles" || key === "lowerTileStacks" || key === "upperTileStacks") continue;
-      if ((EXTRA_LAYER_KEYS as readonly string[]).includes(key)) continue;
+      if (LEGACY_SKIP_KEYS.has(key)) continue;
       const item = value[key];
       if (isLegacySpriteReference(key)) {
         delete value[key];
         changed = true;
         continue;
       }
-      if (typeof item === "string" && isLegacySpriteReference(item)) {
-        value[key] = DEFAULT_EASYRPG_CHARSET_ID;
-        changed = true;
+      if (typeof item === "string") {
+        if (isLegacySpriteReference(item)) {
+          value[key] = DEFAULT_EASYRPG_CHARSET_ID;
+          changed = true;
+        }
         continue;
       }
+      if (item === null || typeof item !== "object") continue;
       if ((key === "tilesets" || key === "uploaded") && isRecord(item)) {
         visitSharedDictionary(item);
         continue;
@@ -583,6 +646,10 @@ function bundledEasyRpgTilesetBase(asset: (typeof BUNDLED_EASYRPG_CHIPSET_ASSETS
   if (asset.textureKey === SKY_ISLAND_TEXTURE) return createSkyIslandTileset();
   if (asset.textureKey === BEODEUL_WAVE_PLACES_TEXTURE) return createBeodeulWavePlacesTileset();
   if (asset.textureKey === STEAMPUNK_CITY_TEXTURE) return createSteampunkCityTileset();
+  if (asset.textureKey === CYBERPUNK_CITY_TEXTURE) return createCyberpunkCityTileset();
+  if (asset.textureKey === FARM_VALLEY_TEXTURE) return createFarmValleyTileset();
+  if (asset.textureKey === HUNTER_GATE_TEXTURE) return createHunterGateTileset();
+  if (asset.textureKey === OCCULT_ZOMBIE_TEXTURE) return createOccultZombieTileset();
   if (asset.textureKey === MODERN_CAMPUS_TEXTURE) return createModernCampusTileset();
   if (asset.textureKey === SF_STATION_TEXTURE) return createSfStationTileset();
   if (asset.textureKey === WASTELAND_RUINS_TEXTURE) return createWastelandRuinsTileset();
@@ -717,7 +784,7 @@ export function defaultResourceProfiles(): ResourceProfile[] {
       assetId: asset.id,
     });
   }
-  for (const asset of OPRN_BGM_ASSETS) {
+  for (const asset of [...OPRN_BGM_ASSETS, ...WORLDMAP_BGM_ASSETS]) {
     if (seenAssetIds.has(asset.id)) continue;
     seenAssetIds.add(asset.id);
     profiles.push({ kind: asset.kind, name: asset.name, assetId: asset.id });

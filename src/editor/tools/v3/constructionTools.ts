@@ -26,7 +26,7 @@ import { forestCompositionApplies, measureForestArea, plantForestComposition } f
 import { plantBeodeulCanopyArea } from "../beodeulForest";
 import { logConstructionTiles } from "../constructionLog";
 import { BEODEUL_CITY_ID } from "@/project/defaults/beodeulCity";
-import { protectedHouseCells } from "../houseProtection";
+import { demolishHousesInRegion, protectedHouseCells } from "../houseProtection";
 import {
   forestPackingFor,
   forestPlacementPlan,
@@ -64,6 +64,8 @@ import { placePropsOnDraft } from "../placePropsDomain";
 import { type ScatterPacking } from "../placementTools";
 import { rejectOnSceneStage } from "../sceneStageGuard";
 import { activeToolLockRegion, ToolError, type ToolDefinition, type ToolExecResult } from "../types";
+import { featherBeodeulGrassAround } from "../beodeulGrassGrain";
+import { graftBeodeulWaterPalette, matchBeodeulWaterPalette, relayBeodeulWaterSurface } from "../beodeulWater";
 import { coerceInt, coercePoint, coercePointArray, failWithExample } from "../toolArgCoerce";
 import { tilesetGrammarProfile } from "./grammarProfiles";
 import {
@@ -766,9 +768,13 @@ const layPath: ToolDefinition = {
     const gapFailure = roadGapFailure(routed);
     if (gapFailure) throw new ToolError(gapFailure, { code: "path-blocked", mapId: map.id });
     const repair = withWidthCells(routed, filterRoadWidthCells(mask, result.widthCells));
+    const lock = activeToolLockRegion(draft);
+    const lockActive = Boolean(lock && lock.mapId === map.id);
+    const inLockRegion = (x: number, y: number): boolean =>
+      !lockActive || (x >= lock!.x && y >= lock!.y && x < lock!.x + lock!.width && y < lock!.y + lock!.height);
     const painted: Point[] = [];
     for (const cell of repair.cells) {
-      if (!inMapBounds(map, cell.x, cell.y)) continue;
+      if (!inMapBounds(map, cell.x, cell.y) || !inLockRegion(cell.x, cell.y)) continue;
       paintRoadGround(map, tileset, cell.x, cell.y, worldmapAuto ? worldmapAutoTile(map, tileset, body, cell.x, cell.y, repair.cells) : body);
       painted.push(cell);
     }
@@ -780,10 +786,10 @@ const layPath: ToolDefinition = {
           { code: "path-blocked", mapId: map.id }
         );
       }
-      failWithExample("경로가 전부 맵 밖입니다 — points 좌표를 맵 안으로 고치세요", PATH_EXAMPLE);
+      failWithExample("경로가 전부 맵 밖(또는 선택 영역 밖)입니다 — points 좌표를 안으로 고치세요", PATH_EXAMPLE);
     }
-    const reshaped = worldmapAuto ? shapeAllAutotileGroupsAround(map, autotileGroupsForTileset(tileset), painted)
-      : resolveAutotile(autotile, painted, map, (x, y) => mask(x, y) !== "structure");
+    const reshaped = worldmapAuto ? shapeAllAutotileGroupsAround(map, autotileGroupsForTileset(tileset), painted, inLockRegion)
+      : resolveAutotile(autotile, painted, map, (x, y) => inLockRegion(x, y) && mask(x, y) !== "structure");
     const warnings = roadRepairWarnings(repair);
     return withSoftConfirm({
       summary: `${map.name}에 '${group.name}' 길 ${painted.length}칸 — 자연도 ${naturalnessLabel(naturalness)}, 오토타일 재계산 ${reshaped}칸(inner corner 포함).`
@@ -860,7 +866,16 @@ const placeProps: ToolDefinition = {
   },
   run(draft: Project, args: Record<string, unknown>): ToolExecResult {
     const { map, tileset } = requireMapContext(draft, args, PROPS_EXAMPLE);
-    const area = coerceRect(args.area, "area", PROPS_EXAMPLE);
+    let area = coerceRect(args.area, "area", PROPS_EXAMPLE);
+    const lock = activeToolLockRegion(draft);
+    if (lock && lock.mapId === map.id) {
+      const x0 = Math.max(area.x, lock.x), y0 = Math.max(area.y, lock.y);
+      const x1 = Math.min(area.x + area.w, lock.x + lock.width), y1 = Math.min(area.y + area.h, lock.y + lock.height);
+      if (x1 <= x0 || y1 <= y0) {
+        throw new ToolError(`place_props area 가 선택 잠금 영역 (${lock.x},${lock.y}) ${lock.width}×${lock.height} 밖입니다.`, { code: "out-of-lock-region", mapId: map.id });
+      }
+      area = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+    }
     requireRectInMap(map, area, "area", PROPS_EXAMPLE);
     rejectOnSceneStage(map, area, "place_props");
     if (args.trunkVisible !== undefined || args.origins !== undefined) {
@@ -1022,24 +1037,42 @@ function splitReliefLevelCells(map: GameMap, cells: readonly Point[]): { cells: 
   return { cells: kept, skipped: cells.length - kept.length, level: lowest };
 }
 
-const PLAIN_WATER_MATERIAL = /^(물|맑은 물|호수|호수 물|연못|못|물웅덩이|강|강물|개울|운하|water|lake|pond|river)$/iu;
+const PLAIN_WATER_MATERIAL = /^(물|맑은 물|호수|호수 물|연못|못|물웅덩이|강|강물|개울|시내|여울|급류|계곡물|바다|해안|온천|늪|습지|운하|수로|water|lake|pond|river|stream|brook|rapid|sea|ocean|hot\s*spring|swamp|marsh|canal)$/iu;
 /** 던전 물·용암처럼 role 이 water 여도 「물」 한 마디가 가리키지 않는 수역. */
-const NOT_PLAIN_WATER = /던전|dungeon|용암|lava|독|poison|늪|swamp/iu;
+const NOT_PLAIN_WATER = /던전|dungeon|용암|lava|독|poison|늪|swamp|산성|acid|일식|crimson/iu;
 /**
- * 흔한 물 낱말 → 시트의 움직이는 물 오토타일 어휘(animated_terrain 수역). 그것이 없는 시트(버들항)는 그 시트의 보통 물(role water,
- * 던전·용암 아님). 둘 다 없으면 null(라벨 검색으로 간다). 실측(2026-11-25): 버들항에서 「물」·「호수」·「강」이 라벨 검색으로
- * 「버들항 경작지(물 준 흙)」을 골라 영역에 흙밭을 깔았다.
+ * 흔한 물 낱말 → 시트의 움직이는 물 오토타일 어휘(animated_terrain 수역). 그것이 없는 시트(버들항)는
+ * Carbon 12종 자연·분위기 물 팔레트(하늘빛·에메랄드·코발트·샘물·노을·달빛·온천·빙하·이끼늪·별빛·벚꽃·산호바다)와
+ * 256-마스크 둥근 자연 둑(`relayBeodeulWaterSurface`)으로 채우며, 도시 돌벽 운하(`beodeul:water`)는 「운하·수로·버들항 물」일 때만 유지한다.
  */
 function plainWaterMaterialGroup(tileset: TilesetDef, material: unknown): TileGroupMetadata | null {
-  if (typeof material !== "string" || !PLAIN_WATER_MATERIAL.test(material.trim())) return null;
+  if (typeof material !== "string") return null;
+  const trimmed = material.trim();
+  const isBeodeul = tileset.image.type === "bundled" && tileset.image.id === "tex_beodeul_city";
+  const matchedPalette = isBeodeul ? matchBeodeulWaterPalette(trimmed) : undefined;
+  if (!PLAIN_WATER_MATERIAL.test(trimmed) && !matchedPalette) return null;
   const water = (tileset.tileGroups ?? []).filter((group) => group.role === "water");
   const fillable = (group: TileGroupMetadata): boolean => {
     const kind = group.patternGrammar?.kind;
     return !!autotileGroupForVocab(tileset, group) || kind === "autotile_3x3" || kind === "animated_terrain";
   };
-  return water.find((group) => group.patternGrammar?.kind === "animated_terrain")
-    ?? water.find((group) => fillable(group) && !NOT_PLAIN_WATER.test(`${group.id} ${group.name}`))
-    ?? null;
+  const animated = water.find((group) => group.patternGrammar?.kind === "animated_terrain");
+  if (animated) return animated;
+
+  const candidates = water.filter(fillable);
+  const byId = (ids: readonly string[]): TileGroupMetadata | undefined => {
+    for (const id of ids) {
+      const hit = candidates.find((g) => g.id === id);
+      if (hit) return hit;
+    }
+    return undefined;
+  };
+  if (isBeodeul) {
+    // 버들항 12종 자연·분위기 물(fill_region 이 8프레임 Carbon 팔레트 + 2층 256-마스크 자연 둑·깊이 띠로 마감)과 운하 모두 beodeul:water 로 라우팅한다.
+    const baseWater = byId(["beodeul:water"]);
+    if (baseWater) return baseWater;
+  }
+  return candidates.find((group) => !NOT_PLAIN_WATER.test(`${group.id} ${group.name}`)) ?? null;
 }
 
 const fillRegion: ToolDefinition = {
@@ -1127,10 +1160,11 @@ const fillRegion: ToolDefinition = {
     const lockActive = Boolean(lock && lock.mapId === map.id);
     const inLockRegion = (x: number, y: number): boolean =>
       !lockActive || (x >= lock!.x && y >= lock!.y && x < lock!.x + lock!.width && y < lock!.y + lock!.height);
+    const lockedMaskCells = lockActive ? maskCells.filter((c) => inLockRegion(c.x, c.y)) : maskCells;
     const allCells = tileset.mvPack || tileset.autotileGroups?.some(g => g.id === 'worldmap-brush-grass-sea') || (args as { _exactCells?: unknown })._exactCells === true
-      ? maskCells
-      : expandCellsAgainstWalls(draft, map, maskCells).filter((c) => inLockRegion(c.x, c.y));
-    const gapCells = allCells.length - maskCells.length;
+      ? lockedMaskCells
+      : expandCellsAgainstWalls(draft, map, lockedMaskCells).filter((c) => inLockRegion(c.x, c.y));
+    const gapCells = allCells.length - lockedMaskCells.length;
     if (allCells.length === 0) {
       throw new ToolError(
         `shape=${shape} 마스크에 포함될 칸이 없습니다. rect를 키우거나 shape를 확인하세요`,
@@ -1215,6 +1249,29 @@ const fillRegion: ToolDefinition = {
         setLayerTileAt(map, layerNo, cell.y * map.width + cell.x, tile);
       }
     }
+    let appliedWaterPalette: { readonly id: string; readonly ko: string } | undefined;
+    if (group.role === "water" && layerNo === 1 && exit.cells.length > 0 && args._exactCells !== true) {
+      const matTrim = typeof args.material === "string" ? args.material.trim() : "";
+      const isWalledCanal = /^(?:운하|수로|canal|beodeul:water|버들항\s*(?:강·운하\s*)?물)$/iu.test(matTrim);
+      if (group.id === "beodeul:water" && !isWalledCanal && tileset.image.type === "bundled" && tileset.image.id === "tex_beodeul_city") {
+        const mutableTs = Object.isFrozen(tileset) || Object.isFrozen(tileset.passability) ? structuredClone(tileset) : tileset;
+        if (mutableTs !== tileset) {
+          if (Object.isFrozen(draft.tilesets)) draft.tilesets = { ...draft.tilesets, [map.tilesetId]: mutableTs };
+          else draft.tilesets[map.tilesetId] = mutableTs;
+        }
+        const palette = matchBeodeulWaterPalette(matTrim);
+        const paletteTile = palette ? graftBeodeulWaterPalette(mutableTs, palette.id) : undefined;
+        const bodyTile = paletteTile ?? mutableTs.autotileGroups?.find((g) => g.id === "beodeul_canal_lake_47")?.variantMap?.["255"];
+        if (bodyTile !== undefined) {
+          for (const cell of exit.cells) {
+            setLayerTileAt(map, 1, cell.y * map.width + cell.x, bodyTile);
+          }
+          if (palette && paletteTile !== undefined) appliedWaterPalette = { id: palette.id, ko: palette.ko };
+          relayBeodeulWaterSurface(map, mutableTs, (map.width * 131 + map.height * 17) | 0, lock);
+        }
+        featherBeodeulGrassAround(draft, map, rect, { margin: 4, lock });
+      }
+    }
     const mutatedCells = changedLayerCells(map, before);
     compactMapLayers(map);
     const skippedAll = [...structure.skipped, ...events.skipped, ...filtered.skipped];
@@ -1233,8 +1290,9 @@ const fillRegion: ToolDefinition = {
         ? [`시작 위치 (${draft.startPos.x},${draft.startPos.y})가 사방으로 막혀 밖으로 나가는 통로 ${exit.corridor.length}칸((${exit.corridor[0].x},${exit.corridor[0].y})~(${exit.corridor[exit.corridor.length - 1].x},${exit.corridor[exit.corridor.length - 1].y}))을 비워 두었습니다`]
         : []),
     ];
+    const fillLabel = appliedWaterPalette ? appliedWaterPalette.ko : group.name;
     return withSoftConfirm({
-      summary: `${map.name} (${rect.x},${rect.y}) ${rect.w}×${rect.h}${shapeNote}을 '${group.name}'로 ${mutatedCells > 0 ? "채움" : "변경 없음"} — ${exit.cells.length}/${maskCells.length}칸${gapNote}, 실제 변경 ${mutatedCells}칸, 오토타일 재계산 ${reshaped + neighborsReshaped}칸${skipNote}${upperNote}${exitNote}.`,
+      summary: `${map.name} (${rect.x},${rect.y}) ${rect.w}×${rect.h}${shapeNote}을 '${fillLabel}'로 ${mutatedCells > 0 ? "채움" : "변경 없음"} — ${exit.cells.length}/${maskCells.length}칸${gapNote}, 실제 변경 ${mutatedCells}칸, 오토타일 재계산 ${reshaped + neighborsReshaped}칸${skipNote}${upperNote}${exitNote}.`,
       ...(warnings.length > 0 ? { warnings } : {}),
       data: {
         filled: exit.cells.length,
@@ -1246,6 +1304,7 @@ const fillRegion: ToolDefinition = {
         shape,
         reshaped: reshaped + neighborsReshaped,
         groupId: group.id,
+        ...(appliedWaterPalette ? { waterPalette: appliedWaterPalette.id } : {}),
         layer: requestedLayer,
         effectiveLayer: toolLayerLabel(layerNo),
         upperCleared,
@@ -1293,8 +1352,8 @@ interface MarketErasePlan {
   readonly upperTo?: number;
 }
 
-// 셀별 계획: 시장 타일이 있는 레이어만 비운다(lower는 잔디 복원). 집 키트 레이어는 계획에서 제외.
-function planMarketErase(map: GameMap, cells: readonly Point[], layer: "both" | "lower" | "upper"): MarketErasePlan[] {
+// 셀별 계획: 시장 타일이 있는 레이어만 비운다(lower는 맵의 기본 바닥으로 복원). 집 키트 레이어는 계획에서 제외.
+function planMarketErase(map: GameMap, cells: readonly Point[], layer: "both" | "lower" | "upper", restoreLower: number = TILE.GRASS): MarketErasePlan[] {
   const plans: MarketErasePlan[] = [];
   for (const cell of cells) {
     const index = cell.y * map.width + cell.x;
@@ -1305,7 +1364,7 @@ function planMarketErase(map: GameMap, cells: readonly Point[], layer: "both" | 
     if (!clearLower && !clearUpper) continue;
     plans.push({
       cell,
-      ...(clearLower ? { lowerTo: TILE.GRASS } : {}),
+      ...(clearLower ? { lowerTo: restoreLower } : {}),
       ...(clearUpper ? { upperTo: TILE.EMPTY } : {}),
     });
   }
@@ -1440,6 +1499,10 @@ const tileErase: ToolDefinition = {
         enum: ["all", "market"],
         description: "기본 all(rect 전체 비움). market=시장/상점 데크만 철거하고 집·흙길·잔디는 보존",
       },
+      includeHouses: {
+        type: "boolean",
+        description: "드래그로 선택한 영역 안의 기존 완성 집(layoutPlan/structurePlacements 보호 영역 포함)을 철거하고 바닥으로 복원할 때 true. 선택 영역 밖에서는 사용할 수 없다. 철거된 집에 기존 실내 이동 이벤트가 연결돼 있으면 data.preservedDoorTransfers 로 돌려준다.",
+      },
     },
     required: ["mapId", "rect"],
   },
@@ -1451,13 +1514,31 @@ const tileErase: ToolDefinition = {
       failWithExample(`layer는 ${ERASE_LAYER_ENUM.join("/")} 중 하나여야 합니다(1=lower, 3=upper)`, ERASE_EXAMPLE);
     }
     const kind = coerceEraseKind(args.kind);
-    const allCells = cellsInRect(map, rect);
+    const includeHouses = args.includeHouses === true;
+    const lock = activeToolLockRegion(draft);
+    const lockActive = Boolean(lock && lock.mapId === map.id);
+    const inLockRegion = (x: number, y: number): boolean =>
+      !lockActive || (x >= lock!.x && y >= lock!.y && x < lock!.x + lock!.width && y < lock!.y + lock!.height);
+    if (includeHouses && (!lock || lock.mapId !== map.id)) {
+      throw new ToolError("includeHouses:true 는 드래그로 선택한 영역 안에서만 기존 집을 철거할 수 있습니다.", { code: "protected-house-write", mapId: map.id });
+    }
+    if (includeHouses && layer !== "both" && layer !== "all") {
+      throw new ToolError("includeHouses:true 로 기존 집을 철거할 때는 layer:\"both\"(기본값)로 전체 층을 정리해야 합니다.", { code: "protected-house-write", mapId: map.id });
+    }
+    const rawCells = cellsInRect(map, rect);
+    const allCells = lockActive ? rawCells.filter((c) => inLockRegion(c.x, c.y)) : rawCells;
+    if (lockActive && allCells.length === 0) {
+      throw new ToolError(`tile_erase rect 가 선택 잠금 영역 (${lock!.x},${lock!.y}) ${lock!.width}×${lock!.height} 밖입니다.`, { code: "out-of-lock-region", mapId: map.id });
+    }
     if (kind === "market") {
       const marketLayer = layer === "all" ? "both" : layer;
       if (marketLayer !== "both" && marketLayer !== "lower" && marketLayer !== "upper") {
         failWithExample("kind=market 은 layer both/lower/upper 만 받습니다", ERASE_MARKET_EXAMPLE);
       }
-      const plans = planMarketErase(map, allCells, marketLayer);
+      const marketRestore = (() => {
+        try { return baseGroundTile(map, rect, tileset); } catch { return TILE.GRASS; }
+      })();
+      const plans = planMarketErase(map, allCells, marketLayer, marketRestore);
       const planByKey = new Map(plans.map((plan) => [pointKey(plan.cell), plan] as const));
       const filtered = filterPassageProtectedCells(draft, map, plans.map((plan) => plan.cell), (cell) => {
         const plan = planByKey.get(pointKey(cell));
@@ -1479,6 +1560,14 @@ const tileErase: ToolDefinition = {
         },
       };
     }
+    const demolishedReport = includeHouses && lock ? demolishHousesInRegion(draft, map, rect, lock) : null;
+    const eraseTargetCells = (() => {
+      if (!demolishedReport || demolishedReport.cells.length === 0) return allCells;
+      const merged = new Map<string, Point>();
+      for (const c of allCells) merged.set(pointKey(c), c);
+      for (const c of demolishedReport.cells) merged.set(pointKey(c), c);
+      return [...merged.values()];
+    })();
     const scope = eraseScope(layer);
     const groundTile = scope.ground ? baseGroundTile(map, rect, tileset) : null;
     const eraseCell = (cell: Point): void => {
@@ -1486,8 +1575,12 @@ const tileErase: ToolDefinition = {
       if (groundTile !== null) map.lowerTiles[index] = worldmapEraseTile(tileset, map.lowerTiles[index]!) ?? groundTile;
       for (const no of scope.layers) setLayerTileAt(map, no, index, TILE.EMPTY);
       if (scope.shadow) setShadowAt(map, index, 0);
+      if (demolishedReport && demolishedReport.demolished.length > 0) {
+        if (map.lowerTileStacks) delete map.lowerTileStacks[index];
+        if (map.upperTileStacks) delete map.upperTileStacks[index];
+      }
     };
-    const filtered = filterPassageProtectedCells(draft, map, allCells, eraseCell);
+    const filtered = filterPassageProtectedCells(draft, map, eraseTargetCells, eraseCell);
     let cleared = 0;
     for (const cell of filtered.cells) {
       eraseCell(cell);
@@ -1495,12 +1588,28 @@ const tileErase: ToolDefinition = {
     }
     // MV 팩: 지운 자리 둘레의 울타리·차선·흙 가장자리를 다시 맞춘다(지운 끝이 끊긴 모양으로 남지 않게).
     const reshaped = tileset?.mvPack || tileset?.autotileGroups?.some(group => group.id.startsWith('worldmap-brush-'))
-      ? shapeAllAutotileGroupsAround(map, autotileGroupsForTileset(tileset), filtered.cells) : 0;
+      ? shapeAllAutotileGroupsAround(map, autotileGroupsForTileset(tileset), filtered.cells, inLockRegion) : 0;
     compactMapLayers(map);
+    const houseNote = demolishedReport && demolishedReport.demolished.length > 0
+      ? ` · 기존 집 ${demolishedReport.demolished.length}채 철거(${demolishedReport.demolished.map((h) => h.label).join(", ")})`
+      : "";
+    const doorNote = demolishedReport && demolishedReport.preservedDoorTransfers.length > 0
+      ? ` · 기존 실내 연결 보존됨: ${demolishedReport.preservedDoorTransfers.map((d) => `${d.eventName}[${d.eventId}]@(${d.x},${d.y})→${d.targetMapId}`).join(", ")} — 새 건물의 입구 문에 이 실내 연결을 재연결하세요`
+      : "";
     return {
-      summary: `${map.name} (${rect.x},${rect.y}) ${rect.w}×${rect.h} 정리(${layer}) — ${cleared}/${allCells.length}칸${groundTile === null ? "" : `, 하위는 기본 바닥 ${groundTile} 복원`}${filtered.skipped.length > 0 ? `, 보호 ${filtered.skipped.length}칸 제외` : ""}.`,
+      summary: `${map.name} (${rect.x},${rect.y}) ${rect.w}×${rect.h} 정리(${layer}) — ${cleared}/${eraseTargetCells.length}칸${groundTile === null ? "" : `, 하위는 기본 바닥 ${groundTile} 복원`}${houseNote}${doorNote}${filtered.skipped.length > 0 ? `, 보호 ${filtered.skipped.length}칸 제외` : ""}.`,
       warnings: protectedSkipWarnings(filtered.skipped),
-      data: { cleared, requested: allCells.length, skipped: filtered.skipped.length, layer, kind, groundTile, ...(reshaped ? { reshaped } : {}) },
+      data: {
+        cleared,
+        requested: eraseTargetCells.length,
+        skipped: filtered.skipped.length,
+        layer,
+        kind,
+        groundTile,
+        ...(reshaped ? { reshaped } : {}),
+        ...(demolishedReport && demolishedReport.demolished.length > 0 ? { demolishedHouses: demolishedReport.demolished } : {}),
+        ...(demolishedReport && demolishedReport.preservedDoorTransfers.length > 0 ? { preservedDoorTransfers: demolishedReport.preservedDoorTransfers } : {}),
+      },
     };
   },
 };

@@ -15,14 +15,14 @@ import { currentAgentEditorIdentity, currentHumanEditorIdentity } from "@/projec
 import { combineDiffs, recordProjectCommit, recordProjectCommitFireAndForget, resetManualProjectCommitBaseline, summaryForDiff, type CommitLogInput, type CommitRow } from "@/project/projectCommitLog";
 import { store } from "@/project/store";
 import { canWriteTeamProject, TEAM_READ_ONLY_WRITE_MESSAGE } from "@/project/teamAccess";
-import { jsonContentDigest, withContentDigestEpoch } from "@/project/persistence/core/contentDigest";
+import { createContentDigestEpoch, jsonContentDigest, withContentDigestEpoch, type ContentDigestEpoch } from "@/project/persistence/core/contentDigest";
 import { AuthoredProjectBaseline, projectIdentityDigest, type ProjectIdentitySource } from "@/project/authoredProjectBaseline";
 import type { ChangeSummary, Project } from "@/project/types";
 import { reconcileReviewedWorldForApply } from "@/project/world";
 import { commitChangeset, summarizeChanges } from "./changeset";
 import { warmRoundtripCheck } from "@/project/lint/projectLint";
 import { runTool } from "./toolRunner";
-import { ToolError, type ToolContext, type ToolResult } from "./types";
+import { ToolError, type ToolContext, type ToolLockRegion, type ToolResult } from "./types";
 import { assertHouseProtection, captureHouseProtection } from "./houseProtection";
 import type { EditActivityField, EditActivityOrigin } from "@/editor/editActivityLog";
 import type { ProjectChangeAnnotation } from "@/project/store";
@@ -63,19 +63,40 @@ function applyAnnotation(
   return { label, origin, ...(fields.length > 0 ? { fields } : {}), ...(reason ? { reason } : {}) };
 }
 
-const MAP_ONLY_WRITE_TOOLS = new Set([
+export const MAP_ONLY_WRITE_TOOLS = new Set([
   "paint_tiles",
   // MZ 4층 블록·그림자 — mapId 한 맵의 칸만 쓴다(맵 스냅샷이 2·4층·그림자까지 담는다).
   "stamp_layer_block",
   "paint_shadow",
   "sculpt_relief",
   "design_terrain", "lay_terrain_road", "place_terrain_ramp",
+  "repair_terrain", "polish_terrain",
+  "place_terrain_house", "resize_terrain_house_roof",
   "paint_road",
+  "lay_path",
+  "fill_region",
+  "fill_region_wfc",
+  "tile_erase",
+  "furnish_outdoor_area",
+  "lay_beodeul_grass",
+  "harmonize_beodeul_daylight",
   "build_house",
   "clear_region",
   "clear_map",
   "set_map_properties",
+  "set_encounter_table",
+  "set_lighting_volume",
+  "set_scene_mood",
   "place_npc",
+  "place_chest",
+  "place_storage_chest",
+  "place_savepoint",
+  "place_trap",
+  "place_battle_blocker",
+  "place_field_enemy",
+  "place_examine_hotspots",
+  "place_search_containers",
+  "place_interactive_props",
   "upsert_event",
   "patch_event_page",
   "add_event_page",
@@ -248,11 +269,11 @@ function worldContent(project: Project): string {
  */
 interface IdentityMemo { content?: string; authored?: string; complete?: string }
 let identityScope: WeakMap<Project, IdentityMemo> | null = null;
-function withIdentityScope<T>(run: () => T): T {
+function withIdentityScope<T>(run: () => T, epoch?: ContentDigestEpoch): T {
   if (identityScope) return run();
   identityScope = new WeakMap();
   // 같은 구간 안에서는 요약의 노드 대조도 한 번만 한다(contentDigest.withContentDigestEpoch). 구간 안에서는 값을 고치지 않는다.
-  try { return withContentDigestEpoch(run); } finally { identityScope = null; }
+  try { return withContentDigestEpoch(run, epoch); } finally { identityScope = null; }
 }
 function memoOf(project: Project): IdentityMemo | null {
   if (!identityScope) return null;
@@ -359,11 +380,15 @@ export interface ApplyProposedProjectOptions {
    * 사람이 다른 맵을 고쳤거나 다른 맵의 AI 실행이 먼저 반영돼도 이 실행의 체크포인트가 죽지 않게 한다.
    */
   readonly rebase?: { readonly lineage: Project };
+  /** Caller guarantees `proposed` is a freshly constructed unshared snapshot not mutated after apply. */
+  readonly ownedProposal?: boolean;
   /**
    * 적용 뒤 화면을 그 맵으로 데려갈까. 기본 "visible-only". "visible-only" 는 보고 있는 맵일 때만 강조·재생하고
    * 맵을 바꾸거나 카메라를 옮기지 않는다 — 다른 맵에서 도는 백그라운드 실행이 사용자를 끌고 다니지 않게.
    */
   readonly focus?: "follow" | "visible-only";
+  /** 드래그 선택 영역 작업의 쓰기 범위. 이 영역 안의 기존 집이 소유권 메타데이터까지 정상 철거·교체된 경우 집 보호 예외를 적용한다. */
+  readonly lockRegion?: ToolLockRegion | null;
 }
 
 export type ApplyProposedProjectResult =
@@ -412,6 +437,7 @@ export async function applyProposedProject(
   // 첫 권위 검사부터 마지막 권위 검사까지는 await 도 외부 콜백도 없는 한 동기 구간이다. 그 안에서만 같은 객체
   // (before = 스토어의 현재 프로젝트)의 정체성 문자열을 한 번 만들어 두 검사가 나눠 쓴다 — 예전에는 마지막 검사가
   // 구간 밖이라 수 MB 직렬화를 한 번 더 돌렸다(2026-09-23 실측, 체크포인트마다 0.5 s). 구간은 교체 전에 닫힌다.
+  const digestEpoch = createContentDigestEpoch();
   const prepared = withIdentityScope((): ApplyProposedProjectResult | PreparedApply => {
     let authorityBase = options.base;
     let authorityBaseline = options.baseline;
@@ -486,7 +512,13 @@ export async function applyProposedProject(
     // A detached preview may predate human edits or newly accepted houses.
     // Capture the live baseline at application, before any history or store writes.
     try {
-      assertHouseProtection(captureHouseProtection(before), appliedProject, []);
+      assertHouseProtection(
+        captureHouseProtection(before),
+        appliedProject,
+        [],
+        undefined,
+        options.lockRegion ? { allowedDemolishRegion: options.lockRegion } : undefined,
+      );
     } catch (error) {
       if (!(error instanceof ToolError)) throw error;
       const issue = error.mapId ? `[${error.mapId}] ${error.message}` : error.message;
@@ -526,7 +558,7 @@ export async function applyProposedProject(
       return { ok: false, reason: "stale-base", issue: "기준 프로젝트가 변경되었습니다. 최신 편집을 기준으로 다시 요청해주세요." };
     }
     return { appliedProject, diff, change, preservedCells, ...(merge ? { merge } : {}) };
-  });
+  }, digestEpoch);
   if ("ok" in prepared) return prepared;
   const { appliedProject, diff, change, merge, preservedCells } = prepared;
   if (!options.skipSnapshot) recordProjectSnapshot(options.snapshotLabel, options.snapshotMapId);
@@ -543,10 +575,10 @@ export async function applyProposedProject(
     : mapCellApply(before, appliedProject, options.snapshotMapId ?? null);
   const commitProject = options.resetProject === true
     ? store.replaceProject(appliedProject, { ...change, projectSwitch: false }, onApplied)
-    : store.replace(appliedProject, { change, onApplied, ...(renderCells ? { renderCells } : {}) });
-  if (!options.operation?.signal.aborted) focusAcceptedAgentChanges(before, appliedProject, { follow: options.focus === "follow" });
+    : store.replace(appliedProject, { change, onApplied, digestEpoch, ...(options.ownedProposal ? { ownedIncoming: true } : {}), ...(renderCells ? { renderCells } : {}) });
+  if (!options.operation?.signal.aborted) focusAcceptedAgentChanges(before, commitProject, { follow: options.focus === "follow" });
   const commitInput: CommitLogInput = {
-    project: appliedProject,
+    project: commitProject,
     identity: currentAgentEditorIdentity(options.agentName ?? loadAiConfig().model),
     reviewStatus: options.reviewStatus ?? "approved",
     summary: options.summary,

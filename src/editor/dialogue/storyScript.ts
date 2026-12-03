@@ -248,6 +248,40 @@ function directionFor(command: Command, names: Names, mapId: string | undefined,
       const who = command.target === "player" ? "주인공" : moveTargetName(command.target.eventId, mapId, names);
       return { k: "dir", text: `${who} ${EMOTE_LABELS[command.emote] ?? command.emote}` };
     }
+    case "floatingText": {
+      const body = command.text.trim();
+      return body ? { k: "dir", text: `머리 위 문구: ${body}` } : null;
+    }
+    case "speechBubble": {
+      const body = command.text.trim();
+      return body ? { k: "dir", text: `말풍선: ${body}` } : null;
+    }
+    case "readDocument": {
+      const title = command.title.trim();
+      return title ? { k: "dir", text: `문서 열람: ${title}` } : null;
+    }
+    case "locationBanner": {
+      const title = command.title.trim();
+      return title ? { k: "dir", text: `장소 배너: ${title}` } : null;
+    }
+    case "inspectHotspot": {
+      const title = command.title.trim();
+      return title ? { k: "dir", text: `포인트 조사: ${title}` } : null;
+    }
+    case "combinationLock":
+      return { k: "dir", text: `자물쇠 퍼즐 (${command.answer})` };
+    case "toastNotification": {
+      const title = command.title.trim();
+      return title ? { k: "dir", text: `알림 토스트: ${title}` } : null;
+    }
+    case "bossIntroCard": {
+      const title = command.title.trim();
+      return title ? { k: "dir", text: `등장 컷인: ${title}` } : null;
+    }
+    case "scrollingText": {
+      const heading = command.heading?.trim();
+      return { k: "dir", text: heading ? `서사 스크롤: ${heading}` : "서사 스크롤" };
+    }
     case "changeItem": {
       const amount = typeof command.amount === "number" ? command.amount : 1;
       if (command.op === "-=") return { k: "dir", text: `${names.itemName(command.itemId)} 건넴` };

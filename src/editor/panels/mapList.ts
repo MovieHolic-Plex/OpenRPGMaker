@@ -1,6 +1,6 @@
 import { conversationScopeKey } from "@/ai/conversationStore";
 import { addMapFolder, duplicateMap, moveMapInTree, moveMapsInTree, renameMap, setStartMap } from "@/editor/actions";
-import { startAiThread, viewedAiThreadState } from "@/editor/aiAssistantBridge";
+import { viewedAiThreadState } from "@/editor/aiAssistantBridge";
 import { aiThreadList, type ThreadFreshness, type ThreadListSnapshot, type ThreadRow } from "@/editor/aiThreadList";
 import { mapFreshnessFor } from "@/editor/aiThreadSeen";
 import { clearMapDissolveVeil } from "@/editor/mapDissolveVeil";
@@ -20,7 +20,7 @@ import { openMapPropertiesDialog } from "@/editor/panels/mapPropertiesDialog";
 import { openMapShiftDialog } from "@/editor/panels/mapShiftDialog";
 import { scrollWithinScroller } from "@/editor/panels/eventEditor/scrollIntoNearestScroller";
 import { collectMapInspection, type MapInspection } from "@/project/mapInspection";
-import { collectMapLinkStats } from "@/project/mapLinkStats";
+import { collectMapLinkStats, mapOutgoingTransferSignature } from "@/project/mapLinkStats";
 import {
   canReparentMap,
   findParentMapId,
@@ -40,11 +40,17 @@ import { clearChildren, el } from "@/util/dom";
 import { isMapPanelCollapsed, setMapPanelCollapsed, toggleMapPanelCollapsed } from "@/editor/workspace/mapPanelSection";
 import {
   highestMapThreadBadge,
-  notifyThreadSearchChange,
   renderThreadRow,
   THREAD_STATE_BADGE_TEXT,
   threadTitleMatches,
 } from "./threadRows";
+import {
+  isThreadPopoverOpenFor,
+  rebindThreadPopoverAnchor,
+  resetThreadPopoverForTests,
+  subscribeThreadPopoverChange,
+  toggleThreadPopover,
+} from "./threadPopover";
 
 type RenderNodeContext = {
   readonly activeId: string;
@@ -105,7 +111,25 @@ let draggingMapId: MapId | null = null;
 let draggingMapIds: MapId[] = [];
 let renamingMapId: MapId | null = null;
 const selectedMapIds = new Set<MapId>();
-const expandedThreadMaps = new Set<MapId>();
+let threadPopoverWatch = false;
+
+function syncThreadCountButtons(): void {
+  const container = currentMapListContainer;
+  if (!container?.isConnected) return;
+  const prefix = "map-thread-count-";
+  for (const button of container.querySelectorAll<HTMLButtonElement>(`button[data-testid^="${prefix}"]`)) {
+    const mapId = button.dataset.testid!.slice(prefix.length);
+    const open = isThreadPopoverOpenFor({ kind: "map", mapId, label: "" });
+    button.classList.toggle("is-open", open);
+    button.setAttribute("aria-expanded", String(open));
+  }
+}
+
+function ensureThreadPopoverWatch(): void {
+  if (threadPopoverWatch) return;
+  threadPopoverWatch = true;
+  subscribeThreadPopoverChange(syncThreadCountButtons);
+}
 let lastClickedMapId: MapId | null = null;
 const EMPTY_THREAD_SNAPSHOT: ThreadListSnapshot = { gameWide: [], byMap: new Map(), echoes: new Map() };
 
@@ -140,6 +164,102 @@ function mapThreadBadgeElements(
 // Navigation notifies editor-state subscribers synchronously. Track the actual
 // container render so subscribed panes and standalone switchers both refresh once.
 const mapListRenderVersions = new WeakMap<HTMLElement, number>();
+const mapListLastScrolledActiveId = new WeakMap<HTMLElement, string>();
+const mapListScrollTop = new WeakMap<HTMLElement, number>();
+const mapListRevealFrames = new WeakMap<HTMLElement, number>();
+
+const mapRowTransferSignatures = new WeakMap<HTMLElement, string>();
+
+/**
+ * 이미 그려진 맵 트리에서 현재 활성 맵(currentMapId)만 바뀐 경우 36+개 행과 썸네일 캔버스를
+ * 통째로 허물고 다시 짓지 않고 활성 클래스·aria-selected·tabindex 만 제자리에서 옮긴다.
+ */
+export function syncMountedMapListActiveSelection(container: HTMLElement | null = currentMapListContainer): boolean {
+  if (!container || !container.isConnected) return false;
+  if (renamingMapId !== null || currentMapListVariant !== "panel") return false;
+  const tree = container.querySelector<HTMLElement>('[data-testid="map-tree-list"]');
+  if (!tree) return false;
+  const project = store.getCurrent();
+  const activeId = editorState.get().currentMapId ?? project.startMapId;
+  const targetTestId = `map-tree-node-${activeId}`;
+  const rows = tree.querySelectorAll<HTMLElement>(".map-item");
+  let nextRow: HTMLElement | null = null;
+  for (const row of rows) {
+    if (row.dataset.testid === targetTestId) {
+      nextRow = row;
+      break;
+    }
+  }
+  if (!nextRow) return false;
+  // 접힌 부모 맵을 클릭해 펼쳐야 하는 경우는 자식 행을 그려야 하므로 전체 렌더로 넘긴다.
+  // 리프 행의 숨은 토글·닫힌 대화 팝오버 버튼이 아닌 행 자체의 aria-expanded 만 본다.
+  if (nextRow.getAttribute("aria-expanded") === "false" && !collapsedMapIds.has(activeId)) return false;
+  for (const row of rows) {
+    const id = row.dataset.testid?.replace("map-tree-node-", "") ?? "";
+    const isActive = id === activeId;
+    const isMulti = selectedMapIds.has(id);
+    row.classList.toggle("active", isActive);
+    row.classList.toggle("is-multi-selected", isMulti);
+    row.setAttribute("aria-selected", String(isActive || isMulti));
+    row.setAttribute("tabindex", isActive ? "0" : "-1");
+  }
+  mapListRenderVersions.set(container, (mapListRenderVersions.get(container) ?? 0) + 1);
+  if (mapListLastScrolledActiveId.get(container) !== activeId) {
+    mapListLastScrolledActiveId.set(container, activeId);
+    scrollWithinScroller(nextRow, tree, "nearest");
+  }
+  return true;
+}
+
+/**
+ * 단일 맵의 이벤트 추가/삭제(상호작용 프롭 배치·Undo 등) 시 36+개 행과 썸네일을 통째로 다시
+ * 그리지 않고 대상 맵 행의 메타 줄(크기·이벤트 수·문 수)만 제자리에서 갱신한다.
+ */
+export function syncMountedMapRowMeta(mapId: MapId, container: HTMLElement | null = currentMapListContainer): boolean {
+  if (!container || !container.isConnected) return false;
+  if (renamingMapId !== null || currentMapListVariant !== "panel" || mapFilterFacet !== "all") return false;
+  const tree = container.querySelector<HTMLElement>('[data-testid="map-tree-list"]');
+  if (!tree) return false;
+  const project = store.getCurrent();
+  const map = project.maps[mapId];
+  if (!map) return false;
+  const targetTestId = `map-tree-node-${mapId}`;
+  let row: HTMLElement | null = null;
+  for (const item of tree.querySelectorAll<HTMLElement>(".map-item")) {
+    if (item.dataset.testid === targetTestId) {
+      row = item;
+      break;
+    }
+  }
+  if (!row) return false;
+  const nextTransferSig = mapOutgoingTransferSignature(mapId, map.events);
+  const prevTransferSig = mapRowTransferSignatures.get(row);
+  // 이동(transfer) 대상이 바뀌었으면 대상 맵의 들어오는 문 수·미연결 경고도 바뀌므로 전체 재렌더로 넘긴다.
+  if (prevTransferSig === undefined || prevTransferSig !== nextTransferSig) return false;
+  const meta = row.querySelector<HTMLElement>(".map-tree-meta");
+  if (!meta) return false;
+  const links = collectMapLinkStats(project, mapId);
+  const isUnlinked = links.playLinkCount === 0;
+  const metaBits = [
+    `${map.width}×${map.height}`,
+    `이벤트 ${map.events.length}개`,
+  ];
+  if ((map.encounterRate ?? 0) > 0 || (map.troopIds?.length ?? 0) > 0) metaBits.push("인카운터");
+  metaBits.push(`문 ${links.outgoingTransfers}개`);
+  meta.replaceWith(el("span", {
+    class: "map-tree-meta" + (isUnlinked ? " is-unlinked" : ""),
+    children: metaBits.flatMap((bit, index) => (index === 0 ? [bit] : [" · ", bit])),
+    attrs: {
+      title: isUnlinked
+        ? "이 맵으로 들어오거나 나가는 이동이 없습니다. 트리 계층만으로는 문이 생기지 않습니다."
+        : `나가는 이동 ${links.outgoingTransfers} · 들어오는 이동 ${links.incomingTransfers} · 연결 ${links.connections}`,
+    },
+  }));
+  return true;
+}
+
+/** 방향 C: 「맵」 머리의 검색 단추가 왼쪽 열 검색칸을 여닫는다(aiSidebarWorkspace 가 듣는다). */
+export const LEFT_MAP_SEARCH_TOGGLE_EVENT = "oprn:left-map-search-toggle";
 
 export function renderMapList(container: HTMLElement, options?: MapListOptions): void {
   currentMapListContainer = container;
@@ -154,6 +274,7 @@ export function renderMapList(container: HTMLElement, options?: MapListOptions):
     lastExpandedMapId = activeId;
   }
   const isBasic = currentMapListVariant !== "panel";
+  if (!isBasic) ensureThreadPopoverWatch();
   const threads = isBasic ? EMPTY_THREAD_SNAPSHOT : aiThreadList().snapshot();
   if (mapFilterQuery.trim()) expandMatchingAncestors(project.mapTree, mapFilterQuery, threads);
 
@@ -205,7 +326,18 @@ export function renderMapList(container: HTMLElement, options?: MapListOptions):
             }),
         ],
       }));
-      node.append(makeMapTreeHeaderActions(project.mapTree, mapCount, threads));
+      const actions = makeMapTreeHeaderActions(project.mapTree, mapCount, threads);
+      if (currentExternalFilter) {
+        // 방향 C(시안 mock-C): 머리 오른쪽은 [검색 · +] 둘만 늘 보인다. 분류·시작 맵·전체 접기는 머리에 마우스를 올리면 보인다.
+        actions.prepend(treeAction({
+          action: () => window.dispatchEvent(new Event(LEFT_MAP_SEARCH_TOGGLE_EVENT)),
+          icon: "map-search",
+          label: "맵·이벤트 찾기",
+          testId: "map-tree-search",
+        }));
+        actions.classList.add("is-quiet");
+      }
+      node.append(actions);
       return node;
     })();
 
@@ -257,7 +389,6 @@ export function renderMapList(container: HTMLElement, options?: MapListOptions):
             click: () => {
               mapFilterQuery = "";
               mapFilterFacet = "all";
-              notifyThreadSearchChange();
               rerenderMapList();
             },
           },
@@ -287,14 +418,35 @@ export function renderMapList(container: HTMLElement, options?: MapListOptions):
     section.append(tree);
   }
   container.append(section);
+  tree.addEventListener("scroll", () => {
+    mapListScrollTop.set(container, tree.scrollTop);
+  }, { passive: true });
+  const savedScrollTop = mapListScrollTop.get(container) ?? 0;
+  if (savedScrollTop > 0) tree.scrollTop = savedScrollTop;
   renderedMapFilterQuery = mapFilterQuery;
   mapListRenderVersions.set(container, (mapListRenderVersions.get(container) ?? 0) + 1);
-  if (typeof globalThis.requestAnimationFrame === "function") {
-    globalThis.requestAnimationFrame(() => {
-      if (!tree.isConnected || tree.scrollHeight <= tree.clientHeight) return;
-      const row = tree.querySelector<HTMLElement>(`[data-testid="map-tree-node-${activeId}"]`);
-      if (row) scrollWithinScroller(row, tree, "nearest");
-    });
+  // Only measure scrollHeight / scroll active row into view when the active map actually changed;
+  // tile/checkpoint refreshes of the same map preserve scrollTop without a forced layout pass.
+  const prevRevealFrame = mapListRevealFrames.get(container);
+  if (prevRevealFrame !== undefined && typeof globalThis.cancelAnimationFrame === "function") {
+    globalThis.cancelAnimationFrame(prevRevealFrame);
+    mapListRevealFrames.delete(container);
+  }
+  if (mapListLastScrolledActiveId.get(container) !== activeId) {
+    if (typeof globalThis.requestAnimationFrame === "function") {
+      const frameId = globalThis.requestAnimationFrame(() => {
+        mapListRevealFrames.delete(container);
+        if (!tree.isConnected) return;
+        const row = tree.querySelector<HTMLElement>(`[data-testid="map-tree-node-${activeId}"]`);
+        if (!row) return;
+        if (tree.clientHeight === 0) return;
+        mapListLastScrolledActiveId.set(container, activeId);
+        if (tree.scrollHeight <= tree.clientHeight) return;
+        scrollWithinScroller(row, tree, "nearest");
+        mapListScrollTop.set(container, tree.scrollTop);
+      });
+      mapListRevealFrames.set(container, frameId);
+    }
   }
 }
 
@@ -443,7 +595,6 @@ function commitMapFilterQuery(source: HTMLInputElement): void {
   }
   const caret = source.selectionStart ?? value.length;
   mapFilterQuery = value;
-  notifyThreadSearchChange();
   rerenderMapList();
   const input = currentMapListContainer?.querySelector<HTMLInputElement>("[data-testid='map-tree-filter']");
   input?.focus();
@@ -535,8 +686,14 @@ function renderNode(spec: RenderNodeSpec): void {
   const allMapEchoes = isFolder ? [] : (context.threads.echoes.get(node.mapId) ?? []);
   const mapThreads = query ? allMapThreads.filter((row) => threadTitleMatches(row.title, query)) : allMapThreads;
   const mapEchoes = query ? allMapEchoes.filter((row) => threadTitleMatches(row.title, query)) : allMapEchoes;
-  const hasChildren = node.children.length > 0 || mapThreads.length > 0 || mapEchoes.length > 0;
-  const isCollapsed = collapsedMapIds.has(node.mapId) && !query && mapFilterFacet === "all";
+  const totalThreadCount = allMapThreads.length + allMapEchoes.length;
+  const hasSearchThreadMatches = Boolean(query) && (mapThreads.length > 0 || mapEchoes.length > 0);
+  // 방향 B(2026-11-30): 평소에는 맵 트리를 순수하게 유지한다(스레드는 숫자 배지 팝오버에서 선택).
+  // 전역 검색어(query)가 있을 때만 일치한 스레드를 해당 맵 아래에 바로 드러낸다.
+  const hasChildren = node.children.length > 0 || hasSearchThreadMatches;
+  const isCollapsed = node.children.length === 0
+    ? !hasSearchThreadMatches
+    : collapsedMapIds.has(node.mapId) && !query && mapFilterFacet === "all";
   const icon = isFolder || depth === 0 || hasChildren ? "folder" : "map-node";
   const actionContext: MapActionContext = {
     canDelete: isFolder || context.canDeleteMap,
@@ -657,6 +814,40 @@ function renderNode(spec: RenderNodeSpec): void {
       attrs: { title: actionContext.mapName, translate: "no" },
     });
     attachDelayedTooltip(name, { label: actionContext.mapName });
+    const popoverScope = { kind: "map", mapId: node.mapId, label: actionContext.mapName } as const;
+    const popoverOpen = isThreadPopoverOpenFor(popoverScope);
+    const hasWorkingBadge = (context.aiBadges.get(node.mapId)?.some((badge) => badge.kind === "working") ?? false)
+      || allMapThreads.some((row) => row.state === "working");
+    const hasNeedsAnswerBadge = allMapThreads.some((row) => row.state === "needs-answer");
+    let countButton: HTMLButtonElement | null = null;
+    if (totalThreadCount > 0) {
+      countButton = el("button", {
+        class: [
+          "map-tree-thread-count",
+          popoverOpen ? "is-open" : "",
+          hasWorkingBadge ? "has-working" : "",
+          hasNeedsAnswerBadge ? "has-needs-answer" : "",
+        ].filter(Boolean).join(" "),
+        text: String(totalThreadCount),
+        attrs: {
+          type: "button",
+          title: `${actionContext.mapName} 대화 ${totalThreadCount}개 보기`,
+          "aria-label": `${actionContext.mapName} 대화 ${totalThreadCount}개 보기`,
+          "aria-haspopup": "dialog",
+          "aria-expanded": String(popoverOpen),
+          "aria-controls": "ai-thread-popover",
+        },
+        dataset: { testid: `map-thread-count-${node.mapId}` },
+        on: {
+          click: (event) => {
+            event.stopPropagation();
+            if (!countButton) return;
+            toggleThreadPopover({ ...popoverScope, anchor: countButton });
+          },
+        },
+      }) as HTMLButtonElement;
+      if (popoverOpen) rebindThreadPopoverAnchor(popoverScope, countButton);
+    }
     const nameLine = el("div", {
       class: "map-tree-name-line",
       children: [
@@ -675,8 +866,10 @@ function renderNode(spec: RenderNodeSpec): void {
           context.mapFreshness(node.mapId),
           context.aiBadges.get(node.mapId),
         ),
+        ...(countButton ? [countButton] : []),
       ],
     });
+    if (map) mapRowTransferSignatures.set(item, mapOutgoingTransferSignature(node.mapId, map.events));
     // 한 텍스트 노드로 붙이면 `{0}×{1} · 이벤트 {2}` 가 뒤의 「N개 · 문 M개」까지
     // 삼켜 영어가 "Events 1" 이 된다. 조각마다 텍스트 노드를 나눈다.
     item.append(el("div", {
@@ -741,42 +934,15 @@ function renderNode(spec: RenderNodeSpec): void {
 
   if (!isCollapsed) {
     const group = el("div", { attrs: { role: "group" } });
-    // 이 맵에 속한 스레드를 하위 맵보다 먼저 바로 아래에 배치해 소속 맵이 한눈에 읽히게 한다.
-    if (mapThreads.length > 0 || mapEchoes.length > 0) {
+    // 방향 B: 전역 검색어가 있을 때만 일치한 스레드를 해당 맵 아래에 바로 보여 준다.
+    if (hasSearchThreadMatches) {
       const threadGroup = el("div", {
         class: "ai-thread-group",
         attrs: { role: "group", style: `--map-depth:${depth + 1};` },
         dataset: { testid: `ai-thread-group-${node.mapId}` },
       });
-      let shownThreads: readonly ThreadRow[];
-      if (!query && mapThreads.length > 5 && !expandedThreadMaps.has(node.mapId)) {
-        const head = mapThreads.slice(0, 5);
-        const headIds = new Set(head.map((row) => row.id));
-        // 실행 중·기다림·확인 필요·현재 선택된 스레드는 5개 초과로 접혀 있어도 항상 드러낸다.
-        const pinned = mapThreads.filter((row) => !headIds.has(row.id) && (row.state !== undefined || row.id === context.viewedThreadId));
-        shownThreads = pinned.length > 0 ? [...head, ...pinned] : head;
-      } else {
-        shownThreads = mapThreads;
-      }
-      for (const row of shownThreads) {
+      for (const row of mapThreads) {
         threadGroup.append(renderThreadRow(row, { selected: context.viewedThreadId === row.id }));
-      }
-      if (!query && mapThreads.length > shownThreads.length) {
-        threadGroup.append(
-          el("button", {
-            class: "ai-thread-more",
-            text: "더 보기",
-            attrs: { type: "button", style: `--map-depth:${depth + 1};` },
-            dataset: { testid: `ai-thread-more-${node.mapId}` },
-            on: {
-              click: (event) => {
-                event.stopPropagation();
-                expandedThreadMaps.add(node.mapId);
-                rerenderMapList();
-              },
-            },
-          }),
-        );
       }
       for (const echo of mapEchoes) {
         threadGroup.append(renderThreadRow(echo, { echo: true, selected: context.viewedThreadId === echo.id }));
@@ -796,6 +962,7 @@ function handleRowKeydown(
   item: HTMLElement,
   hasChildren: boolean,
   isCollapsed: boolean,
+  onToggle?: () => void,
 ): void {
   if (!(event instanceof KeyboardEvent) || event.target !== event.currentTarget) return;
   const key = event.key;
@@ -827,7 +994,8 @@ function handleRowKeydown(
   if (key === "ArrowRight") {
     event.preventDefault();
     if (hasChildren && isCollapsed) {
-      collapsedMapIds.delete(actionContext.mapId);
+      if (onToggle) onToggle();
+      else collapsedMapIds.delete(actionContext.mapId);
       persistCollapsed();
       rerenderMapList();
       focusMapRow(actionContext.mapId);
@@ -839,7 +1007,8 @@ function handleRowKeydown(
   if (key === "ArrowLeft") {
     event.preventDefault();
     if (hasChildren && !isCollapsed) {
-      collapsedMapIds.add(actionContext.mapId);
+      if (onToggle) onToggle();
+      else collapsedMapIds.add(actionContext.mapId);
       persistCollapsed();
       rerenderMapList();
       focusMapRow(actionContext.mapId);
@@ -956,12 +1125,14 @@ function dragHandle(mapId: MapId, row: HTMLElement, enabled: boolean): HTMLEleme
   });
 }
 
-function treeToggle(mapId: MapId, hasChildren: boolean, isCollapsed: boolean): HTMLButtonElement {
+function treeToggle(mapId: MapId, hasChildren: boolean, isCollapsed: boolean, onToggle?: () => void): HTMLButtonElement {
   return el("button", {
     class: "map-tree-toggle",
     attrs: {
       "aria-expanded": hasChildren ? String(!isCollapsed) : "false",
-      "aria-label": hasChildren ? (isCollapsed ? "하위 맵 펼치기" : "하위 맵 접기") : "하위 맵 없음",
+      "aria-label": hasChildren
+        ? onToggle ? (isCollapsed ? "대화 펼치기" : "대화 접기") : (isCollapsed ? "하위 맵 펼치기" : "하위 맵 접기")
+        : "하위 맵 없음",
       "aria-hidden": hasChildren ? "false" : "true",
       tabindex: hasChildren ? "0" : "-1",
       title: hasChildren ? (isCollapsed ? "펼치기" : "접기") : "",
@@ -977,6 +1148,11 @@ function treeToggle(mapId: MapId, hasChildren: boolean, isCollapsed: boolean): H
       click: (event) => {
         event.stopPropagation();
         if (!hasChildren) return;
+        if (onToggle) {
+          onToggle();
+          rerenderMapList();
+          return;
+        }
         if (collapsedMapIds.has(mapId)) collapsedMapIds.delete(mapId);
         else collapsedMapIds.add(mapId);
         persistCollapsed();
@@ -1246,7 +1422,18 @@ function refreshAiBadgesInPlace(): void {
     }
     const mapThreads = isPanel ? threads.byMap.get(mapId) : undefined;
     const freshness = scopeKey ? mapFreshnessFor(scopeKey, mapId) : undefined;
-    line.append(...mapThreadBadgeElements(mapThreads, mapId, freshness, mapBadges));
+    const countEl = line.querySelector<HTMLElement>(".map-tree-thread-count");
+    for (const nextBadge of mapThreadBadgeElements(mapThreads, mapId, freshness, mapBadges)) {
+      if (countEl) line.insertBefore(nextBadge, countEl);
+      else line.append(nextBadge);
+    }
+    if (countEl) {
+      const hasWorking = (mapBadges?.some((badge) => badge.kind === "working") ?? false)
+        || (mapThreads?.some((row) => row.state === "working") ?? false);
+      const hasNeedsAnswer = mapThreads?.some((row) => row.state === "needs-answer") ?? false;
+      countEl.classList.toggle("has-working", hasWorking);
+      countEl.classList.toggle("has-needs-answer", hasNeedsAnswer);
+    }
   }
 }
 
@@ -1260,7 +1447,6 @@ function rerenderMapList(): void {
 export function setMapFilterQuery(value: string): void {
   if (value === mapFilterQuery) return;
   mapFilterQuery = value;
-  notifyThreadSearchChange();
   rerenderMapList();
 }
 
@@ -1273,7 +1459,6 @@ export function revealMapInDock(mapId: MapId): void {
   setMapPanelCollapsed(false);
   mapFilterQuery = '';
   mapFilterFacet = 'all';
-  notifyThreadSearchChange();
   expandPathToMap(store.getCurrent().mapTree, mapId);
   if (typeof window !== 'undefined' && document.querySelector('[data-testid="map-sidebar-section"]')) {
     window.dispatchEvent(new Event('oprn:ai-sidebar-maps'));
@@ -1593,21 +1778,19 @@ function applyTreeSelection(mapId: MapId, event: Event, isFolder: boolean): void
   const container = currentMapListContainer;
   const variant = currentMapListVariant;
   const externalFilter = currentExternalFilter;
+  let expandedParent = false;
   if (!shift && !chord && variant === "panel" && collapsedMapIds.has(mapId)) {
     collapsedMapIds.delete(mapId);
     persistCollapsed();
+    expandedParent = true;
   }
   const renderedBeforeSelection = container ? mapListRenderVersions.get(container) : undefined;
   selectEditorMap(mapId);
-  if (!shift && !chord && variant === "panel") {
-    const viewed = viewedAiThreadState();
-    if (!(viewed.empty && viewed.homeDecided && viewed.homeMapId === mapId)) {
-      startAiThread(mapId);
-    }
-  }
+  // 리드 오케스트레이션(2026-12-01): 맵 줄 클릭은 편집 중인 맵(currentMapId)만 전환하고,
+  // 우하단 상주 리드 대화를 새 맵 스레드로 갈아엎지 않는다(현재 맵은 리드 컨텍스트로 자동 전달).
   // Same-map/chord selection and unsubscribed surfaces still need an explicit
   // refresh. A different-map click in the activity pane has already refreshed it.
-  if (container && mapListRenderVersions.get(container) === renderedBeforeSelection) {
+  if (container && (expandedParent || mapListRenderVersions.get(container) === renderedBeforeSelection)) {
     renderMapList(container, { variant, externalFilter });
   }
   focusMapRow(mapId);
@@ -1700,8 +1883,8 @@ export function resetMapListUiStateForTests(): void {
   draggingMapIds = [];
   renamingMapId = null;
   selectedMapIds.clear();
-  expandedThreadMaps.clear();
+  resetThreadPopoverForTests();
+  threadPopoverWatch = false;
   lastClickedMapId = null;
   collapsedMapIds.clear();
-  notifyThreadSearchChange();
 }

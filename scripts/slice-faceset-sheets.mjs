@@ -132,7 +132,7 @@ const MISSING_FACE_NAMES = {
     "왕실 의전 시종관", "자수정 공작부인", "젊은 자작 도련님", "귀족 저택 가정교사",
     "성채 저택 메이드", "저택 총괄 메이드장", "왕립 재무관 판관", "모험가 길드 총단장",
     "왕립 지도제작사", "전서구 통신병 소녀", "왕실 숲 여사냥꾼", "지하감옥 철쇠 간수장",
-    "영지 징세관 집달관", "빈 칸", "빈 칸", "빈 칸",
+    "영지 징세관 집달관", "궁정 초상화 화가", "기사단 견습 종자 소년", "에메랄드 외교 특사",
   ],
   "missing-scarloxy-people1": [
     "열혈 에이스 카이", "약초 원예사 플로라", "일렉트릭 보더 볼트", "몬스터 치유사 세레나",
@@ -145,6 +145,96 @@ const MISSING_FACE_NAMES = {
     "네뷸라단 간부 아레스", "몬스터 레인저 레온", "폭주 배틀러 스파크", "영계 영매사 미즈키",
     "상점 점원 민트", "몬스터 브리더 하나", "배틀 카페 셰프 피에르", "항구 선원 마린",
     "신사 수집가 아서", "트레이너 스쿨 유나", "박물관 학예사 올리비아", "마을 순찰경관 제니",
+  ],
+  "missing-fantasy-people10": [
+    "상아탑 연대기 사관", "현상수배소 기록 서기", "백전노장 방패 여전사", "왕실 온실 정원사",
+    "은퇴한 검성 노사부", "드워프 맥주 양조장인", "드워프 보석세공 여장인", "하이엘프 달빛 부여술사",
+    "우드엘프 약초 파수꾼", "하플링 파이 제빵사", "청랑 수인 정찰병", "여우 수인 영술사",
+    "황금갈기 수인 투사", "흑각 마족 계약술사", "별빛 룬 각인사", "연금 호문쿨루스 소녀",
+  ],
+  "missing-fantasy-people11": [
+    "결계 방호 마도사", "초록 온실 식물마녀", "태양신전 원로 성기사", "대성당 성가대 수녀",
+    "산사 종루 노승려", "수정구 점술사 여인", "마법 두루마리 필사가", "마법지팡이 세공 장인",
+    "마도 태엽 기공사", "해안 절벽 등대지기", "범선 일등 항해사", "남해 향신료 무역상",
+    "부두 그물 직조 아낙", "사막 유목 풍수사", "오아시스 유리병 여상인", "황금 바자르 보석상",
+  ],
+  "missing-fantasy-people12": [
+    "대초원 기마 궁수", "초원 독수리 노샤먼", "북방 피오르드 음유전사", "설원 모피 사냥꾼",
+    "온천 여관 여장", "청죽 피리 유랑 악사", "동방 비취 어사 관료", "동방 성문 파수 포졸",
+    "비단 자수 직녀", "고산 차밭 청년 일꾼", "방울 부적 도사", "빙하 썰매꾼 청년",
+    "화산 유황 연금사", "보물상자 자물쇠 장인", "미궁 등불 길잡이", "미궁 야영지 요리사",
+  ],
+  "missing-fantasy-people13": [
+    "고대유물 감정사 소녀", "유랑단 곡예 무용수", "향로 정화 수녀", "유랑 인형극 단장",
+    "참나무 숲 나무꾼", "나루터 강 뱃사공", "봄축제 화관 아가씨", "밤까마귀 비밀 전령",
+    "빈 칸", "빈 칸", "빈 칸", "빈 칸",
+    "빈 칸", "빈 칸", "빈 칸", "빈 칸",
+  ],
+  "missing-heroes1": [
+    "양서 기사", "원시 전사 소녀", "마법사 소녀", "고철 로봇",
+    "도적 정찰병", "연보라 마법사", "노장군", "무대 가수",
+    "빈 칸", "빈 칸", "빈 칸", "빈 칸",
+    "빈 칸", "빈 칸", "빈 칸", "빈 칸",
+  ],
+  "missing-scarloxy-people3": [
+    "경찰관 · 남색 제복", "연구원 · 흰 가운", "간호사 · 분홍 머리 흰 드레스", "단원 · 검은 코트(남)",
+    "단원 · 검은 코트(여)", "낚시꾼 · 카키 모자", "캠퍼 · 밀짚모자", "등산가 · 갈색 모자",
+    "곤충채집 소년", "숲지기 · 초록 튜닉", "탐험가 · 황토 옷(여)", "라이벌 · 붉은 모자",
+    "여자 트레이너 · 분홍 재킷", "여학생 · 남색 리본", "신관 · 청록 로브", "얼음 도장 보스",
+  ],
+  "missing-scarloxy-people4": [
+    "전기 도장 보스", "바위 도장 보스", "에스퍼 도장 보스", "어린이 · 금발 갈래머리",
+    "해변 관광객", "박사 · 흰 가운", "학생 · 흰 셔츠 붉은 넥타이(남)", "요리사 · 높은 흰 모자",
+    "레인저 · 초록 챙 모자", "점원 · 청록 캡·앞치마(남)", "점원 · 하늘색 리본·앞치마(여)", "행상인 · 갈색 둥근 모자",
+    "수영 선수 · 파란 수영모(남)", "수영 선수 · 분홍 수영모(여)", "뱃사람 · 흰 선원 모자", "인명구조원 · 흰 선캡 붉은 십자",
+  ],
+  "missing-wizarding1": [
+    "노년 지팡이 장인", "지팡이 시험 학생", "마법약 교사", "마법약 학생",
+    "마법약 조교", "그리핀도르 학생", "슬리데린 학생", "래번클로 학생",
+    "후플푸프 학생", "교수", "성 관리인", "사서",
+    "부엉이 우편 담당 학생", "겨울 마법 우편 배달원", "마법약 앞치마 학생", "기어 정비사",
+  ],
+  "missing-wizarding2": [
+    "마차 승차 안내인", "여행 망토 학생", "귀마개 약초학 학생", "온실 담당 교수",
+    "야간 치료사", "붕대 환자", "퀴디치 선수 (그리핀도르)", "퀴디치 선수 (슬리데린)",
+    "퀴디치 선수 (래번클로)", "퀴디치 선수 (후플푸프)", "보트 안내인", "노 젓는 학생",
+    "허니듀크 포장 작업자", "마법 상점 직원", "헛간부엉이 (걷기 시트)", "수리부엉이 (걷기 시트)",
+  ],
+  "missing-wizarding3": [
+    "흰부엉이 (걷기 시트)", "맨드레이크", "초콜릿 개구리", "빈 칸",
+    "빈 칸", "빈 칸", "빈 칸", "빈 칸",
+    "빈 칸", "빈 칸", "빈 칸", "빈 칸",
+    "빈 칸", "빈 칸", "빈 칸", "빈 칸",
+  ],
+  "missing-scarloxy-people5": [
+    "노인 · 흰 머리(남)", "노인 · 회색 머리 보라 숄(여)", "마을 아저씨 · 갈색 납작모자", "마을 아주머니 · 하늘색 머릿수건 앞치마",
+    "마을 소년 · 초록 민소매", "우비 어린이 · 노란 후드", "어린이 · 붉은 리본 분홍 원피스(여)", "점쟁이 · 노란 터번 보라 로브",
+    "땅 도장 보스", "불 도장 보스(검은 코트)", "물 도장 보스(청록 머리)", "격투 도장 보스",
+    "비행 도장 보스", "독 도장 보스", "벌레 도장 보스", "고스트 도장 보스",
+  ],
+  "missing-scarloxy-people6": [
+    "강철 도장 보스", "드래곤 도장 보스", "남학생 · 회색 블레이저 붉은 넥타이", "역무원 · 남색 제복 붉은 띠 모자",
+    "배달원 · 붉은 캡 노란 제복", "등대지기 · 노란 우비", "낚시 대회 참가자 · 베이지 버킷햇", "포획 대회 참가자 · 노란 바이저",
+    "연구소 조수 · 하늘색 머리띠 가운(여)", "연구소 조수(남) · 회백 가운", "목장 주인 · 카우보이 모자", "사육사 · 노란 두건 갈색 앞치마",
+    "요리사 · 높은 흰 모자(여)", "야구 소년 · 남색 캡", "서퍼 · 금발 하늘색 상의", "체조 소년 · 노란 상의",
+  ],
+  "missing-scarloxy-people7": [
+    "사진가 · 붉은 캡 회색 조끼", "소풍 소녀 · 분홍 머리", "캡 소녀 · 자주 캡", "신입 트레이너(소년) · 남색 모자",
+    "금발 소년 · 팥색 십자 후드", "청록 머리 · 주황 조끼 초록 반바지", "보라 머리 · 민트 십자 후드", "회청 머리 · 흰 탱크톱",
+    "황갈 머리 소녀 · 연두 줄무늬 후드", "붉은 머리 · 초록 줄무늬 후드", "보라 올림머리 소녀 · 청록 상의", "적갈 머리 · 흰 탱크톱 보라 띠",
+    "갈색 머리 · 보라 줄무늬 후드", "올리브 머리 · 붉은 재킷 흰 탱크톱", "파란 캡 · 올리브 십자 상의", "갈색 둥근 모자 · 연두 티셔츠",
+  ],
+  "missing-undead-boss1": [
+    "리치 대군주", "고대 해골 드래곤", "거대 시체 누더기 괴수", "심연 사령 기마왕", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸", "빈 칸",
+  ],
+  "missing-undead1": [
+    "감염된 시민 좀비", "감염된 여학생 좀비", "감염된 직장인 좀비", "감염된 경찰관 좀비", "방호복 생물재해 좀비", "폐병원 간호사 좀비", "변이 거구 좀비", "굶주린 구울 추적자", "역병 걸린 마을 좀비", "타락한 망자 기사", "해골 보병 전사", "해골 숲 사수", "고대 사막 미라", "부적 붙은 강시", "통곡의 밴시 망령", "기워 만든 누더기 골렘",
+  ],
+  "missing-scarloxy-people8": [
+    "흰 머리 · 청록 십자 상의", "갈색 머리 · 하늘색 조끼", "금발 · 파란 조끼", "청록 머리 소녀 · 카키 줄무늬 상의",
+    "남색 캡 · 초록 십자 상의", "자주 머리 · 분홍 십자 상의", "청록 캡 · 노란 상의", "갈색 머리 · 하늘색 반팔",
+    "검은 모자 · 붉은 줄무늬 상의", "남청 머리 · 갈색 십자 상의", "아스트라 엄마", "아스트라 천문박사",
+    "아스트라 주인공", "아스트라 센터 직원", "빈 칸", "빈 칸",
   ],
 };
 
@@ -178,6 +268,22 @@ const SHEETS = [
   // 2026-11-29: ScarloxyPeople 15~18 짝 얼굴 (1:1 48x48 무왜곡 클로즈업, #82b9e4 배경 — 5표정 64px 흉상과 1:1 쌍).
   sheet("assets/generated/faceset/missing-scarloxy-people1.png", "generated-faceset-missing-scarloxy-people1", "missing"),
   sheet("assets/generated/faceset/missing-scarloxy-people2.png", "generated-faceset-missing-scarloxy-people2", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people10.png", "generated-faceset-missing-fantasy-people10", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people11.png", "generated-faceset-missing-fantasy-people11", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people12.png", "generated-faceset-missing-fantasy-people12", "missing"),
+  sheet("assets/generated/faceset/missing-fantasy-people13.png", "generated-faceset-missing-fantasy-people13", "missing"),
+  sheet("assets/generated/faceset/missing-heroes1.png", "generated-faceset-missing-heroes1", "missing"),
+  sheet("assets/generated/faceset/missing-scarloxy-people3.png", "generated-faceset-missing-scarloxy-people3", "missing"),
+  sheet("assets/generated/faceset/missing-scarloxy-people4.png", "generated-faceset-missing-scarloxy-people4", "missing"),
+  sheet("assets/generated/faceset/missing-wizarding1.png", "generated-faceset-missing-wizarding1", "missing"),
+  sheet("assets/generated/faceset/missing-wizarding2.png", "generated-faceset-missing-wizarding2", "missing"),
+  sheet("assets/generated/faceset/missing-wizarding3.png", "generated-faceset-missing-wizarding3", "missing"),
+  sheet("assets/generated/faceset/missing-scarloxy-people5.png", "generated-faceset-missing-scarloxy-people5", "missing"),
+  sheet("assets/generated/faceset/missing-scarloxy-people6.png", "generated-faceset-missing-scarloxy-people6", "missing"),
+  sheet("assets/generated/faceset/missing-scarloxy-people7.png", "generated-faceset-missing-scarloxy-people7", "missing"),
+  sheet("assets/generated/faceset/missing-scarloxy-people8.png", "generated-faceset-missing-scarloxy-people8", "missing"),
+  sheet("assets/generated/faceset/missing-undead1.png", "generated-faceset-missing-undead1", "missing"),
+  sheet("assets/generated/faceset/missing-undead-boss1.png", "generated-faceset-missing-undead-boss1", "missing"),
 ];
 
 function sheet(sheetPath, sheetResourceId, origin) {

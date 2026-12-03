@@ -15,6 +15,7 @@ import { resolveCc0IconAssetUrl } from "./cc0IconAssets";
 import { resolveCc0AudioAssetUrl } from "./cc0AudioAssets";
 import { resolveBgmCatalogAssetUrl } from "./bgmCatalogResolver";
 import { resolveOprnBgmAssetUrl } from "./oprnBgmAssets";
+import { resolveWorldmapBgmAssetUrl } from "./worldmapBgmAssets";
 import { openingStillPackUrl } from "./openingStillPackCdn";
 import { findOpeningStillPackEntry } from "./openingStillPackRuntime";
 import { resolveSeCatalogAssetUrl } from "./seCatalogResolver";
@@ -24,8 +25,13 @@ import { resolveHeroesCharsetUrl } from "./heroesCharsets";
 import { resolveFantasyPeopleCharsetUrl } from "./fantasyPeopleCharsets";
 import { resolveModernCharsetUrl } from "./modernCharsets";
 import { resolveScarloxyPeopleCharsetUrl } from "./scarloxyPeopleCharsets";
+import { resolveUndeadCharsetUrl } from "./undeadCharsets";
+import { resolveGiantBossCharsetUrl } from "./giantBossCharsets";
+import { resolveGiantAirshipCharsetUrl } from "./giantAirshipCharsets";
 import { resolveWizardingCharsetUrl } from "./wizardingCharsets";
+import { resolveJoseonCharsetUrl } from "./joseonCharsets";
 import { resolveFallenMirrorCharsetUrl } from "./fallenMirrorCharsets";
+import { resolveActorPosesCharsetUrl } from "./actorPosesCharsets";
 import { resolveGeneratedEffectAssetUrl } from "./generatedEffectSheets";
 import { resolveScarloxyAssetUrl } from "./scarloxyPack";
 import { resolveHarnessMonsterCharsetUrl, resolveHarnessMonsterUrl } from "./harnessMonsterArt";
@@ -271,7 +277,7 @@ export function resolveFacesetFaceAssetUrl(resourceId: string): string | null {
 const LEGACY_PACKAGED_RESOURCE_URLS: Record<string, string> = {};
 
 export type AssetResourceResolutionOptions = {
-  readonly project?: Pick<Project, "assets">;
+  readonly project?: Pick<Project, "assets"> & { readonly system?: Pick<Project["system"], "portraitStyle"> };
   readonly manifest?: GeneratedAssetManifest;
 };
 
@@ -283,7 +289,7 @@ export function resolveAssetResourceUrl(resourceId: string | undefined, options:
     LEGACY_PACKAGED_RESOURCE_URLS[resourceId] ??
     resolveEasyRpgRuntimeAssetUrl(resourceId) ??
     resolveFacesetFaceAssetUrl(resourceId) ??
-    resolveSharedPortraitUrl(resourceId) ??
+    resolveSharedPortraitUrl(resourceId, options.project?.system?.portraitStyle) ??
     resolveScarloxyAssetUrl(resourceId) ??
     // 몬스터 수집 하네스가 사람이 고른 종 그림(앞·뒤). 번들에 없으면 null 이라 아래 해석기로 넘어간다.
     resolveHarnessMonsterUrl(resourceId) ??
@@ -293,10 +299,15 @@ export function resolveAssetResourceUrl(resourceId: string | undefined, options:
     resolveFarmingAssetUrl(resourceId) ??
     resolveOprnMonsterCharsetUrl(resourceId) ??
     resolveWizardingCharsetUrl(resourceId) ??
+    resolveJoseonCharsetUrl(resourceId) ??
     resolveHeroesCharsetUrl(resourceId) ??
     resolveFantasyPeopleCharsetUrl(resourceId) ??
     resolveModernCharsetUrl(resourceId) ??
+    resolveUndeadCharsetUrl(resourceId) ??
+    resolveGiantBossCharsetUrl(resourceId) ??
+    resolveGiantAirshipCharsetUrl(resourceId) ??
     resolveFallenMirrorCharsetUrl(resourceId) ??
+    resolveActorPosesCharsetUrl(resourceId) ??
     resolveScarloxyPeopleCharsetUrl(resourceId) ??
     resolveCc0IconAssetUrl(resourceId) ??
     resolveOgaBackdropAssetUrl(resourceId) ??
@@ -304,6 +315,7 @@ export function resolveAssetResourceUrl(resourceId: string | undefined, options:
     resolveOprnPanoramaAssetUrl(resourceId) ??
     resolveCc0AudioAssetUrl(resourceId) ??
     resolveOprnBgmAssetUrl(resourceId) ??
+    resolveWorldmapBgmAssetUrl(resourceId) ??
     // 281곡 CC0 BGM 카탈로그. 파일이 레포에 없고 CDN 에서 오므로 절대 URL 이 나올 수 있다.
     resolveBgmCatalogAssetUrl(resourceId) ??
     // 오프닝 스틸 릴리스 팩. 파일이 레포에 없고 CDN/설치 경로에서 온다.

@@ -19,12 +19,12 @@ function clientFor(url: string): AssetStoreClient {
 }
 
 /** 실행마다 부른다. 주소가 http(s) 가 아니면 스토어를 끈다. */
-export function configureWorkerStore(hint: { url?: unknown; autoInstall?: unknown } | undefined, task = ""): void {
+export function configureWorkerStore(hint: { url?: unknown; autoInstall?: unknown; autoSearch?: unknown } | undefined, task = ""): void {
   const url = typeof hint?.url === "string" && /^https?:\/\/[^\s]+$/u.test(hint.url) ? hint.url.replace(/\/+$/u, "") : "";
   if (!url) { setWorkerStoreAccess(null); return; }
   const client = clientFor(url);
   const access: StoreReadAccess = {
-    url, autoInstall: hint?.autoInstall === true, userMentionedStore: mentionsStore(task),
+    url, autoInstall: hint?.autoInstall === true, autoSearch: hint?.autoSearch !== false, userMentionedStore: mentionsStore(task),
     catalog: (input) => client.catalog(input),
     item: (slug) => client.item(slug),
     manifest: (slug, version) => client.manifest(slug, version),

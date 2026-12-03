@@ -269,7 +269,8 @@ export async function startRelayedRun(body, startAgent, options = {}) {
   const projectKey = typeof resolved.body.projectKey === "string" && resolved.body.projectKey.trim() ? resolved.body.projectKey : null;
   mapRuns.refreshBundles(projectKey, resolved.body.project);
   const region = mapRunRegion(resolved.body);
-  const claim = mapRuns.acquire(projectKey, mapRunScope(resolved.body), runId, [], region);
+  const independentMapIds = Array.isArray(resolved.body.independentMapIds) ? resolved.body.independentMapIds : [];
+  const claim = mapRuns.acquire(projectKey, mapRunScope(resolved.body), runId, independentMapIds, region);
   if (!claim.ok) return { status: 409, body: {
     error: region
       ? `맵 '${region.mapId}'의 겹치는 영역 작업이 이미 실행 중입니다. 앞선 작업 완료 후 다시 요청하세요.`

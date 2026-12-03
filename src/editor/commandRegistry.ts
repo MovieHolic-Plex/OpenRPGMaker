@@ -13,6 +13,7 @@ import { moveWorkspacePanel, toggleWorkspacePanel } from "@/editor/workspace/wor
 import { selectEditorMap } from "@/editor/mapSelection";
 import { openAudioTestDialog } from "@/editor/panels/audioTestDialog";
 import { openAiSettingsModal } from "@/editor/panels/aiSettingsModal";
+import { openCanvasQuickPrompt } from "@/editor/panels/canvasCommandBar";
 import { openHelpModal } from "@/editor/panels/helpModal";
 import { isBuildPaletteEnabled, setBuildPaletteEnabled } from "@/editor/panels/buildPalette";
 import { downloadCurrentMapScreenshot } from "@/editor/panels/editorZoomToolbar";
@@ -34,6 +35,7 @@ import type { MapId, Project } from "@/project/types";
 import { INSPECTION_COMMANDS } from '@/editor/panels/sidebarInspectionPins';
 import { openLeftDrawer, openLeftInspection, toggleLeftColumn } from "@/editor/panels/leftColumnDrawer";
 import { FLOATING_MAP_SWITCHER_OPEN_EVENT, FLOATING_MINIMAP_TOGGLE_EVENT } from "@/editor/panels/floatingMinimapHud";
+import { toggleCanvasPortalBadges } from "@/editor/panels/canvasPortalBadges";
 import { FLOATING_DOODAD_PALETTE_TOGGLE_EVENT } from "@/editor/panels/floatingDoodadWindow";
 import { openSidebarInspection } from '@/editor/panels/tileToolbarMenus';
 
@@ -114,6 +116,14 @@ const TOPBAR_MOVED_COMMANDS: readonly EditorCommand[] = [
     run: () => { void import("@/editor/panels/menu").then((mod) => mod.toggleFullscreen()); },
   },
   // ⋯ 더 보기가 품던 셋(2026-11 개편 — 시안 톱바에는 ⋯ 가 없다). id 는 옛 메뉴 항목의 testid 다.
+  {
+    id: "canvas-quick-prompt",
+    label: "조수: 빠른 지시 바 열기",
+    category: "화면",
+    keywords: ["ai", "assistant", "quick", "prompt", "조수", "빠른 지시", "직접 지시", "시키"],
+    hotkey: "Ctrl+Shift+K",
+    run: () => openCanvasQuickPrompt(),
+  },
   {
     id: "topbar-ai-settings",
     label: "화면: AI 설정 열기",
@@ -261,7 +271,7 @@ export function listEditorCommands(): readonly EditorCommand[] {
         openSidebarInspection(id);
       },
     })),
-    // 왼쪽 열에서 뺀 진입(맵 연결·공방·에셋 스토어·검사)은 여기서만 연다 — 같은 서랍·같은 검사 메뉴다.
+    // 왼쪽 열에서 뺀 진입(맵 연결·에셋 스토어·검사)은 여기서만 연다 — 같은 서랍·같은 검사 메뉴다.
     {
       id: "inspect-rule-violations", label: "검사: 규칙 위반 보기", category: "화면",
       keywords: ["inspect", "audit", "lint", "rule", "검사", "규칙", "위반", "경고"],
@@ -272,10 +282,22 @@ export function listEditorCommands(): readonly EditorCommand[] {
       },
     },
     { id: "left-drawer-links", label: "화면: 맵 연결 보기", category: "화면", keywords: ["links", "connection", "graph", "연결", "맵 연결", "이동", "도달"], run: () => openLeftDrawer("links") },
-    { id: "left-drawer-workshop", label: "화면: 공방 열기", category: "화면", keywords: ["workshop", "harness", "공방", "도트", "후보"], run: () => openLeftDrawer("workshop") },
     { id: "left-drawer-store", label: "화면: 에셋 스토어 열기", category: "화면", keywords: ["store", "asset", "market", "스토어", "에셋", "장터"], run: () => openLeftDrawer("store") },
     { id: "left-column-toggle", label: "화면: 왼쪽 열 접기/펴기", category: "화면", keywords: ["sidebar", "left", "collapse", "사이드바", "왼쪽", "접기", "펴기"], run: () => toggleLeftColumn() },
-    { id: "floating-minimap-toggle", label: "화면: 플로팅 미니맵 접기/펴기", category: "화면", keywords: ["minimap", "floating", "hud", "미니맵", "플로팅", "접기", "펴기"], run: () => window.dispatchEvent(new Event(FLOATING_MINIMAP_TOGGLE_EVENT)) },
+    { id: "floating-minimap-toggle", label: "화면: 미니맵 보기/숨기기", category: "화면", keywords: ["minimap", "floating", "hud", "미니맵", "플로팅", "접기", "펴기"], run: () => window.dispatchEvent(new Event(FLOATING_MINIMAP_TOGGLE_EVENT)) },
+    { id: "canvas-portal-badges-toggle", label: "화면: 포털 배지 보이기/숨기기", category: "화면", keywords: ["portal", "transfer", "warp", "badge", "포털", "이동", "배지", "워프", "목적지", "라벨", "숨기기"], run: () => { toggleCanvasPortalBadges(); } },
+    // 방향 C(2026-11-30): 캔버스 알약의 「조수에게 맡기기」 단추가 아래 한 줄 바의 입력으로 합쳐졌다 — 작은 일 창은 여기서 연다.
+    { id: "small-task-open", label: "조수: 작은 일 맡기기", category: "화면", keywords: ["small", "task", "quick", "assistant", "작은 일", "조수에게 맡기기", "맡기기", "한 줄"], run: () => {
+      const anchor = document.querySelector<HTMLButtonElement>('[data-testid="canvas-command-send"]');
+      if (anchor) void import("@/editor/smallTask/capsule").then((m) => m.openCanvasSmallTask(anchor));
+    } },
+    // 방향 C: 왼쪽 열 「＋ 새로 시키기」 단추는 DOM 에만 — 새 대화는 여기와 조수 도크의 새 대화 단추가 연다.
+    { id: "assistant-new-thread", label: "조수: 이 맵에 새로 시키기", category: "화면", keywords: ["new", "thread", "chat", "assistant", "새 대화", "새로 시키기", "스레드"], run: () => {
+      void import("@/editor/aiAssistantBridge").then(({ startAiThread }) => {
+        const mapId = editorState.get().currentMapId;
+        startAiThread(mapId && store.getCurrent().maps[mapId] ? mapId : null);
+      });
+    } },
     { id: "floating-map-switcher-open", label: "맵: 빠른 맵 전환 열기", category: "화면", keywords: ["map", "switch", "jump", "맵", "전환", "이동"], run: () => window.dispatchEvent(new Event(FLOATING_MAP_SWITCHER_OPEN_EVENT)) },
     { id: "floating-doodad-palette-toggle", label: "오브젝트: 플로팅 오브젝트 팔레트 열기/닫기 (O)", category: "화면", keywords: ["object", "doodad", "prop", "stamp", "오브젝트", "두댓", "기물", "팔레트"], hotkey: "O", run: () => window.dispatchEvent(new Event(FLOATING_DOODAD_PALETTE_TOGGLE_EVENT)) },
     { id: "world-board-toggle", label: "월드: 월드 보드 열기/닫기 (M)", category: "화면", keywords: ["world", "board", "graph", "map", "월드", "보드", "맵 연결"], hotkey: "M", run: () => window.dispatchEvent(new Event("oprn:world-board-toggle")) },

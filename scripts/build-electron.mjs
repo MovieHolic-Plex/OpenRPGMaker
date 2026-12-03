@@ -7,6 +7,7 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { readOAuthClientsFromPiAi } from "./lib/oauthClients.mjs";
+import { unguardedImportMetaReads } from "./lib/hostRepoRoot.mjs";
 
 /**
  * 큰 JSON 을 `module.exports = JSON.parse("…")` 로 싣는다(Node 번들 전용) — vite 쪽 scripts/lib/jsonParseModules.mjs 와 같은 이유.
@@ -110,15 +111,10 @@ function assertNoOAuthSecrets(file) {
 }
 
 function assertNoTopLevelImportMeta(file) {
-  const offenders = readFileSync(file, "utf8")
-    .split("\n")
-    .map((line, index) => ({ line, no: index + 1 }))
-    .filter(({ line }) => /^\S/.test(line) && /\bimport_meta\d*\.url\b/.test(line))
-    // 한 줄짜리 함수 정의(`var f = () => ...`, `function f() {...}`)는 부를 때 평가되므로 괜찮다.
-    .filter(({ line }) => !/^(?:var|let|const) [\w$]+ = (?:async )?(?:\([^)]*\)|[\w$]+) =>/.test(line) && !/^(?:async )?function\b/.test(line));
+  const offenders = unguardedImportMetaReads(readFileSync(file, "utf8"));
   if (offenders.length === 0) return;
-  const list = offenders.map(({ line, no }) => `  ${no}: ${line.slice(0, 200)}`).join("\n");
-  throw new Error(`${file}: 모듈 최상위에서 import.meta.url 을 읽는다 — CJS 번들에서는 비어 있어 앱 시작이 죽는다. 함수 안으로 옮겨 지연 평가하라.\n${list}`);
+  const list = offenders.map(({ line, no, topLevel }) => `  ${no}${topLevel ? " (최상위)" : ""}: ${line.trim().slice(0, 200)}`).join("\n");
+  throw new Error(`${file}: import.meta.url 을 그대로 읽는다 — CJS 번들에서는 비어 있어 최상위면 앱 시작이, 함수 안이면 그 기능이 죽는다. scripts/lib/hostRepoRoot.mjs 의 hostRepoRoot(import.meta.url) 를 쓰거나 존재를 확인하라.\n${list}`);
 }
 
 // 남의 앱 OAuth 클라이언트 값(src/ai/oauth/clientConfig.ts)은 저장소에 없다. 패키징된 앱에는 node_modules 가 없으므로
@@ -229,7 +225,8 @@ process.stdout.write("staged dist-electron/oprn-agent-mode-mcp.mjs\n");
 
 async function stageWorkerPayloads() {
   // 에이전트 모드 설치기(electron/main/agentInstaller.ts)가 쓰는 npm. 사용자 PC 에 node·npm 이 없어도 앱이 Electron 바이너리로 이 npm 을 돌려
-  // 공식 에이전트 패키지를 앱 전용 폴더에 받는다. 순수 JS 라 OS 마다 같은 것을 싣는다(약 12MB). 무결성 값으로 검증하고 캐시한다.
+  // 공식 에이전트 패키지를 앱 전용 폴더에 받는다. 무결성 검증된 단일 .tgz(약 3MB)로 실어 Windows NSIS 설치/업데이트 시
+  // 1,943개 소형 JS 파일의 이중 압축해제·복사·Defender 스캔 병목을 제거하고, 첫 에이전트 설치 시 1회만 압축을 푼다.
   const AGENT_NPM = { version: "12.2.2", integrity: "sha512-KglgbZyacf7jH+FHuNRqVuCzQi8VhI2a7J87Ix43FsPTuZoGWmIXXGdZtBUOA79vwL+IJREqURVzupA7PsQTcA==" };
   {
     const cacheDir = resolve(REPO_ROOT, "node_modules/.cache/oprn-agent-npm");
@@ -242,13 +239,12 @@ async function stageWorkerPayloads() {
       writeFileSync(tarball, Buffer.from(await response.arrayBuffer()));
       if (!verified(tarball)) throw new Error(`npm ${AGENT_NPM.version} 무결성 값이 맞지 않습니다`);
     }
-    const target = resolve(OUT_DIR, "agent-npm");
-    rmSync(target, { recursive: true, force: true });
-    mkdirSync(target, { recursive: true });
-    const untar = spawnSync("tar", ["-xzf", tarball, "-C", target, "--strip-components=1"], { stdio: "inherit" });
-    if (untar.status !== 0) throw new Error("npm 압축을 풀지 못했습니다");
-    if (!existsSync(resolve(target, "bin/npm-cli.js"))) throw new Error("dist-electron/agent-npm/bin/npm-cli.js 가 없습니다");
-    process.stdout.write(`staged dist-electron/agent-npm (npm ${AGENT_NPM.version})\n`);
+    // 이전 빌드가 남긴 1,943개 전개 폴더(dist-electron/agent-npm/)가 패키지에 섞이지 않게 정리한다.
+    rmSync(resolve(OUT_DIR, "agent-npm"), { recursive: true, force: true });
+    const targetArchive = resolve(OUT_DIR, "agent-npm.tgz");
+    copyFileSync(tarball, targetArchive);
+    if (!verified(targetArchive)) throw new Error("dist-electron/agent-npm.tgz 무결성 값이 맞지 않습니다");
+    process.stdout.write(`staged dist-electron/agent-npm.tgz (npm ${AGENT_NPM.version})\n`);
   }
 
   // 순수 Node AI 워커(dist-electron/ai-worker.mjs)를 esbuild 로 묶는다 — Bun 단일 실행파일·pi_natives 애드온 불필요.

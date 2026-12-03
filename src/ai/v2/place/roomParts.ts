@@ -1,6 +1,6 @@
 // room_parts: 모델이 방을 설계(zone.design)하기 전에 보는 재료 — 칩셋 기물 이름표(크기·놓는 곳·짝)와 그 용도 손 견본 몇 개의 배치 요약.
 // 견본은 «참고»다(2026-10-18 사용자 결정 「프리셋을 그대로 깔지 말고 AI 가 참고해서, 똑같이 깔지 말고」). 그림은 verbs.ts 가 붙인다.
-import { roomSpecOf, HAND_INTERIOR_TILESET_ID, type HandInteriorSpec } from "@/editor/handInterior/builder";
+import { roomSpecOf, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, type HandInteriorSpec } from "@/editor/handInterior/builder";
 import { roomTemplates, type InteriorRoomTemplate } from "@/editor/handInterior/templates";
 import type { Project } from "@/project/types";
 import { SHAPE_GUIDE, type RoomDesign } from "@/editor/handInterior/designRoom";
@@ -83,7 +83,7 @@ const line = (id: string, S: HandInteriorSpec): string => {
 };
 
 export function roomParts(project: Project, purpose: string, query?: string, tilesetId: string = HAND_INTERIOR_TILESET_ID, limit = 90): RoomPartsOut | undefined {
-  const S = roomSpecOf(project.tilesets[tilesetId]);
+  const S = roomSpecOf(project.tilesets[tilesetId]) ?? HAND_INTERIOR_SPECS[tilesetId];
   if (!S) return undefined;
   const kind = roomKindOf(`${purpose} ${query ?? ""}`);
   const tpls = roomTemplates(tilesetId).filter((t) => t.kind === kind);

@@ -29,12 +29,12 @@ test("background opacity: native keyboard, immediate application and reload", as
   }
   await page.getByTestId("ai-settings-close").click();
   await page.getByTestId("ai-collapse").click();
-  // 접힌 조수는 띠를 남기지 않는다 — 다시 여는 길은 상단바 「조수」 단추다(2026-11 목업).
+  // 접힌 조수는 띠를 남기지 않는다 — 다시 여는 길은 아래 바의 ✦ 단추다(방향 C, 2026-11-30).
   // 농도는 접힘·새로고침을 건너 패널 루트 변수로 살아남아야 한다.
   await expect(page.getByTestId("ai-collapsed-restore")).toBeHidden();
-  await expect(page.getByTestId("topbar-assistant")).toBeVisible();
+  await expect(page.getByTestId("canvas-command-open-assistant")).toBeVisible();
   await page.reload({ waitUntil: "commit" });
-  await expect(page.getByTestId("topbar-assistant")).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByTestId("canvas-command-open-assistant")).toBeVisible({ timeout: 60_000 });
   await expect(root).toHaveClass(/is-collapsed/);
   expect(await root.evaluate((node) => node.style.getPropertyValue("--ai-background-opacity"))).toBe("99%");
   await openTopbarAiSettings(page);
@@ -289,6 +289,7 @@ test.describe("assistant clean glass - real editor lifecycle", () => {
         if (await page.getByTestId("editor-ai-sidebar").evaluate((n) => n.classList.contains("is-collapsed")).catch(() => false)) {
           await page.getByTestId("left-column-restore").click();
         }
+        await page.locator(".map-item.active [data-testid^='map-thread-count-'], [data-testid^='map-thread-count-']").first().click();
         const row = page.locator("[data-testid^='ai-thread-row-']").filter({ hasText: instruction }).first();
         await expect(row).toBeVisible();
         await shot(page, `${id}-history`, log);

@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { mapBundleIds, mapBundleSpill, mergeMapBundles, worldNodeMapIds } from "@/ai/piAgent/mapBundle";
 
 vi.setConfig({ testTimeout: 60_000 });
-import { createMapRunLocks, mapRunBundleIds } from "@/ai/piAgent/mapRunLocks.mjs";
+import { acquireWhenFree, createMapRunLocks, mapRunBundleIds } from "@/ai/piAgent/mapRunLocks.mjs";
 import { findRegionWriteViolation } from "@/ai/piAgent/regionWriteGuard";
 import { changedProjectKeys, createPiAgentLineDecoder, encodePiAgentEvent } from "@/ai/piAgent/protocol";
 import { repairWorldTransfers } from "@/project/world/transferRepair";
@@ -569,6 +569,44 @@ describe("piAgent mapBundle", () => {
     if (next.ok) next.release();
   });
 
+  it("시작 맵 작업이 도는 동안 새 맵 요청은 0초 거절 대신 잠금이 풀릴 때까지 기다린다(2026-11-30)", async () => {
+    // 시작 맵은 맵 트리의 뿌리라 그 묶음이 새로 만든 맵까지 품는다. 채팅 대기열은 맵 id 하나로만 줄 세우므로
+    // 새 맵 스레드는 대기열을 바로 통과하고, 예전에는 여기서 「같은 맵의 조수 작업이 이미 진행 중」으로 버려졌다.
+    const ctx = { project: seed() };
+    const root = ctx.project.mapTree.mapId;
+    const locks = createMapRunLocks();
+    const start = locks.acquire("p", mapRunBundleIds(ctx.project, [root]), "start-map");
+    expect(start.ok).toBe(true);
+    const created = runTool(ctx, "create_map", { id: "map_new", name: "새 맵", width: 60, height: 48 });
+    expect(created.ok).toBe(true);
+    const attempt = () => {
+      locks.refreshBundles("p", ctx.project);
+      return locks.acquire("p", mapRunBundleIds(ctx.project, ["map_new"]), "new-map");
+    };
+    expect(attempt().ok).toBe(false);
+    const onWait = vi.fn();
+    let settled: unknown = "pending";
+    const waiting = acquireWhenFree(locks, attempt, null, onWait).then((claim) => { settled = claim; return claim; });
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(onWait).toHaveBeenCalledTimes(1);
+    expect(settled).toBe("pending");
+    if (start.ok) start.release();
+    const claim = await waiting;
+    expect(claim?.ok).toBe(true);
+    // 기다리다 끊긴 요청은 잠금을 잡지 않고 null 로 끝난다.
+    const aborted = new AbortController();
+    const cancelled = acquireWhenFree(locks, () => locks.acquire("p", ["map_new"], "late"), aborted.signal);
+    aborted.abort();
+    expect(await cancelled).toBeNull();
+    // 이미 끊긴 신호는 비어 있는 맵도 잡지 않고, onWait 안에서 끊겨도 잡지 않는다.
+    expect(await acquireWhenFree(locks, () => locks.acquire("p", ["map_east"], "dead"), aborted.signal)).toBeNull();
+    const midWait = new AbortController();
+    expect(await acquireWhenFree(locks, () => locks.acquire("p", ["map_new"], "mid"), midWait.signal, () => midWait.abort())).toBeNull();
+    claim?.release();
+    expect(locks.acquire("p", [root], "after").ok).toBe(true);
+  });
+
   it("드래그 영역 쓰기 가드는 영역 안 타일·이벤트 변경만 허용하고 영역 밖·다른 맵 변경을 거부한다", () => {
     const base = seed();
     const root = base.mapTree.mapId;
@@ -831,12 +869,34 @@ describe("piAgent mapBundle", () => {
     expect(changedInside).toBe(true);
 
     const task = "여기 보스전과 엔딩 만들어 줘";
-    const missingEndingProblems = gateProblems(gameContentProblems(base, base, task).filter((f) => f.id === "엔딩"));
+    const missingEndingProblems = gateProblems(gameContentProblems(base, base, task, new Set(["ending"] as const)).filter((f) => f.id === "엔딩"));
     expect(missingEndingProblems.length).toBeGreaterThan(0);
     const baselineKeys = v2BaselineGameKeys(base, task);
     for (const p of missingEndingProblems) {
       expect(baselineKeys.has(p.key)).toBe(false);
       if (p.textKey) expect(baselineKeys.has(p.textKey)).toBe(false);
     }
+  });
+
+  it("조수 내부 장부(assistantTodo) 변경은 mapBundleSpill·mergeMapBundles 에서 범위 밖 spill 로 보고하지 않는다", () => {
+    const base = seed();
+    const withTodoOnly = clone(base);
+    (withTodoOnly as Project & { assistantTodo?: unknown }).assistantTodo = {
+      version: 1,
+      task: "조난자 이벤트",
+      at: 1,
+      items: [],
+      memory: { resume: { key: "run-1", task: "조난자 이벤트", applied: [] } },
+    };
+    expect(mapBundleSpill(base, withTodoOnly, ["map_east"])).toEqual([]);
+    const mergedNoOp = mergeMapBundles(base, [{ mapIds: ["map_east"], project: withTodoOnly, base }]);
+    expect(mergedNoOp.spills).toEqual([]);
+    expect(changedProjectKeys(base, mergedNoOp.project)).toEqual([]);
+
+    // 실제 범위 밖 편집(map_west)은 여전히 spill 로 잡되 assistantTodo 는 끼워 넣지 않는다.
+    const withSpillAndTodo = clone(withTodoOnly);
+    withSpillAndTodo.maps.map_west!.name = "범위 밖 수정";
+    const mergedWithSpill = mergeMapBundles(base, [{ mapIds: ["map_east"], project: withSpillAndTodo, base }]);
+    expect(mergedWithSpill.spills).toEqual([{ mapIds: ["map_east"], keys: ["maps.map_west"] }]);
   });
 });

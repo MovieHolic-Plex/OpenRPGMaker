@@ -1,5 +1,9 @@
 # Asset Attribution
 
+## OPRN world-map BGM (2026-11-29)
+
+`oprn-worldmap-bgm/*.ogg` are twelve original overworld loops. Scores live in `scripts/content/render-worldmap-bgm.mts` and are rendered by the built-in synthesizer `src/assets/originalMusic.ts`. They are not third-party recordings and not Google Lyria. Terms: `oprn-worldmap-bgm/LICENSE.txt`. Registered in `src/assets/worldmapBgmAssets.ts`.
+
 ## OPRN BGM — Fallen Star battle music (2026-11-04)
 
 `oprn-bgm/fallen/*.ogg` are 8 battle/boss tracks from the OPRN BGM library, generated with Google Lyria 3.5 (Flow Music) and carrying an inaudible SynthID watermark. They are **not CC0**: they may be used, edited, looped and shipped in any game (free or commercial) without royalties, but the raw audio may not be resold or redistributed on its own. Full terms in `oprn-bgm/LICENSE.txt`. Credit line shown in the Fallen Star ending credits: "Music: OPRN BGM (AI-generated, Google Lyria)". Registered in `src/assets/oprnBgmAssets.ts` (ids `oprn-bgm-<file stem>`).
@@ -220,17 +224,42 @@ source expands mechanically to a complete grid, with no shape generation or twee
 
 ### FantasyPeople Paired Facesets & Pixel Portraits (2026-11-29)
 
-- AI-generated via Antigravity `image-generator` at the user's request so bundled `FantasyPeople1`–`FantasyPeople17` (136/136) and `FantasyPeople18` (#0–#4) walking sprites have matching 48×48 faces, 72px dialogue busts, and 144px full-body pixel-art portraits (24-color chroma-preserving palette, binary alpha on busts/fulls, `#76b8f2` RM2000 sky-blue background on 48×48 faces).
-- Inputs: 8× front+side sprite sheets from `generated/charsets/FantasyPeople1.png`–`FantasyPeople18.png` plus the house pixel-art bust/full style sheet.
-- Runtime facesets: `generated/faceset/missing-fantasy-people1.png`–`missing-fantasy-people9.png` (141 active cells across 9 4×4 sheets); standalone faces sliced via `node scripts/slice-faceset-sheets.mjs`.
-- Runtime portraits: `shared/portraits/fp-*/{bust,full}-base.png` (282 PNGs across 141 characters).
-- Pairing: `src/assets/sharedCharacterGraphics.json` (`tex_oprn_charset_fantasy_people1..18`) and `src/assets/sharedPortraitAssets.ts` (`FANTASY_PEOPLE_PORTRAIT_SETS`).
+- AI-generated via Antigravity `image-generator` at the user's request so all 200 bundled `FantasyPeople1`–`FantasyPeople25` walking sprites have matching 48×48 faces, 72px dialogue busts, and 144px full-body pixel-art portraits (24-color chroma-preserving palette, binary alpha on busts/fulls, `#76b8f2` RM2000 sky-blue background on 48×48 faces).
+- Inputs: 8× front+side sprite sheets from `generated/charsets/FantasyPeople1.png`–`FantasyPeople25.png` plus the house pixel-art bust/full style sheet.
+- Runtime facesets: `generated/faceset/missing-fantasy-people1.png`–`missing-fantasy-people13.png` (200 active cells across 13 4×4 sheets); standalone faces sliced via `node scripts/slice-faceset-sheets.mjs`.
+- Runtime portraits: `shared/portraits/fp-*/{bust,full}-base.png` (400 PNGs across 200 characters).
+- Pairing: `src/assets/sharedCharacterGraphics.json` (`tex_oprn_charset_fantasy_people1..25`) and `src/assets/sharedPortraitAssets.ts` (`FANTASY_PEOPLE_PORTRAIT_SETS`).
+- **Heroes 1 & ScarloxyPeople 1–5#1 paired faces, busts & full-body portraits (2026-11-30):**
+  - 35 characters (`Heroes1` 8/8 + `ScarloxyPeople1..5#1` 27/94) with matching 48×48 faces (`generated/faceset/missing-heroes1.png`, `missing-scarloxy-people3.png`–`missing-scarloxy-people4.png`), 72px busts, and 144px full-body portraits (`shared/portraits/{hr,sc}-*/{bust,full}-base.png`, 70 PNGs; 24-color palette, `pa=0`), registered via `PAIRED_CHARSET_PORTRAIT_SETS`.
+- **Wizarding 1–4 EasyRPG RTP 2-head walking sprites remake (2026-11-30):**
+  - 30 human characters (`Wizarding1.png`–`Wizarding3.png` slots `#0`–`#7` and `Wizarding4.png` slots `#0`–`#5`, `wz-chr-elder-wandmaker`..`wz-chr-wand-clerk`) remade in authentic RM2000 / EasyRPG RTP 2-head style via `char-gen-v2` (`--style easyrpg`, `doll12`/`full12`, Carbon 4 Medium `gemini-4-carbon`, Stage-1 `verify` + Stage-2 Independent Blind Visual QA 30/30 PASS).
+  - Source `.chr.txt` picks archived in `char-gen-v2/catalog/wizarding-easyrpg-30/`; 5 small creature slots (`Wizarding4` `#6–#7`, `Wizarding5` `#0–#2`) preserved intact.
+- **Wizarding 1–5 (35/35) & ScarloxyPeople Batch 2 (29 -> 56/94) paired faces, busts & full-body portraits (2026-11-30):**
+  - 64 characters (`Wizarding1..5` all 35 slots—30 newly remade EasyRPG RTP humans + 5 creatures—and `ScarloxyPeople` Batch 2: `5#2..8#5` & `9#2..4`, 29 slots) with matching 48×48 faces (`generated/faceset/missing-wizarding1.png`–`missing-wizarding3.png`, `missing-scarloxy-people4.png`–`missing-scarloxy-people6.png`), 72px busts, and 144px full-body portraits (`shared/portraits/{wz,sc}-*/{bust,full}-base.png`, 128 PNGs; 24-color palette, `pa=0`), registered via `PAIRED_CHARSET_PORTRAIT_SETS` (99 sets total alongside `FANTASY_PEOPLE_PORTRAIT_SETS` 200).
+- **ScarloxyPeople Batch 3 (final 38 -> 94/94; 337/337 human/wizarding completion, 2026-11-30):**
+  - Final 38 `ScarloxyPeople` slots (`8#6..9#1`, `9#5..14#3`, including Astra cast `14#0..3`) with matching 48×48 faces (`generated/faceset/missing-scarloxy-people6.png`–`missing-scarloxy-people8.png`), 72px busts, and 144px full-body portraits (`shared/portraits/sc-*/{bust,full}-base.png`, 76 PNGs; 24-color palette, `pa=0`), bringing `PAIRED_CHARSET_PORTRAIT_SETS` to 137 (`Heroes1` 8 + `Wizarding` 35 + `ScarloxyPeople` 94) + `FANTASY_PEOPLE_PORTRAIT_SETS` 200 = **337 / 337 (100%)**.
+- **Undead 1–2 (16/16), Existing Face-Only Humans (30/30), & Monsters/Animal (37/37) paired faces, busts & full-body portraits (83/83 · 420/420 100%, 2026-11-30):**
+  - 83 characters: all 16 `Undead1`–`Undead2` slots (`generated/faceset/missing-undead1.png`, 16 cells, 0 blanks + `shared/portraits/ud-*/{bust,full}-base.png`), all 30 remaining face-only humans (`Actor3#5`, `Actor4#5`, `People2/4/5` 18 slots, `Scarloxy legacy people1–2` 10 slots → `shared/portraits/{rtp-actor*,rtp-people*,sc-legacy*}/{bust,full}-base.png`), and all 37 remaining monsters & animal (`Animal#1`, `Monster2–6` → `shared/portraits/{rtp-animal-1,mon-*}/{bust,full}-base.png`; 23 via Antigravity `image-generator` + final 14 via Codex `codex-image-default`), totaling 182 new PNGs (24-color palette, `pa=0`), registered via `PAIRED_CHARSET_PORTRAIT_SETS` (220 sets total alongside `FANTASY_PEOPLE_PORTRAIT_SETS` 200 = **420 / 420 (100%)**).
+- **UndeadBoss1 3×3 Giant Bosses (4/4), ScarloxyPeople 15–18 Full-Body Portraits (32/32), & EasyRPG Vehicles (8/8) completion (44/44 · 0 remaining gaps, 2026-12-01):**
+  - 44 entries generated via Codex (`codex-image-default`), chroma-preserving 24-color quantized (`pa=0`): 4 `UndeadBoss1` giant bosses (`generated/faceset/missing-undead-boss1.png`, 4 active cells + 12 blank cells, plus `shared/portraits/ub-*/{bust,full}-base.png`, mapped in `sharedCharacterGraphics.json`), 32 `ScarloxyPeople 15–18` 144px full-body portraits (`shared/portraits/sc-*/full-base.png`, registered via `CAST_PORTRAIT_SETS` `hasFull: true`), and 8 `Vehicles` 72px bust + 144px full-vehicle illustrations (`shared/portraits/veh-*/{bust,full}-base.png`), totaling 60 new PNGs (`PAIRED_CHARSET_PORTRAIT_SETS`: 232).
 
 ### ScarloxyPeople 15–18 Paired 1:1 Facesets & 5-Expression Bust Portraits (2026-11-29)
 
 - 32 empty-handed 24×32 12-frame walking sprites (`generated/charsets/ScarloxyPeople15.png`–`ScarloxyPeople18.png`) authored via `char-gen-v2` (`gemini-4-carbon`, 2-stage mechanical + blind canary QA locked) on Scarloxy MPWSP01 CC-BY-4.0 proportions (Ismael Garcia).
 - Paired 5-expression 64×64 pixel-art dialogue busts (`shared/portraits/sc-*/bust-{base,happy,sad,angry,surprised}.png`, 160 PNGs; 16-color indexed quantize, binary alpha, Astra cast-portrait Stage-1 + blind canary VQA locked) and zero-resize 1:1 48×48 close-up faces (`generated/faceset/missing-scarloxy-people1.png` and `missing-scarloxy-people2.png`, `#82b9e4` backdrop, sliced via `node scripts/slice-faceset-sheets.mjs`).
 - Pairing: `src/assets/scarloxyPeopleCharsets.json`, `src/assets/sharedCharacterGraphics.json` (`tex_oprn_charset_scarloxy_people15..18`), and `src/assets/sharedPortraitAssets.ts` (`CAST_PORTRAIT_SETS`).
+
+### Undead 1–2 EasyRPG RTP Zombie & Undead Charsets (2026-11-30)
+
+- 16 walking zombie & undead sprites (`generated/charsets/Undead1.png`–`Undead2.png`, 288×256 RGBA, 8 slots per sheet × 12 frames) authored via `char-gen-v2` (`gemini-4-carbon`, `full12` mode, 2-stage mechanical + blind visual QA locked) on 16 official EasyRPG RTP 24×32 walking bases (`People1:0,1,3,4`, `People3:4,6,7`, `People4:4`, `People5:3`, `Actor1:2,6`, `Actor2:3`, `Actor3:0,2`, `Actor4:5,6`).
+- Upstream EasyRPG RTP (`https://github.com/EasyRPG/RTP`) is licensed under Creative Commons Attribution 4.0 International (`easyrpg/COPYING`, full author credits in `easyrpg/AUTHORS.md`). Changes were made: palettes, heads, garments, and undead anatomy were redrawn across all 12 frames per character (`src/assets/undeadCharsets.json`). The upstream authors do not endorse these derivatives.
+
+### UndeadBoss1 & FantasyBoss1 3×3 Giant Boss Walking Charsets + Monster7–8 Walking Charsets (2026-11-30 / 2026-12-02)
+
+- 4 original 3×3-tile (`48×48`px per frame, 1:1 native pixel density, 12-frame 4-direction walking) giant undead boss sprites packed in `generated/boss-charsets/UndeadBoss1.png` (`576×384` RGBA, slots `#0`–`#3`: Archlich Overlord, Ancient Bone Dragon, Colossal Flesh Abomination, Abyssal Dread Deathlord).
+- 4 original 3×3-tile (`48×48`px per frame, 1:1 native pixel density, 12-frame 4-direction walking) giant fantasy boss sprites packed in `generated/boss-charsets/FantasyBoss1.png` (`576×384` RGBA, slots `#0`–`#3`: Ancient Red Dragon, Colossal Rune Titan, Abyssal Demon Archfiend, Three-Headed Hydra Behemoth; generator `scripts/asset-gen/oprn-charset/fantasy_boss1.py`).
+- 16 original RM2K3 `24×32`px 4-direction walking creature sprites packed in `generated/charsets/Monster7.png` (8 arthropods & insects: Cave Bat, Giant Hornet, Widow Spider, Sand Scorpion, Horn Beetle, Blade Mantis, Fire Centipede, Soldier Ant; generator `scripts/asset-gen/oprn-charset/monster7.py`) and `generated/charsets/Monster8.png` (8 aquatic, beast, construct & beholder foes: Giant Rat, Rock Crab, Land Shark, Deep Squid, Electric Eel, Flying Sword, Sand Worm, Floating Eye; generator `scripts/asset-gen/oprn-charset/monster8.py`).
+- Original OPRN code-authored pixel art (`src/assets/giantBossCharsets.json`, `src/assets/giantBossCharsets.ts`, `src/assets/oprnMonsterCharsets.ts`); contains no third-party sprite pixels. Repository artwork terms apply.
 
 
 ## Generated bust and full-body portraits for the common expression library (2026-10-01)
@@ -581,3 +610,22 @@ No image-generation output and no third-party art other than the Scarloxy chip b
 - Final pixel grids: `harness-data/charset-actor/fantasy-people-picks/<key>/` (`chip.chr.txt`, `meta.json`); baked without redrawing by `src/harnesses/charset-actor/install_fantasy_people.py` into `src/assets/fantasyPeopleCharsets.json` (per-slot RGBA SHA-256 recorded).
 - Selection record: approved directly by the user across batches (`2026-11-27..28`, `selection.by: human`).
 - License: OPRN default-asset terms for the derived edits (`openwiki/licensing.md`); the RTP-derived parts keep CC BY 4.0.
+
+## GiantAirships1 — 3×3 native 48×48 giant airship vehicle & event charset (2026-12-01)
+
+`generated/vehicles/GiantAirships1.png` (576×384 RGBA, 4 occupied 48×48 slots × 3 animation patterns × 4 directions: Grand Fantasy Airship, Victorian Steampunk Dirigible, Imperial Ironclad Dreadnought, Retro Sci-Fi Star Cruiser) is pure 1:1 native pixel-grid OPRN artwork authored directly at 48×48 by `gemini-4-carbon (medium)` with the locked `harness/object-gen-v2/palettes/fable-city.json` palette (`pv=0`, `pa=0`, `#000000=0`, zero generative images) and indexed in `src/assets/giantAirshipCharsets.json`.
+- License: OPRN-GAME ([OPRN Game Use License](../../ASSET-LICENSE.md)).
+
+## Beodeul Fantasy v7 — modular building parts, 18 terrains/liquids, 24 interiors & 66 world/dungeon kits (2026-12-01)
+
+`beodeul-fantasy/chipset.png` (2048×368 RGBA, 128 cols × 23 rows, 66 multi-frame fantasy world/dungeon/cooking/abyss kits `bd-v7-kit-*`) and the `beodeul_city` v7 extension (`beodeul-city/beodeul-city-chipset.png` rows up to 2048×8192: 18 terrain & 8f liquid autotiles, 64 tile-modular building parts assembling 60 `bd-v7-mod-*` recipes, and 24 indoor furniture kits `bd-v7-in-*`) are original OPRN pixel artwork authored via `object-gen-v2` (`gemini-4-carbon`, locked `fable-city.json` palette, `pv=0, av=0, #000000=0`, baked by `scripts/content/ogv2-beodeul-v7/bake_beodeul_v7.py` under owner waiver `owner-ogv2-beodeul-v7-fantasy-2026-12-01`). No EasyRPG RTP or third-party pixels are used in `beodeul-fantasy/chipset.png`.
+- License: OPRN-GAME ([OPRN Game Use License](../../ASSET-LICENSE.md)).
+
+## Beodeul Water Palettes — 12-color seamless 8-frame animated water sheet (2026-12-01)
+
+`beodeul-water-palettes/chipset.png` (128×192 RGBA, 8 cols × 12 rows = 96 tiles, 12 water styles × 8 seamless looping 16×16 animation frames: crystal azure, emerald lagoon, cobalt lake, spring mint, sunset amber, moonlit indigo, milky onsen, glacial ice, forest marsh, starlight violet, sakura petal, tropical reef) is original OPRN pixel artwork authored via `gemini-4-carbon` (`thought_level: medium`, `#000000=0`, baked by `scripts/content/beodeul-water/bake_palettes.py` and indexed in `src/assets/beodeulWaterPalettes.json`) with user approval. No EasyRPG RTP or third-party pixels are used.
+
+## Beodeul solid 2-tone tree & bush shadows (2026-12-02)
+
+`beodeul-tree-shadows/chipset.png` (128×64 RGBA, 8 cols × 4 rows = 32 tiles, 5 size presets: `bush_xs`, `tree_narrow`, `tree_small`, `tree_large`, `tree_giant`) is original OPRN programmatic pixel art baked by `scripts/content/beodeul-water/bake_tree_shadows.py` and indexed in `src/assets/beodeulTreeShadows.json`. No third-party assets are used.
+- License: OPRN-GAME ([OPRN Game Use License](../../ASSET-LICENSE.md)).

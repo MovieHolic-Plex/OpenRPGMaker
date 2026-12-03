@@ -19,7 +19,23 @@ export function createMapRunLocks(): {
   refreshBundles(projectKey: string | null, project: Pick<Project, "mapTree">): void;
   subscribe(listener: () => void): () => void;
 };
+/** 겹치는 잠금이 풀릴 때까지 기다렸다가 잡는다. signal 이 끊기면 null. onWait 는 처음 막혔을 때 한 번. */
+export function acquireWhenFree(
+  locks: Pick<ReturnType<typeof createMapRunLocks>, "subscribe">,
+  attempt: () => MapRunClaim,
+  signal?: AbortSignal | null,
+  onWait?: ((blocked: Extract<MapRunClaim, { ok: false }>) => void) | null,
+): Promise<Extract<MapRunClaim, { ok: true }> | null>;
 export function mapRunBundleIds(project: Pick<Project, "mapTree">, mapIds: readonly string[], independent?: readonly string[]): string[];
 export function independentMapRunRoots(project: Pick<Project, "mapTree">, mapIds: readonly string[]): string[];
-export function mapRunScope(request: { readonly mode?: string; readonly mapIds: readonly string[]; readonly project: Pick<Project, "mapTree">; readonly scopeStrict?: boolean; readonly mapBundleMerge?: boolean; readonly region?: MapRunLockRegion | null }): string[] | null;
+export function mapRunScope(request: {
+  readonly mode?: string;
+  readonly mapIds?: readonly string[];
+  readonly project: Pick<Project, "mapTree">;
+  readonly scopeStrict?: boolean;
+  readonly mapBundleMerge?: boolean;
+  readonly region?: MapRunLockRegion | null;
+  readonly leadOrchestrator?: boolean;
+  readonly independentMapIds?: readonly string[];
+}): string[] | null;
 export function settleMapRuns<T>(runs: readonly Promise<T>[]): Promise<T[]>;

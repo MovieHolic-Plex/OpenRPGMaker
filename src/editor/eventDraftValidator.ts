@@ -1342,6 +1342,92 @@ function validateCommand(
         require("reference.event.missing", "이모트 대상 이벤트", command.target.eventId, refs.events, true);
       }
       return;
+    case "floatingText":
+    case "speechBubble":
+      if (typeof command.target === "object" && "eventId" in command.target) {
+        require("reference.event.missing", "문구 대상 이벤트", command.target.eventId, refs.events, true);
+      }
+      return;
+    case "pushPullObject":
+      if (command.targetEventId) {
+        require("reference.event.missing", "밀기 대상 이벤트", command.targetEventId, refs.events, true);
+      }
+      if (command.successSwitchId) {
+        require("reference.switch.missing", "성공 스위치", command.successSwitchId, refs.switches, true);
+      }
+      if (command.goalSwitchId) {
+        require("reference.switch.missing", "목표 안착 스위치", command.goalSwitchId, refs.switches, true);
+      }
+      return;
+    case "inputText":
+      if (command.cancelSwitchId) {
+        require("reference.switch.missing", "취소 스위치", command.cancelSwitchId, refs.switches, true);
+      }
+      return;
+    case "actionGauge":
+      if (command.resultSwitchId) {
+        require("reference.switch.missing", "게이지 결과 스위치", command.resultSwitchId, refs.switches, true);
+      }
+      return;
+    case "setStringVariable":
+    case "readDocument":
+    case "locationBanner":
+    case "impactFrame":
+    case "bossIntroCard":
+    case "scrollingText":
+      return;
+    case "inspectHotspot":
+      if (command.completedSwitchId) {
+        require("reference.switch.missing", "조사 완료 스위치", command.completedSwitchId, refs.switches, true);
+      }
+      for (const spot of command.hotspots) {
+        if (spot.switchId) {
+          require("reference.switch.missing", "단서 스위치", spot.switchId, refs.switches, true);
+        }
+      }
+      return;
+    case "combinationLock":
+      if (command.successSwitchId) {
+        require("reference.switch.missing", "자물쇠 성공 스위치", command.successSwitchId, refs.switches, true);
+      }
+      return;
+    case "characterLeap":
+      if (typeof command.target === "object" && command.target.eventId) {
+        require("reference.event.missing", "도약 대상 이벤트", command.target.eventId, refs.events, true);
+      }
+      return;
+    case "throwProjectile":
+      if (typeof command.from === "object" && command.from.eventId) {
+        require("reference.event.missing", "투사체 발사 이벤트", command.from.eventId, refs.events, true);
+      }
+      if (typeof command.to === "object" && "eventId" in command.to && command.to.eventId) {
+        require("reference.event.missing", "투사체 착탄 이벤트", command.to.eventId, refs.events, true);
+      }
+      if (command.hitSwitchId) {
+        require("reference.switch.missing", "투사체 명중 스위치", command.hitSwitchId, refs.switches, true);
+      }
+      return;
+    case "toastNotification":
+      if (command.grantItemId) {
+        require("reference.item.missing", "토스트 지급 아이템", command.grantItemId, refs.inventoryItems, true);
+      }
+      return;
+    case "radialChoiceWheel":
+      require("reference.variable.missing", "선택 결과 변수", command.variableId, refs.variables);
+      return;
+    case "visionCone":
+      if (command.targetEventId) {
+        require("reference.event.missing", "시야각 경비 이벤트", command.targetEventId, refs.events, true);
+      }
+      if (command.detectedSwitchId) {
+        require("reference.switch.missing", "시야 발각 스위치", command.detectedSwitchId, refs.switches, true);
+      }
+      return;
+    case "crisisCountdown":
+      if (command.expireSwitchId) {
+        require("reference.switch.missing", "카운트다운 만료 스위치", command.expireSwitchId, refs.switches, true);
+      }
+      return;
     case "showPicture": {
       // "actor:<배우 ID>" 는 그 배우의 걷기 그림 — 리소스 대신 배우를 확인한다.
       const pictureActor = actorPictureActorId(command.resourceId);

@@ -56,10 +56,16 @@ function pngFiles(dir) {
 
 const distDir = resolve(REPO_ROOT, arg("dist", "dist"));
 const files = pngFiles(distDir);
+if (files.length === 0) {
+  throw new Error(`png-optimize: ${distDir} 에 PNG 파일이 0개입니다 — public/ 체크아웃 누락 또는 copyPublicDir 비활성화 의심`);
+}
 const before = files.reduce((sum, file) => sum + statSync(file).size, 0);
 const binary = await oxipngBinary();
 const started = Date.now();
-const threads = String(Math.max(1, Math.min(8, availableParallelism())));
+const maxThreads = Number.isInteger(Number(process.env.OPRN_PNG_OPTIMIZE_THREADS)) && Number(process.env.OPRN_PNG_OPTIMIZE_THREADS) >= 1
+  ? Number(process.env.OPRN_PNG_OPTIMIZE_THREADS)
+  : 24;
+const threads = String(Math.max(1, Math.min(maxThreads, availableParallelism())));
 // --strip safe: 표시에 영향 없는 덩어리(글·시간·EXIF)만 뺀다. 색 관련 덩어리(gAMA·iCCP·sRGB·tRNS·PLTE)는 남는다.
 const OXIPNG_ARGS = ["-o", "2", "--strip", "safe"];
 

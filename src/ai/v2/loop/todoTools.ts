@@ -7,7 +7,6 @@
 //       · 성공한 쓰기의 결과 지문을 고리(TodoLoop)에 넘긴다(진척 판정)
 //       · 성공한 쓰기 전후 차이(맵·이벤트·아이템·적 그룹 id)를 진행 중 항목(또는 인자 todoId 의 항목) refs 에 묶는다(refs.ts)
 import { thinInsideNote } from "../place/doorHouse";
-import { sizeNoticeOnce } from "../judge/sizeNotice";
 import type { PiToolExecResult, PiToolShape } from "@/ai/piAgent/toolAdapter";
 import type { PiAssistantV2Env } from "../shared/env";
 import { modelText, modelTextCut, parseTodoCheck, TODO_CHECK_SCHEMA, type CheckResult, type TodoCheck, type TodoItem } from "../todo/types";
@@ -16,13 +15,11 @@ import { callKey, effectFingerprint, maskVolatile, type TodoLoop } from "./conti
 import { bindRefs, changedSince, checkItem, indexProject, isAmbiguous, refsFromDiff, refsLabel } from "./refs";
 import { HookStats } from "./hookStats";
 import { closeBuilderCovered } from "./builderCover";
-import { isRegistryTool, preCheck, retryCandidates } from "./argGuard";
+import { withActiveToolLockRegion } from "@/editor/tools/types";
+import { isRegistryTool, preCheck } from "./argGuard";
 import { correctionFor, englishFailureLine, englishVerbFailureHead, formatV2Failure, formatV2VerbFailure } from "./failureText";
-import { covers, requestSkeleton, type SkeletonElement } from "./requestSkeleton";
-import { callInText, formatCall, isFilledCall, MISSING_HIGH_VERB, VERB_SCOPE, nextAfterFailure, nextForItem, scopeRedirect, skeletonFor, strategyAfterRepeat, type NextCall } from "./nextCall";
+import { callInText, formatCall, nextAfterFailure, nextForItem, skeletonFor, strategyAfterRepeat, type NextCall } from "./nextCall";
 import { isWriteRequest } from "../request/readers";
-import { endsAtMvp } from "../judge/blueprintScale";
-import { buildsWholeGame } from "../request/readers";
 
 const text = (value: unknown): PiToolExecResult => ({ content: [{ type: "text", text: typeof value === "string" ? value : JSON.stringify(value) }] });
 
@@ -129,33 +126,8 @@ function runCheck(env: PiAssistantV2Env, store: TodoStore, item: TodoItem): Chec
 /** 「모호함」 판정에 붙이는 한 줄 — 후보 id 는 판정 글에 있다. */
 const BIND_HINT = (id: string) => `→ bind the candidate this item means with todo(op:"bind", task:"${id}", mapId|eventId|itemId|troopId:<id>) and call done again.`;
 
-/** 이 턴의 요청 뼈대 — 새 게임 첫 판(MVP: 청사진이 아직 없거나 mvp)은 엔딩을 만들지 않으므로 첫 화면 지시문의 «엔딩» 낱말로 «엔딩에 닿는다» 항목을 두지 않는다. */
-export function turnSkeleton(env: PiAssistantV2Env): ReturnType<typeof requestSkeleton> {
-  const firstVersion = buildsWholeGame(env.ctx.project, env.request.task) && (!env.ctx.project.gameBlueprint || endsAtMvp(env.ctx.project));
-  return requestSkeleton(env.request.task).filter((e) => !(firstVersion && e.check?.kind === "ending"));
-}
 
-/** H1 요청 뼈대 맞추기: 모델 목록(added)이 덮지 못한 확인 요소를 «요청 뼈대» 단계로 덧붙이고, 다시 init 해 이제 덮인 뼈대 항목은 뺀다. 돌려주는 값: 결과에 붙일 한 줄. */
-function applySkeleton(env: PiAssistantV2Env, store: TodoStore, hooks: HookStats, added: readonly TodoItem[]): string | undefined {
-  if (!isWriteRequest(env.request)) return undefined;
-  const els = turnSkeleton(env).filter((e) => e.check);
-  if (!els.length) return undefined;
-  const model = store.items.filter((i) => i.source === "model");
-  for (const item of store.items) {
-    const key = store.meta.get(item.id)?.key;
-    if (!key?.startsWith("skeleton:") || !isOpen(item.status)) continue;
-    const el = els.find((e) => skeletonKey(e) === key);
-    if (el && covers(model, el)) store.drop(item, "조수 목록이 이 요소를 덮는다", "auto");
-  }
-  const missing = els.filter((e) => !covers(model, e));
-  const opened = store.append("요청 뼈대", missing.map((e) => ({ content: `[요청 뼈대] ${e.content}`, check: e.check!, key: skeletonKey(e) })), "gate");
-  if (!opened.length) return undefined;
-  hooks.fire("skeleton", `조수 목록이 빠뜨린 요청 요소 ${opened.length}개 덧붙임: ${opened.map((i) => i.content).join(" · ").slice(0, 300)}`, { items: opened.map((i) => ({ id: i.id, content: i.content, check: i.check })), modelItems: added.length });
-  return `[Request skeleton] Added ${opened.length} element(s) that are in the request but missing from your list: ${opened.map((i) => `${i.id} «${i.content.replace("[요청 뼈대] ", "")}» (${checkLabel(i.check, true)})`).join(" · ")} — these must be finished too.`;
-}
-const skeletonKey = (e: SkeletonElement) => `skeleton:${e.check?.kind}:${JSON.stringify(e.check)}`;
-
-function createTodoTool(env: PiAssistantV2Env, store: TodoStore, state: TodoToolsState, verbNames: ReadonlySet<string>, hooks: HookStats = new HookStats()): PiToolShape {
+function createTodoTool(env: PiAssistantV2Env, store: TodoStore, state: TodoToolsState, verbNames: ReadonlySet<string>): PiToolShape {
   // 결과에 싣는 목록: 목록을 쓰거나(init·append) 보자고 한(view) 때와 항목을 못 찾은 때는 전체, 항목 하나를 고친 때는 그 줄과 열린 줄만(todoStore.viewFocusEn 머리말).
   let shown: { full: boolean; id?: string } = { full: true };
   const done = (summary: string, ok = true, extra: Record<string, unknown> = {}): PiToolExecResult => text({ ok, summary, ...extra, list: shown.full || !shown.id ? store.view(40, true) : store.viewFocusEn(shown.id) });
@@ -201,11 +173,10 @@ function createTodoTool(env: PiAssistantV2Env, store: TodoStore, state: TodoTool
           }).filter((ph) => ph.items.length);
           if (!phases.length) { result = done("The list is empty — write it as list:[{phase, items:[{content, check}]}]", false); break; }
           const added = store.init(phases);
-          const skeletonNote = applySkeleton(env, store, hooks, added);
           const unchecked = added.filter((i) => !i.check || i.check.kind === "none").length;
           const first = store.current();
           env.emit({ type: "execution_status", name: "v2.todo.init", ok: true, summary: `할 일 ${added.length}개(기계 확인 ${added.length - unchecked})`, data: { items: added.map(({ id: iid, content, check }) => ({ id: iid, content, check })) } });
-          result = done(`Wrote ${added.length} todo items${unchecked ? ` (${unchecked} without a machine check — if they can be checked, append them again with a check)` : ""}. ${first ? `${first.id} «${first.content}» is now in progress — continue with a verb in this same response.` : ""}${skeletonNote ? `\n${skeletonNote}` : ""}`, true, warnings.length ? { warnings } : {});
+          result = done(`Wrote ${added.length} todo items${unchecked ? ` (${unchecked} without a machine check — if they can be checked, append them again with a check)` : ""}. ${first ? `${first.id} «${first.content}» is now in progress — continue with a verb in this same response.` : ""}`, true, warnings.length ? { warnings } : {});
           break;
         }
         case "append": {
@@ -219,7 +190,7 @@ function createTodoTool(env: PiAssistantV2Env, store: TodoStore, state: TodoTool
         case "start": {
           const item = target();
           if (!item) { result = notFound(); break; }
-          store.start(item);
+          store.start(item, { resetBlocked: true });
           result = done(`${item.id} in progress`);
           break;
         }
@@ -263,7 +234,7 @@ function createTodoTool(env: PiAssistantV2Env, store: TodoStore, state: TodoTool
             state.callNoAtDone = state.callNo;
             const next = store.current();
             env.emit({ type: "execution_status", name: "v2.todo.done", ok: true, summary: `할 일 ${item.id} ✓${check ? ` — ${check.detail.slice(0, 120)}` : ""}${bound ? ` · ${bound}` : ""}` });
-            result = done(`${item.id} ✓${check ? ` machine check: ${ce}` : ""}${bound ? ` (${bound})` : ""}. ${next ? `Next: ${next.id} «${modelText(next)}» — continue now.` : store.openCount() ? "" : `No open items.${sizeNoticeOnce(store, env.ctx.project, env.request.task)}`}`);
+            result = done(`${item.id} ✓${check ? ` machine check: ${ce}` : ""}${bound ? ` (${bound})` : ""}. ${next ? `Next: ${next.id} «${modelText(next)}» — continue now.` : store.openCount() ? "" : `No open items.`}`);
           } else {
             const why = attributeFailure(env, store, `check:${maskVolatile(check!.detail).slice(0, 160)}`, `기계 확인 ✗ ${check!.detail}`, undefined, `machine check ✗ ${ce}`);
             env.emit({ type: "execution_status", name: "v2.todo.false_done", ok: false, summary: `할 일 ${item.id} done 요청 — 기계 확인 ✗: ${check!.detail.slice(0, 160)}` });
@@ -379,13 +350,14 @@ function splitTodoId(raw: unknown): { params: unknown; todoId?: string } {
  * v2 동사 목록에 todo 를 더하고 나머지를 감싼다. loop 는 진척 판정용(성공한 쓰기 결과 지문).
  * 쓰기 요청인데 목록 없이 쓰기 동사를 부르면 두 번 되돌리고, 세 번째에는 요청 한 줄로 목록을 대신 적고 진행한다.
  */
-export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: TodoLoop, tools: readonly PiToolShape[], hooks: HookStats = new HookStats(), options?: { readonly skipTodo?: boolean }): PiToolShape[] {
+export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: TodoLoop, tools: readonly PiToolShape[], hooks: HookStats = new HookStats(), options?: { readonly skipTodo?: boolean | (() => boolean) }): PiToolShape[] {
   hooks.emit = env.emit;
-  const writeRequest = isWriteRequest(env.request);
-  const skipTodo = options?.skipTodo === true;
+  // 쓰기 요청·직행 턴은 이 턴의 선언(declare_turn)이 오면 바뀐다 — 부를 때마다 읽는다. 함수로 받은 skipTodo 는 할 일 도구를 늘 짓는다(선언이 게임 하나면 쓴다).
+  const writeRequest = (): boolean => isWriteRequest(env.request);
+  const skipNow = (): boolean => typeof options?.skipTodo === "function" ? options.skipTodo() : options?.skipTodo === true;
+  const skipTodo = skipNow();
   const state: TodoToolsState = { failures: [], calledAt: new Map(), callNo: 0 };
   const verbNames = new Set(tools.map((t) => t.name));
-  let firstWriteBounces = 0;
   let lastKey = "";
   let same = 0;
   // H3 — 거절 뒤 다음 호출 우선: 고른 동사가 불리면 내린다. 거절 뒤로 부른 동사(같은 제안을 되풀이하지 않게).
@@ -397,13 +369,9 @@ export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: Todo
     const cur = store.current();
     if (cur) store.meta.set(cur.id, { ...(store.meta.get(cur.id) ?? {}), nextCall: { verb: nc.verb, text: formatCall(nc) } });
   };
-  const prefer = (nc: NextCall, line: string) => {
+  const prefer = (nc: NextCall, _line: string) => {
+    // 하드 tool_choice 강제(preferToolNextTurn)는 약한 모델 시절 크러치 — 다음 호출 힌트만 메타·결과 글에 남기고 도구 선택은 LLM 에 맡긴다.
     remember(nc);
-    // 인자가 다 찬 호출만 강제한다(NextCall.exact) — 나머지는 결과 글의 알림으로 충분하다.
-    if (!env.preferToolNextTurn || !nc.exact) return;
-    env.preferToolNextTurn(nc.verb, line);
-    pendingPrefer = nc.verb;
-    hooks.fire("prefer", `다음 차례 ${nc.verb} 우선`, { verb: nc.verb });
   };
   /** H8 — 같은 항목에서 같은 거절 두 번: 전략 글(한 번). */
   const strategyFor = (toolName: string, failText: string) => (item: TodoItem): string | undefined => {
@@ -426,22 +394,17 @@ export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: Todo
     return line;
   };
   const wrap = (tool: PiToolShape): PiToolShape => Object.assign(Object.create(Object.getPrototypeOf(tool)) as PiToolShape, tool, {
-    ...(isReadVerb(tool.name) || skipTodo ? {} : { parameters: withTodoId(tool.parameters) }),
+    ...(isReadVerb(tool.name) || skipTodo ? {} : { parameters: withTodoId(tool.parameters), prepareArguments: undefined }),
     execute: async (id: string, rawParams: unknown, signal?: AbortSignal): Promise<PiToolExecResult> => {
       state.callNo += 1;
       const write = !isReadVerb(tool.name);
-      if (write && tool.name !== "load_tools") loop.writeCalls += 1;
+      if (write && tool.name !== "load_tools") { loop.writeCalls += 1; loop.writeTools.add(tool.name); }
       // todoId 는 감싸개 몫이다 — 동사에는 넘기지 않는다.
       const { params, todoId } = splitTodoId(rawParams);
-      if (write && writeRequest && !store.initialized && !skipTodo) {
-        if (firstWriteBounces < 2) {
-          firstWriteBounces += 1;
-          env.emit({ type: "execution_status", name: "v2.todo.first", ok: false, summary: `할 일 목록 없이 ${tool.name} — 되돌림(${firstWriteBounces}/2)` });
-          return text({ ok: false, summary: `[Todo first] Before writing, list the whole request as phased items with todo(op:"init") (a check on each item). Then repeat this ${tool.name} call in the same response.` });
-        }
+      if (write && writeRequest() && !store.initialized && !skipNow()) {
+        // 쓰기 전에 목록을 강제로 되돌리지 않는다(하네스 걷기 §10 5번 — 권장일 뿐). 고리가 돌 자리로 요청 한 줄 목록을 둔다.
         store.init([{ phase: "요청", items: [{ content: `요청 전체: ${env.request.task.trim().slice(0, 160)}` }] }]);
-        applySkeleton(env, store, hooks, []);
-        env.emit({ type: "execution_status", name: "v2.todo.auto_init", ok: false, summary: "조수가 할 일 목록을 두 번 거르고 쓰기를 불러 — 요청 한 줄로 목록을 대신 적었다" });
+        env.emit({ type: "execution_status", name: "v2.todo.auto_init", ok: false, summary: `조수가 할 일 목록 없이 ${tool.name} 를 불러 — 요청 한 줄로 목록을 대신 적었다` });
       }
       const key = callKey(tool.name, params);
       same = key === lastKey ? same + 1 : 1;
@@ -457,33 +420,11 @@ export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: Todo
       // 묶을 항목: 인자 todoId 의 항목, 없으면 진행 중 항목. 판정이 refs 를 쓰는 항목일 때만 전후 지문을 뜬다.
       const bindTo = write ? (todoId ? store.resolve(todoId) : undefined) ?? store.current() : undefined;
       const before = bindTo?.check && bindTo.check.kind !== "none" ? indexProject(env.ctx.project) : undefined;
-      // H5 동사 범위(nextCall.ts VERB_SCOPE): 항목 종류의 상위 동사를 아직 안 부르고 하위 도구로 조립하려 하면 항목마다 한 번 돌려보내고 상위 동사 호출을 준다.
-      // 같은 호출을 다시 하면 실행한다(실패로 세지 않는다). 상위 동사가 없는 종류(전투·엔딩)는 기록만 한다.
-      if (write && bindTo && isOpen(bindTo.status)) {
-        const meta = store.meta.get(bindTo.id) ?? {};
-        const kind = bindTo.check?.kind ?? "";
-        const missing = MISSING_HIGH_VERB[kind] && !(VERB_SCOPE[kind]?.high ?? []).some((v) => verbNames.has(v)) && (kind !== "battle" || (bindTo.check as { boss?: boolean }).boss) ? MISSING_HIGH_VERB[kind] : undefined;
-        if (missing && !meta.scoped) {
-          store.meta.set(bindTo.id, { ...meta, scoped: true });
-          hooks.fire("scope", `${bindTo.id} ${kind}: 상위 동사 없음 — ${tool.name} 로 조립 (${missing})`, { item: bindTo.id, kind, tool: tool.name, missingHighVerb: true });
-        } else if (!meta.scoped) {
-          let redirect: NextCall | undefined;
-          try { redirect = scopeRedirect(bindTo, tool.name, itemVerbs.get(bindTo.id), env.ctx.project, verbNames); } catch { redirect = undefined; }
-          if (redirect) {
-            store.meta.set(bindTo.id, { ...meta, scoped: true, nextCall: { verb: redirect.verb, text: formatCall(redirect) } });
-            hooks.fire("scope", `${bindTo.id} ${kind}: ${tool.name} → ${redirect.verb}`, { item: bindTo.id, kind, tool: tool.name, to: redirect.verb });
-            prefer(isFilledCall(redirect) ? { ...redirect, exact: true } : redirect, `${bindTo.id} is built with ${redirect.verb}`);
-            const summary = `[Verb scope — not run (not a failure)] ${bindTo.id} «${bindTo.content.slice(0, 60)}» (${checkLabel(bindTo.check, true)}) is built with one high-level verb call, not piece by piece with the low-level tool ${tool.name} — Next call: ${formatCall(redirect)}. If you really need ${tool.name}, repeat the same call and it will run.`;
-            if (isRegistryTool(tool.name)) env.record({ toolCallId: id, name: tool.name, args: params, result: { ok: true, summary: summary.slice(0, 400), notFailure: true } as never }); // 실패 아님 — tool_end 를 FAIL 로 남기지 않는다
-            return text({ ok: false, notFailure: true, summary });
-          }
-        }
-      }
       if (write && bindTo) { const set = itemVerbs.get(bindTo.id) ?? new Set<string>(); set.add(tool.name); itemVerbs.set(bindTo.id, set); store.noteTried(bindTo, tool.name); }
       // H2 실행 전 인자 검사·보정(argGuard.ts): 답이 하나뿐이면 고쳐 실행하고 결과에 «고침:», 아니면 실행하지 않고 고친 호출 예시를 돌려준다.
       const fixNotes: string[] = [];
       let callParams = params;
-      const pre = preCheck(tool.name, tool.parameters, params, env.ctx.project);
+      const pre = withActiveToolLockRegion(env.ctx.project, env.ctx.lockRegion, () => preCheck(tool.name, tool.parameters, params, env.ctx.project));
       if (pre.kind === "reject") {
         hooks.fire("arg_reject", `${tool.name}: ${pre.message}`, { tool: tool.name });
         const summary = `[Argument check — not run] ${pre.message}`;
@@ -497,7 +438,7 @@ export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: Todo
         fixNotes.push(...pre.notes);
         hooks.fire("arg_fix", `${tool.name}: ${pre.notes.join(" · ")}`, { tool: tool.name });
       }
-      // 실행 — 거절되면 결정적으로 고칠 수 있는 것만 같은 호출 id 로 다시 부른다(retryCandidates). 실패한 쓰기는 커밋되지 않는다.
+      // 실행 — 거절되면 인자를 임의로 변형해 자동 재시도하지 않고 정확한 오류를 모델에 돌려줘 직접 고치게 한다.
       const attempt = async (p: unknown): Promise<{ result?: PiToolExecResult; error?: unknown; failText?: string }> => {
         try {
           const r = await tool.execute(id, p, signal);
@@ -505,22 +446,8 @@ export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: Todo
           return rr.failed ? { result: r, failText: rr.text } : { result: r };
         } catch (error) { return { error, failText: error instanceof Error ? error.message : String(error) }; }
       };
-      let outcome = await attempt(callParams);
+      const outcome = await attempt(callParams);
       const triedFixes: { note: string; failure: string; args: unknown }[] = [];
-      if (outcome.failText !== undefined && !signal?.aborted && isRegistryTool(tool.name)) {
-        let candidates: ReturnType<typeof retryCandidates> = [];
-        try { candidates = retryCandidates(tool.name, tool.parameters, callParams, outcome.failText, env.ctx.project); } catch { candidates = []; }
-        for (const cand of candidates.slice(0, 4)) {
-          const again = await attempt(cand.args);
-          if (again.failText === undefined) {
-            hooks.fire("retry_fix", `${tool.name}: ${cand.note}`, { tool: tool.name });
-            fixNotes.push(cand.note);
-            outcome = again; callParams = cand.args;
-            break;
-          }
-          triedFixes.push({ note: cand.note, failure: again.failText ?? "", args: cand.args });
-        }
-      }
       // 편집기 도구 거절을 모델이 바로 고칠 수 있는 글로(failureText.ts): 막은 이유 전부·걸린 인자의 보낸 값·고친 호출.
       // 기록·실패 세기(state.failures·attributeFailure)는 원래 글 그대로 쓴다 — 같은 거절인지 가르는 서명이 바뀌지 않게.
       const forModel = (failText: string): string => {
@@ -616,5 +543,5 @@ export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: Todo
     },
   });
   loop.wrapLate = (tool) => { verbNames.add(tool.name); return wrap(tool); };
-  return skipTodo ? tools.map(wrap) : [createTodoTool(env, store, state, verbNames, hooks), ...tools.map(wrap)];
+  return skipTodo && typeof options?.skipTodo !== "function" ? tools.map(wrap) : [createTodoTool(env, store, state, verbNames), ...tools.map(wrap)];
 }

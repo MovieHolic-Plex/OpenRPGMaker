@@ -12,7 +12,7 @@ import { createBuildRun } from "../../shared/buildRun";
 import { CONSTRUCTION_TOOLS_V3 } from "@/editor/tools/v3/constructionTools";
 import { SHARED_OBJECT_TOOLS } from "@/editor/tools/sharedObjectTools";
 import { cloneProjectSharingSharedDictionaries } from "@/project/projectClone";
-import { isBlankMap } from "@/editor/tools/mapEmptiness";
+import { blankCurrentMap } from "../placeTarget";
 import { BBOX_DUNGEON_FORMAT, BBOX_DUNGEON_RULES, BBOX_DUNGEON_THEMES, bboxDungeonCatalog, bboxDungeonCatalogText, bboxGraphShape, layBboxDungeon, type BboxDungeonLayout } from "@/editor/dungeonKit/bboxFloor";
 import { composeExactFloor } from "@/editor/dungeonKit/beodeul/compose";
 import { Grid } from "@/editor/dungeonKit/grid";
@@ -26,6 +26,7 @@ import { terrainReachability } from "@/project/terrainReachability";
 import { dungeonArgs, enlargeBoss } from "./dungeon";
 import { planTroops } from "./dungeonFoes";
 import { COAST_TERRAIN_NOTE, villageArgs, villageMapSize } from "./village";
+import { NOT_BEODEUL_VILLAGE, placeStyleOf } from "../placeStyles";
 import { ensureBossRest, ensureHealingAccess } from "../../story/healingAccess";
 
 const TS = "beodeul_city";
@@ -45,7 +46,7 @@ export const hasDungeonLayout = (spec: PlaceSpec): boolean => isObj(spec.dungeon
 export const hasVillageLayout = (spec: PlaceSpec): boolean => isObj(spec.villageLayout) && (((spec.villageLayout as BboxVillageLayout).roads as unknown[] | undefined)?.length ?? 0) + (((spec.villageLayout as BboxVillageLayout).buildings as unknown[] | undefined)?.length ?? 0) > 0;
 /** 칸 배치 던전을 받는 명세(type dungeon — 동굴은 옛 빌더). */
 export const bboxDungeonSpec = (spec: PlaceSpec): boolean => bboxPlacesOn() && spec.type === "dungeon";
-const VILLAGE_STYLE_OK = (spec: PlaceSpec) => spec.type === "village" && !/jp-modern|modern-city|wizarding|sengoku/.test(spec.style ?? "");
+const VILLAGE_STYLE_OK = (spec: PlaceSpec) => spec.type === "village" && !NOT_BEODEUL_VILLAGE.has(placeStyleOf(spec) ?? "");
 /** 칸 배치 마을을 받는 명세(코드 지형을 쓰는 마을). */
 export function bboxVillageSpec(spec: PlaceSpec): boolean {
   if (!bboxPlacesOn() || !VILLAGE_STYLE_OK(spec)) return false;
@@ -66,9 +67,7 @@ export function layoutSession(session: object) {
 function targetMapId(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): string | undefined {
   if (previous?.result.mapIds[0]) return previous.result.mapIds[0];
   if (spec.mapId && run.ctx.project.maps[spec.mapId]?.tilesetId === TS) return spec.mapId;
-  const cur = run.ctx.currentMapId ? run.ctx.project.maps[run.ctx.currentMapId] : undefined;
-  if (cur && cur.tilesetId === TS && isBlankMap(cur)) return cur.id;
-  return undefined;
+  return blankCurrentMap(run, spec, (cur) => cur.tilesetId === TS);
 }
 
 // ── 던전 빌더 ──
@@ -350,12 +349,12 @@ export async function villageLayoutCard(env: PiAssistantV2Env, spec: PlaceSpec, 
   return res;
 }
 
-/** 거절된 배치: 문제 목록(칸 좌표) + 고친 호출. 남은 횟수가 없으면 undefined(부른 쪽이 옛 빌더로 짓는다). */
+/** 거절된 배치: 문제 목록(칸 좌표) + 고친 호출. 자동 빌더 폴백은 비활성화되어 있으므로 배치를 고쳐 다시 보낸다. */
 export function layoutRejectText(kind: "dungeon" | "village", spec: PlaceSpec, errors: readonly string[], left: number): PiToolExecResult {
   const field = kind === "dungeon" ? "dungeonLayout" : "villageLayout";
   return textRes({
     ok: false, notFailure: true,
-    summary: `Rejected: the checker found ${errors.length} problem(s) in spec.${field} of "${spec.name}" — nothing was built. Fixed call: fix every problem below and call make_place again with the same spec and the full corrected ${field} (same format). ${left} repair(s) left; after that the old automatic builder is used instead of your layout.`,
+    summary: `Rejected: the checker found ${errors.length} problem(s) in spec.${field} of "${spec.name}" — nothing was built. Fixed call: fix every problem below and call make_place again with the same spec and the full corrected ${field} (same format). Automatic builder fallback is disabled${left > 0 ? ` (${left} guided repair check(s) remaining)` : ""} — resend a valid ${field}.`,
     problems: errors.slice(0, 40),
   });
 }

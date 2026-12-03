@@ -11,9 +11,10 @@ import { getOhMyPiProvider } from "../../src/ai/ohMyPiProviders.ts";
 import { DEFAULT_IMAGE_PROVIDER_ID } from "../../src/ai/imageModelCatalog.ts";
 import type { PiAgentDoneEvent, PiAgentRequest } from "../../src/ai/piAgent/protocol.ts";
 import { buildV2SystemPrompt } from "../../src/ai/v2/prompt/systemPrompt.ts";
-import { vqaShotPlan, type VqaShot } from "../../src/ai/v2/judge/vqa.ts";
-import type { PiAssistantV2Env } from "../../src/ai/v2/shared/env.ts";
+import { changedVisualMapIds, vqaShotPlan, type VqaShot, type VqaShotPlanOptions } from "../../src/ai/v2/judge/vqa.ts";
+import { runBaseOf, type PiAssistantV2Env } from "../../src/ai/v2/shared/env.ts";
 import { createV2Turn } from "../../src/ai/v2/turn/turn.ts";
+import { cardHeadings, emitV2Flow } from "../../src/ai/v2/turn/flowLog.ts";
 
 /** PNG dataURL 에 맵 조명을 입힌다. 해독·인코딩이 실패하면 undefined(원래 그림을 쓴다). */
 function litMapImage(dataUrl: string, map: GameMap, project: Project): { image: string; lit: LitShot } | undefined {
@@ -27,10 +28,10 @@ function litMapImage(dataUrl: string, map: GameMap, project: Project): { image: 
   } catch { return undefined; }
 }
 
-async function captureVqaShots(env: PiAssistantV2Env): Promise<{ shots: VqaShot[]; failed: string[] }> {
-  const changed = new Set(Object.keys(env.ctx.project.maps).filter((id) => env.request.project.maps[id] !== env.ctx.project.maps[id]));
+async function captureVqaShots(env: PiAssistantV2Env, options?: VqaShotPlanOptions): Promise<{ shots: VqaShot[]; failed: string[] }> {
+  const changed = options?.changedMapIds ?? changedVisualMapIds(runBaseOf(env), env.ctx.project);
   const shots: VqaShot[] = [], failed: string[] = [];
-  for (const item of vqaShotPlan(env.ctx.project, changed)) {
+  for (const item of vqaShotPlan(env.ctx.project, changed, options)) {
     try {
       let image: string | undefined;
       let where = item.where;
@@ -75,16 +76,45 @@ export async function runAssistantV2(request: PiAgentRequest, options: RunPiAgen
     ?? (DEFAULT_IMAGE_PROVIDER_ID === request.provider ? options.apiKey : undefined);
   const canGenerateImages = !request.readOnly && !options.readOnlyTools && await hasCodexImageAuth(imageKey);
   const effectiveModel = resolveEffectiveV2Model(request, options);
+  const systemPrompt = buildV2SystemPrompt(
+    request.project,
+    request.currentMapId,
+    request.task,
+    turn.store,
+    request.projectKey ? String(request.projectKey) : undefined,
+    { model: effectiveModel, canGenerateImages },
+  );
+  const promptChars = systemPrompt.reduce((sum, part) => sum + part.length, 0);
+  emitV2Flow(options.onEvent, {
+    stage: "runtime.start",
+    where: "scripts/lib/assistantV2Runtime.ts#runAssistantV2",
+    decision: "build_system_prompt",
+    summary: `v2 실행 시작 · model=${effectiveModel ?? "(default)"} · 시스템 프롬프트 ${systemPrompt.length}블록(${promptChars}자)`,
+    prompt: request.task,
+    inputs: {
+      provider: request.provider,
+      requestedModel: request.model ?? null,
+      effectiveModel: effectiveModel ?? null,
+      readOnly: Boolean(request.readOnly || options.readOnlyTools),
+      canGenerateImages,
+      currentMapId: request.currentMapId ?? null,
+      mapIds: request.mapIds,
+      region: request.region ?? null,
+      applyMode: request.applyMode ?? null,
+      scopeStrict: request.scopeStrict ?? null,
+      hasLead: Boolean(request.lead),
+      assistantRoles: request.assistantRoles ?? null,
+    },
+    effect: {
+      systemPromptBlocks: systemPrompt.length,
+      systemPromptChars: promptChars,
+      coreHeading: systemPrompt[0]?.split("\n")[0]?.slice(0, 140) ?? "",
+      sectionHeadings: cardHeadings(systemPrompt),
+    },
+  });
   const done = await runPiAgent({
     ...request,
-    systemPrompt: buildV2SystemPrompt(
-      request.project,
-      request.currentMapId,
-      request.task,
-      turn.store,
-      request.projectKey ? String(request.projectKey) : undefined,
-      { model: effectiveModel, canGenerateImages },
-    ),
+    systemPrompt,
     initialToolNames: [],
     openingProduction: false,
   }, {

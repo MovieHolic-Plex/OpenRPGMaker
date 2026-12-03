@@ -1,8 +1,9 @@
 import { el } from "@/util/dom";
 import { t } from "@/i18n";
 import type { createAiTeamSidebar } from "./aiTeamSidebar";
-import { createWorkspaceLogs } from "./aiWorkspaceLogs";
+import { createWorkspaceLogCopy } from "./aiWorkspaceLogs";
 import { createAiInbox } from "./aiInbox";
+import type { Presence } from "./aiPresence";
 
 const TAB_KEY = "oprn:ai-workspace-tab";
 type Tab = "chat" | "team";
@@ -11,6 +12,7 @@ export function createAiWorkspace(options: {
   panel: HTMLElement; deck: HTMLElement; body: HTMLElement; commandBar: HTMLElement; outcome: HTMLElement;
   team: ReturnType<typeof createAiTeamSidebar>; input: HTMLTextAreaElement; requestOpen(): void; requestFold(): void;
   showTeamUi?: boolean;
+  suppressInboxPresence?: (presence: Presence) => boolean;
 }) {
   const showTeamUi = options.showTeamUi !== false;
   let active: Tab = "chat";
@@ -30,12 +32,14 @@ export function createAiWorkspace(options: {
   tabs.append(...(showTeamUi ? [teamTab, chatTab] : [chatTab]));
   body.before(tabs);
   body.after(team.root);
-  const logs = createWorkspaceLogs(() => team.getLogSelection(), () => options.requestOpen());
-  tabs.after(logs.root);
+  const logCopy = createWorkspaceLogCopy(() => team.getLogSelection());
   // 사람이 움직여야 하는 일(검토·실패)만 맨 위에 — 진행 상황은 지도와 상태 줄이 맡는다.
-  const inbox = createAiInbox({ openLogs: () => { options.requestOpen(); logs.trigger.click(); } });
+  const inbox = createAiInbox({
+    openLogs: () => { void logCopy.copy(); },
+    ...(options.suppressInboxPresence ? { shouldSuppress: options.suppressInboxPresence } : {}),
+  });
   tabs.before(inbox.root);
-  deck.querySelector(".ai-deck-rail-actions")?.prepend(logs.trigger);
+  deck.querySelector(".ai-deck-rail-actions")?.prepend(logCopy.button);
   const starterButtons: HTMLButtonElement[] = [];
   const starter = el("section", { class: "ai-workspace-starter", attrs: { hidden: "", "aria-label": "첫 요청 시작하기" }, dataset: { testid: "ai-workspace-starter" }, children: [
     el("h3", { text: "무엇을 도와드릴까요?" }),
@@ -56,7 +60,16 @@ export function createAiWorkspace(options: {
     starterButtons.push(button); starter.append(button);
   }
   body.prepend(starter);
-  const syncDraft = () => starterButtons.forEach(button => button.disabled = Boolean(options.input.value.trim()));
+  let lastHasDraft: boolean | null = null;
+  const syncDraft = () => {
+    const val = options.input.value;
+    const c = val.length > 0 ? val.charCodeAt(0) : 0;
+    const hasDraft = val.length > 0
+      && ((c >= 33 && c <= 126) || (c >= 0xac00 && c <= 0xd7a3) || (c >= 0x3131 && c <= 0x318e) || val.trim().length > 0);
+    if (lastHasDraft === hasDraft) return;
+    lastHasDraft = hasDraft;
+    starterButtons.forEach(button => { button.disabled = hasDraft; });
+  };
   options.input.addEventListener("input", syncDraft); syncDraft();
   const sync = () => {
     const count = team.root.querySelectorAll('[data-testid="ai-team-member"]').length;
@@ -105,7 +118,7 @@ export function createAiWorkspace(options: {
     select(event.key === "Home" ? "team" : event.key === "End" ? "chat" : active === "chat" ? "team" : "chat");
     (active === "chat" ? chatTab : teamTab).focus();
   });
-  const onMember = () => { sync(); logs.refreshSelection(); };
+  const onMember = () => { sync(); };
   const onTeam = () => { if (showTeamUi) { options.requestOpen(); select("team", false); } };
   const onMap = () => options.requestFold();
   // 상태 줄 칩의 「조수 상세 패널 열기」: detail.id / detail.agentId 로 그 조수의 상세를 바로 연다.
@@ -134,7 +147,8 @@ export function createAiWorkspace(options: {
     setEmpty(on: boolean) { empty = on; syncDraft(); sync(); },
     showChat() { select("chat", false); },
     setStudio(on: boolean) { studio = on; sync(); },
-    setWide(on: boolean) { wide = on; team.setEmbedded(!on); if (on) logs.close(); sync(); },
-    dispose() { window.removeEventListener("oprn:ai-open-team", onOpenTeam); window.removeEventListener("oprn:ai-team-select", onSelectMember); window.removeEventListener("oprn:ai-open-chat", onOpenChat); inbox.dispose(); inbox.root.remove(); options.input.removeEventListener("input", syncDraft); starter.remove(); logs.dispose(); team.root.removeEventListener("oprn:ai-member-selection", onMember); team.root.removeEventListener("oprn:ai-workspace-team", onTeam); team.root.removeEventListener("oprn:ai-workspace-map", onMap); },
+    setWide(on: boolean) { wide = on; team.setEmbedded(!on); sync(); },
+    refreshInbox() { inbox.refresh(); },
+    dispose() { window.removeEventListener("oprn:ai-open-team", onOpenTeam); window.removeEventListener("oprn:ai-team-select", onSelectMember); window.removeEventListener("oprn:ai-open-chat", onOpenChat); inbox.dispose(); inbox.root.remove(); options.input.removeEventListener("input", syncDraft); starter.remove(); logCopy.dispose(); team.root.removeEventListener("oprn:ai-member-selection", onMember); team.root.removeEventListener("oprn:ai-workspace-team", onTeam); team.root.removeEventListener("oprn:ai-workspace-map", onMap); },
   };
 }

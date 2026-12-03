@@ -4,9 +4,10 @@ import { guessMapRole, type MapRole } from "@/ai/mapPlacementContext";
 import { selectField as climateSelectField } from "@/editor/panels/databaseControls";
 import {
   resizeMap, renameMap, setMapEncounterRate, setMapEncounterTable, setMapFieldSpawns, setMapTileset,
-  setMapTroopIds, setStartMap, setStartPos, setMapBackground, setMapBgm, setMapBattleBgm, setMapBgs, setMapBattleBackground, setMapFlags, setMapLoop, setMapSideView, setMapMinimap, setMapRole, setMapCharacterScale,
+  setMapTroopIds, setStartMap, setStartPos, setMapBackground, setMapBgm, setMapBattleBgm, setMapBgs, setMapBattleBackground, setMapFlags, setMapLoop, setMapFieldCommandPreset, setMapSideView, setMapMinimap, setMapRole, setMapNote, setMapCharacterScale,
   setMapCloudShadows, setMapClimate, setMapSunlight, setMapTransit,
 } from "@/editor/actions";
+import { FIELD_COMMAND_PRESET_LABELS, isFieldCommandMapMode, isFieldCommandPreset } from "@/project/fieldCommandCombat";
 import { mapRoadBands, planMapTransit } from "@/editor/tools/transitTools";
 import { normalizeMapTransit, transitVehicle, type MapTransitRoute } from "@/project/mapTransit";
 import { appendGroupedTilesetOptions } from "@/editor/tilesetSelectOptions";
@@ -157,7 +158,15 @@ function sectionSummary(tab: MapPropsTab, map: import("@/project/types").GameMap
     return `빈도 ${map.encounterRate ?? 0}${names.length ? ` · ${names.join(", ")}` : ""}`;
   }
   if (tab === "spawns") return (map.fieldSpawns?.length ?? 0) > 0 ? `스폰 ${map.fieldSpawns?.length}` : "배치된 적 없음";
-  if (tab === "battle") return resourceName(map.battleBackground) || "타일셋 기본";
+  if (tab === "battle") {
+    const fcTag = map.fieldCommandPreset === "off"
+      ? "표준 전투 강제"
+      : map.fieldCommandPreset && isFieldCommandPreset(map.fieldCommandPreset)
+        ? `현장 ${FIELD_COMMAND_PRESET_LABELS[map.fieldCommandPreset]}`
+        : "";
+    const bgLabel = resourceName(map.battleBackground) || "타일셋 기본";
+    return fcTag ? `${fcTag} · ${bgLabel}` : bgLabel;
+  }
   if (tab === "restrictions") {
     const limits = [
       map.disableSave ? "저장 금지" : "",
@@ -408,6 +417,22 @@ function renderGeneralTab(host: HTMLElement, map: import("@/project/types").Game
   roleSelect.addEventListener("change", () => setMapRole(map.id, isMapRoleKind(roleSelect.value) ? roleSelect.value : undefined));
   section.append(fieldRow("맵 성격", roleSelect));
   section.append(el("p", { class: "map-props-hint", text: "AI 조수가 이 값을 기준으로 배치 맥락과 상자 보상 수준을 맞춥니다." }));
+
+  const noteInput = el("input", {
+    attrs: {
+      type: "text",
+      maxlength: "240",
+      placeholder: "예: 서울 현대 오피스 거리와 야외 카페 (처음 기획 의도)",
+      "aria-label": "기획 메모",
+    },
+    value: map.note ?? "",
+    dataset: { testid: "map-note-input" },
+    on: {
+      change: (event) => setMapNote(map.id, (event.currentTarget as HTMLInputElement).value),
+    },
+  }) as HTMLInputElement;
+  section.append(fieldRow("기획 메모", noteInput));
+  section.append(el("p", { class: "map-props-hint", text: "이 맵의 처음 기획 의도·시대 분위기입니다. 조수가 후속 편집에서 어울리는 시대 오브젝트를 고를 때 참고합니다." }));
 
   // 캐릭터 크기 — 월드맵처럼 칸이 작은 지도에서 걷는 캐릭터를 줄이는 선택 옵션
   const sizeSelect = el("select", {
@@ -1090,6 +1115,26 @@ function renderBgsSection(host: HTMLElement, map: import("@/project/types").Game
 // ── 전투 탭 ──
 function renderBattleTab(host: HTMLElement, map: import("@/project/types").GameMap): void {
   const section = el("div", { class: "panel-section map-props-section" });
+
+  const fcSelect = el("select", { dataset: { testid: "map-field-command-preset" } }) as HTMLSelectElement;
+  for (const [val, label] of [
+    ["", "시스템 기본값 따름"],
+    ["classic", "① 정통 합체기형 (직접 이동 없음)"],
+    ["tacticalMove", "② 반경 이동·각도형 (턴당 반경 이동)"],
+    ["terrainPhysics", "③ 지형 전술·연쇄형 (엄폐·넉백·수면감전)"],
+    ["off", "표준 전투 강제 (이 맵만 현장 전투 끔)"],
+  ] as const) {
+    fcSelect.append(el("option", { text: label, attrs: { value: val } }));
+  }
+  fcSelect.value = map.fieldCommandPreset ?? "";
+  fcSelect.addEventListener("change", () => {
+    const v = fcSelect.value;
+    setMapFieldCommandPreset(map.id, isFieldCommandMapMode(v) ? v : undefined);
+    rerender(host, "map-field-command-preset");
+  });
+  section.append(fieldRow("현장 커맨드 전투", fcSelect));
+  section.append(el("p", { class: "map-props-hint", text: "지정하면 이 맵의 적 접촉·인카운터 전투가 화면 전환 없이 라이브 맵 위에서 진행됩니다." }));
+
   section.append(mapResourceField({
     label: "전투 배경", resourceId: map.battleBackground, kind: "backdrop", testid: "map-battle-bg",
     dialogTitle: "전투 배경", allowClear: true,

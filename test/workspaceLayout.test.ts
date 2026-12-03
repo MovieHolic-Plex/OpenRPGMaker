@@ -211,9 +211,9 @@ describe("commandRegistry", () => {
       expect(clicked).toHaveBeenCalledTimes(1);
     });
 
-    it("왼쪽 열에서 뺀 연결·공방·스토어·검사는 ⌘K 명령으로 남는다", () => {
+    it("왼쪽 열에서 뺀 연결·스토어·검사는 ⌘K 명령으로 남는다", () => {
       const commands = listEditorCommands();
-      for (const [id, query] of [["left-drawer-links", "맵 연결"], ["left-drawer-workshop", "공방"], ["left-drawer-store", "에셋 스토어"], ["inspect-rule-violations", "규칙 위반"]] as const) {
+      for (const [id, query] of [["left-drawer-links", "맵 연결"], ["left-drawer-store", "에셋 스토어"], ["inspect-rule-violations", "규칙 위반"]] as const) {
         expect(commands.filter((command) => command.id === id), id).toHaveLength(1);
         expect(matchEditorCommands(query, commands).some((command) => command.id === id), query).toBe(true);
       }

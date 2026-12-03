@@ -10,30 +10,48 @@ export interface CanvasPng {
   readonly blob: Blob | null;
 }
 
+export interface CanvasPngBlobResult {
+  readonly blob: Blob | null;
+  /** toBlob 미지원 환경에서만 동기 toDataURL 폴백으로 채워진다. */
+  readonly dataUrl: string | null;
+}
+
 type PngCanvas = Pick<HTMLCanvasElement, "toDataURL"> & { toBlob?: HTMLCanvasElement["toBlob"] };
 
-export async function canvasPng(canvas: PngCanvas): Promise<CanvasPng> {
-  const blob = typeof canvas.toBlob === "function" && typeof FileReader !== "undefined"
-    ? await new Promise<Blob | null>((resolve) => {
+/**
+ * DOM 프리뷰 경로용: 15MP+ 시트에서 멀티-MB Base64 문자열(FileReader.readAsDataURL)을 V8 힙에
+ * 만들지 않고 PNG Blob 만 비동기로 생성한다. data URL 이 실제로 필요한 호출부(증거/내보내기)는
+ * `blobDataUrl(blob)` 으로 지연 변환한다.
+ */
+export async function canvasPngBlob(canvas: PngCanvas): Promise<CanvasPngBlobResult> {
+  if (typeof canvas.toBlob === "function") {
+    const blob = await new Promise<Blob | null>((resolve) => {
       try {
         canvas.toBlob!((made) => resolve(made), "image/png");
       } catch {
         resolve(null);
       }
-    })
-    : null;
-  if (blob) {
+    });
+    if (blob) return { blob, dataUrl: null };
+  }
+  return { blob: null, dataUrl: canvas.toDataURL("image/png") };
+}
+
+export async function canvasPng(canvas: PngCanvas): Promise<CanvasPng> {
+  const { blob, dataUrl: fallbackDataUrl } = await canvasPngBlob(canvas);
+  if (blob && typeof FileReader !== "undefined") {
     const dataUrl = await blobDataUrl(blob);
     if (dataUrl !== null) return { dataUrl, blob };
   }
-  return { dataUrl: canvas.toDataURL("image/png"), blob: null };
+  return { dataUrl: fallbackDataUrl ?? canvas.toDataURL("image/png"), blob: null };
 }
 
 export async function canvasPngDataUrl(canvas: PngCanvas): Promise<string> {
   return (await canvasPng(canvas)).dataUrl;
 }
 
-function blobDataUrl(blob: Blob): Promise<string | null> {
+export function blobDataUrl(blob: Blob): Promise<string | null> {
+  if (typeof FileReader === "undefined") return Promise.resolve(null);
   return new Promise((resolve) => {
     const reader = new FileReader();
     reader.onload = () => resolve(typeof reader.result === "string" ? reader.result : null);

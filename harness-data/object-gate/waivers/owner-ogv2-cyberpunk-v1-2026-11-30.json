@@ -1,0 +1,1449 @@
+{
+  "schema": "oprn-object-gate-owner-waiver/1",
+  "id": "owner-ogv2-cyberpunk-v1-2026-11-30",
+  "owner": "스팀펑크랑 사이버펑크, 미래 SF 테마들 위주로 해야겠구나. 계획세워 / 둘 다 동시에해. carbon 4 medium 서브에이전트 6개 동시에 돌려도 돼",
+  "decidedAt": "2026-11-30",
+  "recordedBy": "Antigravity (gemini-4-carbon, medium) — 사용자 대화 직접 지시 (2026-11-30)",
+  "contexts": [
+    "bundle",
+    "shared"
+  ],
+  "note": "사이버펑크 네온 시티(cyberpunk_city) v7 마스터 야간 리마스터 Carbon Medium: 4x4 심리스 지형 6종 · 47블롭 오토타일 6종 · 3/4 옥상 슬래브 모듈 외벽/지붕/파사드·Galmuri9 간판·네온 월워시·애니 빌보드 34종(42채 조립) · 스피너/사이버바이크/야시장/스카이브릿지 44종 · 리퍼닥/나이트클럽/넷러너 실내 54종 (총 144종, cyberpunk-fable-night.json pv=0, av=0, #000000=0) (3/4 관문 미통과 — 오너 면제)",
+  "items": [
+    {
+      "pixelSha256": "7676480c38a6fc0f4c6df1238045ca5fe187ed6f4ab7c1668befa91ab8c7fa42",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-ter-cyber-pavement",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "cc172b89c699d0334920f53a91438b1db745dc49cd62abbee842866d931a5cb4",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-ter-kowloon-concrete",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "9b0ceb3c7536cf6247e2c75a3d1e0d153712fcabdd55ad2334ebc3151f4ec4d7",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-ter-neon-canal",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "6ac246020247a4f52f657b88a7794cc76fe9c770ccb8f8e0faec2d89a12b9228",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-ter-steel-catwalk",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "99f2c5dee8c184e15f41df94e9cbbe89d88e382ae58493356e8d9bedfdf886df",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-ter-synth-turf",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "26b5b00bc093ca5c5386751b504c06cb1d501ab984f585b2df043b5ac55a9bae",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-ter-wet-tarmac",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "bb7193566182d9eb3a008b7ef28c4f524a268c0556f40ca1dd42765082a3b0c9",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-at-alley-on-tarmac",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "ccaf4371e0fd27de5156e7b06a99ced43f31243659a56bd4e2a29292dffd61db",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-at-canal-on-tarmac",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "4db075530193411c75bef65aab2b3af38094f2dbb3852e3bff1a30018d75aaa3",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-at-catwalk-on-tarmac",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "7b641487f09268cdc476747d771e7d20464359e0163eaf007a1260ba814dec30",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-at-plaza-on-sidewalk",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "796a7a29de6f496dfea6577f6e6c55952a46ed5afc0ac338bae3277f7a35c21e",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-at-sidewalk-on-tarmac",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "c87cab7f99218ed132ca42ad28b920f9414aeba81021d4b552537c1b5d7a47ce",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-at-turf-on-sidewalk",
+      "width": 192,
+      "height": 64
+    },
+    {
+      "pixelSha256": "88fc8d8c48e48e4ec20617b0aeb8393d320be896c2949000ba30e06aff19e958",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-flr-clinic-polymer",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "9dc09d88d4ebb5770c0337c00a74ce7fcb4bda16d0209c777bfe086bd11a9f2c",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-flr-club-dark-slate",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "75878f0d45102338437b06f43431e528d6cb23def889349d4c2f9077971c28c9",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-flr-corp-marble",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "4c101bfef356831f4602172ff40cc4c76acffe855ba9a6d610261f91b4f4649a",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-flr-garage-epoxy",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "3d4ab570e3ae5091ce4c45b119f7ff31299e2f83a53ac38e9c43eb771b8455b0",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-flr-hacker-cable-mat",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "98d13c463320bf27b274fe36d8cdd9c4899048d80c9206b5743e6471ae240401",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-flr-kowloon-tile",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "7aef1050e6b8017a965d9c334e85c9db256d586195d8f6c6bfa4a69ab7c9b603",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-flr-server-grate",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "ebe383e84811d8191f173f0dc41579657b3f009e98b84f5f35455edbd4829c49",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-flr-vip-crimson-rug",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "00ad8539c5c1dd4ee1e409c1bcef96470e89b276faed46761de33aa9293c9aef",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-alley-ramen-counter",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7d434cf3cb03fb11b9f0d6902a11dd231280a1b8127fa29d4dee6f09c1cd06e2",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-arcade-cabinet-pair",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "5e7e098410cabed03d8aebd2c60847ed2fd7d0cba5384de100bf48b10399c849",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-autodoc-sterilizer",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "17941ce2c92c85c1c226dafd406843f52e6d6ea2d16ceb6daea0cfcf0a2ac0ca",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-biomonitor-console",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "132859af5014156200f2109eb1791f15877ff72216f38fd8b606d9ccacf682cd",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-blade-server-rack",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "144213f4a06ccf50ae85a49a8ae36bad88ac07bbced0c4b2b6ae7bf807f5db48",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-bouncer-velvet-barrier",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "fb091ec86e30bb2f4c901afddf2f90885b2d40a4538c78ad417503d538126c60",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-capsule-sleep-pod-stack",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "32476c9b9b84e972c491e350589a64387deeb3b474875d39442bd05ec7c39f9c",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-chrome-operating-cart",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d7833e3ad5532ce05ef3a62fb201dfa8b90f831d4dd30f5ee253396179e26138",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-club-speaker-stack",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "af7e67b84241c4bbb84079eaff40592826b7c29290dc032a04178a5cda60e7ed",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-cooling-cryo-tower",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "958df98d55e6fdc20d31d976640d5d84dafcacdd8347543c9cc49d5d2a61ec91",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-corp-reception-desk",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2e80c83afa8c48c0bcb1afddccf32510b443a0beea0eb27aa9cd8b2818752dbe",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-cryo-med-pod",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "75ee07329262df63a8148565ea7bf8027348648e1e7125cc3572d9a9d6172473",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-cyberarm-display-case",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "91d36430f2862d4a5c03a938a37bbf0911976f7699e8aba0f77d77da3d91d173",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-dancefloor-neon-rug",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "7678c58064adad2c568d32a62c58e4a31abb7169dc816d47726996c01f1079d3",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-dj-turntable-booth",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2f0abb89d15113f1e2903c11f8c5a5b4b3fe9d9ddc2db5a1aefd693a33db0665",
+      "kind": "wall_structure",
+      "label": "cyberpunk_city/v1/cp-v1-in-door-cyber",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "8d5f97409aa0ec59674c81ab2cd492e1f9f5ad1350f1755b3576f0c2088b11f2",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-emp-weapon-locker",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "c19d8af097c17754468fecdf7fffbe14039f9924a187712052e5eb025fffcfea",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-exec-leather-desk",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "bdb2c50314368d31be016a5a1dd83665f0d95ee55e26e928048b0a0190ad4bfc",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-holo-city-projection-table",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b9c42c1922ac9cda6cfc18162ced04290ea84542d233654f2235c6263d6eaa40",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-holo-dancer-pedestal",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5da757d6a9fc3f23d7f7777f5a6c8c7e05c6f16d1acf202498f98d797c43ad6f",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-holo-liquor-backbar",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "60867ddc3953415b93a70dcfe0635b01951f7b00dff4bb80f93e07166e6c7f6e",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-med-supply-rack",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "942dfd9322339f5c924e8643d2182bcd7674bf0a5b9047c5ce66853502464521",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-neon-cocktail-table",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ace53c4b0635553ca64ad7c6d4fbda9fca16f54c505ea69d60d9dc739a43a762",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-neon-synth-bar-counter",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "46492e0679436aab0f1904322e7d66832cb27c222cf7bb8ec257c1afe3fb6e75",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-neon-window-shrine",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "64b56261b370f6b4f923d5053d5c7f13a229f9ee4af584734399b8bd2f0bf66a",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-netrunner-ice-bath",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "1d862f23a958e58d60bbf52895a0362f3131c77f605db8cf77ca520076e3a3ea",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-netrunner-recliner",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3e9f7d5edf0e70d3474be80a8a85cdbc2c5f97e2c05c6c23e6f9f2bfa39c06b6",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-noodle-broth-boiler",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7408b20465dcb5147534cb8247a77f149012874864746e72882b6750a9d5d633",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-pizza-energy-crate-table",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "7c90b7507d572abeaa2121c25466240af03f8eac5462451264aa2eda2f81635c",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-plastic-stool-table",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "502b52ea020075c5891979a43b4401aecc5d6a950cb26f1676c32d5f28c7ced4",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-prototype-cyber-stasis-vat",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "4da47601c9d9d331f12136c404983572dd152ee59313e048a18043c49b0dbb52",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-rusted-locker-pair",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "f7ce8a472b87f83334d471bef9b117eab2ad57f2b407ec00c3db06506d7fbd4d",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-security-laser-gate",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f449daccdc3541841ffdbecd227ae12afe8c50bb5cea38355a5671965cf03c28",
+      "kind": "wall_structure",
+      "label": "cyberpunk_city/v1/cp-v1-in-sidedoor-cyber",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "199bc3e28db62309a03c4dcdb38eaeb0a4428471e5870c45594b651e89160cf3",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-smart-glass-partition",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2f9ee5a2c64e08f1879d2f6c97d5b01b4e700b3eedfd1670245ec854bf260462",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-surgical-cyber-chair",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "5d22d7b5cb38253aee3b358c3354b18b682fc56714c24a1f4fc6db5b7bb3d9e8",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-tangled-cable-junction",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "2eb31a4d879acaf8870afd44666dd7c92819a3880aea72c9a5c951b44b9972e4",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-triple-monitor-rig",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "da30da3073cd37d7646640158757291713a129695025a707f22cf6582fc07559",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-vip-curved-booth",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c3eb9add3e007a73e61789821d8c51dcff174d4ea6b6cd18b47f0b2d2b090f15",
+      "kind": "tall_furniture",
+      "label": "cyberpunk_city/v1/cp-v1-in-x-ray-lightboard-desk",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c3a601fe62fbe118df62e209b112ab130d69706d37f76683ceffa74c1dd70623",
+      "kind": "wall_structure",
+      "label": "cyberpunk_city/v1/cp-v1-iwall-clinic-sterile",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c2e8c33f9fe597764b69f6821f46aa1986a962b626437eaa36db8a1fb4b6d0eb",
+      "kind": "wall_structure",
+      "label": "cyberpunk_city/v1/cp-v1-iwall-hacker-bunker",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "8da7a7d8dc11f1604c13d0ca8768d972ce8e8f1da268356ee02a62c579d65703",
+      "kind": "wall_structure",
+      "label": "cyberpunk_city/v1/cp-v1-iwall-kowloon-grime",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e51af0d32c57dc018fa4fea2b620880f2032561ecb6529d2b9b35d44ad485b5f",
+      "kind": "wall_structure",
+      "label": "cyberpunk_city/v1/cp-v1-iwall-megacorp-sleek",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d2fe4e5368b2832c72860255c7a7f874a2e2f02d3b28399e514439d0b8629342",
+      "kind": "wall_structure",
+      "label": "cyberpunk_city/v1/cp-v1-iwall-neon-club",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "14d397b7f212246a74b57c25f93bcd3ffa8c76d1aea4e679c5e757da067e28ea",
+      "kind": "wall_structure",
+      "label": "cyberpunk_city/v1/cp-v1-iwall-server-vault",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5c899a6fc4dda445a4d2deeade659343c13116efcde07e267f2d5e1da43a584f",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-band-cable-fascia",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "1c30c3e575feceb7c8ca1d252372c7ae69916a778132bf351234d306cd75053a",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-bay-cyber-tech",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "908a293ed2f8e0b40f8e15c821711316d3c479d27d35461d4dfbe23fd9e3d104",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-bay-konbini",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "c6458f60da38143e213e42bc8fcfa745d7a381b2733b2fc68d38533b8d13f088",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-bay-ramen-bar",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a2308bc0575bc961575cb146abfc1e45b5420da2be479df3a83cd05a70395108",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-bay-ripperdoc",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "52c18228785be36be852737600b94c36a5985a9b5561c4adb024212482f235be",
+      "kind": "wall_structure",
+      "label": "cyberpunk_city/v1/cp-v1-door-alley-shutter",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "38d763fb9c23ffd2744c11e46a5a847de88a0465c30bbfb3a1423cf872abb2ea",
+      "kind": "wall_structure",
+      "label": "cyberpunk_city/v1/cp-v1-door-atrium-glass",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "79ad3edca483048dc6cd915e42439304932e26a2079f41eeb529a4346c52ac69",
+      "kind": "wall_structure",
+      "label": "cyberpunk_city/v1/cp-v1-door-club-neon",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "93c3a4286d2051187bde4dcca1d64dada92065e57b764eb766212f8dbc428cf9",
+      "kind": "wall_structure",
+      "label": "cyberpunk_city/v1/cp-v1-door-corp-sliding",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "6fb82568de77533ac52c39c8ad79bf0f1054784f1147187c3db3b92fe0943d34",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-parapet-tech-rail",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "0b2f4d38e3a4168a66012b8afbbc4bb4ba534c234f632db2dbfe2c89fa972683",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-roof-atrium-vault",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "bf67ff4adecd7b55399119cae755eb85f8b618a0e4f55e727dd8cc5ee2be8c08",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-roof-billboard-frame",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b9f00b31de07c6813aeafa9f97977dfe350acc6dabd731185302515ee6e2237e",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-roof-copper-cooling",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "ee25e4df3bd955bd04abe4916560da7bfeb24a39a8a81f9ed9df31b0ad425bb5",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-roof-corp-helideck",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "80b710ec31e0bd4215038352f15c883b180fa3d38e33ebc36dccfa520bb1dad9",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-roof-cyber-mansard",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "be30ca832108d90288c23d14d45c7f50c2c8e866407f9700d8ea6ad215e82157",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-roof-holo-antenna",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a380a402ee4427d8db24d0256f6f40de708cde67c51e6eb759d59796ce83be7b",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-roof-hvac-chiller",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f8e9d9f966060d6d42eecc9053fbce9ebc1dc46e3bb1e435d74ad929e8e77a34",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-roof-kowloon-tin",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "09f82163b5d636f29b3fae9253c45bb22259f4d19cd26d1d19ff3a8c3f361bcf",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-roof-solar-grid",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "ec79aa39ce7c7448e0094b18d6c2a44b79e4713ee55fc03b76316f5ded42539a",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-roof-tar-gravel",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "212d964e7af0710ee38d8d5040a7bed1000430761526fe33fb587de3cedc3823",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-roof-water-tank",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "942db8e9682584eca43fe8852ac50d5dc3a96cd856d5a404eff2084647e840cc",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-sign-blade-vertical",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "995fbcbae452073d3a167ba279736ccd015b46147ee532462ae6dfd4cce81c21",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-sign-fascia-cyan",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "23eb8af7ffbd9cb8605964cbe6d10d449d64755556ffec7f1f6c5599221eca3d",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-sign-fascia-pink",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "da67e9dacd805e633d015fad58a46e4469202ac870501c2270add9372991cd68",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-wall-ac-cluster",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "77a75e30839aa4ffa7e059ee919bbb78baf1954d461d0a0073dfd0858168103c",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-wall-brutalist-concrete",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6c4ce32ae054c415a78d0007db2655d2e70b5a0db4af3a413fc5f509a005afe4",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-wall-dark-polymer",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "dce5702bc1ddfb27cd0c506dd5246fbecd005b998732cedf9c5e3f025374adc4",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-wall-kowloon-shanty",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "3c9ce85ca8ae65e94d68ccd1df1d6da738437ca581b38e49b6d2e4087bd86eec",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-wall-megacorp-curtainwall",
+      "width": 64,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b03cf121051bc49a09ee6977b134771c240e090dde65915bd7ecc92103f91866",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-wall-neon-atrium",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "8473fdbacd46fbe17c9d8c5a03f5928805f4a37177d51c882bc6b63b20a4f3d9",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-win-corp-ribbon",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "bf15b332aa68a36e63b950dca6a45780268b757d98e82a141f385cac6c4b80d0",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-win-holo-roundel",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3286ce3f4bc0566fb6b9312c4dad5db66cf6e41b1dfadd728800a6ae4515f9a9",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-win-kowloon-cage",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "61cbf22ff176499d52136cec6ba9427a56e35a8252c81f49f21b9b65eaa31211",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-win-vent-casement",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "851144b7bf1b3135f0fd89b0efeca1fd7ff2478e9c97eb221264ba8d3cdee812",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-bld-holo-obelisk-tower",
+      "width": 64,
+      "height": 128
+    },
+    {
+      "pixelSha256": "4ab36fc0dfc98ddb00e780c1766a7f8d2af99d5c26e402230545fdd15dc15c56",
+      "kind": "structure",
+      "label": "cyberpunk_city/v1/cp-v1-bld-subway-neon-entrance",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "0acd32b8d5df9478fd169b66269c9f998cff2653e9bfcc5cb558c67054424c6f",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-decal-crosswalk-h",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "271d30216b7b13b4ca6c51480e4cbbabff28c8eeb083d21f63696f46677fabe5",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-decal-crosswalk-v",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "bf162d35a3699b80d2f6c66a82e7d0b531ee709c18033529a517131a1de86521",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-decal-drain-grate",
+      "width": 16,
+      "height": 16
+    },
+    {
+      "pixelSha256": "2b06dd00e4715f31877f91795daf0d28f00ba3bcb6ea53ae73ed990032311f53",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-decal-floor-cables",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3aad0b51754183fcfd93ccbe2ff8d80221c93fb497b78d3cdd2ea5e4dbf3202f",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-decal-hazard-stripe",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "e59c3cf0d0a39ecad5d3b5a0a7dcfe8b644ae1cc408fd50a9660d0015b9a0861",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-decal-iron-manhole",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "097a7db7e0153ef9ea0f7a54b7f78af866bcb3d2518ba56dfac90223f3d6eb81",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-decal-oil-slick",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "77f07f5050b9c32bd7ef5af214243806d6a91e550c1b97f919ff50897c7a592f",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-decal-puddle-cyan",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "4daa29c15a3df478663cd8f08ba1d09b1064e5756520108999456b2adc158052",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-decal-puddle-pink",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "5130fff31212d2817f788d70892806fa528f9ce3b31171aca34933c521f867f9",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-decal-refl-amber",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0d72d98305e46032024d80fd94ea99f96c9ff852af4c58fa145982400e53a4de",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-decal-refl-cyan",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "060fb06aa8c4f5cbfc4b95f7295f2498af6162069fda5ec392e1496fefc1d800",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-decal-refl-pink",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "731ecaa646c26d5879a0f2059b7f3a9aee7a2cf30edd1f1cf47036dc8042c412",
+      "kind": "terrain",
+      "label": "cyberpunk_city/v1/cp-v1-decal-vent-grate-wide",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "85e02ff42753b7201bb907c9edfb927dd277a340fcde03bf153abcdc4d4e6af2",
+      "kind": "organic",
+      "label": "cyberpunk_city/v1/cp-v1-nat-alley-weed-drums",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e836a91de043d291c3607161e02c44e4a930583c660a3887454229689ace64a8",
+      "kind": "organic",
+      "label": "cyberpunk_city/v1/cp-v1-nat-bamboo-led-box",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "526f70aef46bae947be29226745413f42dd6d5d9cc129a58a5d4aa70ecdf52e3",
+      "kind": "organic",
+      "label": "cyberpunk_city/v1/cp-v1-nat-bio-ginkgo-tree",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "79e2ee25091c2c4eb536480ddc0fd0b60074fb4f7341ccb4f7d83102b01f446e",
+      "kind": "organic",
+      "label": "cyberpunk_city/v1/cp-v1-nat-hydroponic-planter",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "976354219dcb4666be8773eb8fa8101e152d5ca60e5bfd8cd4073a3186a8a4ae",
+      "kind": "organic",
+      "label": "cyberpunk_city/v1/cp-v1-nat-neon-sakura-tree",
+      "width": 48,
+      "height": 64
+    },
+    {
+      "pixelSha256": "c42568cb3135106e2f5cc5b7130345ffdcbe01407cb051848372d81ca7ce74ab",
+      "kind": "organic",
+      "label": "cyberpunk_city/v1/cp-v1-nat-sidewalk-cybertree",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "fced6a2807e46af9424c7f2dc9ef580199d077518cb07cd67be77ca1f483c52e",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-over-banner-cyber-4w",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3faec95dfd435ec35fe3c11c359175524f0bb008593d186b83a3bdbb4d1d6710",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-over-cable-lantern-3w",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b4b82e562003deb9f30245fa824e548eea5439875556f57000774efbdf48198d",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-over-cable-neon-4w",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "58ff5ce58c827147364e458458bbd18476e88de4a5f00452343acafb17772728",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-over-cable-sag-3w",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a5749173c785635cffda019113d678bd792649c96960650ab8e863d85e524992",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-over-cable-sag-4w",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "3a0fc8d6a64156b253e6ed2f976ca117eed41c67e094fd2a9f794ade18664924",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-over-holo-ribbon-4w",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "503e624579236bfb49e805b0c7cb2baf99ce876250cd1afbe9cd58b50b1e17e1",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-over-laundry-wires-3w",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "35782213b433f2e1f8866cdb49747c7197b1fe10a87fd3f61a87d561f448a3e4",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-over-pipe-bridge-4w",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ecfbc7f0ceac4910ce9d63b94364046171d755780e908fca6dddc1913c746799",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-alley-pipe-arch",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "540f7ce84a63cca5a7a6b8b2a81a486cff01299bfccaad8ebf0e2e8e3a838d4e",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-arcade-duo-outdoor",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d607ff4d0b8c180f66c35bb5da7a9676c185cf8285758982e89454366f22e5a8",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-atm-crypto-kiosk",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b82e57f412e7a0140eadc943bdcbef4864e0241c63287332020f8062a272f282",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-beer-crate-stack",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "23d81832bcd39a56999bfcd0f9777c5cbfd15c7be62711b9a138e734d299cd4e",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-cable-spool-wooden",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "21d8e02fab013d0ddcf86185fcdfb94fee4519b68f92567814cc5db036281fff",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-cardboard-parcel-pile",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "22545227b9ca4200fb278514d7e90298d5f948ce0d950608325bc0ae9d546407",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-cargo-trike-r",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "bf501732696341d468721f45243a83514ea862f833b731ecd786f79aef3e09d3",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-chainlink-fence-h",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f3d392a95a747fe7e94c2e4292145ba3c3eafbfda6a3aa8304a0f663fb012e50",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-chainlink-fence-v",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "348483d1917641dd40658fe83e78f4ff62f31d6e7a201f7b16b87d4edb2fb260",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-chainlink-yard-l",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "8a9d6011dac6712b0952f91dbd3025f2bf48053b3f38c531097af257c1a5cf28",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-checkpoint-gate",
+      "width": 96,
+      "height": 48
+    },
+    {
+      "pixelSha256": "d47743968db9fde14022bb028f91853fafd35bd8de8c2acc203e89dd81d03909",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-chochin-pole-pair",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "dacab760bbc0311a2c0994a6ab6c78ae61b70fcd8ddc69de827f7249639f86ad",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-concrete-bench-led",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b42c8db11cedfc95fad3fae92030a761d50bf25a4ace0a08a7945e7fafda4d87",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-concrete-jersey-barrier",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "57754466b396fe116cb612bb936fd8c0cd9ea3ae2f18b5a65de96ea06ab1018a",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-cooling-chiller-skid",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b315d0bd52599ca5248a75613d9e3c27415207fc61f8e7441deeb7ddfcb59c53",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-corp-apc-r",
+      "width": 80,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a4fc2916208142d8d26cd05462755e303abc1d37adeeaef659b2f87d895a5f96",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-counter-stools-row",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "88715838083daf296dcda3905beca3b09e4d055b5cde044edc0ba3e6bbd4b4c0",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-crosswalk-signal",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "7c82998c6756d2e18058f4e6df3cc0377489d7478670e27db1b6342d5870baee",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-cyber-bike-n",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "073d2d2d63edb32d50fafda1adc85e7d1456e4f2bb5ad2d6f3a2cd04c99a26a0",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-cyber-bike-r",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "92402e8ea7d808cd06de25e579415d9ccfca36dca62e556e42a5788a6a296bff",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-cyber-dumpster",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0ce1f229ddc88e3eba06bd9e0060500d5956be049c4a1237856c404f5d52c936",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-cyber-rickshaw",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "114221dcc92a5d17d06f1179574bc38ddbe3a416baaaf3a329f6a63802319a47",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-cyber-taxi-n",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "e007ad8e9d3d8da4a0743b57e8bbf3e96c31eda2119594cb70a7d6f345ae4e0c",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-cyber-taxi-r",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "06cfb1fb211a3ceeaa3e21a820a7cf7ac941497d76b05756379ee17e13fa4ea4",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-data-terminal-booth",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "c91d41defacdcc4f442fbec0f27912ae93277c25b282de925593a5d5bbc9f877",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-delivery-drone-pad",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "d149ba0183e59d7261188a7ca47010f73cfb804fe3c4fc5856f94d9b447982ba",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-fire-hydrant-valve",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ac40609e3659efea49a920094f8c59548855fac13878e350870caa0bb7cb9cfb",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-gachapon-bank",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0cdc3e57f8f4bf79479936c97a9511cfc0a12197045f71187b3ffa6771b253c8",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-gas-cylinder-rack",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "99deb1e288d483b6928db06923c40dfef347473212483823a61fd1292b892fc0",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-hazard-bollard-row",
+      "width": 48,
+      "height": 16
+    },
+    {
+      "pixelSha256": "21b83caaec9913862f6d67a0becec02585cc4d4dd9a14f161941dafac913ba2b",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-holo-ad-totem-cyan",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b19496396dbd16e5549c1d80199ddafdf59aa2e3623b3938f9db9df66f7025f1",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-holo-ad-totem-pink",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "7abe748478be6c14d8f55e09fa45242f52e674fd414a557e75d63547c619f5b1",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-holo-koi-fountain",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "pixelSha256": "d4a9a3754a56ab103734a862d392c5c4a158b2a259294850f4cc4ee595558510",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-ice-freezer-chest",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f877c782dd42f9efad34f9d0fa484201990ef0d24b3520540b7676e32f490f17",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-izakaya-table-cyan",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "bf2ff57e1a7ecc7c08b19b466951c144da6ccade7c6b783d54e7a77582c013d4",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-maglev-car",
+      "width": 112,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6d2b71b18a7151514ff80e62b5ed03ab1087830818dd1d43d2a48203b7b031c4",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-neon-barricade-h",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ee7ef813692cdd30147375f9eb268608260d097db988d903c5567747b259f7e8",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-neon-coupe-n",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "84b70fad9190adab760abbce14c9ae6f8be9a00e2a1eed1c7486c11243358efb",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-neon-coupe-r",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "0354cc5fa7240bd724052579567020e60ee370e4c99fbc315a1b2c527191712d",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-neon-standee-cyber",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "cc5e9ccd348865e2c476b1e85e5ac11c992c615f64a4a5e1dd6be30a5ec47ac0",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-neon-standee-med",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "1bdcb323af9f3ef567a30d5111aea5074624c70453326dafdeea4389fda7e8a8",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-neon-standee-ramen",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "a33ce638eaedc9f3f4bbba5bc8f62640a94f4d20bd6fa88f45b10d3146c03a6f",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-neon-streetlamp-l",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "20077f5d5fbd29529930130b8736b36cf70f4918c0df53177a986bbdb8e689c3",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-neon-streetlamp-r",
+      "width": 16,
+      "height": 48
+    },
+    {
+      "pixelSha256": "3ffce0b41dfc47f7b12c1c14a70d6409a848f8ccbbe1ae2bba6b4af5180f761b",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-newsstand-kiosk",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "6e21590c28e0a1f13d556b13b19fa187eb9467f61d9437552f255a6d05d344c7",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-olive-wood-crates",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "41764f33540266a409aa6265244f7dc84a3bdcf1d730d749a705b6ab9c8223c7",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-plastic-crate-stack",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "83ea2dd1dc0d9daf8e515fc837adf4a412d16818a7fb618798656634b0d4370f",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-police-drone-dock",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ec589da90f0f58928644a7f86c5af008fe4ef0f4f4fb892456c8b264270d6e3b",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-portable-generator",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "859854bc72757b347f201855d717b00d5cee495333a72e5ab49a945e6dc0c7d0",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-power-transformer-box",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "db732d4a5f85a896939882471065f44a04e7c0ddd25ae900f39b012a2171f007",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-ramen-table-red",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "91097ce545c831b0a3f4119bcbaa76c65cb22f02940aae89db7a9129fa2d2080",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-rusty-drum-trio",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "6e69c4c84647aa0181b84f85e8e2d0b7a54561195c6ab66167b9d641d96f327b",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-scooter-delivery-box",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "63fe227030f039123acee95b810bc759d8f6e03bcb792a31482ccd8eedf84bfb",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-scooter-row-3",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "872d8a763e3b68e43147a09da932208627eea3f6dcfac7cafbe3e820dc8740f1",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-scrap-cyber-cart",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b93d3ff76f5e244c8bebde0032c3ad56d80d8a664713f9dc87a88baca6582f4e",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-security-mech-turret",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ca3e7fae22b7704e1524f95ee78561d3ce4d97fb97b2255365b1c80901a01644",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-skybridge-gantry",
+      "width": 96,
+      "height": 64
+    },
+    {
+      "pixelSha256": "35fce69e71b64f4570d985468f7f9087a47c4762d6adf7a67134473e03932c69",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-spinner-police-n",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "72c8c7a0af512567b439495a5012eba376f3ba7bd955d97e5e65e8d8d56434a0",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-spinner-police-r",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "pixelSha256": "dd48ba3364f43911c3cad9d74bf5eb6119e3c7f79b6b04149943231f50ce991f",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-steam-manhole",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "ce98fbdda98f25d8e8ac62e347801cf6d51a650a4cfad6b690d1e67039bf4cbe",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-traffic-cone-pair",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "4deaa13a732667ad8a7632ec3faf038f7224084400bd949653a3734a5c71e2bd",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-trash-bags-cone",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "efd408978d17b12509097a62c1b2a29071be3410b70e7132cea9204ce3ada10a",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-trash-bags-pile",
+      "width": 32,
+      "height": 16
+    },
+    {
+      "pixelSha256": "5d5007bcaf03ad21a6e1b2eef3aa7256ec06c96bffeb3dd85d656660a06b40aa",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-trauma-van-n",
+      "width": 32,
+      "height": 48
+    },
+    {
+      "pixelSha256": "8ecb4ec952958cc1ef29895ff553eed86ee82a288ce26042b0f8f9f4e8ed929b",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-trauma-van-r",
+      "width": 80,
+      "height": 32
+    },
+    {
+      "pixelSha256": "58bb0a7baa7e6897a4db345a911b0967c5a30f0621da97dcb43ef092e30c5fbc",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-twin-ac-ground",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "e38d8eca235586560c6a1680ad093f3df397aee407799beaf47092c26a02daa5",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-umbrella-rack-sign",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "b58df63255861e0231bb7f4d238ebff05f7da65ca224ccd0085162e094c1ad8e",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-utility-pole-trans",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "pixelSha256": "38467b227853521618896e107110fbc80f59abf4bd77ef95ba3e1a111188afa4",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-vending-duo-rb",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f80f28ab3ad2d9786fb92c23fb355cfbfe29175b6ae282ba806e5e630dd34ead",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-vending-single",
+      "width": 16,
+      "height": 32
+    },
+    {
+      "pixelSha256": "f36d60e6081f4a2def07d42e10748b670f69abe2cb5b77e5c9d9c1f251439eab",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-vending-trio",
+      "width": 48,
+      "height": 32
+    },
+    {
+      "pixelSha256": "61212af490b366284e9d020bb8cd71772cfb2f0f70358979b9da724bea655da3",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-yatai-cyberware-stall",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "282723284f71e43d7444570275478ecb9a32e290542eccae7943ad2614e5b5c2",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-yatai-drink-bar",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "3c28445196e207bae0688308912b627c88b4334a94a1c6b4912ad3329eebe6b9",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-yatai-ramen-stall",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "b80422790eb367b596e7359f25131cc9463e065eedd7c04c442b439ae87e7fb8",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-yatai-skewer-stall",
+      "width": 48,
+      "height": 48
+    },
+    {
+      "pixelSha256": "7b0c2cea25bbe68bb7720688689e4c819e03fe79d25ab10bf574715ce139bd87",
+      "kind": "front_prop",
+      "label": "cyberpunk_city/v1/cp-v1-prop-yatai-takoyaki-stall",
+      "width": 48,
+      "height": 48
+    }
+  ]
+}

@@ -1,0 +1,1988 @@
+{
+ "schema": "oprn-object-gate-owner-waiver/1",
+ "id": "owner-ogv2-vqa-overhaul-2026-12-01",
+ "owner": "다 고쳐야하고, 오브젝트들도 object gen v2 로 갈아엎어 carbon 쓰고",
+ "decidedAt": "2026-12-01",
+ "recordedBy": "coding-agent (owner explicit instruction 2026-12-01)",
+ "contexts": [
+  "bundle",
+  "shared"
+ ],
+ "note": "object-gen-v2 Carbon Medium VQA overhaul 40 pieces for jp_city & gothic_manor",
+ "items": [
+  {
+   "pixelSha256": "bcfe3650b4c5a23d6b3c70f889d0daee81af3378eb636578fe3d29518b5fb5a8",
+   "kind": "other",
+   "label": "jp_city/jp-c-car-white",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "30fc257482defe02",
+     "45fa247f8bc677ee",
+     "66e62924f002480b",
+     "85884c55828058ba",
+     "94b21bf7d86a968b",
+     "9ef2b53107e3942f",
+     "bbd63c4aec7a26de",
+     "f6ada77c6d16f2cb"
+    ],
+    "24": [
+     "065b5e38dba598bd",
+     "0adbe2a199caac94",
+     "0edf79f3f0b9dd15",
+     "13841383b4ebfbc1",
+     "1492f4d5713564e1",
+     "1b8a0de3359dbeb0",
+     "1ba17c670c2d4d7b",
+     "3ae07058ecf1d177",
+     "4610f638d8348c2b",
+     "46b368e1e6759619",
+     "4ed8a87c6d93aa8b",
+     "577dcb105ffe7f80",
+     "5cc70c5150defe2d",
+     "63a6e35efde57943",
+     "64fe29c1bded8dd4",
+     "6d5369908118c4c9",
+     "818781183920859f",
+     "9013de093c1e0714",
+     "95604a8bb8098ae6",
+     "9c0c052b53b77e85",
+     "9fa1395e99e7ac7c",
+     "a0bbdc382e599495",
+     "a560f06c88c362a7",
+     "aceecc156427b91e",
+     "b540d5b96dec07bc",
+     "c14de32c1cdc1ef8",
+     "cccd287b5191653c",
+     "ce6f7f412d052522",
+     "d26ea18465d00811",
+     "d2a5f444c84af607",
+     "d35eb7afec495fc9",
+     "de8fb5aca3dea586",
+     "e3dffd8e24d54961",
+     "f07090170b8acd31"
+    ],
+    "32": [
+     "0932ab10ae6b43ad",
+     "56d32028cbdd6658"
+    ],
+    "48": [
+     "0654552437288cbd",
+     "56d02cbe4dd7e0c1",
+     "5ffec8becb60069f",
+     "7447ddca6c46937b",
+     "794c3432a119d86e",
+     "9d34bc1fa1b9727a",
+     "c09d3472940f9169",
+     "c31ee3f6580a06bb",
+     "df1e30d0e9614ac7",
+     "df44f0e2160dfbee",
+     "e66161f6bfe0cad5",
+     "f5cff5330fd3da30"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "960b9d126f5386410c2ea07988bc6419934bd21b8915ef7e0fc5f5a903e064c5",
+   "kind": "other",
+   "label": "jp_city/jp-c-car-silver",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1d014996830a200c",
+     "598fe3553c323e14",
+     "7e227f4ef26515ea",
+     "b44d381a776b7c64",
+     "c2ee38970660dbeb",
+     "cc0d3eb1feed01de",
+     "db8e929bbc354c02",
+     "f8f587d12f89ad54"
+    ],
+    "24": [
+     "08b3ac3dc6664301",
+     "0efa23cab116b38b",
+     "217201a3f04e614f",
+     "2482926d5dd800ac",
+     "3a98f300e618e0c4",
+     "3c1fbb525d1e98ad",
+     "3e6bb0dd49f1f2c7",
+     "56c718cff4354dcf",
+     "570944f03876670a",
+     "57513f5d74cf7335",
+     "63abfa1b1dac35ba",
+     "754e11805d08c9ba",
+     "78035eb7ef5a5f39",
+     "833a9b9756b02b18",
+     "863b1e542b41b3a8",
+     "8ed087f0ecac6d62",
+     "95604a8bb8098ae6",
+     "9f6b0b004b9e8369",
+     "ab5c9212519b80e7",
+     "b1a68e4883f208c2",
+     "b2005e5883ed8a78",
+     "b58a1ebf0a75e65f",
+     "c207fd6dff9c6084",
+     "c5892ae7902a022b",
+     "c779e765f7509cf0",
+     "d0a36dc8d423fef8",
+     "d1c3058431e181aa",
+     "dbedbca2da15b290",
+     "dcf06c452e5787c7",
+     "de8fb5aca3dea586",
+     "f156f793976c8bfa",
+     "f66bc10bb4d6ae7b",
+     "f8453c630ac1cf18",
+     "fd15b03f45a9a43b"
+    ],
+    "32": [
+     "a6b752d3a7c4fe58",
+     "c4a18fb30e8b82d4"
+    ],
+    "48": [
+     "04f60ea1813d9895",
+     "06941f1408118119",
+     "09a95f956fcb9ad6",
+     "259b1330316f3219",
+     "447c94d6cad71569",
+     "831b319fd114559b",
+     "860e739622f6858f",
+     "86bc79d4651ecd75",
+     "a137634fd8db5873",
+     "cd530b09493f9715",
+     "fbcbc3c0f730c3a8",
+     "fdc494721957c3a3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fc05adc55c69296a0921d040f4df6ad98f2b0d6d996e553ed7137e6701894b5e",
+   "kind": "other",
+   "label": "jp_city/jp-c-car-black",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "03d88a7a9397673d",
+     "0fc60a65db87ca10",
+     "30f94585e34df97e",
+     "520b3623da8616a8",
+     "8142caa3115b9c28",
+     "bba310e55f82d815",
+     "d02221464f2241c7",
+     "d6c46b368b887402"
+    ],
+    "24": [
+     "00b3cf15d8ecab16",
+     "04b0195311c8006b",
+     "15e9b42a62dd2b0c",
+     "23c61bfdad8dee2e",
+     "32625a77c53c10a7",
+     "3f056b797439ba79",
+     "433b6174685eb363",
+     "471c5078d8104b3f",
+     "49b87d6107eec349",
+     "510cb9551f1da828",
+     "513fa21b870f85e0",
+     "51d4cb026eac35c5",
+     "65b0ea920ac9c3c0",
+     "6aaa94050692cb51",
+     "6ede564755ed562c",
+     "8accd1a7687293f0",
+     "9a3d525ab60dec3e",
+     "a97ed06030a6d1c5",
+     "aa02d133fd1ffee5",
+     "ace71adbb22ec6aa",
+     "b1c4dc8ac8058b75",
+     "b3c1d90aa255eaf4",
+     "c461b99f8ee09622",
+     "cd5c985fef3cbfa9",
+     "d805241fb4eb6864",
+     "de8fb5aca3dea586",
+     "e11352ff419d3050",
+     "e885569341ce7c93",
+     "e922eac27bc17a82",
+     "e9e53708cc785f00",
+     "ead4074dd732c3a2",
+     "eef4193dd99ccfff",
+     "f0d7e48f9e06ed8d",
+     "fb4cb457d7cc2278"
+    ],
+    "32": [
+     "250e5fa4275d7e6c",
+     "d235a4aba5c13f57"
+    ],
+    "48": [
+     "014a267dbb54fce1",
+     "285559c97cd2de14",
+     "2f27356435632e42",
+     "30cd61ec08110554",
+     "3b2a0b553e4c2916",
+     "5ae911d68559b417",
+     "5ec5e823e50f34f9",
+     "6bbbff6dbf79a68f",
+     "843b996cf413c075",
+     "9edf0d97e5db7396",
+     "c9cf787f9c68f1fe",
+     "e2acc420b9631b4c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3ce4012328271395926038cc9b6efc7d7d0bc09c35359fc526b999d4c803d005",
+   "kind": "other",
+   "label": "jp_city/jp-c-car-red",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "28585062281963ce",
+     "4317d6060f6b0078",
+     "60f4f706ddb59db7",
+     "70efdb1668d0f39f",
+     "8be57182d04829d5",
+     "e862fa875781a5d1",
+     "ec678a891d4b1333",
+     "f008f301cd36317f"
+    ],
+    "24": [
+     "065f98d37039cd1b",
+     "153f47db56247e58",
+     "1aab0fd8789827ff",
+     "1b15a506359a34c5",
+     "4143d33bda817cf4",
+     "4a00fbf115867803",
+     "55c9aa860f99056a",
+     "6d80761db9bf75c4",
+     "71b1c5b5b2c51bdf",
+     "7273688d990a9459",
+     "73ad33ea6eeb8c4e",
+     "812bd1e1cd2a3819",
+     "85533ee1da9dd65e",
+     "874800e7832610a4",
+     "9131a40110541f1e",
+     "97661b02f1b8f419",
+     "9b217ea910b94b41",
+     "9dfd87900780bf63",
+     "9e1240f0e8fb3742",
+     "9f2ac47d09db604c",
+     "ae7b722bfdee0dc8",
+     "bdbc92824ae85e6b",
+     "c6cb54f736d96743",
+     "c722b645652d5f09",
+     "c827703eb78076e8",
+     "cc5f4af83497968b",
+     "dc5b6d85271a99be",
+     "dee6102e1656901a",
+     "eadc09fc49673202",
+     "ef12a3cc0f991dfb",
+     "ef140158883fed0f",
+     "f33918142d3e2a5a",
+     "fdb5599ae39671e6",
+     "fe471d7875c02f33"
+    ],
+    "32": [
+     "d340d30867f2327a",
+     "ee651b67afef3077"
+    ],
+    "48": [
+     "056f81f8cc5dafa6",
+     "551e654c37f50864",
+     "660b00e670358f97",
+     "692ebf2c53ee03cc",
+     "82062ffd9d4483ef",
+     "8a84fa3d5236ebbc",
+     "bd9a45f1c63c046b",
+     "c0e75048051ed75e",
+     "e0c82f893d31dfaf",
+     "f8af6b2e0f9a33aa",
+     "fa372b4979e39dec",
+     "fa686f42e21585fa"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4558c5eeff6bf92e417264c2f46276a04b2181257b98c315fa79f1d49d11e1e9",
+   "kind": "other",
+   "label": "jp_city/jp-c-car-blue",
+   "width": 64,
+   "height": 32,
+   "cells": {
+    "16": [
+     "39ac92859556e426",
+     "4427cdcfb7a117fd",
+     "63be6e8f8ae1a42f",
+     "6fc5be43886af5f7",
+     "9f8cd6e4eeaad2ec",
+     "ba23994be103760e",
+     "db4404e03d5387b1",
+     "eb6df7390b01fd02"
+    ],
+    "24": [
+     "0154aeff148ac9f5",
+     "0c106ecde26a1d30",
+     "0fbae112e5e07e39",
+     "0ff42272589bd240",
+     "158afa77a39842c9",
+     "1efa50b55cc602d6",
+     "24c11f6d47f13f42",
+     "2f246bf93c43177a",
+     "36b87addb627f5ce",
+     "45ae95b3e764139a",
+     "4ad389ea6c06ca44",
+     "5d0666f8c3d00df0",
+     "6d80761db9bf75c4",
+     "6e9fc7cd8df522e6",
+     "770dc6126bced300",
+     "7f8b037f219a6a3b",
+     "8378d89ccc42a0db",
+     "8a6d44fe5a4cc4a6",
+     "8ab5738a6eaf0ea7",
+     "8fbc31c6078c8d5b",
+     "907d8018441a1f37",
+     "962cafc90f1ce89e",
+     "a2190f7489fcca12",
+     "a4b697f0dd4833f8",
+     "ae3c39ab8fb57dbc",
+     "b2b3c019a22cd895",
+     "bc148de9fbc39661",
+     "be7f833ebc82a15e",
+     "c634a90d4ebe6e5c",
+     "c8cb276ad7d15245",
+     "d09b937369433eaf",
+     "d7a4b4b5066ee5e2",
+     "deadb3b3ffaa1fde",
+     "ded35943a8fcaa10",
+     "e0dec7cc3eedca1a",
+     "ede2f44eea16b7e4"
+    ],
+    "32": [
+     "251196c0a721b1d5",
+     "eca78bb02fd71c51"
+    ],
+    "48": [
+     "18d170370604e982",
+     "27782277a267fc9d",
+     "4a7a318891d3b8b1",
+     "53fc2740a30a0c0d",
+     "574769b4cc4227a9",
+     "581eabfeaffc0997",
+     "69bc06db6bfb77aa",
+     "a2ffbe97570b0392",
+     "b8b7416aff739741",
+     "bbb58663c93758f3",
+     "cdc265138e5437d7",
+     "ec8588e9dedeb06e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ef2729468993ed94509cec25fbaa1075f9921a083f924d3341eaf789fb37a31c",
+   "kind": "other",
+   "label": "jp_city/jp-c-tree-sakura",
+   "width": 48,
+   "height": 64,
+   "cells": {
+    "16": [
+     "159dbfbbcc53be0d",
+     "1b683520572e3479",
+     "3de365ba437ca244",
+     "6675c19ea4f48766",
+     "8535faa971470ce5",
+     "8d88e788cc2fdd15",
+     "a1a7c022e0379f11",
+     "b7b47b87b44ab671",
+     "d056e5e633b49c5d",
+     "d15c17eaad321a95",
+     "d23e25dca6680c8c",
+     "e4645336aa5e8abc"
+    ],
+    "24": [
+     "2b9f0672f032e93b",
+     "5bdabe812323e882",
+     "6c1c5ccd1e02260f",
+     "934c1b6951755b05",
+     "aef87fc4697650cb",
+     "caddbeb3817bba65",
+     "ea75877b3c7ee2c4",
+     "ec39a8260d4248f3",
+     "f3707da599eaeca8",
+     "f3764d445b42f12f",
+     "f8f740dc449214d9",
+     "ffe0d5fcf12812a1"
+    ],
+    "32": [
+     "0830f38ba00a9965",
+     "1529a200693c5980",
+     "2614f2a4d86c21fc",
+     "4f060f872771a5b5",
+     "85bd96d5e97385d4",
+     "8f660ec89c75320d",
+     "b4c90273ef2f32b4",
+     "c70e5de1864b0241",
+     "e460540aa553441f",
+     "e59843a9965a6b48",
+     "ec270d31c77f9acb",
+     "f6ab2635d4f9e8bd"
+    ],
+    "48": [
+     "4ee736b7357c66f5",
+     "79d79036a6474f9f",
+     "7ac9d7d95070d239",
+     "efd4316abd6e7eeb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "338e57ecdabbde5f228e63cf77e52ab3f1306d4ccea90fee1858512a71ab0236",
+   "kind": "other",
+   "label": "jp_city/jp-c-tree-zelkova",
+   "width": 48,
+   "height": 64,
+   "cells": {
+    "16": [
+     "01cd4b4e5464109b",
+     "17e2faee11488676",
+     "266678c03f81afae",
+     "2a2a750e2c952682",
+     "2e068ed061a26828",
+     "58b7cf839d5771ae",
+     "647493fa02cb6929",
+     "b7b47b87b44ab671",
+     "d23e25dca6680c8c",
+     "e53e7dbbfaa07e26",
+     "f3ed60c2b24fb284",
+     "f614a60dd92bb6d3"
+    ],
+    "24": [
+     "168788c376dbc991",
+     "18259289ef5c7272",
+     "2880b4e19d599774",
+     "4cac1ae1c7da285c",
+     "639604a602a18ed3",
+     "66db69338877b4ca",
+     "9ab9409004bafc92",
+     "9ec346ad05cdf3ca",
+     "b89679a8330e2093",
+     "daf4089d9f31e79f",
+     "f4531956c357cc89",
+     "fe11b6c3d4e7c569"
+    ],
+    "32": [
+     "0009852adbd3127b",
+     "05c761bef4622f60",
+     "3d8bd593193f8bf2",
+     "66d5f71099987859",
+     "68c720bde83e8058",
+     "756c7690850524e2",
+     "7f55c329d0d00707",
+     "e4f0f509d06d4ab0",
+     "f62815667f44dd60",
+     "fa1ad86770839498",
+     "fbe9c141d9d46a78",
+     "fe1387292f564dea"
+    ],
+    "48": [
+     "5759e47241ff6cf2",
+     "75430cb2bb769230",
+     "ac10d0bf3dd38223",
+     "ee7a2e9b8b441127"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "aa724d2cde973eebdd83458f7c04e5ccf07b0489b318d86b04cf8d6b24468566",
+   "kind": "other",
+   "label": "jp_city/jp-c-tree-ginkgo",
+   "width": 48,
+   "height": 64,
+   "cells": {
+    "16": [
+     "0e0acb0334fe1092",
+     "7556a8944fe50988",
+     "801d8bdb321447f6",
+     "81ad5f42c4ec6b75",
+     "835fff935179e1d4",
+     "8b5b914125f9fd1e",
+     "a428a8e51e2bb73b",
+     "ae963e43976093bd",
+     "b7b47b87b44ab671",
+     "ba62bee1748c846f",
+     "d23e25dca6680c8c",
+     "f2b48bdfedb9f5a5"
+    ],
+    "24": [
+     "0f7d04c25a42779e",
+     "17c2bc8130d485a3",
+     "5bfd38e2000c8ac8",
+     "5f89e1256acba04b",
+     "673763114a0bb052",
+     "845748f04dfe16e1",
+     "a694812480b16b23",
+     "a88d250d2a8daaab",
+     "afcab7c27a17114a",
+     "c0043cfe2e1e2e66",
+     "cac48bfa07568546",
+     "f43584ee5bcffada"
+    ],
+    "32": [
+     "07bb2bd3308bdaf9",
+     "19f7bb261009cbe3",
+     "30f5eff2fe107e92",
+     "3c79e971cfc6a840",
+     "693f1a156fcba5d3",
+     "9618bc59b4b8ad55",
+     "9da3827785a6f60f",
+     "a3cae5bfb79fad1a",
+     "ad7b581d7d997cbd",
+     "b4c481e5b0e070cb",
+     "e56352a5d0f7d956",
+     "f17d1d943e1464ac"
+    ],
+    "48": [
+     "22b6c85cf7d41ff9",
+     "4a794bdce2589ca6",
+     "e5520f42ebf5218f",
+     "eb7ea007a28eaf02"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9fa4f332efd51f822d6d3329d56ea618609fe82d15f32995c8b32ec7c4fc544a",
+   "kind": "other",
+   "label": "jp_city/jp-c-bike-sora",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "907e9fc5b8ff9aaa",
+     "9480654be1799bec",
+     "a102a051b53df385",
+     "e5338945d92d2bf0"
+    ],
+    "24": [
+     "040ba91ca00e8a14",
+     "0ba9f28c63bb1746",
+     "198433e7902f8628",
+     "37243bffb2714062",
+     "40a12da72e7db49e",
+     "4f71251982e1a64a",
+     "5b02b2435641a2fa",
+     "648d5d87b54a7435",
+     "83b5bc1da8daef45",
+     "871902aef69720e2",
+     "a160e87c26dcb6e6",
+     "aad7b3fc9bc962c8",
+     "adb0e10a3ec9917e",
+     "b681e3874a91806c",
+     "bc5e13262da06e60",
+     "c22de52ca61f4af6",
+     "d83f284ae9b5b688",
+     "d91a7c3f5daea2c9",
+     "dc33cb141f7c3f52",
+     "e2f9accab6398e1a",
+     "f9f5accd409f5c80"
+    ],
+    "32": [
+     "f10cc1d70d6b9e1b"
+    ],
+    "48": [
+     "1dee6db2252c08e6",
+     "211a4c214942f6df",
+     "2bb5de8ded0099be",
+     "5c247fe369ce1127",
+     "935265261d37f0bd",
+     "d6b68816f5d85489"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "2a03684a46bbdb88f03c4d9bfbbd10b97935b96063c70847c860f2bef45de8d7",
+   "kind": "other",
+   "label": "jp_city/jp-c-bike-aka",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "43d44479ce67bf8a",
+     "4f860f57f254a9b8",
+     "efa84ba75108e999",
+     "fe09d3e7a0ab56c8"
+    ],
+    "24": [
+     "040ba91ca00e8a14",
+     "09752effde98b17e",
+     "1513288f715b336a",
+     "198433e7902f8628",
+     "2a179a6925676506",
+     "67f29018e7444f4d",
+     "766283b33bc9428c",
+     "9927a827cafb1769",
+     "a160e87c26dcb6e6",
+     "aad7b3fc9bc962c8",
+     "adb0e10a3ec9917e",
+     "b641feb3334b4df6",
+     "bc5e13262da06e60",
+     "c00d4be8164d2dcd",
+     "c22de52ca61f4af6",
+     "cee500a9f33d38ab",
+     "d83f284ae9b5b688",
+     "e3c204899823bde1",
+     "e414c0b9a7a2793b",
+     "e5fc9a5917247b00",
+     "f9f5accd409f5c80"
+    ],
+    "32": [
+     "91f68f3bf6f432bb"
+    ],
+    "48": [
+     "0ec03f1fc4274ed3",
+     "21f19755a6abaa94",
+     "3af4ec8a3b19244b",
+     "67fc0124e9a5d81e",
+     "c1be12e8247f7b2e",
+     "d5e3a2d615841137"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "63582f38330587ec0e5e7232ecb38fcde5354570f13e2b5889d0205222c4aa8f",
+   "kind": "other",
+   "label": "jp_city/jp-c-bike-midori",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "7bbffdd07c5cf1b3",
+     "9fb2124e19623db7",
+     "c57255b5cb97b54f",
+     "fb007c7b68d046f0"
+    ],
+    "24": [
+     "040ba91ca00e8a14",
+     "198433e7902f8628",
+     "553fa4dbbe62cc6e",
+     "5ca8afed2477a355",
+     "67b39647824b9c4c",
+     "8cb12b49d7be74ca",
+     "a160e87c26dcb6e6",
+     "aad7b3fc9bc962c8",
+     "adb0e10a3ec9917e",
+     "ae81f1bd83de3611",
+     "b76abf69f26711b8",
+     "bc5e13262da06e60",
+     "c22de52ca61f4af6",
+     "d75c002987c7a03a",
+     "d83f284ae9b5b688",
+     "e102029e36251dfb",
+     "e1d0349e594ef1e2",
+     "f9092a0b99351b32",
+     "f9f5accd409f5c80",
+     "ff1539a7424337a9",
+     "ff7376b761da37f7"
+    ],
+    "32": [
+     "6429a49a36f01bd4"
+    ],
+    "48": [
+     "09b81ea194432096",
+     "139b76d8f2d6e4f1",
+     "97ca5846091f9467",
+     "a81a75363e31eb79",
+     "bfe2eb4477d10b9e",
+     "cb12dd7c56eaecff"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b0a3eeb7e60340ad1b96544d6ac4896fa84dc4683001cf9662bf93a1c8079a33",
+   "kind": "other",
+   "label": "jp_city/jp-c-gaado-light",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "5721e47747337af8",
+     "89bd759787906b0f"
+    ],
+    "24": [
+     "0bd39c3670ddf35b",
+     "0f4621f83786dd4e",
+     "37a9220e40429858",
+     "444bd32bc3c7aa03",
+     "8b3ee185f940724e",
+     "9478b339d54c195f",
+     "985d924016bce3bc",
+     "99b4605b31e91131",
+     "9e95cf288b266b8c",
+     "a97654bf61a8fe48",
+     "ae8b420a6b9ffa54",
+     "e6fff1c056ec013e"
+    ],
+    "32": [
+     "2271e557252475c7",
+     "bc8159a0388aef9f",
+     "d8952ea82bca4c00"
+    ],
+    "48": [
+     "15cb28dc0ddb3cd2",
+     "172001fed7418e1c",
+     "91b04e5ed406ba2b",
+     "92aad70d2f7279b5",
+     "ae4b67f443c624e0",
+     "cd004c1070697586"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b0123acfde38856ef2b8fb420c82d048bfb7f781fddcfcfa46a1772a2689644d",
+   "kind": "other",
+   "label": "jp_city/jp-c-lamp-post",
+   "width": 16,
+   "height": 64,
+   "cells": {
+    "16": [
+     "098d8e65d39abcfb",
+     "30667ecaada54e0f",
+     "61ee1ea3545a64e5",
+     "8ed086658f8aadde"
+    ],
+    "24": [
+     "26cf3f118c91a130",
+     "27585c52c1829293",
+     "2d752009817f6655",
+     "3c1c9e152e6027e0",
+     "440f0e56a9283533",
+     "478eb18ba176479b",
+     "497c406d2247dc77",
+     "4bb3d9f46c2e0dfc",
+     "65a7bbf205aab40c",
+     "8c7b0b4736b04dbf",
+     "9d9ab5c99f6f3a23",
+     "a575002ee26530fc",
+     "b0be5b2e75273b12",
+     "b7675af19a9f9909",
+     "d1ea5afb120e02fa",
+     "e4312b2a93876f4e",
+     "f2c65110ccca5a22",
+     "fe308b44bbd0d025"
+    ],
+    "32": [
+     "2c40683383eb46a2",
+     "50585c23d2163ed2",
+     "64c70daf0533f2f2",
+     "6e0ee4b10d0fc6fb",
+     "92cb40efbbb9c9f6",
+     "e6208bb61ede70ca"
+    ],
+    "48": [
+     "06a96000149cfbfb",
+     "2508fc9dd896a46e",
+     "2e905a4ab4e2bae0",
+     "6e4839904bcf45d3",
+     "7a58d760a6cb5ac8",
+     "98035199c970969c",
+     "aeef70ba7a454d47",
+     "cfcd366e29773c7d",
+     "db447219f72c8b36",
+     "dcb363862a983195",
+     "eb950f5ac1f44918",
+     "fed5984c44b826ad"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1172dcd4e85e3cbff497b4cae35302cd9c5ae46542b55bc22572f3399eb1edcd",
+   "kind": "box",
+   "label": "jp_city/jp-c-vending-aka",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "50ee0eb01ea23696",
+     "7ad990dcca0534af",
+     "ca90be7c5a8e128b",
+     "edf7a0b6686c3699"
+    ],
+    "24": [
+     "0b34574e2790ac79",
+     "0e8aaeda84ca395b",
+     "116918e98578be08",
+     "1d408ec777f2d4d6",
+     "1f66b8c618dbe14c",
+     "2137e7903af4d082",
+     "23cfef401ab2a771",
+     "2fd961e63de898c3",
+     "34cec0efd20a0d43",
+     "38822756853551ec",
+     "5c864cc872f6762c",
+     "63a225707da08bda",
+     "7531e60a6e1e32e0",
+     "7c2fcc9c130bc628",
+     "81287c4ca253607a",
+     "9120e20a7977f453",
+     "a7b63ede9ef4f375",
+     "ad833d09bfd870c0",
+     "b22f1dc6d4770f93",
+     "b5009f802507cf7e",
+     "d688216a2b6a733b",
+     "dbc35688e7d5724b",
+     "de87364019f94834",
+     "e51a373b033aa4f6"
+    ],
+    "32": [
+     "fa12f127981236ae"
+    ],
+    "48": [
+     "9178c3d7d682831e",
+     "9ea8e20812a5e02c",
+     "a7c5a17d3c77d1fa",
+     "cadc66cc735b7b9d",
+     "f3a381ff10c63553",
+     "fcd7e64bf627ea77"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d18957e4bedc4e6f3a54da3cd60156d0dc3934ade5e7a906a41ad1ff7d05e42b",
+   "kind": "box",
+   "label": "jp_city/jp-c-vending-sora",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3d09f7aaf6234ac2",
+     "499547c1546aa7e8",
+     "4bca78c79837cf90",
+     "5532093b6d3475b7"
+    ],
+    "24": [
+     "0e98ab683597d0e7",
+     "112471ae2bd523a4",
+     "2436ed3ea70f1a80",
+     "24b84c60c41e5990",
+     "3b05214944e2b113",
+     "5246c245575a253d",
+     "53e8e7e2b38df69f",
+     "571ad542045f7146",
+     "591a53afb2b2db34",
+     "626d2d7aa86085f0",
+     "7310abff18d4cd50",
+     "734e5269e55c9448",
+     "7d0b6626a725bb13",
+     "84ee3bb9e55f5c2c",
+     "9f51f0c5b2b3cdec",
+     "a13a90e1a1182736",
+     "ace5d891ec23577c",
+     "c4cb3a73b0caa8e5",
+     "d0f6666ba656a9d1",
+     "e4218d4855bc7327",
+     "e6778127432bcbfa",
+     "f15f0b0883efb7c9",
+     "f9ed53ec623e599a",
+     "ff2644f01675dbff"
+    ],
+    "32": [
+     "06604016621c319d"
+    ],
+    "48": [
+     "13b4a6792ee6b2b8",
+     "299fd636c01fe6a5",
+     "7d5c49021bd2d255",
+     "b72959b24c1dbf40",
+     "c5748773db8c6a9c",
+     "c65ed01222665c7a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f755ddd9bdc68e17d4c529d1d01e30fbd649978b21b6761d8f847181b4540534",
+   "kind": "box",
+   "label": "jp_city/jp-c-vending-midori",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "07eba9a0f40b3b4e",
+     "0fa4e290e59f28f4",
+     "11a96dd4fd00564a",
+     "531abb65d2967afd"
+    ],
+    "24": [
+     "04e2c2084835ee3c",
+     "29b6d219df7e8e86",
+     "2ce8a155b0eff263",
+     "37ce67d0bc65b449",
+     "47bd6ca981b2050d",
+     "5b252c943391e998",
+     "5de5c9077550106e",
+     "66bcbb2cfe3439fb",
+     "693432ef111dd72e",
+     "8d974d29ffc4ebce",
+     "9b2054d242c44b37",
+     "a3ce4ff746a67c02",
+     "a9f572dd12ad8b69",
+     "b0014a249887070b",
+     "c220c2388198554d",
+     "c57783f58b7d18cc",
+     "d40445bacef269e4",
+     "db94296c76813aa6",
+     "de0644c1d5a38c9a",
+     "e2bc17cec60f605d",
+     "e3006cd61a705ba2",
+     "e68224de1567fcd6",
+     "ef1f59f592c35bed",
+     "efa11170479b0f13"
+    ],
+    "32": [
+     "6d70deed7bc2d8dd"
+    ],
+    "48": [
+     "1ba4d8065f5ce4ab",
+     "6cb3afec8bf59c9e",
+     "c13c543d0e2f1bcc",
+     "e917265e03873442",
+     "ebf0b2d701f436bd",
+     "f9cd47751e169f4d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4e74435ebe536a8cedd330e5d95f6dc5e384eec22aeb2a6976d50e9a1432465d",
+   "kind": "low_furniture",
+   "label": "jp_city/jp-c-bench",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "63d5aa8485006c08",
+     "a2b67ef5d0b30f8e"
+    ],
+    "24": [
+     "0004b01d39545e0b",
+     "12136f4bb7117c2d",
+     "651b94d7b323712f",
+     "6ecdf78a906f255a",
+     "7cc6345b805c45a8",
+     "93a4719dc96be7af",
+     "b3d4bb708ebba6cd",
+     "c9ee23e888bfe586",
+     "d98fcc82a88cd075",
+     "ef8eceb5affbe3ef",
+     "f6252b9d4016b590",
+     "ff99c91f276f194a"
+    ],
+    "32": [
+     "af7e950b7d7eca62",
+     "fbdc2ffd03915e83"
+    ],
+    "48": [
+     "0132c7f9cba90fbc",
+     "13087a53ba764ff9",
+     "7df31b48207dbf61",
+     "9ddd25f0bc1fc22f",
+     "c58434fc60c27fcc",
+     "e4d6104e8b993d4e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "451e9eec6fecfd44992a5d94dba5bc8ecc30e86cf0ceffa0542712e11e74bd9d",
+   "kind": "other",
+   "label": "jp_city/jp-c-stone-lantern",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "d764f5b3ea970266",
+     "d768f76c0de99f3e"
+    ],
+    "24": [
+     "078dc8a3c32cd40e",
+     "07b9fadda0d8b5f0",
+     "284e29ee54c1c2c3",
+     "2d90873cc465beca",
+     "342200229b7ef146",
+     "431a9b1ed60bed36",
+     "49417bbdcdaf0cb7",
+     "4c9441a1649a4e89",
+     "8b1a04221c446649",
+     "c0713144e802f110",
+     "c6571fc6896dd126",
+     "ca620f9c54ec1fc7"
+    ],
+    "32": [
+     "b50e8f21808323f1",
+     "b9d6cfad92faa673",
+     "e239de1aa5f1cd34"
+    ],
+    "48": [
+     "0c1d037b86ca12aa",
+     "3585c68cd431d638",
+     "5d1cfd8e37b412ab",
+     "613340e380d04a66",
+     "cc9f044718a4ad55",
+     "fce78a192dce43fe"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e2994875acdbd52fec5049b9ba342a835d82663869a69b626df1554a31bc5f45",
+   "kind": "low_furniture",
+   "label": "jp_city/jp-c-in-cv-hotcase",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "045463d44c053926"
+    ],
+    "24": [
+     "14881ff94c48b9ba",
+     "3eba5cc76f2c8a48",
+     "528fecc4caf5df99",
+     "8f26b90e649c9244",
+     "c432d8e3bad0e8c7",
+     "ea63b8201ed6c1ec"
+    ],
+    "32": [
+     "04b4eccbc70afad2",
+     "70f5d2bba047cded",
+     "788cf5f6c23d7a15",
+     "ab4678ce9f3ee41f",
+     "c6b7cec6881e76af",
+     "e7149fe4ccedf498"
+    ],
+    "48": [
+     "2fb53990aa91418c",
+     "425546a18cbee1d9",
+     "510382bb4332f22d",
+     "68c36b2ed031919f",
+     "8a05631952df0312",
+     "8cc1111279da2660"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cb8cdca7677334cac21929b87688adc02efef4518f6786db07d3ae563b3f4a2f",
+   "kind": "other",
+   "label": "jp_city/jp-c-curve-mirror",
+   "width": 16,
+   "height": 48,
+   "cells": {
+    "16": [
+     "21f781a57b6b24a3",
+     "9cce52e41a75e431",
+     "fd68db032ffc9e96"
+    ],
+    "24": [
+     "2055aaf659c1e213",
+     "3bfcf2295074eb49",
+     "41d1aacbea831c56",
+     "591e56db6bfcbf33",
+     "80d308b0244d7dbf",
+     "a672e015bbc6606d"
+    ],
+    "32": [
+     "0c35329de24ae492",
+     "14f2e31ce34c6a50",
+     "25c9d29a5a2f60d4",
+     "31a453c0ea1bab81",
+     "321382bef97306c7",
+     "43b84f8e561dd572",
+     "6c9873e748cc521a",
+     "7d96a8b24a981840",
+     "7dcbe17ba735d432",
+     "a4fafa1a982fef91",
+     "ce6b166deabf8613",
+     "d6f7c82dfc0ba7ab"
+    ],
+    "48": [
+     "3cab7571cf5e4a4b",
+     "d5e5152df0d46692",
+     "f2bd47fb11b012ef"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "91886743c7e1292e76de29153a66d8360969ab6ccac3eeaa007f23eb82b280ca",
+   "kind": "structure",
+   "label": "gothic_manor/gm-c-fireplace-n",
+   "width": 48,
+   "height": 64,
+   "cells": {
+    "16": [
+     "138de879986f8d0f",
+     "387ae922498faef0",
+     "3ef0394bce2654bf",
+     "54847abdd3eccf8b",
+     "90a1c81edb53878f",
+     "9facb5d8fa39fb9a",
+     "a45ad132333e9768",
+     "b46fa21941f8b4c6",
+     "c5c1fb67b0429739",
+     "ddcee3d990e251a1",
+     "df56f653f58b22d1",
+     "e6b2cc734c17a66b"
+    ],
+    "24": [
+     "36a0eee99613e850",
+     "3897a42c223b7f69",
+     "40183e0826b01fe8",
+     "627ebf0764a17598",
+     "6eac82067604cda7",
+     "74622b447e7921bf",
+     "7c20e47de1d7ace7",
+     "86178e5b5f93df8c",
+     "96e86b12a4ad0e91",
+     "bfbd8a881cacd2c0",
+     "d06dc229c1d544aa",
+     "e900b84276801a6b"
+    ],
+    "32": [
+     "08066b2a7f990dde",
+     "0fa315f6e0f8fc38",
+     "2d47d87690c63842",
+     "2e93ddaec42f3e9a",
+     "47b1740da74b6a31",
+     "5670b000dcdbc4d1",
+     "68d6ce2d941a615b",
+     "81c48d2adfbf8bc7",
+     "8e28bd2b0dc4c4e1",
+     "98368891bfc7e9c4",
+     "bd3b718260980751",
+     "cef681ac73fc285c"
+    ],
+    "48": [
+     "6353a64422a47ccc",
+     "6ff4f912093dbde4",
+     "b1818bff86f54b2d",
+     "eea3bf441a13a303"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1df73a4377dea38e0a2143be18b16bf8d8f53332f07b9f3fd23bfcb6c8fd8a6c",
+   "kind": "low_furniture",
+   "label": "gothic_manor/gm-c-pew",
+   "width": 48,
+   "height": 16,
+   "cells": {
+    "16": [
+     "48cc493ce6fdeabb",
+     "789359c1ad1ce596",
+     "f3473e08ee616410"
+    ],
+    "24": [
+     "40c16a9449305ad5",
+     "b453cba572243634",
+     "cf700bc0f845f71c",
+     "d0393175b28931e2"
+    ],
+    "32": [
+     "1106153fd1af8700",
+     "1a9ca027b33fc855",
+     "2d3ceb340b763d96",
+     "50e2f00d16a82490",
+     "58e070fc9e161846",
+     "8d116cfbc7106ee0",
+     "9092fcd3b09ff812",
+     "95f2f87b9491fd34",
+     "9fb3e7118e416080",
+     "a85ac4f8dc315eb8",
+     "afe24cee64492c96",
+     "f6d7e3513598b960"
+    ],
+    "48": [
+     "4a0e33b9c3ad3100",
+     "6f345c9003181c66"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4d58d27fdc9a115452da9a2180d04d08296599788d1f4b4bae844c935ab7d3ca",
+   "kind": "low_furniture",
+   "label": "gothic_manor/gm-c-armchair",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "b72656f5648ed222",
+     "ec9c53b7ef39ec6f"
+    ],
+    "24": [
+     "0a6b0b8ebd98e805",
+     "21844df8e9a801e1",
+     "298eb799a4adbf02",
+     "334ca597956bd2b2",
+     "826ad2faa1cefcae",
+     "8e1ed97f6be0da9a",
+     "9de792e98bb823aa",
+     "c3735e8bf9f2f09a",
+     "ccbc1c88db81d82a",
+     "d33426cdc7c00c8a",
+     "dd32eb3ff59d43d5",
+     "f43ae1693cd23d0b"
+    ],
+    "32": [
+     "07b1cb2eca17a50b",
+     "0d5a0a3765aff83e",
+     "7b5e4c87ebb4e9cb"
+    ],
+    "48": [
+     "0e7239a868231c2d",
+     "5b28d28ab11ec9ae",
+     "7bc95916f2bcd238",
+     "899677e84db3c954",
+     "bc82d3779ae7a425",
+     "e65b7efd6311cb5c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "67e2bfed1c35c6bd9906bea7c185c8d3f0d68d553904785be7440ee1434e549b",
+   "kind": "low_furniture",
+   "label": "gothic_manor/gm-c-chair-n",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "753b026277d42953"
+    ],
+    "24": [
+     "657bea32da56491a",
+     "77d6db640d1ca74c",
+     "86c8a515c2989833",
+     "9bff8f3d8f65afcd",
+     "a0519eae2edb8b07",
+     "ed92962c6f7e3b87"
+    ],
+    "32": [
+     "2bb19a300582dbea",
+     "a4d1c3e6388ef707",
+     "af50a349d918d813",
+     "d60f8910338b9a06",
+     "e0ecf578069d2bc6",
+     "f9fc3b6846d60c89"
+    ],
+    "48": [
+     "048af28a8b9819d8",
+     "845e936a569cba46",
+     "b00a5e25e72e54e2",
+     "b5ad1ec8e6937a11",
+     "c6d814d9bb9490d4",
+     "d7f5fd3106582d0c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e0eedf47d00cab9c617f2219008e6bfb11bdda9cdbc5e3f65c0c5130716af248",
+   "kind": "low_furniture",
+   "label": "gothic_manor/gm-c-chair-s",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "c70f8c1a8ba38997"
+    ],
+    "24": [
+     "1f2e26203de96b28",
+     "26fc128832fe28a7",
+     "4c54d108898a041f",
+     "4ccb28b8fe4cb471",
+     "4dea113418e157f7",
+     "c39c645baf8a2348"
+    ],
+    "32": [
+     "1174eefaa2589da5",
+     "3b9254ef595021cf",
+     "595af6fbc9c6463a",
+     "7f4c8b64659a0c80",
+     "d2a14f590fc07156",
+     "e171c5ac320a6987"
+    ],
+    "48": [
+     "2c6bd4143b9de01d",
+     "403bfb123a05a864",
+     "9dc186179812a9fd",
+     "a5ede5ed17023a43",
+     "d820a649098d220d",
+     "ed0678b7bd155701"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8ff17fe029a8c39bc46e6a057b0185384e05f69d4c6c9c64bc7ec6167967cfef",
+   "kind": "other",
+   "label": "gothic_manor/gm-c-candelabra",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1eabf67de95e2494",
+     "cb61f71a8c58d92e"
+    ],
+    "24": [
+     "05b713fbf9e51254",
+     "1dcf289ab0ea196f",
+     "2d408e72f56f4345",
+     "32399b8cb0c05981",
+     "45d3ca9a5a214c0f",
+     "6b7a8472e36072f6",
+     "8993c648b87e9be5",
+     "bf215b5826fe2a2f",
+     "c3a62084641e6e35",
+     "d3c62307098a6c03",
+     "d47bd6350ea5ea94",
+     "e0fab62069c9a528"
+    ],
+    "32": [
+     "4998e74084f17255",
+     "d20b1ecae91633c7",
+     "f03af4fc64f3ce58"
+    ],
+    "48": [
+     "5d9e052c7423cca3",
+     "6916f213a906e616",
+     "7d1565b7bee16fa7",
+     "890b476df10846d4",
+     "a3fc5452427707b2",
+     "f71efed0dfecc998"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "72737a8207b4bd0425acdf0c1fb7b0450f12d3aba26009516b5c073b95729a39",
+   "kind": "other",
+   "label": "gothic_manor/gm-c-stand-lamp",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "6142afb4e1405dd2",
+     "64a8e2fdac17d91f"
+    ],
+    "24": [
+     "06bef034f76227c8",
+     "1398af53c9d7722c",
+     "1a3f709b8da2d532",
+     "5400fefeb6b63602",
+     "88be69c08b5cf27f",
+     "b5763cac91950dff",
+     "c0ac1a69c21b26bd",
+     "c2b5974b6a163708",
+     "e2ed68bb5ed1d5c4",
+     "e514ee6adbf063a1",
+     "ece06598c0c07f29",
+     "facf6c79d61db456"
+    ],
+    "32": [
+     "3edf304b5058e19e",
+     "6cf4edb7b9b375fc",
+     "c149d6e13ccb3b4f"
+    ],
+    "48": [
+     "1f2cfa9f0f535e6c",
+     "26486a50cd3dad92",
+     "61f311f8e6d0fb04",
+     "84b16879873dd8bd",
+     "96eeaf3c8ef48bc2",
+     "d6b6d5457a23bdae"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c3cfa314beb0ad41f9355cfc3f088d64d59e9e67428223ce1b315a4fdc7c8db6",
+   "kind": "tall_furniture",
+   "label": "gothic_manor/gm-c-bookshelf-a",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "162a5b0b3d41f8f0",
+     "21e12a69c8089c67",
+     "33397984860ebb9d",
+     "336d5e513d7fdf50",
+     "6f0c655da63412e3",
+     "f527983e51b8e105"
+    ],
+    "24": [
+     "2230edceaa716902",
+     "36dacb4c7aafa7dd",
+     "3d627a9f3b8896f6",
+     "3d6754f5ff1f4140",
+     "3f115118456b7423",
+     "4afe0fd63015f403",
+     "84e1581e7a9e8df2",
+     "85ac54735aefaa41",
+     "9a8f610dee1bb96f",
+     "a41397ada0b9ee64",
+     "c61fa9f6e363e32d",
+     "e4dc6c05d666c590"
+    ],
+    "32": [
+     "21b0fa09d759eeb2",
+     "84a532b242304d33",
+     "b041e048a041c293",
+     "cf64b5c6a086c0c4"
+    ],
+    "48": [
+     "02161784904ceeab",
+     "19417e4c7549d5e4",
+     "1c35c96cd1773465"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "30e244dba0994e0453920deb059f7a9c1e4f1aad9e62027ae49517cdb3db6655",
+   "kind": "tall_furniture",
+   "label": "gothic_manor/gm-c-bookshelf-b",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "7019139a5c2ab8f8",
+     "809af376cc866f44",
+     "8c1cf96bfefa40f3",
+     "99a7878f86945d97",
+     "9a7a529dd43e23cf",
+     "ea3a70ca41ddc3ab"
+    ],
+    "24": [
+     "20aa015e1a07039d",
+     "44cd50d93486a5db",
+     "5fbbe2b3215a2334",
+     "7db1e61fad852120",
+     "7f2700e0eabe6887",
+     "821fae6c6be52ff5",
+     "8ee2c418df7df4a4",
+     "a0f5380696ffb7f0",
+     "acf7489dab445dde",
+     "d57cf7f3377a2f84",
+     "f97a2557d5073df1",
+     "ff34d35380db0c27"
+    ],
+    "32": [
+     "39ecfea63098bb0e",
+     "9e871845a4e7f6da",
+     "c2fc8833922ab8aa",
+     "d3a8f893e59a7e2c"
+    ],
+    "48": [
+     "3aba61d66e495309",
+     "408d27f91b68138e",
+     "e92fdb032084cadb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "be925f6ac4b4857a59ea8ad8ff54aebb57b87010ad7cfe367ee516913a342584",
+   "kind": "other",
+   "label": "gothic_manor/gm-c-rug-persian",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2fa39e82b250135e",
+     "4a51ea13cd9a7584",
+     "561341cb61ec9578",
+     "a28b611e7fe72aba",
+     "d7029889b31194a2",
+     "d96873acfb81f590"
+    ],
+    "24": [
+     "5c3bdcad98e9073a",
+     "655a220a3c370381",
+     "78d01159f083c33b",
+     "7feb78278bb3f6a0",
+     "904e89eabb56b1b3",
+     "a12f4cabcf7c297c",
+     "b13ec256d1e99191",
+     "f446b0aa8e03fdae"
+    ],
+    "32": [
+     "35c599f46dedafbd",
+     "408e00c2321fd65d",
+     "680c661c6807c055",
+     "728839990502746e",
+     "c180bc668165d732",
+     "d7ed821451f4ec46"
+    ],
+    "48": [
+     "4799b75842ed678e",
+     "4e4ded9b9372a612"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3b0a3feb6223db6fb46c126a21e50017e2c9d702159a5fa7b0a1668174ba831f",
+   "kind": "low_furniture",
+   "label": "gothic_manor/gm-c-coffin-closed",
+   "width": 32,
+   "height": 16,
+   "cells": {
+    "16": [
+     "991f89a76eab98e0",
+     "bd2b218c9072f584"
+    ],
+    "24": [
+     "11aca96abea0b5a8",
+     "2f1a24d6a9a69752",
+     "3c481e559c92b237",
+     "4ae38b2937fa4d41",
+     "5e9eea036243bded",
+     "74f2695b5587e5da",
+     "831d60594daa54ee",
+     "85d4a5a1a238f657",
+     "8c60ad1e747f8339",
+     "8fdae408a9d8506c",
+     "a889bc4d657b60c7",
+     "c7bbf08d0893c7ef"
+    ],
+    "32": [
+     "49e841a0703b2fbe",
+     "50b3e7c41094eba3"
+    ],
+    "48": [
+     "46584abc64b6097e",
+     "58caaea5cb04f22e",
+     "bb714dc71cb3db0f",
+     "bc3c0d490002a64f",
+     "f436a97f7ec56478",
+     "f8837a4ac32b35f0"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "89bfdd4adf6af29a81def8345686bf9f6ed1c28377e2d997ec8070c47faf72d1",
+   "kind": "low_furniture",
+   "label": "gothic_manor/gm-c-coffin-open",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "08ba2e7783cafdba",
+     "75299f11c8077976",
+     "9c83a8f13165bfeb",
+     "d3b516a248468ae2"
+    ],
+    "24": [
+     "02ca087897aad239",
+     "0469a5a0295ccd76",
+     "0f703163a81c165f",
+     "2841b06af48a5583",
+     "4d36050ca7da7888",
+     "622061b8ee24d7be",
+     "694606c2b2e30c51",
+     "7a18f2800270044b",
+     "7b998c67bcf0ff9b",
+     "7d83c34d24464027",
+     "839a74b4d35f9bb1",
+     "8e1cb5d3565e8ec8",
+     "96c7730ea2a7261a",
+     "a4827822127210fd",
+     "a6b6e9641430b582",
+     "a9bb307fed837d5a",
+     "b9d783040ba736e4",
+     "c2e67eeccf848b71",
+     "c86508aa161cc9d0",
+     "d0d3f6f34bcc2ef2",
+     "d25977f2b2cc4893",
+     "eb562ad62f3cb749",
+     "ef94ed14f36a5907",
+     "f9dfe57faed6cd9e"
+    ],
+    "32": [
+     "aecca266891747ff"
+    ],
+    "48": [
+     "0689829f6a2b16ed",
+     "07ac8e8a13ff7ed7",
+     "2deeb02954dff976",
+     "6ac22fc0048d0827",
+     "987e6d02bbc2fc45",
+     "a6685ab9354eb7c4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "10cf92366481e1022015ee937e8d2626db0c295b6de0c5a8c39842725d578869",
+   "kind": "other",
+   "label": "gothic_manor/gm-c-cart-wood",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "131e29028e1e2398",
+     "2b84ff7e7b2c2bf4",
+     "617bba888ae4dc8d",
+     "7673010d580462dd"
+    ],
+    "24": [
+     "0e217ea1ceb56b09",
+     "177bb1f35e932e6d",
+     "1f20a9c7b692a77f",
+     "210f66aefbb0ddac",
+     "2d61a4ec49ef99fa",
+     "3b25e982145fdf8c",
+     "42a9e51cde7df943",
+     "4a212f750096a5da",
+     "4b6e6444389dc717",
+     "5c882978f2a30824",
+     "6eaba45f0e30b098",
+     "7925f51ac514aeee",
+     "7c12a907b63d4e50",
+     "94d0d2b2957dba0d",
+     "b0f81c12b60d32be",
+     "b427dcc40d3aaec7",
+     "c9c02a595452687c",
+     "dfedd410017ad97c",
+     "e1ce92bcddf39424",
+     "e5f8a347299baf85",
+     "edad828e560185cf",
+     "f9360082984adc26",
+     "fa1dbc79973874c1"
+    ],
+    "32": [
+     "1d10a21c9049a6b0"
+    ],
+    "48": [
+     "05c5f6fade3d0d9c",
+     "6479b76361c8926b",
+     "8349fcf97aa6a90d",
+     "9904be0792dcedc8",
+     "afca393e3e86b946",
+     "d32045a51e8114b9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fe454d9c1c42d6dc69d3aa9d2144f0fe5a3f1690d5e0017c87fafc6cc4f8ee64",
+   "kind": "other",
+   "label": "gothic_manor/gm-c-hedgerow",
+   "width": 64,
+   "height": 16,
+   "cells": {
+    "16": [
+     "798f6af74ebd39ee",
+     "8838be535934cea7",
+     "9367fda9f5b8fce8",
+     "d34bb4fd2a2a131f"
+    ],
+    "24": [
+     "16783c22071fcc25",
+     "1b76e02209e0426d",
+     "2c0d851f8663abf8",
+     "337dbb9e74abb3d0",
+     "3d809daf3efada9d",
+     "4d49346342602bf9",
+     "74287f9febad2fc2",
+     "7cf680ff24843254",
+     "9250396bbea2420f",
+     "a131fc4ca84ed56f",
+     "a64e6c5cc6686a5d",
+     "b2925c1c6cc0190d",
+     "b531465e41a2c430",
+     "cb8e0ea71cb8e093",
+     "de93fdc7e15f9a59",
+     "eeed6745f1d704f5",
+     "f2cf36ba6f20943c",
+     "f4585cbe842bf43e"
+    ],
+    "32": [
+     "055af9d6739db1f2",
+     "0f49b11b0d82ff65",
+     "7a0b97a5c14fa060",
+     "a63092d63b074601"
+    ],
+    "48": [
+     "1123f1e519b49ab9",
+     "1bd3043a2569cce4",
+     "3054791b644c238c",
+     "4012e2c5abea5bdc",
+     "4d16e77fd3038520",
+     "51f76084e0cb3bba",
+     "75d313b5c092cf0b",
+     "7f9571cf671f6624",
+     "ac2c6d963df69bfe",
+     "b69688236259dc40",
+     "c044f77bef13529a",
+     "cfc316494e74ebcc"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9fd0415c2278a66eca001b70463bb5b6bbdf7396863be4fd8f2189fc2938399e",
+   "kind": "tall_furniture",
+   "label": "gothic_manor/gm-c-wardrobe",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "290558a81231a144",
+     "569e66f052aa27b1",
+     "57b91ee34f17580f",
+     "9c7e17f1d1180307",
+     "d086ecee376589c6",
+     "f7d033ed0f1cca73"
+    ],
+    "24": [
+     "020e12085f2d9f2f",
+     "14842bb7907a3bda",
+     "176e4adbb3c9d08f",
+     "3ad99b779df10009",
+     "410d8dd80e827054",
+     "437fca4e9ccc0aeb",
+     "54cdd076012586f2",
+     "6c92ccb7f2be020d",
+     "acca58512f979c8f",
+     "c8ebc4499984dc4a",
+     "cedb79d9c28c0be7",
+     "db023b43a9f74c15"
+    ],
+    "32": [
+     "24697ab5837b5874",
+     "57f01a1d3fdfa2c8",
+     "98166a2e2fe4103f",
+     "e8e09f1e7413c8c4"
+    ],
+    "48": [
+     "53a5c4ea1c97ce0e",
+     "b3755c9643843eea",
+     "e9cd417fed4ae267"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c0a742755f282026aa963797e39f62d2e1e0bf272e7cd45da59d245bd9678c2b",
+   "kind": "low_furniture",
+   "label": "gothic_manor/gm-c-desk",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0e48d47c5bdce993",
+     "6882e9bacf660d8c",
+     "b7858208f4688791",
+     "f4eb1e875c16bf1f"
+    ],
+    "24": [
+     "183166246fb2c443",
+     "1a22cba1b03ba0ba",
+     "1f944c8093fdcadb",
+     "2193c9d49caeb7d9",
+     "3fc2eb85093c5530",
+     "4487fae539cc0cad",
+     "567d2a658cc4160d",
+     "6158655cfc4614a3",
+     "6883595d065a052a",
+     "6f42e3e0e15df264",
+     "758e094eec1afc0e",
+     "76e0bec4f49a49c3",
+     "786467e61ead3395",
+     "7c3a4f2cf82f8e60",
+     "7c445d5d6fd9f227",
+     "878cdc6c4ca2d739",
+     "8964e172180ce39d",
+     "9b394b4acec464f3",
+     "9fdbe1fa1f30ab52",
+     "a08fa3545f8daa42",
+     "e0f310dbda92a64e",
+     "ec3c6b5e88e58a7e",
+     "ef6c4025090eac4c",
+     "ff377362d8b4e268"
+    ],
+    "32": [
+     "82ccb7e1b40ff9a0"
+    ],
+    "48": [
+     "36c4551841c1dd99",
+     "59c0af0b8d43f86e",
+     "60ee4fcbb779e4cc",
+     "7a45a6be40fa472f",
+     "e9b45f8a512a0ae8",
+     "f46c4878245b55dd"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "28ea4af86c114940c45d403ba0d6fed90ad2817b6a8973df2c1c5a74d647d280",
+   "kind": "low_furniture",
+   "label": "gothic_manor/gm-c-sofa",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "160180da54e8375a",
+     "3633845b42e46cdf",
+     "3a31d0c0aae4f127",
+     "5b8673de39e71c13",
+     "e985e0b89eeca9e0",
+     "ff6a5ed7c15e4348"
+    ],
+    "24": [
+     "08193c5f2049c75b",
+     "16678865276c9b12",
+     "47cd9e195dd93953",
+     "5c6dca2189d5de2d",
+     "7682681b8b249e17",
+     "7a74c60dec016eb5",
+     "b55e98a94836b5df",
+     "c2615386d6779312"
+    ],
+    "32": [
+     "110129a2d524c69b",
+     "45066e9f93f1622a",
+     "b1e5c178a7095bd3",
+     "bad49aa7b1707aa6",
+     "db7ad8beceaa2bdc",
+     "dc59867e8a409380"
+    ],
+    "48": [
+     "4048bdb19b0c3a94",
+     "8a60cb39e8f5d0b7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9def79629127f280a594921c68ed7590c352387232e788c579073b6c9a02a2a5",
+   "kind": "low_furniture",
+   "label": "gothic_manor/gm-c-table-round",
+   "width": 16,
+   "height": 16,
+   "cells": {
+    "16": [
+     "bb1bf01afa13c8b0"
+    ],
+    "24": [
+     "4fd6f4f56964d434",
+     "9faf62f92c58b473",
+     "be1440becf81c61f",
+     "ca88ff23d78f713b",
+     "cb45225c1dc30e97",
+     "ebd70fc9193919b5"
+    ],
+    "32": [
+     "0eeac3c5a5b50b29",
+     "149022f6e562937b",
+     "3dd66a91c9a670cf",
+     "8f3ea2901bd4a3f9",
+     "ee8f7e8f3f3a2b57",
+     "f1f71549caa2df04"
+    ],
+    "48": [
+     "3f885da7f3ebb754",
+     "4b34f4173cc73d01",
+     "60f12576b55c997f",
+     "6d880cad6ac28e31",
+     "b1a0ebe271f04e65",
+     "d49110ba98461cb7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4146e735ae5d89e313593798c9617d40c69387f9edb69b6c89c57a35b81be142",
+   "kind": "low_furniture",
+   "label": "gothic_manor/gm-c-wine-rack",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4fa7e792c7661113",
+     "579a7ca20d952341",
+     "8a8617a54d04b857",
+     "e5b30d71fe7e7aa2"
+    ],
+    "24": [
+     "0318085bc410a175",
+     "0a9dafe45c5f284e",
+     "125e7296620a8753",
+     "129469b554a9899c",
+     "1acc5aa3303462bb",
+     "1c9b0e4a78d7e431",
+     "1e026101a24abd0f",
+     "2e9a12fd9934d62e",
+     "39d3f196a2448b78",
+     "4d76e6892304c15f",
+     "5054d29b64d2a004",
+     "5fdcf3440fb6df99",
+     "676f3c69f001a491",
+     "769bec2fef1e3033",
+     "96d075bf6f8f37a2",
+     "9b58f10565244760",
+     "c0087b8fb4bd1e9e",
+     "cad2cc5ec4febdaf",
+     "cdf0eec8dc4fb75d",
+     "cfbd8931b35bc682",
+     "d4ea15d6a1524e1b",
+     "dfe7d4f918017308",
+     "e57d4c42242b030e",
+     "e6529cc3227d65fa"
+    ],
+    "32": [
+     "db53d1d99de87cdb"
+    ],
+    "48": [
+     "1783ba66b2f583fa",
+     "1aeb672488a304fb",
+     "50e72e8f9f7cb5a0",
+     "bdc7f9f6d9272462",
+     "e5714277056a8a2d",
+     "f878bc408ebcc7a6"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "68552556038945475ef944998ee639597d84c1880466d12374c50e6b41df1383",
+   "kind": "low_furniture",
+   "label": "gothic_manor/gm-c-stove",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2469a030bf65cb18",
+     "2a82557eb32b47c6",
+     "bf77968d64ee006f",
+     "f3599838f68c8ff5"
+    ],
+    "24": [
+     "08e97199f80e7c7a",
+     "1097f686f4808b87",
+     "20482542d3a5bc73",
+     "28d15921831d20f5",
+     "2fe904b98a9f8647",
+     "30f65d7c6a8b9719",
+     "3b8a6cbbea45287b",
+     "3e6ef1511aab8b47",
+     "42c1d00d7589834f",
+     "4ac280bde21ea8d0",
+     "5c304bb3aa8b2065",
+     "7ddf496ea12edfe7",
+     "7f935fe0519c77e8",
+     "83c651457fbe0e56",
+     "8691daa7da15da2b",
+     "86e2e267e0adbbb6",
+     "889742b0adce2dd2",
+     "89f31a737dcc19af",
+     "8fdd8bfa0633c72f",
+     "9ba7deeddd081599",
+     "aab316db23498094",
+     "dc22fe60d8f79d2e",
+     "e62db806f5fcf02e",
+     "f818e3ecb03e47e0"
+    ],
+    "32": [
+     "51e1e8cf66125ec5"
+    ],
+    "48": [
+     "13436c8d9f334db8",
+     "1dbad06feb99eec3",
+     "4a155c2937607682",
+     "5e9aa1708a7d2344",
+     "7d3ea27327a8f59c",
+     "a30c54a5d4f71123"
+    ]
+   }
+  }
+ ]
+}

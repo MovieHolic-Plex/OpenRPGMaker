@@ -255,6 +255,23 @@ export function isUrlReady(url: string): boolean {
  */
 const STALL_MS = 12_000;
 const ATTEMPTS = 4;
+const RETRY_BASE_DELAY_MS = 400;
+const MAX_RETRY_AFTER_MS = 5_000;
+
+function retryDelayMs(response: Response | null, attempt: number): number {
+  const header = response?.headers?.get("retry-after");
+  if (header) {
+    const seconds = Number(header);
+    if (Number.isFinite(seconds) && seconds > 0) {
+      return Math.min(MAX_RETRY_AFTER_MS, Math.ceil(seconds * 1_000));
+    }
+  }
+  return Math.min(MAX_RETRY_AFTER_MS, RETRY_BASE_DELAY_MS * (2 ** attempt));
+}
+
+function sleepMs(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
 
 async function readWithStallGuard(url: string, priority: "high" | "low", onBytes: (bytes: number) => void, keep: boolean): Promise<{ total: number; blob: Blob | null } | null> {
   let lastError: unknown = null;
@@ -270,8 +287,13 @@ async function readWithStallGuard(url: string, priority: "high" | "low", onBytes
       if (!response.ok || !response.body) {
         clearTimeout(timer);
         await response.body?.cancel().catch(() => undefined);
-        // 없는 파일(404)은 기다려도 오지 않는다 — 넘어간다(런타임이 자리표시로 그린다). 5xx 는 다시 받는다.
-        if (response.status >= 500) { lastError = new Error(`HTTP ${response.status}`); continue; }
+        // 없는 파일(404)은 기다려도 오지 않는다 — 넘어간다(런타임이 자리표시로 그린다).
+        // 429(요청 과다)·408(시간 초과)·5xx 는 일시적 오류이므로 백오프 후 다시 받는다.
+        if (response.status === 429 || response.status === 408 || response.status >= 500) {
+          lastError = new Error(`HTTP ${response.status}`);
+          if (attempt + 1 < ATTEMPTS) await sleepMs(retryDelayMs(response, attempt));
+          continue;
+        }
         return null;
       }
       const chunks: Uint8Array[] = [];
@@ -292,6 +314,7 @@ async function readWithStallGuard(url: string, priority: "high" | "low", onBytes
       // 받다 만 바이트는 진행에서 뺀다(다시 받으며 다시 센다).
       if (counted > 0) onBytes(-counted);
       console.warn(`[preload] 다시 받습니다(${attempt + 1}/${ATTEMPTS}):`, url, error);
+      if (attempt + 1 < ATTEMPTS) await sleepMs(retryDelayMs(null, attempt));
     }
   }
   throw lastError ?? new Error("preload failed");

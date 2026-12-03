@@ -25,7 +25,6 @@ Evidence: `scripts/qa/quest-library.mjs` and the shipped-player `quest-library` 
 - A `playAudio` volume strictly between 0 and 1 is a gain fraction (0.6 = 60%), which is how quieter door and train cues are authored. 0 and 1..100 stay percents (1 = 1%, 63 = 63%). Resume uses the same reading, so a saved fraction is not replayed at a hundredth of that gain.
 - The engine keeps per-track gain (0..1) and fade envelope separate from user mixer volume. Same-resource requests update gain without restarting playback. Mixer changes affect loops and one-shots in their own group (ME uses BGM), including mute/unmute during a fade. Native one-shots remain immediate unless a fade is explicitly supplied.
 - The unlock queue and real save-slot parser retain ambient and track controls. Resume restores looping channels only; explicit zero gain/fade survives. Malformed persisted volume/fade values are rejected at the save boundary.
-- Regression: `test/eventCommandAudioRepairs.test.ts` includes `saveToSlot` -> `readSaveSlot` -> `applySaveSnapshot` -> engine resume, not only parser checks. Real audible output is verified separately in supervisor player QA.
 
 ## M2 Runtime Flow Controls
 
@@ -52,7 +51,7 @@ Evidence: `scripts/qa/quest-library.mjs` and the shipped-player `quest-library` 
 - `showAnimation` is the native map-scene battle animation command. Its target can be `"player"`, `{eventId}`, or fixed `{x,y}` tile coordinates; `wait:true` blocks the interpreter until playback duration completes, while non-wait playback is fire-and-forget and is cleared on map/session reset.
 - `Move Picture` supports `durationMs` and `waitForPicture`/`wait` in M2 fields. The interpreter applies the picture state through the existing runtime picture layer and, when requested, blocks until the tween duration completes. Omitted `scale`/`zoom`, `opacity`, and `rotation`/`angle` keep the picture already on that slot (same rule as `blendMode: keep`); a move that only sets position or rotation must not snap the still back to 100% / fully opaque / 0°. A slot that never had those fields still omits them. Native `showPicture` also carries optional transform fields and `waitForPicture` for compiler-generated picture beats.
 - **Screen distortion — wave / mosaic / tilt (2026-10-02).** Modern `Screen Effect` gained four options: `wave` (per-line horizontal sine, HDMA-style), `mosaic` (hard SNES blocks), `rotate` (screen tilt, degrees) and `clearDistortion`. `value` is the strength (empty = default 4 / 8 / 8, `0` = turn only that axis off); `durationMs` is the transition. `planScreenEffect` returns `{kind:"distortion"}`, `m2ModernRuntime.applyScreenEffect` writes `runtime.screen.distortion` (+ `distortionDurationMs`); neutral state deletes the key. The model and limits live in `src/project/eventCommands/screenDistortion.ts`. Rendering is `src/player/playSceneScreenDistortion.ts`, called every frame from `PlayScene.update`: wave+mosaic are **one custom PostFXPipeline** (`OprnScreenDistort`) on the main camera — Phaser's built-in Pixelate averages corners and looks blurry, not SNES — and tilt is `camera.setRotation`. Transitions use `scene.time.now` (deterministic under QA frame control) with an ease-in-out curve. Canvas renderer: tilt only, one console warning. DOM layers (pictures, dialogue, tint overlay) are outside the canvas and are **not** distorted. Saves persist `distortion` (`SaveScreenState.distortion`) and restore it without a transition. The state survives map transfers; authors must turn it off explicitly. Cutscene DSL: `distort{effect:'wave|mosaic|rotate|clear', amount?, durationMs, wait}`; cleanup re-applies the final per-axis state so skipping a cutscene lands on the same screen. Evidence: `scripts/qa/runtime/screen-distortion.capture.mjs`.
-- **Picture / camera easing (2026-10-02).** `src/project/easing.ts` owns the curve names (`linear|easeIn|easeOut|easeInOut`, omitted = linear, `normalizeEasing` drops linear so old JSON bytes stay). Pictures: native `showPicture.easing`, M2 `Move Picture` field `easing`, persisted on `PictureState.easing`; `runtimeDom.stepPictureTweens` decides completion from the **time** progress and applies the curve only to interpolation (`easedTweenProgress`). Camera: M2 `Camera Control` field `easing` → `CameraControlStep.easing` → `panCamera(..., easing)` passes the same curve's Phaser name (`phaserEaseName`: Quad / Sine) to `camera.pan`. Cutscene DSL `camera` / `picture` beats accept `easing` (`CUTSCENE_BEAT_SCHEMA`). Not covered: `scrollMap` pans stay Linear. The native Show Picture form now also carries `waitForPicture` through `commit` (previously dropped when any field was edited, since the form has no control for it). Evidence capture: `scripts/capture/capture-parallax-easing.mjs` (player.html; positions sampled per rAF).
+- **Picture / camera easing (2026-10-02).** `src/project/easing.ts` owns the curve names (`linear|easeIn|easeOut|easeInOut`, omitted = linear, `normalizeEasing` drops linear so old JSON bytes stay). Pictures: native `showPicture.easing`, M2 `Move Picture` field `easing`, persisted on `PictureState.easing`; `runtimeDom.stepPictureTweens` decides completion from the **time** progress and applies the curve only to interpolation (`easedTweenProgress`). Camera: M2 `Camera Control` field `easing` → `CameraControlStep.easing` → `panCamera(..., easing)` passes the same curve's Phaser name (`phaserEaseName`: Quad / Sine) to `camera.pan`. Cutscene DSL `camera` / `picture` beats accept `easing` (`CUTSCENE_BEAT_SCHEMA`). Not covered: `scrollMap` pans stay Linear. The native Show Picture form now also carries `waitForPicture` through `commit`.
 - **Tile doors open and close: `doorOpen` / `doorClose` + `map.doors` auto doors (2026-10-21).** Door art is chipset tiles, so it has no frames. `Screen Effect` options `doorOpen` / `doorClose` take `value = "x,y,w,h,slide|swing|shutter,left|right|both[,lit|dark|none][,lN,rN,tN,bN][,fit]"`: the top-left cell of the door art, its size in cells, the motion, the hinge, what shows behind it, and the frame thickness in 16-px art pixels. The model and parser are in `src/project/eventCommands/doorAnimation.ts`. `planScreenEffect` returns `{kind:"door"}`, and `m2ModernRuntime` writes `runtime.screen.doors[doorKey(mapId,x,y)]`. The renderer is `src/player/playSceneDoors.ts`, which runs every frame from `updateFieldStaging`:
   - It copies the door cells' own tile frames. Only the part inside the frame insets moves; the frame strips (floor indicator, wall) are redrawn in place, and the original art is hidden with alpha 0, because tile culling keeps resetting `visible`.
   - `slide` splits from the middle into the frame and clips at the hole. `swing` folds toward the hinge down to 15 % and darkens.
@@ -86,8 +85,8 @@ Evidence: `scripts/qa/quest-library.mjs` and the shipped-player `quest-library` 
   - Cutscene beats: `letterbox{show,size,durationMs,wait,keep}` (auto-closed at cleanup unless `keep`), `particles{preset,target|x,y,…}`, `look{target,pose,tint,…}` (cleanup re-emits every look command in order so a skip lands on the same end state), `emote{target,emote}` → `showEmote`, `weather{weather,intensity}` → `setWeather` (cleanup re-applies with 0 ms), `shake.axis`. Unknown preset/pose/tint/emote/weather/axis are **rejected** by `validateCutscene`, not silently defaulted. `#rrggbb` tint goes to the `tintHex` field because the `tint` select only accepts names (`validateM2CommandShape` enforces option membership).
   - Evidence: `npx tsx scripts/qa/runtime/field-staging.capture.ts --out <dir>` builds the cutscene through `runTool("script_cutscene")` (the assistant path) and captures player.html. tsx-run captures must pass `page.evaluate` a **string** (tsx injects `__name`).
 - **Blend modes for event sprites and pictures (2026-10-02).** `src/project/blendMode.ts` owns the names (`normal|add|screen|multiply`, omitted = normal; `normalizeBlendMode` drops normal so old JSON bytes stay). Event pages: `EventPage.graphic.blendMode` → `playSceneMapRuntime` calls `setBlendMode(phaserBlendMode(...))` on the event sprite (Phaser ADD 1 · MULTIPLY 2 · SCREEN 3; the blend value is part of the sprite reuse signature). Editor: event page 「겹치기」 select in `pageFootprint.ts` (shares one `latestGraphic` with the scale controls so neither commit overwrites the other). Pictures: native `showPicture.blendMode`, M2 `Move Picture` field `blendMode` (default `keep` = previous picture's blend, so a move never resets a light beam), persisted on `PictureState.blendMode`. DOM: `.picture-layer` is a positioned stacking context (z-index 26), so `mix-blend-mode` on a picture inside it only blends with sibling pictures, never with the canvas. `runtimeDom.pictureLayerFor` therefore puts each non-normal picture in its own sibling layer (`data-blend`, `mix-blend-mode` on the layer itself; add → `plus-lighter`). Cutscene `picture` beat accepts `blendMode`. Validation: `shapeEventFields` rejects unknown `graphic.blendMode`. Evidence capture: `scripts/qa/runtime/blend-modes.capture.mjs`.
-- **First show with a transition time is a command-scoped fade-in (2026-08-29 fix).** `showPictureState` records transient transition intent for an executed Show/Move Picture command; `runtimeDom.syncPictureSlot` consumes that intent on every synchronization, using it both for a new-slot fade and for a mounted-slot retarget. Per-frame `syncPictureLayer` calls compare a requested target with `slot.to`, not the in-progress `displayed` value, so they do not reset `startedAt`; a genuinely changed target starts a new tween from the current displayed transform, and its full duration restarts at that moment. Authors who drive the target from a variable every frame therefore see an asymptotic easing chase rather than one fixed-duration move. A duration-bearing state without fresh command intent (including save/load, map/session remount, or erase followed by mounting restored state) applies the persisted target immediately. The intent is held outside serialized `PictureState`, so schema-v3 saves and projects need no migration. Regression: `test/pictureWeatherDom.test.ts` uses an injected clock and manual animation frames across repeated syncs, mounted retargets, remounts, and a real storage-codec in-game load.
-- **The measured standalone-player stacking band is picture 26 < timer/time 29 < minimap/hand-slot/zone-feedback 30 < dialogue 39 < action HUD 40.** This is measured in headless Chromium after Vite builds the real `src/player/player.css` import closure. `.picture-layer` is owned exactly once by the unlayered rule in `src/styles/database/tabs-b-status-menu-main.css`; unlayered declarations outrank `@layer runtime`, so a duplicate in `runtime/pictures.css` would be dead code. Its positioned z-index 26 creates the stacking context containing the JS-assigned slot z-indices; `.dialogue-overlay` at 39 therefore remains above every picture slot. `test/runtimePictureStacking.test.ts` builds a test-only virtual entry that composes production `createPlaySurface`, `createDialogueUI`, `RuntimeDomOverlay`, `HandSlotChip`, `ActionHud`, `createZoneFeedbackDom`, `feedbackSuppressedByOverlay`, and `syncMinimapVisibility`, then asserts computed styles rather than source text. The nine measured DOM/media states are dialogue closed, bottom, top, center, choices-active/compact, bust-face, bottom dialogue with action HUD mounted first, bottom-left minimap with occupied hand slot, and bottom dialogue under `prefers-reduced-motion: reduce`. The shell, dialogue box and its state classes, both image and label picture slots (including `data-render`, child media elements, and the real `20 + pictureZIndex(id)` inline z-index), timer/time HUDs, hand slot, action HUD, and zone-feedback mount/removal are thus production-derived. Only minimap construction remains an exact transcription of `src/player/minimap.ts:160-186`, because `createMinimap` is async and requires a store-backed map, tileset, and image; its suppression/display behavior is still applied by production `syncMinimapVisibility` (`src/player/minimap.ts:226-236`). Sibling order is measured in both shipped directions because dialogue precedes HUDs on a normal map while action HUD can precede dialogue on action-combat maps. The display contract is state-specific: all members exist and display while dialogue is closed; with a real `data-testid="dialogue-box"`, minimap, hand slot, and action HUD compute `display:none`, while zone feedback is removed from the DOM by production suppression (`src/player/playSceneZoneFeedback.ts:184-189`); every remaining member stays present and visible. This distinction keeps visibility sabotage checks discriminating without asserting a production-false all-members-visible contract.
+- **First show with a transition time is a command-scoped fade-in (2026-08-29 fix).** `showPictureState` records transient transition intent for an executed Show/Move Picture command; `runtimeDom.syncPictureSlot` consumes that intent on every synchronization, using it both for a new-slot fade and for a mounted-slot retarget. Per-frame `syncPictureLayer` calls compare a requested target with `slot.to`, not the in-progress `displayed` value, so they do not reset `startedAt`; a genuinely changed target starts a new tween from the current displayed transform. A duration-bearing state without fresh command intent (save/load, map/session remount, or erase + restore) applies the persisted target immediately. The intent is held outside serialized `PictureState`, so saves and projects need no migration.
+- **Standalone-player stacking band:** `picture 26 < letterbox 28 < timer/time 29 < minimap/hand-slot/zone-feedback 30 < dialogue 39 < action HUD 40`. `.picture-layer` is owned once by the unlayered rule in `src/styles/database/tabs-b-status-menu-main.css` (unlayered rules outrank `@layer runtime`, so a duplicate in `runtime/pictures.css` would be dead code); its stacking context keeps slot z-indices below `.dialogue-overlay` (39). When dialogue is open, minimap, hand slot, and action HUD hide (`display: none`) and zone feedback unmounts (`src/player/playSceneZoneFeedback.ts`).
 - Modern `Spawn Event` creates `PlaySession.spawnedEvents` entries keyed by runtime instance id. Each entry stores the template map/event reference plus the owning map and spawn tile, while `eventLocations` tracks live movement. Runtime event view materialization clones the template event under the spawned id, so rendering, collision, action/touch triggers, page resolution, self switches, and page move routes use the same pipeline as authored events. Spawned events are map-owned: leaving a map hides them, and returning to that map restores them from the session/save snapshot.
 - Modern `Remove Event` deletes spawned runtime instances from `spawnedEvents`; authored events use persistent `PlaySession.removedEventIds` keyed by source map. This is separate from `Erase Event` and does not clear on normal map re-entry. Save/load preserves both spawned instances and persistent removals.
 - A blank, omitted, or `this-event` removal target resolves to the executing instance. A spawned instance removes itself from the session. An authored instance that moved maps records its removal against its source map.
@@ -109,16 +108,12 @@ Evidence: `scripts/qa/quest-library.mjs` and the shipped-player `quest-library` 
 
 ## 저장된 M2 명령 실행 연결 복구 (2026-09-05)
 
-검토·재현: `docs/reviews/2026-09-05-event-runtime-audit.md`.
-
 - `Wait Until`은 `InterpreterState.waitUntil`에 경과 시간을 보관하며 50ms 이하의 기존 wait 단계를 통해 조건을 다시 검사한다. `timeoutMs=0`은 무기한, 양수는 제한 시간이다. 재검사로 명령 예산을 소모하거나 runtime.waits를 계속 늘리지 않는다. 스위치/변수 외에 지역(`layoutPlan.regions` ID)과 현재 이동 종료도 판정한다. 전경 조건 대기 중 `runtimeConditionWait.conditionWaitScenes`가 병렬 생산자만 허용하고 플레이어 입력 잠금은 유지한다.
 - `Pathfind Move`는 좌표를 즉시 쓰지 않는다. `playScenePathfinding`이 A* + 지형 통행 사각 + 현재 고체 NPC/플레이어 + 공간 배치 충돌로 경로를 계획하고 실제 보행 루트에 전달한다. `player`/`@player`, `this-event`, 이벤트 ID를 지원한다. `wait`와 속도를 적용하며 경로 도중 차단되면 `stopOnBlocked`로 나머지 방향을 버리고 `pathfindSucceeded=false`를 남긴다. 동적 재탐색은 하지 않는다. 명령 소유 루트의 교체·취소·씬 종료를 관찰한다.
 - 메뉴/불러오기 명령은 `openMenuScreen`/`openLoadMenu` 단계를 사용한다. `player.ts`의 registry 콜백은 각각 상태 메뉴/불러오기 패널을 열고 `playerEventMenus.openEventMenu`로 닫힘까지 기다린다. 인게임 불러오기 패널은 `src/styles/runtime/title.css`에서 논리 플레이 영역 전체를 덮고 내부 창만 스크롤한다. 로드 시 `PlayScene.applySession`이 이전 실행 잠금을 해제하고, 이전 `runCommands`의 finally가 새 세션을 변경하지 않는다.
 - 지형 조회는 `terrainTagAt`과 세션 `mapOverrides`를 사용한다. 이벤트 조회는 `runtimeEventViewsForMap`과 인터프리터에 전달한 실제 `eventPositions`를 getter로 사용하여 필드 스폰 등으로 위치 맵 객체가 교체돼도 최신 좌표를 읽는다. 반환값은 현재 맵의 1-based 저작 이벤트 순번(없으면 0); 원격 이동/동적 이벤트는 저작 슬롯 뒤에 배정하며 런타임 제거로 기존 순번을 당기지 않는다.
 - 저장된 M2 동영상은 `resourceId`(legacy `value`)를 읽어 네이티브 `playMovie` 재생기와 대기/스킵 설정을 사용한다. 상태 기록만으로 실행되었다고 판정하지 않는다.
-- 회귀: `test/eventRuntimeExecution.test.ts`, `test/runtimeEventMenus.test.ts`, `test/runtimeMovementStability.test.ts`, `test/playMovieRuntime.test.ts`. 출하 플레이어 QA: `npx tsx scripts/prepare-event-runtime-qa.mts` → `node scripts/qa-event-runtime.mjs`; SUMMARY를 먼저 읽고 지정 PNG만 확인한다. headless `run_scene_test`는 새 경로/메뉴 단계를 화면 검증처럼 통과시키지 않는다.
-
-- 2026-09-05 검증 보완: `m2-002-display-text-settings`의 생략 가능한 필드는 기본값을 먼저 채워 missing-field 경고 없이 실행한다. `test/m2EventCommandCatalog.test.ts`와 `test/commandContracts/m2Command.contract.test.ts`의 기존 빈 필드 계약도 유지한다.
+- `m2-002-display-text-settings`의 생략 가능한 필드는 기본값을 먼저 채워 missing-field 경고 없이 실행한다. 출하 플레이어 QA: `npx tsx scripts/prepare-event-runtime-qa.mts` → `node scripts/qa-event-runtime.mjs`. 회귀: `test/runtimeMovementStability.test.ts`.
 
 ## 좌표 목적지 이동의 실패 계약 (OPRN-OUT-013, 2026-09-10)
 
@@ -176,167 +171,48 @@ Evidence: `scripts/qa/quest-library.mjs` and the shipped-player `quest-library` 
 - **출하 플레이어 QA(도착 증거):**
   `npx tsx scripts/prepare-coordinate-move-qa.mts && node scripts/qa-coordinate-move.mjs`.
   키보드만 조작하고 `__oprnDebug.readState` 는 관찰에만 쓴다. 네 단계(변수 좌표 도착 ·
-  맵 밖 · 길 없음 · 없는 변수 + 중단)를 한 이벤트로 실행하고, 좌표 표본으로 **걸어갔는지**
-  (순간이동이 아닌지)까지 잰다. `verify-shots/runtime-qa/coordinate-move/SUMMARY.md` 를
-  **먼저** 읽어라. 그 경로는 매 실행 재생성되는 gitignore 대상이라 보존본은
-  `verify-shots/oprn-013/test-play/` 에 있다. 실패를 일부러 만드는 계약이므로
-  `[player] pathfind …` / `[m2] Pathfind Move …` 경고는 오류가 아니라 **증거**다 —
-  하네스가 따로 모아 `report.json` 에 남기고, 진단이 실제로 났는지도 단정한다.
+  맵 밖 · 길 없음 · 없는 변수 + 중단)를 한 이벤트로 실행하고 좌표 표본으로 걸어갔는지 검증한다.
+  실패를 일부러 만드는 계약이므로 `[player] pathfind …` / `[m2] Pathfind Move …` 경고는 증거로 집계한다.
 
 ### 이동 중 경로 재지정 — 2026-09-05 브라우저 적대적 QA
 
 - `Pathfind Move`를 걷는 중 재호출하면 플레이어의 이미 허용된 착지 좌표(`movingTo`)에서 다음 경로를 계산한다. 현재 걸음의 속도는 유지하고 새 속도는 `PlayerRouteState.nextMoveDurationMs`를 통해 다음 걸음부터 적용한다.
 - 새 목적지가 현재 착지 칸이면 빈 경로도 현재 보행/체공 종료까지 기다린다. NPC는 기존 `activeMove`의 위치·경과 시간·지속 시간을 이어 받아 화면에서 튀지 않는다.
 - 첫 걸음 전 현재 칸을 목적지로 다시 지정하면 이전 예약 루트를 취소한다. `pathfindSucceeded`는 세션의 **가장 최근 경로 명령** 결과이며, 교체된 작업의 완료 콜백이 덮어쓰지 않는다.
-- 회귀: `test/runtimeMovementStability.test.ts`의 retarget/queued 사례 5개. 브라우저: `scripts/qa-event-runtime-adversarial.mjs`(테스트 전용 픽스처, 조작은 키보드만). 시각 근거: `.omo/evidence/event-runtime-adversarial/README.md`.
+- 회귀: `test/runtimeMovementStability.test.ts`, 브라우저: `scripts/qa-event-runtime-adversarial.mjs`.
 
-### 맵 위를 흐르는 구름 그림자 (2026-09-14)
+## 신규 네이티브 이벤트 커맨드 19종 (`#5557`, 2026-11-30)
 
-**2026-09-21 최종 렌더 교체:** 아래 2026-09-14의 12개 덩어리 설명은 과거 구현이다.
-`playSceneCloudShadows.ts`는 안개 노이즈와 분리된 `weather/cloudShadowTexture.ts`를 사용한다.
-512px 반복 영역의 구름 수는 `amount`(0~6, 기본 3)로 정한다. 나머지는 알파 0으로 완전히 맑다.
-내부는 고른 그늘, 경계의 8px만 부드럽게 처리한다. 미세 잡음·안개 질감은 없다.
-8개의 256² 위상 텍스처를 한 번 생성하고, 동일 위치 두 TileSprite로 96초 주기의 아주 작은
-윤곽 변화를 보간한다. 교차 보간 시 겹친 중심부 농도가 바뀌지 않도록 알파를 보정한다.
-UV는 월드 좌표/타일 배율로 계산하므로 카메라 이동·줌에도 지면에 붙는다.
-「맵 설정 → 구름 그림자 → 구름량」은 0~6단계 슬라이더/숫자 입력이다.
-`GameMap.cloudShadows.amount`는 optional이며 생략한 옛 맵은 3으로 해석한다.
-0은 레이어를 숨긴다. 같은 크기·속도·진하기에서 구름 무리 수만 증가하므로 양과 크기는 독립이다.
-amount는 정수 반올림 및 0~6 clamp, 비정상 값은 3으로 정규화한다.
-`setMapCloudShadows`의 patch가 필드를 보존하고 AI `set_map_properties.cloudShadows.amount`도 지원한다.
-양별 캐시는 최대 6×8개의 256² 텍스처로 제한된다(0은 생성하지 않음).
-편집기 브라우저 증거 `scripts/qa/cloud-amount-editor.mjs`: UI 0/1/6 → serialize/deserialize 유지,
-amount 없는 옛 데이터 기본 3. `cloud-amount-editor.png` 및 JSON 영수증 참조.
-비교 GIF: `WEATHER_QA_AMOUNT=1` 또는 `6`을 capture 명령에 추가한다.
-`.omo/evidence/weather-quality/cloud-amount-comparison.gif`: 1 대 6, 동일 속도8·진하기0.26·크기1.
-기본값은 opacity 0.26 / speed 8px/s. 기존에 명시적으로 저장된 수치는 바꾸지 않는다.
-속도 0은 이동과 윤곽 변화 모두 정지한다. depth 700000과 씬 종료 시 정리는 유지한다.
-실제 3D 태양광/입체 차폐 시뮬레이션이 아니라 2D 지면 투영 근사이며 광원별 분리는 없다.
-`__oprnCloudShadows`의 layoutCount=2는 구름 개수가 아닌 위상 보간용 두 레이어다.
-anchors는 UV 좌표이므로 예전 `cloud-shadows.probe.mjs`의 12개 월드 위상 판정은 적용하지 않는다.
-증거: `WEATHER_QA_KIND=cloud node scripts/qa/runtime/weather-motion.capture.mjs` →
-`.omo/evidence/weather-quality/cloud-motion-v2.gif` (10초, 125프레임, 실제 속도).
+이벤트 커맨드 확장(`68b13af10`)으로 플로팅 텍스트 1종, 2차 확장 8종, 3차 확장 10종의 네이티브 런타임 실행 경로가 추가되었다(`src/player/interpreter/commandCatalog.ts`, `playSceneInterpreter.ts`, `playSceneSchedulers.ts`).
 
+- **머리 위 문구 (`src/player/playSceneFloatingText.ts`, `src/project/floatingText.ts`):** `floatingText` — 대사창을 열지 않고 인물·타일 위에 짧은 팝업 문구(`info|reward|damage|heal`, 200~10000ms)를 띄운다.
+- **2차 확장 8종 (`src/player/playSceneExpansionRuntime.ts`, `src/project/expansionCommands.ts`):**
+  `setStringVariable`, `inputText`, `readDocument`(`parchment|letter|stone|terminal`), `actionGauge`, `locationBanner`, `speechBubble`, `pushPullObject`, `impactFrame`.
+- **3차 확장 10종 (`src/player/playSceneExpansionRuntimeV3.ts`, `src/project/expansionCommandsV3.ts`):**
+  `inspectHotspot`, `combinationLock`(`digits|runes|gems`), `characterLeap`, `throwProjectile`, `toastNotification`, `bossIntroCard`, `radialChoiceWheel`, `scrollingText`, `visionCone`, `crisisCountdown`.
 
-- **저작 표면은 「맵 설정」의 한 섹션이다.** `GameMap.cloudShadows?: MapCloudShadowSetting`
-  (`src/project/types/project.ts`) — `enabled` + `opacity`(0.05~0.6) · `speed`(0~160 px/초) ·
-  `angleDeg`(0~359) · `scale`(0.5~2.5). optional 이라 옛 맵은 필드 자체가 없고 마이그레이션이 필요 없다.
-  「맵 배경」 다음 섹션(`map-props-section-clouds`, `map-cloud-shadows-enable`)에서 켜고,
-  꺼 두면 필드를 지운다(미니맵과 같은 null-패치 관례). 쓰기 액션은 `setMapCloudShadows`.
-  AI 툴 `set_map_properties` 도 같은 이름의 `cloudShadows`/`clearCloudShadows` 인자를 받는다.
-- **계산은 순수 함수, 그리기는 레이어.** `src/player/cloudShadows.ts` 가 (설정, 경과 ms, 화면 사각, 시드)
-  만으로 덩어리를 계산한다 — 위치를 어디에도 저장하지 않으므로 세이브·재현·테스트가 같은 계산을
-  공유한다. `cloudShadowAnchors` 는 배치 순서가 고정된 «구름 12개의 주기 위상» 이고,
-  `cloudShadowBlobs` 는 그 위상에 격자 복사본을 더해 화면과 겹치는 것만 돌려준다. 화면에 보이는
-  수는 배치 수보다 적을 수 있다(화면 밖 위상). 시드는 맵 id 해시라 맵마다 다른 구름이 뜬다.
-- **모양은 원이 아니라 로브 합집합이다(2026-09-14 개선).** 초판은 방사 그라디언트 한 장을 늘려 그렸고,
-  실측 결과 «구름» 이 아니라 «동그란 얼룩 여러 개» 로 읽혔다(기본값 프리셋 연결성분 3~6타일 원 8개).
-  지금은 `cloudShadowSilhouette(variant)` 가 몸통 로브 하나 + 위성 5~7개를 정규화 좌표로 돌려주고,
-  레이어가 그걸 변주당 텍스처 한 장으로 굽는다(`CLOUD_SHADOW_SILHOUETTE_COUNT = 4`, 덩어리마다 `blob.variant`).
-  로브는 `CLOUD_SHADOW_LOBE_CORE_FRACTION = 0.62` 까지 알파 1 을 유지하고 그 밖에서만 떨어진다 —
-  중심부부터 끝까지 흐려지면 경계가 없어 «지나가는 그늘» 이 아니라 «화면 밝기가 숨 쉬는 것» 으로 보인다.
-  틴트도 순수 검정(`0x000000`) 에서 짙은 남색 `CLOUD_SHADOW_TINT = 0x121c2e` 으로 바꿈 — 검정은 RGB 를
-  같은 비율로 깎아(실측 R/G/B 감쇠 0.0835/0.0835/0.0833) 잔디가 진흙색이 된다.
-- **덩어리마다 속도가 살짝 다르고 크기가 느리게 호흡한다(2026-09-14 개선).** 12개가 정확히 같은 속도로
-  가면 «판 하나를 대각선으로 끌고 간다» 로 보인다. `CLOUD_SHADOW_SPEED_JITTER = 0.88~1.12` 를 배치 순서에
-  고르게 깔아 **배율의 중앙값을 1 로 고정**했다 — QA 가 재는 값이 중앙값이므로 설정한 속도·방향은
-  그대로 남는다(실측 26.0px/초, 오차 0.0°). 크기는 `cloudShadowBreath(phase, elapsedMs)` 가 ±9%·21초
-  주기로 늘렸다 줄여주고, 위상은 덩어리마다 다르다. 둘 다 시간의 함수라 저장할 것은 여전히 없다.
-- `src/player/playSceneCloudShadows.ts` 가 그 결과를 Phaser 스프라이트로 그린다. 좌표는 **월드 px**
-  (scrollFactor 1)라 카메라가 움직이면 그림자도 같이 밀린다. 깊이 `CLOUD_SHADOW_DEPTH = 700_000` —
-  상층 타일·캐릭터(25만)보다 위, 맵 애니메이션·날씨(80만)·시간 틴트·조명(90만)보다 아래.
-  스프라이트 풀은 필요한 만큼만 자라고, 꺼져 있으면 전부 감춘다.
-- **검증 축은 셋이다(출하 `player.html` 기준).** `node scripts/qa/runtime/cloud-shadows.probe.mjs`:
-  (1) 배선 — `__oprnCloudShadows` 훅(`src/player/playSceneTestHooks.ts`)이 켜짐·배치 수·깊이·알파·텍스처를 보고,
-  (2) 흐름 — **위상으로 짝지은** 덩어리 변위의 중앙값이 설정한 방향(±12°)·속도(±20%)와 일치,
-  (3) 렌더 — 같은 시간 창을 «구름 끔» 대조 실행과 비교해 변한 픽셀 비율이 3배 이상.
-  인덱스로 스프라이트를 짝지으면 풀 순서가 바뀌며 엉뚱한 변위가 나온다(실측 173px/0.68초).
-  결과는 `verify-shots/runtime-qa/cloud-shadows/SUMMARY.md`(gitignore — 매 실행 재생성).
-  `CLOUD_SHADOW_QA_PRESET=default` 로 돌리면 «체크만 한» 기본값(opacity 0.34·speed 26·angle 28·scale 1)
-  모습을 `cloud-shadows-default/` 에 남긴다. 단위 계약은 `test/cloudShadows.test.ts`,
-  편집기·지속성은 `test/cloudShadowMapProps.test.ts`, 툴 커버리지는 `test/aiEditorToolCoverage…`.
-- **배경 잡음의 기준은 «구름 끔» 대조 실행뿐이다(실측).** 화면을 두 번 찍어 «정지 쌍» 을 만들려는
-  시도는 성립하지 않는다 — 스크린샷 자체가 게임 루프를 멈춰 세우므로 두 컷 사이에도 구름이 흐른다
-  (실측 3.6% 픽셀이 변했다). 대조군은 같은 픽스처에서 `cloudShadows` 를 지우고 같은 시간 창을 재는
-  실행이고(실측 0.17%), 프로브는 훅이 없어도 그 측정을 계속한다(wall-clock 창).
-- **측정된 값(2026-09-14, 출하 `player.html`).** QA 프리셋(0.4/52/200/1.5): 변위 55.4px/1.066초 =
-  **52.0px/초**, 방향 오차 **0.0°**, 위상 12/12 연속, 변한 픽셀 **9.00% vs 대조 0.17%(54배)**.
-  기본 프리셋(0.34/26/28/1): **26.0px/초**, 오차 0.0°, 보이는 덩어리 8~11개, **9.52% vs 0.17%**.
-  깊이 700_000·알파=설정값·텍스처 로드는 두 실행 모두 통과.
+### 맵 위를 흐르는 구름 그림자 (2026-09-21 현행)
+
+- **저작 표면:** `GameMap.cloudShadows?: MapCloudShadowSetting` (`src/project/types/project.ts` — `enabled`, `amount` 0..6 기본 3, `opacity` 0.05..0.6 기본 0.26, `speed` 0..160 기본 8px/s, `angleDeg` 0..359, `scale` 0.5..2.5). `setMapCloudShadows` / `set_map_properties.cloudShadows`. 0은 레이어를 숨기며 꺼 두면 필드를 지운다.
+- **렌더러 (`playSceneCloudShadows.ts` + `weather/cloudShadowTexture.ts`):** 2026-09-21부터 안개 노이즈·12개 스프라이트 대신 8개의 256² 위상 텍스처를 한 번 생성해 동일 위치 두 TileSprite로 96초 주기 윤곽 변화를 교차 보간한다(512px 반복 영역, 경계 8px 소프트, 내부 고른 그늘, 양별 캐시 최대 6×8). UV는 월드 좌표/타일 배율 기반이라 카메라 이동·줌에도 지면에 붙는다. `depth = 700_000`, 속도 0은 이동과 윤곽 변화 모두 정지.
+- 검증: `scripts/qa/cloud-amount-editor.mjs`, `WEATHER_QA_KIND=cloud node scripts/qa/runtime/weather-motion.capture.mjs`, `node scripts/qa/runtime/cloud-shadows.probe.mjs`.
 
 ### Weather sound (2026-09-21)
 
 `playSceneWeather.syncWeatherLayer` passes displayed weather intensity and the same visual clock to
 `AudioEngine.weather` (`audio/weatherAudio.ts`). Rain/storm automatically play stereo filtered noise;
-storm adds one low-frequency thunder envelope at phase460ms of each2400ms lightning cycle (after the
+storm adds one low-frequency thunder envelope at phase 460ms of each 2400ms lightning cycle (after the
 120/290ms paired flashes). Clock jumps do not replay missed thunder. Snow/fog/cloud remain silent.
-The procedural WebAudio bus needs no downloaded asset or export asset registration, does not occupy
-BGM/BGS/ambient channels, follows the SE mixer, and starts only after the engine's input unlock.
-Transitions track displayed intensity. Weather clearing, scene shutdown and `stopAll` dispose sources
-and close the dedicated context; restored weather recreates the bus on the next sync.
-Browser evidence: `WEATHER_QA_KIND=rain|storm node scripts/qa/runtime/weather-audio.capture.mjs`
-uses the shipping player and records its actual destination bus, checking signal RMS, SE mute/restore
-and context shutdown. Output: `.omo/evidence/weather-quality/{rain,storm}-audio.webm` and JSON.
+The procedural WebAudio bus needs no downloaded asset, does not occupy BGM/BGS/ambient channels,
+follows the SE mixer, and starts only after input unlock. Clearing, scene shutdown, and `stopAll`
+dispose sources and close the context. Probe: `WEATHER_QA_KIND=rain|storm node scripts/qa/runtime/weather-audio.capture.mjs`.
 
-### Map-wide atmosphere presets (2026-09-21)
+### Map-wide atmosphere presets & genre ambience (2026-09-21)
 
-Map settings → 환경 효과 authors `GameMap.atmosphereEffects`, independently from `setWeather`
-and daily weather/fishing conditions. No placement rectangle or emitter position is authored.
-`src/project/atmosphere.ts` owns 19 effect IDs and normalization: leaves, petals, dust, sand,
-fireflies, magic, spirits, poison, ash, embers, smog, steam, leaks, sparks, sunrays, underwater,
-runes, shades, frost.
-Multiple distinct presets can coexist with weather/cloud shadows; unknown IDs and duplicates are
-ignored. Missing fields default to amount0.6/speed1/size1/opacity0.7; values clamp to amount/opacity0–1,
-speed0–3, size0.3–3. Missing map field means no effect, preserving existing maps.
-`playSceneAtmosphere.ts` uses the weather clock, screen-space zoom compensation and a separate
-800010-depth container. Each layer integrates its own speed (zero freezes it). Procedural polygons,
-halos, bubble rings and light rays require no assets; tinted seamless mist textures are shared with
-fog. Map changes reset layer phase; shutdown lets Phaser destroy objects and drops the WeakMap state.
-Atmosphere sounds are managed by the separate AudioEngine.atmosphere bus; rain/storm retain their own bus. Dust and sunrays default to silence because they have no intrinsic sound.
-Browser capture: `scripts/qa/runtime/atmosphere-gallery.capture.mjs`; evidence composition:
-`scripts/qa/compose-atmosphere-gallery.py`. The existing map is reused as a minimal rendering fixture,
-not an authored underwater/fantasy game. All GIF pixels originate from `player.html` screenshots.
-Editor controls and all 19 serialize/deserialize roundtrips: `scripts/qa/atmosphere-editor.mjs`.
-
-
-### Genre ambience presets and sound pairing (2026-09-21)
-
-`ATMOSPHERE_SCENES` contains thirty editable audiovisual combinations: five each in magic, demonic,
-wuxia, modern, industrial-era, and nature/underwater. `ATMOSPHERE_GENRES` owns the editor grouping. Applying a preset replaces only map atmosphere layers; weather, cloud
-shadows and BGM are preserved. Settings are copied into the map, so later catalog changes never
-rewrite already authored parameters. The editor explains replacement and exposes per-layer tint,
-sound selection (including none), and volume in addition to amount/speed/size/opacity.
-
-`AtmosphereEffect.sound?`, `volume?`, `tint?` are optional. Normalization chooses kind-specific default
-sound and volume0.35, clamps volume0–1 and accepts only #RRGGBB tint. Dust and sunrays are intentionally
-silent. AtmosphereAudio generates quiet stereo procedural loops: breeze/rustle/insects/chimes/whisper/
-rumble/fire/steam/drips/electric/bubbles. Same sound types share one voice with maximum requested gain;
-different voices scale by square root of active voice count, keeping combined presets restrained.
-Gain follows amount × layer volume × SE mixer. Initial playback waits for shared input unlock;
-layer removal stops its source; silence, map exit, shutdown and engine stopAll close the context.
-It never occupies authored BGM/BGS/ambient channels or requires external media for game export.
-Procedural sound is ambience; sparks/drips are not individually synchronized to each visual particle.
-
-Browser proof: `atmosphere-editor.mjs` checks all thirty preset UI applications and JSON roundtrips,
-plus sound-off and volume edits. `runtime/atmosphere-audio.capture.mjs` records real destination audio
-for four representative presets and checks nonzero output, SE mute/restore, and silent-map transfer
-closing the context. Audio/evidence are under `.omo/evidence/atmosphere/`.
-
-
-### Thirty audiovisual presets — evidence (2026-09-21)
-
-`runtime/atmosphere-presets.capture.mjs` asserts 30 unique IDs, five per genre, then boots each
-normalized preset via the shipping `player.html` harness on the same existing QA map. Each preset
-captures 60 native screenshots at96ms/frame (5.76s) and records its real WebAudio destination separately.
-Audio analyser samples require a running context, nonzero RMS and no sampled peak clipping.
-`compose-atmosphere-presets.py` makes six five-preset GIF contact sheets plus thirty full-size GIFs
-and an HTML gallery with per-preset audio controls. GIFs contain no audio and the separately recorded
-ambience is not represented as sample-synchronized video. All outputs and per-preset receipts live
-in `.omo/evidence/atmosphere-30/`. No new game/map content or remote project is authored for capture.
-
-New effect primitives: runes (rotating six-point sigils), shades (drifting multi-stroke wisps),
-frost (rotating six-arm crystals), using the same amount/speed/size/tint/audio controls.
-Existing preset IDs are retained; saved maps hold copied layer settings, not catalog references.
+- `GameMap.atmosphereEffects` (`src/project/atmosphere.ts`): 19 effect IDs (`leaves`, `petals`, `dust`, `sand`, `fireflies`, `magic`, `spirits`, `poison`, `ash`, `embers`, `smog`, `steam`, `leaks`, `sparks`, `sunrays`, `underwater`, `runes`, `shades`, `frost`), optional `sound`, `volume` (0..1, default 0.35), `tint` (`#RRGGBB`), `amount`/`opacity` (0..1), `speed` (0..3), `size` (0.3..3).
+- `ATMOSPHERE_SCENES` provides 30 editable audiovisual presets (5 each across 6 genres in `ATMOSPHERE_GENRES`); applying a preset copies layer settings into the map without touching weather, cloud shadows, or BGM.
+- `playSceneAtmosphere.ts` renders on an 800010-depth screen-space container; `AudioEngine.atmosphere` synthesizes quiet stereo procedural ambience loops (`breeze`/`rustle`/`insects`/`chimes`/`whisper`/`rumble`/`fire`/`steam`/`drips`/`electric`/`bubbles`, `dust` and `sunrays` silent) scaled by `amount × layer.volume × SE mixer`.
+- Probes: `scripts/qa/atmosphere-editor.mjs`, `scripts/qa/runtime/atmosphere-gallery.capture.mjs`, `scripts/qa/runtime/atmosphere-audio.capture.mjs`, `scripts/qa/runtime/atmosphere-presets.capture.mjs`.
 
 ### 그림 컷 준비와 direction (2026-10-04)
 

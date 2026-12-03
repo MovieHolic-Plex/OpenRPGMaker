@@ -42,7 +42,7 @@ import { NEIGHBORHOOD_KONBINI } from "@/editor/handInterior/neighborhoodKonbini"
 import { isPassable } from "@/project/collision";
 import { computeReachableCells } from "@/project/lint/reachability";
 import { combatProblems, healingSources, stepsPerEncounter, weakPaidSkills } from "@/ai/v2/judge/combatChecks";
-import { withEncountersOnlyWhenAsked } from "@/ai/v2/game";
+import { withEncounterRateRequired } from "@/ai/v2/game";
 import type { PiToolShape } from "@/ai/piAgent/toolAdapter";
 import { findingLine } from "@/ai/v2/judge/finding";
 import { englishToolMessage } from "@/ai/v2/loop/failureText";
@@ -66,6 +66,7 @@ import { DUNGEON_TYPES } from "@/editor/dungeonKit/types";
 import { gameContentProblems } from "@/ai/v2/judge/gameChecks";
 import { v2ExtraToolNames } from "@/ai/v2/request/readers";
 import { isolateTimers } from "./mergedTeardown";
+import { wholeGame } from "./support/declare";
 
 describe("aiV2BattleFitsPlace", () => {
   isolateTimers();
@@ -440,7 +441,7 @@ describe("aiV2BuilderCover", () => {
       expect(goes(t.ctx.project, village.id, house.id)).toBe(true);
       expect(goes(t.ctx.project, house.id, village.id)).toBe(true);
       expect(home.body).toMatch(/linked both ways with «새벽 마을»/u);
-      expect(home.body).not.toContain("create_transfer_pair");
+      // 2026-11-30 §10 1번: 도구는 턴 시작에 다 지어진다(create_transfer_pair 도 이름으로 부르면 실린다) — 다음 호출 안내가 그 이름을 일러도 된다.
       // 빌더가 덮은 항목은 모델의 done 없이 닫힌다.
       expect(home.body).toContain("[Covered by the builder ✓]");
       for (const id of ["layout", "review", "graph"]) expect(t.session.todo.get(id)?.status, id).toBe("completed");
@@ -448,7 +449,7 @@ describe("aiV2BuilderCover", () => {
       // 구성기 방에 온 칸 배치: 다음 호출은 실제 값이 찬 호출 하나(뼈대 place_object({"mapId":…}) 가 아니다).
       const refused = await t.call("edit_place", { patch: { mapId: house.id, addAnchors: [{ what: "촌장의 책상", near: { x: 4, y: 5 } }] }, todoId: "house" });
       expect(refused.ok).toBe(false);
-      expect(refused.body).toContain(`draw_object({"object":{"what":"촌장의 책상","mapId":"${house.id}","at":{"x":4,"y":5}}})`);
+      expect(refused.body).toContain(`find_pieces({"query":"촌장의 책상","mapId":"${house.id}"})`);
       expect(refused.body).not.toContain("[Next call]");
       // 그 거절은 house 항목의 것이다 — 다른 항목(deco)의 막힘을 되돌리지 않는다.
       const blocked = await t.call("todo", { op: "block", task: "deco", reason: "광장에 놓을 그림이 없다" });
@@ -615,12 +616,13 @@ describe("aiV2BuilderCover", () => {
         preferToolNextTurn: () => {}, clearToolPreference: () => {}, lazyToolsVia: "call_tool" } as unknown as PiAssistantV2Env;
       const listed = v2.hooks.tools(env).map((t) => t.name);
       expect(listed).not.toContain("create_transfer_pair");
-      expect(listed).not.toContain("load_tools");
+      // 2026-11-30 §10 1번: 도구는 턴 시작에 다 지어지고 선언(declare_turn)이 첫 호출이다 — 처음 목록 밖 도구는 load_tools·이름 호출로 온다.
+      expect(listed[0]).toBe("declare_turn");
+      expect(listed).toContain("load_tools");
       expect(v2.hooks.lazyTool!("create_transfer_pair")?.name).toBe("create_transfer_pair");
       expect(v2.hooks.lazyTool!("make_place")).toBeUndefined();
       const text = v2.hooks.unknownToolText!("no_such_tool");
       expect(text).toContain("no tool named");
-      expect(text).not.toContain("load_tools");
     }, SLOW);
 
     it("실제 턴: 장소만 짓는 요청의 도구 묶음에 없는 set_field_hud 를 고리로 감싸 만들어 준다", async () => {
@@ -641,7 +643,8 @@ describe("aiV2BuilderCover", () => {
 
 describe("aiV2CityInteriorSeed", () => {
   isolateTimers();
-  const house: PlaceSpec = { type: "house", name: "역 앞 카페", style: "kr-modern", variety: "game-a" };
+  // 실내 판은 모델이 고른 preset — 이름(«카페»)으로 고르지 않는다.
+  const house: PlaceSpec = { type: "house", name: "역 앞 카페", style: "kr-modern", preset: "cafe", variety: "game-a" };
   describe("modern interior seeds", () => {
     it("keeps the same floor plan for a game and room when a fresh tool call has a new salt", () => {
       expect(cityInteriorSeed({ ...house, salt: 17 })).toEqual(cityInteriorSeed({ ...house, salt: 9001 }));
@@ -679,7 +682,7 @@ describe("aiV2CityInteriorSeed", () => {
     });
   });
   describe("new Korean convenience stores", () => {
-    const store: PlaceSpec = { type: "house", name: "편의점", style: "kr-modern" };
+    const store: PlaceSpec = { type: "house", name: "편의점", style: "kr-modern", preset: "konbini" };
     const task = "편의점 실내 맵을 만들어 줘. 진열대랑 계산대, 음료 냉장고가 있게 해 줘.";
 
     it("stocks compact walkable aisles while different games can mirror the plan", () => {
@@ -777,7 +780,7 @@ describe("aiV2CombatChecks", () => {
       map.encounterTable = [{ troopId: "troop_slime", weight: 1 }];
       map.encounterRate = 25;
       expect(combatLines(before, after, WHOLE).some((p) => p.startsWith("[게임 검사 조우]"))).toBe(true);
-      expect(combatLines(before, after, `${WHOLE} 숲에서는 랜덤으로 몬스터가 나와.`).some((p) => p.startsWith("[게임 검사 조우]"))).toBe(false);
+      expect(combatLines(before, after, `${WHOLE} 숲에서는 랜덤으로 몬스터가 나와.`, new Set(["random_encounters"] as const)).some((p) => p.startsWith("[게임 검사 조우]"))).toBe(false);
     });
 
     it("leaves small non-combat edits alone", () => {
@@ -785,17 +788,11 @@ describe("aiV2CombatChecks", () => {
       expect(combatLines(after, structuredClone(after), "촌장 대사를 바꿔 줘")).toEqual([]);
     });
 
-    it("set_encounter_table defaults to off when the request has no encounter words", async () => {
-      const seen: unknown[] = [];
-      const tool: PiToolShape = { name: "set_encounter_table", label: "", description: "", parameters: {}, async execute(_id, params) { seen.push(params); return { content: [{ type: "text", text: "{}" }] }; } };
-      const [quiet] = withEncountersOnlyWhenAsked([tool], WHOLE);
-      await quiet!.execute("1", { mapId: "m", entries: [] });
-      expect((seen[0] as { encounterRate?: number }).encounterRate).toBe(0);
-      await quiet!.execute("2", { mapId: "m", entries: [], encounterRate: 8 });
-      expect((seen[1] as { encounterRate?: number }).encounterRate).toBe(8);
-      const [asked] = withEncountersOnlyWhenAsked([tool], "동굴에서 랜덤 인카운터가 나오게");
-      await asked!.execute("3", { mapId: "m", entries: [] });
-      expect((seen[2] as { encounterRate?: number }).encounterRate).toBeUndefined();
+    it("set_encounter_table and make_hunting_ground take encounterRate as a required field — no request words decide it", () => {
+      const tool = (name: string): PiToolShape => ({ name, label: "", description: "", parameters: { type: "object", properties: { mapId: { type: "string" }, encounterRate: { type: "integer" } }, required: ["mapId"] }, async execute() { return { content: [{ type: "text", text: "{}" }] }; } });
+      const [table, hunt, other] = withEncounterRateRequired([tool("set_encounter_table"), tool("make_hunting_ground"), tool("place_field_enemy")]);
+      for (const t of [table!, hunt!]) expect((t.parameters as { required: string[] }).required).toEqual(["mapId", "encounterRate"]);
+      expect((other!.parameters as { required: string[] }).required).toEqual(["mapId"]);
     });
 
     it("steps per encounter follows the runtime accumulator", () => {
@@ -919,8 +916,8 @@ describe("aiV2DeclaredSpots", () => {
       expect(labels("desert_east")).toHaveLength(4);
       expect(labels("desert_east").every((l) => l.includes("돌계단 입구") && !l.includes("지구라트"))).toBe(true);
       expect(labels("modern_city").some((l) => l.includes("비상계단 아파트"))).toBe(false);
-      // 실내 계단 둘(오르는·내려가는 2×2) + 거리의 지하 입구 해치 2×2(2026-11-13 이야기 기물 — 역할 terrain·꼬리표 «계단»).
-      expect(labels("steampunk_city")).toHaveLength(12);
+      // 실내 계단 둘(오르는·내려가는 2×2) + 거리 해치 2×2 + v3 보일러 피트·고가 철도교·기차역 승강장 석조 계단(#5635).
+      expect(labels("steampunk_city")).toHaveLength(74);
       expect(labels("steampunk_city").every((l) => l.includes("계단"))).toBe(true);
       // 제 꼬리표를 쓰는 번들은 표면 계약에 적는다.
       expect(tilesetSurface(blank.tilesets.joseon_baram).stairs.size).toBeGreaterThan(20);
@@ -937,8 +934,8 @@ describe("aiV2DeclaredSpots", () => {
       expect(spec.objects["stairs-up-wood"]!.stairs).toBe("up");
       put("door-open-western", 5, 2);
       put("stairs-up-wood", 9, 4);
-      // 세로로 이어진 그림은 맨 아래 칸(사람이 서서 여는·오르는 쪽) 하나.
-      expect(declaredDoorCells(ctx.project, map)).toEqual([{ x: 5, y: 4 }]);
+      // 세로로 이어진 그림은 맨 아래 칸(사람이 서서 여는·오르는 쪽) — 2칸 폭 문은 아래 두 칸.
+      expect(declaredDoorCells(ctx.project, map)).toEqual([{ x: 5, y: 4 }, { x: 6, y: 4 }]);
       expect(declaredStairCells(ctx.project, map)).toEqual([{ x: 9, y: 4 }]);
     });
   });
@@ -1339,7 +1336,8 @@ describe("aiV2EnemyChecks", () => {
   // 판정은 Finding 을 낸다 — 이 시험은 보고에 실리는 줄 글을 본다.
   const enemyLines = (...args: Parameters<typeof enemyIdentityProblems>): string[] => enemyIdentityProblems(...args).map(findingLine);
   const gameLines = (...args: Parameters<typeof gameContentProblems>): string[] => gameContentProblems(...args).map(findingLine);
-  const WHOLE = "용사가 마왕을 잡으러 가는 짧은 RPG 만들어줘";
+  // 게임 하나인지는 모델의 선언이 정한다(§10 1번).
+  const WHOLE = wholeGame("용사가 마왕을 잡으러 가는 짧은 RPG 만들어줘");
   /** 이벤트 전투로 쓰이는 적 무리를 만든다 — foes: 이름 → 기술 이름들(기본 공격은 늘 있다). */
   function battleProject(foes: Record<string, string[]>, boss?: { name: string; skills: string[] }): Project {
     const p = createBlankProject() as Project;
@@ -1351,7 +1349,7 @@ describe("aiV2EnemyChecks", () => {
     all.forEach(([name, skills, isBoss], i) => {
       const skillIds = ["skill_attack", ...skills.map((s) => { mkSkill(`skill_x_${s}`, s); return `skill_x_${s}`; })];
       const enemyId = isBoss ? `enemy_boss_${i}` : `enemy_foe_${i}`;
-      p.database.enemies.push({ ...base, id: enemyId, name, skillIds, actions: skillIds.map((skillId) => ({ skillId, priority: 5, condition: { kind: "always" } })) } as never);
+      p.database.enemies.push({ ...base, id: enemyId, name, skillIds, actions: skillIds.map((skillId) => ({ skillId, priority: 5, condition: { kind: "always" } })), ...(isBoss ? { role: "boss" } : {}) } as never);
       p.database.troops.push({ id: `troop_${i}`, name: isBoss ? `${name} 보스` : name, enemyIds: [enemyId], autoAlign: true, battleEventPages: [] } as never);
       map.events.push({ id: `ev_fight_${i}`, name: `전투 ${i}`, x: 2 + i, y: 3, pages: [{ ...structuredClone(map.events[0]?.pages?.[0] ?? {}), conditions: [], trigger: { kind: "action" }, commands: [{ kind: "battleProcessing", troopId: `troop_${i}`, canEscape: true, canLose: false }] }] } as never);
     });
@@ -1423,7 +1421,7 @@ describe("aiV2EnemyChecks", () => {
   });
   describe("v2 whole-game tool exposure (fs-use-tools E1)", () => {
     it("offers the enemy and skill tools for an exploration game request that names no battle words", () => {
-      const names = v2ExtraToolNames("귀여운 고양이가 주인공인 탐험 게임 만들어줘");
+      const names = v2ExtraToolNames(wholeGame("귀여운 고양이가 주인공인 탐험 게임 만들어줘"));
       for (const tool of ["upsert_enemy", "upsert_skill", "upsert_equipment"]) expect(names).toContain(tool);
     });
     it("does not offer them for a small map-only edit", () => {

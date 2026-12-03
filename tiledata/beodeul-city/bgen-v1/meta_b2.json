@@ -1,0 +1,2344 @@
+{
+  "parts": [
+    {
+      "id": "sl_roof_hip_l",
+      "name": "버들항 청기와 우진각 지붕 좌측",
+      "file": "sl_roof_hip_l.png",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34"
+    },
+    {
+      "id": "sl_roof_hip_mA",
+      "name": "버들항 청기와 우진각 지붕 중앙 A",
+      "file": "sl_roof_hip_mA.png",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3
+    },
+    {
+      "id": "sl_roof_hip_mB",
+      "name": "버들항 청기와 지붕 중앙 B (채광창)",
+      "file": "sl_roof_hip_mB.png",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3
+    },
+    {
+      "id": "sl_roof_hip_r",
+      "name": "버들항 청기와 우진각 지붕 우측",
+      "file": "sl_roof_hip_r.png",
+      "role": "roof_right",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34"
+    },
+    {
+      "id": "sl_gable_front_4w",
+      "name": "버들항 석조 장미부조 박공 정면 4w",
+      "file": "sl_gable_front_4w.png",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2
+    },
+    {
+      "id": "sl_gable_slope_4w",
+      "name": "버들항 청기와 박공 사면 4w",
+      "file": "sl_gable_slope_4w.png",
+      "role": "gable_slope",
+      "w": 4,
+      "h": 1
+    },
+    {
+      "id": "sl_gable_valley_4w",
+      "name": "버들항 청기와 박공 골(^) 결합 4w",
+      "file": "sl_gable_valley_4w.png",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 2
+    },
+    {
+      "id": "sl_wall_ashlar_l",
+      "name": "버들항 귀틀석 크림석회암 외벽 좌측",
+      "file": "sl_wall_ashlar_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "sl_wall_ashlar_mA",
+      "name": "버들항 크림석회암 마름돌 외벽 중앙 A",
+      "file": "sl_wall_ashlar_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "sl_wall_ashlar_mB",
+      "name": "버들항 크림석회암 마름돌 외벽 중앙 B",
+      "file": "sl_wall_ashlar_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "sl_wall_ashlar_r",
+      "name": "버들항 귀틀석 크림석회암 외벽 우측",
+      "file": "sl_wall_ashlar_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "sl_pilaster_buttress_4h",
+      "name": "버들항 전고 2단 단차 석조 부벽 4h",
+      "file": "sl_pilaster_buttress_4h.png",
+      "role": "porch_column",
+      "w": 1,
+      "h": 4,
+      "minShaftPx": 54
+    },
+    {
+      "id": "sl_wall_plinth_l",
+      "name": "버들항 암색 주초석 1층 외벽 좌측",
+      "file": "sl_wall_plinth_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "sl_wall_plinth_m",
+      "name": "버들항 암색 주초석 1층 외벽 중앙",
+      "file": "sl_wall_plinth_m.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "sl_wall_plinth_r",
+      "name": "버들항 암색 주초석 1층 외벽 우측",
+      "file": "sl_wall_plinth_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "sl_band_cornice_l",
+      "name": "버들항 치아장식 석조 코니스 좌측",
+      "file": "sl_band_cornice_l.png",
+      "role": "band_left",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "sl_band_cornice_m",
+      "name": "버들항 치아장식 석조 코니스 중앙",
+      "file": "sl_band_cornice_m.png",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "sl_band_cornice_r",
+      "name": "버들항 치아장식 석조 코니스 우측",
+      "file": "sl_band_cornice_r.png",
+      "role": "band_right",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "sl_band_cloister_eave",
+      "name": "버들항 회랑 청기와 낮은 처마 띠",
+      "file": "sl_band_cloister_eave.png",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "sl_win_lancet_stained",
+      "name": "버들항 고딕 첨두아치 스테인드글라스 쌍창",
+      "file": "sl_win_lancet_stained.png",
+      "role": "window",
+      "w": 2,
+      "h": 2
+    },
+    {
+      "id": "sl_win_noble_shutter",
+      "name": "버들항 귀족 저택 원목 덧창·꽃상자 창문",
+      "file": "sl_win_noble_shutter.png",
+      "role": "window",
+      "w": 2,
+      "h": 2
+    },
+    {
+      "id": "sl_portal_royal_triple_arch",
+      "name": "버들항 왕실 청석 포치·원통 열주 대문",
+      "file": "sl_portal_royal_triple_arch.png",
+      "role": "grand_portal",
+      "w": 6,
+      "h": 3
+    },
+    {
+      "id": "sl_portal_rose_cathedral",
+      "name": "버들항 대성당 장미창·3단 고딕 부벽 대문",
+      "file": "sl_portal_rose_cathedral.png",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 4,
+      "grounded": true
+    },
+    {
+      "id": "sl_portal_twin_bastion_gate",
+      "name": "버들항 쌍원통 보루·쇠창살 성문루",
+      "file": "sl_portal_twin_bastion_gate.png",
+      "role": "grand_portal",
+      "w": 6,
+      "h": 4,
+      "grounded": true
+    },
+    {
+      "id": "sl_piloti_cloister_walk",
+      "name": "버들항 1층 개방 로마네스크 궁륭 열주 회랑",
+      "file": "sl_piloti_cloister_walk.png",
+      "role": "piloti_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "sl_arch_cloister_gate",
+      "name": "버들항 학술원 중정 회랑 아치문",
+      "file": "sl_arch_cloister_gate.png",
+      "role": "arcade_bay",
+      "w": 2,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "sl_portal_stair_4w",
+      "name": "버들항 중정 포털 백회석 4단 대계단 4w",
+      "file": "sl_portal_stair_4w.png",
+      "role": "terrace_stair",
+      "w": 4,
+      "h": 1,
+      "grounded": true
+    },
+    {
+      "id": "sl_terrace_imperial_stair",
+      "name": "버들항 난간 석축 테라스·황실 광폭 대계단",
+      "file": "sl_terrace_imperial_stair.png",
+      "role": "terrace_stair",
+      "w": 6,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "sl_terrace_balustrade_2w",
+      "name": "버들항 난간 석축 테라스 옹벽 2w",
+      "file": "sl_terrace_balustrade_2w.png",
+      "role": "wall_fence",
+      "w": 2,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "sl_wall_cylinder_lancet_4w",
+      "name": "버들항 3/4 원통형 색유리 탑신 4w",
+      "file": "sl_wall_cylinder_lancet_4w.png",
+      "role": "tower_shaft",
+      "w": 4,
+      "h": 2
+    },
+    {
+      "id": "sl_wall_cylinder_shutter_4w",
+      "name": "버들항 3/4 원통형 덧창 탑신 4w",
+      "file": "sl_wall_cylinder_shutter_4w.png",
+      "role": "tower_shaft",
+      "w": 4,
+      "h": 2
+    },
+    {
+      "id": "sl_base_cylinder_4w",
+      "name": "버들항 3/4 원통형 타원(◡) 석축 기단 4w",
+      "file": "sl_base_cylinder_4w.png",
+      "role": "tower_base",
+      "w": 4,
+      "h": 2,
+      "projection": "radial_34",
+      "minEllipseSagPx": 7,
+      "minEllipseRatio": 0.25,
+      "grounded": true
+    },
+    {
+      "id": "sl_crown_royal_dome",
+      "name": "버들항 황금보주 3/4 타원 리브 돔 크라운",
+      "file": "sl_crown_royal_dome.png",
+      "role": "crown",
+      "w": 4,
+      "h": 3,
+      "projection": "radial_34"
+    },
+    {
+      "id": "sl_tower_conical_spire",
+      "name": "버들항 3/4 오버행 타원(◡) 원뿔 청기와 첨탑·종루",
+      "file": "sl_tower_conical_spire.png",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "radial_34"
+    },
+    {
+      "id": "sl_tower_open_battlement",
+      "name": "버들항 3/4 원형 성가퀴·벽돌옥상 성채 망루",
+      "file": "sl_tower_open_battlement.png",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "radial_34"
+    }
+  ],
+  "compounds": [
+    {
+      "id": "bd-bgen-royal-terrace-palace",
+      "name": "버들항 총독·왕실 대계단 테라스 청기와 궁전",
+      "topology": "terrace_acropolis",
+      "tier": "xlarge",
+      "w": 18,
+      "h": 13,
+      "door": {
+        "dx": 8,
+        "dy": 10,
+        "w": 2,
+        "h": 1
+      },
+      "tags": [
+        "beodeul-city",
+        "palace",
+        "royal",
+        "terrace",
+        "slate-roof"
+      ],
+      "description": "18칸 전폭 난간 석축 테라스 기단과 6×2 황실 대계단 위에 6×3 삼중 아치 대문과 청기와 돔 지붕 본관·좌우 박공 익랑을 얹은 버들항 총독·왕실 대궁전",
+      "stamps": [
+        {
+          "part": "sl_roof_hip_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mB",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mB",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mB",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mB",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mB",
+          "x": 13,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 14,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 15,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_r",
+          "x": 16,
+          "y": 3
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 14,
+          "y": 4
+        },
+        {
+          "part": "sl_roof_hip_l",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mB",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mB",
+          "x": 12,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_r",
+          "x": 13,
+          "y": 1
+        },
+        {
+          "part": "sl_crown_royal_dome",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "sl_wall_ashlar_l",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_r",
+          "x": 14,
+          "y": 4
+        },
+        {
+          "part": "sl_win_noble_shutter",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sl_win_noble_shutter",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sl_win_noble_shutter",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "sl_win_noble_shutter",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "sl_win_lancet_stained",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sl_band_cornice_l",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "part": "sl_band_cornice_r",
+          "x": 14,
+          "y": 6
+        },
+        {
+          "part": "sl_gable_valley_4w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "sl_gable_front_4w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "sl_gable_valley_4w",
+          "x": 14,
+          "y": 3
+        },
+        {
+          "part": "sl_gable_front_4w",
+          "x": 14,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mB",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mB",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 13,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 14,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 15,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 16,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_r",
+          "x": 17,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_plinth_l",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 13,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 14,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 15,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 16,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_r",
+          "x": 17,
+          "y": 9
+        },
+        {
+          "part": "sl_win_noble_shutter",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sl_win_noble_shutter",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "sl_win_noble_shutter",
+          "x": 15,
+          "y": 7
+        },
+        {
+          "part": "sl_win_noble_shutter",
+          "x": 15,
+          "y": 9
+        },
+        {
+          "part": "sl_win_lancet_stained",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "sl_win_lancet_stained",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "sl_portal_royal_triple_arch",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "sl_pilaster_buttress_4h",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sl_pilaster_buttress_4h",
+          "x": 14,
+          "y": 7
+        },
+        {
+          "part": "sl_terrace_balustrade_2w",
+          "x": 0,
+          "y": 11
+        },
+        {
+          "part": "sl_terrace_balustrade_2w",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "sl_terrace_balustrade_2w",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "sl_terrace_balustrade_2w",
+          "x": 12,
+          "y": 11
+        },
+        {
+          "part": "sl_terrace_balustrade_2w",
+          "x": 14,
+          "y": 11
+        },
+        {
+          "part": "sl_terrace_balustrade_2w",
+          "x": 16,
+          "y": 11
+        },
+        {
+          "part": "sl_terrace_imperial_stair",
+          "x": 6,
+          "y": 11
+        }
+      ]
+    },
+    {
+      "id": "bd-bgen-twin-spire-cathedral",
+      "name": "버들항 장미창 돌출 대현관·쌍첨탑 대성당",
+      "topology": "cruciform_portico",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 14,
+      "door": {
+        "dx": 7,
+        "dy": 13,
+        "w": 2,
+        "h": 1
+      },
+      "tags": [
+        "beodeul-city",
+        "cathedral",
+        "sacred",
+        "rose-window",
+        "twin-spires"
+      ],
+      "description": "지면 주초석까지 직결된 5층 원뿔 청기와 쌍첨탑과 2단 전진 돌출 스테인드글라스 장미창 대현관이 계단식 凸자로 교차하는 버들항 대성당",
+      "stamps": [
+        {
+          "part": "sl_roof_hip_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 13,
+          "y": 3
+        },
+        {
+          "part": "sl_roof_hip_r",
+          "x": 14,
+          "y": 3
+        },
+        {
+          "part": "sl_wall_ashlar_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 14,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_ashlar_r",
+          "x": 15,
+          "y": 6
+        },
+        {
+          "part": "sl_band_cornice_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 14,
+          "y": 8
+        },
+        {
+          "part": "sl_band_cornice_r",
+          "x": 15,
+          "y": 8
+        },
+        {
+          "part": "sl_wall_plinth_l",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 7,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 8,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 9,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 13,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 14,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_r",
+          "x": 15,
+          "y": 9
+        },
+        {
+          "part": "sl_win_lancet_stained",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "sl_win_lancet_stained",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "sl_win_lancet_stained",
+          "x": 14,
+          "y": 6
+        },
+        {
+          "part": "sl_win_lancet_stained",
+          "x": 14,
+          "y": 9
+        },
+        {
+          "part": "sl_base_cylinder_4w",
+          "x": 2,
+          "y": 11
+        },
+        {
+          "part": "sl_wall_cylinder_lancet_4w",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_cylinder_lancet_4w",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_cylinder_lancet_4w",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sl_tower_conical_spire",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "sl_base_cylinder_4w",
+          "x": 10,
+          "y": 11
+        },
+        {
+          "part": "sl_wall_cylinder_lancet_4w",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_cylinder_lancet_4w",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_cylinder_lancet_4w",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "sl_tower_conical_spire",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "sl_gable_valley_4w",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sl_gable_slope_4w",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sl_gable_slope_4w",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sl_gable_front_4w",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "sl_portal_rose_cathedral",
+          "x": 6,
+          "y": 10
+        }
+      ]
+    },
+    {
+      "id": "bd-bgen-harbour-bastion-citadel",
+      "name": "버들항 쌍원통 성문루·고층 망루 해안 성채",
+      "topology": "asymmetric_tower_l",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 12,
+      "door": {
+        "dx": 7,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "tags": [
+        "beodeul-city",
+        "citadel",
+        "fortress",
+        "gatehouse",
+        "watchtower"
+      ],
+      "description": "옹성형 후퇴 성문과 남향 돌출 쌍원통 보루, 좌측 전진 병영동, 우측 2칸 남향 돌출 5층 원형 성가퀴 해안 망루가 입체적으로 맞물린 해안 성채",
+      "stamps": [
+        {
+          "part": "sl_roof_hip_l",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_mB",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_mB",
+          "x": 7,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_mB",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 11,
+          "y": 2
+        },
+        {
+          "part": "sl_roof_hip_r",
+          "x": 12,
+          "y": 2
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mB",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "sl_win_lancet_stained",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sl_win_lancet_stained",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "sl_portal_twin_bastion_gate",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "sl_gable_valley_4w",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "sl_gable_front_4w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sl_win_noble_shutter",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sl_band_cornice_l",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "sl_band_cornice_m",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_l",
+          "x": 0,
+          "y": 10
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "sl_win_noble_shutter",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "sl_base_cylinder_4w",
+          "x": 12,
+          "y": 10
+        },
+        {
+          "part": "sl_wall_cylinder_shutter_4w",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "sl_wall_cylinder_shutter_4w",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_cylinder_lancet_4w",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "sl_tower_open_battlement",
+          "x": 12,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "bd-bgen-royal-academy-cloister",
+      "name": "버들항 왕립 학술원 ㅁ자 열주 회랑 중정",
+      "topology": "cloister_quad",
+      "tier": "xlarge",
+      "w": 18,
+      "h": 14,
+      "door": {
+        "dx": 8,
+        "dy": 13,
+        "w": 2,
+        "h": 1
+      },
+      "passableCells": [
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          9,
+          12
+        ]
+      ],
+      "tags": [
+        "beodeul-city",
+        "academy",
+        "cloister",
+        "courtyard",
+        "quadrangle"
+      ],
+      "description": "삼중 아치 중앙 도서관 포털이 열린 북측 3층 본관과 동·서 2층 강의동, 남측 1층 개방 아치 열주 회랑이 10×3 잔디·판석 중정 안뜰을 ㅁ자로 감싸는 왕립 학술원",
+      "stamps": [
+        {
+          "part": "sl_roof_hip_l",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mB",
+          "x": 5,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 6,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 8,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 12,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mB",
+          "x": 13,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 14,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_mA",
+          "x": 15,
+          "y": 1
+        },
+        {
+          "part": "sl_roof_hip_r",
+          "x": 16,
+          "y": 1
+        },
+        {
+          "part": "sl_crown_royal_dome",
+          "x": 7,
+          "y": 0
+        },
+        {
+          "part": "sl_wall_ashlar_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 14,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 15,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 16,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_ashlar_r",
+          "x": 17,
+          "y": 4
+        },
+        {
+          "part": "sl_wall_plinth_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 14,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 15,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 16,
+          "y": 6
+        },
+        {
+          "part": "sl_wall_plinth_r",
+          "x": 17,
+          "y": 6
+        },
+        {
+          "part": "sl_win_lancet_stained",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sl_win_noble_shutter",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "sl_win_lancet_stained",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "sl_win_noble_shutter",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "sl_portal_royal_triple_arch",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sl_portal_stair_4w",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "sl_gable_valley_4w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "sl_gable_slope_4w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "sl_gable_slope_4w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "sl_gable_slope_4w",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "sl_gable_slope_4w",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "sl_gable_front_4w",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "sl_wall_ashlar_l",
+          "x": 0,
+          "y": 10
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "sl_wall_plinth_l",
+          "x": 0,
+          "y": 12
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 2,
+          "y": 12
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 3,
+          "y": 12
+        },
+        {
+          "part": "sl_win_noble_shutter",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "sl_win_noble_shutter",
+          "x": 1,
+          "y": 12
+        },
+        {
+          "part": "sl_gable_valley_4w",
+          "x": 14,
+          "y": 2
+        },
+        {
+          "part": "sl_gable_slope_4w",
+          "x": 14,
+          "y": 4
+        },
+        {
+          "part": "sl_gable_slope_4w",
+          "x": 14,
+          "y": 5
+        },
+        {
+          "part": "sl_gable_slope_4w",
+          "x": 14,
+          "y": 6
+        },
+        {
+          "part": "sl_gable_slope_4w",
+          "x": 14,
+          "y": 7
+        },
+        {
+          "part": "sl_gable_front_4w",
+          "x": 14,
+          "y": 8
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 14,
+          "y": 10
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 15,
+          "y": 10
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
+          "x": 16,
+          "y": 10
+        },
+        {
+          "part": "sl_wall_ashlar_r",
+          "x": 17,
+          "y": 10
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 14,
+          "y": 12
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 15,
+          "y": 12
+        },
+        {
+          "part": "sl_wall_plinth_m",
+          "x": 16,
+          "y": 12
+        },
+        {
+          "part": "sl_wall_plinth_r",
+          "x": 17,
+          "y": 12
+        },
+        {
+          "part": "sl_win_noble_shutter",
+          "x": 15,
+          "y": 10
+        },
+        {
+          "part": "sl_win_noble_shutter",
+          "x": 15,
+          "y": 12
+        },
+        {
+          "part": "sl_pilaster_buttress_4h",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "sl_pilaster_buttress_4h",
+          "x": 14,
+          "y": 10
+        },
+        {
+          "part": "sl_band_cloister_eave",
+          "x": 4,
+          "y": 11
+        },
+        {
+          "part": "sl_band_cloister_eave",
+          "x": 5,
+          "y": 11
+        },
+        {
+          "part": "sl_band_cloister_eave",
+          "x": 6,
+          "y": 11
+        },
+        {
+          "part": "sl_band_cloister_eave",
+          "x": 7,
+          "y": 11
+        },
+        {
+          "part": "sl_band_cloister_eave",
+          "x": 8,
+          "y": 11
+        },
+        {
+          "part": "sl_band_cloister_eave",
+          "x": 9,
+          "y": 11
+        },
+        {
+          "part": "sl_band_cloister_eave",
+          "x": 10,
+          "y": 11
+        },
+        {
+          "part": "sl_band_cloister_eave",
+          "x": 11,
+          "y": 11
+        },
+        {
+          "part": "sl_band_cloister_eave",
+          "x": 12,
+          "y": 11
+        },
+        {
+          "part": "sl_band_cloister_eave",
+          "x": 13,
+          "y": 11
+        },
+        {
+          "part": "sl_piloti_cloister_walk",
+          "x": 4,
+          "y": 12
+        },
+        {
+          "part": "sl_piloti_cloister_walk",
+          "x": 10,
+          "y": 12
+        },
+        {
+          "part": "sl_arch_cloister_gate",
+          "x": 8,
+          "y": 11
+        }
+      ]
+    }
+  ]
+}
