@@ -1,7 +1,7 @@
 {
   "schema": "oprn-store-pack/1",
   "title": "헌터·현대 던전 게이트 정식 번들 팩",
-  "summary": "Carbon Medium 1-Pass 3/4 hunter-gate Wave 1+2 expansion (46 sprites)",
+  "summary": "Carbon Medium Gold-Standard 3/4 hunter-gate Wave 1+2 pack (52 sprites, hunter-gate.json)",
   "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
   "tags": [
     "objects",
@@ -18,14 +18,14 @@
         "id": "tex_hunter-gate-ogv2-w12",
         "name": "hunter-gate-ogv2-w12.png",
         "kind": "tileset",
-        "blob": "9a469935be017837cccf1f826962aa615633a286faff7af4508684a01a9e4dda",
+        "blob": "8cf7b4ae7c0c430005f81c46739baf1de6f2ea2c57bd7b48bc8d423d914e3b4b",
         "mime": "image/png",
         "meta": {
           "width": 256,
-          "height": 816,
+          "height": 848,
           "tileSize": 16,
           "tilesPerRow": 16,
-          "frameCount": 811
+          "frameCount": 842
         },
         "generation": {
           "method": "generative-model",
@@ -45,7 +45,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 16,
-        "count": 811,
+        "count": 842,
         "passability": [
           {
             "up": true,
@@ -654,6 +654,12 @@
             "right": true
           },
           {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
             "up": false,
             "down": false,
             "left": false,
@@ -832,18 +838,6 @@
             "down": false,
             "left": false,
             "right": false
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
           },
           {
             "up": true,
@@ -2854,6 +2848,12 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": true,
@@ -2880,6 +2880,12 @@
             "right": true
           },
           {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
             "up": false,
             "down": false,
             "left": false,
@@ -3232,6 +3238,12 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": true,
@@ -4060,36 +4072,6 @@
             "down": false,
             "left": false,
             "right": false
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
-          },
-          {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
           },
           {
             "up": false,
@@ -4120,8 +4102,38 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
             "up": false,
             "down": false,
             "left": false,
@@ -4294,6 +4306,12 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": true,
@@ -4468,6 +4486,18 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": true,
@@ -4912,6 +4942,162 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           }
         ],
         "priority": [
@@ -5016,6 +5202,7 @@
           "upper",
           "upper",
           "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
@@ -5046,11 +5233,9 @@
           "lower",
           "lower",
           "lower",
-          "upper",
           "upper",
           "upper",
           "upper",
-          "upper",
           "lower",
           "lower",
           "lower",
@@ -5383,6 +5568,8 @@
           "lower",
           "lower",
           "lower",
+          "upper",
+          "upper",
           "upper",
           "upper",
           "upper",
@@ -5451,6 +5638,7 @@
           "upper",
           "upper",
           "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
@@ -5584,11 +5772,6 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
-          "upper",
           "lower",
           "lower",
           "lower",
@@ -5599,6 +5782,11 @@
           "lower",
           "lower",
           "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
           "upper",
           "upper",
           "upper",
@@ -5625,6 +5813,7 @@
           "lower",
           "upper",
           "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
@@ -5652,6 +5841,8 @@
           "lower",
           "lower",
           "lower",
+          "upper",
+          "upper",
           "upper",
           "upper",
           "lower",
@@ -5725,9 +5916,66 @@
           "lower",
           "lower",
           "lower",
-          "lower"
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper"
         ],
         "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -8078,6 +8326,23 @@
             "confidence": "high"
           },
           {
+            "label": "S급 진홍 차원 균열 대게이트 (1,1)",
+            "description": "Part of kit hg-str-red-gate-srank. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "gate",
+              "red-gate",
+              "s-rank",
+              "portal",
+              "boss"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "S급 진홍 차원 균열 대게이트 (2,1)",
             "description": "Part of kit hg-str-red-gate-srank. Stamp as a whole kit.",
             "role": "prop",
@@ -8673,23 +8938,6 @@
             "confidence": "high"
           },
           {
-            "label": "A급 청색 차원 포털 게이트 (1,1)",
-            "description": "Part of kit hg-str-blue-gate-arank. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
-            "tags": [
-              "hunter-gate",
-              "gate",
-              "blue-gate",
-              "a-rank",
-              "portal",
-              "mana"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
             "label": "A급 청색 차원 포털 게이트 (2,1)",
             "description": "Part of kit hg-str-blue-gate-arank. Stamp as a whole kit.",
             "role": "prop",
@@ -8725,23 +8973,6 @@
           },
           {
             "label": "A급 청색 차원 포털 게이트 (4,1)",
-            "description": "Part of kit hg-str-blue-gate-arank. Stamp as a whole kit.",
-            "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
-            "tags": [
-              "hunter-gate",
-              "gate",
-              "blue-gate",
-              "a-rank",
-              "portal",
-              "mana"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "A급 청색 차원 포털 게이트 (5,1)",
             "description": "Part of kit hg-str-blue-gate-arank. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -14438,6 +14669,40 @@
             "confidence": "high"
           },
           {
+            "label": "게이트 앞 현장 지휘 컨테이너 전초기지 (5,1)",
+            "description": "Part of kit hg-bld-raid-outpost-bunker. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "building",
+              "outpost",
+              "bunker",
+              "container",
+              "raid"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "게이트 앞 현장 지휘 컨테이너 전초기지 (6,1)",
+            "description": "Part of kit hg-bld-raid-outpost-bunker. Stamp as a whole kit.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "building",
+              "outpost",
+              "bunker",
+              "container",
+              "raid"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "게이트 앞 현장 지휘 컨테이너 전초기지 (1,2)",
             "description": "Part of kit hg-bld-raid-outpost-bunker. Stamp as a whole kit.",
             "role": "building",
@@ -15416,6 +15681,24 @@
               "pallet",
               "supply",
               "potion"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "심연 군주 흑요석 왕좌 제단 (1,1)",
+            "description": "Part of kit hg-dng-boss-throne-altar. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "dungeon",
+              "boss",
+              "throne",
+              "altar",
+              "obsidian",
+              "rune"
             ],
             "source": "authored",
             "confidence": "high"
@@ -17799,8 +18082,8 @@
             "label": "심연 균열 고대 룬 석조 다리 (1,1)",
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "blocked",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -17816,8 +18099,8 @@
             "label": "심연 균열 고대 룬 석조 다리 (2,1)",
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "blocked",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -17833,8 +18116,8 @@
             "label": "심연 균열 고대 룬 석조 다리 (3,1)",
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "blocked",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -17850,8 +18133,8 @@
             "label": "심연 균열 고대 룬 석조 다리 (4,1)",
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "blocked",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -17867,8 +18150,8 @@
             "label": "심연 균열 고대 룬 석조 다리 (5,1)",
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "overhead",
-            "defaultLayer": "upper",
+            "passage": "blocked",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -17884,8 +18167,8 @@
             "label": "심연 균열 고대 룬 석조 다리 (1,2)",
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -17901,8 +18184,8 @@
             "label": "심연 균열 고대 룬 석조 다리 (2,2)",
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -17918,8 +18201,8 @@
             "label": "심연 균열 고대 룬 석조 다리 (3,2)",
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -17935,8 +18218,8 @@
             "label": "심연 균열 고대 룬 석조 다리 (4,2)",
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -17952,8 +18235,8 @@
             "label": "심연 균열 고대 룬 석조 다리 (5,2)",
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
-            "defaultLayer": "upper",
+            "passage": "walkable",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -17970,7 +18253,7 @@
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -17987,7 +18270,7 @@
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -18004,7 +18287,7 @@
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -18021,7 +18304,7 @@
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -18038,7 +18321,7 @@
             "description": "Part of kit hg-dng-abyss-bridge-h. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "hunter-gate",
               "dungeon",
@@ -18454,6 +18737,23 @@
               "dungeon",
               "obsidian",
               "mana"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "각성 마력 측정 수정구 플랫폼 (1,1)",
+            "description": "Part of kit hg-in-mana-orb-chamber. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "indoor",
+              "awakening",
+              "mana-orb",
+              "platform",
+              "console"
             ],
             "source": "authored",
             "confidence": "high"
@@ -18952,6 +19252,23 @@
             "confidence": "high"
           },
           {
+            "label": "공격대 레드게이트 홀로그램 원탁 (1,1)",
+            "description": "Part of kit hg-in-raid-holo-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "indoor",
+              "raid",
+              "hologram",
+              "briefing",
+              "table"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "공격대 레드게이트 홀로그램 원탁 (2,1)",
             "description": "Part of kit hg-in-raid-holo-table. Stamp as a whole kit.",
             "role": "prop",
@@ -18970,6 +19287,23 @@
           },
           {
             "label": "공격대 레드게이트 홀로그램 원탁 (3,1)",
+            "description": "Part of kit hg-in-raid-holo-table. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "indoor",
+              "raid",
+              "hologram",
+              "briefing",
+              "table"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "공격대 레드게이트 홀로그램 원탁 (4,1)",
             "description": "Part of kit hg-in-raid-holo-table. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -20220,6 +20554,422 @@
             ],
             "source": "authored",
             "confidence": "high"
+          },
+          {
+            "label": "헌터협회 한글 간판 (오버레이) (1,1)",
+            "description": "Part of kit hg-sign-ko-assoc-hq. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "헌터협회",
+              "본부"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "헌터협회 한글 간판 (오버레이) (2,1)",
+            "description": "Part of kit hg-sign-ko-assoc-hq. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "헌터협회",
+              "본부"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "헌터협회 한글 간판 (오버레이) (3,1)",
+            "description": "Part of kit hg-sign-ko-assoc-hq. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "헌터협회",
+              "본부"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "헌터협회 한글 간판 (오버레이) (4,1)",
+            "description": "Part of kit hg-sign-ko-assoc-hq. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "헌터협회",
+              "본부"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "헌터협회 한글 간판 (오버레이) (5,1)",
+            "description": "Part of kit hg-sign-ko-assoc-hq. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "헌터협회",
+              "본부"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "발할라길드 한글 간판 (오버레이) (1,1)",
+            "description": "Part of kit hg-sign-ko-guild-tower. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "길드",
+              "발할라길드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "발할라길드 한글 간판 (오버레이) (2,1)",
+            "description": "Part of kit hg-sign-ko-guild-tower. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "길드",
+              "발할라길드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "발할라길드 한글 간판 (오버레이) (3,1)",
+            "description": "Part of kit hg-sign-ko-guild-tower. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "길드",
+              "발할라길드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "발할라길드 한글 간판 (오버레이) (4,1)",
+            "description": "Part of kit hg-sign-ko-guild-tower. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "길드",
+              "발할라길드"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마정석거래소 한글 간판 (오버레이) (1,1)",
+            "description": "Part of kit hg-sign-ko-mana-exchange. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "거래소",
+              "마정석거래소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마정석거래소 한글 간판 (오버레이) (2,1)",
+            "description": "Part of kit hg-sign-ko-mana-exchange. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "거래소",
+              "마정석거래소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마정석거래소 한글 간판 (오버레이) (3,1)",
+            "description": "Part of kit hg-sign-ko-mana-exchange. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "거래소",
+              "마정석거래소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마정석거래소 한글 간판 (오버레이) (4,1)",
+            "description": "Part of kit hg-sign-ko-mana-exchange. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "거래소",
+              "마정석거래소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "마정석거래소 한글 간판 (오버레이) (5,1)",
+            "description": "Part of kit hg-sign-ko-mana-exchange. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "거래소",
+              "마정석거래소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "아티팩트상점 한글 간판 (오버레이) (1,1)",
+            "description": "Part of kit hg-sign-ko-artifact-shop. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "상점",
+              "아티팩트상점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "아티팩트상점 한글 간판 (오버레이) (2,1)",
+            "description": "Part of kit hg-sign-ko-artifact-shop. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "상점",
+              "아티팩트상점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "아티팩트상점 한글 간판 (오버레이) (3,1)",
+            "description": "Part of kit hg-sign-ko-artifact-shop. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "상점",
+              "아티팩트상점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "아티팩트상점 한글 간판 (오버레이) (4,1)",
+            "description": "Part of kit hg-sign-ko-artifact-shop. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "상점",
+              "아티팩트상점"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "각성치유센터 한글 간판 (오버레이) (1,1)",
+            "description": "Part of kit hg-sign-ko-awakening-clinic. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "병원",
+              "각성치유센터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "각성치유센터 한글 간판 (오버레이) (2,1)",
+            "description": "Part of kit hg-sign-ko-awakening-clinic. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "병원",
+              "각성치유센터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "각성치유센터 한글 간판 (오버레이) (3,1)",
+            "description": "Part of kit hg-sign-ko-awakening-clinic. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "병원",
+              "각성치유센터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "각성치유센터 한글 간판 (오버레이) (4,1)",
+            "description": "Part of kit hg-sign-ko-awakening-clinic. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "병원",
+              "각성치유센터"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "전초기지 한글 간판 (오버레이) (1,1)",
+            "description": "Part of kit hg-sign-ko-raid-outpost. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "벙커",
+              "전초기지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "전초기지 한글 간판 (오버레이) (2,1)",
+            "description": "Part of kit hg-sign-ko-raid-outpost. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "벙커",
+              "전초기지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "전초기지 한글 간판 (오버레이) (3,1)",
+            "description": "Part of kit hg-sign-ko-raid-outpost. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "벙커",
+              "전초기지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "전초기지 한글 간판 (오버레이) (4,1)",
+            "description": "Part of kit hg-sign-ko-raid-outpost. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "hunter-gate",
+              "간판",
+              "한국어",
+              "벙커",
+              "전초기지"
+            ],
+            "source": "authored",
+            "confidence": "high"
           }
         ],
         "tileGroups": [],
@@ -20783,12 +21533,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  -1,
                   96,
                   97,
                   98,
                   99,
-                  100
+                  100,
+                  101
                 ]
               },
               {
@@ -20801,12 +21551,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  101,
                   102,
                   103,
                   104,
                   105,
-                  106
+                  106,
+                  107
                 ]
               },
               {
@@ -20819,12 +21569,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  107,
                   108,
                   109,
                   110,
                   111,
-                  112
+                  112,
+                  113
                 ]
               },
               {
@@ -20837,12 +21587,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  113,
                   114,
                   115,
                   116,
                   117,
-                  118
+                  118,
+                  119
                 ]
               },
               {
@@ -20855,12 +21605,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  119,
                   120,
                   121,
                   122,
                   123,
-                  124
+                  124,
+                  125
                 ]
               },
               {
@@ -20873,12 +21623,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  125,
                   126,
                   127,
                   128,
                   129,
-                  130
+                  130,
+                  131
                 ]
               }
             ],
@@ -20925,11 +21675,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  131,
+                  -1,
                   132,
                   133,
                   134,
-                  135
+                  -1
                 ]
               },
               {
@@ -20941,11 +21691,11 @@
                   -1
                 ],
                 "upperTiles": [
+                  135,
                   136,
                   137,
                   138,
-                  139,
-                  140
+                  139
                 ]
               },
               {
@@ -20957,11 +21707,11 @@
                   -1
                 ],
                 "upperTiles": [
+                  140,
                   141,
                   142,
                   143,
-                  144,
-                  145
+                  144
                 ]
               },
               {
@@ -20973,11 +21723,11 @@
                   -1
                 ],
                 "upperTiles": [
+                  145,
                   146,
                   147,
                   148,
-                  149,
-                  150
+                  149
                 ]
               },
               {
@@ -20989,11 +21739,11 @@
                   -1
                 ],
                 "upperTiles": [
+                  150,
                   151,
                   152,
                   153,
-                  154,
-                  155
+                  154
                 ]
               }
             ],
@@ -21037,8 +21787,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  156,
-                  157
+                  155,
+                  156
                 ]
               },
               {
@@ -21047,8 +21797,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  158,
-                  159
+                  157,
+                  158
                 ]
               },
               {
@@ -21057,8 +21807,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  160,
-                  161
+                  159,
+                  160
                 ]
               },
               {
@@ -21067,8 +21817,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  162,
-                  163
+                  161,
+                  162
                 ]
               }
             ],
@@ -21114,11 +21864,11 @@
                   -1
                 ],
                 "upperTiles": [
+                  163,
                   164,
                   165,
                   166,
-                  167,
-                  168
+                  167
                 ]
               },
               {
@@ -21130,11 +21880,11 @@
                   -1
                 ],
                 "upperTiles": [
+                  168,
                   169,
                   170,
                   171,
-                  172,
-                  173
+                  172
                 ]
               }
             ],
@@ -21179,10 +21929,10 @@
                   -1
                 ],
                 "upperTiles": [
+                  173,
                   174,
                   175,
-                  176,
-                  177
+                  176
                 ]
               },
               {
@@ -21193,16 +21943,16 @@
                   -1
                 ],
                 "upperTiles": [
+                  177,
                   178,
                   179,
-                  180,
-                  181
+                  180
                 ]
               }
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "노란 통제선('출입통제')과 적·청 경광등이 달린 헌터 협회 방호 바리케이드.",
+              "description": "범용 경고 삼각형('!')과 양방향 해저드 셰브론('<< ! >>') 및 황색 스트로브 경광등이 달린 헌터 협회 방호 바리케이드.",
               "placementRules": "",
               "tags": [
                 "hunter-gate",
@@ -21239,8 +21989,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  182,
-                  183
+                  181,
+                  182
                 ]
               },
               {
@@ -21249,8 +21999,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  184,
-                  185
+                  183,
+                  184
                 ]
               },
               {
@@ -21259,8 +22009,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  186,
-                  187
+                  185,
+                  186
                 ]
               }
             ],
@@ -21310,6 +22060,7 @@
                   -1
                 ],
                 "upperTiles": [
+                  187,
                   188,
                   189,
                   190,
@@ -21317,8 +22068,7 @@
                   192,
                   193,
                   194,
-                  195,
-                  196
+                  195
                 ]
               },
               {
@@ -21334,6 +22084,7 @@
                   -1
                 ],
                 "upperTiles": [
+                  196,
                   197,
                   198,
                   199,
@@ -21341,8 +22092,7 @@
                   201,
                   202,
                   203,
-                  204,
-                  205
+                  204
                 ]
               },
               {
@@ -21358,6 +22108,7 @@
                   -1
                 ],
                 "upperTiles": [
+                  205,
                   206,
                   207,
                   208,
@@ -21365,8 +22116,7 @@
                   210,
                   211,
                   212,
-                  213,
-                  214
+                  213
                 ]
               },
               {
@@ -21382,6 +22132,7 @@
                   -1
                 ],
                 "upperTiles": [
+                  214,
                   215,
                   216,
                   217,
@@ -21389,8 +22140,7 @@
                   219,
                   220,
                   221,
-                  222,
-                  223
+                  222
                 ]
               },
               {
@@ -21406,6 +22156,7 @@
                   -1
                 ],
                 "upperTiles": [
+                  223,
                   224,
                   225,
                   226,
@@ -21413,8 +22164,7 @@
                   228,
                   229,
                   230,
-                  231,
-                  232
+                  231
                 ]
               },
               {
@@ -21430,6 +22180,7 @@
                   -1
                 ],
                 "upperTiles": [
+                  232,
                   233,
                   234,
                   235,
@@ -21437,8 +22188,7 @@
                   237,
                   238,
                   239,
-                  240,
-                  241
+                  240
                 ]
               },
               {
@@ -21454,6 +22204,7 @@
                   -1
                 ],
                 "upperTiles": [
+                  241,
                   242,
                   243,
                   244,
@@ -21461,8 +22212,7 @@
                   246,
                   247,
                   248,
-                  249,
-                  250
+                  249
                 ]
               },
               {
@@ -21478,6 +22228,7 @@
                   -1
                 ],
                 "upperTiles": [
+                  250,
                   251,
                   252,
                   253,
@@ -21485,8 +22236,7 @@
                   255,
                   256,
                   257,
-                  258,
-                  259
+                  258
                 ]
               },
               {
@@ -21502,6 +22252,7 @@
                   -1
                 ],
                 "upperTiles": [
+                  259,
                   260,
                   261,
                   262,
@@ -21509,14 +22260,13 @@
                   264,
                   265,
                   266,
-                  267,
-                  268
+                  267
                 ]
               }
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "옥상 헬리패드와 푸른 통유리 커튼월, 황금 엠블럼 및 선명한 헌터협회 한글 간판과 회전문 로비를 갖춘 대한헌터협회 본부 청사.",
+              "description": "옥상 착륙 패드와 푸른 통유리 커튼월, 날개 달린 헌터 성배·교차 대검 문장 픽토그램 파시아 간판과 로비를 갖춘 헌터협회 본부 청사.",
               "placementRules": "",
               "tags": [
                 "hunter-gate",
@@ -21560,14 +22310,14 @@
                   -1
                 ],
                 "upperTiles": [
+                  268,
                   269,
                   270,
                   271,
                   272,
                   273,
                   274,
-                  275,
-                  276
+                  275
                 ]
               },
               {
@@ -21582,14 +22332,14 @@
                   -1
                 ],
                 "upperTiles": [
+                  276,
                   277,
                   278,
                   279,
                   280,
                   281,
                   282,
-                  283,
-                  284
+                  283
                 ]
               },
               {
@@ -21604,14 +22354,14 @@
                   -1
                 ],
                 "upperTiles": [
+                  284,
                   285,
                   286,
                   287,
                   288,
                   289,
                   290,
-                  291,
-                  292
+                  291
                 ]
               },
               {
@@ -21626,14 +22376,14 @@
                   -1
                 ],
                 "upperTiles": [
+                  292,
                   293,
                   294,
                   295,
                   296,
                   297,
                   298,
-                  299,
-                  300
+                  299
                 ]
               },
               {
@@ -21648,14 +22398,14 @@
                   -1
                 ],
                 "upperTiles": [
+                  300,
                   301,
                   302,
                   303,
                   304,
                   305,
                   306,
-                  307,
-                  308
+                  307
                 ]
               },
               {
@@ -21670,14 +22420,14 @@
                   -1
                 ],
                 "upperTiles": [
+                  308,
                   309,
                   310,
                   311,
                   312,
                   313,
                   314,
-                  315,
-                  316
+                  315
                 ]
               },
               {
@@ -21692,14 +22442,14 @@
                   -1
                 ],
                 "upperTiles": [
+                  316,
                   317,
                   318,
                   319,
                   320,
                   321,
                   322,
-                  323,
-                  324
+                  323
                 ]
               },
               {
@@ -21714,14 +22464,14 @@
                   -1
                 ],
                 "upperTiles": [
+                  324,
                   325,
                   326,
                   327,
                   328,
                   329,
                   330,
-                  331,
-                  332
+                  331
                 ]
               },
               {
@@ -21736,20 +22486,20 @@
                   -1
                 ],
                 "upperTiles": [
+                  332,
                   333,
                   334,
                   335,
                   336,
                   337,
                   338,
-                  339,
-                  340
+                  339
                 ]
               }
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "흑요 스틸 외벽과 청색 마력 네온 라인, 선명한 성진길드 한글 파시아 간판과 1층 아티팩트 갑옷 쇼윈도를 갖춘 S급 길드 사옥.",
+              "description": "흑요 스틸 외벽과 청색 마력 네온 라인, 왕관 황금 와이번·검장 메달리온 픽토그램 간판과 1층 아티팩트 갑옷 쇼윈도를 갖춘 S급 길드 사옥.",
               "placementRules": "",
               "tags": [
                 "hunter-gate",
@@ -21792,13 +22542,13 @@
                   -1
                 ],
                 "upperTiles": [
+                  340,
                   341,
                   342,
                   343,
                   344,
                   345,
-                  346,
-                  347
+                  346
                 ]
               },
               {
@@ -21812,13 +22562,13 @@
                   -1
                 ],
                 "upperTiles": [
+                  347,
                   348,
                   349,
                   350,
                   351,
                   352,
-                  353,
-                  354
+                  353
                 ]
               },
               {
@@ -21832,13 +22582,13 @@
                   -1
                 ],
                 "upperTiles": [
+                  354,
                   355,
                   356,
                   357,
                   358,
                   359,
-                  360,
-                  361
+                  360
                 ]
               },
               {
@@ -21852,13 +22602,13 @@
                   -1
                 ],
                 "upperTiles": [
+                  361,
                   362,
                   363,
                   364,
                   365,
                   366,
-                  367,
-                  368
+                  367
                 ]
               },
               {
@@ -21872,13 +22622,13 @@
                   -1
                 ],
                 "upperTiles": [
+                  368,
                   369,
                   370,
                   371,
                   372,
                   373,
-                  374,
-                  375
+                  374
                 ]
               },
               {
@@ -21892,13 +22642,13 @@
                   -1
                 ],
                 "upperTiles": [
+                  375,
                   376,
                   377,
                   378,
                   379,
                   380,
-                  381,
-                  382
+                  381
                 ]
               },
               {
@@ -21912,19 +22662,19 @@
                   -1
                 ],
                 "upperTiles": [
+                  382,
                   383,
                   384,
                   385,
                   386,
                   387,
-                  388,
-                  389
+                  388
                 ]
               }
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "고전 화강석 기둥과 현대 보안 유리, 천창 돔, 선명한 마석거래소 한글 간판과 푸른 마정석 쇼윈도를 갖춘 거래소.",
+              "description": "고전 화강석 기둥과 천창 돔, 시안 마정석 군집·황금 천칭 픽토그램 파시아 간판과 마정석 쇼윈도를 갖춘 감정·환전 거래소.",
               "placementRules": "",
               "tags": [
                 "hunter-gate",
@@ -21966,12 +22716,12 @@
                   -1
                 ],
                 "upperTiles": [
+                  389,
                   390,
                   391,
                   392,
                   393,
-                  394,
-                  395
+                  394
                 ]
               },
               {
@@ -21984,12 +22734,12 @@
                   -1
                 ],
                 "upperTiles": [
+                  395,
                   396,
                   397,
                   398,
                   399,
-                  400,
-                  401
+                  400
                 ]
               },
               {
@@ -22002,12 +22752,12 @@
                   -1
                 ],
                 "upperTiles": [
+                  401,
                   402,
                   403,
                   404,
                   405,
-                  406,
-                  407
+                  406
                 ]
               },
               {
@@ -22020,12 +22770,12 @@
                   -1
                 ],
                 "upperTiles": [
+                  407,
                   408,
                   409,
                   410,
                   411,
-                  412,
-                  413
+                  412
                 ]
               },
               {
@@ -22038,12 +22788,12 @@
                   -1
                 ],
                 "upperTiles": [
+                  413,
                   414,
                   415,
                   416,
                   417,
-                  418,
-                  419
+                  418
                 ]
               },
               {
@@ -22056,18 +22806,18 @@
                   -1
                 ],
                 "upperTiles": [
+                  419,
                   420,
                   421,
                   422,
                   423,
-                  424,
-                  425
+                  424
                 ]
               }
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "선명한 각성장비 한글 간판과 1층 발광 쇼윈도에 마검·방패·회복 포션이 진열된 각성자 전용 무구 상점.",
+              "description": "발광 룬 대검·카이트 실드 문장 픽토그램 간판과 1층 쇼윈도에 마검·방패·회복 포션이 진열된 각성자 전용 아티팩트 상점.",
               "placementRules": "",
               "tags": [
                 "hunter-gate",
@@ -22109,12 +22859,12 @@
                   -1
                 ],
                 "upperTiles": [
+                  425,
                   426,
                   427,
                   428,
                   429,
-                  430,
-                  431
+                  430
                 ]
               },
               {
@@ -22127,12 +22877,12 @@
                   -1
                 ],
                 "upperTiles": [
+                  431,
                   432,
                   433,
                   434,
                   435,
-                  436,
-                  437
+                  436
                 ]
               },
               {
@@ -22145,12 +22895,12 @@
                   -1
                 ],
                 "upperTiles": [
+                  437,
                   438,
                   439,
                   440,
                   441,
-                  442,
-                  443
+                  442
                 ]
               },
               {
@@ -22163,12 +22913,12 @@
                   -1
                 ],
                 "upperTiles": [
+                  443,
                   444,
                   445,
                   446,
                   447,
-                  448,
-                  449
+                  448
                 ]
               },
               {
@@ -22181,12 +22931,12 @@
                   -1
                 ],
                 "upperTiles": [
+                  449,
                   450,
                   451,
                   452,
                   453,
-                  454,
-                  455
+                  454
                 ]
               },
               {
@@ -22199,12 +22949,12 @@
                   -1
                 ],
                 "upperTiles": [
+                  455,
                   456,
                   457,
                   458,
                   459,
-                  460,
-                  461
+                  460
                 ]
               },
               {
@@ -22217,18 +22967,18 @@
                   -1
                 ],
                 "upperTiles": [
+                  461,
                   462,
                   463,
                   464,
                   465,
-                  466,
-                  467
+                  466
                 ]
               }
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "녹색·청록 마력 십자 마크와 선명한 치유센터 한글 간판, 회복 캡슐 포드와 응급 슬라이딩 입구를 갖춘 치료 센터.",
+              "description": "에메랄드·청록 의료 십자와 심전도(ECG) 파형 픽토그램 간판(적십자 무사용), 마력 회복 캡슐 포드와 슬라이딩 입구를 갖춘 치유 센터.",
               "placementRules": "",
               "tags": [
                 "hunter-gate",
@@ -22270,12 +23020,12 @@
                   -1
                 ],
                 "upperTiles": [
+                  467,
                   468,
                   469,
                   470,
                   471,
-                  -1,
-                  -1
+                  472
                 ]
               },
               {
@@ -22288,12 +23038,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  472,
                   473,
                   474,
                   475,
                   476,
-                  477
+                  477,
+                  478
                 ]
               },
               {
@@ -22306,12 +23056,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  478,
                   479,
                   480,
                   481,
                   482,
-                  483
+                  483,
+                  484
                 ]
               },
               {
@@ -22324,12 +23074,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  484,
                   485,
                   486,
                   487,
                   488,
-                  489
+                  489,
+                  490
                 ]
               },
               {
@@ -22342,18 +23092,18 @@
                   -1
                 ],
                 "upperTiles": [
-                  490,
                   491,
                   492,
                   493,
                   494,
-                  495
+                  495,
+                  496
                 ]
               }
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "옥상 위성 안테나와 센서 마스트, 장갑 격벽 철문, 홀로그램 작전 테이블이 놓인 천막을 갖춘 게이트 현장 지휘 전초기지.",
+              "description": "옥상 위성 안테나와 센서 마스트, 전술 레이더 조준선·교차 소총 방패 픽토그램 간판과 방폭 격벽 철문을 갖춘 현장 지휘 전초기지.",
               "placementRules": "",
               "tags": [
                 "hunter-gate",
@@ -22393,10 +23143,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  496,
                   497,
                   498,
-                  499
+                  499,
+                  500
                 ]
               },
               {
@@ -22407,10 +23157,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  500,
                   501,
                   502,
-                  503
+                  503,
+                  504
                 ]
               }
             ],
@@ -22454,9 +23204,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  504,
                   505,
-                  506
+                  506,
+                  507
                 ]
               },
               {
@@ -22466,9 +23216,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  507,
                   508,
-                  509
+                  509,
+                  510
                 ]
               },
               {
@@ -22478,9 +23228,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  510,
                   511,
-                  512
+                  512,
+                  513
                 ]
               },
               {
@@ -22490,9 +23240,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  513,
                   514,
-                  515
+                  515,
+                  516
                 ]
               }
             ],
@@ -22536,9 +23286,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  516,
                   517,
-                  518
+                  518,
+                  519
                 ]
               },
               {
@@ -22548,9 +23298,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  519,
                   520,
-                  521
+                  521,
+                  522
                 ]
               },
               {
@@ -22560,9 +23310,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  522,
                   523,
-                  524
+                  524,
+                  525
                 ]
               }
             ],
@@ -22607,9 +23357,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  525,
                   526,
-                  527
+                  527,
+                  528
                 ]
               },
               {
@@ -22619,9 +23369,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  528,
                   529,
-                  530
+                  530,
+                  531
                 ]
               }
             ],
@@ -22669,12 +23419,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  -1,
-                  531,
                   532,
                   533,
                   534,
-                  535
+                  535,
+                  536,
+                  537
                 ]
               },
               {
@@ -22687,12 +23437,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  536,
-                  537,
                   538,
                   539,
                   540,
-                  541
+                  541,
+                  542,
+                  543
                 ]
               },
               {
@@ -22705,12 +23455,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  542,
-                  543,
                   544,
                   545,
                   546,
-                  547
+                  547,
+                  548,
+                  549
                 ]
               },
               {
@@ -22723,12 +23473,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  548,
-                  549,
                   550,
                   551,
                   552,
-                  553
+                  553,
+                  554,
+                  555
                 ]
               },
               {
@@ -22741,12 +23491,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  554,
-                  555,
                   556,
                   557,
                   558,
-                  559
+                  559,
+                  560,
+                  561
                 ]
               },
               {
@@ -22759,12 +23509,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  560,
-                  561,
                   562,
                   563,
                   564,
-                  565
+                  565,
+                  566,
+                  567
                 ]
               }
             ],
@@ -22811,52 +23561,38 @@
                   -1
                 ],
                 "upperTiles": [
-                  566,
-                  567,
                   568,
-                  569
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  569,
                   570,
-                  571,
+                  571
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   572,
-                  573
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  573,
                   574,
-                  575,
+                  575
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   576,
-                  577
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  577,
                   578,
-                  579,
-                  580,
-                  581
+                  579
                 ]
               },
               {
@@ -22867,10 +23603,24 @@
                   -1
                 ],
                 "upperTiles": [
+                  580,
+                  581,
                   582,
-                  583,
+                  583
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   584,
-                  585
+                  585,
+                  586,
+                  587
                 ]
               }
             ],
@@ -22915,21 +23665,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  586,
-                  587,
-                  588
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  588,
                   589,
-                  590,
-                  591
+                  590
                 ]
               },
               {
@@ -22939,9 +23677,21 @@
                   -1
                 ],
                 "upperTiles": [
+                  591,
                   592,
-                  593,
-                  594
+                  593
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  594,
+                  595,
+                  596
                 ]
               }
             ],
@@ -22986,21 +23736,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  595,
-                  596,
-                  597
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  597,
                   598,
-                  599,
-                  600
+                  599
                 ]
               },
               {
@@ -23010,9 +23748,21 @@
                   -1
                 ],
                 "upperTiles": [
+                  600,
                   601,
-                  602,
-                  603
+                  602
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  603,
+                  604,
+                  605
                 ]
               }
             ],
@@ -23057,9 +23807,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  604,
-                  605,
-                  606
+                  606,
+                  607,
+                  608
                 ]
               },
               {
@@ -23069,9 +23819,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  607,
-                  608,
-                  609
+                  609,
+                  610,
+                  611
                 ]
               }
             ],
@@ -23116,38 +23866,24 @@
                   -1
                 ],
                 "upperTiles": [
-                  610,
-                  611,
                   612,
-                  613
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  613,
                   614,
-                  615,
+                  615
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   616,
-                  617
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  617,
                   618,
-                  619,
-                  620,
-                  621
+                  619
                 ]
               },
               {
@@ -23158,10 +23894,24 @@
                   -1
                 ],
                 "upperTiles": [
+                  620,
+                  621,
                   622,
-                  623,
+                  623
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   624,
-                  625
+                  625,
+                  626,
+                  627
                 ]
               }
             ],
@@ -23206,9 +23956,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  626,
-                  627,
-                  628
+                  628,
+                  629,
+                  630
                 ]
               },
               {
@@ -23218,9 +23968,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  629,
-                  630,
-                  631
+                  631,
+                  632,
+                  633
                 ]
               }
             ],
@@ -23265,21 +24015,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  632,
-                  633,
-                  634
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  634,
                   635,
-                  636,
-                  637
+                  636
                 ]
               },
               {
@@ -23289,9 +24027,21 @@
                   -1
                 ],
                 "upperTiles": [
+                  637,
                   638,
-                  639,
-                  640
+                  639
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  640,
+                  641,
+                  642
                 ]
               }
             ],
@@ -23337,38 +24087,24 @@
                   -1
                 ],
                 "upperTiles": [
-                  641,
-                  642,
                   643,
-                  644
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  644,
                   645,
-                  646,
+                  646
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   647,
-                  648
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  648,
                   649,
-                  650,
-                  651,
-                  652
+                  650
                 ]
               },
               {
@@ -23379,10 +24115,24 @@
                   -1
                 ],
                 "upperTiles": [
+                  651,
+                  652,
                   653,
-                  654,
+                  654
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   655,
-                  656
+                  656,
+                  657,
+                  658
                 ]
               }
             ],
@@ -23426,16 +24176,6 @@
                   -1
                 ],
                 "upperTiles": [
-                  657,
-                  658
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   659,
                   660
                 ]
@@ -23448,6 +24188,16 @@
                 "upperTiles": [
                   661,
                   662
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  663,
+                  664
                 ]
               }
             ],
@@ -23492,9 +24242,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  663,
-                  664,
-                  665
+                  665,
+                  666,
+                  667
                 ]
               },
               {
@@ -23504,9 +24254,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  666,
-                  667,
-                  668
+                  668,
+                  669,
+                  670
                 ]
               }
             ],
@@ -23546,50 +24296,50 @@
             "rows": [
               {
                 "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  669,
-                  670,
                   671,
                   672,
-                  673
-                ]
-              },
-              {
-                "tiles": [
+                  673,
+                  674,
+                  675
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
-                  674,
-                  675,
+                ]
+              },
+              {
+                "tiles": [
                   676,
                   677,
-                  678
-                ]
-              },
-              {
-                "tiles": [
+                  678,
+                  679,
+                  680
+                ],
+                "upperTiles": [
                   -1,
                   -1,
                   -1,
                   -1,
                   -1
-                ],
-                "upperTiles": [
-                  679,
-                  680,
+                ]
+              },
+              {
+                "tiles": [
                   681,
                   682,
-                  683
+                  683,
+                  684,
+                  685
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
                 ]
               }
             ],
@@ -23609,7 +24359,7 @@
               ],
               "role": "prop",
               "repeatability": "fixed",
-              "layerHome": "upper",
+              "layerHome": "lower",
               "origin": "ai",
               "confidence": "high",
               "snap": "floor",
@@ -23635,24 +24385,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  684,
-                  685,
                   686,
-                  687
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  687,
                   688,
-                  689,
-                  690,
-                  691
+                  689
                 ]
               },
               {
@@ -23663,10 +24399,24 @@
                   -1
                 ],
                 "upperTiles": [
+                  690,
+                  691,
                   692,
-                  693,
+                  693
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   694,
-                  695
+                  695,
+                  696,
+                  697
                 ]
               }
             ],
@@ -23712,24 +24462,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  696,
-                  697,
                   698,
-                  699
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  699,
                   700,
-                  701,
-                  702,
-                  703
+                  701
                 ]
               },
               {
@@ -23740,10 +24476,24 @@
                   -1
                 ],
                 "upperTiles": [
+                  702,
+                  703,
                   704,
-                  705,
+                  705
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   706,
-                  707
+                  707,
+                  708,
+                  709
                 ]
               }
             ],
@@ -23789,24 +24539,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  -1,
-                  708,
-                  709,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   710,
                   711,
                   712,
-                  713
+                  -1
                 ]
               },
               {
@@ -23817,10 +24553,10 @@
                   -1
                 ],
                 "upperTiles": [
+                  713,
                   714,
                   715,
-                  716,
-                  717
+                  716
                 ]
               },
               {
@@ -23831,10 +24567,24 @@
                   -1
                 ],
                 "upperTiles": [
+                  717,
                   718,
                   719,
-                  720,
-                  721
+                  720
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  721,
+                  722,
+                  723,
+                  724
                 ]
               }
             ],
@@ -23881,27 +24631,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  722,
-                  723,
-                  724,
                   725,
-                  726
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  726,
                   727,
                   728,
-                  729,
-                  730,
-                  731
+                  729
                 ]
               },
               {
@@ -23913,11 +24647,27 @@
                   -1
                 ],
                 "upperTiles": [
+                  730,
+                  731,
                   732,
                   733,
-                  734,
+                  734
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
                   735,
-                  736
+                  736,
+                  737,
+                  738,
+                  739
                 ]
               }
             ],
@@ -23963,24 +24713,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  -1,
-                  737,
-                  738,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  739,
                   740,
                   741,
-                  742
+                  742,
+                  743
                 ]
               },
               {
@@ -23991,10 +24727,24 @@
                   -1
                 ],
                 "upperTiles": [
-                  743,
                   744,
                   745,
-                  746
+                  746,
+                  747
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  748,
+                  749,
+                  750,
+                  751
                 ]
               }
             ],
@@ -24040,24 +24790,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  747,
-                  748,
-                  749,
-                  750
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  751,
                   752,
                   753,
-                  754
+                  754,
+                  755
                 ]
               },
               {
@@ -24068,10 +24804,24 @@
                   -1
                 ],
                 "upperTiles": [
-                  755,
                   756,
                   757,
-                  758
+                  758,
+                  759
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  760,
+                  761,
+                  762,
+                  763
                 ]
               }
             ],
@@ -24117,33 +24867,33 @@
                   -1
                 ],
                 "upperTiles": [
-                  759,
-                  760,
-                  761
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  762,
-                  763,
-                  764
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  764,
                   765,
-                  766,
-                  767
+                  766
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  767,
+                  768,
+                  769
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  770,
+                  771,
+                  772
                 ]
               }
             ],
@@ -24189,24 +24939,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  768,
-                  769,
-                  770,
-                  771
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  772,
                   773,
                   774,
-                  775
+                  775,
+                  776
                 ]
               },
               {
@@ -24217,10 +24953,24 @@
                   -1
                 ],
                 "upperTiles": [
-                  776,
                   777,
                   778,
-                  779
+                  779,
+                  780
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  781,
+                  782,
+                  783,
+                  784
                 ]
               }
             ],
@@ -24266,10 +25016,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  780,
-                  781,
-                  782,
-                  783
+                  785,
+                  786,
+                  787,
+                  788
                 ]
               },
               {
@@ -24280,10 +25030,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  784,
-                  785,
-                  786,
-                  787
+                  789,
+                  790,
+                  791,
+                  792
                 ]
               }
             ],
@@ -24328,33 +25078,33 @@
                   -1
                 ],
                 "upperTiles": [
-                  788,
-                  789,
-                  790
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  791,
-                  792,
-                  793
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  793,
                   794,
-                  795,
-                  796
+                  795
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  796,
+                  797,
+                  798
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  799,
+                  800,
+                  801
                 ]
               }
             ],
@@ -24398,8 +25148,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  797,
-                  798
+                  802,
+                  803
                 ]
               },
               {
@@ -24408,8 +25158,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  799,
-                  800
+                  804,
+                  805
                 ]
               },
               {
@@ -24418,8 +25168,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  801,
-                  802
+                  806,
+                  807
                 ]
               }
             ],
@@ -24465,10 +25215,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  803,
-                  804,
-                  805,
-                  806
+                  808,
+                  809,
+                  810,
+                  811
                 ]
               },
               {
@@ -24479,10 +25229,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  807,
-                  808,
-                  809,
-                  810
+                  812,
+                  813,
+                  814,
+                  815
                 ]
               }
             ],
@@ -24511,24 +25261,316 @@
                 "dy": 1
               }
             }
+          },
+          {
+            "id": "hg-sign-ko-assoc-hq",
+            "kind": "section",
+            "name": "헌터협회 한글 간판 (오버레이)",
+            "width": 5,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  816,
+                  817,
+                  818,
+                  819,
+                  820
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "대한헌터협회 본부 청사 픽토그램 본체의 sign 슬롯(dx=2, dy=6, 5x1)에 덧씌우는 한국어('헌터협회' + 황금 날개 성배 문장) 간판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "hunter-gate",
+                "간판",
+                "한국어",
+                "헌터협회",
+                "본부",
+                "헌터협회 한글 간판 (오버레이)",
+                "hg-sign-ko-assoc-hq"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "hg-sign-ko-guild-tower",
+            "kind": "section",
+            "name": "발할라길드 한글 간판 (오버레이)",
+            "width": 4,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  821,
+                  822,
+                  823,
+                  824
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "대형 S급 길드 사옥 픽토그램 본체의 sign 슬롯(dx=2, dy=6, 4x1)에 덧씌우는 한국어('발할라길드') 흑요 스틸·청색 네온 간판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "hunter-gate",
+                "간판",
+                "한국어",
+                "길드",
+                "발할라길드",
+                "발할라길드 한글 간판 (오버레이)",
+                "hg-sign-ko-guild-tower"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "hg-sign-ko-mana-exchange",
+            "kind": "section",
+            "name": "마정석거래소 한글 간판 (오버레이)",
+            "width": 5,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  825,
+                  826,
+                  827,
+                  828,
+                  829
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "마정석 감정·환전 거래소 픽토그램 본체의 sign 슬롯(dx=1, dy=4, 5x1)에 덧씌우는 한국어('마정석거래소') 황금 테두리 간판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "hunter-gate",
+                "간판",
+                "한국어",
+                "거래소",
+                "마정석거래소",
+                "마정석거래소 한글 간판 (오버레이)",
+                "hg-sign-ko-mana-exchange"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "hg-sign-ko-artifact-shop",
+            "kind": "section",
+            "name": "아티팩트상점 한글 간판 (오버레이)",
+            "width": 4,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  830,
+                  831,
+                  832,
+                  833
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "각성자 전용 무구·포션 상점 픽토그램 본체의 sign 슬롯(dx=1, dy=3, 4x1)에 덧씌우는 한국어('아티팩트상점') 파시아 간판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "hunter-gate",
+                "간판",
+                "한국어",
+                "상점",
+                "아티팩트상점",
+                "아티팩트상점 한글 간판 (오버레이)",
+                "hg-sign-ko-artifact-shop"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "hg-sign-ko-awakening-clinic",
+            "kind": "section",
+            "name": "각성치유센터 한글 간판 (오버레이)",
+            "width": 4,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  834,
+                  835,
+                  836,
+                  837
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "이능력 치료·마력 회복 센터 픽토그램 본체의 sign 슬롯(dx=1, dy=4, 4x1)에 덧씌우는 한국어('각성치유센터' + 에메랄드 의료 십자, 적십자 무사용) 간판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "hunter-gate",
+                "간판",
+                "한국어",
+                "병원",
+                "각성치유센터",
+                "각성치유센터 한글 간판 (오버레이)",
+                "hg-sign-ko-awakening-clinic"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "hg-sign-ko-raid-outpost",
+            "kind": "section",
+            "name": "전초기지 한글 간판 (오버레이)",
+            "width": 4,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  838,
+                  839,
+                  840,
+                  841
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "게이트 앞 현장 지휘 컨테이너 전초기지 픽토그램 본체의 sign 슬롯(dx=1, dy=2, 4x1)에 덧씌우는 한국어('전초기지' + 전술 레이더 조준선) 간판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "hunter-gate",
+                "간판",
+                "한국어",
+                "벙커",
+                "전초기지",
+                "전초기지 한글 간판 (오버레이)",
+                "hg-sign-ko-raid-outpost"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 0
+              }
+            }
           }
         ]
       }
     }
   },
   "previews": [
-    "ceabbd89f305ca15b8ddabb8c712f8112ab0de76192042e2962ced9dc904d784"
+    "b07cb197b3036321b0eddf6e4b1164601fcfc29047bc6c62fb4e116163aa0049"
   ],
   "blobs": [
     {
-      "sha256": "9a469935be017837cccf1f826962aa615633a286faff7af4508684a01a9e4dda",
+      "sha256": "8cf7b4ae7c0c430005f81c46739baf1de6f2ea2c57bd7b48bc8d423d914e3b4b",
       "mime": "image/png",
-      "bytes": 70027
+      "bytes": 122556
     },
     {
-      "sha256": "ceabbd89f305ca15b8ddabb8c712f8112ab0de76192042e2962ced9dc904d784",
+      "sha256": "b07cb197b3036321b0eddf6e4b1164601fcfc29047bc6c62fb4e116163aa0049",
       "mime": "image/png",
-      "bytes": 86574
+      "bytes": 146625
     }
   ]
 }

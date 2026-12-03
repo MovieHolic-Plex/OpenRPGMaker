@@ -82,7 +82,7 @@ export function describeNote(d: ImagePlanDescription): string {
   // 넘치면 끝을 자르지 않고 랜드마크를 뒤에서부터 덜어 낸다(규칙 문장·분위기 줄이 잘려 나갔다)
   const build = (marks: ImagePlanDescription["landmarks"]) => [
     `도안의 아이디어(꼭 살릴 것): ${d.mustKeep.map((m, i) => `${i + 1}. ${m}`).join(" ")}`,
-    marks.length ? `랜드마크 생김새: ${marks.map((l) => `${l.name}(${[l.look, l.where].filter(Boolean).join(" · ")})`).join(" / ")} — 칸 배치의 랜드마크(A~Z)와 같은 것이면 그 랜드마크를 이 생김새로 짓고, 칸 배치에 없는 것만 따로 놓는다. 칩셋에 맞는 조각이 없으면 비슷한 것으로 때우지 않고 generate_missing_object 로 만든다(물건마다 한 번).` : "",
+    marks.length ? `랜드마크 생김새: ${marks.map((l) => `${l.name}(${[l.look, l.where].filter(Boolean).join(" · ")})`).join(" / ")} — 칸 배치의 랜드마크(A~Z)와 같은 것이면 그 랜드마크를 이 생김새로 짓고, 칸 배치에 없는 것만 따로 놓는다. 칩셋에 맞는 조각이 없으면 store_search 로 스토어를 확인하거나 가장 가까운 기존 기물로 대안을 두고 보고한다.` : "",
     d.mood || d.materials ? `분위기·재질: ${[d.mood, d.materials].filter(Boolean).join(" / ")}` : "",
   ].filter(Boolean).join("\n");
   let n = d.landmarks.length;
@@ -237,7 +237,7 @@ function planBuildNote(plan: PlanCode): string {
   return [
     `읽은 칸 도면(${plan.cols}×${plan.rows}, 구역 ${plan.zones.length}·길 ${plan.paths.length}·물건 ${plan.objects.length}): 이 장소는 build_from_plan 한 번으로 짓는다(인자 없이, name 만). 도면의 구역·길·물건 칸이 그대로 맵이 된다 — 같은 장소를 author_dungeon·author_beodeul_town·author_forest_route·build_hand_interior_room 으로 다시 짓지 않는다.`,
     `구역(무엇을 담나): ${planSummary(plan)}`,
-    "지은 뒤 data.missing 에 나온 도안 물건은 비슷한 것으로 때우지 말고 generate_missing_object 로 만든다(물건마다 한 번, base 는 그 칸). build_from_plan 이 거절되면(도면을 규칙에 맞추지 못함) 그때만 평소 빌더로 짓고 보고에 «도면 대신 빌더»라고 적는다.",
+    "지은 뒤 data.missing 에 나온 도안 물건은 store_search 로 스토어를 확인하거나 가장 가까운 기존 기물로 채우고 보고한다. build_from_plan 이 거절되면(도면을 규칙에 맞추지 못함) 그때만 평소 빌더로 짓고 보고에 «도면 대신 빌더»라고 적는다.",
   ].join("\n");
 }
 
@@ -246,7 +246,7 @@ function cellBuildNote(subject: WidenSubject, cells: CellMap): string {
   const foot = village ? landmarkFootprints(cells, Number(village.width), Number(village.height)) : cells.landmarks.map((l) => ({ ...l, label: l.label ?? l.kind }));
   const marks = foot.map((l) => `${l.id}=${l.label}[${l.kind}] (${l.x},${l.y}) ${l.w}×${l.h}칸`).join(" · ");
   const markLine = marks
-    ? ` 도안의 랜드마크(${village ? "맵 칸 좌표" : "도안 칸 좌표"} — 빠짐없이 그 자리에 짓는다): ${marks}. 지은 뒤 랜드마크마다 list_spatial_designs({kind:"object", query}) 로 맞는 조각을 찾아 stamp_object 로 그 자리에 찍는다. 맞는 것이 없으면 비슷한 것으로 때우지 않고 generate_missing_object 로 만든다(물건마다 한 번, base 는 그 자리의 발밑 줄).`
+    ? ` 도안의 랜드마크(${village ? "맵 칸 좌표" : "도안 칸 좌표"} — 빠짐없이 그 자리에 짓는다): ${marks}. 지은 뒤 랜드마크마다 list_spatial_designs({kind:"object", query}) 로 맞는 조각을 찾아 stamp_object 로 그 자리에 찍는다. 맞는 것이 없으면 store_search 로 스토어를 확인하거나 가장 가까운 기존 기물로 대안을 두고 보고한다.`
     : "";
   if (village) {
     const a = village;
@@ -260,7 +260,7 @@ function cellBuildNote(subject: WidenSubject, cells: CellMap): string {
     // 던전·성 랜드마크는 도안 칸 좌표가 아니라 방 id + 방 안 칸으로(방이 배율·줄 내림으로 옮겨지므로)
     const spots = plan.landmarkSpots.map((s) => { const l = cells.landmarks.find((m) => m.id === s.id)!; return `${s.id}=${l.label ?? l.kind}[${l.kind}] 방 ${s.room} 안 (${s.dx},${s.dy}) ${s.w}×${s.h}칸`; }).join(" · ");
     const roomMarks = spots
-      ? ` 도안의 랜드마크(방 id 와 그 방 바닥 왼쪽 위에서 떨어진 칸 — 지은 뒤 그 방 자리를 읽어 더해 찍는다): ${spots}. 랜드마크마다 list_spatial_designs({kind:"object", query}) 로 맞는 조각을 찾아 stamp_object 로 찍고, 맞는 것이 없으면 비슷한 것으로 때우지 않고 generate_missing_object 로 만든다.`
+      ? ` 도안의 랜드마크(방 id 와 그 방 바닥 왼쪽 위에서 떨어진 칸 — 지은 뒤 그 방 자리를 읽어 더해 찍는다): ${spots}. 랜드마크마다 list_spatial_designs({kind:"object", query}) 로 맞는 조각을 찾아 stamp_object 로 찍고, 맞는 것이 없으면 store_search 로 스토어를 확인하거나 가장 가까운 기존 기물로 대안을 두고 보고한다.`
       : "";
     // 방 밖(통로·작은 방·12개 상한으로 빠진 방)에 있는 랜드마크는 도안 칸 좌표로라도 남긴다(AMEND2 5)
     const loose = cells.landmarks.filter((m) => !plan.landmarkSpots.some((s) => s.id === m.id));

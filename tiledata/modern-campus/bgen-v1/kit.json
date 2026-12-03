@@ -1,0 +1,1311 @@
+{
+  "kitId": "modern-campus-bgen-v1",
+  "title": "현대 캠퍼스(modern_campus) 대학교 랜드마크 조립형 중·대형(L·XL) 건축 키트 v1",
+  "summary": "Modular 3/4 collegiate ivy-stone & modern research campus building kit (32 parts, 6 multi-topology L/XL landmarks)",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/building-gen/palettes/fable-city.json",
+  "tags": [
+    "modern-campus",
+    "university",
+    "collegiate",
+    "observatory",
+    "modular",
+    "3/4",
+    "building-gen"
+  ],
+  "partsDir": "parts",
+  "assembledDir": "assembled",
+  "parts": [
+    {
+      "id": "ca_deck_nw",
+      "name": "캠퍼스 평옥상 북서 모서리",
+      "file": "ca_deck_nw.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "ca_deck_n",
+      "name": "캠퍼스 평옥상 북측 파라펫",
+      "file": "ca_deck_n.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "ca_deck_ne",
+      "name": "캠퍼스 평옥상 북동 모서리",
+      "file": "ca_deck_ne.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "ca_deck_w",
+      "name": "캠퍼스 평옥상 서측 파라펫",
+      "file": "ca_deck_w.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "ca_deck_c",
+      "name": "캠퍼스 판석 평옥상 상판",
+      "file": "ca_deck_c.png",
+      "role": "deck_fill",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "ca_deck_e",
+      "name": "캠퍼스 평옥상 동측 파라펫",
+      "file": "ca_deck_e.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "ca_deck_sw",
+      "name": "캠퍼스 평옥상 남서 모서리",
+      "file": "ca_deck_sw.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "ca_deck_s",
+      "name": "캠퍼스 평옥상 남측 목재·석재 코니스",
+      "file": "ca_deck_s.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "ca_deck_se",
+      "name": "캠퍼스 평옥상 남동 모서리",
+      "file": "ca_deck_se.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "ca_roof_acad_l",
+      "name": "대학 테라코타 우진각 지붕 좌측",
+      "file": "ca_roof_acad_l.png",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 24
+    },
+    {
+      "id": "ca_roof_acad_mA",
+      "name": "대학 테라코타 지붕 중앙 A",
+      "file": "ca_roof_acad_mA.png",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3
+    },
+    {
+      "id": "ca_roof_acad_mB",
+      "name": "대학 다락 도머창 지붕 중앙 B",
+      "file": "ca_roof_acad_mB.png",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3
+    },
+    {
+      "id": "ca_roof_acad_r",
+      "name": "대학 테라코타 우진각 지붕 우측",
+      "file": "ca_roof_acad_r.png",
+      "role": "roof_right",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 24
+    },
+    {
+      "id": "ca_gable_valley_4w",
+      "name": "대학 테라코타 4칸 박공 골연결",
+      "file": "ca_gable_valley_4w.png",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 2
+    },
+    {
+      "id": "ca_gable_front_4w",
+      "name": "대학 석조·적벽돌 4칸 박공 정면",
+      "file": "ca_gable_front_4w.png",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2
+    },
+    {
+      "id": "ca_wall_ivybrick_mA",
+      "name": "대학 적벽돌·석조 아치창 외벽 A",
+      "file": "ca_wall_ivybrick_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "ca_wall_ivybrick_mB",
+      "name": "대학 아이비 담쟁이 적벽돌 외벽 B",
+      "file": "ca_wall_ivybrick_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "ca_wall_curtain_mA",
+      "name": "중앙도서관 목재루버·열람실 커튼월 A",
+      "file": "ca_wall_curtain_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "ca_wall_curtain_mB",
+      "name": "이공학관·학생회관 통유리 커튼월 B",
+      "file": "ca_wall_curtain_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "ca_wall_upper_r",
+      "name": "상층 우측 3/4 화강암 퀘인 모서리 외벽",
+      "file": "ca_wall_upper_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "ca_wall_1f_mA",
+      "name": "1층 대학 적벽돌·화강암 기단 외벽 A",
+      "file": "ca_wall_1f_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "ca_wall_1f_mB",
+      "name": "1층 학생회관·도서관 목재·유리 접지 외벽 B",
+      "file": "ca_wall_1f_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "ca_wall_1f_r",
+      "name": "1층 우측 3/4 화강암 퀘인 접지 모서리 외벽",
+      "file": "ca_wall_1f_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "ca_portal_founders_arch",
+      "name": "대학본관·법학관 4칸 고딕 석조 대아치문",
+      "file": "ca_portal_founders_arch.png",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "ca_portal_union_canopy",
+      "name": "학생회관·도서관 6칸 목재·통유리 아트리움 포털",
+      "file": "ca_portal_union_canopy.png",
+      "role": "canopy_portal",
+      "w": 6,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "ca_porch_stone_m",
+      "name": "캠퍼스 화강암·판석 포치 데크",
+      "file": "ca_porch_stone_m.png",
+      "role": "porch_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "ca_col_collegiate_4h",
+      "name": "전경 무절단 대학 화강암 통기둥 4칸",
+      "file": "ca_col_collegiate_4h.png",
+      "role": "porch_column",
+      "w": 1,
+      "h": 4,
+      "minShaftPx": 46
+    },
+    {
+      "id": "ca_stair_campus_4w",
+      "name": "대학 화강암 오버바이트 노천 대계단 4칸",
+      "file": "ca_stair_campus_4w.png",
+      "role": "terrace_stair",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "ca_skybridge_library_2f",
+      "name": "2층 도서관·이공학관 유리 연결브리지",
+      "file": "ca_skybridge_library_2f.png",
+      "role": "skybridge",
+      "w": 4,
+      "h": 3
+    },
+    {
+      "id": "ca_cloister_arcade_4w",
+      "name": "1층 사각중정 고딕 아케이드 회랑 4칸",
+      "file": "ca_cloister_arcade_4w.png",
+      "role": "piloti_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "ca_crown_clock_spire",
+      "name": "3/4 대학본관 사모 시계탑 크라운",
+      "file": "ca_crown_clock_spire.png",
+      "role": "crown",
+      "w": 4,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 12
+    },
+    {
+      "id": "ca_tower_observatory_dome",
+      "name": "3/4 회전 구리돔·관측 회랑 대학천문탑 상부",
+      "file": "ca_tower_observatory_dome.png",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "radial_34",
+      "minEllipseSagPx": 12,
+      "minEllipseRatio": 0.45
+    }
+  ],
+  "compounds": [
+    {
+      "id": "ca-bgen-university-founders-hall",
+      "name": "대학교 본관 시계탑 석조전",
+      "topology": "cruciform_portico",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 11,
+      "door": {
+        "dx": 7,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 6,
+        "dy": 5,
+        "w": 4,
+        "h": 1
+      },
+      "labels": {
+        "ko": "대학본관",
+        "en": "FOUNDERS HALL",
+        "ja": "大学本館",
+        "zh": "大学本馆"
+      },
+      "tags": [
+        "modern-campus",
+        "university",
+        "founders-hall",
+        "clock-tower",
+        "ivy-brick"
+      ],
+      "description": "아이비 담쟁이가 감싼 적벽돌·화강암 본관과 테라코타 우진각 지붕, 중앙 돌출 문장 박공 포티코·화강암 통기둥·사모 시계탑을 갖춘 대학교 본관 석조전",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 16,
+          "left": "ca_roof_acad_l",
+          "mids": [
+            "ca_roof_acad_mA",
+            "ca_roof_acad_mB",
+            "ca_roof_acad_mA"
+          ],
+          "right": "ca_roof_acad_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 16,
+          "left": "ca_wall_ivybrick_mB",
+          "mids": [
+            "ca_wall_ivybrick_mA",
+            "ca_wall_ivybrick_mB"
+          ],
+          "right": "ca_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "ca_wall_1f_mA",
+          "mids": [
+            "ca_wall_1f_mA"
+          ],
+          "right": "ca_wall_1f_mA"
+        },
+        {
+          "part": "ca_cloister_arcade_4w",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "macro": "wall_span",
+          "x": 14,
+          "y": 6,
+          "w": 2,
+          "left": "ca_wall_1f_mA",
+          "mids": [],
+          "right": "ca_wall_1f_r"
+        },
+        {
+          "part": "ca_gable_valley_4w",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "part": "ca_crown_clock_spire",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "ca_gable_front_4w",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "ca_portal_founders_arch",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "macro": "porch_span",
+          "x": 6,
+          "y": 8,
+          "w": 4,
+          "left": "ca_porch_stone_m",
+          "mids": [
+            "ca_porch_stone_m"
+          ],
+          "right": "ca_porch_stone_m",
+          "stairPart": "ca_stair_campus_4w",
+          "stairDx": 0,
+          "stairDy": 1
+        },
+        {
+          "part": "ca_col_collegiate_4h",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "ca_col_collegiate_4h",
+          "x": 9,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "ca-bgen-science-library-skybridge",
+      "name": "중앙도서관·이공학관 연결동",
+      "topology": "skybridge_twin",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 1,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 0,
+        "dy": 7,
+        "w": 4,
+        "h": 1
+      },
+      "labels": {
+        "ko": "학술도서관",
+        "en": "LIBRARY",
+        "ja": "学術図書館",
+        "zh": "学术图书馆"
+      },
+      "passableCells": [
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "tags": [
+        "modern-campus",
+        "library",
+        "science-hall",
+        "skybridge",
+        "twin"
+      ],
+      "description": "1층 캠퍼스 산책로를 관통시키고 2층 목재루버 유리 학습 브리지로 중앙학술도서관동과 이공학관동을 이은 복합 학술동",
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "ca_deck_nw",
+          "n": [
+            "ca_deck_n"
+          ],
+          "ne": "ca_deck_ne",
+          "w_edge": [
+            "ca_deck_w"
+          ],
+          "center": [
+            "ca_deck_c"
+          ],
+          "e_edge": [
+            "ca_deck_e"
+          ],
+          "sw": "ca_deck_sw",
+          "s": [
+            "ca_deck_s"
+          ],
+          "se": "ca_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "ca_wall_curtain_mA",
+          "mids": [
+            "ca_wall_curtain_mA",
+            "ca_wall_curtain_mB"
+          ],
+          "right": "ca_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "ca_wall_curtain_mA",
+          "mids": [
+            "ca_wall_curtain_mB",
+            "ca_wall_curtain_mA"
+          ],
+          "right": "ca_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "ca_wall_curtain_mA",
+          "mids": [
+            "ca_wall_curtain_mA",
+            "ca_wall_curtain_mB"
+          ],
+          "right": "ca_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "ca_wall_1f_mB",
+          "mids": [
+            "ca_wall_1f_mB"
+          ],
+          "right": "ca_wall_1f_r"
+        },
+        {
+          "part": "ca_portal_founders_arch",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 2,
+          "w": 5,
+          "h": 2,
+          "nw": "ca_deck_nw",
+          "n": [
+            "ca_deck_n"
+          ],
+          "ne": "ca_deck_ne",
+          "w_edge": [
+            "ca_deck_w"
+          ],
+          "center": [
+            "ca_deck_c"
+          ],
+          "e_edge": [
+            "ca_deck_e"
+          ],
+          "sw": "ca_deck_sw",
+          "s": [
+            "ca_deck_s"
+          ],
+          "se": "ca_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 5,
+          "left": "ca_wall_curtain_mB",
+          "mids": [
+            "ca_wall_curtain_mA",
+            "ca_wall_curtain_mB"
+          ],
+          "right": "ca_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 5,
+          "left": "ca_wall_ivybrick_mA",
+          "mids": [
+            "ca_wall_curtain_mB",
+            "ca_wall_ivybrick_mB"
+          ],
+          "right": "ca_wall_upper_r"
+        },
+        {
+          "part": "ca_cloister_arcade_4w",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "ca_wall_1f_r",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "ca_skybridge_library_2f",
+          "x": 5,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "ca-bgen-student-union-canopy",
+      "name": "학생회관·대강당 아트리움",
+      "topology": "canopy_annex",
+      "tier": "large",
+      "w": 12,
+      "h": 9,
+      "door": {
+        "dx": 5,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 3,
+        "w": 4,
+        "h": 1
+      },
+      "labels": {
+        "ko": "학생회관",
+        "en": "STUDENT UNION",
+        "ja": "学生会館",
+        "zh": "学生会馆"
+      },
+      "tags": [
+        "modern-campus",
+        "student-union",
+        "auditorium",
+        "canopy",
+        "atrium"
+      ],
+      "description": "남향 돌출 캐노피 기둥 회랑과 2층고 목재·통유리 학생 아트리움 로비, 평옥상 테라스를 갖춘 학생회관·대강당",
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 2,
+          "nw": "ca_deck_nw",
+          "n": [
+            "ca_deck_n"
+          ],
+          "ne": "ca_deck_ne",
+          "w_edge": [
+            "ca_deck_w"
+          ],
+          "center": [
+            "ca_deck_c"
+          ],
+          "e_edge": [
+            "ca_deck_e"
+          ],
+          "sw": "ca_deck_sw",
+          "s": [
+            "ca_deck_s"
+          ],
+          "se": "ca_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "ca_wall_curtain_mA",
+          "mids": [
+            "ca_wall_curtain_mB",
+            "ca_wall_curtain_mA"
+          ],
+          "right": "ca_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "left": "ca_wall_1f_mB",
+          "mids": [
+            "ca_wall_1f_mB"
+          ],
+          "right": "ca_wall_1f_mB"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 3,
+          "left": "ca_wall_1f_mB",
+          "mids": [
+            "ca_wall_1f_mB"
+          ],
+          "right": "ca_wall_1f_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 1,
+          "w": 6,
+          "h": 2,
+          "nw": "ca_deck_nw",
+          "n": [
+            "ca_deck_n"
+          ],
+          "ne": "ca_deck_ne",
+          "w_edge": [
+            "ca_deck_w"
+          ],
+          "center": [
+            "ca_deck_c"
+          ],
+          "e_edge": [
+            "ca_deck_e"
+          ],
+          "sw": "ca_deck_sw",
+          "s": [
+            "ca_deck_s"
+          ],
+          "se": "ca_deck_se"
+        },
+        {
+          "part": "ca_portal_union_canopy",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "macro": "porch_span",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "left": "ca_porch_stone_m",
+          "mids": [
+            "ca_porch_stone_m"
+          ],
+          "right": "ca_porch_stone_m",
+          "stairPart": "ca_stair_campus_4w",
+          "stairDx": 1,
+          "stairDy": 1
+        },
+        {
+          "part": "ca_col_collegiate_4h",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "ca_col_collegiate_4h",
+          "x": 8,
+          "y": 3
+        }
+      ]
+    },
+    {
+      "id": "ca-bgen-quadrangle-dorm-cloister",
+      "name": "기숙사 사각 중정 하우스",
+      "topology": "cloister_quad",
+      "tier": "large",
+      "w": 12,
+      "h": 10,
+      "door": {
+        "dx": 5,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 3,
+        "w": 4,
+        "h": 1
+      },
+      "labels": {
+        "ko": "중정기숙사",
+        "en": "QUAD DORM",
+        "ja": "中庭学生寮",
+        "zh": "庭院宿舍"
+      },
+      "passableCells": [
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "tags": [
+        "modern-campus",
+        "dormitory",
+        "quadrangle",
+        "cloister",
+        "courtyard"
+      ],
+      "description": "북측 사감·식당 본관과 동·서 대칭 박공 기숙사동, 남측 고딕 아케이드 회랑이 4×2 잔디 중정 안뜰을 ㅁ자로 감싸는 대학 기숙사 하우스",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "ca_roof_acad_l",
+          "mids": [
+            "ca_roof_acad_mB",
+            "ca_roof_acad_mA",
+            "ca_roof_acad_mA",
+            "ca_roof_acad_mB"
+          ],
+          "right": "ca_roof_acad_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "ca_wall_1f_mA",
+          "mids": [
+            "ca_wall_1f_mA"
+          ],
+          "right": "ca_wall_1f_r"
+        },
+        {
+          "part": "ca_portal_founders_arch",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "ca_gable_valley_4w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "ca_gable_front_4w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "ca_wall_ivybrick_mB",
+          "mids": [
+            "ca_wall_ivybrick_mA"
+          ],
+          "right": "ca_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "ca_wall_1f_mA",
+          "mids": [
+            "ca_wall_1f_mA"
+          ],
+          "right": "ca_wall_1f_r"
+        },
+        {
+          "part": "ca_gable_valley_4w",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "ca_gable_front_4w",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "left": "ca_wall_ivybrick_mA",
+          "mids": [
+            "ca_wall_ivybrick_mB"
+          ],
+          "right": "ca_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
+          "left": "ca_wall_1f_mA",
+          "mids": [
+            "ca_wall_1f_mA"
+          ],
+          "right": "ca_wall_1f_r"
+        },
+        {
+          "part": "ca_cloister_arcade_4w",
+          "x": 4,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "ca-bgen-observatory-bell-wing",
+      "name": "천문대·인문관 종탑동",
+      "topology": "asymmetric_tower_l",
+      "tier": "large",
+      "w": 12,
+      "h": 10,
+      "door": {
+        "dx": 6,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 5,
+        "w": 4,
+        "h": 1
+      },
+      "labels": {
+        "ko": "대학천문대",
+        "en": "OBSERVATORY",
+        "ja": "大学天文台",
+        "zh": "大学天文台"
+      },
+      "tags": [
+        "modern-campus",
+        "observatory",
+        "dome",
+        "humanities",
+        "tower"
+      ],
+      "description": "360도 관측 회랑과 회전 구리 돔(radial_34)을 얹은 좌측 고층 천문탑과 우측 테라코타 지붕 인문 강의동이 결합된 대학 천문대",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 1,
+          "w": 8,
+          "left": "ca_roof_acad_l",
+          "mids": [
+            "ca_roof_acad_mB",
+            "ca_roof_acad_mA",
+            "ca_roof_acad_mB",
+            "ca_roof_acad_mA"
+          ],
+          "right": "ca_roof_acad_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 4,
+          "w": 8,
+          "left": "ca_wall_ivybrick_mA",
+          "mids": [
+            "ca_wall_ivybrick_mB",
+            "ca_wall_ivybrick_mA"
+          ],
+          "right": "ca_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 4,
+          "y": 6,
+          "w": 8,
+          "left": "ca_wall_1f_mA",
+          "mids": [
+            "ca_wall_1f_mA"
+          ],
+          "right": "ca_wall_1f_r"
+        },
+        {
+          "part": "ca_portal_founders_arch",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "nw": "ca_deck_nw",
+          "n": [
+            "ca_deck_n"
+          ],
+          "ne": "ca_deck_ne",
+          "w_edge": [
+            "ca_deck_w"
+          ],
+          "center": [
+            "ca_deck_c"
+          ],
+          "e_edge": [
+            "ca_deck_e"
+          ],
+          "sw": "ca_deck_sw",
+          "s": [
+            "ca_deck_s"
+          ],
+          "se": "ca_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "ca_wall_ivybrick_mB",
+          "mids": [
+            "ca_wall_ivybrick_mA"
+          ],
+          "right": "ca_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "ca_wall_ivybrick_mA",
+          "mids": [
+            "ca_wall_ivybrick_mB"
+          ],
+          "right": "ca_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "ca_wall_1f_mA",
+          "mids": [
+            "ca_wall_1f_mA"
+          ],
+          "right": "ca_wall_1f_r"
+        },
+        {
+          "part": "ca_tower_observatory_dome",
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "ca-bgen-amphitheater-lecture-terrace",
+      "name": "계단식 노천극장·법학전문관",
+      "topology": "terrace_acropolis",
+      "tier": "large",
+      "w": 13,
+      "h": 11,
+      "door": {
+        "dx": 5,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 4,
+        "w": 4,
+        "h": 1
+      },
+      "labels": {
+        "ko": "법학전문관",
+        "en": "LAW HALL",
+        "ja": "法学講堂",
+        "zh": "法学讲堂"
+      },
+      "tags": [
+        "modern-campus",
+        "law-school",
+        "amphitheater",
+        "terrace",
+        "lecture-hall"
+      ],
+      "description": "화강암 계단식 노천극장 대계단과 전경 석조 열주 테라스 위로 문장 박공 법학전문대학원 본관이 솟은 고저차 캠퍼스 랜드마크",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 0,
+          "w": 11,
+          "left": "ca_roof_acad_l",
+          "mids": [
+            "ca_roof_acad_mB",
+            "ca_roof_acad_mA",
+            "ca_roof_acad_mB"
+          ],
+          "right": "ca_roof_acad_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 11,
+          "left": "ca_wall_ivybrick_mA",
+          "mids": [
+            "ca_wall_ivybrick_mB",
+            "ca_wall_ivybrick_mA"
+          ],
+          "right": "ca_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 11,
+          "left": "ca_wall_1f_mA",
+          "mids": [
+            "ca_wall_1f_mA"
+          ],
+          "right": "ca_wall_1f_r"
+        },
+        {
+          "part": "ca_gable_valley_4w",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "ca_gable_front_4w",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "ca_portal_founders_arch",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "macro": "porch_span",
+          "x": 3,
+          "y": 7,
+          "w": 6,
+          "left": "ca_porch_stone_m",
+          "mids": [
+            "ca_porch_stone_m"
+          ],
+          "right": "ca_porch_stone_m",
+          "stairPart": "ca_stair_campus_4w",
+          "stairDx": 1,
+          "stairDy": 1
+        },
+        {
+          "part": "ca_col_collegiate_4h",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "ca_col_collegiate_4h",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "h": 2,
+          "nw": "ca_deck_nw",
+          "n": [
+            "ca_deck_n"
+          ],
+          "ne": "ca_deck_ne",
+          "w_edge": [
+            "ca_deck_w"
+          ],
+          "center": [
+            "ca_deck_c"
+          ],
+          "e_edge": [
+            "ca_deck_e"
+          ],
+          "sw": "ca_deck_sw",
+          "s": [
+            "ca_deck_s"
+          ],
+          "se": "ca_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "left": "ca_wall_1f_mA",
+          "mids": [
+            "ca_wall_1f_mA"
+          ],
+          "right": "ca_wall_1f_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 7,
+          "w": 4,
+          "h": 2,
+          "nw": "ca_deck_nw",
+          "n": [
+            "ca_deck_n"
+          ],
+          "ne": "ca_deck_ne",
+          "w_edge": [
+            "ca_deck_w"
+          ],
+          "center": [
+            "ca_deck_c"
+          ],
+          "e_edge": [
+            "ca_deck_e"
+          ],
+          "sw": "ca_deck_sw",
+          "s": [
+            "ca_deck_s"
+          ],
+          "se": "ca_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 4,
+          "left": "ca_wall_1f_mA",
+          "mids": [
+            "ca_wall_1f_mA"
+          ],
+          "right": "ca_wall_1f_r"
+        }
+      ]
+    }
+  ]
+}

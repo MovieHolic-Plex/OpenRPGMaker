@@ -1,0 +1,112 @@
+[
+  {
+    "id": "pr-f18-in-wall-cave-mural",
+    "name": "선사 동굴 횃불 석회암 벽화 실내 벽체",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "wall",
+      "cave",
+      "limestone",
+      "mural",
+      "bison",
+      "torch",
+      "seamless"
+    ],
+    "description": "3/4 상단 암반 처마와 종유석 돌기 아래 적토·백토 안료로 그린 들소·창 사냥꾼 동굴 벽화와 대퇴골 벽 횃불, 이끼 낀 암석 기단을 갖춘 좌우 심리스 석회암 동굴 실내 벽체"
+  },
+  {
+    "id": "pr-f18-in-wall-hide-lodge",
+    "name": "족장 막사 매머드 가죽·갈비뼈 기둥 실내 벽체",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "wall",
+      "lodge",
+      "mammoth-hide",
+      "rib-bone",
+      "antler",
+      "ochre",
+      "seamless"
+    ],
+    "description": "생가죽으로 결속한 적삼나무 상인방과 휘어진 매머드 갈비뼈 기둥, 힘줄 X자 바느질로 이은 무두질 매머드 가죽 벽면 위에 거대 수사슴 뿔 두개골 트로피와 기하학 적토 다도 문양을 두른 좌우 심리스 족장 막사 실내 벽체"
+  },
+  {
+    "id": "pr-f18-in-chieftain-bone-throne",
+    "name": "매머드 두개골·쌍엄니 검치호 모피 족장 보좌",
+    "type": "furniture",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "furniture",
+      "throne",
+      "chieftain",
+      "mammoth-skull",
+      "ivory-tusk",
+      "saber-cat"
+    ],
+    "description": "적토 문양이 새겨진 현무암 계단 연단 위로 부채꼴 갈비뼈 등받이와 거대한 매머드 두개골·나선 쌍엄니가 솟아 있고, 송곳니가 드러난 줄무늬 검치호 모피를 풍성하게 걸친 원시 부족 족장 보좌"
+  },
+  {
+    "id": "pr-f18-in-central-hearth-cauldron",
+    "name": "현무암 환상 화덕·뼈 삼각대 적토 스튜 가마솥",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "furniture",
+      "hearth",
+      "fire-pit",
+      "tripod",
+      "cauldron",
+      "stew"
+    ],
+    "description": "불빛이 비치는 타원형 현무암 돌담 화덕 위에서 장작불이 타오르고, 생가죽으로 묶은 세 개의 매머드 뼈 삼각대에 매달린 채문 적토 토기 솥 안에서 뼈 고기 스튜가 보글보글 끓어오르는 부족 실내 중앙 화덕"
+  },
+  {
+    "id": "pr-f18-in-pelt-sleeping-platform",
+    "name": "통나무 생가죽 결속 곰·매머드 모피 침상",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "furniture",
+      "bed",
+      "sleeping-platform",
+      "pelt",
+      "fur",
+      "mammoth"
+    ],
+    "description": "네 기둥 통나무와 생가죽 격자 끈으로 바닥에서 띄워 짠 고상 침대 틀 위에 두툼한 회색곰·털매머드·설원 늑대 모피 이불을 겹겹이 깔고 둥글게 만 사슴가죽 베개를 얹은 부족 실내 침상"
+  },
+  {
+    "id": "pr-f18-in-feast-slab-table",
+    "name": "거목 통판 연회 식탁·공룡 갈비구이 성찬상",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "interior",
+      "furniture",
+      "table",
+      "feast",
+      "rib-roast",
+      "redwood",
+      "bone-goblet"
+    ],
+    "description": "다듬은 쌍바위 받침돌 위에 수피가 살아 있는 거대한 적삼나무 반절 통판을 얹고, 윤기 나는 대형 공룡·매머드 통갈비 구이와 야자잎 열대 과일 모둠, 조각한 상아 뼈 술잔과 흑요석 고기 칼을 차린 족장 연회 식탁"
+  }
+]

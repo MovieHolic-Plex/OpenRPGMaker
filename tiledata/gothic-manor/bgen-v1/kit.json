@@ -1,0 +1,1228 @@
+{
+  "kitId": "gothic-manor-bgen-v1",
+  "title": "고딕 저택·성소(gothic-manor) 조립형 중·대형(L·XL) 5종 건축 키트 v1",
+  "summary": "장미창 맨사드 대저택·가고일 종루 수도원·흑철 납골 회랑·탄식의 다리 요양원·혈월 대영묘 축대 5종 고딕 랜드마크",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/building-gen/palettes/gothic-manor.json",
+  "partsDir": "parts",
+  "assembledDir": "assembled",
+  "tags": [
+    "gothic-manor",
+    "vampire",
+    "cathedral",
+    "modular",
+    "3/4",
+    "building-gen"
+  ],
+  "parts": [
+    {
+      "id": "gm_deck_nw",
+      "name": "gm_deck_nw",
+      "file": "gm_deck_nw.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "gm_deck_n",
+      "name": "gm_deck_n",
+      "file": "gm_deck_n.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "gm_deck_ne",
+      "name": "gm_deck_ne",
+      "file": "gm_deck_ne.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "gm_deck_w",
+      "name": "gm_deck_w",
+      "file": "gm_deck_w.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "gm_deck_c",
+      "name": "gm_deck_c",
+      "file": "gm_deck_c.png",
+      "role": "deck_fill",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "gm_deck_e",
+      "name": "gm_deck_e",
+      "file": "gm_deck_e.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "gm_deck_sw",
+      "name": "gm_deck_sw",
+      "file": "gm_deck_sw.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "gm_deck_s",
+      "name": "gm_deck_s",
+      "file": "gm_deck_s.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "gm_deck_se",
+      "name": "gm_deck_se",
+      "file": "gm_deck_se.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "gm_mansard_m",
+      "name": "gm_mansard_m",
+      "file": "gm_mansard_m.png",
+      "role": "mansard_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "gm_roof_gothic_l",
+      "name": "gm_roof_gothic_l",
+      "file": "gm_roof_gothic_l.png",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 24
+    },
+    {
+      "id": "gm_roof_gothic_r",
+      "name": "gm_roof_gothic_r",
+      "file": "gm_roof_gothic_r.png",
+      "role": "roof_right",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 24
+    },
+    {
+      "id": "gm_roof_gothic_mA",
+      "name": "gm_roof_gothic_mA",
+      "file": "gm_roof_gothic_mA.png",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3
+    },
+    {
+      "id": "gm_roof_gothic_mB",
+      "name": "gm_roof_gothic_mB",
+      "file": "gm_roof_gothic_mB.png",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3
+    },
+    {
+      "id": "gm_gable_valley_4w",
+      "name": "gm_gable_valley_4w",
+      "file": "gm_gable_valley_4w.png",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 2
+    },
+    {
+      "id": "gm_gable_slope_4w",
+      "name": "gm_gable_slope_4w",
+      "file": "gm_gable_slope_4w.png",
+      "role": "gable_slope",
+      "w": 4,
+      "h": 1
+    },
+    {
+      "id": "gm_gable_rose_4w",
+      "name": "gm_gable_rose_4w",
+      "file": "gm_gable_rose_4w.png",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2
+    },
+    {
+      "id": "gm_wall_ashlar_l",
+      "name": "gm_wall_ashlar_l",
+      "file": "gm_wall_ashlar_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "gm_wall_lancet_mA",
+      "name": "gm_wall_lancet_mA",
+      "file": "gm_wall_lancet_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "gm_wall_crimson_mB",
+      "name": "gm_wall_crimson_mB",
+      "file": "gm_wall_crimson_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "gm_wall_ashlar_r",
+      "name": "gm_wall_ashlar_r",
+      "file": "gm_wall_ashlar_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "gm_plinth_obsidian_m",
+      "name": "gm_plinth_obsidian_m",
+      "file": "gm_plinth_obsidian_m.png",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "grounded": true
+    },
+    {
+      "id": "gm_belfry_spire_top",
+      "name": "gm_belfry_spire_top",
+      "file": "gm_belfry_spire_top.png",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "radial_34"
+    },
+    {
+      "id": "gm_belfry_drum_base",
+      "name": "gm_belfry_drum_base",
+      "file": "gm_belfry_drum_base.png",
+      "role": "tower_base",
+      "w": 4,
+      "h": 3,
+      "projection": "radial_34",
+      "minEllipseSagPx": 10,
+      "grounded": true
+    },
+    {
+      "id": "gm_chimney_tudor",
+      "name": "gm_chimney_tudor",
+      "file": "gm_chimney_tudor.png",
+      "role": "chimney_topdown",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "gm_portal_gothic_4w",
+      "name": "gm_portal_gothic_4w",
+      "file": "gm_portal_gothic_4w.png",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "gm_cloister_crypt_4w",
+      "name": "gm_cloister_crypt_4w",
+      "file": "gm_cloister_crypt_4w.png",
+      "role": "piloti_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "gm_skybridge_sighs_4w",
+      "name": "gm_skybridge_sighs_4w",
+      "file": "gm_skybridge_sighs_4w.png",
+      "role": "skybridge",
+      "w": 4,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "gm_stair_grand_4w",
+      "name": "gm_stair_grand_4w",
+      "file": "gm_stair_grand_4w.png",
+      "role": "terrace_stair",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "gm_terrace_obsidian_2w",
+      "name": "gm_terrace_obsidian_2w",
+      "file": "gm_terrace_obsidian_2w.png",
+      "role": "wall_fence",
+      "w": 2,
+      "h": 2,
+      "grounded": true
+    }
+  ],
+  "compounds": [
+    {
+      "id": "gm-bgen-vampire-rose-manor",
+      "name": "뱀파이어 장미창 대저택",
+      "topology": "cruciform_portico",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 12,
+      "door": {
+        "dx": 7,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 7,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "장미창 대저택",
+        "en": "ROSE MANOR",
+        "ja": "薔薇窓の館",
+        "zh": "玫瑰窗庄园"
+      },
+      "description": "석재 난간 평옥상 맨사드 지붕과 핏빛 장미창이 빛나는 중앙 돌출 고딕 포티코, 측면 아치 회랑과 붉은 융단 대계단을 갖춘 뱀파이어 영주의 대저택.",
+      "tags": [
+        "gothic",
+        "vampire",
+        "manor",
+        "mansard",
+        "rose-window"
+      ],
+      "passableCells": [
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          10
+        ],
+        [
+          0,
+          11
+        ],
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          15,
+          11
+        ]
+      ],
+      "stamps": [
+        {
+          "part": "gm_chimney_tudor",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "gm_chimney_tudor",
+          "x": 13,
+          "y": 0
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 1,
+          "w": 14,
+          "h": 3,
+          "nw": "gm_deck_nw",
+          "n": [
+            "gm_deck_n"
+          ],
+          "ne": "gm_deck_ne",
+          "w_edge": [
+            "gm_deck_w"
+          ],
+          "center": [
+            "gm_deck_c"
+          ],
+          "e_edge": [
+            "gm_deck_e"
+          ],
+          "sw": "gm_deck_sw",
+          "s": [
+            "gm_deck_s"
+          ],
+          "se": "gm_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 14,
+          "left": "gm_mansard_m",
+          "mids": [
+            "gm_mansard_m"
+          ],
+          "right": "gm_mansard_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 16,
+          "left": "gm_wall_ashlar_l",
+          "mids": [
+            "gm_wall_lancet_mA",
+            "gm_wall_crimson_mB"
+          ],
+          "right": "gm_wall_ashlar_r"
+        },
+        {
+          "part": "gm_cloister_crypt_4w",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "gm_wall_crimson_mB",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "gm_wall_lancet_mA",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "gm_plinth_obsidian_m",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gm_plinth_obsidian_m",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "gm_wall_lancet_mA",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "gm_wall_crimson_mB",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "gm_plinth_obsidian_m",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "gm_plinth_obsidian_m",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "gm_cloister_crypt_4w",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "macro": "gable_wing",
+          "x": 6,
+          "y": 2,
+          "valley": "gm_gable_valley_4w",
+          "slope": "gm_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "gm_gable_rose_4w"
+        },
+        {
+          "part": "gm_portal_gothic_4w",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gm_stair_grand_4w",
+          "x": 6,
+          "y": 10
+        }
+      ]
+    },
+    {
+      "id": "gm-bgen-gargoyle-belfry-abbey",
+      "name": "가고일 종루 고딕 대수도원",
+      "topology": "asymmetric_tower_l",
+      "tier": "large",
+      "w": 13,
+      "h": 11,
+      "door": {
+        "dx": 7,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 7,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "가고일 수도원",
+        "en": "BELFRY ABBEY",
+        "ja": "鐘楼修道院",
+        "zh": "石像鬼修道院"
+      },
+      "description": "날개 달린 가고일과 청동 종이 걸린 3/4 원추형 고층 첨탑 종루가 좌측 전면에 솟아오르고 장미창 부벽 본당이 이어진 고딕 대수도원.",
+      "tags": [
+        "gothic",
+        "abbey",
+        "belfry",
+        "gargoyle",
+        "cathedral"
+      ],
+      "passableCells": [
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          10
+        ]
+      ],
+      "stamps": [
+        {
+          "part": "gm_chimney_tudor",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 2,
+          "w": 10,
+          "left": "gm_roof_gothic_l",
+          "mids": [
+            "gm_roof_gothic_mA",
+            "gm_roof_gothic_mB"
+          ],
+          "right": "gm_roof_gothic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 5,
+          "w": 10,
+          "left": "gm_wall_lancet_mA",
+          "mids": [
+            "gm_wall_crimson_mB",
+            "gm_wall_lancet_mA"
+          ],
+          "right": "gm_wall_ashlar_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 7,
+          "w": 10,
+          "left": "gm_wall_crimson_mB",
+          "mids": [
+            "gm_wall_lancet_mA",
+            "gm_wall_crimson_mB"
+          ],
+          "right": "gm_wall_ashlar_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 3,
+          "y": 9,
+          "w": 10,
+          "left": "gm_plinth_obsidian_m",
+          "mids": [
+            "gm_plinth_obsidian_m"
+          ],
+          "right": "gm_plinth_obsidian_m"
+        },
+        {
+          "macro": "gable_wing",
+          "x": 6,
+          "y": 2,
+          "valley": "gm_gable_valley_4w",
+          "slope": "gm_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "gm_gable_rose_4w"
+        },
+        {
+          "part": "gm_portal_gothic_4w",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "gm_belfry_drum_base",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "gm_belfry_drum_base",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "gm_belfry_drum_base",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "gm_belfry_spire_top",
+          "x": 0,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "gm-bgen-wrought-crypt-cloister",
+      "name": "흑철 회랑 납골 성소",
+      "topology": "cloister_quad",
+      "tier": "large",
+      "w": 12,
+      "h": 10,
+      "door": {
+        "dx": 5,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "납골 회랑성소",
+        "en": "CRYPT CLOISTER",
+        "ja": "納骨回廊",
+        "zh": "墓穴回廊"
+      },
+      "description": "뾰족 아치 석조 열주와 핏빛 장미 덩굴이 ㅁ자로 중정을 에워싸고 정면 삼중 흑철 대문이 달린 고딕 납골 성소.",
+      "tags": [
+        "gothic",
+        "crypt",
+        "cloister",
+        "courtyard",
+        "sanctuary"
+      ],
+      "passableCells": [
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 0,
+          "w": 8,
+          "left": "gm_mansard_m",
+          "mids": [
+            "gm_mansard_m"
+          ],
+          "right": "gm_mansard_m"
+        },
+        {
+          "part": "gm_cloister_crypt_4w",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "gm_cloister_crypt_4w",
+          "x": 6,
+          "y": 2
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "gm_roof_gothic_l",
+          "mids": [],
+          "right": "gm_roof_gothic_r"
+        },
+        {
+          "part": "gm_cloister_crypt_4w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 1,
+          "w": 4,
+          "left": "gm_roof_gothic_l",
+          "mids": [],
+          "right": "gm_roof_gothic_r"
+        },
+        {
+          "part": "gm_cloister_crypt_4w",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "gm_mansard_m",
+          "mids": [
+            "gm_mansard_m"
+          ],
+          "right": "gm_mansard_m"
+        },
+        {
+          "part": "gm_cloister_crypt_4w",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "gm_cloister_crypt_4w",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "gm_gable_rose_4w",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gm_portal_gothic_4w",
+          "x": 4,
+          "y": 7
+        }
+      ]
+    },
+    {
+      "id": "gm-bgen-sanatorium-skybridge",
+      "name": "폐쇄된 고딕 요양원 쌍둥이 병동",
+      "topology": "skybridge_twin",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 1,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 1,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "고딕 요양원",
+        "en": "SANATORIUM",
+        "ja": "廃療養院",
+        "zh": "哥特疗养院"
+      },
+      "description": "창살 달린 석조 탄식의 다리가 1층 안개 낀 포석 골목 위로 좌우 쌍둥이 격리 병동을 연결하는 폐쇄된 고딕 요양원.",
+      "tags": [
+        "gothic",
+        "sanatorium",
+        "asylum",
+        "skybridge",
+        "mystery"
+      ],
+      "passableCells": [
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "stamps": [
+        {
+          "part": "gm_chimney_tudor",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "gm_roof_gothic_l",
+          "mids": [
+            "gm_roof_gothic_mB"
+          ],
+          "right": "gm_roof_gothic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "gm_wall_ashlar_l",
+          "mids": [
+            "gm_wall_lancet_mA",
+            "gm_wall_crimson_mB"
+          ],
+          "right": "gm_wall_ashlar_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "gm_wall_ashlar_l",
+          "mids": [
+            "gm_wall_crimson_mB",
+            "gm_wall_lancet_mA"
+          ],
+          "right": "gm_wall_ashlar_r"
+        },
+        {
+          "part": "gm_plinth_obsidian_m",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "gm_plinth_obsidian_m",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "gm_portal_gothic_4w",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "gm_skybridge_sighs_4w",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "gm_chimney_tudor",
+          "x": 12,
+          "y": 1
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 2,
+          "w": 5,
+          "left": "gm_roof_gothic_l",
+          "mids": [
+            "gm_roof_gothic_mA"
+          ],
+          "right": "gm_roof_gothic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 5,
+          "left": "gm_wall_ashlar_l",
+          "mids": [
+            "gm_wall_crimson_mB",
+            "gm_wall_lancet_mA"
+          ],
+          "right": "gm_wall_ashlar_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 5,
+          "left": "gm_wall_ashlar_l",
+          "mids": [
+            "gm_wall_lancet_mA",
+            "gm_wall_crimson_mB"
+          ],
+          "right": "gm_wall_ashlar_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 9,
+          "y": 9,
+          "w": 5,
+          "left": "gm_plinth_obsidian_m",
+          "mids": [
+            "gm_plinth_obsidian_m"
+          ],
+          "right": "gm_plinth_obsidian_m"
+        }
+      ]
+    },
+    {
+      "id": "gm-bgen-bloodmoon-mausoleum-terrace",
+      "name": "혈월 언덕 대영묘 제단",
+      "topology": "terrace_acropolis",
+      "tier": "large",
+      "w": 13,
+      "h": 10,
+      "door": {
+        "dx": 5,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 3,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "혈월 대영묘",
+        "en": "MAUSOLEUM",
+        "ja": "血月の大霊廟",
+        "zh": "血月大陵墓"
+      },
+      "description": "창살 난간이 둘러진 2단 흑요석 축대와 붉은 융단 광폭 석계단 꼭대기에 장미창 삼중 철문 성소가 자리한 혈월 대영묘.",
+      "tags": [
+        "gothic",
+        "mausoleum",
+        "terrace",
+        "altar",
+        "crypt"
+      ],
+      "passableCells": [
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          12,
+          6
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 0,
+          "w": 9,
+          "left": "gm_roof_gothic_l",
+          "mids": [
+            "gm_roof_gothic_mA",
+            "gm_roof_gothic_mB"
+          ],
+          "right": "gm_roof_gothic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 3,
+          "w": 9,
+          "left": "gm_wall_ashlar_l",
+          "mids": [
+            "gm_wall_crimson_mB",
+            "gm_wall_lancet_mA"
+          ],
+          "right": "gm_wall_ashlar_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 2,
+          "y": 5,
+          "w": 9,
+          "left": "gm_plinth_obsidian_m",
+          "mids": [
+            "gm_plinth_obsidian_m"
+          ],
+          "right": "gm_plinth_obsidian_m"
+        },
+        {
+          "macro": "gable_wing",
+          "x": 4,
+          "y": 0,
+          "valley": "gm_gable_valley_4w",
+          "slope": "gm_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "gm_gable_rose_4w"
+        },
+        {
+          "part": "gm_portal_gothic_4w",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "gm_terrace_obsidian_2w",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "gm_terrace_obsidian_2w",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "gm_stair_grand_4w",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "gm_terrace_obsidian_2w",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "gm_terrace_obsidian_2w",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "gm_terrace_obsidian_2w",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "gm_terrace_obsidian_2w",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "gm_stair_grand_4w",
+          "x": 4,
+          "y": 8
+        }
+      ]
+    }
+  ]
+}

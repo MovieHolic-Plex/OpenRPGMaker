@@ -107,6 +107,12 @@
     "type": "building",
     "w": 7,
     "h": 6,
+    "signSlot": {
+      "dx": 2,
+      "dy": 0,
+      "w": 3,
+      "h": 1
+    },
     "tags": [
       "wasteland",
       "building",
@@ -115,7 +121,7 @@
       "neon",
       "shop"
     ],
-    "description": "핑크 네온 'BAR' 간판, 줄무늬 천막 차양, 프로판 가스통, 드럼통 야외 테라스를 갖춘 고철 주점."
+    "description": "칵테일·번개·거품 맥주잔 네온 픽토그램 간판, 줄무늬 천막 차양, 프로판 가스통, 드럼통 야외 테라스를 갖춘 고철 주점."
   },
   {
     "id": "wl-w12-water-purifier-tower",

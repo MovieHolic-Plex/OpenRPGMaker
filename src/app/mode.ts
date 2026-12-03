@@ -231,11 +231,15 @@ async function finishEditorBoot(startedAt: number): Promise<void> {
       setEditorWelcomeDismissed(true);
       if (startHandoff.intent.referenceImages?.length) setPendingAiBootReferenceImages(startHandoff.intent.referenceImages);
       if (startHandoff.intent.heroPhoto) {
-        const photo = startHandoff.intent.heroPhoto;
-        const name = startHandoff.intent.heroPhotoName;
-        void import("@/editor/walkChipGeneration")
-          .then(({ startHeroPhotoWalkChipJob }) => startHeroPhotoWalkChipJob({ photo, ...(name ? { name } : {}) }))
-          .catch((error) => console.warn("[start] 사진 기반 주인공 걷기 칩 생성을 시작하지 못했습니다:", error));
+        const label = startHandoff.intent.heroPhotoName?.trim() || "주인공";
+        if (!store.getCurrent().database.actors[0]?.appearanceId) {
+          store.update((draft) => {
+            const id = `appearance_${Date.now().toString(36)}`;
+            (draft.database.characterAppearances ??= []).push({ id, name: label, description: `${label} (사진 기반 주인공)` });
+            const hero = draft.database.actors[0];
+            if (hero) hero.appearanceId = id;
+          }, { scope: "project", label: "사진 기반 주인공 외형 등록", origin: "system" });
+        }
       }
       if (startHandoff.intent.gameDesignBrief) {
         // 프리셋 장르는 셸이 뜬 뒤 인터뷰로 간다(아래). 코치마크가 인터뷰 위에 뜨지 않게 지금 표시한다.

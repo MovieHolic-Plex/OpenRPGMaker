@@ -1,3 +1,5 @@
+import { LOCALE_CHANGED_EVENT } from "@/i18n";
+import { RUNTIME_LOCALE_CHANGED_EVENT } from "@/player/runtimeUiStrings";
 import { syncSessionWithDeviceRecords } from "@/player/deviceRecords";
 import { cancelSceneMovieOverlays } from "@/player/playSceneMovies";
 import { safeLocalStorage } from "@/player/saveSlots";
@@ -462,6 +464,19 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     const releaseCulling = (): void => releaseRuntimeTileWindow(this);
     this.events.once("shutdown", releaseCulling);
     this.events.once("destroy", releaseCulling);
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      const onLocaleChanged = (): void => {
+        if (this.map) this.renderTiles();
+      };
+      window.addEventListener(LOCALE_CHANGED_EVENT, onLocaleChanged);
+      window.addEventListener(RUNTIME_LOCALE_CHANGED_EVENT, onLocaleChanged);
+      const detachLocale = (): void => {
+        window.removeEventListener(LOCALE_CHANGED_EVENT, onLocaleChanged);
+        window.removeEventListener(RUNTIME_LOCALE_CHANGED_EVENT, onLocaleChanged);
+      };
+      this.events.once("shutdown", detachLocale);
+      this.events.once("destroy", detachLocale);
+    }
     initScenePlugins(this, Boolean(this.game.registry.get("initialSession")));
     // player.ts 로딩 오버레이가 create 완료를 기다릴 수 있게 신호.
     reportStage("ready");

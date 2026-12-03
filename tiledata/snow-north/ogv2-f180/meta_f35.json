@@ -1,0 +1,125 @@
+[
+  {
+    "id": "sn-f18-veh-viking-drakkar-longship",
+    "name": "북방 바이킹 드라카르 용머리 롱쉽",
+    "type": "vehicle",
+    "w": 8,
+    "h": 4,
+    "tags": [
+      "snow-north",
+      "vehicle",
+      "ship",
+      "longship",
+      "drakkar",
+      "viking",
+      "nordic",
+      "harbor"
+    ],
+    "description": "다크 가문비나무 클링커 겹판 선체와 포효하는 조각 용머리 선수상, 돛대에 말아 묶은 적백 줄무늬 사각 돛, 채색 원형 방패 열과 물푸레나무 노를 갖춘 정박 중인 북방 바이킹 드라카르 롱쉽."
+  },
+  {
+    "id": "sn-f18-veh-expedition-dog-sled",
+    "name": "극지 탐험대 모피 화물 개썰매",
+    "type": "vehicle",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "vehicle",
+      "sled",
+      "dog-sled",
+      "expedition",
+      "cargo",
+      "lantern",
+      "arctic"
+    ],
+    "description": "휘어진 물푸레나무·강철 썰매 날 위에 늑대 모피 침낭과 철제 보급 상자 화물을 단단히 결속하고 황동 폭풍 랜턴, 사려 감은 밧줄, 얼음 피켈을 장착한 북방 극지 탐험 화물 개썰매."
+  },
+  {
+    "id": "sn-f18-veh-reindeer-sleigh",
+    "name": "북방 진홍 조각 모피·황동방울 순록 썰매",
+    "type": "vehicle",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "snow-north",
+      "vehicle",
+      "sleigh",
+      "reindeer-sleigh",
+      "crimson",
+      "fur-pelt",
+      "brass-bells",
+      "nordic"
+    ],
+    "description": "백조 목처럼 우아하게 말려 올라간 강철·가문비나무 러너와 진홍 옻칠 금박 부조 차체 안에 풍성한 순백 늑대·양털 가죽을 깔고 황동 방울과 측면 마차등을 단 북방 순록 썰매."
+  },
+  {
+    "id": "sn-f18-str-fjord-stone-bridge-h",
+    "name": "설원 피오르 화강암 고드름 아치 가로 돌다리",
+    "type": "structure",
+    "place": "decal",
+    "w": 6,
+    "h": 3,
+    "block": [
+      [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+      [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2]
+    ],
+    "tags": [
+      "snow-north",
+      "structure",
+      "bridge",
+      "horizontal",
+      "fjord",
+      "granite",
+      "arch-bridge",
+      "icicles"
+    ],
+    "description": "두툼한 눈더미와 빙하 고드름이 매달린 상하 화강암 석조 난간·기둥(ry=0, 2)과 눈길 위에서도 보행 가능한 저대비 화강암 박석 상판(ry=1)으로 이루어진 피오르 아치 가로 돌다리."
+  },
+  {
+    "id": "sn-f18-str-nordic-fort-gate",
+    "name": "북방 부족 가문비 통나무·뿔화로 요새 성문",
+    "type": "structure",
+    "w": 6,
+    "h": 5,
+    "block": [
+      [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1],
+      [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2],
+      [0, 3], [1, 3], [4, 3], [5, 3],
+      [0, 4], [1, 4], [4, 4], [5, 4]
+    ],
+    "tags": [
+      "snow-north",
+      "structure",
+      "gate",
+      "gatehouse",
+      "fortress",
+      "nordic",
+      "brazier",
+      "archway"
+    ],
+    "description": "눈 덮인 급경사 용머리 박공 망루와 쇠띠 보강 다크 가문비 통나무 치성 탑, 쇠창살 포트컬리스와 타오르는 한 쌍의 뿔 화로가 중앙 2x2 보행 아치 통로를 호위하는 북방 부족 요새 성문."
+  },
+  {
+    "id": "sn-f18-str-snow-palisade-wall-h",
+    "name": "눈 쌓인 가문비 통나무·쇠띠 심리스 가로 목책",
+    "type": "structure",
+    "w": 4,
+    "h": 2,
+    "repeatability": "repeat_x",
+    "block": [
+      [0, 1], [1, 1], [2, 1], [3, 1]
+    ],
+    "tags": [
+      "snow-north",
+      "structure",
+      "palisade",
+      "wall",
+      "fence",
+      "horizontal",
+      "seamless",
+      "spruce-timber"
+    ],
+    "description": "끝을 뾰족하게 깎고 눈과 고드름이 내려앉은 다크 가문비나무 통나무 말뚝을 상하 단조 쇠띠와 리벳 대각 버팀쇠로 결속하고 하단에 눈더미가 쌓인 좌우(x=0..63) 심리스 방어 목책."
+  }
+]

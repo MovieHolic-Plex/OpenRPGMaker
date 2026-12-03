@@ -20,6 +20,9 @@ import gothicSpec from "@/assets/gothicManorRoomSpec.json" with { type: "json" }
 import modernCitySpec from "@/assets/modernCityRoomSpec.json" with { type: "json" };
 import steampunkSpec from "@/assets/steampunkRoomSpec.json" with { type: "json" };
 import cyberpunkSpec from "@/assets/cyberpunkRoomSpec.json" with { type: "json" };
+import farmValleySpec from "@/assets/farmValleyRoomSpec.json" with { type: "json" };
+import hunterGateSpec from "@/assets/hunterGateRoomSpec.json" with { type: "json" };
+import occultZombieSpec from "@/assets/occultZombieRoomSpec.json" with { type: "json" };
 import beodeulSpec from "@/assets/beodeulInteriorSpec.json" with { type: "json" };
 import { passabilityOf } from "@/project/collision";
 import { stairArrivalFacing, stairContractForKit, stairContractForSpecObject, type StairContract } from "@/project/stairs/contract";
@@ -129,6 +132,12 @@ export const STEAMPUNK_INTERIOR_TILESET_ID = "steampunk_city";
 export const STEAMPUNK_INTERIOR_SPEC = steampunkSpec as unknown as HandInteriorSpec;
 export const CYBERPUNK_INTERIOR_TILESET_ID = "cyberpunk_city";
 export const CYBERPUNK_INTERIOR_SPEC = cyberpunkSpec as unknown as HandInteriorSpec;
+export const FARM_VALLEY_INTERIOR_TILESET_ID = "farm_valley";
+export const FARM_VALLEY_INTERIOR_SPEC = farmValleySpec as unknown as HandInteriorSpec;
+export const HUNTER_GATE_INTERIOR_TILESET_ID = "hunter_gate";
+export const HUNTER_GATE_INTERIOR_SPEC = hunterGateSpec as unknown as HandInteriorSpec;
+export const OCCULT_ZOMBIE_INTERIOR_TILESET_ID = "occult_zombie";
+export const OCCULT_ZOMBIE_INTERIOR_SPEC = occultZombieSpec as unknown as HandInteriorSpec;
 /** 버들항 집 안(beodeul_city 번들의 실내 토막) — scripts/content/beodeul-interiors/bake.py 가 굽는다. 벽면이 바깥 집 재질을 따른다(looks). 조립 규칙은 같다. */
 export const BEODEUL_INTERIOR_TILESET_ID = "beodeul_city";
 export const BEODEUL_INTERIOR_SPEC = beodeulSpec as unknown as HandInteriorSpec;
@@ -138,7 +147,8 @@ export const HAND_INTERIOR_SPECS: Readonly<Record<string, HandInteriorSpec>> = {
   [SENGOKU_INTERIOR_TILESET_ID]: SENGOKU_INTERIOR_SPEC, [MURIM_INTERIOR_TILESET_ID]: MURIM_INTERIOR_SPEC, [CAMPUS_INTERIOR_TILESET_ID]: CAMPUS_INTERIOR_SPEC,
   [GOTHIC_INTERIOR_TILESET_ID]: GOTHIC_INTERIOR_SPEC, [MODERN_CITY_INTERIOR_TILESET_ID]: MODERN_CITY_INTERIOR_SPEC,
   [STEAMPUNK_INTERIOR_TILESET_ID]: STEAMPUNK_INTERIOR_SPEC, [CYBERPUNK_INTERIOR_TILESET_ID]: CYBERPUNK_INTERIOR_SPEC,
-  [BEODEUL_INTERIOR_TILESET_ID]: BEODEUL_INTERIOR_SPEC,
+  [FARM_VALLEY_INTERIOR_TILESET_ID]: FARM_VALLEY_INTERIOR_SPEC, [HUNTER_GATE_INTERIOR_TILESET_ID]: HUNTER_GATE_INTERIOR_SPEC,
+  [OCCULT_ZOMBIE_INTERIOR_TILESET_ID]: OCCULT_ZOMBIE_INTERIOR_SPEC, [BEODEUL_INTERIOR_TILESET_ID]: BEODEUL_INTERIOR_SPEC,
 };
 
 /**

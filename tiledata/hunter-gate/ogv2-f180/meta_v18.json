@@ -1,0 +1,72 @@
+[
+  {
+    "id": "hg-f18-ter-containment-tarmac",
+    "name": "통제구역 전술 아스팔트 바닥",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "hunter-gate",
+      "terrain",
+      "tarmac",
+      "asphalt",
+      "containment",
+      "tactical"
+    ],
+    "description": "신축 줄눈과 미세 현무암·석영 골재 결을 살린 저대비 통제구역 중장비 전술 아스팔트 바닥 (64x64 심리스)"
+  },
+  {
+    "id": "hg-f18-ter-crystal-cavern-floor",
+    "name": "마정석 광산 점판암 바닥",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "hunter-gate",
+      "terrain",
+      "cavern",
+      "slate",
+      "mana-crystal",
+      "dungeon"
+    ],
+    "description": "비정형 다각형 청회색 동굴 점판암 암반 위로 은은한 쿨블루 마정석 광맥 입자가 박힌 광산 바닥 (64x64 심리스)"
+  },
+  {
+    "id": "hg-f18-ter-guild-parquet-floor",
+    "name": "길드 본부 흑단 우드 마루",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "hunter-gate",
+      "terrain",
+      "indoor",
+      "parquet",
+      "ebony",
+      "wood-floor",
+      "guild"
+    ],
+    "description": "차분한 흑단·호두나무 광폭 마루와 슬레이트 인레이 이음매가 맞물린 길드 본부 집무실 바닥 (64x64 심리스)"
+  },
+  {
+    "id": "hg-f18-ter-sterile-lab-floor",
+    "name": "각성·치료센터 멸균 폴리머 바닥",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "hunter-gate",
+      "terrain",
+      "indoor",
+      "lab",
+      "medical",
+      "sterile",
+      "polymer"
+    ],
+    "description": "정전기 방지(ESD) 코너 접지점과 열융착 줄눈을 갖춘 밝은 쿨그레이 각성·치료센터 멸균 폴리머 바닥 (64x64 심리스)"
+  }
+]

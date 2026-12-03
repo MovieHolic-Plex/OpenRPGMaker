@@ -1,0 +1,125 @@
+[
+  {
+    "id": "pr-f18-str-sun-stonehenge-altar",
+    "name": "태고 삼석탑 스톤헨지 태양 제단",
+    "type": "structure",
+    "w": 6,
+    "h": 5,
+    "block": [
+      [0, 1], [1, 1], [2, 1], [3, 1], [4, 1], [5, 1],
+      [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2],
+      [0, 3], [1, 3], [2, 3], [3, 3], [4, 3], [5, 3],
+      [1, 4], [4, 4]
+    ],
+    "tags": [
+      "prehistoric",
+      "structure",
+      "megalith",
+      "stonehenge",
+      "trilithon",
+      "altar",
+      "sun-circle",
+      "ochre"
+    ],
+    "description": "적토 나선 문양과 태양 수레바퀴 암각화가 새겨진 거석 삼석탑(트릴리톤) 환상열석 한가운데에 배수 홈과 뼈 제기·흑요석 제례 단검이 놓인 화산 현무암 희생 제단."
+  },
+  {
+    "id": "pr-f18-str-log-vine-bridge-h",
+    "name": "거대 삼나무 반할 통나무·덩굴 가로 다리",
+    "type": "structure",
+    "place": "decal",
+    "w": 6,
+    "h": 3,
+    "block": [
+      [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [5, 0],
+      [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [5, 2]
+    ],
+    "tags": [
+      "prehistoric",
+      "structure",
+      "bridge",
+      "horizontal",
+      "redwood-log",
+      "liana-vine",
+      "rope-bridge"
+    ],
+    "description": "상하에 꼰 밀림 덩굴 줄 난간과 통나무 말뚝(ry=0, 2)을 세우고 가운데를 평평하게 깎아 만든 보행 가능한 거대 반할 적삼나무 상판(ry=1) 가로 다리."
+  },
+  {
+    "id": "pr-f18-str-bone-palisade-gate",
+    "name": "매머드 엄니·뿔해골 부족 목책 성문",
+    "type": "structure",
+    "w": 6,
+    "h": 4,
+    "block": [
+      [0, 1], [1, 1], [4, 1], [5, 1],
+      [0, 2], [1, 2], [4, 2], [5, 2],
+      [0, 3], [1, 3], [4, 3], [5, 3]
+    ],
+    "tags": [
+      "prehistoric",
+      "structure",
+      "palisade",
+      "gate",
+      "archway",
+      "mammoth-tusk",
+      "skull-trophy"
+    ],
+    "description": "끝을 뾰족하게 깎은 원목 말뚝 목책과 거대한 탈색 매머드 엄니 기둥이 아치형 통로를 이루고 상인방 위에 거대 뿔짐승 해골 전리품을 내건 부족 마을 정문."
+  },
+  {
+    "id": "pr-f18-str-palisade-wall-h",
+    "name": "원시 통나무·생가죽 결속 가로 목책 담장",
+    "type": "structure",
+    "w": 4,
+    "h": 2,
+    "block": [
+      [0, 1], [1, 1], [2, 1], [3, 1]
+    ],
+    "tags": [
+      "prehistoric",
+      "structure",
+      "palisade",
+      "wall",
+      "fence",
+      "horizontal",
+      "seamless",
+      "rawhide"
+    ],
+    "description": "도끼로 뾰족하게 깎은 통나무 말뚝과 뼈 장식 창끝을 생가죽 끈·가로 장대로 단단히 엮어 좌우(x=0..63)가 빈틈없이 이어지는 원시 부족 방어 목책."
+  },
+  {
+    "id": "pr-f18-veh-dugout-outrigger-canoe",
+    "name": "밀림 삼나무 통나무배·대나무 아웃리거 카누",
+    "type": "vehicle",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "vehicle",
+      "canoe",
+      "dugout",
+      "outrigger",
+      "bamboo",
+      "harpoon"
+    ],
+    "description": "속을 파내고 적토 파도 문양과 뱃머리 토템을 새긴 밀림 삼나무 통나무 선체에 전방 대나무 아웃리거 부력통을 결속하고 미늘 뼈 작살과 나무 노 한 쌍을 실은 카누."
+  },
+  {
+    "id": "pr-f18-veh-mammoth-travois-sled",
+    "name": "사냥꾼 통나무·생가죽 A자 트라보아 끌개썰매",
+    "type": "vehicle",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "vehicle",
+      "travois",
+      "sled",
+      "mammoth-tusk",
+      "pelts",
+      "hunter"
+    ],
+    "description": "길게 뻗은 껍질 벗긴 가문비나무 A자 끌개 장대와 생가죽 그물 위에 두툼한 매머드 털가죽 두루마리, 매머드 상아 엄니, 훈제 고기·부싯돌 바구니, 흑요석 창을 단단히 묶은 사냥꾼 운반 썰매."
+  }
+]

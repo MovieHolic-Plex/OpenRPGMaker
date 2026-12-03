@@ -1,0 +1,162 @@
+[
+  {
+    "id": "hg-f18-dng-crystal-weigh-station",
+    "name": "채굴팀 마정석 계량대",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "mining",
+      "mana-crystal",
+      "scale",
+      "table"
+    ],
+    "description": "접이식 야전 강철 테이블 위에 청록·호박빛 마정석 파편이 수북이 담긴 전자 계량 접시와 정렬된 샘플 케이스가 놓인 채굴팀 마정석 계량대."
+  },
+  {
+    "id": "hg-f18-dng-dynamite-detonator",
+    "name": "마력 폭약 발파기 세트",
+    "type": "small_prop",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "mining",
+      "detonator",
+      "explosive",
+      "crate"
+    ],
+    "description": "T자 플런저가 달린 황색·진홍 전술 발파기 박스와 나무 탄약 상자 위 청색 마력 코어 폭약 묶음이 발파선으로 연결된 마력 폭약 발파기 세트."
+  },
+  {
+    "id": "hg-f18-dng-bone-pile-relic",
+    "name": "거대 마수 유골 더미",
+    "type": "small_prop",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "bones",
+      "skull",
+      "relic",
+      "greatsword"
+    ],
+    "description": "던전 잔해에 반쯤 파묻힌 거대 뿔 마수 두개골·갈비뼈 유골 더미와 그 곁에 꽂힌 채 빛나는 헌터 대검 자루."
+  },
+  {
+    "id": "hg-f18-dng-ancient-stele-tablet",
+    "name": "고대 계율의 비석",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "stele",
+      "tablet",
+      "monolith",
+      "ancient"
+    ],
+    "description": "계단식 석재 좌대 위에 세워진 풍화된 아치형 석판 전면에 순수 기하학 청광 문양(문자 없음)이 발광하는 고대 계율의 비석."
+  },
+  {
+    "id": "hg-f18-dng-frozen-hunter-camp",
+    "name": "레드게이트 설원 조난 텐트",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "red-gate",
+      "snow",
+      "tent",
+      "camp",
+      "stove"
+    ],
+    "description": "두꺼운 눈이 덮인 3/4 원정 돔 텐트 내부에서 따뜻한 호박색 랜턴 불빛이 새어 나오고 서리 낀 배낭과 휴대용 마력 버너가 놓인 레드게이트 설원 조난 텐트."
+  },
+  {
+    "id": "hg-f18-dng-charred-watchtower",
+    "name": "불탄 오크 요새 망루",
+    "type": "structure",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "orc",
+      "watchtower",
+      "fortress",
+      "brazier"
+    ],
+    "description": "그을린 통나무 기둥과 철제 가시 방책, 사다리, 해골 전리품, 타오르는 화로가 설치된 3/4 상부 감시대를 갖춘 불탄 오크 요새 망루."
+  },
+  {
+    "id": "hg-f18-dng-chitin-egg-cluster",
+    "name": "여왕 개미 생체 알 군락",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "insectoid",
+      "egg",
+      "lair",
+      "bioluminescent"
+    ],
+    "description": "생체 발광 점액 거미줄 둥지 속에 보랏빛 키틴 껍질과 에메랄드 배아 광채가 맥동하는 여왕 개미 생체 알 군락."
+  },
+  {
+    "id": "hg-f18-dng-webbed-supply-pod",
+    "name": "거미줄에 감긴 보급 컨테이너",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "spider-web",
+      "supply-pod",
+      "container",
+      "lair"
+    ],
+    "description": "동굴 암반 위에서 창백한 거미줄 고치에 반쯤 휘감긴 채 청색 비콘이 깜빡이는 금속 블루 헌터 보급 컨테이너."
+  },
+  {
+    "id": "hg-f18-dng-void-lantern-post",
+    "name": "던전 청염 석등 기둥",
+    "type": "tall_furniture",
+    "w": 1,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "lantern",
+      "pillar",
+      "obsidian",
+      "cyan-flame"
+    ],
+    "description": "조각된 흑요석 기둥과 3/4 석등 지붕 아래 철제 등롱 속에서 푸른 마력 불꽃이 타오르는 던전 청염 석등 기둥."
+  },
+  {
+    "id": "hg-f18-dng-broken-golem-core",
+    "name": "파괴된 수호 골렘 동체",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "golem",
+      "ruins",
+      "mana-core",
+      "guardian"
+    ],
+    "description": "무너진 고대 석재 수호 골렘의 흉갑과 견갑 사이 갈라진 가슴 공동에서 황금·청록 마력 코어 결정이 맥동하는 파괴된 수호 골렘 동체."
+  }
+]

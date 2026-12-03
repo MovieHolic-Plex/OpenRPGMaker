@@ -1,17 +1,17 @@
 {
- "ranAt": "2026-11-29T05:38:06.036Z",
+ "ranAt": "2026-12-02T20:02:07.021Z",
  "canon": [
   {
    "path": "test/fixtures/eventEditorFormSurface.baseline.json",
-   "added": 537
+   "added": 543
   },
   {
    "path": "test/fixtures/eventEditorM2Surface.baseline.json",
-   "added": 79
+   "added": 77
   },
   {
    "path": "test/fixtures/eventEditorShellSurface.baseline.json",
-   "added": 292
+   "added": 293
   },
   {
    "path": "test/fixtures/eventEditorConditionSurface.baseline.json",
@@ -32,6 +32,7 @@
     "align-items",
     "animation",
     "background",
+    "border-bottom",
     "border-bottom-color",
     "border-color",
     "border-radius",
@@ -78,7 +79,7 @@
     "background:#384840",
     "background:#fff",
     "background:color-mix(in srgb, var(--accent) 22%, transparent)",
-    "background:color-mix(in srgb, var(--accent) 22%, var(--bg-raised, #fffdf8))",
+    "background:color-mix(in srgb, var(--accent) 22%, var(--bg-raised))",
     "background:color-mix(in srgb, var(--accent, #6c79f2) 78%, transparent)",
     "background:color-mix(in srgb, var(--accent-soft, #dbeafe) 78%, var(--bg-raised))",
     "background:color-mix(in srgb, var(--accent-soft, var(--accent-muted)) 72%, var(--bg-raised))",
@@ -87,6 +88,7 @@
     "background:color-mix(in srgb, var(--db-studio-accent) 12%, var(--db-studio-surface))",
     "background:color-mix(in srgb, var(--db-studio-accent) 16%, transparent)",
     "background:color-mix(in srgb, var(--status-warning) 24%, var(--bg-canvas))",
+    "background:color-mix(in srgb, var(--text-1) 5.5%, transparent)",
     "background:linear-gradient(180deg, var(--accent) 0%, var(--accent) 100%)",
     "background:linear-gradient(180deg, var(--bg-inset) 0%, var(--bg-inset) 100%)",
     "background:linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-raised) 100%)",
@@ -103,12 +105,12 @@
     "background:var(--accent-muted, color-mix(in srgb, var(--accent) 16%, transparent))",
     "background:var(--accent-muted, rgba(110, 168, 255, 0.16))",
     "background:var(--accent-muted, rgba(120, 140, 255, 0.22))",
-    "background:var(--accent-muted, var(--accent-muted))",
     "background:var(--accent-primary)",
     "background:var(--accent-soft)",
     "background:var(--accent-subtle, #eef0fd)",
     "background:var(--accent-subtle, var(--control-bg))",
     "background:var(--bg-active)",
+    "background:var(--bg-hover)",
     "background:var(--bg-panel-2)",
     "background:var(--bg-raised)",
     "background:var(--control-bg)",
@@ -120,7 +122,6 @@
     "background:var(--db-studio-accent-soft, color-mix(in srgb, var(--accent) 8%, transparent))",
     "background:var(--db-studio-surface)",
     "background:var(--db-studio-surface, var(--bg-surface))",
-    "background:var(--db-studio-surface, var(--db-studio-surface))",
     "background:var(--db-studio-text-1)",
     "background:var(--db2-accent-tint)",
     "background:var(--editor-blue)",
@@ -138,7 +139,7 @@
     "border-bottom-color:var(--border-subtle)",
     "border-bottom-color:var(--db-modern-accent)",
     "border-bottom-color:var(--db-studio-accent)",
-    "border-bottom-color:var(--db-studio-accent, var(--db-studio-accent))",
+    "border-bottom:0",
     "border-color:#0a246a",
     "border-color:#14324a var(--border-subtle) var(--border-subtle) #14324a",
     "border-color:#384840",
@@ -165,7 +166,6 @@
     "border-color:var(--border-subtle)",
     "border-color:var(--db-light-accent-border)",
     "border-color:var(--db-studio-accent)",
-    "border-color:var(--db-studio-accent, var(--db-studio-accent))",
     "border-color:var(--db-studio-accent-border)",
     "border-color:var(--db-studio-accent-border, color-mix(in srgb, var(--accent) 16%, transparent))",
     "border-color:var(--db-studio-border-strong)",
@@ -181,8 +181,8 @@
     "bottom:-1px",
     "box-shadow:0 0 0 1px var(--accent)",
     "box-shadow:0 0 0 1px var(--accent), inset 0 0 0 1px var(--bg-raised)",
-    "box-shadow:0 0 0 1px var(--accent), inset 0 1px 0 rgba(42, 37, 33, 0.12)",
-    "box-shadow:0 0 0 1px var(--accent-muted) inset, 0 8px 22px rgba(42, 37, 33, 0.08)",
+    "box-shadow:0 0 0 1px var(--accent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 12%, transparent)",
+    "box-shadow:0 0 0 1px var(--accent-muted) inset, 0 8px 22px color-mix(in srgb, var(--text-1) 8%, transparent)",
     "box-shadow:0 0 0 1px var(--accent-muted, color-mix(in srgb, var(--accent) 20%, transparent))",
     "box-shadow:0 0 0 1px var(--accent-muted, color-mix(in srgb, var(--accent) 20%, transparent)), 0 1px 2px rgba(20, 26, 45, 0.06)",
     "box-shadow:0 0 0 1px var(--bg-surface), inset 0 0 0 4px var(--bg-surface)",
@@ -210,6 +210,7 @@
     "box-shadow:var(--db-studio-shadow)",
     "box-shadow:var(--db-studio-shadow, 0 1px 3px rgba(15, 23, 42, 0.08))",
     "box-shadow:var(--db-studio-shadow, var(--shadow-pop))",
+    "box-shadow:var(--shadow-control)",
     "box-shadow:var(--shadow-pop)",
     "color:var(--accent)",
     "color:var(--accent, #3b6fd8)",
@@ -219,16 +220,14 @@
     "color:var(--db-modern-accent)",
     "color:var(--db-studio-accent)",
     "color:var(--db-studio-accent, var(--accent))",
-    "color:var(--db-studio-accent, var(--db-studio-accent))",
     "color:var(--db-studio-accent-text)",
     "color:var(--db-studio-accent-text, var(--accent))",
     "color:var(--db-studio-live)",
+    "color:var(--db-studio-on-accent)",
     "color:var(--db-studio-surface)",
     "color:var(--db-studio-text-1)",
-    "color:var(--db-studio-text-1, var(--db-studio-text-1))",
     "color:var(--db-studio-text-1, var(--text-1))",
     "color:var(--db-studio-text-2)",
-    "color:var(--db-studio-text-2, var(--db-studio-text-2))",
     "color:var(--db-studio-text-2, var(--text-2))",
     "color:var(--editor-text)",
     "color:var(--event-modern-accent, var(--accent))",
@@ -240,7 +239,6 @@
     "color:var(--success)",
     "color:var(--text)",
     "color:var(--text-1)",
-    "color:var(--text-1, #2a2521)",
     "color:var(--text-2)",
     "color:var(--text-inverse)",
     "color:var(--text-primary)",
@@ -358,6 +356,7 @@
     "src/styles/event/command-forms/forms-2.css",
     "src/styles/event/command-forms/forms-6.css",
     "src/styles/event/command-list.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/pages-3.css",
     "src/styles/event/pages-4.css",
     "src/styles/event/pages.css",
@@ -522,19 +521,23 @@
     "display",
     "flex-wrap",
     "gap",
+    "grid-template-columns",
     "min-width",
     "width"
    ],
    "decls": [
     "align-items:center",
     "display:flex",
+    "display:grid",
     "flex-wrap:wrap",
     "gap:6px",
+    "grid-template-columns:repeat(auto-fill, minmax(84px, 1fr))",
     "min-width:0",
     "width:100%"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-5.css"
+    "src/styles/event/command-forms/forms-5.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "actor-m2-chip-label": {
@@ -552,8 +555,10 @@
    "props": [
     "align-content",
     "align-items",
+    "color",
     "display",
     "flex-direction",
+    "font",
     "gap",
     "grid-template-columns",
     "max-height",
@@ -565,11 +570,14 @@
    "decls": [
     "align-content:start",
     "align-items:end",
+    "color:var(--text-2)",
     "display:flex",
     "display:grid",
     "flex-direction:column",
+    "font:var(--font-weight-semibold) var(--font-12)/1.3 var(--font-ui)",
     "gap:10px",
     "gap:12px",
+    "gap:6px",
     "grid-template-columns:none",
     "grid-template-columns:repeat(auto-fit, minmax(180px, 1fr))",
     "max-height:min(70vh, 680px)",
@@ -580,7 +588,25 @@
    ],
    "sheets": [
     "src/styles/event/command-forms/forms-5.css",
-    "src/styles/event/command-forms/forms.css"
+    "src/styles/event/command-forms/forms.css",
+    "src/styles/event/editor-chrome.css"
+   ]
+  },
+  "actor-m2-coord-row": {
+   "props": [
+    "color",
+    "display",
+    "font",
+    "gap"
+   ],
+   "decls": [
+    "color:var(--text-2)",
+    "display:grid",
+    "font:var(--font-weight-semibold) var(--font-12)/1.3 var(--font-ui)",
+    "gap:6px"
+   ],
+   "sheets": [
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "actor-m2-effect-swatch": {
@@ -779,7 +805,8 @@
     "width:100%"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-5.css"
+    "src/styles/event/command-forms/forms-5.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "actor-m2-main": {
@@ -796,6 +823,29 @@
    "sheets": [
     "src/styles/event/command-forms/forms-5.css",
     "src/styles/event/previews/command-preview-3.css"
+   ]
+  },
+  "actor-m2-number-input": {
+   "props": [
+    "background",
+    "border",
+    "border-radius",
+    "color",
+    "font",
+    "padding",
+    "width"
+   ],
+   "decls": [
+    "background:var(--bg-surface)",
+    "border-radius:var(--radius-2)",
+    "border:var(--stroke-1) solid var(--border-default)",
+    "color:var(--text-1)",
+    "font:var(--font-weight-medium) var(--font-13)/1.45 var(--font-ui)",
+    "padding:7px 10px",
+    "width:100%"
+   ],
+   "sheets": [
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "actor-m2-parallax-preview": {
@@ -838,19 +888,23 @@
     "display",
     "flex-wrap",
     "gap",
+    "grid-template-columns",
     "min-width",
     "width"
    ],
    "decls": [
     "align-items:center",
     "display:flex",
+    "display:grid",
     "flex-wrap:wrap",
     "gap:6px",
+    "grid-template-columns:repeat(auto-fill, minmax(84px, 1fr))",
     "min-width:0",
     "width:100%"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-5.css"
+    "src/styles/event/command-forms/forms-5.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "actor-m2-preview": {
@@ -860,20 +914,28 @@
     "border-radius",
     "display",
     "gap",
+    "min-height",
     "min-width",
     "padding"
    ],
    "decls": [
     "background:var(--bg-raised)",
+    "background:var(--bg-surface)",
     "border-radius:8px",
-    "border:1px solid var(--border-subtle, rgba(42,37,33,.20))",
+    "border-radius:var(--radius-2)",
+    "border:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent))",
+    "border:var(--stroke-1) solid var(--border-subtle)",
     "display:grid",
+    "display:none",
     "gap:10px",
     "gap:8px",
+    "min-height:0",
     "min-width:0",
-    "padding:10px 12px"
+    "padding:10px 12px",
+    "padding:var(--space-2) var(--space-3)"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/previews/command-preview-3.css"
    ]
   },
@@ -886,9 +948,11 @@
    "decls": [
     "align-items:center",
     "display:flex",
+    "display:none",
     "gap:8px"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/previews/command-preview-3.css"
    ]
   },
@@ -951,31 +1015,37 @@
   "actor-m2-preview-line": {
    "props": [
     "color",
+    "display",
     "font",
     "margin"
    ],
    "decls": [
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
+    "display:none",
     "font:600 12px/1.4 inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif",
     "margin:0"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/previews/command-preview-3.css"
    ]
   },
   "actor-m2-preview-note": {
    "props": [
     "color",
+    "display",
     "font",
     "margin"
    ],
    "decls": [
     "color:var(--text-2, #5c5348)",
+    "display:none",
     "font:500 11px/1.4 inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif",
     "margin:0"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-5.css"
+    "src/styles/event/command-forms/forms-5.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "actor-m2-preview-stage": {
@@ -984,6 +1054,7 @@
     "background",
     "border",
     "border-radius",
+    "display",
     "min-height",
     "opacity",
     "overflow",
@@ -996,6 +1067,7 @@
     "background:var(--bg-inset)",
     "border-radius:var(--radius-s)",
     "border:1px solid var(--border-subtle)",
+    "display:none",
     "min-height:88px",
     "opacity:0",
     "opacity:calc(0.2 + var(--actor-m2-weather-intensity, 0.5) * 0.75)",
@@ -1005,6 +1077,7 @@
     "transition:opacity var(--transition-med)"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/previews/command-preview-3.css"
    ]
   },
@@ -1034,6 +1107,33 @@
    ],
    "sheets": [
     "src/styles/event/command-forms/forms-5.css"
+   ]
+  },
+  "actor-m2-textarea": {
+   "props": [
+    "background",
+    "border",
+    "border-radius",
+    "color",
+    "font",
+    "min-height",
+    "padding",
+    "resize",
+    "width"
+   ],
+   "decls": [
+    "background:var(--bg-surface)",
+    "border-radius:var(--radius-2)",
+    "border:var(--stroke-1) solid var(--border-default)",
+    "color:var(--text-1)",
+    "font:var(--font-weight-medium) var(--font-13)/1.45 var(--font-ui)",
+    "min-height:112px",
+    "padding:7px 10px",
+    "resize:vertical",
+    "width:100%"
+   ],
+   "sheets": [
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "actor-m2-weather-dot": {
@@ -1210,9 +1310,9 @@
     "width"
    ],
    "decls": [
-    "background:color-mix(in srgb, var(--bg-raised, #f7f3ea) 90%, transparent)",
+    "background:color-mix(in srgb, var(--bg-raised, var(--bg-inset)) 90%, transparent)",
     "border-radius:8px",
-    "border:1px solid var(--border-subtle, rgba(42,37,33,.20))",
+    "border:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "display:grid",
     "gap:4px",
     "padding:8px 10px",
@@ -1247,7 +1347,7 @@
    ],
    "decls": [
     "align-items:center",
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
     "display:inline-flex",
     "font:500 12px/1.3 inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif",
     "gap:8px"
@@ -1311,7 +1411,7 @@
     "font"
    ],
    "decls": [
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
     "font:700 12px/1.3 inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif"
    ],
    "sheets": [
@@ -1328,9 +1428,9 @@
     "padding"
    ],
    "decls": [
-    "background:color-mix(in srgb, var(--bg-inset, #efe9dc) 70%, transparent)",
+    "background:color-mix(in srgb, var(--bg-inset) 70%, transparent)",
     "border-radius:8px",
-    "border:1px dashed var(--border-subtle, rgba(42,37,33,.20))",
+    "border:1px dashed var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "color:var(--text-2, #5c5348)",
     "font:500 12px/1.4 inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif",
     "padding:6px 10px"
@@ -1378,9 +1478,9 @@
     "width"
    ],
    "decls": [
-    "background:var(--bg-raised, #f7f3ea)",
+    "background:var(--bg-raised, var(--bg-inset))",
     "border-radius:8px",
-    "border:1px solid var(--border-subtle, rgba(42,37,33,.20))",
+    "border:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "display:grid",
     "gap:4px",
     "padding:8px 10px",
@@ -1392,17 +1492,23 @@
   },
   "battle-processing-warning": {
    "props": [
+    "background",
+    "border-color",
     "color",
     "display",
     "font"
    ],
    "decls": [
+    "background:var(--warning-muted)",
+    "border-color:var(--border-default)",
     "color:var(--danger, #c6403d)",
+    "color:var(--warning)",
     "display:block",
     "font:600 12px/1.3 inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-5.css"
+    "src/styles/event/command-forms/forms-5.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "body": {
@@ -1647,7 +1753,7 @@
     "box-shadow:0 0 0 3px color-mix(in srgb, var(--event-modern-accent) 24%, transparent)",
     "box-shadow:0 1px 2px var(--shadow-pop)",
     "box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--event-modern-accent) 35%, transparent)",
-    "box-shadow:inset 0 1px 0 rgba(42, 37, 33, 0.06)",
+    "box-shadow:inset 0 1px 0 color-mix(in srgb, var(--text-1) 6%, transparent)",
     "box-shadow:inset 0 1px 2px var(--shadow-pop)",
     "box-shadow:inset 0 1px 4px rgba(60, 48, 32, 0.22)",
     "box-shadow:none",
@@ -1943,12 +2049,15 @@
     "overflow:auto",
     "padding-right:2px",
     "width:100%",
-    "width:min(760px, calc(100vw - 24px))"
+    "width:min(580px, calc(100vw - 32px))",
+    "width:min(760px, calc(100vw - 24px))",
+    "width:min(880px, calc(100vw - 32px))"
    ],
    "sheets": [
     "src/styles/event/command-forms/forms-2.css",
     "src/styles/event/command-forms/forms-5.css",
     "src/styles/event/command-forms/forms.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/previews/command-preview.css",
     "src/styles/event/subdialogs/dialogs-3.css"
    ]
@@ -2015,7 +2124,7 @@
    "decls": [
     "background:var(--bg-raised)",
     "border-radius:8px",
-    "border:1px solid var(--border-subtle, rgba(42,37,33,.20))",
+    "border:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "display:grid",
     "gap:10px",
     "gap:8px",
@@ -2346,7 +2455,7 @@
    "decls": [
     "background:var(--bg-raised)",
     "border-radius:8px",
-    "border:1px solid var(--border-subtle, rgba(42,37,33,.20))",
+    "border:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "display:grid",
     "gap:10px",
     "min-width:0",
@@ -2359,29 +2468,42 @@
   },
   "change-tile-map-preview": {
    "props": [
+    "align-items",
     "background",
     "border",
     "border-radius",
+    "color",
+    "content",
     "display",
+    "font",
     "image-rendering",
+    "justify-content",
     "max-height",
     "min-height",
     "overflow",
     "position"
    ],
    "decls": [
+    "align-items:center",
     "background:var(--bg-inset, rgba(0,0,0,.06))",
     "border-radius:8px",
-    "border:1px solid var(--border-subtle, rgba(42,37,33,.20))",
+    "border:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent))",
+    "color:var(--text-3)",
+    "content:\"맵을 선택하면 바꿀 위치가 미리보기에 표시됩니다.\"",
     "display:block",
+    "display:flex",
+    "font:var(--font-weight-medium) var(--font-12)/1.4 var(--font-ui)",
     "image-rendering:pixelated",
+    "justify-content:center",
     "max-height:280px",
     "min-height:160px",
+    "min-height:76px",
     "overflow:hidden",
     "position:relative"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-5.css"
+    "src/styles/event/command-forms/forms-5.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "character-id-autocomplete": {
@@ -2848,7 +2970,7 @@
     "background:color-mix(in srgb, var(--accent, var(--mk-accent, #d9a441)) 12%, transparent)",
     "border-radius:4px",
     "color:var(--accent)",
-    "color:var(--text-1, var(--mk-t1, #2a2521))",
+    "color:var(--text-1, var(--mk-t1, var(--text-1)))",
     "color:var(--text-2)",
     "color:var(--text-3)",
     "color:var(--text-muted, unset)",
@@ -3045,7 +3167,7 @@
     "background:color-mix(in srgb, var(--blk-cat) 9%, var(--bg-raised))",
     "background:transparent",
     "background:var(--accent-muted)",
-    "background:var(--accent-muted, color-mix(in srgb, var(--accent, var(--mk-accent, #d9a441)) 14%, var(--bg-raised, var(--mk-raised, #fffdf8))))",
+    "background:var(--accent-muted, color-mix(in srgb, var(--accent, var(--mk-accent, #d9a441)) 14%, var(--bg-raised, var(--mk-raised, var(--bg-raised)))))",
     "background:var(--accent-muted, var(--mk-raised))",
     "background:var(--bg-hover)",
     "border-color:color-mix(in srgb, var(--blk-cat) 38%, var(--border-default))",
@@ -3060,13 +3182,13 @@
     "border:1px solid color-mix(in srgb, var(--blk-cat) 20%, var(--border-subtle))",
     "border:1px solid color-mix(in srgb, var(--blk-cat) 28%, var(--border-subtle))",
     "border:1px solid transparent",
-    "box-shadow:0 2px 7px rgba(42, 37, 33, 0.08)",
+    "box-shadow:0 2px 7px color-mix(in srgb, var(--text-1) 8%, transparent)",
     "box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--danger, #c6403d) 65%, transparent)",
     "box-shadow:inset 2px 0 0 color-mix(in srgb, var(--cmdcat, transparent) 78%, transparent)",
     "box-shadow:none",
     "color:var(--blk-cat)",
     "color:var(--text-1)",
-    "color:var(--text-1, var(--mk-t1, #2a2521))",
+    "color:var(--text-1, var(--mk-t1, var(--text-1)))",
     "color:var(--text-2)",
     "color:var(--text-3)",
     "content:attr(data-label)",
@@ -3281,7 +3403,7 @@
     "background:color-mix(in srgb, var(--border-default) 80%, transparent)",
     "background:transparent",
     "background:var(--accent-muted)",
-    "background:var(--accent-muted, color-mix(in srgb, var(--accent, var(--mk-accent, #d9a441)) 14%, var(--bg-raised, var(--mk-raised, #fffdf8))))",
+    "background:var(--accent-muted, color-mix(in srgb, var(--accent, var(--mk-accent, #d9a441)) 14%, var(--bg-raised, var(--mk-raised, var(--bg-raised)))))",
     "background:var(--accent-muted, var(--mk-raised))",
     "background:var(--bg, unset)",
     "background:var(--bg-hover)",
@@ -3315,7 +3437,7 @@
     "box-shadow:0 -2px 0 0 var(--accent)",
     "box-shadow:0 0 0 2px var(--gold)",
     "box-shadow:0 2px 0 0 var(--accent)",
-    "box-shadow:0 2px 7px rgba(42, 37, 33, 0.08)",
+    "box-shadow:0 2px 7px color-mix(in srgb, var(--text-1) 8%, transparent)",
     "box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--danger, #c6403d) 65%, transparent)",
     "box-shadow:inset 2px 0 0 color-mix(in srgb, var(--cmdcat, transparent) 78%, transparent)",
     "box-shadow:none",
@@ -3323,7 +3445,7 @@
     "color:var(--blk-cat)",
     "color:var(--text, unset)",
     "color:var(--text-1)",
-    "color:var(--text-1, var(--mk-t1, #2a2521))",
+    "color:var(--text-1, var(--mk-t1, var(--text-1)))",
     "color:var(--text-2)",
     "color:var(--text-3)",
     "color:var(--text-muted, unset)",
@@ -3783,7 +3905,7 @@
     "background:transparent",
     "background:var(--accent)",
     "background:var(--accent-muted)",
-    "background:var(--accent-muted, color-mix(in srgb, var(--accent, var(--mk-accent, #d9a441)) 14%, var(--bg-raised, var(--mk-raised, #fffdf8))))",
+    "background:var(--accent-muted, color-mix(in srgb, var(--accent, var(--mk-accent, #d9a441)) 14%, var(--bg-raised, var(--mk-raised, var(--bg-raised)))))",
     "background:var(--accent-muted, var(--mk-raised))",
     "background:var(--bg-base)",
     "background:var(--bg-hover)",
@@ -3818,14 +3940,14 @@
     "border:1px solid var(--event-modern-border)",
     "bottom:-1px",
     "bottom:2px",
-    "box-shadow:0 2px 7px rgba(42, 37, 33, 0.08)",
+    "box-shadow:0 2px 7px color-mix(in srgb, var(--text-1) 8%, transparent)",
     "box-shadow:none",
     "box-sizing:border-box",
     "color:var(--accent)",
     "color:var(--blk-cat)",
     "color:var(--success)",
     "color:var(--text-1)",
-    "color:var(--text-1, var(--mk-t1, #2a2521))",
+    "color:var(--text-1, var(--mk-t1, var(--text-1)))",
     "color:var(--text-2)",
     "color:var(--text-3)",
     "color:var(--warning)",
@@ -3877,16 +3999,14 @@
     "grid-column:7",
     "grid-row:1",
     "grid-row:2",
-    "grid-template-columns:200px 6px minmax(0, 1fr) 260px 32px",
     "grid-template-columns:72px minmax(0, 1fr)",
     "grid-template-columns:auto auto 3px auto minmax(0, 1fr) auto auto",
-    "grid-template-columns:minmax(0, 1fr)",
+    "grid-template-columns:minmax(188px, 240px) minmax(0, 1fr)",
     "grid-template-columns:minmax(200px, var(--event-editor-settings-track)) 6px minmax(0, 1fr) minmax(280px, 28%)",
     "grid-template-columns:minmax(220px, 300px) 6px minmax(0, 1fr)",
-    "grid-template-columns:minmax(240px, var(--event-editor-settings-track)) 6px minmax(0, 1fr) 32px",
     "grid-template-columns:var(--balanced-settings-width) minmax(0, 1fr)",
-    "grid-template-rows:auto auto auto auto",
     "grid-template-rows:minmax(0, 1fr)",
+    "grid-template-rows:minmax(0, 1fr) auto auto",
     "height:100%",
     "height:12px",
     "height:20px",
@@ -4415,11 +4535,11 @@
     "width"
    ],
    "decls": [
-    "background:var(--bg-inset, #efe9dc)",
+    "background:var(--bg-inset)",
     "border-color:var(--accent)",
     "border-radius:6px",
-    "border:1px solid var(--border-default, rgba(42,37,33,.20))",
-    "color:var(--text-1, #2a2521)",
+    "border:1px solid var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent))",
+    "color:var(--text-1)",
     "font-size:14px",
     "font:500 13px/1.3 inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif",
     "min-height:32px",
@@ -4720,19 +4840,29 @@
   },
   "cream-command-form-head": {
    "props": [
+    "align-items",
     "color",
     "display",
     "font-size",
-    "font-weight"
+    "font-weight",
+    "gap",
+    "grid-template-columns",
+    "min-width"
    ],
    "decls": [
+    "align-items:end",
     "color:var(--text-1)",
+    "display:grid",
     "display:none",
     "font-size:13px",
-    "font-weight:700"
+    "font-weight:700",
+    "gap:10px",
+    "grid-template-columns:repeat(auto-fit, minmax(180px, 1fr))",
+    "min-width:0"
    ],
    "sheets": [
     "src/styles/event/command-forms/forms-4.css",
+    "src/styles/event/command-forms/forms.css",
     "src/styles/overrides.css"
    ]
   },
@@ -4889,6 +5019,10 @@
     "appearance",
     "background",
     "background-color",
+    "background-image",
+    "background-position",
+    "background-repeat",
+    "background-size",
     "border",
     "border-color",
     "border-radius",
@@ -4925,6 +5059,9 @@
     "overflow",
     "overflow-wrap",
     "padding",
+    "padding-bottom",
+    "padding-left",
+    "padding-right",
     "padding-top",
     "position",
     "row-gap",
@@ -4939,29 +5076,35 @@
     "align-items:start",
     "align-items:stretch",
     "align-self:center",
+    "appearance:auto",
     "appearance:none",
     "background-color:transparent",
+    "background-color:var(--bg-inset)",
     "background-color:var(--db-studio-surface)",
+    "background-image:linear-gradient(45deg, transparent 50%, currentcolor 50%), linear-gradient(135deg, currentcolor 50%, transparent 50%)",
+    "background-position:right 12px center, right 7px center",
+    "background-repeat:no-repeat",
+    "background-size:5px 5px",
     "background:transparent",
     "background:var(--bg-raised)",
     "background:var(--db-light-bg-raised)",
     "background:var(--db-studio-surface)",
-    "background:var(--db-studio-surface, var(--db-studio-surface))",
     "border-color:transparent",
     "border-color:var(--db-studio-accent)",
     "border-color:var(--db-studio-border-default)",
     "border-color:var(--db-studio-border-strong)",
     "border-radius:4px",
-    "border-radius:5px",
     "border-radius:6px",
     "border-radius:8px",
     "border-radius:var(--db2-radius-control)",
+    "border-radius:var(--radius-s)",
+    "border-top:1px solid var(--db-macos-sep)",
     "border-top:1px solid var(--db-studio-border-subtle)",
     "border:0",
     "border:1px solid transparent",
+    "border:1px solid var(--border-default)",
     "border:1px solid var(--db-light-border-default)",
     "border:1px solid var(--db-modern-line)",
-    "border:1px solid var(--db-modern-line, var(--border-subtle))",
     "border:1px solid var(--db-studio-border-default)",
     "border:1px solid var(--db-studio-border-default, rgba(15, 23, 42, 0.1))",
     "box-shadow:0 0 0 3px var(--db2-accent-ring)",
@@ -4972,7 +5115,6 @@
     "color:var(--db-light-text-1)",
     "color:var(--db-modern-muted)",
     "color:var(--db-studio-text-1)",
-    "color:var(--db-studio-text-1, var(--db-studio-text-1))",
     "color:var(--db-studio-text-2)",
     "color:var(--text-1)",
     "color:var(--text-2)",
@@ -5006,7 +5148,6 @@
     "font:500 12px/16px var(--font-ui)",
     "font:500 13px/1.25 var(--font-ui)",
     "font:500 13px/1.5 var(--font-ui)",
-    "font:700 14px/20px var(--font-ui)",
     "font:700 17px/1.3 var(--font-ui)",
     "font:700 18px/1.3 var(--font-ui)",
     "font:inherit",
@@ -5025,7 +5166,6 @@
     "grid-column:2 / -1",
     "grid-template-columns:132px minmax(0, 1fr)",
     "grid-template-columns:28px minmax(0, 1fr)",
-    "grid-template-columns:42px minmax(0, 1fr)",
     "grid-template-columns:48px minmax(260px, 1fr)",
     "grid-template-columns:52px minmax(0, 1fr)",
     "grid-template-columns:56px minmax(0, 1fr) 44px",
@@ -5040,6 +5180,7 @@
     "grid-template-columns:auto auto",
     "grid-template-columns:auto minmax(120px, 1fr)",
     "grid-template-columns:minmax(0, 1fr)",
+    "grid-template-columns:minmax(0, 1fr) auto",
     "grid-template-columns:minmax(0, var(--db2-label-col, 120px)) minmax(88px, 1fr)",
     "grid-template-columns:minmax(140px, 28%) minmax(0, 1fr)",
     "grid-template-columns:minmax(58px, 0.75fr) minmax(0, 1fr)",
@@ -5052,7 +5193,6 @@
     "grid-template-columns:none",
     "grid-template-columns:var(--db2-label-col) minmax(0, 1fr)",
     "height:1px",
-    "height:32px",
     "height:auto",
     "justify-content:flex-start",
     "justify-content:start",
@@ -5073,7 +5213,6 @@
     "max-width:100%",
     "max-width:180px",
     "max-width:248px",
-    "max-width:340px",
     "max-width:480px",
     "min-height:0",
     "min-height:28px",
@@ -5084,7 +5223,6 @@
     "min-height:auto !important",
     "min-height:var(--db2-control-h)",
     "min-width:0",
-    "min-width:240px",
     "min-width:260px",
     "opacity:1",
     "outline-offset:1px",
@@ -5093,12 +5231,16 @@
     "overflow-wrap:anywhere",
     "overflow:hidden",
     "overflow:visible",
+    "padding-bottom:4px",
+    "padding-left:10px",
+    "padding-right:26px",
+    "padding-top:4px",
     "padding-top:6px",
     "padding-top:8px",
     "padding:0",
     "padding:0 8px",
-    "padding:10px 12px",
     "padding:3px 8px",
+    "padding:4px 10px",
     "padding:5px 10px",
     "padding:6px 10px",
     "padding:9px 12px",
@@ -5116,7 +5258,6 @@
     "width:156px",
     "width:1px",
     "width:auto",
-    "width:min(620px, 100%)",
     "width:min(640px, 100%)",
     "word-break:keep-all"
    ],
@@ -5335,7 +5476,7 @@
     "background:linear-gradient(180deg, rgb(168, 116, 68), rgb(132, 86, 48))",
     "background:linear-gradient(180deg, rgb(250, 240, 214), rgb(236, 220, 184))",
     "background:linear-gradient(180deg, rgba(105, 147, 201, 0.16), rgba(8, 15, 28, 0.02)), var(--runtime-dialogue-glass-surface-strong)",
-    "background:linear-gradient(180deg, rgba(73, 105, 148, 0.12), rgba(8, 15, 28, 0.04)), var(--runtime-dialogue-glass-surface)",
+    "background:linear-gradient(180deg, rgba(12, 18, 34, 0.72), rgba(6, 10, 22, 0.86)), var(--runtime-dialogue-glass-surface)",
     "background:linear-gradient(180deg, var(--runtime-dialogue-glass-surface, rgba(12, 15, 30, 0.82)), var(--runtime-dialogue-glass-surface, rgba(12, 15, 30, 0.82))), var(--bg-surface)",
     "background:linear-gradient(90deg, transparent, rgba(210, 204, 234, 0.38) 12%, rgba(210, 204, 234, 0.38) 88%, transparent) top / 100% 1px no-repeat, linear-gradient(90deg, transparent, rgba(210, 204, 234, 0.28) 12%, rgba(210, 204, 234, 0.28) 88%, transparent) bottom / 100% 1px no-repeat",
     "background:none",
@@ -5453,7 +5594,7 @@
     "display:inline-flex",
     "display:none",
     "filter:brightness(0.66) saturate(0.78)",
-    "filter:drop-shadow(0 4px 10px rgba(42, 37, 33, 0.10))",
+    "filter:drop-shadow(0 4px 10px color-mix(in srgb, var(--text-1) 10%, transparent))",
     "flex-direction:column",
     "flex-direction:row",
     "flex-direction:row-reverse",
@@ -6655,22 +6796,42 @@
   },
   "ecp-caption": {
    "props": [
+    "align-items",
+    "background",
     "border-bottom",
+    "border-radius",
     "color",
+    "content",
     "display",
     "flex",
     "font",
+    "gap",
+    "padding",
     "padding-bottom"
    ],
    "decls": [
-    "border-bottom:1px solid var(--border-subtle, rgba(42,37,33,.20))",
+    "align-items:center",
+    "background:var(--accent-muted)",
+    "border-bottom:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent))",
+    "border-bottom:var(--stroke-1) solid var(--border-subtle)",
+    "border-radius:var(--radius-1)",
+    "color:var(--accent)",
     "color:var(--oprn-command-blue, var(--accent))",
+    "color:var(--text-2)",
+    "content:\"미리보기\"",
+    "display:flex",
     "display:none",
     "flex:0 0 auto",
     "font:700 12px/1.2 tahoma, \"malgun gothic\", sans-serif",
-    "padding-bottom:6px"
+    "font:var(--font-weight-bold) var(--font-12)/1 var(--font-ui)",
+    "font:var(--font-weight-semibold) var(--font-12)/1.3 var(--font-ui)",
+    "gap:6px",
+    "padding-bottom:6px",
+    "padding-bottom:var(--space-2)",
+    "padding:3px 6px"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/previews/command-preview-3.css",
     "src/styles/event/previews/command-preview-4.css",
     "src/styles/event/previews/command-preview.css"
@@ -7006,8 +7167,8 @@
    ],
    "decls": [
     "background:var(--accent-muted, color-mix(in srgb, var(--accent) 16%, transparent))",
-    "background:var(--bg-inset, #efe9dc)",
-    "border-color:var(--border-default, rgba(42,37,33,.20))",
+    "background:var(--bg-inset)",
+    "border-color:var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "border-radius:999px",
     "border:1px solid var(--accent)",
     "color:var(--accent)",
@@ -7049,10 +7210,10 @@
     "text-align"
    ],
    "decls": [
-    "background:var(--bg-raised, #fffdf8)",
+    "background:var(--bg-raised)",
     "border-radius:4px",
-    "border:1px solid var(--border-subtle, rgba(42,37,33,.20))",
-    "color:var(--text-1, #2a2521)",
+    "border:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent))",
+    "color:var(--text-1)",
     "font-size:12px",
     "min-width:20px",
     "opacity:0.6",
@@ -7240,9 +7401,9 @@
     "padding"
    ],
    "decls": [
-    "background:var(--bg-inset, #efe9dc)",
+    "background:var(--bg-inset)",
     "border-radius:999px",
-    "border:1px solid var(--border-subtle, rgba(42,37,33,.20))",
+    "border:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "color:var(--text-2, #5c5348)",
     "font-size:12px",
     "padding:2px 10px"
@@ -7336,6 +7497,7 @@
     "flex-direction",
     "image-rendering",
     "justify-content",
+    "max-height",
     "max-width",
     "min-height",
     "min-width",
@@ -7351,6 +7513,7 @@
     "align-content:start",
     "align-items:stretch",
     "aspect-ratio:16 / 10",
+    "aspect-ratio:16 / 9",
     "aspect-ratio:320 / 92",
     "aspect-ratio:4 / 3",
     "aspect-ratio:auto",
@@ -7367,6 +7530,7 @@
     "flex:1 1 auto",
     "image-rendering:pixelated",
     "justify-content:flex-end",
+    "max-height:152px",
     "max-width:100%",
     "min-height:0",
     "min-height:150px",
@@ -7386,6 +7550,7 @@
    ],
    "sheets": [
     "src/styles/database/play-resolution.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/previews/command-preview-3.css",
     "src/styles/event/previews/command-preview-4.css",
     "src/styles/event/previews/command-preview.css"
@@ -7524,7 +7689,7 @@
     "color"
    ],
    "decls": [
-    "border-color:color-mix(in srgb, var(--danger, #c6403d) 50%, var(--border-default, rgba(42,37,33,.20)))",
+    "border-color:color-mix(in srgb, var(--danger, #c6403d) 50%, var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent)))",
     "border-color:var(--danger, #c6403d)",
     "color:var(--danger, #c6403d)"
    ],
@@ -7660,7 +7825,6 @@
     "background:none",
     "background:transparent",
     "background:var(--bg-inset)",
-    "background:var(--bg-inset, #efe9dc)",
     "background:var(--db-studio-inset)",
     "background:var(--surface-panel)",
     "border-color:#98b0a0",
@@ -7684,6 +7848,7 @@
     "display:block",
     "display:grid",
     "display:inline-flex",
+    "display:none",
     "font-size:10px",
     "font-size:12px",
     "font-weight:400",
@@ -7729,6 +7894,7 @@
     "src/styles/database/tilesets.part-8.css",
     "src/styles/dialogue.css",
     "src/styles/event/command-forms/forms-5.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/previews/command-preview-2.css",
     "src/styles/event/previews/command-preview-3.css",
     "src/styles/event/previews/command-preview.css",
@@ -7742,7 +7908,10 @@
   },
   "empty-hint": {
    "props": [
+    "align-items",
     "background",
+    "border",
+    "border-radius",
     "border-top",
     "color",
     "display",
@@ -7750,38 +7919,53 @@
     "font",
     "font-size",
     "font-style",
+    "gap",
+    "grid-column",
+    "grid-template-columns",
     "line-height",
     "margin",
     "margin-top",
     "max-width",
+    "min-width",
     "opacity",
     "order",
     "padding",
     "text-align"
    ],
    "decls": [
+    "align-items:end",
     "background:transparent",
+    "background:var(--bg-surface)",
+    "border-radius:var(--radius-2)",
     "border-top:1px solid var(--editor-line)",
+    "border:var(--stroke-1) solid var(--border-subtle)",
     "color:var(--db-studio-text-2)",
     "color:var(--editor-text-muted)",
     "color:var(--text-2)",
     "color:var(--text-3)",
+    "display:grid",
     "display:none",
     "flex:0 0 auto",
     "font-size:12px",
     "font-style:italic",
     "font:400 12px/1.5 var(--font-ui)",
     "font:400 12px/18px var(--font-ui)",
+    "font:var(--font-weight-medium) var(--font-12)/1.5 var(--font-ui)",
+    "gap:10px",
+    "grid-column:1 / -1",
+    "grid-template-columns:repeat(auto-fit, minmax(180px, 1fr))",
     "line-height:1.5",
     "margin-top:12px",
     "margin:0",
     "max-width:none",
+    "min-width:0",
     "opacity:1",
     "order:4",
     "padding:0",
     "padding:10px",
     "padding:14px 6px 0",
     "padding:var(--space-2)",
+    "padding:var(--space-2) var(--space-3)",
     "text-align:center",
     "text-align:left",
     "text-align:start"
@@ -7792,6 +7976,7 @@
     "src/styles/database/animation-editor.css",
     "src/styles/database/desktop-record-shell/modern-records.part-3.css",
     "src/styles/event/command-forms/forms.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/pages-3.css",
     "src/styles/event/settings-rail.css",
     "src/styles/map/from-shell-figma-editor-04-chipset-events.css",
@@ -9345,10 +9530,13 @@
     "min-width:0",
     "overflow:auto",
     "padding-right:2px",
-    "width:min(920px, calc(100vw - 24px))"
+    "width:min(580px, calc(100vw - 32px))",
+    "width:min(920px, calc(100vw - 24px))",
+    "width:min(920px, calc(100vw - 32px))"
    ],
    "sheets": [
     "src/styles/event/command-forms/forms.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/subdialogs/dialogs-3.css"
    ]
   },
@@ -9469,7 +9657,7 @@
     "background:var(--bg-surface)",
     "background:var(--event-rm-chrome, var(--bg-raised))",
     "border-color:rgba(255, 255, 255, 0.5)",
-    "border-color:var(--event-rm-light, var(--border-subtle)) var(--event-rm-shadow, rgba(42,37,33,.20)) var(--event-rm-shadow, rgba(42,37,33,.20)) var(--event-rm-light, var(--border-subtle))",
+    "border-color:var(--event-rm-light, var(--border-subtle)) var(--event-rm-shadow, color-mix(in srgb, var(--text-1) 20%, transparent)) var(--event-rm-shadow, color-mix(in srgb, var(--text-1) 20%, transparent)) var(--event-rm-light, var(--border-subtle))",
     "border-radius:6px",
     "border-radius:8px",
     "border-style:solid",
@@ -9612,6 +9800,7 @@
   },
   "event-command-edit-body": {
    "props": [
+    "accent-color",
     "align-content",
     "align-items",
     "align-self",
@@ -9625,6 +9814,8 @@
     "box-shadow",
     "box-sizing",
     "color",
+    "content",
+    "cursor",
     "display",
     "flex",
     "flex-direction",
@@ -9640,6 +9831,7 @@
     "image-rendering",
     "justify-content",
     "line-height",
+    "margin",
     "max-height",
     "max-width",
     "min-height",
@@ -9658,6 +9850,7 @@
     "writing-mode"
    ],
    "decls": [
+    "accent-color:var(--accent)",
     "align-content:start",
     "align-items:center",
     "align-items:end",
@@ -9665,8 +9858,10 @@
     "align-items:stretch",
     "align-self:stretch",
     "aspect-ratio:4 / 3",
+    "aspect-ratio:auto",
     "background:color-mix(in srgb, var(--event-popup-surface-2, var(--bg-raised)) 94%, var(--bg-raised))",
     "background:transparent",
+    "background:var(--bg-inset)",
     "background:var(--bg-surface)",
     "background:var(--event-popup-field, var(--bg-raised))",
     "background:var(--event-rm-chrome)",
@@ -9674,32 +9869,47 @@
     "border-color:var(--event-rm-mid) var(--event-rm-light) var(--event-rm-light) var(--event-rm-mid)",
     "border-radius:4px",
     "border-radius:8px",
+    "border-radius:var(--radius-2)",
+    "border-radius:var(--radius-3)",
     "border-style:solid",
     "border-width:1px",
     "border:0",
     "border:1px solid var(--border-soft, var(--border-default))",
     "border:1px solid var(--border-soft, var(--border-subtle))",
+    "border:var(--stroke-1) dashed var(--border-default)",
+    "border:var(--stroke-1) solid var(--border-subtle)",
     "box-shadow:inset 0 1px 0 var(--shadow-pop)",
+    "box-shadow:none",
     "box-sizing:border-box",
     "color:var(--text, var(--text-1))",
     "color:var(--text-1)",
+    "color:var(--text-2)",
     "color:var(--text-2, #5c5348)",
+    "color:var(--text-3)",
     "color:var(--text-dim, var(--text-1))",
     "color:var(--text-muted, var(--text-2))",
+    "content:\"추가 설정 없이 즉시 실행됩니다.\"",
+    "cursor:pointer",
     "display:block",
     "display:flex",
     "display:grid",
     "display:none",
     "flex-direction:column",
     "flex-wrap:wrap",
+    "flex:0 0 18px",
     "flex:1 1 auto",
     "font-size:14px",
     "font:600 11px/1.2 tahoma, \"ms sans serif\", \"malgun gothic\", sans-serif",
     "font:600 11px/1.25 tahoma, \"ms sans serif\", \"malgun gothic\", sans-serif",
     "font:600 12px/1.25 tahoma, \"ms sans serif\", \"malgun gothic\", sans-serif",
     "font:700 12px/1.3 inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif",
+    "font:var(--font-weight-medium) var(--font-12)/1.4 var(--font-ui)",
+    "font:var(--font-weight-medium) var(--font-12)/1.5 var(--font-ui)",
+    "font:var(--font-weight-medium) var(--font-13)/1.5 var(--font-ui)",
+    "font:var(--font-weight-semibold) var(--font-12)/1.35 var(--font-ui)",
     "gap:0",
     "gap:10px",
+    "gap:10px 12px",
     "gap:12px",
     "gap:14px",
     "gap:4px",
@@ -9707,6 +9917,8 @@
     "gap:8px",
     "gap:8px 12px",
     "gap:8px 14px",
+    "gap:var(--space-2)",
+    "gap:var(--space-3)",
     "grid-column:1",
     "grid-column:1 / -1",
     "grid-column:2",
@@ -9714,10 +9926,11 @@
     "grid-row:2",
     "grid-row:3",
     "grid-template-columns:1fr",
-    "grid-template-columns:28px minmax(0, 1fr) auto",
+    "grid-template-columns:28px minmax(0, 1fr) auto auto",
     "grid-template-columns:44px minmax(0, 1fr)",
     "grid-template-columns:minmax(0, 1.35fr) minmax(220px, 0.95fr)",
     "grid-template-columns:minmax(0, 1fr)",
+    "grid-template-columns:minmax(0, 1fr) auto",
     "grid-template-columns:minmax(0, 1fr) auto auto",
     "grid-template-columns:minmax(0, 1fr) minmax(0, 1fr)",
     "grid-template-columns:minmax(0, 1fr) minmax(148px, 176px)",
@@ -9729,16 +9942,21 @@
     "grid-template-columns:minmax(90px, auto) minmax(0, 1fr)",
     "grid-template-columns:minmax(96px, 132px) minmax(0, 1fr)",
     "grid-template-columns:none",
+    "grid-template-columns:repeat(2, minmax(0, 1fr))",
     "grid-template-columns:repeat(auto-fit, minmax(180px, 1fr))",
     "grid-template-rows:auto auto minmax(0, 1fr)",
     "grid-template-rows:minmax(280px, 38vh) auto auto",
     "height:100%",
+    "height:18px",
     "height:1px",
     "image-rendering:pixelated",
     "justify-content:center",
     "line-height:1.5",
+    "margin:0",
     "max-height:100%",
+    "max-height:168px",
     "max-height:38vh",
+    "max-height:52px",
     "max-height:min(68vh, 620px)",
     "max-height:min(70vh, 640px)",
     "max-height:min(70vh, 680px)",
@@ -9750,8 +9968,13 @@
     "max-width:none",
     "min-height:0",
     "min-height:128px",
+    "min-height:18px",
     "min-height:240px",
+    "min-height:38px",
+    "min-height:44px",
     "min-height:54px",
+    "min-height:64px",
+    "min-height:88px",
     "min-height:92px",
     "min-height:96px",
     "min-width:0",
@@ -9759,6 +9982,7 @@
     "object-fit:contain",
     "overflow:auto",
     "overflow:hidden",
+    "overflow:visible",
     "padding-right:2px",
     "padding-top:0",
     "padding-top:7px",
@@ -9767,13 +9991,19 @@
     "padding:4px",
     "padding:4px 6px",
     "padding:6px",
+    "padding:6px var(--space-3)",
+    "padding:var(--space-2) var(--space-3)",
+    "padding:var(--space-3) var(--space-4)",
+    "padding:var(--space-4)",
     "position:absolute",
     "position:relative",
     "resize:vertical",
     "text-align:center",
+    "text-align:left",
     "text-overflow:ellipsis",
     "white-space:nowrap",
     "width:100%",
+    "width:18px",
     "width:1px",
     "writing-mode:horizontal-tb"
    ],
@@ -9783,6 +10013,7 @@
     "src/styles/event/command-forms/forms-4.css",
     "src/styles/event/command-forms/forms-5.css",
     "src/styles/event/command-forms/forms.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/previews/command-preview-3.css",
     "src/styles/event/subdialogs/dialogs-2.css",
     "src/styles/event/subdialogs/dialogs-3.css",
@@ -9793,6 +10024,10 @@
   "event-command-edit-columns": {
    "props": [
     "align-items",
+    "background",
+    "border",
+    "border-radius",
+    "box-shadow",
     "display",
     "flex",
     "gap",
@@ -9803,12 +10038,21 @@
     "min-height",
     "min-width",
     "overflow",
+    "padding",
     "padding-right",
+    "position",
+    "top",
     "width"
    ],
    "decls": [
     "align-items:start",
     "align-items:stretch",
+    "background:var(--bg-inset)",
+    "background:var(--bg-surface)",
+    "border-radius:var(--radius-2)",
+    "border-radius:var(--radius-3)",
+    "border:var(--stroke-1) solid var(--border-subtle)",
+    "box-shadow:none",
     "display:block",
     "display:flex",
     "display:grid",
@@ -9832,7 +10076,12 @@
     "min-width:0",
     "overflow:auto",
     "overflow:hidden",
+    "overflow:visible",
     "padding-right:2px",
+    "padding:var(--space-2) var(--space-3)",
+    "padding:var(--space-4)",
+    "position:sticky",
+    "top:0",
     "width:min(920px, calc(100vw - 24px))",
     "width:min(980px, calc(100vw - 24px))"
    ],
@@ -9842,6 +10091,7 @@
     "src/styles/event/command-forms/forms-4.css",
     "src/styles/event/command-forms/forms-5.css",
     "src/styles/event/command-forms/forms.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/previews/command-preview-3.css",
     "src/styles/event/previews/command-preview.css",
     "src/styles/event/subdialogs/dialogs-2.css",
@@ -9851,35 +10101,184 @@
   },
   "event-command-edit-dialog": {
    "props": [
+    "accent-color",
+    "align-items",
+    "aspect-ratio",
+    "background",
+    "border",
+    "border-bottom",
+    "border-color",
+    "border-radius",
+    "box-shadow",
+    "color",
+    "content",
+    "cursor",
     "display",
     "flex",
     "flex-direction",
+    "flex-wrap",
+    "font",
+    "font-weight",
     "gap",
+    "grid-column",
+    "grid-row",
     "grid-template-columns",
+    "height",
+    "justify-content",
+    "justify-items",
+    "justify-self",
+    "letter-spacing",
+    "margin",
+    "max-height",
     "min-height",
     "min-width",
     "order",
+    "overflow",
+    "padding",
+    "padding-bottom",
+    "position",
+    "resize",
+    "text-align",
+    "top",
+    "transform",
+    "transition",
     "width"
    ],
    "decls": [
+    "accent-color:var(--accent)",
+    "align-items:center",
+    "align-items:start",
+    "align-items:stretch",
+    "aspect-ratio:16 / 9",
+    "aspect-ratio:auto",
+    "background:var(--accent-muted)",
+    "background:var(--bg-inset)",
+    "background:var(--bg-surface)",
+    "background:var(--warning-muted)",
+    "border-bottom:var(--stroke-1) solid var(--border-subtle)",
+    "border-color:var(--accent)",
+    "border-color:var(--border-default)",
+    "border-radius:var(--radius-1)",
+    "border-radius:var(--radius-2)",
+    "border-radius:var(--radius-3)",
+    "border:var(--stroke-1) dashed var(--border-default)",
+    "border:var(--stroke-1) solid var(--border-default)",
+    "border:var(--stroke-1) solid var(--border-subtle)",
+    "box-shadow:none",
+    "color:var(--accent)",
+    "color:var(--text-1)",
+    "color:var(--text-2)",
+    "color:var(--text-3)",
+    "color:var(--warning)",
+    "content:\"▸\"",
+    "content:\"맵을 선택하면 바꿀 위치가 미리보기에 표시됩니다.\"",
+    "content:\"미리보기\"",
+    "content:\"추가 설정 없이 즉시 실행됩니다.\"",
+    "cursor:pointer",
+    "display:block",
     "display:flex",
     "display:grid",
+    "display:inline-block",
+    "display:inline-flex",
+    "display:none",
     "flex-direction:column",
+    "flex-direction:row-reverse",
+    "flex-wrap:wrap",
+    "flex:0 0 15px",
+    "flex:0 0 18px",
+    "flex:0 0 auto",
     "flex:1 1 auto",
+    "font-weight:var(--font-weight-semibold)",
+    "font:var(--font-weight-bold) var(--font-12)/1 var(--font-ui)",
+    "font:var(--font-weight-bold) var(--font-16)/var(--line-height-tight) var(--font-ui)",
+    "font:var(--font-weight-medium) var(--font-12)/1.2 var(--font-ui)",
+    "font:var(--font-weight-medium) var(--font-12)/1.4 var(--font-ui)",
+    "font:var(--font-weight-medium) var(--font-12)/1.5 var(--font-ui)",
+    "font:var(--font-weight-medium) var(--font-13)/1.45 var(--font-ui)",
+    "font:var(--font-weight-medium) var(--font-13)/1.5 var(--font-ui)",
+    "font:var(--font-weight-semibold) var(--font-12)/1.3 var(--font-ui)",
+    "font:var(--font-weight-semibold) var(--font-12)/1.35 var(--font-ui)",
+    "font:var(--font-weight-semibold) var(--font-12)/1.4 var(--font-ui)",
+    "gap:10px",
+    "gap:10px 12px",
     "gap:12px",
+    "gap:6px",
+    "gap:6px var(--space-3)",
+    "gap:var(--space-2)",
+    "gap:var(--space-3)",
+    "grid-column:1",
+    "grid-column:1 / -1",
+    "grid-column:2",
+    "grid-column:auto",
+    "grid-row:1",
+    "grid-row:2",
+    "grid-template-columns:32px minmax(0, 1fr)",
     "grid-template-columns:minmax(0, 1fr)",
+    "grid-template-columns:minmax(0, 1fr) 64px",
+    "grid-template-columns:minmax(0, 1fr) auto",
+    "grid-template-columns:minmax(112px, 148px) minmax(0, 1fr)",
     "grid-template-columns:minmax(320px, 1.05fr) minmax(360px, 1fr)",
+    "grid-template-columns:none",
+    "grid-template-columns:repeat(2, minmax(0, 1fr))",
+    "grid-template-columns:repeat(auto-fill, minmax(84px, 1fr))",
+    "height:100%",
+    "height:15px",
+    "height:18px",
+    "justify-content:center",
+    "justify-content:space-between",
+    "justify-items:center",
+    "justify-self:start",
+    "letter-spacing:-0.01em",
+    "margin:0",
+    "margin:2px 0 0",
+    "max-height:152px",
+    "max-height:168px",
+    "max-height:52px",
+    "max-height:none",
     "min-height:0",
+    "min-height:112px",
+    "min-height:15px",
+    "min-height:18px",
+    "min-height:32px",
+    "min-height:38px",
+    "min-height:40px",
+    "min-height:44px",
+    "min-height:64px",
+    "min-height:76px",
     "min-width:0",
     "order:-1",
+    "overflow:hidden",
+    "overflow:visible",
+    "padding-bottom:var(--space-2)",
+    "padding:3px 6px",
+    "padding:4px 8px",
+    "padding:5px 10px",
+    "padding:6px var(--space-3)",
+    "padding:7px 10px",
+    "padding:var(--space-2) var(--space-3)",
+    "padding:var(--space-3)",
+    "padding:var(--space-3) var(--space-4)",
+    "padding:var(--space-4)",
+    "position:sticky",
+    "resize:vertical",
+    "text-align:left",
+    "top:0",
+    "transform:rotate(90deg)",
+    "transition:transform 0.14s ease",
     "width:100%",
-    "width:min(780px, calc(100vw - 24px))"
+    "width:15px",
+    "width:18px",
+    "width:auto",
+    "width:min(780px, calc(100vw - 24px))",
+    "width:min(820px, calc(100vw - 32px))"
    ],
    "sheets": [
     "src/styles/event/command-forms/forms-3.css",
     "src/styles/event/command-forms/forms.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/subdialogs/dialogs-3.css",
-    "src/styles/event/subdialogs/dialogs-4.css"
+    "src/styles/event/subdialogs/dialogs-4.css",
+    "src/styles/overrides.css"
    ]
   },
   "event-command-face-crop": {
@@ -9994,11 +10393,14 @@
     "white-space:nowrap",
     "width:100%",
     "width:18px",
-    "width:min(900px, calc(100vw - 24px))"
+    "width:min(580px, calc(100vw - 32px))",
+    "width:min(900px, calc(100vw - 24px))",
+    "width:min(920px, calc(100vw - 32px))"
    ],
    "sheets": [
     "src/styles/event/command-forms/forms-2.css",
     "src/styles/event/command-forms/forms.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/subdialogs/dialogs-3.css"
    ]
   },
@@ -10109,7 +10511,7 @@
    ],
    "decls": [
     "align-items:center",
-    "background:color-mix(in srgb, var(--bg-inset, #efe9dc) 70%, transparent)",
+    "background:color-mix(in srgb, var(--bg-inset) 70%, transparent)",
     "border-color:color-mix(in srgb, var(--accent) 55%, transparent)",
     "border-color:var(--accent)",
     "border-radius:3px",
@@ -10514,18 +10916,21 @@
     "max-width",
     "min-height",
     "min-width",
+    "overflow",
     "overflow-x",
     "overflow-y",
+    "padding",
     "scrollbar-width",
     "width"
    ],
    "decls": [
     "align-content:start",
+    "align-items:center",
     "align-items:end",
     "align-items:start",
     "background-color:var(--bg-surface)",
     "background-repeat:no-repeat",
-    "border:1px solid var(--event-rm-mid, rgba(42,37,33,.20))",
+    "border:1px solid var(--event-rm-mid, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "display:flex",
     "display:grid",
     "display:none",
@@ -10533,12 +10938,20 @@
     "gap:10px",
     "gap:12px",
     "gap:8px",
+    "gap:var(--space-2)",
+    "grid-column:1",
+    "grid-column:1 / -1",
     "grid-column:1 / 3",
     "grid-column:2",
+    "grid-column:auto",
+    "grid-row:1",
     "grid-row:1 / span 2",
+    "grid-row:2",
     "grid-template-columns:220px minmax(0, 1fr)",
+    "grid-template-columns:32px minmax(0, 1fr)",
     "grid-template-columns:minmax(0, 1fr)",
     "grid-template-columns:minmax(0, 1fr) 56px",
+    "grid-template-columns:minmax(0, 1fr) 64px",
     "grid-template-columns:minmax(140px, 1fr) 140px",
     "grid-template-columns:repeat(auto-fill, 48px)",
     "grid-template-columns:repeat(auto-fit, minmax(180px, 1fr))",
@@ -10551,17 +10964,23 @@
     "min-height:194px",
     "min-height:320px",
     "min-height:360px",
+    "min-height:40px",
     "min-height:90px",
     "min-width:0",
     "overflow-x:auto",
     "overflow-y:auto",
+    "overflow:hidden",
+    "padding:4px 8px",
     "scrollbar-width:thin",
     "width:100%",
-    "width:min(920px, calc(100vw - 24px))"
+    "width:min(580px, calc(100vw - 32px))",
+    "width:min(920px, calc(100vw - 24px))",
+    "width:min(920px, calc(100vw - 32px))"
    ],
    "sheets": [
     "src/styles/event/command-forms/forms-2.css",
     "src/styles/event/command-forms/forms.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/previews/command-preview.css",
     "src/styles/event/subdialogs/dialogs-3.css"
    ]
@@ -10871,6 +11290,7 @@
     "overflow-wrap",
     "padding",
     "padding-left",
+    "padding-right",
     "position",
     "text-align",
     "top",
@@ -10935,6 +11355,7 @@
     "overflow-wrap:anywhere",
     "overflow:hidden",
     "padding-left:14px",
+    "padding-right:34px",
     "padding:8px 10px 8px 13px",
     "padding:8px 6px",
     "position:absolute",
@@ -10952,6 +11373,7 @@
    ],
    "sheets": [
     "src/styles/event/command-list.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/subdialogs/dialogs-2.css",
     "src/styles/event/subdialogs/dialogs-3.css",
     "src/styles/event/subdialogs/dialogs-4.css"
@@ -11038,17 +11460,22 @@
     "gap",
     "grid-template-columns",
     "min-width",
-    "opacity"
+    "opacity",
+    "position"
    ],
    "decls": [
     "align-items:stretch",
+    "display:flex",
     "display:grid",
     "gap:4px",
     "grid-template-columns:minmax(0, 1fr) 30px",
+    "grid-template-columns:none",
     "min-width:0",
-    "opacity:0"
+    "opacity:0",
+    "position:relative"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/subdialogs/dialogs-2.css"
    ]
   },
@@ -11108,17 +11535,23 @@
     "border",
     "border-color",
     "border-radius",
+    "box-shadow",
     "color",
     "cursor",
     "display",
     "font-size",
     "font-weight",
     "height",
+    "inset",
     "justify-content",
+    "margin",
     "margin-left",
     "min-height",
+    "min-width",
     "opacity",
     "padding",
+    "position",
+    "transform",
     "transition",
     "width"
    ],
@@ -11126,10 +11559,12 @@
     "align-items:center",
     "background:transparent",
     "background:var(--surface-panel, var(--bg-raised))",
+    "border-color:transparent",
     "border-color:var(--accent, var(--accent-border))",
     "border-radius:6px",
     "border:1px solid transparent",
     "border:1px solid var(--border-soft, var(--border-subtle))",
+    "box-shadow:none",
     "color:var(--status-warning, var(--gold))",
     "color:var(--text-2)",
     "color:var(--text-muted, var(--text-2))",
@@ -11137,16 +11572,25 @@
     "display:inline-flex",
     "font-size:15px",
     "font-weight:500",
+    "height:26px",
     "height:28px",
+    "inset:50% 4px auto auto",
     "justify-content:center",
     "margin-left:auto",
+    "margin:0",
+    "min-height:26px",
     "min-height:28px",
+    "min-width:26px",
     "opacity:0",
     "padding:0",
+    "position:absolute",
+    "transform:translatey(-50%)",
     "transition:none",
+    "width:26px",
     "width:28px"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/subdialogs/dialogs-2.css",
     "src/styles/event/subdialogs/dialogs-4.css",
     "src/styles/event/subdialogs/dialogs-5.css"
@@ -11186,7 +11630,9 @@
   "event-command-picker-grid": {
    "props": [
     "background",
+    "border-color",
     "border-radius",
+    "box-shadow",
     "display",
     "flex",
     "flex-direction",
@@ -11194,23 +11640,31 @@
     "gap",
     "grid-template-columns",
     "height",
+    "inset",
     "justify-content",
     "line-height",
+    "margin",
     "margin-left",
     "margin-right",
     "min-height",
     "min-width",
     "overflow",
     "padding",
+    "padding-right",
     "position",
     "text-align",
     "text-overflow",
+    "transform",
     "white-space",
     "width"
    ],
    "decls": [
     "background:color-mix(in srgb, var(--cmdcat, var(--text-dim)) 16%, transparent)",
+    "background:transparent",
+    "border-color:transparent",
     "border-radius:6px",
+    "box-shadow:none",
+    "display:flex",
     "display:grid",
     "flex-direction:column",
     "flex:0 0 auto",
@@ -11219,31 +11673,43 @@
     "font-size:13px",
     "gap:2px",
     "gap:6px",
+    "gap:6px 10px",
     "gap:8px",
     "grid-template-columns:1fr",
     "grid-template-columns:minmax(0, 1fr)",
+    "grid-template-columns:none",
     "grid-template-columns:repeat(2, minmax(0, 1fr))",
     "grid-template-columns:repeat(4, minmax(0, 1fr))",
     "height:24px",
+    "height:26px",
+    "inset:50% 4px auto auto",
     "justify-content:center",
     "justify-content:flex-start",
     "line-height:1.25",
     "margin-left:auto",
     "margin-right:0",
+    "margin:0",
+    "min-height:26px",
     "min-height:64px",
     "min-width:0",
+    "min-width:26px",
     "overflow:hidden",
+    "padding-right:34px",
     "padding:8px 6px",
+    "position:absolute",
     "position:relative",
     "text-align:center",
     "text-align:left",
     "text-overflow:ellipsis",
+    "transform:translatey(-50%)",
     "white-space:normal",
     "white-space:nowrap",
     "width:100%",
-    "width:24px"
+    "width:24px",
+    "width:26px"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/shell.css",
     "src/styles/event/subdialogs/dialogs-2.css",
     "src/styles/event/subdialogs/dialogs-3.css",
@@ -11301,9 +11767,11 @@
     "justify-content:center",
     "margin-top:0",
     "margin-top:2px",
+    "margin-top:6px",
     "width:16px"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/subdialogs/dialogs-2.css",
     "src/styles/event/subdialogs/dialogs-3.css",
     "src/styles/event/subdialogs/dialogs-5.css"
@@ -11514,7 +11982,7 @@
     "padding-bottom"
    ],
    "decls": [
-    "border-bottom:1px solid var(--mk-line, rgba(42,37,33,.12))",
+    "border-bottom:1px solid var(--mk-line, color-mix(in srgb, var(--text-1) 12%, transparent))",
     "display:flex",
     "gap:8px",
     "min-height:44px",
@@ -11637,15 +12105,20 @@
     "max-inline-size",
     "min-height",
     "min-width",
-    "padding"
+    "padding",
+    "width"
    ],
    "decls": [
     "background:transparent",
-    "background:var(--bg-inset, #efe9dc)",
+    "background:var(--bg-inset)",
+    "background:var(--bg-surface)",
     "border-radius:0",
     "border-radius:8px",
+    "border-radius:var(--radius-2)",
+    "border-radius:var(--radius-3)",
     "border:0",
-    "border:1px solid var(--border-default, rgba(42,37,33,.20))",
+    "border:1px solid var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent))",
+    "border:var(--stroke-1) solid var(--border-subtle)",
     "display:flex",
     "display:none",
     "flex-direction:column",
@@ -11660,10 +12133,14 @@
     "min-height:160px",
     "min-width:0",
     "padding:0",
-    "padding:12px"
+    "padding:12px",
+    "padding:var(--space-2) var(--space-3)",
+    "padding:var(--space-3)",
+    "width:min(580px, calc(100vw - 32px))"
    ],
    "sheets": [
     "src/styles/event/command-forms/forms-2.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/previews/command-preview-3.css",
     "src/styles/event/previews/command-preview-4.css",
     "src/styles/event/previews/command-preview.css"
@@ -11673,23 +12150,37 @@
    "props": [
     "background",
     "border",
+    "border-radius",
     "display",
+    "grid-template-columns",
     "max-height",
+    "min-height",
     "min-width",
     "padding",
+    "position",
+    "top",
     "width"
    ],
    "decls": [
     "background:transparent",
+    "background:var(--bg-surface)",
+    "border-radius:var(--radius-2)",
     "border:0",
+    "border:var(--stroke-1) solid var(--border-subtle)",
     "display:block",
     "display:none",
+    "grid-template-columns:minmax(0, 1fr)",
     "max-height:none",
+    "min-height:0",
     "min-width:0",
     "padding:0",
+    "padding:var(--space-2) var(--space-3)",
+    "position:sticky",
+    "top:0",
     "width:100%"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/previews/command-preview-3.css",
     "src/styles/event/previews/command-preview.css"
    ]
@@ -11744,9 +12235,9 @@
     "padding"
    ],
    "decls": [
-    "background:var(--bg-inset, rgba(42,37,33,.10))",
+    "background:var(--bg-inset, color-mix(in srgb, var(--text-1) 10%, transparent))",
     "border-radius:8px",
-    "border:1px solid var(--border-default, rgba(42,37,33,.20))",
+    "border:1px solid var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "color:var(--oprn-command-blue, var(--accent))",
     "display:flex",
     "flex-direction:column",
@@ -11827,9 +12318,9 @@
     "padding-bottom"
    ],
    "decls": [
-    "background:var(--bg-inset, #efe9dc)",
+    "background:var(--bg-inset)",
     "border-radius:8px",
-    "border:1px solid var(--border-subtle, rgba(42,37,33,.16))",
+    "border:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 16%, transparent))",
     "content:\"−\"",
     "margin-inline:10px",
     "min-width:0",
@@ -11967,9 +12458,9 @@
     "padding"
    ],
    "decls": [
-    "background:var(--bg-raised, #fffdf8)",
+    "background:var(--bg-raised)",
     "border-radius:12px",
-    "border:1px solid var(--border-subtle, rgba(42,37,33,.16))",
+    "border:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 16%, transparent))",
     "display:grid",
     "gap:12px",
     "grid-template-columns:minmax(0, 1fr)",
@@ -11993,9 +12484,9 @@
     "padding-bottom"
    ],
    "decls": [
-    "background:var(--bg-inset, #efe9dc)",
+    "background:var(--bg-inset)",
     "border-radius:8px",
-    "border:1px solid var(--border-subtle, rgba(42,37,33,.16))",
+    "border:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 16%, transparent))",
     "content:\"−\"",
     "margin-inline:10px",
     "min-width:0",
@@ -12069,7 +12560,7 @@
     "padding"
    ],
    "decls": [
-    "background:var(--bg-raised, #fffdf8)",
+    "background:var(--bg-raised)",
     "border-radius:999px",
     "color:var(--text-2)",
     "color:var(--text-3, #766c60)",
@@ -12124,12 +12615,12 @@
     "align-content:start",
     "align-items:end",
     "align-items:start",
-    "background:var(--bg-inset, #efe9dc)",
+    "background:var(--bg-inset)",
     "border-color:var(--accent)",
     "border-radius:8px",
-    "border:1px solid var(--border-default, rgba(42,37,33,.20))",
+    "border:1px solid var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent)",
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
     "color:var(--text-2, #5c5348)",
     "display:grid",
     "display:none",
@@ -12150,12 +12641,15 @@
     "padding:11px 12px",
     "resize:vertical",
     "width:100%",
-    "width:min(940px, calc(100vw - 24px))"
+    "width:min(580px, calc(100vw - 32px))",
+    "width:min(940px, calc(100vw - 24px))",
+    "width:min(960px, calc(100vw - 32px))"
    ],
    "sheets": [
     "src/styles/event/command-forms/forms-3.css",
     "src/styles/event/command-forms/forms-4.css",
     "src/styles/event/command-forms/forms.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/previews/command-preview-3.css",
     "src/styles/event/subdialogs/dialogs-3.css"
    ]
@@ -12257,7 +12751,6 @@
     "border:1px solid var(--border-soft, var(--border-subtle))",
     "border:1px solid var(--border-strong)",
     "color:var(--text-1)",
-    "color:var(--text-1, #2a2521)",
     "cursor:pointer",
     "display:inline-flex",
     "flex-direction:column",
@@ -12417,7 +12910,7 @@
     "aspect-ratio:16 / 10",
     "background:transparent",
     "border-radius:0",
-    "border-top:1px solid var(--border-subtle, rgba(42,37,33,.12))",
+    "border-top:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 12%, transparent))",
     "border:0",
     "display:none",
     "gap:7px",
@@ -12446,9 +12939,9 @@
    ],
    "decls": [
     "align-self:start",
-    "background:color-mix(in srgb, var(--bg-inset, #efe9dc) 76%, var(--bg-raised, #fffdf8))",
+    "background:color-mix(in srgb, var(--bg-inset) 76%, var(--bg-raised))",
     "border-radius:12px",
-    "border:1px solid var(--border-subtle, rgba(42,37,33,.16))",
+    "border:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 16%, transparent))",
     "box-shadow:inset 0 1px 0 rgba(255,255,255,.65)",
     "margin:0",
     "min-width:0",
@@ -12473,7 +12966,7 @@
    ],
    "decls": [
     "align-items:center",
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
     "color:var(--text-3, #766c60)",
     "display:flex",
     "display:grid",
@@ -12507,12 +13000,12 @@
     "width"
    ],
    "decls": [
-    "background:var(--bg-inset, #efe9dc)",
+    "background:var(--bg-inset)",
     "border-color:var(--accent)",
     "border-radius:8px",
-    "border:1px solid var(--border-default, rgba(42,37,33,.20))",
+    "border:1px solid var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent)",
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
     "color:var(--text-3, #766c60)",
     "display:grid",
     "flex:1",
@@ -12638,14 +13131,14 @@
    ],
    "decls": [
     "align-items:center",
-    "background:color-mix(in srgb, var(--accent) 8%, var(--bg-raised, #fffdf8))",
-    "background:var(--bg-inset, #efe9dc)",
+    "background:color-mix(in srgb, var(--accent) 8%, var(--bg-raised))",
+    "background:var(--bg-inset)",
     "background:var(--bg-raised)",
-    "border-color:color-mix(in srgb, var(--accent) 42%, var(--border-subtle, rgba(42,37,33,.16)))",
+    "border-color:color-mix(in srgb, var(--accent) 42%, var(--border-subtle, color-mix(in srgb, var(--text-1) 16%, transparent)))",
     "border-radius:6px",
     "border-radius:8px",
     "border:1px solid var(--border-strong)",
-    "border:1px solid var(--border-subtle, rgba(42,37,33,.16))",
+    "border:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 16%, transparent))",
     "color:var(--accent)",
     "color:var(--text-1)",
     "color:var(--text-2, #5c5348)",
@@ -12865,7 +13358,7 @@
     "background:var(--bg-raised)",
     "border-radius:6px",
     "border:1px solid var(--border-subtle)",
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
     "font:700 12px/16px ui-monospace, monospace",
     "padding:8px 10px",
     "word-break:break-word"
@@ -13199,10 +13692,10 @@
     "align-items:start",
     "background:color-mix(in srgb, var(--danger, #c6403d) 10%, transparent)",
     "background:color-mix(in srgb, var(--success, #18764f) 10%, transparent)",
-    "border-color:color-mix(in srgb, var(--danger, #c6403d) 55%, var(--border-default, rgba(42,37,33,.20)))",
-    "border-color:color-mix(in srgb, var(--success, #18764f) 55%, var(--border-default, rgba(42,37,33,.20)))",
+    "border-color:color-mix(in srgb, var(--danger, #c6403d) 55%, var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent)))",
+    "border-color:color-mix(in srgb, var(--success, #18764f) 55%, var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent)))",
     "border-radius:10px",
-    "border:1px solid var(--border-default, rgba(42,37,33,.20))",
+    "border:1px solid var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "color:var(--danger, #c6403d)",
     "color:var(--success, #18764f)",
     "display:grid",
@@ -13256,7 +13749,7 @@
     "word-break"
    ],
    "decls": [
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
     "font:600 12px/1.35 inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif",
     "word-break:break-word"
    ],
@@ -13354,9 +13847,9 @@
     "padding"
    ],
    "decls": [
-    "background:color-mix(in srgb, var(--bg-raised, #fffdf8) 80%, transparent)",
+    "background:color-mix(in srgb, var(--bg-raised) 80%, transparent)",
     "border-radius:10px",
-    "border:1px solid var(--border-default, rgba(42,37,33,.20))",
+    "border:1px solid var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "display:flex",
     "flex-direction:column",
     "gap:8px",
@@ -13867,6 +14360,7 @@
     "outline",
     "outline-offset",
     "overflow",
+    "overflow-x",
     "overflow-y",
     "padding",
     "padding-block",
@@ -13949,7 +14443,7 @@
     "background:color-mix(in srgb, var(--blk-cat) 9%, var(--bg-raised))",
     "background:color-mix(in srgb, var(--warning, #d9a441) 14%, transparent)",
     "background:transparent",
-    "background:var(--accent-muted, color-mix(in srgb, var(--accent, var(--mk-accent, #d9a441)) 14%, var(--bg-raised, var(--mk-raised, #fffdf8))))",
+    "background:var(--accent-muted, color-mix(in srgb, var(--accent, var(--mk-accent, #d9a441)) 14%, var(--bg-raised, var(--mk-raised, var(--bg-raised)))))",
     "background:var(--bg-overlay)",
     "background:var(--bg-raised)",
     "background:var(--bg-surface)",
@@ -13984,7 +14478,7 @@
     "border:1px solid var(--event-modern-border)",
     "border:1px solid var(--success)",
     "bottom:2px",
-    "box-shadow:0 2px 7px rgba(42, 37, 33, 0.08)",
+    "box-shadow:0 2px 7px color-mix(in srgb, var(--text-1) 8%, transparent)",
     "box-shadow:none",
     "color:inherit",
     "color:var(--accent)",
@@ -13996,7 +14490,7 @@
     "color:var(--success)",
     "color:var(--success, #18764f)",
     "color:var(--text-1)",
-    "color:var(--text-1, var(--mk-t1, #2a2521))",
+    "color:var(--text-1, var(--mk-t1, var(--text-1)))",
     "color:var(--text-2)",
     "color:var(--text-3)",
     "color:var(--warning, #d9a441)",
@@ -14016,11 +14510,11 @@
     "display:inline-grid",
     "display:none",
     "flex-wrap:nowrap",
-    "flex-wrap:wrap",
     "flex:0 0 auto",
     "flex:0 1 auto",
     "flex:1",
     "flex:1 0 100%",
+    "flex:1 1 120px",
     "flex:1 1 140px",
     "flex:1 1 auto",
     "float:none",
@@ -14052,17 +14546,15 @@
     "grid-column:7",
     "grid-row:1",
     "grid-row:2",
-    "grid-template-columns:200px 6px minmax(0, 1fr) 260px 32px",
     "grid-template-columns:auto auto 3px auto minmax(0, 1fr) auto auto",
-    "grid-template-columns:minmax(0, 1fr)",
     "grid-template-columns:minmax(0, 1fr) auto",
+    "grid-template-columns:minmax(188px, 240px) minmax(0, 1fr)",
     "grid-template-columns:minmax(200px, var(--event-editor-settings-track)) 6px minmax(0, 1fr) minmax(280px, 28%)",
     "grid-template-columns:minmax(220px, 300px) 6px minmax(0, 1fr)",
-    "grid-template-columns:minmax(240px, var(--event-editor-settings-track)) 6px minmax(0, 1fr) 32px",
     "grid-template-columns:var(--balanced-settings-width) minmax(0, 1fr)",
-    "grid-template-rows:auto auto auto auto",
     "grid-template-rows:auto minmax(0, 1fr)",
     "grid-template-rows:minmax(0, 1fr)",
+    "grid-template-rows:minmax(0, 1fr) auto auto",
     "height:100%",
     "height:16px",
     "height:22px",
@@ -14099,8 +14591,8 @@
     "min-height:32px",
     "min-height:44px",
     "min-width:0",
+    "min-width:120px",
     "min-width:14px",
-    "min-width:176px",
     "min-width:22px",
     "min-width:3px",
     "min-width:50px",
@@ -14111,6 +14603,7 @@
     "outline-offset:2px",
     "outline:0",
     "outline:2px solid var(--accent)",
+    "overflow-x:auto",
     "overflow-y:auto",
     "overflow:auto",
     "overflow:hidden",
@@ -14185,6 +14678,7 @@
     "cursor",
     "display",
     "flex",
+    "grid-column",
     "max-width",
     "min-width",
     "opacity",
@@ -14200,6 +14694,7 @@
     "flex:0 1 auto",
     "flex:1",
     "flex:none",
+    "grid-column:1 / -1",
     "max-width:100%",
     "max-width:none",
     "min-width:0",
@@ -14482,6 +14977,36 @@
     "src/styles/event/scene-cards.css"
    ]
   },
+  "event-edit-line-stop": {
+   "props": [
+    "align-items",
+    "background",
+    "border",
+    "border-radius",
+    "color",
+    "cursor",
+    "display",
+    "flex",
+    "font",
+    "padding"
+   ],
+   "decls": [
+    "align-items:center",
+    "background:transparent",
+    "border-radius:8px",
+    "border:1px solid var(--border-default)",
+    "color:var(--text-1)",
+    "cursor:pointer",
+    "display:inline-flex",
+    "display:none",
+    "flex:0 0 auto",
+    "font:12px/1.4 var(--font-ui)",
+    "padding:7px 10px"
+   ],
+   "sheets": [
+    "src/styles/event/scene-cards.css"
+   ]
+  },
   "event-edit-line-summary": {
    "props": [
     "color",
@@ -14688,6 +15213,7 @@
     "user-select",
     "white-space",
     "width",
+    "writing-mode",
     "z-index"
    ],
    "decls": [
@@ -14828,6 +15354,7 @@
     "border-top:0",
     "border-top:1px dotted var(--mk-line-soft)",
     "border-top:1px solid var(--border)",
+    "border-top:1px solid var(--border-default)",
     "border-top:1px solid var(--border-subtle)",
     "border-top:1px solid var(--mk-line-soft)",
     "border-top:2px solid transparent",
@@ -14945,6 +15472,7 @@
     "flex:1",
     "flex:1 0 100%",
     "flex:1 1 0%",
+    "flex:1 1 120px",
     "flex:1 1 140px",
     "flex:1 1 auto",
     "flex:none",
@@ -15035,7 +15563,6 @@
     "grid-template-columns:16px 3rem minmax(0, 1fr) auto",
     "grid-template-columns:16px 6rem minmax(0, 1fr) auto",
     "grid-template-columns:16px minmax(0, 1fr)",
-    "grid-template-columns:200px 6px minmax(0, 1fr) 260px 32px",
     "grid-template-columns:24px 52px minmax(0, 1fr) auto",
     "grid-template-columns:28px 52px minmax(0, 1fr)",
     "grid-template-columns:28px auto 52px minmax(0, 1fr) auto",
@@ -15056,9 +15583,9 @@
     "grid-template-columns:minmax(0, 1fr) 72px 72px",
     "grid-template-columns:minmax(0, 1fr) auto",
     "grid-template-columns:minmax(0, 1fr) minmax(0, 1fr)",
+    "grid-template-columns:minmax(188px, 240px) minmax(0, 1fr)",
     "grid-template-columns:minmax(200px, var(--event-editor-settings-track)) 6px minmax(0, 1fr) minmax(280px, 28%)",
     "grid-template-columns:minmax(220px, 300px) 6px minmax(0, 1fr)",
-    "grid-template-columns:minmax(240px, var(--event-editor-settings-track)) 6px minmax(0, 1fr) 32px",
     "grid-template-columns:minmax(38px, max-content) minmax(48px, 1fr)",
     "grid-template-columns:minmax(44px, max-content) minmax(48px, 1fr)",
     "grid-template-columns:none",
@@ -15072,10 +15599,10 @@
     "grid-template-columns:var(--balanced-settings-width) minmax(0, 1fr) var(--event-inspector-reserved-track, 0px)",
     "grid-template-rows:auto auto",
     "grid-template-rows:auto auto auto",
-    "grid-template-rows:auto auto auto auto",
     "grid-template-rows:auto minmax(0, 1fr)",
     "grid-template-rows:auto minmax(0, 1fr) auto",
     "grid-template-rows:minmax(0, 1fr)",
+    "grid-template-rows:minmax(0, 1fr) auto auto",
     "grid-template-rows:minmax(32px, auto) auto",
     "height:0",
     "height:100%",
@@ -15183,7 +15710,7 @@
     "margin:4px 0 0",
     "max-height:100%",
     "max-height:120px",
-    "max-height:200px",
+    "max-height:220px",
     "max-height:290px",
     "max-height:40px",
     "max-height:none",
@@ -15203,12 +15730,10 @@
     "min-height:100%",
     "min-height:16px",
     "min-height:22px",
-    "min-height:240px",
     "min-height:24px",
     "min-height:26px",
     "min-height:28px",
     "min-height:30px",
-    "min-height:320px",
     "min-height:32px",
     "min-height:34px",
     "min-height:36px",
@@ -15220,10 +15745,10 @@
     "min-height:auto",
     "min-height:var(--hierarchy-pages-height)",
     "min-width:0",
+    "min-width:120px",
     "min-width:124px",
     "min-width:140px",
     "min-width:16px",
-    "min-width:176px",
     "min-width:18px",
     "min-width:238px",
     "min-width:24px",
@@ -15438,6 +15963,7 @@
     "width:max-content",
     "width:min(620px, 100%)",
     "width:min(var(--balanced-inspector-width), 62%)",
+    "writing-mode:horizontal-tb",
     "z-index:1",
     "z-index:16",
     "z-index:2",
@@ -15964,8 +16490,10 @@
   "event-editor-command-focused": {
    "props": [
     "--event-editor-settings-track",
+    "align-self",
     "background",
     "border-left",
+    "border-top",
     "box-shadow",
     "container",
     "display",
@@ -15992,13 +16520,17 @@
     "top",
     "transform",
     "width",
+    "writing-mode",
     "z-index"
    ],
    "decls": [
     "--event-editor-settings-track:288px",
+    "align-self:stretch",
     "background:var(--bg-surface)",
+    "border-left:0",
     "border-left:1px solid var(--border-default)",
     "border-left:1px solid var(--border-subtle)",
+    "border-top:1px solid var(--border-default)",
     "box-shadow:none",
     "container:evt-command-column / inline-size",
     "display:block",
@@ -16007,35 +16539,34 @@
     "display:none",
     "flex-direction:column",
     "flex-wrap:nowrap",
+    "flex:0 0 auto",
     "flex:1 1 auto",
     "font-size:16px",
     "font-weight:600",
     "gap:0",
     "grid-column:1",
+    "grid-column:1 / -1",
     "grid-column:2",
     "grid-column:3",
     "grid-column:4",
     "grid-row:1",
     "grid-row:2",
-    "grid-row:3",
-    "grid-template-columns:200px 6px minmax(0, 1fr) 260px 32px",
     "grid-template-columns:minmax(0, 1.35fr) 410px",
     "grid-template-columns:minmax(0, 1fr)",
+    "grid-template-columns:minmax(188px, 240px) minmax(0, 1fr)",
     "grid-template-columns:minmax(200px, var(--event-editor-settings-track)) 6px minmax(0, 1fr) minmax(280px, 28%)",
     "grid-template-columns:minmax(220px, 300px) 6px minmax(0, 1fr)",
-    "grid-template-columns:minmax(240px, var(--event-editor-settings-track)) 6px minmax(0, 1fr) 32px",
-    "grid-template-rows:auto auto auto auto",
     "grid-template-rows:minmax(0, 1fr)",
+    "grid-template-rows:minmax(0, 1fr) auto auto",
     "height:auto",
     "justify-self:stretch",
     "margin:0",
     "margin:0 0 12px",
-    "max-height:200px",
+    "max-height:220px",
     "max-height:none",
     "min-height:0",
-    "min-height:240px",
-    "min-height:320px",
     "min-height:44px",
+    "min-height:auto",
     "min-width:0",
     "overflow-y:auto",
     "overflow:auto",
@@ -16054,6 +16585,7 @@
     "transform:none",
     "width:6px",
     "width:auto",
+    "writing-mode:horizontal-tb",
     "z-index:3"
    ],
    "sheets": [
@@ -16189,10 +16721,10 @@
     "align-items:center",
     "display:flex",
     "display:none",
-    "flex:1 1 140px",
+    "flex:1 1 120px",
     "gap:6px",
     "max-width:320px",
-    "min-width:176px",
+    "min-width:120px",
     "min-width:72px",
     "order:1",
     "width:100%"
@@ -16385,6 +16917,7 @@
     "opacity",
     "order",
     "overflow",
+    "overflow-x",
     "padding",
     "padding-block",
     "padding-left",
@@ -16415,9 +16948,9 @@
     "flex-shrink:0",
     "flex-shrink:1",
     "flex-wrap:nowrap",
-    "flex-wrap:wrap",
     "flex:0 0 auto",
     "flex:1 0 100%",
+    "flex:1 1 120px",
     "flex:1 1 140px",
     "font-weight:600",
     "gap:8px",
@@ -16435,7 +16968,7 @@
     "min-height:32px",
     "min-height:44px",
     "min-width:0",
-    "min-width:176px",
+    "min-width:120px",
     "min-width:32px",
     "min-width:72px",
     "min-width:84px",
@@ -16446,6 +16979,7 @@
     "order:4",
     "order:8",
     "order:9",
+    "overflow-x:auto",
     "overflow:hidden",
     "overflow:visible",
     "padding-block:4px",
@@ -16632,7 +17166,6 @@
     "grid-column:2",
     "grid-column:3",
     "grid-row:1",
-    "grid-row:2",
     "grid-template-rows:auto minmax(0, 1fr) auto",
     "grid-template-rows:minmax(220px, 1fr) auto",
     "min-height:0",
@@ -16674,7 +17207,7 @@
     "align-items:center",
     "background:var(--bg-surface)",
     "border-radius:10px",
-    "border:1px dashed var(--border-subtle, rgba(42,37,33,.20))",
+    "border:1px dashed var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "display:grid",
     "display:none",
     "gap:0",
@@ -16781,15 +17314,18 @@
     "right",
     "top",
     "width",
+    "writing-mode",
     "z-index"
    ],
    "decls": [
     "background:var(--bg-raised)",
     "background:var(--bg-surface)",
+    "border-left:0",
     "border-left:1px solid var(--border)",
     "border-left:1px solid var(--border-default)",
     "border-left:1px solid var(--border-subtle)",
     "border-radius:8px",
+    "border-top:1px solid var(--border-default)",
     "border-top:1px solid var(--border-subtle)",
     "bottom:0",
     "box-shadow:-12px 0 28px rgba(15, 23, 42, 0.16)",
@@ -16798,20 +17334,19 @@
     "display:none",
     "flex-direction:column",
     "font-size:14px",
-    "grid-column:1",
     "grid-column:1 / -1",
     "grid-column:2",
     "grid-column:3",
     "grid-column:4",
     "grid-row:1",
-    "grid-row:3",
+    "grid-row:2",
     "inset:auto",
     "line-height:20px",
     "margin:0",
+    "max-height:220px",
     "max-height:42vh",
     "max-height:none",
     "min-height:0",
-    "min-height:240px",
     "min-width:0",
     "overflow-x:hidden",
     "overflow-y:auto",
@@ -16827,6 +17362,7 @@
     "top:0",
     "width:auto",
     "width:min(var(--balanced-inspector-width), 62%)",
+    "writing-mode:horizontal-tb",
     "z-index:4",
     "z-index:auto"
    ],
@@ -17165,6 +17701,7 @@
     "grid-row",
     "justify-content",
     "letter-spacing",
+    "min-height",
     "min-width",
     "outline",
     "outline-offset",
@@ -17174,29 +17711,25 @@
    "decls": [
     "align-items:center",
     "appearance:none",
-    "background:var(--bg-hover)",
     "background:var(--bg-surface)",
-    "border-left:1px solid var(--border-default)",
+    "border-left:0",
     "border-top:1px solid var(--border-default)",
     "border:0",
-    "color:var(--text-1)",
     "color:var(--text-2)",
     "cursor:pointer",
     "display:flex",
     "display:none",
     "font:600 12px/1 var(--font-ui)",
-    "grid-column:-2",
-    "grid-column:1",
-    "grid-row:1",
-    "grid-row:4",
+    "grid-column:1 / -1",
+    "grid-row:3",
     "justify-content:center",
     "letter-spacing:0.02em",
+    "min-height:32px",
     "min-width:0",
     "outline-offset:-2px",
     "outline:var(--focus-outline)",
     "padding:10px 0",
-    "padding:12px 0",
-    "writing-mode:vertical-rl"
+    "writing-mode:horizontal-tb"
    ],
    "sheets": [
     "src/styles/event/command-workbench.css",
@@ -17651,6 +18184,7 @@
   "event-editor-settings-column": {
    "props": [
     "align-content",
+    "align-self",
     "background",
     "border",
     "border-bottom",
@@ -17678,6 +18212,7 @@
    ],
    "decls": [
     "align-content:start",
+    "align-self:stretch",
     "background:color-mix(in srgb, var(--mk-raised) 70%, var(--mk-surface))",
     "background:transparent",
     "background:var(--bg-raised)",
@@ -17702,7 +18237,6 @@
     "grid-template-rows:auto auto",
     "grid-template-rows:auto minmax(0, 1fr) auto",
     "margin:0",
-    "max-height:200px",
     "max-height:none",
     "min-block-size:0",
     "min-height:0",
@@ -17776,6 +18310,7 @@
     "display:flex",
     "display:grid",
     "flex-direction:column",
+    "flex:0 0 auto",
     "flex:1",
     "flex:1 1 auto",
     "font:500 13px/1.3 var(--font-ui)",
@@ -17790,10 +18325,12 @@
     "min-height:0",
     "min-height:28px",
     "min-height:30px",
+    "min-height:auto",
     "min-width:0",
     "overflow-x:hidden",
     "overflow-y:auto",
     "overflow:auto",
+    "overflow:visible",
     "padding-right:4px",
     "padding:0 0 6px",
     "padding:0 8px",
@@ -17805,6 +18342,7 @@
     "width:100%"
    ],
    "sheets": [
+    "src/styles/event/command-workbench.css",
     "src/styles/event/pages-2.css",
     "src/styles/event/pages-3.css",
     "src/styles/event/pages-4.css",
@@ -17873,9 +18411,9 @@
     "align-items:center",
     "appearance:none",
     "background:var(--bg-base)",
-    "background:var(--bg-hover)",
     "background:var(--bg-raised)",
     "background:var(--bg-surface)",
+    "border-left:0",
     "border-left:1px solid var(--border)",
     "border-left:1px solid var(--border-default)",
     "border-left:1px solid var(--border-subtle)",
@@ -17884,7 +18422,6 @@
     "bottom:0",
     "box-shadow:-12px 0 28px rgba(15, 23, 42, 0.16)",
     "box-shadow:none",
-    "color:var(--text-1)",
     "color:var(--text-2)",
     "content:\"명령을 선택하면 여기에서 편집합니다\"",
     "cursor:pointer",
@@ -17899,7 +18436,6 @@
     "gap:0",
     "gap:5px",
     "gap:6px",
-    "grid-column:-2",
     "grid-column:1",
     "grid-column:1 / -1",
     "grid-column:2",
@@ -17908,14 +18444,12 @@
     "grid-row:1",
     "grid-row:2",
     "grid-row:3",
-    "grid-row:4",
     "grid-template-columns:1fr",
-    "grid-template-columns:200px 6px minmax(0, 1fr) 260px 32px",
     "grid-template-columns:minmax(0, 1.35fr) 410px",
     "grid-template-columns:minmax(0, 1fr)",
+    "grid-template-columns:minmax(188px, 240px) minmax(0, 1fr)",
     "grid-template-columns:minmax(200px, var(--event-editor-settings-track)) 6px minmax(0, 1fr) minmax(280px, 28%)",
     "grid-template-columns:minmax(220px, 300px) 6px minmax(0, 1fr)",
-    "grid-template-columns:minmax(240px, var(--event-editor-settings-track)) 6px minmax(0, 1fr) 32px",
     "grid-template-columns:minmax(250px, var(--event-editor-settings-track)) 8px minmax(280px, 1fr)",
     "grid-template-columns:minmax(260px, var(--event-editor-settings-track)) 8px minmax(300px, 1fr)",
     "grid-template-columns:var(--balanced-settings-width) minmax(0, 1fr)",
@@ -17925,16 +18459,16 @@
     "grid-template-columns:var(--event-editor-settings-track) 8px minmax(0, 1.08fr)",
     "grid-template-columns:var(--event-editor-settings-track) 8px minmax(0, 1.1fr)",
     "grid-template-rows:auto auto",
-    "grid-template-rows:auto auto auto auto",
     "grid-template-rows:minmax(0, 1fr)",
+    "grid-template-rows:minmax(0, 1fr) auto auto",
     "grid-template-rows:minmax(220px, 1fr) auto",
     "height:100%",
     "justify-content:center",
     "letter-spacing:0.02em",
+    "max-height:220px",
     "max-height:none",
     "min-height:0",
-    "min-height:240px",
-    "min-height:320px",
+    "min-height:32px",
     "min-width:0",
     "outline-offset:-2px",
     "outline:var(--focus-outline)",
@@ -17944,7 +18478,6 @@
     "padding:0 12px",
     "padding:10px 0",
     "padding:12px",
-    "padding:12px 0",
     "padding:12px 14px",
     "padding:12px 18px 12px",
     "padding:var(--space-4)",
@@ -17955,7 +18488,7 @@
     "top:0",
     "width:auto",
     "width:min(var(--balanced-inspector-width), 62%)",
-    "writing-mode:vertical-rl",
+    "writing-mode:horizontal-tb",
     "z-index:4"
    ],
    "sheets": [
@@ -18052,7 +18585,7 @@
     "border:1px solid var(--border-default)",
     "box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 32%, transparent), 0 2px 8px color-mix(in srgb, var(--accent) 22%, transparent)",
     "box-shadow:0 1px 2px var(--shadow-pop)",
-    "box-shadow:0 2px 7px color-mix(in srgb, var(--cmdcat, var(--accent)) 24%, rgba(42,37,33,.10))",
+    "box-shadow:0 2px 7px color-mix(in srgb, var(--cmdcat, var(--accent)) 24%, color-mix(in srgb, var(--text-1) 10%, transparent))",
     "color:var(--text-1)",
     "cursor:pointer",
     "display:inline-flex",
@@ -18434,10 +18967,10 @@
     "text-align"
    ],
    "decls": [
-    "border-color:color-mix(in srgb, var(--danger, #c6403d) 50%, var(--border-default, rgba(42,37,33,.20)))",
-    "border-color:color-mix(in srgb, var(--success, #18764f) 50%, var(--border-default, rgba(42,37,33,.20)))",
+    "border-color:color-mix(in srgb, var(--danger, #c6403d) 50%, var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent)))",
+    "border-color:color-mix(in srgb, var(--success, #18764f) 50%, var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent)))",
     "border-radius:10px",
-    "border:1px solid var(--border-default, rgba(42,37,33,.20))",
+    "border:1px solid var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "color:var(--danger, #c6403d)",
     "color:var(--success, #18764f)",
     "font:700 12px/1.3 inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif",
@@ -18460,7 +18993,7 @@
    ],
    "decls": [
     "align-items:center",
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
     "cursor:pointer",
     "display:inline-flex",
     "font:600 12px/1.35 inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif",
@@ -18509,7 +19042,7 @@
     "letter-spacing"
    ],
    "decls": [
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
     "font:700 12px/1.3 inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif",
     "letter-spacing:0.02em"
    ],
@@ -18699,12 +19232,13 @@
     "background-color:var(--bg-surface)",
     "background-repeat:no-repeat",
     "border:1px solid var(--event-rm-mid)",
-    "border:1px solid var(--event-rm-mid, rgba(42,37,33,.20))",
+    "border:1px solid var(--event-rm-mid, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "grid-column:2",
     "grid-column:auto",
     "image-rendering:pixelated"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/subdialogs/dialogs-2.css",
     "src/styles/event/subdialogs/dialogs-3.css",
     "src/styles/event/subdialogs/dialogs-4.css"
@@ -18716,6 +19250,7 @@
     "display",
     "gap",
     "grid-column",
+    "grid-row",
     "grid-template-columns"
    ],
    "decls": [
@@ -18723,12 +19258,15 @@
     "display:grid",
     "gap:4px",
     "gap:8px",
+    "grid-column:1 / -1",
     "grid-column:1 / 3",
+    "grid-row:2",
     "grid-template-columns:minmax(0, 1fr)",
     "grid-template-columns:minmax(0, 1fr) 124px",
     "grid-template-columns:minmax(140px, 1fr) 140px"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/subdialogs/dialogs-2.css",
     "src/styles/event/subdialogs/dialogs-3.css"
    ]
@@ -18933,6 +19471,7 @@
     "display",
     "gap",
     "grid-column",
+    "grid-row",
     "grid-template-columns",
     "image-rendering",
     "justify-content",
@@ -18960,7 +19499,9 @@
     "cursor:pointer",
     "display:grid",
     "gap:8px 12px",
+    "grid-column:1",
     "grid-column:1 / 3",
+    "grid-row:1",
     "grid-template-columns:repeat(auto-fill, 48px)",
     "image-rendering:pixelated",
     "justify-content:center",
@@ -18972,6 +19513,7 @@
     "scrollbar-width:thin"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/subdialogs/dialogs-2.css",
     "src/styles/event/subdialogs/dialogs-3.css"
    ]
@@ -18979,26 +19521,32 @@
   "event-graphic-probe-stack": {
    "props": [
     "align-content",
+    "align-items",
     "align-self",
     "display",
     "gap",
     "grid-column",
     "grid-row",
+    "grid-template-columns",
     "justify-items"
    ],
    "decls": [
     "align-content:start",
+    "align-items:center",
     "align-self:start",
     "display:grid",
     "gap:6px",
     "gap:8px",
     "grid-column:2",
     "grid-column:auto",
+    "grid-row:1",
     "grid-row:1 / span 2",
+    "grid-template-columns:minmax(0, 1fr)",
     "justify-items:center",
     "justify-items:start"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/subdialogs/dialogs-3.css",
     "src/styles/event/subdialogs/dialogs-4.css"
    ]
@@ -19173,6 +19721,7 @@
     "min-height",
     "outline",
     "outline-offset",
+    "overflow",
     "padding",
     "text-align",
     "white-space"
@@ -19190,18 +19739,24 @@
     "display:inline-grid",
     "font:600 13px/18px inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif",
     "gap:5px",
+    "gap:var(--space-2)",
     "grid-template-columns:16px minmax(0, 1fr)",
     "grid-template-columns:28px minmax(0, 1fr)",
+    "grid-template-columns:32px minmax(0, 1fr)",
     "min-height:28px",
     "min-height:36px",
+    "min-height:40px",
     "outline-offset:2px",
     "outline:2px solid var(--accent, var(--accent-border))",
+    "overflow:hidden",
     "padding:4px 7px",
+    "padding:4px 8px",
     "text-align:left",
     "white-space:nowrap"
    ],
    "sheets": [
     "src/styles/event/command-list.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/subdialogs/dialogs-2.css",
     "src/styles/event/subdialogs/dialogs-3.css",
     "src/styles/event/subdialogs/dialogs-4.css"
@@ -19209,19 +19764,24 @@
   },
   "event-graphic-right-pane": {
    "props": [
+    "align-items",
     "display",
     "gap",
     "grid-template-columns",
     "min-width"
    ],
    "decls": [
+    "align-items:start",
     "display:grid",
     "gap:8px",
+    "gap:var(--space-2)",
     "grid-template-columns:minmax(0, 1fr) 54px",
     "grid-template-columns:minmax(0, 1fr) 56px",
+    "grid-template-columns:minmax(0, 1fr) 64px",
     "min-width:0"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/subdialogs/dialogs-2.css",
     "src/styles/event/subdialogs/dialogs-3.css"
    ]
@@ -21143,6 +21703,7 @@
     "max-width",
     "min-height",
     "min-width",
+    "overflow",
     "overflow-x",
     "overflow-y",
     "padding",
@@ -21160,6 +21721,7 @@
     "display:flex",
     "display:grid",
     "flex-direction:column",
+    "flex:0 0 auto",
     "flex:1",
     "flex:1 1 auto",
     "gap:10px",
@@ -21168,13 +21730,16 @@
     "margin-bottom:8px",
     "max-width:100%",
     "min-height:0",
+    "min-height:auto",
     "min-width:0",
     "overflow-x:hidden",
     "overflow-y:auto",
+    "overflow:visible",
     "padding-right:0",
     "padding:8px 12px"
    ],
    "sheets": [
+    "src/styles/event/command-workbench.css",
     "src/styles/event/pages-2.css",
     "src/styles/event/pages-4.css",
     "src/styles/event/pages-4.part-2.css"
@@ -22247,18 +22812,17 @@
     "grid-column:3",
     "grid-row:1",
     "grid-row:2",
-    "grid-template-columns:200px 6px minmax(0, 1fr) 260px 32px",
-    "grid-template-columns:minmax(0, 1fr)",
+    "grid-template-columns:minmax(188px, 240px) minmax(0, 1fr)",
     "grid-template-columns:minmax(200px, var(--event-editor-settings-track)) 6px minmax(0, 1fr) minmax(280px, 28%)",
     "grid-template-columns:minmax(220px, 300px) 6px minmax(0, 1fr)",
-    "grid-template-columns:minmax(240px, var(--event-editor-settings-track)) 6px minmax(0, 1fr) 32px",
     "grid-template-columns:var(--balanced-settings-width) minmax(0, 1fr)",
-    "grid-template-rows:auto auto auto auto",
     "grid-template-rows:minmax(0, 1fr)",
+    "grid-template-rows:minmax(0, 1fr) auto auto",
     "height:auto",
     "max-height:none",
     "min-height:0",
     "overflow:auto",
+    "overflow:hidden",
     "overflow:visible",
     "padding:var(--space-4)",
     "position:relative"
@@ -22303,12 +22867,14 @@
     "font-family",
     "font-size",
     "gap",
+    "grid-column",
     "grid-template-columns",
     "grid-template-rows",
     "height",
     "inset",
     "justify-content",
     "margin",
+    "margin-top",
     "max-height",
     "min-height",
     "min-width",
@@ -22316,6 +22882,7 @@
     "overflow-y",
     "overscroll-behavior",
     "padding",
+    "padding-right",
     "place-items",
     "position",
     "scrollbar-color",
@@ -22354,6 +22921,7 @@
     "background:transparent",
     "background:var(--accent)",
     "background:var(--accent-hover, var(--accent))",
+    "background:var(--bg-inset)",
     "background:var(--bg-raised)",
     "background:var(--bg-scrim)",
     "background:var(--event-popup-surface)",
@@ -22365,11 +22933,13 @@
     "border-bottom:1px solid var(--event-rm-mid)",
     "border-color:color-mix(in srgb, var(--accent, var(--accent-border)) 58%, var(--border, var(--border-default)))",
     "border-color:color-mix(in srgb, var(--accent, var(--accent-border)) 86%, black)",
+    "border-color:transparent",
     "border-color:var(--event-rm-light) var(--event-rm-shadow) var(--event-rm-shadow) var(--event-rm-light)",
     "border-color:var(--event-rm-shadow) var(--event-rm-light) var(--event-rm-light) var(--event-rm-shadow)",
     "border-radius:6px",
     "border-radius:8px",
     "border-radius:999px",
+    "border-radius:var(--radius-3)",
     "border-style:solid",
     "border-top:1px solid var(--border-soft, var(--border-subtle))",
     "border-width:2px",
@@ -22377,6 +22947,7 @@
     "border:1px solid var(--border-soft, var(--border-subtle))",
     "border:1px solid var(--event-popup-border)",
     "border:2px solid transparent",
+    "border:var(--stroke-1) solid var(--border-subtle)",
     "box-shadow:0 1px 2px var(--shadow-pop)",
     "box-shadow:inset 0 1px 2px var(--shadow-pop)",
     "box-shadow:none",
@@ -22388,6 +22959,7 @@
     "display:grid",
     "display:inline-block",
     "display:inline-flex",
+    "display:none",
     "flex:0 0 16px",
     "font-family:var(--font-ui)",
     "font-family:var(--font-ui, system-ui, sans-serif)",
@@ -22397,34 +22969,46 @@
     "font:750 15px/20px inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif",
     "gap:12px",
     "gap:14px",
+    "gap:6px 10px",
     "gap:8px",
+    "grid-column:1 / -1",
     "grid-template-columns:minmax(0, 1fr)",
+    "grid-template-columns:none",
+    "grid-template-columns:repeat(2, minmax(0, 1fr))",
     "grid-template-rows:auto auto minmax(0, 1fr) auto",
     "grid-template-rows:auto minmax(0, 1fr)",
     "height:16px",
+    "height:26px",
     "height:28px",
     "height:calc(100vh - 36px)",
     "height:min(860px, calc(100dvh - 36px))",
     "height:min(860px, calc(100vh - 18px))",
     "height:min(860px, calc(100vh - 36px))",
     "inset:0",
+    "inset:50% 4px auto auto",
     "justify-content:center",
     "justify-content:end",
     "justify-content:flex-start",
     "justify-content:space-between",
+    "margin-top:6px",
     "margin:0",
     "max-height:calc(100vh - 36px)",
+    "max-height:none",
     "min-height:0",
+    "min-height:26px",
     "min-height:28px",
     "min-height:32px",
     "min-height:48px",
     "min-height:min(660px, calc(100dvh - 36px))",
     "min-width:132px",
+    "min-width:26px",
     "min-width:28px",
     "overflow-y:auto",
     "overflow:auto",
     "overflow:hidden",
+    "overflow:visible",
     "overscroll-behavior:contain",
+    "padding-right:34px",
     "padding:0",
     "padding:0 8px 28px 0",
     "padding:10px",
@@ -22433,16 +23017,21 @@
     "padding:14px 16px 16px",
     "padding:18px",
     "padding:6px 12px",
+    "padding:var(--space-4)",
     "place-items:center",
+    "position:absolute",
     "position:fixed",
     "position:relative",
     "scrollbar-color:color-mix(in srgb, var(--text-muted, unset) 55%, transparent) transparent",
     "scrollbar-gutter:stable",
     "scrollbar-width:thin",
+    "transform:translatey(-50%)",
     "transform:translatey(1px)",
     "transition:background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease, transform 120ms ease",
     "vertical-align:-3px",
+    "width:100%",
     "width:16px",
+    "width:26px",
     "width:9px",
     "width:calc(100vw - 36px)",
     "width:min(1440px, calc(100vw - 36px))",
@@ -22458,6 +23047,7 @@
     "z-index:var(--z-popover-high)"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/pages-2.css",
     "src/styles/event/shell.css",
     "src/styles/event/subdialogs/dialogs-2.css",
@@ -22641,6 +23231,7 @@
     "font-size",
     "gap",
     "justify-content",
+    "letter-spacing",
     "line-height",
     "margin",
     "min-height",
@@ -22656,8 +23247,10 @@
     "border-bottom:1px solid var(--border)",
     "border-bottom:1px solid var(--border-default)",
     "border-bottom:1px solid var(--event-rm-mid)",
+    "border-bottom:var(--stroke-1) solid var(--border-subtle)",
     "box-shadow:none",
     "color:var(--text, var(--text-1))",
+    "color:var(--text-1)",
     "color:var(--text-muted, var(--text-2))",
     "display:flex",
     "flex:0 0 auto",
@@ -22666,8 +23259,10 @@
     "font-size:20px",
     "font:500 12px/16px inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif",
     "font:750 15px/20px inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif",
+    "font:var(--font-weight-bold) var(--font-16)/var(--line-height-tight) var(--font-ui)",
     "gap:14px",
     "justify-content:space-between",
+    "letter-spacing:-0.01em",
     "line-height:1.5",
     "margin:0",
     "margin:2px 0 0",
@@ -22676,9 +23271,11 @@
     "min-height:76px",
     "overflow-wrap:anywhere",
     "padding:14px 16px 12px",
-    "padding:16px 24px"
+    "padding:16px 24px",
+    "padding:var(--space-3) var(--space-4)"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/subdialogs/dialogs-2.css",
     "src/styles/event/subdialogs/dialogs-4.css",
     "src/styles/event/subdialogs/dialogs-5.css",
@@ -22708,9 +23305,11 @@
     "align-items",
     "background",
     "border",
+    "border-bottom",
     "border-color",
     "border-left",
     "border-radius",
+    "border-right",
     "border-style",
     "border-top",
     "border-width",
@@ -22720,12 +23319,15 @@
     "display",
     "flex",
     "flex-direction",
+    "font",
     "font-family",
     "font-size",
     "gap",
     "grid-template-columns",
     "grid-template-rows",
     "height",
+    "justify-content",
+    "letter-spacing",
     "line-height",
     "margin",
     "margin-bottom",
@@ -22764,29 +23366,49 @@
     "align-items:center",
     "align-items:stretch",
     "background:repeating-linear-gradient(0deg, transparent 0 15px, var(--border-subtle) 15px 16px), repeating-linear-gradient(90deg, transparent 0 15px, var(--border-subtle) 15px 16px), var(--bg-inset)",
+    "background:var(--accent)",
+    "background:var(--bg-inset)",
     "background:var(--bg-surface)",
     "background:var(--event-popup-surface)",
+    "background:var(--success)",
+    "border-bottom:var(--stroke-1) solid var(--border-subtle)",
     "border-color:var(--event-rm-light) var(--event-rm-shadow) var(--event-rm-shadow) var(--event-rm-light)",
-    "border-left:1px solid var(--border-subtle, rgba(42,37,33,.20))",
+    "border-color:var(--success)",
+    "border-left:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "border-radius:8px",
+    "border-radius:var(--radius-2)",
+    "border-radius:var(--radius-3)",
+    "border-right:0",
+    "border-right:var(--stroke-1) solid var(--border-subtle)",
     "border-style:solid",
     "border-top:0",
     "border-width:2px",
+    "border:0",
     "border:1px solid var(--event-popup-border)",
+    "border:var(--stroke-1) solid var(--border-default)",
+    "border:var(--stroke-1) solid var(--border-subtle)",
     "bottom:auto",
+    "box-shadow:none",
     "box-shadow:var(--event-popup-shadow)",
+    "color:var(--on-accent)",
     "color:var(--text, var(--text-1))",
     "color:var(--text-1)",
+    "color:var(--text-2)",
     "display:flex",
     "display:grid",
+    "display:inline-flex",
+    "display:none",
     "flex-direction:column",
     "flex:0 0 auto",
     "flex:1 1 auto",
     "font-family:var(--font-ui, system-ui, sans-serif)",
     "font-size:14px",
     "font-size:20px",
+    "font:var(--font-weight-bold) var(--font-13)/1 var(--font-ui)",
+    "font:var(--font-weight-bold) var(--font-16)/var(--line-height-tight) var(--font-ui)",
     "gap:0",
     "gap:14px",
+    "gap:var(--space-3)",
     "grid-template-columns:minmax(0, 1fr)",
     "grid-template-columns:minmax(0, 1fr) minmax(0, 1fr)",
     "grid-template-rows:auto auto minmax(0, 1fr)",
@@ -22802,6 +23424,8 @@
     "height:min(860px, calc(100dvh - 36px))",
     "height:min(860px, calc(100vh - 18px))",
     "height:min(860px, calc(100vh - 36px))",
+    "justify-content:center",
+    "letter-spacing:-0.01em",
     "line-height:1.5",
     "margin-bottom:0",
     "margin:2px 0 0",
@@ -22817,22 +23441,33 @@
     "max-height:none",
     "max-width:1880px",
     "min-height:0",
+    "min-height:34px",
     "min-height:76px",
+    "min-height:88px",
     "min-height:min(660px, calc(100dvh - 36px))",
     "min-width:0",
+    "min-width:38px",
+    "min-width:68px",
     "overflow-wrap:anywhere",
     "overflow:auto",
     "overflow:hidden",
+    "overflow:visible",
     "padding-bottom:0",
     "padding-left:14px",
     "padding-top:0",
     "padding:16px 24px",
+    "padding:6px 12px",
+    "padding:6px 14px",
+    "padding:var(--space-3) var(--space-4)",
+    "padding:var(--space-4)",
     "position:static",
     "width:100%",
     "width:calc(100vw - 36px)",
     "width:calc(100vw - 48px)",
     "width:min(1000px, calc(100vw - 48px))",
     "width:min(1040px, calc(100vw - 20px))",
+    "width:min(1040px, calc(100vw - 32px))",
+    "width:min(1100px, calc(100vw - 32px))",
     "width:min(1120px, calc(100vw - 24px))",
     "width:min(1440px, calc(100vw - 36px))",
     "width:min(1500px, calc(100vw - 18px))",
@@ -22840,6 +23475,7 @@
     "width:min(520px, calc(100vw - 32px))",
     "width:min(560px, calc(100vw - 36px))",
     "width:min(560px, calc(100vw - var(--space-5) * 2))",
+    "width:min(580px, calc(100vw - 32px))",
     "width:min(628px, calc(100vw - 20px))",
     "width:min(640px, calc(100vw - 36px))",
     "width:min(700px, calc(100vw - 36px))",
@@ -22848,17 +23484,22 @@
     "width:min(760px, calc(100vw - 40px))",
     "width:min(760px, calc(100vw - var(--space-5) * 2))",
     "width:min(780px, calc(100vw - 24px))",
+    "width:min(820px, calc(100vw - 32px))",
     "width:min(860px, calc(100vw - 24px))",
     "width:min(860px, calc(100vw - 36px))",
+    "width:min(880px, calc(100vw - 32px))",
     "width:min(880px, calc(100vw - 36px))",
     "width:min(900px, calc(100vw - 24px))",
     "width:min(920px, calc(100vw - 24px))",
+    "width:min(920px, calc(100vw - 32px))",
     "width:min(920px, calc(100vw - 36px))",
     "width:min(940px, calc(100vw - 24px))",
+    "width:min(960px, calc(100vw - 32px))",
     "width:min(980px, calc(100vw - 24px))"
    ],
    "sheets": [
     "src/styles/event/command-forms/forms-4.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/previews/command-preview-4.css",
     "src/styles/event/subdialogs/dialogs-2.css",
     "src/styles/event/subdialogs/dialogs-3.css",
@@ -23362,6 +24003,7 @@
     "box-sizing",
     "color",
     "content",
+    "cursor",
     "display",
     "flex",
     "font",
@@ -23390,15 +24032,19 @@
    "decls": [
     "align-items:center",
     "align-items:start",
+    "align-items:stretch",
     "background:var(--bg-inset)",
     "background:var(--bg-raised)",
+    "background:var(--bg-surface)",
     "background:var(--control-bg)",
     "border-radius:4px",
     "border-radius:6px",
     "border-radius:7px",
+    "border-radius:var(--radius-2)",
     "border:1px solid var(--border)",
     "border:1px solid var(--db-modern-line)",
     "border:1px solid var(--editor-line)",
+    "border:var(--stroke-1) solid var(--border-subtle)",
     "box-sizing:border-box",
     "color:var(--db-modern-muted)",
     "color:var(--editor-text)",
@@ -23408,6 +24054,7 @@
     "color:var(--text-muted)",
     "color:var(--text-secondary, #6b5f52)",
     "content:\"⌕\"",
+    "cursor:pointer",
     "display:block",
     "display:flex",
     "display:grid",
@@ -23424,11 +24071,15 @@
     "font-weight:700",
     "font:500 16px/1.25 var(--font-ui)",
     "font:inherit",
+    "font:var(--font-weight-semibold) var(--font-12)/1.3 var(--font-ui)",
+    "font:var(--font-weight-semibold) var(--font-12)/1.35 var(--font-ui)",
+    "gap:10px 12px",
     "gap:12px",
     "gap:3px",
     "gap:4px",
     "gap:6px",
     "gap:8px",
+    "gap:var(--space-3)",
     "grid-column:1",
     "grid-column:1 / -1",
     "grid-column:2",
@@ -23442,6 +24093,7 @@
     "grid-template-columns:92px minmax(0, 1fr)",
     "grid-template-columns:minmax(0, 1fr)",
     "grid-template-columns:minmax(0, 1fr) 42px",
+    "grid-template-columns:minmax(0, 1fr) auto",
     "grid-template-columns:minmax(72px, 0.24fr) minmax(0, 1fr)",
     "grid-template-columns:minmax(74px, 0.24fr) minmax(0, 1fr)",
     "grid-template-columns:minmax(82px, 0.22fr) minmax(0, 1fr)",
@@ -23450,6 +24102,7 @@
     "grid-template-columns:minmax(88px, 0.42fr) minmax(0, 1fr)",
     "grid-template-columns:minmax(96px, 132px) minmax(0, 1fr)",
     "grid-template-columns:none",
+    "grid-template-columns:repeat(2, minmax(0, 1fr))",
     "height:34px",
     "justify-content:center",
     "line-height:1.5",
@@ -23461,12 +24114,14 @@
     "margin:0 0 7px",
     "max-width:100%",
     "min-height:36px",
+    "min-height:38px",
     "min-height:54px",
     "min-height:92px",
     "min-height:auto !important",
     "min-width:0",
     "overflow:hidden",
     "overflow:visible",
+    "padding:6px var(--space-3)",
     "padding:8px 10px",
     "padding:9px 12px",
     "resize:none",
@@ -23493,6 +24148,7 @@
     "src/styles/database/studio-theme.css",
     "src/styles/event/command-forms/forms-2.css",
     "src/styles/event/command-forms/forms.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/inspector.css",
     "src/styles/event/previews/command-preview-3.css",
     "src/styles/event/shell-2.css",
@@ -23836,18 +24492,16 @@
     "grid-column:2",
     "grid-column:3",
     "grid-row:1",
-    "grid-template-columns:200px 6px minmax(0, 1fr) 260px 32px",
-    "grid-template-columns:minmax(0, 1fr)",
+    "grid-template-columns:minmax(188px, 240px) minmax(0, 1fr)",
     "grid-template-columns:minmax(200px, var(--event-editor-settings-track)) 6px minmax(0, 1fr) minmax(280px, 28%)",
     "grid-template-columns:minmax(220px, 300px) 6px minmax(0, 1fr)",
-    "grid-template-columns:minmax(240px, var(--event-editor-settings-track)) 6px minmax(0, 1fr) 32px",
     "grid-template-columns:var(--balanced-settings-width) minmax(0, 1fr)",
     "grid-template-columns:var(--balanced-settings-width) minmax(0, 1fr) var(--balanced-inspector-width)",
     "grid-template-columns:var(--balanced-settings-width) minmax(0, 1fr) var(--event-inspector-reserved-track, 0px)",
     "grid-template-rows:auto auto",
-    "grid-template-rows:auto auto auto auto",
     "grid-template-rows:minmax(0, 1fr)",
-    "overflow:auto",
+    "grid-template-rows:minmax(0, 1fr) auto auto",
+    "overflow:hidden",
     "padding:var(--space-4)",
     "position:absolute",
     "right:0",
@@ -23908,7 +24562,7 @@
    ],
    "decls": [
     "backdrop-filter:blur(2px)",
-    "background:rgba(42, 37, 33, 0.18)",
+    "background:color-mix(in srgb, var(--text-1) 18%, transparent)",
     "display:grid",
     "inset:0",
     "padding:16px",
@@ -24006,12 +24660,12 @@
    ],
    "decls": [
     "background:transparent",
-    "background:var(--bg-hover, rgba(42, 37, 33, 0.06))",
+    "background:var(--bg-hover, color-mix(in srgb, var(--text-1) 6%, transparent))",
     "border-color:var(--accent)",
     "border-radius:var(--radius-s, 6px)",
-    "border:1px solid var(--border-default, rgba(42, 37, 33, 0.12))",
+    "border:1px solid var(--border-default, color-mix(in srgb, var(--text-1) 12%, transparent))",
     "box-shadow:var(--focus-ring, 0 0 0 2px var(--accent-border))",
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
     "color:var(--text-2, #5c5348)",
     "cursor:pointer",
     "display:grid",
@@ -24041,11 +24695,11 @@
     "transition"
    ],
    "decls": [
-    "background:var(--bg-inset, #efe9dc)",
-    "border-color:var(--accent-border, var(--accent-border))",
+    "background:var(--bg-inset)",
+    "border-color:var(--accent-border)",
     "border-radius:var(--radius-m, 10px)",
-    "border:1px solid var(--border-default, rgba(42, 37, 33, 0.12))",
-    "box-shadow:0 6px 20px rgba(42, 37, 33, 0.08)",
+    "border:1px solid var(--border-default, color-mix(in srgb, var(--text-1) 12%, transparent))",
+    "box-shadow:0 6px 20px color-mix(in srgb, var(--text-1) 8%, transparent)",
     "margin:4px 0 14px",
     "overflow:hidden",
     "transform:translatey(-1px)",
@@ -24078,7 +24732,7 @@
     "width"
    ],
    "decls": [
-    "border-bottom:1px solid var(--border-subtle, rgba(42, 37, 33, 0.12))",
+    "border-bottom:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 12%, transparent))",
     "display:block",
     "height:auto",
     "width:100%"
@@ -24105,8 +24759,8 @@
     "background:var(--bg-overlay, #ffffff)",
     "border-bottom-width:2px",
     "border-radius:5px",
-    "border:1px solid var(--border-strong, rgba(42, 37, 33, 0.20))",
-    "color:var(--text-1, #2a2521)",
+    "border:1px solid var(--border-strong, color-mix(in srgb, var(--text-1) 20%, transparent))",
+    "color:var(--text-1)",
     "display:inline-block",
     "font:600 11px/1.4 ui-monospace, \"cascadia mono\", consolas, monospace",
     "min-width:22px",
@@ -24149,10 +24803,10 @@
     "padding"
    ],
    "decls": [
-    "background:color-mix(in srgb, var(--bg-inset, #efe9dc) 55%, var(--bg-raised, #fffdf8))",
-    "border-bottom:1px solid var(--border-subtle, rgba(42, 37, 33, 0.12))",
+    "background:color-mix(in srgb, var(--bg-inset) 55%, var(--bg-raised))",
+    "border-bottom:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 12%, transparent))",
     "border-right:0",
-    "border-right:1px solid var(--border-subtle, rgba(42, 37, 33, 0.12))",
+    "border-right:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 12%, transparent))",
     "display:flex",
     "flex-direction:column",
     "flex-direction:row",
@@ -24185,12 +24839,12 @@
    ],
    "decls": [
     "background:transparent",
-    "background:var(--accent-muted, var(--accent-muted))",
-    "background:var(--bg-hover, rgba(42, 37, 33, 0.06))",
+    "background:var(--accent-muted)",
+    "background:var(--bg-hover, color-mix(in srgb, var(--text-1) 6%, transparent))",
     "border-radius:var(--radius-s, 6px)",
     "border:0",
     "box-shadow:var(--focus-ring, 0 0 0 2px var(--accent-border))",
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
     "color:var(--text-2, #5c5348)",
     "cursor:pointer",
     "display:none",
@@ -24220,11 +24874,10 @@
     "padding"
    ],
    "decls": [
-    "background:var(--accent-muted, var(--accent-muted))",
+    "background:var(--accent-muted)",
     "border-radius:var(--radius-s, 6px)",
-    "border:1px solid var(--accent-border, var(--accent-border))",
+    "border:1px solid var(--accent-border)",
     "color:var(--text-1)",
-    "color:var(--text-1, #2a2521)",
     "font:500 12.5px/1.6 var(--font-ui, system-ui, \"malgun gothic\", sans-serif)",
     "margin:12px 0 4px",
     "padding:10px 13px"
@@ -24264,7 +24917,7 @@
    "decls": [
     "border-radius:var(--radius-s, 6px)",
     "box-shadow:var(--focus-ring, 0 0 0 2px var(--accent-border))",
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
     "font:700 17px/1.3 var(--font-ui, system-ui, \"malgun gothic\", sans-serif)",
     "letter-spacing:-0.01em",
     "margin-bottom:0",
@@ -24309,10 +24962,10 @@
     "transition"
    ],
    "decls": [
-    "background:var(--bg-inset, #efe9dc)",
-    "border-color:var(--accent-border, var(--accent-border))",
+    "background:var(--bg-inset)",
+    "border-color:var(--accent-border)",
     "border-radius:var(--radius-m, 10px)",
-    "border:1px solid var(--border-default, rgba(42, 37, 33, 0.12))",
+    "border:1px solid var(--border-default, color-mix(in srgb, var(--text-1) 12%, transparent))",
     "color:var(--text-2, #5c5348)",
     "font:700 12px/1.2 var(--font-ui, system-ui, \"malgun gothic\", sans-serif)",
     "margin:0 0 8px",
@@ -24351,7 +25004,7 @@
    ],
    "decls": [
     "align-items:center",
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
     "display:flex",
     "display:grid",
     "flex-wrap:wrap",
@@ -24395,8 +25048,8 @@
    ],
    "decls": [
     "align-items:center",
-    "background:linear-gradient(180deg, rgba(108, 121, 242, 0.1), rgba(108, 121, 242, 0) 90%), color-mix(in srgb, var(--bg-raised, #fffdf8) 86%, #000)",
-    "border-bottom:1px solid var(--border-subtle, rgba(42, 37, 33, 0.12))",
+    "background:linear-gradient(180deg, rgba(108, 121, 242, 0.1), rgba(108, 121, 242, 0) 90%), color-mix(in srgb, var(--bg-raised) 86%, #000)",
+    "border-bottom:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 12%, transparent))",
     "display:flex",
     "font:800 18px/1.2 var(--font-ui, system-ui, \"malgun gothic\", sans-serif)",
     "gap:12px",
@@ -24441,11 +25094,11 @@
    "decls": [
     "animation:help-modal-pop 120ms ease-out",
     "animation:none",
-    "background:var(--bg-raised, #fffdf8)",
+    "background:var(--bg-raised)",
     "border-radius:var(--radius-l, 14px)",
-    "border:1px solid var(--border-default, rgba(42, 37, 33, 0.12))",
+    "border:1px solid var(--border-default, color-mix(in srgb, var(--text-1) 12%, transparent))",
     "box-shadow:var(--shadow-modal, 0 24px 64px rgba(0, 0, 0, 0.5))",
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
     "display:flex",
     "flex-direction:column",
     "max-height:min(700px, calc(100vh - 24px))",
@@ -24488,7 +25141,9 @@
   "icon-grid": {
    "props": [
     "background",
+    "border-color",
     "border-radius",
+    "box-shadow",
     "display",
     "flex",
     "flex-direction",
@@ -24496,23 +25151,31 @@
     "gap",
     "grid-template-columns",
     "height",
+    "inset",
     "justify-content",
     "line-height",
+    "margin",
     "margin-left",
     "margin-right",
     "min-height",
     "min-width",
     "overflow",
     "padding",
+    "padding-right",
     "position",
     "text-align",
     "text-overflow",
+    "transform",
     "white-space",
     "width"
    ],
    "decls": [
     "background:color-mix(in srgb, var(--cmdcat, var(--text-dim)) 16%, transparent)",
+    "background:transparent",
+    "border-color:transparent",
     "border-radius:6px",
+    "box-shadow:none",
+    "display:flex",
     "display:grid",
     "flex-direction:column",
     "flex:0 0 auto",
@@ -24521,28 +25184,41 @@
     "font-size:13px",
     "gap:2px",
     "gap:6px",
+    "gap:6px 10px",
     "grid-template-columns:minmax(0, 1fr)",
+    "grid-template-columns:none",
+    "grid-template-columns:repeat(2, minmax(0, 1fr))",
     "grid-template-columns:repeat(4, minmax(0, 1fr))",
     "height:24px",
+    "height:26px",
+    "inset:50% 4px auto auto",
     "justify-content:center",
     "justify-content:flex-start",
     "line-height:1.25",
     "margin-left:auto",
     "margin-right:0",
+    "margin:0",
+    "min-height:26px",
     "min-height:64px",
     "min-width:0",
+    "min-width:26px",
     "overflow:hidden",
+    "padding-right:34px",
     "padding:8px 6px",
+    "position:absolute",
     "position:relative",
     "text-align:center",
     "text-align:left",
     "text-overflow:ellipsis",
+    "transform:translatey(-50%)",
     "white-space:normal",
     "white-space:nowrap",
     "width:100%",
-    "width:24px"
+    "width:24px",
+    "width:26px"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/subdialogs/dialogs-3.css",
     "src/styles/event/subdialogs/dialogs-4.css"
    ]
@@ -24554,9 +25230,12 @@
     "background",
     "border",
     "border-color",
+    "border-radius",
     "border-right",
     "color",
+    "cursor",
     "display",
+    "flex",
     "flex-direction",
     "font",
     "font-size",
@@ -24579,22 +25258,34 @@
     "align-items:start",
     "align-items:stretch",
     "background:transparent",
+    "background:var(--accent-muted)",
     "background:var(--bg-raised)",
+    "background:var(--bg-surface)",
+    "border-color:var(--accent)",
     "border-color:var(--event-modern-border-strong)",
+    "border-radius:var(--radius-2)",
     "border-right:0",
     "border-right:1px solid var(--event-modern-line)",
     "border:0",
+    "border:var(--stroke-1) solid var(--border-default)",
+    "color:var(--accent)",
     "color:var(--event-modern-text-soft)",
     "color:var(--text-1)",
     "color:var(--text-2)",
     "color:var(--text-2, #5c5348)",
+    "cursor:pointer",
     "display:flex",
     "display:grid",
+    "display:inline-flex",
     "flex-direction:column",
+    "flex-direction:row-reverse",
+    "flex:0 0 15px",
     "font-size:11px",
     "font-weight:600",
+    "font-weight:var(--font-weight-semibold)",
     "font:700 12px/1.2 \"segoe ui\", \"malgun gothic\", system-ui, sans-serif",
     "font:700 12px/1.3 inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif",
+    "font:var(--font-weight-medium) var(--font-12)/1.2 var(--font-ui)",
     "gap:5px",
     "gap:6px",
     "gap:7px",
@@ -24602,24 +25293,32 @@
     "grid-template-columns:minmax(0, 1fr)",
     "grid-template-columns:minmax(56px, 72px) minmax(0, 1fr)",
     "grid-template-columns:minmax(90px, auto) minmax(0, 1fr)",
+    "grid-template-columns:none",
+    "height:15px",
     "height:18px",
     "justify-self:start",
     "margin:2px 0 0",
     "min-height:0",
+    "min-height:15px",
+    "min-height:32px",
     "min-height:96px",
     "min-width:0",
     "padding-top:0",
     "padding-top:8px",
     "padding:12px 14px",
+    "padding:5px 10px",
     "white-space:nowrap",
     "width:100%",
-    "width:18px"
+    "width:15px",
+    "width:18px",
+    "width:auto"
    ],
    "sheets": [
     "src/styles/event/command-forms/forms-2.css",
     "src/styles/event/command-forms/forms-3.css",
     "src/styles/event/command-forms/forms-6.css",
-    "src/styles/event/command-forms/forms.css"
+    "src/styles/event/command-forms/forms.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "inn-command-body": {
@@ -24648,9 +25347,9 @@
     "padding"
    ],
    "decls": [
-    "background:color-mix(in srgb, var(--bg-raised, #fffdf8) 92%, var(--bg-canvas, #e7e0d0))",
+    "background:color-mix(in srgb, var(--bg-raised) 92%, var(--bg-canvas, var(--bg-inset)))",
     "border-radius:10px",
-    "border:1px solid var(--border-default, rgba(42,37,33,.20))",
+    "border:1px solid var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "display:grid",
     "gap:10px",
     "padding:12px"
@@ -24683,7 +25382,7 @@
     "color"
    ],
    "decls": [
-    "background:color-mix(in srgb, var(--accent) 22%, var(--bg-raised, #fffdf8))",
+    "background:color-mix(in srgb, var(--accent) 22%, var(--bg-raised))",
     "border-color:var(--accent)",
     "color:var(--accent)"
    ],
@@ -24779,12 +25478,12 @@
    ],
    "decls": [
     "background:color-mix(in srgb, var(--accent) 22%, transparent)",
-    "background:var(--bg-raised, #fffdf8)",
+    "background:var(--bg-raised)",
     "border-color:var(--accent)",
     "border-radius:4px",
-    "border:1px solid var(--border-default, rgba(42,37,33,.20))",
+    "border:1px solid var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "color:var(--accent)",
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
     "color:var(--text-2, #5c5348)",
     "cursor:pointer",
     "font:700 12px/1 tahoma, \"malgun gothic\", sans-serif",
@@ -24942,7 +25641,7 @@
    ],
    "decls": [
     "align-items:center",
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
     "cursor:pointer",
     "display:inline-flex",
     "font:600 12px/1.3 inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif",
@@ -24989,12 +25688,10 @@
   },
   "is-active": {
    "props": [
-    "animation",
     "background",
     "border",
     "border-color",
     "border-radius",
-    "border-right-color",
     "border-style",
     "box-shadow",
     "color",
@@ -25013,16 +25710,15 @@
     "width"
    ],
    "decls": [
-    "animation:none !important",
-    "animation:wq-spin 0.9s linear infinite",
     "background:color-mix(in srgb, var(--accent) 12%, var(--bg-raised))",
     "background:color-mix(in srgb, var(--accent) 15%, var(--bg-surface))",
+    "background:color-mix(in srgb, var(--accent) 18%, transparent)",
     "background:color-mix(in srgb, var(--accent) 24%, transparent)",
     "background:color-mix(in srgb, var(--db-faction-stance-color) 22%, var(--db-studio-surface))",
     "background:color-mix(in srgb, var(--editor-blue, var(--accent)) 24%, transparent)",
-    "background:color-mix(in srgb, var(--on-accent) 22%, transparent)",
+    "background:color-mix(in srgb, var(--text-1) 5.5%, transparent)",
     "background:color-mix(in srgb, var(--tone) 12%, var(--bg-raised))",
-    "background:none",
+    "background:transparent",
     "background:var(--accent)",
     "background:var(--accent-active)",
     "background:var(--accent-muted)",
@@ -25031,7 +25727,6 @@
     "background:var(--bg-inset)",
     "background:var(--bg-raised)",
     "background:var(--control-bg-hover)",
-    "background:var(--craft-brass)",
     "background:var(--db-studio-accent)",
     "background:var(--db-studio-accent-soft)",
     "background:var(--db-studio-accent-soft, color-mix(in srgb, var(--accent) 8%, transparent))",
@@ -25043,6 +25738,7 @@
     "background:var(--shop-accent)",
     "background:var(--shop-accent-soft)",
     "background:var(--success-muted)",
+    "background:var(--text-1)",
     "border-color:color-mix(in srgb, var(--accent) 45%, var(--border-default))",
     "border-color:color-mix(in srgb, var(--tone) 45%, transparent)",
     "border-color:transparent",
@@ -25057,27 +25753,27 @@
     "border-color:var(--editor-blue)",
     "border-color:var(--shop-accent)",
     "border-color:var(--success)",
+    "border-color:var(--text-1)",
     "border-radius:50%",
-    "border-right-color:transparent",
     "border-style:dashed",
     "border:1px solid var(--accent)",
-    "border:2px solid var(--craft-ember)",
     "box-shadow:-10px 0 0 -7px var(--db-studio-accent)",
     "box-shadow:0 0 0 1px var(--accent)",
     "box-shadow:0 0 0 1px var(--border-default)",
     "box-shadow:0 0 0 1px var(--border-subtle), var(--shadow-pop)",
     "box-shadow:0 0 0 1px var(--db-studio-accent)",
+    "box-shadow:0 0 0 2px var(--bg-base), 0 0 0 4px var(--accent)",
     "box-shadow:0 0 0 2px var(--db-studio-accent-soft)",
-    "box-shadow:0 0 0 3px rgb(212 162 63 / 0.3)",
-    "box-shadow:0 1px 2px color-mix(in srgb, var(--text-1) 10%, transparent)",
+    "box-shadow:0 1px 2px color-mix(in srgb, var(--accent) 30%, transparent)",
     "box-shadow:0 1px 2px rgb(0 0 0 / .18)",
     "box-shadow:0 1px 2px rgba(15, 23, 42, 0.08)",
+    "box-shadow:0 1px 3px color-mix(in srgb, var(--accent) 35%, transparent)",
+    "box-shadow:0 1px 3px color-mix(in srgb, var(--text-1) 12%, transparent), 0 0 0 0.5px color-mix(in srgb, var(--text-1) 4%, transparent)",
     "box-shadow:inset 0 -3px 0 var(--db-faction-stance-color)",
     "box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent)",
     "box-shadow:inset 0 0 0 1px var(--accent)",
     "box-shadow:inset 0 0 0 1px var(--db-studio-accent-border, color-mix(in srgb, var(--accent) 16%, transparent))",
     "box-shadow:inset var(--stroke-2) 0 0 var(--accent)",
-    "box-shadow:none",
     "box-shadow:var(--focus-ring)",
     "box-shadow:var(--shadow-control)",
     "box-shadow:var(--shadow-sm, 0 1px 2px rgba(15, 23, 42, 0.08))",
@@ -25085,7 +25781,7 @@
     "color:rgb(255 255 255)",
     "color:rgba(26, 20, 48, 0.72)",
     "color:var(--accent)",
-    "color:var(--accent-active)",
+    "color:var(--bg-base)",
     "color:var(--db-studio-accent)",
     "color:var(--db-studio-accent, var(--accent))",
     "color:var(--db-studio-on-accent)",
@@ -25101,7 +25797,7 @@
     "color:var(--shop-on-accent, rgba(26, 20, 48, 1))",
     "color:var(--success)",
     "color:var(--text-1)",
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-2)",
     "color:var(--tone)",
     "content:\"\"",
     "cursor:crosshair",
@@ -25109,12 +25805,11 @@
     "cursor:var(--editor-tool-cursor, grab)",
     "display:block",
     "display:inline",
-    "display:none",
     "font-weight:600",
     "font-weight:700",
     "font-weight:800",
     "font-weight:var(--font-weight-bold)",
-    "font-weight:var(--font-weight-semibold, 600)",
+    "font-weight:var(--font-weight-semibold)",
     "height:8px",
     "left:50%",
     "outline:0",
@@ -25146,8 +25841,6 @@
     "src/styles/database/tabs-b-assistant-panel/40-ai-team-wing.css",
     "src/styles/database/tabs-b-assistant-panel/studio-mode-start-screen.part-4.css",
     "src/styles/database/tilesets-autotile.css",
-    "src/styles/database/workshop/queue.css",
-    "src/styles/database/workshop/workshop.css",
     "src/styles/database/world-gen.css",
     "src/styles/editor/relief-toolbar.css",
     "src/styles/event/command-forms/forms-4.css",
@@ -25157,6 +25850,7 @@
     "src/styles/event/scene-cards.css",
     "src/styles/event/subdialogs/dialogs-4.css",
     "src/styles/map/canvas-bottom-dock.css",
+    "src/styles/map/canvas-command-bar.css",
     "src/styles/map/canvas-tool-pill.css",
     "src/styles/map/floating-minimap-hud.css",
     "src/styles/map/inline-assist.css",
@@ -25191,7 +25885,6 @@
     "cursor",
     "display",
     "fill",
-    "font-weight",
     "height",
     "opacity",
     "width"
@@ -25201,26 +25894,20 @@
     "animation:project-interview-pulse 1.2s ease-in-out infinite",
     "background:var(--accent)",
     "background:var(--accent-muted)",
-    "border-color:transparent",
     "border-color:var(--accent)",
     "border-color:var(--accent-border)",
     "border-color:var(--db-studio-accent)",
     "box-shadow:0 0 0 2px #1a1622, 0 0 0 4px var(--look-acc, var(--retro-accent)), 0 0 12px color-mix(in srgb, var(--look-acc, var(--retro-accent)) 70%, transparent)",
     "box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 32%, transparent), 0 2px 8px color-mix(in srgb, var(--accent) 22%, transparent)",
     "box-shadow:0 0 0 2px var(--accent-muted), var(--shadow-pop)",
-    "box-shadow:inset 0 0 0 1px var(--accent-border)",
-    "box-shadow:inset 0 0 0 1px var(--accent-border), 0 1px 2px rgb(74 87 214 / 0.18)",
-    "color:#fff",
     "color:var(--accent)",
     "color:var(--campaign-mark)",
     "color:var(--editor-blue)",
     "color:var(--on-accent)",
-    "color:var(--text-1)",
     "content:\"●\"",
     "cursor:default",
     "display:flex",
     "fill:var(--campaign-mark)",
-    "font-weight:var(--font-weight-semibold, 600)",
     "height:38px",
     "opacity:0.9",
     "width:18px",
@@ -25230,8 +25917,6 @@
     "src/styles/database/modern/enemies.css",
     "src/styles/database/tabs-b-assistant-panel/18-assistant-deck.css",
     "src/styles/database/tabs-b-assistant-panel/assistant-cards.part-4.css",
-    "src/styles/database/workshop/craft.css",
-    "src/styles/database/workshop/workshop.css",
     "src/styles/event/command-list-2.css",
     "src/styles/map/map-history.css",
     "src/styles/map/world-board.css",
@@ -25245,16 +25930,15 @@
    "props": [
     "align-content",
     "align-items",
-    "animation",
     "background",
     "background-image",
-    "border",
     "border-bottom",
     "border-color",
     "border-left-color",
     "border-style",
     "color",
     "content",
+    "cursor",
     "display",
     "flex-wrap",
     "font",
@@ -25267,40 +25951,38 @@
     "opacity",
     "padding",
     "padding-bottom",
+    "pointer-events",
     "text-align",
     "width"
    ],
    "decls": [
     "align-content:center",
     "align-items:center",
-    "animation:none",
-    "animation:none !important",
-    "animation:wq-shimmer 1.6s linear infinite",
-    "background-image:repeating-linear-gradient( 45deg, var(--bg-surface, #fffdf8) 0 5px, var(--bg-inset, #efe9dc) 5px 10px )",
-    "background:linear-gradient(110deg, var(--bg-inset) 30%, var(--bg-hover) 50%, var(--bg-inset) 70%) 0 0 / 200% 100%",
+    "background-image:repeating-linear-gradient( 45deg, var(--bg-surface, var(--bg-raised)) 0 5px, var(--bg-inset) 5px 10px )",
+    "background:color-mix(in srgb, var(--text-2) 16%, transparent)",
     "background:linear-gradient(135deg, var(--db-studio-inset), var(--db-studio-surface-2))",
-    "background:linear-gradient(90deg, transparent 38%, var(--text-3, var(--text-2)) 38% 46%, transparent 46% 54%, var(--text-3, var(--text-2)) 54% 62%, transparent 62%) center / 100% 36% no-repeat, var(--bg-inset)",
-    "background:radial-gradient(ellipse 80% 60% at 50% 100%, rgb(240 164 58 / 0.45), transparent 70%), #2a221d",
     "background:repeating-linear-gradient( 45deg, var(--bg-inset), var(--bg-inset) 4px, var(--bg-raised) 4px, var(--bg-raised) 8px )",
     "background:transparent",
     "background:var(--accent-muted)",
     "background:var(--bg-hover)",
-    "background:var(--bg-inset)",
     "background:var(--db-studio-inset)",
+    "background:var(--warning-muted)",
     "border-bottom:1px solid var(--border-subtle)",
-    "border-color:var(--border-subtle, rgba(42,37,33,.20))",
+    "border-color:var(--border-default)",
+    "border-color:var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "border-left-color:var(--db-studio-border-strong)",
     "border-style:dashed",
     "border-style:solid",
-    "border:0",
-    "border:1px dashed var(--border-default)",
     "color:color-mix(in srgb, var(--cinema-paper) 75%, transparent)",
     "color:rgba(255, 255, 255, 0.74)",
     "color:var(--accent)",
+    "color:var(--on-accent)",
     "color:var(--text-2)",
     "color:var(--text-2, #5c5348)",
     "color:var(--text-3)",
+    "color:var(--warning)",
     "content:\"일치하는 옵션이 없습니다.\"",
+    "cursor:default",
     "display:block",
     "display:flex",
     "display:grid",
@@ -25317,6 +25999,7 @@
     "height:auto",
     "margin:0",
     "min-height:160px",
+    "opacity:0",
     "opacity:0.5",
     "opacity:0.7",
     "opacity:0.75",
@@ -25325,6 +26008,7 @@
     "padding:18px 10px",
     "padding:6px 0",
     "padding:6px 12px 8px",
+    "pointer-events:none",
     "text-align:center",
     "width:28px",
     "width:56px"
@@ -25340,16 +26024,18 @@
     "src/styles/database/tabs-b-assistant-panel/studio-mode-start-screen.part-3.css",
     "src/styles/database/tabs-b-assistant-panel/studio-mode-start-screen.part-4.css",
     "src/styles/database/tilesets-autotile.css",
-    "src/styles/database/workshop/queue.css",
     "src/styles/event/command-forms/forms-4.css",
     "src/styles/event/command-forms/forms-5.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/pages-4.part-2.css",
     "src/styles/event/previews/command-preview-3.css",
     "src/styles/event/scene-cards.css",
+    "src/styles/map/canvas-command-bar.css",
     "src/styles/map/inline-assist.css",
     "src/styles/map/region-task.part-8.css",
     "src/styles/map/tile-palette-smart.css",
     "src/styles/runtime/handSlot.css",
+    "src/styles/runtime/juice.css",
     "src/styles/runtime/title.css"
    ]
   },
@@ -25369,7 +26055,6 @@
     "background:#ff8e8e",
     "background:color-mix(in srgb, var(--danger) 12%, transparent)",
     "background:color-mix(in srgb, var(--danger) 8%, transparent)",
-    "background:color-mix(in srgb, var(--danger, #c0392b) 10%, var(--bg-inset))",
     "background:var(--danger)",
     "background:var(--danger-muted)",
     "border-color:color-mix(in srgb, var(--danger) 30%, transparent)",
@@ -25380,7 +26065,6 @@
     "color:#c85048",
     "color:#ffb4b4",
     "color:var(--danger)",
-    "color:var(--text-1)",
     "display:none",
     "font-weight:600",
     "opacity:0.35"
@@ -25393,7 +26077,6 @@
     "src/styles/database/tabs-b-assistant-panel/34-ai-presence.css",
     "src/styles/database/tabs-b-assistant-panel/40-ai-team-wing.css",
     "src/styles/database/tilesets-autotile.css",
-    "src/styles/database/workshop/workshop.css",
     "src/styles/editor/agent-mode.css",
     "src/styles/event/command-list-3.css",
     "src/styles/event/pages-4.css",
@@ -25415,7 +26098,7 @@
    "decls": [
     "background:color-mix(in srgb, var(--danger, #c6403d) 10%, transparent)",
     "background:rgba(198, 64, 61, 0.12)",
-    "border-color:color-mix(in srgb, var(--danger, #c6403d) 55%, var(--border-default, rgba(42,37,33,.20)))",
+    "border-color:color-mix(in srgb, var(--danger, #c6403d) 55%, var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent)))",
     "border:1px solid rgba(198, 64, 61, 0.3)",
     "color:var(--danger, #c6403d)"
    ],
@@ -25550,6 +26233,7 @@
     "display",
     "flex-basis",
     "flex-direction",
+    "font-weight",
     "gap",
     "margin",
     "max-height",
@@ -25564,6 +26248,7 @@
     "background:var(--bg-inset)",
     "border-bottom-left-radius:0",
     "border-bottom-right-radius:0",
+    "border-color:var(--accent-border)",
     "border-color:var(--accent-border, var(--accent))",
     "border-radius:6px",
     "color:var(--accent)",
@@ -25576,6 +26261,7 @@
     "display:none",
     "flex-basis:var(--ai-work-card-open-width)",
     "flex-direction:column",
+    "font-weight:var(--font-weight-semibold)",
     "gap:var(--space-2)",
     "margin:0",
     "max-height:min(56vh, 520px)",
@@ -25598,30 +26284,52 @@
     "src/styles/event/settings-rail.css",
     "src/styles/event/subdialogs/dialogs-5.css",
     "src/styles/map/inline-assist.css",
+    "src/styles/map/left-column.css",
     "src/styles/shell/editor-ui-modes.css"
    ]
   },
   "is-quiet": {
    "props": [
     "background",
+    "border",
     "border-color",
-    "color"
+    "color",
+    "display",
+    "height",
+    "left",
+    "min-width",
+    "opacity",
+    "top",
+    "transform",
+    "width"
    ],
    "decls": [
-    "background:none",
+    "background:linear-gradient(currentcolor, currentcolor) center / 12px 1.5px no-repeat, linear-gradient(currentcolor, currentcolor) center / 1.5px 12px no-repeat",
     "background:transparent",
     "background:var(--bg-hover)",
     "border-color:transparent",
+    "border:0",
     "color:var(--event-rm-disabled)",
     "color:var(--text-1)",
     "color:var(--text-2)",
-    "color:var(--text-3)"
+    "color:var(--text-3)",
+    "display:none",
+    "height:12px",
+    "height:26px",
+    "left:2px",
+    "min-width:26px",
+    "opacity:0.8",
+    "opacity:1",
+    "top:2px",
+    "transform:scale(0.88)",
+    "width:12px",
+    "width:26px"
    ],
    "sheets": [
     "src/styles/database/tabs-b-assistant-panel/21-team-panel.css",
-    "src/styles/database/workshop/queue.css",
     "src/styles/event/pages-2.css",
-    "src/styles/event/settings-rail.css"
+    "src/styles/event/settings-rail.css",
+    "src/styles/map/left-column.css"
    ]
   },
   "is-selected": {
@@ -25643,6 +26351,7 @@
    ],
    "decls": [
     "background-color:var(--db-studio-accent-soft)",
+    "background:color-mix(in srgb, var(--accent) 10%, transparent)",
     "background:color-mix(in srgb, var(--accent) 22%, transparent)",
     "background:color-mix(in srgb, var(--accent) 22%, var(--bg-surface))",
     "background:color-mix(in srgb, var(--accent-muted) 35%, var(--bg-surface))",
@@ -25659,32 +26368,30 @@
     "background:var(--growth-tint)",
     "border-color:var(--accent)",
     "border-color:var(--accent-border)",
-    "border-color:var(--accent-border, var(--border-default))",
     "border-color:var(--db-studio-accent)",
     "border-color:var(--db-studio-accent, var(--accent))",
     "border-style:solid",
     "border:2px solid var(--db-studio-accent)",
     "box-shadow:0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent)",
     "box-shadow:0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent)",
-    "box-shadow:0 0 0 1px var(--accent)",
     "box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 18%, transparent)",
-    "box-shadow:0 0 0 2px var(--accent), 0 8px 20px -12px rgb(74 87 214 / 0.55)",
     "box-shadow:0 0 0 2px var(--db-studio-accent-soft)",
     "box-shadow:0 0 0 2px var(--s-gold)",
     "box-shadow:0 0 0 3px var(--growth-tint)",
-    "box-shadow:0 0 0 var(--stroke-2) var(--bg-overlay), 0 0 0 4px var(--accent)",
     "box-shadow:inset 0 0 0 1px var(--accent)",
     "box-shadow:inset 0 0 0 1px var(--db-studio-accent)",
     "box-shadow:inset 0 0 0 1px var(--db-studio-accent-border, color-mix(in srgb, var(--accent) 16%, transparent))",
     "box-shadow:none",
     "box-shadow:var(--shadow-pop)",
     "color:color-mix(in srgb, var(--text-1) 90%, var(--accent))",
+    "color:color-mix(in srgb, var(--text-2) 88%, transparent)",
     "color:var(--accent)",
     "color:var(--db-studio-accent, var(--accent))",
     "color:var(--on-accent)",
     "color:var(--text-1)",
     "font-weight:500",
     "font-weight:700",
+    "font-weight:var(--font-weight-medium)",
     "grid-column:span 2",
     "height:168px",
     "opacity:1",
@@ -25712,8 +26419,6 @@
     "src/styles/database/tabs-b-assistant-panel/40-ai-team-wing.css",
     "src/styles/database/tabs-b-assistant-panel/studio-mode-start-screen.part-4.css",
     "src/styles/database/tilesets.part-2.css",
-    "src/styles/database/workshop/craft.css",
-    "src/styles/database/workshop/workshop.css",
     "src/styles/event/command-forms/forms-3.css",
     "src/styles/event/command-forms/forms-4.css",
     "src/styles/event/command-list-3.css",
@@ -25721,7 +26426,6 @@
     "src/styles/event/previews/command-preview-3.css",
     "src/styles/event/previews/command-preview.css",
     "src/styles/event/shell-2.css",
-    "src/styles/map/event-ai-queue.css",
     "src/styles/map/inline-assist.css",
     "src/styles/map/left-column.css",
     "src/styles/map/map-location-layer.css",
@@ -25739,7 +26443,7 @@
    "decls": [
     "background:color-mix(in srgb, var(--success, #18764f) 10%, transparent)",
     "background:rgba(24, 118, 79, 0.12)",
-    "border-color:color-mix(in srgb, var(--success, #18764f) 55%, var(--border-default, rgba(42,37,33,.20)))",
+    "border-color:color-mix(in srgb, var(--success, #18764f) 55%, var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent)))",
     "border:1px solid rgba(24, 118, 79, 0.3)",
     "color:var(--success, #18764f)"
    ],
@@ -25931,30 +26635,58 @@
   "m2-command-body": {
    "props": [
     "align-items",
+    "background",
+    "border",
+    "border-radius",
     "box-sizing",
+    "color",
+    "cursor",
     "display",
+    "font",
     "gap",
+    "grid-column",
     "grid-template-columns",
     "max-width",
+    "min-height",
     "min-width",
+    "padding",
     "width"
    ],
    "decls": [
+    "align-items:center",
     "align-items:end",
     "align-items:start",
+    "align-items:stretch",
+    "background:var(--bg-surface)",
+    "border-radius:var(--radius-2)",
+    "border:var(--stroke-1) solid var(--border-subtle)",
     "box-sizing:border-box",
+    "color:var(--text-2)",
+    "cursor:pointer",
     "display:grid",
+    "display:none",
+    "font:var(--font-weight-semibold) var(--font-12)/1.35 var(--font-ui)",
     "gap:10px",
+    "gap:10px 12px",
     "gap:4px",
+    "gap:6px",
+    "gap:var(--space-3)",
+    "grid-column:1 / -1",
     "grid-template-columns:minmax(0, 1fr)",
+    "grid-template-columns:minmax(0, 1fr) auto",
+    "grid-template-columns:repeat(2, minmax(0, 1fr))",
     "grid-template-columns:repeat(auto-fit, minmax(180px, 1fr))",
     "max-width:100%",
+    "min-height:38px",
     "min-width:0",
+    "padding:6px var(--space-3)",
     "width:100%"
    ],
    "sheets": [
     "src/styles/event/command-forms/forms-4.css",
-    "src/styles/event/command-forms/forms.css"
+    "src/styles/event/command-forms/forms.css",
+    "src/styles/event/editor-chrome.css",
+    "src/styles/overrides.css"
    ]
   },
   "m2-command-intent-body": {
@@ -25969,7 +26701,8 @@
     "margin:0"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms.css"
+    "src/styles/event/command-forms/forms.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "m2-command-intent-card": {
@@ -25979,35 +26712,43 @@
     "border-radius",
     "display",
     "gap",
+    "grid-column",
     "padding"
    ],
    "decls": [
-    "background:color-mix(in srgb, var(--bg-raised, #fffdf8) 88%, var(--accent) 12%)",
+    "background:color-mix(in srgb, var(--bg-raised) 88%, var(--accent) 12%)",
     "border-radius:8px",
-    "border:1px solid color-mix(in srgb, var(--border-subtle, rgba(42,37,33,.12)) 70%, var(--accent) 30%)",
+    "border:1px solid color-mix(in srgb, var(--border-subtle, color-mix(in srgb, var(--text-1) 12%, transparent)) 70%, var(--accent) 30%)",
     "display:grid",
+    "display:none",
     "gap:8px",
-    "padding:12px 14px"
+    "grid-column:1 / -1",
+    "padding:12px 14px",
+    "padding:var(--space-2) var(--space-3)"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms.css"
+    "src/styles/event/command-forms/forms.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "m2-command-intent-title": {
    "props": [
     "color",
+    "display",
     "font",
     "font-weight"
    ],
    "decls": [
     "color:var(--oprn-command-blue, var(--accent))",
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
+    "display:none",
     "font-weight:700",
     "font:700 12px/1.35 \"segoe ui\", \"malgun gothic\", system-ui, sans-serif"
    ],
    "sheets": [
     "src/styles/event/command-forms/forms-2.css",
-    "src/styles/event/command-forms/forms.css"
+    "src/styles/event/command-forms/forms.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "m2-erase-event-body": {
@@ -26082,7 +26823,7 @@
    "decls": [
     "background:color-mix(in srgb, var(--accent) 8%, transparent)",
     "border-radius:10px",
-    "border:1px solid color-mix(in srgb, var(--accent) 35%, var(--border-default, rgba(42,37,33,.20)))",
+    "border:1px solid color-mix(in srgb, var(--accent) 35%, var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent)))",
     "padding:10px 12px"
    ],
    "sheets": [
@@ -26110,7 +26851,7 @@
     "font"
    ],
    "decls": [
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
     "font:700 12px/1.35 inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif"
    ],
    "sheets": [
@@ -26159,20 +26900,29 @@
   },
   "m2-record-picker": {
    "props": [
+    "align-items",
     "display",
     "gap",
+    "grid-column",
     "grid-template-columns",
     "min-width",
     "width"
    ],
    "decls": [
+    "align-items:stretch",
     "display:grid",
+    "display:none",
     "gap:4px",
+    "gap:6px",
+    "gap:var(--space-2)",
+    "grid-column:1 / -1",
+    "grid-template-columns:minmax(0, 1fr)",
     "grid-template-columns:minmax(96px, 132px) minmax(0, 1fr)",
     "min-width:0",
     "width:100%"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/subdialogs/dialogs-2.css"
    ]
   },
@@ -26182,6 +26932,7 @@
     "border",
     "border-radius",
     "color",
+    "display",
     "font",
     "overflow",
     "padding",
@@ -26193,6 +26944,7 @@
     "border-radius:4px",
     "border:1px solid var(--border-soft, var(--border-subtle))",
     "color:var(--text-dim, var(--text-1))",
+    "display:none",
     "font:600 11px/1.25 tahoma, \"ms sans serif\", \"malgun gothic\", sans-serif",
     "overflow:hidden",
     "padding:4px 6px",
@@ -26200,27 +26952,69 @@
     "white-space:nowrap"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-2.css"
+    "src/styles/event/command-forms/forms-2.css",
+    "src/styles/event/editor-chrome.css"
+   ]
+  },
+  "m2-resource-audio-note": {
+   "props": [
+    "align-items",
+    "background",
+    "border",
+    "border-radius",
+    "color",
+    "display",
+    "flex-wrap",
+    "font",
+    "gap",
+    "justify-content",
+    "padding"
+   ],
+   "decls": [
+    "align-items:center",
+    "background:var(--bg-surface)",
+    "border-radius:var(--radius-2)",
+    "border:var(--stroke-1) solid var(--border-subtle)",
+    "color:var(--text-2)",
+    "color:var(--text-3)",
+    "display:flex",
+    "display:none",
+    "flex-wrap:wrap",
+    "font:var(--font-weight-medium) var(--font-12)/1.4 var(--font-ui)",
+    "gap:6px var(--space-3)",
+    "justify-content:space-between",
+    "padding:var(--space-2) var(--space-3)"
+   ],
+   "sheets": [
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "m2-resource-picker": {
    "props": [
+    "align-items",
     "display",
     "gap",
     "grid-column",
     "grid-template-columns",
-    "min-width"
+    "min-width",
+    "width"
    ],
    "decls": [
+    "align-items:stretch",
     "display:grid",
+    "display:none",
     "gap:6px",
+    "gap:var(--space-2)",
     "grid-column:1 / -1",
+    "grid-template-columns:minmax(0, 1fr)",
     "grid-template-columns:minmax(180px, 1fr) 96px",
     "grid-template-columns:minmax(96px, 132px) minmax(0, 1fr)",
-    "min-width:0"
+    "min-width:0",
+    "width:100%"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-2.css"
+    "src/styles/event/command-forms/forms-2.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "m2-resource-preview": {
@@ -26247,25 +27041,37 @@
    "decls": [
     "align-items:center",
     "aspect-ratio:4 / 3",
+    "aspect-ratio:auto",
+    "background:var(--bg-surface)",
     "background:var(--surface-recessed, var(--bg-raised))",
     "border-radius:4px",
+    "border-radius:var(--radius-2)",
     "border:1px solid var(--border-soft, var(--border-default))",
+    "border:var(--stroke-1) dashed var(--border-default)",
+    "color:var(--text-3)",
     "color:var(--text-muted, var(--text-2))",
     "display:flex",
     "font:600 11px/1.2 tahoma, \"ms sans serif\", \"malgun gothic\", sans-serif",
+    "font:var(--font-weight-medium) var(--font-12)/1.4 var(--font-ui)",
     "image-rendering:pixelated",
     "justify-content:center",
     "max-height:100%",
+    "max-height:168px",
+    "max-height:52px",
     "max-width:100%",
+    "min-height:44px",
     "min-height:54px",
+    "min-height:64px",
     "object-fit:contain",
     "overflow:hidden",
     "padding:4px",
+    "padding:var(--space-2) var(--space-3)",
     "position:relative",
     "text-align:center"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-2.css"
+    "src/styles/event/command-forms/forms-2.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "m2-resource-selected-name": {
@@ -26275,6 +27081,7 @@
     "border",
     "border-radius",
     "color",
+    "display",
     "font",
     "min-height",
     "overflow",
@@ -26288,6 +27095,7 @@
     "border-radius:4px",
     "border:1px solid var(--border-soft, var(--border-subtle))",
     "color:var(--text, var(--text-1))",
+    "display:none",
     "font:600 12px/1.25 tahoma, \"ms sans serif\", \"malgun gothic\", sans-serif",
     "min-height:54px",
     "overflow:hidden",
@@ -26296,20 +27104,24 @@
     "white-space:nowrap"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-2.css"
+    "src/styles/event/command-forms/forms-2.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "m2-screen-color-field": {
    "props": [
     "display",
-    "gap"
+    "gap",
+    "grid-column"
    ],
    "decls": [
     "display:grid",
-    "gap:var(--space-2)"
+    "gap:var(--space-2)",
+    "grid-column:1 / -1"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-2.css"
+    "src/styles/event/command-forms/forms-2.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "m2-screen-color-picker": {
@@ -26473,12 +27285,17 @@
   },
   "m2-screen-effect-intent": {
    "props": [
-    "margin-bottom"
+    "display",
+    "margin-bottom",
+    "padding"
    ],
    "decls": [
-    "margin-bottom:var(--space-3)"
+    "display:none",
+    "margin-bottom:var(--space-3)",
+    "padding:var(--space-2) var(--space-3)"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/previews/command-preview-3.css"
    ]
   },
@@ -26695,9 +27512,9 @@
     "padding"
    ],
    "decls": [
-    "background:var(--bg-inset, rgba(42,37,33,.10))",
+    "background:var(--bg-inset, color-mix(in srgb, var(--text-1) 10%, transparent))",
     "border-radius:6px",
-    "border:1px solid var(--border-subtle, rgba(42,37,33,.20))",
+    "border:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "display:flex",
     "flex-direction:column",
     "gap:2px",
@@ -26761,9 +27578,9 @@
     "padding"
    ],
    "decls": [
-    "background:color-mix(in srgb, var(--bg-raised, #fffdf8) 88%, transparent)",
+    "background:color-mix(in srgb, var(--bg-raised) 88%, transparent)",
     "border-radius:8px",
-    "border:1px solid var(--border-soft, var(--border-subtle, rgba(42,37,33,.20)))",
+    "border:1px solid var(--border-soft, var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent)))",
     "display:grid",
     "gap:8px",
     "grid-template-rows:auto minmax(0, 1fr)",
@@ -26831,10 +27648,10 @@
     "background:color-mix(in srgb, var(--accent) 28%, transparent)",
     "background:color-mix(in srgb, var(--accent-soft, rgba(110, 168, 255, 0.16)) 60%, transparent)",
     "background:color-mix(in srgb, var(--accent-soft, var(--accent-muted)) 72%, var(--bg-raised))",
-    "background:color-mix(in srgb, var(--bg-raised, #fffdf8) 70%, var(--accent))",
-    "background:color-mix(in srgb, var(--bg-raised, #fffdf8) 88%, transparent)",
+    "background:color-mix(in srgb, var(--bg-raised) 70%, var(--accent))",
+    "background:color-mix(in srgb, var(--bg-raised) 88%, transparent)",
     "background:transparent",
-    "background:var(--bg-inset, rgba(42,37,33,.10))",
+    "background:var(--bg-inset, color-mix(in srgb, var(--text-1) 10%, transparent))",
     "background:var(--surface-panel, var(--bg-raised))",
     "border-radius:3px",
     "border-radius:4px",
@@ -26843,15 +27660,15 @@
     "border-radius:8px",
     "border:0",
     "border:1px solid var(--border-soft, var(--border-default))",
-    "border:1px solid var(--border-soft, var(--border-subtle, rgba(42,37,33,.20)))",
-    "border:1px solid var(--border-subtle, rgba(42,37,33,.20))",
+    "border:1px solid var(--border-soft, var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent)))",
+    "border:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "bottom:auto",
     "box-shadow:0 4px 16px var(--shadow-pop)",
     "color:color-mix(in srgb, var(--text, var(--text-1)) 62%, transparent)",
     "color:var(--accent)",
     "color:var(--danger)",
     "color:var(--text, var(--text-1))",
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
     "color:var(--text-2, var(--text-muted))",
     "color:var(--text-3, var(--text-muted))",
     "content:attr(data-glyph)",
@@ -26954,13 +27771,16 @@
     "width:0",
     "width:100%",
     "width:16px",
+    "width:min(1100px, calc(100vw - 32px))",
     "width:min(1120px, calc(100vw - 24px))",
+    "width:min(580px, calc(100vw - 32px))",
     "z-index:100"
    ],
    "sheets": [
     "src/styles/event/command-forms/forms-2.css",
     "src/styles/event/command-forms/forms-4.css",
     "src/styles/event/command-forms/forms.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/previews/command-preview.css",
     "src/styles/event/subdialogs/dialogs-3.css",
     "src/styles/event/subdialogs/dialogs.css"
@@ -27024,9 +27844,9 @@
     "padding"
    ],
    "decls": [
-    "background:color-mix(in srgb, var(--bg-raised, #fffdf8) 88%, transparent)",
+    "background:color-mix(in srgb, var(--bg-raised) 88%, transparent)",
     "border-radius:8px",
-    "border:1px solid var(--border-soft, var(--border-subtle, rgba(42,37,33,.20)))",
+    "border:1px solid var(--border-soft, var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent)))",
     "display:grid",
     "gap:8px",
     "grid-template-rows:auto minmax(100px, 1fr) auto auto minmax(120px, auto) 0",
@@ -27164,9 +27984,9 @@
     "user-select"
    ],
    "decls": [
-    "background:color-mix(in srgb, var(--bg-raised, #fffdf8) 88%, transparent)",
+    "background:color-mix(in srgb, var(--bg-raised) 88%, transparent)",
     "border-radius:8px",
-    "border:1px solid var(--border-soft, var(--border-subtle, rgba(42,37,33,.20)))",
+    "border:1px solid var(--border-soft, var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent)))",
     "color:var(--text-2, var(--text-muted))",
     "cursor:pointer",
     "display:none",
@@ -27209,9 +28029,9 @@
     "padding"
    ],
    "decls": [
-    "background:color-mix(in srgb, var(--bg-raised, #fffdf8) 70%, var(--accent))",
+    "background:color-mix(in srgb, var(--bg-raised) 70%, var(--accent))",
     "border-radius:6px",
-    "border:1px solid var(--border-subtle, rgba(42,37,33,.20))",
+    "border:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "display:grid",
     "gap:6px",
     "max-height:220px",
@@ -27407,7 +28227,7 @@
    ],
    "decls": [
     "background-color:transparent",
-    "background:rgba(42, 37, 33, 0.06)",
+    "background:color-mix(in srgb, var(--text-1) 6%, transparent)",
     "background:transparent",
     "border-color:rgba(255, 255, 255, 0.46)",
     "border-color:var(--db2-hairline)",
@@ -27568,10 +28388,10 @@
     "border-radius:var(--radius-sm, var(--radius-s))",
     "border:1px solid var(--border)",
     "border:2px solid transparent",
-    "box-shadow:0 0 0 1px var(--accent), inset 0 1px 0 rgba(42, 37, 33, 0.12)",
+    "box-shadow:0 0 0 1px var(--accent), inset 0 1px 0 color-mix(in srgb, var(--text-1) 12%, transparent)",
     "box-shadow:0 0 0 1px var(--bg-surface), inset 0 0 0 4px var(--bg-surface)",
     "box-shadow:0 0 0 2px var(--shadow-pop)",
-    "box-shadow:inset 0 1px 0 rgba(42, 37, 33, 0.12)",
+    "box-shadow:inset 0 1px 0 color-mix(in srgb, var(--text-1) 12%, transparent)",
     "box-shadow:none",
     "cursor:pointer",
     "image-rendering:pixelated",
@@ -27783,7 +28603,7 @@
     "background-color:var(--bg-surface)",
     "background-repeat:no-repeat",
     "border:1px solid var(--event-rm-mid)",
-    "border:1px solid var(--event-rm-mid, rgba(42,37,33,.20))",
+    "border:1px solid var(--event-rm-mid, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "image-rendering:pixelated"
    ],
    "sheets": [
@@ -27807,15 +28627,18 @@
     "background:var(--accent-muted, color-mix(in srgb, var(--accent) 16%, transparent))",
     "background:var(--event-modern-success, #18764f)",
     "background:var(--ok)",
+    "background:var(--success)",
     "background:var(--success-muted)",
     "border-color:rgba(255, 255, 255, 0.6)",
     "border-color:var(--db-studio-accent)",
     "border-color:var(--event-modern-success, #18764f)",
     "border-color:var(--ok)",
+    "border-color:var(--success)",
     "border:1px solid var(--accent)",
     "border:1px solid var(--success)",
     "color:var(--accent)",
     "color:var(--db-studio-text-1)",
+    "color:var(--on-accent)",
     "color:var(--success)",
     "color:var(--text-1)",
     "font-weight:650",
@@ -27826,6 +28649,7 @@
     "src/styles/database/tabs-a.part-2.css",
     "src/styles/event/command-forms/forms-2.css",
     "src/styles/event/command-list-3.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/previews/command-preview-2.css",
     "src/styles/event/previews/command-preview.css",
     "src/styles/runtime/mobileUi.css"
@@ -27973,11 +28797,13 @@
    "decls": [
     "align-items:center",
     "display:flex",
+    "display:none",
     "gap:var(--space-2)",
     "justify-content:space-between"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-6.css"
+    "src/styles/event/command-forms/forms-6.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "page3-anim-surface-title": {
@@ -28033,7 +28859,7 @@
    "decls": [
     "background:transparent",
     "border-radius:6px",
-    "border:1px solid var(--border-subtle, rgba(42,37,33,.12))",
+    "border:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 12%, transparent))",
     "cursor:pointer",
     "height:32px",
     "padding:0",
@@ -28104,7 +28930,8 @@
    ],
    "sheets": [
     "src/styles/event/command-forms/forms-5.css",
-    "src/styles/event/command-forms/forms-6.css"
+    "src/styles/event/command-forms/forms-6.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "page3-command-main": {
@@ -28136,7 +28963,7 @@
    "decls": [
     "background:var(--bg-raised)",
     "border-radius:8px",
-    "border:1px solid var(--border-subtle, rgba(42,37,33,.12))",
+    "border:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 12%, transparent))",
     "display:grid",
     "gap:10px",
     "gap:8px",
@@ -28170,27 +28997,54 @@
   },
   "page3-more-fields": {
    "props": [
+    "align-items",
     "border-top",
     "color",
+    "content",
     "cursor",
     "display",
+    "font",
     "font-size",
+    "gap",
     "list-style",
     "margin-top",
-    "padding-top"
+    "padding-top",
+    "transform",
+    "transition"
    ],
    "decls": [
+    "align-items:center",
     "border-top:1px solid color-mix(in srgb, var(--line, #d8cbb8) 70%, transparent)",
     "color:var(--ink-dim, #6b5e4e)",
+    "color:var(--text-2)",
+    "content:\"▸\"",
     "cursor:pointer",
+    "display:inline-block",
+    "display:inline-flex",
     "display:none",
     "font-size:12px",
+    "font:var(--font-weight-semibold) var(--font-12)/1.4 var(--font-ui)",
+    "gap:6px",
     "list-style:none",
     "margin-top:4px",
-    "padding-top:6px"
+    "padding-top:6px",
+    "transform:rotate(90deg)",
+    "transition:transform 0.14s ease"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-6.css"
+    "src/styles/event/command-forms/forms-6.css",
+    "src/styles/event/editor-chrome.css"
+   ]
+  },
+  "page3-movie-stage-host": {
+   "props": [
+    "display"
+   ],
+   "decls": [
+    "display:none"
+   ],
+   "sheets": [
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "page3-preview-animation": {
@@ -28256,7 +29110,7 @@
     "top"
    ],
    "decls": [
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
     "font:700 11px/1 inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif",
     "left:8px",
     "letter-spacing:0.05em",
@@ -28347,6 +29201,7 @@
     "background",
     "border",
     "border-radius",
+    "display",
     "min-height",
     "overflow",
     "position"
@@ -28354,12 +29209,14 @@
    "decls": [
     "background:linear-gradient(180deg, color-mix(in srgb, var(--bg-inset) 70%, var(--bg-raised)), var(--bg-inset))",
     "border-radius:6px",
-    "border:1px solid var(--border-subtle, rgba(42,37,33,.12))",
+    "border:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 12%, transparent))",
+    "display:none",
     "min-height:88px",
     "overflow:hidden",
     "position:relative"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/previews/command-preview-3.css"
    ]
   },
@@ -28409,7 +29266,7 @@
     "top"
    ],
    "decls": [
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
     "font:700 11px/1 inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif",
     "left:8px",
     "letter-spacing:0.05em",
@@ -28466,7 +29323,7 @@
     "min-width"
    ],
    "decls": [
-    "color:var(--ink, #2a241c)",
+    "color:var(--ink, var(--text-1))",
     "flex:1 1 auto",
     "font-size:13px",
     "min-width:0"
@@ -28726,10 +29583,12 @@
     "gap:4px",
     "min-width:0",
     "padding:10px 12px",
+    "padding:var(--space-2) var(--space-3)",
     "width:100%"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-5.css"
+    "src/styles/event/command-forms/forms-5.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "party-member-intent-body": {
@@ -28744,20 +29603,24 @@
     "margin:0"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-5.css"
+    "src/styles/event/command-forms/forms-5.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "party-member-intent-title": {
    "props": [
     "color",
+    "display",
     "font"
    ],
    "decls": [
     "color:var(--oprn-command-blue, var(--accent))",
+    "display:none",
     "font:700 12px/1.3 inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-5.css"
+    "src/styles/event/command-forms/forms-5.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "passable": {
@@ -29256,7 +30119,7 @@
     "color:var(--text-inverse)",
     "color:var(--text-inverse, #fff)",
     "color:var(--text-inverse, var(--text-1))",
-    "color:var(--text-on-accent, #2a2521)",
+    "color:var(--text-on-accent, var(--text-1))",
     "color:white",
     "filter:brightness(0.96)",
     "filter:brightness(1.05)",
@@ -29304,6 +30167,7 @@
     "src/styles/map/core.part-1.css",
     "src/styles/map/core.part-2.css",
     "src/styles/resources/resource-manager.css",
+    "src/styles/runtime/juice.css",
     "src/styles/shell/figma-editor/01-shell-topbar-team.css",
     "src/styles/shell/figma-editor/02-menus-toolbar-tools.css",
     "src/styles/shell/from-database-tabs-b-shell-layout.css",
@@ -29335,7 +30199,7 @@
    "decls": [
     "background:color-mix(in srgb, var(--bg-raised) 88%, transparent)",
     "border-radius:10px",
-    "border:1px solid var(--border-subtle, rgba(42,37,33,.20))",
+    "border:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "display:grid",
     "gap:8px",
     "min-width:0",
@@ -29373,11 +30237,12 @@
     "background:var(--bg-raised)",
     "border-color:var(--accent)",
     "border-radius:8px",
-    "border:1px solid var(--border-subtle, rgba(42,37,33,.20))",
+    "border:1px solid var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent)",
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
     "cursor:pointer",
     "display:grid",
+    "display:none",
     "font:700 12px/1.2 inter, \"segoe ui\", \"malgun gothic\", system-ui, sans-serif",
     "gap:8px",
     "grid-template-columns:28px minmax(0, 1fr)",
@@ -29390,7 +30255,8 @@
     "white-space:nowrap"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-5.css"
+    "src/styles/event/command-forms/forms-5.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "record-browser-card-copy": {
@@ -29423,10 +30289,11 @@
    ],
    "decls": [
     "align-items:center",
-    "background:var(--bg-inset, #efe9dc)",
+    "background:var(--bg-inset)",
     "border-radius:6px",
     "color:var(--text-3, #6b5f52)",
     "display:inline-flex",
+    "display:none",
     "font-weight:700",
     "height:24px",
     "justify-content:center",
@@ -29434,7 +30301,8 @@
     "width:24px"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-5.css"
+    "src/styles/event/command-forms/forms-5.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "record-browser-card-meta": {
@@ -29480,23 +30348,31 @@
   },
   "record-browser-grid": {
    "props": [
+    "align-items",
     "display",
     "gap",
     "grid-template-columns",
     "max-height",
     "overflow",
-    "padding-right"
+    "padding-right",
+    "position",
+    "top"
    ],
    "decls": [
+    "align-items:start",
     "display:grid",
+    "display:none",
     "gap:8px",
     "grid-template-columns:repeat(auto-fill, minmax(148px, 1fr))",
     "max-height:min(48vh, 420px)",
     "overflow:auto",
-    "padding-right:2px"
+    "padding-right:2px",
+    "position:sticky",
+    "top:0"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-5.css"
+    "src/styles/event/command-forms/forms-5.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "record-browser-grid-empty": {
@@ -29603,18 +30479,20 @@
    ],
    "decls": [
     "align-items:center",
-    "background:var(--bg-inset, #efe9dc)",
-    "border-color:var(--border-subtle, rgba(42,37,33,.20))",
+    "background:var(--bg-inset)",
+    "border-color:var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent))",
     "border-radius:8px",
     "border-style:dashed",
-    "border:1px solid color-mix(in srgb, var(--accent) 35%, var(--border-subtle, rgba(42,37,33,.20)))",
+    "border:1px solid color-mix(in srgb, var(--accent) 35%, var(--border-subtle, color-mix(in srgb, var(--text-1) 20%, transparent)))",
     "display:flex",
+    "display:none",
     "gap:10px",
     "min-width:0",
     "padding:8px 10px"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-5.css"
+    "src/styles/event/command-forms/forms-5.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "record-browser-selected-card-alias": {
@@ -29638,7 +30516,7 @@
     "min-width"
    ],
    "decls": [
-    "color:var(--text-1, #2a2521)",
+    "color:var(--text-1)",
     "color:var(--text-2, #5c5348)",
     "display:grid",
     "flex:1",
@@ -29708,6 +30586,7 @@
     "border-style:dashed",
     "border:1px solid var(--border-default)",
     "display:inline-flex",
+    "display:none",
     "gap:var(--space-2)",
     "max-width:260px",
     "min-height:32px",
@@ -29715,6 +30594,7 @@
     "transition:border-color var(--transition-fast)"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/subdialogs/dialogs-4.css"
    ]
   },
@@ -30308,21 +31188,77 @@
     "color",
     "display",
     "flex-wrap",
+    "font",
     "font-size",
     "font-weight",
-    "gap"
+    "gap",
+    "grid-template-columns",
+    "justify-self",
+    "margin",
+    "width"
    ],
    "decls": [
     "align-items:center",
+    "align-items:start",
+    "align-items:stretch",
     "color:var(--text-2)",
+    "color:var(--text-3)",
     "display:flex",
+    "display:grid",
     "flex-wrap:wrap",
     "font-size:12px",
     "font-weight:650",
-    "gap:8px"
+    "font:var(--font-weight-medium) var(--font-12)/1.4 var(--font-ui)",
+    "gap:10px",
+    "gap:8px",
+    "gap:var(--space-3)",
+    "grid-template-columns:minmax(0, 1fr)",
+    "grid-template-columns:minmax(112px, 148px) minmax(0, 1fr)",
+    "justify-self:start",
+    "margin:2px 0 0",
+    "width:100%"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-4.css"
+    "src/styles/event/command-forms/forms-4.css",
+    "src/styles/event/editor-chrome.css"
+   ]
+  },
+  "schema-field": {
+   "props": [
+    "align-items",
+    "display",
+    "gap",
+    "grid-template-columns",
+    "justify-self",
+    "width"
+   ],
+   "decls": [
+    "align-items:center",
+    "align-items:start",
+    "display:grid",
+    "gap:var(--space-3)",
+    "grid-template-columns:minmax(0, 1fr)",
+    "grid-template-columns:minmax(112px, 148px) minmax(0, 1fr)",
+    "justify-self:start",
+    "width:100%"
+   ],
+   "sheets": [
+    "src/styles/event/editor-chrome.css"
+   ]
+  },
+  "schema-field-hint": {
+   "props": [
+    "color",
+    "font",
+    "margin"
+   ],
+   "decls": [
+    "color:var(--text-3)",
+    "font:var(--font-weight-medium) var(--font-12)/1.4 var(--font-ui)",
+    "margin:2px 0 0"
+   ],
+   "sheets": [
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "schema-field-label": {
@@ -30346,6 +31282,19 @@
    ],
    "sheets": [
     "src/styles/event/command-forms/forms-4.css"
+   ]
+  },
+  "schema-present-options": {
+   "props": [
+    "align-items",
+    "grid-template-columns"
+   ],
+   "decls": [
+    "align-items:start",
+    "grid-template-columns:minmax(0, 1fr)"
+   ],
+   "sheets": [
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "search": {
@@ -30540,7 +31489,7 @@
     "background:transparent",
     "background:var(--accent)",
     "background:var(--accent-muted)",
-    "background:var(--accent-muted, color-mix(in srgb, var(--accent, var(--mk-accent, #d9a441)) 14%, var(--bg-raised, var(--mk-raised, #fffdf8))))",
+    "background:var(--accent-muted, color-mix(in srgb, var(--accent, var(--mk-accent, #d9a441)) 14%, var(--bg-raised, var(--mk-raised, var(--bg-raised)))))",
     "background:var(--accent-muted, var(--mk-raised))",
     "background:var(--db-studio-accent-soft)",
     "background:var(--dlg-select-bg)",
@@ -30602,7 +31551,6 @@
     "box-shadow:inset 0 0 0 var(--shop-line-width) var(--shop-accent)",
     "box-shadow:inset 0 0 0 var(--shop-line-width) var(--shop-line-strong)",
     "box-shadow:inset 2px 0 0 rgb(255, 230, 140)",
-    "box-shadow:inset 2px 0 0 var(--shop-accent)",
     "box-shadow:inset 2px 0 0 var(--status-edge-amber)",
     "box-shadow:inset 3px 0 #b95350",
     "box-shadow:inset 3px 0 0 var(--runtime-window-focus)",
@@ -30630,6 +31578,7 @@
     "color:var(--px-loss)",
     "color:var(--runtime-dialogue-glass-accent)",
     "color:var(--runtime-window-text)",
+    "color:var(--shop-accent)",
     "color:var(--shop-ink)",
     "color:var(--status-edge-ivory)",
     "color:var(--text-1)",
@@ -30648,6 +31597,7 @@
     "filter:none",
     "filter:saturate(0.8) brightness(0.85)",
     "font-size:0",
+    "font-size:0.8em",
     "font-size:11px",
     "font-size:12px",
     "font-size:22px",
@@ -30665,6 +31615,7 @@
     "left:-1px",
     "left:0",
     "left:0.1em",
+    "left:0.25em",
     "left:0.9375cqw",
     "left:10px",
     "left:13px",
@@ -30703,7 +31654,6 @@
     "top:var(--shop-space-2)",
     "transform:none",
     "transform:rotate(45deg)",
-    "transform:translatex(2px)",
     "transform:translatey(-50%)",
     "width:0",
     "width:1.25cqw",
@@ -30725,6 +31675,7 @@
     "src/styles/event/command-list-3.css",
     "src/styles/event/command-list-4.css",
     "src/styles/event/command-list.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/previews/command-preview-3.css",
     "src/styles/event/previews/command-preview.css",
     "src/styles/event/subdialogs/dialogs-2.css",
@@ -30759,17 +31710,24 @@
     "align-items",
     "display",
     "flex-wrap",
-    "gap"
+    "gap",
+    "justify-content",
+    "min-height"
    ],
    "decls": [
     "align-items:center",
+    "display:flex",
     "display:inline-flex",
     "flex-wrap:wrap",
     "gap:4px",
-    "gap:6px"
+    "gap:6px",
+    "gap:var(--space-3)",
+    "justify-content:center",
+    "min-height:88px"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-2.css"
+    "src/styles/event/command-forms/forms-2.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "self-switch-key": {
@@ -30789,42 +31747,59 @@
    ],
    "decls": [
     "background:color-mix(in srgb, var(--event-modern-accent) 12%, var(--event-modern-field))",
+    "background:var(--accent)",
+    "background:var(--bg-surface)",
     "background:var(--event-modern-accent)",
     "background:var(--event-modern-field)",
+    "border-right:0",
     "border-right:1px solid var(--event-modern-border)",
     "border-right:none",
+    "border-right:var(--stroke-1) solid var(--border-subtle)",
+    "border:0",
     "border:none",
     "color:var(--event-modern-text)",
     "color:var(--event-modern-text-soft)",
+    "color:var(--on-accent)",
     "color:var(--text-1)",
+    "color:var(--text-2)",
     "cursor:pointer",
     "font:700 11px/1 \"segoe ui\", \"malgun gothic\", system-ui, sans-serif",
+    "font:var(--font-weight-bold) var(--font-13)/1 var(--font-ui)",
     "min-height:24px",
+    "min-height:34px",
     "min-width:26px",
+    "min-width:38px",
     "opacity:0.5",
     "padding:4px 6px",
+    "padding:6px 12px",
     "pointer-events:none",
     "transition:background 0.12s ease, color 0.12s ease"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-2.css"
+    "src/styles/event/command-forms/forms-2.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "self-switch-keys": {
    "props": [
+    "background",
     "border",
     "border-radius",
     "display",
     "overflow"
    ],
    "decls": [
+    "background:var(--bg-surface)",
     "border-radius:5px",
+    "border-radius:var(--radius-2)",
     "border:1px solid var(--event-modern-border)",
+    "border:var(--stroke-1) solid var(--border-default)",
     "display:inline-flex",
     "overflow:hidden"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-2.css"
+    "src/styles/event/command-forms/forms-2.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "self-switch-value": {
@@ -30837,29 +31812,42 @@
     "cursor",
     "font",
     "min-height",
+    "min-width",
     "opacity",
     "padding",
     "pointer-events",
     "transition"
    ],
    "decls": [
+    "background:var(--bg-surface)",
     "background:var(--event-modern-field)",
     "background:var(--event-modern-success, #18764f)",
+    "background:var(--success)",
     "border-color:var(--event-modern-success, #18764f)",
+    "border-color:var(--success)",
     "border-radius:11px",
+    "border-radius:var(--radius-2)",
     "border:1px solid var(--event-modern-border)",
+    "border:var(--stroke-1) solid var(--border-default)",
     "color:var(--event-modern-text-soft)",
+    "color:var(--on-accent)",
     "color:var(--text-1)",
+    "color:var(--text-2)",
     "cursor:pointer",
     "font:700 10px/1 \"segoe ui\", \"malgun gothic\", system-ui, sans-serif",
+    "font:var(--font-weight-bold) var(--font-13)/1 var(--font-ui)",
     "min-height:24px",
+    "min-height:34px",
+    "min-width:68px",
     "opacity:0.5",
     "padding:4px 10px",
+    "padding:6px 14px",
     "pointer-events:none",
     "transition:background 0.12s ease, border-color 0.12s ease, color 0.12s ease"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms-2.css"
+    "src/styles/event/command-forms/forms-2.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "shop-editor": {
@@ -31614,18 +32602,20 @@
     "overflow:hidden",
     "padding-right:2px",
     "width:100%",
+    "width:min(580px, calc(100vw - 32px))",
     "width:min(760px, calc(100vw - 24px))",
     "width:min(860px, calc(100vw - 24px))",
     "width:min(920px, calc(100vw - 24px))",
+    "width:min(920px, calc(100vw - 32px))",
     "width:min(980px, calc(100vw - 24px))"
    ],
    "sheets": [
     "src/styles/event/command-forms/forms-3.css",
     "src/styles/event/command-forms/forms-4.css",
     "src/styles/event/command-forms/forms.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/previews/command-preview-3.css",
-    "src/styles/event/subdialogs/dialogs-4.css",
-    "src/styles/overrides.css"
+    "src/styles/event/subdialogs/dialogs-4.css"
    ]
   },
   "small": {
@@ -32053,20 +33043,84 @@
     "src/styles/event/subdialogs/dialogs-5.css"
    ]
   },
-  "storage-chest-command-body": {
+  "storage-chest-allowed-types": {
    "props": [
     "align-items",
+    "background",
+    "border",
+    "border-color",
+    "border-radius",
+    "color",
+    "cursor",
+    "display",
+    "flex",
+    "flex-direction",
+    "flex-wrap",
+    "font",
+    "font-weight",
     "gap",
+    "grid-template-columns",
+    "height",
+    "min-height",
+    "padding",
     "width"
    ],
    "decls": [
+    "align-items:center",
+    "background:var(--accent-muted)",
+    "background:var(--bg-surface)",
+    "border-color:var(--accent)",
+    "border-radius:var(--radius-2)",
+    "border:var(--stroke-1) solid var(--border-default)",
+    "color:var(--accent)",
+    "cursor:pointer",
+    "display:flex",
+    "display:inline-flex",
+    "flex-direction:row-reverse",
+    "flex-wrap:wrap",
+    "flex:0 0 15px",
+    "font-weight:var(--font-weight-semibold)",
+    "font:var(--font-weight-medium) var(--font-12)/1.2 var(--font-ui)",
+    "gap:6px",
+    "grid-template-columns:none",
+    "height:15px",
+    "min-height:15px",
+    "min-height:32px",
+    "padding:5px 10px",
+    "width:15px",
+    "width:auto"
+   ],
+   "sheets": [
+    "src/styles/event/editor-chrome.css"
+   ]
+  },
+  "storage-chest-command-body": {
+   "props": [
+    "align-items",
+    "display",
+    "gap",
+    "grid-template-columns",
+    "min-width",
+    "width"
+   ],
+   "decls": [
+    "align-items:end",
     "align-items:stretch",
+    "display:grid",
+    "gap:10px",
     "gap:var(--space-3)",
+    "grid-template-columns:minmax(0, 1fr)",
+    "grid-template-columns:repeat(auto-fit, minmax(180px, 1fr))",
+    "min-width:0",
     "width:100%",
-    "width:min(860px, calc(100vw - 24px))"
+    "width:min(580px, calc(100vw - 32px))",
+    "width:min(860px, calc(100vw - 24px))",
+    "width:min(880px, calc(100vw - 32px))"
    ],
    "sheets": [
     "src/styles/event/command-forms/forms-6.css",
+    "src/styles/event/command-forms/forms.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/subdialogs/dialogs-5.css"
    ]
   },
@@ -32344,6 +33398,57 @@
     "src/styles/event/command-forms/forms-6.css"
    ]
   },
+  "storage-chest-toggles": {
+   "props": [
+    "align-items",
+    "background",
+    "border",
+    "border-color",
+    "border-radius",
+    "color",
+    "cursor",
+    "display",
+    "flex",
+    "flex-direction",
+    "flex-wrap",
+    "font",
+    "font-weight",
+    "gap",
+    "grid-template-columns",
+    "height",
+    "min-height",
+    "padding",
+    "width"
+   ],
+   "decls": [
+    "align-items:center",
+    "background:var(--accent-muted)",
+    "background:var(--bg-surface)",
+    "border-color:var(--accent)",
+    "border-radius:var(--radius-2)",
+    "border:var(--stroke-1) solid var(--border-default)",
+    "color:var(--accent)",
+    "cursor:pointer",
+    "display:flex",
+    "display:inline-flex",
+    "flex-direction:row-reverse",
+    "flex-wrap:wrap",
+    "flex:0 0 15px",
+    "font-weight:var(--font-weight-semibold)",
+    "font:var(--font-weight-medium) var(--font-12)/1.2 var(--font-ui)",
+    "gap:6px",
+    "grid-template-columns:none",
+    "height:15px",
+    "min-height:15px",
+    "min-height:32px",
+    "padding:5px 10px",
+    "width:15px",
+    "width:auto"
+   ],
+   "sheets": [
+    "src/styles/event/editor-chrome.css"
+   ]
+  },
   "storage-chest-treasure-note": {
    "props": [
     "background",
@@ -32417,7 +33522,7 @@
     "color"
    ],
    "decls": [
-    "border-color:color-mix(in srgb, var(--success, #18764f) 50%, var(--border-default, rgba(42,37,33,.20)))",
+    "border-color:color-mix(in srgb, var(--success, #18764f) 50%, var(--border-default, color-mix(in srgb, var(--text-1) 20%, transparent)))",
     "border-color:var(--success, #18764f)",
     "color:var(--success, #18764f)"
    ],
@@ -32474,6 +33579,7 @@
     "max-width",
     "min-height",
     "min-width",
+    "overflow-x",
     "padding",
     "padding-block",
     "padding-right",
@@ -32488,16 +33594,17 @@
     "column-gap:8px",
     "display:flex",
     "flex-wrap:nowrap",
-    "flex-wrap:wrap",
     "flex:0 0 auto",
+    "flex:1 1 120px",
     "flex:1 1 140px",
     "gap:8px",
     "justify-content:flex-start",
     "max-width:320px",
     "min-height:44px",
     "min-width:0",
-    "min-width:176px",
+    "min-width:120px",
     "min-width:96px",
+    "overflow-x:auto",
     "padding-block:4px",
     "padding-right:10px",
     "padding:0 16px",
@@ -32595,11 +33702,14 @@
     "padding-right:2px",
     "width:100%",
     "width:min(1040px, calc(100vw - 20px))",
+    "width:min(1040px, calc(100vw - 32px))",
+    "width:min(580px, calc(100vw - 32px))",
     "width:min(980px, calc(100vw - 24px))"
    ],
    "sheets": [
     "src/styles/event/command-forms/forms-2.css",
     "src/styles/event/command-forms/forms.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/previews/command-preview.css",
     "src/styles/event/subdialogs/dialogs-2.css",
     "src/styles/event/subdialogs/dialogs-3.css"
@@ -32800,7 +33910,9 @@
    ],
    "decls": [
     "display:grid",
+    "display:none",
     "gap:12px",
+    "grid-template-columns:minmax(0, 1fr) auto",
     "grid-template-columns:minmax(180px, 240px) minmax(0, 1fr)",
     "grid-template-rows:minmax(220px, 34vh) auto auto",
     "grid-template-rows:minmax(280px, 38vh) auto auto",
@@ -32809,6 +33921,7 @@
     "width:100%"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/subdialogs/dialogs-2.css"
    ]
   },
@@ -32896,14 +34009,17 @@
     "align-items:center",
     "align-items:stretch",
     "display:grid",
+    "display:none",
     "gap:10px",
     "gap:8px",
     "grid-column:1 / -1",
     "grid-row:3",
+    "grid-template-columns:minmax(0, 1fr) auto",
     "grid-template-columns:minmax(0, 1fr) auto auto",
     "grid-template-columns:minmax(220px, 1fr) auto auto auto"
    ],
    "sheets": [
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/subdialogs/dialogs-2.css"
    ]
   },
@@ -32942,7 +34058,7 @@
    ],
    "decls": [
     "align-items:center",
-    "background:color-mix(in srgb, var(--bg-canvas, #e7e0d0) 88%, var(--event-popup-field, var(--bg-raised)))",
+    "background:color-mix(in srgb, var(--bg-canvas, var(--bg-inset)) 88%, var(--event-popup-field, var(--bg-raised)))",
     "background:var(--bg-raised)",
     "background:var(--bg-surface)",
     "border-radius:8px",
@@ -33152,7 +34268,6 @@
     "color:var(--event-modern-success)",
     "color:var(--success)",
     "color:var(--text-1)",
-    "color:var(--text-1, #2a2521)",
     "font-size:13px",
     "font-size:14px",
     "font-weight:600",
@@ -33357,10 +34472,12 @@
     "padding:var(--space-1) var(--space-2)",
     "padding:var(--space-3)",
     "text-align:right",
-    "width:100%"
+    "width:100%",
+    "width:min(580px, calc(100vw - 32px))"
    ],
    "sheets": [
-    "src/styles/event/command-forms/forms.css"
+    "src/styles/event/command-forms/forms.css",
+    "src/styles/event/editor-chrome.css"
    ]
   },
   "weighted-branch-destination": {
@@ -33678,20 +34795,28 @@
     "width:100%",
     "width:min(1000px, calc(100vw - 48px))",
     "width:min(1040px, calc(100vw - 20px))",
+    "width:min(1040px, calc(100vw - 32px))",
+    "width:min(1100px, calc(100vw - 32px))",
     "width:min(1120px, calc(100vw - 24px))",
+    "width:min(580px, calc(100vw - 32px))",
     "width:min(760px, calc(100vw - 24px))",
     "width:min(760px, calc(100vw - 32px))",
     "width:min(760px, calc(100vw - 40px))",
     "width:min(780px, calc(100vw - 24px))",
+    "width:min(820px, calc(100vw - 32px))",
     "width:min(860px, calc(100vw - 24px))",
+    "width:min(880px, calc(100vw - 32px))",
     "width:min(880px, calc(100vw - 36px))",
     "width:min(900px, calc(100vw - 24px))",
     "width:min(920px, calc(100vw - 24px))",
+    "width:min(920px, calc(100vw - 32px))",
     "width:min(940px, calc(100vw - 24px))",
+    "width:min(960px, calc(100vw - 32px))",
     "width:min(980px, calc(100vw - 24px))"
    ],
    "sheets": [
     "src/styles/database/tabs-a.part-1.css",
+    "src/styles/event/editor-chrome.css",
     "src/styles/event/subdialogs/dialogs-2.css",
     "src/styles/event/subdialogs/dialogs-3.css",
     "src/styles/event/subdialogs/dialogs-4.css",
@@ -33805,7 +34930,6 @@
   "m2-command-intent",
   "m2-command-intent-copy",
   "m2-record-modal-picker",
-  "m2-resource-audio-note",
   "map-point-cancel",
   "map-point-ok",
   "npc-graphic-more",
@@ -33813,10 +34937,10 @@
   "page3-anim-play",
   "page3-anim-stage-host",
   "page3-gallery-record",
+  "page3-inline-pair",
   "page3-movie-preview",
   "page3-movie-sample-note",
   "page3-movie-stage",
-  "page3-movie-stage-host",
   "page3-movie-surface",
   "page3-movie-video",
   "pixel-fx-page-current",
@@ -33826,10 +34950,7 @@
   "relationship",
   "rich-checkbox",
   "rich-form-stack",
-  "schema-field",
-  "schema-field-hint",
   "schema-operand",
-  "schema-present-options",
   "script-api-group",
   "script-api-list",
   "script-api-reference",
@@ -33844,8 +34965,6 @@
   "script-editor-source",
   "shop-editor-rows",
   "shop-editor-stock",
-  "storage-chest-allowed-types",
-  "storage-chest-toggles",
   "storage-chest-types-section"
  ]
 }

@@ -1,0 +1,94 @@
+[
+  {
+    "id": "oz-f18-bld-quarantined-highschool",
+    "name": "봉쇄된 세광고등학교 본관",
+    "type": "building",
+    "w": 9,
+    "h": 7,
+    "signSlot": {
+      "dx": 3,
+      "dy": 4,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "occult-zombie",
+      "building",
+      "school",
+      "highschool",
+      "quarantine",
+      "barricaded",
+      "korean-urban"
+    ],
+    "description": "녹색 우레탄 방수 옥상(옥상 물탱크·계단실 옥탑·생존자 방수포 천막)과 각목·격리 테이프로 봉쇄된 적벽돌 교실 창문, 펼쳐진 책·횃불 교표 픽토그램 현판과 중앙 포티코 현관을 갖춘 봉쇄된 고등학교 본관"
+  },
+  {
+    "id": "oz-f18-bld-barricaded-police-box",
+    "name": "바리케이드 중앙 파출소",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "signSlot": {
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "occult-zombie",
+      "building",
+      "police",
+      "substation",
+      "barricade",
+      "sandbag",
+      "korean-urban"
+    ],
+    "description": "VHF 무전 안테나 마스트와 경광등·모래주머니 총안이 설치된 슬레이트 평지붕, 청·금색 경찰 띠 파시아의 황금 참수리·방패 픽토그램 현판, 출입구 좌우 모래주머니 진지와 진압방패가 세워진 바리케이드 파출소"
+  },
+  {
+    "id": "oz-f18-bld-sealed-pharmacy",
+    "name": "셔터 내린 푸른십자 약국",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "signSlot": {
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "occult-zombie",
+      "building",
+      "pharmacy",
+      "emerald-cross",
+      "shuttered",
+      "medical",
+      "korean-urban"
+    ],
+    "description": "실외기와 환기 덕트가 놓인 콘크리트 옥상, 화이트·민트 타일 외벽과 에메랄드 녹색 십자·약사발 픽토그램 간판, 반쯤 내려온 철제 셔터 아래 테이프 붙은 약장 진열창을 갖춘 푸른십자 약국"
+  },
+  {
+    "id": "oz-f18-bld-shuttered-convenience",
+    "name": "생존자 약탈 24시 편의점",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "signSlot": {
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "occult-zombie",
+      "building",
+      "convenience-store",
+      "looted",
+      "shuttered",
+      "neon",
+      "korean-urban"
+    ],
+    "description": "공조 설비와 깨진 채광창이 있는 어두운 자갈 옥상, 시안·오렌지·그린 3색 띠와 김 나는 커피잔·초승달 별 픽토그램 현판, 금 간 쇼윈도 너머 음료 냉장고·생수 박스와 반쯤 열린 자동문이 보이는 편의점"
+  }
+]

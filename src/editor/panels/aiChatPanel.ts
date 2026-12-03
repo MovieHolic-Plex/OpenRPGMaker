@@ -121,8 +121,6 @@ import { createJobEntry } from "./aiJobEntry";
 import { mountAiMapPresence } from "@/editor/aiMapPresence";
 import { createTilesetChangeCard } from "./aiTilesetChangeCard";
 import { createStoreCard, createStoreMusicCard, createStoreMusicNote } from "./aiStoreCard";
-import { createObjectGenBatch } from "./aiObjectGenCard";
-import { isObjectGenRequest } from "@/editor/workshop/objectRequest";
 import type { StoreCardRequest, StoreMusicChoice } from "@/editor/tools/storeTools";
 import type { TilesetChangeQuestion } from "@/editor/tools/tilesetChangeTools";
 import { createAssistantWide } from "./aiAssistantWide";
@@ -295,40 +293,10 @@ import {
 } from "./aiChatPanelHelpers";
 import { sourceAttributeOf, sourceTextOf } from "@/i18n/domTranslator";
 
-// 만든 것 카드의 「걷기 칩 만드는 중」 — 공방 작업 줄이 이 외형의 char-gen 작업을 아직 돌리는가. 줄 모듈은 처음 쓸 때 불러 둔다.
-let workshopQueueModule: typeof import("@/editor/workshop/queue/workshopQueue") | undefined;
-void import("@/editor/workshop/queue/workshopQueue").then((module) => { workshopQueueModule = module; }).catch(() => undefined);
-/** 카드가 보이는 동안(턴이 끝난 뒤에도) 작업 줄·스토어 변화로 인물 카드를 고친다 — 칩이 5~12분 뒤 들어오거나 실패해도 표시가 맞게. */
+/** 카드가 보이는 동안(턴이 끝난 뒤에도) 스토어 변화로 인물 카드를 고친다. */
 function watchCharacterMaking(feed: CreationFeed): () => void {
   const refresh = () => feed.refreshCharacters(store.getCurrent());
-  const offStore = store.subscribe(refresh);
-  let offQueue: (() => void) | undefined;
-  let released = false;
-  void import("@/editor/workshop/queue/workshopQueue").then((module) => {
-    workshopQueueModule = module;
-    if (released) return;
-    const queue = module.workshopQueue();
-    offQueue = queue.subscribe(refresh);
-    refresh();
-    // IndexedDB 작업 줄을 아직 읽지 않았으면(새로고침 직후 등) 지금 로드해 상태·폴링을 복구한다.
-    void queue.ensure().then(() => { if (!released) refresh(); }).catch(() => undefined);
-  }).catch(() => undefined);
-  return () => { released = true; offStore(); offQueue?.(); };
-}
-function appearanceChipState(appearanceId: string | undefined): { readonly state: "making" | "failed"; readonly error?: string } | null {
-  if (!appearanceId || !workshopQueueModule) return null;
-  const matching = workshopQueueModule.workshopQueue().snapshot().jobs
-    .filter((view) => view.job.remote?.kind === "char-gen" && view.job.remote.appearanceId === appearanceId);
-  if (!matching.length) return null;
-  // 다시 시도(retry)된 이전 작업이 진행 중일 수 있으므로 생성 시각보다 활성 상태를 우선 본다.
-  if (matching.some((view) => !["installed", "failed", "cancelled"].includes(view.state))) return { state: "making" };
-  const latest = [...matching].sort((a, b) => b.job.createdAt - a.job.createdAt)[0];
-  if (!latest || latest.state === "installed") return null;
-  if (latest.state === "failed" || latest.state === "cancelled") {
-    const error = latest.state === "cancelled" ? "걷기 칩 작업이 취소되었습니다." : latest.job.error ?? undefined;
-    return { state: "failed", ...(error ? { error } : {}) };
-  }
-  return null;
+  return store.subscribe(refresh);
 }
 
 // ── 테스트/외부 호환 re-export (기존 import 경로 유지) ──────────────
@@ -3576,7 +3544,6 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
           open: (item) => openChangeItem(item, { eventEditor: true }),
           announcePlacement: (project, item) => announceAiPlacement(project, item),
           reducedMotion: prefersReducedMotion,
-          appearanceChipState: (appearanceId) => appearanceChipState(appearanceId),
         });
     thread.creationFeed = turnCreations;
     if (turnCreations) thread.creationFeedRelease = watchCharacterMaking(turnCreations);
@@ -3644,7 +3611,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     // 유휴 판정을 갱신해야 로그 카드가 펼쳐진다 — 이 경로는 세션 턴 러너를 거치지 않아 스스로 부른다.
     syncGlassIdle();
     // 조수가 ask_tileset_change 로 물었으면 턴이 끝난 뒤 질문 카드를 띄운다(마지막 질문 하나).
-    // 스토어·없는 기물 카드 — 조수가 generate_missing_object 를 한 턴에 여러 번 부르면 모두 모아 함께 줄 세운다.
+    // 스토어 카드 — 음악·효과음·없는 타일·올리기 제안을 턴 뒤에 띄운다.
     // 요청 특징 확인표 — 짓기 턴에서 조수가 적은 항목과 1배 확인 바퀴별 결과(aiFeatureChecklist.ts).
     const polishRequest = opts?.polish?.request ?? command.task;
     const featureChecklist = createFeatureChecklistView((element) => { log.append(element); followConversationLog(log); }, {
@@ -3857,10 +3824,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   const runPiTurn: typeof runPiTurnInner = (command, displayText, plan, opts) =>
     withActivePiForeground(() => runPiTurnInner(command, displayText, plan, opts));
   /**
-   * 스토어 카드(aiStoreCard). 넣기·그리기·있는 타일 고르기는 후속 요청을 평소 전송 경로로 보낸다. 올리기·숨기기는 카드 안에서 끝난다.
-   * 없는 기물 그리기 요청(generate_missing_object)은 이 턴의 것을 모두 한 묶음 카드로 — 공방 작업 줄에 함께 서서 동시에 그리고,
-   * 다 넣으면 후속 요청 하나로 조수가 한꺼번에 놓는다. 그 밖의 스토어 카드는 예전처럼 마지막 하나.
-   * 카드는 그 스레드 로그에 붙고, 「알아서 고르기」가 숨은 스레드에서 끝나도 그 스레드의 후속 턴으로 이어간다.
+   * 스토어 카드(aiStoreCard). 넣기·있는 타일 고르기는 후속 요청을 평소 전송 경로로 보낸다. 올리기·숨기기는 카드 안에서 끝난다.
    */
   const showStoreCards = (thread: AiThread, requests: readonly StoreCardRequest[]): void => {
     const log = thread.log;
@@ -3878,11 +3842,9 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       }
       void dispatchPiSend(thread, { text, handoff: null, selection: null });
     };
-    const objectRequests = requests.filter(isObjectGenRequest);
     // 음악 카드는 장면마다 따로 오므로(「게임 음악 전부」) 한 카드로 묶는다 — 장면마다 한 곡을 고르고 한 번에 넣는다.
     const musicChoices = requests.filter((request): request is StoreMusicChoice => request.kind === "store-music-choice");
-    const other = requests.filter((request) => !isObjectGenRequest(request) && request.kind !== "store-music-choice").at(-1);
-    if (objectRequests.length) log.append(createObjectGenBatch(objectRequests, followUp));
+    const other = requests.filter((request) => request.kind !== "store-music-choice").at(-1);
     // 기본: 조수가 이미 넣었다 → 「넣었어요 (바꾸기)」 쪽지. 「먼저 묻기」를 켠 사용자에게만 고르는 카드.
     const askChoices = musicChoices.filter((choice) => !choice.autoInstall);
     const note = createStoreMusicNote(musicChoices.filter((choice) => choice.autoInstall), followUp);

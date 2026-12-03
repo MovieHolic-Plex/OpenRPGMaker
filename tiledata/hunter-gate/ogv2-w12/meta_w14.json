@@ -172,7 +172,7 @@
       "warning",
       "urban"
     ],
-    "description": "노란 통제선('출입통제')과 적·청 경광등이 달린 헌터 협회 방호 바리케이드."
+    "description": "범용 경고 삼각형('!')과 양방향 해저드 셰브론('<< ! >>') 및 황색 스트로브 경광등이 달린 헌터 협회 방호 바리케이드."
   },
   {
     "id": "hg-prop-portable-floodlight",

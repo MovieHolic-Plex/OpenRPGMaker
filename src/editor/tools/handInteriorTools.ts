@@ -7,7 +7,7 @@ import { withHandInteriorEdit } from "@/editor/handInterior/edit";
 import { fitStairTransfers } from "@/project/stairs/fit";
 import { findPlacedStairs } from "@/project/stairs/detect";
 import { describeSpecStairEntrance } from "@/project/stairs/contract";
-import { buildHandInteriorLayers, roomSpecOf, HAND_INTERIOR_SPEC, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, JP_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_TILESET_ID, MURIM_INTERIOR_TILESET_ID, STEAMPUNK_INTERIOR_TILESET_ID, CYBERPUNK_INTERIOR_TILESET_ID, CAMPUS_INTERIOR_TILESET_ID, GOTHIC_INTERIOR_TILESET_ID, MODERN_CITY_INTERIOR_TILESET_ID, HandInteriorError, VEHICLE_DOORS, type HandInteriorInput, type HandInteriorLayers, type HandInteriorSpec } from "@/editor/handInterior/builder";
+import { buildHandInteriorLayers, roomSpecOf, HAND_INTERIOR_SPEC, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, JP_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_TILESET_ID, MURIM_INTERIOR_TILESET_ID, STEAMPUNK_INTERIOR_TILESET_ID, CYBERPUNK_INTERIOR_TILESET_ID, FARM_VALLEY_INTERIOR_TILESET_ID, HUNTER_GATE_INTERIOR_TILESET_ID, OCCULT_ZOMBIE_INTERIOR_TILESET_ID, CAMPUS_INTERIOR_TILESET_ID, GOTHIC_INTERIOR_TILESET_ID, MODERN_CITY_INTERIOR_TILESET_ID, HandInteriorError, VEHICLE_DOORS, type HandInteriorInput, type HandInteriorLayers, type HandInteriorSpec } from "@/editor/handInterior/builder";
 import { roomIndex, roomParts, searchParts, fullRow, shortRow } from "@/editor/handInterior/parts";
 import { handInteriorShapeFromPlan, nearestOpening, PLAIN_BOX_MIN_CELLS, type HandInteriorShape } from "@/editor/handInterior/shape";
 import { createAtlasBiomeInteriorTileset, ensureAtlasBiomeInteriorCurrent } from "@/project/defaults/atlasBiomeInterior";
@@ -15,6 +15,9 @@ import { createSengokuEdoTileset, ensureSengokuEdoTileset } from "@/project/defa
 import { createMurimWuxiaTileset, ensureMurimWuxiaTileset } from "@/project/defaults/murimWuxia";
 import { createSteampunkCityTileset, ensureSteampunkCityTileset } from "@/project/defaults/steampunkCity";
 import { createCyberpunkCityTileset, ensureCyberpunkCityTileset } from "@/project/defaults/cyberpunkCity";
+import { createFarmValleyTileset, ensureFarmValleyTileset } from "@/project/defaults/farmValley";
+import { createHunterGateTileset, ensureHunterGateTileset } from "@/project/defaults/hunterGate";
+import { createOccultZombieTileset, ensureOccultZombieTileset } from "@/project/defaults/occultZombie";
 import { createJpCityTileset, ensureJpCityTileset } from "@/project/defaults/jpCity";
 import { createWizardingWorldTileset, ensureWizardingWorldTileset } from "@/project/defaults/wizardingWorld";
 import { createModernCityTileset, ensureModernCityTileset } from "@/project/defaults/modernCity";
@@ -172,6 +175,15 @@ export function ensureInteriorTileset(draft: Project, id: string): TilesetDef | 
   } else if (id === CYBERPUNK_INTERIOR_TILESET_ID) {
     if (!draft.tilesets[id]) draft.tilesets[id] = createCyberpunkCityTileset();
     else ensureCyberpunkCityTileset(draft.tilesets[id]!);
+  } else if (id === FARM_VALLEY_INTERIOR_TILESET_ID) {
+    if (!draft.tilesets[id]) draft.tilesets[id] = createFarmValleyTileset();
+    else ensureFarmValleyTileset(draft.tilesets[id]!);
+  } else if (id === HUNTER_GATE_INTERIOR_TILESET_ID) {
+    if (!draft.tilesets[id]) draft.tilesets[id] = createHunterGateTileset();
+    else ensureHunterGateTileset(draft.tilesets[id]!);
+  } else if (id === OCCULT_ZOMBIE_INTERIOR_TILESET_ID) {
+    if (!draft.tilesets[id]) draft.tilesets[id] = createOccultZombieTileset();
+    else ensureOccultZombieTileset(draft.tilesets[id]!);
   } else if (id === MODERN_CITY_INTERIOR_TILESET_ID) {
     if (!draft.tilesets[id]) draft.tilesets[id] = createModernCityTileset();
     else ensureModernCityTileset(draft.tilesets[id]!);

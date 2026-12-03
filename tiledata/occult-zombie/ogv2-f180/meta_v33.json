@@ -1,0 +1,94 @@
+[
+  {
+    "id": "oz-f18-bld-mountain-bell-pavilion",
+    "name": "금줄 봉인 산사 범종각",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "signSlot": {
+      "dx": 1,
+      "dy": 2,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "occult-zombie",
+      "building",
+      "temple",
+      "bell-pavilion",
+      "shamanic",
+      "geumjul",
+      "talisman"
+    ],
+    "description": "이끼 낀 팔작 기와지붕과 단청 처마의 동종 픽토그램 현판, 금줄과 황색 부적으로 봉인된 기둥 사이로 거대한 청동 범종과 당목이 매달린 산사 범종각"
+  },
+  {
+    "id": "oz-f18-bld-occult-bookshop",
+    "name": "골목 기담 고서점",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "signSlot": {
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "occult-zombie",
+      "building",
+      "bookshop",
+      "antiquarian",
+      "occult",
+      "alley",
+      "talisman-mirror"
+    ],
+    "description": "낡은 슬레이트·함석 지붕과 벽돌 굴뚝·천창, 펼쳐진 고서와 촛불 눈 픽토그램 목재 간판, 고서 더미와 명두경이 진열된 쇼윈도 및 세살 격자문을 갖춘 골목 기담 고서점"
+  },
+  {
+    "id": "oz-f18-bld-funeral-memorial-hall",
+    "name": "봉쇄된 평안 장례식장",
+    "type": "building",
+    "w": 8,
+    "h": 7,
+    "signSlot": {
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "occult-zombie",
+      "building",
+      "funeral-hall",
+      "memorial",
+      "quarantine",
+      "barricaded",
+      "wreath"
+    ],
+    "description": "음압 환기 설비가 올라간 회색 화강석·슬레이트 지붕과 흰 국화·연등 픽토그램 파시아 간판, 판자와 통제선으로 봉쇄된 유리 출입구 양옆에 흰 근조 화환이 늘어선 장례식장"
+  },
+  {
+    "id": "oz-f18-bld-fire-rescue-station",
+    "name": "격리구역 소방안전센터",
+    "type": "building",
+    "w": 8,
+    "h": 7,
+    "signSlot": {
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "occult-zombie",
+      "building",
+      "fire-station",
+      "rescue",
+      "emergency",
+      "quarantine",
+      "sandbag"
+    ],
+    "description": "호스건조탑·사이렌과 통신 안테나가 선 콘크리트 옥상, 불꽃 방패·교차 소방도끼 픽토그램 간판, 반쯤 열려 호스릴과 소방차 전면이 보이는 차고 셔터 및 모래주머니 출입구의 소방안전센터"
+  }
+]

@@ -1,7 +1,7 @@
 {
   "schema": "oprn-store-pack/1",
   "title": "K-오컬트 퇴마 & 도심 격리 서바이벌 정식 번들 팩",
-  "summary": "Carbon Medium 1-Pass 3/4 occult-zombie Wave 1+2 expansion (38 sprites)",
+  "summary": "Carbon Medium Gold-Standard 3/4 occult-zombie Wave 1+2 pack (43 sprites, occult-zombie.json)",
   "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
   "tags": [
     "objects",
@@ -18,14 +18,14 @@
         "id": "tex_occult-zombie-ogv2-w12",
         "name": "occult-zombie-ogv2-w12.png",
         "kind": "tileset",
-        "blob": "029f582929e310d831f1a53170b4192131046eb652e78a3a589b03d1bfaa92da",
+        "blob": "75598d3e80798b33435459550b3d6f52dbb66ac57a080685b1b72508113d395f",
         "mime": "image/png",
         "meta": {
           "width": 256,
-          "height": 624,
+          "height": 656,
           "tileSize": 16,
           "tilesPerRow": 16,
-          "frameCount": 613
+          "frameCount": 641
         },
         "generation": {
           "method": "generative-model",
@@ -45,7 +45,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 16,
-        "count": 613,
+        "count": 641,
         "passability": [
           {
             "up": true,
@@ -1854,16 +1854,16 @@
             "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -1884,12 +1884,18 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
             "up": false,
             "down": false,
             "left": false,
@@ -1918,8 +1924,20 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
             "up": false,
             "down": false,
             "left": false,
@@ -1948,8 +1966,20 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
             "up": false,
             "down": false,
             "left": false,
@@ -1978,8 +2008,20 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
             "up": false,
             "down": false,
             "left": false,
@@ -3724,6 +3766,132 @@
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           }
         ],
         "priority": [
@@ -4028,27 +4196,34 @@
           "upper",
           "upper",
           "upper",
-          "lower",
-          "lower",
-          "lower",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
           "lower",
           "lower",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
           "lower",
           "lower",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
           "lower",
           "lower",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "upper",
@@ -4337,11 +4512,60 @@
           "upper",
           "upper",
           "upper",
+          "lower",
           "lower",
           "lower",
-          "lower"
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper"
         ],
         "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -6494,7 +6718,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (1,1)",
+            "label": "폐쇄된 종합병원 본관 (1,1)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -6511,7 +6735,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (2,1)",
+            "label": "폐쇄된 종합병원 본관 (2,1)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -6528,7 +6752,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (3,1)",
+            "label": "폐쇄된 종합병원 본관 (3,1)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -6545,7 +6769,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (4,1)",
+            "label": "폐쇄된 종합병원 본관 (4,1)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -6562,7 +6786,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (5,1)",
+            "label": "폐쇄된 종합병원 본관 (5,1)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -6579,7 +6803,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (6,1)",
+            "label": "폐쇄된 종합병원 본관 (6,1)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -6596,7 +6820,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (7,1)",
+            "label": "폐쇄된 종합병원 본관 (7,1)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -6613,7 +6837,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (8,1)",
+            "label": "폐쇄된 종합병원 본관 (8,1)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -6630,7 +6854,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (9,1)",
+            "label": "폐쇄된 종합병원 본관 (9,1)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -6647,7 +6871,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (1,2)",
+            "label": "폐쇄된 종합병원 본관 (1,2)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -6664,7 +6888,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (2,2)",
+            "label": "폐쇄된 종합병원 본관 (2,2)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -6681,7 +6905,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (3,2)",
+            "label": "폐쇄된 종합병원 본관 (3,2)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -6698,7 +6922,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (4,2)",
+            "label": "폐쇄된 종합병원 본관 (4,2)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -6715,7 +6939,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (5,2)",
+            "label": "폐쇄된 종합병원 본관 (5,2)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -6732,7 +6956,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (6,2)",
+            "label": "폐쇄된 종합병원 본관 (6,2)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -6749,7 +6973,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (7,2)",
+            "label": "폐쇄된 종합병원 본관 (7,2)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -6766,7 +6990,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (8,2)",
+            "label": "폐쇄된 종합병원 본관 (8,2)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -6783,7 +7007,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (9,2)",
+            "label": "폐쇄된 종합병원 본관 (9,2)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -6800,7 +7024,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (1,3)",
+            "label": "폐쇄된 종합병원 본관 (1,3)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -6817,7 +7041,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (2,3)",
+            "label": "폐쇄된 종합병원 본관 (2,3)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -6834,7 +7058,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (3,3)",
+            "label": "폐쇄된 종합병원 본관 (3,3)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -6851,7 +7075,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (4,3)",
+            "label": "폐쇄된 종합병원 본관 (4,3)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -6868,7 +7092,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (5,3)",
+            "label": "폐쇄된 종합병원 본관 (5,3)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -6885,7 +7109,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (6,3)",
+            "label": "폐쇄된 종합병원 본관 (6,3)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -6902,7 +7126,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (7,3)",
+            "label": "폐쇄된 종합병원 본관 (7,3)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -6919,7 +7143,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (8,3)",
+            "label": "폐쇄된 종합병원 본관 (8,3)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -6936,7 +7160,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (9,3)",
+            "label": "폐쇄된 종합병원 본관 (9,3)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -6953,7 +7177,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (1,4)",
+            "label": "폐쇄된 종합병원 본관 (1,4)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -6970,7 +7194,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (2,4)",
+            "label": "폐쇄된 종합병원 본관 (2,4)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -6987,7 +7211,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (3,4)",
+            "label": "폐쇄된 종합병원 본관 (3,4)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7004,7 +7228,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (4,4)",
+            "label": "폐쇄된 종합병원 본관 (4,4)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7021,7 +7245,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (5,4)",
+            "label": "폐쇄된 종합병원 본관 (5,4)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7038,7 +7262,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (6,4)",
+            "label": "폐쇄된 종합병원 본관 (6,4)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7055,7 +7279,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (7,4)",
+            "label": "폐쇄된 종합병원 본관 (7,4)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7072,7 +7296,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (8,4)",
+            "label": "폐쇄된 종합병원 본관 (8,4)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7089,7 +7313,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (9,4)",
+            "label": "폐쇄된 종합병원 본관 (9,4)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7106,7 +7330,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (1,5)",
+            "label": "폐쇄된 종합병원 본관 (1,5)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7123,7 +7347,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (2,5)",
+            "label": "폐쇄된 종합병원 본관 (2,5)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7140,7 +7364,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (3,5)",
+            "label": "폐쇄된 종합병원 본관 (3,5)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7157,7 +7381,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (4,5)",
+            "label": "폐쇄된 종합병원 본관 (4,5)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7174,7 +7398,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (5,5)",
+            "label": "폐쇄된 종합병원 본관 (5,5)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7191,7 +7415,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (6,5)",
+            "label": "폐쇄된 종합병원 본관 (6,5)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7208,7 +7432,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (7,5)",
+            "label": "폐쇄된 종합병원 본관 (7,5)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7225,7 +7449,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (8,5)",
+            "label": "폐쇄된 종합병원 본관 (8,5)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7242,7 +7466,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (9,5)",
+            "label": "폐쇄된 종합병원 본관 (9,5)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7259,7 +7483,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (1,6)",
+            "label": "폐쇄된 종합병원 본관 (1,6)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7276,7 +7500,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (2,6)",
+            "label": "폐쇄된 종합병원 본관 (2,6)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7293,7 +7517,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (3,6)",
+            "label": "폐쇄된 종합병원 본관 (3,6)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7310,7 +7534,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (4,6)",
+            "label": "폐쇄된 종합병원 본관 (4,6)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7327,7 +7551,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (5,6)",
+            "label": "폐쇄된 종합병원 본관 (5,6)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7344,7 +7568,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (6,6)",
+            "label": "폐쇄된 종합병원 본관 (6,6)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7361,7 +7585,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (7,6)",
+            "label": "폐쇄된 종합병원 본관 (7,6)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7378,7 +7602,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (8,6)",
+            "label": "폐쇄된 종합병원 본관 (8,6)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7395,7 +7619,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (9,6)",
+            "label": "폐쇄된 종합병원 본관 (9,6)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7412,7 +7636,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (1,7)",
+            "label": "폐쇄된 종합병원 본관 (1,7)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7429,7 +7653,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (2,7)",
+            "label": "폐쇄된 종합병원 본관 (2,7)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7446,7 +7670,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (3,7)",
+            "label": "폐쇄된 종합병원 본관 (3,7)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7463,7 +7687,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (4,7)",
+            "label": "폐쇄된 종합병원 본관 (4,7)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7480,7 +7704,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (5,7)",
+            "label": "폐쇄된 종합병원 본관 (5,7)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7497,7 +7721,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (6,7)",
+            "label": "폐쇄된 종합병원 본관 (6,7)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7514,7 +7738,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (7,7)",
+            "label": "폐쇄된 종합병원 본관 (7,7)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7531,7 +7755,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (8,7)",
+            "label": "폐쇄된 종합병원 본관 (8,7)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7548,7 +7772,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (9,7)",
+            "label": "폐쇄된 종합병원 본관 (9,7)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7565,7 +7789,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (1,8)",
+            "label": "폐쇄된 종합병원 본관 (1,8)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7582,7 +7806,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (2,8)",
+            "label": "폐쇄된 종합병원 본관 (2,8)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7599,7 +7823,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (3,8)",
+            "label": "폐쇄된 종합병원 본관 (3,8)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7616,7 +7840,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (4,8)",
+            "label": "폐쇄된 종합병원 본관 (4,8)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7633,7 +7857,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (5,8)",
+            "label": "폐쇄된 종합병원 본관 (5,8)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7650,7 +7874,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (6,8)",
+            "label": "폐쇄된 종합병원 본관 (6,8)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7667,7 +7891,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (7,8)",
+            "label": "폐쇄된 종합병원 본관 (7,8)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7684,7 +7908,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (8,8)",
+            "label": "폐쇄된 종합병원 본관 (8,8)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7701,7 +7925,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (9,8)",
+            "label": "폐쇄된 종합병원 본관 (9,8)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7718,7 +7942,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (1,9)",
+            "label": "폐쇄된 종합병원 본관 (1,9)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7735,7 +7959,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (2,9)",
+            "label": "폐쇄된 종합병원 본관 (2,9)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7752,7 +7976,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (3,9)",
+            "label": "폐쇄된 종합병원 본관 (3,9)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7769,7 +7993,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (4,9)",
+            "label": "폐쇄된 종합병원 본관 (4,9)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7786,7 +8010,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (5,9)",
+            "label": "폐쇄된 종합병원 본관 (5,9)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7803,7 +8027,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (6,9)",
+            "label": "폐쇄된 종합병원 본관 (6,9)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7820,7 +8044,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (7,9)",
+            "label": "폐쇄된 종합병원 본관 (7,9)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7837,7 +8061,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (8,9)",
+            "label": "폐쇄된 종합병원 본관 (8,9)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7854,7 +8078,7 @@
             "confidence": "high"
           },
           {
-            "label": "폐쇄된 세광병원 본관 (9,9)",
+            "label": "폐쇄된 종합병원 본관 (9,9)",
             "description": "Part of kit oz-bld-abandoned-hospital. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7871,7 +8095,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (1,1)",
+            "label": "당산 신당 무당 점집 (1,1)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -7888,7 +8112,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (2,1)",
+            "label": "당산 신당 무당 점집 (2,1)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -7905,7 +8129,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (3,1)",
+            "label": "당산 신당 무당 점집 (3,1)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -7922,7 +8146,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (4,1)",
+            "label": "당산 신당 무당 점집 (4,1)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -7939,7 +8163,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (5,1)",
+            "label": "당산 신당 무당 점집 (5,1)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -7956,7 +8180,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (6,1)",
+            "label": "당산 신당 무당 점집 (6,1)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -7973,7 +8197,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (1,2)",
+            "label": "당산 신당 무당 점집 (1,2)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -7990,7 +8214,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (2,2)",
+            "label": "당산 신당 무당 점집 (2,2)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8007,7 +8231,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (3,2)",
+            "label": "당산 신당 무당 점집 (3,2)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8024,7 +8248,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (4,2)",
+            "label": "당산 신당 무당 점집 (4,2)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8041,7 +8265,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (5,2)",
+            "label": "당산 신당 무당 점집 (5,2)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8058,7 +8282,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (6,2)",
+            "label": "당산 신당 무당 점집 (6,2)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8075,7 +8299,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (1,3)",
+            "label": "당산 신당 무당 점집 (1,3)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8092,7 +8316,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (2,3)",
+            "label": "당산 신당 무당 점집 (2,3)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8109,7 +8333,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (3,3)",
+            "label": "당산 신당 무당 점집 (3,3)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8126,7 +8350,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (4,3)",
+            "label": "당산 신당 무당 점집 (4,3)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8143,7 +8367,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (5,3)",
+            "label": "당산 신당 무당 점집 (5,3)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8160,7 +8384,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (6,3)",
+            "label": "당산 신당 무당 점집 (6,3)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8177,7 +8401,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (1,4)",
+            "label": "당산 신당 무당 점집 (1,4)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8194,7 +8418,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (2,4)",
+            "label": "당산 신당 무당 점집 (2,4)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8211,7 +8435,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (3,4)",
+            "label": "당산 신당 무당 점집 (3,4)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8228,7 +8452,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (4,4)",
+            "label": "당산 신당 무당 점집 (4,4)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8245,7 +8469,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (5,4)",
+            "label": "당산 신당 무당 점집 (5,4)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8262,7 +8486,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (6,4)",
+            "label": "당산 신당 무당 점집 (6,4)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8279,7 +8503,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (1,5)",
+            "label": "당산 신당 무당 점집 (1,5)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8296,7 +8520,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (2,5)",
+            "label": "당산 신당 무당 점집 (2,5)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8313,7 +8537,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (3,5)",
+            "label": "당산 신당 무당 점집 (3,5)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8330,7 +8554,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (4,5)",
+            "label": "당산 신당 무당 점집 (4,5)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8347,7 +8571,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (5,5)",
+            "label": "당산 신당 무당 점집 (5,5)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8364,7 +8588,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (6,5)",
+            "label": "당산 신당 무당 점집 (6,5)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8381,7 +8605,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (1,6)",
+            "label": "당산 신당 무당 점집 (1,6)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8398,7 +8622,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (2,6)",
+            "label": "당산 신당 무당 점집 (2,6)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8415,7 +8639,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (3,6)",
+            "label": "당산 신당 무당 점집 (3,6)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8432,7 +8656,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (4,6)",
+            "label": "당산 신당 무당 점집 (4,6)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8449,7 +8673,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (5,6)",
+            "label": "당산 신당 무당 점집 (5,6)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8466,7 +8690,7 @@
             "confidence": "high"
           },
           {
-            "label": "천지신당 무당 점집 (6,6)",
+            "label": "당산 신당 무당 점집 (6,6)",
             "description": "Part of kit oz-bld-shaman-shrine. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8483,7 +8707,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (1,1)",
+            "label": "약탈당한 동네 마트 (1,1)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -8500,7 +8724,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (2,1)",
+            "label": "약탈당한 동네 마트 (2,1)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -8517,7 +8741,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (3,1)",
+            "label": "약탈당한 동네 마트 (3,1)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -8534,7 +8758,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (4,1)",
+            "label": "약탈당한 동네 마트 (4,1)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -8551,7 +8775,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (5,1)",
+            "label": "약탈당한 동네 마트 (5,1)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -8568,7 +8792,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (6,1)",
+            "label": "약탈당한 동네 마트 (6,1)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -8585,7 +8809,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (7,1)",
+            "label": "약탈당한 동네 마트 (7,1)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "overhead",
@@ -8602,7 +8826,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (1,2)",
+            "label": "약탈당한 동네 마트 (1,2)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8619,7 +8843,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (2,2)",
+            "label": "약탈당한 동네 마트 (2,2)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8636,7 +8860,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (3,2)",
+            "label": "약탈당한 동네 마트 (3,2)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8653,7 +8877,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (4,2)",
+            "label": "약탈당한 동네 마트 (4,2)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8670,7 +8894,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (5,2)",
+            "label": "약탈당한 동네 마트 (5,2)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8687,7 +8911,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (6,2)",
+            "label": "약탈당한 동네 마트 (6,2)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8704,7 +8928,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (7,2)",
+            "label": "약탈당한 동네 마트 (7,2)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8721,7 +8945,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (1,3)",
+            "label": "약탈당한 동네 마트 (1,3)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8738,7 +8962,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (2,3)",
+            "label": "약탈당한 동네 마트 (2,3)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8755,7 +8979,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (3,3)",
+            "label": "약탈당한 동네 마트 (3,3)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8772,7 +8996,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (4,3)",
+            "label": "약탈당한 동네 마트 (4,3)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8789,7 +9013,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (5,3)",
+            "label": "약탈당한 동네 마트 (5,3)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8806,7 +9030,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (6,3)",
+            "label": "약탈당한 동네 마트 (6,3)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8823,7 +9047,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (7,3)",
+            "label": "약탈당한 동네 마트 (7,3)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8840,7 +9064,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (1,4)",
+            "label": "약탈당한 동네 마트 (1,4)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8857,7 +9081,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (2,4)",
+            "label": "약탈당한 동네 마트 (2,4)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8874,7 +9098,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (3,4)",
+            "label": "약탈당한 동네 마트 (3,4)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8891,7 +9115,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (4,4)",
+            "label": "약탈당한 동네 마트 (4,4)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8908,7 +9132,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (5,4)",
+            "label": "약탈당한 동네 마트 (5,4)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8925,7 +9149,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (6,4)",
+            "label": "약탈당한 동네 마트 (6,4)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8942,7 +9166,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (7,4)",
+            "label": "약탈당한 동네 마트 (7,4)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8959,7 +9183,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (1,5)",
+            "label": "약탈당한 동네 마트 (1,5)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8976,7 +9200,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (2,5)",
+            "label": "약탈당한 동네 마트 (2,5)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -8993,7 +9217,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (3,5)",
+            "label": "약탈당한 동네 마트 (3,5)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -9010,7 +9234,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (4,5)",
+            "label": "약탈당한 동네 마트 (4,5)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -9027,7 +9251,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (5,5)",
+            "label": "약탈당한 동네 마트 (5,5)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -9044,7 +9268,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (6,5)",
+            "label": "약탈당한 동네 마트 (6,5)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -9061,7 +9285,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (7,5)",
+            "label": "약탈당한 동네 마트 (7,5)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -9078,7 +9302,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (1,6)",
+            "label": "약탈당한 동네 마트 (1,6)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -9095,7 +9319,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (2,6)",
+            "label": "약탈당한 동네 마트 (2,6)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -9112,7 +9336,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (3,6)",
+            "label": "약탈당한 동네 마트 (3,6)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -9129,7 +9353,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (4,6)",
+            "label": "약탈당한 동네 마트 (4,6)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -9146,7 +9370,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (5,6)",
+            "label": "약탈당한 동네 마트 (5,6)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -9163,7 +9387,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (6,6)",
+            "label": "약탈당한 동네 마트 (6,6)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -9180,7 +9404,7 @@
             "confidence": "high"
           },
           {
-            "label": "약탈당한 우리마트 (7,6)",
+            "label": "약탈당한 동네 마트 (7,6)",
             "description": "Part of kit oz-bld-looted-mart. Stamp as a whole kit.",
             "role": "building",
             "passage": "blocked",
@@ -9979,6 +10203,40 @@
             "confidence": "high"
           },
           {
+            "label": "군 방역 격리구역 검문소 (5,1)",
+            "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "occult-zombie",
+              "structure",
+              "military",
+              "checkpoint",
+              "quarantine",
+              "korean"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "군 방역 격리구역 검문소 (6,1)",
+            "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "occult-zombie",
+              "structure",
+              "military",
+              "checkpoint",
+              "quarantine",
+              "korean"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "군 방역 격리구역 검문소 (1,2)",
             "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
             "role": "prop",
@@ -10031,6 +10289,57 @@
           },
           {
             "label": "군 방역 격리구역 검문소 (4,2)",
+            "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "occult-zombie",
+              "structure",
+              "military",
+              "checkpoint",
+              "quarantine",
+              "korean"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "군 방역 격리구역 검문소 (5,2)",
+            "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "occult-zombie",
+              "structure",
+              "military",
+              "checkpoint",
+              "quarantine",
+              "korean"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "군 방역 격리구역 검문소 (6,2)",
+            "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "occult-zombie",
+              "structure",
+              "military",
+              "checkpoint",
+              "quarantine",
+              "korean"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "군 방역 격리구역 검문소 (7,2)",
             "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -10101,7 +10410,7 @@
             "label": "군 방역 격리구역 검문소 (4,3)",
             "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "occult-zombie",
@@ -10116,6 +10425,40 @@
           },
           {
             "label": "군 방역 격리구역 검문소 (5,3)",
+            "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "occult-zombie",
+              "structure",
+              "military",
+              "checkpoint",
+              "quarantine",
+              "korean"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "군 방역 격리구역 검문소 (6,3)",
+            "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "occult-zombie",
+              "structure",
+              "military",
+              "checkpoint",
+              "quarantine",
+              "korean"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "군 방역 격리구역 검문소 (7,3)",
             "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -10186,7 +10529,7 @@
             "label": "군 방역 격리구역 검문소 (4,4)",
             "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "occult-zombie",
@@ -10203,7 +10546,7 @@
             "label": "군 방역 격리구역 검문소 (5,4)",
             "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "occult-zombie",
@@ -10305,7 +10648,7 @@
             "label": "군 방역 격리구역 검문소 (4,5)",
             "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "occult-zombie",
@@ -10322,7 +10665,7 @@
             "label": "군 방역 격리구역 검문소 (5,5)",
             "description": "Part of kit oz-bld-military-checkpoint. Stamp as a whole kit.",
             "role": "prop",
-            "passage": "blocked",
+            "passage": "overhead",
             "defaultLayer": "upper",
             "tags": [
               "occult-zombie",
@@ -12813,7 +13156,7 @@
             "confidence": "high"
           },
           {
-            "label": "감염위험 철망 가로 펜스 (1,1)",
+            "label": "생물재해 경고 철망 가로 펜스 (1,1)",
             "description": "Part of kit oz-str-chainlink-fence-h. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -12830,7 +13173,7 @@
             "confidence": "high"
           },
           {
-            "label": "감염위험 철망 가로 펜스 (2,1)",
+            "label": "생물재해 경고 철망 가로 펜스 (2,1)",
             "description": "Part of kit oz-str-chainlink-fence-h. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -12847,7 +13190,7 @@
             "confidence": "high"
           },
           {
-            "label": "감염위험 철망 가로 펜스 (3,1)",
+            "label": "생물재해 경고 철망 가로 펜스 (3,1)",
             "description": "Part of kit oz-str-chainlink-fence-h. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -12864,7 +13207,7 @@
             "confidence": "high"
           },
           {
-            "label": "감염위험 철망 가로 펜스 (4,1)",
+            "label": "생물재해 경고 철망 가로 펜스 (4,1)",
             "description": "Part of kit oz-str-chainlink-fence-h. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -12881,7 +13224,7 @@
             "confidence": "high"
           },
           {
-            "label": "감염위험 철망 가로 펜스 (1,2)",
+            "label": "생물재해 경고 철망 가로 펜스 (1,2)",
             "description": "Part of kit oz-str-chainlink-fence-h. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -12898,7 +13241,7 @@
             "confidence": "high"
           },
           {
-            "label": "감염위험 철망 가로 펜스 (2,2)",
+            "label": "생물재해 경고 철망 가로 펜스 (2,2)",
             "description": "Part of kit oz-str-chainlink-fence-h. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -12915,7 +13258,7 @@
             "confidence": "high"
           },
           {
-            "label": "감염위험 철망 가로 펜스 (3,2)",
+            "label": "생물재해 경고 철망 가로 펜스 (3,2)",
             "description": "Part of kit oz-str-chainlink-fence-h. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -12932,7 +13275,7 @@
             "confidence": "high"
           },
           {
-            "label": "감염위험 철망 가로 펜스 (4,2)",
+            "label": "생물재해 경고 철망 가로 펜스 (4,2)",
             "description": "Part of kit oz-str-chainlink-fence-h. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -15418,6 +15761,321 @@
             ],
             "source": "authored",
             "confidence": "high"
+          },
+          {
+            "label": "세광병원 한글 간판 (오버레이) (1,1)",
+            "description": "Part of kit oz-sign-ko-hospital. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "병원",
+              "세광병원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "세광병원 한글 간판 (오버레이) (2,1)",
+            "description": "Part of kit oz-sign-ko-hospital. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "병원",
+              "세광병원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "세광병원 한글 간판 (오버레이) (3,1)",
+            "description": "Part of kit oz-sign-ko-hospital. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "병원",
+              "세광병원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "세광병원 한글 간판 (오버레이) (4,1)",
+            "description": "Part of kit oz-sign-ko-hospital. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "병원",
+              "세광병원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "세광병원 한글 간판 (오버레이) (5,1)",
+            "description": "Part of kit oz-sign-ko-hospital. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "병원",
+              "세광병원"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "당산신당 한글 현판 (오버레이) (1,1)",
+            "description": "Part of kit oz-sign-ko-shaman-shrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "현판",
+              "한국어",
+              "당산신당"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "당산신당 한글 현판 (오버레이) (2,1)",
+            "description": "Part of kit oz-sign-ko-shaman-shrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "현판",
+              "한국어",
+              "당산신당"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "당산신당 한글 현판 (오버레이) (3,1)",
+            "description": "Part of kit oz-sign-ko-shaman-shrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "현판",
+              "한국어",
+              "당산신당"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "우리마트 한글 간판 (오버레이) (1,1)",
+            "description": "Part of kit oz-sign-ko-looted-mart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "마트",
+              "우리마트"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "우리마트 한글 간판 (오버레이) (2,1)",
+            "description": "Part of kit oz-sign-ko-looted-mart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "마트",
+              "우리마트"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "우리마트 한글 간판 (오버레이) (3,1)",
+            "description": "Part of kit oz-sign-ko-looted-mart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "마트",
+              "우리마트"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "우리마트 한글 간판 (오버레이) (4,1)",
+            "description": "Part of kit oz-sign-ko-looted-mart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "마트",
+              "우리마트"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "우리마트 한글 간판 (오버레이) (5,1)",
+            "description": "Part of kit oz-sign-ko-looted-mart. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "마트",
+              "우리마트"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "방역검문소 한글 간판 (오버레이) (1,1)",
+            "description": "Part of kit oz-sign-ko-checkpoint. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "검문소",
+              "방역검문소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "방역검문소 한글 간판 (오버레이) (2,1)",
+            "description": "Part of kit oz-sign-ko-checkpoint. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "검문소",
+              "방역검문소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "방역검문소 한글 간판 (오버레이) (3,1)",
+            "description": "Part of kit oz-sign-ko-checkpoint. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "검문소",
+              "방역검문소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "방역검문소 한글 간판 (오버레이) (4,1)",
+            "description": "Part of kit oz-sign-ko-checkpoint. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "검문소",
+              "방역검문소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "지하대피소 한글 간판 (오버레이) (1,1)",
+            "description": "Part of kit oz-sign-ko-subway-shelter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "대피소",
+              "지하대피소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "지하대피소 한글 간판 (오버레이) (2,1)",
+            "description": "Part of kit oz-sign-ko-subway-shelter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "대피소",
+              "지하대피소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "지하대피소 한글 간판 (오버레이) (3,1)",
+            "description": "Part of kit oz-sign-ko-subway-shelter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "대피소",
+              "지하대피소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "지하대피소 한글 간판 (오버레이) (4,1)",
+            "description": "Part of kit oz-sign-ko-subway-shelter. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "간판",
+              "한국어",
+              "대피소",
+              "지하대피소"
+            ],
+            "source": "authored",
+            "confidence": "high"
           }
         ],
         "tileGroups": [],
@@ -15966,7 +16624,7 @@
           {
             "id": "oz-bld-abandoned-hospital",
             "kind": "section",
-            "name": "폐쇄된 세광병원 본관",
+            "name": "폐쇄된 종합병원 본관",
             "width": 9,
             "height": 9,
             "tileSize": 16,
@@ -16190,7 +16848,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "판자로 못질된 병실 창문과 붉은 부적, 파란 옥상 물탱크, 깨진 응급실 현관과 선명한 세광병원 간판이 있는 폐병원",
+              "description": "판자로 못질된 병실 창문과 부적, 파란 옥상 물탱크, 에메랄드 의료 십자·심전도(ECG)·병상 픽토그램 간판이 있는 폐병원 본관",
               "placementRules": "",
               "tags": [
                 "occult-zombie",
@@ -16199,7 +16857,7 @@
                 "quarantine",
                 "talisman",
                 "korean",
-                "폐쇄된 세광병원 본관",
+                "폐쇄된 종합병원 본관",
                 "oz-bld-abandoned-hospital"
               ],
               "role": "building",
@@ -16217,7 +16875,7 @@
           {
             "id": "oz-bld-shaman-shrine",
             "kind": "section",
-            "name": "천지신당 무당 점집",
+            "name": "당산 신당 무당 점집",
             "width": 6,
             "height": 6,
             "tileSize": 16,
@@ -16333,7 +16991,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "오색 만장기 대나무 장대와 붉은 만(卍)/태극 등롱, 장독대, 천지신당 한글 현판이 걸린 기와 점집",
+              "description": "오방기 대나무 신장대와 청사초롱, 장독대, 황금 연꽃·삼족오·무구 방울 목각 현판이 걸린 기와 점집",
               "placementRules": "",
               "tags": [
                 "occult-zombie",
@@ -16342,7 +17000,7 @@
                 "shrine",
                 "occult",
                 "korean",
-                "천지신당 무당 점집",
+                "당산 신당 무당 점집",
                 "oz-bld-shaman-shrine"
               ],
               "role": "building",
@@ -16360,7 +17018,7 @@
           {
             "id": "oz-bld-looted-mart",
             "kind": "section",
-            "name": "약탈당한 우리마트",
+            "name": "약탈당한 동네 마트",
             "width": 7,
             "height": 6,
             "tileSize": 16,
@@ -16488,7 +17146,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "비틀려 반쯤 내려온 셔터와 깨진 통유리, 엎어진 쇼핑카트와 우리마트 한글 간판이 있는 약탈당한 동네 마트",
+              "description": "비틀려 반쯤 내려온 셔터와 깨진 통유리, 엎어진 쇼핑카트와 카트·사과·음료병 바구니 픽토그램 간판이 있는 약탈당한 동네 마트",
               "placementRules": "",
               "tags": [
                 "occult-zombie",
@@ -16497,7 +17155,7 @@
                 "looted",
                 "zombie",
                 "korean",
-                "약탈당한 우리마트",
+                "약탈당한 동네 마트",
                 "oz-bld-looted-mart"
               ],
               "role": "building",
@@ -16696,28 +17354,8 @@
                   298,
                   299,
                   300,
-                  -1,
-                  -1,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   301,
                   302,
-                  303,
-                  304,
-                  -1,
-                  -1,
                   -1
                 ]
               },
@@ -16732,13 +17370,13 @@
                   -1
                 ],
                 "upperTiles": [
+                  303,
+                  304,
                   305,
                   306,
                   307,
                   308,
-                  309,
-                  -1,
-                  -1
+                  309
                 ]
               },
               {
@@ -16780,11 +17418,31 @@
                   322,
                   323
                 ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  324,
+                  325,
+                  326,
+                  327,
+                  328,
+                  329,
+                  330
+                ]
               }
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "모래주머니 벙커와 위장막 초소, 적백 차단봉, 격리구역 한글 경고판이 설치된 군 방역 검문소",
+              "description": "모래주머니 벙커와 위장막 초소, 차단봉, 생물재해(☣)·정지 팔각 방패 픽토그램 갠트리가 설치된 군 방역 검문소",
               "placementRules": "",
               "tags": [
                 "occult-zombie",
@@ -16825,27 +17483,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  324,
-                  325,
-                  326,
-                  327,
-                  328
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  329,
-                  330,
                   331,
                   332,
-                  333
+                  333,
+                  334,
+                  335
                 ]
               },
               {
@@ -16857,11 +17499,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  334,
-                  335,
                   336,
                   337,
-                  338
+                  338,
+                  339,
+                  340
                 ]
               },
               {
@@ -16873,11 +17515,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  339,
-                  340,
                   341,
                   342,
-                  343
+                  343,
+                  344,
+                  345
                 ]
               },
               {
@@ -16889,17 +17531,33 @@
                   -1
                 ],
                 "upperTiles": [
-                  344,
-                  345,
                   346,
                   347,
-                  348
+                  348,
+                  349,
+                  350
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  351,
+                  352,
+                  353,
+                  354,
+                  355
                 ]
               }
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "모래주머니 바리케이드와 휴대용 발전기가 둘러싼 지하철 대피소 계단 캐노피와 선명한 대피소 한글 표지판",
+              "description": "모래주머니 바리케이드와 휴대용 발전기가 둘러싼 지하철 전동차·대피 방패·화살표 픽토그램 캐노피 계단 입구",
               "placementRules": "",
               "tags": [
                 "occult-zombie",
@@ -16941,29 +17599,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  349,
-                  350,
-                  351,
-                  352,
-                  353,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  354,
-                  355,
                   356,
                   357,
                   358,
+                  359,
+                  360,
                   -1
                 ]
               },
@@ -16977,12 +17617,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  359,
-                  360,
                   361,
                   362,
                   363,
-                  364
+                  364,
+                  365,
+                  -1
                 ]
               },
               {
@@ -16995,12 +17635,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  365,
                   366,
                   367,
                   368,
                   369,
-                  370
+                  370,
+                  371
                 ]
               },
               {
@@ -17013,18 +17653,36 @@
                   -1
                 ],
                 "upperTiles": [
-                  371,
                   372,
                   373,
                   374,
                   375,
-                  376
+                  376,
+                  377
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  378,
+                  379,
+                  380,
+                  381,
+                  382,
+                  383
                 ]
               }
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "공기주입식 노란 방역 에어텐트와 외부 고압 산소통, 생물재해(☣) 및 적십자 표식이 붙은 야전 진료소",
+              "description": "공기주입식 방역 에어텐트와 외부 고압 산소통, 생물재해(☣)·제독 샤워 물방울·에메랄드 의료 십자 표식이 붙은 야전 진료소",
               "placementRules": "",
               "tags": [
                 "occult-zombie",
@@ -17065,27 +17723,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  377,
-                  378,
-                  379,
-                  380,
-                  381
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  382,
-                  383,
                   384,
                   385,
-                  386
+                  386,
+                  387,
+                  388
                 ]
               },
               {
@@ -17097,11 +17739,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  387,
-                  388,
                   389,
                   390,
-                  391
+                  391,
+                  392,
+                  393
                 ]
               },
               {
@@ -17113,11 +17755,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  392,
-                  393,
                   394,
                   395,
-                  396
+                  396,
+                  397,
+                  398
                 ]
               },
               {
@@ -17129,11 +17771,27 @@
                   -1
                 ],
                 "upperTiles": [
-                  397,
-                  398,
                   399,
                   400,
-                  401
+                  401,
+                  402,
+                  403
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  404,
+                  405,
+                  406,
+                  407,
+                  408
                 ]
               }
             ],
@@ -17178,33 +17836,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  402,
-                  403,
-                  404
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  405,
-                  406,
-                  407
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  408,
                   409,
-                  410
+                  410,
+                  411
                 ]
               },
               {
@@ -17214,9 +17848,33 @@
                   -1
                 ],
                 "upperTiles": [
-                  411,
                   412,
-                  413
+                  413,
+                  414
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  415,
+                  416,
+                  417
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  418,
+                  419,
+                  420
                 ]
               }
             ],
@@ -17264,11 +17922,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  414,
-                  415,
-                  416,
-                  417,
-                  418
+                  421,
+                  422,
+                  423,
+                  424,
+                  425
                 ]
               },
               {
@@ -17280,11 +17938,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  419,
-                  420,
-                  421,
-                  422,
-                  423
+                  426,
+                  427,
+                  428,
+                  429,
+                  430
                 ]
               }
             ],
@@ -17330,10 +17988,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  424,
-                  425,
-                  426,
-                  427
+                  431,
+                  432,
+                  433,
+                  434
                 ]
               },
               {
@@ -17344,10 +18002,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  428,
-                  429,
-                  430,
-                  431
+                  435,
+                  436,
+                  437,
+                  438
                 ]
               }
             ],
@@ -17392,33 +18050,33 @@
                   -1
                 ],
                 "upperTiles": [
-                  432,
-                  433,
-                  434
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  435,
-                  436,
-                  437
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  438,
                   439,
-                  440
+                  440,
+                  441
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  442,
+                  443,
+                  444
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  445,
+                  446,
+                  447
                 ]
               }
             ],
@@ -17464,10 +18122,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  441,
-                  442,
-                  443,
-                  444
+                  448,
+                  449,
+                  450,
+                  451
                 ]
               },
               {
@@ -17478,10 +18136,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  445,
-                  446,
-                  447,
-                  448
+                  452,
+                  453,
+                  454,
+                  455
                 ]
               }
             ],
@@ -17527,33 +18185,33 @@
                   -1
                 ],
                 "upperTiles": [
-                  449,
-                  450,
-                  451
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  452,
-                  453,
-                  454
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  455,
                   456,
-                  457
+                  457,
+                  458
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  459,
+                  460,
+                  461
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  462,
+                  463,
+                  464
                 ]
               }
             ],
@@ -17600,10 +18258,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  458,
-                  459,
-                  460,
-                  461
+                  465,
+                  466,
+                  467,
+                  468
                 ]
               },
               {
@@ -17614,10 +18272,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  462,
-                  463,
-                  464,
-                  465
+                  469,
+                  470,
+                  471,
+                  472
                 ]
               }
             ],
@@ -17650,7 +18308,7 @@
           {
             "id": "oz-str-chainlink-fence-h",
             "kind": "section",
-            "name": "감염위험 철망 가로 펜스",
+            "name": "생물재해 경고 철망 가로 펜스",
             "width": 4,
             "height": 2,
             "tileSize": 16,
@@ -17663,10 +18321,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  466,
-                  467,
-                  468,
-                  469
+                  473,
+                  474,
+                  475,
+                  476
                 ]
               },
               {
@@ -17677,16 +18335,16 @@
                   -1
                 ],
                 "upperTiles": [
-                  470,
-                  471,
-                  472,
-                  473
+                  477,
+                  478,
+                  479,
+                  480
                 ]
               }
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "노란 감염위험 경고판과 통제선이 걸린 철망 가로 펜스",
+              "description": "생물재해(☣)·느낌표(!) 삼각 경고판과 통제선이 걸린 철망 가로 펜스",
               "placementRules": "",
               "tags": [
                 "quarantine",
@@ -17695,7 +18353,7 @@
                 "warning",
                 "barricade",
                 "outdoor",
-                "감염위험 철망 가로 펜스",
+                "생물재해 경고 철망 가로 펜스",
                 "oz-str-chainlink-fence-h"
               ],
               "role": "prop",
@@ -17723,7 +18381,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  474
+                  481
                 ]
               },
               {
@@ -17731,7 +18389,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  475
+                  482
                 ]
               },
               {
@@ -17739,7 +18397,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  476
+                  483
                 ]
               },
               {
@@ -17747,7 +18405,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  477
+                  484
                 ]
               }
             ],
@@ -17791,8 +18449,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  478,
-                  479
+                  485,
+                  486
                 ]
               },
               {
@@ -17801,8 +18459,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  480,
-                  481
+                  487,
+                  488
                 ]
               },
               {
@@ -17811,8 +18469,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  482,
-                  483
+                  489,
+                  490
                 ]
               },
               {
@@ -17821,8 +18479,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  484,
-                  485
+                  491,
+                  492
                 ]
               }
             ],
@@ -17868,9 +18526,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  486,
-                  487,
-                  488
+                  493,
+                  494,
+                  495
                 ]
               },
               {
@@ -17880,9 +18538,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  489,
-                  490,
-                  491
+                  496,
+                  497,
+                  498
                 ]
               }
             ],
@@ -17928,9 +18586,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  492,
-                  493,
-                  494
+                  499,
+                  500,
+                  501
                 ]
               },
               {
@@ -17940,15 +18598,15 @@
                   -1
                 ],
                 "upperTiles": [
-                  495,
-                  496,
-                  497
+                  502,
+                  503,
+                  504
                 ]
               }
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "파란 플라스틱 대형 급수통과 비상식량 배급 테이블",
+              "description": "파란 대형 급수통과 에메랄드 의료 십자·물방울 구호 픽토그램이 붙은 비상식량 배급 테이블",
               "placementRules": "",
               "tags": [
                 "quarantine",
@@ -17988,38 +18646,38 @@
                   -1
                 ],
                 "upperTiles": [
-                  498,
-                  499,
-                  500,
-                  501
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  502,
-                  503,
-                  504,
-                  505
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  505,
                   506,
                   507,
-                  508,
-                  509
+                  508
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  509,
+                  510,
+                  511,
+                  512
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  513,
+                  514,
+                  515,
+                  516
                 ]
               }
             ],
@@ -18065,38 +18723,38 @@
                   -1
                 ],
                 "upperTiles": [
-                  510,
-                  511,
-                  512,
-                  513
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  514,
-                  515,
-                  516,
-                  517
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  517,
                   518,
                   519,
-                  520,
-                  521
+                  520
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  521,
+                  522,
+                  523,
+                  524
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  525,
+                  526,
+                  527,
+                  528
                 ]
               }
             ],
@@ -18144,27 +18802,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  522,
-                  523,
-                  524,
-                  525,
-                  526
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  527,
-                  528,
                   529,
                   530,
-                  531
+                  531,
+                  532,
+                  533
                 ]
               },
               {
@@ -18176,11 +18818,27 @@
                   -1
                 ],
                 "upperTiles": [
-                  532,
-                  533,
                   534,
                   535,
-                  536
+                  536,
+                  537,
+                  538
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  539,
+                  540,
+                  541,
+                  542,
+                  543
                 ]
               }
             ],
@@ -18226,9 +18884,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  537,
-                  538,
-                  539
+                  544,
+                  545,
+                  546
                 ]
               },
               {
@@ -18238,9 +18896,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  540,
-                  541,
-                  542
+                  547,
+                  548,
+                  549
                 ]
               }
             ],
@@ -18286,33 +18944,33 @@
                   -1
                 ],
                 "upperTiles": [
-                  543,
-                  544,
-                  545
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  546,
-                  547,
-                  548
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  549,
                   550,
-                  551
+                  551,
+                  552
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  553,
+                  554,
+                  555
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  556,
+                  557,
+                  558
                 ]
               }
             ],
@@ -18359,38 +19017,38 @@
                   -1
                 ],
                 "upperTiles": [
-                  552,
-                  553,
-                  554,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  555,
-                  556,
-                  557,
-                  558
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
                   559,
                   560,
                   561,
-                  562
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  562,
+                  563,
+                  564,
+                  565
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  566,
+                  567,
+                  568,
+                  569
                 ]
               }
             ],
@@ -18435,33 +19093,33 @@
                   -1
                 ],
                 "upperTiles": [
-                  563,
-                  564,
-                  565
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  566,
-                  567,
-                  568
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  569,
                   570,
-                  571
+                  571,
+                  572
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  573,
+                  574,
+                  575
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  576,
+                  577,
+                  578
                 ]
               }
             ],
@@ -18507,9 +19165,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  572,
-                  573,
-                  574
+                  579,
+                  580,
+                  581
                 ]
               },
               {
@@ -18519,9 +19177,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  575,
-                  576,
-                  577
+                  582,
+                  583,
+                  584
                 ]
               }
             ],
@@ -18568,38 +19226,38 @@
                   -1
                 ],
                 "upperTiles": [
-                  578,
-                  579,
-                  580,
-                  581
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  582,
-                  583,
-                  584,
-                  585
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
+                  585,
                   586,
                   587,
-                  588,
-                  589
+                  588
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  589,
+                  590,
+                  591,
+                  592
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  593,
+                  594,
+                  595,
+                  596
                 ]
               }
             ],
@@ -18644,33 +19302,33 @@
                   -1
                 ],
                 "upperTiles": [
-                  590,
-                  591,
-                  592
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  593,
-                  594,
-                  595
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  596,
                   597,
-                  598
+                  598,
+                  599
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  600,
+                  601,
+                  602
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  603,
+                  604,
+                  605
                 ]
               }
             ],
@@ -18717,10 +19375,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  599,
-                  600,
-                  601,
-                  602
+                  606,
+                  607,
+                  608,
+                  609
                 ]
               },
               {
@@ -18731,10 +19389,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  603,
-                  604,
-                  605,
-                  606
+                  610,
+                  611,
+                  612,
+                  613
                 ]
               }
             ],
@@ -18781,9 +19439,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  607,
-                  608,
-                  609
+                  614,
+                  615,
+                  616
                 ]
               },
               {
@@ -18793,9 +19451,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  610,
-                  611,
-                  612
+                  617,
+                  618,
+                  619
                 ]
               }
             ],
@@ -18826,24 +19484,261 @@
                 "dy": 1
               }
             }
+          },
+          {
+            "id": "oz-sign-ko-hospital",
+            "kind": "section",
+            "name": "세광병원 한글 간판 (오버레이)",
+            "width": 5,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  620,
+                  621,
+                  622,
+                  623,
+                  624
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "폐쇄된 종합병원 픽토그램 본체의 sign 슬롯(dx=2, dy=6)에 덧씌우는 한국어('세광병원' + 에메랄드 의료 십자) 간판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "간판",
+                "한국어",
+                "병원",
+                "세광병원",
+                "세광병원 한글 간판 (오버레이)",
+                "oz-sign-ko-hospital"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "oz-sign-ko-shaman-shrine",
+            "kind": "section",
+            "name": "당산신당 한글 현판 (오버레이)",
+            "width": 3,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  625,
+                  626,
+                  627
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "무당 점집 픽토그램 본체의 sign 슬롯(dx=2, dy=3)에 덧씌우는 한국어('당산신당') 목각 현판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "간판",
+                "현판",
+                "한국어",
+                "당산신당",
+                "당산신당 한글 현판 (오버레이)",
+                "oz-sign-ko-shaman-shrine"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "oz-sign-ko-looted-mart",
+            "kind": "section",
+            "name": "우리마트 한글 간판 (오버레이)",
+            "width": 5,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  628,
+                  629,
+                  630,
+                  631,
+                  632
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "약탈당한 동네 마트 픽토그램 본체의 sign 슬롯(dx=1, dy=3)에 덧씌우는 한국어('우리마트') 간판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "간판",
+                "한국어",
+                "마트",
+                "우리마트",
+                "우리마트 한글 간판 (오버레이)",
+                "oz-sign-ko-looted-mart"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "oz-sign-ko-checkpoint",
+            "kind": "section",
+            "name": "방역검문소 한글 간판 (오버레이)",
+            "width": 4,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  633,
+                  634,
+                  635,
+                  636
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "군 방역 검문소 픽토그램 본체의 sign 슬롯(dx=2, dy=1)에 덧씌우는 한국어('방역검문소') 갠트리 경고판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "간판",
+                "한국어",
+                "검문소",
+                "방역검문소",
+                "방역검문소 한글 간판 (오버레이)",
+                "oz-sign-ko-checkpoint"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 0
+              }
+            }
+          },
+          {
+            "id": "oz-sign-ko-subway-shelter",
+            "kind": "section",
+            "name": "지하대피소 한글 간판 (오버레이)",
+            "width": 4,
+            "height": 1,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  637,
+                  638,
+                  639,
+                  640
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "지하철 대피소 계단 입구 픽토그램 본체의 sign 슬롯(dx=1, dy=2)에 덧씌우는 한국어('지하대피소') 캐노피 간판 플레이트.",
+              "placementRules": "",
+              "tags": [
+                "간판",
+                "한국어",
+                "대피소",
+                "지하대피소",
+                "지하대피소 한글 간판 (오버레이)",
+                "oz-sign-ko-subway-shelter"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 2,
+                "dy": 0
+              }
+            }
           }
         ]
       }
     }
   },
   "previews": [
-    "1b4cc91e759da236527d9149fb39ad46e73ccfaf07c40b9aa0e67b3faf3f1598"
+    "8956e5ebeccac7b826311bc6485e3f5c94ffd4eee8997d73a1035fb7676e6d73"
   ],
   "blobs": [
     {
-      "sha256": "029f582929e310d831f1a53170b4192131046eb652e78a3a589b03d1bfaa92da",
+      "sha256": "75598d3e80798b33435459550b3d6f52dbb66ac57a080685b1b72508113d395f",
       "mime": "image/png",
-      "bytes": 52402
+      "bytes": 101508
     },
     {
-      "sha256": "1b4cc91e759da236527d9149fb39ad46e73ccfaf07c40b9aa0e67b3faf3f1598",
+      "sha256": "8956e5ebeccac7b826311bc6485e3f5c94ffd4eee8997d73a1035fb7676e6d73",
       "mime": "image/png",
-      "bytes": 66410
+      "bytes": 120945
     }
   ]
 }

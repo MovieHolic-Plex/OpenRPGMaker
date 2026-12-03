@@ -2,7 +2,6 @@ import { el } from "@/util/dom";
 import { startAiThread } from "@/editor/aiAssistantBridge";
 import { AI_STUDIO_CHANGE_EVENT, readStudioMode, requestAiStudioToggle } from "@/editor/aiStudioMode";
 import { closeAssetStore, isAssetStoreOpen } from "@/editor/assetStore/storeWorkspace";
-import { closeWorkshop, isWorkshopOpen } from "@/editor/workshop/workshopWorkspace";
 import { deckIcon, type DeckIconName } from "./aiDeckIcons";
 import { installDelayedTooltips } from "@/editor/delayedTooltipRollout";
 import { editorState } from "@/editor/editorState";
@@ -21,7 +20,6 @@ import { createLeftPropsPane } from "./leftPropsPane";
 import { createLeftLinksPane } from "./leftLinksPane";
 import { createLeftProgressPane } from "./leftProgressPane";
 import { createLeftStorePane } from "./leftStorePane";
-import { createLeftWorkshopPane } from "./leftWorkshopPane";
 import { createMapSidebarSection } from "./mapSidebarSection";
 import { closeThreadPopover } from "./threadPopover";
 
@@ -58,7 +56,7 @@ const isMacPlatform = (): boolean => typeof navigator !== "undefined" && /Mac|iP
 /**
  * 왼쪽 한 칸(목업 2026-11-03): 위에서부터 「맵·이벤트 찾기」 검색칸 → 「맵」 트리 → 「타일」 팔레트 → 아래 링크 「진행」·「기물」.
  * 세로 아이콘 막대는 없다. 진행·기물은 서랍으로 맵·타일 자리를 잠시 덮고(뒤로 단추로 돌아온다),
- * 맵 연결·공방·에셋 스토어는 ⌘K 명령이 같은 서랍을 연다(leftColumnDrawer.ts). 「검사」는 위반이 있을 때만
+ * 맵 연결·에셋 스토어는 ⌘K 명령이 같은 서랍을 연다(leftColumnDrawer.ts). 「검사」는 위반이 있을 때만
  * 검색칸 옆 경고 칩으로 보이고, 늘 ⌘K 「검사: 규칙 위반 보기」로 열 수 있다.
  * 접으면 12px 손잡이만 남는다. 서랍은 열릴 때만 그린다(show).
  */
@@ -103,7 +101,6 @@ export function createAiSidebarWorkspace(
     props: createLeftPropsPane(),
     progress: createLeftProgressPane(journeyScope),
     links: createLeftLinksPane(),
-    workshop: createLeftWorkshopPane(),
     store: createLeftStorePane(),
   };
   tools.classList.add("ai-chat-sidebar-tools");
@@ -298,7 +295,6 @@ export function createAiSidebarWorkspace(
   });
 
   function closeAuxiliaryOverlays(except?: LeftDrawerId): void {
-    if (except !== "workshop" && isWorkshopOpen()) closeWorkshop();
     if (except !== "store" && isAssetStoreOpen()) closeAssetStore();
     if (readStudioMode()) requestAiStudioToggle();
   }
@@ -400,7 +396,6 @@ export function createAiSidebarWorkspace(
   function closeDrawer(): void {
     const wasCollapsed = isEffectiveCollapsed();
     if (drawer === null && !wasCollapsed) return;
-    if (drawer === "workshop" && isWorkshopOpen()) closeWorkshop();
     if (drawer === "store" && isAssetStoreOpen()) closeAssetStore();
     drawer = null;
     userCollapsed = false;

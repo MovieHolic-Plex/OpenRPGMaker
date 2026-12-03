@@ -1,0 +1,56 @@
+[
+  {
+    "id": "wl-f18-veh-armored-fuel-tanker",
+    "name": "장갑 개조 유조 탱크로리",
+    "type": "vehicle",
+    "w": 8,
+    "h": 4,
+    "tags": ["차량", "탱크로리", "트럭"],
+    "description": "충각 범퍼와 철근 장갑판·쌍연통을 용접한 레이더 장갑 유조 트레일러."
+  },
+  {
+    "id": "wl-f18-veh-rail-pump-handcar",
+    "name": "폐선로 수동 펌프 핸드카",
+    "type": "vehicle",
+    "w": 4,
+    "h": 3,
+    "tags": ["차량", "핸드카", "철도"],
+    "description": "녹슨 선로 위 시소 레버와 탄약 상자·랜턴을 실은 생존자 철로 핸드카."
+  },
+  {
+    "id": "wl-f18-veh-scrap-chopper-trike",
+    "name": "고철 용접 삼륜 초퍼 바이크",
+    "type": "vehicle",
+    "w": 4,
+    "h": 2,
+    "tags": ["차량", "오토바이", "트라이크"],
+    "description": "광폭 후륜 타이어와 크롬 쌍배기구·안장가방을 단 황무지 삼륜 트라이크."
+  },
+  {
+    "id": "wl-f18-str-collapsed-overpass-pillar",
+    "name": "붕괴 고가도로 콘크리트 교각",
+    "type": "structure",
+    "w": 6,
+    "h": 5,
+    "tags": ["구조물", "폐허", "고가도로"],
+    "description": "뒤틀린 철근과 갈라진 아스팔트 상판·화살표 표지판이 매달린 붕괴 고가도로 교각."
+  },
+  {
+    "id": "wl-f18-str-scrap-plank-bridge-h",
+    "name": "H빔·가드레일 임시 철교 (가로)",
+    "type": "structure",
+    "w": 6,
+    "h": 3,
+    "tags": ["구조물", "다리", "철교"],
+    "description": "녹슨 고속도로 가드레일 난간과 강판·목재 상판을 용접해 이은 가로 교량."
+  },
+  {
+    "id": "wl-f18-str-hazmat-airlock-arch",
+    "name": "방사능 제독 에어락 게이트",
+    "type": "structure",
+    "w": 5,
+    "h": 4,
+    "tags": ["구조물", "게이트", "에어락"],
+    "description": "황색 경광등과 기밀 강철 프레임·통행 아치를 갖춘 방호 에어락 관문."
+  }
+]

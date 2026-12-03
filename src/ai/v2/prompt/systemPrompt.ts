@@ -11,7 +11,6 @@ import { STEAMPUNK_CARD } from "../place/builders/steampunk";
 import { CYBERPUNK_CARD } from "../place/builders/cyberpunk";
 import { PEOPLE_CARD, peopleCardFor } from "../place/people";
 import { EVENT_CARD } from "../story/events";
-import { DRAW_OBJECT_CARD } from "../place/drawObject";
 import { MONSTER_TOWN_CARD } from "../place/builders/monsterTown";
 import { SCENE_CARD } from "../story/scene";
 import { DRESS_CARD, TERRAIN_CARD } from "./mapEditCards";
@@ -102,7 +101,7 @@ function smallJobCards(intent: RequestIntent, project: Project, currentMapId?: s
 }
 
 function worldCards(project: Project, currentMapId?: string, includePeopleCatalog = false): readonly string[] {
-  return [includePeopleCatalog ? peopleCardFor(project, currentMapId) : PEOPLE_CARD, EVENT_CARD, DRAW_OBJECT_CARD];
+  return [includePeopleCatalog ? peopleCardFor(project, currentMapId) : PEOPLE_CARD, EVENT_CARD];
 }
 
 /**

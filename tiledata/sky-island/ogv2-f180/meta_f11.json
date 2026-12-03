@@ -1,0 +1,105 @@
+[
+  {
+    "id": "si-f18-in-wall-sanctum-marble",
+    "name": "천공 신전 셀레스트 대리석 실내 벽체",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "interior",
+      "wall",
+      "sanctum",
+      "marble",
+      "stained-glass",
+      "seamless"
+    ],
+    "description": "3/4 상단 코니스·세로 홈 기둥·아치형 청금 스테인드글라스 창과 금장 다도 몰딩을 갖춘 셀레스트 대리석 성소 벽체"
+  },
+  {
+    "id": "si-f18-in-wall-airship-cabin",
+    "name": "비공정 티크목·리벳 황동 격벽",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "interior",
+      "wall",
+      "airship",
+      "cabin",
+      "porthole",
+      "brass",
+      "seamless"
+    ],
+    "description": "푸른 하늘과 구름이 비치는 황동 원형 선창·압력 배관·티크목 웨인스코팅을 갖춘 비공정 선실 격벽"
+  },
+  {
+    "id": "si-f18-in-airship-helm-console",
+    "name": "비공정 함교 조타륜·에테르 나침반 콘솔",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "interior",
+      "airship",
+      "helm",
+      "steering-wheel",
+      "compass",
+      "console"
+    ],
+    "description": "8스포크 마호가니 조타륜·시안빛 에테르 나침반 비너클·황동 스로틀 레버가 결합된 비공정 함교 조타대"
+  },
+  {
+    "id": "si-f18-in-star-chart-table",
+    "name": "천공 항해사의 성도 참나무 대형 탁자",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "interior",
+      "airship",
+      "navigation",
+      "star-chart",
+      "table",
+      "globe"
+    ],
+    "description": "청금색 천체 성도와 황동 육분의·디바이더·수정 천구의가 펼쳐진 항해사용 참나무 대형 해도 탁자"
+  },
+  {
+    "id": "si-f18-in-sanctum-high-altar",
+    "name": "천공 성소 셀레스트 비단·백대리석 대제단",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "interior",
+      "sanctum",
+      "altar",
+      "chalice",
+      "prism",
+      "marble"
+    ],
+    "description": "셀레스트 비단 제단보와 날개 달린 황금 성배·쌍촛대·부유하는 에테르 프리즘이 놓인 백대리석 대제단"
+  },
+  {
+    "id": "si-f18-in-aether-core-reactor",
+    "name": "비공정 유리 실린더 에테르 코어 반응로",
+    "type": "furniture",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "sky-island",
+      "interior",
+      "airship",
+      "reactor",
+      "aether-core",
+      "engine",
+      "crystal"
+    ],
+    "description": "황동 구속 링과 강화 유리 실린더 내부에서 시안빛 에테르 수정 에너지가 맥동하는 비공정 동력 코어"
+  }
+]

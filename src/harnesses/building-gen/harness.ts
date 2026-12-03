@@ -1,62 +1,36 @@
 import { defineHarness } from "../_core/manifest";
 
-/**
- * 통합 건물 생성 하네스 (`building-gen`, 레거시 별칭 `building-kit`).
- *
- * OPRN 5대 `*-gen` 라인업(`tile-gen` · `object-gen-v2` · `char-gen-v2` · `face-gen` · `building-gen`)의 건물 축.
- * 4대 핵심 개념(Kit · Archetype · Blueprint · Pack)으로 부품 저작(`parts`), Archetype×Kit 대량 조합(`combine`),
- * 적대적 VQA·사람 선택(`vqa`), 스토어 팩 컴파일(`pack`, `oprn-store-pack/1`)을 단일 진입점으로 묶는다.
- *
- * 기존 `building-kit` 명령(`palette`·`validate`·`list`·`draw`·`dry`·`gate`·`assemble`·`finish`·`review`·`sheet`·
- * `pick`·`reject`·`objgate`·`village`·`projection`·`status`)은 `building-gen`과 `building-kit` 별칭 양쪽에서
- * 그대로 호환 실행된다.
- */
 export const BUILDING_GEN_HARNESS = defineHarness({
   id: "building-gen",
   aliases: ["building-kit"],
-  title: "통합 건물 부품·조합 생성 (building-gen / 구 building-kit)",
+  title: "통합 조립형 3/4 건축 부품·다중 시공·번들 굽기 하네스 (building-gen / 별칭 building-kit)",
   summary:
-    "버들항 계열(oprn-atlas) 16px 3/4 탑뷰 건물을 Kit(잠긴 팔레트 + 71+ 재사용 건축 부품) · Archetype(구조 덩어리 원형) · "
-    + "Blueprint(Archetype×Kit×개구부 레시피) · Pack(oprn-store-pack/1) 4단 파이프라인으로 제작한다. "
-    + "단일 진입점 `npm run harness -- building-gen <parts|combine|vqa|pack|status>` 로 부품 도트 저작, 64채 기준셋 및 200+ 자동 조합·조립·"
-    + "램프 보존 그림자·기계 관문(A1~A16 + pv/av/blk/hole=0), 독립 VQA·시트·사람 선택, 스토어 팩 컴파일을 모두 수행한다. "
-    + "기존 `building-kit` ID와 모든 레거시 단계는 100% 호환 별칭으로 유지된다.",
+    "18개 월드 잠금 팔레트 소형 건축 부품(P1~P10: 무먹테·16px/사선 이음·박공 골 ^·2층고 대형 포털·개방 통로·3/4 투영·접지 기단·윗구멍 굴뚝·통기둥)과 "
+    + "8대 시공 토폴로지(중정·스카이브리지·비대칭탑·돌출포치·테라스·캐노피·아케이드·회랑, C1~C6 계단 오버바이트 연속성) 조립 엔진(harness/building-gen/) 및 "
+    + "기존 building-kit Archetype×Kit 조합기(parts·combine·vqa)를 단일 진입점으로 통합하고, Track 1(oprn-store-pack/1)과 Track 2(번들 칩셋 시트 굽기 + 미참조 구형 건물 퇴역)를 구동한다.",
   scope: {},
   triggers: [
-    "버들항 계열 4대 바이옴(중세 판타지 왕국·버들항 귀족·사막 오아시스·설원 북방)의 건물 부품(지붕·벽·창·문·2×2/3×2/3×3 대형 개구부·층 띠·기단·탑)을 새로 그리거나 확장할 때 (`parts`)",
-    "이미 있는 71+ 건축 부품을 Archetype×Kit 조합으로 수십~수백 채 RPG 건물(64채 기준셋 · 200+ 자동 조합)로 계획·조립·검증할 때 (`combine`)",
-    "조립된 건물에 독립 VQA 시트 생성·마감·사람 선택(pick/reject)·마을 배치·3/4 관문(object-gate kind structure)을 적용할 때 (`vqa`)",
-    "검증 통과한 건물 묶음을 에디터 공방·스토어용 표준 `oprn-store-pack/1` 팩(manifest.json + blobs + structureKits)으로 컴파일할 때 (`pack`)",
-    "기존 버들항 건물 원본의 국소 보정에는 쓰지 않는다 — beodeul-architecture / beodeul-building-review",
+    "다양한 스타일·월드의 중·대형(M·L·XL) 고품질 건물을 조립형 건축 부품 타일셋과 다중 시공 토폴로지로 제작·검증·번들 굽기(`bake`) 및 구형 건물 퇴역을 수행할 때",
+    "버들항 계열 4대 바이옴 부품(`parts`) 및 Archetype×Kit 자동 조합(`combine`·`vqa`, 레거시 별칭 `building-kit`)을 실행할 때",
+    "조립 부품과 다중 토폴로지 복합 건물을 16×16 타일 해시 중복 제거 방식으로 `oprn-store-pack/1` 번들(`pack`) 또는 검수 시트(`sheet`)로 컴파일할 때",
   ],
   seed: "harness-data/building-gen/seed.json",
   doc: "openwiki/harnesses/building-gen.md",
   stages: [
-    {
-      id: "status",
-      title: "통합 현황",
-      summary: "4대 바이옴 부품 수(71+ 확장 키트 + 기본 판), 64채 기준셋, 조합기 용량, 기존 building-kit 판/검수/pick 현황을 한눈에 보고한다.",
-    },
-    {
-      id: "parts",
-      title: "부품 저작·점검 (Kit)",
-      summary: "부품 카탈로그 조회(`parts list`), 팔레트 잠금(`parts palette`), 시드 점검(`parts validate`), 후보 그리기(`parts draw`/`dry`), 기계 관문(`parts gate`), 박공 투영 안내도(`parts projection`).",
-    },
-    {
-      id: "combine",
-      title: "Archetype×Kit 조합·조립 (Blueprint)",
-      summary: "8대 건축 그룹·키트 카탈로그(`combine catalog`), 규칙 기반 200+ 자동 레시피 생성(`combine plan`), 1×/2× 조립 + 램프 보존 그림자 + A1~A16·화소 무결성 검사(`combine build`), 출력물 검증(`combine verify`).",
-    },
-    {
-      id: "vqa",
-      title: "시각 검수·선택·3/4 관문",
-      summary: "조립 건물 2×/4× 검수 시트·HTML 갤러리 생성(`vqa sheet`), 손 마감(`vqa finish`), 독립 Opus 검수(`vqa review`), 사람 선택(`vqa pick`/`reject`), 마을 배치(`vqa village`), 3/4 관문 영수증(`vqa objgate`).",
-    },
-    {
-      id: "pack",
-      title: "스토어 팩 컴파일 (Pack)",
-      summary: "검증 통과한 `combine build` 건물 1× PNG와 `walkGrid`/`door` 메타데이터를 표준 `oprn-store-pack/1` 폴더(manifest.json + blobs + structureKits)로 컴파일한다. 공식 번들·스토어 출구에는 `object-gate` 정책이 그대로 적용된다.",
-    },
+    { id: "status", title: "통합 현황", summary: "서브레포(harness/building-gen) 13종 팔레트·20개 키트(116동) 및 Archetype×Kit 조합기 현황을 함께 출력한다." },
+    { id: "topologies", title: "시공 토폴로지·역할 목록", summary: "8종 표준 시공 토폴로지와 모듈 부품 역할 규격을 출력한다." },
+    { id: "init-kit", title: "키트 초기화", summary: "새 조립 건축 키트 폴더(<dir>/kit.json, parts/, assembled/)를 생성한다." },
+    { id: "verify", title: "부품·단지 기계 관문", summary: "소형 부품 관문(P1~P10)과 단지 조립 관문(C1~C6: 체급·비상자·문접근·토폴로지·통기둥·계단 연속성)을 검사한다." },
+    { id: "assemble", title: "다중 토폴로지 조립", summary: "kit.json 레시피대로 공유 부품을 16px 격자에 스탬핑해 복합 건물 PNG 와 보행 행렬을 생성한다." },
+    { id: "sheet", title: "이중 검수판", summary: "3× 부품 도감(parts-qa.png)과 2× 인월드 접지·인물 스케일 검수판(compounds-qa.png)을 생성한다." },
+    { id: "pack", title: "중복 제거 스토어 팩 컴파일", summary: "Track 1: 동일 (16×16 화소, 통행성, 레이어) 칸을 단일 타일 ID 로 합쳐 oprn-store-pack/1 번들을 컴파일한다." },
+    { id: "bake", title: "번들 시트 굽기 & 구형 퇴역", summary: "Track 1 + Track 2: 등록된 모든 조립 키트를 번들 칩셋·간판·다이제스트에 굽고(pin_diffs=0) 미참조 구형 건물을 공격적으로 퇴역시킨다." },
+    { id: "ledger", title: "이력 원장 갱신", summary: "seed.json 등록 키트의 부품·조립 건물 해시 및 타일 절감률을 harness-data/building-gen/ledger.json 에 기록한다." },
+    { id: "parts", title: "레거시 부품 저작·점검 (building-kit)", summary: "4대 바이옴 부품 카탈로그 조회·팔레트·시드·후보 그리기·관문을 실행한다." },
+    { id: "combine", title: "Archetype×Kit 조합기", summary: "8대 건축 그룹 카탈로그·200+ 자동 레시피 생성·빌드·검증을 실행한다." },
+    { id: "vqa", title: "시각 검수·선택·3/4 관문", summary: "Archetype×Kit 시트·마감·독립 Opus 검수·사람 선택·3/4 관문을 실행한다." },
+    { id: "test", title: "자체 시험", summary: "harness/building-gen/tests 와 src/harnesses/building-gen/tests 파이썬 단위 시험을 모두 실행한다." },
+    { id: "sync", title: "서브레포 동기화", summary: "harness/building-gen/ 와 개별 저장소 MovieHolic-Plex/building-gen 동기화 상태(status|export|import)를 확인한다." },
   ],
   entrypoints: { cli: true, editorUi: false, assistantTool: false },
 });
