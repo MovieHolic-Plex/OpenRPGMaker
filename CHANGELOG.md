@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.520.1 — 2026-12-03
+
+### 주요 변경
+
+- **player** — prevent adaptive viewport from halving and over-zooming high-res or zoomed projects (#5747) (`073eebe`)
+
+### 수정
+
+- **player** — prevent adaptive viewport from halving and over-zooming high-res or zoomed projects (#5747) (`073eebe`)
+
 ## 0.520.0 — 2026-12-03
 
 ### 주요 변경
