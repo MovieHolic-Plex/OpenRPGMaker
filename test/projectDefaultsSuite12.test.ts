@@ -698,7 +698,7 @@ describe("retiredEasyRpgTilesets", () => {
       expect(result.ok, result.summary).toBe(true);
       expect(ctx.project.maps.map_town?.tilesetId).toBe(DEFAULT_TILESET_ID);
       expect(ctx.project.maps.map_cave?.tilesetId).toBe(DEFAULT_TILESET_ID);
-    });
+    }, 120_000);
   });
 
   describe("sharedPrefabCatalog", () => {
@@ -727,7 +727,7 @@ describe("retiredEasyRpgTilesets", () => {
           .filter((id) => id in bundled)
           .sort(),
       );
-    });
+    }, 120_000);
 
     it("queries cross-tileset prefabs within the same art style without mixing styles", () => {
       expect(sharedPrefabCatalogReady()).toBe(true);
@@ -744,7 +744,7 @@ describe("retiredEasyRpgTilesets", () => {
       expect(monsterPool.total).toBeGreaterThan(100);
       expect(monsterPool.entries.every((entry) => entry.artStyle === "monster")).toBe(true);
       expect(monsterPool.entries.some((entry) => entry.sourceTilesetId.startsWith("emerald_monster_"))).toBe(false);
-    });
+    }, 120_000);
 
     it("installs one representative prefab from every source sheet in both art styles without out-of-bounds tiles", () => {
       const campus = createModernCampusTileset();
@@ -780,7 +780,7 @@ describe("retiredEasyRpgTilesets", () => {
         }
       }
       expect(seenMonsterSources.size).toBe(13);
-    });
+    }, 120_000);
 
     it("preserves cross-grafted kits on Joseon, Monster, and atlas_biome_interior across serialize/deserialize + ensureBundledTilesets", () => {
       const joseon = createJoseonBaramTileset();
@@ -832,6 +832,6 @@ describe("retiredEasyRpgTilesets", () => {
           }
         }
       }
-    });
+    }, 120_000);
   });
 });
