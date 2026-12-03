@@ -1,5 +1,5 @@
 {
-  "note": "Opus 5.5 품질 판정 C(70개, 2026-11-24) + 오너 캘리브레이션 핀셋 제거 v2(modern_city 201개 · jp_city 142개, 2026-11-28) + 전수 시각 검수 CUT 37 tilesets(403개, 2026-11-28). 기물 검색·DB 앨범·조수 물건 사전·kit 목록·공간 갤러리·테마 팩에서 빠진다. 정의와 아틀라스 칸은 남아 옛 저장본·견본·id 로 부른 찍기는 그대로 된다. 검수 시트: http://mdc2:18301/object-quality-purge-full.html + Hydrogen 전수 감사 P0 Carbon Medium 재작화 대체·중복 은퇴(2026-12-01).",
+  "note": "Opus 5.5 품질 판정 C(70개, 2026-11-24) + 오너 캘리브레이션 핀셋 제거 v2(modern_city 201개 · jp_city 142개, 2026-11-28) + 전수 시각 검수 CUT 37 tilesets(403개, 2026-11-28). 기물 검색·DB 앨범·조수 물건 사전·kit 목록·공간 갤러리·테마 팩에서 빠진다. 정의와 아틀라스 칸은 남아 옛 저장본·견본·id 로 부른 찍기는 그대로 된다. 검수 시트: http://mdc2:18301/object-quality-purge-full.html + Hydrogen 전수 감사 P0 Carbon Medium 재작화 대체·중복 은퇴(2026-12-01). + 일본 RPG 3종 칩셋 전수 감사 539종 Carbon Medium 재작화 대체 은퇴(2026-12-03).",
   "objects": {
     "atlas_biome_interior": {
       "hand-interior:altar": {
@@ -3461,6 +3461,1562 @@
       },
       "jp-st-scooter--forecourt": {
         "reason": "Hydrogen 전수 감사 P0 (순수 2D 측면 실루엣 스쿠터) — 기존 Carbon(jp-c-*) 재작화 및 중복 노면 변형 존재로 은퇴 (2026-12-01)"
+      },
+      "jp-ball-net": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-ball-net 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-ball-net"
+      },
+      "jp-bldg-supermarket": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-bldg-supermarket 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-bldg-supermarket"
+      },
+      "jp-bus-stop-sign": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-bus-stop-sign 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-bus-stop-sign"
+      },
+      "jp-door-machiya": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-door-machiya 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-door-machiya"
+      },
+      "jp-door-noren": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-door-noren 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-door-noren"
+      },
+      "jp-fujidana": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-fujidana 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-fujidana"
+      },
+      "jp-goal-l": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-goal-l 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-goal-l"
+      },
+      "jp-goal-r": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-goal-r 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-goal-r"
+      },
+      "jp-hydrant-sign": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-hydrant-sign 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-hydrant-sign"
+      },
+      "jp-lot-board": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-lot-board 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-lot-board"
+      },
+      "jp-lot-sandbox": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-lot-sandbox 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-lot-sandbox"
+      },
+      "jp-mark-lockplate": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-mark-lockplate 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-mark-lockplate"
+      },
+      "jp-overpass-deck-red": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-overpass-deck-red 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-overpass-deck-red"
+      },
+      "jp-platform-edge": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-platform-edge 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-platform-edge"
+      },
+      "jp-pool": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-pool 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-pool"
+      },
+      "jp-postbox-red": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-postbox-red 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-postbox-red"
+      },
+      "jp-pots": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-pots 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-pots"
+      },
+      "jp-prop-a-frame": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-a-frame 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-a-frame"
+      },
+      "jp-prop-arch-shotengai": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-arch-shotengai 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-arch-shotengai"
+      },
+      "jp-prop-arch-shotengai2": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-arch-shotengai2 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-arch-shotengai2"
+      },
+      "jp-prop-arch-centergai": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-arch-centergai 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-arch-centergai"
+      },
+      "jp-prop-barricade3": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-barricade3 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-barricade3"
+      },
+      "jp-prop-bench": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-bench 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-bench"
+      },
+      "jp-prop-bike-rack": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-bike-rack 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-bike-rack"
+      },
+      "jp-prop-bollard": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-bollard 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-bollard"
+      },
+      "jp-prop-cat-loaf": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-cat-loaf 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-cat-loaf"
+      },
+      "jp-prop-cat-sit": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-cat-sit 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-cat-sit"
+      },
+      "jp-prop-cone": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-cone 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-cone"
+      },
+      "jp-prop-garbage-net": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-garbage-net 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-garbage-net"
+      },
+      "jp-prop-iron-stair": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-iron-stair 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-iron-stair"
+      },
+      "jp-prop-iron-stair-r": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-iron-stair-r 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-iron-stair-r"
+      },
+      "jp-prop-maid-flyer-stand": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-maid-flyer-stand 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-maid-flyer-stand"
+      },
+      "jp-prop-metro-exit": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-metro-exit 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-metro-exit"
+      },
+      "jp-prop-nakamise-back-0": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-nakamise-back-0 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-nakamise-back-0"
+      },
+      "jp-prop-nakamise-back-1": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-nakamise-back-1 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-nakamise-back-1"
+      },
+      "jp-prop-nakamise-back-2": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-nakamise-back-2 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-nakamise-back-2"
+      },
+      "jp-prop-nakamise-back-3": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-nakamise-back-3 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-nakamise-back-3"
+      },
+      "jp-prop-nobori-aka": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-nobori-aka 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-nobori-aka"
+      },
+      "jp-prop-nobori-midori": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-nobori-midori 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-nobori-midori"
+      },
+      "jp-prop-nobori-sora": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-nobori-sora 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-nobori-sora"
+      },
+      "jp-prop-planter": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-planter 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-planter"
+      },
+      "jp-prop-pot": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-pot 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-pot"
+      },
+      "jp-prop-roadsign": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-roadsign 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-roadsign"
+      },
+      "jp-prop-stairs-stone8": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-stairs-stone8 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-stairs-stone8"
+      },
+      "jp-prop-stairs-stone15": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-stairs-stone15 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-stairs-stone15"
+      },
+      "jp-prop-theatre-front8": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-theatre-front8 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-theatre-front8"
+      },
+      "jp-prop-vent-tower": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-vent-tower 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-vent-tower"
+      },
+      "jp-prop-viaduct6": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-viaduct6 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-viaduct6"
+      },
+      "jp-prop-wall-board": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-wall-board 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-wall-board"
+      },
+      "jp-prop-wall-hedge": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-wall-hedge 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-wall-hedge"
+      },
+      "jp-prop-wall-tsuiji": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-wall-tsuiji 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-wall-tsuiji"
+      },
+      "jp-prop-yuyake-stairs": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-prop-yuyake-stairs 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-prop-yuyake-stairs"
+      },
+      "jp-rail-xing-bars": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-rail-xing-bars 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-rail-xing-bars"
+      },
+      "jp-recipe-big-setback": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-recipe-big-setback 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-recipe-big-setback"
+      },
+      "jp-recipe-mixed-tenant": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-recipe-mixed-tenant 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-recipe-mixed-tenant"
+      },
+      "jp-recipe-office-slide": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-recipe-office-slide 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-recipe-office-slide"
+      },
+      "jp-recipe-office-shutter": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-recipe-office-shutter 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-recipe-office-shutter"
+      },
+      "jp-recipe-setback-shop": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-recipe-setback-shop 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-recipe-setback-shop"
+      },
+      "jp-recipe-shutter-office": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-recipe-shutter-office 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-recipe-shutter-office"
+      },
+      "jp-recipe-wide-konbini": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-recipe-wide-konbini 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-recipe-wide-konbini"
+      },
+      "jp-rg-bamboo-clump": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-rg-bamboo-clump 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-rg-bamboo-clump"
+      },
+      "jp-rg-kakashi": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-rg-kakashi 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-rg-kakashi"
+      },
+      "jp-rg-moss-buddha": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-rg-moss-buddha 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-rg-moss-buddha"
+      },
+      "jp-rg-ropeway": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-rg-ropeway 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-rg-ropeway"
+      },
+      "jp-rg-stone-ruin": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-rg-stone-ruin 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-rg-stone-ruin"
+      },
+      "jp-rg-sunflower": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-rg-sunflower 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-rg-sunflower"
+      },
+      "jp-rg-tetrapod": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-rg-tetrapod 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-rg-tetrapod"
+      },
+      "jp-sf-apartment-5-L": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-sf-apartment-5-L 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-sf-apartment-5-L"
+      },
+      "jp-sf-apartment-5-R": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-sf-apartment-5-R 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-sf-apartment-5-R"
+      },
+      "jp-sf-apartment-6-L": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-sf-apartment-6-L 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-sf-apartment-6-L"
+      },
+      "jp-sf-apartment-6-R": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-sf-apartment-6-R 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-sf-apartment-6-R"
+      },
+      "jp-sf-apartment-7-L": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-sf-apartment-7-L 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-sf-apartment-7-L"
+      },
+      "jp-sf-apartment-7-R": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-sf-apartment-7-R 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-sf-apartment-7-R"
+      },
+      "jp-sf-apartment-8-L": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-sf-apartment-8-L 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-sf-apartment-8-L"
+      },
+      "jp-sf-apartment-8-R": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-sf-apartment-8-R 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-sf-apartment-8-R"
+      },
+      "jp-sf-apartment-9-L": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-sf-apartment-9-L 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-sf-apartment-9-L"
+      },
+      "jp-sf-apartment-9-R": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-sf-apartment-9-R 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-sf-apartment-9-R"
+      },
+      "jp-sf-office-5-L": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-sf-office-5-L 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-sf-office-5-L"
+      },
+      "jp-sf-office-5-R": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-sf-office-5-R 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-sf-office-5-R"
+      },
+      "jp-sf-office-6-L": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-sf-office-6-L 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-sf-office-6-L"
+      },
+      "jp-sf-office-6-R": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-sf-office-6-R 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-sf-office-6-R"
+      },
+      "jp-sf-office-7-L": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-sf-office-7-L 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-sf-office-7-L"
+      },
+      "jp-sf-office-7-R": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-sf-office-7-R 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-sf-office-7-R"
+      },
+      "jp-side-stair-l": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-side-stair-l 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-side-stair-l"
+      },
+      "jp-side-stair-r": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-side-stair-r 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-side-stair-r"
+      },
+      "jp-st-carport": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-st-carport 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-st-carport"
+      },
+      "jp-st-earth-accent-0": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-st-earth-accent-0 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-st-earth-accent-0"
+      },
+      "jp-st-earth-accent-1": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-st-earth-accent-1 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-st-earth-accent-1"
+      },
+      "jp-st-earth-accent-2": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-st-earth-accent-2 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-st-earth-accent-2"
+      },
+      "jp-st-earth-accent-3": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-st-earth-accent-3 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-st-earth-accent-3"
+      },
+      "jp-st-earth-accent-4": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-st-earth-accent-4 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-st-earth-accent-4"
+      },
+      "jp-st-earth-accent-5": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-st-earth-accent-5 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-st-earth-accent-5"
+      },
+      "jp-st-hedge-sl": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-st-hedge-sl 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-st-hedge-sl"
+      },
+      "jp-st-hedge-sr": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-st-hedge-sr 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-st-hedge-sr"
+      },
+      "jp-st-lane-patch": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-st-lane-patch 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-st-lane-patch"
+      },
+      "jp-st-lane-trench": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-st-lane-trench 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-st-lane-trench"
+      },
+      "jp-st-lawn-accent-3": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-st-lawn-accent-3 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-st-lawn-accent-3"
+      },
+      "jp-st-lawn-accent-4": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-st-lawn-accent-4 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-st-lawn-accent-4"
+      },
+      "jp-st-tarmac-patch-big": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-st-tarmac-patch-big 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-st-tarmac-patch-big"
+      },
+      "jp-stage-platform": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-stage-platform 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-stage-platform"
+      },
+      "jp-subway-backwall": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-subway-backwall 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-subway-backwall"
+      },
+      "jp-subway-sign-exit": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-subway-sign-exit 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-subway-sign-exit"
+      },
+      "jp-subway-sign-exit-up": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-subway-sign-exit-up 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-subway-sign-exit-up"
+      },
+      "jp-subway-sign-line": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-subway-sign-line 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-subway-sign-line"
+      },
+      "jp-subway-sign-line-down": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-subway-sign-line-down 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-subway-sign-line-down"
+      },
+      "jp-subway-station-sign-hang": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-subway-station-sign-hang 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-subway-station-sign-hang"
+      },
+      "jp-subway-wall-e": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-subway-wall-e 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-subway-wall-e"
+      },
+      "jp-subway-wall-s": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-subway-wall-s 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-subway-wall-s"
+      },
+      "jp-subway-wall-se": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-subway-wall-se 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-subway-wall-se"
+      },
+      "jp-subway-wall-sw": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-subway-wall-sw 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-subway-wall-sw"
+      },
+      "jp-subway-wall-w": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-subway-wall-w 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-subway-wall-w"
+      },
+      "jp-subway-wall": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-subway-wall 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-subway-wall"
+      },
+      "jp-torii": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-torii 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-torii"
+      },
+      "jp-tsutsuji-3": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-tsutsuji-3 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-tsutsuji-3"
+      },
+      "jp-underpass-entrance": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-underpass-entrance 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-underpass-entrance"
+      },
+      "jp-via-pier": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-via-pier 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-via-pier"
+      },
+      "jp-via-span": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-via-span 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-via-span"
+      },
+      "jp-in-am-arcade-stool": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-am-arcade-stool 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-am-arcade-stool"
+      },
+      "jp-in-am-pachinko-stool": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-am-pachinko-stool 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-am-pachinko-stool"
+      },
+      "jp-in-am-ashtray-stand": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-am-ashtray-stand 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-am-ashtray-stand"
+      },
+      "jp-in-andon": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-andon 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-andon"
+      },
+      "jp-in-as-chair-toppled": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-as-chair-toppled 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-as-chair-toppled"
+      },
+      "jp-in-as-desk-toppled": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-as-desk-toppled 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-as-desk-toppled"
+      },
+      "jp-in-as-exit-light": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-as-exit-light 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-as-exit-light"
+      },
+      "jp-in-as-floor-hole": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-as-floor-hole 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-as-floor-hole"
+      },
+      "jp-in-as-item-diary": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-as-item-diary 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-as-item-diary"
+      },
+      "jp-in-as-music-chair-n": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-as-music-chair-n 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-as-music-chair-n"
+      },
+      "jp-in-as-podium-broken": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-as-podium-broken 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-as-podium-broken"
+      },
+      "jp-in-as-puddle": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-as-puddle 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-as-puddle"
+      },
+      "jp-in-as-bookshelf-fallen": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-as-bookshelf-fallen 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-as-bookshelf-fallen"
+      },
+      "jp-in-as-piano-broken": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-as-piano-broken 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-as-piano-broken"
+      },
+      "jp-in-bath-bucket": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-bath-bucket 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-bath-bucket"
+      },
+      "jp-in-bath-stool": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-bath-stool 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-bath-stool"
+      },
+      "jp-in-bathtub": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-bathtub 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-bathtub"
+      },
+      "jp-in-bathtub-lid": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-bathtub-lid 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-bathtub-lid"
+      },
+      "jp-in-bed-side-table": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-bed-side-table 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-bed-side-table"
+      },
+      "jp-in-bed-single": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-bed-single 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-bed-single"
+      },
+      "jp-in-bed-double": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-bed-double 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-bed-double"
+      },
+      "jp-in-chabudai": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-chabudai 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-chabudai"
+      },
+      "jp-in-cs-item-blueprint": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cs-item-blueprint 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-cs-item-blueprint"
+      },
+      "jp-in-cs-item-toolbox": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cs-item-toolbox 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-cs-item-toolbox"
+      },
+      "jp-in-cs-puddle": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cs-puddle 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-cs-puddle"
+      },
+      "jp-in-cs-barrier": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cs-barrier 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-cs-barrier"
+      },
+      "jp-in-cs-fire-hose": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cs-fire-hose 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-cs-fire-hose"
+      },
+      "jp-in-cs-ladder-down": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cs-ladder-down 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-cs-ladder-down"
+      },
+      "jp-in-cs-ladder-up": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cs-ladder-up 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-cs-ladder-up"
+      },
+      "jp-in-cs-pillar": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cs-pillar 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-cs-pillar"
+      },
+      "jp-in-cs-fallen-board": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cs-fallen-board 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-cs-fallen-board"
+      },
+      "jp-in-cs-tarp": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cs-tarp 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-cs-tarp"
+      },
+      "jp-in-cs-ramp-down": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cs-ramp-down 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-cs-ramp-down"
+      },
+      "jp-in-cs-ramp-up": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cs-ramp-up 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-cs-ramp-up"
+      },
+      "jp-in-cs-steel-beam": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cs-steel-beam 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-cs-steel-beam"
+      },
+      "jp-in-cs-car-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cs-car-a 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-cs-car-a"
+      },
+      "jp-in-cs-car-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cs-car-b 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-cs-car-b"
+      },
+      "jp-in-cushion-floor": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cushion-floor 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-cushion-floor"
+      },
+      "jp-in-cv-baskets": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cv-baskets 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-cv-baskets"
+      },
+      "jp-in-cv-coffee": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cv-coffee 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-cv-coffee"
+      },
+      "jp-in-cv-checkout": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cv-checkout 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-cv-checkout"
+      },
+      "jp-in-cv-back-shelf": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-cv-back-shelf 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-cv-back-shelf"
+      },
+      "jp-in-desk-study": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-desk-study 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-desk-study"
+      },
+      "jp-in-dresser-low": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-dresser-low 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-dresser-low"
+      },
+      "jp-in-fd-stool": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-fd-stool 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-fd-stool"
+      },
+      "jp-in-fd-noren": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-fd-noren 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-fd-noren"
+      },
+      "jp-in-fd-menu-board": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-fd-menu-board 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-fd-menu-board"
+      },
+      "jp-in-fd-zashiki": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-fd-zashiki 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-fd-zashiki"
+      },
+      "jp-in-floor-lamp": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-floor-lamp 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-floor-lamp"
+      },
+      "jp-in-fr-kids-chair": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-fr-kids-chair 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-fr-kids-chair"
+      },
+      "jp-in-fr-pass-window": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-fr-pass-window 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-fr-pass-window"
+      },
+      "jp-in-futon": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-futon 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-futon"
+      },
+      "jp-in-genkan-mat": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-genkan-mat 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-genkan-mat"
+      },
+      "jp-in-getabako-narrow": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-getabako-narrow 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-getabako-narrow"
+      },
+      "jp-in-getabako": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-getabako 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-getabako"
+      },
+      "jp-in-gy-ball-cart": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-gy-ball-cart 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-gy-ball-cart"
+      },
+      "jp-in-gy-score-board": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-gy-score-board 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-gy-score-board"
+      },
+      "jp-in-gy-vault-box": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-gy-vault-box 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-gy-vault-box"
+      },
+      "jp-in-gy-wall-bars": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-gy-wall-bars 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-gy-wall-bars"
+      },
+      "jp-in-gy-curtain": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-gy-curtain 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-gy-curtain"
+      },
+      "jp-in-gy-shoe-cubby": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-gy-shoe-cubby 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-gy-shoe-cubby"
+      },
+      "jp-in-gy-upright-piano": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-gy-upright-piano 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-gy-upright-piano"
+      },
+      "jp-in-gy-cubby": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-gy-cubby 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-gy-cubby"
+      },
+      "jp-in-gy-hoop-e": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-gy-hoop-e 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-gy-hoop-e"
+      },
+      "jp-in-gy-hoop-w": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-gy-hoop-w 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-gy-hoop-w"
+      },
+      "jp-in-h2-ac-outdoor": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-h2-ac-outdoor 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-h2-ac-outdoor"
+      },
+      "jp-in-h2-garden-step": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-h2-garden-step 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-h2-garden-step"
+      },
+      "jp-in-h2-genkan-door-steel": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-h2-genkan-door-steel 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-h2-genkan-door-steel"
+      },
+      "jp-in-h2-hibachi": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-h2-hibachi 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-h2-hibachi"
+      },
+      "jp-in-h2-planter": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-h2-planter 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-h2-planter"
+      },
+      "jp-in-h2-railing-metal": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-h2-railing-metal 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-h2-railing-metal"
+      },
+      "jp-in-h2-sandals": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-h2-sandals 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-h2-sandals"
+      },
+      "jp-in-h2-shoji-door": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-h2-shoji-door 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-h2-shoji-door"
+      },
+      "jp-in-h2-laundry-pole": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-h2-laundry-pole 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-h2-laundry-pole"
+      },
+      "jp-in-h2-old-sink": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-h2-old-sink 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-h2-old-sink"
+      },
+      "jp-in-hp-chair-fallen": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hp-chair-fallen 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hp-chair-fallen"
+      },
+      "jp-in-hp-glass": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hp-glass 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hp-glass"
+      },
+      "jp-in-hp-item-medkit": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hp-item-medkit 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hp-item-medkit"
+      },
+      "jp-in-hp-nurse-station": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hp-nurse-station 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hp-nurse-station"
+      },
+      "jp-in-hp-papers": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hp-papers 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hp-papers"
+      },
+      "jp-in-hp-puddle": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hp-puddle 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hp-puddle"
+      },
+      "jp-in-hp-emergency-light": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hp-emergency-light 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hp-emergency-light"
+      },
+      "jp-in-hp-op-table": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hp-op-table 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hp-op-table"
+      },
+      "jp-in-hp-bed-overturned": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hp-bed-overturned 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hp-bed-overturned"
+      },
+      "jp-in-hp-ceiling-fallen": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hp-ceiling-fallen 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hp-ceiling-fallen"
+      },
+      "jp-in-hp-light-flicker": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hp-light-flicker 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hp-light-flicker"
+      },
+      "jp-in-hp-op-light": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hp-op-light 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hp-op-light"
+      },
+      "jp-in-hp-pipes": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hp-pipes 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hp-pipes"
+      },
+      "jp-in-hp-shelf-fallen": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hp-shelf-fallen 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hp-shelf-fallen"
+      },
+      "jp-in-hp-xray-box": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hp-xray-box 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hp-xray-box"
+      },
+      "jp-in-hp-bench-torn-n": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hp-bench-torn-n 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hp-bench-torn-n"
+      },
+      "jp-in-hp-bench-torn-s": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hp-bench-torn-s 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hp-bench-torn-s"
+      },
+      "jp-in-hp-morgue-drawers": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hp-morgue-drawers 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hp-morgue-drawers"
+      },
+      "jp-in-hs-bed-headwall": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hs-bed-headwall 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hs-bed-headwall"
+      },
+      "jp-in-hs-wheelchair": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hs-wheelchair 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hs-wheelchair"
+      },
+      "jp-in-hs-ward-bed": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hs-ward-bed 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hs-ward-bed"
+      },
+      "jp-in-hs-kids-mat": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hs-kids-mat 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hs-kids-mat"
+      },
+      "jp-in-hs-pickup-window": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hs-pickup-window 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hs-pickup-window"
+      },
+      "jp-in-hs-tv-wall": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hs-tv-wall 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hs-tv-wall"
+      },
+      "jp-in-hs-xray-viewer": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hs-xray-viewer 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hs-xray-viewer"
+      },
+      "jp-in-hs-bench-row-n": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hs-bench-row-n 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hs-bench-row-n"
+      },
+      "jp-in-hs-bench-row-s": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hs-bench-row-s 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hs-bench-row-s"
+      },
+      "jp-in-hs-front-counter": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hs-front-counter 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hs-front-counter"
+      },
+      "jp-in-hs-nurse-counter": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-hs-nurse-counter 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-hs-nurse-counter"
+      },
+      "jp-in-ht-genkan-step": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ht-genkan-step 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ht-genkan-step"
+      },
+      "jp-in-ht-luggage-rack": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ht-luggage-rack 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ht-luggage-rack"
+      },
+      "jp-in-ht-bamboo-fence": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ht-bamboo-fence 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ht-bamboo-fence"
+      },
+      "jp-in-ht-guest-futon": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ht-guest-futon 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ht-guest-futon"
+      },
+      "jp-in-ht-stone-lantern": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ht-stone-lantern 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ht-stone-lantern"
+      },
+      "jp-in-ht-tea-set-table": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ht-tea-set-table 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ht-tea-set-table"
+      },
+      "jp-in-ht-single-bed": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ht-single-bed 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ht-single-bed"
+      },
+      "jp-in-kitchen-sink": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-kitchen-sink 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-kitchen-sink"
+      },
+      "jp-in-kitchen-worktop": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-kitchen-worktop 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-kitchen-worktop"
+      },
+      "jp-in-kr-poster": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-kr-poster 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-kr-poster"
+      },
+      "jp-in-kr-reclining-seat": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-kr-reclining-seat 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-kr-reclining-seat"
+      },
+      "jp-in-kr-speaker-hang": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-kr-speaker-hang 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-kr-speaker-hang"
+      },
+      "jp-in-kr-booth": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-kr-booth 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-kr-booth"
+      },
+      "jp-in-kr-booth-n": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-kr-booth-n 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-kr-booth-n"
+      },
+      "jp-in-kr-screen": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-kr-screen 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-kr-screen"
+      },
+      "jp-in-laundry-basket": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-laundry-basket 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-laundry-basket"
+      },
+      "jp-in-light-switch": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-light-switch 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-light-switch"
+      },
+      "jp-in-mc-autolock": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-mc-autolock 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-mc-autolock"
+      },
+      "jp-in-mc-mailboxes": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-mc-mailboxes 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-mc-mailboxes"
+      },
+      "jp-in-mc-stairwell-down": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-mc-stairwell-down 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-mc-stairwell-down"
+      },
+      "jp-in-ml-step": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ml-step 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ml-step"
+      },
+      "jp-in-ml-display-table": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ml-display-table 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ml-display-table"
+      },
+      "jp-in-ml-torso-stand": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ml-torso-stand 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ml-torso-stand"
+      },
+      "jp-in-ml-bench": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ml-bench 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ml-bench"
+      },
+      "jp-in-ml-screen": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ml-screen 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ml-screen"
+      },
+      "jp-in-of-stool": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-of-stool 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-of-stool"
+      },
+      "jp-in-of-copier": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-of-copier 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-of-copier"
+      },
+      "jp-in-of-desk-e": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-of-desk-e 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-of-desk-e"
+      },
+      "jp-in-of-desk-n": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-of-desk-n 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-of-desk-n"
+      },
+      "jp-in-of-desk-s": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-of-desk-s 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-of-desk-s"
+      },
+      "jp-in-of-desk-w": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-of-desk-w 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-of-desk-w"
+      },
+      "jp-in-of-directory": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-of-directory 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-of-directory"
+      },
+      "jp-in-of-elevator-button": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-of-elevator-button 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-of-elevator-button"
+      },
+      "jp-in-of-partition": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-of-partition 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-of-partition"
+      },
+      "jp-in-of-boss-desk-e": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-of-boss-desk-e 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-of-boss-desk-e"
+      },
+      "jp-in-of-boss-desk-w": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-of-boss-desk-w 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-of-boss-desk-w"
+      },
+      "jp-in-of-boss-desk": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-of-boss-desk 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-of-boss-desk"
+      },
+      "jp-in-of-mailbox-wall": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-of-mailbox-wall 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-of-mailbox-wall"
+      },
+      "jp-in-of-window-blind": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-of-window-blind 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-of-window-blind"
+      },
+      "jp-in-of-stairwell-down": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-of-stairwell-down 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-of-stairwell-down"
+      },
+      "jp-in-of-whiteboard": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-of-whiteboard 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-of-whiteboard"
+      },
+      "jp-in-oshiire": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-oshiire 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-oshiire"
+      },
+      "jp-in-ox-desk-wagon": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ox-desk-wagon 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ox-desk-wagon"
+      },
+      "jp-in-ox-projector-screen": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ox-projector-screen 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ox-projector-screen"
+      },
+      "jp-in-ox-security-desk": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ox-security-desk 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ox-security-desk"
+      },
+      "jp-in-ox-standing-table": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ox-standing-table 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ox-standing-table"
+      },
+      "jp-in-ox-whiteboard-wall": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ox-whiteboard-wall 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ox-whiteboard-wall"
+      },
+      "jp-in-pb-wash-stool": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-wash-stool 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-pb-wash-stool"
+      },
+      "jp-in-pb-bandai": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-bandai 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-pb-bandai"
+      },
+      "jp-in-pb-basket-shelf": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-basket-shelf 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-pb-basket-shelf"
+      },
+      "jp-in-pb-curtain": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-curtain 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-pb-curtain"
+      },
+      "jp-in-pb-exam-bed": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-exam-bed 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-pb-exam-bed"
+      },
+      "jp-in-pb-massage-chair": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-massage-chair 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-pb-massage-chair"
+      },
+      "jp-in-pb-med-cabinet": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-med-cabinet 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-pb-med-cabinet"
+      },
+      "jp-in-pb-office-chair-n": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-office-chair-n 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-pb-office-chair-n"
+      },
+      "jp-in-pb-office-chair-s": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-office-chair-s 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-pb-office-chair-s"
+      },
+      "jp-in-pb-wash-station": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-wash-station 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-pb-wash-station"
+      },
+      "jp-in-pb-doctor-desk": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-doctor-desk 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-pb-doctor-desk"
+      },
+      "jp-in-pb-map-board": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-map-board 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-pb-map-board"
+      },
+      "jp-in-pb-mural": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-pb-mural 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-pb-mural"
+      },
+      "jp-in-po-mail-bag": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-po-mail-bag 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-po-mail-bag"
+      },
+      "jp-in-po-counter": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-po-counter 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-po-counter"
+      },
+      "jp-in-po-mail-cart": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-po-mail-cart 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-po-mail-cart"
+      },
+      "jp-in-po-poster": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-po-poster 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-po-poster"
+      },
+      "jp-in-po-staff-desk": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-po-staff-desk 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-po-staff-desk"
+      },
+      "jp-in-rug": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-rug 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-rug"
+      },
+      "jp-in-sc-chair-s": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-chair-s 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sc-chair-s"
+      },
+      "jp-in-sc-lab-stool": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-lab-stool 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sc-lab-stool"
+      },
+      "jp-in-sc-music-chair-n": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-music-chair-n 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sc-music-chair-n"
+      },
+      "jp-in-sc-podium": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-podium 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sc-podium"
+      },
+      "jp-in-sc-staff-chair-n": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-staff-chair-n 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sc-staff-chair-n"
+      },
+      "jp-in-sc-staff-chair-s": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-staff-chair-s 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sc-staff-chair-s"
+      },
+      "jp-in-sc-sunoko": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-sunoko 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sc-sunoko"
+      },
+      "jp-in-sc-copy-machine": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-copy-machine 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sc-copy-machine"
+      },
+      "jp-in-sc-lab-bench": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-lab-bench 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sc-lab-bench"
+      },
+      "jp-in-sc-music-stand": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-music-stand 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sc-music-stand"
+      },
+      "jp-in-sc-scale": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-scale 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sc-scale"
+      },
+      "jp-in-sc-sink": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-sink 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sc-sink"
+      },
+      "jp-in-sc-urinal": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-urinal 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sc-urinal"
+      },
+      "jp-in-sc-nurse-bed": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-nurse-bed 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sc-nurse-bed"
+      },
+      "jp-in-sc-book-island": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-book-island 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sc-book-island"
+      },
+      "jp-in-sc-whiteboard": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-whiteboard 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sc-whiteboard"
+      },
+      "jp-in-sc-back-locker": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-back-locker 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sc-back-locker"
+      },
+      "jp-in-sc-piano": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-piano 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sc-piano"
+      },
+      "jp-in-sc-washstand": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-washstand 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sc-washstand"
+      },
+      "jp-in-sc-water-tank": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-water-tank 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sc-water-tank"
+      },
+      "jp-in-sc-blackboard": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sc-blackboard 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sc-blackboard"
+      },
+      "jp-in-sh-consult": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sh-consult 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sh-consult"
+      },
+      "jp-in-sh-tray-stand": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sh-tray-stand 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sh-tray-stand"
+      },
+      "jp-in-sh-barber-chair-n": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sh-barber-chair-n 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sh-barber-chair-n"
+      },
+      "jp-in-sh-barber-chair-s": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sh-barber-chair-s 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sh-barber-chair-s"
+      },
+      "jp-in-sh-dough-bench": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sh-dough-bench 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sh-dough-bench"
+      },
+      "jp-in-sh-fish-ice": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sh-fish-ice 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sh-fish-ice"
+      },
+      "jp-in-sh-shampoo": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sh-shampoo 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sh-shampoo"
+      },
+      "jp-in-sh-shutter-2": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sh-shutter-2 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sh-shutter-2"
+      },
+      "jp-in-sh-washer": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sh-washer 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sh-washer"
+      },
+      "jp-in-sh-wrap-table": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sh-wrap-table 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sh-wrap-table"
+      },
+      "jp-in-sh-shutter": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sh-shutter 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sh-shutter"
+      },
+      "jp-in-sh-waiting-bench": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sh-waiting-bench 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sh-waiting-bench"
+      },
+      "jp-in-shoes-pair": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-shoes-pair 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-shoes-pair"
+      },
+      "jp-in-shoji-window": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-shoji-window 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-shoji-window"
+      },
+      "jp-in-slippers": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-slippers 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-slippers"
+      },
+      "jp-in-st-edge": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-st-edge 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-st-edge"
+      },
+      "jp-in-st-car-door-s": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-st-car-door-s 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-st-car-door-s"
+      },
+      "jp-in-st-car-end": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-st-car-end 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-st-car-end"
+      },
+      "jp-in-st-strap": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-st-strap 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-st-strap"
+      },
+      "jp-in-st-long-seat-s": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-st-long-seat-s 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-st-long-seat-s"
+      },
+      "jp-in-st-pole": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-st-pole 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-st-pole"
+      },
+      "jp-in-st-priority-seat-s": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-st-priority-seat-s 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-st-priority-seat-s"
+      },
+      "jp-in-st-office-window": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-st-office-window 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-st-office-window"
+      },
+      "jp-in-st-timetable": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-st-timetable 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-st-timetable"
+      },
+      "jp-in-st-fare-map": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-st-fare-map 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-st-fare-map"
+      },
+      "jp-in-st-long-seat": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-st-long-seat 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-st-long-seat"
+      },
+      "jp-in-st-priority-seat": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-st-priority-seat 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-st-priority-seat"
+      },
+      "jp-in-sx-class-plate": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sx-class-plate 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sx-class-plate"
+      },
+      "jp-in-sx-hydrant-box": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sx-hydrant-box 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sx-hydrant-box"
+      },
+      "jp-in-sx-pa-speaker": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-sx-pa-speaker 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-sx-pa-speaker"
+      },
+      "jp-in-toilet-handwash": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-toilet-handwash 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-toilet-handwash"
+      },
+      "jp-in-toilet-mat": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-toilet-mat 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-toilet-mat"
+      },
+      "jp-in-toilet-paper": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-toilet-paper 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-toilet-paper"
+      },
+      "jp-in-toilet": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-toilet 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-toilet"
+      },
+      "jp-in-towel-rack": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-towel-rack 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-towel-rack"
+      },
+      "jp-in-tv-board": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-tv-board 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-tv-board"
+      },
+      "jp-in-ug-debris": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ug-debris 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ug-debris"
+      },
+      "jp-in-ug-item-firstaid": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ug-item-firstaid 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ug-item-firstaid"
+      },
+      "jp-in-ug-item-lantern": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ug-item-lantern 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ug-item-lantern"
+      },
+      "jp-in-ug-item-toolbox": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ug-item-toolbox 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ug-item-toolbox"
+      },
+      "jp-in-ug-pipe-h": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ug-pipe-h 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ug-pipe-h"
+      },
+      "jp-in-ug-pipe-v": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ug-pipe-v 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ug-pipe-v"
+      },
+      "jp-in-ug-puddle": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ug-puddle 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ug-puddle"
+      },
+      "jp-in-ug-light-emergency": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ug-light-emergency 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ug-light-emergency"
+      },
+      "jp-in-ug-light-off": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ug-light-off 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ug-light-off"
+      },
+      "jp-in-ug-rat-hole": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ug-rat-hole 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ug-rat-hole"
+      },
+      "jp-in-ug-cable-rack": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-ug-cable-rack 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-ug-cable-rack"
+      },
+      "jp-in-wall-clock": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wall-clock 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wall-clock"
+      },
+      "jp-in-wardrobe": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wardrobe 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wardrobe"
+      },
+      "jp-in-wh-catwalk-rail": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-catwalk-rail 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-catwalk-rail"
+      },
+      "jp-in-wh-crate": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-crate 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-crate"
+      },
+      "jp-in-wh-debris-paper": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-debris-paper 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-debris-paper"
+      },
+      "jp-in-wh-drum": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-drum 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-drum"
+      },
+      "jp-in-wh-fallen-panel": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-fallen-panel 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-fallen-panel"
+      },
+      "jp-in-wh-glass-shards": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-glass-shards 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-glass-shards"
+      },
+      "jp-in-wh-item-bag": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-item-bag 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-item-bag"
+      },
+      "jp-in-wh-item-safe": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-item-safe 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-item-safe"
+      },
+      "jp-in-wh-ladder-hatch": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-ladder-hatch 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-ladder-hatch"
+      },
+      "jp-in-wh-puddle": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-puddle 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-puddle"
+      },
+      "jp-in-wh-rope-coil": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-rope-coil 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-rope-coil"
+      },
+      "jp-in-wh-rubble": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-rubble 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-rubble"
+      },
+      "jp-in-wh-chain-hoist": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-chain-hoist 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-chain-hoist"
+      },
+      "jp-in-wh-emergency-lamp": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-emergency-lamp 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-emergency-lamp"
+      },
+      "jp-in-wh-exit-sign": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-exit-sign 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-exit-sign"
+      },
+      "jp-in-wh-item-manifest": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-item-manifest 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-item-manifest"
+      },
+      "jp-in-wh-light-hang": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-light-hang 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-light-hang"
+      },
+      "jp-in-wh-mall-bench": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-mall-bench 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-mall-bench"
+      },
+      "jp-in-wh-pallet": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-pallet 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-pallet"
+      },
+      "jp-in-wh-fluor-broken": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-fluor-broken 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-fluor-broken"
+      },
+      "jp-in-wh-fountain-dry": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-fountain-dry 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-fountain-dry"
+      },
+      "jp-in-wh-office-cabin": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-office-cabin 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-office-cabin"
+      },
+      "jp-in-wh-tarp-pile": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-tarp-pile 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-tarp-pile"
+      },
+      "jp-in-wh-container-v": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-container-v 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-container-v"
+      },
+      "jp-in-wh-container-v-blue": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-container-v-blue 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-container-v-blue"
+      },
+      "jp-in-wh-container-v-green": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-container-v-green 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-container-v-green"
+      },
+      "jp-in-wh-container-h": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-container-h 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-container-h"
+      },
+      "jp-in-wh-container-h-blue": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-container-h-blue 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-container-h-blue"
+      },
+      "jp-in-wh-container-h-green": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-wh-container-h-green 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-wh-container-h-green"
+      },
+      "jp-in-window-sash-small": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-window-sash-small 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-window-sash-small"
+      },
+      "jp-in-window-sash": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-window-sash 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-window-sash"
+      },
+      "jp-in-zataku": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 jp-ogv2-in-zataku 로 대체 (2026-12-03)",
+        "replacedBy": "jp-ogv2-in-zataku"
       }
     },
     "modern_campus": {
@@ -6229,6 +7785,418 @@
       "mc-ogv2-in-r13-jumbo-park-box-truck-e": {
         "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
         "replacedBy": "building-gen"
+      },
+      "mc-in-r10-home-cat-bed": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-r10-home-cat-bed 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-in-r10-home-cat-bed"
+      },
+      "mc-in-r10-home-school-bag": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-r10-home-school-bag 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-in-r10-home-school-bag"
+      },
+      "mc-in-r11-home-tatami-h": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-r11-home-tatami-h 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-in-r11-home-tatami-h"
+      },
+      "mc-in-r11-home-tatami-v": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-r11-home-tatami-v 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-in-r11-home-tatami-v"
+      },
+      "mc-in-r11-kinder-play-mat": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-r11-kinder-play-mat 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-in-r11-kinder-play-mat"
+      },
+      "mc-prop-barrier-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-barrier-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-barrier-a"
+      },
+      "mc-prop-barrier-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-barrier-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-barrier-b"
+      },
+      "mc-prop-bench-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-bench-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-bench-a"
+      },
+      "mc-prop-bench-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-bench-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-bench-b"
+      },
+      "mc-prop-bench-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-bench-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-bench-c"
+      },
+      "mc-prop-bench2-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-bench2-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-bench2-a"
+      },
+      "mc-prop-bench2-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-bench2-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-bench2-b"
+      },
+      "mc-prop-bigpot-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-bigpot-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-bigpot-a"
+      },
+      "mc-prop-bigpot-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-bigpot-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-bigpot-b"
+      },
+      "mc-prop-bike-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-bike-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-bike-a"
+      },
+      "mc-prop-bike-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-bike-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-bike-c"
+      },
+      "mc-prop-bike-row-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-bike-row-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-bike-row-a"
+      },
+      "mc-prop-bike-row-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-bike-row-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-bike-row-c"
+      },
+      "mc-prop-board-a-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-board-a-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-board-a-b"
+      },
+      "mc-prop-board-a-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-board-a-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-board-a-c"
+      },
+      "mc-prop-board-b-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-board-b-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-board-b-b"
+      },
+      "mc-prop-board-b-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-board-b-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-board-b-c"
+      },
+      "mc-prop-bollard-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-bollard-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-bollard-a"
+      },
+      "mc-prop-boxes-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-boxes-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-boxes-a"
+      },
+      "mc-prop-boxes-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-boxes-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-boxes-b"
+      },
+      "mc-prop-boxes-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-boxes-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-boxes-c"
+      },
+      "mc-prop-bus-shelter-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-bus-shelter-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-bus-shelter-a"
+      },
+      "mc-prop-bus-shelter-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-bus-shelter-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-bus-shelter-b"
+      },
+      "mc-prop-bus-shelter-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-bus-shelter-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-bus-shelter-c"
+      },
+      "mc-prop-busstop-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-busstop-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-busstop-a"
+      },
+      "mc-prop-cone-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-cone-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-cone-a"
+      },
+      "mc-prop-cone-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-cone-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-cone-b"
+      },
+      "mc-prop-conifer-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-conifer-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-conifer-a"
+      },
+      "mc-prop-conifer-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-conifer-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-conifer-b"
+      },
+      "mc-prop-fence-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-fence-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-fence-a"
+      },
+      "mc-prop-fence-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-fence-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-fence-b"
+      },
+      "mc-prop-fountain-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-fountain-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-fountain-a"
+      },
+      "mc-prop-hoarding-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-hoarding-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-hoarding-a"
+      },
+      "mc-prop-hoarding-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-hoarding-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-hoarding-b"
+      },
+      "mc-prop-hoarding-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-hoarding-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-hoarding-c"
+      },
+      "mc-prop-hydrant-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-hydrant-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-hydrant-a"
+      },
+      "mc-prop-kiosk-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-kiosk-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-kiosk-a"
+      },
+      "mc-prop-kiosk-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-kiosk-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-kiosk-b"
+      },
+      "mc-prop-kiosk-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-kiosk-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-kiosk-c"
+      },
+      "mc-prop-mailbox-red-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-mailbox-red-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-mailbox-red-a"
+      },
+      "mc-prop-mailbox-red-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-mailbox-red-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-mailbox-red-b"
+      },
+      "mc-prop-mailbox-red-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-mailbox-red-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-mailbox-red-c"
+      },
+      "mc-prop-meter-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-meter-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-meter-a"
+      },
+      "mc-prop-meter-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-meter-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-meter-b"
+      },
+      "mc-prop-meter-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-meter-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-meter-c"
+      },
+      "mc-prop-moto-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-moto-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-moto-c"
+      },
+      "mc-prop-newsstand-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-newsstand-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-newsstand-a"
+      },
+      "mc-prop-newsstand-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-newsstand-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-newsstand-b"
+      },
+      "mc-prop-newsstand-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-newsstand-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-newsstand-c"
+      },
+      "mc-prop-park-lamp-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-park-lamp-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-park-lamp-a"
+      },
+      "mc-prop-park-lamp-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-park-lamp-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-park-lamp-b"
+      },
+      "mc-prop-park-lamp-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-park-lamp-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-park-lamp-c"
+      },
+      "mc-prop-ped-signal-g-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-ped-signal-g-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-ped-signal-g-a"
+      },
+      "mc-prop-ped-signal-g-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-ped-signal-g-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-ped-signal-g-b"
+      },
+      "mc-prop-ped-signal-g-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-ped-signal-g-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-ped-signal-g-c"
+      },
+      "mc-prop-ped-signal-r-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-ped-signal-r-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-ped-signal-r-a"
+      },
+      "mc-prop-ped-signal-r-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-ped-signal-r-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-ped-signal-r-b"
+      },
+      "mc-prop-ped-signal-r-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-ped-signal-r-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-ped-signal-r-c"
+      },
+      "mc-prop-phone-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-phone-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-phone-a"
+      },
+      "mc-prop-phone-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-phone-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-phone-b"
+      },
+      "mc-prop-phone-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-phone-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-phone-c"
+      },
+      "mc-prop-planter-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-planter-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-planter-a"
+      },
+      "mc-prop-planter-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-planter-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-planter-b"
+      },
+      "mc-prop-planter-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-planter-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-planter-c"
+      },
+      "mc-prop-pole-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-pole-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-pole-a"
+      },
+      "mc-prop-pond-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-pond-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-pond-a"
+      },
+      "mc-prop-postbox-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-postbox-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-postbox-a"
+      },
+      "mc-prop-postbox-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-postbox-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-postbox-b"
+      },
+      "mc-prop-postbox-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-postbox-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-postbox-c"
+      },
+      "mc-prop-recycle3-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-recycle3-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-recycle3-a"
+      },
+      "mc-prop-recycle3-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-recycle3-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-recycle3-b"
+      },
+      "mc-prop-recycle3-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-recycle3-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-recycle3-c"
+      },
+      "mc-prop-sand-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-sand-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-sand-a"
+      },
+      "mc-prop-sand-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-sand-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-sand-b"
+      },
+      "mc-prop-sand-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-sand-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-sand-c"
+      },
+      "mc-prop-shelter-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-shelter-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-shelter-b"
+      },
+      "mc-prop-shrub-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-shrub-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-shrub-a"
+      },
+      "mc-prop-shrub-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-shrub-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-shrub-b"
+      },
+      "mc-prop-signboard-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-signboard-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-signboard-a"
+      },
+      "mc-prop-signboard-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-signboard-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-signboard-b"
+      },
+      "mc-prop-signboard-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-signboard-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-signboard-c"
+      },
+      "mc-prop-stall-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-stall-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-stall-a"
+      },
+      "mc-prop-stall-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-stall-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-stall-c"
+      },
+      "mc-prop-subway-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-subway-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-subway-a"
+      },
+      "mc-prop-subway-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-subway-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-subway-b"
+      },
+      "mc-prop-subway-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-subway-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-subway-c"
+      },
+      "mc-prop-subway-sign-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-subway-sign-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-subway-sign-a"
+      },
+      "mc-prop-subway-sign-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-subway-sign-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-subway-sign-b"
+      },
+      "mc-prop-subway-sign-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-subway-sign-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-subway-sign-c"
+      },
+      "mc-prop-taxi-stand-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-taxi-stand-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-taxi-stand-a"
+      },
+      "mc-prop-terrace-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-terrace-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-terrace-a"
+      },
+      "mc-prop-terrace-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-terrace-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-terrace-b"
+      },
+      "mc-prop-terrace-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-terrace-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-terrace-c"
+      },
+      "mc-prop-trash-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-trash-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-trash-a"
+      },
+      "mc-prop-trashbags-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-trashbags-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-trashbags-a"
+      },
+      "mc-prop-trashbags-b": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-trashbags-b 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-trashbags-b"
+      },
+      "mc-prop-trashbags-c": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-trashbags-c 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-trashbags-c"
+      },
+      "mc-prop-tree-a": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-tree-a 로 대체 (2026-12-03)",
+        "replacedBy": "mc-ogv2-prop-tree-a"
       }
     },
     "monster_coast": {
@@ -6649,6 +8617,194 @@
       "se-f18-bld-shinobi-karakuri-yashiki": {
         "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
         "replacedBy": "building-gen"
+      },
+      "se-rock-small": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-rock-small 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-rock-small"
+      },
+      "se-bench-red": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-bench-red 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-bench-red"
+      },
+      "se-boat": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-boat 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-boat"
+      },
+      "se-bucket-stack": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-bucket-stack 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-bucket-stack"
+      },
+      "se-haystack": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-haystack 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-haystack"
+      },
+      "se-in-bathtub": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-in-bathtub 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-in-bathtub"
+      },
+      "se-in-buckets": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-in-buckets 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-in-buckets"
+      },
+      "se-in-cash-box": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-in-cash-box 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-in-cash-box"
+      },
+      "se-in-chabudai": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-in-chabudai 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-in-chabudai"
+      },
+      "se-in-irori": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-in-irori 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-in-irori"
+      },
+      "se-in-scroll": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-in-scroll 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-in-scroll"
+      },
+      "se-in-shop-counter": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-in-shop-counter 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-in-shop-counter"
+      },
+      "se-in-tea-set": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-in-tea-set 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-in-tea-set"
+      },
+      "se-in-water-jar": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-in-water-jar 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-in-water-jar"
+      },
+      "se-in-writing-desk": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-in-writing-desk 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-in-writing-desk"
+      },
+      "se-in-zataku": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-in-zataku 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-in-zataku"
+      },
+      "se-komainu": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-komainu 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-komainu"
+      },
+      "se-komainu-l": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-komainu-l 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-komainu-l"
+      },
+      "se-palanquin": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-palanquin 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-palanquin"
+      },
+      "se-pots": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-pots 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-pots"
+      },
+      "se-rice-bales": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-rice-bales 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-rice-bales"
+      },
+      "se-rock-big": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-rock-big 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-rock-big"
+      },
+      "se-wall-plaster-v": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-wall-plaster-v 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-wall-plaster-v"
+      },
+      "se-azalea": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-azalea 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-azalea"
+      },
+      "se-bamboo": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-bamboo 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-bamboo"
+      },
+      "se-bench-parasol": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-bench-parasol 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-bench-parasol"
+      },
+      "se-boat-cargo": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-boat-cargo 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-boat-cargo"
+      },
+      "se-castle-wall-v": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-castle-wall-v 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-castle-wall-v"
+      },
+      "se-in-andon": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-in-andon 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-in-andon"
+      },
+      "se-in-armor": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-in-armor 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-in-armor"
+      },
+      "se-in-go-board": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-in-go-board 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-in-go-board"
+      },
+      "se-in-hibachi": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-in-hibachi 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-in-hibachi"
+      },
+      "se-in-meal-tray": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-in-meal-tray 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-in-meal-tray"
+      },
+      "se-in-sword-rack": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-in-sword-rack 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-in-sword-rack"
+      },
+      "se-in-taiko": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-in-taiko 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-in-taiko"
+      },
+      "se-in-tansu": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-in-tansu 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-in-tansu"
+      },
+      "se-in-tokonoma": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-in-tokonoma 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-in-tokonoma"
+      },
+      "se-in-weapon-rack": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-in-weapon-rack 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-in-weapon-rack"
+      },
+      "se-in-window-shoji": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-in-window-shoji 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-in-window-shoji"
+      },
+      "se-jizo": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-jizo 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-jizo"
+      },
+      "se-lantern-snow": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-lantern-snow 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-lantern-snow"
+      },
+      "se-lantern-stone": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-lantern-stone 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-lantern-stone"
+      },
+      "se-notice-board": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-notice-board 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-notice-board"
+      },
+      "se-offering-box": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-offering-box 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-offering-box"
+      },
+      "se-sake-barrels": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-sake-barrels 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-sake-barrels"
+      },
+      "se-tsukubai": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-tsukubai 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-tsukubai"
+      },
+      "se-well": {
+        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 se-ogv2-well 로 대체 (2026-12-03)",
+        "replacedBy": "se-ogv2-well"
       }
     },
     "sf_station": {

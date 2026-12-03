@@ -1,0 +1,299 @@
+[
+  {
+    "bnum": 1,
+    "bname": "b01_ball-net",
+    "bdir": "tiledata/jp-audit-remakes/w3_jp_outdoor/b01_ball-net",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-ball-net",
+      "jp-ogv2-bldg-supermarket",
+      "jp-ogv2-bus-stop-sign",
+      "jp-ogv2-door-machiya",
+      "jp-ogv2-door-noren",
+      "jp-ogv2-fujidana"
+    ],
+    "summary": "jp-ball-net(4x5), jp-bldg-supermarket(14x6), jp-bus-stop-sign(1x3), jp-door-machiya(3x3), jp-door-noren(2x3), jp-fujidana(5x4)"
+  },
+  {
+    "bnum": 2,
+    "bname": "b02_goal-l",
+    "bdir": "tiledata/jp-audit-remakes/w3_jp_outdoor/b02_goal-l",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-goal-l",
+      "jp-ogv2-goal-r",
+      "jp-ogv2-hydrant-sign",
+      "jp-ogv2-lot-board",
+      "jp-ogv2-lot-sandbox",
+      "jp-ogv2-mark-lockplate"
+    ],
+    "summary": "jp-goal-l(3x5), jp-goal-r(3x5), jp-hydrant-sign(1x3), jp-lot-board(1x3), jp-lot-sandbox(3x2), jp-mark-lockplate(1x1)"
+  },
+  {
+    "bnum": 3,
+    "bname": "b03_overpass-deck",
+    "bdir": "tiledata/jp-audit-remakes/w3_jp_outdoor/b03_overpass-deck",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-overpass-deck-red",
+      "jp-ogv2-platform-edge",
+      "jp-ogv2-pool",
+      "jp-ogv2-postbox-red",
+      "jp-ogv2-pots",
+      "jp-ogv2-prop-a-frame"
+    ],
+    "summary": "jp-overpass-deck-red(2x6), jp-platform-edge(1x2), jp-pool(29x19), jp-postbox-red(1x2), jp-pots(2x1), jp-prop-a-frame(1x1)"
+  },
+  {
+    "bnum": 4,
+    "bname": "b04_prop-arch",
+    "bdir": "tiledata/jp-audit-remakes/w3_jp_outdoor/b04_prop-arch",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-prop-arch-shotengai",
+      "jp-ogv2-prop-arch-shotengai2",
+      "jp-ogv2-prop-arch-centergai",
+      "jp-ogv2-prop-barricade3",
+      "jp-ogv2-prop-bench",
+      "jp-ogv2-prop-bike-rack"
+    ],
+    "summary": "jp-prop-arch-shotengai(8x5), jp-prop-arch-shotengai2(8x5), jp-prop-arch-centergai(10x5), jp-prop-barricade3(3x1), jp-prop-bench(2x1), jp-prop-bike-rack(2x1)"
+  },
+  {
+    "bnum": 5,
+    "bname": "b05_prop-bollard",
+    "bdir": "tiledata/jp-audit-remakes/w3_jp_outdoor/b05_prop-bollard",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-prop-bollard",
+      "jp-ogv2-prop-cat-loaf",
+      "jp-ogv2-prop-cat-sit",
+      "jp-ogv2-prop-cone",
+      "jp-ogv2-prop-garbage-net",
+      "jp-ogv2-prop-iron-stair"
+    ],
+    "summary": "jp-prop-bollard(1x1), jp-prop-cat-loaf(1x1), jp-prop-cat-sit(1x1), jp-prop-cone(1x1), jp-prop-garbage-net(2x1), jp-prop-iron-stair(2x4)"
+  },
+  {
+    "bnum": 6,
+    "bname": "b06_prop-iron",
+    "bdir": "tiledata/jp-audit-remakes/w3_jp_outdoor/b06_prop-iron",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-prop-iron-stair-r",
+      "jp-ogv2-prop-maid-flyer-stand",
+      "jp-ogv2-prop-metro-exit",
+      "jp-ogv2-prop-nakamise-back-0",
+      "jp-ogv2-prop-nakamise-back-1",
+      "jp-ogv2-prop-nakamise-back-2"
+    ],
+    "summary": "jp-prop-iron-stair-r(2x4), jp-prop-maid-flyer-stand(1x1), jp-prop-metro-exit(4x4), jp-prop-nakamise-back-0(5x6), jp-prop-nakamise-back-1(5x6), jp-prop-nakamise-back-2(5x6)"
+  },
+  {
+    "bnum": 7,
+    "bname": "b07_prop-nakamise",
+    "bdir": "tiledata/jp-audit-remakes/w3_jp_outdoor/b07_prop-nakamise",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-prop-nakamise-back-3",
+      "jp-ogv2-prop-nobori-aka",
+      "jp-ogv2-prop-nobori-midori",
+      "jp-ogv2-prop-nobori-sora",
+      "jp-ogv2-prop-planter",
+      "jp-ogv2-prop-pot"
+    ],
+    "summary": "jp-prop-nakamise-back-3(5x6), jp-prop-nobori-aka(1x3), jp-prop-nobori-midori(1x3), jp-prop-nobori-sora(1x3), jp-prop-planter(2x1), jp-prop-pot(1x2)"
+  },
+  {
+    "bnum": 8,
+    "bname": "b08_prop-roadsign",
+    "bdir": "tiledata/jp-audit-remakes/w3_jp_outdoor/b08_prop-roadsign",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-prop-roadsign",
+      "jp-ogv2-prop-stairs-stone8",
+      "jp-ogv2-prop-stairs-stone15",
+      "jp-ogv2-prop-theatre-front8",
+      "jp-ogv2-prop-vent-tower",
+      "jp-ogv2-prop-viaduct6"
+    ],
+    "summary": "jp-prop-roadsign(2x5), jp-prop-stairs-stone8(8x4), jp-prop-stairs-stone15(15x5), jp-prop-theatre-front8(8x3), jp-prop-vent-tower(2x4), jp-prop-viaduct6(6x6)"
+  },
+  {
+    "bnum": 9,
+    "bname": "b09_prop-wall",
+    "bdir": "tiledata/jp-audit-remakes/w3_jp_outdoor/b09_prop-wall",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-prop-wall-board",
+      "jp-ogv2-prop-wall-hedge",
+      "jp-ogv2-prop-wall-tsuiji",
+      "jp-ogv2-prop-yuyake-stairs",
+      "jp-ogv2-rail-xing-bars",
+      "jp-ogv2-recipe-big-setback"
+    ],
+    "summary": "jp-prop-wall-board(1x2), jp-prop-wall-hedge(1x2), jp-prop-wall-tsuiji(1x2), jp-prop-yuyake-stairs(15x5), jp-rail-xing-bars(1x4), jp-recipe-big-setback(10x14)"
+  },
+  {
+    "bnum": 10,
+    "bname": "b10_recipe-mixed",
+    "bdir": "tiledata/jp-audit-remakes/w3_jp_outdoor/b10_recipe-mixed",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-recipe-mixed-tenant",
+      "jp-ogv2-recipe-office-slide",
+      "jp-ogv2-recipe-office-shutter",
+      "jp-ogv2-recipe-setback-shop",
+      "jp-ogv2-recipe-shutter-office",
+      "jp-ogv2-recipe-wide-konbini"
+    ],
+    "summary": "jp-recipe-mixed-tenant(7x13), jp-recipe-office-slide(5x11), jp-recipe-office-shutter(6x11), jp-recipe-setback-shop(6x16), jp-recipe-shutter-office(5x13), jp-recipe-wide-konbini(8x13)"
+  },
+  {
+    "bnum": 11,
+    "bname": "b11_rg-bamboo",
+    "bdir": "tiledata/jp-audit-remakes/w3_jp_outdoor/b11_rg-bamboo",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-rg-bamboo-clump",
+      "jp-ogv2-rg-kakashi",
+      "jp-ogv2-rg-moss-buddha",
+      "jp-ogv2-rg-ropeway",
+      "jp-ogv2-rg-stone-ruin",
+      "jp-ogv2-rg-sunflower"
+    ],
+    "summary": "jp-rg-bamboo-clump(2x4), jp-rg-kakashi(1x2), jp-rg-moss-buddha(2x2), jp-rg-ropeway(7x6), jp-rg-stone-ruin(4x3), jp-rg-sunflower(3x2)"
+  },
+  {
+    "bnum": 12,
+    "bname": "b12_rg-tetrapod",
+    "bdir": "tiledata/jp-audit-remakes/w3_jp_outdoor/b12_rg-tetrapod",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-rg-tetrapod",
+      "jp-ogv2-sf-apartment-5-L",
+      "jp-ogv2-sf-apartment-5-R",
+      "jp-ogv2-sf-apartment-6-L",
+      "jp-ogv2-sf-apartment-6-R",
+      "jp-ogv2-sf-apartment-7-L"
+    ],
+    "summary": "jp-rg-tetrapod(4x2), jp-sf-apartment-5-L(5x3), jp-sf-apartment-5-R(5x3), jp-sf-apartment-6-L(6x3), jp-sf-apartment-6-R(6x3), jp-sf-apartment-7-L(7x3)"
+  },
+  {
+    "bnum": 13,
+    "bname": "b13_sf-apartment",
+    "bdir": "tiledata/jp-audit-remakes/w3_jp_outdoor/b13_sf-apartment",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-sf-apartment-7-R",
+      "jp-ogv2-sf-apartment-8-L",
+      "jp-ogv2-sf-apartment-8-R",
+      "jp-ogv2-sf-apartment-9-L",
+      "jp-ogv2-sf-apartment-9-R",
+      "jp-ogv2-sf-office-5-L"
+    ],
+    "summary": "jp-sf-apartment-7-R(7x3), jp-sf-apartment-8-L(8x3), jp-sf-apartment-8-R(8x3), jp-sf-apartment-9-L(9x3), jp-sf-apartment-9-R(9x3), jp-sf-office-5-L(5x3)"
+  },
+  {
+    "bnum": 14,
+    "bname": "b14_sf-office",
+    "bdir": "tiledata/jp-audit-remakes/w3_jp_outdoor/b14_sf-office",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-sf-office-5-R",
+      "jp-ogv2-sf-office-6-L",
+      "jp-ogv2-sf-office-6-R",
+      "jp-ogv2-sf-office-7-L",
+      "jp-ogv2-sf-office-7-R",
+      "jp-ogv2-side-stair-l"
+    ],
+    "summary": "jp-sf-office-5-R(5x3), jp-sf-office-6-L(6x3), jp-sf-office-6-R(6x3), jp-sf-office-7-L(7x3), jp-sf-office-7-R(7x3), jp-side-stair-l(3x2)"
+  },
+  {
+    "bnum": 15,
+    "bname": "b15_side-stair",
+    "bdir": "tiledata/jp-audit-remakes/w3_jp_outdoor/b15_side-stair",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-side-stair-r",
+      "jp-ogv2-st-carport",
+      "jp-ogv2-st-earth-accent-0",
+      "jp-ogv2-st-earth-accent-1",
+      "jp-ogv2-st-earth-accent-2",
+      "jp-ogv2-st-earth-accent-3"
+    ],
+    "summary": "jp-side-stair-r(3x2), jp-st-carport(3x3), jp-st-earth-accent-0(1x1), jp-st-earth-accent-1(1x1), jp-st-earth-accent-2(1x1), jp-st-earth-accent-3(1x1)"
+  },
+  {
+    "bnum": 16,
+    "bname": "b16_st-earth",
+    "bdir": "tiledata/jp-audit-remakes/w3_jp_outdoor/b16_st-earth",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-st-earth-accent-4",
+      "jp-ogv2-st-earth-accent-5",
+      "jp-ogv2-st-hedge-sl",
+      "jp-ogv2-st-hedge-sr",
+      "jp-ogv2-st-lane-patch",
+      "jp-ogv2-st-lane-trench"
+    ],
+    "summary": "jp-st-earth-accent-4(1x1), jp-st-earth-accent-5(1x1), jp-st-hedge-sl(1x1), jp-st-hedge-sr(1x1), jp-st-lane-patch(1x1), jp-st-lane-trench(2x1)"
+  },
+  {
+    "bnum": 17,
+    "bname": "b17_st-lawn",
+    "bdir": "tiledata/jp-audit-remakes/w3_jp_outdoor/b17_st-lawn",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-st-lawn-accent-3",
+      "jp-ogv2-st-lawn-accent-4",
+      "jp-ogv2-st-tarmac-patch-big",
+      "jp-ogv2-stage-platform",
+      "jp-ogv2-subway-backwall",
+      "jp-ogv2-subway-sign-exit"
+    ],
+    "summary": "jp-st-lawn-accent-3(1x1), jp-st-lawn-accent-4(1x1), jp-st-tarmac-patch-big(2x1), jp-stage-platform(2x4), jp-subway-backwall(1x3), jp-subway-sign-exit(3x2)"
+  },
+  {
+    "bnum": 18,
+    "bname": "b18_subway-sign",
+    "bdir": "tiledata/jp-audit-remakes/w3_jp_outdoor/b18_subway-sign",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-subway-sign-exit-up",
+      "jp-ogv2-subway-sign-line",
+      "jp-ogv2-subway-sign-line-down",
+      "jp-ogv2-subway-station-sign-hang",
+      "jp-ogv2-subway-wall-e",
+      "jp-ogv2-subway-wall-s"
+    ],
+    "summary": "jp-subway-sign-exit-up(3x2), jp-subway-sign-line(3x2), jp-subway-sign-line-down(3x2), jp-subway-station-sign-hang(6x2), jp-subway-wall-e(1x1), jp-subway-wall-s(1x1)"
+  },
+  {
+    "bnum": 19,
+    "bname": "b19_subway-wall",
+    "bdir": "tiledata/jp-audit-remakes/w3_jp_outdoor/b19_subway-wall",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-subway-wall-se",
+      "jp-ogv2-subway-wall-sw",
+      "jp-ogv2-subway-wall-w",
+      "jp-ogv2-subway-wall",
+      "jp-ogv2-torii",
+      "jp-ogv2-tsutsuji-3"
+    ],
+    "summary": "jp-subway-wall-se(1x1), jp-subway-wall-sw(1x1), jp-subway-wall-w(1x1), jp-subway-wall(1x2), jp-torii(4x3), jp-tsutsuji-3(3x2)"
+  },
+  {
+    "bnum": 20,
+    "bname": "b20_underpass-entr",
+    "bdir": "tiledata/jp-audit-remakes/w3_jp_outdoor/b20_underpass-entr",
+    "count": 3,
+    "ids": [
+      "jp-ogv2-underpass-entrance",
+      "jp-ogv2-via-pier",
+      "jp-ogv2-via-span"
+    ],
+    "summary": "jp-underpass-entrance(4x4), jp-via-pier(1x4), jp-via-span(1x4)"
+  }
+]
