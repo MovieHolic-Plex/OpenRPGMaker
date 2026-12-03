@@ -1,5 +1,5 @@
 {
-  "note": "object-gate owner-waive manifest for owner-ogv2-fantasy280-2026-12-03 (280 Carbon Medium 1-Pass Fantasy Props across Tracks 1-4).",
+  "note": "object-gate owner-waive manifest for owner-ogv2-fantasy280-2026-12-03 (340 Carbon Medium 1-Pass Fantasy Props across Tracks 1-4 + Candidate A Snow/Sky/Prehistoric).",
   "items": [
     {
       "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-royal-lion-throne-dais.png",
@@ -1960,6 +1960,426 @@
       "chipset": "beodeul_city",
       "id": "bd-v8-dng-spiral-abyss-stair-well",
       "label": "beodeul_city/f280/bd-v8-dng-spiral-abyss-stair-well"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-frost-rune-standing-menhir.png",
+      "kind": "tall_furniture",
+      "chipset": "snow_north",
+      "id": "sn-ogv2-frost-rune-standing-menhir",
+      "label": "snow_north/f280/sn-ogv2-frost-rune-standing-menhir"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-viking-dragon-prow-shrine.png",
+      "kind": "structure",
+      "chipset": "snow_north",
+      "id": "sn-ogv2-viking-dragon-prow-shrine",
+      "label": "snow_north/f280/sn-ogv2-viking-dragon-prow-shrine"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-dwarven-coal-brazier-tripod.png",
+      "kind": "low_furniture",
+      "chipset": "snow_north",
+      "id": "sn-ogv2-dwarven-coal-brazier-tripod",
+      "label": "snow_north/f280/sn-ogv2-dwarven-coal-brazier-tripod"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-mammoth-ivory-horn-rack.png",
+      "kind": "tall_furniture",
+      "chipset": "snow_north",
+      "id": "sn-ogv2-mammoth-ivory-horn-rack",
+      "label": "snow_north/f280/sn-ogv2-mammoth-ivory-horn-rack"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-mead-oak-barrel-tap-sled.png",
+      "kind": "container",
+      "chipset": "snow_north",
+      "id": "sn-ogv2-mead-oak-barrel-tap-sled",
+      "label": "snow_north/f280/sn-ogv2-mead-oak-barrel-tap-sled"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-ice-fishing-auger-hole-camp.png",
+      "kind": "low_furniture",
+      "chipset": "snow_north",
+      "id": "sn-ogv2-ice-fishing-auger-hole-camp",
+      "label": "snow_north/f280/sn-ogv2-ice-fishing-auger-hole-camp"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-smoked-salmon-drying-rack.png",
+      "kind": "tall_furniture",
+      "chipset": "snow_north",
+      "id": "sn-ogv2-smoked-salmon-drying-rack",
+      "label": "snow_north/f280/sn-ogv2-smoked-salmon-drying-rack"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-arctic-expedition-pack-sled.png",
+      "kind": "container",
+      "chipset": "snow_north",
+      "id": "sn-ogv2-arctic-expedition-pack-sled",
+      "label": "snow_north/f280/sn-ogv2-arctic-expedition-pack-sled"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-frozen-hero-shield-statue.png",
+      "kind": "tall_furniture",
+      "chipset": "snow_north",
+      "id": "sn-ogv2-frozen-hero-shield-statue",
+      "label": "snow_north/f280/sn-ogv2-frozen-hero-shield-statue"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-hot-spring-cedar-footbath.png",
+      "kind": "low_furniture",
+      "chipset": "snow_north",
+      "id": "sn-ogv2-hot-spring-cedar-footbath",
+      "label": "snow_north/f280/sn-ogv2-hot-spring-cedar-footbath"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-snow-pine-lantern-waypost.png",
+      "kind": "tall_furniture",
+      "chipset": "snow_north",
+      "id": "sn-ogv2-snow-pine-lantern-waypost",
+      "label": "snow_north/f280/sn-ogv2-snow-pine-lantern-waypost"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-dwarven-frost-anvil-forge.png",
+      "kind": "low_furniture",
+      "chipset": "snow_north",
+      "id": "sn-ogv2-dwarven-frost-anvil-forge",
+      "label": "snow_north/f280/sn-ogv2-dwarven-frost-anvil-forge"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-polar-bear-pelt-chieftain-seat.png",
+      "kind": "tall_furniture",
+      "chipset": "snow_north",
+      "id": "sn-ogv2-polar-bear-pelt-chieftain-seat",
+      "label": "snow_north/f280/sn-ogv2-polar-bear-pelt-chieftain-seat"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-snowbound-firewood-axe-shed.png",
+      "kind": "structure",
+      "chipset": "snow_north",
+      "id": "sn-ogv2-snowbound-firewood-axe-shed",
+      "label": "snow_north/f280/sn-ogv2-snowbound-firewood-axe-shed"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-aurora-mana-prism-cluster.png",
+      "kind": "tall_furniture",
+      "chipset": "snow_north",
+      "id": "sn-ogv2-aurora-mana-prism-cluster",
+      "label": "snow_north/f280/sn-ogv2-aurora-mana-prism-cluster"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-reindeer-fodder-hay-manger.png",
+      "kind": "low_furniture",
+      "chipset": "snow_north",
+      "id": "sn-ogv2-reindeer-fodder-hay-manger",
+      "label": "snow_north/f280/sn-ogv2-reindeer-fodder-hay-manger"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-ironbound-frost-supply-chest.png",
+      "kind": "container",
+      "chipset": "snow_north",
+      "id": "sn-ogv2-ironbound-frost-supply-chest",
+      "label": "snow_north/f280/sn-ogv2-ironbound-frost-supply-chest"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-ice-carved-griffin-pedestal.png",
+      "kind": "tall_furniture",
+      "chipset": "snow_north",
+      "id": "sn-ogv2-ice-carved-griffin-pedestal",
+      "label": "snow_north/f280/sn-ogv2-ice-carved-griffin-pedestal"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-viking-carved-oath-arch.png",
+      "kind": "structure",
+      "chipset": "snow_north",
+      "id": "sn-ogv2-viking-carved-oath-arch",
+      "label": "snow_north/f280/sn-ogv2-viking-carved-oath-arch"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-boiling-stew-iron-cauldron.png",
+      "kind": "low_furniture",
+      "chipset": "snow_north",
+      "id": "sn-ogv2-boiling-stew-iron-cauldron",
+      "label": "snow_north/f280/sn-ogv2-boiling-stew-iron-cauldron"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-aether-compass-pedestal.png",
+      "kind": "tall_furniture",
+      "chipset": "sky_island",
+      "id": "si-ogv2-aether-compass-pedestal",
+      "label": "sky_island/f280/si-ogv2-aether-compass-pedestal"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-skyship-brass-mooring-post.png",
+      "kind": "structure",
+      "chipset": "sky_island",
+      "id": "si-ogv2-skyship-brass-mooring-post",
+      "label": "sky_island/f280/si-ogv2-skyship-brass-mooring-post"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-winged-valkyrie-marble-statue.png",
+      "kind": "structure",
+      "chipset": "sky_island",
+      "id": "si-ogv2-winged-valkyrie-marble-statue",
+      "label": "sky_island/f280/si-ogv2-winged-valkyrie-marble-statue"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-celestial-armillary-orrery.png",
+      "kind": "structure",
+      "chipset": "sky_island",
+      "id": "si-ogv2-celestial-armillary-orrery",
+      "label": "sky_island/f280/si-ogv2-celestial-armillary-orrery"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-wind-chime-golden-harp.png",
+      "kind": "tall_furniture",
+      "chipset": "sky_island",
+      "id": "si-ogv2-wind-chime-golden-harp",
+      "label": "sky_island/f280/si-ogv2-wind-chime-golden-harp"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-levitating-mana-crystal-spire.png",
+      "kind": "structure",
+      "chipset": "sky_island",
+      "id": "si-ogv2-levitating-mana-crystal-spire",
+      "label": "sky_island/f280/si-ogv2-levitating-mana-crystal-spire"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-cloud-cascade-marble-basin.png",
+      "kind": "structure",
+      "chipset": "sky_island",
+      "id": "si-ogv2-cloud-cascade-marble-basin",
+      "label": "sky_island/f280/si-ogv2-cloud-cascade-marble-basin"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-airship-propeller-engine-rig.png",
+      "kind": "low_furniture",
+      "chipset": "sky_island",
+      "id": "si-ogv2-airship-propeller-engine-rig",
+      "label": "sky_island/f280/si-ogv2-airship-propeller-engine-rig"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-sunlit-marble-colonnette-bench.png",
+      "kind": "low_furniture",
+      "chipset": "sky_island",
+      "id": "si-ogv2-sunlit-marble-colonnette-bench",
+      "label": "sky_island/f280/si-ogv2-sunlit-marble-colonnette-bench"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-skyfarer-cargo-parachute-crates.png",
+      "kind": "container",
+      "chipset": "sky_island",
+      "id": "si-ogv2-skyfarer-cargo-parachute-crates",
+      "label": "sky_island/f280/si-ogv2-skyfarer-cargo-parachute-crates"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-astral-sundial-mosaic-plinth.png",
+      "kind": "tall_furniture",
+      "chipset": "sky_island",
+      "id": "si-ogv2-astral-sundial-mosaic-plinth",
+      "label": "sky_island/f280/si-ogv2-astral-sundial-mosaic-plinth"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-feather-crest-wayfinder-post.png",
+      "kind": "tall_furniture",
+      "chipset": "sky_island",
+      "id": "si-ogv2-feather-crest-wayfinder-post",
+      "label": "sky_island/f280/si-ogv2-feather-crest-wayfinder-post"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-golden-archway-cloud-trellis.png",
+      "kind": "structure",
+      "chipset": "sky_island",
+      "id": "si-ogv2-golden-archway-cloud-trellis",
+      "label": "sky_island/f280/si-ogv2-golden-archway-cloud-trellis"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-aether-lantern-brazier-pair.png",
+      "kind": "tall_furniture",
+      "chipset": "sky_island",
+      "id": "si-ogv2-aether-lantern-brazier-pair",
+      "label": "sky_island/f280/si-ogv2-aether-lantern-brazier-pair"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-starlight-mosaic-round-seal.png",
+      "kind": "other",
+      "chipset": "sky_island",
+      "id": "si-ogv2-starlight-mosaic-round-seal",
+      "label": "sky_island/f280/si-ogv2-starlight-mosaic-round-seal"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-griffin-roost-perch-stand.png",
+      "kind": "tall_furniture",
+      "chipset": "sky_island",
+      "id": "si-ogv2-griffin-roost-perch-stand",
+      "label": "sky_island/f280/si-ogv2-griffin-roost-perch-stand"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-cloudberry-nectar-market-cart.png",
+      "kind": "low_furniture",
+      "chipset": "sky_island",
+      "id": "si-ogv2-cloudberry-nectar-market-cart",
+      "label": "sky_island/f280/si-ogv2-cloudberry-nectar-market-cart"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-ancient-sky-tablet-lectern.png",
+      "kind": "tall_furniture",
+      "chipset": "sky_island",
+      "id": "si-ogv2-ancient-sky-tablet-lectern",
+      "label": "sky_island/f280/si-ogv2-ancient-sky-tablet-lectern"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-gilded-wing-treasure-coffer.png",
+      "kind": "container",
+      "chipset": "sky_island",
+      "id": "si-ogv2-gilded-wing-treasure-coffer",
+      "label": "sky_island/f280/si-ogv2-gilded-wing-treasure-coffer"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-wind-vane-anemometer-tower.png",
+      "kind": "structure",
+      "chipset": "sky_island",
+      "id": "si-ogv2-wind-vane-anemometer-tower",
+      "label": "sky_island/f280/si-ogv2-wind-vane-anemometer-tower"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-mammoth-tusk-arch-gate.png",
+      "kind": "structure",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-mammoth-tusk-arch-gate",
+      "label": "prehistoric/f280/ph-ogv2-mammoth-tusk-arch-gate"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-triceratops-skull-pedestal.png",
+      "kind": "structure",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-triceratops-skull-pedestal",
+      "label": "prehistoric/f280/ph-ogv2-triceratops-skull-pedestal"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-obsidian-flint-knapping-bench.png",
+      "kind": "low_furniture",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-obsidian-flint-knapping-bench",
+      "label": "prehistoric/f280/ph-ogv2-obsidian-flint-knapping-bench"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-dino-spotted-egg-nest.png",
+      "kind": "organic",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-dino-spotted-egg-nest",
+      "label": "prehistoric/f280/ph-ogv2-dino-spotted-egg-nest"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-shaman-totem-spirit-pole.png",
+      "kind": "tall_furniture",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-shaman-totem-spirit-pole",
+      "label": "prehistoric/f280/ph-ogv2-shaman-totem-spirit-pole"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-mammoth-hide-stretching-rack.png",
+      "kind": "tall_furniture",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-mammoth-hide-stretching-rack",
+      "label": "prehistoric/f280/ph-ogv2-mammoth-hide-stretching-rack"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-volcanic-lava-brazier-bowl.png",
+      "kind": "low_furniture",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-volcanic-lava-brazier-bowl",
+      "label": "prehistoric/f280/ph-ogv2-volcanic-lava-brazier-bowl"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-amber-resin-totem-boulder.png",
+      "kind": "structure",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-amber-resin-totem-boulder",
+      "label": "prehistoric/f280/ph-ogv2-amber-resin-totem-boulder"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-giant-ribcage-meat-smoker.png",
+      "kind": "low_furniture",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-giant-ribcage-meat-smoker",
+      "label": "prehistoric/f280/ph-ogv2-giant-ribcage-meat-smoker"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-megalith-dolmen-trilithon.png",
+      "kind": "structure",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-megalith-dolmen-trilithon",
+      "label": "prehistoric/f280/ph-ogv2-megalith-dolmen-trilithon"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-hollow-log-war-drum-pair.png",
+      "kind": "low_furniture",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-hollow-log-war-drum-pair",
+      "label": "prehistoric/f280/ph-ogv2-hollow-log-war-drum-pair"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-cycad-giant-fern-clump.png",
+      "kind": "organic",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-cycad-giant-fern-clump",
+      "label": "prehistoric/f280/ph-ogv2-cycad-giant-fern-clump"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-bone-spear-shield-rack.png",
+      "kind": "tall_furniture",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-bone-spear-shield-rack",
+      "label": "prehistoric/f280/ph-ogv2-bone-spear-shield-rack"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-ochre-pigment-mortar-stones.png",
+      "kind": "low_furniture",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-ochre-pigment-mortar-stones",
+      "label": "prehistoric/f280/ph-ogv2-ochre-pigment-mortar-stones"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-sabertooth-fang-trophy-post.png",
+      "kind": "tall_furniture",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-sabertooth-fang-trophy-post",
+      "label": "prehistoric/f280/ph-ogv2-sabertooth-fang-trophy-post"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-tar-pit-bubbling-bone-pool.png",
+      "kind": "organic",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-tar-pit-bubbling-bone-pool",
+      "label": "prehistoric/f280/ph-ogv2-tar-pit-bubbling-bone-pool"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-woven-reed-grain-baskets.png",
+      "kind": "container",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-woven-reed-grain-baskets",
+      "label": "prehistoric/f280/ph-ogv2-woven-reed-grain-baskets"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-dugout-log-canoe-paddles.png",
+      "kind": "structure",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-dugout-log-canoe-paddles",
+      "label": "prehistoric/f280/ph-ogv2-dugout-log-canoe-paddles"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-chieftain-fur-throne-stump.png",
+      "kind": "tall_furniture",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-chieftain-fur-throne-stump",
+      "label": "prehistoric/f280/ph-ogv2-chieftain-fur-throne-stump"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-raw-hide-bone-storage-chest.png",
+      "kind": "container",
+      "chipset": "prehistoric",
+      "id": "ph-ogv2-raw-hide-bone-storage-chest",
+      "label": "prehistoric/f280/ph-ogv2-raw-hide-bone-storage-chest"
     }
   ]
 }

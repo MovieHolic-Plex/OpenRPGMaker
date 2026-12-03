@@ -420,6 +420,27 @@
       "piecesDir": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces",
       "packDir": "tiledata/fantasy-ogv2-280/track4-dungeon/dist-pack",
       "count": 40
+    },
+    {
+      "id": "fantasy-340-t5-snow",
+      "spec": "tiledata/fantasy-ogv2-280/track5-snow/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-280/track5-snow/pieces",
+      "packDir": "tiledata/fantasy-ogv2-280/track5-snow/dist-pack",
+      "count": 20
+    },
+    {
+      "id": "fantasy-340-t6-sky",
+      "spec": "tiledata/fantasy-ogv2-280/track6-sky/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-280/track6-sky/pieces",
+      "packDir": "tiledata/fantasy-ogv2-280/track6-sky/dist-pack",
+      "count": 20
+    },
+    {
+      "id": "fantasy-340-t7-prehistoric",
+      "spec": "tiledata/fantasy-ogv2-280/track7-prehistoric/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces",
+      "packDir": "tiledata/fantasy-ogv2-280/track7-prehistoric/dist-pack",
+      "count": 20
     }
   ]
 }

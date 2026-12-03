@@ -27,7 +27,7 @@ export const MODERN_CAMPUS_TILES_PER_ROW: number = sheet.tilesPerRow;
 export const MODERN_CAMPUS_PREFIX = "mc-";
 const REFERENCES = [...outdoorReferences, ...interiorReferences] as unknown as TilesetReferenceCategory[];
 
-const isOwned = (id: string): boolean => id.startsWith(MODERN_CAMPUS_PREFIX) || id.startsWith("mci-");
+const isOwned = (id: string): boolean => id.startsWith(MODERN_CAMPUS_PREFIX) || id.startsWith("mci-") || id.startsWith("ca-bgen-");
 
 /** 새 사본이 들고 태어나는 참고문서 — 정의 JSON 없이 만든다(로드가 저장본에서 뺀 번들 참고문서를 되돌릴 때 쓴다, installReferenceOwners.ts). */
 export function modernCampusBundledReferenceDocuments(): TilesetReferenceCategory[] {

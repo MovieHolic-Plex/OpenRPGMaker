@@ -82,6 +82,9 @@ BATCH_SPECS = [
     ("track3-pirate", "fantasy-280-t3-pirate", "해적 군도 난파선·갑판·항구·보물동굴 기물 20종", "pirate-isles.json", 20, "pirate_isles"),
     ("track3-gothic", "fantasy-280-t3-gothic", "고딕 저택 홀·지하묘·공동묘지 기물 20종", "gothic-manor.json", 20, "gothic_manor"),
     ("track4-dungeon", "fantasy-280-t4-dungeon", "판타지 던전 보스 봉인·유물·함정·이벤트 기믹 40종", "fable-city.json", 40, "beodeul_city"),
+    ("track5-snow", "fantasy-340-t5-snow", "북방 설원·바이킹 연회장·드워프 서리 대장간 기물 20종", "snow-north.json", 20, "snow_north"),
+    ("track6-sky", "fantasy-340-t6-sky", "천공 부유섬·구름 성소·비공정 계류장 기물 20종", "sky-island.json", 20, "sky_island"),
+    ("track7-prehistoric", "fantasy-340-t7-prehistoric", "원시 거석 유적·매머드 부족·공룡 밀림 기물 20종", "prehistoric.json", 20, "prehistoric"),
 ]
 
 # Curated direct superseded low-craft legacy props to retire in retiredObjects.json
@@ -251,14 +254,14 @@ def collect_all_waiver_entries() -> list[dict]:
                 "id": it["id"],
                 "label": f"{ts_id}/f280/{it['id']}",
             })
-    assert len(entries) == 280, f"Expected 280 waiver entries, got {len(entries)}"
+    assert len(entries) == 340, f"Expected 340 waiver entries, got {len(entries)}"
     return entries
 
 
 def cmd_manifest() -> None:
     entries = collect_all_waiver_entries()
     MANIFEST_PATH.write_text(json.dumps({
-        "note": f"object-gate owner-waive manifest for {WAIVER_ID} (280 Carbon Medium 1-Pass Fantasy Props across Tracks 1-4).",
+        "note": f"object-gate owner-waive manifest for {WAIVER_ID} (340 Carbon Medium 1-Pass Fantasy Props across Tracks 1-4 + Candidate A Snow/Sky/Prehistoric).",
         "items": entries,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {len(entries)} items -> {MANIFEST_PATH}")
@@ -356,7 +359,7 @@ def bake_indoor_item_into_tileset(
             ups.append(tid)
         krows.append({"tiles": [-1] * w, "upperTiles": ups})
 
-    rs_objs[oid] = {
+    rs_entry = {
         "ko": ko,
         "w": w,
         "h": h_foot,
@@ -370,6 +373,9 @@ def bake_indoor_item_into_tileset(
         "use": list(it.get("use") or []),
         "cells": cells,
     }
+    if "surfaceRow" in it:
+        rs_entry["surfaceRow"] = int(it["surfaceRow"])
+    rs_objs[oid] = rs_entry
 
     snap = "wall" if kind in ("wall", "hang") else "floor"
     return {
@@ -481,8 +487,8 @@ def bake_outdoor_item_into_tileset(
     }
 
 
-def cmd_bake(dry: bool = False) -> None:
-    # 1. Verify object-gate bundle clearance on all 280 sprites FIRST
+def cmd_bake(dry: bool = False, only_theme: str | None = None) -> dict:
+    # 1. Verify object-gate bundle clearance on all 340 sprites FIRST
     entries = collect_all_waiver_entries()
     blocked = []
     for ent in entries:
@@ -495,7 +501,7 @@ def cmd_bake(dry: bool = False) -> None:
             f"3/4 관문 출구 막힘 {len(blocked)}건:\n"
             + "\n".join(f"  {lbl}: {why}" for lbl, why in blocked[:10])
         )
-    print("[GATE OK] All 280 sprites cleared object-gate bundle check via owner-waive.")
+    print("[GATE OK] All 340 sprites cleared object-gate bundle check via owner-waive.")
 
     all_pins = json.loads(PINS_PATH.read_text(encoding="utf-8")) if PINS_PATH.exists() else {}
 
@@ -506,6 +512,9 @@ def cmd_bake(dry: bool = False) -> None:
     t3_pi = load_batch_items("track3-pirate", 20, "pirate-isles.json")
     t3_gm = load_batch_items("track3-gothic", 20, "gothic-manor.json")
     t4_dng = load_batch_items("track4-dungeon", 40, "fable-city.json")
+    t5_sn = load_batch_items("track5-snow", 20, "snow-north.json")
+    t6_si = load_batch_items("track6-sky", 20, "sky-island.json")
+    t7_ph = load_batch_items("track7-prehistoric", 20, "prehistoric.json")
 
     targets_cfg = {
         "atlas_biome_interior": (
@@ -549,6 +558,27 @@ def cmd_bake(dry: bool = False) -> None:
             ROOT / "src/assets/gothicManorSheet.json",
             ROOT / "src/assets/gothicManorRoomSpec.json",
             "고딕 저택",
+        ),
+        "snow_north": (
+            ROOT / "public/assets/snow-north/snow-north-chipset.png",
+            ROOT / "src/assets/snowNorthTileset.json",
+            ROOT / "src/assets/snowNorthSheet.json",
+            None,
+            "북방 설원",
+        ),
+        "sky_island": (
+            ROOT / "public/assets/sky-island/sky-island-chipset.png",
+            ROOT / "src/assets/skyIslandTileset.json",
+            ROOT / "src/assets/skyIslandSheet.json",
+            None,
+            "천공 부유섬",
+        ),
+        "prehistoric": (
+            ROOT / "public/assets/prehistoric/prehistoric-chipset.png",
+            ROOT / "src/assets/prehistoricTileset.json",
+            ROOT / "src/assets/prehistoricSheet.json",
+            None,
+            "선사 원시 세계",
         ),
     }
 
@@ -642,6 +672,9 @@ def cmd_bake(dry: bool = False) -> None:
         }
 
         if not dry:
+            tmp_pins = PINS_PATH.with_suffix(".json.tmp")
+            tmp_pins.write_text(json.dumps(all_pins, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            tmp_pins.replace(PINS_PATH)
             new_sheet.save(png_p, optimize=True)
             ts_p.write_text(json.dumps(ts, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
             sep_sh = (",", ": ") if ts_id == "atlas_biome_interior" else (",", ":")
@@ -681,7 +714,11 @@ def cmd_bake(dry: bool = False) -> None:
     # Track 3B -> wizarding_world
     def build_wizarding(alloc_slot, _ts, rs, theme_ko):
         assert rs is not None
-        used_dp = set()
+        new_oids = {it["id"] for it in t3_wz if it.get("scope") == "indoor"}
+        for k in list(rs["objects"].keys()):
+            if k in new_oids:
+                del rs["objects"][k]
+        used_dp = {f"{o.get('desc','')} {o.get('place','')}" for o in rs["objects"].values()}
         kits = []
         for it in t3_wz:
             if it.get("scope") == "indoor":
@@ -697,7 +734,11 @@ def cmd_bake(dry: bool = False) -> None:
     # Track 3D -> gothic_manor
     def build_gothic(alloc_slot, _ts, rs, theme_ko):
         assert rs is not None
-        used_dp = set()
+        new_oids = {it["id"] for it in t3_gm if it.get("scope") == "indoor"}
+        for k in list(rs["objects"].keys()):
+            if k in new_oids:
+                del rs["objects"][k]
+        used_dp = {f"{o.get('desc','')} {o.get('place','')}" for o in rs["objects"].values()}
         kits = []
         for it in t3_gm:
             if it.get("scope") == "indoor":
@@ -706,12 +747,32 @@ def cmd_bake(dry: bool = False) -> None:
                 kits.append(bake_outdoor_item_into_tileset(it, "gothic_manor", ["고딕 호러", theme_ko], alloc_slot))
         return kits
 
-    run_tileset_bake("atlas_biome_interior", build_abi)
-    run_tileset_bake("beodeul_city", build_beodeul)
-    run_tileset_bake("desert_east", build_desert)
-    run_tileset_bake("wizarding_world", build_wizarding)
-    run_tileset_bake("pirate_isles", build_pirate)
-    run_tileset_bake("gothic_manor", build_gothic)
+    def build_snow(alloc_slot, _ts, _rs, theme_ko):
+        return [bake_outdoor_item_into_tileset(it, "snow_north", ["설원", "북방", theme_ko], alloc_slot) for it in t5_sn]
+
+    def build_sky(alloc_slot, _ts, _rs, theme_ko):
+        return [bake_outdoor_item_into_tileset(it, "sky_island", ["하늘섬", "천공", theme_ko], alloc_slot) for it in t6_si]
+
+    def build_prehistoric(alloc_slot, _ts, _rs, theme_ko):
+        return [bake_outdoor_item_into_tileset(it, "prehistoric", ["원시", "선사", theme_ko], alloc_slot) for it in t7_ph]
+
+    theme_builders = [
+        ("atlas_biome_interior", build_abi),
+        ("beodeul_city", build_beodeul),
+        ("desert_east", build_desert),
+        ("wizarding_world", build_wizarding),
+        ("pirate_isles", build_pirate),
+        ("gothic_manor", build_gothic),
+        ("snow_north", build_snow),
+        ("sky_island", build_sky),
+        ("prehistoric", build_prehistoric),
+    ]
+    for tid_k, bfn in theme_builders:
+        if only_theme is None or only_theme == tid_k:
+            run_tileset_bake(tid_k, bfn)
+
+    if only_theme is not None:
+        return report_themes.get(only_theme, {})
 
     # Retire curated low-craft duplicates in retiredObjects.json (verifying existence in structureKits!)
     ret_path = ROOT / "src/assets/retiredObjects.json"
@@ -735,13 +796,14 @@ def cmd_bake(dry: bool = False) -> None:
     summary = {
         "waiver": WAIVER_ID,
         "note": "3/4 관문 미통과 — 오너 면제",
-        "total_new_props": 280,
+        "total_new_props": 340,
         "retired_legacy_duplicates": retired_added,
         "themes": report_themes,
     }
     if not dry:
         REPORT_PATH.write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(("DRY OK:" if dry else "BAKED FANTASY 280 OK:"), json.dumps(summary, ensure_ascii=False, indent=2))
+    return summary
 
 
 if __name__ == "__main__":

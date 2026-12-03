@@ -1,9 +1,9 @@
 {
  "schema": "oprn-object-gate-owner-waiver/1",
  "id": "owner-ogv2-fantasy280-2026-12-03",
- "owner": "구워도 되고 앞으로는 전부 오너 면제다 (2026-11-12) + Track4 까지 진행해 (2026-12-03)",
+ "owner": "구워도 되고 앞으로는 전부 오너 면제다 (2026-11-12) + Track4/C 까지 진행한 다음 머징해 (2026-12-03)",
  "decidedAt": "2026-12-03",
- "recordedBy": "coordinator (user request 2026-12-03: Track4 까지 진행해)",
+ "recordedBy": "coordinator (user request 2026-12-03: /goal C 까지 진행한 다음 머징해)",
  "contexts": [
   "bundle",
   "shared",
@@ -13341,6 +13341,2686 @@
     ],
     "48": [
      "6b88959e89313b51"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "73bb67936724986444d302ac458b4e75318b28e86398746f1ab5e82bacaa01f5",
+   "kind": "tall_furniture",
+   "label": "snow_north/snow_north/f280/sn-ogv2-frost-rune-standing-menhir",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2af33d44625b1c2d",
+     "2ed34b20e761220c",
+     "81a059360998c2a5",
+     "88707d625f93eaf0",
+     "8ff3d40863e64a09",
+     "b39c83d5eb3d561a"
+    ],
+    "24": [
+     "018854d09073319d",
+     "2fd8e20302b491cc",
+     "3e372e9c65c45f4b",
+     "40c391f4c027319d",
+     "49da6f9d526fc769",
+     "646e4cb312258fcc",
+     "6e5ba1c1f2f9c652",
+     "735d58d6a56cc999",
+     "8f5c832fc0ec57c3",
+     "fcf12dc79539a42b"
+    ],
+    "32": [
+     "33c21ebcc0253548",
+     "b38929f71daf77f4",
+     "daad462c6db9806c",
+     "f2e5ab20f4747c57"
+    ],
+    "48": [
+     "95065e2579d9e439",
+     "a06a9589b956599e",
+     "ff25383a8341b92c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "fbd0627d8036b8438bdb77d01db93e07aefdabd5dbc988cf2cf3dde3d4dd70c8",
+   "kind": "structure",
+   "label": "snow_north/snow_north/f280/sn-ogv2-viking-dragon-prow-shrine",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "086c69d9a2b05b27",
+     "78337af98430410e",
+     "95a631bae9355645",
+     "9b8972c8f69394cf",
+     "bc6b392720cc1d5f",
+     "bfccf58fd0ddc89f",
+     "d8588014266e3057",
+     "f652e8b7c9105e53",
+     "feb7cdfe1df85d72"
+    ],
+    "24": [
+     "155680f400e73dae",
+     "db3a962a9afc4610",
+     "e68f400a58281733",
+     "ecea14954c8e23b0"
+    ],
+    "32": [
+     "00609e2961d8c554",
+     "0a2aafe4452ea00b",
+     "1f44f5556b972e26",
+     "345bae8fcdd7183c",
+     "346f1d7475630a33",
+     "40057d4fe7014fe7",
+     "4709c229fabb4b88",
+     "4ff786a402f6cf37",
+     "53d64a04315ea83d",
+     "655171a34697abb1",
+     "6a3e48ad0025609d",
+     "8903ae4350accc9e",
+     "89ba4397d98b10cb",
+     "8d8669889bdc2e51",
+     "a6aab07d857e0d81",
+     "a9fc7c513216deb5",
+     "b063458609d939e9",
+     "c8eaa117e65ca13d",
+     "d24152257a92dead",
+     "d3e87d15027c2797",
+     "ddadf0e1d4b3e8b5",
+     "e41bfb280d31dcd1",
+     "e428c09ed5df10d4",
+     "e6ea36f38a49c40b"
+    ],
+    "48": [
+     "dbb249205b2045ef"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f6aa5830a817402c460de3a58453258bab51482e5bb3b661cd0d81b703c580d6",
+   "kind": "low_furniture",
+   "label": "snow_north/snow_north/f280/sn-ogv2-dwarven-coal-brazier-tripod",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1457021920220c0a",
+     "17b3e15da1dcd908",
+     "cbb44f26fb28f8d8",
+     "ccb1f8b7d6a2008c"
+    ],
+    "24": [
+     "0440ba26ac3cc742",
+     "0a0778e1c404e7bd",
+     "0d540ed9934a8cbf",
+     "0eb14f5956408515",
+     "11ab2a1367b9f829",
+     "626e64454e171b50",
+     "694c9ec273d96c26",
+     "6dc67eba2236821c",
+     "7059e087d9a8bd94",
+     "929ffdd618dcc9ea",
+     "99b3655066260cda",
+     "9cfd1e5cf80ce30a",
+     "a71975729cf4927d",
+     "b40d97245fefd7c1",
+     "b6bfa43f5b448d53",
+     "c6326e5bb0531379",
+     "c70e93d627c055c3",
+     "d87cc1f64dd6f501",
+     "dff9dddb9d08aa54",
+     "e59626c5f7738c6f",
+     "f6daca1409418a01",
+     "fef6eae1decaf02b"
+    ],
+    "32": [
+     "9e9be21d8a8d6cf0"
+    ],
+    "48": [
+     "1259c9f882d8b3f7",
+     "12fe17098465175e",
+     "4569587355db2d9a",
+     "a9390dc378718285",
+     "d716129c84c9cd61",
+     "fed16310a11f9ed8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "cbe1a7a64d253247f9eba7e0d029a2d3ddf5fca1a55ab6ce5174fc78ef190768",
+   "kind": "tall_furniture",
+   "label": "snow_north/snow_north/f280/sn-ogv2-mammoth-ivory-horn-rack",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0523a480a67d6f8a",
+     "977846d50fa00ae0",
+     "a1b541d621c36079",
+     "b3af2adec9e04ebe",
+     "dcb53b1981697a32",
+     "f9be3444623f8268"
+    ],
+    "24": [
+     "5832ba071863302d",
+     "704cfeec37dd346a",
+     "8eb4962f791a2e45",
+     "9224fde81af7efb3",
+     "aac8a7fb72cca546",
+     "adcc2a3b949250de",
+     "d44043c742a48f4f",
+     "e7b2b60e87d70005"
+    ],
+    "32": [
+     "023ffebbe686d95a",
+     "7be5e0682f2c85db",
+     "8b7c22aafb411383",
+     "98d1e3992ae1d0ee",
+     "be88f8349826dff3",
+     "cf913c1a96c4fef9"
+    ],
+    "48": [
+     "3fea49681d069569",
+     "bdff6c0a3a0580bf"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8a887d4362551b07fbfa14705a083abc18952b8e7f8a8817211ae03eb92b7fb3",
+   "kind": "container",
+   "label": "snow_north/snow_north/f280/sn-ogv2-mead-oak-barrel-tap-sled",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0d6269bf1fa041a5",
+     "a0e65ca47419d049",
+     "ac66c61ae032dd0a",
+     "b37b8ab3aae95e2d",
+     "d54ca39005dc084d",
+     "ec6c0ffdd2f76a31"
+    ],
+    "24": [
+     "031d938d291f7c19",
+     "20ff19ea902e93aa",
+     "21709779bbe757d6",
+     "3f40b109534b5cde",
+     "89779ee52cdb1aed",
+     "948ab7d3cf9daa1d",
+     "c2b7b1571727d6f9",
+     "f9be1106560e4f47"
+    ],
+    "32": [
+     "08d793bef6b88ed2",
+     "5684760b0285e404",
+     "8a333ff8cb5ee44e",
+     "a8e959233c7c4fb1",
+     "ab542e144b836141",
+     "ad49877e78222406"
+    ],
+    "48": [
+     "d8ec6899a43bb64f",
+     "e4c75c4800cffb81"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "195d9358fa43e571b5d3f550220d54a146e40314678f40b429409c5f54dcec56",
+   "kind": "low_furniture",
+   "label": "snow_north/snow_north/f280/sn-ogv2-ice-fishing-auger-hole-camp",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "09f5dc53c96b05ab",
+     "132a037e1af6bce1",
+     "318f718ce3923821",
+     "4a4cc17533947a2a",
+     "be1553647abaa5d6",
+     "f7b469f7d3aad38e"
+    ],
+    "24": [
+     "030bc9c850512acb",
+     "6b78b0d8ec9e527a",
+     "6d5ac14c0434faca",
+     "7f6d1b5abfa7f998",
+     "8332faa16e3097b7",
+     "b010258d0c3e2f1f",
+     "b303aee6b304e522"
+    ],
+    "32": [
+     "35d6e7bf723cdcd2",
+     "774cd2720be03e13",
+     "a67c18a5d16bbc40",
+     "b43acac3fbf49b87",
+     "cf98a26c55d3db74",
+     "f1ccbabdcef42f51"
+    ],
+    "48": [
+     "55200a7a956cf5af",
+     "5ab819e7da61a4ef"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "24a9ff926790dcd5b3c6246a67afb868bd18ac6a086a56955817fa3637079837",
+   "kind": "tall_furniture",
+   "label": "snow_north/snow_north/f280/sn-ogv2-smoked-salmon-drying-rack",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2f5165c2c1dab8c6",
+     "5f1829b288b70575",
+     "6077dc858a945929",
+     "909f759901779e79",
+     "96e24866cd862fd1",
+     "d41d01bd757f31d9"
+    ],
+    "24": [
+     "14035d07840e4f96",
+     "500eb8fd6aa763d0",
+     "a20e58250a2bc752",
+     "ad7fc48b22bd7625",
+     "c9c14419fba3ef3f",
+     "d8c42f140ac91079",
+     "dfbf5fd5c4c3e540",
+     "e517806539f87f99"
+    ],
+    "32": [
+     "0d8867853946c3fd",
+     "5c12a2d1784e7f26",
+     "6f0b44a9268cbba3",
+     "728db4c9c9e574e0",
+     "a21cd72301130539",
+     "b7555fd6691ece9f"
+    ],
+    "48": [
+     "4abcf9f62445e45e",
+     "f2e1c17d12e64ad8"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6f4f32a62356294f7bd074fa58139058838d1aecbd11b9b2dd43b7653e7ff236",
+   "kind": "container",
+   "label": "snow_north/snow_north/f280/sn-ogv2-arctic-expedition-pack-sled",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "16676ae085b9ed8a",
+     "1d3bdfb8577782a6",
+     "4ce512e1aecb8e97",
+     "6177816eebf2e632",
+     "7b714b68262ea0cc",
+     "9948d066cedb9990"
+    ],
+    "24": [
+     "3feced49a2fccd32",
+     "618fab621bb892d9",
+     "83082725b8ffb4f0",
+     "8ab65bb850f96c4b",
+     "afe7415d3e1ed837",
+     "b2d16d99f27d3e0e",
+     "e6ef374bd6d713fb",
+     "fa2acfdc4d3de85b"
+    ],
+    "32": [
+     "2c283ea6172e41d3",
+     "9a758dd77d37f329",
+     "c13a71f48b13ac0a",
+     "d3c6b5bb4333ff43",
+     "d5b51b4965f70f10",
+     "e1ba1f0e869aeee9"
+    ],
+    "48": [
+     "2aa72e55af02a3ae",
+     "681ff103fcc710eb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1b457bb890513eff456574e0ffce25d19396649ef13aad07c3d054c1c3647dfa",
+   "kind": "tall_furniture",
+   "label": "snow_north/snow_north/f280/sn-ogv2-frozen-hero-shield-statue",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "5de2407fdc38dc81",
+     "639371e339131159",
+     "73637468d5123b69",
+     "e8fe2e933665fbad",
+     "ebff727afe91da28",
+     "f74d4b4495da01ea"
+    ],
+    "24": [
+     "01bdbd06fb5afe19",
+     "059eb8f562b898eb",
+     "2866166d15cad2c2",
+     "332e49af40d18519",
+     "3bd1603b5b425af4",
+     "5c1027beea0f5e60",
+     "60f6f027ae220d02",
+     "7cf0983d822c966e",
+     "a5cfa4d8f4cd65f5",
+     "a838bcbc7d0ef52b",
+     "d4de5abdef15352a",
+     "f66a49a8e00b9955"
+    ],
+    "32": [
+     "41edfec7c02fd325",
+     "4be729840a44494f",
+     "4d6b7c92907c722d",
+     "a93ee22dbb92a2c6"
+    ],
+    "48": [
+     "24e96401d5b30b43",
+     "62c2c6e49bcd98c7",
+     "c29d127e73754e03"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e15ab2ff428160adb9c2a364c6d04853b986f1d0e7040c85c87642531cd4f189",
+   "kind": "low_furniture",
+   "label": "snow_north/snow_north/f280/sn-ogv2-hot-spring-cedar-footbath",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "23d06b7de0b5541d",
+     "3a9d9428b8250cf6",
+     "76ff5af5338d5c0d",
+     "844cb08af76ca528",
+     "b349e0045e602c96",
+     "cbbfac19eb4149a0"
+    ],
+    "24": [
+     "602b8dee0d5dfeb1",
+     "61bf59e17e06a1cc",
+     "9118a7b9dc3d5db3",
+     "9eecfa053dd6bb1b",
+     "a6f6ffa4c17ffb56",
+     "bc42f8c033cdf2e5",
+     "e26028cf01ba51ec",
+     "ee850cf3541ee14b"
+    ],
+    "32": [
+     "1de40051e8d197d1",
+     "52b19acc9c3d687c",
+     "59dd74b196615b82",
+     "9eded40978be185a",
+     "b0aef726a8f40644",
+     "d49201a2c6440fb6"
+    ],
+    "48": [
+     "2cd273d515110b84",
+     "bfba3c6430146138"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0941018c7b6b95ec65af6470c3ed304b55c48948acae698e382ddf53b66bb93e",
+   "kind": "tall_furniture",
+   "label": "snow_north/snow_north/f280/sn-ogv2-snow-pine-lantern-waypost",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1a3f04ae541dd2ce",
+     "1b548b21d276a918",
+     "20f438a2a9330418",
+     "46e7a35e9c72d308",
+     "57914b54acb51d9e",
+     "9561d5ad19491786"
+    ],
+    "24": [
+     "0db8bb88029c13ce",
+     "4b6228be078dc5e4",
+     "7ca9ac2ca039924d",
+     "8ddd8332ead47f00",
+     "a1b59e20a571e94f",
+     "a591888e19df08d0",
+     "aa1d1225908cf9bf",
+     "b363a5b5f1e0e833",
+     "bbeb0d687475a78f",
+     "d408b1ec709b3a7c",
+     "da8a1cf77c4aa5f2",
+     "f9bf0896f4d135b9"
+    ],
+    "32": [
+     "61a187fb13ec4b5b",
+     "746c36265cf9956c",
+     "de49d37ba8be811b",
+     "fdc66de0a7fe02c3"
+    ],
+    "48": [
+     "0ec6932f007d0e5c",
+     "8f4c520f7b30268f",
+     "e7981c6a24a6acdb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8aa8c0fff65fd2479e27db51c32f6b30d578ef03e0de60af46283cf0b9d6458f",
+   "kind": "low_furniture",
+   "label": "snow_north/snow_north/f280/sn-ogv2-dwarven-frost-anvil-forge",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0b0d15adeddbf6da",
+     "0b8c0ac921319d42",
+     "36c2b509a8cebd09",
+     "523d9f36b063a2f0",
+     "b35b21052cb15b1c",
+     "cf88b88b93bb7365"
+    ],
+    "24": [
+     "219a0a6bd45c93cb",
+     "251aa9297011b1ac",
+     "7fc45b9433590c6f",
+     "8b51861122c96ea6",
+     "ae2b9317b68108e6",
+     "eaf04c2c888c1e6e",
+     "eecc25abe383ef7c",
+     "f3206f617d786a04"
+    ],
+    "32": [
+     "7c09b519e627c290",
+     "aa61d92854f303b4",
+     "aaf2b3cc22d13bea",
+     "bd98ac40ca250a7b",
+     "d1fc2710c834cf0c",
+     "f768f93885e421b3"
+    ],
+    "48": [
+     "0a5262db45e8ba2c",
+     "0e4c6df4a7a68771"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "165e39335dd712ccb0c5d26a53ea4a8a70d05a6af14d2d970d1ee99e8c8cbb77",
+   "kind": "tall_furniture",
+   "label": "snow_north/snow_north/f280/sn-ogv2-polar-bear-pelt-chieftain-seat",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "42818eb277e234c8",
+     "aaabd1bc10af9549",
+     "af26ac05df9125c7",
+     "b011c36f220e1c53",
+     "d8893a2a08292121",
+     "e761bc71d7c2c278"
+    ],
+    "24": [
+     "0da0b60b4e1aa1fd",
+     "161b47806c67c271",
+     "2929a5311eac2265",
+     "2b0aa48b38250bef",
+     "3ab0bc440b359dfd",
+     "551e08f50fd0c355",
+     "7fd077c8ab851642",
+     "8e95e5e0dc32e827",
+     "d11a36168ccbe8fe",
+     "d685d17a3a0acf22",
+     "de49288b4d14b391",
+     "eedee85d929dbb40"
+    ],
+    "32": [
+     "4cb453840d6e1d6e",
+     "4e6dbd8c72c58481",
+     "550657a3b53928f7",
+     "947b581d522a2822"
+    ],
+    "48": [
+     "178c3e6f50ec9abe",
+     "18182d0dc056fcdf",
+     "5ea255a0cf7e914c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "87ab3675ea5edc48aab43ec85bf8f8753154f11e5cb7db6af59517b8b90c3f91",
+   "kind": "structure",
+   "label": "snow_north/snow_north/f280/sn-ogv2-snowbound-firewood-axe-shed",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "016d7f3cfbc0f371",
+     "4cced7c3a98d01fb",
+     "5a165f14c65ceb4f",
+     "9b0c9a1316c8e2b3",
+     "dbf1f0c9288cccce",
+     "ef7469c567aea237"
+    ],
+    "24": [
+     "0a5bd9ad814ae9e6",
+     "0b8c9300aad34a3b",
+     "0f20ee628eae49ae",
+     "1ebbf2bac94c94ad",
+     "4f4b1e47b32000b1",
+     "637f51467f475715",
+     "a080fef6167bbdd2",
+     "dae9f632c96af9da"
+    ],
+    "32": [
+     "30fc9bc4f5c45335",
+     "44b506deb8fdf232",
+     "890d8dc062e4ea8c",
+     "ca7eb96d8a46bb40",
+     "e6bdc781895dca43",
+     "f12d5b33da1a2dd1"
+    ],
+    "48": [
+     "5990f74819644219",
+     "69be6e45bba60d96"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6b127b654a527036b4ce93e6845c6521f1c593f124120e4b25784eccb1699db2",
+   "kind": "tall_furniture",
+   "label": "snow_north/snow_north/f280/sn-ogv2-aurora-mana-prism-cluster",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "1f6875faae3a7e0c",
+     "2aa37c45eebe7d88",
+     "5ab0fbd20ff1f688",
+     "612e9268181dce54",
+     "669a5bb4ecefa8e0",
+     "c2531c3e7bcd95f0"
+    ],
+    "24": [
+     "074c2aa92b48fda2",
+     "1f3909f2ee1f3a46",
+     "6cc8fe643c5f4e29",
+     "722f4b41c19a957e",
+     "73629ee0ba8879ca",
+     "755e130f3dba554b",
+     "7c4fb7c3469e8481",
+     "a29d48691c924ac9",
+     "e384336c148c7b09",
+     "ee107565f591c6b7",
+     "ee83b08ca8adb08f",
+     "f7bb18a99fe1b389"
+    ],
+    "32": [
+     "10a8b2c6c2919003",
+     "3f785e5ed581a43d",
+     "72c5d74c3fd2a39f",
+     "e6ec488b878bf206"
+    ],
+    "48": [
+     "5f2350740bf9318e",
+     "6ce9e4840149381f",
+     "a0b3af8a6f4d65f3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "4d374553fc7fc5e2c76f8d552de9e3d2dd34eef966656e00e331dddf2cd72b3e",
+   "kind": "low_furniture",
+   "label": "snow_north/snow_north/f280/sn-ogv2-reindeer-fodder-hay-manger",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "28a14297bf166776",
+     "7257647afa40b4fd",
+     "c0cb9cdc14bcad0f",
+     "cd7ca9689eb23b71",
+     "e18ad8f92734a954",
+     "f1ab87aa13b95e00"
+    ],
+    "24": [
+     "0ca7a28d4054a253",
+     "14108b9e8ffb3c19",
+     "395e1cbe2ef8c144",
+     "443c31fedf1edd6c",
+     "a28392b0752be8ee",
+     "b83fefb6cce4f376",
+     "c8a0da8c42d41f1e",
+     "fe72beff1f5ac4cd"
+    ],
+    "32": [
+     "140436e896d4ed60",
+     "5ad895c4c71cf7db",
+     "5cd57c8584f026f4",
+     "e18ab09f1045886c",
+     "f514171a99029d1e",
+     "f79879caf00273d1"
+    ],
+    "48": [
+     "2138335fb8bc6588",
+     "648e3b1cd88a06f3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "123b672933ef07df4adfd159b156651c9f7313fcd1185c730b6345581df18da1",
+   "kind": "container",
+   "label": "snow_north/snow_north/f280/sn-ogv2-ironbound-frost-supply-chest",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0c32d7baf3b8e8c6",
+     "1f581654b8d8152a",
+     "f5721629624aa539",
+     "f6f3b1e99525b14f"
+    ],
+    "24": [
+     "05bbfc58504a07e9",
+     "061cdc0c65b627d8",
+     "0cf9ed18031c6302",
+     "18c1ab30f711b257",
+     "3126b5f9634e51ad",
+     "375b8c30e79bf952",
+     "440041d9fe391252",
+     "4915e96b2d5161f0",
+     "4dbf165615e095c4",
+     "62013119b16d51af",
+     "68d45f757e1646d6",
+     "78df3876ecee93fa",
+     "7c3e0da4343cf93c",
+     "7d8da48c2f95d1e1",
+     "8faddbb058e98ef5",
+     "9dd1cd7f62729064",
+     "a232b608b00c4db0",
+     "a4608f5e5600c325",
+     "c3c4b48001784b58",
+     "c7bc94cda0af2cad",
+     "c8903341060a0aed",
+     "dc3918c8acbdc11a",
+     "fd6f93a3d8eecd98"
+    ],
+    "32": [
+     "e4ff841426b46398"
+    ],
+    "48": [
+     "4734edbf3475036b",
+     "6a72983309d76728",
+     "c02d06fc0aa1e7d8",
+     "e315920a18edb2cf",
+     "f99fae66cd582e56",
+     "fae7d699c5fd8765"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5225dec4a15356d86b2ec88b726239c555feb055bb607d4dde659f84950ab2a2",
+   "kind": "tall_furniture",
+   "label": "snow_north/snow_north/f280/sn-ogv2-ice-carved-griffin-pedestal",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "46297e38ba01e7d4",
+     "46b4c588945f47fc",
+     "4de2b1a7890716bb",
+     "85f45f8ee3be097c",
+     "8b48a5a5847bbf09",
+     "d0cd3586e4b0262b"
+    ],
+    "24": [
+     "1a98b30a51805a1e",
+     "36d9cad978446980",
+     "5f8ac86548ca3555",
+     "714e04a553d0cab2",
+     "8943c239cbeca7cd",
+     "977377bfe16be1b5",
+     "b60accd89c88db91",
+     "c221df044d60fe99",
+     "cabac4c9e318ab94",
+     "cac719d560895555",
+     "cc1daa810cce04ed",
+     "e763c5c6b9ce38c6"
+    ],
+    "32": [
+     "19261d7398fc64b6",
+     "3c3e9d33210a7e8f",
+     "84a232390bc50013",
+     "9d2992670fc0c58c"
+    ],
+    "48": [
+     "60691c744dac330d",
+     "d6582c61abc2dedb",
+     "d7f7c5fbf28a3e5c"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d12b13751d244241b0af84be6770c46848458479d28c222a50e933b3b1267bfb",
+   "kind": "structure",
+   "label": "snow_north/snow_north/f280/sn-ogv2-viking-carved-oath-arch",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2fb067ec1a83694e",
+     "324f4cd0d57851ef",
+     "4bbbfdba3f695f0a",
+     "9aac300d41cc71dc",
+     "e1f790d305ee995f",
+     "e4085db05942ed4a",
+     "e9627fc29efe97d2"
+    ],
+    "24": [
+     "008d99c57a1a2b65",
+     "3fe7ba77d11b1567",
+     "effbc0e482df82f4",
+     "f97baa05ba24f6da"
+    ],
+    "32": [
+     "0dc02dd9d62f00d0",
+     "1241f37c1afa696b",
+     "184100933676a33a",
+     "25b37a1e462a5b67",
+     "2c4435e7e9b501fd",
+     "37623efd94e13e06",
+     "38ac133ff659102d",
+     "3f8b3173e71e6321",
+     "42dbc916c8bb89ab",
+     "4debc0f1e3c2c671",
+     "6380df5ea683cb0d",
+     "916505f884c4b474",
+     "91eaebcdf0bb8824",
+     "933cf0293404e0a0",
+     "96bf82595409f3d4",
+     "96ea1a7b0412092f",
+     "b2f48d6402bed270",
+     "b778f41e50b4c04c",
+     "bd84b2d2187aa4e5",
+     "d6f759056413f648",
+     "d9d5e0a2e44ab28a",
+     "dd4e31ff5e01beda",
+     "dd72bb98a8e5f2c0",
+     "e199ba86e402cfbf"
+    ],
+    "48": [
+     "20f1f5fc0047519d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e1c7ad03c944153fa161b73fdfea8c78afd750a6225a03459064f125f545b356",
+   "kind": "low_furniture",
+   "label": "snow_north/snow_north/f280/sn-ogv2-boiling-stew-iron-cauldron",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "2aa808d55264ab4d",
+     "514a1a65b2f1e8ae",
+     "7a65c496177f4401",
+     "bdbcc38de20d3b35"
+    ],
+    "24": [
+     "0af29c0198c74bfc",
+     "0f341b838df31e56",
+     "1111a7d8cf52e1ea",
+     "1acbd5f6372dbdad",
+     "24e102a8e3f1c2ab",
+     "355c73cff2ee6257",
+     "36a8173f43d986c1",
+     "4871507765c3d581",
+     "71c291afc86f421c",
+     "759afc7ac126b371",
+     "7c3a87ffaae4865a",
+     "83728a9eaf6a5b89",
+     "8f423f0484e7fe6a",
+     "990d1d0c722b4873",
+     "a260a9ed9432ab2b",
+     "a7bd5669546cd1b7",
+     "b783e5f26754aa9d",
+     "bd4eda2bc82f642b",
+     "d67b2856bba37121",
+     "dc917ab4c57e4096",
+     "dd0a685efb6e3d85",
+     "fcfd92860a2ad397"
+    ],
+    "32": [
+     "291bcf011ac56e83"
+    ],
+    "48": [
+     "5d85d2ba178ef145",
+     "c7a9326557278062",
+     "d9b751ae66e13377",
+     "dc9b5bb140a72e19",
+     "e70b5e73771e1e8e",
+     "ed73a3f12290a2f7"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "e4b282d9ce467384b7fa1e4ecfa896244d81eb0fa7d384d20f79a2aee97045b7",
+   "kind": "tall_furniture",
+   "label": "sky_island/sky_island/f280/si-ogv2-aether-compass-pedestal",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "09524e59a121603f",
+     "5023fe9746414297",
+     "64005a0fe43b49a3",
+     "9bc90fc363dc1139"
+    ],
+    "24": [
+     "08d102ae3735a2de",
+     "12d4f8d5b635e9dd",
+     "144f2edddb29c0ae",
+     "181a2cd18f41828d",
+     "1b1f3d2b9ae3daba",
+     "1ea1a09c614ec2c8",
+     "20064de380b3894b",
+     "367d0de3884818b8",
+     "4d7ef8ff2c5a3c27",
+     "5b18c0da65a10a8e",
+     "64947e0c6b8e7027",
+     "68e3e7a3fdad0cfa",
+     "87f8681f575aed66",
+     "8a48283cdf0f77e9",
+     "9e1742b95068e476",
+     "b3a13dcf4929c088",
+     "b405792c87f84ea9",
+     "d2e542b48110f9d0",
+     "e2b50f0ce232fc9f",
+     "e3fa400e5e93d6c8",
+     "e743e95ebc086fc2",
+     "f291b9362f8156a0",
+     "f3af0c1855139365",
+     "f9e8738eaad16deb"
+    ],
+    "32": [
+     "dcc5af133e3be222"
+    ],
+    "48": [
+     "54c52a5deac2c7e2",
+     "5a83904f2a23d008",
+     "7d04e2df3763a112",
+     "7dd3ffe3779bf39a",
+     "7e4706723cc2860c",
+     "fc2eecc6470c1629"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "55b789479e140de0ed990bd422cf0b7bc129cb4d9d27440b0c77341e661c8fcb",
+   "kind": "structure",
+   "label": "sky_island/sky_island/f280/si-ogv2-skyship-brass-mooring-post",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "30a55a238ebf38b8",
+     "95f2b82a4f1f447e",
+     "c671ef1cb84800c8",
+     "ef41790a0c67cd65"
+    ],
+    "24": [
+     "1242a2cc6319f98a",
+     "242f6a4f626d3df1",
+     "26c1d3c864b3dc5e",
+     "28bf7ee6484bbeac",
+     "4034aad2e1c23e10",
+     "49985b00f14a0c4e",
+     "4f18d1dc93525fac",
+     "5f6b858db42c3136",
+     "68020211cec5e66d",
+     "71a1d093e3aaeb32",
+     "84af56f228b9ccbb",
+     "8a78ffc089b8c1c1",
+     "8e3f3ab2d64412ae",
+     "95fb1a00c542d69c",
+     "c1e80cecea2abddd",
+     "ca6b092891cc54ff",
+     "d7c6a3fa56463738",
+     "da94a964c0c52a52",
+     "e2fc97cd1a998a9f",
+     "ec8b1a8211d09bfe",
+     "ed56c733d207d30d",
+     "f52476d198a40cd9"
+    ],
+    "32": [
+     "cf79047b898ce554"
+    ],
+    "48": [
+     "0e632ae21800791e",
+     "261ee3a0b0e48516",
+     "26d850d17eafaea3",
+     "84f7c4b26707284b",
+     "b7d025f2f190ab35",
+     "cf93b55375e94a5f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "09cf8e49c53c5cddacfa83f28aa9c9315119233443a1c25ba6c7ee2354b58af2",
+   "kind": "structure",
+   "label": "sky_island/sky_island/f280/si-ogv2-winged-valkyrie-marble-statue",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "4a81603e66b5e1f4",
+     "627dd67127ca8196",
+     "6714b017d004af01",
+     "83d1c3f8a0e75cd6",
+     "8fb42d36e6714d5f",
+     "f937b74b56e4d8c7"
+    ],
+    "24": [
+     "119497e2692e5264",
+     "19c94fa9ceb4c6bb",
+     "57927c178bcbed59",
+     "66a9a2bc8d24aa1f",
+     "6740c2474117f2eb",
+     "9693c93966769cb9",
+     "96bfa0326291c208",
+     "bda957d304c5722a",
+     "d281b94bc5df15a0",
+     "d5bcb11e93473336",
+     "d8e17d89ee592728",
+     "d9dfefd23f7ef505"
+    ],
+    "32": [
+     "517dc285fb6b326b",
+     "607ce6a139139ab6",
+     "bea3ac305f3e6a49",
+     "ff6e90fdaff901b0"
+    ],
+    "48": [
+     "2ac4f305b66efa4c",
+     "b242d21f7d9ad7d9",
+     "e77ce44165505787"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b36adc1c3451babe5267aa6882a71b8a30383d280d9846b6ffae708b0f2fe2a8",
+   "kind": "structure",
+   "label": "sky_island/sky_island/f280/si-ogv2-celestial-armillary-orrery",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0ea073550879c4ee",
+     "3225a4a013f28cb7",
+     "452381c7d76ed807",
+     "478b70fec0ee946f",
+     "5d1d3235ebb958de",
+     "c297084004a4c9fc",
+     "c84c65ea264929ef",
+     "de0c4abeab8bb261",
+     "e35c1f25e75eb090"
+    ],
+    "24": [
+     "04a29c6a83cce889",
+     "18a87ecc30554ac6",
+     "b0bf03a38654cf90",
+     "d6d204a4180a2a07"
+    ],
+    "32": [
+     "3484375c3913cdfa",
+     "4369092359c8ac96",
+     "48b86e28186e8f31",
+     "49e66ae5e9e33bcc",
+     "4a5cb57ee7b6ab3b",
+     "7ef24f6165c26789",
+     "7f3ccc795e8e0413",
+     "7fd5b74ae3458c4e",
+     "85308611585a2fa3",
+     "94b7e99ae9f1c8af",
+     "9d02693dd2dfccb3",
+     "a3cb223c82acb476",
+     "b7b302ddacf7d350",
+     "bef640fd3acc4178",
+     "c96e681be36d12c6",
+     "cadf018e46e00ed3",
+     "cc610e87e096e935",
+     "d95b756874848baf",
+     "e2ba029787677dbe",
+     "eb193f0039260e19",
+     "ee109fbbdb200f5e",
+     "f982d32c1a7e2af6",
+     "fa9056a86031fe82",
+     "ffa509ada5f4786a"
+    ],
+    "48": [
+     "25a99abab72278fb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a9369c8f6cc55f6dfcce8fb560c37b4bea92ad2a88c69310a58aea28a280328a",
+   "kind": "tall_furniture",
+   "label": "sky_island/sky_island/f280/si-ogv2-wind-chime-golden-harp",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "2f54ff2072c952ee",
+     "6653008bff02e0d9",
+     "674d4eacefbafccb",
+     "7b4f186b19886bbf",
+     "8f7aa79bbca7d975",
+     "af5e75fe2440d375"
+    ],
+    "24": [
+     "085465d7922d13b6",
+     "0d2ab4b69305b11a",
+     "2eaa0dcd1c8e162a",
+     "3b235ec93be77acf",
+     "528ac61b13af176e",
+     "57cb597b03eac327",
+     "64ba0f030fd30820",
+     "99a5ab81498a1823",
+     "9d81b1bc6ef1884c",
+     "b0fdad651b2e6fd7",
+     "e974dddf21afed12",
+     "eeba5cccf21b2bd8"
+    ],
+    "32": [
+     "072a30c65994e4a3",
+     "1a9213c9f08b6337",
+     "5688606ae28f1d73",
+     "c5716933767416d3"
+    ],
+    "48": [
+     "2092dbc45bd138bf",
+     "3000b9be10934c94",
+     "d146da403036ba8e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f5c09b705f4e1284f4639efe30428d0894711358b0d420ba26ab52cbb108b0e0",
+   "kind": "structure",
+   "label": "sky_island/sky_island/f280/si-ogv2-levitating-mana-crystal-spire",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "35c145c5d1cbc034",
+     "437cba5173f44606",
+     "a8326d346946c000",
+     "ae11b1e6543e4d10",
+     "c42bb7d21fc69559",
+     "ef5bbc48534eb30a"
+    ],
+    "24": [
+     "0cfe1d443eda9fa7",
+     "158f091a6527ca3a",
+     "1943726a4ba92b67",
+     "5ff9ddf53af97083",
+     "65899c73ab679219",
+     "79014a7d5d577b48",
+     "7e2dc9f273ce700f",
+     "7f54d28ac3b86698",
+     "d2c1b05b9c749cfe",
+     "d7ca65498fad48f0",
+     "f0322b8b2fbc6a62",
+     "f837529b9fa49aeb"
+    ],
+    "32": [
+     "990379c86b952e38",
+     "a26345b7553ba9cb",
+     "b0af6cf835956788",
+     "ed15031e5218643d"
+    ],
+    "48": [
+     "467fca6e7eff4afc",
+     "bdcca269dbc02958",
+     "e9f013bfa16d510f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "bfa8a7696217ca468a63356858a1a6db9f12e826bd8a8def14e7df51fc2e9490",
+   "kind": "structure",
+   "label": "sky_island/sky_island/f280/si-ogv2-cloud-cascade-marble-basin",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "255008e2d352bc1e",
+     "3c50b20018d541ac",
+     "7189c76b3fe619a6",
+     "73da1cba48ad42e7",
+     "814ce2729fe99d0b",
+     "8ff78513b23cdf8c",
+     "a2c98151f1dc562d",
+     "bb11d75deedf9d97",
+     "bb60769a4f108902"
+    ],
+    "24": [
+     "51e68d563b97439d",
+     "858bf66a8993471d",
+     "9e1c672019e4232d",
+     "ccd45ab37a253ecf"
+    ],
+    "32": [
+     "00a11d2870b7ff5d",
+     "02d2068129ac83c0",
+     "03e57ab32e1097b1",
+     "34fc793780d06756",
+     "3bd43e7f5793e40e",
+     "4e7cdaad522da125",
+     "518aafb9ff92d912",
+     "6cb465a0077db360",
+     "76b24d9bc7111cda",
+     "7f87bd7583e26597",
+     "8ba3512e2d83acb7",
+     "8e997a6b1ddd3d55",
+     "8ec3d21a9a0ab1f0",
+     "9c043ae243068be4",
+     "a325e6d75110e625",
+     "aa6a2c43de2d4b05",
+     "abad3d60ffcf782a",
+     "b0ef88a4ad4d2162",
+     "d0eb7aa7d4c8356f",
+     "d1310ec256b450c9",
+     "db45a765cb71c43e",
+     "e5cb19aeac2612e2",
+     "e760d2307b86d1eb",
+     "f0f1b5ea8a3d287e"
+    ],
+    "48": [
+     "da31276c4b878ac9"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "b9a14a6461861ccfd0c7a96cc50c32bd426063ea9c7994c743604488905e928a",
+   "kind": "low_furniture",
+   "label": "sky_island/sky_island/f280/si-ogv2-airship-propeller-engine-rig",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "3b5c5b5f22c088d9",
+     "41227c31faf8464f",
+     "5898b5879e7ca205",
+     "8725ea0fc91d9d0d",
+     "995183d83d083cf2",
+     "a1cb7aa502d9f678"
+    ],
+    "24": [
+     "534e13f92b2fc333",
+     "5a35cdc6e6fb6a40",
+     "5df5dde8a4c6e68b",
+     "6bf1edfb69876609",
+     "77890ce7560602b6",
+     "8ee89c507ddd759a",
+     "a84d87a4f38f287a",
+     "b7a2dd17b011a41d"
+    ],
+    "32": [
+     "44747af0c1b2214a",
+     "8ad3c3f72eb526c6",
+     "9be820415b681a0c",
+     "c03fac4cfda8e834",
+     "f8ed65ef21ac276f",
+     "fb8f9cc0cf1f14f8"
+    ],
+    "48": [
+     "3e77ed368c924fea",
+     "4c1d25db6a11e2ad"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "d30695b0f3bea27441b2846fe3ebf3b150be4e8371d012020f897918b1d4e777",
+   "kind": "low_furniture",
+   "label": "sky_island/sky_island/f280/si-ogv2-sunlit-marble-colonnette-bench",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0609bbef7f13c9b2",
+     "2e138d6cf2407bef",
+     "6d353860c95667e2",
+     "8eba96df995a7ccc",
+     "eaed0f2885278909",
+     "f8e31109cf82c793"
+    ],
+    "24": [
+     "4ec6a9c4368d100f",
+     "5d9848715238fff1",
+     "731816d3e738d8e6",
+     "cc5b7c7ce05881ab",
+     "d6526aa9eefd391e",
+     "f36ec84949aaf3d5"
+    ],
+    "32": [
+     "10150c5834743260",
+     "3054681e527bc3c6",
+     "596d6530a4a060a4",
+     "8c114c61bd68fbda",
+     "935ad78a6ec46982",
+     "b6b8b0355dc3ebc0"
+    ],
+    "48": [
+     "383846d4f9db7d0d",
+     "6e09b2efcb2c46b4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ca62afc31ad3eaaca3fbae0675cec2d98102c311d5fd2f61901e66efa661d1ac",
+   "kind": "container",
+   "label": "sky_island/sky_island/f280/si-ogv2-skyfarer-cargo-parachute-crates",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "10e2c31c63b671c5",
+     "4cf17ee3c27b0010",
+     "4ef213b8181e47ce",
+     "a8001fb58f4072b4",
+     "b77b0387324f2ad7",
+     "fcaad2330f43b5ab"
+    ],
+    "24": [
+     "39e46656c0168690",
+     "54c6d5d00746d293",
+     "56a79148b3abd751",
+     "b86c1b49267bb3f9",
+     "d0980667eabbb7e9",
+     "d6bf52a5fc943fed",
+     "df9c17490d311b04",
+     "ea86b3496518557e"
+    ],
+    "32": [
+     "05169a8d2ab9291e",
+     "20f6e122427b993a",
+     "750ae5c25ca03333",
+     "8c99bc2f029f4ae4",
+     "cd29fc7429b516b9",
+     "e869e582ebb88f9d"
+    ],
+    "48": [
+     "7b6747a8c9b68fb6",
+     "e7d49c2772cbf75d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "553a23190201ad8e9aaf21cc6db1c0f07afa5e546339ca9b656c980614968353",
+   "kind": "tall_furniture",
+   "label": "sky_island/sky_island/f280/si-ogv2-astral-sundial-mosaic-plinth",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1051ec931512856c",
+     "34e2abfc7bc4a8c2",
+     "37d62bd6bb233d9f",
+     "7a6526649152989c"
+    ],
+    "24": [
+     "08bc63d78a42ca2e",
+     "098ba113e663df66",
+     "143622f5b4160b80",
+     "23c2cd6505e8232c",
+     "2bc2c6426b792e3b",
+     "3300fc80e1ccf86c",
+     "3425cd5f35b8149b",
+     "412a87f294cbba66",
+     "431c40f7fbbb4082",
+     "516bdc5574e9cb1d",
+     "56fcd45571bf659f",
+     "6d688568f4c7313b",
+     "71fd3e0663ecec96",
+     "78f2262b55e1fc3c",
+     "82b1d4e4ea0a0bbf",
+     "92056e0a933abe40",
+     "a8700529fc8d9d9b",
+     "aaa38546fbd69b8a",
+     "c69136a81c9bf851",
+     "e5a10ebca7245925",
+     "f81cf58c5416bd58",
+     "f8ab290e24c490bb"
+    ],
+    "32": [
+     "0171d95898c4a473"
+    ],
+    "48": [
+     "39f9b4d2e270537c",
+     "4e5a76b2c57151d1",
+     "8ebca5c6c461b96a",
+     "98ad9b68cc851298",
+     "e4ead8f08c1a0c24",
+     "ec7b29f22e3555cb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "5979165654b836caf3b5f512b01cc2fbf43b1e174b62fd0e1e1b01496cb82e64",
+   "kind": "tall_furniture",
+   "label": "sky_island/sky_island/f280/si-ogv2-feather-crest-wayfinder-post",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "12fc0317b4341097",
+     "270b4c5fb3f29951",
+     "27ad4d2c35839513",
+     "35e77b477372772f",
+     "5dac3f790acd3fdc",
+     "9af36a4ac016db0f"
+    ],
+    "24": [
+     "64ac9e8840a4c1c3",
+     "6ac2e105a5a39cdd",
+     "7723827efa863180",
+     "7950111f1e21e178",
+     "7d486405787195b4",
+     "8143cd7641ee6d2f",
+     "9d28c3231a43522a",
+     "bffe3cdd262f45d4",
+     "c100cf2d11742be2",
+     "c4f6a699a5c63a5f",
+     "d61eaedc685e26c3",
+     "ef5a7562323dbe6d"
+    ],
+    "32": [
+     "1b23d02d5e754ecd",
+     "965c312a44c5f1b0",
+     "b125a3b06c9e8bc3",
+     "fa52ce26438a54c9"
+    ],
+    "48": [
+     "08bba0b374bf9a50",
+     "0a580449e19a6af7",
+     "1d3b6dd890cde513"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c5d29811d061bfcc3cb56c41bb21e50c0fd37eaed248dbfb5c5beba51410f6c7",
+   "kind": "structure",
+   "label": "sky_island/sky_island/f280/si-ogv2-golden-archway-cloud-trellis",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0fe199c31c19a402",
+     "2b588cd4952aace0",
+     "3b4062740b4f986c",
+     "46be87a8a8c60c20",
+     "72e5714ca26139b0",
+     "c14a03a52e487901",
+     "edda701504c5122a",
+     "ee95ee3e5b1d3fc1"
+    ],
+    "24": [
+     "0f16f7bc3f88b720",
+     "4b7bc58f1010fee7",
+     "c241e9ac2f601ac9",
+     "e7cbc06ba173794d"
+    ],
+    "32": [
+     "08ef2b2572de94dd",
+     "18d12b432d1339f8",
+     "1d9fad62230f5c00",
+     "4246fe80b89bd50e",
+     "48b1b2abaf860477",
+     "4bd8729c8118878a",
+     "68c28d31460dcd90",
+     "6931a54436e623c2",
+     "7916406d97ca105a",
+     "811c91e5f50a99fb",
+     "8549fbd71cb6ec72",
+     "8e7b1b271494d727",
+     "8ed055f3ce5f1518",
+     "9aa3a02ff613857f",
+     "ade902487bb0e01a",
+     "b731371bafa63a36",
+     "ba755dbb03efc70f",
+     "c1c9e9ba8d489ac8",
+     "c35660bc1a1e6e0d",
+     "d9af73eb0e55d1a1",
+     "e1f497cd6992c79a",
+     "e6e57412ec69f9fc",
+     "f95ab1440198ba03",
+     "ffcdb463245c0c99"
+    ],
+    "48": [
+     "119e0b2ee9783539"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0f88255bfb654fabfc19971e6f95129f078d689cac8e70d90d12b7c90ebb9526",
+   "kind": "tall_furniture",
+   "label": "sky_island/sky_island/f280/si-ogv2-aether-lantern-brazier-pair",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1fae58e340daa913",
+     "71181acc5d4148ba",
+     "81af7d527fca8bb6",
+     "8fa5847d068fe5ba"
+    ],
+    "24": [
+     "02eb67aed1f20cc8",
+     "1c610310121b9157",
+     "1d22ec11b18724e9",
+     "1d3211229e536eb5",
+     "433067b72d46c428",
+     "470666d03c20d5b3",
+     "54ab1814c940ba8f",
+     "54d01b312f02fceb",
+     "5d69c4c55864ba6e",
+     "6eeec019253abdbf",
+     "73eabdcc3bb514d5",
+     "74b5247799e92a04",
+     "8ba205b7986065ae",
+     "94b897933d482676",
+     "9829aab286938387",
+     "ad454b17a0e8f587",
+     "adffce251ff8f5e3",
+     "c55e3600468d08c2",
+     "ca93dd3254cd1109",
+     "cd8550aaeaac6824",
+     "d745f040e6438b38",
+     "e8282b5534ffebe2"
+    ],
+    "32": [
+     "10a09c6378842069"
+    ],
+    "48": [
+     "0464d9a7c69a9e26",
+     "1736b14a6f47ed9a",
+     "651c41cb9c77302d",
+     "70f221cecc973216",
+     "888cea4af80c9cc5",
+     "e8e854b14814c4fa"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c7aec4d5931b3e814c9316b5a698f83587afc26062cc52f93b79ec603b536599",
+   "kind": "other",
+   "label": "sky_island/sky_island/f280/si-ogv2-starlight-mosaic-round-seal",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "02f51ac4b932e7de",
+     "1c63d3f81ed2dd20",
+     "2134fcbd1b1c9a20",
+     "631285e0c0e0f94f",
+     "6e574300f1fb0c02",
+     "797bbd1d6f96994a",
+     "7a0bca0ec7443d28",
+     "b180071c9bd31568",
+     "e738722b0d2bc95c"
+    ],
+    "24": [
+     "32e86e001bad5875",
+     "9b69fdbf07141696",
+     "f0b64813bb52f0b4",
+     "fd3bdc4a58eac8ff"
+    ],
+    "32": [
+     "0fec11727778d9f8",
+     "17940dc90d247a93",
+     "2959290a536bcc1b",
+     "43b1f725696930c5",
+     "453a8d1ff9fc6219",
+     "59f3cc322558f477",
+     "5a58863bc1d970f2",
+     "7ce86e9432881ef8",
+     "806dd86fad51abb7",
+     "9583b968024563d4",
+     "9cbfb7a0e8da76c8",
+     "a0f6a1994bfae023",
+     "a63f68ce935e338e",
+     "a9addcf3e3cd1d6e",
+     "aa30911cd44f9e53",
+     "b43562ca030facc6",
+     "b5284103f4bf5551",
+     "bdf17a10dab81d6a",
+     "daf22fc57b453cf4",
+     "e4ddb4bb88c6a13f",
+     "e772715457ee6499",
+     "f5437d0270c8442f",
+     "f8259a71c6593a6b",
+     "fa42872269ee2604"
+    ],
+    "48": [
+     "35fc3ecb5f30fb23"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "41a98e8e8adeed6a0927387eb1a074d5bf4765977e247a5537596e0def004330",
+   "kind": "tall_furniture",
+   "label": "sky_island/sky_island/f280/si-ogv2-griffin-roost-perch-stand",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "38ae183221cf3f5d",
+     "6038dde1fe0ac7f8",
+     "702e96285c9e39a7",
+     "9d57265f5764b081",
+     "c5d4b081c59deb1e",
+     "e57290bdd32b38bd"
+    ],
+    "24": [
+     "049ce1c864908681",
+     "3698c1bdbc47fea2",
+     "4ebf7508fd09c468",
+     "554a4364caef178d",
+     "636ed4e4d9219da1",
+     "7bb6d4f5991ac05f",
+     "7bb84bc5f6a88952",
+     "9150f1748cfcad56",
+     "957a7ee8d593f16b",
+     "cd0d8bb4f6d51568",
+     "f534f93c7d29bd20",
+     "fd136357bded12ec"
+    ],
+    "32": [
+     "293d25a3ab5dfbc9",
+     "58dcbc1ccd74220e",
+     "7329710c0c8e85a7",
+     "f4e947beb9188712"
+    ],
+    "48": [
+     "5d5bb99ec661de31",
+     "ad238e29212de1ce",
+     "e48ef1c07e0edf99"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "f085b4118fe7de166d7adfd8668b40596cfed229b17d1714fe9e36e3d7a59005",
+   "kind": "low_furniture",
+   "label": "sky_island/sky_island/f280/si-ogv2-cloudberry-nectar-market-cart",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "320c114ec50b7698",
+     "4e391ed281959a62",
+     "5a9126a31052a2ba",
+     "63b4d6b77dd1bcc2",
+     "94e29f7523a80a0d",
+     "c8664bbca839d154"
+    ],
+    "24": [
+     "0f5c08ceeeb7ef3c",
+     "39f4b17792b6bb54",
+     "4cc6dca15fdec5eb",
+     "518045d1216c7c7e",
+     "b9c4d93f992dacd6",
+     "c16769af9ae7e6d5",
+     "e07159dd8546a2dd",
+     "f29a13acabaf1b90"
+    ],
+    "32": [
+     "57be38400d98d72f",
+     "642c59a4766815bb",
+     "ab95155d9fee0b87",
+     "b994339d1f4de717",
+     "f14e227444334122",
+     "f2fd0a8acc5faddd"
+    ],
+    "48": [
+     "ccca40d408fdc68b",
+     "ef9d2bfd9d06dbc1"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "a91742591f169238f90f915fd6e6a8af0ddb7efe19d02bd013eca798e3240241",
+   "kind": "tall_furniture",
+   "label": "sky_island/sky_island/f280/si-ogv2-ancient-sky-tablet-lectern",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "075166b476fb2811",
+     "58a291b923525d3f",
+     "5c208e210c583cc9",
+     "bbd2aa1f5f68e6e5"
+    ],
+    "24": [
+     "02f6c1bb310d7f79",
+     "06230012b1fff83a",
+     "09eef28bc9363895",
+     "11f77dfc609b39b8",
+     "14bc5b9631530fff",
+     "16537093ee79025b",
+     "327b25e92cc05d39",
+     "42d39721d428bd17",
+     "492a6d3da49181b5",
+     "4c37ede9c53bac02",
+     "583cd0ea791d7b4a",
+     "5897c11650e143b5",
+     "6f3508c55673deef",
+     "78f8af0c5c942318",
+     "7ca0fd2afd68d7d2",
+     "8820f97c7a50813a",
+     "8f0475ff941b0896",
+     "8f5e5da603965ba6",
+     "a6c9a9c2a0d4f63f",
+     "ba126f08127bc7ac",
+     "bc2d48fd2056d01e",
+     "c5c798acb1ee18fc",
+     "dc53612b99499d6c",
+     "df714e4d5955e798"
+    ],
+    "32": [
+     "bddfc8b5b43e5d8a"
+    ],
+    "48": [
+     "05c1049c3c5953f2",
+     "1068460675b2927c",
+     "4c640511b75fa717",
+     "8dbf354054d80c4c",
+     "9f6f2c17b5fe69fc",
+     "d26e85da94971c6f"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "6d579a4cbe7c259420f447e302e5aa4d3a83fdecb222c5190d0bbb4a71c69b1c",
+   "kind": "container",
+   "label": "sky_island/sky_island/f280/si-ogv2-gilded-wing-treasure-coffer",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "09f6c8c2389fefab",
+     "1e8c34e5424219de",
+     "36671de3e86fba36",
+     "f66e86a1a63c72d8"
+    ],
+    "24": [
+     "08b2c4c8696dd23c",
+     "1318140055caf32f",
+     "25a8cfc0a70d7012",
+     "2e66029f125de9e9",
+     "399ad1725247a151",
+     "4e36891a37778cb9",
+     "67c32c7a9741bac6",
+     "6e07c58cdad3656d",
+     "7b1ebb6ab3a2c287",
+     "81ff2baec078a43c",
+     "a4356a24a1fbe376",
+     "cedb0dd8fc1cd333",
+     "d152e848509f9365",
+     "dd93d1b3144f5698",
+     "e61498633d683a58",
+     "eec33125a6e235bc",
+     "f1dbe2a88d74f8ef",
+     "f47160b3ad6f4fe7"
+    ],
+    "32": [
+     "de1a7b8dc008ecf0"
+    ],
+    "48": [
+     "1bdd0ed60bfb67c5",
+     "4257ceecf6754c37",
+     "8860c0750883ceb6",
+     "ab49f4b937114b19",
+     "ab997c638e8feb2d",
+     "dd54f7452a6e0eac"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "8ce284dc7a642851de80cf0ce973a693282a6998ef912579bcb233c06933060f",
+   "kind": "structure",
+   "label": "sky_island/sky_island/f280/si-ogv2-wind-vane-anemometer-tower",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "01f4b4297b0b6c74",
+     "2789c800e082c476",
+     "56c7f298ff9c7471",
+     "90a7c27261eff43c",
+     "9d8775b90d9559ea",
+     "ab935c2105ab393f"
+    ],
+    "24": [
+     "0cca6c187009e74f",
+     "23eb81778808fcce",
+     "27870eeb28d79fa4",
+     "4343adf4ee958912",
+     "539e410f361ecca5",
+     "59d0944af7d12435",
+     "6a02f3d418a3fd4e",
+     "8f81725aa5b7c75f",
+     "a386d67d330982be",
+     "b7d333c0429ccd6c",
+     "c4a314524672fe4d",
+     "e42e2188167a7c6c"
+    ],
+    "32": [
+     "39e076aadbb4d136",
+     "7086541a18e33aac",
+     "7f65a63cebf3ca40",
+     "94487d0d5e5ef6b8"
+    ],
+    "48": [
+     "69789ad979b5d293",
+     "aa0ccf1559548250",
+     "c224b9c9f15179eb"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "aacbdf0fb8d1d6f8315762b6d3b0d8c3513bf7f551f108945098e634c39051f4",
+   "kind": "structure",
+   "label": "prehistoric/prehistoric/f280/ph-ogv2-mammoth-tusk-arch-gate",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "173a2db92b52c075",
+     "2f670db416330811",
+     "591ccfb05450c703",
+     "5f9ec014e81014bf",
+     "7168a64c62f634e2",
+     "8275d2ebae10991c",
+     "900e7eeac998aba1",
+     "9169918519a95a8b",
+     "d2ef4d0b085d5bea"
+    ],
+    "24": [
+     "5b0590dc28bdb166",
+     "a80234bba812c21a",
+     "b9a03fa278d82dab",
+     "bb3026a17918d5c6"
+    ],
+    "32": [
+     "04fc670b3897a6f0",
+     "07ae81ee1f25717a",
+     "084b3281956dd388",
+     "10e45417d112282e",
+     "168903dfe9cf0d40",
+     "17c3ebe869a1da71",
+     "18a3c07fb7eab789",
+     "2f801534afdcbf6d",
+     "312c14fae44efd66",
+     "31a003846d139efe",
+     "35d8a2db07952dc2",
+     "3912e42669268c57",
+     "54c3fe8691089e18",
+     "5f1f53353164493d",
+     "905f7cb1a5f1c124",
+     "9a2d3f59d95fb5c9",
+     "bb78d48832c13b13",
+     "d0a21769f4e864c1",
+     "d1b6aa2f31b1739b",
+     "ed53dfac79b2846c",
+     "f2828efde86f68bc",
+     "f6227fedff4a99c2",
+     "f82e3cb818784a5d",
+     "fc7e5d66ce66949a"
+    ],
+    "48": [
+     "4a218ea015f033f5"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "58dd79ab2168e6fe28ceb90c75b61eaf6658eb9def9a499958452125b501e745",
+   "kind": "structure",
+   "label": "prehistoric/prehistoric/f280/ph-ogv2-triceratops-skull-pedestal",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "289aac8b3c3d90c0",
+     "84404cca2cb677e3",
+     "b0f2a544b64e2e37",
+     "caa8bc05edc61559",
+     "d223165dbee40d7b",
+     "d30ea40223d0f2d3"
+    ],
+    "24": [
+     "2175dc46158f638f",
+     "2a5eccc9ab88d865",
+     "331207d59383c78d",
+     "7f026c569907f479",
+     "a75d84deb3234b11",
+     "b8d09aa11178919f",
+     "d369674ed220dd4a",
+     "e76b47778df4aca4"
+    ],
+    "32": [
+     "0cab2da07bd12c89",
+     "70373f32c77155e7",
+     "73505a7ad284a232",
+     "735cab0fc64ca5d9",
+     "9a16c147144006bb",
+     "9f8b50a0807f1065"
+    ],
+    "48": [
+     "66a06a5c02599a9f",
+     "af3e6d705a790406"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "385b294b6aadd9d6b7da0549b379a119c0282980f3f8173705dd7d350b5ee20b",
+   "kind": "low_furniture",
+   "label": "prehistoric/prehistoric/f280/ph-ogv2-obsidian-flint-knapping-bench",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "16b7bc5c7529eb2e",
+     "5239282efc2cc5bf",
+     "805946917ac6df1b",
+     "82887ae78d079026",
+     "cfe49ff0e15e9933",
+     "e7626995839cec9e"
+    ],
+    "24": [
+     "1c1701cb48b4894b",
+     "622103eb9a90f2c0",
+     "7b93ca5bd9dd01a5",
+     "9120c63d4a41c888",
+     "91a7eaae03ec9068",
+     "a8e7c2b0b223c917",
+     "b32bd5887316ce49"
+    ],
+    "32": [
+     "1e5944f3edf51656",
+     "2347652289bcff5e",
+     "23d986ab56e1faef",
+     "87af446f1e88a5ca",
+     "96ad1353a01383e1",
+     "ef8db69af0cc893d"
+    ],
+    "48": [
+     "61cbbd133bb10358",
+     "a07c5cf90dab1849"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "1444b185795d07901297ae804c2b178e005e02563e555e09452dfc521550a14f",
+   "kind": "organic",
+   "label": "prehistoric/prehistoric/f280/ph-ogv2-dino-spotted-egg-nest",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0170b6e07f9f60c2",
+     "7bd7c205714df60c",
+     "b33143345bfe14ac",
+     "df3f0f77c6917a78"
+    ],
+    "24": [
+     "01c943e7dce9f1ef",
+     "0e954e9ea72cd560",
+     "175531b92d36c79d",
+     "3e043c52c3b6af34",
+     "605be4efdcad728a",
+     "72eaf80b0eca2379",
+     "75d77597832f9188",
+     "77c3497d63dbea17",
+     "949487f85132380a",
+     "9a7e93abf7a3f938",
+     "9bef5a082e65cba0",
+     "9efa7d7029b3c391",
+     "ac4c8e1b419e80f9",
+     "ac945670c5f03054",
+     "bbc9ce75aa7ebd03",
+     "da4f72c1f2d23361",
+     "eac48c5aa7176d49",
+     "ffe04b756c9cc874"
+    ],
+    "32": [
+     "e91a465c1a900a57"
+    ],
+    "48": [
+     "6b3dd4afd3552ba9",
+     "7b6938a89c777732",
+     "9f8ffe44bcaca53f",
+     "c22fec6e56b24068",
+     "c9ffeddebcf51df0",
+     "ece1232dab2c8c8a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "83104d3fe387421896e04bf78f36729e0d4bcbec13e9791b826623d110a58b98",
+   "kind": "tall_furniture",
+   "label": "prehistoric/prehistoric/f280/ph-ogv2-shaman-totem-spirit-pole",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "06cf4142164ef683",
+     "22ef445b4b078ed7",
+     "7360ba50b6c5bc56",
+     "7477c5473d26b539",
+     "8cebee203f5ac6b0",
+     "a0c5039407757d20"
+    ],
+    "24": [
+     "2bc0cdabfe52e7cd",
+     "3b7184a665cb9b9f",
+     "6955c15eaad3464b",
+     "75711230ec0e2570",
+     "77bf98f2fb24e543",
+     "818a278c17ceb4fc",
+     "8391fbbc2e5cf242",
+     "94a65cd5f91ce13c",
+     "bb95c94e0ac63a69",
+     "cf6889c3eb28baab",
+     "e7d44dd1d70b613a",
+     "f18b1e4738a9eb50"
+    ],
+    "32": [
+     "3155c1836477fe00",
+     "a3e50020135af666",
+     "d4fd5115edf48024",
+     "f965eff2c82b8756"
+    ],
+    "48": [
+     "a71e723c171fd3e7",
+     "c802cbb1b2efa905",
+     "ddf5223a196cef8a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "98adac99661c00031bb4979c797cdf39e327101bd4dcd421cb73e091f621efd9",
+   "kind": "tall_furniture",
+   "label": "prehistoric/prehistoric/f280/ph-ogv2-mammoth-hide-stretching-rack",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "102e25661432555f",
+     "4f58bc6790c1566e",
+     "508b587847e3bcfc",
+     "5b86910c3bdfc044",
+     "c1b9839fe09c904a",
+     "cb3c335709767b86"
+    ],
+    "24": [
+     "3b58118cdf5d19e0",
+     "857acc4ab73dad41",
+     "8b8e3943115dad3c",
+     "8f7675ade8c248b9",
+     "91ca11df5a3470d7",
+     "a8305af28958aa0a",
+     "c12697591e8906c2",
+     "eefe751e51ab0acc"
+    ],
+    "32": [
+     "14830bfbea667bca",
+     "2f868cd66da308dc",
+     "5f4f39437f1f77be",
+     "b77babffdaeeb193",
+     "c82a787cf5221be2",
+     "f1d375dad0bba514"
+    ],
+    "48": [
+     "0c93a34c186f3cbc",
+     "9b9c11d51ba2cf24"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "9fc5af039f64f16850ab356e8fd5bb5063899209c13fe6391189d4b7248af94b",
+   "kind": "low_furniture",
+   "label": "prehistoric/prehistoric/f280/ph-ogv2-volcanic-lava-brazier-bowl",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "31f11e407b137d19",
+     "8f9c1624034f4a73",
+     "c1544be9da2b6845",
+     "d8143a3f5a6ee273"
+    ],
+    "24": [
+     "0792e3d03e884d02",
+     "0b7d83dfb9532d3e",
+     "18fdc4939e51b858",
+     "1efe406c13b58ed4",
+     "25589df259c271b1",
+     "2a1e1dae0b693328",
+     "537bbaa8b6b17f92",
+     "63bbb1ae170a3718",
+     "63f3b633c85c8aa1",
+     "6c95ae5cb25c9faa",
+     "86fb496c406d30ad",
+     "ba0283a9c7d9a95a",
+     "c4b6f355495ae3d1",
+     "ca6a106d6fc949fc",
+     "cfe6580f79e6f83a",
+     "d1d5cbc40d82cfc6",
+     "d7883401f8258005",
+     "e0b18fcb28e5e12b",
+     "ea78ff13d5ffc834",
+     "ee7c3b9057a4d31f",
+     "f681c26f160caa26",
+     "fe371d37c340ea55"
+    ],
+    "32": [
+     "2ca568c72ef0332e"
+    ],
+    "48": [
+     "136aa52b0008292a",
+     "2f934392fdc8101a",
+     "622b834cff93f00d",
+     "67d963a6244ea87f",
+     "e3ff499fb09409f2",
+     "eafb710ab158ffc4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "164023cd663092af08ecb06970efd61ca2c40bb3d0870a4d5c581e12a71f9c95",
+   "kind": "structure",
+   "label": "prehistoric/prehistoric/f280/ph-ogv2-amber-resin-totem-boulder",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "048689f06c6958c0",
+     "04a6dba694bc2129",
+     "1b756642398d8ceb",
+     "2246b5c7e1454dea",
+     "53e7de61b0349dad",
+     "5adf4d961a05ff46"
+    ],
+    "24": [
+     "0fbea3c6a3128acf",
+     "17ea0b225a0a8b32",
+     "381783cb113d90ad",
+     "3a564d646a8b1797",
+     "495936caf86e34e6",
+     "5a3bb83848c8bd3a",
+     "c0ee7e4b4bba8358",
+     "caae96e3ba751cb7",
+     "cee7d885e673bbf2",
+     "e650ac4dedba66cf",
+     "efc8b017b0c27e9d",
+     "fd219a7018190b6d"
+    ],
+    "32": [
+     "54752be604612f68",
+     "8ed8a86cf2baf85b",
+     "999594cdae00e8ee",
+     "b73546b329ea4fc5"
+    ],
+    "48": [
+     "2a924855edfec4bb",
+     "393179fc62bca2b1",
+     "872af22497545f8e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "132de4eb48ed728122e8364432cb8b6887730c2dcdf7d082e4916db73f9172fa",
+   "kind": "low_furniture",
+   "label": "prehistoric/prehistoric/f280/ph-ogv2-giant-ribcage-meat-smoker",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "4b8a5530b4723d84",
+     "89b3259807bd013a",
+     "947e917658bb77c4",
+     "a286a4c82eb9dea2",
+     "d6abb35b2170169f",
+     "f2b3050e3c98cf1d"
+    ],
+    "24": [
+     "0030b134d6b8aee0",
+     "0233077abd4f7a80",
+     "06760132deacbea8",
+     "19915e5d27965992",
+     "76dc8ffa1ee12e88",
+     "7b366b6afc875d91",
+     "c5bdd53d70c5e3c9",
+     "d78f82ffac9782e9"
+    ],
+    "32": [
+     "23498cb27f4f5336",
+     "8510979059245c11",
+     "8a2e1f666b6a7972",
+     "93faa9a1d017e84a",
+     "a00240160cc8b514",
+     "ceca70e4b66be24a"
+    ],
+    "48": [
+     "841b087bc138f55d",
+     "fe59a620a85cb228"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "7f24c70bb93a0dcd994c58f35b6cc0747fe48cf96dcf3bf606eb887c5716f28d",
+   "kind": "structure",
+   "label": "prehistoric/prehistoric/f280/ph-ogv2-megalith-dolmen-trilithon",
+   "width": 48,
+   "height": 48,
+   "cells": {
+    "16": [
+     "0981b5ba6b1e4d8b",
+     "14f3a5ff71453eb4",
+     "5e7a16930c6ac277",
+     "69f0bb5591c5ad0a",
+     "741b18a6dc1fc3ca",
+     "934ac94b91673043",
+     "c165f2f5190abb04",
+     "ea27e804ebe3303a",
+     "fb005f82352b3420"
+    ],
+    "24": [
+     "0f65af5aff77c3ab",
+     "bb957f64c54cb020",
+     "e8d13c6dbec9c3b0",
+     "f3f5251b6056efa1"
+    ],
+    "32": [
+     "0641757cd3a5e402",
+     "0db7e87a389a4ccd",
+     "125527f12db99389",
+     "130af88286c760c8",
+     "213b89d65bfccbb6",
+     "24a6379954b95782",
+     "26569e97f5703aaa",
+     "28455a0f365f22e3",
+     "29ee60f0c26407d6",
+     "43c1210292941025",
+     "4fca84fc926ea719",
+     "5ef22a11dece5bef",
+     "785febcbfd733963",
+     "893d4a5ee4f85df1",
+     "954b87c590155d6e",
+     "9d4a394f5ef09abb",
+     "a8c0bf391c636c51",
+     "b38fafdc003a06b1",
+     "b413b761c90b4438",
+     "c5eb13ec848211ba",
+     "c724db62cb7a28ef",
+     "ca1b09f5027622fe",
+     "dae09c13e0c27d73",
+     "f9fb20f2fa10101e"
+    ],
+    "48": [
+     "69abcb16c2405aa4"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "43c9f95f49f8a92e515d175f58f37534e6c9b28741440f8a2ae65437ddf1d1c4",
+   "kind": "low_furniture",
+   "label": "prehistoric/prehistoric/f280/ph-ogv2-hollow-log-war-drum-pair",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "0fc7a4216a8df5a5",
+     "138cf3e71d9907af",
+     "34ac3f83af49855e",
+     "4c5e10a3e5086c1c"
+    ],
+    "24": [
+     "08abf0240b438582",
+     "18e94640e3209f19",
+     "23ae8438c47e93b8",
+     "3a8b9629e8c90136",
+     "44d06587f2942845",
+     "5bd8192489a2b5dc",
+     "6c45b45d94e11e08",
+     "71d4ab983df33dd6",
+     "8618aff4286b1396",
+     "905eb12b91f3e8f2",
+     "983331ab814e6c59",
+     "a0bdb0c6de4bcb4b",
+     "a5bf42e6efe4627b",
+     "a64cb7f1388df9e3",
+     "b5111d931c9773ef",
+     "bab2b807f34821b0",
+     "befc8f7b4999f48c",
+     "c80ee70901feb548",
+     "d209caa08b129c1e",
+     "df4383e56ff0b6b2",
+     "e29463ec00321675",
+     "e823a61414b1a111",
+     "fbca15fa6768c3a5"
+    ],
+    "32": [
+     "0a5002a7681a368f"
+    ],
+    "48": [
+     "55d46edfda4d76db",
+     "7ebfbf083be73fce",
+     "83b044ade910bed5",
+     "8d80da1eb4319474",
+     "b625d41435897eff",
+     "d5b091078e776f4d"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "0bfb947f21aa8ec19cf561679468673786a5bd3b84bebad9bf8f30e0b9f39f81",
+   "kind": "organic",
+   "label": "prehistoric/prehistoric/f280/ph-ogv2-cycad-giant-fern-clump",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "31c9c6258ab29785",
+     "ddaa8e01f10acd57",
+     "ee85825fafee0706",
+     "f2e2d52761e48594"
+    ],
+    "24": [
+     "0eada9878d7363a7",
+     "0f6a09c0d1eb9969",
+     "18258a81cd4ee306",
+     "21886dc83f247fa6",
+     "32cce19eb65f46b4",
+     "356c31e49c62291c",
+     "5a2386e1fb394ac9",
+     "739b79c540dc78f9",
+     "7983733c877a562b",
+     "7e2d99d7da113d14",
+     "828e93efb544f05c",
+     "85a2f35f27569fa2",
+     "8946beb515ccb260",
+     "9207aefdab8fd43a",
+     "96b60aca8390eae2",
+     "987f9ed2fdbeb9d1",
+     "bcf466193d40b565",
+     "c315997543790df8",
+     "ce24172e4b7e2cfe",
+     "d3efe6d871c772ee",
+     "d73979ed1b88b289",
+     "eb61bbe31a04f764",
+     "ed692d4693661c82",
+     "fa576e3ae182ae5b"
+    ],
+    "32": [
+     "78c4fbe9b70a95ef"
+    ],
+    "48": [
+     "01ffd9866b1530a7",
+     "40ce94e581ed4b8e",
+     "671a3df8361bee40",
+     "76bdc2c2a8e87141",
+     "7cda7c9b60672f92",
+     "c7435949448dd391"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "ce301b7d8a664a72ac0c19e26c2b8ab286fb4bd9fa21af962c37db6d0d605c26",
+   "kind": "tall_furniture",
+   "label": "prehistoric/prehistoric/f280/ph-ogv2-bone-spear-shield-rack",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1ba7880240e40f63",
+     "3f02fe81bcfdfa76",
+     "5947cb3081af9eea",
+     "5ce798a1204daab0",
+     "705a71994b8fe030",
+     "ac30df00ca0680db"
+    ],
+    "24": [
+     "12b17fcc13e741f2",
+     "74b28ed9e60f82d8",
+     "820905a78b212134",
+     "9e4022c6714e91d5",
+     "aaed74a9cb190bb1",
+     "b8e9cf87ab596aee",
+     "cd1b2de2645227ef",
+     "e5a918fbffad2847"
+    ],
+    "32": [
+     "06d71b36636e2a2d",
+     "1aff9cdf8f2c06e9",
+     "1f32e664752c020e",
+     "28ed12cdc945e258",
+     "b459f78ae3d9c47f",
+     "ee513bc1c5d91289"
+    ],
+    "48": [
+     "a59ae8651dcc7efc",
+     "abd64311bd4865b3"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "c5e667d003c8a32155f187efdc8b7c22cd39142066bcfe306d2edada8154f39f",
+   "kind": "low_furniture",
+   "label": "prehistoric/prehistoric/f280/ph-ogv2-ochre-pigment-mortar-stones",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "02d7e1994270b011",
+     "7553946417c80869",
+     "caafe31a61dd95de",
+     "d3db26404cdaa952"
+    ],
+    "24": [
+     "08a17f941b47bf2a",
+     "19b7cc2be4974799",
+     "1a3a920318815053",
+     "260221547cd59943",
+     "35032f591075e025",
+     "365365fd882ba11e",
+     "3df75ba0172e3a6d",
+     "63a5d1c64e7e0ad1",
+     "6b5e4f7618b85f4f",
+     "7b37b523d999ae87",
+     "864fc5ac4c03bfe5",
+     "8b7d5ba799677aa5",
+     "8cb0d756b72deb47",
+     "927f3d922d1b3f13",
+     "9993d8c014c5bdc4",
+     "a6cf38f0653aee8b",
+     "b8725d955a6b7f81",
+     "d0f9b7cdabfd8a60",
+     "d8b16accbcdc397f",
+     "dda380661de46b92",
+     "e20d3fb141de6dd2",
+     "f7992140af760697"
+    ],
+    "32": [
+     "b021f267350ca386"
+    ],
+    "48": [
+     "07b0fb515ef5ca33",
+     "21b1582016507bce",
+     "615f253c7e42298f",
+     "b48b3b37568756d0",
+     "c0ebfc17ce3ddc62",
+     "d9323a4c39ad3717"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "10ad6636f651b2a7dcbe4cc1f2019987b898d71818e227408e09c2535d64a014",
+   "kind": "tall_furniture",
+   "label": "prehistoric/prehistoric/f280/ph-ogv2-sabertooth-fang-trophy-post",
+   "width": 16,
+   "height": 32,
+   "cells": {
+    "16": [
+     "99b039541a34dab5",
+     "cca154b235038248"
+    ],
+    "24": [
+     "018f596ef2e8f857",
+     "2df306ab558bec53",
+     "387c667ac7476ab3",
+     "56de4efdd393fec6",
+     "5abb5435b5f0ff7b",
+     "6d106ea3f89862b4",
+     "752b7c8296341699",
+     "7895aeaed1d2b74a",
+     "98463486464dcd1d",
+     "ac24da1677709a23",
+     "bcbd71ead194e2fa",
+     "cbdca73be78a1c8e"
+    ],
+    "32": [
+     "594065fe23b379d6",
+     "d3599b27ff94fc1d",
+     "ec67a31f337126dd"
+    ],
+    "48": [
+     "15a9cf2e3c73973b",
+     "4beb46daa8da7b71",
+     "85369c7a2e9edf65",
+     "9c4f6f76794f94c6",
+     "b5af8462b0e533d9",
+     "c77e7de1ac641a4a"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "965e18e59a87e39c269881d904218e22003ab0fc56d63fecb65b1bed6142d507",
+   "kind": "organic",
+   "label": "prehistoric/prehistoric/f280/ph-ogv2-tar-pit-bubbling-bone-pool",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "1974b7d3e1b2215c",
+     "1f9286d720207a01",
+     "7669f762e13b3c1b",
+     "8f5152e67a0e28eb",
+     "9d498aad4561ee51",
+     "b68bc0d79b11840b"
+    ],
+    "24": [
+     "000c9797ffe8a056",
+     "43fb355cd69b3f0b",
+     "63ace396302df6b6",
+     "699c7fd5dace6872",
+     "7210b87eee1a36df",
+     "d6334eab134efce6"
+    ],
+    "32": [
+     "11cbf911f4eb5a48",
+     "516413ec6f59b0c3",
+     "698fc27ba2604afe",
+     "a87024bac6d4dfd2",
+     "c1a8f249bd1d935b",
+     "edaff6f48e5eb922"
+    ],
+    "48": [
+     "018bb978f4d38ed6",
+     "c81e5bba7e534623"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "31c9f69298a6c747fe33abfa78daf7f4cd2d134fce13583b12d98a5875a69c50",
+   "kind": "container",
+   "label": "prehistoric/prehistoric/f280/ph-ogv2-woven-reed-grain-baskets",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "46e9ed76f3242ecc",
+     "62aa65dedb7bda12",
+     "6a64779285a761a3",
+     "b784db543b2b4999"
+    ],
+    "24": [
+     "064fb5864e697606",
+     "26f19f8def566b2a",
+     "27b57782b9656f2e",
+     "2d3bc94e1bdcbefb",
+     "3a20e3ed9b395fdd",
+     "3c654aceda6b0c8c",
+     "41633f600e5984a1",
+     "5e5a7d26000886b4",
+     "6347e671ebba3410",
+     "7098f3fad35c4f40",
+     "75a61f721075e374",
+     "7d1b8d7f6b6db16c",
+     "947c038c4412a8a9",
+     "9ffeba82cea88890",
+     "b816faac9c0619be",
+     "ba9b7a7b11d8df3d",
+     "bfecc8ba7cb55f81",
+     "e3be43176ed37141",
+     "e3caac5d0a137830",
+     "e4a63826ec81ab21",
+     "eff695c17da36526",
+     "f8dc4875181891b8",
+     "f98f90b7f9fabec9"
+    ],
+    "32": [
+     "78eb52e5bfe3ecc0"
+    ],
+    "48": [
+     "2387d4aab4c7fca9",
+     "487ffdebdf6c3970",
+     "6c6bdb2288ce529e",
+     "8387efae5c9b1443",
+     "ccece3bba05886fc",
+     "e734be15e0441587"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "3c0a124e2abf2ea274221fa6373b02bd709e5f525a4109ae3bc596eba45d84a0",
+   "kind": "structure",
+   "label": "prehistoric/prehistoric/f280/ph-ogv2-dugout-log-canoe-paddles",
+   "width": 48,
+   "height": 32,
+   "cells": {
+    "16": [
+     "07e7de4a7c7a06cb",
+     "07f8ad1138299798",
+     "6459b630516123d9",
+     "839ba88e6619d1cf",
+     "e3dfffebe94b0a15",
+     "f3963a6f44bd4d24"
+    ],
+    "24": [
+     "588f0e1fdf8db9e6",
+     "599639ee9d3e3fab",
+     "695a4c34f91624c4",
+     "89ffc597ec917699",
+     "93f3c605915c9fb7",
+     "bf8f6051ba218bcf"
+    ],
+    "32": [
+     "3cab7817fb6e1780",
+     "91a3d8df7ff66998",
+     "938778670031a2f4",
+     "9b78a30672f7185a",
+     "d571500e84445e25",
+     "dcc50b1c3333deb4"
+    ],
+    "48": [
+     "72564337691a2dde",
+     "a469e1591c91553e"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "23e1b91546cd7872aa62cd0253e48a4a5a079f95f4517f8f49168a74915fd8fe",
+   "kind": "tall_furniture",
+   "label": "prehistoric/prehistoric/f280/ph-ogv2-chieftain-fur-throne-stump",
+   "width": 32,
+   "height": 48,
+   "cells": {
+    "16": [
+     "05ae66154f5fe46b",
+     "1ddd28f3670b3530",
+     "6387144ddce3f9b9",
+     "77e6ad4fe92830d3",
+     "a8f8639f9693bd50",
+     "b6f6169618b743f7"
+    ],
+    "24": [
+     "018cef115166e5bf",
+     "247434c615a9eced",
+     "2c1db70c2da32d2d",
+     "2dac09245a955f8f",
+     "321162e77f651892",
+     "3af800bb93f09318",
+     "72bd147112579f14",
+     "97ffaa7f7ea1a194",
+     "ce45bd4ba7c3ab62",
+     "d9913f1f5d6873ba",
+     "e615965cb46f531c",
+     "ec07de91dab44576"
+    ],
+    "32": [
+     "775e11b286bd7206",
+     "d5afee0dcfacdea2",
+     "db2050695e259c5b",
+     "f853246c1a31c7bf"
+    ],
+    "48": [
+     "88c36ec52a11297a",
+     "9cc0f0487fa78319",
+     "b2c31673d7c41d41"
+    ]
+   }
+  },
+  {
+   "pixelSha256": "372de1879965bc5fdd256e9e7ba4722c1633019391a9975b710fca1d3f9b5e5f",
+   "kind": "container",
+   "label": "prehistoric/prehistoric/f280/ph-ogv2-raw-hide-bone-storage-chest",
+   "width": 32,
+   "height": 32,
+   "cells": {
+    "16": [
+     "227b380f7bedc2a9",
+     "3781ed2d629f2f54",
+     "db66f3205fe012a1",
+     "f6348f64d31e8530"
+    ],
+    "24": [
+     "015909995a7b9ece",
+     "04cfef4b3f9d6b05",
+     "0b480089a39e06a2",
+     "1daab7618f428318",
+     "2dc38e50641c9f4a",
+     "3a55380937d82659",
+     "3e467bfc3b969553",
+     "412d699261980636",
+     "475b240f0e1b4b61",
+     "595fddd6a3895771",
+     "613853fd27d70184",
+     "66d5be089079d72e",
+     "6838c78b1e45ac1a",
+     "6e6b0cebe917545a",
+     "74b1208991605bb2",
+     "756348b201fe252a",
+     "75aa00c052d63da4",
+     "7ceef3999a2d887a",
+     "8126386c0728a445",
+     "83df3b19afe79bac",
+     "934b8e2e9786c2d9",
+     "a386e81097082518",
+     "bc5d7ad635dbe96f",
+     "d64029b382672c8b"
+    ],
+    "32": [
+     "6c684f8ab630b941"
+    ],
+    "48": [
+     "2cf0daf25c9b3eeb",
+     "959a8eb62b906564",
+     "a47edbc3da5adacc",
+     "c8e7696eb21a5162",
+     "dc6f15c102da67a2",
+     "df734600488aad30"
     ]
    }
   }

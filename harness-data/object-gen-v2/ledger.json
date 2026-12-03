@@ -2,8 +2,8 @@
   "schema": "oprn-object-gen-v2-ledger/1",
   "seed": "harness-data/object-gen-v2/seed.json",
   "palette": "harness/object-gen-v2/palettes/fable-city.json",
-  "totalBatches": 58,
-  "totalSprites": 2902,
+  "totalBatches": 61,
+  "totalSprites": 2962,
   "batches": [
     {
       "id": "pcbang-ogv2",
@@ -46955,6 +46955,993 @@
             "assetId": "tex_fantasy-280-t4-dungeon",
             "sheetBlob": "2db1487d1836e3880e7f80fb66b467361316ef60f7b2545ca226a59aa12f1927",
             "kitId": "bd-v8-dng-void-portal-obsidian-gate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fantasy-340-t5-snow",
+      "spec": "tiledata/fantasy-ogv2-280/track5-snow/spec.json",
+      "palette": "../../../harness/object-gen-v2/palettes/snow-north.json",
+      "model": "gemini-4-carbon (thought_level: medium)",
+      "count": 20,
+      "items": [
+        {
+          "id": "sn-ogv2-arctic-expedition-pack-sled",
+          "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-arctic-expedition-pack-sled.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "6f4f32a62356294f7bd074fa58139058838d1aecbd11b9b2dd43b7653e7ff236",
+          "fileSha256": "220ab8fa294da1ab1317cce7d688957ad2b957eb6c5fce8f96963b554fcdad22",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w16_sn_arctic_dwarven.py",
+          "promptBrief": "방수 천막과 밧줄 등잔 곡괭이를 단단히 묶은 설원 탐사 짐썰매",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t5-snow",
+            "assetId": "tex_fantasy-340-t5-snow",
+            "sheetBlob": "b7d243aa50e6230ccc9c8f1255b3867c4184809ff9eb3fd6dba612f3aaf282fc",
+            "kitId": "sn-ogv2-arctic-expedition-pack-sled"
+          }
+        },
+        {
+          "id": "sn-ogv2-aurora-mana-prism-cluster",
+          "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-aurora-mana-prism-cluster.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "6b127b654a527036b4ce93e6845c6521f1c593f124120e4b25784eccb1699db2",
+          "fileSha256": "9663d189e8718d5bc74adfad3f05e134022f73aac38b88d1250c2b2514e9149e",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w16_sn_arctic_dwarven.py",
+          "promptBrief": "눈밭 바위 위로 청록과 보랏빛 오로라 광채가 솟아난 마석 군락",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t5-snow",
+            "assetId": "tex_fantasy-340-t5-snow",
+            "sheetBlob": "b7d243aa50e6230ccc9c8f1255b3867c4184809ff9eb3fd6dba612f3aaf282fc",
+            "kitId": "sn-ogv2-aurora-mana-prism-cluster"
+          }
+        },
+        {
+          "id": "sn-ogv2-boiling-stew-iron-cauldron",
+          "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-boiling-stew-iron-cauldron.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "e1c7ad03c944153fa161b73fdfea8c78afd750a6225a03459064f125f545b356",
+          "fileSha256": "a705a3bf2fa10ffd3d6076d91f05b2f035daf90542def1c7d7c544ecfac5d7a0",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w16_sn_arctic_dwarven.py",
+          "promptBrief": "눈밭 돌 화덕 위 삼각대에 걸려 진한 고기 스튜가 끓는 무쇠 가마솥",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t5-snow",
+            "assetId": "tex_fantasy-340-t5-snow",
+            "sheetBlob": "b7d243aa50e6230ccc9c8f1255b3867c4184809ff9eb3fd6dba612f3aaf282fc",
+            "kitId": "sn-ogv2-boiling-stew-iron-cauldron"
+          }
+        },
+        {
+          "id": "sn-ogv2-dwarven-coal-brazier-tripod",
+          "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-dwarven-coal-brazier-tripod.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "f6aa5830a817402c460de3a58453258bab51482e5bb3b661cd0d81b703c580d6",
+          "fileSha256": "ff82e1df5b5de5c4fec78390b758b388d348db8290dfc6559f85d84c094c0c58",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w16_sn_arctic_dwarven.py",
+          "promptBrief": "주홍빛 석탄 불꽃이 타오르는 눈 덮인 드워프 무쇠 삼각 화로",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t5-snow",
+            "assetId": "tex_fantasy-340-t5-snow",
+            "sheetBlob": "b7d243aa50e6230ccc9c8f1255b3867c4184809ff9eb3fd6dba612f3aaf282fc",
+            "kitId": "sn-ogv2-dwarven-coal-brazier-tripod"
+          }
+        },
+        {
+          "id": "sn-ogv2-dwarven-frost-anvil-forge",
+          "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-dwarven-frost-anvil-forge.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "8aa8c0fff65fd2479e27db51c32f6b30d578ef03e0de60af46283cf0b9d6458f",
+          "fileSha256": "6316eb5643ebcdcca4bbc685b86e02a62e17b54f9d8aa9332be8d4b13d5363de",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w16_sn_arctic_dwarven.py",
+          "promptBrief": "청록 룬 문양 모루와 달궈진 강철괴 나무 물통을 갖춘 북방 야외 단조대",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t5-snow",
+            "assetId": "tex_fantasy-340-t5-snow",
+            "sheetBlob": "b7d243aa50e6230ccc9c8f1255b3867c4184809ff9eb3fd6dba612f3aaf282fc",
+            "kitId": "sn-ogv2-dwarven-frost-anvil-forge"
+          }
+        },
+        {
+          "id": "sn-ogv2-frost-rune-standing-menhir",
+          "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-frost-rune-standing-menhir.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "73bb67936724986444d302ac458b4e75318b28e86398746f1ab5e82bacaa01f5",
+          "fileSha256": "56d79655f09e1708b2f64cc0bc805d2a16aba47c6f4b1cbfa917f9aeac6adbc2",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w16_sn_arctic_dwarven.py",
+          "promptBrief": "서리 룬 문양이 푸르게 빛나는 눈 덮인 북방 거석 비석",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t5-snow",
+            "assetId": "tex_fantasy-340-t5-snow",
+            "sheetBlob": "b7d243aa50e6230ccc9c8f1255b3867c4184809ff9eb3fd6dba612f3aaf282fc",
+            "kitId": "sn-ogv2-frost-rune-standing-menhir"
+          }
+        },
+        {
+          "id": "sn-ogv2-frozen-hero-shield-statue",
+          "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-frozen-hero-shield-statue.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "1b457bb890513eff456574e0ffce25d19396649ef13aad07c3d054c1c3647dfa",
+          "fileSha256": "ded3687252c12051e8ef7af2813ce4d61fbcc8053eeb1ae141eb2d3aa19af60c",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w16_sn_arctic_dwarven.py",
+          "promptBrief": "투명한 푸른 빙결 수정 속에 고대 전사의 검과 방패가 얼어붙은 동상",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t5-snow",
+            "assetId": "tex_fantasy-340-t5-snow",
+            "sheetBlob": "b7d243aa50e6230ccc9c8f1255b3867c4184809ff9eb3fd6dba612f3aaf282fc",
+            "kitId": "sn-ogv2-frozen-hero-shield-statue"
+          }
+        },
+        {
+          "id": "sn-ogv2-hot-spring-cedar-footbath",
+          "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-hot-spring-cedar-footbath.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "e15ab2ff428160adb9c2a364c6d04853b986f1d0e7040c85c87642531cd4f189",
+          "fileSha256": "2c05e2b1d6dd4b0732b1ce6927dba24114ca0566499c57199a70da7fd0f0e1f4",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w16_sn_arctic_dwarven.py",
+          "promptBrief": "하얀 김이 피어오르는 옥빛 온천수와 눈 쌓인 삼나무 족욕 수조",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t5-snow",
+            "assetId": "tex_fantasy-340-t5-snow",
+            "sheetBlob": "b7d243aa50e6230ccc9c8f1255b3867c4184809ff9eb3fd6dba612f3aaf282fc",
+            "kitId": "sn-ogv2-hot-spring-cedar-footbath"
+          }
+        },
+        {
+          "id": "sn-ogv2-ice-carved-griffin-pedestal",
+          "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-ice-carved-griffin-pedestal.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "5225dec4a15356d86b2ec88b726239c555feb055bb607d4dde659f84950ab2a2",
+          "fileSha256": "7d16d338df896ee23ec23cc234cc2687843c333b6977c536e95bb329884ec493",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w16_sn_arctic_dwarven.py",
+          "promptBrief": "반투명 하늘빛 통얼음을 깎아 날개 편 그리핀을 조각한 빙하 석대",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t5-snow",
+            "assetId": "tex_fantasy-340-t5-snow",
+            "sheetBlob": "b7d243aa50e6230ccc9c8f1255b3867c4184809ff9eb3fd6dba612f3aaf282fc",
+            "kitId": "sn-ogv2-ice-carved-griffin-pedestal"
+          }
+        },
+        {
+          "id": "sn-ogv2-ice-fishing-auger-hole-camp",
+          "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-ice-fishing-auger-hole-camp.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "195d9358fa43e571b5d3f550220d54a146e40314678f40b429409c5f54dcec56",
+          "fileSha256": "01e1e63cd08aa77f11022a1ab99d06bcc5be91da8a91fea655813251be47938f",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w16_sn_arctic_dwarven.py",
+          "promptBrief": "둥근 얼음 낚시 구멍 옆에 나무 의자와 어망 생선 바구니를 둔 낚시터",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t5-snow",
+            "assetId": "tex_fantasy-340-t5-snow",
+            "sheetBlob": "b7d243aa50e6230ccc9c8f1255b3867c4184809ff9eb3fd6dba612f3aaf282fc",
+            "kitId": "sn-ogv2-ice-fishing-auger-hole-camp"
+          }
+        },
+        {
+          "id": "sn-ogv2-ironbound-frost-supply-chest",
+          "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-ironbound-frost-supply-chest.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "123b672933ef07df4adfd159b156651c9f7313fcd1185c730b6345581df18da1",
+          "fileSha256": "df13cb73e44db31e7c598d0d140b2129526d91f918f93d31e4f2b1e0f87027d9",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w16_sn_arctic_dwarven.py",
+          "promptBrief": "고드름과 흰 눈이 얹힌 무쇠 징 장식 북방 보급 보물상자",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t5-snow",
+            "assetId": "tex_fantasy-340-t5-snow",
+            "sheetBlob": "b7d243aa50e6230ccc9c8f1255b3867c4184809ff9eb3fd6dba612f3aaf282fc",
+            "kitId": "sn-ogv2-ironbound-frost-supply-chest"
+          }
+        },
+        {
+          "id": "sn-ogv2-mammoth-ivory-horn-rack",
+          "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-mammoth-ivory-horn-rack.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "cbe1a7a64d253247f9eba7e0d029a2d3ddf5fca1a55ab6ce5174fc78ef190768",
+          "fileSha256": "355159b6a0548226ac6f38e524a774c7a8e17a57ed994f71b15ec7f53b596fc6",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w16_sn_arctic_dwarven.py",
+          "promptBrief": "거대 뿔피리와 서리 도끼 모피 망토를 건 참나무 무구 거치대",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t5-snow",
+            "assetId": "tex_fantasy-340-t5-snow",
+            "sheetBlob": "b7d243aa50e6230ccc9c8f1255b3867c4184809ff9eb3fd6dba612f3aaf282fc",
+            "kitId": "sn-ogv2-mammoth-ivory-horn-rack"
+          }
+        },
+        {
+          "id": "sn-ogv2-mead-oak-barrel-tap-sled",
+          "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-mead-oak-barrel-tap-sled.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "8a887d4362551b07fbfa14705a083abc18952b8e7f8a8817211ae03eb92b7fb3",
+          "fileSha256": "ff6a9d4b06778810b4b6af311ea8b145c541a58e2b0f93a3e9f3e769b6361c7a",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w16_sn_arctic_dwarven.py",
+          "promptBrief": "눈썰매 나무 틀 위에 놋쇠 꼭지 벌꿀술 오크통 세 개를 얹은 주류 수레",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t5-snow",
+            "assetId": "tex_fantasy-340-t5-snow",
+            "sheetBlob": "b7d243aa50e6230ccc9c8f1255b3867c4184809ff9eb3fd6dba612f3aaf282fc",
+            "kitId": "sn-ogv2-mead-oak-barrel-tap-sled"
+          }
+        },
+        {
+          "id": "sn-ogv2-polar-bear-pelt-chieftain-seat",
+          "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-polar-bear-pelt-chieftain-seat.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "165e39335dd712ccb0c5d26a53ea4a8a70d05a6af14d2d970d1ee99e8c8cbb77",
+          "fileSha256": "2ead698c8a04c94725e5cf2d75647540df0038c6240678759f07a29ebdd89260",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w16_sn_arctic_dwarven.py",
+          "promptBrief": "흰 곰 모피와 사슴 뿔 등받이를 장식한 북방 족장 통나무 의자",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t5-snow",
+            "assetId": "tex_fantasy-340-t5-snow",
+            "sheetBlob": "b7d243aa50e6230ccc9c8f1255b3867c4184809ff9eb3fd6dba612f3aaf282fc",
+            "kitId": "sn-ogv2-polar-bear-pelt-chieftain-seat"
+          }
+        },
+        {
+          "id": "sn-ogv2-reindeer-fodder-hay-manger",
+          "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-reindeer-fodder-hay-manger.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "4d374553fc7fc5e2c76f8d552de9e3d2dd34eef966656e00e331dddf2cd72b3e",
+          "fileSha256": "c02acabc2d902528bbe049159cb6ee568222261e1e98a9df29624911498ac8aa",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w16_sn_arctic_dwarven.py",
+          "promptBrief": "눈 쌓인 통나무 지붕 아래 노란 건초와 물통을 채운 순록 여물통",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t5-snow",
+            "assetId": "tex_fantasy-340-t5-snow",
+            "sheetBlob": "b7d243aa50e6230ccc9c8f1255b3867c4184809ff9eb3fd6dba612f3aaf282fc",
+            "kitId": "sn-ogv2-reindeer-fodder-hay-manger"
+          }
+        },
+        {
+          "id": "sn-ogv2-smoked-salmon-drying-rack",
+          "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-smoked-salmon-drying-rack.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "24a9ff926790dcd5b3c6246a67afb868bd18ac6a086a56955817fa3637079837",
+          "fileSha256": "76f63a4a2c18e1e30d7a11d86838eeb87494da7f29278c7177f347634827a444",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w16_sn_arctic_dwarven.py",
+          "promptBrief": "눈 쌓인 통나무 가로대에 붉은 연어와 북방 건어물을 매단 훈제 덕장",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t5-snow",
+            "assetId": "tex_fantasy-340-t5-snow",
+            "sheetBlob": "b7d243aa50e6230ccc9c8f1255b3867c4184809ff9eb3fd6dba612f3aaf282fc",
+            "kitId": "sn-ogv2-smoked-salmon-drying-rack"
+          }
+        },
+        {
+          "id": "sn-ogv2-snow-pine-lantern-waypost",
+          "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-snow-pine-lantern-waypost.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "0941018c7b6b95ec65af6470c3ed304b55c48948acae698e382ddf53b66bb93e",
+          "fileSha256": "b657185604096643db47f77382e654405508d42e659b9c6819ae873b8f8f84a0",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w16_sn_arctic_dwarven.py",
+          "promptBrief": "흰 눈이 소복한 가문비나무 기둥에 주황빛 철제 등불을 매단 설원 이정표",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t5-snow",
+            "assetId": "tex_fantasy-340-t5-snow",
+            "sheetBlob": "b7d243aa50e6230ccc9c8f1255b3867c4184809ff9eb3fd6dba612f3aaf282fc",
+            "kitId": "sn-ogv2-snow-pine-lantern-waypost"
+          }
+        },
+        {
+          "id": "sn-ogv2-snowbound-firewood-axe-shed",
+          "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-snowbound-firewood-axe-shed.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "87ab3675ea5edc48aab43ec85bf8f8753154f11e5cb7db6af59517b8b90c3f91",
+          "fileSha256": "653aaf6f19f27251d39b3d6a4044e626cced2305518165be32232898eabc4c3d",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w16_sn_arctic_dwarven.py",
+          "promptBrief": "눈 덮인 경사 지붕 아래 자작나무 장작더미와 도끼 그루터기를 둔 장작간",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t5-snow",
+            "assetId": "tex_fantasy-340-t5-snow",
+            "sheetBlob": "b7d243aa50e6230ccc9c8f1255b3867c4184809ff9eb3fd6dba612f3aaf282fc",
+            "kitId": "sn-ogv2-snowbound-firewood-axe-shed"
+          }
+        },
+        {
+          "id": "sn-ogv2-viking-carved-oath-arch",
+          "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-viking-carved-oath-arch.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "d12b13751d244241b0af84be6770c46848458479d28c222a50e933b3b1267bfb",
+          "fileSha256": "423efeb3a04cb8e659e1f6c4473464e26655199234ddf8323f45748ea7be14a6",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w16_sn_arctic_dwarven.py",
+          "promptBrief": "붉은 매듭 문양 통나무 기둥과 눈 덮인 들보를 얹은 북방 맹세 아치문",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t5-snow",
+            "assetId": "tex_fantasy-340-t5-snow",
+            "sheetBlob": "b7d243aa50e6230ccc9c8f1255b3867c4184809ff9eb3fd6dba612f3aaf282fc",
+            "kitId": "sn-ogv2-viking-carved-oath-arch"
+          }
+        },
+        {
+          "id": "sn-ogv2-viking-dragon-prow-shrine",
+          "png": "tiledata/fantasy-ogv2-280/track5-snow/pieces/sn-ogv2-viking-dragon-prow-shrine.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "fbd0627d8036b8438bdb77d01db93e07aefdabd5dbc988cf2cf3dde3d4dd70c8",
+          "fileSha256": "b67cb206c09a7701badb1baab6bfb43e18875981fd4bd7a26be1541df957fe3d",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w16_sn_arctic_dwarven.py",
+          "promptBrief": "눈 쌓인 목조 기단 위 붉은 방패와 용머리 뱃머리를 세운 북방 제단",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t5-snow",
+            "assetId": "tex_fantasy-340-t5-snow",
+            "sheetBlob": "b7d243aa50e6230ccc9c8f1255b3867c4184809ff9eb3fd6dba612f3aaf282fc",
+            "kitId": "sn-ogv2-viking-dragon-prow-shrine"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fantasy-340-t6-sky",
+      "spec": "tiledata/fantasy-ogv2-280/track6-sky/spec.json",
+      "palette": "../../../harness/object-gen-v2/palettes/sky-island.json",
+      "model": "gemini-4-carbon (thought_level: medium)",
+      "count": 20,
+      "items": [
+        {
+          "id": "si-ogv2-aether-compass-pedestal",
+          "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-aether-compass-pedestal.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "e4b282d9ce467384b7fa1e4ecfa896244d81eb0fa7d384d20f79a2aee97045b7",
+          "fileSha256": "8403fb07212fdb879eacaaa3919868fed98e74c6356a420fb987a1d793b2730e",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w17_si_aether_sanctuary.py",
+          "promptBrief": "백대리석 팔각 석대 위에 황금 링과 하늘빛 마석이 회전하는 천공 나침반",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t6-sky",
+            "assetId": "tex_fantasy-340-t6-sky",
+            "sheetBlob": "aff5d09fc330bed292772268855e0128c63338e135cf3e9649a563b2c9a87628",
+            "kitId": "si-ogv2-aether-compass-pedestal"
+          }
+        },
+        {
+          "id": "si-ogv2-aether-lantern-brazier-pair",
+          "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-aether-lantern-brazier-pair.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "0f88255bfb654fabfc19971e6f95129f078d689cac8e70d90d12b7c90ebb9526",
+          "fileSha256": "56c52818459418b91ed1ba22ed958609439ff1993bb644650158309f55f61971",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w17_si_aether_sanctuary.py",
+          "promptBrief": "백대리석 잔 받침 위에서 청백색 에테르 불꽃이 타오르는 성화 화로",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t6-sky",
+            "assetId": "tex_fantasy-340-t6-sky",
+            "sheetBlob": "aff5d09fc330bed292772268855e0128c63338e135cf3e9649a563b2c9a87628",
+            "kitId": "si-ogv2-aether-lantern-brazier-pair"
+          }
+        },
+        {
+          "id": "si-ogv2-airship-propeller-engine-rig",
+          "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-airship-propeller-engine-rig.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "b9a14a6461861ccfd0c7a96cc50c32bd426063ea9c7994c743604488905e928a",
+          "fileSha256": "43af47db9bdf6282c06f68e9f29e54ed5cc7c89fe669d58001d725a2e733f2ea",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w17_si_aether_sanctuary.py",
+          "promptBrief": "나무 거치대 위에 황동 날개 프로펠러와 에테르 실린더를 얹은 정비 엔진",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t6-sky",
+            "assetId": "tex_fantasy-340-t6-sky",
+            "sheetBlob": "aff5d09fc330bed292772268855e0128c63338e135cf3e9649a563b2c9a87628",
+            "kitId": "si-ogv2-airship-propeller-engine-rig"
+          }
+        },
+        {
+          "id": "si-ogv2-ancient-sky-tablet-lectern",
+          "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-ancient-sky-tablet-lectern.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "a91742591f169238f90f915fd6e6a8af0ddb7efe19d02bd013eca798e3240241",
+          "fileSha256": "0473e477473cc32ef814fd18e0deec78aaa7bcfa9dcfcb737cef249401317bbf",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w17_si_aether_sanctuary.py",
+          "promptBrief": "날개 부조 대리석 독서대 위에 황금 문양 석판을 펼쳐 둔 천공 기록대",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t6-sky",
+            "assetId": "tex_fantasy-340-t6-sky",
+            "sheetBlob": "aff5d09fc330bed292772268855e0128c63338e135cf3e9649a563b2c9a87628",
+            "kitId": "si-ogv2-ancient-sky-tablet-lectern"
+          }
+        },
+        {
+          "id": "si-ogv2-astral-sundial-mosaic-plinth",
+          "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-astral-sundial-mosaic-plinth.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "553a23190201ad8e9aaf21cc6db1c0f07afa5e546339ca9b656c980614968353",
+          "fileSha256": "e37d483f0da499351eb960ca65a54cb1bbfc8346f3444c33e008f933c263b2cb",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w17_si_aether_sanctuary.py",
+          "promptBrief": "황금 바늘과 푸른 별자리 눈금 원판을 올린 천공 해시계 석대",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t6-sky",
+            "assetId": "tex_fantasy-340-t6-sky",
+            "sheetBlob": "aff5d09fc330bed292772268855e0128c63338e135cf3e9649a563b2c9a87628",
+            "kitId": "si-ogv2-astral-sundial-mosaic-plinth"
+          }
+        },
+        {
+          "id": "si-ogv2-celestial-armillary-orrery",
+          "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-celestial-armillary-orrery.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "b36adc1c3451babe5267aa6882a71b8a30383d280d9846b6ffae708b0f2fe2a8",
+          "fileSha256": "fa675b178864248e076c0e678a1e6f36b81e0d8f81e81055a49b9c50d048e13f",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w17_si_aether_sanctuary.py",
+          "promptBrief": "대리석 원형 단상 위 세 겹의 황동 궤도 고리와 푸른 에테르 구체 천구의",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t6-sky",
+            "assetId": "tex_fantasy-340-t6-sky",
+            "sheetBlob": "aff5d09fc330bed292772268855e0128c63338e135cf3e9649a563b2c9a87628",
+            "kitId": "si-ogv2-celestial-armillary-orrery"
+          }
+        },
+        {
+          "id": "si-ogv2-cloud-cascade-marble-basin",
+          "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-cloud-cascade-marble-basin.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "bfa8a7696217ca468a63356858a1a6db9f12e826bd8a8def14e7df51fc2e9490",
+          "fileSha256": "e4d3940a99f307ec9dbf79bbeb37d20b63379023ba42cb3152ee0ecf25a721d1",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w17_si_aether_sanctuary.py",
+          "promptBrief": "하얀 백대리석 이단 수반에서 맑은 하늘빛 물줄기와 구름 안개가 흐르는 분수",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t6-sky",
+            "assetId": "tex_fantasy-340-t6-sky",
+            "sheetBlob": "aff5d09fc330bed292772268855e0128c63338e135cf3e9649a563b2c9a87628",
+            "kitId": "si-ogv2-cloud-cascade-marble-basin"
+          }
+        },
+        {
+          "id": "si-ogv2-cloudberry-nectar-market-cart",
+          "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-cloudberry-nectar-market-cart.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "f085b4118fe7de166d7adfd8668b40596cfed229b17d1714fe9e36e3d7a59005",
+          "fileSha256": "26b25a574b8bf86c7dd62a53962d79110751f218bc83e1ca17d2984908610113",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w17_si_aether_sanctuary.py",
+          "promptBrief": "하늘빛 차양 수레 위에 구름열매 바구니와 황금 주전자를 진열한 다과 수레",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t6-sky",
+            "assetId": "tex_fantasy-340-t6-sky",
+            "sheetBlob": "aff5d09fc330bed292772268855e0128c63338e135cf3e9649a563b2c9a87628",
+            "kitId": "si-ogv2-cloudberry-nectar-market-cart"
+          }
+        },
+        {
+          "id": "si-ogv2-feather-crest-wayfinder-post",
+          "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-feather-crest-wayfinder-post.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "5979165654b836caf3b5f512b01cc2fbf43b1e174b62fd0e1e1b01496cb82e64",
+          "fileSha256": "0ef68f85ba64256e9a1050ab9a387d04d772c5cd7afe8b4912fc0e863c757557",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w17_si_aether_sanctuary.py",
+          "promptBrief": "흰 날개 장식과 하늘빛 수정 등불이 매달린 백대리석 항로 이정표",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t6-sky",
+            "assetId": "tex_fantasy-340-t6-sky",
+            "sheetBlob": "aff5d09fc330bed292772268855e0128c63338e135cf3e9649a563b2c9a87628",
+            "kitId": "si-ogv2-feather-crest-wayfinder-post"
+          }
+        },
+        {
+          "id": "si-ogv2-gilded-wing-treasure-coffer",
+          "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-gilded-wing-treasure-coffer.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "6d579a4cbe7c259420f447e302e5aa4d3a83fdecb222c5190d0bbb4a71c69b1c",
+          "fileSha256": "e6e944fc26cbe73360ce38a5f4440308007361e3ecd49db75b898937622f13e7",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w17_si_aether_sanctuary.py",
+          "promptBrief": "백은색 몸체에 황금 날개 장식과 청옥 자물쇠를 단 천공 보물함",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t6-sky",
+            "assetId": "tex_fantasy-340-t6-sky",
+            "sheetBlob": "aff5d09fc330bed292772268855e0128c63338e135cf3e9649a563b2c9a87628",
+            "kitId": "si-ogv2-gilded-wing-treasure-coffer"
+          }
+        },
+        {
+          "id": "si-ogv2-golden-archway-cloud-trellis",
+          "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-golden-archway-cloud-trellis.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "c5d29811d061bfcc3cb56c41bb21e50c0fd37eaed248dbfb5c5beba51410f6c7",
+          "fileSha256": "0aa33de3d50c44b2870db80799c58f775ffa0a7ff0d59594e37d886af01bd371",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w17_si_aether_sanctuary.py",
+          "promptBrief": "금장 코린트식 쌍기둥과 푸른 하늘꽃 덩굴이 얽힌 천공 회랑 아치문",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t6-sky",
+            "assetId": "tex_fantasy-340-t6-sky",
+            "sheetBlob": "aff5d09fc330bed292772268855e0128c63338e135cf3e9649a563b2c9a87628",
+            "kitId": "si-ogv2-golden-archway-cloud-trellis"
+          }
+        },
+        {
+          "id": "si-ogv2-griffin-roost-perch-stand",
+          "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-griffin-roost-perch-stand.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "41a98e8e8adeed6a0927387eb1a074d5bf4765977e247a5537596e0def004330",
+          "fileSha256": "cb97a0c3732dc5488c72e40b072bb4757b0800029992a7fed2b0c0139b10ca73",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w17_si_aether_sanctuary.py",
+          "promptBrief": "황금 횃대와 가죽 안장 깃털 둥지를 갖춘 하늘섬 그리핀 계류대",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t6-sky",
+            "assetId": "tex_fantasy-340-t6-sky",
+            "sheetBlob": "aff5d09fc330bed292772268855e0128c63338e135cf3e9649a563b2c9a87628",
+            "kitId": "si-ogv2-griffin-roost-perch-stand"
+          }
+        },
+        {
+          "id": "si-ogv2-levitating-mana-crystal-spire",
+          "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-levitating-mana-crystal-spire.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "f5c09b705f4e1284f4639efe30428d0894711358b0d420ba26ab52cbb108b0e0",
+          "fileSha256": "3a17bd9aabaa75aa809ab74af0d4d9bdcdb18aee650db85e59f352ba1da60973",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w17_si_aether_sanctuary.py",
+          "promptBrief": "금테 대리석 받침 위로 공중에 떠서 하늘빛 광채를 뿜는 부유 마석 기둥",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t6-sky",
+            "assetId": "tex_fantasy-340-t6-sky",
+            "sheetBlob": "aff5d09fc330bed292772268855e0128c63338e135cf3e9649a563b2c9a87628",
+            "kitId": "si-ogv2-levitating-mana-crystal-spire"
+          }
+        },
+        {
+          "id": "si-ogv2-skyfarer-cargo-parachute-crates",
+          "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-skyfarer-cargo-parachute-crates.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "ca62afc31ad3eaaca3fbae0675cec2d98102c311d5fd2f61901e66efa661d1ac",
+          "fileSha256": "7f3c4ae7ef8e7b6884467f37671c47dde49ea30c70ebf0fec03264bfe5b409fa",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w17_si_aether_sanctuary.py",
+          "promptBrief": "접힌 흰 낙하산 천과 황동 자물쇠 보급 상자 에테르 통을 묶은 화물 더미",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t6-sky",
+            "assetId": "tex_fantasy-340-t6-sky",
+            "sheetBlob": "aff5d09fc330bed292772268855e0128c63338e135cf3e9649a563b2c9a87628",
+            "kitId": "si-ogv2-skyfarer-cargo-parachute-crates"
+          }
+        },
+        {
+          "id": "si-ogv2-skyship-brass-mooring-post",
+          "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-skyship-brass-mooring-post.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "55b789479e140de0ed990bd422cf0b7bc129cb4d9d27440b0c77341e661c8fcb",
+          "fileSha256": "e6beb9684bffbd3acedb3b1a56f7304c292f8433cc923764a918664cc8063782",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w17_si_aether_sanctuary.py",
+          "promptBrief": "금장 백석 기단 위에 굵은 마법 밧줄과 고리를 감은 비공정 계류 기둥",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t6-sky",
+            "assetId": "tex_fantasy-340-t6-sky",
+            "sheetBlob": "aff5d09fc330bed292772268855e0128c63338e135cf3e9649a563b2c9a87628",
+            "kitId": "si-ogv2-skyship-brass-mooring-post"
+          }
+        },
+        {
+          "id": "si-ogv2-starlight-mosaic-round-seal",
+          "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-starlight-mosaic-round-seal.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "c7aec4d5931b3e814c9316b5a698f83587afc26062cc52f93b79ec603b536599",
+          "fileSha256": "e8e446fca0f27c75d1864aa9ea7ebe57023731a7507409bf71e6f7a834d1f953",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w17_si_aether_sanctuary.py",
+          "promptBrief": "백대리석과 황금 팔각 별 문양 청옥 타일을 정교하게 맞춘 천공 광장 바닥 문장",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t6-sky",
+            "assetId": "tex_fantasy-340-t6-sky",
+            "sheetBlob": "aff5d09fc330bed292772268855e0128c63338e135cf3e9649a563b2c9a87628",
+            "kitId": "si-ogv2-starlight-mosaic-round-seal"
+          }
+        },
+        {
+          "id": "si-ogv2-sunlit-marble-colonnette-bench",
+          "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-sunlit-marble-colonnette-bench.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "d30695b0f3bea27441b2846fe3ebf3b150be4e8371d012020f897918b1d4e777",
+          "fileSha256": "06fe7f2158d4d6b4d0fc3db5ea81a496141ee648e82b53359257803126866c12",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w17_si_aether_sanctuary.py",
+          "promptBrief": "금빛 덩굴 부조를 새긴 반원형 백대리석 정원 벤치와 화분 쌍",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t6-sky",
+            "assetId": "tex_fantasy-340-t6-sky",
+            "sheetBlob": "aff5d09fc330bed292772268855e0128c63338e135cf3e9649a563b2c9a87628",
+            "kitId": "si-ogv2-sunlit-marble-colonnette-bench"
+          }
+        },
+        {
+          "id": "si-ogv2-wind-chime-golden-harp",
+          "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-wind-chime-golden-harp.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "a9369c8f6cc55f6dfcce8fb560c37b4bea92ad2a88c69310a58aea28a280328a",
+          "fileSha256": "ae77f186f4ea6ed8844bdee667c1e8b46073a2c904a837edf7a8e3cf5bf30717",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w17_si_aether_sanctuary.py",
+          "promptBrief": "날개 조각 백석 프레임에 황금 현이 달린 바람의 공명 하프",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t6-sky",
+            "assetId": "tex_fantasy-340-t6-sky",
+            "sheetBlob": "aff5d09fc330bed292772268855e0128c63338e135cf3e9649a563b2c9a87628",
+            "kitId": "si-ogv2-wind-chime-golden-harp"
+          }
+        },
+        {
+          "id": "si-ogv2-wind-vane-anemometer-tower",
+          "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-wind-vane-anemometer-tower.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "8ce284dc7a642851de80cf0ce973a693282a6998ef912579bcb233c06933060f",
+          "fileSha256": "80c4a9022ceb2aabc6a8d2c0f77cf492aef589affade2bedf3b7d462126442a8",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w17_si_aether_sanctuary.py",
+          "promptBrief": "황동 풍배와 방향 날개가 회전하는 대리석 기상 풍속 관측탑",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t6-sky",
+            "assetId": "tex_fantasy-340-t6-sky",
+            "sheetBlob": "aff5d09fc330bed292772268855e0128c63338e135cf3e9649a563b2c9a87628",
+            "kitId": "si-ogv2-wind-vane-anemometer-tower"
+          }
+        },
+        {
+          "id": "si-ogv2-winged-valkyrie-marble-statue",
+          "png": "tiledata/fantasy-ogv2-280/track6-sky/pieces/si-ogv2-winged-valkyrie-marble-statue.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "09cf8e49c53c5cddacfa83f28aa9c9315119233443a1c25ba6c7ee2354b58af2",
+          "fileSha256": "8afb5ac6070984f56b22d71333b3ef94349fcdefc53df23e2d2833567c9124a1",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w17_si_aether_sanctuary.py",
+          "promptBrief": "금빛 창을 든 날개 달린 천공 수호여신 백대리석 조각상과 꽃 기단",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t6-sky",
+            "assetId": "tex_fantasy-340-t6-sky",
+            "sheetBlob": "aff5d09fc330bed292772268855e0128c63338e135cf3e9649a563b2c9a87628",
+            "kitId": "si-ogv2-winged-valkyrie-marble-statue"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fantasy-340-t7-prehistoric",
+      "spec": "tiledata/fantasy-ogv2-280/track7-prehistoric/spec.json",
+      "palette": "../../../harness/object-gen-v2/palettes/prehistoric.json",
+      "model": "gemini-4-carbon (thought_level: medium)",
+      "count": 20,
+      "items": [
+        {
+          "id": "ph-ogv2-amber-resin-totem-boulder",
+          "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-amber-resin-totem-boulder.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "164023cd663092af08ecb06970efd61ca2c40bb3d0870a4d5c581e12a71f9c95",
+          "fileSha256": "d72f800e4057fff7046408853a614b96d4974b7bbc8cb20d302b4dbe4dbc8e6b",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w18_ph_primal_megalith.py",
+          "promptBrief": "고대 곤충이 갇힌 황금빛 호박 결정 덩어리가 박힌 이끼 낀 정글 바위",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t7-prehistoric",
+            "assetId": "tex_fantasy-340-t7-prehistoric",
+            "sheetBlob": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
+            "kitId": "ph-ogv2-amber-resin-totem-boulder"
+          }
+        },
+        {
+          "id": "ph-ogv2-bone-spear-shield-rack",
+          "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-bone-spear-shield-rack.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "ce301b7d8a664a72ac0c19e26c2b8ab286fb4bd9fa21af962c37db6d0d605c26",
+          "fileSha256": "51208dce7a5cb9731d2493d7bdcb1eaacf3ddc39410de7e017878ec93dccb15e",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w18_ph_primal_megalith.py",
+          "promptBrief": "통나무 가로대에 흑요석 창과 거북 등껍질 방패 돌도끼를 세운 원시 무구대",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t7-prehistoric",
+            "assetId": "tex_fantasy-340-t7-prehistoric",
+            "sheetBlob": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
+            "kitId": "ph-ogv2-bone-spear-shield-rack"
+          }
+        },
+        {
+          "id": "ph-ogv2-chieftain-fur-throne-stump",
+          "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-chieftain-fur-throne-stump.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "23e1b91546cd7872aa62cd0253e48a4a5a079f95f4517f8f49168a74915fd8fe",
+          "fileSha256": "a3a7ece7dfb55521828efb4d98e5a51dd6e522b69bab9129539c043e409a1d12",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w18_ph_primal_megalith.py",
+          "promptBrief": "거대 고목 그루터기 위에 호랑이 가죽과 매머드 엄니 팔걸이를 꾸민 족장 좌석",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t7-prehistoric",
+            "assetId": "tex_fantasy-340-t7-prehistoric",
+            "sheetBlob": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
+            "kitId": "ph-ogv2-chieftain-fur-throne-stump"
+          }
+        },
+        {
+          "id": "ph-ogv2-cycad-giant-fern-clump",
+          "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-cycad-giant-fern-clump.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "0bfb947f21aa8ec19cf561679468673786a5bd3b84bebad9bf8f30e0b9f39f81",
+          "fileSha256": "69273dd62920ce504b8b2a6631496f6ab34f0e077e5f410e76a67900e0b43f65",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w18_ph_primal_megalith.py",
+          "promptBrief": "둥근 솔방울 열매가 맺힌 소철과 넓은 양치식물 잎이 우거진 원시 수풀",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t7-prehistoric",
+            "assetId": "tex_fantasy-340-t7-prehistoric",
+            "sheetBlob": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
+            "kitId": "ph-ogv2-cycad-giant-fern-clump"
+          }
+        },
+        {
+          "id": "ph-ogv2-dino-spotted-egg-nest",
+          "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-dino-spotted-egg-nest.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "1444b185795d07901297ae804c2b178e005e02563e555e09452dfc521550a14f",
+          "fileSha256": "5b27b236d44202da977d840e76ee3c02f9ad9f291f02fd0254fba3d4b9c95946",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w18_ph_primal_megalith.py",
+          "promptBrief": "양치식물과 마른 풀 둥지 속에 얼룩무늬 거대 공룡알 세 개가 담긴 부화 둥지",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t7-prehistoric",
+            "assetId": "tex_fantasy-340-t7-prehistoric",
+            "sheetBlob": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
+            "kitId": "ph-ogv2-dino-spotted-egg-nest"
+          }
+        },
+        {
+          "id": "ph-ogv2-dugout-log-canoe-paddles",
+          "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-dugout-log-canoe-paddles.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "3c0a124e2abf2ea274221fa6373b02bd709e5f525a4109ae3bc596eba45d84a0",
+          "fileSha256": "c93304c7efbcdae12f618a126a279d108eb2fbba7b05415cce6dfe5003a21ef5",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w18_ph_primal_megalith.py",
+          "promptBrief": "통나무 속을 불로 태워 파낸 카누 배와 나무 노 두 자루를 얹은 강변 거치대",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t7-prehistoric",
+            "assetId": "tex_fantasy-340-t7-prehistoric",
+            "sheetBlob": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
+            "kitId": "ph-ogv2-dugout-log-canoe-paddles"
+          }
+        },
+        {
+          "id": "ph-ogv2-giant-ribcage-meat-smoker",
+          "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-giant-ribcage-meat-smoker.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "132de4eb48ed728122e8364432cb8b6887730c2dcdf7d082e4916db73f9172fa",
+          "fileSha256": "0c41ca32f0153c42172e7ac10507c12583c48591e3769f077c4d3837249d55df",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w18_ph_primal_megalith.py",
+          "promptBrief": "돌 화덕 위 거대 짐승 갈비뼈 걸이에 훈제 고깃덩이를 매단 원시 구이틀",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t7-prehistoric",
+            "assetId": "tex_fantasy-340-t7-prehistoric",
+            "sheetBlob": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
+            "kitId": "ph-ogv2-giant-ribcage-meat-smoker"
+          }
+        },
+        {
+          "id": "ph-ogv2-hollow-log-war-drum-pair",
+          "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-hollow-log-war-drum-pair.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "43c9f95f49f8a92e515d175f58f37534e6c9b28741440f8a2ae65437ddf1d1c4",
+          "fileSha256": "9cd172b5ac78b1fde8477feb29eb421a75b1ed842eae24a0c1be5232384d1c38",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w18_ph_primal_megalith.py",
+          "promptBrief": "속을 파낸 굵은 통나무에 두꺼운 짐승 가죽을 씌우고 뼈 북채를 둔 전투 북",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t7-prehistoric",
+            "assetId": "tex_fantasy-340-t7-prehistoric",
+            "sheetBlob": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
+            "kitId": "ph-ogv2-hollow-log-war-drum-pair"
+          }
+        },
+        {
+          "id": "ph-ogv2-mammoth-hide-stretching-rack",
+          "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-mammoth-hide-stretching-rack.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "98adac99661c00031bb4979c797cdf39e327101bd4dcd421cb73e091f621efd9",
+          "fileSha256": "48d458e8abd736e23ad85f402a93f8376b363a372ae29b8c6aaeb0ef75a9691a",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w18_ph_primal_megalith.py",
+          "promptBrief": "통나무 사각 틀에 무두질한 얼룩 가죽을 밧줄로 팽팽히 당겨 말리는 건조대",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t7-prehistoric",
+            "assetId": "tex_fantasy-340-t7-prehistoric",
+            "sheetBlob": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
+            "kitId": "ph-ogv2-mammoth-hide-stretching-rack"
+          }
+        },
+        {
+          "id": "ph-ogv2-mammoth-tusk-arch-gate",
+          "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-mammoth-tusk-arch-gate.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "aacbdf0fb8d1d6f8315762b6d3b0d8c3513bf7f551f108945098e634c39051f4",
+          "fileSha256": "df7bdfd4ca147eb1ea363144b6a14afbb8c5c85592051fb54fdf56877db73703",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w18_ph_primal_megalith.py",
+          "promptBrief": "거대한 매머드 상아 한 쌍을 밧줄과 붉은 깃털로 교차해 세운 부족 관문",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t7-prehistoric",
+            "assetId": "tex_fantasy-340-t7-prehistoric",
+            "sheetBlob": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
+            "kitId": "ph-ogv2-mammoth-tusk-arch-gate"
+          }
+        },
+        {
+          "id": "ph-ogv2-megalith-dolmen-trilithon",
+          "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-megalith-dolmen-trilithon.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "7f24c70bb93a0dcd994c58f35b6cc0747fe48cf96dcf3bf606eb887c5716f28d",
+          "fileSha256": "975a58f3388562dcc88611e46b3b2ba53d0aa08e43401032886406b5930b6c45",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w18_ph_primal_megalith.py",
+          "promptBrief": "이끼 낀 두 기둥 바위 위에 거대한 넓적 덮개돌을 얹은 선사 고인돌 거석",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t7-prehistoric",
+            "assetId": "tex_fantasy-340-t7-prehistoric",
+            "sheetBlob": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
+            "kitId": "ph-ogv2-megalith-dolmen-trilithon"
+          }
+        },
+        {
+          "id": "ph-ogv2-obsidian-flint-knapping-bench",
+          "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-obsidian-flint-knapping-bench.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "385b294b6aadd9d6b7da0549b379a119c0282980f3f8173705dd7d350b5ee20b",
+          "fileSha256": "9745278a3ca622a6f1c5b9e773a888450c4d04a0de0f97bd4960edf0463327a0",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w18_ph_primal_megalith.py",
+          "promptBrief": "통나무 작업대 위에 검은 흑요석 원석과 돌도끼 창촉 사슴뿔 망치를 둔 석기 제작대",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t7-prehistoric",
+            "assetId": "tex_fantasy-340-t7-prehistoric",
+            "sheetBlob": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
+            "kitId": "ph-ogv2-obsidian-flint-knapping-bench"
+          }
+        },
+        {
+          "id": "ph-ogv2-ochre-pigment-mortar-stones",
+          "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-ochre-pigment-mortar-stones.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "c5e667d003c8a32155f187efdc8b7c22cd39142066bcfe306d2edada8154f39f",
+          "fileSha256": "9760e45b6871ad5a4a331cd969da91035df88f87d4660557f7b4445e896bfa77",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w18_ph_primal_megalith.py",
+          "promptBrief": "넓적한 분쇄석 위에 붉은 황토와 푸른 광물 물감 절구통을 늘어놓은 채색 작업석",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t7-prehistoric",
+            "assetId": "tex_fantasy-340-t7-prehistoric",
+            "sheetBlob": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
+            "kitId": "ph-ogv2-ochre-pigment-mortar-stones"
+          }
+        },
+        {
+          "id": "ph-ogv2-raw-hide-bone-storage-chest",
+          "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-raw-hide-bone-storage-chest.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "372de1879965bc5fdd256e9e7ba4722c1633019391a9975b710fca1d3f9b5e5f",
+          "fileSha256": "dbf6c15f90575c15045cfa32acbfb1206100410fbc5ba5289388a66be8af00a8",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w18_ph_primal_megalith.py",
+          "promptBrief": "무두질한 두꺼운 가죽과 짐승 뼈 테두리로 엮은 원시 부족 보관함",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t7-prehistoric",
+            "assetId": "tex_fantasy-340-t7-prehistoric",
+            "sheetBlob": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
+            "kitId": "ph-ogv2-raw-hide-bone-storage-chest"
+          }
+        },
+        {
+          "id": "ph-ogv2-sabertooth-fang-trophy-post",
+          "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-sabertooth-fang-trophy-post.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "10ad6636f651b2a7dcbe4cc1f2019987b898d71818e227408e09c2535d64a014",
+          "fileSha256": "281c1c6cd83071d8c08d210d578ebffd40469604a1a413a364c5b83df5c53f0b",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w18_ph_primal_megalith.py",
+          "promptBrief": "통나무 말뚝 위에 검치호 두개골과 깃털 뼈 장식을 매단 사냥 기념주",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t7-prehistoric",
+            "assetId": "tex_fantasy-340-t7-prehistoric",
+            "sheetBlob": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
+            "kitId": "ph-ogv2-sabertooth-fang-trophy-post"
+          }
+        },
+        {
+          "id": "ph-ogv2-shaman-totem-spirit-pole",
+          "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-shaman-totem-spirit-pole.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "83104d3fe387421896e04bf78f36729e0d4bcbec13e9791b826623d110a58b98",
+          "fileSha256": "c4919f73d80d3d96bdf0e6dc66505ab28b4fc76a2786e15d7e0360d61eff9bdb",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w18_ph_primal_megalith.py",
+          "promptBrief": "독수리와 동굴곰 얼굴을 조각하고 붉은 황토 물감으로 채색한 주술 토템 기둥",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t7-prehistoric",
+            "assetId": "tex_fantasy-340-t7-prehistoric",
+            "sheetBlob": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
+            "kitId": "ph-ogv2-shaman-totem-spirit-pole"
+          }
+        },
+        {
+          "id": "ph-ogv2-tar-pit-bubbling-bone-pool",
+          "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-tar-pit-bubbling-bone-pool.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "965e18e59a87e39c269881d904218e22003ab0fc56d63fecb65b1bed6142d507",
+          "fileSha256": "8b714055fc60f087bd821eba4497256498e439b259a0e13d8af36d4909beef95",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w18_ph_primal_megalith.py",
+          "promptBrief": "검은 역청 거품이 보글거리고 하얀 늑골 화석이 반쯤 잠긴 타르 웅덩이",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t7-prehistoric",
+            "assetId": "tex_fantasy-340-t7-prehistoric",
+            "sheetBlob": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
+            "kitId": "ph-ogv2-tar-pit-bubbling-bone-pool"
+          }
+        },
+        {
+          "id": "ph-ogv2-triceratops-skull-pedestal",
+          "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-triceratops-skull-pedestal.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "58dd79ab2168e6fe28ceb90c75b61eaf6658eb9def9a499958452125b501e745",
+          "fileSha256": "fdf85b11d0bba363332e3d9604f8eda2c6d3ef672eb94f63738b5a425daefb38",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w18_ph_primal_megalith.py",
+          "promptBrief": "현무암 돌단 위에 세 뿔 달린 트리케라톱스 두개골 화석을 올린 전리품 석대",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t7-prehistoric",
+            "assetId": "tex_fantasy-340-t7-prehistoric",
+            "sheetBlob": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
+            "kitId": "ph-ogv2-triceratops-skull-pedestal"
+          }
+        },
+        {
+          "id": "ph-ogv2-volcanic-lava-brazier-bowl",
+          "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-volcanic-lava-brazier-bowl.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "9fc5af039f64f16850ab356e8fd5bb5063899209c13fe6391189d4b7248af94b",
+          "fileSha256": "f88964ad1d69774f14b0faa18b31338be8435a718010bda87cffaefc1f094aa2",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w18_ph_primal_megalith.py",
+          "promptBrief": "검은 현무암 절구 화로 속에서 주홍빛 용암 숯불이 이글거리는 원시 화로",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t7-prehistoric",
+            "assetId": "tex_fantasy-340-t7-prehistoric",
+            "sheetBlob": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
+            "kitId": "ph-ogv2-volcanic-lava-brazier-bowl"
+          }
+        },
+        {
+          "id": "ph-ogv2-woven-reed-grain-baskets",
+          "png": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces/ph-ogv2-woven-reed-grain-baskets.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "31c9f69298a6c747fe33abfa78daf7f4cd2d134fce13583b12d98a5875a69c50",
+          "fileSha256": "a85bcc6d4f4a568bc924ce3a31632a75453a6a2f4ba5e6cf5d6db4e0ec66a77f",
+          "generatorScript": "scripts/content/ogv2-fantasy-280/w18_ph_primal_megalith.py",
+          "promptBrief": "칡넝쿨과 갈대로 촘촘히 엮어 붉은 열매와 견과류를 채운 원시 바구니 묶음",
+          "packRef": {
+            "tilesetId": "ts_fantasy-340-t7-prehistoric",
+            "assetId": "tex_fantasy-340-t7-prehistoric",
+            "sheetBlob": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
+            "kitId": "ph-ogv2-woven-reed-grain-baskets"
           }
         }
       ]

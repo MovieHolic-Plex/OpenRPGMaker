@@ -303,6 +303,8 @@ def bake(dry=False):
             rep['roomkit']['objects'] = len(room_spec.get('objects', {})) + sum(1 for t_n, *_ in mod_p7.INTERIORS if t_n == 'gothic_manor')
         return out
     os.makedirs(os.path.dirname(P['png']), exist_ok=True)
+    prev_sheet_im = Image.open(P['png']).convert('RGBA') if os.path.exists(P['png']) else None
+    prev_ts_doc = json.load(open(P['tileset'], encoding='utf-8')) if os.path.exists(P['tileset']) else None
     sheet.save(P['png'], optimize=True)
     wr = lambda path, obj, **kw: open(path, 'w', encoding='utf-8').write(json.dumps(obj, ensure_ascii=False, **kw) + '\n')
     wr(P['tileset'], data, separators=(',', ':'))
@@ -312,6 +314,25 @@ def bake(dry=False):
     wr(P['pins'], pins_out, indent=0)
     d2 = json.load(open(P['tileset'], encoding='utf-8')); s2 = Image.open(P['png']).convert('RGBA')
     rep['reassembly_from_files'] = sum(1 for k in d2['structureKits'] if not BL.same_image(BL.reassemble(k, s2, TPR), expected[k['id']]))
+    # Carry forward previously appended overlay tail slots (bgen / fantasy-280) before running overlay hooks
+    if prev_sheet_im is not None and prev_ts_doc is not None:
+        cur_sheet = Image.open(P['png']).convert('RGBA')
+        cur_ts = json.load(open(P['tileset'], encoding='utf-8'))
+        if prev_ts_doc.get('count', 0) > cur_ts['count']:
+            merged_h = max(cur_sheet.height, prev_sheet_im.height)
+            merged_im = Image.new('RGBA', (TPR * 16, merged_h), (0, 0, 0, 0))
+            merged_im.paste(prev_sheet_im, (0, 0))
+            merged_im.paste(cur_sheet, (0, 0))
+            merged_im.save(P['png'], optimize=True)
+            old_n = cur_ts['count']
+            for fld in ('passability', 'priority', 'terrain', 'tileMeta'):
+                cur_ts[fld].extend(prev_ts_doc[fld][old_n:])
+            cur_ts['count'] = prev_ts_doc['count']
+            cur_ts['libraryEnd'] = prev_ts_doc['count']
+            base_kids = {k['id'] for k in cur_ts.get('structureKits', [])}
+            cur_ts['structureKits'] = cur_ts.get('structureKits', []) + [k for k in prev_ts_doc.get('structureKits', []) if k['id'] not in base_kids]
+            wr(P['tileset'], cur_ts, separators=(',', ':'))
+            wr(P['sheet'], dict(count=cur_ts['count'], tilesPerRow=TPR), separators=(',', ': '))
     # object-gen-v2 Phase 7 고딕 저택 건물·실내 15종(gothicManorRoomSpec.json 포함) 자동 재적용 후 최종 수치를 보고서에 기록
     if os.path.exists(p7_path):
         import importlib.util
@@ -319,12 +340,19 @@ def bake(dry=False):
         mod_p7 = importlib.util.module_from_spec(spec_p7)
         spec_p7.loader.exec_module(mod_p7)
         p7_res = mod_p7.bake_theme('gothic_manor', dry=False)
-        d_final = json.load(open(P['tileset'], encoding='utf-8'))
-        rs_final = json.load(open(P['roomspec'], encoding='utf-8'))
-        fc = d_final['count']
         rep['ogv2_phase7'] = p7_res
-        rep['tiles'].update(count=fc, rows=math.ceil(fc / TPR), sheetPx=[TPR * 16, math.ceil(fc / TPR) * 16], kits=len(d_final['structureKits']))
-        rep['roomkit']['objects'] = len(rs_final.get('objects', {}))
+    f280_path = os.path.join(ROOT, 'scripts', 'content', 'ogv2-fantasy-280', 'bake_fantasy_280.py')
+    if os.path.exists(f280_path):
+        import importlib.util
+        spec_f280 = importlib.util.spec_from_file_location('bake_fantasy_280', f280_path)
+        mod_f280 = importlib.util.module_from_spec(spec_f280)
+        spec_f280.loader.exec_module(mod_f280)
+        rep['ogv2_fantasy280'] = mod_f280.cmd_bake(dry=False, only_theme='gothic_manor')
+    d_final = json.load(open(P['tileset'], encoding='utf-8'))
+    rs_final = json.load(open(P['roomspec'], encoding='utf-8'))
+    fc = d_final['count']
+    rep['tiles'].update(count=fc, rows=math.ceil(fc / TPR), sheetPx=[TPR * 16, math.ceil(fc / TPR) * 16], kits=len(d_final['structureKits']))
+    rep['roomkit']['objects'] = len(rs_final.get('objects', {}))
     wr(P['report'], rep, indent=1)
     return out
 

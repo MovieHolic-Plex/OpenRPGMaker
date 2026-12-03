@@ -2,7 +2,7 @@
   "schema": "oprn-building-gen-retirement/1",
   "updatedAt": "2026-12-02",
   "totalRetiredBuildings": 729,
-  "totalAddedBuildingGenCompounds": 116,
+  "totalAddedBuildingGenCompounds": 120,
   "byTileset": {
     "beodeul_city": {
       "count": 141,

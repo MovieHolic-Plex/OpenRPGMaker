@@ -1730,6 +1730,7 @@ SPEC = [
             "total_h": 2,
             "h": 1,
             "up": 16,
+            "surfaceRow": -1,
             "kind": "floor",
             "gate_kind": "low_furniture",
             "category": "counter",
@@ -1809,8 +1810,8 @@ def main() -> None:
     reports: list[dict] = []
 
     for piece_id, builder, meta in SPEC:
-        if set(meta.keys()) != REQUIRED_KEYS:
-            raise RuntimeError(f"Key mismatch on {piece_id}: {set(meta.keys()) ^ REQUIRED_KEYS}")
+        if (set(meta.keys()) - {"surfaceRow"}) != REQUIRED_KEYS:
+            raise RuntimeError(f"Key mismatch on {piece_id}: {(set(meta.keys()) - {'surfaceRow'}) ^ REQUIRED_KEYS}")
         for tag in meta["tags"]:
             if ASCII_WORD_RE.search(tag):
                 raise RuntimeError(f"ASCII tag '{tag}' in {piece_id}")

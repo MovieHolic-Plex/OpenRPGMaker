@@ -49,6 +49,13 @@ FORBIDDEN_WORDS: dict[str, tuple[str, ...]] = {
     "pirate_isles": (
         "보물 지도", "쪽지", "항해일지", "항해 일지", "기록부",
     ),
+    "sky_island": (
+        "봉인 제단", "봉인", "제단",
+    ),
+    "prehistoric": (
+        "표식", "뼈 표식", "샘",
+    ),
+    "snow_north": (),
 }
 
 

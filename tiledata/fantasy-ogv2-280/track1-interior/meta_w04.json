@@ -335,6 +335,7 @@
     "total_h": 2,
     "h": 1,
     "up": 16,
+    "surfaceRow": -1,
     "kind": "floor",
     "gate_kind": "low_furniture",
     "category": "counter",

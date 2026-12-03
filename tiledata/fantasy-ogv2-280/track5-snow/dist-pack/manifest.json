@@ -1,0 +1,4395 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "북방 설원·바이킹 연회장·드워프 서리 대장간 기물 20종",
+  "summary": "Carbon Medium 1-Pass 3/4 북방 설원·바이킹 연회장·드워프 서리 대장간 기물 20종 (20종, snow-north.json)",
+  "description": "Generated with object-gen-v2 0.1.0 (gemini-4-carbon (thought_level: medium)).",
+  "tags": [
+    "objects",
+    "3/4",
+    "object-gen-v2"
+  ],
+  "kind": "tileset",
+  "license": "CC0",
+  "aiGenerated": true,
+  "credits": "object-gen-v2 (gemini-4-carbon (thought_level: medium))",
+  "content": {
+    "assets": {
+      "tex_fantasy-340-t5-snow": {
+        "id": "tex_fantasy-340-t5-snow",
+        "name": "fantasy-340-t5-snow.png",
+        "kind": "tileset",
+        "blob": "b7d243aa50e6230ccc9c8f1255b3867c4184809ff9eb3fd6dba612f3aaf282fc",
+        "mime": "image/png",
+        "meta": {
+          "width": 384,
+          "height": 80,
+          "tileSize": 16,
+          "tilesPerRow": 24,
+          "frameCount": 118
+        },
+        "generation": {
+          "method": "generative-model",
+          "engine": "object-gen-v2 0.1.0",
+          "model": "gemini-4-carbon (thought_level: medium)"
+        }
+      }
+    },
+    "tilesets": {
+      "ts_fantasy-340-t5-snow": {
+        "id": "ts_fantasy-340-t5-snow",
+        "name": "북방 설원·바이킹 연회장·드워프 서리 대장간 기물 20종",
+        "image": {
+          "type": "uploaded",
+          "id": "tex_fantasy-340-t5-snow"
+        },
+        "kind": "custom",
+        "tileSize": 16,
+        "tilesPerRow": 24,
+        "count": 118,
+        "passability": [
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          }
+        ],
+        "priority": [
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower"
+        ],
+        "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "tileMeta": [
+          {
+            "label": "서리 룬 문양 북방 거석 비석 (1,1)",
+            "description": "Part of kit sn-ogv2-frost-rune-standing-menhir. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "거석비석",
+              "서리룬",
+              "북방유적",
+              "마력비석"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서리 룬 문양 북방 거석 비석 (2,1)",
+            "description": "Part of kit sn-ogv2-frost-rune-standing-menhir. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "거석비석",
+              "서리룬",
+              "북방유적",
+              "마력비석"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서리 룬 문양 북방 거석 비석 (1,2)",
+            "description": "Part of kit sn-ogv2-frost-rune-standing-menhir. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "거석비석",
+              "서리룬",
+              "북방유적",
+              "마력비석"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서리 룬 문양 북방 거석 비석 (2,2)",
+            "description": "Part of kit sn-ogv2-frost-rune-standing-menhir. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "거석비석",
+              "서리룬",
+              "북방유적",
+              "마력비석"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서리 룬 문양 북방 거석 비석 (1,3)",
+            "description": "Part of kit sn-ogv2-frost-rune-standing-menhir. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "거석비석",
+              "서리룬",
+              "북방유적",
+              "마력비석"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "서리 룬 문양 북방 거석 비석 (2,3)",
+            "description": "Part of kit sn-ogv2-frost-rune-standing-menhir. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "거석비석",
+              "서리룬",
+              "북방유적",
+              "마력비석"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용머리 뱃머리 북방 전사 제단 (1,1)",
+            "description": "Part of kit sn-ogv2-viking-dragon-prow-shrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "북방제단",
+              "용머리뱃머리",
+              "방패장식",
+              "전사성소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용머리 뱃머리 북방 전사 제단 (2,1)",
+            "description": "Part of kit sn-ogv2-viking-dragon-prow-shrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "북방제단",
+              "용머리뱃머리",
+              "방패장식",
+              "전사성소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용머리 뱃머리 북방 전사 제단 (3,1)",
+            "description": "Part of kit sn-ogv2-viking-dragon-prow-shrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "북방제단",
+              "용머리뱃머리",
+              "방패장식",
+              "전사성소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용머리 뱃머리 북방 전사 제단 (1,2)",
+            "description": "Part of kit sn-ogv2-viking-dragon-prow-shrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "북방제단",
+              "용머리뱃머리",
+              "방패장식",
+              "전사성소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용머리 뱃머리 북방 전사 제단 (2,2)",
+            "description": "Part of kit sn-ogv2-viking-dragon-prow-shrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "북방제단",
+              "용머리뱃머리",
+              "방패장식",
+              "전사성소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용머리 뱃머리 북방 전사 제단 (3,2)",
+            "description": "Part of kit sn-ogv2-viking-dragon-prow-shrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "북방제단",
+              "용머리뱃머리",
+              "방패장식",
+              "전사성소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용머리 뱃머리 북방 전사 제단 (1,3)",
+            "description": "Part of kit sn-ogv2-viking-dragon-prow-shrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "북방제단",
+              "용머리뱃머리",
+              "방패장식",
+              "전사성소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용머리 뱃머리 북방 전사 제단 (2,3)",
+            "description": "Part of kit sn-ogv2-viking-dragon-prow-shrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "북방제단",
+              "용머리뱃머리",
+              "방패장식",
+              "전사성소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "용머리 뱃머리 북방 전사 제단 (3,3)",
+            "description": "Part of kit sn-ogv2-viking-dragon-prow-shrine. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "북방제단",
+              "용머리뱃머리",
+              "방패장식",
+              "전사성소"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "석탄 불꽃 드워프 무쇠 삼각 화로 (1,1)",
+            "description": "Part of kit sn-ogv2-dwarven-coal-brazier-tripod. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "삼각화로",
+              "무쇠화로",
+              "석탄불꽃",
+              "드워프조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "석탄 불꽃 드워프 무쇠 삼각 화로 (2,1)",
+            "description": "Part of kit sn-ogv2-dwarven-coal-brazier-tripod. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "삼각화로",
+              "무쇠화로",
+              "석탄불꽃",
+              "드워프조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "석탄 불꽃 드워프 무쇠 삼각 화로 (1,2)",
+            "description": "Part of kit sn-ogv2-dwarven-coal-brazier-tripod. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "삼각화로",
+              "무쇠화로",
+              "석탄불꽃",
+              "드워프조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "석탄 불꽃 드워프 무쇠 삼각 화로 (2,2)",
+            "description": "Part of kit sn-ogv2-dwarven-coal-brazier-tripod. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "삼각화로",
+              "무쇠화로",
+              "석탄불꽃",
+              "드워프조명"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거대 상아 뿔피리 참나무 무구 거치대 (1,1)",
+            "description": "Part of kit sn-ogv2-mammoth-ivory-horn-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "무구거치대",
+              "뿔피리",
+              "서리도끼",
+              "모피망토"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거대 상아 뿔피리 참나무 무구 거치대 (2,1)",
+            "description": "Part of kit sn-ogv2-mammoth-ivory-horn-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "무구거치대",
+              "뿔피리",
+              "서리도끼",
+              "모피망토"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거대 상아 뿔피리 참나무 무구 거치대 (3,1)",
+            "description": "Part of kit sn-ogv2-mammoth-ivory-horn-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "무구거치대",
+              "뿔피리",
+              "서리도끼",
+              "모피망토"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거대 상아 뿔피리 참나무 무구 거치대 (1,2)",
+            "description": "Part of kit sn-ogv2-mammoth-ivory-horn-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "무구거치대",
+              "뿔피리",
+              "서리도끼",
+              "모피망토"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거대 상아 뿔피리 참나무 무구 거치대 (2,2)",
+            "description": "Part of kit sn-ogv2-mammoth-ivory-horn-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "무구거치대",
+              "뿔피리",
+              "서리도끼",
+              "모피망토"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "거대 상아 뿔피리 참나무 무구 거치대 (3,2)",
+            "description": "Part of kit sn-ogv2-mammoth-ivory-horn-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "무구거치대",
+              "뿔피리",
+              "서리도끼",
+              "모피망토"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "벌꿀술 오크통 눈썰매 주류 수레 (1,1)",
+            "description": "Part of kit sn-ogv2-mead-oak-barrel-tap-sled. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "벌꿀술통",
+              "눈썰매",
+              "주류수레",
+              "놋쇠꼭지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "벌꿀술 오크통 눈썰매 주류 수레 (2,1)",
+            "description": "Part of kit sn-ogv2-mead-oak-barrel-tap-sled. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "벌꿀술통",
+              "눈썰매",
+              "주류수레",
+              "놋쇠꼭지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "벌꿀술 오크통 눈썰매 주류 수레 (3,1)",
+            "description": "Part of kit sn-ogv2-mead-oak-barrel-tap-sled. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "벌꿀술통",
+              "눈썰매",
+              "주류수레",
+              "놋쇠꼭지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "벌꿀술 오크통 눈썰매 주류 수레 (1,2)",
+            "description": "Part of kit sn-ogv2-mead-oak-barrel-tap-sled. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "벌꿀술통",
+              "눈썰매",
+              "주류수레",
+              "놋쇠꼭지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "벌꿀술 오크통 눈썰매 주류 수레 (2,2)",
+            "description": "Part of kit sn-ogv2-mead-oak-barrel-tap-sled. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "벌꿀술통",
+              "눈썰매",
+              "주류수레",
+              "놋쇠꼭지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "벌꿀술 오크통 눈썰매 주류 수레 (3,2)",
+            "description": "Part of kit sn-ogv2-mead-oak-barrel-tap-sled. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "벌꿀술통",
+              "눈썰매",
+              "주류수레",
+              "놋쇠꼭지"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "얼음 구멍과 어망 통나무 낚시터 (1,1)",
+            "description": "Part of kit sn-ogv2-ice-fishing-auger-hole-camp. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "얼음낚시",
+              "생선바구니",
+              "나무의자",
+              "낚시구멍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "얼음 구멍과 어망 통나무 낚시터 (2,1)",
+            "description": "Part of kit sn-ogv2-ice-fishing-auger-hole-camp. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "얼음낚시",
+              "생선바구니",
+              "나무의자",
+              "낚시구멍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "얼음 구멍과 어망 통나무 낚시터 (3,1)",
+            "description": "Part of kit sn-ogv2-ice-fishing-auger-hole-camp. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "얼음낚시",
+              "생선바구니",
+              "나무의자",
+              "낚시구멍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "얼음 구멍과 어망 통나무 낚시터 (1,2)",
+            "description": "Part of kit sn-ogv2-ice-fishing-auger-hole-camp. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "얼음낚시",
+              "생선바구니",
+              "나무의자",
+              "낚시구멍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "얼음 구멍과 어망 통나무 낚시터 (2,2)",
+            "description": "Part of kit sn-ogv2-ice-fishing-auger-hole-camp. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "얼음낚시",
+              "생선바구니",
+              "나무의자",
+              "낚시구멍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "얼음 구멍과 어망 통나무 낚시터 (3,2)",
+            "description": "Part of kit sn-ogv2-ice-fishing-auger-hole-camp. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "얼음낚시",
+              "생선바구니",
+              "나무의자",
+              "낚시구멍"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 연어 통나무 북방 훈제 덕장 (1,1)",
+            "description": "Part of kit sn-ogv2-smoked-salmon-drying-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "훈제덕장",
+              "붉은연어",
+              "건어물",
+              "통나무걸이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 연어 통나무 북방 훈제 덕장 (2,1)",
+            "description": "Part of kit sn-ogv2-smoked-salmon-drying-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "훈제덕장",
+              "붉은연어",
+              "건어물",
+              "통나무걸이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 연어 통나무 북방 훈제 덕장 (3,1)",
+            "description": "Part of kit sn-ogv2-smoked-salmon-drying-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "훈제덕장",
+              "붉은연어",
+              "건어물",
+              "통나무걸이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 연어 통나무 북방 훈제 덕장 (1,2)",
+            "description": "Part of kit sn-ogv2-smoked-salmon-drying-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "훈제덕장",
+              "붉은연어",
+              "건어물",
+              "통나무걸이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 연어 통나무 북방 훈제 덕장 (2,2)",
+            "description": "Part of kit sn-ogv2-smoked-salmon-drying-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "훈제덕장",
+              "붉은연어",
+              "건어물",
+              "통나무걸이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 연어 통나무 북방 훈제 덕장 (3,2)",
+            "description": "Part of kit sn-ogv2-smoked-salmon-drying-rack. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "훈제덕장",
+              "붉은연어",
+              "건어물",
+              "통나무걸이"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "방수 천막과 곡괭이 설원 탐사 짐썰매 (1,1)",
+            "description": "Part of kit sn-ogv2-arctic-expedition-pack-sled. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "탐사짐썰매",
+              "방수천막",
+              "곡괭이",
+              "보급썰매"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "방수 천막과 곡괭이 설원 탐사 짐썰매 (2,1)",
+            "description": "Part of kit sn-ogv2-arctic-expedition-pack-sled. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "탐사짐썰매",
+              "방수천막",
+              "곡괭이",
+              "보급썰매"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "방수 천막과 곡괭이 설원 탐사 짐썰매 (3,1)",
+            "description": "Part of kit sn-ogv2-arctic-expedition-pack-sled. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "탐사짐썰매",
+              "방수천막",
+              "곡괭이",
+              "보급썰매"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "방수 천막과 곡괭이 설원 탐사 짐썰매 (1,2)",
+            "description": "Part of kit sn-ogv2-arctic-expedition-pack-sled. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "탐사짐썰매",
+              "방수천막",
+              "곡괭이",
+              "보급썰매"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "방수 천막과 곡괭이 설원 탐사 짐썰매 (2,2)",
+            "description": "Part of kit sn-ogv2-arctic-expedition-pack-sled. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "탐사짐썰매",
+              "방수천막",
+              "곡괭이",
+              "보급썰매"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "방수 천막과 곡괭이 설원 탐사 짐썰매 (3,2)",
+            "description": "Part of kit sn-ogv2-arctic-expedition-pack-sled. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "탐사짐썰매",
+              "방수천막",
+              "곡괭이",
+              "보급썰매"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "빙결 수정 고대 전사 검방패 동상 (1,1)",
+            "description": "Part of kit sn-ogv2-frozen-hero-shield-statue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "빙결동상",
+              "고대전사",
+              "얼음수정",
+              "검과방패"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "빙결 수정 고대 전사 검방패 동상 (2,1)",
+            "description": "Part of kit sn-ogv2-frozen-hero-shield-statue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "빙결동상",
+              "고대전사",
+              "얼음수정",
+              "검과방패"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "빙결 수정 고대 전사 검방패 동상 (1,2)",
+            "description": "Part of kit sn-ogv2-frozen-hero-shield-statue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "빙결동상",
+              "고대전사",
+              "얼음수정",
+              "검과방패"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "빙결 수정 고대 전사 검방패 동상 (2,2)",
+            "description": "Part of kit sn-ogv2-frozen-hero-shield-statue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "빙결동상",
+              "고대전사",
+              "얼음수정",
+              "검과방패"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "빙결 수정 고대 전사 검방패 동상 (1,3)",
+            "description": "Part of kit sn-ogv2-frozen-hero-shield-statue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "빙결동상",
+              "고대전사",
+              "얼음수정",
+              "검과방패"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "빙결 수정 고대 전사 검방패 동상 (2,3)",
+            "description": "Part of kit sn-ogv2-frozen-hero-shield-statue. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "빙결동상",
+              "고대전사",
+              "얼음수정",
+              "검과방패"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "옥빛 온천수 삼나무 설원 족욕 수조 (1,1)",
+            "description": "Part of kit sn-ogv2-hot-spring-cedar-footbath. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "온천수조",
+              "삼나무족욕탕",
+              "옥빛온천",
+              "노천온천"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "옥빛 온천수 삼나무 설원 족욕 수조 (2,1)",
+            "description": "Part of kit sn-ogv2-hot-spring-cedar-footbath. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "온천수조",
+              "삼나무족욕탕",
+              "옥빛온천",
+              "노천온천"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "옥빛 온천수 삼나무 설원 족욕 수조 (3,1)",
+            "description": "Part of kit sn-ogv2-hot-spring-cedar-footbath. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "온천수조",
+              "삼나무족욕탕",
+              "옥빛온천",
+              "노천온천"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "옥빛 온천수 삼나무 설원 족욕 수조 (1,2)",
+            "description": "Part of kit sn-ogv2-hot-spring-cedar-footbath. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "온천수조",
+              "삼나무족욕탕",
+              "옥빛온천",
+              "노천온천"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "옥빛 온천수 삼나무 설원 족욕 수조 (2,2)",
+            "description": "Part of kit sn-ogv2-hot-spring-cedar-footbath. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "온천수조",
+              "삼나무족욕탕",
+              "옥빛온천",
+              "노천온천"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "옥빛 온천수 삼나무 설원 족욕 수조 (3,2)",
+            "description": "Part of kit sn-ogv2-hot-spring-cedar-footbath. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "온천수조",
+              "삼나무족욕탕",
+              "옥빛온천",
+              "노천온천"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "눈 덮인 가문비 기둥 철제 등불 이정표 (1,1)",
+            "description": "Part of kit sn-ogv2-snow-pine-lantern-waypost. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "설원이정표",
+              "철제등불",
+              "가문비기둥",
+              "길잡이등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "눈 덮인 가문비 기둥 철제 등불 이정표 (2,1)",
+            "description": "Part of kit sn-ogv2-snow-pine-lantern-waypost. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "설원이정표",
+              "철제등불",
+              "가문비기둥",
+              "길잡이등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "눈 덮인 가문비 기둥 철제 등불 이정표 (1,2)",
+            "description": "Part of kit sn-ogv2-snow-pine-lantern-waypost. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "설원이정표",
+              "철제등불",
+              "가문비기둥",
+              "길잡이등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "눈 덮인 가문비 기둥 철제 등불 이정표 (2,2)",
+            "description": "Part of kit sn-ogv2-snow-pine-lantern-waypost. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "설원이정표",
+              "철제등불",
+              "가문비기둥",
+              "길잡이등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "눈 덮인 가문비 기둥 철제 등불 이정표 (1,3)",
+            "description": "Part of kit sn-ogv2-snow-pine-lantern-waypost. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "설원이정표",
+              "철제등불",
+              "가문비기둥",
+              "길잡이등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "눈 덮인 가문비 기둥 철제 등불 이정표 (2,3)",
+            "description": "Part of kit sn-ogv2-snow-pine-lantern-waypost. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "설원이정표",
+              "철제등불",
+              "가문비기둥",
+              "길잡이등"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 룬 모루 북방 드워프 야외 단조대 (1,1)",
+            "description": "Part of kit sn-ogv2-dwarven-frost-anvil-forge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "드워프모루",
+              "야외단조대",
+              "청록룬",
+              "대장간기물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 룬 모루 북방 드워프 야외 단조대 (2,1)",
+            "description": "Part of kit sn-ogv2-dwarven-frost-anvil-forge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "드워프모루",
+              "야외단조대",
+              "청록룬",
+              "대장간기물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 룬 모루 북방 드워프 야외 단조대 (3,1)",
+            "description": "Part of kit sn-ogv2-dwarven-frost-anvil-forge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "드워프모루",
+              "야외단조대",
+              "청록룬",
+              "대장간기물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 룬 모루 북방 드워프 야외 단조대 (1,2)",
+            "description": "Part of kit sn-ogv2-dwarven-frost-anvil-forge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "드워프모루",
+              "야외단조대",
+              "청록룬",
+              "대장간기물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 룬 모루 북방 드워프 야외 단조대 (2,2)",
+            "description": "Part of kit sn-ogv2-dwarven-frost-anvil-forge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "드워프모루",
+              "야외단조대",
+              "청록룬",
+              "대장간기물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 룬 모루 북방 드워프 야외 단조대 (3,2)",
+            "description": "Part of kit sn-ogv2-dwarven-frost-anvil-forge. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "드워프모루",
+              "야외단조대",
+              "청록룬",
+              "대장간기물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 곰 모피 사슴뿔 북방 족장 의자 (1,1)",
+            "description": "Part of kit sn-ogv2-polar-bear-pelt-chieftain-seat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "족장의자",
+              "흰곰모피",
+              "사슴뿔장식",
+              "북방가구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 곰 모피 사슴뿔 북방 족장 의자 (2,1)",
+            "description": "Part of kit sn-ogv2-polar-bear-pelt-chieftain-seat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "족장의자",
+              "흰곰모피",
+              "사슴뿔장식",
+              "북방가구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 곰 모피 사슴뿔 북방 족장 의자 (1,2)",
+            "description": "Part of kit sn-ogv2-polar-bear-pelt-chieftain-seat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "족장의자",
+              "흰곰모피",
+              "사슴뿔장식",
+              "북방가구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 곰 모피 사슴뿔 북방 족장 의자 (2,2)",
+            "description": "Part of kit sn-ogv2-polar-bear-pelt-chieftain-seat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "족장의자",
+              "흰곰모피",
+              "사슴뿔장식",
+              "북방가구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 곰 모피 사슴뿔 북방 족장 의자 (1,3)",
+            "description": "Part of kit sn-ogv2-polar-bear-pelt-chieftain-seat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "족장의자",
+              "흰곰모피",
+              "사슴뿔장식",
+              "북방가구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "흰 곰 모피 사슴뿔 북방 족장 의자 (2,3)",
+            "description": "Part of kit sn-ogv2-polar-bear-pelt-chieftain-seat. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "족장의자",
+              "흰곰모피",
+              "사슴뿔장식",
+              "북방가구"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "눈 덮인 자작나무 장작더미와 도끼 장작간 (1,1)",
+            "description": "Part of kit sn-ogv2-snowbound-firewood-axe-shed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "장작간",
+              "자작나무장작",
+              "도끼그루터기",
+              "경사지붕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "눈 덮인 자작나무 장작더미와 도끼 장작간 (2,1)",
+            "description": "Part of kit sn-ogv2-snowbound-firewood-axe-shed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "장작간",
+              "자작나무장작",
+              "도끼그루터기",
+              "경사지붕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "눈 덮인 자작나무 장작더미와 도끼 장작간 (3,1)",
+            "description": "Part of kit sn-ogv2-snowbound-firewood-axe-shed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "장작간",
+              "자작나무장작",
+              "도끼그루터기",
+              "경사지붕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "눈 덮인 자작나무 장작더미와 도끼 장작간 (1,2)",
+            "description": "Part of kit sn-ogv2-snowbound-firewood-axe-shed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "장작간",
+              "자작나무장작",
+              "도끼그루터기",
+              "경사지붕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "눈 덮인 자작나무 장작더미와 도끼 장작간 (2,2)",
+            "description": "Part of kit sn-ogv2-snowbound-firewood-axe-shed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "장작간",
+              "자작나무장작",
+              "도끼그루터기",
+              "경사지붕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "눈 덮인 자작나무 장작더미와 도끼 장작간 (3,2)",
+            "description": "Part of kit sn-ogv2-snowbound-firewood-axe-shed. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "장작간",
+              "자작나무장작",
+              "도끼그루터기",
+              "경사지붕"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 보랏빛 오로라 설원 마석 군락 (1,1)",
+            "description": "Part of kit sn-ogv2-aurora-mana-prism-cluster. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "마석군락",
+              "오로라광채",
+              "빙하수정",
+              "마력광석"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 보랏빛 오로라 설원 마석 군락 (2,1)",
+            "description": "Part of kit sn-ogv2-aurora-mana-prism-cluster. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "마석군락",
+              "오로라광채",
+              "빙하수정",
+              "마력광석"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 보랏빛 오로라 설원 마석 군락 (1,2)",
+            "description": "Part of kit sn-ogv2-aurora-mana-prism-cluster. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "마석군락",
+              "오로라광채",
+              "빙하수정",
+              "마력광석"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 보랏빛 오로라 설원 마석 군락 (2,2)",
+            "description": "Part of kit sn-ogv2-aurora-mana-prism-cluster. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "마석군락",
+              "오로라광채",
+              "빙하수정",
+              "마력광석"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 보랏빛 오로라 설원 마석 군락 (1,3)",
+            "description": "Part of kit sn-ogv2-aurora-mana-prism-cluster. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "마석군락",
+              "오로라광채",
+              "빙하수정",
+              "마력광석"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "청록 보랏빛 오로라 설원 마석 군락 (2,3)",
+            "description": "Part of kit sn-ogv2-aurora-mana-prism-cluster. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "마석군락",
+              "오로라광채",
+              "빙하수정",
+              "마력광석"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통나무 지붕 건초와 물통 순록 여물통 (1,1)",
+            "description": "Part of kit sn-ogv2-reindeer-fodder-hay-manger. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "순록여물통",
+              "건초구유",
+              "통나무지붕",
+              "축사기물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통나무 지붕 건초와 물통 순록 여물통 (2,1)",
+            "description": "Part of kit sn-ogv2-reindeer-fodder-hay-manger. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "순록여물통",
+              "건초구유",
+              "통나무지붕",
+              "축사기물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통나무 지붕 건초와 물통 순록 여물통 (3,1)",
+            "description": "Part of kit sn-ogv2-reindeer-fodder-hay-manger. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "순록여물통",
+              "건초구유",
+              "통나무지붕",
+              "축사기물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통나무 지붕 건초와 물통 순록 여물통 (1,2)",
+            "description": "Part of kit sn-ogv2-reindeer-fodder-hay-manger. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "순록여물통",
+              "건초구유",
+              "통나무지붕",
+              "축사기물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통나무 지붕 건초와 물통 순록 여물통 (2,2)",
+            "description": "Part of kit sn-ogv2-reindeer-fodder-hay-manger. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "순록여물통",
+              "건초구유",
+              "통나무지붕",
+              "축사기물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통나무 지붕 건초와 물통 순록 여물통 (3,2)",
+            "description": "Part of kit sn-ogv2-reindeer-fodder-hay-manger. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "순록여물통",
+              "건초구유",
+              "통나무지붕",
+              "축사기물"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고드름 무쇠 징 북방 보급 보물상자 (1,1)",
+            "description": "Part of kit sn-ogv2-ironbound-frost-supply-chest. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "보급상자",
+              "보물상자",
+              "무쇠징장식",
+              "고드름상자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고드름 무쇠 징 북방 보급 보물상자 (2,1)",
+            "description": "Part of kit sn-ogv2-ironbound-frost-supply-chest. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "보급상자",
+              "보물상자",
+              "무쇠징장식",
+              "고드름상자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고드름 무쇠 징 북방 보급 보물상자 (1,2)",
+            "description": "Part of kit sn-ogv2-ironbound-frost-supply-chest. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "보급상자",
+              "보물상자",
+              "무쇠징장식",
+              "고드름상자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "고드름 무쇠 징 북방 보급 보물상자 (2,2)",
+            "description": "Part of kit sn-ogv2-ironbound-frost-supply-chest. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "보급상자",
+              "보물상자",
+              "무쇠징장식",
+              "고드름상자"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통얼음 조각 날개 편 그리핀 빙하 석대 (1,1)",
+            "description": "Part of kit sn-ogv2-ice-carved-griffin-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "얼음조각상",
+              "그리핀석대",
+              "빙하조각",
+              "통얼음동상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통얼음 조각 날개 편 그리핀 빙하 석대 (2,1)",
+            "description": "Part of kit sn-ogv2-ice-carved-griffin-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "얼음조각상",
+              "그리핀석대",
+              "빙하조각",
+              "통얼음동상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통얼음 조각 날개 편 그리핀 빙하 석대 (1,2)",
+            "description": "Part of kit sn-ogv2-ice-carved-griffin-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "얼음조각상",
+              "그리핀석대",
+              "빙하조각",
+              "통얼음동상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통얼음 조각 날개 편 그리핀 빙하 석대 (2,2)",
+            "description": "Part of kit sn-ogv2-ice-carved-griffin-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "얼음조각상",
+              "그리핀석대",
+              "빙하조각",
+              "통얼음동상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통얼음 조각 날개 편 그리핀 빙하 석대 (1,3)",
+            "description": "Part of kit sn-ogv2-ice-carved-griffin-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "얼음조각상",
+              "그리핀석대",
+              "빙하조각",
+              "통얼음동상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "통얼음 조각 날개 편 그리핀 빙하 석대 (2,3)",
+            "description": "Part of kit sn-ogv2-ice-carved-griffin-pedestal. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "얼음조각상",
+              "그리핀석대",
+              "빙하조각",
+              "통얼음동상"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 매듭 문양 통나무 북방 맹세 아치문 (1,1)",
+            "description": "Part of kit sn-ogv2-viking-carved-oath-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "맹세아치문",
+              "통나무기둥",
+              "매듭문양",
+              "북방관문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 매듭 문양 통나무 북방 맹세 아치문 (2,1)",
+            "description": "Part of kit sn-ogv2-viking-carved-oath-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "맹세아치문",
+              "통나무기둥",
+              "매듭문양",
+              "북방관문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 매듭 문양 통나무 북방 맹세 아치문 (3,1)",
+            "description": "Part of kit sn-ogv2-viking-carved-oath-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "맹세아치문",
+              "통나무기둥",
+              "매듭문양",
+              "북방관문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 매듭 문양 통나무 북방 맹세 아치문 (1,2)",
+            "description": "Part of kit sn-ogv2-viking-carved-oath-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "맹세아치문",
+              "통나무기둥",
+              "매듭문양",
+              "북방관문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 매듭 문양 통나무 북방 맹세 아치문 (3,2)",
+            "description": "Part of kit sn-ogv2-viking-carved-oath-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "맹세아치문",
+              "통나무기둥",
+              "매듭문양",
+              "북방관문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 매듭 문양 통나무 북방 맹세 아치문 (1,3)",
+            "description": "Part of kit sn-ogv2-viking-carved-oath-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "맹세아치문",
+              "통나무기둥",
+              "매듭문양",
+              "북방관문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "붉은 매듭 문양 통나무 북방 맹세 아치문 (3,3)",
+            "description": "Part of kit sn-ogv2-viking-carved-oath-arch. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "맹세아치문",
+              "통나무기둥",
+              "매듭문양",
+              "북방관문"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "돌 화덕 삼각대 끓는 스튜 무쇠 가마솥 (1,1)",
+            "description": "Part of kit sn-ogv2-boiling-stew-iron-cauldron. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "무쇠가마솥",
+              "고기스튜",
+              "삼각대화덕",
+              "야영요리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "돌 화덕 삼각대 끓는 스튜 무쇠 가마솥 (2,1)",
+            "description": "Part of kit sn-ogv2-boiling-stew-iron-cauldron. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "무쇠가마솥",
+              "고기스튜",
+              "삼각대화덕",
+              "야영요리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "돌 화덕 삼각대 끓는 스튜 무쇠 가마솥 (1,2)",
+            "description": "Part of kit sn-ogv2-boiling-stew-iron-cauldron. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "무쇠가마솥",
+              "고기스튜",
+              "삼각대화덕",
+              "야영요리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "돌 화덕 삼각대 끓는 스튜 무쇠 가마솥 (2,2)",
+            "description": "Part of kit sn-ogv2-boiling-stew-iron-cauldron. Stamp as a whole kit.",
+            "role": "prop",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "snow_north",
+              "object-gen-v2",
+              "설원",
+              "무쇠가마솥",
+              "고기스튜",
+              "삼각대화덕",
+              "야영요리"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          }
+        ],
+        "tileGroups": [],
+        "autotileGroups": [],
+        "structureKits": [
+          {
+            "id": "sn-ogv2-frost-rune-standing-menhir",
+            "kind": "section",
+            "name": "서리 룬 문양 북방 거석 비석",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  0,
+                  1
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  2,
+                  3
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  4,
+                  5
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "서리 룬 문양이 푸르게 빛나는 눈 덮인 북방 거석 비석",
+              "placementRules": "",
+              "tags": [
+                "snow_north",
+                "object-gen-v2",
+                "설원",
+                "거석비석",
+                "서리룬",
+                "북방유적",
+                "마력비석",
+                "서리 룬 문양 북방 거석 비석",
+                "sn-ogv2-frost-rune-standing-menhir"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "sn-ogv2-viking-dragon-prow-shrine",
+            "kind": "section",
+            "name": "용머리 뱃머리 북방 전사 제단",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  6,
+                  7,
+                  8
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  9,
+                  10,
+                  11
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  12,
+                  13,
+                  14
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "눈 쌓인 목조 기단 위 붉은 방패와 용머리 뱃머리를 세운 북방 제단",
+              "placementRules": "",
+              "tags": [
+                "snow_north",
+                "object-gen-v2",
+                "설원",
+                "북방제단",
+                "용머리뱃머리",
+                "방패장식",
+                "전사성소",
+                "용머리 뱃머리 북방 전사 제단",
+                "sn-ogv2-viking-dragon-prow-shrine"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "sn-ogv2-dwarven-coal-brazier-tripod",
+            "kind": "section",
+            "name": "석탄 불꽃 드워프 무쇠 삼각 화로",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  15,
+                  16
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  17,
+                  18
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "주홍빛 석탄 불꽃이 타오르는 눈 덮인 드워프 무쇠 삼각 화로",
+              "placementRules": "",
+              "tags": [
+                "snow_north",
+                "object-gen-v2",
+                "설원",
+                "삼각화로",
+                "무쇠화로",
+                "석탄불꽃",
+                "드워프조명",
+                "석탄 불꽃 드워프 무쇠 삼각 화로",
+                "sn-ogv2-dwarven-coal-brazier-tripod"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "sn-ogv2-mammoth-ivory-horn-rack",
+            "kind": "section",
+            "name": "거대 상아 뿔피리 참나무 무구 거치대",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  19,
+                  20,
+                  21
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  22,
+                  23,
+                  24
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "거대 뿔피리와 서리 도끼 모피 망토를 건 참나무 무구 거치대",
+              "placementRules": "",
+              "tags": [
+                "snow_north",
+                "object-gen-v2",
+                "설원",
+                "무구거치대",
+                "뿔피리",
+                "서리도끼",
+                "모피망토",
+                "거대 상아 뿔피리 참나무 무구 거치대",
+                "sn-ogv2-mammoth-ivory-horn-rack"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "sn-ogv2-mead-oak-barrel-tap-sled",
+            "kind": "section",
+            "name": "벌꿀술 오크통 눈썰매 주류 수레",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  25,
+                  26,
+                  27
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  28,
+                  29,
+                  30
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "눈썰매 나무 틀 위에 놋쇠 꼭지 벌꿀술 오크통 세 개를 얹은 주류 수레",
+              "placementRules": "",
+              "tags": [
+                "snow_north",
+                "object-gen-v2",
+                "설원",
+                "벌꿀술통",
+                "눈썰매",
+                "주류수레",
+                "놋쇠꼭지",
+                "벌꿀술 오크통 눈썰매 주류 수레",
+                "sn-ogv2-mead-oak-barrel-tap-sled"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "sn-ogv2-ice-fishing-auger-hole-camp",
+            "kind": "section",
+            "name": "얼음 구멍과 어망 통나무 낚시터",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  31,
+                  32,
+                  33
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  34,
+                  35,
+                  36
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "둥근 얼음 낚시 구멍 옆에 나무 의자와 어망 생선 바구니를 둔 낚시터",
+              "placementRules": "",
+              "tags": [
+                "snow_north",
+                "object-gen-v2",
+                "설원",
+                "얼음낚시",
+                "생선바구니",
+                "나무의자",
+                "낚시구멍",
+                "얼음 구멍과 어망 통나무 낚시터",
+                "sn-ogv2-ice-fishing-auger-hole-camp"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "sn-ogv2-smoked-salmon-drying-rack",
+            "kind": "section",
+            "name": "붉은 연어 통나무 북방 훈제 덕장",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  37,
+                  38,
+                  39
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  40,
+                  41,
+                  42
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "눈 쌓인 통나무 가로대에 붉은 연어와 북방 건어물을 매단 훈제 덕장",
+              "placementRules": "",
+              "tags": [
+                "snow_north",
+                "object-gen-v2",
+                "설원",
+                "훈제덕장",
+                "붉은연어",
+                "건어물",
+                "통나무걸이",
+                "붉은 연어 통나무 북방 훈제 덕장",
+                "sn-ogv2-smoked-salmon-drying-rack"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "sn-ogv2-arctic-expedition-pack-sled",
+            "kind": "section",
+            "name": "방수 천막과 곡괭이 설원 탐사 짐썰매",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  43,
+                  44,
+                  45
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  46,
+                  47,
+                  48
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "방수 천막과 밧줄 등잔 곡괭이를 단단히 묶은 설원 탐사 짐썰매",
+              "placementRules": "",
+              "tags": [
+                "snow_north",
+                "object-gen-v2",
+                "설원",
+                "탐사짐썰매",
+                "방수천막",
+                "곡괭이",
+                "보급썰매",
+                "방수 천막과 곡괭이 설원 탐사 짐썰매",
+                "sn-ogv2-arctic-expedition-pack-sled"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "sn-ogv2-frozen-hero-shield-statue",
+            "kind": "section",
+            "name": "빙결 수정 고대 전사 검방패 동상",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  49,
+                  50
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  51,
+                  52
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  53,
+                  54
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "투명한 푸른 빙결 수정 속에 고대 전사의 검과 방패가 얼어붙은 동상",
+              "placementRules": "",
+              "tags": [
+                "snow_north",
+                "object-gen-v2",
+                "설원",
+                "빙결동상",
+                "고대전사",
+                "얼음수정",
+                "검과방패",
+                "빙결 수정 고대 전사 검방패 동상",
+                "sn-ogv2-frozen-hero-shield-statue"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "sn-ogv2-hot-spring-cedar-footbath",
+            "kind": "section",
+            "name": "옥빛 온천수 삼나무 설원 족욕 수조",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  55,
+                  56,
+                  57
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  58,
+                  59,
+                  60
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "하얀 김이 피어오르는 옥빛 온천수와 눈 쌓인 삼나무 족욕 수조",
+              "placementRules": "",
+              "tags": [
+                "snow_north",
+                "object-gen-v2",
+                "설원",
+                "온천수조",
+                "삼나무족욕탕",
+                "옥빛온천",
+                "노천온천",
+                "옥빛 온천수 삼나무 설원 족욕 수조",
+                "sn-ogv2-hot-spring-cedar-footbath"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "sn-ogv2-snow-pine-lantern-waypost",
+            "kind": "section",
+            "name": "눈 덮인 가문비 기둥 철제 등불 이정표",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  61,
+                  62
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  63,
+                  64
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  65,
+                  66
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "흰 눈이 소복한 가문비나무 기둥에 주황빛 철제 등불을 매단 설원 이정표",
+              "placementRules": "",
+              "tags": [
+                "snow_north",
+                "object-gen-v2",
+                "설원",
+                "설원이정표",
+                "철제등불",
+                "가문비기둥",
+                "길잡이등",
+                "눈 덮인 가문비 기둥 철제 등불 이정표",
+                "sn-ogv2-snow-pine-lantern-waypost"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "sn-ogv2-dwarven-frost-anvil-forge",
+            "kind": "section",
+            "name": "청록 룬 모루 북방 드워프 야외 단조대",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  67,
+                  68,
+                  69
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  70,
+                  71,
+                  72
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "청록 룬 문양 모루와 달궈진 강철괴 나무 물통을 갖춘 북방 야외 단조대",
+              "placementRules": "",
+              "tags": [
+                "snow_north",
+                "object-gen-v2",
+                "설원",
+                "드워프모루",
+                "야외단조대",
+                "청록룬",
+                "대장간기물",
+                "청록 룬 모루 북방 드워프 야외 단조대",
+                "sn-ogv2-dwarven-frost-anvil-forge"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "sn-ogv2-polar-bear-pelt-chieftain-seat",
+            "kind": "section",
+            "name": "흰 곰 모피 사슴뿔 북방 족장 의자",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  73,
+                  74
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  75,
+                  76
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  77,
+                  78
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "흰 곰 모피와 사슴 뿔 등받이를 장식한 북방 족장 통나무 의자",
+              "placementRules": "",
+              "tags": [
+                "snow_north",
+                "object-gen-v2",
+                "설원",
+                "족장의자",
+                "흰곰모피",
+                "사슴뿔장식",
+                "북방가구",
+                "흰 곰 모피 사슴뿔 북방 족장 의자",
+                "sn-ogv2-polar-bear-pelt-chieftain-seat"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "sn-ogv2-snowbound-firewood-axe-shed",
+            "kind": "section",
+            "name": "눈 덮인 자작나무 장작더미와 도끼 장작간",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  79,
+                  80,
+                  81
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  82,
+                  83,
+                  84
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "눈 덮인 경사 지붕 아래 자작나무 장작더미와 도끼 그루터기를 둔 장작간",
+              "placementRules": "",
+              "tags": [
+                "snow_north",
+                "object-gen-v2",
+                "설원",
+                "장작간",
+                "자작나무장작",
+                "도끼그루터기",
+                "경사지붕",
+                "눈 덮인 자작나무 장작더미와 도끼 장작간",
+                "sn-ogv2-snowbound-firewood-axe-shed"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "sn-ogv2-aurora-mana-prism-cluster",
+            "kind": "section",
+            "name": "청록 보랏빛 오로라 설원 마석 군락",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  85,
+                  86
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  87,
+                  88
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  89,
+                  90
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "눈밭 바위 위로 청록과 보랏빛 오로라 광채가 솟아난 마석 군락",
+              "placementRules": "",
+              "tags": [
+                "snow_north",
+                "object-gen-v2",
+                "설원",
+                "마석군락",
+                "오로라광채",
+                "빙하수정",
+                "마력광석",
+                "청록 보랏빛 오로라 설원 마석 군락",
+                "sn-ogv2-aurora-mana-prism-cluster"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "sn-ogv2-reindeer-fodder-hay-manger",
+            "kind": "section",
+            "name": "통나무 지붕 건초와 물통 순록 여물통",
+            "width": 3,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  91,
+                  92,
+                  93
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  94,
+                  95,
+                  96
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "눈 쌓인 통나무 지붕 아래 노란 건초와 물통을 채운 순록 여물통",
+              "placementRules": "",
+              "tags": [
+                "snow_north",
+                "object-gen-v2",
+                "설원",
+                "순록여물통",
+                "건초구유",
+                "통나무지붕",
+                "축사기물",
+                "통나무 지붕 건초와 물통 순록 여물통",
+                "sn-ogv2-reindeer-fodder-hay-manger"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "sn-ogv2-ironbound-frost-supply-chest",
+            "kind": "section",
+            "name": "고드름 무쇠 징 북방 보급 보물상자",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  97,
+                  98
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  99,
+                  100
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "고드름과 흰 눈이 얹힌 무쇠 징 장식 북방 보급 보물상자",
+              "placementRules": "",
+              "tags": [
+                "snow_north",
+                "object-gen-v2",
+                "설원",
+                "보급상자",
+                "보물상자",
+                "무쇠징장식",
+                "고드름상자",
+                "고드름 무쇠 징 북방 보급 보물상자",
+                "sn-ogv2-ironbound-frost-supply-chest"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          },
+          {
+            "id": "sn-ogv2-ice-carved-griffin-pedestal",
+            "kind": "section",
+            "name": "통얼음 조각 날개 편 그리핀 빙하 석대",
+            "width": 2,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  101,
+                  102
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  103,
+                  104
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  105,
+                  106
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "반투명 하늘빛 통얼음을 깎아 날개 편 그리핀을 조각한 빙하 석대",
+              "placementRules": "",
+              "tags": [
+                "snow_north",
+                "object-gen-v2",
+                "설원",
+                "얼음조각상",
+                "그리핀석대",
+                "빙하조각",
+                "통얼음동상",
+                "통얼음 조각 날개 편 그리핀 빙하 석대",
+                "sn-ogv2-ice-carved-griffin-pedestal"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "sn-ogv2-viking-carved-oath-arch",
+            "kind": "section",
+            "name": "붉은 매듭 문양 통나무 북방 맹세 아치문",
+            "width": 3,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  107,
+                  108,
+                  109
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  110,
+                  -1,
+                  111
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  112,
+                  -1,
+                  113
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "붉은 매듭 문양 통나무 기둥과 눈 덮인 들보를 얹은 북방 맹세 아치문",
+              "placementRules": "",
+              "tags": [
+                "snow_north",
+                "object-gen-v2",
+                "설원",
+                "맹세아치문",
+                "통나무기둥",
+                "매듭문양",
+                "북방관문",
+                "붉은 매듭 문양 통나무 북방 맹세 아치문",
+                "sn-ogv2-viking-carved-oath-arch"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 2
+              }
+            }
+          },
+          {
+            "id": "sn-ogv2-boiling-stew-iron-cauldron",
+            "kind": "section",
+            "name": "돌 화덕 삼각대 끓는 스튜 무쇠 가마솥",
+            "width": 2,
+            "height": 2,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  114,
+                  115
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  116,
+                  117
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "눈밭 돌 화덕 위 삼각대에 걸려 진한 고기 스튜가 끓는 무쇠 가마솥",
+              "placementRules": "",
+              "tags": [
+                "snow_north",
+                "object-gen-v2",
+                "설원",
+                "무쇠가마솥",
+                "고기스튜",
+                "삼각대화덕",
+                "야영요리",
+                "돌 화덕 삼각대 끓는 스튜 무쇠 가마솥",
+                "sn-ogv2-boiling-stew-iron-cauldron"
+              ],
+              "role": "prop",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 1,
+                "dy": 1
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "previews": [
+    "7b57673a2bb4d14b57be660143dcb55b6c3181b3e3f1b9849af4adb5a65ca4b9"
+  ],
+  "blobs": [
+    {
+      "sha256": "b7d243aa50e6230ccc9c8f1255b3867c4184809ff9eb3fd6dba612f3aaf282fc",
+      "mime": "image/png",
+      "bytes": 23498
+    },
+    {
+      "sha256": "7b57673a2bb4d14b57be660143dcb55b6c3181b3e3f1b9849af4adb5a65ca4b9",
+      "mime": "image/png",
+      "bytes": 27634
+    }
+  ]
+}
