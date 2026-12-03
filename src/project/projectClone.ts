@@ -2,7 +2,7 @@ import type { Command, GameEvent, MapId, Project, TilesetDef } from "@/project/t
 import { resolveCommandListAtPath } from "@/editor/eventCommandPaths";
 import { jsonEqual } from "@/util/structuralJson";
 import { markImmutableSharedEntry, shareContentDigests } from "@/project/persistence/core/contentDigest";
-import { isFreshBundledTileset, isPendingLazyTileset } from "@/project/bundledTilesetLazy";
+import { clonePendingLazyTileset, isFreshBundledTileset, isPendingLazyTileset } from "@/project/bundledTilesetLazy";
 import { registerLazyTilesets, unregisterLazyTilesets } from "@/project/lazyTilesetRead";
 import {
   copyTilesetDictionaryPreservingLazy,
@@ -35,7 +35,17 @@ export function cloneProjectSharingReferenceDocuments(project: Project): Project
       continue;
     }
     const tileset = project.tilesets[id]!;
-    if (isPendingLazyTileset(tileset) || isFreshBundledTileset(tileset)) {
+    if (isPendingLazyTileset(tileset)) {
+      // 아직 손대지 않은 지연 번들 타일셋은 번들 정의를 읽지 않고 독립 껍질을 새로 만든다 —
+      // 원본과 같은 객체를 공유하면 이후 한쪽의 제자리 수정·정규화가 저장 기준본(persistedBaseline)까지 같이 바꾼다.
+      const lazyClone = clonePendingLazyTileset(tileset);
+      if (lazyClone) {
+        lazy.push([id, lazyClone]);
+        tilesets[id] = null as unknown as TilesetDef;
+        continue;
+      }
+      // 이미 손댄 지연 타일셋은 아래 structuredClone 경로로 내려가 되돌린 뒤 변경분을 함께 복제한다.
+    } else if (isFreshBundledTileset(tileset)) {
       lazy.push([id, tileset]);
       tilesets[id] = null as unknown as TilesetDef;
       continue;

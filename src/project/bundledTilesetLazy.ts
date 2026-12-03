@@ -2,6 +2,7 @@
 // 만드는 쪽과 계약은 bundledTilesetDiff.ts 「지연 되돌리기」.
 
 const pending = new WeakSet<object>();
+const cloners = new WeakMap<object, () => object | null>();
 const materialized: string[] = [];
 const fresh = new WeakSet<object>();
 
@@ -18,17 +19,34 @@ export function markFreshBundledTileset(value: object): void {
   fresh.add(value);
 }
 
+/** 새 번들 타일셋 객체가 제자리에서 바뀌었을 때 «새 항목» 표지를 지운다. */
+export function unmarkFreshBundledTileset(value: object): void {
+  fresh.delete(value);
+}
+
 /** 이 객체가 아직 번들 정의를 읽지 않은 지연 타일셋인가(무거운 필드를 읽으면 그때 되돌린다). */
 export function isPendingLazyTileset(value: unknown): boolean {
   return typeof value === "object" && value !== null && pending.has(value);
 }
 
-export function markPendingLazyTileset(value: object): void {
+export function markPendingLazyTileset(value: object, clone?: () => object | null): void {
   pending.add(value);
+  if (clone) cloners.set(value, clone);
+}
+
+/**
+ * 아직 손대지 않은 지연 번들 타일셋의 독립 껍질을 되돌리지 않고 만든다(O(1)).
+ * 이미 손댄 지연 타일셋이거나 지연 타일셋이 아니면 null — 호출자가 일반 복제로 넘긴다.
+ */
+export function clonePendingLazyTileset<T extends object>(value: T): T | null {
+  if (!pending.has(value)) return null;
+  const clone = cloners.get(value);
+  return clone ? (clone() as T | null) : null;
 }
 
 export function markLazyTilesetMaterialized(value: object, id: string): void {
   pending.delete(value);
+  cloners.delete(value);
   materialized.push(id);
   // 계측: 무엇이 되돌렸는지 보려면 콘솔에서 globalThis.__oprnLazyTraceStacks = [] 를 먼저 둔다.
   const stacks = (globalThis as { __oprnLazyTraceStacks?: string[] }).__oprnLazyTraceStacks;

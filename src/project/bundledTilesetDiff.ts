@@ -23,7 +23,7 @@ import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "./defau
 import { BEODEUL_CITY_ID, createBeodeulCityTileset } from "./defaults/beodeulCity";
 import { BUNDLED_TILESET_REF } from "./bundledTilesetRefs";
 import { jsonEqual } from "@/util/structuralJson";
-import { isFreshBundledTileset, isPendingLazyTileset, markFreshBundledTileset, markLazyTilesetMaterialized, markPendingLazyTileset } from "./bundledTilesetLazy";
+import { isFreshBundledTileset, isPendingLazyTileset, markFreshBundledTileset, markLazyTilesetMaterialized, markPendingLazyTileset, unmarkFreshBundledTileset } from "./bundledTilesetLazy";
 import type { TilesetDef } from "./types";
 
 import { BUNDLED_TILESET_DIFF } from "./bundledTilesetDiffKey";
@@ -547,7 +547,13 @@ function deepFreeze<T>(value: T): T {
 //  - 열거·복제·직렬화(Object.keys·structuredClone·JSON.stringify·펼침)는 모든 키를 읽으므로 되돌린다 — 값은 언제나 온전한 타일셋과 같다.
 //  - 저장 보기는 되돌리지 않고 받은 차이를 그대로 싣는다. 검사(validateTileset)는 되돌릴 때까지 미룬다(번들 + 저장된 차이라 이미 통과한 모양).
 //  - 되돌리기 전에 지운 키는 되돌린 뒤에도 없다. 다른 판의 번들이 새로 가진 필드는 되돌린 뒤에야 보인다.
-type LazyState = { readonly view: Record<string, unknown>; readonly keys: readonly string[]; readonly getters: ReadonlyMap<string, () => unknown>; readonly materialize: () => void };
+type LazyState = {
+  readonly view: Record<string, unknown>;
+  readonly keys: readonly string[];
+  readonly getters: ReadonlyMap<string, () => unknown>;
+  readonly detachedHeaders: ReadonlyMap<string, unknown>;
+  readonly materialize: () => void;
+};
 const lazyStates = new WeakMap<object, LazyState>();
 let lazyPolicy: ((id: string) => boolean) | null = null;
 
@@ -565,6 +571,9 @@ function lazyUntouched(tileset: object, state: LazyState): boolean {
     const key = keys[index]!;
     if (key !== state.keys[index] || Object.getOwnPropertyDescriptor(tileset, key)?.get !== state.getters.get(key)) return false;
   }
+  for (const [key, detached] of state.detachedHeaders) {
+    if (!jsonEqual(detached, state.view[key])) return false;
+  }
   return true;
 }
 
@@ -572,37 +581,77 @@ function lazyTileset(id: string, view: Record<string, unknown>): Record<string, 
   const diff = readDiff(id, view[BUNDLED_TILESET_DIFF]);
   const out: Record<string, unknown> = {};
   const getters = new Map<string, () => unknown>();
+  const detachedHeaders = new Map<string, unknown>();
   const listed = new Set(diff.keys);
   let done = false;
+  let state!: LazyState;
   const materialize = (): void => {
     if (done) return;
+    // 되돌리기 전에 새 키 추가(look·tileGrafts 등)·키 삭제·속성 재정의·머리 객체 제자리 수정이 있었는지 먼저 확인한다.
+    const untouched = lazyUntouched(out, state);
     done = true;
     const base = restoreBase(id, view);
     if (!base) throw new BundledTilesetDiffError(`번들 타일셋 ${id} 의 정의가 이 앱에 없습니다 — 이 프로젝트를 저장한 앱(같은 판 이상)으로 열어 주세요.`);
-    const full = restoreOne(id, view, base, { rebased: 0, missing: 0 });
+    const own = { rebased: 0, missing: 0 };
+    const full = restoreOne(id, view, base, own);
     for (const key of Object.keys(full)) {
       const descriptor = Object.getOwnPropertyDescriptor(out, key);
       const ours = descriptor ? descriptor.get !== undefined && descriptor.get === getters.get(key) : !listed.has(key);
-      if (ours) Object.defineProperty(out, key, { value: full[key], writable: true, enumerable: true, configurable: true });
+      if (ours) {
+        // clonePendingLazyTileset 이 만든 다른 지연 껍질과 view 를 공유할 수 있으므로, 되돌린 뒤 제자리 수정이
+        // 공유 view 의 머리 객체/배열(image·tileGrafts·look)을 오염시키지 않게 분리된 사본을 쓴다.
+        const raw = full[key];
+        const value = detachedHeaders.has(key)
+          ? detachedHeaders.get(key)
+          : HEADER.has(key) && raw === view[key] && (isRecord(raw) || Array.isArray(raw))
+            ? structuredClone(raw)
+            : raw;
+        Object.defineProperty(out, key, { value, writable: true, enumerable: true, configurable: true });
+      }
     }
+    detachedHeaders.clear();
     markLazyTilesetMaterialized(out, id);
-    // 받은 차이가 곧 되돌린 값의 저장 보기다(같은 보기를 다시 얹으면 같은 값) — 첫 저장·맵 패치가 정의와 다시 비교하지 않게 기억한다.
-    // 되돌린 뒤 필드를 바꾸면 지문이 달라져 다시 비교한다(setter 로 되돌렸으면 곧 값이 바뀐다).
-    views.set(out, { fingerprint: fingerprintOf(out), view });
+    const sameKeyCount = Object.keys(full).length === diff.keys.length;
+    if (untouched && own.rebased === 0 && own.missing === 0 && sameKeyCount) {
+      // 손대지 않았고 같은 판의 번들에 얹혔을 때만 받은 차이를 저장 보기로 기억한다(첫 저장·맵 패치가 정의와 다시 비교하지 않게).
+      // 되돌리기 전에 키를 더하거나 지웠는데 받은 view 를 새 지문에 묶어 두면, 다음 저장이 추가·삭제를 조용히 버린다.
+      views.set(out, { fingerprint: fingerprintOf(out), view });
+    } else {
+      unmarkFreshBundledTileset(out);
+    }
   };
   for (const key of diff.keys) {
     const header = HEADER.has(key) && present(view[key]);
-    const get = header ? (): unknown => (done ? out[key] : view[key]) : (): unknown => { materialize(); return out[key]; };
+    const mutableHeader = header && (isRecord(view[key]) || Array.isArray(view[key]));
+    const get = header
+      ? mutableHeader
+        ? (): unknown => {
+          if (done) return out[key];
+          if (!detachedHeaders.has(key)) detachedHeaders.set(key, structuredClone(view[key]));
+          return detachedHeaders.get(key);
+        }
+        : (): unknown => (done ? out[key] : view[key])
+      : (): unknown => { materialize(); return out[key]; };
     Object.defineProperty(out, key, {
       get,
-      set(value: unknown) { materialize(); out[key] = value; },
+      set(value: unknown) {
+        materialize();
+        unmarkFreshBundledTileset(out);
+        out[key] = value;
+      },
       enumerable: true,
       configurable: true,
     });
     getters.set(key, get);
   }
-  markPendingLazyTileset(out);
-  lazyStates.set(out, { view, keys: diff.keys, getters, materialize });
+  state = { view, keys: diff.keys, getters, detachedHeaders, materialize };
+  markPendingLazyTileset(out, () => {
+    if (!lazyUntouched(out, state)) return null;
+    const cloned = lazyTileset(id, view);
+    if (isFreshBundledTileset(out)) markFreshBundledTileset(cloned);
+    return cloned;
+  });
+  lazyStates.set(out, state);
   return out;
 }
 
