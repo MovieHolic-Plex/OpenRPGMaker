@@ -22,6 +22,12 @@ import { SEED_START_MAP_ID } from "@/editor/tools/startOnBuiltMap";
 import { PIXEL_ZOOM_SNAP_MAX_HEIGHT, pixelSnappedCameraZoom, resolveCameraZoom } from "@/project/cameraZoom";
 import { projectReferenceTileSize } from "@/project/mapViewScale";
 import { PLAY_RESOLUTION_LIMITS, resolvePlayResolution } from "@/project/playResolution";
+import {
+  ADAPTIVE_DEFAULT_MAX_HEIGHT,
+  ADAPTIVE_DEFAULT_MAX_WIDTH,
+  isAdaptiveDefaultEligible,
+  resolvePlaySurfaceScaleMode,
+} from "@/project/playSurfaceScaleMode";
 import { isEntranceArt } from "../place/entrances";
 import { nameScore } from "../todo/names";
 
@@ -383,6 +389,25 @@ const PRE_RULES: readonly PreRule[] = [
         }
       }
       return undefined;
+    },
+  },
+  {
+    // set_play_settings: adaptive 는 저해상도 1× 도트 화면(≤640×400, cameraZoom 1) 전용이다.
+    // 고해상도(>640×400) 또는 cameraZoom > 1 프로젝트에 adaptive 를 요청하면 fit(dual-fullbody-veil/에메랄드는 integer)으로 고친다.
+    tool: /^set_play_settings$/u, id: "play-surface-scale-adaptive",
+    apply(args, project) {
+      if (args.playSurfaceScale !== "adaptive") return undefined;
+      const res = resolvePlayResolution(project.system);
+      if (isAdaptiveDefaultEligible({ ...project.system, playResolution: res })) return undefined;
+      const fallback = resolvePlaySurfaceScaleMode({
+        meta: project.meta,
+        system: { ...project.system, playSurfaceScale: undefined },
+      });
+      const zoom = resolveCameraZoom(project.system);
+      return {
+        args: { ...args, playSurfaceScale: fallback },
+        note: `playSurfaceScale="adaptive" is reserved for low-res 1× pixel viewports (≤${ADAPTIVE_DEFAULT_MAX_WIDTH}×${ADAPTIVE_DEFAULT_MAX_HEIGHT}, cameraZoom 1); this project is ${res.width}×${res.height} @ cameraZoom ${zoom} — rewrote to "${fallback}"`,
+      };
     },
   },
 ];
