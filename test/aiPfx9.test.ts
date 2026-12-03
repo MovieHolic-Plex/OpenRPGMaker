@@ -359,19 +359,19 @@ describe("aiV2PlaceTypeKnown", () => {
     wall_items: [{ id: "window", wall: "outer", x: 2, y: 1 }, { id: "window", wall: "outer", x: 11, y: 1 }],
     objects: [{ id: "sack pile", x: 10, y: 3, purpose: "곡식 자루 더미" }, { id: "barrel stack", x: 1, y: 8 }, { id: "crate stack", x: 11, y: 8 }, { id: "crate", x: 9, y: 6 }, { id: "stool", x: 4, y: 8 }, { id: "stool", x: 30, y: 30 }] } };
   describe("끝맺음 자동 짓기 — 종류를 모르는 장소는 마을로 세우지 않는다", () => {
-    it("아는 것이 없으면 짓지 않고, 종류를 적어 지으라는 글 한 줄을 맨 앞에 돌려준다", async () => {
+    it("아는 것이 없으면 짓지 않고, 자동 견본 배제 실내와 종류 미지정 장소를 구분해 안내한다", async () => {
       const t = turn();
       await writeBlueprint(t, blueprint());
       const notes = await t.session.buildPlaces!();
-      // 청사진 단계 차례로 적는다.
-      expect(notes[0]).toBe(NOTE(["말순네 농가", "바닷가 등대", "물때 어물전", "포구 회관"]));
+      // 자동 견본 복사가 배제된 방앗간 안 + 종류를 모르는 네 곳이 모두 지어지지 않은 목록에 오른다.
+      expect(notes[0]).toBe(NOTE(["방앗간 안", "말순네 농가", "바닷가 등대", "물때 어물전", "포구 회관"]));
+      expect(notes.some((n) => n.includes("「방앗간 안」은 자동 견본 복사가 비활성화되어"))).toBe(true);
       // 바깥 맵은 마을 하나뿐이다 — 종전에는 여섯 장소가 모두 마을 한 장씩이었다.
       expect(t.maps().filter((m) => !isIndoorMap(m)).map((m) => m.name)).toEqual(["물레강 마을"]);
-      expect(isIndoorMap(t.mapNamed("방앗간 안")!)).toBe(true);
-      for (const name of ["말순네 농가", "바닷가 등대", "물때 어물전", "포구 회관"]) expect(t.mapNamed(name), name).toBeUndefined();
+      for (const name of FIVE) expect(t.mapNamed(name), name).toBeUndefined();
     }, SLOW);
 
-    it("실내로 청했다 칸 배치가 거절된 장소는 실내로 선다 — 마을이 아니다", async () => {
+    it("실내로 청했다 칸 배치가 거절된 장소는 마을로 서지 않고 실내 직접 설계 안내를 남긴다", async () => {
       const t = turn();
       await writeBlueprint(t, blueprint());
       // 이름이 종류를 말하지 않는 장소로 청한다 — 종류는 청한 명세에서만 온다.
@@ -382,12 +382,13 @@ describe("aiV2PlaceTypeKnown", () => {
       expect(t.mapNamed("말순네 농가")).toBeUndefined();
       expect(t.session.placeFacts.get("말순네농가")?.asked?.type).toBe("interior");
       const notes = await t.session.buildPlaces!();
-      expect(notes[0]).toBe(NOTE(["바닷가 등대", "물때 어물전", "포구 회관"]));
-      expect(isIndoorMap(t.mapNamed("말순네 농가")!)).toBe(true);
+      expect(notes[0]).toBe(NOTE(["방앗간 안", "말순네 농가", "바닷가 등대", "물때 어물전", "포구 회관"]));
+      expect(notes.some((n) => n.includes("「말순네 농가」은 자동 견본 복사가 비활성화되어"))).toBe(true);
+      expect(t.mapNamed("말순네 농가")).toBeUndefined();
       expect(t.maps().filter((m) => !isIndoorMap(m)).map((m) => m.name)).toEqual(["물레강 마을"]);
     }, SLOW);
 
-    it("청사진에 적은 종류와 칸 배치 없이 청한 종류로 실내를 짓는다 — 모르는 둘만 남는다", async () => {
+    it("청사진에 적은 종류와 칸 배치 없이 청한 종류를 실내로 기억해 마을로 짓지 않고 layout 설계를 안내한다", async () => {
       const t = turn();
       // 새 게임 첫 초안의 write_blueprint 는 장소를 바로 짓는다(#5070). 이 시험은 끝맺음 자동 짓기를 보므로 청사진만 건다.
       const build = t.session.buildPlaces;
@@ -400,11 +401,14 @@ describe("aiV2PlaceTypeKnown", () => {
       // 칸 배치 없이 온 실내는 돌려보내진다 — 종류는 남는다.
       expect((await t.call("make_place", { spec: { type: "interior", name: "바닷가 등대" } })).ok).toBe(false);
       const notes = await t.session.buildPlaces!();
-      expect(notes[0]).toBe(NOTE(["물때 어물전", "포구 회관"]));
-      for (const name of ["방앗간 안", "말순네 농가", "바닷가 등대"]) expect(isIndoorMap(t.mapNamed(name)!), name).toBe(true);
+      expect(notes[0]).toBe(NOTE(["방앗간 안", "말순네 농가", "바닷가 등대", "물때 어물전", "포구 회관"]));
+      for (const name of ["방앗간 안", "말순네 농가", "바닷가 등대"]) {
+        expect(notes.some((n) => n.includes(`「${name}」은 자동 견본 복사가 비활성화되어`)), name).toBe(true);
+      }
+      for (const name of ["물때 어물전", "포구 회관"]) {
+        expect(notes.some((n) => n.includes(`「${name}」은 자동 견본 복사가 비활성화되어`)), name).toBe(false);
+      }
       expect(t.maps().filter((m) => !isIndoorMap(m)).map((m) => m.name)).toEqual(["물레강 마을"]);
-      // 청사진이 마을에서 들어간다고 적은 농가는 마을 집 문에 달린다.
-      expect(notes.some((n) => n.includes("물레강 마을 집 문") && n.includes("말순네 농가"))).toBe(true);
     }, SLOW);
   });
 });
