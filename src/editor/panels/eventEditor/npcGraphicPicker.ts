@@ -52,7 +52,8 @@ import {
 } from "./npcGraphicObjectTabs";
 import {
   createBeodeulObjectSubPane,
-  createItemCropTabPane,
+  createFarmingCropSubPane,
+  createUploadedSpriteSubPane,
 } from "./npcGraphicExtraTabs";
 import type { TransitDir, TransitVehicleDef } from "@/project/mapTransit";
 import { sharedCharacterIndices, HARNESS_CHARACTER_PREFIX } from '@/project/sharedCharacters';
@@ -127,24 +128,17 @@ export function renderNpcGraphicPicker(
   const initialProp = interactivePropFromSpriteId(initialSpriteId, currentProject);
   const initialBeodeulObj = initialSpriteId ? beodeulPlaceableObjectForTexture(initialSpriteId) : undefined;
   const initialTilesetObj = isTilesetEventSpriteId(initialSpriteId);
+  const initialCrop = initialSpriteId ? FARMING_CROP_SPRITE_ASSETS.some((c) => c.id === initialSpriteId) : false;
   const initialUploadKind = initialSpriteId ? currentProject.assets.uploaded[initialSpriteId]?.kind : undefined;
-  const initialItemOrCrop = Boolean(
-    initialSpriteId && (
-      resolveCc0IconAssetUrl(initialSpriteId)
-      || FARMING_CROP_SPRITE_ASSETS.some((c) => c.id === initialSpriteId)
-      || initialUploadKind === "sprite"
-    ),
-  );
-  type PickerMode = "charset" | "prop" | "tileset" | "item" | "vehicle";
+  const initialUploadedSprite = initialUploadKind === "sprite";
+  type PickerMode = "charset" | "prop" | "tileset" | "vehicle";
   let activeMode: PickerMode = initialVehicle
     ? "vehicle"
-    : initialProp || initialBeodeulObj
+    : initialProp || initialBeodeulObj || initialCrop || initialUploadedSprite
       ? "prop"
       : initialTilesetObj
         ? "tileset"
-        : initialItemOrCrop
-          ? "item"
-          : "charset";
+        : "charset";
   let selectedVehicle: TransitVehicleDef = initialVehicle ?? vehicles[0]!;
   let selectedVehicleDir: TransitDir = pickVehicleDirection(selectedVehicle, page.graphic.direction);
 
@@ -328,7 +322,16 @@ export function renderNpcGraphicPicker(
 
   const interactivePropPane = createInteractivePropTabPane(currentProject, page.graphic, () => commitSelection(), true);
   const beodeulObjectPane = createBeodeulObjectSubPane(page.graphic, () => commitSelection(), true);
-  let propSubMode: "interactive" | "beodeul" = initialBeodeulObj ? "beodeul" : "interactive";
+  const farmingCropPane = createFarmingCropSubPane(page.graphic, () => commitSelection(), true);
+  const uploadedSpritePane = createUploadedSpriteSubPane(currentProject, page.graphic, () => commitSelection(), true);
+  type PropSubMode = "interactive" | "beodeul" | "crop" | "upload";
+  let propSubMode: PropSubMode = initialBeodeulObj
+    ? "beodeul"
+    : initialCrop
+      ? "crop"
+      : initialUploadedSprite
+        ? "upload"
+        : "interactive";
   const propHub = el("div", { class: "npc-object-tab-panel", dataset: { testid: "event-graphic-prop-hub" } });
   const interactiveSubBtn = el("button", {
     class: "npc-sub-seg-btn",
@@ -344,27 +347,54 @@ export function renderNpcGraphicPicker(
     dataset: { testid: "event-graphic-prop-sub-beodeul" },
     on: { click: () => { propSubMode = "beodeul"; syncPropSubMode(); } },
   }) as HTMLButtonElement;
-  const propSegWrap = el("div", { class: "npc-sub-segmented", children: [interactiveSubBtn, beodeulSubBtn] });
+  const cropSubBtn = el("button", {
+    class: "npc-sub-seg-btn",
+    text: `작물 (${farmingCropPane.count})`,
+    attrs: { type: "button" },
+    dataset: { testid: "event-graphic-prop-sub-crop" },
+    on: { click: () => { propSubMode = "crop"; syncPropSubMode(); } },
+  }) as HTMLButtonElement;
+  const uploadSubBtn = el("button", {
+    class: "npc-sub-seg-btn",
+    text: `내 스프라이트 (${uploadedSpritePane.count})`,
+    attrs: { type: "button" },
+    dataset: { testid: "event-graphic-prop-sub-upload" },
+    on: { click: () => { propSubMode = "upload"; syncPropSubMode(); } },
+  }) as HTMLButtonElement;
+  const propSegWrap = el("div", {
+    class: "npc-sub-segmented",
+    children: uploadedSpritePane.count > 0
+      ? [interactiveSubBtn, beodeulSubBtn, cropSubBtn, uploadSubBtn]
+      : [interactiveSubBtn, beodeulSubBtn, cropSubBtn],
+  });
   const propTopBarChildren: HTMLElement[] = [propSegWrap];
-  if (interactivePropPane.searchInput) propTopBarChildren.push(interactivePropPane.searchInput);
-  if (beodeulObjectPane.searchInput) propTopBarChildren.push(beodeulObjectPane.searchInput);
+  for (const p of [interactivePropPane, beodeulObjectPane, farmingCropPane, uploadedSpritePane]) {
+    if (p.searchInput) propTopBarChildren.push(p.searchInput);
+  }
   propHub.append(
     el("div", { class: "npc-picker-topbar", children: propTopBarChildren }),
     interactivePropPane.root,
     beodeulObjectPane.root,
+    farmingCropPane.root,
+    uploadedSpritePane.root,
   );
   function syncPropSubMode(): void {
-    interactivePropPane.root.hidden = propSubMode !== "interactive";
-    beodeulObjectPane.root.hidden = propSubMode !== "beodeul";
-    if (interactivePropPane.searchInput) interactivePropPane.searchInput.hidden = propSubMode !== "interactive";
-    if (beodeulObjectPane.searchInput) beodeulObjectPane.searchInput.hidden = propSubMode !== "beodeul";
-    setClass(interactiveSubBtn, "active", propSubMode === "interactive");
-    setClass(beodeulSubBtn, "active", propSubMode === "beodeul");
+    const entries: readonly [PropSubMode, typeof interactivePropPane, HTMLButtonElement][] = [
+      ["interactive", interactivePropPane, interactiveSubBtn],
+      ["beodeul", beodeulObjectPane, beodeulSubBtn],
+      ["crop", farmingCropPane, cropSubBtn],
+      ["upload", uploadedSpritePane, uploadSubBtn],
+    ];
+    for (const [mode, pane, btn] of entries) {
+      const active = propSubMode === mode;
+      pane.root.hidden = !active;
+      if (pane.searchInput) pane.searchInput.hidden = !active;
+      setClass(btn, "active", active);
+    }
   }
   syncPropSubMode();
 
   const tilesetPane = createTilesetObjectTabPane(currentProject, mapId, page.graphic, () => commitSelection());
-  const itemCropPane = createItemCropTabPane(currentProject, page.graphic, () => commitSelection());
 
   const tabBar = el("div", {
     class: "npc-graphic-mode-tabs",
@@ -388,16 +418,16 @@ export function renderNpcGraphicPicker(
     }
     return btn;
   };
+  const propTotalCount = interactivePropPane.count + beodeulObjectPane.count + farmingCropPane.count + uploadedSpritePane.count;
   const charsetTab = makeModeTab("캐릭터", "event-graphic-tab-charset", "charset");
-  const propTab = makeModeTab("기물·오브젝트", "event-graphic-tab-prop", "prop", interactivePropPane.count + beodeulObjectPane.count);
+  const propTab = makeModeTab("기물·오브젝트", "event-graphic-tab-prop", "prop", propTotalCount);
   const tilesetTab = makeModeTab("타일셋", "event-graphic-tab-tileset", "tileset");
-  const itemTab = makeModeTab("아이템·작물", "event-graphic-tab-item", "item", itemCropPane.count);
   const vehicleTab = makeModeTab("차량", "event-graphic-tab-vehicle", "vehicle", vehicles.length);
-  tabBar.append(charsetTab, propTab, tilesetTab, itemTab, vehicleTab);
+  tabBar.append(charsetTab, propTab, tilesetTab, vehicleTab);
 
   const footer = renderNpcGraphicPickerFooter(commitSelection, close);
   footer.append(placeholder);
-  root.append(tabBar, pickerFrame, propHub, tilesetPane.root, itemCropPane.root, vehicleFrame, footer);
+  root.append(tabBar, pickerFrame, propHub, tilesetPane.root, vehicleFrame, footer);
   refresh();
   refreshVehiclePane();
   syncModeVisibility();
@@ -412,13 +442,11 @@ export function renderNpcGraphicPicker(
     pickerFrame.hidden = activeMode !== "charset";
     propHub.hidden = activeMode !== "prop";
     tilesetPane.root.hidden = activeMode !== "tileset";
-    itemCropPane.root.hidden = activeMode !== "item";
     vehicleFrame.hidden = activeMode !== "vehicle";
     const tabs: readonly [HTMLButtonElement, PickerMode][] = [
       [charsetTab, "charset"],
       [propTab, "prop"],
       [tilesetTab, "tileset"],
-      [itemTab, "item"],
       [vehicleTab, "vehicle"],
     ];
     for (const [btn, mode] of tabs) {
@@ -472,7 +500,14 @@ export function renderNpcGraphicPicker(
 
   function commitSelection(): void {
     if (activeMode === "prop") {
-      const committed = (propSubMode === "beodeul" ? beodeulObjectPane : interactivePropPane).commit(page.graphic);
+      const pane = propSubMode === "beodeul"
+        ? beodeulObjectPane
+        : propSubMode === "crop"
+          ? farmingCropPane
+          : propSubMode === "upload"
+            ? uploadedSpritePane
+            : interactivePropPane;
+      const committed = pane.commit(page.graphic);
       if (!committed) return;
       updateEventPage(mapId, eventId, page.id, committed);
       close();
@@ -480,13 +515,6 @@ export function renderNpcGraphicPicker(
     }
     if (activeMode === "tileset") {
       const committed = tilesetPane.commit(page.graphic);
-      if (!committed) return;
-      updateEventPage(mapId, eventId, page.id, committed);
-      close();
-      return;
-    }
-    if (activeMode === "item") {
-      const committed = itemCropPane.commit(page.graphic);
       if (!committed) return;
       updateEventPage(mapId, eventId, page.id, committed);
       close();

@@ -103,7 +103,7 @@ describe("Event graphics for interactive props (iprop:) and tileset objects (til
     expect(get("event-graphic-prop-panel").hidden).toBe(false);
   });
 
-  it("supports Beodeul placeable objects (1,797), CC0 icons (1,057), farming crops, and excludes in-battle monsters", () => {
+  it("supports Beodeul placeable objects (1,797) and farming crops, and excludes UI item icons and in-battle monsters", () => {
     // 1) Beodeul placeable object via 기물·오브젝트 → 버들항 기물 sub-tab
     const sampleBd = BEODEUL_PLACEABLE_OBJECTS[0]!;
     const expectedBdKey = beodeulObjectTextureKey(sampleBd.id);
@@ -126,19 +126,12 @@ describe("Event graphics for interactive props (iprop:) and tileset objects (til
     });
     expect(eventGraphicPreviewResource(store.getCurrent(), page().graphic)?.kind).toBe("sprite");
 
-    // 2) CC0 item icon + farming crop via 아이템·작물 tab
-    const closeIcon = vi.fn();
-    document.body.replaceChildren(renderNpcGraphicPicker(mapId, "obj_ev", page(), closeIcon));
-    get("event-graphic-tab-item").click();
-    get("event-graphic-icon-cc0-jetrel-crystal").click();
-    get("event-graphic-confirm").click();
-    expect(closeIcon).toHaveBeenCalledOnce();
-    expect(page().graphic.sprite).toEqual({ type: "bundled", id: "cc0-jetrel-crystal" });
-
+    // 2) Farming crop via 기물·오브젝트 → 작물 sub-tab
     const closeCrop = vi.fn();
     document.body.replaceChildren(renderNpcGraphicPicker(mapId, "obj_ev", page(), closeCrop));
-    expect(get("event-graphic-item-panel").hidden).toBe(false);
-    get("event-graphic-item-sub-crop").click();
+    get("event-graphic-tab-prop").click();
+    get("event-graphic-prop-sub-crop").click();
+    expect(get("event-graphic-crop-panel").hidden).toBe(false);
     get("event-graphic-crop-farming-crop-corn").click();
     get("event-graphic-crop-frame-2").click();
     get("event-graphic-confirm").click();
@@ -152,7 +145,8 @@ describe("Event graphics for interactive props (iprop:) and tileset objects (til
     });
     expect(eventGraphicPreviewResource(store.getCurrent(), page().graphic)?.kind).toBe("sprite");
 
-    // In-battle monster sprites are excluded from the field event graphic picker.
+    // UI inventory icons and in-battle monster sprites are excluded from the field event graphic picker.
+    expect(document.querySelector('[data-testid="event-graphic-tab-item"]')).toBeNull();
     expect(document.querySelector('[data-testid="event-graphic-tab-monster"]')).toBeNull();
   });
 

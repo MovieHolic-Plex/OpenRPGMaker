@@ -669,11 +669,6 @@
   padding: 0;
 }
 
-.npc-graphic-picker .npc-visual-grid.npc-visual-grid--dense {
-  gap: 6px;
-  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-}
-
 .npc-graphic-picker .npc-visual-grid.npc-visual-grid--wide {
   gap: 8px;
   grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
@@ -731,10 +726,6 @@
   width: 100%;
 }
 
-.npc-graphic-picker .npc-visual-grid--dense .npc-card-thumb {
-  height: 46px;
-}
-
 .npc-graphic-picker .npc-visual-grid--wide .npc-card-thumb {
   height: 54px;
 }
@@ -769,10 +760,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   width: 100%;
-}
-
-.npc-graphic-picker .npc-visual-grid--dense .npc-card-label {
-  font-size: 11px;
 }
 
 /* 1×1 타일셋 격자 */
