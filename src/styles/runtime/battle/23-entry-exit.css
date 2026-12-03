@@ -191,11 +191,15 @@
 @keyframes battle-in-place-ui { from { opacity: 0; } to { opacity: 1; } }
 
 /* ---- 필드 위 전투(system.battlePresentation === "onField") ----------------------------------------
-   전환이 없다. 무대 뒤판(.battle-onfield-backdrop, battleOnField.mountOnFieldBackdrop)이 필드 스냅샷을 캔버스와
-   같은 사각형에 깔고, 그 위의 루트·전장·전장 배경은 비운다 — 배틀러가 필드 스프라이트가 서 있던 바로 그 자리에 선다.
-   HUD·명령 창은 스킨 그대로 그 위에 뜬다. 전장 배경을 비우는 것은 스킨 규칙보다 이겨야 해서 루트 속성으로 한정한다. */
+   전환이 없다. 라이브 캔버스 직결([data-onfield-live="true"])이면 무대를 완전 투명하게 비워 살아있는
+   Phaser 맵(용암·물결·횃불·날씨)을 그대로 비추고, 폴백 스냅샷(.battle-onfield-backdrop)이면 같은 사각형에 깐다.
+   전장(.battle-field)은 무대 전체(grid-row: 1 / -1)를 덮어 화면 하단 좌표도 잘리지 않으며,
+   명령 창(좌하단)과 파티 ATB 상태 창(우하단)은 중앙 시야를 가리지 않는 크로노식 반투명 코너 HUD 로 뜬다. */
 .battle-stage:has(> .battle-onfield-backdrop) {
   background: rgb(5 7 12);
+}
+.battle-stage[data-onfield-live="true"] {
+  background: transparent;
 }
 .battle-scene.battle-scene.battle-scene.battle-scene[data-battle-presentation="onField"][data-battle-presentation="onField"],
 .battle-scene.battle-scene.battle-scene.battle-scene[data-battle-presentation="onField"][data-battle-presentation="onField"]::before,
@@ -207,12 +211,43 @@
   box-shadow: none;
   border-color: transparent;
 }
+.battle-scene.battle-scene.battle-scene.battle-scene[data-battle-presentation="onField"][data-battle-presentation="onField"] .battle-field.battle-field {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  z-index: 1;
+}
 .battle-scene.battle-scene.battle-scene.battle-scene[data-battle-presentation="onField"][data-battle-presentation="onField"] .battle-backdrop.battle-backdrop {
   background: none;
   visibility: hidden;
 }
+.battle-scene.battle-scene.battle-scene.battle-scene[data-battle-presentation="onField"][data-battle-presentation="onField"] .battle-command-host {
+  align-self: end;
+  justify-self: start;
+  max-width: 196px;
+  width: 100%;
+  z-index: 6;
+}
+.battle-scene.battle-scene.battle-scene.battle-scene[data-battle-presentation="onField"][data-battle-presentation="onField"] .battle-party {
+  align-self: end;
+  justify-self: end;
+  max-width: 316px;
+  width: 100%;
+  z-index: 6;
+}
+.battle-scene.battle-scene.battle-scene.battle-scene[data-battle-presentation="onField"][data-battle-presentation="onField"] .battle-command-panel,
+.battle-scene.battle-scene.battle-scene.battle-scene[data-battle-presentation="onField"][data-battle-presentation="onField"] .battle-party,
+.battle-scene.battle-scene.battle-scene.battle-scene[data-battle-presentation="onField"][data-battle-presentation="onField"] .battle-enemy-list-panel {
+  background: linear-gradient(180deg, rgb(24 38 132 / 0.86), rgb(10 16 56 / 0.88));
+}
 .battle-scene[data-battle-presentation="onField"] > :not(.battle-field) {
   animation: battle-in-place-ui 240ms ease-out both;
+}
+.battle-scene[data-battle-presentation="onField"] .battle-actor[data-onfield-fanout="true"] {
+  animation: battle-onfield-fanout 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes battle-onfield-fanout {
+  from { opacity: 0.72; }
+  to { opacity: 1; }
 }
 
 /* ---- 복귀: 검은 커버로 닫고, 필드가 제자리로 내려앉는다 --------------------------------------

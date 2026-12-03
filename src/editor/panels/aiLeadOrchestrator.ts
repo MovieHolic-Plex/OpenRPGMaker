@@ -117,6 +117,8 @@ export interface AiLeadOrchestrator {
   attachTicket(workerId: string, ticketId: number): void;
   /** 워커 스레드 id 로 추적 중인 워커 id 를 찾는다. */
   workerIdForThread(threadId: string): string | null;
+  /** 대기열 표(ticketId)가 현재 리드가 위임해 추적 중인 워커인지 확인한다(받은함 중복 알림 억제용). */
+  ownsTicket(ticketId: number): boolean;
   /** 리드가 `cancel_worker` 를 부르거나 사용자가 카드에서 중단을 눌렀을 때. */
   cancelWorker(workerId: string): boolean;
   /** 워커가 사용자에게 되묻기 응답을 기다리는 중임을 표시한다(최종 정산 전이므로 settledReported 는 올리지 않는다). */
@@ -258,6 +260,7 @@ export function createAiLeadOrchestrator(
 
   const buildDelegationCard = (entry: TrackedWorker): NonNullable<TrackedWorker["card"]> => {
     const mapLabel = mapNameOf(entry.mapId) ?? "게임 전체";
+    const regionTag = formatRegionTag(entry.region);
     const stateBadge = el("span", {
       class: "ai-status-lead-badge",
       text: STATUS_LABEL[entry.status],
@@ -269,31 +272,32 @@ export function createAiLeadOrchestrator(
     });
     actionLine.hidden = true;
     const openBtn = el("button", {
-      class: "ai-status-btn is-compact",
+      class: "ai-status-btn is-compact is-lead-ghost",
       text: "열기",
       attrs: { type: "button", title: "워커 스레드 열기" },
       dataset: { testid: "ai-lead-worker-open" },
       on: { click: () => callbacks.openWorkerThread(entry.threadId) },
     });
     const cancelBtn = el("button", {
-      class: "ai-status-btn is-compact is-stop",
+      class: "ai-status-btn is-compact is-stop is-lead-ghost",
       text: "중단",
       attrs: { type: "button", title: "워커 작업 중단" },
       dataset: { testid: "ai-lead-worker-cancel" },
       on: { click: () => { cancelWorker(entry.workerId); } },
     }) as HTMLButtonElement;
+    // 영역 좌표는 툴팁에만 두고 보이는 행에는 맵 이름만 조용히 붙여 제목 가독성을 지킨다.
     const scopeEl = entry.mapId
       ? el("button", {
           class: "ai-status-lead-scope is-clickable",
-          text: `${mapLabel}${formatRegionTag(entry.region)}`,
-          attrs: { type: "button", title: `${mapLabel} 맵으로 이동` },
+          text: mapLabel,
+          attrs: { type: "button", title: `${mapLabel}${regionTag} 맵으로 이동` },
           dataset: { testid: "ai-lead-worker-locate" },
           on: { click: () => { if (entry.mapId) callbacks.locateMap(entry.mapId, entry.region); } },
         })
       : el("span", { class: "ai-status-lead-scope", text: mapLabel });
     const root = el("div", {
       class: "ai-status-lead-card is-inline",
-      attrs: { title: entry.title },
+      attrs: { title: `${entry.title} · ${mapLabel}${regionTag}` },
       dataset: {
         testid: "ai-lead-worker-card",
         workerId: entry.workerId,
@@ -305,8 +309,8 @@ export function createAiLeadOrchestrator(
           class: "ai-status-lead-head",
           children: [
             el("span", { class: "ai-status-lead-dot", attrs: { "aria-hidden": "true" } }),
-            scopeEl,
             el("strong", { class: "ai-status-lead-title", text: entry.title }),
+            scopeEl,
             stateBadge,
             el("span", { class: "ai-status-lead-actions", children: [openBtn, cancelBtn] }),
           ],
@@ -389,7 +393,14 @@ export function createAiLeadOrchestrator(
       entry.card = buildDelegationCard(entry);
       workers.set(entry.workerId, entry);
       byThreadId.set(threadId, entry.workerId);
-      leadLog.append(entry.card.root);
+      const thinking = typeof leadLog.querySelector === "function"
+        ? leadLog.querySelector('[data-testid="ai-lead-thinking"]')
+        : null;
+      if (thinking && thinking.parentNode === leadLog && typeof leadLog.insertBefore === "function") {
+        leadLog.insertBefore(entry.card.root, thinking);
+      } else {
+        leadLog.append(entry.card.root);
+      }
       callbacks.onFollowLog?.(leadLog);
       notify();
     },
@@ -420,6 +431,13 @@ export function createAiLeadOrchestrator(
 
     workerIdForThread(threadId): string | null {
       return byThreadId.get(threadId) ?? null;
+    },
+
+    ownsTicket(ticketId): boolean {
+      for (const entry of workers.values()) {
+        if (entry.ticketId === ticketId) return true;
+      }
+      return false;
     },
 
     cancelWorker,

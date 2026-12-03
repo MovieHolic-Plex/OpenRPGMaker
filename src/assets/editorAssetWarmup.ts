@@ -22,6 +22,7 @@ import {
   warmImageUrls,
 } from "@/assets/imageWarmQueue";
 import { transparentColorKeyDataUrl } from "@/assets/transparentColorKeyBackground";
+import { isMapGestureActive } from "@/editor/mapGestureState";
 import { yieldToTask } from "@/util/yieldToTask";
 
 export type EditorWarmupTier = "picker" | "library";
@@ -53,22 +54,34 @@ function isTextInputElement(target: EventTarget | null): boolean {
 function attachBackgroundInputWatch(): void {
   if (detachInputActivityWatch || typeof document === "undefined" || typeof document.addEventListener !== "function") return;
   const onActivity = (event: Event): void => {
-    if (isTextInputElement(event.target)) lastTextInputActivityAt = nowPerf();
+    if (event.type === "pointermove") {
+      const now = nowPerf();
+      if (now - lastTextInputActivityAt >= 400) lastTextInputActivityAt = now;
+      return;
+    }
+    if (event.type === "pointerdown" || isTextInputElement(event.target)) lastTextInputActivityAt = nowPerf();
   };
   document.addEventListener("keydown", onActivity, { capture: true, passive: true });
   document.addEventListener("input", onActivity, { capture: true, passive: true });
+  document.addEventListener("pointerdown", onActivity, { capture: true, passive: true });
+  document.addEventListener("pointermove", onActivity, { capture: true, passive: true });
   detachInputActivityWatch = () => {
     document.removeEventListener("keydown", onActivity, { capture: true });
     document.removeEventListener("input", onActivity, { capture: true });
+    document.removeEventListener("pointerdown", onActivity, { capture: true });
+    document.removeEventListener("pointermove", onActivity, { capture: true });
     detachInputActivityWatch = null;
   };
 }
 
 function waitForTextInputQuiet(generation: number): Promise<void> {
   if (generation !== backgroundGeneration) return Promise.resolve();
+  if (isMapGestureActive()) {
+    lastTextInputActivityAt = nowPerf();
+  }
   const elapsed = lastTextInputActivityAt > 0 ? nowPerf() - lastTextInputActivityAt : TYPING_QUIET_MS;
-  if (elapsed >= TYPING_QUIET_MS) return Promise.resolve();
-  const remaining = Math.max(50, Math.ceil(TYPING_QUIET_MS - elapsed));
+  if (elapsed >= TYPING_QUIET_MS && !isMapGestureActive()) return Promise.resolve();
+  const remaining = Math.max(80, Math.ceil(TYPING_QUIET_MS - elapsed));
   return new Promise((resolve) => {
     setTimeout(() => {
       if (generation !== backgroundGeneration) { resolve(); return; }

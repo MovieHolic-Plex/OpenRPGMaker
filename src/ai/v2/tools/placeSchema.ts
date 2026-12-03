@@ -1,6 +1,7 @@
 // 장소 짓기 동사(make_place·edit_place·review_layout)의 인자 스키마 — 방 설계·구역·힌트·칸 배치·칸 배치 고침.
 import type { PlaceType } from "../shared/types";
 import { DUNGEON_LAYOUT_SCHEMA, VILLAGE_LAYOUT_SCHEMA, bboxPlacesOn } from "../place/builders/placeLayout";
+import { VILLAGE_CANVAS_SCHEMA } from "@/editor/tools/villageCanvas";
 import { DUNGEON_DESIGN_SCHEMA } from "../place/dungeonParts";
 import { SHEER_KIND_IDS } from "../place/sheerKindLines";
 import { PLACE_STYLES } from "../place/placeStyles";
@@ -196,6 +197,7 @@ export const PLACE_SPEC_SCHEMA = {
     hints: HINTS_SCHEMA,
     dungeonDesign: DUNGEON_DESIGN_SCHEMA,
     floorDesigns: { type: "array", items: DUNGEON_DESIGN_SCHEMA, description: "(multi-floor dungeon) a design per floor (bottom floor first)" },
+    villageCanvas: VILLAGE_CANVAS_SCHEMA,
     ...(bboxPlacesOn() ? { dungeonLayout: DUNGEON_LAYOUT_SCHEMA, villageLayout: VILLAGE_LAYOUT_SCHEMA } : {}),
   },
   required: ["type", "name"],

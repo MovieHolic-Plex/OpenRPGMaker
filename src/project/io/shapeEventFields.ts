@@ -62,6 +62,10 @@ export function validateMaps(value: unknown, skipValidatedMapIds?: ReadonlySet<s
       console.warn(`[맵 성격] map ${id}: mapRole ${JSON.stringify(map.mapRole)} 은 모르는 값이라 버리고 불러온다(town/dungeon/field/interior/world).`);
       delete map.mapRole;
     }
+    if (map.fieldCommandPreset !== undefined && map.fieldCommandPreset !== "off" && map.fieldCommandPreset !== "classic" && map.fieldCommandPreset !== "tacticalMove" && map.fieldCommandPreset !== "terrainPhysics") {
+      console.warn(`[현장 전투] map ${id}: fieldCommandPreset ${JSON.stringify(map.fieldCommandPreset)} 은 모르는 값이라 버리고 불러온다.`);
+      delete map.fieldCommandPreset;
+    }
     if (map.note !== undefined) {
       if (typeof map.note !== "string") {
         console.warn(`[맵 메모] map ${id}: note 가 문자열이 아니라 버리고 불러온다.`);

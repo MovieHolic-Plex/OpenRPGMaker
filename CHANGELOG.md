@@ -6,6 +6,164 @@
 
 <!-- releases -->
 
+## 0.517.2 — 2026-12-03
+
+### 주요 변경
+
+- **player** — trim sheer relief south inset, strip southFill overlay clones, and clip water reflections (#5743) (`6e1a601`)
+- **editor** — eliminate multi-map and 3,800-object bottlenecks + adversarial hardening (#5739) (`1d410dc`)
+
+### 수정
+
+- **player** — trim sheer relief south inset, strip southFill overlay clones, and clip water reflections (#5743) (`6e1a601`)
+
+### 성능
+
+- **editor** — eliminate multi-map and 3,800-object bottlenecks + adversarial hardening (#5739) (`1d410dc`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-ui** — simplify assistant top rail and trim overflow menu (#5742) (`f3909d6`)
+
+</details>
+
+## 0.517.1 — 2026-12-02
+
+### 주요 변경
+
+- **ai** — prevent worker wait-refusal, assistantTodo spill crash, and no-op false pass (#5741) (`dcb392c`)
+
+### 수정
+
+- **ai** — prevent worker wait-refusal, assistantTodo spill crash, and no-op false pass (#5741) (`dcb392c`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **editor** — remove redundant game-wide row from map tree (#5740) (`5c34a80`)
+
+</details>
+
+## 0.517.0 — 2026-12-02
+
+### 주요 변경
+
+- **battle** — 심리스 현장 커맨드 전투, 100% 4방향 적·3×3 보스 칩셋, 『폭풍의 수문 요새』 데모 및 시작 화면 전투 선택기 (#5736) (`5420280`)
+
+### 기능
+
+- **battle** — 심리스 현장 커맨드 전투, 100% 4방향 적·3×3 보스 칩셋, 『폭풍의 수문 요새』 데모 및 시작 화면 전투 선택기 (#5736) (`5420280`)
+
+## 0.516.1 — 2026-12-02
+
+### 주요 변경
+
+- **editor** — eliminate tile/object click and heavy placement lag (#5738) (`6425b54`)
+
+### 성능
+
+- **editor** — eliminate tile/object click and heavy placement lag (#5738) (`6425b54`)
+
+## 0.516.0 — 2026-12-02
+
+### 주요 변경
+
+- **ai-v2** — add map screenshot VQA with overlap tiling and exclude auto-template crutches (#5735) (`a30be1f`)
+
+### 기능
+
+- **ai-v2** — add map screenshot VQA with overlap tiling and exclude auto-template crutches (#5735) (`a30be1f`)
+
+## 0.515.0 — 2026-12-02
+
+### 주요 변경
+
+- **ai-v2** — inject compact asset catalogs and direct ID selection across all domains (#5731) (`d77645f`)
+- **joseon,monsters** — add flat village canvas builder, OGv2 chipset, Joseon/Baram charsets & 9 5x4 battle sheets (#5730) (`66629c1`)
+
+### 기능
+
+- **ai-v2** — inject compact asset catalogs and direct ID selection across all domains (#5731) (`d77645f`)
+- **joseon,monsters** — add flat village canvas builder, OGv2 chipset, Joseon/Baram charsets & 9 5x4 battle sheets (#5730) (`66629c1`)
+
+## 0.514.0 — 2026-12-02
+
+### 주요 변경
+
+- **ai-terrain** — add deterministic terrain audit/repair engine and v2 assistant integration (#5729) (`467ab12`)
+
+### 기능
+
+- **ai-terrain** — add deterministic terrain audit/repair engine and v2 assistant integration (#5729) (`467ab12`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-ui** — simplify Lead Orchestration surface and remove redundant stream/work cards (#5732) (`bed9646`)
+
+</details>
+
+## 0.513.0 — 2026-12-02
+
+### 주요 변경
+
+- **ai,terrain** — de-hardcode v2 assistant, add ground shadows & multi-biome flat-grid hills (#5728) (`53d0526`)
+
+### 기능
+
+- **ai,terrain** — de-hardcode v2 assistant, add ground shadows & multi-biome flat-grid hills (#5728) (`53d0526`)
+
+## 0.512.0 — 2026-12-02
+
+### 주요 변경
+
+- **player** — add subtle 1-2px pixel micro-details per liquid surface kind (#5727) (`35f40dc`)
+
+### 기능
+
+- **player** — add subtle 1-2px pixel micro-details per liquid surface kind (#5727) (`35f40dc`)
+
+## 0.511.1 — 2026-12-02
+
+### 주요 변경
+
+- **beodeul,object-gen-v2** — synchronize 14 animated liquids & add temporal sequence VQA gate (#5723) (`f683958`)
+
+### 수정
+
+- **beodeul,object-gen-v2** — synchronize 14 animated liquids & add temporal sequence VQA gate (#5723) (`f683958`)
+
+## 0.511.0 — 2026-12-02
+
+### 주요 변경
+
+- **building-gen** — unify building harness, skill references, Archetype×Kit combinator, and pack compiler (building-kit alias) (#5724) (`36a078d`)
+- **ai,editor** — pass 4+ lag reduction (:has() recalcs, off-thread SHA-256, relief paging, DOM throttling) (#5719) (`d23f8cb`)
+
+### 기능
+
+- **building-gen** — unify building harness, skill references, Archetype×Kit combinator, and pack compiler (building-kit alias) (#5724) (`36a078d`)
+
+### 성능
+
+- **ai,editor** — pass 4+ lag reduction (:has() recalcs, off-thread SHA-256, relief paging, DOM throttling) (#5719) (`d23f8cb`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-ui** — remove redundant canvas overlays, restore map numeric AI badge, and streamline foreground Lead inline rows (#5722) (`c9ee5ac`)
+
+</details>
+
 ## 0.510.1 — 2026-12-02
 
 ### 주요 변경

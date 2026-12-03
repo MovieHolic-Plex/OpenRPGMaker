@@ -12,12 +12,14 @@ import { readCanvasSurroundColor, watchCanvasSurroundColor } from "@/editor/canv
 import {
   BAKED_TILE_TEXTURES_REMOVED_EVENT,
   ensureBundledProjectTextures,
+  ensureInteractivePropTexture,
   ensureUploadedCharsetTextures,
   loadBundledAssets,
   unloadedGraftSourcesForMap,
   registerBundledFrames,
   TILE_SIZE,
 } from "@/assets/bundled";
+import { interactivePropFromSpriteId } from "@/project/interactiveProps";
 import { subscribeAgentFocusHighlight, type AgentFocusTarget } from "@/editor/agentFocus";
 import { noteUserViewMove } from "@/editor/aiFollowCamera";
 import {
@@ -1359,6 +1361,7 @@ export class EditScene extends PhaserRuntime.Scene {
     this.graftSourceCheckQueued = true;
     requestAnimationFrame(() => {
       this.graftSourceCheckQueued = false;
+      if (!this.textures) return;
       const project = store.getCurrent();
       const mapId = this.mapId();
       const map = mapId ? project.maps[mapId] : undefined;
@@ -1372,7 +1375,16 @@ export class EditScene extends PhaserRuntime.Scene {
         });
       if (missing.length === 0) return;
       for (const key of missing) this.graftSourcesRequestedAt.set(key, now);
-      ensureBundledProjectTextures(this, project, this.requestTextureRedraw);
+      const bakedKey = tilesetTextureKey(tileset);
+      const hadBaked = this.textures.exists(bakedKey);
+      ensureBundledProjectTextures(this, project, () => {
+        // 제자리 띠 패치가 끝났으면 기존 타일 스프라이트가 같은 텍스처·프레임을 그대로 가리키므로 전체 재렌더 없이 프레임만 한 번 다시 그린다.
+        if (hadBaked && this.textures?.exists(bakedKey)) {
+          requestEditRenderFrame(this.game);
+        } else {
+          this.requestTextureRedraw();
+        }
+      }, { onlyChipsetKeys: missing });
     });
   }
 
@@ -1389,14 +1401,47 @@ export class EditScene extends PhaserRuntime.Scene {
     //     아직 씬에 없는 경우 — 건너뛰면 캔버스 전체가 빠진 텍스처(__MISSING)로 그려진다.
     const currentProject = store.getCurrent();
     const targetMapId = (change.scope === "map" ? change.mapId : undefined) ?? this.mapId();
-    const addsEventGraphic = change.scope === "map" && Boolean(change.eventId) && !change.cells?.length;
+    let handledInteractivePropTexture = false;
+    const hasEventCellChange = change.scope === "map"
+      && (Boolean(change.eventId) || Boolean(change.cells?.some((cell) => cell.layer === "event")));
+    const eventOnlyNeedsTexture = hasEventCellChange && Boolean(change.cells?.length) && (() => {
+      const targetMap = targetMapId ? currentProject.maps[targetMapId] : undefined;
+      if (!targetMap) return false;
+      const candidates = change.eventId
+        ? targetMap.events.filter((e) => e.id === change.eventId)
+        : targetMap.events;
+      let needsFullReload = false;
+      for (const ev of candidates) {
+        const spriteIds: string[] = [];
+        if (ev.sprite?.id) spriteIds.push(ev.sprite.id);
+        for (const page of ev.pages ?? []) {
+          if (page.graphic?.sprite?.id) spriteIds.push(page.graphic.sprite.id);
+          if (page.graphic?.appearanceId) {
+            const appearance = currentProject.database.characterAppearances?.find((a) => a.id === page.graphic?.appearanceId);
+            if (appearance?.charset?.resourceId) spriteIds.push(appearance.charset.resourceId);
+          }
+        }
+        for (const spriteId of spriteIds) {
+          if (!spriteId || this.textures?.exists(spriteId)) continue;
+          const prop = interactivePropFromSpriteId(spriteId, currentProject);
+          if (prop) {
+            ensureInteractivePropTexture(this, prop, currentProject, this.requestTextureRedraw);
+            handledInteractivePropTexture = true;
+          } else {
+            needsFullReload = true;
+          }
+        }
+      }
+      return needsFullReload;
+    })();
+    const addsEventGraphic = (change.scope === "map" && Boolean(change.eventId) && !change.cells?.length) || eventOnlyNeedsTexture;
     const needsTilesetTexture = change.scope === "map" && this.mapNeedsTilesetTexture(currentProject, targetMapId);
     if (change.scope !== "map" || addsEventGraphic || needsTilesetTexture) {
       ensureUploadedCharsetTextures(this, currentProject, this.requestTextureRedraw);
       ensureUploadedEventSpriteTextures(this, currentProject, this.requestTextureRedraw);
       ensureUploadedTilesetTextures(this, currentProject, this.requestTextureRedraw, { onlyMapTilesets: true });
       ensureBundledProjectTextures(this, currentProject, this.requestTextureRedraw);
-    } else {
+    } else if (!handledInteractivePropTexture) {
       this.queueGraftSourceCheck();
     }
     const mapId = this.mapId();

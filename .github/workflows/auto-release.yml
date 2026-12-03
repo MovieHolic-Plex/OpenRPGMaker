@@ -35,6 +35,7 @@ permissions:
   contents: write
   pull-requests: write
   actions: write
+  checks: read
   issues: write
 
 concurrency:

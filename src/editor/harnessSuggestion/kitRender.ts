@@ -5,6 +5,7 @@
 import { TILE_SIZE } from "@/assets/bundled";
 import { TILE_GRAFT_IMAGE_BAKED_EVENT } from "@/assets/tileGraftImageCache";
 import { hasActiveTileGrafts } from "@/assets/tileGrafts";
+import { readySharedTilesetBitmap } from "@/editor/decodedTilesetBitmap";
 import { tilesetBaseImageUrl, tilesetImageUrl } from "@/editor/tilesetImage";
 import { TILE } from "@/project/defaults/constants";
 import type { GameMap, SectionStructureKitDef, TilesetDef } from "@/project/types";
@@ -30,6 +31,72 @@ export type KitRenderInput = {
 };
 
 const imageCache = new Map<string, HTMLImageElement>();
+
+const KIT_THUMB_CACHE_LIMIT = 256;
+const kitThumbCache = new Map<string, HTMLCanvasElement>();
+
+const KIT_PAINT_BUDGET_MS = 5;
+const kitPaintQueue: (() => void)[] = [];
+let kitPaintRaf: number | null = null;
+
+function flushKitPaintQueue(): void {
+  kitPaintRaf = null;
+  const start = typeof performance !== "undefined" ? performance.now() : Date.now();
+  try {
+    while (kitPaintQueue.length > 0) {
+      const job = kitPaintQueue.shift()!;
+      try {
+        job();
+      } catch {
+        // 개별 썸네일 실패가 나머지 큐 전체를 영구 정지시키지 않게 격리한다.
+      }
+      const elapsed = (typeof performance !== "undefined" ? performance.now() : Date.now()) - start;
+      if (elapsed >= KIT_PAINT_BUDGET_MS) break;
+    }
+  } finally {
+    if (kitPaintQueue.length > 0 && typeof requestAnimationFrame === "function") {
+      kitPaintRaf = requestAnimationFrame(flushKitPaintQueue);
+    }
+  }
+}
+
+function enqueueKitPaint(job: () => void): void {
+  if (typeof requestAnimationFrame !== "function" || typeof createImageBitmap !== "function") {
+    job();
+    return;
+  }
+  kitPaintQueue.push(job);
+  if (kitPaintRaf === null) {
+    kitPaintRaf = requestAnimationFrame(flushKitPaintQueue);
+  }
+}
+
+function getCachedKitThumb(key: string): HTMLCanvasElement | undefined {
+  const cached = kitThumbCache.get(key);
+  if (!cached) return undefined;
+  kitThumbCache.delete(key);
+  kitThumbCache.set(key, cached);
+  return cached;
+}
+
+function setCachedKitThumb(key: string, canvas: HTMLCanvasElement): void {
+  if (kitThumbCache.size >= KIT_THUMB_CACHE_LIMIT) {
+    const oldest = kitThumbCache.keys().next().value;
+    if (oldest !== undefined) kitThumbCache.delete(oldest);
+  }
+  kitThumbCache.set(key, canvas);
+}
+
+function kitThumbKey(url: string, input: KitRenderInput, scale: number): string {
+  const bg = input.backgroundTile === undefined ? TILE.GRASS : input.backgroundTile;
+  let cellsKey = "";
+  for (let i = 0; i < input.cells.length; i += 1) {
+    const c = input.cells[i]!;
+    if (i > 0) cellsKey += ";";
+    cellsKey += `${c.dx},${c.dy},${c.layer === "upper" ? 1 : 0},${c.tile}`;
+  }
+  return `${url}|${input.tileset.tileSize}|${input.tileset.tilesPerRow}|${input.widthTiles}x${input.heightTiles}|${scale}|${bg ?? "n"}|${input.transparentBackground ? 1 : 0}|${cellsKey}`;
+}
 
 type PendingGraftRedraw = {
   readonly canvas: HTMLCanvasElement;
@@ -84,7 +151,14 @@ export function renderTileCellsToCanvas(input: KitRenderInput): HTMLCanvasElemen
     }
   };
 
-  const draw = (image: HTMLImageElement): void => {
+  const draw = (image: CanvasImageSource, cacheKey: string): void => {
+    const cachedThumb = getCachedKitThumb(cacheKey);
+    if (cachedThumb) {
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.imageSmoothingEnabled = false;
+      context.drawImage(cachedThumb, 0, 0);
+      return;
+    }
     paintBackground();
     context.imageSmoothingEnabled = false;
     const backgroundTile = input.backgroundTile === undefined ? TILE.GRASS : input.backgroundTile;
@@ -102,18 +176,37 @@ export function renderTileCellsToCanvas(input: KitRenderInput): HTMLCanvasElemen
         drawTile(context, image, input.tileset, cell.tile, cell.dx * cellPx, cell.dy * cellPx, cellPx);
       }
     }
+    if (canvas.width <= 128 && canvas.height <= 128 && typeof document !== "undefined") {
+      const snap = document.createElement("canvas");
+      snap.width = canvas.width;
+      snap.height = canvas.height;
+      snap.getContext("2d")?.drawImage(canvas, 0, 0);
+      setCachedKitThumb(cacheKey, snap);
+    }
   };
 
   let drawGeneration = 0;
   const startDraw = (): string => {
     const generation = ++drawGeneration;
+    const url = tilesetImageUrl(input.tileset);
+    const cacheKey = kitThumbKey(url, input, scale);
+    const cachedThumb = getCachedKitThumb(cacheKey);
+    if (cachedThumb) {
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.imageSmoothingEnabled = false;
+      context.drawImage(cachedThumb, 0, 0);
+      canvas.dataset.previewState = "ready";
+      return url;
+    }
     paintBackground();
     canvas.dataset.previewState = "pending";
-    const url = tilesetImageUrl(input.tileset);
     withTilesetImageUrl(url, (image) => {
       if (generation !== drawGeneration) return;
-      draw(image);
-      canvas.dataset.previewState = "ready";
+      enqueueKitPaint(() => {
+        if (generation !== drawGeneration) return;
+        draw(image, cacheKey);
+        canvas.dataset.previewState = "ready";
+      });
     }, () => {
       if (generation === drawGeneration) canvas.dataset.previewState = "error";
     });
@@ -178,7 +271,7 @@ export function assembledKitCells(kit: SectionStructureKitDef, columns: number):
 
 function drawTile(
   context: CanvasRenderingContext2D,
-  image: HTMLImageElement,
+  image: CanvasImageSource,
   tileset: TilesetDef,
   tile: number,
   destX: number,
@@ -200,7 +293,19 @@ function drawTile(
   );
 }
 
-function withTilesetImageUrl(url: string, draw: (image: HTMLImageElement) => void, failed: () => void): void {
+function withTilesetImageUrl(url: string, draw: (image: CanvasImageSource) => void, failed: () => void): void {
+  if (typeof createImageBitmap === "function" && typeof requestAnimationFrame === "function") {
+    const ready = readySharedTilesetBitmap(url);
+    if (ready instanceof Promise) {
+      void ready.then((source) => {
+        if (source) draw(source);
+        else failed();
+      }, failed);
+    } else {
+      draw(ready);
+    }
+    return;
+  }
   const cached = imageCache.get(url);
   if (cached) {
     if (cached.complete && cached.naturalWidth > 0) {

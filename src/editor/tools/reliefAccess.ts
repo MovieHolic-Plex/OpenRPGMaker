@@ -1,6 +1,6 @@
 // 높은 땅에 걸어 올라갈 수 있는지(F3·F7). 1:1 평지 격자 언덕(flatGridTerrain)과 구 relief 맵 모두
 // 실제 통행(canMove)으로 세고, 놓을 수 있는 돌계단/경사로 자리를 제안한다.
-import { flatHillStats, planFlatStairOnDraft } from "@/editor/flatGridTerrain";
+import { flatHillStats, planFlatStairOnDraft, type FlatClipRegion } from "@/editor/flatGridTerrain";
 import { planReliefRamp } from "@/editor/reliefRampPlan";
 import { isPassable } from "@/project/collision";
 import { terrainReachability } from "@/project/terrainReachability";
@@ -84,6 +84,7 @@ function stairForFlat(
   box: Box,
   regionCells: ReadonlySet<number>,
   reached: Uint8Array,
+  clipRegion?: FlatClipRegion,
 ): { x: number; y: number } | null {
   const [x0, y0, x1, y1] = box;
   const midX = Math.floor((x0 + x1) / 2);
@@ -97,7 +98,7 @@ function stairForFlat(
     for (const dy of [1, 2, 0]) {
       const y = y1 + dy;
       if (y < 0 || y >= map.height) continue;
-      const plan = planFlatStairOnDraft(map, tileset, { x, y }, 2);
+      const plan = planFlatStairOnDraft(map, tileset, { x, y }, 2, undefined, clipRegion);
       if (!plan.ok || !plan.cells.length) continue;
       if (!planConnectsReachedToRegion(map, plan.cells, reached, regionCells)) continue;
       const bottomY = Math.max(...plan.cells.map((c) => c.y));
@@ -116,7 +117,7 @@ function stairForFlat(
     for (let y = y0; y <= y1; y += 1) rimProbes.push({ x: x1 + 1, y });
   }
   for (const probe of rimProbes) {
-    const plan = planFlatStairOnDraft(map, tileset, probe, 2);
+    const plan = planFlatStairOnDraft(map, tileset, probe, 2, undefined, clipRegion);
     if (!plan.ok || !plan.cells.length) continue;
     if (planConnectsReachedToRegion(map, plan.cells, reached, regionCells)) {
       return plan.cells[0]!;
@@ -126,7 +127,7 @@ function stairForFlat(
 }
 
 /** 출발점(시작 맵이면 시작 위치)에서 실제로 걸어 닿지 못하는 높은 땅을 센다. 높이가 없으면 null. */
-export function reliefAccess(project: Project, map: GameMap): ReliefAccessReport | null {
+export function reliefAccess(project: Project, map: GameMap, clipRegion?: FlatClipRegion): ReliefAccessReport | null {
   const legacyLevels = map.relief?.levels;
   const isLegacy = Boolean(legacyLevels && legacyLevels.some((v) => v > 0));
   const tileset = project.tilesets[map.tilesetId];
@@ -168,7 +169,7 @@ export function reliefAccess(project: Project, map: GameMap): ReliefAccessReport
   for (const entry of found.slice(0, 5)) {
     entry.region.ramp = isLegacy
       ? rampForLegacy(map, entry.cells, reached)
-      : (tileset ? stairForFlat(map, tileset, entry.region.rect, new Set(entry.cells), reached) : null);
+      : (tileset ? stairForFlat(map, tileset, entry.region.rect, new Set(entry.cells), reached, clipRegion) : null);
   }
   const regions = found.map((entry) => entry.region);
   const top = regions.slice(0, 5);

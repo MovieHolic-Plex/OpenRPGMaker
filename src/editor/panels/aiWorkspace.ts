@@ -3,6 +3,7 @@ import { t } from "@/i18n";
 import type { createAiTeamSidebar } from "./aiTeamSidebar";
 import { createWorkspaceLogCopy } from "./aiWorkspaceLogs";
 import { createAiInbox } from "./aiInbox";
+import type { Presence } from "./aiPresence";
 
 const TAB_KEY = "oprn:ai-workspace-tab";
 type Tab = "chat" | "team";
@@ -11,6 +12,7 @@ export function createAiWorkspace(options: {
   panel: HTMLElement; deck: HTMLElement; body: HTMLElement; commandBar: HTMLElement; outcome: HTMLElement;
   team: ReturnType<typeof createAiTeamSidebar>; input: HTMLTextAreaElement; requestOpen(): void; requestFold(): void;
   showTeamUi?: boolean;
+  suppressInboxPresence?: (presence: Presence) => boolean;
 }) {
   const showTeamUi = options.showTeamUi !== false;
   let active: Tab = "chat";
@@ -32,7 +34,10 @@ export function createAiWorkspace(options: {
   body.after(team.root);
   const logCopy = createWorkspaceLogCopy(() => team.getLogSelection());
   // 사람이 움직여야 하는 일(검토·실패)만 맨 위에 — 진행 상황은 지도와 상태 줄이 맡는다.
-  const inbox = createAiInbox({ openLogs: () => { void logCopy.copy(); } });
+  const inbox = createAiInbox({
+    openLogs: () => { void logCopy.copy(); },
+    ...(options.suppressInboxPresence ? { shouldSuppress: options.suppressInboxPresence } : {}),
+  });
   tabs.before(inbox.root);
   deck.querySelector(".ai-deck-rail-actions")?.prepend(logCopy.button);
   const starterButtons: HTMLButtonElement[] = [];
@@ -143,6 +148,7 @@ export function createAiWorkspace(options: {
     showChat() { select("chat", false); },
     setStudio(on: boolean) { studio = on; sync(); },
     setWide(on: boolean) { wide = on; team.setEmbedded(!on); sync(); },
+    refreshInbox() { inbox.refresh(); },
     dispose() { window.removeEventListener("oprn:ai-open-team", onOpenTeam); window.removeEventListener("oprn:ai-team-select", onSelectMember); window.removeEventListener("oprn:ai-open-chat", onOpenChat); inbox.dispose(); inbox.root.remove(); options.input.removeEventListener("input", syncDraft); starter.remove(); logCopy.dispose(); team.root.removeEventListener("oprn:ai-member-selection", onMember); team.root.removeEventListener("oprn:ai-workspace-team", onTeam); team.root.removeEventListener("oprn:ai-workspace-map", onMap); },
   };
 }

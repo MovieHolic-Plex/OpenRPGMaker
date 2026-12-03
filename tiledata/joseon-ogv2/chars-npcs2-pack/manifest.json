@@ -1,0 +1,143 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "조선 마을·관아 NPC 2탄 8종",
+  "summary": "8 24x32 walking character chip(s) (3 frames x 4 directions), authored with char-gen-v2 (gemini-4-carbon)",
+  "description": "Generated and 2-stage QA-locked with char-gen-v2 0.2.0 (gemini-4-carbon).",
+  "tags": [
+    "joseon",
+    "hanbok",
+    "npc",
+    "korean",
+    "rpg"
+  ],
+  "kind": "character",
+  "license": "CC-BY-4.0",
+  "aiGenerated": true,
+  "credits": "char-gen-v2 (gemini-4-carbon); base proportions adapted from EasyRPG Project in compliance with CC-BY-4.0",
+  "content": {
+    "assets": {
+      "chargenv2_5d94e0d0d00a994b": {
+        "id": "chargenv2_5d94e0d0d00a994b",
+        "name": "조선 마을·관아 NPC 2탄 8종",
+        "kind": "charset",
+        "blob": "5d94e0d0d00a994bb5dfaaed28ad07383bc38c13c0febbd448f2c8cf13f3cbc9",
+        "mime": "image/png",
+        "meta": {
+          "width": 288,
+          "height": 256
+        },
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        }
+      }
+    },
+    "tilesets": {},
+    "characters": [
+      {
+        "asset": "chargenv2_5d94e0d0d00a994b",
+        "characterIndex": 0,
+        "label": "푸줏간 주인",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "흰 천 머리수건을 동여맨 듬직한 조선 푸줏간 주인. 걷어 올린 미색 무명 저고리 소매 위에 짙은 적갈색 앞치마와 허리끈을 맨 2등신 RM2000 캐릭터"
+      },
+      {
+        "asset": "chargenv2_5d94e0d0d00a994b",
+        "characterIndex": 1,
+        "label": "포목점 상인",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "단정한 쪽머리에 옥비녀를 꽂은 조선 포목점 여성 상인. 연분홍·비취색 고운 비단 저고리에 짙은 자주색 긴 치마와 남색 고름을 맨 2등신 RM2000 캐릭터"
+      },
+      {
+        "asset": "chargenv2_5d94e0d0d00a994b",
+        "characterIndex": 2,
+        "label": "관아 사또",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "검은 사모관대(양옆 날개 폭 16px 이내)와 콧수염을 기른 조선 관아 사또. 짙은 청록색 단령 관복 가슴에 금빛 흉배와 붉은·황금 각대를 두른 2등신 RM2000 캐릭터"
+      },
+      {
+        "asset": "chargenv2_5d94e0d0d00a994b",
+        "characterIndex": 3,
+        "label": "주막 기생 악사",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "붉은 댕기와 둥근 흑발 가체(폭 16px 이내)를 올린 조선 주막 기생·악사. 개나리빛 노란 저고리에 진홍색 풍성한 치마와 남색 끝동으로 대비를 살린 2등신 RM2000 캐릭터"
+      },
+      {
+        "asset": "chargenv2_5d94e0d0d00a994b",
+        "characterIndex": 4,
+        "label": "나루터 어부",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "대나무 삿갓(원뿔형 폭 16px 이내)을 쓴 조선 나루터 어부. 짙은 청회색 무명 바지저고리 위에 짧은 갈색 짚 조끼와 짚신을 신은 2등신 RM2000 캐릭터"
+      },
+      {
+        "asset": "chargenv2_5d94e0d0d00a994b",
+        "characterIndex": 5,
+        "label": "마을 촌장",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "은백색 상투머리와 깔끔한 흰 수염의 인자한 조선 마을 촌장. 미색 두루마기 위에 짙은 밤색 배자(조끼)를 덧입어 명도 대비를 살린 2등신 RM2000 캐릭터"
+      },
+      {
+        "asset": "chargenv2_5d94e0d0d00a994b",
+        "characterIndex": 6,
+        "label": "마을 동자",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "양옆으로 묶은 귀여운 흑발 머리의 조선 마을 동자(어린이). 붉은·노란 색동 소매 저고리에 짙은 남색 바지와 조끼를 입은 아담한 2등신 RM2000 캐릭터"
+      },
+      {
+        "asset": "chargenv2_5d94e0d0d00a994b",
+        "characterIndex": 7,
+        "label": "북방 사냥꾼",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "따뜻한 갈색 털모자(남바위, 폭 16px 이내)를 쓴 북방·산촌 조선 사냥꾼. 짙은 황갈색 모피 털조끼와 남색 무명 소매, 가죽 허리띠와 털신을 신은 2등신 RM2000 캐릭터"
+      }
+    ]
+  },
+  "previews": [
+    "7fd1826cb03b1649d6235b006cfb7ca2f9d5490c86bf99504e85d32255675ebb"
+  ],
+  "blobs": [
+    {
+      "sha256": "5d94e0d0d00a994bb5dfaaed28ad07383bc38c13c0febbd448f2c8cf13f3cbc9",
+      "mime": "image/png",
+      "bytes": 30241
+    },
+    {
+      "sha256": "7fd1826cb03b1649d6235b006cfb7ca2f9d5490c86bf99504e85d32255675ebb",
+      "mime": "image/png",
+      "bytes": 7707
+    }
+  ]
+}

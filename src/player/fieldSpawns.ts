@@ -1,4 +1,5 @@
 import { inBounds, isPassable } from "@/project/collision";
+import { resolveEnemyFieldEventAppearance } from "@/project/enemyFieldCharset";
 import {
   characterFootprintCells,
   footprintBounds,
@@ -7,7 +8,6 @@ import {
 } from "@/project/footprint";
 import type {
   CharacterFootprint,
-  Dir,
   EventPageGraphic,
   FieldSpawnDef,
   GameEvent,
@@ -470,6 +470,13 @@ function normalizeFieldSpawn(project: Project, map: GameMap, spawn: FieldSpawnDe
   // lint 가 그 끊김을 따로 올린다.
   const anchored = resolveLocationAnchorRect(project, map.id, { locationId: spawn.locationId });
   const area = anchored ?? spawn.area;
+  const resolvedDefault = spawn.graphic ? null : resolveDefaultFieldSpawnAppearance(project, spawn.troopId);
+  const effectiveFootprint = spawn.footprint
+    ? normalizeCharacterFootprint(spawn.footprint)
+    : (resolvedDefault?.giantFootprint ?? normalizeCharacterFootprint(undefined));
+  const effectivePassRows = spawn.passRows !== undefined
+    ? normalizePassRows(spawn.passRows, effectiveFootprint.height)
+    : (resolvedDefault?.giantPassRows ?? normalizePassRows(undefined, effectiveFootprint.height));
   return {
     id: spawn.id,
     troopId: spawn.troopId,
@@ -481,9 +488,9 @@ function normalizeFieldSpawn(project: Project, map: GameMap, spawn: FieldSpawnDe
     },
     maxAlive: positiveInteger(spawn.maxAlive, DEFAULT_FIELD_SPAWN_MAX_ALIVE),
     respawnMs: Math.max(0, Math.round((spawn.respawnSec ?? DEFAULT_FIELD_SPAWN_RESPAWN_SEC) * 1000)),
-    graphic: spawn.graphic ?? defaultFieldSpawnGraphic(project, spawn.troopId),
-    footprint: normalizeCharacterFootprint(spawn.footprint),
-    passRows: normalizePassRows(spawn.passRows, normalizeCharacterFootprint(spawn.footprint).height),
+    graphic: spawn.graphic ?? resolvedDefault!.graphic,
+    footprint: effectiveFootprint,
+    passRows: effectivePassRows,
     chase: spawn.chase === true,
     persistKill: spawn.persistKill === true,
     ...(spawn.factionId ? { factionId: spawn.factionId } : {}),
@@ -492,13 +499,11 @@ function normalizeFieldSpawn(project: Project, map: GameMap, spawn: FieldSpawnDe
   };
 }
 
-function defaultFieldSpawnGraphic(project: Project, troopId: string): EventPageGraphic {
+function resolveDefaultFieldSpawnAppearance(project: Project, troopId: string): ReturnType<typeof resolveEnemyFieldEventAppearance> {
   const troop = project.database.troops.find((entry) => entry.id === troopId);
   const firstEnemyId = troop?.members?.find((member) => member.hidden !== true)?.enemyId ?? troop?.enemyIds[0];
-  const resourceId = project.database.enemies.find((enemy) => enemy.id === firstEnemyId)?.monsterResourceId;
-  return resourceId
-    ? { sprite: { type: "uploaded", id: resourceId }, direction: "down" as Dir, pattern: 0 }
-    : { transparent: true };
+  const enemy = project.database.enemies.find((entry) => entry.id === firstEnemyId);
+  return resolveEnemyFieldEventAppearance(project, enemy, "down");
 }
 
 function positiveInteger(value: number | undefined, fallback: number): number {

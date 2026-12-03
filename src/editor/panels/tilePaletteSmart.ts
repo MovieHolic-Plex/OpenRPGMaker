@@ -30,6 +30,7 @@ import {
   recentTilesView,
   toggleFavoriteTile,
 } from "@/editor/panels/tileBrushTools";
+import { clearSharedTilesetBitmapCache, readySharedTilesetBitmap } from "@/editor/decodedTilesetBitmap";
 import { tilesetImageUrl, tilesetTileBackgroundStyle } from "@/editor/tilesetImage";
 import { paletteStampFromKit } from "@/editor/harnessSuggestion/structureKitModel";
 import {
@@ -101,12 +102,7 @@ function clearMenuDismiss(): void {
 
 export function resetSmartPaletteForTests(): void {
   viewByTileset.clear();
-  tilesetBitmapCache.clear();
-  for (const source of decodedBitmapCache.values()) {
-    if (typeof ImageBitmap !== "undefined" && source instanceof ImageBitmap) source.close();
-  }
-  decodedBitmapCache.clear();
-  decodedBitmapPending.clear();
+  clearSharedTilesetBitmapCache();
   brushThumbnailCache.clear();
   clearBrushScenePaintQueue();
   useChip = "all";
@@ -958,7 +954,7 @@ function syncBrushCardNodeActive(button: HTMLElement): void {
   } else {
     const cardId = button.dataset.brushCardId ?? "";
     const paintTile = Number(button.dataset.paletteTile ?? "-1");
-    active = Boolean(cardId) && activeTerrainId === cardId && state.selectedTile === paintTile && !state.activePaletteStamp;
+    active = Boolean(cardId) && activeTerrainId === cardId && state.selectedTile === paintTile && !state.activePaletteStamp && !state.activeInteractivePropId;
   }
   button.classList.toggle("is-active", active);
   const selected = active ? "true" : "false";
@@ -968,6 +964,11 @@ function syncBrushCardNodeActive(button: HTMLElement): void {
 export function syncSmartPaletteCardSelection(root: HTMLElement): boolean {
   const smart = root.querySelector<HTMLElement>('[data-testid="palette-smart"]');
   if (!smart) return false;
+  const headTitle = smart.querySelector<HTMLElement>('[data-testid="palette-head-title"]');
+  if (headTitle) {
+    const nextTitle = paletteHeadTitle();
+    if (headTitle.textContent !== nextTitle) headTitle.textContent = nextTitle;
+  }
   for (const card of smart.querySelectorAll<HTMLElement>(".palette-brush-card")) {
     syncBrushCardNodeActive(card);
   }
@@ -1024,11 +1025,13 @@ function makeBrushCard(
         if (card.terrain) selectTerrainCard(card);
         else if (card.prefab) selectPrefabCard(tileset, card);
         const after = editorState.get();
-        const layoutSame = before.layer === after.layer
+        const canSyncInPlace = before.layer !== "event"
+          && after.layer !== "event"
+          && before.upperEditUnit === after.upperEditUnit
           && before.tool === after.tool
-          && before.autoConnectMode === after.autoConnectMode
-          && before.paintShape === after.paintShape;
-        if (layoutSame && onSelectionSync?.()) {
+          && after.tool !== "relief"
+          && after.tool !== "wfc";
+        if (canSyncInPlace && onSelectionSync?.()) {
           restoreCardFocus = null;
           return;
         }
@@ -1224,109 +1227,8 @@ function singleThumb(tileset: TilesetDef, tile: number): HTMLElement {
   });
 }
 
-const TILESET_BITMAP_CACHE_LIMIT = 32;
-const tilesetBitmapCache = new Map<string, HTMLImageElement>();
-/**
- * 오프-메인스레드 디코딩 완료된 타일셋 소스(ImageBitmap 또는 decode 완료 HTMLImageElement).
- * 2048×7664 PNG 를 onload 직후 drawImage 하면 메인 스레드가 280~330ms 동기 디코딩으로 얼어붙는다.
- * decode() / createImageBitmap() 으로 디코더 스레드에서 먼저 풀어 두면 drawImage 가 <1ms 로 줄어든다.
- */
-const decodedBitmapCache = new Map<string, CanvasImageSource>();
-const decodedBitmapPending = new Map<string, Promise<CanvasImageSource | null>>();
-
-function tilesetBitmap(url: string): HTMLImageElement {
-  const cached = tilesetBitmapCache.get(url);
-  if (cached) {
-    tilesetBitmapCache.delete(url);
-    tilesetBitmapCache.set(url, cached);
-    return cached;
-  }
-  const image = new Image();
-  image.decoding = "async";
-  image.src = url;
-  if (tilesetBitmapCache.size >= TILESET_BITMAP_CACHE_LIMIT) {
-    const oldest = tilesetBitmapCache.keys().next().value;
-    if (oldest !== undefined) tilesetBitmapCache.delete(oldest);
-  }
-  tilesetBitmapCache.set(url, image);
-  return image;
-}
-
-function storeDecodedBitmap(url: string, source: CanvasImageSource): void {
-  if (decodedBitmapCache.size >= TILESET_BITMAP_CACHE_LIMIT) {
-    const oldest = decodedBitmapCache.keys().next().value;
-    if (oldest !== undefined) {
-      const evicted = decodedBitmapCache.get(oldest);
-      decodedBitmapCache.delete(oldest);
-      if (typeof ImageBitmap !== "undefined" && evicted instanceof ImageBitmap) evicted.close();
-    }
-  }
-  decodedBitmapCache.set(url, source);
-}
-
-async function decodeTilesetSource(url: string, image: HTMLImageElement): Promise<CanvasImageSource | null> {
-  // Chromium 에서 createImageBitmap(HTMLImageElement) 는 2048×7728 PNG 를 메인 스레드에서 205~212ms 동기로 디코딩하지만,
-  // fetch(url) → blob → createImageBitmap(blob) 은 백그라운드 스레드 풀에서 디코딩해 메인 스레드 LongTask 를 0ms 로 없앤다.
-  if (typeof createImageBitmap === "function" && typeof fetch === "function") {
-    try {
-      const response = await fetch(url);
-      if (response.ok) {
-        const blob = await response.blob();
-        const bitmap = await createImageBitmap(blob);
-        storeDecodedBitmap(url, bitmap);
-        return bitmap;
-      }
-    } catch {
-      // fetch/Blob 미지원(테스트·인라인 등) 시 HTMLImageElement 경로로 폴백.
-    }
-  }
-  if (!image.complete || image.naturalWidth <= 0) {
-    if (image.complete && image.naturalWidth === 0) return null;
-    const loaded = await new Promise<boolean>((resolve) => {
-      if (image.complete) { resolve(image.naturalWidth > 0); return; }
-      image.addEventListener("load", () => resolve(image.naturalWidth > 0), { once: true });
-      image.addEventListener("error", () => resolve(false), { once: true });
-    });
-    if (!loaded) return null;
-  }
-  if (typeof createImageBitmap === "function") {
-    try {
-      const bitmap = await createImageBitmap(image);
-      storeDecodedBitmap(url, bitmap);
-      return bitmap;
-    } catch {
-      // createImageBitmap 미지원/실패 시 image.decode() 로 폴백.
-    }
-  }
-  if (typeof image.decode === "function") {
-    try {
-      await image.decode();
-    } catch {
-      // 일부 테스트 환경·SVG 는 decode 가 거절될 수 있다 — 로드된 image 그대로 쓴다.
-    }
-  }
-  storeDecodedBitmap(url, image);
-  return image;
-}
-
 function readyTilesetSource(url: string): CanvasImageSource | Promise<CanvasImageSource | null> {
-  const cached = decodedBitmapCache.get(url);
-  if (cached) {
-    decodedBitmapCache.delete(url);
-    decodedBitmapCache.set(url, cached);
-    return cached;
-  }
-  const pending = decodedBitmapPending.get(url);
-  if (pending) return pending;
-  const image = tilesetBitmap(url);
-  if (typeof requestAnimationFrame !== "function" && image.complete && image.naturalWidth > 0) {
-    return image;
-  }
-  const task = decodeTilesetSource(url, image).finally(() => {
-    if (decodedBitmapPending.get(url) === task) decodedBitmapPending.delete(url);
-  });
-  decodedBitmapPending.set(url, task);
-  return task;
+  return readySharedTilesetBitmap(url);
 }
 
 /**

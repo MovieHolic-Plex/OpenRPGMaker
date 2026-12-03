@@ -17,7 +17,9 @@ import { preloadBattleJuiceSamples } from "@/player/battleJuice";
 import { warmBattleStyles } from "@/player/battleStyleWarmup";
 import { createSkinBattleTransition, terminalDefeatCoverHoldMs, type BattleTransition } from "@/player/battleTransition";
 import { resolveGameOverSettings } from "@/project/cinematicSettings";
-import { computeOnFieldAnchors, hideOnFieldSprites, instantBattleTransition, type OnFieldScene } from "@/player/battleOnField";
+import { computeOnFieldAnchors, hideOnFieldSprites, instantBattleTransition, isLiveOnFieldCanvas, type OnFieldScene } from "@/player/battleOnField";
+import { isPassable } from "@/project/collision";
+import { normalizeCharacterFootprint } from "@/project/footprint";
 import { mapTileSize } from "@/project/tileGeometry";
 import { resolveSkinId, getBattleSkin } from "@/battle/skins/registry";
 import { applyBattleRewardsToSession } from "@/player/battleRewardsToSession";
@@ -257,16 +259,25 @@ export async function playBattle(
       const gameCanvas: unknown = Reflect.get(scene.game, "canvas");
       const fieldCanvas = gameCanvas instanceof HTMLElement ? gameCanvas : undefined;
       // 필드 배경(system.battleBackdrop === "field"): 지금 보이는 필드(주인공 주변)를 전투 배경으로 찍고 제자리 페이드로 들어간다.
-      // 필드 위 전투(system.battlePresentation === "onField", battleOnField.ts): 전환 없이, 배틀러는 필드 스프라이트
-      // 자리에 선다. 앵커를 스프라이트를 숨기기 **전에** 재고, 숨긴 뒤 스냅샷을 찍어 한 캐릭터가 두 번 보이지 않게 한다.
-      const onFieldAnchors = project.system.battlePresentation === "onField"
-        ? computeOnFieldAnchors(scene as unknown as OnFieldScene, fieldCanvas, step.ownerEventId, mapTileSize(scene.map))
+      // 필드 위 전투(system.battlePresentation === "onField", battleOnField.ts): 전환 없이 배틀러가 필드 스프라이트 자리에 서며,
+      // 라이브 Phaser 캔버스가 host 안에 살아 있으면 정지 스냅샷 없이 살아있는 맵(용암·물결·횃불·날씨)을 그대로 비춘다.
+      const currentGameMap = project.maps[scene.session.currentMapId];
+      const ownerFootprintHeight = step.ownerEventId && currentGameMap
+        ? normalizeCharacterFootprint(currentGameMap.events.find((ev) => ev.id === step.ownerEventId)?.pages?.[0]?.footprint).height
         : undefined;
+      const onFieldAnchors = project.system.battlePresentation === "onField"
+        ? computeOnFieldAnchors(scene as unknown as OnFieldScene, fieldCanvas, step.ownerEventId, mapTileSize(scene.map), {
+            originTile: { x: scene.session.x, y: scene.session.y },
+            canStandTile: currentGameMap ? (tx, ty) => isPassable(project, currentGameMap, tx, ty) : undefined,
+            enemyFootprintHeight: ownerFootprintHeight && ownerFootprintHeight > 1 ? ownerFootprintHeight : undefined,
+          })
+        : undefined;
+      const liveOnField = Boolean(onFieldAnchors && isLiveOnFieldCanvas(host, fieldCanvas));
       // 필드 배경 스냅샷에도 주인공·동료·시비 건 적이 찍히면 같은 캐릭터가 배틀러와 두 번 보인다(CT 감사 캡처) — 둘 다 숨긴 뒤 찍는다.
-      // 맵(또는 트룹)이 «그 맵 그대로» 표지를 골랐으면 그 전투만 같은 길로 간다 — 그 장소에 맞는 배경 그림이 없는 맵.
+      // 라이브 온필드에서도 살아있는 캔버스의 원본 스프라이트가 겹치지 않도록 동일하게 투명화하고 전투 종료 시 복원한다.
       const fieldBackdrop = project.system.battleBackdrop === "field" || onFieldAnchors !== undefined || isFieldBattleBackdrop(runtime.snapshot().backdropResourceId);
       const restoreOnFieldSprites = fieldBackdrop ? hideOnFieldSprites(scene as unknown as OnFieldScene, step.ownerEventId) : () => {};
-      const fieldSnapshot = fieldBackdrop ? captureFieldSnapshot(scene.game) : Promise.resolve(undefined);
+      const fieldSnapshot = fieldBackdrop && !liveOnField ? captureFieldSnapshot(scene.game) : Promise.resolve(undefined);
       const newTransition = (): BattleTransition => onFieldAnchors
         ? instantBattleTransition()
         : createSkinBattleTransition(host, entrySkin.transition, undefined, fieldCanvas, fieldBackdrop);

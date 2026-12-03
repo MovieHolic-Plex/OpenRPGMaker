@@ -8,6 +8,8 @@ const SHEETS = [
   { n: 4, name: "Monster4 · 숲·요괴" },
   { n: 5, name: "Monster5 · 저주받은 물건" },
   { n: 6, name: "Monster6 · 전설의 괴수" },
+  { n: 7, name: "Monster7 · 절지·독충" },
+  { n: 8, name: "Monster8 · 수생·야수·마안" },
 ] as const;
 
 export const OPRN_MONSTER_CHARSET_ASSETS = [

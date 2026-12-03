@@ -132,7 +132,7 @@ export const SURFACES: Readonly<Record<string, SurfaceDecl>> = {
     ],
   },
   joseon_baram: {
-    road: { tags: ["road64", "road16", "fld_trail32", "slab_edge16", "slab", "slab_dirt"] },
+    road: { tags: ["road64", "road16", "fld_trail32", "slab_edge16", "slab", "slab_dirt", "흙길", "돌길", "도로"] },
     stairs: { tags: ["in_stairs_wood_3", "in_stairs_wood_2", "in_stairs_stone_3", "in_stairs_down", "bank_stairs"] },
     lay: [
       { group: "jb_road64_autotile", material: "조선 흙길 (4변형)" }, { group: "jb_road16_autotile", material: "조선 흙길" },

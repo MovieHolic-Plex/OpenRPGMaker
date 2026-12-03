@@ -14,6 +14,7 @@ import { createEmeraldCrownFlagshipDemo } from "./emeraldCrown";
 import { createFirstLoveFlagshipDemo } from "./firstLove";
 import { createMaouKonbiniFlagshipDemo } from "./maouKonbini";
 import { createShitamachiFourthSeasonFlagshipDemo } from "./shitamachiFourthSeason";
+import { createStormBastionFlagshipDemo } from "./stormBastion";
 import {
   FLAGSHIP_DEMO_IDS,
   type FlagshipBeat,
@@ -34,6 +35,7 @@ export {
   createFirstLoveFlagshipDemo,
   createMaouKonbiniFlagshipDemo,
   createShitamachiFourthSeasonFlagshipDemo,
+  createStormBastionFlagshipDemo,
   flagshipBeatManifestForChoice,
   formatFlagshipExemplarPrompt,
   validateFlagshipIpCleanliness,
@@ -76,6 +78,12 @@ export const FLAGSHIP_DEMO_SPECS: Readonly<Record<FlagshipDemoId, FlagshipDemoSp
     choiceId: "story-cutscene",
     manifest: FLAGSHIP_BEAT_MANIFESTS["maou-konbini"],
     build: createMaouKonbiniFlagshipDemo,
+  },
+  "storm-bastion": {
+    id: "storm-bastion",
+    choiceId: "adventure-jrpg",
+    manifest: FLAGSHIP_BEAT_MANIFESTS["storm-bastion"],
+    build: createStormBastionFlagshipDemo,
   },
 };
 

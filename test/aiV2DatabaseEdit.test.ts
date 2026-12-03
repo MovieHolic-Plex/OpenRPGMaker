@@ -136,45 +136,41 @@ describe("delete / duplicate / prune", () => {
   });
 });
 
-describe("argument guard: real clears on existing records are applied, filler is not", () => {
+describe("argument guard: de-hardcoded explicit clears & zero/false/empty values are preserved as sent", () => {
   const p = createBlankProject() as Project;
   const actor = p.database.actors[0]!;
-  it("an empty list that clears a stored list is applied and says so", () => {
+  it("an empty list that clears a stored list is preserved without silent dropping", () => {
     const out = preCheck("upsert_actor", getTool("upsert_actor")!.parameters, { actor: { id: actor.id, learnedSkills: [] } }, p);
     expect(out.kind).toBe("ok");
     expect((out as { args: { actor: Record<string, unknown> } }).args.actor.learnedSkills).toEqual([]);
-    expect((out as { notes: string[] }).notes.join(" ")).toContain("applied as sent");
   });
   it("auto battle off (false) is applied", () => {
     const out = preCheck("set_project_settings", getTool("set_project_settings")!.parameters, { battle: { allowAutoBattle: false } }, p) as { args: { battle: Record<string, unknown> } };
     expect(out.args.battle.allowAutoBattle).toBe(false);
   });
-  it("filler on a new record and in a many-field call is dropped with a NOT APPLIED note", () => {
+  it("explicit 0/empty/false fields on new or existing records are preserved as sent", () => {
     const fresh1 = preCheck("upsert_enemy", getTool("upsert_enemy")!.parameters, { enemy: { id: "enemy_brand_new", name: "x", rewards: { drops: [], exp: 0 } } }, p) as { args: { enemy: Record<string, unknown> }; notes: string[] };
-    expect(fresh1.args.enemy.rewards).toBeUndefined();
-    expect(fresh1.notes.join(" ")).toMatch(/^NOT APPLIED/mu);
-    const filler = preCheck("upsert_actor", getTool("upsert_actor")!.parameters, { actor: { id: actor.id, name: "a", nickname: "", learnedSkills: [], battleCommandIds: [] } }, p) as { args: { actor: Record<string, unknown> }; notes: string[] };
-    expect(filler.args.actor.learnedSkills).toBeUndefined();
-    expect(filler.notes.join(" ")).toContain("send it alone");
+    expect(fresh1.args.enemy.rewards).toEqual({ drops: [], exp: 0 });
+    const editMany = preCheck("upsert_actor", getTool("upsert_actor")!.parameters, { actor: { id: actor.id, name: "a", nickname: "", learnedSkills: [], battleCommandIds: [] } }, p) as { args: { actor: Record<string, unknown> }; notes: string[] };
+    expect(editMany.args.actor.learnedSkills).toEqual([]);
+    expect(editMany.args.actor.nickname).toBe("");
   });
-  it("a 4–6 field real edit with one clearing value is applied (「이름 바꾸고 드랍은 없애 줘」)", () => {
+  it("a 4–6 field real edit with one clearing value is preserved (「이름 바꾸고 드랍은 없애 줘」)", () => {
     const q = createBlankProject() as Project;
     const slime = q.database.enemies.find((e) => e.id === "enemy_slime")!;
     slime.rewards = { ...slime.rewards, drops: [{ itemId: "item_potion", ratePercent: 50, quantity: 1, condition: { kind: "always" } }] } as never;
     const out = preCheck("upsert_enemy", getTool("upsert_enemy")!.parameters, { enemy: { id: "enemy_slime", name: "젤리", level: 3, flying: true, rewards: { gold: 45, drops: [] } } }, q) as { args: { enemy: { rewards: Record<string, unknown> } }; notes: string[] };
     expect(out.args.enemy.rewards.drops).toEqual([]);
-    expect(out.notes.join(" ")).toContain("applied as sent");
     expect(out.notes.join(" ")).not.toContain("NOT APPLIED");
   });
-  it("a terra-style schema fill (most sent fields empty/zero/false) is still pruned even with real values among them", () => {
+  it("explicit empty/zero/false fields in multi-field item edits are preserved while keeping real edits", () => {
     const q = createBlankProject() as Project;
     const potion = q.database.items.find((i) => i.id === "item_potion")!;
     const fill = { id: potion.id, name: "큰 회복약", description: "", usableActorIds: [], usableClassIds: [], healStateIds: [], stateEffects: [], onlyUsableInMenu: false, mpRecovery: { flat: 0, percentMax: 0 }, seedParameterBonuses: { attack: 0, defense: 0, mind: 0, agility: 0 } };
     const out = preCheck("upsert_item", getTool("upsert_item")!.parameters, { item: fill }, q) as { args: { item: Record<string, unknown> }; notes: string[] };
-    expect(out.args.item.description).toBeUndefined();
+    expect(out.args.item.description).toBe("");
     expect(out.args.item.name).toBe("큰 회복약");
-    expect(out.notes.join(" ")).toMatch(/^NOT APPLIED/mu);
-    expect(out.notes.join(" ")).not.toContain("applied as sent");
+    expect(out.args.item.onlyUsableInMenu).toBe(false);
   });
 });
 

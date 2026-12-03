@@ -7,9 +7,11 @@ import { skillHelp, skillHelpTagLine } from "@/battle/skillHelp";
 import { addDatabaseRecord, updateDatabaseRecord } from "@/editor/databaseActions";
 import { recordProjectSnapshot } from "@/editor/mapEditHistory";
 import { numberField, selectField, textField, toggleSwitch } from "@/editor/panels/databaseControls";
+import { fieldSkillFields } from "@/editor/panels/databaseFieldSkillForm";
 import { retroChoreographyPicker } from "@/editor/panels/databaseSkillRetroPicker";
 import { sectionCard } from "@/editor/panels/databaseWorkspace";
 import { normalizeBattleFanfare, resolveBattleFanfare } from "@/project/battleFanfare";
+import { isFieldCommandMode } from "@/project/battleMethod";
 import { store } from "@/project/store";
 import { COMBO_MAX_ACTORS } from "@/project/databaseRecordModel";
 import type { Project, SkillRecord } from "@/project/types";
@@ -159,6 +161,7 @@ function techCard(project: Project, skill: SkillRecord, rerender: () => void): H
       textField("제목 위 작은 글", `db-combo-kicker-${skill.id}`, staging.kicker ?? "", (value) => saveStaging({ kicker: value || undefined })),
     ],
   });
+  const fieldMode = isFieldCommandMode(project);
   const choreography = sectionCard({
     title: "도트 연출",
     hint: "연계기답게 큰 연출을 고른다",
@@ -166,16 +169,38 @@ function techCard(project: Project, skill: SkillRecord, rerender: () => void): H
     collapsed: true,
     children: [retroChoreographyPicker(skill, rerender)],
   });
+  choreography.hidden = fieldMode;
+  if (fieldMode) choreography.style.display = "none";
+
+  const fieldComboCard = fieldMode
+    ? sectionCard({
+      title: "현장 공간 합체기 도형",
+      hint: "아군들의 실제 맵 타일 위치를 잇는 사슬·교차·삼각 결계 범위를 설계합니다",
+      testid: `db-combo-field-skill-${skill.id}`,
+      collapsible: true,
+      collapsed: false,
+      children: fieldSkillFields(skill, rerender),
+    })
+    : null;
+
   return sectionCard({
     title: skill.name,
     hint: skill.id,
     testid: `db-combo-tech-${skill.id}`,
-    children: [preview, members, body, stagingCard, choreography],
+    children: [
+      preview,
+      members,
+      body,
+      ...(fieldComboCard ? [fieldComboCard] : []),
+      stagingCard,
+      choreography,
+    ],
   });
 }
 
 export function renderComboTechTab(host: HTMLElement, rerender: () => void): void {
   const project = store.getCurrent();
+  const fieldMode = isFieldCommandMode(project);
   const techs = project.database.skills.filter(isComboTech);
   const add = el("button", { class: "db-combo-add", text: "새 연계기", attrs: { type: "button" }, dataset: { testid: "db-combo-add" } });
   add.disabled = project.database.actors.length < 2;
@@ -190,13 +215,28 @@ export function renderComboTechTab(host: HTMLElement, rerender: () => void): voi
       comboActorIds: [first!, second!],
       power: 60,
       hitSequence: [1, 1],
+      ...(fieldMode
+        ? {
+          fieldSkill: {
+            shape: "ray",
+            rangeTiles: 6,
+            radiusTiles: 1.5,
+            comboZone: "betweenLine",
+            lineOfSight: "ignoreWalls",
+            element: "physical",
+            breaksCharge: true,
+          },
+        }
+        : {}),
     });
     rerender();
   });
   const intro = el("p", {
     class: "db-combo-intro",
-    text: "연계기는 참가자 전원이 준비되고 각자 MP 몫이 있을 때 전투 명령 「연계」에 뜹니다. 쓰면 참가자 모두의 차례를 쓰고 「연계!」 띠와 도트 연출이 나옵니다. "
-      + "「배워야 하는 기술」을 정하면 그 기술을 배우는 순간 결과 화면에 「새 연계기!」 카드가 뜹니다.",
+    text: fieldMode
+      ? "현장 커맨드 연계기는 참가자 전원의 ATB가 차고 각자 서 있는 맵 타일이 맺는 공간 도형(아군 사슬·X자 교차·삼각 결계) 안에 적이나 거대보스 부위가 들어올 때 발동합니다."
+      : "연계기는 참가자 전원이 준비되고 각자 MP 몫이 있을 때 전투 명령 「연계」에 뜹니다. 쓰면 참가자 모두의 차례를 쓰고 「연계!」 띠와 도트 연출이 나옵니다. "
+        + "「배워야 하는 기술」을 정하면 그 기술을 배우는 순간 결과 화면에 「새 연계기!」 카드가 뜹니다.",
   });
   const staging = resolveBattleStaging(project.system.battleStaging);
   const fanfare = resolveBattleFanfare(project.system.battleFanfare);

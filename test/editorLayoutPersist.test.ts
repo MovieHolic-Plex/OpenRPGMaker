@@ -160,7 +160,6 @@ function mockEditorDependencies(): void {
     },
     getMapFilterQuery: () => "",
     setMapFilterQuery: () => {},
-    setMapListLead: () => {},
     LEFT_MAP_SEARCH_TOGGLE_EVENT: "oprn:left-map-search-toggle",
   }));
   vi.doMock("@/editor/panels/testPlayModal", () => ({

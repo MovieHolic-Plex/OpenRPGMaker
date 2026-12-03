@@ -36,27 +36,33 @@ import { collectResourceIds } from "@/project/io/resourceReferenceValidation";
 import { collectWebExportAssets } from "@/project/webExportAssets";
 
 describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () => {
-  it("ships a 576x384 RGBA sheet with 4 occupied 48x48 boss slots", () => {
-    expect(GIANT_BOSS_CHARSET_ASSETS).toHaveLength(1);
-    const sheet = GIANT_BOSS_CHARSET_ASSETS[0]!;
-    const file = [resolve(sheet.path), resolve("public", sheet.path)].find(existsSync);
-    expect(file).toBeDefined();
-    const png = PNG.sync.read(readFileSync(file!));
-    expect(png.width).toBe(576);
-    expect(png.height).toBe(384);
-    expect(sheet.cellWidth).toBe(48);
-    expect(sheet.cellHeight).toBe(48);
-    expect(sheet.footprint).toEqual({ width: 3, height: 3 });
-    expect(sheet.passRows).toBe(2);
-    expect(GIANT_BOSS_CHARSET_SEMANTICS).toHaveLength(4);
+  it("ships 576x384 RGBA sheets (UndeadBoss1 & FantasyBoss1) with 8 occupied 48x48 boss slots", () => {
+    expect(GIANT_BOSS_CHARSET_ASSETS).toHaveLength(2);
+    for (const sheet of GIANT_BOSS_CHARSET_ASSETS) {
+      const file = [resolve(sheet.path), resolve("public", sheet.path)].find(existsSync);
+      expect(file).toBeDefined();
+      const png = PNG.sync.read(readFileSync(file!));
+      expect(png.width).toBe(576);
+      expect(png.height).toBe(384);
+      expect(sheet.cellWidth).toBe(48);
+      expect(sheet.cellHeight).toBe(48);
+      expect(sheet.footprint).toEqual({ width: 3, height: 3 });
+      expect(sheet.passRows).toBe(2);
+    }
+    expect(GIANT_BOSS_CHARSET_SEMANTICS).toHaveLength(8);
   });
 
-  it("resolves all 4 undead giant bosses by Korean & English semantic queries", () => {
+  it("resolves all 8 undead & fantasy giant bosses by Korean & English semantic queries", () => {
     expect(pickNpcGraphic("리치 대군주")?.characterIndex).toBe(0);
     expect(pickNpcGraphic("고대 해골 드래곤")?.characterIndex).toBe(1);
     expect(pickNpcGraphic("거대 시체 누더기 괴수")?.characterIndex).toBe(2);
     expect(pickNpcGraphic("심연 사령 기마왕")?.characterIndex).toBe(3);
+    expect(pickNpcGraphic("고대 화염 드래곤")).toMatchObject({ textureKey: "tex_oprn_boss_charset_fantasy1", characterIndex: 0 });
+    expect(pickNpcGraphic("태고의 룬 거신병")).toMatchObject({ textureKey: "tex_oprn_boss_charset_fantasy1", characterIndex: 1 });
+    expect(pickNpcGraphic("심연의 대마왕")).toMatchObject({ textureKey: "tex_oprn_boss_charset_fantasy1", characterIndex: 2 });
+    expect(pickNpcGraphic("삼두 마수 히드라")).toMatchObject({ textureKey: "tex_oprn_boss_charset_fantasy1", characterIndex: 3 });
     expect(queryNpcGraphics("언데드 보스", 10).length).toBeGreaterThanOrEqual(4);
+    expect(queryNpcGraphics("판타지 보스", 10).length).toBeGreaterThanOrEqual(4);
   });
 
   it("renders 1:1 (scale 1 on 16px, scale 3 on 48px) without 3x mixel inflation and walks across 12 frames", () => {
