@@ -7970,10 +7970,6 @@
         "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-kiosk-c 로 대체 (2026-12-03)",
         "replacedBy": "mc-ogv2-prop-kiosk-c"
       },
-      "mc-prop-ledger": {
-        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-ledger 로 대체 (2026-12-03)",
-        "replacedBy": "mc-ogv2-prop-ledger"
-      },
       "mc-prop-mailbox-red-a": {
         "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-mailbox-red-a 로 대체 (2026-12-03)",
         "replacedBy": "mc-ogv2-prop-mailbox-red-a"
@@ -8013,10 +8009,6 @@
       "mc-prop-newsstand-c": {
         "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-newsstand-c 로 대체 (2026-12-03)",
         "replacedBy": "mc-ogv2-prop-newsstand-c"
-      },
-      "mc-prop-note": {
-        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-note 로 대체 (2026-12-03)",
-        "replacedBy": "mc-ogv2-prop-note"
       },
       "mc-prop-park-lamp-a": {
         "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-park-lamp-a 로 대체 (2026-12-03)",
@@ -8109,10 +8101,6 @@
       "mc-prop-recycle3-c": {
         "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-recycle3-c 로 대체 (2026-12-03)",
         "replacedBy": "mc-ogv2-prop-recycle3-c"
-      },
-      "mc-prop-rubble": {
-        "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-rubble 로 대체 (2026-12-03)",
-        "replacedBy": "mc-ogv2-prop-rubble"
       },
       "mc-prop-sand-a": {
         "reason": "일본 RPG 3종 칩셋 전수 감사 (DROP) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-prop-sand-a 로 대체 (2026-12-03)",

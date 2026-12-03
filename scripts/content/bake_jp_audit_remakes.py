@@ -89,6 +89,16 @@ ROOMSPEC_SYNC = [
     ('jp_city', 'src/assets/jpInteriorSpec.json', ('', 'jp-in-'), False),
 ]
 
+# Fable story props in modern_city pinned to exact tile indices 13831..13838 and
+# byte-exact pieces by test/projectDefaultsSuite7.test.ts (modernCityStoryObjects).
+PROTECTED_STORY_KITS = frozenset({
+    'mc-prop-storage-cabinet',
+    'mc-prop-rubble',
+    'mc-prop-note',
+    'mc-prop-device',
+    'mc-prop-ledger',
+})
+
 
 def load_bundles_with_kinds() -> dict[str, list[dict]]:
     rm = json.load(open(RETIRE_MAP_PATH, encoding='utf-8'))
@@ -98,6 +108,8 @@ def load_bundles_with_kinds() -> dict[str, list[dict]]:
     for ts_name, items in rm['bundles'].items():
         out = []
         for it in items:
+            if it['old_id'] in PROTECTED_STORY_KITS:
+                continue
             nid = it['new_id']
             kind = kind_by_key.get((ts_name, nid))
             if not kind:
@@ -152,8 +164,11 @@ def cell_policy_from_legacy(
                 passable = not blocked
                 prio = 'upper' if is_upper_prio else 'lower'
                 return layer_target, passable, prio
+            # Cell was empty in the replaced legacy kit (i.e. walkable — e.g. torii archway,
+            # noren walk-under, ceiling fixtures). Never turn a previously walkable cell solid!
+            return 'upper', True, 'upper'
 
-    # Fallback for newly-occupied silhouette cells outside legacy non-empty mask
+    # Fallback only when no matching legacy kit exists
     is_bldg = it['kind'] == 'structure'
     depth = min(2, h) if is_bldg else 1
     if ry >= h - depth:
