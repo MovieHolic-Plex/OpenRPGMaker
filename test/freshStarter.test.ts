@@ -8,6 +8,7 @@ import { repairInteriorTransparentPropLayers } from "@/project/defaults/interior
 import { ensureSharedTileReferences } from "@/project/sharedTileReferences";
 import { externalizeBundledReferenceImages } from "@/project/bundledReferenceImages";
 import { deserialize, serialize } from "@/project/io";
+import { withLazyBundledTilesets } from "@/project/bundledTilesetDiff";
 import { isFreshBundledTileset, isPendingLazyTileset } from "@/project/bundledTilesetLazy";
 import { cloneProjectSharingReferenceDocuments } from "@/project/projectClone";
 import { untouchedFreshBundledTilesetIds } from "@/project/defaults/freshBundledViewsHost";
@@ -68,4 +69,24 @@ describe("구운 새 번들 타일셋으로 짓는 빈 프로젝트", () => {
     expect(untouched.has("sf_station")).toBe(false);
     expect(untouched.size).toBe(ids.length - 1);
   }, 300_000);
+  it("지연 새 타일셋에 look 등 새 필드를 추가하거나 값을 바꾸면 새 항목 표지를 풀고 저장·기준본 비교에 반영한다", async () => {
+    const fresh = await createFreshStarterBlankProject();
+    const baseline = cloneProjectSharingReferenceDocuments(fresh);
+    expect(baseline.tilesets.beodeul_city).not.toBe(fresh.tilesets.beodeul_city);
+    expect(isPendingLazyTileset(fresh.tilesets.beodeul_city)).toBe(true);
+    expect(isPendingLazyTileset(baseline.tilesets.beodeul_city)).toBe(true);
+
+    const look = { textureKey: "tex_beodeul_looks", surface: "mosswood", water: "jade", waterKey: "tex_beodeul_water" };
+    fresh.tilesets.beodeul_city!.look = look;
+    fresh.tilesets.sf_station!.name = "고친 이름";
+
+    expect(isFreshBundledTileset(fresh.tilesets.sf_station)).toBe(false);
+    expect(baseline.tilesets.beodeul_city?.look).toBeUndefined();
+    expect(baseline.tilesets.sf_station?.name).not.toBe("고친 이름");
+
+    const reloaded = withLazyBundledTilesets(new Set(["beodeul_city", "sf_station"]), () => deserialize(serialize(fresh)));
+    expect(isFreshBundledTileset(fresh.tilesets.beodeul_city)).toBe(false);
+    expect(reloaded.tilesets.beodeul_city?.look).toEqual(look);
+    expect(reloaded.tilesets.sf_station?.name).toBe("고친 이름");
+  }, 60_000);
 });
