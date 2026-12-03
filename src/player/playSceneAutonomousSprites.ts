@@ -6,6 +6,7 @@ import {
   NPC_MOVE_DURATION_MS,
 } from "@/player/charsetMotion";
 import { npcWalkFrameMsForStep } from "@/project/characterMotion";
+import { transitVehicleFrameForDirection, transitVehicleFromSpriteId } from "@/project/transitVehicleSprites";
 import type { Dir } from "@/player/input";
 import type { AutonomousNpcSprite } from "@/player/playSceneAutonomousTypes";
 import { store } from "@/project/store";
@@ -29,7 +30,13 @@ export function setNpcWalkFrame(
 ): void {
   if (!animationEnabled) return;
   if (animationType === "fixedGraphic") return;
-  if (!sprite || !isCharsetSprite(sprite.texture.key)) return;
+  if (!sprite) return;
+  const vehicle = transitVehicleFromSpriteId(sprite.texture.key);
+  if (vehicle) {
+    sprite.setFrame(transitVehicleFrameForDirection(vehicle, dir).name);
+    return;
+  }
+  if (!isCharsetSprite(sprite.texture.key)) return;
   // 칩셋 자산이 걷기 주기를 직접 정했으면(meta.walkFrameMs) 그것을 따른다.
   const frameMs = store.getCurrent().assets.uploaded[sprite.texture.key]?.meta.walkFrameMs ?? npcWalkFrameMsForStep(stepDurationMs);
   sprite.setFrame(charsetWalkFrameIndex(baseFrame, dir, walkPhase + charsetWalkStepFromElapsedMs(elapsedMs, frameMs)));
@@ -45,6 +52,11 @@ export function setNpcIdleFrame(
   if (!animationEnabled) return;
   if (animationType === "fixedGraphic") return;
   if (!sprite) return;
+  const vehicle = transitVehicleFromSpriteId(sprite.texture.key);
+  if (vehicle) {
+    sprite.setFrame(transitVehicleFrameForDirection(vehicle, dir).name);
+    return;
+  }
   if (isCharsetSprite(sprite.texture.key)) sprite.setFrame(charsetIdleFrameIndex(baseFrame, dir));
 }
 

@@ -7,6 +7,7 @@ import type Phaser from "phaser";
 import { TILE_SIZE } from "@/assets/bundled";
 import { editorState, type Layer } from "@/editor/editorState";
 import { eventSpriteFrameForDirection, eventSpriteScale, isCharsetSpriteTexture, resolveEventSpriteTexture, type EventSpriteTexture } from "@/player/eventSpriteResources";
+import { ensureTilesetKitTexture } from "@/assets/tilesetKitTextures";
 import { editorWorkingEvents } from "@/project/eventDrafts";
 import { resolveEventAppearanceGraphic } from "@/project/characterAppearances";
 import { overlappingEventPairs } from "@/project/eventFootprintQuery";
@@ -232,6 +233,9 @@ function eventMarkerGraphicForPage(
 function hasLoadedSpriteTexture(scene: Phaser.Scene, spriteTexture: EventSpriteTexture): boolean {
   if (!spriteTexture.propTileScale) return true;
   if (!scene.textures || typeof scene.textures.exists !== "function") return true;
+  if (spriteTexture.texture.startsWith("kit:") && !scene.textures.exists(spriteTexture.texture)) {
+    ensureTilesetKitTexture(scene, store.getCurrent(), spriteTexture.texture);
+  }
   if (!scene.textures.exists(spriteTexture.texture)) return false;
   const tex = scene.textures.get(spriteTexture.texture);
   return typeof tex?.has === "function" ? tex.has(String(spriteTexture.frame)) : true;

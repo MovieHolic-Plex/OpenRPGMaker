@@ -32,6 +32,7 @@ import type { Project } from "@/project/types";
 import type { WebExportAsset } from "@/project/webExportTypes";
 import { webUploadedAssetPath } from './webUploadedAssetPath';
 import { transitVehicle } from "@/project/mapTransit";
+import { transitVehicleFromSpriteId } from "@/project/transitVehicleSprites";
 import { vehicleSheet } from "@/project/vehicles";
 import { parseFieldFxId } from "@/project/containerFx";
 import { inferInteractivePropEra, interactivePropById, interactivePropForContainer, parseInteractivePropSpriteId } from "@/project/interactiveProps";
@@ -207,9 +208,13 @@ export function trainerSpriteImagePaths(project: Project): string[] {
   return [...paths].sort();
 }
 
-/** 맵 탈것 노선(map.transit.routes[].vehicles)이 쓰는 차량 시트의 public 경로(앞 / 없음). 목록에 없는 id 는 건너뛴다. */
+/** 맵 탈것 노선(map.transit.routes[].vehicles) 및 차량 이벤트(`tveh:<id>`)가 쓰는 차량 시트의 public 경로(앞 / 없음). 목록에 없는 id 는 건너뛴다. */
 export function transitVehicleImagePaths(project: Project): string[] {
   const paths = new Set<string>();
+  const addBySpriteId = (spriteId: string | undefined): void => {
+    const image = transitVehicleFromSpriteId(spriteId)?.image;
+    if (image) paths.add(image.replace(/^\/+/u, ""));
+  };
   for (const map of Object.values(project.maps)) {
     for (const route of map.transit?.routes ?? []) {
       if (route.enabled === false) continue;
@@ -217,6 +222,10 @@ export function transitVehicleImagePaths(project: Project): string[] {
         const image = transitVehicle(id)?.image;
         if (image) paths.add(image.replace(/^\/+/u, ""));
       }
+    }
+    for (const ev of map.events) {
+      addBySpriteId(ev.sprite?.id);
+      for (const page of ev.pages ?? []) addBySpriteId(page.graphic?.sprite?.id);
     }
   }
   return [...paths].sort();

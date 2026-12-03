@@ -13,6 +13,7 @@ import {
   BAKED_TILE_TEXTURES_REMOVED_EVENT,
   ensureBundledProjectTextures,
   ensureInteractivePropTexture,
+  ensureTransitVehicleTexture,
   ensureUploadedCharsetTextures,
   loadBundledAssets,
   unloadedGraftSourcesForMap,
@@ -20,6 +21,9 @@ import {
   TILE_SIZE,
 } from "@/assets/bundled";
 import { interactivePropFromSpriteId } from "@/project/interactiveProps";
+import { transitVehicleFromSpriteId } from "@/project/transitVehicleSprites";
+import { ensureTilesetKitTexture } from "@/assets/tilesetKitTextures";
+import { resolveTilesetKitSprite, resolveTilesetTileSprite } from "@/project/tilesetEventSprites";
 import { subscribeAgentFocusHighlight, type AgentFocusTarget } from "@/editor/agentFocus";
 import { noteUserViewMove } from "@/editor/aiFollowCamera";
 import {
@@ -1429,6 +1433,30 @@ export class EditScene extends PhaserRuntime.Scene {
           if (prop) {
             ensureInteractivePropTexture(this, prop, currentProject, this.requestTextureRedraw);
             handledInteractivePropTexture = true;
+            continue;
+          }
+          const vehicle = transitVehicleFromSpriteId(spriteId);
+          if (vehicle) {
+            ensureTransitVehicleTexture(this, vehicle, this.requestTextureRedraw);
+            handledInteractivePropTexture = true;
+            continue;
+          }
+          if (resolveTilesetKitSprite(currentProject, spriteId)) {
+            if (ensureTilesetKitTexture(this, currentProject, spriteId)) {
+              handledInteractivePropTexture = true;
+            } else {
+              needsFullReload = true;
+            }
+            continue;
+          }
+          const tileEvent = resolveTilesetTileSprite(currentProject, spriteId);
+          if (tileEvent) {
+            const tsKey = tilesetTextureKey(tileEvent.tileset);
+            if (this.textures?.exists(tsKey)) {
+              handledInteractivePropTexture = true;
+            } else {
+              needsFullReload = true;
+            }
           } else {
             needsFullReload = true;
           }

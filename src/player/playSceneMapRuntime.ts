@@ -63,6 +63,7 @@ import { abortHop, clearAllHopScales, PLAYER_SHADOW_KEY } from "@/player/charact
 import { destroyCharacterShadow, destroyAllCharacterShadows } from "@/player/characterShadow";
 import { startMapBgm, startMapBgs } from "@/player/mapBgm";
 import { eventSpriteFrameForDirection, eventSpriteScale, resolveEventSpriteTexture, withDerivedFieldFoe } from "@/player/eventSpriteResources";
+import { ensureTilesetKitTexture } from "@/assets/tilesetKitTextures";
 import {
   characterDepth,
   characterSpriteY,
@@ -1042,6 +1043,9 @@ function renderEvents<TImage extends RenderedTileImage, TSprite extends Rendered
     const pattern = overrideFrame ?? authoredPattern;
     const spriteTexture = withDerivedFieldFoe(scene, resolveEventSpriteTexture(store.getCurrent(), sprite.id, pattern), view.page?.graphic);
     if (!spriteTexture) scene.missingResources.add(sprite.id);
+    if (spriteTexture?.texture.startsWith("kit:")) {
+      ensureTilesetKitTexture(scene as unknown as Phaser.Scene, project, spriteTexture.texture);
+    }
     // Static art has one frame. Charset overrides already encode direction/walk.
     const activePropFrame = activeInteractivePropFrameForEvent(
       scene as unknown as PlaySceneContext,
@@ -1052,7 +1056,7 @@ function renderEvents<TImage extends RenderedTileImage, TSprite extends Rendered
     const frame =
       activePropFrame !== undefined
         ? activePropFrame
-        : spriteTexture?.fitSize || spriteTexture?.propTileScale
+        : spriteTexture?.fitSize || (spriteTexture?.propTileScale && !spriteTexture?.transitVehicle)
           ? spriteTexture.frame
           : overrideFrame !== undefined
             ? overrideFrame
