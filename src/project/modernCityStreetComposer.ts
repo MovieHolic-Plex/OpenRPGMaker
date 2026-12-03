@@ -31,7 +31,7 @@ export interface MCDistrict {
   /** 게임 열쇠(같은 게임 = 같은 순서) · 그 게임이 이미 쓴 종류 id — 종류 고르기에만 쓴다. */
   readonly key?: string; readonly used?: readonly string[];
 }
-export interface MCStreetSpec { readonly width: number; readonly height: number; readonly seed?: number; readonly shops?: readonly string[]; readonly district?: MCDistrict }
+export interface MCStreetSpec { readonly width: number; readonly height: number; readonly seed?: number; readonly shops?: readonly string[]; readonly district?: MCDistrict; readonly traffic?: boolean }
 /** 지하철 출구 하나: 번호·입구 덩어리 왼쪽 위 칸·계단 칸(막힘, 문 이벤트 자리)·발판(계단 바로 아래 걸을 칸). */
 export interface MCSubwayExit { readonly n: number; readonly at: MCCell; readonly stair: MCCell; readonly step: MCCell }
 export interface MCStreetResult {
@@ -496,7 +496,7 @@ export function composeModernCityStreet(spec: MCStreetSpec, pal: MCPalette): MCS
   ];
   const rotatedMix = DEFAULT_MODERN_CAR_MIX.map((_, i) => DEFAULT_MODERN_CAR_MIX[(i + Math.abs(seed)) % DEFAULT_MODERN_CAR_MIX.length]!);
   const transit = {
-    routes: autoTrafficRoutes(roadBands, { width: W, height: H }, {
+    routes: spec.traffic === false ? [] : autoTrafficRoutes(roadBands, { width: W, height: H }, {
       vehicles: rotatedMix,
       busVehicle: "mc-veh-bus-a",
       drive: "right",

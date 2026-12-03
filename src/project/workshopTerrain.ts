@@ -98,7 +98,11 @@ export function mergeTerrainIntoTileset(project: { tilesets: Record<string, Tile
   target.count = Math.max(target.count, base + count);
   const shifted = groups.map((group) => shiftGroup(group, base, count, suffix));
   target.autotileGroups = [...(target.autotileGroups ?? []), ...shifted];
-  const strips = (source.animationStrips ?? []).map((strip) => ({ ...strip, baseTile: strip.baseTile + base }));
+  const strips = (source.animationStrips ?? []).map((strip) => ({
+    ...strip,
+    baseTile: strip.baseTile + base,
+    ...(strip.tailTile !== undefined ? { tailTile: strip.tailTile + base } : {}),
+  }));
   if (strips.length) target.animationStrips = [...(target.animationStrips ?? []), ...strips];
   return { base, groupIds: shifted.map((g) => g.id), brushTile: shifted[0] ? autotileBrushTile(shifted[0]) : count ? base : null, added: count };
 }

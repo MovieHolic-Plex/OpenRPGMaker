@@ -2,7 +2,6 @@ import { clearAgentBlueprint, setAgentBlueprintFromSpec, markAgentBlueprintProgr
 import { blueprintRegionsForToolCall } from "@/editor/agentBlueprintRegions";
 import { SPATIAL_BUILD_TOOLS, TILE_WRITE_TOOLS, type BuildSpec } from "@/ai/buildSpec";
 import { isAiLiveCanvasEnabled, subscribeAiLiveCanvas } from "@/editor/aiLiveCanvas";
-import { createCanvasActivity } from "@/editor/panels/aiCanvasActivity";
 // Pi 실행 이벤트 → 캔버스 시공 표시(고스트). 워커가 툴마다 흘리는 `map_delta` 를 초안 맵으로
 // 복원하고, **기존 고스트 기계를 그대로** 돌린다(base↔초안 diff).
 //
@@ -86,7 +85,6 @@ export function createPiGhostBridge(options: PiGhostBridgeOptions): PiGhostBridg
   let maps: Record<string, GameMap> = { ...(base.maps ?? {}) };
   let disposed = false;
   const draftProject = (): Project => ({ ...base, maps } as Project);
-  const activity = isolated ? null : createCanvasActivity(draftProject);
 
   // 스로틀·flush·cancel 은 세션 경로와 같은 기계를 쓴다. 그쪽은 «쓰기 툴이 성공했나» 로 갱신을
   // 예약하는데, 여기서는 증분이 도착한 것 자체가 그 증거라 항상 참이다.
@@ -142,7 +140,7 @@ export function createPiGhostBridge(options: PiGhostBridgeOptions): PiGhostBridg
   };
 
   return {
-    observeActivity(event) { if (!disposed && isOwner()) activity?.handleEvent(event); },
+    observeActivity(_event) {},
     reconcile,
     async present(before, _next, signal) {
       if (disposed || (!isolated && !isOwner())) return;
@@ -160,7 +158,6 @@ export function createPiGhostBridge(options: PiGhostBridgeOptions): PiGhostBridg
     },
     handleEvent(raw): void {
       if (disposed || (!isolated && !isOwner())) return;
-      activity?.handleEvent(raw);
       let event = raw;
       let agentId = "root";
       while (event.type === "agent_event") {
@@ -231,7 +228,6 @@ export function createPiGhostBridge(options: PiGhostBridgeOptions): PiGhostBridg
     dispose(): void {
       if (disposed) return;
       disposed = true;
-      activity?.dispose();
       unsubscribeLiveCanvas();
       updater.cancel();
       journal = [];

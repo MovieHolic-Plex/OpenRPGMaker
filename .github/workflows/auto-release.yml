@@ -35,6 +35,7 @@ permissions:
   contents: write
   pull-requests: write
   actions: write
+  checks: read
   issues: write
 
 concurrency:
@@ -48,6 +49,13 @@ jobs:
     # merge-pr 가 ci-fast 를 최대 60분 기다린다.
     timeout-minutes: 90
     steps:
+      # mdc2 러너는 작업 폴더를 잡 사이에 남긴다. 다른 잡의 sparse-checkout 설정이 섞이지 않게 빈 폴더에서 받는다.
+      - name: mdc2 작업 폴더 비우기
+        if: runner.environment == 'self-hosted'
+        run: |
+          set -euo pipefail
+          find "$GITHUB_WORKSPACE" -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0

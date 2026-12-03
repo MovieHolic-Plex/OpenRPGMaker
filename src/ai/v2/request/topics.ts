@@ -1,112 +1,20 @@
 // 작은 일의 주제 — 작은 요청(고치기·질문·이어 하기)에 게임 카드의 어느 줄을, 어느 도구를 처음부터 실을지 정하는 낱말.
 // 게임 하나를 짓는 요청은 이 표를 쓰지 않는다(카드·도구를 통째로 싣는다). 못 맞춘 주제의 도구도 load_tools·이름 호출로 닿는다.
-import { SHAKE_WORDS, FLASH_WORDS, WEATHER_WORDS } from "./asks";
 import type { AudioAsk } from "./audio";
-import { STATE_WORDS, type CombatAsk } from "./combat";
-import { kw, kwEnd } from "./text";
-import { LINK_MAPS_WORDS } from "./scope";
-import { ENDING_WORK_WORDS, QUEST_WORDS, SCRIPT_TIER, SHOP_NOUN, SHOP_WORDS, V2_DRESS_TOOLS, type ToolGroups } from "./toolGroups";
+import {  type CombatAsk } from "./combat";
+import { declaredKitTools, V2_DRESS_TOOLS, V2_TERRAIN_TOOLS, type ToolGroups } from "./toolGroups";
 import { withoutClosedLifeToolNames } from "@/editor/tools/lifeSimClosure";
 
 /** 게임 카드 줄의 주제. */
 export const GAME_TOPICS = [
-  "script", "items", "equipment", "affection", "time", "rename", "gates", "status", "weather", "staging", "examine", "maps", "battle", "boss", "flashback", "feelings", "ending", "snow", "forest", "search", "fieldEnemy", "replace", "opening", "readable", "vanish", "patrol", "door", "removeMap", "chest", "hero", "scene", "enemy", "save", "light", "start", "gameOver", "quest", "copy", "trap", "lockDoor", "storage", "farm", "fishing", "deadline", "readingAids", "actionCombat", "monsters", "starter", "trainer", "codeLock", "gauge", "hidePush", "chase", "lifePetals", "craft", "sellPrice", "present", "timeLimit",
+  "script", "items", "equipment", "affection", "time", "rename", "gates", "status", "weather", "staging", "examine", "maps", "battle", "boss", "flashback", "feelings", "ending", "snow", "forest", "search", "fieldEnemy", "replace", "opening", "readable", "vanish", "patrol", "door", "removeMap", "chest", "hero", "scene", "enemy", "save", "light", "start", "gameOver", "quest", "copy", "trap", "lockDoor", "storage", "farm", "fishing", "deadline", "readingAids", "actionCombat", "fieldCommand", "monsters", "starter", "trainer", "codeLock", "gauge", "hidePush", "chase", "lifePetals", "craft", "sellPrice", "present", "timeLimit",
 ] as const;
 export type GameTopic = typeof GAME_TOPICS[number];
 
-const TOPIC_WORDS: readonly (readonly [GameTopic, RegExp])[] = [
-  ["script", SCRIPT_TIER.words],
-  ["items", new RegExp(`${SHOP_WORDS.source}|아이템|회복약|포션|회복량|가격`, "iu")],
-  ["equipment", new RegExp(String.raw`장비|무기|방어구|갑옷|방패|${kw("검")}|${kw("칼")}|${kw("활")}|공격력|방어력|피해량|데미지|치명타|equipment|weapon|armou?r`, "iu")],
-  ["affection", /호감|신뢰|평판|친밀|우호도|선물[을할하]|고백|affection|trust|reputation|\bgifts?\b|\bconfess/iu],
-  ["time", new RegExp(String.raw`${kw("낮")}|${kw("밤")}|아침|저녁|새벽|시간대|타이머|제한\s*시간|초\s*안에|분\s*안에|time of day|timer`, "iu")],
-  ["rename", /이름|호칭|rename/iu],
-  ["gates", /암호|비밀번호|통행료|자물쇠|열쇠|잠긴|잠겨|문지기|보여\s*주|건네|내밀|password|toll|lock/iu],
-  ["status", new RegExp(`${STATE_WORDS.source}|상태|화상|기절|내성|속성`, "iu")],
-  ["weather", WEATHER_WORDS],
-  ["staging", new RegExp(`${SHAKE_WORDS.source}|${FLASH_WORDS.source}`, "iu")],
-  // 줍는 물건도 같은 도구(place_chest look:"item")다. 조사보다 앞에 둔다 — 줍기 요청은 «조사하면» 도 말하는데, 처음 싣는 도구 수 상한에서 딱 그 일의 도구가 먼저 들어야 한다.
-  ["chest", /상자|보물|떨어져 있|떨어뜨|주[워울운]|줍[게는기다]|chest|treasure|pick(?:s|ed)?\s?up|lying on/iu],
-  ["examine", /조사|살펴|비석|묘비|이동석|분수|약초|광맥|표지판|팻말|덤불|우물|망원경|examine/iu],
-  ["maps", new RegExp(`새\\s*맵|입구|출구|들어가면|나가면|문을|문으로|가게\\s*이어|transfer|${LINK_MAPS_WORDS.source}`, "iu")],
-  ["flashback", /회상|과거\s*장면|옛날\s*장면|플래시백|flashback/iu],
-  ["feelings", /표정|웃으|걱정|화난|놀란|감정|느낌표|따라오|따라와|동료가\s*되|합류/iu],
-  ["ending", ENDING_WORK_WORDS],
-  ["snow", /설원|눈길|눈보라|눈 덮인|고갯길|서리|얼음 틈|빙판|북방|snow|blizzard|frozen/iu],
-  ["forest", new RegExp(String.raw`${kwEnd("숲", "속|길")}|들판|필드|초원|forest|woods?\b|field|meadow`, "iu")],
-  ["search", /뒤지|뒤져|뒤질|수납|항아리|서랍|옷장|들키|들켜|몰래|search/iu],
-  ["fieldEnemy", /보이는\s*적|돌아다니는\s*(?:적|몬스터)|쫓아\s*오|시야|field enemy/iu],
-  ["replace", /전부|모두|일괄|모든|every|all the/iu],
-  ["opening", /오프닝|시작할 때|게임 시작|타이틀|제목|영화처럼|opening|title/iu],
-  ["readable", /책장|일지|편지|쪽지|읽으면|읽을|journal|letter|book/iu],
-  ["vanish", /연기|사라지|vanish/iu],
-  ["patrol", /순찰|돌아다|뛰어다|걸어 다|patrol/iu],
-  ["door", /문을 열|문 열|성문|창고 문|뒷문|자동문|미닫이|셔터|문 효과|door/iu],
-  ["removeMap", /맵[^.!?\n]{0,8}(?:지워|지우|삭제|없애)|안\s*쓰는\s*맵|중복\s*맵|remove.*map/iu],
-  ["hero", /주인공|파티|동료|직업|레벨|능력치|hero|party/iu],
-  ["scene", /장면|컷신|컷씬|연출|scene|cutscene/iu],
-  // 아래는 게임 카드 줄이 없는 주제 — 작은 일에 그 일을 하는 도구를 처음부터 싣는 데만 쓴다.
-  ["enemy", /쓰러뜨리|처치하|물리치면|전리품|드롭|enemy|monster/iu],
-  ["save", /세이브|저장|save\s?point/iu],
-  ["light", /어둡|어두운|밝게|밝혀|캄캄|컴컴|조명|\b(?:dark|dim|bright)/iu],
-  ["start", /시작\s*(?:위치|지점|자리|장소|맵)|시작하게|시작할\s*때|start(?:ing)?\s+(?:position|point|map|items?|gold)/iu],
-  ["gameOver", /게임\s*오버|game\s*over/iu],
-  ["quest", QUEST_WORDS],
-  ["copy", /똑같은|복사|복제|\b(?:copy|duplicate)/iu],
-  // JRPG 가 아닌 게임의 장치(2026-11-11 작은 일 셋째 묶음) — 그 장치를 짓는 도구 하나를 처음부터 싣는 데만 쓴다. 장치 낱말만 좁게 든다(장르 이름은 들지 않는다).
-  ["trap", /함정|밟으면[^.!?\n]{0,12}(?:죽|게임\s*오버)|즉사|\btraps?\b/iu],
-  ["lockDoor", /잠가|잠그|잠긴\s*문|문[^.!?\n]{0,12}(?:잠[가그기겨긴]|못\s*(?:지나|들어|나가))|(?:있어야|없으면)[^.!?\n]{0,16}(?:문|지나|들어갈|나갈)|lock(?:ed)?\s+(?:the\s+)?door/iu],
-  ["storage", /보관|맡겨|맡길|넣어\s*두|넣었다|꺼낼|꺼내\s*쓸|\bstorage\b/iu],
-  ["farm", new RegExp(String.raw`${kw("밭")}|텃밭|농장|작물|씨앗|수확|경작|괭이|\b(?:farm|crop|seeds?|harvest)\b`, "iu")],
-  ["fishing", /낚시|낚을|낚이|낚게|물고기|\bfish(?:ing)?\b/iu],
-  ["deadline", /(?:\d+\s*일|사흘|나흘|닷새|엿새|이레|일주일|한\s*달)[^.!?\n]{0,24}(?:끝나|끝내|엔딩|결말)|(?<![가-힣])(?:기한|마감)|\bdeadline\b/iu],
-  ["readingAids", /백로그|대사\s*기록|지난\s*대사|대화\s*기록|오토\s*(?:모드|진행)|자동\s*넘김|스킵|\b(?:backlog|auto-?advance|skip)\b/iu],
-  ["actionCombat", /액션\s*전투|실시간\s*(?:전투|액션)|덤벼드|덤비|\b(?:action combat|real-?time)\b/iu],
-  ["monsters", /포획|몬스터[^.!?\n]{0,10}(?:잡|모으|모아|수집)|\bcapture\b/iu],
-  ["starter", /스타팅|첫\s*몬스터|몬스터[^.!?\n]{0,12}(?:중에|가운데)[^.!?\n]{0,10}(?:골라|고르|택)|\bstarter\b/iu],
-  ["trainer", /트레이너|눈이\s*마주치|\btrainers?\b/iu],
-  ["codeLock", /암호|비밀번호|번호\s*자물쇠|다이얼|\b(?:password|passcode|code\s*lock|combination)\b/iu],
-  ["gauge", /게이지|배고픔|허기|갈증|체온|산소|수치|\b(?:gauge|hunger|thirst)\b/iu],
-  ["hidePush", new RegExp(String.raw`숨을|숨는|숨어|숨게|은신|${kw("밀")}\s*수|밀어서|밀면|밀\s*수\s*있|\b(?:hid(?:e|ing)|push(?:able)?)\b`, "iu")],
-  ["chase", /추격|쫓아|쫓기|닿으면[^.!?\n]{0,10}게임\s*오버|잡히면|\bchas(?:e|es|ing)\b/iu],
-  ["lifePetals", /꽃잎|목숨|라이프|\blives\b|life (?:petal|flower)/iu],
-  ["craft", /제작대|작업대|제작법|조합법|\d+\s*(?:개|장|병)로[^.!?\n]{0,20}만들|재료로[^.!?\n]{0,14}만들|\b(?:craft(?:ing)?|recipe)\b/iu],
-  ["sellPrice", /판매가|팔\s*때|팔면|되팔|파는\s*값|\bsell(?:ing)? price/iu],
-  ["present", /내밀|들이밀|제시|증거|보여\s*주면|\b(?:present|show)(?:s|ing)?\s+(?:an?\s+|the\s+)?(?:item|evidence)/iu],
-  ["timeLimit", /제한\s*시간|\d+\s*(?:초|분)\s*(?:안에|내에|제한)|카운트다운|\b(?:time limit|countdown)\b/iu],
-];
 
 /** 장치 하나를 짓는 도구가 따로 있는 주제 — 이 주제의 요청은 장소 낱말이 «어디에» 로만 나오면 장소 짓기가 아니다(intent.ts). */
-export const DEVICE_TOPICS: ReadonlySet<GameTopic> = new Set(["trap", "lockDoor", "storage", "farm", "fishing", "deadline", "readingAids", "actionCombat", "monsters", "starter", "trainer", "codeLock", "gauge", "hidePush", "chase", "lifePetals", "craft", "sellPrice", "affection", "present", "timeLimit"]);
+export const DEVICE_TOPICS: ReadonlySet<GameTopic> = new Set(["trap", "lockDoor", "storage", "farm", "fishing", "deadline", "readingAids", "actionCombat", "fieldCommand", "monsters", "starter", "trainer", "codeLock", "gauge", "hidePush", "chase", "lifePetals", "craft", "sellPrice", "affection", "present", "timeLimit"]);
 
-/** 데이터베이스 기록 종류 → 그 기록을 고치는 주제. */
-const RECORD_TOPICS: readonly (readonly ["items" | "equipment" | "enemies", GameTopic])[] = [["items", "items"], ["equipment", "equipment"], ["enemies", "enemy"]];
-/**
- * 요청 글이 이름으로 부른 기록의 주제 — 「철 검의 공격력을 12로」의 철 검(장비), 「얼음의 파수꾼의 HP를 두 배로」의 얼음의 파수꾼(적), 「해독초는 팔지 않게」의 해독초(아이템).
- * 낱말로는 무슨 기록인지 알 수 없는 글도 프로젝트의 기록 이름으로는 안다(띄어쓰기 무시, 두 글자 이상).
- */
-export function recordTopicsNamed(own: string, database: Partial<Record<"items" | "equipment" | "enemies", readonly { readonly name?: string }[]>> | undefined): readonly GameTopic[] {
-  if (!database) return [];
-  const flat = own.replace(/\s+/gu, "");
-  return RECORD_TOPICS.filter(([kind]) => (database[kind] ?? []).some((record) => { const name = (record.name ?? "").replace(/\s+/gu, ""); return name.length >= 2 && flat.includes(name); })).map(([, topic]) => topic);
-}
-
-/** 한 요청의 주제 — 이름·대사를 가린 글과 이미 정한 전투 판정을 받는다. */
-export function gameTopics(topic: string, combat: CombatAsk): readonly GameTopic[] {
-  const hit = new Set<GameTopic>(TOPIC_WORDS.filter(([, words]) => words.test(topic)).map(([key]) => key));
-  if (combat.mentioned || combat.encounters || combat.foes) hit.add("battle");
-  if (combat.boss) hit.add("boss");
-  if (combat.foes) hit.add("fieldEnemy");
-  return [...hit];
-}
-
-const PERSON = String.raw`npc|주민|주인|상인|점원|경비|병사|촌장|손님|사람|아이|노인|동료|행인|학생|선생|직원|한\s*명|두\s*명|세\s*명|몇\s*명`;
-const ADD = String.raw`세워|세우|추가|배치|두어|둬\s*줘|놓아|넣어|만들|등장|서\s*있게`;
-const ADD_PERSON = new RegExp(`(?:${PERSON})[^.!?\\n]{0,14}(?:${ADD})`, "iu");
-const SELLS = new RegExp(String.raw`상점|잡화점|${SHOP_NOUN}|팔게|팔기|팔지|파는|팔아|판매|구입|살\s*수|사게|\b(?:shop|sell|sells|selling)\b`, "iu");
-const MOVE_OR_REMOVE = /옮겨|옮기|이동시|치워|지워|지우|삭제|없애|빼\s*줘/u;
-/** 조건·대사·사건을 짜 달라는 낱말 — 이벤트 카드와 이벤트 쓰기 도구가 필요하다. */
-const LOGIC = /하면|으면|[가-힣]면\s|되게|하게|받게|주게|열리|조건|스위치|변수|퀘스트|의뢰|이벤트|대사|대화|말\s*걸|말을\s*걸|선택지|전투|싸우|잠긴|퍼즐|컷신|장면|회상|엔딩|script|event|dialogue|quest/iu;
 
 export interface JobFacets {
   /** 사람을 새로 세워 달라고 한다(사람 카드가 필요하다). */ readonly people: boolean;
@@ -115,12 +23,6 @@ export interface JobFacets {
   /** 있는 것을 옮기거나 지우라고 한다(다른 일과 섞여도) — 옮기기·지우기 도구를 싣는다. */ readonly edits: boolean;
   /** 물건을 사고팔게 해 달라고 한다 — 진열 도구를 싣는다(「100골드를 얻게」「가격」만으로는 아니다). */ readonly sells: boolean;
 }
-export function jobFacets(topic: string): JobFacets {
-  const people = ADD_PERSON.test(topic), logic = LOGIC.test(topic);
-  const edits = MOVE_OR_REMOVE.test(topic);
-  return { people, logic, edits, sells: SELLS.test(topic), moveOnly: edits && !people && !logic && !new RegExp(ADD, "u").test(topic) };
-}
-
 /**
  * 작은 일에 늘 처음부터 싣는 도구 — 보고(inspect·find_events·get_event), 고치고(patch_event_page·move_event), 세우고(add_event·add_people), 모르면 묻는다(ask_user).
  * 실측(2026-11-11 Terra 작은 일 30건): place_object·restore_event·remove_event·declare_story_flag 는 처음부터 실렸지만 한 번도 불리지 않았고,
@@ -152,6 +54,7 @@ const SMALL_BY_TOPIC: Readonly<Partial<Record<GameTopic, readonly string[]>>> = 
   time: ["configure_time_system", "set_npc_schedule"],
   readingAids: ["set_dialogue_system"],
   actionCombat: ["set_action_combat", "make_action_enemy"],
+  fieldCommand: ["author_field_command_scene", "set_field_command_combat", "upsert_field_skill", "configure_field_boss", "list_field_skill_catalog"],
   monsters: ["configure_monster_system"],
   starter: ["give_starter_monsters"],
   trainer: ["place_trainer"],
@@ -168,15 +71,15 @@ const SMALL_BY_TOPIC: Readonly<Partial<Record<GameTopic, readonly string[]>>> = 
   gameOver: ["set_game_over"],
   chest: ["place_chest", "find_empty_ground"],
   save: ["place_savepoint", "set_map_properties"],
-  maps: ["create_transfer_pair", "list_map_locations"],
+  maps: ["create_transfer_pair", "list_map_locations", "set_map_properties", "resize_map", "create_map"],
   weather: ["set_scene_mood"],
-  light: ["set_scene_mood"],
-  boss: ["place_battle_blocker"],
+  light: ["set_scene_mood", "set_lighting_volume"],
+  boss: ["place_battle_blocker", "author_boss_phases", "simulate_battle"],
   fieldEnemy: ["place_field_enemy", "find_empty_ground"],
   examine: ["place_examine_hotspots", "list_spatial_designs", "stamp_object", "find_empty_ground"],
   scene: ["add_scene"],
   ending: ["list_endings", "define_ending"],
-  battle: ["upsert_troop", "simulate_battle"],
+  battle: ["upsert_troop", "simulate_battle", "upsert_skill", "upsert_class"],
   equipment: ["upsert_equipment"],
   enemy: ["upsert_enemy"],
   quest: ["create_quest"],
@@ -187,10 +90,23 @@ const SMALL_BY_TOPIC: Readonly<Partial<Record<GameTopic, readonly string[]>>> = 
   rename: ["set_map_properties", "replace_text_in_project", "upsert_actor"],
   chase: ["make_chase_scene"],
   script: ["author_script", "edit_script"],
+  status: ["upsert_state"],
+  snow: ["author_snow_route"],
+  forest: ["author_forest_route"],
+  search: ["place_search_containers", "find_empty_ground"],
+  replace: ["replace_text_in_project"],
+  readable: ["place_examine_hotspots", "find_empty_ground"],
+  patrol: ["configure_npc_patrol"],
+  door: ["place_door", "set_map_door"],
+  removeMap: ["remove_map"],
+  staging: ["set_project_settings"],
+  flashback: ["script_cutscene", "add_scene"],
+  feelings: ["add_scene", "set_npc_affection"],
+  vanish: ["patch_event_page", "declare_story_flag"],
 };
 const SMALL_TOPIC_ORDER = Object.keys(SMALL_BY_TOPIC) as GameTopic[];
 /** 기록을 고치는 주제 — 기록 읽기(get_database_records, 작다)를 주제 도구보다 먼저 싣는다. */
-const RECORD_WORK: ReadonlySet<GameTopic> = new Set(["items", "gates", "equipment", "enemy", "battle", "status", "hero", "farm", "fishing", "craft", "sellPrice", "actionCombat", "monsters", "starter", "trainer"]);
+const RECORD_WORK: ReadonlySet<GameTopic> = new Set(["items", "gates", "equipment", "enemy", "battle", "status", "hero", "farm", "fishing", "craft", "sellPrice", "actionCombat", "fieldCommand", "monsters", "starter", "trainer"]);
 /** 작은 일의 처음 싣는 도구는 이 수를 넘기지 않는다 — load_tools 와 todo 두 자리를 더해 20개다. */
 const SMALL_MAX = 18;
 
@@ -208,12 +124,16 @@ export function smallJobTools(topics: readonly GameTopic[], facets: JobFacets, g
   const lists = SMALL_TOPIC_ORDER.filter((key) => topics.includes(key) && !oneCall(key)).map((key) => SMALL_BY_TOPIC[key]!);
   const byTopic = [...(combat.encounters ? ["set_encounter_table"] : []), ...(facets.sells ? ["set_shop_stock"] : []), ...lists.flatMap((list) => list.slice(0, 1)), ...lists.flatMap((list) => list.slice(1))];
   const dress = groups.dress ? [...V2_DRESS_TOOLS, "move_object"] : [];
-  const terrain = groups.terrain ? ["list_spatial_designs", "stamp_object", "fill_region"] : [];
+  const terrain = groups.terrain
+    ? ["audit_terrain", "repair_terrain", "sculpt_relief", "place_terrain_ramp", "lay_terrain_road", "design_terrain", "read_relief", "check_relief", "polish_terrain", "fill_region", "tile_erase", "stamp_object", "list_spatial_designs", "lay_beodeul_grass", "harmonize_beodeul_daylight"]
+    : [];
   const sound = [...(audio.music ? ["recommend_bgm", "store_find_music", "store_install", "set_game_audio"] : []), ...(audio.sound ? ["store_find_sound", "store_install", "set_game_audio"] : [])];
+  // declare_turn 으로 명시 선언한 FALLEN_TIERS 킷 도구(battle_guest·dialogue_polish·jp_city·modern_city·horror·store_assets 등)도 edit 범위에서 바로 실리게 한다.
+  const declaredKits = declaredKitTools(groups).filter((name) => !terrain.includes(name) && !dress.includes(name) && !(groups.terrain && V2_TERRAIN_TOOLS.includes(name)));
   const store = groups.store ? groups.extra.filter((name) => name.startsWith("store_")) : [];
   const logic = facets.logic ? SMALL_LOGIC : [];
   // 소리를 말한 요청은 소리 도구가 주제 도구보다 먼저다 — 「엔딩 크레딧 음악 넣고 …」에서 곡 찾기·걸기가 글자 상한에 밀리지 않게.
   const records = topics.some((key) => RECORD_WORK.has(key)) ? ["get_database_records"] : [];
-  const want = [...SMALL_BASE, ...(facets.edits ? SMALL_EDIT : []), ...device, ...logic.slice(0, 2), ...sound, ...records, ...byTopic, ...dress, ...terrain, ...(facets.people ? SMALL_PEOPLE : []), ...logic.slice(2), ...store];
+  const want = [...SMALL_BASE, ...(facets.edits ? SMALL_EDIT : []), ...device, ...logic.slice(0, 2), ...sound, ...records, ...declaredKits, ...byTopic, ...dress, ...terrain, ...(facets.people ? SMALL_PEOPLE : []), ...logic.slice(2), ...store];
   return [...new Set(want)].slice(0, SMALL_MAX);
 }

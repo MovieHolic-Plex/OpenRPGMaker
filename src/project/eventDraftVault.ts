@@ -3,7 +3,7 @@ import { eventDraftHasUserChanges, eventWithoutDraft, rebaseOpenEditDraft } from
 import type { GameEvent, MapId, Project } from "@/project/types";
 import { projectRepository } from "@/project/persistence/repository";
 import { shareContentDigests } from "@/project/persistence/core/contentDigest";
-import { shareUploadedAssets, withoutSharedDictionaries } from "@/project/projectClone";
+import { isStoreOwnedEntry, shareUploadedAssets, withoutSharedDictionaries } from "@/project/projectClone";
 import { copyTilesetDictionaryPreservingLazy } from "@/project/defaults/lazyDefaultTilesets";
 import { randomUuid } from "@/util/id";
 
@@ -18,7 +18,13 @@ import { randomUuid } from "@/util/id";
  */
 function cloneKeepingDigests(project: Project): Project {
   // 키 순서를 지키려고 빈 사전을 같은 자리에 두고 복제한 뒤 갈아 끼운다(직렬화 바이트가 같아야 한다).
-  const next = structuredClone(withoutSharedDictionaries(project)) as Project;
+  const shell = withoutSharedDictionaries(project);
+  const shareBattleAnimations = Array.isArray(project.database?.battleAnimations) && isStoreOwnedEntry(project.database.battleAnimations);
+  const cloneInput = shareBattleAnimations
+    ? { ...shell, database: { ...project.database, battleAnimations: [] } }
+    : shell;
+  const next = structuredClone(cloneInput) as Project;
+  if (shareBattleAnimations) next.database.battleAnimations = project.database.battleAnimations;
   next.tilesets = copyTilesetDictionaryPreservingLazy(project.tilesets);
   shareUploadedAssets(project, next);
   shareContentDigests(project, next);
@@ -77,6 +83,7 @@ export function clearEventDraftVault(): void {
   clearVaultEntries();
   sessionEventsJson = null;
   sessionEventIdentity = null;
+  pendingSessionEventsIdentity = null;
   scheduleEventDraftVaultPersist();
 }
 
@@ -319,6 +326,7 @@ export function persistEventDraftVaultNow(projectId = resolveVaultProjectId()): 
   cancelPendingPersistSupersededBy(projectId);
   const localStorage = browserLocalStorage();
   if (!localStorage) return false;
+  flushPendingSessionEventsJson();
   const key = eventDraftVaultStorageKey(projectId);
   const includeSession = projectId.startsWith("session:") && sessionEventsJson !== null;
   try {
@@ -358,6 +366,7 @@ export function loadEventDraftVaultFromLocalStorage(projectId = resolveVaultProj
     if (projectId.startsWith("session:")) {
       sessionEventsJson = null;
       sessionEventIdentity = null;
+      pendingSessionEventsIdentity = null;
     }
     return 0;
   }
@@ -370,6 +379,7 @@ export function loadEventDraftVaultFromLocalStorage(projectId = resolveVaultProj
     if (projectId.startsWith("session:")) {
       sessionEventsJson = Array.isArray(parsed.sessionEvents) ? JSON.stringify(parsed.sessionEvents) : null;
       sessionEventIdentity = null;
+      pendingSessionEventsIdentity = null;
     }
     if (!Array.isArray(parsed.entries)) return 0;
     let loaded = 0;
@@ -389,15 +399,29 @@ export function loadEventDraftVaultFromLocalStorage(projectId = resolveVaultProj
   }
 }
 
+const LARGE_SESSION_EVENTS_THRESHOLD = 100;
+const LARGE_SESSION_PERSIST_DELAY_MS = 1000;
+
 export function scheduleEventDraftVaultPersist(projectId = resolveVaultProjectId()): void {
   if (!browserLocalStorage()) return;
   if (persistTimer) clearTimeout(persistTimer);
   persistTimerProjectId = projectId;
+  let delay = PERSIST_DELAY_MS;
+  if (pendingSessionEventsIdentity) {
+    let total = 0;
+    for (let i = 0; i < pendingSessionEventsIdentity.length; i += 1) {
+      total += pendingSessionEventsIdentity[i]![1].length;
+      if (total >= LARGE_SESSION_EVENTS_THRESHOLD) {
+        delay = LARGE_SESSION_PERSIST_DELAY_MS;
+        break;
+      }
+    }
+  }
   persistTimer = setTimeout(() => {
     persistTimer = null;
     persistTimerProjectId = null;
     persistEventDraftVaultNow(projectId);
-  }, PERSIST_DELAY_MS);
+  }, delay);
 }
 
 function cancelPendingPersistSupersededBy(projectId: string): void {
@@ -421,6 +445,7 @@ export function _resetEventDraftVaultForTest(): void {
   clearVaultEntries();
   sessionEventsJson = null;
   sessionEventIdentity = null;
+  pendingSessionEventsIdentity = null;
   if (persistTimer) {
     clearTimeout(persistTimer);
     persistTimer = null;
@@ -458,6 +483,28 @@ function resolveVaultProjectId(): string {
   return "local";
 }
 
+const sessionMapEventsJsonCache = new WeakMap<readonly GameEvent[], { readonly length: number; readonly json: string }>();
+let pendingSessionEventsIdentity: readonly (readonly [MapId, readonly GameEvent[]])[] | null = null;
+
+function flushPendingSessionEventsJson(): void {
+  const identity = pendingSessionEventsIdentity;
+  if (!identity) return;
+  pendingSessionEventsIdentity = null;
+  // 맵마다 이벤트 배열 참조별 JSON 을 캐시해 36맵·1,100이벤트 프로젝트에서
+  // 이벤트 1개 추가마다 나머지 35맵의 이벤트를 통째 JSON.stringify 하지 않는다.
+  const parts: string[] = new Array(identity.length);
+  for (let i = 0; i < identity.length; i += 1) {
+    const [mapId, events] = identity[i]!;
+    let cached = sessionMapEventsJsonCache.get(events);
+    if (!cached || cached.length !== events.length) {
+      cached = { length: events.length, json: JSON.stringify(events) };
+      sessionMapEventsJsonCache.set(events, cached);
+    }
+    parts[i] = `{"mapId":${JSON.stringify(mapId)},"events":${cached.json}}`;
+  }
+  sessionEventsJson = `[${parts.join(",")}]`;
+}
+
 function captureSessionEvents(project: Project): boolean {
   if (!sessionScopedVault()) return false;
   const identity = Object.entries(project.maps).map(([mapId, map]) => [mapId, map.events] as const);
@@ -466,10 +513,10 @@ function captureSessionEvents(project: Project): boolean {
     && sessionEventIdentity.every((item, index) => item[0] === identity[index]![0] && item[1] === identity[index]![1])) {
     return false;
   }
-  const next = JSON.stringify(identity.map(([mapId, events]) => ({ mapId, events })));
+  // 클릭·Undo 핫패스에서는 2MB 문자열 결합과 localStorage.setItem 을 동기로 치지 않고
+  // 배열 참조 스냅샷만 잡아 둔 뒤 디바운스 persistEventDraftVaultNow 에서 한 번만 직렬화한다.
   sessionEventIdentity = identity;
-  if (next === sessionEventsJson) return false;
-  sessionEventsJson = next;
+  pendingSessionEventsIdentity = identity;
   return true;
 }
 
@@ -492,6 +539,7 @@ function recoverableSessionEvents(events: unknown): GameEvent[] | null {
  * 붙여넣은 이벤트는 draft 가 없어도 이 목록에 있다. 스냅샷이 없으면 프로젝트를 그대로 둔다.
  */
 export function applySessionEvents(project: Project): Project {
+  flushPendingSessionEventsJson();
   if (!sessionEventsJson) return project;
   let parsed: unknown;
   try {

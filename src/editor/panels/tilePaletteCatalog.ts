@@ -13,6 +13,7 @@ import { autotileGroupsForTileset } from "@/project/defaults/autotileGroups";
 import { isFreshBundledTileset } from "@/project/bundledTilesetLazy";
 import { isStoreOwnedEntry } from "@/project/projectClone";
 import { isRetiredObject } from "@/project/retiredObjects";
+import { store } from "@/project/store";
 import { tilesetArtStyleGroup } from "@/project/tilesetArtStyleGroup";
 import type {
   AutotileGroup,
@@ -262,10 +263,11 @@ export function classifyPaletteUse(input: {
   // 벽·지붕·벽돌은 풀 이름에 붙어도 구조다. 「절벽」은 땅 가장자리라 풀·흙에 남긴다.
   if (/벽돌|brick|기와|지붕|roof|성벽|천장|ceiling|울타리|fence|담장/i.test(hay)) return "structure";
   if (/(?<!절)벽/.test(hay) || /\bwall\b/i.test(hay)) return "structure";
-  if (/water|river|lake|sea|canal|lava|pond|shore|강|호수|바다|운하|연못|용암|호숫가|폭포|(?<![건기])물/i.test(hay)) return "water";
-  if (/포석|판석|광장|자갈|plaza|cobble|flagstone|gravel/i.test(hay)) return "path";
+  if (/돌밭|자갈밭|강변\s*자갈|river_gravel/i.test(hay)) return "earth";
+  if (/water|river|lake|sea|canal|lava|pond|shore|brook|stream|marsh|bog|surf|rapid|hotspring|onsen|mire|강|호수|바다|운하|연못|용암|호숫가|폭포|여울|습지|탁수|파도|급류|온천|마력샘|독늪|독물|(?<![건기])물/i.test(hay)) return "water";
+  if (/포석|판석|광장|자갈|대리석|백대리석|marble|plaza|cobble|flagstone|gravel/i.test(hay)) return "path";
   if (role === "path" || role === "floor") return "path";
-  if (/grass|ground|dirt|sand|soil|farm|yard|cliff|풀|흙|잔디|모래|땅|경작|마당|들판|절벽/i.test(hay)) return "earth";
+  if (/grass|ground|dirt|sand|soil|farm|yard|cliff|clover|moss|heath|ochre|mud|humus|limestone|moonflower|scorched|snow|miasma|풀|흙|잔디|모래|땅|경작|마당|들판|절벽|토끼풀|수풀|이끼|들풀|황토|적토|진흙|개펄|백사장|부엽토|낙엽|석회암|암반|푸른 달맞이꽃|꽃밭|전장|잿더미|만년설|눈밭|독기/i.test(hay)) return "earth";
   if (role === "terrain" || role === "ground") return "earth";
   if (/road|path|street|floor|paved|길|도로|바닥|마루/i.test(hay)) return "path";
   if (/tree|prop|decor|plant|flower|furniture|bench|sign|나무|숲|수풀|덤불|장식|소품|기물|꽃|가구|벤치/i.test(hay)) return "decor";
@@ -430,6 +432,35 @@ const BRUSH_LABEL_BY_ID: Readonly<Record<string, string>> = {
   "auto:beodeul_canal_lake_47": "강",
   "auto:beodeul_road_autotile": "포석길",
   "auto:beodeul_plaza_autotile": "광장",
+  "auto:beodeul_water_clear_brook": "맑은 여울",
+  "auto:beodeul_water_deep_sea": "깊은 바다",
+  "auto:beodeul_water_jade_pond": "비취 연못",
+  "auto:beodeul_water_marsh_bog": "늪지 물",
+  "auto:beodeul_water_surf_foam": "해안 파도",
+  "auto:beodeul_water_mountain_rapid": "계곡 급류",
+  "auto:beodeul_water_hot_spring": "노천 온천",
+  "auto:beodeul_water_starlight_mana": "별빛 샘물",
+  "auto:beodeul_liquid_poison_mire": "독성 늪물",
+  "auto:beodeul_liquid_molten_lava": "용암 불길",
+  "auto:beodeul_lakeshore_grass": "호숫가 풀",
+  "auto:beodeul_lakeshore_sand": "호숫가 모래",
+  "auto:beodeul_grass_clover": "토끼풀밭",
+  "auto:beodeul_grass_tall": "우거진 풀",
+  "auto:beodeul_grass_moss": "이끼 풀밭",
+  "auto:beodeul_grass_dry": "마른 풀밭",
+  "auto:beodeul_grass_heath": "고원 들풀",
+  "auto:beodeul_grass_blue_moonflower": "달맞이꽃밭",
+  "auto:beodeul_grass_white_flower": "하얀 꽃밭",
+  "auto:beodeul_ground_red_ochre": "적토 땅",
+  "auto:beodeul_ground_wet_mud": "진흙 땅",
+  "auto:beodeul_ground_beach_sand": "해변 모래",
+  "auto:beodeul_ground_river_gravel": "자갈 돌밭",
+  "auto:beodeul_ground_forest_humus": "낙엽 흙",
+  "auto:beodeul_ground_limestone": "석회암 땅",
+  "auto:beodeul_ground_elven_marble": "엘프 대리석",
+  "auto:beodeul_ground_scorched_battle": "불탄 전장",
+  "auto:beodeul_ground_northern_snow": "북부 눈밭",
+  "auto:beodeul_ground_corrupt_miasma": "마족 독기땅",
   "auto:farmland": "마른 밭",
   "auto:farmland_watered": "물 대 밭",
   "auto:beodeul_farm_lane": "흙길",
@@ -438,6 +469,24 @@ const BRUSH_LABEL_BY_ID: Readonly<Record<string, string>> = {
   "auto:beodeul_yard_dirt": "다진 흙",
   "auto:beodeul_yard_flag_dirt": "흙 판석",
   "auto:beodeul_sand_autotile": "모래길",
+  "auto:beodeul_ter_starlight_plaza": "별자리광장",
+  "auto:beodeul_ter_archive_checker": "체커대리석",
+  "auto:beodeul_ter_glowing_mycelium": "발광균사숲",
+  "auto:beodeul_ter_labyrinth_moss_slab": "미궁이끼돌",
+  "auto:beodeul_ter_carnivore_vine_turf": "식충덩굴밭",
+  "auto:beodeul_ter_abyss_basalt_ledge": "대공동암반",
+  "auto:beodeul_ter_abyss_flower_carpet": "심연꽃융단",
+  "auto:beodeul_ter_trench_mud_track": "전장진흙길",
+  "auto:beodeul_ter_citadel_ash_brick": "잿빛돌벽돌",
+  "auto:beodeul_ter_misty_moor_heather": "보라억새밭",
+  "auto:beodeul_ter_ancient_bronze_plate": "유적청동판",
+  "auto:beodeul_ter_golden_cobble_road": "황금포석길",
+  "auto:beodeul_ter_frost_tundra_scree": "빙하자갈밭",
+  "auto:beodeul_ter_obsidian_altar_tile": "흑요석제단",
+  "auto:beodeul_liquid_dungeon_canal": "미궁수로물",
+  "auto:beodeul_liquid_acid_slime": "산성점액물",
+  "auto:beodeul_liquid_moonlit_mirror": "달빛거울물",
+  "auto:beodeul_liquid_crimson_eclipse": "붉은일식수",
 };
 
 const BRUSH_LABEL_MAX = 6;
@@ -554,6 +603,8 @@ const SHORE = ["WWWW", "WWWW", "WW..", "...."];
 const YARD = ["PPPP", "PPPP", "PPPP", "PPPP"];
 const FIELD = ["SSSS", "SSSS", "SSSS", "SSSS"];
 const FIELD_WET = ["SSSS", "SSSS", "SSSS", "SSS."];
+const TURF_PATCH = [".PPP", "PPPP", "PPP.", ".PP."];
+const GROUND_PATCH = ["..PP", ".PPP", "PPPP", "PPP."];
 
 /** 브러시 카드 윗면. 재료마다 다른 꼴이고, 숲은 수관이 칸을 채운다. */
 export function brushPreviewMosaic(tileset: TilesetDef, card: BrushCard): BrushPreview {
@@ -571,12 +622,14 @@ export function brushPreviewMosaic(tileset: TilesetDef, card: BrushCard): BrushP
 
 function autotileScene(tileset: TilesetDef, card: BrushCard, group: AutotileGroup, ground: number): BrushPreview {
   const name = `${card.title} ${card.terrain?.name ?? ""} ${group.name} ${group.id}`;
-  if (/경작|밭|farmland/i.test(name)) {
+  if (/경작|밭|farmland/i.test(name) && !/자갈|돌밭/i.test(name)) {
     return shapedAutotile(group, ground, /물\s*준|watered/i.test(name) ? FIELD_WET : FIELD);
   }
+  if (group.id.startsWith("beodeul_grass_")) return shapedAutotile(group, ground, TURF_PATCH);
+  if (group.id.startsWith("beodeul_ground_") || group.id.startsWith("beodeul_ter_")) return shapedAutotile(group, ground, GROUND_PATCH);
   if (/풀밭|잔디|grass/i.test(name) && !/호숫가|가장자리|물가/.test(name)) return grassScene(tileset, ground);
   if (/호숫가|물가|lakeshore|shore/i.test(name)) return shapedAutotile(group, ground, SHORE);
-  if (card.use === "water" || /강|호수|운하|용암|늪/.test(name)) return shapedAutotile(group, ground, RIVER);
+  if (card.use === "water" || /강|호수|운하|용암|늪|여울|바다|연못/.test(name)) return shapedAutotile(group, ground, RIVER);
   if (/모랫길|모래길|sand/i.test(name)) return shapedAutotile(group, ground, SAND_PATH);
   if (/흙길|lane/i.test(name)) return shapedAutotile(group, ground, DIRT_LANE);
   if (/눈길|snow/i.test(name)) return shapedAutotile(group, ground, SNOW_PATH);
@@ -873,6 +926,36 @@ function materialScore(key: string, use: PaletteUseGroupId): number {
   return score;
 }
 
+const V3_BRUSH_LEAD: Readonly<Record<string, number>> = {
+  "auto:beodeul_water_clear_brook": 3.15,
+  "auto:beodeul_water_deep_sea": 3.20,
+  "auto:beodeul_water_jade_pond": 3.25,
+  "auto:beodeul_water_marsh_bog": 3.30,
+  "auto:beodeul_water_surf_foam": 3.35,
+  "auto:beodeul_water_mountain_rapid": 3.40,
+  "auto:beodeul_water_hot_spring": 3.45,
+  "auto:beodeul_water_starlight_mana": 3.50,
+  "auto:beodeul_liquid_poison_mire": 3.55,
+  "auto:beodeul_liquid_molten_lava": 3.60,
+  "auto:beodeul_grass_blue_moonflower": 4.05,
+  "auto:beodeul_grass_white_flower": 4.10,
+  "auto:beodeul_grass_clover": 4.15,
+  "auto:beodeul_grass_tall": 4.20,
+  "auto:beodeul_grass_moss": 4.25,
+  "auto:beodeul_grass_dry": 4.30,
+  "auto:beodeul_grass_heath": 4.35,
+  "auto:beodeul_ground_elven_marble": 5.05,
+  "auto:beodeul_ground_beach_sand": 5.10,
+  "auto:beodeul_ground_red_ochre": 5.15,
+  "auto:beodeul_ground_wet_mud": 5.20,
+  "auto:beodeul_ground_scorched_battle": 5.25,
+  "auto:beodeul_ground_river_gravel": 5.30,
+  "auto:beodeul_ground_forest_humus": 5.35,
+  "auto:beodeul_ground_limestone": 5.40,
+  "auto:beodeul_ground_northern_snow": 5.45,
+  "auto:beodeul_ground_corrupt_miasma": 5.50,
+};
+
 function brushRank(card: BrushCard, forestId: string | null): number {
   const dungeon = /던전|dungeon/.test(`${card.subtitle} ${card.id}`);
   const lead = card.id === "auto:beodeul_meadow_4x4" ? 0
@@ -881,6 +964,7 @@ function brushRank(card: BrushCard, forestId: string | null): number {
     : card.id === "auto:beodeul_road_autotile" ? 2
     : card.id === "auto:beodeul_plaza_autotile" ? 2.5
     : card.id === forestId ? 3
+    : V3_BRUSH_LEAD[card.id] !== undefined ? V3_BRUSH_LEAD[card.id]!
     : card.kind === "autotile" ? 10
     : card.kind === "group" ? 16
     : 24;
@@ -1125,12 +1209,22 @@ function fnvMixStr(hash: number, text: string | undefined): number {
 }
 
 const storeOwnedCatalogTokens = new WeakMap<TilesetDef, string>();
+const liveStoreCatalogTokenCache = new WeakMap<TilesetDef, { readonly lineage: number; readonly generation: number; readonly token: string }>();
 
 function catalogToken(tileset: TilesetDef): string {
+  // 불변/스토어 소유 타일셋은 제자리 수정 금지(projectClone 계약) — 27,648칸 FNV 해싱을 매 호출 반복하지 않는다.
   const immutable = isStoreOwnedEntry(tileset) || Object.isFrozen(tileset) || isFreshBundledTileset(tileset);
   if (immutable) {
     const cached = storeOwnedCatalogTokens.get(tileset);
     if (cached !== undefined) return cached;
+  }
+  const liveCurrent = store.getCurrent()?.tilesets?.[tileset.id] === tileset;
+  const storeVer = liveCurrent ? store.getVersionToken() : null;
+  if (storeVer) {
+    const liveCached = liveStoreCatalogTokenCache.get(tileset);
+    if (liveCached && liveCached.lineage === storeVer.lineage && liveCached.generation === storeVer.generation) {
+      return liveCached.token;
+    }
   }
   let sig = 0x811c9dc5;
   sig = fnvMixStr(sig, tileset.id);
@@ -1185,6 +1279,7 @@ function catalogToken(tileset: TilesetDef): string {
     sig.toString(16),
   ].join("|");
   if (immutable) storeOwnedCatalogTokens.set(tileset, token);
+  if (storeVer) liveStoreCatalogTokenCache.set(tileset, { lineage: storeVer.lineage, generation: storeVer.generation, token });
   return token;
 }
 

@@ -13,6 +13,7 @@ import { knowledgeCards } from "../prompt/systemPrompt";
 import { directV2Turn } from "./fastApply";
 import { text } from "../tools/support";
 import type { TurnContext } from "./context";
+import { cardHeadings, emitV2Flow } from "./flowLog";
 
 const resultText = (r: Awaited<ReturnType<PiToolShape["execute"]>>): string => {
   const raw = (r.content.find((c) => c.type === "text") as { text?: string } | undefined)?.text ?? "";
@@ -27,7 +28,19 @@ export function turnDeclareTool(turn: Pick<TurnContext, "store" | "state" | "res
     parameters: TURN_DECLARATION_SCHEMA as unknown as PiToolShape["parameters"],
     async execute(id, params) {
       const parsed = parseTurnDeclaration(params);
-      if (!parsed.turn) return text({ ok: false, summary: parsed.warning ?? "Pass scope." });
+      if (!parsed.turn) {
+        emitV2Flow(env.emit, {
+          stage: "declare_turn",
+          where: "src/ai/v2/turn/declare.ts#execute",
+          decision: "rejected_invalid_params",
+          summary: `declare_turn 파싱 실패 — ${parsed.warning ?? "scope 누락"}`,
+          why: parsed.warning ?? "scope 누락",
+          prompt: env.request.task,
+          inputs: { rawParams: params },
+          ok: false,
+        });
+        return text({ ok: false, summary: parsed.warning ?? "Pass scope." });
+      }
       const task = String(env.request.task ?? "");
       const projectKey = env.request.projectKey ? String(env.request.projectKey) : undefined;
       const options = { model: env.request.model, canGenerateImages: env.canGenerateImages ?? Boolean(env.generateImage) };
@@ -41,16 +54,47 @@ export function turnDeclareTool(turn: Pick<TurnContext, "store" | "state" | "res
       const whole = !directV2Turn(env.ctx.project, task) && !store.initialized;
       // 선언한 요청의 처음 목록 — 노출 단계를 그 선언으로 다시 잰다. 지금 목록에 없는 것만 싣는다.
       let loaded = "";
+      let newlyLoadedTools: string[] = [];
+      let plannedTools: string[] = [];
       const all = state.allTools, exposure = state.exposure;
       if (all && exposure) {
         const planned = exposeV2Tools(env, all, { quiet: true });
+        plannedTools = planned.tools.map((t) => t.name);
         const have = new Set(exposure.tools.map((t) => t.name));
-        const want = [...new Set([...planned.tools.map((t) => t.name), ...(whole || restored ? ["todo"] : [])])].filter((name) => name !== "load_tools" && !have.has(name));
+        const want = [...new Set([...plannedTools, ...(whole || restored ? ["todo"] : [])])].filter((name) => name !== "load_tools" && !have.has(name));
+        newlyLoadedTools = want;
         for (const name of want) if (!exposure.lazy.has(name)) lateTool(name);
         const load = exposure.tools.find((t) => t.name === "load_tools");
         if (load && want.length) loaded = resultText(await load.execute(id, { names: want } as never));
       }
       env.emit({ type: "execution_status", name: "v2.request.declared", ok: true, summary: `선언: ${describeIntent(intent)}${added.length ? ` · 카드 ${added.length}장` : ""}`, data: { turn: parsed.turn, wholeGame: intent.wholeGame, editOnly: intent.editOnly, cards: added.length, restored } });
+      emitV2Flow(env.emit, {
+        stage: "declare_turn",
+        where: "src/ai/v2/turn/declare.ts#execute",
+        decision: `declared:${intent.scope}`,
+        summary: `요청 선언 → ${describeIntent(intent)} · 추가 도구 ${newlyLoadedTools.length}개 · 추가 카드 ${added.length}장`,
+        why: parsed.warning ? `선언 수락(경고: ${parsed.warning})` : "모델 첫 호출 declare_turn 파싱·적용 완료",
+        prompt: task,
+        inputs: { rawParams: params, parsed: parsed.turn, warning: parsed.warning ?? null },
+        effect: {
+          intent: {
+            scope: intent.scope,
+            wholeGame: intent.wholeGame,
+            editOnly: intent.editOnly,
+            continuation: intent.continuation,
+            makeGame: intent.makeGame,
+            audio: intent.audio,
+            topics: intent.topics,
+            job: intent.job,
+          },
+          wholeTodoMode: whole,
+          restoredPriorTodo: restored,
+          plannedUpFrontTools: plannedTools,
+          newlyLoadedTools,
+          addedCardHeadings: cardHeadings(added),
+          loadSummary: loaded || null,
+        },
+      });
       const lines = [
         `[Turn declared] ${describeIntent(intent)}.`,
         ...(parsed.warning ? [parsed.warning] : []),

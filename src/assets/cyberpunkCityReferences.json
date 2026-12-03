@@ -1,0 +1,110 @@
+[
+  {
+    "id": "cp-overview",
+    "name": "cyberpunk_city · 사이버펑크 네온 시티 개요와 배치 원칙",
+    "description": "네온 대로·야시장·구룡 골목·메가코프 플라자·배수 운하·사이버몰 야외 구성기와 6종 다중방 실내 프로그램 개요.",
+    "documents": [
+      {
+        "id": "cp-doc-overview",
+        "name": "사이버펑크 네온 시티 (cyberpunk_city) · 먼저 읽는 배치 원칙",
+        "markdown": "# cyberpunk_city · 사이버펑크 네온 시티 배치 원칙\n\ntilesetId `cyberpunk_city` · 텍스처 `tex_cyberpunk_city` (`4,053칸`, `205`종 키트, 16px 격자, 한 줄 `48칸`), 계열 `oprn-cyberpunk` (`cyberpunk-fable-night.json` 1,092색 풀스펙트럼 3/4 탑뷰).\n\n- **야외 맵 구성**: `create_map({ name, tilesetId: \"cyberpunk_city\", width: 56, height: 42 })` 뒤 `compose_cyberpunk_city_map({ mapId, style, seed })` 로 상점 전면 0칸 비네트·포장마차 클러스터·공중 처진 전선·교차로 맨홀까지 한 번에 짠다.\n- **6종 야외 style**: `neon_avenue`(네온 대로) · `night_market`(사이버 야시장) · `kowloon_alley`(구룡 뒷골목·운하) · `megacorp_plaza`(메가코프 기업 광장) · `canal_docks`(네온 운하 구역) · `cyber_mall`(네온 유리 사이버몰).\n- **실내 맵 구성**: `build_hand_interior_room({ tileset: \"cyberpunk_city\", replace: true, layout: { program } })` (`cp-ripperdoc` · `cp-neon-club` · `cp-netrunner-den` · `cp-megacorp-lobby` · `cp-capsule-hab` · `cp-ramen-bar`) 후 `link_cyberpunk_city_interior` 로 야외 문과 왕복 연결한다."
+      }
+    ],
+    "images": []
+  },
+  {
+    "id": "cp-outdoor",
+    "name": "cyberpunk_city · 야외 바닥·오토타일·거리 기물·차량 사전",
+    "description": "4×4 저대비 바탕 지형 6종, 47-블롭 오토타일 6종, 스피너·사이버택시·야시장 포장마차·홀로그램 토템·가로수.",
+    "documents": [
+      {
+        "id": "cp-doc-outdoor",
+        "name": "야외 지형·오토타일·거리 소품 요약",
+        "markdown": "# cyberpunk_city · 야외 지형·오토타일·거리 소품\n\n## 4×4 심리스 바탕 지형 (`cp:cp-v1-ter-*`)\n- `cp-v1-ter-wet-tarmac` (젖은 아스팔트 차도) · `cp-v1-ter-cyber-pavement` (사이버 보도) · `cp-v1-ter-kowloon-concrete` (구룡 골목 콘크리트) · `cp-v1-ter-steel-catwalk` (강철 캣워크) · `cp-v1-ter-synth-turf` (합성 바이오 잔디) · `cp-v1-ter-neon-canal` (네온 배수 운하 수면, 막힘).\n\n## 47-블롭 256-마스크 오토타일 (`cp-v1-at-*`)\n- `cp-v1-at-sidewalk-on-tarmac` · `cp-v1-at-alley-on-tarmac` · `cp-v1-at-catwalk-on-tarmac` · `cp-v1-at-plaza-on-sidewalk` · `cp-v1-at-turf-on-sidewalk` · `cp-v1-at-canal-on-tarmac`(진입불가).\n\n## 주요 야외 차량·기물·식생 키트\n- 차량: `cp-v1-prop-spinner-police-r/n`, `cp-v1-prop-cyber-taxi-r/n`, `cp-v1-prop-neon-coupe-r/n`, `cp-v1-prop-cyber-bike-r/n`, `cp-v1-prop-trauma-van-r/n`, `cp-v1-prop-corp-apc-r`, `cp-v1-prop-maglev-car`.\n- 거리·야시장: `cp-v1-prop-skybridge-gantry`, `cp-v1-prop-checkpoint-gate`, `cp-v1-prop-holo-koi-fountain`, `cp-v1-prop-yatai-ramen-stall`, `cp-v1-prop-yatai-cyberware-stall`, `cp-v1-prop-yatai-skewer-stall`, `cp-v1-prop-vending-trio`, `cp-v1-prop-holo-ad-totem-cyan/pink`, `cp-v1-prop-alley-pipe-arch`.\n- 식생: `cp-v1-nat-neon-sakura-tree`, `cp-v1-nat-bio-ginkgo-tree`, `cp-v1-nat-sidewalk-cybertree`, `cp-v1-nat-hydroponic-planter`, `cp-v1-nat-bamboo-led-box`."
+      }
+    ],
+    "images": [
+      {
+        "id": "cp-img-neon-avenue",
+        "name": "cp-v1-neon-avenue.png",
+        "caption": "네온 중심 대로 (neon_avenue, 56×42) — 3/4 모듈러 빌딩·스피너·스카이브리지. (3/4 관문 미통과 — 오너 면제)",
+        "dataUrl": "/assets/cyberpunk-city-references/cp-v1-neon-avenue.png"
+      },
+      {
+        "id": "cp-img-night-market",
+        "name": "cp-v1-night-market.png",
+        "caption": "사이버 야시장 (night_market, 54×42) — 포장마차 노점·네온 사쿠라·상가 블록. (3/4 관문 미통과 — 오너 면제)",
+        "dataUrl": "/assets/cyberpunk-city-references/cp-v1-night-market.png"
+      },
+      {
+        "id": "cp-img-kowloon-alley",
+        "name": "cp-v1-kowloon-alley.png",
+        "caption": "구룡 뒷골목 슬럼 (kowloon_alley, 52×40) — 배관 아치·캡슐합·밀집 연립. (3/4 관문 미통과 — 오너 면제)",
+        "dataUrl": "/assets/cyberpunk-city-references/cp-v1-kowloon-alley.png"
+      },
+      {
+        "id": "cp-img-megacorp-plaza",
+        "name": "cp-v1-megacorp-plaza.png",
+        "caption": "메가코프 센트럴 플라자 (megacorp_plaza, 56×44) — 셋백 타워·홀로그램 코이 분수·검문소. (3/4 관문 미통과 — 오너 면제)",
+        "dataUrl": "/assets/cyberpunk-city-references/cp-v1-megacorp-plaza.png"
+      },
+      {
+        "id": "cp-img-canal-docks",
+        "name": "cp-v1-canal-docks.png",
+        "caption": "네온 배수 운하 부두 (canal_docks, 54×42) — 냉각수 운하·강철 캣워크·헬리데크 본부. (3/4 관문 미통과 — 오너 면제)",
+        "dataUrl": "/assets/cyberpunk-city-references/cp-v1-canal-docks.png"
+      },
+      {
+        "id": "cp-img-cyber-mall",
+        "name": "cp-v1-cyber-mall.png",
+        "caption": "사이버몰 갤러리아 (cyber_mall, 52×40) — 네온 유리 볼트 아트리움·아케이드 상가. (3/4 관문 미통과 — 오너 면제)",
+        "dataUrl": "/assets/cyberpunk-city-references/cp-v1-cyber-mall.png"
+      }
+    ]
+  },
+  {
+    "id": "cp-indoor",
+    "name": "cyberpunk_city · 실내 바닥·내벽·천장테·기물 6종 프로그램",
+    "description": "리퍼닥 클리닉·네온 나이트클럽·넷러너 벙커·메가코프 로비·구룡 캡슐합·심야 라멘바 실내 자산.",
+    "documents": [
+      {
+        "id": "cp-doc-indoor",
+        "name": "실내 프로그램 6종 및 바닥·내벽 ID",
+        "markdown": "# cyberpunk_city · 실내 바닥·내벽·프로그램\n\n- **바닥 (`cp-v1-flr-*`)**: `cp-v1-flr-clinic-polymer`, `cp-v1-flr-club-dark-slate`, `cp-v1-flr-hacker-cable-mat`, `cp-v1-flr-corp-marble`, `cp-v1-flr-kowloon-tile`, `cp-v1-flr-server-grate`, `cp-v1-flr-vip-crimson-rug`, `cp-v1-flr-garage-epoxy`.\n- **내벽 (`cp-v1-iwall-*`)**: `cp-v1-iwall-clinic-sterile`, `cp-v1-iwall-neon-club`, `cp-v1-iwall-hacker-bunker`, `cp-v1-iwall-megacorp-sleek`, `cp-v1-iwall-kowloon-grime`, `cp-v1-iwall-server-vault`.\n- **다중방 프리셋 프로그램**: `cp-ripperdoc` · `cp-neon-club` · `cp-netrunner-den` · `cp-megacorp-lobby` · `cp-capsule-hab` · `cp-ramen-bar`."
+      }
+    ],
+    "images": [
+      {
+        "id": "cp-img-room-ripperdoc",
+        "name": "cp-v1-room-ripperdoc.png",
+        "caption": "리퍼닥 클리닉 & 회복실 (cp-ripperdoc, build_hand_interior_room 다중 방).",
+        "dataUrl": "/assets/cyberpunk-city-references/cp-v1-room-ripperdoc.png"
+      },
+      {
+        "id": "cp-img-room-neon-club",
+        "name": "cp-v1-room-neon-club.png",
+        "caption": "네온 나이트클럽 & VIP 신스 바 (cp-neon-club, build_hand_interior_room 다중 방).",
+        "dataUrl": "/assets/cyberpunk-city-references/cp-v1-room-neon-club.png"
+      },
+      {
+        "id": "cp-img-room-netrunner",
+        "name": "cp-v1-room-netrunner.png",
+        "caption": "넷러너 해커 벙커 & 서버 볼트 (cp-netrunner-den, build_hand_interior_room 다중 방).",
+        "dataUrl": "/assets/cyberpunk-city-references/cp-v1-room-netrunner.png"
+      }
+    ]
+  },
+  {
+    "id": "cp-buildings",
+    "name": "cyberpunk_city · 3/4 평옥상 조립 건물 42종 & 랜드마크 키트",
+    "description": "구룡 상가주택·2/3연립 블록·L/ㄴ/T/ㄷ 플라자·셋백 메가코프 타워·코너 펜트하우스·헬리데크·사이버몰 아트리움.",
+    "documents": [
+      {
+        "id": "cp-doc-buildings",
+        "name": "3/4 사이버펑크 조립 건물 (`cp-v1-bld-01` ~ `cp-v1-bld-42`)",
+        "markdown": "# cyberpunk_city · 3/4 조립 건물 키트 사전\n\n- `cp-v1-bld-01` ~ `cp-v1-bld-10`: 구룡 골목 협소 상가주택·리퍼닥·24시 콘비니·전당포·넷러너 카페·수리공방·브레인댄스 바·메디마트.\n- `cp-v1-bld-11` ~ `cp-v1-bld-18`: 내화 기둥 공유 2연립·3연립 단차 사이버 상가 블록 (`rowhouse_2`, `rowhouse_3`).\n- `cp-v1-bld-19` ~ `cp-v1-bld-30`: 연속 3/4 평옥상 파라펫을 갖춘 L자·ㄴ자·T자·ㄷ자 안뜰 아케이드·트라우마 센터·신스클럽·신디케이트 거래소.\n- `cp-v1-bld-31` ~ `cp-v1-bld-34`: 포디움 테라스 셋백 메가코프 타워 (`setback_tower`).\n- `cp-v1-bld-35` ~ `cp-v1-bld-38`, `cp-v1-bld-42`: 직각 코너 펜트하우스 블록 (`corner_penthouse`) 및 NCPD 헬리데크 치안 본부 (`helideck_precinct`).\n- `cp-v1-bld-39` ~ `cp-v1-bld-41`: 8px 리브 정렬 네온 유리 볼트 사이버몰 아트리움 (`conservatory`, `conservatory_T`).\n- 랜드마크: `cp-v1-bld-holo-obelisk-tower` (4×8), `cp-v1-bld-subway-neon-entrance` (4×4)."
+      }
+    ],
+    "images": []
+  }
+]

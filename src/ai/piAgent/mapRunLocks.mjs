@@ -128,9 +128,13 @@ export function mapRunBundleIds(project, mapIds, independent = []) {
 
 /** Unrestricted and team requests can touch any map, including maps created later. */
 export function mapRunScope(request) {
+  if (request?.leadOrchestrator === true) return [];
   const region = mapRunRegion(request);
   if (region) return [region.mapId];
   if (request.mode === "team" || !request.mapIds?.length) return null;
+  if (Array.isArray(request.independentMapIds) && request.independentMapIds.length > 0) {
+    return mapRunBundleIds(request.project, request.mapIds, request.independentMapIds);
+  }
   return mapRunBundleIds(request.project, request.mapIds);
 }
 

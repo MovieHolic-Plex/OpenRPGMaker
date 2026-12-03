@@ -97,6 +97,15 @@ const THEMES: Readonly<Record<string, { readonly base: ThemeEntry; readonly indo
       moonbase: { ...NO_BACKDROP, wantedBackdrop: "moon surface base" },
     },
   },
+  cyberpunk_city: {
+    base: { wantedBackdrop: "rain-slicked cyberpunk neon street", foes: ["slime_metal", "eye_floating", "bandit_mask", "hound_hell", "armor_living"], bosses: ["golem_iron", "eye_floating"], wantedFoes: "cyber-gangs, security drones, combat cyborgs" },
+    indoor: { wantedBackdrop: "neon cyberpunk club / netrunner bunker / ripperdoc clinic", foes: ["slime_metal", "eye_floating", "bandit_mask", "sword_flying"] },
+    kinds: {
+      "kowloon-alley": { ...NO_BACKDROP, wantedBackdrop: "crowded Kowloon back-alley under neon cables" },
+      "megacorp-plaza": { ...NO_BACKDROP, wantedBackdrop: "sleek megacorp headquarters plaza" },
+      "canal-docks": { ...NO_BACKDROP, wantedBackdrop: "neon drainage canal docks" },
+    },
+  },
   wasteland: {
     base: { wantedBackdrop: "ruined city under dust", foes: ["zombie_rot", "ghoul_grave", "rat_giant", "hound_hell", "bandit_mask", "snake_viper"], bosses: ["behemoth_horn", "ogre_club", "golem_iron", "wolf_dire"] },
   },

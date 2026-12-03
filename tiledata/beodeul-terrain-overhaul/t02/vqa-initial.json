@@ -1,0 +1,104 @@
+{
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "cycle": 1,
+  "items": [
+    {
+      "id": "beodeul_liquid_molten_lava",
+      "verdict": "FAIL",
+      "score": 4.2,
+      "sha256": "151a9a5c84722e5ec9f1031866cc46690691c99a2c22da29b4186616dc707d4a",
+      "defects": [
+        "B00_LANDMARK_REPEAT",
+        "FRAME_SEAM",
+        "MATERIAL_AUTHENTICITY",
+        "FLAT_34_BANK",
+        "ANIM_MOTION"
+      ],
+      "fix_prescription": "Eliminate the rigid orthogonal 2x2 square waffle/brick grid! Right now every 16x16 tile consists of four square cold dark-violet blocks separated by ruler-straight vertical and horizontal yellow/orange grout lines—reading like purple bathroom floor tiles over LED strips rather than volcanic lava, while b00's dull red-brown upper crack vs blazing white-yellow lower crack repeats every 16px down the 2-wide channel and clashes with the brighter 3x2 center. Replace with organic, irregular warm charred-basalt/maroon crust plates and sinuous/diagonal glowing red-orange-gold magma fissures inspired by gold_dungeon_lava.png that wrap seamlessly across x=0..15 and y=0..15 with no single-tile landmarks in b00. Replace the flat grey rim + 1px red ruler wire + 4px comb teeth on N/E/W/S edges with an uneven 3/4 volcanic rock retaining bank (~4-5px north wall with organic dark undercut/ember glow, clean beveled E/W/S lips, and solid L-bend piers), and animate slow crust/fissure drift across f0..f6 instead of static blinking squares."
+    },
+    {
+      "id": "beodeul_liquid_crimson_eclipse",
+      "verdict": "FAIL",
+      "score": 4.0,
+      "sha256": "10f8d2e8ba06aa0b6f7c8e6a7e56d1c657d3d5ac505688eaf5015f1978434d75",
+      "defects": [
+        "B00_LANDMARK_REPEAT",
+        "FRAME_SEAM",
+        "MATERIAL_AUTHENTICITY",
+        "FLAT_34_BANK",
+        "ANIM_MOTION"
+      ],
+      "fix_prescription": "Remove the conspicuous hollow orange-red 4x3 donut/O-ring landmark from b00 completely! It currently stamps two rigid military columns of glowing orange Cheerios rings every 16px down the 2-wide channel and around all 14 perimeter cells of the 5x4 pool, creating severe 16px rubber-stamping and a donut-ring border vs sparse 3x2 center seam, while barely jittering 1px in place across f0..f6. Also eliminate the ~5px pitch-black featureless horizontal band at the bottom of every 16px tile; distribute sleek deep-crimson/abyssal-wine ripples seamlessly across the entire y=0..15 vertical span, keeping b00 calm and landmark-free and reserving sparse, sleek scarlet specular glints (no orange Cheerios) strictly for m == 255 interior variants. Deepen the north wall into a ~5-6px 3/4 dark obsidian/cut-stone retaining wall with staggered courses and clean E/W/S coping (removing the 1px red sawblade teeth under the north wall, E/W dashed red wires, and 4px S-lip perforations)."
+    },
+    {
+      "id": "beodeul_liquid_moonlit_mirror",
+      "verdict": "FAIL",
+      "score": 4.5,
+      "sha256": "1ceca875b1239ad3d8f851869b5d553b4199fd0b877de635897f2981a96a30ec",
+      "defects": [
+        "B00_LANDMARK_REPEAT",
+        "FRAME_SEAM",
+        "MATERIAL_AUTHENTICITY",
+        "FLAT_34_BANK",
+        "ANIM_MOTION"
+      ],
+      "fix_prescription": "Eliminate the non-wrapping vertical split inside every 16x16 tile (y=0..9 medium navy-blue vs y=10..15 solid pitch-black trench) that slices the entire 5x4 pool and 2-wide channel into 16px horizontal Venetian-blind shutter stripes! Also remove ALL bright white '+' cross stars and static twin white glint bars from b00 across all frames (in f2, every b00 cell flashes an identical white '+' star in synchronized runway-light unison, while in f0 the starry 3x2 center clashes with the outer ring). Build a calm, vertically and horizontally seamless midnight-indigo mirror water base across all y=0..15 rows in both b00 and m == 255 using ultra-subtle low-contrast slate-blue horizontal ripples in b00, placing sparse delicate silver horizontal glints only in m == 255 interior variants. Deepen the north sanctuary stone wall from ~3px flat trim to a ~5-6px 3/4 recessed ashlar retaining wall like gold_canal_water.png, and remove the 8px E/W inward zipper teeth and 4px S-lip spikes."
+    },
+    {
+      "id": "beodeul_water_starlight_mana",
+      "verdict": "FAIL",
+      "score": 3.8,
+      "sha256": "a7f2ce253c40f4b4a130d96c0713459d3a030ebd9385ad7dad41a6b0c0a8debf",
+      "defects": [
+        "B00_LANDMARK_REPEAT",
+        "FRAME_SEAM",
+        "MATERIAL_AUTHENTICITY",
+        "FLAT_34_BANK",
+        "ANIM_MOTION"
+      ],
+      "fix_prescription": "Remove ALL 3x3 white and gold '+' cross stars from b00 across every frame (f0..f9)! Right now b00 stamps a bright white '+' star cross every 16px down both columns of the 2-wide channel and around the 5x4 perimeter (and flashes 5 synchronized gold '+' stars across the perimeter in f3/f6), while f0 shows warm gold stars only in the 3x2 interior—causing severe 16px landmark repetition, frame seam, and synchronized perimeter blinking. Also eliminate the ~6px empty dark-indigo horizontal trench at y=10..15 and blocky cyan dash clutter at y=0..9; distribute smooth, seamlessly wrapping deep-cerulean/arcane-teal mana currents across the full y=0..15 height, keeping b00 strictly free of star crosses and placing staggered twinkling starlight motes only inside m == 255 interior tiles. Deepen the pale stone north wall to ~5-6px of 3/4 ashlar masonry and remove the inward E/W zipper teeth and S-lip spikes."
+    },
+    {
+      "id": "beodeul_liquid_dungeon_canal",
+      "verdict": "FAIL",
+      "score": 4.8,
+      "sha256": "5a0466dfa42e9d0d0acd51d2f78d4f389d5c9133d9b80b638c6e709560928ea3",
+      "defects": [
+        "B00_LANDMARK_REPEAT",
+        "FRAME_SEAM",
+        "MATERIAL_AUTHENTICITY",
+        "FLAT_34_BANK",
+        "ANIM_MOTION"
+      ],
+      "fix_prescription": "Eliminate the ~5px dark-navy horizontal trench at y=11..15 of every 16x16 tile that cuts the 5x4 pool and 2-wide channel into 16px horizontal shutter bands, and remove the bright 2x2 cyan droplet speck in b00 that repeats every 16px in rigid columns down the channel. Also remove the oversized 3x2 blocky sky-blue rectangles restricted to m == 255 (FRAME_SEAM) and replace the noisy confetti scatter with cohesive, seamlessly wrapping dark slate-teal canal ripples distributed evenly across y=0..15 (matching gold_canal_water.png and gold_dungeon_water.png) that drift smoothly across f0..f6 without static dark horizontal tracks. Upgrade the shallow ~3-4px north strip to a true ~6px 3/4 cut-stone canal wall with a bright top coping + two staggered courses of recessed dark ashlar blocks like gold_canal_water.png, clean E/W/S stone curbs without 8px/4px inward teeth, and solid L-bend piers."
+    },
+    {
+      "id": "beodeul_liquid_acid_slime",
+      "verdict": "FAIL",
+      "score": 3.9,
+      "sha256": "f980bc77b5e4b3705fa95693d094b95e831a4a748b0acc8e63dbd718c5751166",
+      "defects": [
+        "B00_LANDMARK_REPEAT",
+        "FRAME_SEAM",
+        "MATERIAL_AUTHENTICITY",
+        "FLAT_34_BANK",
+        "ANIM_MOTION"
+      ],
+      "fix_prescription": "Eliminate the conspicuous bright lime 3x3 bubble dome and its f2 8-dot pop ring from b00 completely! Because all m != 255 cells sample b00, it stamps two rigid columns of identical lime balls every 16px down the 2-wide channel and around the 5x4 perimeter that all pop in 100% synchronized unison in f2, while contrasting with the large hollow yellow-lime O-rings in the 3x2 interior. Also eliminate the ~6px dead forest-black horizontal trench at y=10..15 that splits the pool into 4 disconnected green horizontal shelves; wrap viscous deep-emerald/viridian slime currents seamlessly across all y=0..15 rows in both b00 and m == 255 (keeping b00 bubble-free), and place clean, staggered rising/popping toxic bubbles strictly inside m == 255 interior variants. Deepen the north vat wall to ~5-6px 3/4 stone masonry, soften the harsh neon scum ruler line, and remove the E/W dashed lines and 4px S-lip comb spikes."
+    },
+    {
+      "id": "beodeul_liquid_poison_mire",
+      "verdict": "FAIL",
+      "score": 4.0,
+      "sha256": "6083681b528882cfd44d693609daf8ff80dfa3fb69ada3a46998270ed76fa9de",
+      "defects": [
+        "B00_LANDMARK_REPEAT",
+        "FRAME_SEAM",
+        "MATERIAL_AUTHENTICITY",
+        "FLAT_34_BANK",
+        "ANIM_MOTION"
+      ],
+      "fix_prescription": "Remove the conspicuous yellow-green 4x3 arched bubble dome and its synchronized pop cycle from b00 completely! Right now it stamps two rigid columns of identical arched domes every 16px down the 2-wide channel and around the 5x4 perimeter (all popping in lockstep across f0..f6) and creates a visible border vs 3x2 interior seam. Also eliminate the ~6px flat, featureless dark-violet horizontal stripe at y=10..15 of every tile; distribute murky deep-plum/nightshade bog sludge and subtle dark-olive miasma ripples seamlessly across the entire y=0..15 vertical span in both b00 and m == 255, keeping b00 free of discrete domes and placing asynchronous rising/popping swamp gas bubbles strictly inside m == 255 interior tiles. Replace the thin rectangular wooden-frame border + 4px south comb spikes + 8px E/W dashes with an organic ~4-5px 3/4 scalloped earthy-mud bog bank modeled after gold_dungeon_water.png."
+    }
+  ]
+}

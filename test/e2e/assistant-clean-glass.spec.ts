@@ -289,6 +289,7 @@ test.describe("assistant clean glass - real editor lifecycle", () => {
         if (await page.getByTestId("editor-ai-sidebar").evaluate((n) => n.classList.contains("is-collapsed")).catch(() => false)) {
           await page.getByTestId("left-column-restore").click();
         }
+        await page.locator(".map-item.active [data-testid^='map-thread-count-'], [data-testid^='map-thread-count-']").first().click();
         const row = page.locator("[data-testid^='ai-thread-row-']").filter({ hasText: instruction }).first();
         await expect(row).toBeVisible();
         await shot(page, `${id}-history`, log);

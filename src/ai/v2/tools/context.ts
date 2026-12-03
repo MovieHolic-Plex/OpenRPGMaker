@@ -52,8 +52,8 @@ import { hasRoomKit } from "../judge/placeFix";
 import { linkAtRoadMouths } from "../place/roadMouths";
 import { LINK_SIDES, repairCap, text, see, seenPayload, withImages, recordWrite, nextStep } from "./support";
 import { keepRelaidMapId, renameIdIn } from "../place/keepMapId";
-import { chipsetCatalog, effectiveSpec, interiorTilesetFor } from "../place/interiorCatalog";
-import { HAND_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
+import { chipsetCatalog, chipsetCatalogForSpec, effectiveSpec, interiorTilesetFor } from "../place/interiorCatalog";
+import { HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
 
 /** createV2Tools 에서 뗀 것 — task · run · localizeNewPlace · requestWorld · freshStart · lean · epoch · specShown …. (makeVerbContext) */
 export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
@@ -64,7 +64,7 @@ export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
   const localizeNewPlace = (spec: PlaceSpec): PlaceSpec => {
     const taskText = String(task ?? "");
     const style = placeStyleOf(spec);
-    const keyed = style === "joseon" || style === "wizarding" ? { ...spec, hints: { ...(spec.hints ?? {}), requestKey: stableHash(taskText || spec.name) } } : spec;
+    const keyed = style === "joseon" || style === "wizarding" || style === "steampunk" || style === "cyberpunk" ? { ...spec, hints: { ...(spec.hints ?? {}), requestKey: stableHash(taskText || spec.name) } } : spec;
     if (keyed.type !== "village") return keyed;
     // 한국 현대 화풍 마을은 버들항 종류 표를 쓰지 않는다(마을 빌더가 받아도 버들항 종류 이름을 붙이지 않는다).
     const beodeul = builderFor(keyed)?.id === "village" && style !== "kr-modern";
@@ -83,7 +83,9 @@ export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
   // 지시문이 이미 실은 카드(작은 일의 사람 카드)는 준 것으로 센다 — 전에는 «상점 주인 세워 줘» 의 첫 add_people 이 같은 카드를 돌려주느라 한 번을 버렸다.
   const inPrompt = new Set<PlaceSpecKind>(lean ? smallJobCardKinds(env.ctx.project, String(task ?? "")) : []);
   let readCard: { id: string; epoch: number } | undefined;
-  const specShown = (kind: PlaceSpecKind) => !lean || !env.contextEpoch || inPrompt.has(kind) || session.specsShown.get(kind) === epoch();
+  const specShown = (kind: PlaceSpecKind) => !lean || !env.contextEpoch || inPrompt.has(kind)
+    || smallJobCardKinds(env.ctx.project, String(task ?? "")).includes(kind)
+    || session.specsShown.get(kind) === epoch();
   const showSpecs = (kinds: readonly PlaceSpecKind[]): string => {
     for (const kind of kinds) session.specsShown.set(kind, epoch());
     const readId = kinds.includes("interior") ? interiorTilesetFor(env.ctx.project, env.ctx.currentMapId)?.id : undefined;
@@ -97,9 +99,10 @@ export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
   // 모델이 본 실내 목록의 칩셋 — 지시문이 실은 것, 없으면 이번 대화에 read_specs interior 로 읽은 것(그때의 맵 기준).
   const shownCardTileset = (): string | undefined => promptCardTileset ?? (readCard?.epoch === epoch() ? readCard.id : undefined);
   const interiorCardShown = (tilesetId: string): boolean => tilesetId === shownCardTileset() || session.interiorCards.get(tilesetId) === epoch();
-  /** 그 칩셋의 목록 카드 글 — 준 것으로 적는다. 방 표가 없는 칩셋이면 undefined. */
+  /** 그 칩셋의 목록 카드 글 — 준 것으로 적는다. 프로젝트에 아직 없는 번들 실내 칩셋(빈 프로젝트)도 사양에서 바로 만든다. */
   const showInteriorCard = (tilesetId: string): string | undefined => {
-    const card = chipsetCatalog(env.ctx.project.tilesets[tilesetId], String(task ?? ""), String(env.request.projectKey ?? ""));
+    const card = chipsetCatalog(env.ctx.project.tilesets[tilesetId], String(task ?? ""), String(env.request.projectKey ?? ""))
+      ?? chipsetCatalogForSpec(tilesetId, HAND_INTERIOR_SPECS[tilesetId], String(task ?? ""), String(env.request.projectKey ?? ""));
     if (card) session.interiorCards.set(tilesetId, epoch());
     return card;
   };
@@ -113,12 +116,14 @@ export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
   // 화풍 관문: 모델이 조선·마법 학교 화풍을 처음 고르면 그 화풍의 판 목록(preset id)을 먼저 준다 — 판을 고르는 것은 모델이고, 목록은 낱말이 아니라 고른 화풍이 부른다.
   // 지시문이 이미 실었으면(지금 맵이 그 칩셋) 준 것으로 센다. 대화 번호를 주는 실행기에서만 막는다(모델 없는 시험은 바로 짓는다).
   const promptStyles = stylePromptCards(env.ctx.project, env.ctx.currentMapId);
-  const styleGate = (verb: string, style: string | undefined) => {
+  const styleGate = (verb: string, style: string | undefined, spec?: Partial<PlaceSpec>) => {
     const kind = STYLE_SPEC_KINDS.find((k) => k === style);
+    // 이미 spec.layout 을 작성해 보냈으면(또는 kr-modern interior 를 직접 설계하려는 경우) 프리셋 목록으로 되돌려 보내지 않는다.
+    if (spec && (layoutGiven(spec.layout) || (kind === "kr-modern" && spec.type === "interior" && !spec.preset))) return undefined;
     // 한국·일본 현대 판 목록은 street 카드(read_specs·specGate)에도 들어 있다 — 그걸 받았으면 준 것으로 센다.
     const viaStreet = (kind === "kr-modern" || kind === "jp-modern") && session.specsShown.get("street") === epoch();
     if (!kind || !env.contextEpoch || (promptStyles as ReadonlySet<string>).has(kind) || viaStreet || session.specsShown.get(kind) === epoch()) return undefined;
-    return withSpecText({ ok: false, notFailure: true, summary: `Not done yet (not a failure): this is your first ${verb} with style «${kind}» in this conversation, so its presets follow. Pick spec.preset (and zones[].kind) from them, then call ${verb} again.` }, showSpecs([kind]));
+    return withSpecText({ ok: false, notFailure: true, summary: `Not done yet (not a failure): this is your first ${verb} with style «${kind}» in this conversation, so its presets follow. If a preset fits, pick spec.preset (and optional zones[].kind) and call ${verb} again WITHOUT spec.layout — one call builds the full place. Only if no preset fits, call find_pieces({style:"${kind}"}) for that chipset's floors/walls/objects and pass spec.layout.` }, showSpecs([kind]));
   };
   const problemCount = (seen: Seen | undefined, mapIds: readonly string[], reviewLayoutSpace: boolean) => !seen ? Infinity
     : seen.checks.filter((c) => !c.ok && mapIds.includes(c.mapId) && (!reviewLayoutSpace || c.id !== "bare-floor")).length
@@ -331,7 +336,6 @@ export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
     return withImages({ ok: result.ok, summary: result.summary, warnings: result.warnings, missingArt: result.missingArt, eventIds: result.eventIds, ...(zones.length ? { zones } : {}),
       ...(seen ? { machineChecks: npcProblems.length ? npcProblems.map((c) => c.detail) : "사람·출입 검사 통과" } : {}),
       next: result.ok ? (npcProblems.length ? "where 낱말이나 at 칸을 바꿔 다시 부른다." : "통과.")
-        : /이미 (칩셋에 )?있다/u.test(result.summary) ? "칩셋에 이름이 같은 물건이 있다 — inspect 그림이나 이름으로 보아 요청과 같은 물건이면 그 id 를 place_object 로 놓고, 요청과 다른 물건(재질·장치가 다름)이면 draw_object 에 notThese:[그 id 들] 을 넣어 다시 부른다(새로 그린다). 이름만 바꿔 다시 부르지 않는다."
         : "명세를 고쳐 다시 부르거나 못 하는 것을 보고한다." }, seen, 1);
   };
   // 청사진 먼저(2026-10-28): 게임 하나를 만드는 요청이면 짓기 전에 write_blueprint 로 목표·핵심 경로·엔딩을 쓴다.

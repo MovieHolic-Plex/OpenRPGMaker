@@ -1,0 +1,366 @@
+/* 현장 커맨드 전투(Field Command Battle) 런타임 HUD & 모바일 터치 패드 — player/playSceneFieldCommand.ts.
+   런타임 글래스 토큰(--runtime-glass-*)과 rgba 만 사용해 CSS 예산 래칫을 준수한다. */
+
+.fc-overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: auto;
+  z-index: 24;
+  font-family: var(--runtime-ui-font);
+  color: var(--runtime-glass-text);
+  user-select: none;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+.fc-tactical-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.fc-top-banner {
+  position: absolute;
+  top: 10px;
+  left: 52%;
+  transform: translateX(-50%);
+  max-width: 44%;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--runtime-glass-panel);
+  border: 1px solid var(--runtime-glass-hairline-strong);
+  box-shadow: var(--runtime-glass-shadow);
+  color: var(--runtime-glass-text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.fc-preset-bar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--runtime-glass-panel);
+  border: 1px solid var(--runtime-glass-hairline);
+  z-index: 4;
+}
+
+.fc-preset-btn {
+  padding: 3px 7px;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-family: var(--runtime-ui-font);
+  border-radius: 5px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--runtime-glass-muted);
+}
+
+.fc-preset-btn[data-active="true"] {
+  border-color: rgba(147, 197, 253, 0.7);
+  background: rgba(37, 99, 235, 0.75);
+  color: var(--runtime-glass-text);
+}
+
+.fc-boss-plate {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 196px;
+  max-width: 248px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--runtime-glass-surface);
+  border: 1px solid rgba(251, 113, 133, 0.42);
+  box-shadow: var(--runtime-glass-shadow);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.fc-boss-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.fc-boss-bar-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(51, 65, 85, 0.72);
+  overflow: hidden;
+}
+
+.fc-boss-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgb(249, 115, 22), rgb(239, 68, 68));
+}
+
+.fc-boss-atb-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.fc-boss-atb-track {
+  flex: 1;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(51, 65, 85, 0.7);
+  overflow: hidden;
+}
+
+.fc-boss-atb-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.fc-boss-parts {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+
+.fc-boss-part-chip {
+  font-size: 9.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.fc-boss-locks {
+  margin-top: 5px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(251, 113, 133, 0.25);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.fc-boss-lock-chip {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.fc-party-box {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  min-width: 214px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--runtime-glass-surface);
+  border: 1px solid var(--runtime-glass-hairline-strong);
+  box-shadow: var(--runtime-glass-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.fc-party-row {
+  display: grid;
+  grid-template-columns: 54px 1fr 56px 26px;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  padding: 2px 4px;
+  border-radius: 5px;
+}
+
+.fc-party-row[data-active="true"] {
+  background: rgba(59, 130, 246, 0.22);
+}
+
+.fc-command-box {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  width: 216px;
+  padding: 7px;
+  border-radius: 10px;
+  background: var(--runtime-glass-surface);
+  border: 1px solid rgba(147, 197, 253, 0.45);
+  box-shadow: var(--runtime-glass-shadow);
+  display: none;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 4;
+}
+
+.fc-cmd-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgb(147, 197, 253);
+  padding: 2px 6px 4px;
+  border-bottom: 1px solid var(--runtime-glass-hairline);
+  margin-bottom: 2px;
+}
+
+.fc-cmd-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-family: var(--runtime-ui-font);
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--runtime-glass-text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.fc-cmd-btn[data-active="true"] {
+  border-color: rgba(147, 197, 253, 0.55);
+  background: linear-gradient(90deg, rgba(59, 130, 246, 0.42), rgba(37, 99, 235, 0.18));
+  color: rgb(254, 240, 138);
+}
+
+.fc-cmd-btn:disabled {
+  cursor: not-allowed;
+  color: rgba(100, 116, 139, 0.85);
+}
+
+.fc-target-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  flex-wrap: wrap;
+}
+
+.fc-action-btn {
+  padding: 3px 9px;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-family: var(--runtime-ui-font);
+  border-radius: 5px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  background: rgba(30, 41, 59, 0.85);
+  color: var(--runtime-glass-text);
+  cursor: pointer;
+}
+
+.fc-action-btn[data-primary="true"] {
+  border-color: rgba(250, 204, 21, 0.72);
+  background: rgba(202, 138, 4, 0.42);
+  color: rgb(254, 240, 138);
+}
+
+.fc-touch-pad {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  display: none;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: var(--runtime-glass-panel);
+  border: 1px solid var(--runtime-glass-hairline-strong);
+  box-shadow: var(--runtime-glass-shadow);
+  z-index: 5;
+}
+
+.fc-overlay[data-touch-controls="true"] .fc-touch-pad {
+  display: flex;
+}
+
+@media (pointer: coarse), (max-width: 700px) {
+  .fc-touch-pad {
+    display: flex;
+  }
+}
+
+.fc-touch-btn {
+  min-width: 30px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--runtime-glass-hairline-strong);
+  background: rgba(30, 41, 59, 0.88);
+  color: var(--runtime-glass-text);
+  font-family: var(--runtime-ui-font);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.fc-touch-btn[data-accent="true"] {
+  border-color: rgba(56, 189, 248, 0.75);
+  background: rgba(14, 116, 144, 0.65);
+  color: rgb(224, 242, 254);
+}
+
+.fc-victory-card {
+  position: absolute;
+  left: 50%;
+  top: 46px;
+  transform: translateX(-50%);
+  min-width: 260px;
+  max-width: 440px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: var(--runtime-glass-surface);
+  border: 1px solid rgba(250, 204, 21, 0.6);
+  box-shadow: var(--runtime-glass-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.fc-victory-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.fc-victory-badge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(234, 179, 8, 0.22);
+  border: 1px solid rgba(250, 204, 21, 0.55);
+  color: rgb(254, 240, 138);
+}

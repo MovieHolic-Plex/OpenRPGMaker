@@ -1,0 +1,18 @@
+Use case: side-view JRPG battle background (battleback), one image, 16:9 landscape.
+
+Draw the original fantasy location "산성 사냥꾼 교단 요새" (outdoor) from the side at eye level. No input image is provided. Use the description below.
+
+Place words: "wind-worn stone battlements", "wooden pendulum training beams", "snowy peaks", "mountain courtyard". Scene palette: #242a36, #343d4b, #46525d, #5c6871, #707d84, #89969a, #a4aeaf, #c2cac8, #dce1d9, #455674, #607792, #8096ad, #a6bbcb, #d7e5eb, #40332c, #5a4538, #795b47, #a4815b.
+
+Time and light: daytime, evenly lit. Use the specified time of day and lighting.
+
+Composition: Closer view of the most characteristic back wall, symmetrical and centered. The back wall or horizon and the place's distinctive objects stay in the UPPER HALF. The LOWER 45% is open, flat, uncluttered floor or ground where battle characters will stand: no furniture, props, holes or strong patterns there.
+
+Floor and ground are matte: no glossy reflections, no mirror-like highlights, no soft gradients on the floor.
+
+Style: 16-bit pixel art with large clear pixels, limited palette of about 24 colors drawn from the scene palette, crisp hard pixel edges, no anti-aliasing, no soft gradients, no dithering noise, no photo texture.
+
+Forbidden: NO characters, people, silhouettes, animals or monsters. NO text, letters, numbers, readable signs, logos, UI, frame, border or watermark.
+
+Extra direction: Daylight catches rugged battlements and simple pendulum training beams mounted against the rear wall. Blue ridges and jagged snowcaps rise beyond the masonry. Keep all equipment behind the floor line. Across the bottom 45%, make the flat grey flagstone court read as an open matte stage with a handful of broad slabs and barely visible seams. Avoid strong cast shadows, rubble, and raised steps there. Depict an empty environment with no people, creatures, monsters, lettering, or UI.
+Crisp 16-bit 2D JRPG side-view pixel-art battle background (320x180 grid aesthetic), ZERO characters, ZERO creatures, ZERO text/UI, clean uncluttered ground plane in bottom 45% for battlers to stand on.

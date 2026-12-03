@@ -53,7 +53,7 @@
 | **선물**(건네면 하나 줄고 호감이 오른다) | `presentItem.consume` · `system.giftSystem` | `configure_game_systems`(선물 시스템) | 없음 | `gift-affection-starter` · `giftReacts` | **N · U** |
 | 호감이 차야 되는 **고백 → 엔딩** | 엔딩 조건 `friendshipAtLeast` | `define_ending` | 나중 | `confess-ending-starter` · `affectionEnding` | — (호감 쌓기는 위 N) |
 | **N일 기한** 엔딩 | `timeSystem.onDayEnd` — `src/player/playSceneTime.ts` | `set_deadline_ending` | 없음 | `deadline-ending-starter` · `deadlineEnding` | **U · W**(시간 시스템이 꺼져 있으면 거절한다 — 스스로 켜야 한다) |
-| 연애 기본값(호감 하트 HUD · 관계 메뉴 · 하루 루프) | `system.socialLoop` | `apply_romance_preset` | 없음 — 게임 하나 요청의 낱말(`ROMANCE_SETUP_WORDS`)이 맞을 때만 `genreDefaults.ts` 가 깐다 | — | **U** |
+| 연애 기본값(호감 하트 HUD · 관계 메뉴 · 하루 루프) | `system.socialLoop` | `apply_romance_preset` | 없음 — 이 턴의 선언이 `genre:"romance"` 이고 게임 시작(빈 프로젝트의 첫 장소 또는 scope wholeGame)일 때만 `genreDefaults.ts` 가 깐다 | — | **U** |
 | 선택으로 갈리는 **여러 엔딩** | `triggerEnding` | `define_ending` | 나중 | `two-endings-starter` · `choiceEndings` | — |
 | 쌓인 깃발(누구와 얘기했나)로 갈리는 엔딩 | 조건 `all`/`switch`/`variable` | 이벤트 명령 | 처음 | `ending-by-talks-starter` · `flagsEnding` | — |
 | 대사 기록(백로그) · 오토 · 스킵 | `src/project/dialogueSystem.ts` | `set_dialogue_system` | 없음 | `backlog-on-built` · `projectField` | **U** |
@@ -279,7 +279,7 @@ interface GameBlueprintLoop {
 
 - **등뼈는 그대로다.** 고리는 두 단계 사이에 걸리고 고리의 목표가 다음 단계의 `needs` 다 — 그래서 지금의 사슬 깊이 · 닿기 · 잠김 글 검사가 그대로 돈다. 걷기 검사(`walkBlueprint`)는 잠긴 단계에서 「그 고리를 `goal` 번 돈다」 한 걸음만 더한다.
 - **장르 낱말이 필요 없다.** 「연애 게임」을 낱말로 알지 않는다 — 청사진에 `raise` 고리가 있으면 관계 메뉴와 호감 표시를 깔고, `survive` 가 있으면 공포 HUD · 어둠을, `grow` 가 있으면 시계를 깐다.
-  `genreDefaults.ts` 의 `ROMANCE_SETUP_WORDS` · `request/genre.ts` 의 공포 · 퍼즐 · 몬스터 낱말은 고리 종류를 읽는 것으로 하나씩 바꿀 수 있다.
+  `request/genre.ts` 의 공포 · 퍼즐 · 몬스터 낱말은 고리 종류를 읽는 것으로 하나씩 바꿀 수 있다.
 - **싼 모델의 몫은 작다.** 고리 하나에 칸 여섯 안팎, 고르는 값은 enum, 숫자는 기본값이 있다. 대사는 지금처럼 `build_blueprint_path` 의 단계 글로 따로 준다.
 - **엔딩 여럿**은 `endings[]` 의 `when` 으로 — 빌더가 엔딩마다 정의하고 마지막 단계의 이벤트가 위에서부터 조건을 보아 부른다. 선택으로 갈리는 엔딩은 지금의 `choice` 단계가 `{choice}` 로 가리킨다.
 
@@ -315,3 +315,18 @@ interface GameBlueprintLoop {
 
 **설계에 돌려줄 것 셋.** ① 고리의 목표가 다음 단계의 관문이면 «무엇이 남았나» 글도 같은 선언에서 나와야 한다(관문과 글이 다른 층에서 나오면 mystery 처럼 어긋난다). ② `raise` 를 넣을 때 같은 사람의 단계들이 그 사람의 이벤트 하나에 모이는지 사슬 빌더와 같이 본다 — 고리만 넣으면 겹친 사람은 그대로다.
 ③ 고리가 있어도 판정의 필수 부품(전투 · 퍼즐 · 인물 · 보상)은 채워지지 않는다 — 고리 종류마다 무엇이 그 부품을 대신하는지(연애의 «도전» = 호감 문턱 · 추리의 «퍼즐» = 지목)를 판정 기준과 맞춰야 재미 점수가 움직인다.
+
+## 장르 기본값은 선언만 읽는다 (2026-12-01, 하네스 걷기 §10 6번 · AUDIT 4.6)
+
+`genreDefaults.ts` 는 요청 글의 「게임」「연애」「전투」「용사」「소녀」 낱말(`GAME_SETUP_WORDS` · `ROMANCE_SETUP_WORDS` · `BATTLE_WORDS` · `SWORD_HERO_WORDS` · `HEROINE_WORDS`)을 읽지 않는다. 낱말 표는 지웠다.
+`declare_turn` 에 `hero` 칸(주인공 성별 female·male · 나이 child·young·old)과 `genre` 칸(adventure · romance · horror · mystery · recall · warm · puzzle · monster, 모르는 값은 버린다)을 더했다.
+
+| 기본값 | 예전 (낱말) | 지금 (선언) |
+|---|---|---|
+| 게임 시작인가 | 「게임」 낱말 또는 빈 프로젝트 | 빈 프로젝트의 첫 장소 또는 `scope:"wholeGame"` |
+| 연애 기본값 | 연애 낱말 | `genre:"romance"` |
+| 이야기 HUD · 이야기 ESC 메뉴를 건너뛰는 전투 | 전투 낱말 | `foes` · `boss` · `encounters` 또는 주제 battle · boss · fieldEnemy |
+| 검사 주인공 그대로 | 용사 · 모험 낱말 | `genre:"adventure"`(주인공 모습을 선언하지 않았을 때) |
+| 주인공 차림 | 소녀 · 여자 낱말이면 젊은 여성 | 선언의 `hero: {gender, age}` — female: child 소녀 · young 젊은 여성 · old 할머니, male: 소년 · 청년 남성 · 할아버지(`heroQuery`). 없으면 청년 남성. 현대 게임도 선언한 모습이 현대 기본 칩(남성)보다 먼저다 |
+
+선언이 없는 턴은 기본값(scope edit)이라 빈 프로젝트가 아니면 아무것도 깔지 않는다. 시험 `test/aiV2GenreDefaultsDeclared.test.ts`.

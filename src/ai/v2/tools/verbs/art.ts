@@ -1,30 +1,38 @@
-// 그림 동사 — generate_art(타이틀·엔딩·오프닝 키 CG) · draw_object(없는 기물 그리기 카드).
+// 그림 동사 — generate_art(타이틀·엔딩·오프닝 키 CG).
 import type { PiToolShape } from "@/ai/piAgent/toolAdapter";
 import type { ImageReference } from "@/ai/imageReferences";
 import { checkImageDataUrl } from "../../judge/imageCheck";
-import type { ObjectSpec } from "../../shared/types";
-import { drawObject } from "../../place/drawObject";
-import { rememberObjectPlan, type DrawObjectResult } from "../../place/drawObject";
-import { DUNGEON_PLACE_WORD, requestedDungeonSide } from "../../request/place";
-import { POINT } from "../placeSchema";
+import { resolveOpeningStageSize } from "@/editor/tools/openingStageAdapt";
 import { text } from "../support";
 import type { VerbContext } from "../context";
 
-/** createV2Tools 에서 뗀 것 — generateArtVerb · drawObjectVerb. (artVerbs) */
+const DEFAULT_PIXEL_GAME_ART_STYLE =
+  "rich modern 16-bit/32-bit pixel art key illustration (SNES/GBA/Sea of Stars/Eastward/Katana Zero craft): crisp intentional pixel clusters, tactile dithered atmospheric lighting, expressive silhouettes, and a cohesive palette that harmonizes seamlessly with 16px pixel-art RPG maps and sprites. Avoid photographic rendering, smooth 3D/airbrushed painting, and blurry plastic gradients.";
+
+function aspectLabelFor(width: number, height: number): string {
+  const ratio = width / Math.max(1, height);
+  if (Math.abs(ratio - 4 / 3) < 0.08) return "4:3";
+  if (Math.abs(ratio - 16 / 9) < 0.1) return "16:9";
+  if (Math.abs(ratio - 1) < 0.08) return "1:1";
+  if (ratio < 0.8) return "9:16 vertical";
+  return `${width}:${height}`;
+}
+
+/** createV2Tools 에서 뗀 것 — generateArtVerb. (artVerbs) */
 export function artVerbs(c: VerbContext) {
-  const { env, session, task, run, specGate, finishContent } = c;
+  const { env, session, run } = c;
   /**
    * generate_art — 타이틀·엔딩 그림을 이미지 모델로 만들어 건다(오너 2026-11-09: 맵 화면 그림은 생성이 안 될 때만 허용).
    * 생성기가 이 실행에 없거나 던지면 그 사실(오류)을 session.artAttempts 에 남기고 실패로 돌려준다 — 끝맺음 관문이 그 기록이 있으면 맵 화면 그림을 받아 준다.
    */
   const generateArtVerb: PiToolShape = {
     name: "generate_art", label: "타이틀·엔딩·오프닝 그림 만들기", concurrency: "exclusive",
-    description: "Generate one 16:9 key-art illustration with the image model and register it as this game's title background, ending background, or opening scene CG (target:'opening' returns resourceId for compose_opening's key-cg/title-card shots). Pass style to match the game's genre, and pass referenceResourceId from the first shot to keep art style and palette consistent across multiple opening CGs. No text or letters in the picture.",
+    description: "Generate one key-art illustration (matching the project's aspect ratio) with the image model and register it as this game's title background, ending background, or opening scene CG (target:'opening' returns resourceId for compose_opening). DEFAULT STYLE IS PIXEL ART (harmonizes with pixel-art RPG maps and sprites): omit style or pass a genre-matched pixel-art style unless the user explicitly requested a different medium (watercolor, oil, anime cel, ink wash, photoreal). Pass referenceResourceId from the first shot to keep art style and palette consistent across multiple opening CGs. No text or letters in the picture.",
     parameters: { type: "object", properties: {
       target: { type: "string", enum: ["title", "ending", "opening"] },
       prompt: { type: "string", description: "the scene of THIS game's story, 1-2 sentences matching this game's exact genre and setting; no text, logos or borders" },
-      style: { type: "string", description: "optional art direction / visual style matching this game's genre (e.g. 'rainy neo-noir anime cel art', 'warm Ghibli-like watercolor', 'gritty medieval dark fantasy oil illustration', 'retro 16-bit pixel art key visual')" },
-      referenceResourceId: { type: "string", description: "optional resourceId of an earlier generated CG in this project to match its exact art style, line weight, lighting, and palette" },
+      style: { type: "string", description: "optional visual style; defaults to high-craft 16-bit/32-bit pixel art harmonizing with the pixel-art game (e.g. 'rainy noir 32-bit pixel art', 'warm 16-bit JRPG pixel art', 'moody dark-fantasy 16-bit pixel art'). Only pass a non-pixel medium (anime cel, watercolor, oil, ink wash) when the user explicitly asked for it." },
+      referenceResourceId: { type: "string", description: "optional resourceId of an earlier generated CG in this project to match its exact art style, pixel density, lighting, and palette" },
       endingId: { type: "string", description: "ending target only: the ending id (default: every ending without its own picture)" },
     }, required: ["target", "prompt"] },
     async execute(_id, params, signal) {
@@ -47,20 +55,24 @@ export function artVerbs(c: VerbContext) {
         const m = refAsset?.dataUrl ? /^data:(image\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/=]+)$/u.exec(refAsset.dataUrl) : null;
         if (m) referenceImages.push({ mimeType: m[1] as ImageReference["mimeType"], data: m[2]! });
       }
-      const styleLine = style ? `Visual style & art direction: ${JSON.stringify(style)}.` : "Visual style: cohesive, rich 2D game key-art illustration matching this specific genre and setting.";
+      const stageSize = resolveOpeningStageSize(env.ctx.project);
+      const aspect = aspectLabelFor(stageSize.width, stageSize.height);
+      const styleLine = style
+        ? `Visual style & art direction: ${JSON.stringify(style)}.`
+        : `Visual style & art direction: ${DEFAULT_PIXEL_GAME_ART_STYLE}`;
       const continuityLine = referenceImages.length
-        ? "Match the exact art style, brushwork, character/environment proportions, and color grading of the attached reference image, while depicting a NEW scene and camera angle described below."
+        ? "Match the exact art style, pixel/line craft, character/environment proportions, and color grading of the attached reference image, while depicting a NEW scene and camera angle described below."
         : "";
       const full = target === "opening"
         ? [
-          "Create exactly one 16:9 cinematic key-art still for the opening sequence of a 2D game.",
+          `Create exactly one ${aspect} cinematic key-art still for the opening sequence of a 2D pixel-art RPG.`,
           styleLine,
           ...(continuityLine ? [continuityLine] : []),
           `Scene (this game's own story): ${JSON.stringify(prompt)}.`,
           "Keep the lower 15% calm and uncluttered so a subtitle caption stays readable. Do not add any text, letters, logos, titles, watermarks, menus, buttons, borders or letterboxing.",
         ].join("\n\n")
         : [
-          "Create exactly one 16:9 key-art background for the " + (target === "title" ? "title screen" : "ending screen") + " of a 2D game.",
+          `Create exactly one ${aspect} key-art background for the ${target === "title" ? "title screen" : "ending screen"} of a 2D pixel-art RPG.`,
           styleLine,
           ...(continuityLine ? [continuityLine] : []),
           `Scene (this game's own story): ${JSON.stringify(prompt)}.`,
@@ -115,28 +127,5 @@ export function artVerbs(c: VerbContext) {
       return text({ ok: true, summary: `The ${target} picture is generated (${image.provider} ${image.model}) and set (${resourceId}).`, data: { resourceId } });
     },
   };
-  const drawObjectVerb: PiToolShape = {
-    name: "draw_object", label: "없는 물건 그리기", concurrency: "exclusive",
-    description: "Hand an object the chipset lacks to the workshop one-click drawing path. The result summary honestly says whether it was placed or is pending.",
-    parameters: { type: "object", properties: { object: { type: "object", properties: {
-      what: { type: "string" }, description: { type: "string" }, mapId: { type: "string" }, where: { type: "string" }, at: POINT,
-      notThese: { type: "array", items: { type: "string" }, description: "ids that were rejected as «already exists» but whose art is a different object from the request" },
-    }, required: ["what"] } }, required: ["object"] },
-    async execute(id, params) {
-      const drawSpecFirst = specGate("draw_object", "draw_object");
-      if (drawSpecFirst) return drawSpecFirst;
-      const object = (params as { object: ObjectSpec }).object;
-      // 동굴·던전 입구는 물건이 아니라 들어가는 장소다 — 그림 카드로 미루면 맵에 아무것도 서지 않고 들어갈 곳도 없다(2026-10-30 실조수 opus 「서쪽 길 끝 동굴」).
-      // 이 실행에 던전을 아직 짓지 않았으면 그리지 않고 make_place 로 돌려보낸다. 지은 뒤 입구 꾸밈을 더 그리는 것은 막지 않는다.
-      if (DUNGEON_PLACE_WORD.test(`${object.what ?? ""} ${object.description ?? ""}`) && ![...session.places.values()].some((r) => r.builder === "dungeon")) {
-        const side = requestedDungeonSide(String(task ?? ""));
-        return text({ ok: false, notFailure: true, summary: `그리지 않았다(실패 아님) — 「${object.what}」은 그림 한 장이 아니라 들어가는 장소다. make_place type "cave"(또는 "dungeon")로 굴을 지으면 짓기가 지금 마을${side ? `의 ${({ north: "북", south: "남", east: "동", west: "서" } as const)[side]}쪽` : ""} 가장자리 길 끝 칸에 바깥 문(입구)을 잇는다. 굴을 지은 뒤에도 입구 꾸밈이 더 필요하면 그때 draw_object 를 부른다.` });
-      }
-      const result: DrawObjectResult = drawObject(run, { ...object, ...(object.mapId || !env.ctx.currentMapId ? {} : { mapId: env.ctx.currentMapId }) });
-      // 미리 정한 자리·크기를 기억한다 — 그림이 끝난 뒤 place_object 가 where·at 없이 불리면 이 자리에 놓는다.
-      if (result.ok && result.plan) rememberObjectPlan(session, result.plan);
-      return finishContent(id, "draw_object", params, result);
-    },
-  };
-  return { generateArtVerb, drawObjectVerb };
+  return { generateArtVerb };
 }

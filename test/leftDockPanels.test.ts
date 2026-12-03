@@ -77,6 +77,7 @@ function mockEditorDependencies(): void {
     cleanupProjectE2EBridge: vi.fn(),
   }));
   vi.doMock("@/editor/mapEditLocks", () => ({
+    checkoutMapForEditing: vi.fn(async () => {}),
     ensureCurrentMapLock: vi.fn(),
     getMapEditLockStatus: () => ({ kind: "idle" }),
     isMapEditLockTakeoverImmediate: () => false,
@@ -115,7 +116,6 @@ function mockEditorDependencies(): void {
     },
     getMapFilterQuery: () => "",
     setMapFilterQuery: () => {},
-    setMapListLead: () => {},
     LEFT_MAP_SEARCH_TOGGLE_EVENT: "oprn:left-map-search-toggle",
   }));
   vi.doMock("@/editor/panels/tilePalette", () => ({
@@ -334,55 +334,97 @@ describe("왼쪽 열 조수 스레드 목록", () => {
     };
   }
 
-  it("renders game-wide threads above the map tree and map threads under their map", async () => {
+  it("keeps map tree pure, omits the game-wide row, and opens map thread popovers from count triggers", async () => {
     const { root, workspace, mapA } = await setupSidebarWithThreads(({ mapA: startId }) => [
       { id: "gw_1", title: "전체 능력치 조정", savedAt: 200, homeMapId: null, state: "working" },
       { id: "ma_1", title: "광장에 분수 놓기", savedAt: 100, homeMapId: startId, state: "needs-answer" },
     ]);
     try {
-      const gamewide = findByTestId(root, "ai-thread-gamewide");
-      expect(gamewide).not.toBeNull();
-      // 방향 C: 「게임 전체」 는 접힌 줄(개수만) — 갈매기로 편다. 지금 맵의 대화는 처음부터 펼쳐져 있다.
-      expect(findByTestId(gamewide!, "ai-thread-row-gw_1")).toBeNull();
-      expect(findByTestId(gamewide!, "ai-thread-gamewide-count")?.textContent).toBe("1");
-      findByTestId(gamewide!, "ai-thread-gamewide-toggle")!.click();
-      expect(findByTestId(gamewide!, "ai-thread-row-gw_1")?.textContent).toContain("전체 능력치 조정");
-      expect(findByTestId(gamewide!, "ai-thread-badge-gw_1")?.textContent).toBe("작업 중");
-
-      const groupA = findByTestId(root, `ai-thread-group-${mapA}`);
-      expect(groupA).not.toBeNull();
-      expect(findByTestId(groupA!, "ai-thread-row-ma_1")?.textContent).toContain("광장에 분수 놓기");
+      expect(findByTestId(root, "ai-thread-gamewide")).toBeNull();
+      // 방향 B: 평소에는 트리를 순수하게 유지하고, 숫자 배지 클릭으로 팝오버를 연다.
+      expect(findByTestId(root, `ai-thread-group-${mapA}`)).toBeNull();
+      expect(findByTestId(root, `map-thread-count-${mapA}`)?.textContent).toBe("1");
       expect(findByTestId(root, `ai-thread-map-badge-${mapA}`)?.textContent).toBe("확인 필요");
       expect(findByTestId(root, "ai-thread-new")?.textContent).toBe("＋ 새로 시키기");
+
+      findByTestId(root, `map-thread-count-${mapA}`)!.click();
+      const mapPopover = findByTestId(fake(document.body), "ai-thread-popover");
+      expect(mapPopover).not.toBeNull();
+      expect(findByTestId(mapPopover!, "ai-thread-row-ma_1")?.textContent).toContain("광장에 분수 놓기");
+      expect(findByTestId(mapPopover!, "ai-thread-badge-ma_1")?.textContent).toBe("확인 필요");
     } finally {
       workspace.dispose();
     }
   });
 
-  it("game-wide shows 3 then 더 보기", async () => {
-    const { root, workspace } = await setupSidebarWithThreads([
-      { id: "gw_1", title: "스레드 1", savedAt: 500, homeMapId: null },
-      { id: "gw_2", title: "스레드 2", savedAt: 400, homeMapId: null },
-      { id: "gw_3", title: "스레드 3", savedAt: 300, homeMapId: null },
-      { id: "gw_4", title: "스레드 4", savedAt: 200, homeMapId: null },
-      { id: "gw_5", title: "스레드 5", savedAt: 100, homeMapId: null },
+  it("thread popover filters active threads, searches 5+ threads, and starts new work", async () => {
+    const { root, workspace, startThreadSpy, mapA } = await setupSidebarWithThreads(({ mapA: startId }) => [
+      { id: "ma_1", title: "스레드 1", savedAt: 500, homeMapId: startId, state: "working" },
+      { id: "ma_2", title: "스레드 2", savedAt: 400, homeMapId: startId },
+      { id: "ma_3", title: "스레드 3", savedAt: 300, homeMapId: startId },
+      { id: "ma_4", title: "보스 밸런스", savedAt: 200, homeMapId: startId },
+      { id: "ma_5", title: "스레드 5", savedAt: 100, homeMapId: startId },
     ]);
     try {
-      const gamewide = findByTestId(root, "ai-thread-gamewide")!;
-      findByTestId(gamewide, "ai-thread-gamewide-toggle")!.click();
-      expect(gamewide.querySelectorAll(".ai-thread-row")).toHaveLength(3);
-      const more = findByTestId(gamewide, "ai-thread-gamewide-more");
-      expect(more).not.toBeNull();
-      expect(more?.textContent).toBe("2개 더 보기");
-      more!.click();
-      expect(gamewide.querySelectorAll(".ai-thread-row")).toHaveLength(5);
-      expect(findByTestId(gamewide, "ai-thread-gamewide-more")).toBeNull();
+      findByTestId(root, `map-thread-count-${mapA}`)!.click();
+      const popover = findByTestId(fake(document.body), "ai-thread-popover")!;
+      expect(popover.querySelectorAll(".ai-thread-row")).toHaveLength(5);
+      expect(findByTestId(popover, "ai-thread-popover-filter-all")?.textContent).toBe("전체 5");
+      expect(findByTestId(popover, "ai-thread-popover-filter-active")?.textContent).toBe("진행 1");
+
+      findByTestId(popover, "ai-thread-popover-filter-active")!.click();
+      expect(popover.querySelectorAll(".ai-thread-row")).toHaveLength(1);
+      expect(findByTestId(popover, "ai-thread-row-ma_1")).not.toBeNull();
+
+      findByTestId(popover, "ai-thread-popover-filter-all")!.click();
+      const search = findByTestId(popover, "ai-thread-popover-search") as unknown as HTMLInputElement;
+      expect(search).not.toBeNull();
+      search.value = "보스";
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+      expect(popover.querySelectorAll(".ai-thread-row")).toHaveLength(1);
+      expect(findByTestId(popover, "ai-thread-row-ma_4")).not.toBeNull();
+
+      findByTestId(popover, "ai-thread-popover-new")!.click();
+      expect(startThreadSpy).toHaveBeenCalledWith(mapA);
+      expect(findByTestId(fake(document.body), "ai-thread-popover")).toBeNull();
     } finally {
       workspace.dispose();
     }
   });
 
-  it("echo row appears under a touched map and opens the original thread", async () => {
+  it("separates in-progress and completed threads in popover and excludes unread completed threads from 진행", async () => {
+    const { root, workspace, mapA } = await setupSidebarWithThreads(({ mapA: startId }) => [
+      { id: "t_done", title: "열람 완료 대화", savedAt: 600, homeMapId: startId },
+      { id: "t_new", title: "미열람 새 결과", savedAt: 550, homeMapId: startId, freshness: "new" },
+      { id: "t_changed", title: "미열람 바뀜 결과", savedAt: 520, homeMapId: startId, freshness: "changed" },
+      { id: "t_waiting", title: "차례 대기 작업", savedAt: 500, homeMapId: startId, state: "waiting" },
+      { id: "t_needs", title: "확인 기다리는 작업", savedAt: 400, homeMapId: startId, state: "needs-answer" },
+      { id: "t_working", title: "지금 도는 작업", savedAt: 300, homeMapId: startId, state: "working" },
+    ]);
+    try {
+      findByTestId(root, `map-thread-count-${mapA}`)!.click();
+      const popover = findByTestId(fake(document.body), "ai-thread-popover")!;
+
+      expect(findByTestId(popover, "ai-thread-popover-filter-all")?.textContent).toBe("전체 6");
+      expect(findByTestId(popover, "ai-thread-popover-filter-active")?.textContent).toBe("진행 3");
+      expect(findByTestId(popover, "ai-thread-popover-section-active")?.textContent).toBe("진행 중 (3)");
+      expect(findByTestId(popover, "ai-thread-popover-section-completed")?.textContent).toBe("완료 (3)");
+
+      const orderedIds = Array.from(popover.querySelectorAll(".ai-thread-row"))
+        .map((node) => (node as unknown as HTMLElement).dataset.threadId);
+      expect(orderedIds).toEqual(["t_working", "t_needs", "t_waiting", "t_done", "t_new", "t_changed"]);
+
+      findByTestId(popover, "ai-thread-popover-filter-active")!.click();
+      const activeIds = Array.from(popover.querySelectorAll(".ai-thread-row"))
+        .map((node) => (node as unknown as HTMLElement).dataset.threadId);
+      expect(activeIds).toEqual(["t_working", "t_needs", "t_waiting"]);
+      expect(findByTestId(popover, "ai-thread-popover-section-completed")).toBeNull();
+    } finally {
+      workspace.dispose();
+    }
+  });
+
+  it("echo row appears inside the map thread popover and opens the original thread", async () => {
     const project = createBlankProject();
     const mapA = project.startMapId;
     const origRow: import("@/editor/aiThreadList").ThreadRow = {
@@ -394,16 +436,17 @@ describe("왼쪽 열 조수 스레드 목록", () => {
     const echoes = new Map([["map_b", [origRow]]]);
     const { root, workspace, openThreadSpy } = await setupSidebarWithThreads([origRow], { echoes });
     try {
-      // 방향 C: 지금 맵이 아닌 맵의 대화는 접혀 있다 — 갈매기로 편다.
       expect(findByTestId(root, "ai-thread-group-map_b")).toBeNull();
-      findByTestId(root, "map-toggle-map_b")?.click();
-      const groupB = findByTestId(root, "ai-thread-group-map_b");
-      expect(groupB).not.toBeNull();
-      const echo = findByTestId(groupB!, "ai-thread-echo-orig_1");
+      expect(findByTestId(root, "map-thread-count-map_b")?.textContent).toBe("1");
+      findByTestId(root, "map-thread-count-map_b")!.click();
+      const popover = findByTestId(fake(document.body), "ai-thread-popover");
+      expect(popover).not.toBeNull();
+      const echo = findByTestId(popover!, "ai-thread-echo-orig_1");
       expect(echo).not.toBeNull();
       expect(echo?.textContent).toContain("↗ 마을과 숲 잇기");
       echo!.click();
       expect(openThreadSpy).toHaveBeenCalledWith("orig_1");
+      expect(findByTestId(fake(document.body), "ai-thread-popover")).toBeNull();
     } finally {
       workspace.dispose();
     }
@@ -497,16 +540,15 @@ describe("왼쪽 열 조수 스레드 목록", () => {
 
   it("renders 새로 and 바뀜 badges on thread and map rows with priority working > needs-answer > changed > new", async () => {
     const { root, workspace, mapA, mapB } = await setupSidebarWithThreads(({ mapA: startId, mapB: secondId }) => [
-      { id: "gw_new", title: "새 캐릭터 초기 능력치", savedAt: 400, homeMapId: null, freshness: "new" },
       { id: "ma_changed", title: "광장 분수 보강", savedAt: 300, homeMapId: startId, freshness: "changed" },
       { id: "ma_new", title: "광장 가로등 추가", savedAt: 200, homeMapId: startId, freshness: "new" },
       { id: "mb_new", title: "달빛 숲 초안", savedAt: 100, homeMapId: secondId, freshness: "new" },
     ]);
     try {
-      findByTestId(root, "ai-thread-gamewide-toggle")!.click();
-      expect(findByTestId(root, "ai-thread-badge-gw_new")?.textContent).toBe("새로");
-      expect(findByTestId(root, "ai-thread-badge-ma_changed")?.textContent).toBe("바뀜");
-      expect(findByTestId(root, "ai-thread-badge-ma_new")?.textContent).toBe("새로");
+      findByTestId(root, `map-thread-count-${mapA}`)!.click();
+      const mapPopover = findByTestId(fake(document.body), "ai-thread-popover")!;
+      expect(findByTestId(mapPopover, "ai-thread-badge-ma_changed")?.textContent).toBe("바뀜");
+      expect(findByTestId(mapPopover, "ai-thread-badge-ma_new")?.textContent).toBe("새로");
       // 같은 맵에 바뀜과 새로가 함께 있으면 맵 줄 배지는 바뀜이 이긴다(작업 중 > 확인 필요 > 바뀜 > 새로).
       expect(findByTestId(root, `ai-thread-map-badge-${mapA}`)?.textContent).toBe("바뀜");
       expect(findByTestId(root, `ai-thread-map-badge-${mapB}`)?.textContent).toBe("새로");
@@ -517,18 +559,19 @@ describe("왼쪽 열 조수 스레드 목록", () => {
 
   it("thread row context menu exposes 이름 바꾸기 and 삭제 actions", async () => {
     const { closeMapContextMenu } = await import("@/editor/panels/mapContextMenu");
-    const { root, workspace } = await setupSidebarWithThreads([
-      { id: "gw_ctx", title: "전투 밸런스 조정", savedAt: 400, homeMapId: null },
+    const { root, workspace, mapA } = await setupSidebarWithThreads(({ mapA: startId }) => [
+      { id: "ma_ctx", title: "광장 밸런스 조정", savedAt: 400, homeMapId: startId },
     ]);
     try {
-      findByTestId(root, "ai-thread-gamewide-toggle")!.click();
-      const row = findByTestId(root, "ai-thread-row-gw_ctx");
+      findByTestId(root, `map-thread-count-${mapA}`)!.click();
+      const popover = findByTestId(fake(document.body), "ai-thread-popover")!;
+      const row = findByTestId(popover, "ai-thread-row-ma_ctx");
       expect(row).not.toBeNull();
       row!.dispatchEvent(new Event("contextmenu", { bubbles: true, cancelable: true }));
-      const menu = findByTestId(fake(document.body), "map-context-menu-thread-gw_ctx");
+      const menu = findByTestId(fake(document.body), "map-context-menu-thread-ma_ctx");
       expect(menu).not.toBeNull();
-      expect(findByTestId(menu!, "ai-thread-menu-rename-gw_ctx")?.textContent).toContain("이름 바꾸기");
-      expect(findByTestId(menu!, "ai-thread-menu-delete-gw_ctx")?.textContent).toContain("삭제");
+      expect(findByTestId(menu!, "ai-thread-menu-rename-ma_ctx")?.textContent).toContain("이름 바꾸기");
+      expect(findByTestId(menu!, "ai-thread-menu-delete-ma_ctx")?.textContent).toContain("삭제");
     } finally {
       closeMapContextMenu();
       workspace.dispose();
@@ -570,15 +613,12 @@ describe("왼쪽 열 조수 스레드 목록", () => {
       expect(Array.from(lineA.children).indexOf(badgeA!)).toBeLessThan(Array.from(lineA.children).indexOf(nameA!));
       // 왼쪽 숫자 아이콘이 실행 중 상태를 표시하므로 오른쪽에 중복 "작업 중" 배지를 붙이지 않는다.
       expect(findByTestId(nodeA, `ai-thread-map-badge-${mapA}`)).toBeNull();
-      // 부모 맵 스레드 묶음은 하위 맵 줄보다 먼저(부모 맵 바로 아래) 붙는다.
-      const groupA = findByTestId(root, `ai-thread-group-${mapA}`);
-      const nodeB = findByTestId(root, `map-tree-node-${mapB}`);
-      expect(groupA).not.toBeNull();
-      expect(nodeB).not.toBeNull();
-      const groupParent = groupA!.parentElement;
-      expect(groupParent).not.toBeNull();
-      expect(nodeB!.parentElement).toBe(groupParent);
-      expect(Array.from(groupParent!.children).indexOf(groupA!)).toBeLessThan(Array.from(groupParent!.children).indexOf(nodeB!));
+      // 방향 B: 평소에는 인라인 스레드 묶음을 끼워 넣지 않고, 숫자 배지가 작업 중 강조를 받는다.
+      expect(findByTestId(root, `ai-thread-group-${mapA}`)).toBeNull();
+      const countA = findByTestId(nodeA, `map-thread-count-${mapA}`);
+      expect(countA?.textContent).toBe("2");
+      expect(countA?.classList.contains("has-working")).toBe(true);
+      expect(findByTestId(root, `map-tree-node-${mapB}`)).not.toBeNull();
       // 다른 맵의 신선도 배지("바뀜")는 제자리 갱신 뒤에도 유지된다.
       expect(findByTestId(root, `ai-thread-map-badge-${mapB}`)?.textContent).toBe("바뀜");
     } finally {

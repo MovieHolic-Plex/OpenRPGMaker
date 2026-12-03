@@ -17,6 +17,7 @@ import { tilesetFamily } from "@/project/tilesetFamily";
 import { mapDoorAt, mapDoorDefFor, upsertMapDoor } from "@/project/mapDoorKinds";
 import type { GameEvent, GameMap, MapId, Project } from "@/project/types";
 import { requireMap } from "./mapHelpers";
+import { readLayoutDecl } from "./bboxPlaceTools";
 import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 
 type Cell = { readonly x: number; readonly y: number };
@@ -53,10 +54,22 @@ export function joseonPlaceOfMap(map: GameMap): string | undefined {
   return undefined;
 }
 
-/** 바깥 맵의 건물 문 목록(표). 표에 없는 맵이면 빈 배열. */
+/** 바깥 맵의 건물 문 목록(등록 장소 표 우선, 없으면 캔버스 배치 선언 doors). */
 export function joseonDoorsOfMap(map: GameMap): readonly TableDoor[] {
   const id = joseonPlaceOfMap(map);
-  return id ? PLACES[id]!.doors ?? [] : [];
+  if (id) return PLACES[id]!.doors ?? [];
+  const decl = readLayoutDecl(map);
+  const rawDoors = decl?.decl?.doors;
+  if (!Array.isArray(rawDoors)) return [];
+  return rawDoors.filter(
+    (d): d is TableDoor =>
+      !!d &&
+      typeof d === "object" &&
+      typeof (d as TableDoor).piece === "string" &&
+      typeof (d as TableDoor).name === "string" &&
+      Array.isArray((d as TableDoor).door) &&
+      Array.isArray((d as TableDoor).step),
+  );
 }
 
 /** 문 칸·디딤돌을 정한다. 주어진 칸이 표의 문 칸·디딤돌이면 표 그대로, 아니면 「디딤돌 위 첫 막힌 칸 = 문」. */

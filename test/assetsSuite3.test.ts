@@ -329,7 +329,7 @@ describe("activityVisual", () => {
         expect(troopIds.size).toBe(project.database.troops.length);
         expect(animationIds.size).toBe(project.database.battleAnimations.length);
         expect(project.database.enemies).toHaveLength(106);
-        expect(project.database.troops).toHaveLength(7);
+        expect(project.database.troops).toHaveLength(13);
         expect(animationIds).toEqual(
           new Set([
             "anim_hit",

@@ -8293,6 +8293,250 @@
       "faceResourceId": "generated-faceset-missing-scarloxy-people8-13",
       "quality": "exact",
       "note": "2026-11-30 ScarloxyPeople 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_scarloxy_people14#3."
+    },
+    {
+      "textureKey": "tex_oprn_charset_undead1",
+      "characterIndex": 0,
+      "label": "감염된 시민 좀비",
+      "attributes": {
+        "kind": "몬스터"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead1-00",
+      "quality": "exact",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead1#0."
+    },
+    {
+      "textureKey": "tex_oprn_charset_undead1",
+      "characterIndex": 1,
+      "label": "감염된 여학생 좀비",
+      "attributes": {
+        "kind": "몬스터"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead1-01",
+      "quality": "exact",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead1#1."
+    },
+    {
+      "textureKey": "tex_oprn_charset_undead1",
+      "characterIndex": 2,
+      "label": "감염된 직장인 좀비",
+      "attributes": {
+        "kind": "몬스터"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead1-02",
+      "quality": "exact",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead1#2."
+    },
+    {
+      "textureKey": "tex_oprn_charset_undead1",
+      "characterIndex": 3,
+      "label": "감염된 경찰관 좀비",
+      "attributes": {
+        "kind": "몬스터"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead1-03",
+      "quality": "exact",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead1#3."
+    },
+    {
+      "textureKey": "tex_oprn_charset_undead1",
+      "characterIndex": 4,
+      "label": "방호복 생물재해 좀비",
+      "attributes": {
+        "kind": "몬스터"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead1-04",
+      "quality": "exact",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead1#4."
+    },
+    {
+      "textureKey": "tex_oprn_charset_undead1",
+      "characterIndex": 5,
+      "label": "폐병원 간호사 좀비",
+      "attributes": {
+        "kind": "몬스터"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead1-05",
+      "quality": "exact",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead1#5."
+    },
+    {
+      "textureKey": "tex_oprn_charset_undead1",
+      "characterIndex": 6,
+      "label": "변이 거구 좀비",
+      "attributes": {
+        "kind": "몬스터"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead1-06",
+      "quality": "exact",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead1#6."
+    },
+    {
+      "textureKey": "tex_oprn_charset_undead1",
+      "characterIndex": 7,
+      "label": "굶주린 구울 추적자",
+      "attributes": {
+        "kind": "몬스터"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead1-07",
+      "quality": "exact",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead1#7."
+    },
+    {
+      "textureKey": "tex_oprn_charset_undead2",
+      "characterIndex": 0,
+      "label": "역병 걸린 마을 좀비",
+      "attributes": {
+        "kind": "몬스터"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead1-08",
+      "quality": "exact",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead2#0."
+    },
+    {
+      "textureKey": "tex_oprn_charset_undead2",
+      "characterIndex": 1,
+      "label": "타락한 망자 기사",
+      "attributes": {
+        "kind": "몬스터"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead1-09",
+      "quality": "exact",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead2#1."
+    },
+    {
+      "textureKey": "tex_oprn_charset_undead2",
+      "characterIndex": 2,
+      "label": "해골 보병 전사",
+      "attributes": {
+        "kind": "몬스터"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead1-10",
+      "quality": "exact",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead2#2."
+    },
+    {
+      "textureKey": "tex_oprn_charset_undead2",
+      "characterIndex": 3,
+      "label": "해골 숲 사수",
+      "attributes": {
+        "kind": "몬스터"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead1-11",
+      "quality": "exact",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead2#3."
+    },
+    {
+      "textureKey": "tex_oprn_charset_undead2",
+      "characterIndex": 4,
+      "label": "고대 사막 미라",
+      "attributes": {
+        "kind": "몬스터"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead1-12",
+      "quality": "exact",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead2#4."
+    },
+    {
+      "textureKey": "tex_oprn_charset_undead2",
+      "characterIndex": 5,
+      "label": "부적 붙은 강시",
+      "attributes": {
+        "kind": "몬스터"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead1-13",
+      "quality": "exact",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead2#5."
+    },
+    {
+      "textureKey": "tex_oprn_charset_undead2",
+      "characterIndex": 6,
+      "label": "통곡의 밴시 망령",
+      "attributes": {
+        "kind": "몬스터"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead1-14",
+      "quality": "exact",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead2#6."
+    },
+    {
+      "textureKey": "tex_oprn_charset_undead2",
+      "characterIndex": 7,
+      "label": "기워 만든 누더기 골렘",
+      "attributes": {
+        "kind": "몬스터"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead1-15",
+      "quality": "exact",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead2#7."
+    },
+    {
+      "textureKey": "tex_oprn_boss_charset_undead1",
+      "characterIndex": 0,
+      "label": "리치 대군주",
+      "attributes": {
+        "kind": "몬스터",
+        "role": "보스"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead-boss1-00",
+      "quality": "exact",
+      "note": "2026-12-01 UndeadBoss1 3×3 거대 보스 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_boss_charset_undead1#0."
+    },
+    {
+      "textureKey": "tex_oprn_boss_charset_undead1",
+      "characterIndex": 1,
+      "label": "고대 해골 드래곤",
+      "attributes": {
+        "kind": "몬스터",
+        "role": "보스"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead-boss1-01",
+      "quality": "exact",
+      "note": "2026-12-01 UndeadBoss1 3×3 거대 보스 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_boss_charset_undead1#1."
+    },
+    {
+      "textureKey": "tex_oprn_boss_charset_undead1",
+      "characterIndex": 2,
+      "label": "거대 시체 누더기 괴수",
+      "attributes": {
+        "kind": "몬스터",
+        "role": "보스"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead-boss1-02",
+      "quality": "exact",
+      "note": "2026-12-01 UndeadBoss1 3×3 거대 보스 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_boss_charset_undead1#2."
+    },
+    {
+      "textureKey": "tex_oprn_boss_charset_undead1",
+      "characterIndex": 3,
+      "label": "심연 사령 기마왕",
+      "attributes": {
+        "kind": "몬스터",
+        "role": "보스"
+      },
+      "status": "mapped",
+      "faceResourceId": "generated-faceset-missing-undead-boss1-03",
+      "quality": "exact",
+      "note": "2026-12-01 UndeadBoss1 3×3 거대 보스 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_boss_charset_undead1#3."
     }
   ],
   "faces": [
@@ -13886,6 +14130,170 @@
         "kind": "사람",
         "gender": "여성",
         "role": "센터 직원"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead1-00",
+      "label": "감염된 시민 좀비",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead1#0.",
+      "attributes": {
+        "kind": "몬스터"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead1-01",
+      "label": "감염된 여학생 좀비",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead1#1.",
+      "attributes": {
+        "kind": "몬스터"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead1-02",
+      "label": "감염된 직장인 좀비",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead1#2.",
+      "attributes": {
+        "kind": "몬스터"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead1-03",
+      "label": "감염된 경찰관 좀비",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead1#3.",
+      "attributes": {
+        "kind": "몬스터"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead1-04",
+      "label": "방호복 생물재해 좀비",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead1#4.",
+      "attributes": {
+        "kind": "몬스터"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead1-05",
+      "label": "폐병원 간호사 좀비",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead1#5.",
+      "attributes": {
+        "kind": "몬스터"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead1-06",
+      "label": "변이 거구 좀비",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead1#6.",
+      "attributes": {
+        "kind": "몬스터"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead1-07",
+      "label": "굶주린 구울 추적자",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead1#7.",
+      "attributes": {
+        "kind": "몬스터"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead1-08",
+      "label": "역병 걸린 마을 좀비",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead2#0.",
+      "attributes": {
+        "kind": "몬스터"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead1-09",
+      "label": "타락한 망자 기사",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead2#1.",
+      "attributes": {
+        "kind": "몬스터"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead1-10",
+      "label": "해골 보병 전사",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead2#2.",
+      "attributes": {
+        "kind": "몬스터"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead1-11",
+      "label": "해골 숲 사수",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead2#3.",
+      "attributes": {
+        "kind": "몬스터"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead1-12",
+      "label": "고대 사막 미라",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead2#4.",
+      "attributes": {
+        "kind": "몬스터"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead1-13",
+      "label": "부적 붙은 강시",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead2#5.",
+      "attributes": {
+        "kind": "몬스터"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead1-14",
+      "label": "통곡의 밴시 망령",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead2#6.",
+      "attributes": {
+        "kind": "몬스터"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead1-15",
+      "label": "기워 만든 누더기 골렘",
+      "note": "2026-11-30 Undead 짝 얼굴·흉상·전신 도트 세트. 짝 걷기 그림: tex_oprn_charset_undead2#7.",
+      "attributes": {
+        "kind": "몬스터"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead-boss1-00",
+      "label": "리치 대군주",
+      "note": "2026-12-01 UndeadBoss1 3×3 거대 보스 짝 얼굴 (거대 언데드 보스 · 사령 대마도사).",
+      "attributes": {
+        "kind": "몬스터",
+        "role": "보스"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead-boss1-01",
+      "label": "고대 해골 드래곤",
+      "note": "2026-12-01 UndeadBoss1 3×3 거대 보스 짝 얼굴 (거대 언데드 보스 · 골룡).",
+      "attributes": {
+        "kind": "몬스터",
+        "role": "보스"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead-boss1-02",
+      "label": "거대 시체 누더기 괴수",
+      "note": "2026-12-01 UndeadBoss1 3×3 거대 보스 짝 얼굴 (거대 언데드 보스 · 봉합 시체 거인).",
+      "attributes": {
+        "kind": "몬스터",
+        "role": "보스"
+      }
+    },
+    {
+      "resourceId": "generated-faceset-missing-undead-boss1-03",
+      "label": "심연 사령 기마왕",
+      "note": "2026-12-01 UndeadBoss1 3×3 거대 보스 짝 얼굴 (거대 언데드 보스 · 죽음의 기마 군주).",
+      "attributes": {
+        "kind": "몬스터",
+        "role": "보스"
       }
     }
   ]

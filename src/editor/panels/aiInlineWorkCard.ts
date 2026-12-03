@@ -1,4 +1,5 @@
 import { activityNote, activityPhase, createActivityTrace, recordActivityEvent } from "@/ai/activityTrace";
+import { retainActivityTrace } from "@/ai/activityTraceArchive";
 import { createActivityView } from "./aiActivityView";
 import { bindActivityLevel } from "./aiActivityPreference";
 // A request owns its receipt in the conversation. No document-level work strip.
@@ -16,7 +17,7 @@ import type { AiWorkCard } from "./aiWorkStrip";
  */
 export function createInlineWorkCard(input: { title: string; onStop: () => void; ownerless?: boolean; projectId?: string }): AiWorkCard {
   let trace = createActivityTrace(input.title, input.projectId);
-  const activity = createActivityView();
+  const activity = createActivityView({ archive: !input.ownerless });
   let hasBoard = false;
   let hasExtraProcess = false;
   let writes = 0;
@@ -43,16 +44,21 @@ export function createInlineWorkCard(input: { title: string; onStop: () => void;
   const actions = el("div", { class: "ai-work-inline-actions" });
   const stop = el("button", { text: "중지", attrs: { type: "button" }, on: { click: input.onStop } });
   actions.append(stop);
+  const chevron = el("span", {
+    class: "ai-work-inline-chevron",
+    attrs: { "aria-hidden": "true" },
+    children: [deckIcon("chevron-down", { size: 15 })],
+  });
   const head = el("button", {
     class: "ai-work-inline-head", attrs: { type: "button", "aria-expanded": "false", title: "작업 과정 펼치기" },
     dataset: { testid: "ai-work-card-toggle" },
     on: { click: () => {
-      const next = !details.open;
+      const next = head.getAttribute("aria-expanded") !== "true";
       details.open = next;
       head.setAttribute("aria-expanded", String(next));
       head.setAttribute("title", next ? "작업 과정 접기" : "작업 과정 펼치기");
     } },
-    children: [el("span", { class: "ai-work-inline-spinner", attrs: { "aria-hidden": "true" }, children: [spinner] }), title, status],
+    children: [el("span", { class: "ai-work-inline-spinner", attrs: { "aria-hidden": "true" }, children: [spinner] }), title, status, chevron],
   });
   const root = el("article", {
     class: "ai-work-inline has-activity", dataset: { testid: "ai-work-card", state: "running" },
@@ -63,10 +69,21 @@ export function createInlineWorkCard(input: { title: string; onStop: () => void;
     details.open = level === "detail" || level === "trace";
   });
   activity.update(trace);
+  const syncPanelRunningWork = (): void => {
+    const panel = root.closest(".ai-chat-panel");
+    if (!panel) return;
+    const running = root.dataset.state === "running"
+      || Boolean(panel.querySelector('.ai-work-inline[data-state="running"]'));
+    panel.classList.toggle("has-running-work", running);
+  };
   const finish = (result: { readonly ok: boolean; readonly message?: string }): void => {
     trace = activityPhase(trace, result.ok ? "완료" : /중단|중지/.test(result.message ?? "") ? "중단" : "실패", Date.now(), result.ok ? undefined : result.message);
-    if (!hasBoard) activity.update(trace);
+    if (!hasBoard) {
+      if (!input.ownerless) retainActivityTrace(trace);
+      activity.update(trace);
+    }
     root.dataset.state = result.ok ? "done" : "failed";
+    syncPanelRunningWork();
     if (ticker !== null) clearInterval(ticker);
     title.textContent = "작업 결과";
     head.querySelector(".ai-work-inline-spinner")?.remove();
@@ -82,7 +99,9 @@ export function createInlineWorkCard(input: { title: string; onStop: () => void;
     root, live, steps,
     recordActivity: (event) => {
       if (trace.phase === "준비") trace = activityPhase(trace, "실행 중");
-      trace = recordActivityEvent(trace, event); activity.update(trace);
+      trace = recordActivityEvent(trace, event);
+      if (!hasBoard && !input.ownerless) retainActivityTrace(trace);
+      activity.update(trace);
     },
     setTitle: (text) => { title.setAttribute("title", text); },
     setStatusLine: (text) => {
@@ -98,7 +117,16 @@ export function createInlineWorkCard(input: { title: string; onStop: () => void;
     appendStep: (entry) => { writes += 1; hasExtraProcess = true; steps.append(entry); root.dispatchEvent(new Event("ai-activity-level")); },
     attachElement: (element) => {
       hasContent = true;
-      if (element.dataset.activityBoard) { hasBoard = true; summary.textContent = "추가 안내"; root.dispatchEvent(new Event("ai-activity-level")); activity.root.remove(); root.insertBefore(element, actions); }
+      if (element.dataset.activityBoard) {
+        hasBoard = true;
+        root.classList.add("has-board");
+        head.setAttribute("aria-expanded", "true");
+        head.setAttribute("title", "작업 과정 접기");
+        summary.textContent = "추가 안내";
+        root.dispatchEvent(new Event("ai-activity-level"));
+        activity.root.remove();
+        root.insertBefore(element, actions);
+      }
       else {
         hasExtraProcess = true;
         details.append(element);
@@ -144,7 +172,10 @@ export function createInlineWorkCard(input: { title: string; onStop: () => void;
     finish,
     discardIfEmpty: () => {
       if (hasContent || writes || trace.entries.some(e => e.kind === "tool")) return false;
-      root.remove(); return true;
+      const panel = root.closest(".ai-chat-panel");
+      root.remove();
+      if (panel) panel.classList.toggle("has-running-work", Boolean(panel.querySelector('.ai-work-inline[data-state="running"]')));
+      return true;
     },
   };
 }

@@ -28,12 +28,14 @@ import {
 } from "@/editor/panels/databaseSkillAnimationStage";
 import { renderSystemTab, requestSystemSection } from "@/editor/panels/databaseSystemView";
 import {
+  combatModeFoldedTabs,
   genreFoldedTabs,
   matchSearchDestinations,
   recentDatabaseTabs,
   recordRecentDatabaseTab,
   type DatabaseSearchDestination,
 } from "@/editor/panels/databaseWayfinding";
+import { battleMethodOf } from "@/project/battleMethod";
 import {
   disposeDatabaseCinematicsIn,
   renderDatabaseCinematicTab,
@@ -459,10 +461,19 @@ function isEmptyListTab(id: DatabaseTab): boolean {
   return !NEVER_FOLDED_TABS[id] && databaseTabCount(id) === 0;
 }
 
+function activeProfileFoldedTabs(): readonly DatabaseTab[] {
+  const project = store.getCurrent();
+  const byGenre = genreFoldedTabs(project.gameDesignBrief?.interview?.genre);
+  const byCombat = combatModeFoldedTabs(battleMethodOf(project));
+  if (byCombat.length === 0) return byGenre;
+  if (byGenre.length === 0) return byCombat;
+  return [...new Set([...byGenre, ...byCombat])];
+}
+
 function foldedEmptyTabs(group: DatabaseTabGroup): DatabaseTab[] {
   if (revealedEmptyGroupSlugs().has(group.slug)) return [];
   const active = primaryTab(activeTab);
-  const profileFolded = genreFoldedTabs(store.getCurrent().gameDesignBrief?.interview?.genre);
+  const profileFolded = activeProfileFoldedTabs();
   return group.tabs.filter((id) => id !== active && !lifeTabClosed(id) && (isEmptyListTab(id) || profileFolded.includes(id)));
 }
 
@@ -472,7 +483,7 @@ function foldedEmptyTabs(group: DatabaseTabGroup): DatabaseTab[] {
 function applyEmptyTabFold(header: HTMLElement): void {
   let group: DatabaseTabGroup | undefined;
   let folded = new Set<DatabaseTab>();
-  const profileFolded = genreFoldedTabs(store.getCurrent().gameDesignBrief?.interview?.genre);
+  const profileFolded = activeProfileFoldedTabs();
   for (const child of railChildren(header)) {
     const classes = child.classList;
     if (!classes) continue;
@@ -565,7 +576,6 @@ function tabFor(id: DatabaseTab): { readonly id: DatabaseTab; readonly label: st
 
 const DATABASE_ACTIVE_TAB_KEY = "oprn:database.activeTab";
 const DATABASE_REVEALED_EMPTY_GROUPS_KEY = "oprn:database.revealedEmptyTabGroups";
-const DATABASE_RAIL_COLLAPSED_KEY = "oprn:database.railCollapsed";
 
 let activeTab: DatabaseTab = readStoredActiveTab();
 let databaseHeaderResizeObserver: ResizeObserver | null = null;
@@ -674,7 +684,6 @@ export function renderDatabasePanel(container: HTMLElement): void {
   });
   // 버튼의 testid/라벨/.active 토글 계약(G006 + databaseCrossTabNav)을 유지한다.
   appendSheetHeader(header, container);
-  appendRailCollapseToggle(header, container);
   appendTabSearch(header, body, container);
   appendRecentTabs(header, body, container);
   appendTabButton(header, body, container, tabFor("overview"));
@@ -743,7 +752,6 @@ export function renderDatabasePanel(container: HTMLElement): void {
   container.append(phoneBar, scrim, header, body);
   syncPhoneTabSwitcher(container);
   wireRailFold(container, header);
-  setRailCollapsed(container, readStoredRailCollapsed());
   resumeSkillAnimationStagesIn(body);
   revealActiveTab(header);
   if (typeof ResizeObserver !== "undefined") {
@@ -758,6 +766,8 @@ export function renderDatabasePanel(container: HTMLElement): void {
 
 // 이미 마운트된 패널을 부분 갱신한다(본문만 다시 그림). undo/redo 재렌더 경로용.
 export function refreshDatabasePanel(container: HTMLElement): void {
+  const header = container.querySelector(".db-tabs");
+  if (header instanceof HTMLElement) applyEmptyTabFold(header);
   const body = container.querySelector(".db-body");
   if (body instanceof HTMLElement) {
     renderActiveTab(body, container, { forceFresh: true });
@@ -765,6 +775,13 @@ export function refreshDatabasePanel(container: HTMLElement): void {
     return;
   }
   renderDatabasePanel(container);
+}
+
+/** 본문 안의 컨트롤(예: 전투 화면 탭의 전투 방식 전환)에서 좌측 탭 레일 접힘만 즉시 갱신한다. */
+export function refreshDatabaseRailFold(fromNode: HTMLElement): void {
+  const root = fromNode.closest(".database-modal-body") ?? fromNode.parentElement?.parentElement ?? null;
+  const header = root?.querySelector(".db-tabs");
+  if (header instanceof HTMLElement) applyEmptyTabFold(header);
 }
 
 // 사이드바 탭의 레코드 카운트 — 컬렉션이 아닌 탭(개요/시스템/용어 등)은 null.
@@ -968,9 +985,6 @@ function appendTabSearch(header: HTMLElement, body: HTMLElement, container: HTML
     attrs: { type: "search", placeholder: "탭 검색", title: "탭 검색", "aria-label": "탭 검색" },
     dataset: { testid: "db-tab-search" },
     on: {
-      focus: () => {
-        if (container.dataset.railCollapsed === "1") setRailCollapsed(container, false);
-      },
       input: refreshSearch,
       keydown: (event: Event) => {
         if (!("key" in event)) return;
@@ -1348,57 +1362,7 @@ function updateTabButtons(header: HTMLElement): void {
   revealActiveTab(header);
 }
 
-// ── 단일 통합 레일 접기 (2026-11-28, 안 B) ─────────────────────────────────────────
-// 기존 2단 구조(64px 그룹 띠 + 196px 오버레이 드로어)를 폐지하고, 모든 구획이 한 번에 보이는
-// 196px 단일 레일로 통합한다. 넓은 편집 폭이 필요할 때만 사용자가 상단 버튼으로 52px 아이콘 레일로
-// 수동 접기/펼치기할 수 있고(본문 가림 0px), 599px 이하 휴대 폭은 기존 탭 고르기 단추(data-rail-open)를 유지한다.
-function readStoredRailCollapsed(): boolean {
-  if (typeof window === "undefined") return false;
-  try {
-    return window.localStorage.getItem(DATABASE_RAIL_COLLAPSED_KEY) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function persistRailCollapsed(collapsed: boolean): void {
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(DATABASE_RAIL_COLLAPSED_KEY, collapsed ? "1" : "0");
-  } catch {
-    // 저장 실패해도 이번 세션 상태는 유지한다.
-  }
-}
-
-function setRailCollapsed(container: HTMLElement, collapsed: boolean): void {
-  container.dataset.railCollapsed = collapsed ? "1" : "0";
-  persistRailCollapsed(collapsed);
-  const button = container.querySelector<HTMLElement>("[data-testid='db-rail-collapse-toggle']");
-  if (!button) return;
-  button.setAttribute("aria-expanded", String(!collapsed));
-  button.setAttribute("title", collapsed ? "메뉴 펼치기" : "메뉴 접기");
-  button.setAttribute("aria-label", collapsed ? "메뉴 펼치기" : "메뉴 접기");
-  const icon = button.querySelector(".db-rail-collapse-icon");
-  const label = button.querySelector(".db-rail-collapse-label");
-  if (icon) icon.textContent = collapsed ? "»" : "«";
-  if (label) label.textContent = collapsed ? "펼치기" : "메뉴 접기";
-}
-
-function appendRailCollapseToggle(header: HTMLElement, container: HTMLElement): void {
-  header.append(el("button", {
-    class: "db-rail-collapse-btn",
-    attrs: { type: "button", title: "메뉴 접기", "aria-label": "메뉴 접기", "aria-expanded": "true" },
-    dataset: { testid: "db-rail-collapse-toggle" },
-    children: [
-      el("span", { class: "db-rail-collapse-icon", text: "«", attrs: { "aria-hidden": "true" } }),
-      el("span", { class: "db-rail-collapse-label", text: "메뉴 접기" }),
-    ],
-    on: {
-      click: () => setRailCollapsed(container, container.dataset.railCollapsed !== "1"),
-    },
-  }));
-}
-
+// ── 휴대 폭 바텀 시트 열림 상태 ────────────────────────────────────────────────────
 function setRailOpen(container: HTMLElement, open: boolean): void {
   container.dataset.railOpen = open ? "1" : "0";
   container.querySelector(".db-tab-switcher")?.setAttribute("aria-expanded", String(open));

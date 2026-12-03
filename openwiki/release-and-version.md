@@ -228,6 +228,8 @@ DISPLAY=:78 xwininfo -root -tree | grep -i oprn   # 1272x766 창이 잡히면 �
 그다음 `scripts/desktop-png-optimize.mjs` 가 패키지에 남은 `dist` PNG 를 oxipng(고정 판, SHA-256 확인)로 무손실 재압축한다.
 저장소 원본은 그대로다(그림 해시를 쓰는 관문과 웹 빌드가 원본을 본다). 2026-11-23 실측: 초상 밖 PNG 8,860장 188.0MB → 124.7MB, RGBA 화소 차이 0.
 
+**`public/` 체크아웃·패키징 완결성 가드 (2026-12-01):** `mdc2` 셀프호스티드 러너는 잡 사이에 작업 폴더를 남기므로, `ci-fast`·`ci-related-tests` 가 남긴 `.git/info/sparse-checkout`(`!public/**`, `!*.png`, `!public/assets/shared/**`)이 `desktop-release` 로 누수되면 `public/` 전체가 빠진 359MB 패키지가 오류 없이 발행됐다(v0.478~v0.486 실측). 모든 `mdc2` 워크플로(`desktop-release`·`auto-release`·`security-audit` 포함)는 `actions/checkout` 직전에 `$GITHUB_WORKSPACE` 를 비우고(`scripts/check-self-hosted-workflows.test.mjs` 로 강제), `desktop-release.yml` 과 `scripts/release-desktop.mjs` 는 `scripts/verify-desktop-dist.mjs` 로 체크아웃 직후(`--stage checkout`: `git ls-files public/` 전부 실존)와 패키징 직전(`--stage dist`: 모든 `public/` 추적 파일이 `dist/` 또는 `ondemand-assets.json` 으로 커버 + PNG 0개 차단)을 이중 검증한다. `desktop-ondemand-assets.mjs`·`desktop-png-optimize.mjs` 도 추적 자산 누락·PNG 0개를 즉시 실패 처리한다.
+
 ## 앱 자동 업데이트 (2026-11-24, app-auto-update)
 
 데스크톱 앱이 GitHub 릴리스에서 스스로 새 판을 받는다. 코드는 `electron/main/appUpdate.ts`(메인)·
@@ -262,7 +264,18 @@ DISPLAY=:78 xwininfo -root -tree | grep -i oprn   # 1272x766 창이 잡히면 �
   (`releaseAssets.mjs` `requiredUpdateAssets`, `UPDATE_FEED_SINCE` — desktop-release.yml 의 jq `feed()` 와 같은 판). 이름은 바꾸지 않고
   올린다(README 고정 이름과 겹치지 않는다). 그 전 판은 요구하지 않는다 — 옛 빌드 설정은 이 파일을 만들지 못한다.
 - 검증: CI `app-update-e2e`(`scripts/qa/app-update-e2e.mjs`)가 실제 AppImage 0.0.1 → 로컬 generic 서버 → 0.0.2 교체·재시작과
-  NSIS `latest.yml`·sha512·blockmap 을 본다. 실제 윈도 업데이트는 사람이 윈도에서 확인한다.
+  NSIS `latest.yml`·sha512·blockmap·Setup NSIS CRC32 무결성을 본다. 실제 윈도 업데이트는 사람이 윈도에서 확인한다.
+
+### 언인스톨러·손상 설치 복구 (2026-11-30)
+
+윈도 설치판(`oneClick: true`, `scripts/electron-builder.config.mjs`)은 `build/installer.nsh` 커스텀 훅으로 손상된 설치에서도 삭제·재설치가 막히지 않게 처리한다.
+
+- **잔여 프로세스 종료 (`customCheckAppRunning`·`customUnInstall`):** 자동 업데이트(`--updated`)에서는 `nsProcess::_FindProcess` 로 기존 `OPRN Studio.exe` 가 스스로 종료될 때까지 최대 3초 대기한 뒤, 남은 `OPRN Studio.exe` 를 `/T` 없이 종료한다(`/T` 트리 종료는 앱이 띄운 설치기 본인까지 사살할 수 있어 금지). 설치 폴더·`agents` 아래 잔여 프로세스는 WMI(`Get-CimInstance`) 없이 64비트 `Sysnative` PowerShell 의 `[System.Diagnostics.Process]::GetProcesses()` 로 정리하며, 모든 `nsExec::Exec` 에 `/TIMEOUT=5000`(또는 `attrib` 10000ms)을 강제해 무한 대기를 차단한다.
+- **구버전 언인스톨러 행 우회 및 손상 설치 자가 복구 (`customCheckAppRunning`·`customUnInstallCheck`):** 재설치·업그레이드 시 구버전 `Uninstall OPRN Studio.exe` 를 타임아웃 없는 `ExecWait` 로 띄우면 구버전 WMI 행이나 `SpiderBanner` 뒤 숨은 모달 `MessageBox` 에 걸릴 수 있다. 설치기는 `KeepShortcuts` 판정 직전 `UninstallString` 만 비워 구버전 언인스톨러 루프를 우회하고, 직후 `customUnInstallCheck` 에서 기존 `$INSTDIR` 를 동일 볼륨 O(1) 이름 변경(`$INSTDIR.old-<tick>`)으로 즉시 비운 뒤 정리·재부팅 예약한다. 압축 해제 직전 `${DriveSpace}` 로 여유 공간(<2,200MB)을 점검하고, 단계별 `SpiderBanner` 문구 갱신과 `%LOCALAPPDATA%\oprn-updater\install.log` 진단 로그를 남긴다.
+- **잠긴 파일 격리·재부팅 예약 (`customRemoveFiles`):** 먼저 외부 프로세스 없이 고속 `RMDir /r` 을 시도하고, 남는 파일이 있을 때만 제한 재시도(최대 3회·`attrib /TIMEOUT=10000`) 후 `%TEMP%\oprn-uninstall-pending-*` 로 격리·`/REBOOTOK` 예약한다. 자동 업데이트(`--updated`) 언인스톨러 경로도 최대 2회 원자적 재시도 후 즉시 격리 폴백한다.
+- **완전 정리 및 데이터 보호 (`customUnInit`·`OPRN_CLEAN_ARTIFACTS`):** 일반 제거 시 `HKCU\Software\Classes\oprn` 프로토콜 핸들러, `%LOCALAPPDATA%\oprn-updater`(700MB~1.4GB), 바로 가기, 임시 폴더를 정리하고, 대화형 프롬프트(또는 `--purge`/`--delete-app-data`) 선택 시 `%APPDATA%\OPRN Studio`·`%APPDATA%\oprn`·`%LOCALAPPDATA%\OPRN Studio`(에이전트 CLI)까지 제거한다. `문서\OPRN Games` 프로젝트 폴더는 절대 삭제하지 않는다.
+- **설치기 자체 제거 및 단독 복구 도구:** 기본 언인스톨러가 손상돼도 `OPRN.Studio-Setup.exe --uninstall` (완전 삭제는 `--uninstall --purge` 또는 `/UNINSTALL --purge`) 로 즉시 삭제할 수 있다. 단독 경량 복구 언인스톨러(`build/standalone-uninstaller.nsi` → `npm run build:uninstaller`, ~70KB)와 무설치 스크립트(`scripts/uninstall-oprn.ps1`·`scripts/uninstall-oprn.sh`)도 함께 제공한다.
+- **NSIS CRC32 빌드 검증:** `scripts/nsis-wine-shim/extract-uninstaller.cjs` 가 추출 직후 `FH_FLAGS_UNINSTALL` 과 CRC32(`512..crcOffset`)를 검증해, 윈도 실행 시 `"Installer integrity check has failed"` 로 깨진 언인스톨러가 릴리스에 실리지 않게 막는다 (`test/nsisUninstaller.test.mjs`).
 
 ## 커밋 메시지가 릴리스 노트의 원고다
 
@@ -384,7 +397,8 @@ npm run release:auto -- --dry-run    # 계획만 (아무것도 쓰지 않음)
 
 **사전 차단 및 자가 복구 가드 (2026-11-29):**
 - **PR 조건부 `bake:demos` 가드 (`.github/workflows/ci-fast.yml`)**: 데모·번들 타일셋(`*Tileset.json` 등)·직렬화·충돌 코어 파일을 건드린 PR 에서만 `bake-flagship-demos.mjs --no-bgm --no-cache` 를 돌려 데모 굽기 깨짐이 `main` 으로 들어오는 일을 머지 전에 막는다(무관한 일반 PR 은 0초 스킵).
-- **실패 초안 자동 복구 (`evaluateDraftRecovery` · `scripts/release-scheduled.mjs`)**: `desktop-release` 실패·디스패치 누락으로 `draft` 초안이 남아 있을 때 `hold-release` 가 없고 새 `ci-fast` 초록 `origin/main` 커밋이 감지되면(커밋 SHA 당 최대 1회) `desktop-release -f tag=<초안> -f source_ref=<mainSha>` 를 자동 디스패치해 무인 복구한다.
+- **실패 초안 자동 복구 (`evaluateDraftRecovery` · `scripts/release-scheduled.mjs`)**: `desktop-release` 실패·디스패치 누락으로 `draft` 초안이 남아 있을 때 `hold-release` 가 없고 새 `ci-fast` 초록 `origin/main` 커밋이 감지되면(커밋 SHA 당 최대 1회) `desktop-release -f tag=<초안> -f source_ref=<mainSha>` 를 자동 디스패치해 무인 복구한다. 직전 실패가 코드 오류가 아닌 셀프호스트 러너 통신 끊김(`isRunnerDisconnectJob`: 실패 스텝 0 + 러너 통신 끊김 annotation)이면 새 커밋을 기다리지 않고 초안당 최대 1회(`draft-recovery-disconnect` 마커·실패 횟수 이중 상한) 5분 회차에서 즉시 재시도한다(2026-12-02).
+- **빨간 `main` PR 생성 차단 및 뒤처진 실패 자동 PR 자가 복구 (`decideAutoRelease` · `evaluateStaleAutoReleasePrRecovery`, 2026-12-01)**: `origin/main` 의 `ci-fast` 가 이미 실패(취소 제외) 상태이면 깨진 커밋 위에 `release/next` PR 을 열지 않고 다음 회차로 보류한다. 이미 열린 `auto-release` 라벨 PR 이 실패·방치된 뒤 새 초록 `origin/main` 커밋이 들어오면(사람 PR·`hold-release`·진행 중 워크플로 없음·생성 5분 경과 확인) 자동으로 닫고 같은 회차에서 새 릴리스를 재개한다.
 
 판정만 보려면: `node scripts/release-scheduled.mjs --dry-run` (로컬, gh 인증) 또는
 `gh workflow run auto-release.yml` (수동 실행의 기본이 건조 실행이다).

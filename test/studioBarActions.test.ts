@@ -358,7 +358,7 @@ describe("스튜디오 바 — 한 줄, 집 하나", () => {
     const topbar = render();
     const popup = openMenu(topbar, "menu-map-crumb");
     expect(popup).not.toBeNull();
-    for (const id of ["menu-map-settings", "menu-map-mood", "menu-map-world-board", "menu-map-switch", "menu-map-minimap"]) {
+    for (const id of ["menu-map-settings", "menu-map-mood", "menu-map-world-board", "menu-map-switch", "menu-map-minimap", "menu-map-portal-badges"]) {
       expect(findByTestId(popup as FakeElement, id), id).not.toBeNull();
     }
   });

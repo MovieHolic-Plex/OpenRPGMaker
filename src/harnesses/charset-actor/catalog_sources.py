@@ -134,6 +134,26 @@ def undead_catalog(directory):
                  group=group[1]) for number in range(1, count + 1)]
 
 
+def joseon_catalog(directory):
+    """JoseonBaram1..N human sheets + BaramMonsters1..M field monster sheets (joseonCharsets.ts)."""
+    data = json.loads((directory / 'joseonCharsets.json').read_text())
+    human_count = data.get('sheets') or 0
+    monster_count = data.get('monsterSheets') or 0
+    if not isinstance(human_count, int) or human_count < 0 or not isinstance(monster_count, int) or monster_count < 0:
+        raise ValueError('조선·바람의나라 캐릭터 원본 목록 형식을 읽을 수 없습니다')
+    rows = [dict(id=f'oprn-charset-joseon{n}',
+                 name=f'JoseonBaram{n} · 조선·바람의나라 인물 · OPRN',
+                 path=f'assets/generated/charsets/JoseonBaram{n}.png',
+                 textureKey=f'tex_oprn_charset_joseon{n}', group='JoseonBaram')
+            for n in range(1, human_count + 1)]
+    rows.extend(dict(id=f'oprn-charset-baram-monsters{n}',
+                     name=f'BaramMonsters{n} · 바람의나라·조선 몬스터 · OPRN',
+                     path=f'assets/generated/charsets/BaramMonsters{n}.png',
+                     textureKey=f'tex_oprn_charset_baram_monsters{n}', group='BaramMonsters')
+                for n in range(1, monster_count + 1))
+    return rows
+
+
 def fallen_mirror_catalog(directory):
     """Fallen Star tower lens-mirror object chip (fallenMirrorCharsets.ts): one literal entry, read field by field."""
     source = (directory / 'fallenMirrorCharsets.ts').read_text()
@@ -150,7 +170,7 @@ def fallen_mirror_catalog(directory):
 
 
 def actor_poses_catalog(directory):
-    """Baked char-gen-v2 Actor1 pose sheets (actorPosesCharsets.ts): daily + minigame sheets per profile."""
+    """Baked char-gen-v2 Actor1 pose sheets (actorPosesCharsets.ts): daily/minigame + optional expansion sheets."""
     source = (directory / 'actorPosesCharsets.ts').read_text()
     block = source.split('const ACTOR1_POSE_PROFILES', 1)
     if len(block) != 2:
@@ -159,25 +179,35 @@ def actor_poses_catalog(directory):
     group = re.search(r'group:\s*"([^"]+)"', source)
     if not group:
         raise ValueError('Actor 포즈 캐릭터 그룹을 찾을 수 없습니다')
-    rows = []
-    for daily, minigame, short_name in re.findall(
-        r'dailySheetNum:\s*(\d+),\s*minigameSheetNum:\s*(\d+),\s*shortName:\s*"([^"]+)"',
-        body,
-    ):
-        for number, kind_label in (
-            (int(daily), '포즈 8종 (수면·앉기·감정·부상·액션)'),
-            (int(minigame), '미니게임·생활 8종 (낚시·채광·농사·요리·퍼즐·춤)'),
-        ):
-            rows.append(dict(
+    kind_labels = {
+        'dailySheetNum': '포즈 8종 (수면·앉기·감정·부상·액션)',
+        'minigameSheetNum': '미니게임·생활 8종 (낚시·채광·농사·요리·퍼즐·춤)',
+        'combatSheetNum': '액션전투 8종 (전력질주·구르기·검베기·창찌르기·활·방패·기모으기·쓰러짐)',
+        'exploreSheetNum': '탐험·잠입 8종 (점프·살금걸음·당기기·횃불·아이템획득·엿보기·미끄러짐·상태이상)',
+        'dramaSheetNum': '드라마·감정 8종 (웃음울음·분노삐짐·건배식사·경례손인사·대화·연애선물·연구·졸음)',
+    }
+    numbered = []
+    for entry_body in re.findall(r'\{[^{}]*actorIndex:\s*\d+[^{}]*\}', body, flags=re.DOTALL):
+        short_match = re.search(r'shortName:\s*"([^"]+)"', entry_body)
+        if not short_match:
+            continue
+        short_name = short_match[1]
+        for field, kind_label in kind_labels.items():
+            num_match = re.search(rf'{field}:\s*(\d+)', entry_body)
+            if not num_match:
+                continue
+            number = int(num_match[1])
+            numbered.append((number, dict(
                 id=f'oprn-charset-actor-poses{number}',
                 name=f'ActorPoses{number} · {short_name} {kind_label} · OPRN',
                 path=f'assets/generated/charsets/ActorPoses{number}.png',
                 textureKey=f'tex_oprn_charset_actor_poses{number}',
                 group=group[1],
-            ))
-    if not rows:
+            )))
+    if not numbered:
         raise ValueError('Actor 포즈 캐릭터 원본 목록 형식을 읽을 수 없습니다')
-    return rows
+    numbered.sort(key=lambda pair: pair[0])
+    return [row for _, row in numbered]
 
 
 def harness_monster_charsets(directory):
@@ -199,7 +229,7 @@ def editor_catalog():
     expected = {'EASYRPG_CHARSET_ASSETS', 'SCARLOXY_CHARSET_ASSETS',
                 'FARMING_ANIMAL_CHARSET_ASSETS', 'OPRN_MONSTER_CHARSET_ASSETS',
                 'UNDEAD_CHARSET_ASSETS',
-                'HARNESS_MONSTER_CHARSET_ASSETS', 'WIZARDING_CHARSET_ASSETS', 'HEROES_CHARSET_ASSETS', 'FANTASY_PEOPLE_CHARSET_ASSETS', 'MODERN_CHARSET_ASSETS',
+                'HARNESS_MONSTER_CHARSET_ASSETS', 'WIZARDING_CHARSET_ASSETS', 'JOSEON_CHARSET_ASSETS', 'HEROES_CHARSET_ASSETS', 'FANTASY_PEOPLE_CHARSET_ASSETS', 'MODERN_CHARSET_ASSETS',
                 'SCARLOXY_PEOPLE_CHARSET_ASSETS', 'FALLEN_MIRROR_CHARSET_ASSETS', 'ACTOR_POSES_CHARSET_ASSETS'}
     if set(providers) != expected:
         raise ValueError('에디터 캐릭터 카탈로그 공급자가 바뀌었습니다. 원본 목록 연결을 갱신하세요.')
@@ -225,6 +255,7 @@ def editor_catalog():
                            textureKey=f'tex_easyrpg_charset_monster{number}', group='Monster'))
     result.extend(harness_monster_charsets(directory))
     result.extend(wizarding_catalog(directory))
+    result.extend(joseon_catalog(directory))
     result.extend(heroes_catalog(directory))
     result.extend(fantasy_people_catalog(directory))
     result.extend(modern_catalog(directory))
@@ -302,6 +333,9 @@ def create(name='에디터 전체 캐릭터 원본'):
                 continue
             if entry['id'].startswith('oprn-charset-harness-monster'):
                 skipped.append(dict(assetId=entry['id'], reason='몬스터 수집 따라다니기 칩은 카탈로그에 연결돼 있고, 봉인된 20시트 걷기 원본에는 넣지 않는다'))
+                continue
+            if entry['id'] in ('easyrpg-charset-monster7', 'easyrpg-charset-monster8'):
+                skipped.append(dict(assetId=entry['id'], reason='절지류·수생·마도병기 확장 몬스터 칩(Monster7~8)은 카탈로그에 연결돼 있고, 봉인된 20시트 걷기 원본에는 넣지 않는다'))
                 continue
             if entry['group'] not in WALKING_GROUPS or entry['group'] == 'Animal':
                 skipped.append(dict(assetId=entry['id'], reason='Animal은 고정한 동물 영역의 별도 실행으로 제작' if entry['group'] == 'Animal' else '문·기물·탈것은 걷는 캐릭터 원본이 아님'))

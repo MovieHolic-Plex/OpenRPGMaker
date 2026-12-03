@@ -81,13 +81,17 @@ export function normalizeParticleSizePercent(value: unknown): number {
 // ── 캐릭터 모습 효과 ─────────────────────────────────────────────
 
 /**
- * 포즈 — 캐릭터 칩에 없는 자세를 그림 변형으로 낸다.
+ * 포즈 — 캐릭터 칩에 없는 자세를 그림 변형으로 내거나, Actor1 포즈 시트(ActorPoses1~40)가 있으면 실제 액션 프레임을 씌운다.
  * - fallen: 옆으로 쓰러짐(90° 눕힘, 발밑 줄에 몸이 눕는다). 기절·사망·잠.
  * - fallenLeft: 반대쪽으로 쓰러짐.
  * - crouch: 웅크림(세로 75%). 숨기·무릎 꿇기·지침.
  * - float: 둥실 뜸(위아래로 천천히 오르내림). 유령·꿈·마법 부양.
+ * - slash: 공격/베기(Actor1은 검 베기 시트, 일반 NPC는 전방 기울임+스트레치).
+ * - guard: 방어/막기(Actor1은 방패 가드 시트, 일반 NPC는 낮은 웅크림).
+ * - hurt: 피격/움찔(Actor1은 피격 시트, 일반 NPC는 후방 기울임+스쿼시).
+ * - push: 밀치기/몸싸움(Actor1은 밀기 시트, 일반 NPC는 전방 기울임).
  */
-export const SPRITE_POSES = ["normal", "fallen", "fallenLeft", "crouch", "float"] as const;
+export const SPRITE_POSES = ["normal", "fallen", "fallenLeft", "crouch", "float", "slash", "guard", "hurt", "push"] as const;
 export type SpritePose = (typeof SPRITE_POSES)[number];
 export const SPRITE_POSE_LABELS: Record<SpritePose, string> = {
   normal: "보통",
@@ -95,6 +99,10 @@ export const SPRITE_POSE_LABELS: Record<SpritePose, string> = {
   fallenLeft: "쓰러짐 (반대쪽)",
   crouch: "웅크림 (숨기·무릎)",
   float: "둥실 뜸 (유령·부양)",
+  slash: "공격·베기 (전투·다툼)",
+  guard: "방어·막기 (가드)",
+  hurt: "피격·움찔 (충격)",
+  push: "밀치기 (몸싸움)",
 };
 
 /** 저장되는 모습 효과. 빈 객체 = 효과 없음. */
@@ -111,6 +119,14 @@ export type SpriteLook = {
   readonly afterimage?: boolean;
   /** 불투명도 0~1(유령·투명화). 생략 = 1. */
   readonly alpha?: number;
+  /** 서브타일 가로 변위(px, -24~24). 타일 좌표를 바꾸지 않고 돌진·피격 반동을 낸다. */
+  readonly offsetX?: number;
+  /** 서브타일 세로 변위(px, -24~24). */
+  readonly offsetY?: number;
+  /** 고속 좌우 진동(난투·피격 떨림·분노). */
+  readonly shiver?: boolean;
+  /** 세로 압축률(0.5~1.4, 생략 = 1). 타격 순간 납작 탄성(스쿼시) 또는 돌진 스트레치. */
+  readonly squash?: number;
 };
 
 const HEX = /^#?([0-9a-f]{6})$/iu;
@@ -156,12 +172,18 @@ export function normalizeSpriteLook(value: unknown): SpriteLook {
   const tint = spriteTintHex(raw.tint);
   const angle = finiteNumber(raw.angle);
   const alpha = finiteNumber(raw.alpha);
+  const offsetX = finiteNumber(raw.offsetX);
+  const offsetY = finiteNumber(raw.offsetY);
+  const squash = finiteNumber(raw.squash);
   const pose = typeof raw.pose === "string" && (SPRITE_POSES as readonly string[]).includes(raw.pose) && raw.pose !== "normal"
     ? (raw.pose as Exclude<SpritePose, "normal">)
     : undefined;
   const tintFill = tint !== undefined && raw.tintFill === true;
   // 흰색 곱하기는 원래 색이라 저장하지 않는다. 흰색 칠하기(번쩍임)는 효과다.
   const keepTint = tint !== undefined && (tint !== "#ffffff" || tintFill);
+  const clampedOffsetX = offsetX !== undefined ? Math.round(Math.max(-24, Math.min(24, offsetX))) : undefined;
+  const clampedOffsetY = offsetY !== undefined ? Math.round(Math.max(-24, Math.min(24, offsetY))) : undefined;
+  const clampedSquash = squash !== undefined ? Math.round(Math.max(0.5, Math.min(1.4, squash)) * 100) / 100 : undefined;
   return {
     ...(keepTint ? { tint } : {}),
     ...(keepTint && tintFill ? { tintFill: true } : {}),
@@ -170,6 +192,10 @@ export function normalizeSpriteLook(value: unknown): SpriteLook {
     ...(pose ? { pose } : {}),
     ...(raw.afterimage === true ? { afterimage: true } : {}),
     ...(alpha !== undefined && alpha < 1 ? { alpha: Math.max(0, Math.min(1, alpha)) } : {}),
+    ...(clampedOffsetX !== undefined && clampedOffsetX !== 0 ? { offsetX: clampedOffsetX } : {}),
+    ...(clampedOffsetY !== undefined && clampedOffsetY !== 0 ? { offsetY: clampedOffsetY } : {}),
+    ...(raw.shiver === true ? { shiver: true } : {}),
+    ...(clampedSquash !== undefined && Math.abs(clampedSquash - 1) >= 0.01 ? { squash: clampedSquash } : {}),
   };
 }
 
@@ -205,6 +231,14 @@ export function nextSpriteLook(current: SpriteLook | undefined, fields: Readonly
   const opacity = finiteNumber(fields.opacity);
   // 폼은 불투명도를 0~100 % 로 받는다.
   if (opacity !== undefined) base.alpha = opacity / 100;
+  const offsetX = finiteNumber(fields.offsetX);
+  if (offsetX !== undefined) base.offsetX = offsetX;
+  const offsetY = finiteNumber(fields.offsetY);
+  if (offsetY !== undefined) base.offsetY = offsetY;
+  const shiver = boolish(fields.shiver);
+  if (shiver !== undefined) base.shiver = shiver;
+  const squash = finiteNumber(fields.squash);
+  if (squash !== undefined) base.squash = squash;
   return normalizeSpriteLook(base);
 }
 

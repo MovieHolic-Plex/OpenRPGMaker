@@ -6,6 +6,7 @@
 // 모델은 칸·좌표를 쓰지 않는다. 못 하는 것은 missingArt 로 정직하게 보고한다.
 import { KR_DISTRICT_KINDS } from "@/project/modernCityDistrictKinds";
 import { placeStyleOf } from "../placeStyles";
+import { hasLayout } from "./interiorLayoutBuild";
 import { cityInteriorSeed } from "./cityInteriorSeed";
 import { FACILITY_CATALOG } from "@/editor/handInterior/facilityVenues";
 import { NEIGHBORHOOD_KONBINI } from "@/editor/handInterior/neighborhoodKonbini";
@@ -18,32 +19,40 @@ import type { BuildRun, PlaceBuildResult, PlaceBuilder, PlaceRecord, PlaceSpec }
 
 const MODERN_CITY_ID = "modern_city";
 
-type Rule = readonly [RegExp, string];
-const has = (text: string, re: RegExp): boolean => re.test(text);
 const num = (v: unknown): number | undefined => (typeof v === "number" && Number.isFinite(v) ? v : undefined);
-const textOf = (spec: PlaceSpec): string => [spec.name, spec.theme, ...(spec.features ?? []), ...(spec.zones ?? []).map((z) => `${z.kind} ${z.purpose ?? ""}`)].join(" ");
 
-/** 실내 판(spec.preset = program id) — 한국 쪽 예제 구성 + 시설 카탈로그 84곳. 모델이 고른다 — 이름 낱말로 고르지 않는다. */
+/** 실내 판(spec.preset = program id) — 한국 쪽 예제 구성 + 시설 카탈로그. 모델이 고른다 — 이름 낱말로 고르지 않는다. */
 const KR_HOUSE_PROGRAMS: readonly { readonly id: string; readonly ko: string }[] = [
+  { id: "mc_konbini_jp", ko: "24시 편의점" }, { id: "mc_kr_nonghyup", ko: "농협·하나로마트" },
   { id: "mc_pcbang", ko: "PC방" }, { id: "mc_kbbq", ko: "고깃집" }, { id: "mc_pocha", ko: "실내포차·치킨호프" }, { id: "mc_bunsik", ko: "분식·국밥집" },
   { id: "mc_coin_karaoke", ko: "코인노래방·당구장" }, { id: "mc_studycafe", ko: "스터디카페·헬스장" }, { id: "mc_jjimjilbang", ko: "찜질방" }, { id: "mc_olive_daiso", ko: "올리브영·다이소" },
   { id: "mc_hagwon", ko: "학원" }, { id: "mc_board_escape", ko: "보드게임카페·방탈출" }, { id: "mc_kr_salon", ko: "미용실" }, { id: "mc_wedding_hall", ko: "예식장" }, { id: "mc_barracks_px", ko: "군부대 PX" },
-  { id: "cafe", ko: "카페" }, { id: "konbini", ko: "편의점" }, { id: "subway-station", ko: "지하철역" }, { id: "concourse", ko: "역 대합실" }, { id: "department-store", ko: "백화점" },
+  { id: "mc_vet", ko: "동물병원" }, { id: "mc_kr_dabang", ko: "옛날 다방" }, { id: "mc_kr_gukbap", ko: "장터 국밥집" }, { id: "mc_kr_barber", ko: "이용원·이발관" },
+  { id: "cafe", ko: "카페" }, { id: "subway-station", ko: "지하철역" }, { id: "concourse", ko: "역 대합실" }, { id: "department-store", ko: "백화점" },
   { id: "supermarket-mart", ko: "마트" }, { id: "hospital-ward", ko: "병원" }, { id: "clinic", ko: "의원" }, { id: "cinema-arcade", ko: "영화관·오락실" }, { id: "restaurant-bar", ko: "식당·바" },
   { id: "museum-gallery", ko: "미술관" }, { id: "library", ko: "도서관" }, { id: "city-hall", ko: "시청" }, { id: "bank", ko: "은행" }, { id: "office-floor", ko: "사무실" },
   { id: "lobby", ko: "빌딩 로비" }, { id: "warehouse", ko: "창고" }, { id: "apartment", ko: "아파트·원룸" },
   ...FACILITY_CATALOG.map((entry) => ({ id: entry.program, ko: labelWithoutNotes(entry.ko).trim() })),
 ].filter((p, i, all) => all.findIndex((q) => q.id === p.id) === i);
-const KR_HOUSE_PROGRAM_IDS = new Set(KR_HOUSE_PROGRAMS.map((p) => p.id));
+/** 외관 건물 키트 program: 태그와 구형 별칭 — 목록 카드에는 중복 노출하지 않고 정규 program 으로 연결한다. */
+const KR_PROGRAM_ALIASES: Readonly<Record<string, string>> = {
+  mc_konbini: "mc_konbini_jp",
+  mc_cinema: "cinema-arcade",
+  mc_department_store: "department-store",
+};
+const KR_HOUSE_PROGRAM_IDS = new Set([...KR_HOUSE_PROGRAMS.map((p) => p.id), "konbini", ...Object.keys(KR_PROGRAM_ALIASES)]);
 const KR_HOUSE_PROGRAM_LINE = KR_HOUSE_PROGRAMS.map((p) => `${p.id} ${p.ko}`).join(" · ");
 
 /** 명세의 실내 판 — spec.preset, 없으면 hints.program(예전 이름). 표에 없는 값은 undefined. */
 function askedProgram(spec: PlaceSpec): { program?: string; unknown?: string } {
   const raw = typeof spec.preset === "string" ? spec.preset.trim() : "";
-  if (raw) return KR_HOUSE_PROGRAM_IDS.has(raw) ? { program: raw } : { unknown: raw };
+  if (raw) {
+    if (!KR_HOUSE_PROGRAM_IDS.has(raw)) return { unknown: raw };
+    return { program: KR_PROGRAM_ALIASES[raw] ?? raw };
+  }
   // hints.program 은 도구가 받는 값(program id · 견본 한국어 이름) 그대로 넘긴다 — 예전 명세와 같다.
   const legacy = typeof spec.hints?.program === "string" ? spec.hints.program.trim() : "";
-  return legacy ? { program: legacy } : {};
+  return legacy ? { program: KR_PROGRAM_ALIASES[legacy] ?? legacy } : {};
 }
 
 function targetMap(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): string | undefined {
@@ -74,11 +83,15 @@ function prepareStreetMap(run: BuildRun, spec: PlaceSpec, target: string | undef
   return made.ok && typeof id === "string" ? id : undefined;
 }
 
-const SHOP_WORDS: readonly Rule[] = [
-  [/편의점|convenience|konbini/i, "편의점"], [/카페|커피|cafe|찻집/i, "카페"], [/은행|bank/i, "은행"], [/병원|의원|hospital|clinic/i, "병원"],
-  [/사무|오피스|회사|office/i, "사무실"], [/호텔|hotel/i, "호텔"], [/백화점|department/i, "백화점"], [/아파트|apartment|오피스텔/i, "아파트"],
-  [/주택|house/i, "주택"], [/빵집|베이커리|bakery/i, "빵집"], [/우체국|post office/i, "우체국"], [/경찰|파출소|police/i, "경찰서"], [/창고|warehouse/i, "창고"],
-];
+/** 거리에 세울 수 있는 가게 — spec.features 에 이 말을 그대로 쓴다(이름·목적 글을 낱말로 읽지 않는다). */
+export const KR_STREET_SHOPS = ["편의점", "카페", "은행", "병원", "사무실", "호텔", "백화점", "아파트", "주택", "빵집", "우체국", "경찰서", "창고"] as const;
+const KR_SHOP_SET: ReadonlySet<string> = new Set(KR_STREET_SHOPS);
+
+/** spec.features 가운데 가게 이름(정확히 같은 말)과 그 밖의 말. */
+export function krStreetShops(spec: PlaceSpec): { shops: string[]; unknown: string[] } {
+  const said = [...new Set((spec.features ?? []).map((f) => String(f).trim()).filter(Boolean))];
+  return { shops: said.filter((f) => KR_SHOP_SET.has(f)), unknown: said.filter((f) => !KR_SHOP_SET.has(f)) };
+}
 
 interface KrState { readonly seed: number; readonly baseSeed?: number; readonly program?: string; readonly district?: string }
 
@@ -87,16 +100,15 @@ function buildStreet(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): Pl
   const warnings: string[] = [];
   const missing: string[] = [];
   const prev = previous?.result.state as KrState | undefined;
-  const text = textOf(spec);
+  const { shops, unknown } = krStreetShops(spec);
+  if (unknown.length) warnings.push(`features 「${unknown.join("」「")}」는 거리 가게 이름이 아니라 쓰지 않았다 — 가게는 ${KR_STREET_SHOPS.join("·")} 가운데 그대로 쓴다`);
   // 크기를 안 주면 가게 수로 정한다 — 가게 다섯의 동네 거리를 60×48 로 지었더니 새 플레이어가 한 시간 동안 집 현관을 못 찾았다(J95).
-  const wanted = SHOP_WORDS.filter(([re]) => has(text, re)).length;
+  const wanted = shops.length;
   const size = spec.size ?? (wanted <= 3 ? "small" : wanted <= 6 ? "medium" : "large");
   let [w, h] = size === "small" ? [44, 34] : size === "medium" ? [52, 40] : [60, 48];
   w = Math.max(40, Math.min(80, Math.round(num(spec.hints?.width) ?? w))); h = Math.max(30, Math.min(64, Math.round(num(spec.hints?.height) ?? h)));
   const mapId = prepareStreetMap(run, spec, targetMap(run, spec, previous), w, h, warnings);
   if (!mapId) return { ok: false, mapIds: [], summary: "modern_city 맵을 만들지 못했다", warnings, missingArt: missing, calls: run.calls.slice(first) };
-  const shops = [...new Set(SHOP_WORDS.filter(([re]) => has(text, re)).map(([, s]) => s))];
-  if (/subway|지하철|전철|역/iu.test(text)) warnings.push("지하철 입구 계단은 거리에 서지만 승강장은 house(지하철역)로 따로 지어 잇는다");
   const baseSeed = Math.max(0, Math.floor(num(spec.hints?.seed) ?? prev?.seed ?? (spec.salt ?? 0) % 9973));
   // 지구 종류: 명세가 이름을 주면 그 종류, 아니면 구성기가 게임 열쇠·씨앗·요청 사실(크기·가게 수)로 고른다. 고쳐 지을 때는 처음 고른 종류를 지킨다.
   // 지구 종류는 모델이 고른 spec.preset(예전 이름 hints.district) — 맵 이름 낱말로 고르지 않는다. 없으면 구성기가 게임 열쇠·씨앗으로.
@@ -169,15 +181,25 @@ function buildHouse(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): Pla
 
 export const MODERN_KR_BUILDER: PlaceBuilder = {
   id: "kr-modern",
-  accepts: (spec) => (spec.type === "street" || spec.type === "house") && placeStyleOf(spec) === "kr-modern",
-  build: (run, spec, previous) => (spec.type === "house" ? buildHouse(run, spec, previous) : buildStreet(run, spec, previous)),
+  // 자동 견본 복사 배제(2026-12-02): type:"interior" 는 interiorBuilder 로 보내 LLM 이 spec.layout 으로 직접 설계한다.
+  accepts: (spec) =>
+    placeStyleOf(spec) === "kr-modern"
+    && (
+      spec.type === "street"
+      || (spec.type === "house" && !hasLayout(spec))
+    ),
+  build: (run, spec, previous) => (spec.type === "street" ? buildStreet(run, spec, previous) : buildHouse(run, spec, previous)),
 };
 
 /** 늘 싣는 짧은 카드 — 판(preset) 목록은 화풍을 처음 쓸 때 MODERN_KR_PRESETS_CARD 로 준다(지시문 예산). */
 export const MODERN_KR_CARD =
-  "[Modern Korea type:street|house, style kr-modern] street = Korean district sized to the requested shops; house = one interior in that city. " +
-  "features can request shops: 편의점, 카페, 은행, 병원, 사무실, 호텔, 백화점, 아파트, 주택, 빵집, 우체국, 경찰서. spec.preset = district id (street) or program id (house) — the list comes on first use.";
+  "[Modern Korea type:street|house|interior, style kr-modern] street = Korean district sized to the requested shops; " +
+  `street features = shop names, each exactly one of: ${KR_STREET_SHOPS.join(", ")} (other words are ignored). ` +
+  "★ For modern Korean INTERIORS (type:\"interior\"): design the room yourself with spec.layout (do NOT rely on hardcoded house presets, which are often sparse or mismatched to specific venues). " +
+  "Call find_pieces({style:\"kr-modern\", tags:[…]}) or find_pieces({style:\"kr-modern\", category:\"...\"}) to inspect modern_city's 577 described objects, floors and walls, then call make_place({type:\"interior\", style:\"kr-modern\", layout:{…}}) and refine with review_layout. " +
+  "Only use type:\"house\" + spec.preset (list on first street/house use) if the user explicitly asks for a built-in preset or quick street-door interior.";
 
 export const MODERN_KR_PRESETS_CARD =
   `[kr-modern presets] street spec.preset = district id: ${KR_DISTRICT_KINDS.map((k) => k.id).join(", ")} (no preset = chosen by game key). ` +
-  `house spec.preset = program id (no preset = apartment): ${KR_HOUSE_PROGRAM_LINE}.`;
+  `For type:"interior", prefer find_pieces({style:"kr-modern"}) + spec.layout over presets for denser, tailored rooms. ` +
+  `Optional house spec.preset (when explicitly requested, no spec.layout): ${KR_HOUSE_PROGRAM_LINE}.`;

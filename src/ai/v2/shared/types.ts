@@ -101,6 +101,8 @@ export interface PlaceSpec {
   readonly dungeonLayout?: import("@/editor/dungeonKit/bboxFloor").BboxDungeonLayout;
   /** (코드 지형 마을, 칸 배치 bbox) 조수가 칸 단위로 쓴 마을 배치 — 형식 src/editor/tools/bboxVillage.ts BBOX_VILLAGE_FORMAT. */
   readonly villageLayout?: import("@/editor/tools/bboxVillage").BboxVillageLayout;
+  /** (평면 칩셋 마을, 얇은 캔버스 배치 — 2026-12-01 조선 탈빌더) 모델이 좌표·곡선 길·강·건물·소품을 직접 쓴 배치 — 형식 src/editor/tools/villageCanvas.ts VILLAGE_CANVAS_FORMAT. */
+  readonly villageCanvas?: import("@/editor/tools/villageCanvas").VillageCanvasLayout;
 }
 
 /** 고치기 패치 — edit_place 의 인자. 명세의 그 부분만 바꾼 뒤 같은 빌더로 다시 짓는다. */
@@ -194,8 +196,10 @@ export interface PersonSpec {
   readonly where?: string;
   readonly at?: { readonly x: number; readonly y: number };
   readonly mapId?: string;
-  /** 외형 낱말(경비병·노인·소녀…). 빌더가 캐릭터 목록에서 고른다. */
+  /** 외형 낱말(경비병·노인·소녀…). chip 을 주지 않을 때 빌더가 캐릭터 목록에서 고른다. */
   readonly looks?: string;
+  /** [Available NPC chips] 목록에서 직접 고른 칩 id(예: "actor2#6", "fp1#2", "people2#7" 또는 업로드 textureKey#index). */
+  readonly chip?: string;
   /** 대사: 처음 말 걸 때 / 두 번째부터(선택). 줄 여럿이면 배열. */
   readonly firstTalk?: readonly string[];
   readonly laterTalk?: readonly string[];
@@ -208,10 +212,16 @@ export interface PersonSpec {
 export interface EventSpec {
   readonly kind: "cutscene" | "talk" | "trigger";
   readonly mapId?: string;
-  /** 언제: 게임 시작 자동 재생 / 칸을 밟으면 / 말을 걸면. */
-  readonly when?: "game-start" | "enter" | "touch" | "talk";
+  /** 언제: 게임 시작 자동 재생 / 맵 진입 / 특정 구역 접근(보편적 컷신 기본) / 단일 1칸 밟기 / 말을 걸면. */
+  readonly when?: "game-start" | "enter" | "area" | "touch" | "talk";
   readonly where?: string;
   readonly at?: { readonly x: number; readonly y: number };
+  /** when:'area' 일 때 대상 기존 명명 로케이션 ID 또는 이름. 생략 시 where 로 매칭하거나 자동 구역 생성. */
+  readonly location?: string;
+  /** when:'area' 일 때 직접 지정하는 트리거 구역 사각형({x,y,w,h,name?}). */
+  readonly area?: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly name?: string };
+  /** when:'area' 로 자동 구역을 만들 때 중심 기준 반경(1~4칸, 기본 1 = 3×3 이상 또는 길목 폭). */
+  readonly radius?: number;
   /** 이 NPC(이름)와 대화가 끝나면 이어서 재생 — 그 NPC 의 말 걸기 끝에 붙는다(한 번만). */
   readonly after?: string;
   /** after 장면 뒤 그 NPC 가 하는 말(없으면 원래 대사). */
@@ -251,7 +261,22 @@ export type EventBeat =
   | { readonly do: "emote"; readonly who: string; readonly emote: string }
   | { readonly do: "music"; readonly action?: "bgm" | "se" | "bgs" | "stop" | "fade"; readonly query?: string }
   /** 플레이어가 고르는 말 — 갈래마다 대답 대사와 결과(돈·물건). 흥정·설득·고백처럼 고른 말에 따라 반응이 달라야 할 때. */
-  | { readonly do: "choose"; readonly who?: string; readonly text?: string; readonly options: readonly ChooseOption[] };
+  | { readonly do: "choose"; readonly who?: string; readonly text?: string; readonly options: readonly ChooseOption[] }
+  /** 두 인물 이상 근접 다툼·결투·동시 난투 연출(pace·mood·style로 가벼운 투닥거림부터 느리고 진지한 검극·일섬·다인 난투까지). */
+  | {
+    readonly do: "clash";
+    readonly a?: string;
+    readonly b?: string;
+    /** 3명 이상 동시 난투극 참가 인물 목록(주면 모두 가까이 모여 동시에 격돌). */
+    readonly fighters?: readonly string[];
+    readonly rounds?: number;
+    readonly style?: "duel" | "brawl" | "shove" | "cross";
+    readonly pace?: "slow" | "normal" | "fast";
+    readonly mood?: "comic" | "serious" | "heavy" | "desperate";
+    readonly finisher?: "none" | "knockback" | "kneelA" | "kneelB" | "fallA" | "fallB";
+  }
+  /** 파티클 효과(sparkle·magic·heal·fire·smoke·dust·explosion·splash·paper·petals). */
+  | { readonly do: "particles"; readonly who?: string; readonly preset: string; readonly ms?: number };
 interface ChooseOption {
   readonly label: string;
   /** 고른 뒤 대사 — 「이름: 대사」 또는 그냥 대사(choose 의 who 가 말한다). */

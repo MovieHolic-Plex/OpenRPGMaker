@@ -251,7 +251,7 @@ export function fillLotUses(opts: {
   // ── 쓰임들 ──
   const counts: Record<string, number> = {};
   const caps: Record<string, number> = { parking: 2, park: 2, construction: 1, plaza: 2, veg: 4, garbage: 2, yard: 5, nook: 99, strip: 99 };
-  const cars = ["jp-prop-car-white", "jp-prop-car-silver", "jp-prop-car-black", "jp-prop-car-blue", "jp-prop-car-red"];
+  const cars = ["jp-c-car-white", "jp-c-car-silver", "jp-c-car-black", "jp-c-car-blue", "jp-c-car-red"];
   const front = (r: Rect): boolean => { let n = 0; for (let x = r.x; x < r.x + r.w; x++) if (r.y + r.h < H && infraCell[(r.y + r.h) * W + x]) n++; return n >= Math.ceil(r.w / 2); };
   /** 위(북쪽)가 보도인 띠 — 아래 줄 건물의 뒤가 큰길을 보는 자리. */
   const backOnStreet = (r: Rect): boolean => { let n = 0; for (let x = r.x; x < r.x + r.w; x++) if (r.y > 0 && infraCell[(r.y - 1) * W + x]) n++; return n >= Math.ceil(r.w / 2); };
@@ -282,8 +282,8 @@ export function fillLotUses(opts: {
         const bx = x0 + c * 7, by = y0 + k * 3;
         putFloor("jp-lot-bay", bx, by);
         if (rng() < 0.55 || (c === 0 && k === rows - 1)) {
-          const id = pick(cars) + (c === 1 ? "-r" : "");
-          try { call("stamp_object", { objectId: `kit:${tileset.id}/${id}`, mapId, x: bx, y: by }); props++; } catch { /* 자리 없음 */ }
+          const id = pick(cars);
+          try { call("stamp_object", { objectId: `kit:${tileset.id}/${id}`, mapId, x: bx + 1, y: by + 1 }); props++; } catch { /* 자리 없음 */ }
         }
       }
       occupy(x0, y0, pw, ph);
@@ -302,7 +302,7 @@ export function fillLotUses(opts: {
       if (w < 6 || h < 5) return undefined;
       const x0 = r.x + Math.floor(rng() * (r.w - w + 1)), y0 = s0 === "S" ? r.y + r.h - h : r.y;
       const inner = { x: x0 + 1, y: y0 + 1, w: w - 2, h: h - 2 };
-      const kitsList = shuffle(["jp-lot-slide", "jp-lot-sandbox", "jp-lot-spring", "jp-prop-bench"]).slice(0, w >= 9 ? 4 : 3);
+      const kitsList = shuffle(["jp-lot-slide", "jp-lot-sandbox", "jp-lot-spring", "jp-c-bench"]).slice(0, w >= 9 ? 4 : 3);
       const got = pack(inner, kitsList, s0 === "S");
       if (!got) return undefined;
       // 둘레: 내용물 경계 + 1칸 틈 + 울타리. 보도 쪽 변은 보도까지 그대로 둔다(입구가 길에 닿게).
@@ -337,15 +337,15 @@ export function fillLotUses(opts: {
     // 집 뒤 작은 숲·쉼터: 나무 1~2 그루(위치·높이를 흔들어 줄 맞춘 가로수처럼 안 보이게, QA 11c) + 벤치. 건물에서 1칸 띄운다.
     yard: (r0) => {
       const r = clearRect(r0);
-      if (r.h < 6 || r.w < 4) return undefined;
-      const n = r.w >= 11 && rng() < 0.6 ? 2 : 1;
+      if (r.h < 4 || r.w < 3) return undefined;
+      const n = r.w >= 9 && rng() < 0.6 ? 2 : 1;
       let got: Rect | undefined;
       for (let k = 0; k < n; k++) {
         const slot = Math.floor(r.w / n);
-        const tx = r.x + k * slot + Math.floor(rng() * Math.max(1, slot - 4 + 1)), ty = r.y + Math.floor(rng() * (r.h - 6 + 1));
-        if (put(`jp-prop-tree-${pick(["zelkova", "sakura", "ginkgo", "zelkova"])}`, tx, ty, true)) got = got ? { x: Math.min(got.x, tx), y: Math.min(got.y, ty), w: Math.max(got.x + got.w, tx + 4) - Math.min(got.x, tx), h: Math.max(got.y + got.h, ty + 6) - Math.min(got.y, ty) } : { x: tx, y: ty, w: 4, h: 6 };
+        const tx = r.x + k * slot + Math.floor(rng() * Math.max(1, slot - 3 + 1)), ty = r.y + Math.floor(rng() * (r.h - 4 + 1));
+        if (put(`jp-c-tree-${pick(["zelkova", "sakura", "ginkgo", "zelkova"])}`, tx, ty, true)) got = got ? { x: Math.min(got.x, tx), y: Math.min(got.y, ty), w: Math.max(got.x + got.w, tx + 3) - Math.min(got.x, tx), h: Math.max(got.y + got.h, ty + 4) - Math.min(got.y, ty) } : { x: tx, y: ty, w: 3, h: 4 };
       }
-      if (got && r.w >= 7 && rng() < 0.6) put("jp-prop-bench", got.x + got.w + 1 <= r.x + r.w - 2 ? got.x + got.w + 1 : got.x - 3, got.y + got.h - 1, true);
+      if (got && r.w >= 7 && rng() < 0.6) put("jp-c-bench", got.x + got.w + 1 <= r.x + r.w - 2 ? got.x + got.w + 1 : got.x - 3, got.y + got.h - 1, true);
       return got;
     },
     // 공사장: 보도를 보는 대지에만. 뒤에 현장 사무소, 둘레 철망 울타리(입구 2칸은 보도 쪽, QA 3a·5b) + 입구 옆 콘·바리케이드 + 게시판.
@@ -358,9 +358,9 @@ export function fillLotUses(opts: {
       const x0 = r.x + Math.floor(rng() * (r.w - w + 1)), y0 = s0 === "S" ? r.y + r.h - h : r.y;
       const cabinLeft = rng() < 0.5;
       const cabY = s0 === "S" ? y0 + 1 : y0 + h - 4;
-      if (!put("jp-lot-cabin", cabinLeft ? x0 + 1 : x0 + w - 4, cabY)) return undefined;
+      if (!put("jp-c-lot-cabin", cabinLeft ? x0 + 1 : x0 + w - 4, cabY)) return undefined;
       const gate = cabinLeft ? x0 + w - 4 : x0 + 2;
-      pack({ x: cabinLeft ? x0 + 5 : x0 + 1, y: y0 + 1, w: w - 6, h: h - 2 }, shuffle(["jp-keijiban", "jp-prop-barricade3", "jp-prop-cone"]), s0 === "S");
+      pack({ x: cabinLeft ? x0 + 5 : x0 + 1, y: y0 + 1, w: w - 6, h: h - 2 }, shuffle(["jp-c-keijiban", "jp-prop-barricade3", "jp-prop-cone"]), s0 === "S");
       const e = { x: x0, y: y0, w, h };
       edgeLine(ring(e, s0, gate), "jp-fence-mesh");
       return e;
@@ -368,28 +368,28 @@ export function fillLotUses(opts: {
     // 광장: 가운데 분수 또는 시계탑, 둘레에 화단·벤치, 가장자리에 매점.
     plaza: (r) => {
       const cx = r.x + Math.floor(r.w / 2), cy = r.y + Math.floor(r.h / 2);
-      const centre = r.w >= 7 && r.h >= 6 && rng() < 0.6 ? "jp-lot-fountain" : "jp-lot-clock";
+      const centre = r.w >= 7 && r.h >= 6 && rng() < 0.6 ? "jp-lot-fountain" : "jp-c-lot-clock";
       const ck = kits.get(centre)!;
       if (!put(centre, cx - Math.floor(ck.w / 2), cy - Math.floor(ck.h / 2))) return undefined;
       // 둘레 짜임은 광장마다 다르게(같은 「화단·시계·화단」 반복 금지, QA 3d·5c)
       const sets: [string, number, number][][] = [
-        [["jp-lot-planter", -ck.w - 1, 0], ["jp-lot-planter", ck.w + 1, 0], ["jp-prop-bench", -1, ck.h + 1]],
-        [["jp-prop-bench", -3, ck.h - 1], ["jp-prop-bench", ck.w + 1, ck.h - 1], ["jp-lot-planter", 0, -3]],
-        [["jp-lot-planter", -3, ck.h - 2], ["jp-prop-bench", ck.w + 1, ck.h - 1]],
+        [["jp-c-lot-planter", -ck.w - 1, 0], ["jp-c-lot-planter", ck.w + 1, 0], ["jp-c-bench", -1, ck.h + 1]],
+        [["jp-c-bench", -3, ck.h - 1], ["jp-c-bench", ck.w + 1, ck.h - 1], ["jp-c-lot-planter", 0, -3]],
+        [["jp-c-lot-planter", -3, ck.h - 2], ["jp-c-bench", ck.w + 1, ck.h - 1]],
       ];
       for (const [id, dx, dy] of sets[nextVariant("plaza", sets.length)]!) put(id, cx - Math.floor(ck.w / 2) + dx, cy - Math.floor(ck.h / 2) + dy, true);
       if (r.w >= 10 && rng() < 0.7) pack({ x: r.x, y: r.y, w: r.w, h: r.h }, ["jp-lot-kiosk"], rng() < 0.5);
       return { x: r.x, y: r.y, w: r.w, h: r.h };
     },
     // 쓰레기 집하장: 철망 상자 + 게시판(주택가 골목 앞).
-    garbage: (r) => pack(r, ["jp-gomi-box", "jp-keijiban"], true),
+    garbage: (r) => pack(r, ["jp-c-gomi-box", "jp-c-keijiban"], true),
     // 골목 틈(폭 2~3): 땅 높이(틈의 아래 다섯 줄)에만, 둘까지. 앞(보도 쪽)이면 자판기·자전거 한 대·쓰레기 망 중 둘(순서·구성은 틈마다 다르게, QA 3b·3c·7e·11d).
     nook: (r) => {
       const fr = front(r);
-      const vend = pick(["jp-prop-vending-aka", "jp-prop-vending-sora", "jp-prop-vending-midori"]);
+      const vend = pick(["jp-c-vending-aka", "jp-c-vending-sora", "jp-c-vending-midori"]);
       const pool = fr
-        ? [vend, pick(["jp-prop-bike-sora", "jp-prop-bike-aka"]), opts.style === "residential" ? "jp-gomi-box" : "jp-prop-garbage-net", "jp-ac-unit"]
-        : ["jp-ac-unit", "jp-propane"];
+        ? [vend, pick(["jp-c-bike-sora", "jp-c-bike-aka"]), opts.style === "residential" ? "jp-c-gomi-box" : "jp-prop-garbage-net", "jp-c-ac-unit"]
+        : ["jp-c-ac-unit", "jp-c-propane"];
       const ids = shuffle(pool).slice(0, fr && r.h >= 8 && rng() < 0.4 ? 3 : 2);
       // 골목 틈은 양옆(또는 한옆)이 건물 벽인 줄까지만 — 건물 발 아래 보도 줄은 틈이 아니다. 보도 소품(자전거)을 빼고 짜면
       // 빈 보도가 틈의 아래로 이어져 실외기·가스통이 보도 한가운데에 섰다(마왕 편의점 2026-10-30 「보도 한가운데 잡동사니」).
@@ -410,7 +410,7 @@ export function fillLotUses(opts: {
         if (behind * 2 < r0.w) return undefined;                          // 지붕 바로 뒤 띠만 — 너른 빈터 한가운데에 실외기가 뜨지 않게
         const r = clearRect(r0);
         if (r.h < 1 || r.w < 3) return undefined;
-        const pool = opts.style === "residential" ? ["jp-monohoshi", "jp-pots", "jp-ac-unit", "jp-propane"] : ["jp-ac-unit", "jp-propane", "jp-pots", "jp-prop-garbage-net"];
+        const pool = opts.style === "residential" ? ["jp-c-monohoshi", "jp-pots", "jp-c-ac-unit", "jp-c-propane"] : ["jp-c-ac-unit", "jp-c-propane", "jp-pots", "jp-prop-garbage-net"];
         let bx0 = Infinity, bx1 = -Infinity;
         for (let x = r.x + Math.floor(rng() * 3); x < r.x + r.w; ) {
           const id = pick(pool), k = kits.get(id);
@@ -423,7 +423,7 @@ export function fillLotUses(opts: {
       }
       const r = r0;
       // 길을 보는 납작한 띠: 화분·자전거·벤치를 5~7칸 간격으로(줄 맞춘 리듬, 빽빽하지 않게)
-      const pool = opts.style === "residential" ? ["jp-pots", "jp-prop-planter", "jp-prop-bike-cluster", "jp-pots"] : ["jp-prop-planter", "jp-prop-bike-cluster", "jp-prop-vending-sora", "jp-prop-planter", "jp-prop-bench"];
+      const pool = opts.style === "residential" ? ["jp-pots", "jp-prop-planter", "jp-prop-bike-cluster", "jp-pots"] : ["jp-prop-planter", "jp-prop-bike-cluster", "jp-c-vending-sora", "jp-prop-planter", "jp-c-bench"];
       const y = front(r) ? r.y + r.h - 1 : r.y;
       let bx0 = Infinity, bx1 = -Infinity;
       for (let x = r.x + 1 + Math.floor(rng() * 3); x < r.x + r.w - 1; ) {

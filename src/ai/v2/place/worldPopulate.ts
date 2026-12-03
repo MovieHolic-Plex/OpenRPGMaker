@@ -47,7 +47,7 @@ export function populateWorldPlace(run: BuildRun, mapId: string, entrance: { rea
   if (backdrop.gap) onGap?.(backdrop.gap);
   const themed = themeFieldTroops(run.ctx.project, mapId);
   for (const gap of themed.gaps) onGap?.(gap);
-  const troops = themed.troopIds.length ? themed.troopIds : pickFittedTroops(run.ctx.project, undefined).field;
+  const troops = themed.troopIds.length ? themed.troopIds : pickFittedTroops(run.ctx.project, undefined, map0).field;
   const want = foeCount(map0.width * map0.height);
   let foes = 0;
   for (let n = 1; n <= want && troops.length && !noFoes; n++) {

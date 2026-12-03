@@ -37,7 +37,7 @@
 | 진행 줄 | — | 「◌ 동작 · 맵 · N단계 \| ● 다른 맵 … +N ■」. 항목 → 작업 팝오버, +N → 작업 목록, ■ → 모두 멈춤. 끝난 일만 남으면 6초 뒤 숨는다 |
 | 지도 위 작업 표시 | 「#1 이름 · 동작 ▾」 머리띠 | 「◌ 동작」 한 조각이 점선 상자 위에 뜬다(번호·이름·▾ 는 DOM 에만, 누르면 같은 팝오버) |
 | 이벤트 표시(칠하는 레이어) | Ⓔ 원 배지 | 작은 호박색 점(`editSceneEventMarkers.createEventBadgeMarker`). 무엇인지는 마우스 말풍선, 그림은 이벤트 레이어 |
-| 포털 「⇢ 목적지」 배지 | 모든 레이어 | 이벤트 레이어에서만(`canvasPortalBadges` `data-edit-layer`). 맵 이동은 맵 이름 메뉴 「맵 바꾸기」 |
+| 포털 「⇢ 목적지」 배지 | 모든 레이어 | 이벤트 레이어에서만(`canvasPortalBadges` `data-edit-layer`). 팬·줌 시 DOM 재생성 없이 같은 프레임에 `translate3d` 동기 갱신(화면 픽셀 정밀도). 끄기/켜기(`editorState.showPortalBadges` · `oprn:canvas-portal-badges-shown`): 이벤트 패널 머리줄 `event-portal-badges-toggle`, 맵 이름 메뉴 `menu-map-portal-badges`, ⌘K `canvas-portal-badges-toggle` |
 
 - 계약: `test/canvasCommandBar.test.ts`(바 순서·보내기·꽂힘·「선택한 W×H」·진행 줄), `test/editorPanelsSuite22.test.ts`(알약: 되돌리기·다시 실행),
   `test/studioBarActions.test.ts`(톱바 조수는 DOM 에만). e2e 는 조수 입구를 `canvas-command-open-assistant` 로 연다.

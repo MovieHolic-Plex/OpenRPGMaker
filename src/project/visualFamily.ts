@@ -20,7 +20,7 @@ export const FACE_FAMILY_LABELS: Readonly<Record<FaceFamilyId, string>> = {
   other: "기타 번들 얼굴",
 };
 
-const CREATURE_FACE_STEM = /^(?:monster-|people2-(?:dog|cat|rooster|sheep|cow|horse|tiger|lion)-|wz-cre-)/u;
+const CREATURE_FACE_STEM = /^(?:monster-|people2-(?:dog|cat|rooster|sheep|cow|horse|tiger|lion)-|wz-cre-|ud-|ub-|veh-|mon-|rtp-animal-)/u;
 /** `generated-faceset-missing-people-NN` 중 사람이 아닌 칸(하피·기계 병사·마족·고양이). */
 const GENERATED_PEOPLE_CREATURE_CELLS: ReadonlySet<string> = new Set(["11", "12", "13", "15"]);
 /** `generated-faceset-missing-wizarding*` 중 사람이 아닌 작은 생물 5칸(부엉이 3종·맨드레이크·초콜릿 개구리). */
@@ -58,6 +58,9 @@ export function faceFamilyOf(project: VisualFamilyContext | undefined, resourceI
   }
   if (/^generated-faceset-missing-scarloxy-people\d+-(\d+)$/u.test(id)) {
     return "scarloxy-face";
+  }
+  if (/^generated-faceset-missing-undead(?:-boss)?\d+-(\d+)$/u.test(id)) {
+    return "fantasy-creature-face";
   }
   match = /^easyrpg-faceset-(actor1|actor2|people1|people2|monster)-(\d+)$/u.exec(id);
   if (match) {

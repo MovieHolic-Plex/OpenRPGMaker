@@ -100,6 +100,7 @@ interface DragOrigin { readonly text: string; readonly mapId: string; readonly r
 interface ExplicitDragOrigin { readonly mapId: string; readonly region: PresenceRegion }
 const dragOrigins: DragOrigin[] = [];
 const pinnedForegroundOrigins = new Map<string, ExplicitDragOrigin>();
+const pinnedForegroundMapIds = new Map<string, string>();
 const DRAG_ORIGIN_TTL_MS = 30 * 60_000;
 
 function activeForegroundDragOrigin(board: TeamBoardState | null): ExplicitDragOrigin | undefined {
@@ -117,6 +118,22 @@ function activeForegroundDragOrigin(board: TeamBoardState | null): ExplicitDragO
     return pinned;
   }
   return traceId ? pinnedForegroundOrigins.get(traceId) : undefined;
+}
+
+function activeForegroundMapId(board: TeamBoardState | null): string | undefined {
+  const runningFg = mapRunQueue().tickets().find((t) => t.foreground && t.status === "running");
+  const traceId = board?.trace?.id;
+  if (runningFg && runningFg.mapKey !== "__project__") {
+    if (traceId) {
+      pinnedForegroundMapIds.set(traceId, runningFg.mapKey);
+      if (pinnedForegroundMapIds.size > 20) {
+        const oldest = pinnedForegroundMapIds.keys().next().value;
+        if (oldest !== undefined) pinnedForegroundMapIds.delete(oldest);
+      }
+    }
+    return runningFg.mapKey;
+  }
+  return traceId ? pinnedForegroundMapIds.get(traceId) : undefined;
 }
 
 /**
@@ -152,14 +169,15 @@ function dragOriginFor(board: TeamBoardState): DragOrigin | undefined {
   return undefined;
 }
 
-export function derivePresences(board: TeamBoardState | null, explicitOrigin?: ExplicitDragOrigin): readonly Presence[] {
+export function derivePresences(board: TeamBoardState | null, explicitOrigin?: ExplicitDragOrigin, fallbackMapId?: string): readonly Presence[] {
   if (!board || board.phase === "버림") return [];
   const origin = explicitOrigin ?? dragOriginFor(board);
   if (board.agents.length === 0) {
     // 에이전트 행이 생기기 전의 준비 구간 — 비어 보이지 않게 하나는 그려 준다.
     // 드래그로 시킨 일이면 준비 구간부터 드래그 자리에 이름표가 붙게 origin 을 싣는다.
     if (board.phase !== "준비" && board.phase !== "실행 중") return [];
-    const where = origin ? mapNameOf(origin.mapId) : { mapId: null, mapName: null };
+    const targetMapId = origin?.mapId ?? fallbackMapId;
+    const where = targetMapId ? mapNameOf(targetMapId) : { mapId: null, mapName: null };
     return [{ id: "run", source: "chat", name: "조수", readsOnly: false, no: 0, tone: 0, state: "working",
       mapId: where.mapId, mapName: where.mapName,
       ...(origin ? { drag: true, region: origin.region } : {}),
@@ -169,6 +187,7 @@ export function derivePresences(board: TeamBoardState | null, explicitOrigin?: E
     const observation = teamObservation(agent, board.trace);
     const state = stateOf(agent, board);
     const dragged = origin !== undefined && agent.role !== "reviewer";
+    const fallback = !dragged && !agent.mapId && board.mode === "single" && fallbackMapId ? mapNameOf(fallbackMapId) : null;
     return {
       id: agent.agentId,
       source: "chat",
@@ -177,8 +196,8 @@ export function derivePresences(board: TeamBoardState | null, explicitOrigin?: E
       no: 0,
       tone: index % 4,
       state,
-      mapId: dragged ? origin.mapId : agent.mapId,
-      mapName: agent.mapName,
+      mapId: dragged ? origin.mapId : (agent.mapId ?? fallback?.mapId ?? null),
+      mapName: agent.mapName ?? fallback?.mapName ?? null,
       ...(dragged ? { drag: true, region: origin.region } : {}),
       task: agent.task,
       action: actionOf(state, observation.action, board),
@@ -386,8 +405,33 @@ function samePresence(a: Presence, b: Presence): boolean {
  * 왜(2026-10-16 실측, 합성 스트림 N=10~20): 조각 이벤트 대부분은 이름·상태·한 줄 동작이 그대로인데도 구독자 일곱 곳(이름표·상태 줄·받은함·레일·…)이
  * 매번 새 배열을 받아 비교·재그리기를 돌았다. 바뀐 일만 새 객체가 되면 구독자는 `===` 로 거르고, 아무것도 안 바뀐 이벤트는 여기서 끝난다.
  */
+function pendingForegroundPresence(): Presence | null {
+  if (boardPresences.length > 0) return null;
+  const ticket = mapRunQueue().tickets().find((t) => t.foreground && t.status === "running");
+  if (!ticket) return null;
+  const where = mapNameOf(ticket.mapKey);
+  return {
+    id: "run",
+    source: "chat",
+    name: "조수",
+    readsOnly: false,
+    no: 0,
+    tone: 0,
+    state: "working",
+    mapId: where.mapId,
+    mapName: where.mapName,
+    ...(ticket.region ? { region: ticket.region, drag: true as const } : {}),
+    task: ticket.label,
+    action: "생각 중",
+    steps: 0,
+    startedAt: ticket.startedAt ?? undefined,
+    recent: [],
+  };
+}
+
 function publish(): void {
-  const chat = boardPresences;
+  const pendingFg = pendingForegroundPresence();
+  const chat = pendingFg ? [pendingFg] : boardPresences;
   const background = backgroundPresences();
   const regions = [...regionPresences.values()];
   // 색은 번호에서 나온다(aiJobNumbers) — 지도의 파란 상자 = 상태 줄의 파란 칩 = 작업 목록의 파란 번호. 일이 끝나도 다른 일의 색이 밀리지 않는다.
@@ -442,12 +486,12 @@ export function subscribeAiPresence(listener: Listener): () => void {
     const win = typeof window !== "undefined" ? window : null;
     win?.addEventListener(REGION_TASK_STATUS_EVENT, onRegionStatus);
     const offBoard = subscribeTeamActivity(board => {
-      boardPresences = derivePresences(board, activeForegroundDragOrigin(board));
+      boardPresences = derivePresences(board, activeForegroundDragOrigin(board), activeForegroundMapId(board));
       publish();
     });
     const offQueue = mapRunQueue().subscribe(() => {
       const board = currentTeamActivity();
-      boardPresences = derivePresences(board, activeForegroundDragOrigin(board));
+      boardPresences = derivePresences(board, activeForegroundDragOrigin(board), activeForegroundMapId(board));
       publish();
     });
     unsubscribeBoard = () => {
@@ -467,6 +511,7 @@ export function subscribeAiPresence(listener: Listener): () => void {
       regionPresences.clear();
       backgroundBoards.clear();
       pinnedForegroundOrigins.clear();
+      pinnedForegroundMapIds.clear();
       dismissed.clear();
       current = [];
     }

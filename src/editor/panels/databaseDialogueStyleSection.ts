@@ -150,9 +150,24 @@ function dialogueTextSettings(
     });
     refresh({ dialogueContainer: next });
   });
+  const portraitStyle = el("select", { dataset: { testid: "db-system-portrait-style" } }) as HTMLSelectElement;
+  portraitStyle.append(
+    el("option", { text: "144px 고밀도 도트 (추천 · 기본)", attrs: { value: "pixel-hd" } }),
+    el("option", { text: "256px Smooth 일러스트", attrs: { value: "smooth" } }),
+  );
+  portraitStyle.value = system.portraitStyle === "smooth" ? "smooth" : "pixel-hd";
+  portraitStyle.addEventListener("change", () => {
+    const next = portraitStyle.value === "smooth" ? "smooth" : undefined;
+    deps.updateSystem((draft) => {
+      if (next) draft.system.portraitStyle = next;
+      else delete draft.system.portraitStyle;
+    });
+    refresh({ portraitStyle: next });
+  });
   return deps.fieldset("대사 글자", [
-    deps.help("대사창 글꼴은 편집기 글꼴과 따로입니다. 말풍선 방식을 고르면 캐릭터 대사 전체가 머리 위 말풍선으로 통일되며(긴 문장은 말풍선 안에서 쪽 넘김), 내레이션·표지판·시스템 안내만 하단 상자를 씁니다."),
+    deps.help("대사창 글꼴은 편집기 글꼴과 따로입니다. 초상화 화풍을 바꾸면 공용 흉상·전신과 AI 기본 생성이 144px 고밀도 도트 또는 256px Smooth 일러스트로 일괄 전환됩니다."),
     field("기본 대화 방식", container),
+    field("초상화 화풍", portraitStyle),
     field("대화창 글꼴", font),
     numberField(
       "기본 말 빠르기 (배)",

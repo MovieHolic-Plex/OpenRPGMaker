@@ -17,6 +17,7 @@ import type { Project } from "@/project/types";
 import type { PiAssistantV2Env } from "../shared/env";
 import { V2_TOOL_EN, type ToolTextEn } from "./toolTextEn";
 import { classifyRequest, describeIntent } from "../request/intent";
+import { declaredKitTools } from "../request/toolGroups";
 import { resolveOpeningPolicy } from "../request/openingPolicy";
 import { PLACE_BUILD_VERBS } from "../prompt/placeSpecs";
 import { composedWorldFor, gameVariation, worldForRequest } from "../request/world";
@@ -34,9 +35,12 @@ export const V2_UP_FRONT: ReadonlySet<string> = new Set([
   "list_npc_graphics", "list_resources", "list_spatial_designs", "stamp_object", "find_empty_ground", "furnish_outdoor_area",
   "move_event", "remove_event", "patch_event_page", "add_event_page", "upsert_event", "run_scene_test",
   "create_transfer_pair", "place_chest", "declare_story_flag", "set_start_position", "set_field_hud",
-  "simulate_battle", "upsert_actor", "upsert_troop", "set_encounter_table", "place_field_enemy", "define_ending", "set_project_settings",
-  "compose_opening", "set_opening", "edit_opening", "list_opening_media", "author_opening_stage", "create_opening_animatic_shot", "place_opening_background", "place_opening_charset_actor",
+  "simulate_battle", "upsert_actor", "generate_character_appearance", "upsert_troop", "set_encounter_table", "place_field_enemy", "define_ending", "set_project_settings",
+  "recommend_opening_engine", "compose_3d_opening", "compose_opening", "set_opening", "edit_opening", "list_opening_media", "author_opening_stage", "create_opening_animatic_shot", "place_opening_background", "place_opening_charset_actor",
   "inspect_opening_timeline", "set_opening_caption", "author_forest_route",
+  // 지형 감사·복구·오토타일 다듬기 + 1:1 평지 격자 언덕·절벽·돌계단·지형 도구(kits:['terrain'] 선언 시 즉시 상단에 노출 — 미선언 게임 요청에는 실리지 않는다).
+  "audit_terrain", "repair_terrain", "polish_terrain",
+  "sculpt_relief", "design_terrain", "place_terrain_ramp", "lay_terrain_road", "read_relief", "check_relief", "inspect_terrain", "check_terrain_access", "place_terrain_house",
   // TypeScript 이벤트 스크립트(2026-10-31, 새 도구라 기록 없음) — 로직 낱말(SCRIPT_TIER)이 맞는 요청에서만 처음부터 싣는다.
   // 쓰기 둘만 싣는다(2026-10-31 A/B: get_script_api·check_script·dry_run_script 를 처음부터 실으니 쓰기 앞뒤로 매번 불러 왕복이 늘었다).
   // author_script/edit_script 가 컴파일·예시 실행을 한 번에 돌려주고, API 요약은 SCRIPT_TIER 카드에 있다. 나머지는 이름 호출·load_tools 로.
@@ -50,7 +54,7 @@ export const V2_UP_FRONT: ReadonlySet<string> = new Set([
  */
 const WHOLE_GAME_LATER: ReadonlySet<string> = new Set([
   "edit_place", "make_place", "set_project_settings", "upsert_event", "set_opening", "upsert_actor",
-  "add_scene", "draw_object", "place_object", "dungeon_parts", "set_start_position", "place_chest", "furnish_outdoor_area",
+  "add_scene", "place_object", "dungeon_parts", "set_start_position", "place_chest", "furnish_outdoor_area",
   "create_opening_animatic_shot", "place_opening_background", "place_opening_charset_actor",
 ]);
 /** 게임 하나 요청에는 요청 묶음 밖이라도 처음부터 싣는다 — list_endings 는 잇는 턴 10번에 10번 불렸다(167자). */
@@ -67,7 +71,7 @@ const WHOLE_GAME_FIRST_BUILD: ReadonlySet<string> = new Set(["set_world_canon"])
  */
 const WHOLE_GAME_REPAIR: ReadonlySet<string> = new Set([
   "todo", "ask_user", "get_event", "find_events", "inspect", "find_switch_usage", "get_story_state", "get_database_records", "read_npc_layout", "run_scene_test", "list_endings",
-  "patch_event_page", "move_event", "remove_event", "restore_event", "declare_story_flag", "set_objective", "set_field_hud", "define_ending", "generate_art",
+  "patch_event_page", "move_event", "remove_event", "restore_event", "declare_story_flag", "set_objective", "set_field_hud", "define_ending", "generate_art", "generate_character_appearance",
   "stamp_object", "find_empty_ground", "list_resources", "list_spatial_designs",
 ]);
 /** 청사진의 단계마다 지은 이벤트가 적혀 있나(GameBlueprintStep.built — build_blueprint_path 가 적는다). 하나라도 비면 아직 짓는 턴이다. */
@@ -159,7 +163,14 @@ function collapseRepeats(tool: PiToolShape, seen: ShapeIndex, register = true): 
       if (first && !collapse) return { ...(strip(node) as Obj), description: `Same shape as ${first} (see the field notes there)` };
       if (first) {
         const ref = `Same shape as ${first}${typeof node.description === "string" && !HANGUL.test(node.description) ? ` — ${node.description}` : ""}`;
-        if (node.type === "array") return { type: "array", items: { type: "object", additionalProperties: true }, description: ref };
+        if (node.type === "array") {
+          const items = isObj(node.items) && (node.items.type === "object" || node.items.properties)
+            ? { type: "object", additionalProperties: true }
+            : isObj(node.items) && typeof node.items.type === "string"
+              ? { type: node.items.type }
+              : {};
+          return { type: "array", items, description: ref };
+        }
         if (node.type === "object" || node.properties) return { type: "object", additionalProperties: true, description: ref };
         if (node.type === "string") return { type: "string", description: ref };
         return { description: ref };
@@ -193,7 +204,7 @@ export interface V2ToolExposure {
 const gloss = (tool: PiToolShape): string => {
   const d = V2_TOOL_EN[tool.name]?.d ?? tool.description;
   const first = d.split(/(?<=[.!?])\s|[(—:;]/u)[0]!.trim().replace(/[.]$/u, "");
-  return first.length > 64 ? `${first.slice(0, 62)}…` : first;
+  return first.length > 44 ? `${first.slice(0, 42)}…` : first;
 };
 
 /** 실은 도구 하나를 짧게(이름·설명·필수 칸·칸 이름) — load_tools 결과 글. 전체 스키마는 다음 호출의 도구 목록에 있다. */
@@ -222,17 +233,21 @@ export const loadedSchema = (tool: PiToolShape): string => `- ${tool.name}: ${to
 /** 버들항 칩셋으로만 짓는 도구 — 구성기 세계의 게임에는 싣지 않는다. */
 const BEODEUL_ONLY_TOOLS: ReadonlySet<string> = new Set(["author_forest_route"]);
 
-/** 작은 일의 처음 싣는 도구 글자 상한 — load_tools 설명(약 5천 자)을 더해 4만 자 안에 든다. */
-const SMALL_TOOL_CHARS = 34_000;
-const FAST_REGION_TOOL_CHARS = 58_000;
+/** 작은 일의 처음 싣는 도구 글자 상한 — load_tools 설명(약 6.5천 자)을 더해 4만 자 안에 든다. */
+const SMALL_TOOL_CHARS = 32_500;
+const FAST_REGION_TOOL_CHARS = 72_000;
 const REGION_RECIPE_UP_FRONT: readonly string[] = [
-  "build_region_place", "set_shop_stock", "build_hand_interior_room", "list_spatial_designs", "stamp_object",
-  "place_npc", "add_people", "get_database_records", "inspect", "ask_user",
+  "build_region_place", "create_transfer_pair", "set_shop_stock", "build_hand_interior_room", "list_spatial_designs", "stamp_object",
+  "tile_erase", "show_map_region", "place_npc", "add_people", "get_database_records", "inspect", "ask_user",
 ];
 const REGION_DIRECT_UP_FRONT: readonly string[] = [
-  "fill_region_wfc", "list_spatial_designs", "stamp_object", "find_empty_ground", "furnish_outdoor_area", "lay_beodeul_grass",
-  "fill_region", "tile_erase", "list_tileset_references", "read_tileset_reference",
-  "place_npc", "add_people", "add_event", "upsert_event", "get_database_records", "list_npc_graphics", "inspect", "ask_user",
+  "audit_terrain", "repair_terrain", "polish_terrain", "sculpt_relief", "lay_terrain_road", "place_terrain_ramp", "check_terrain_access",
+  "list_spatial_designs", "stamp_object", "tile_erase", "show_map_region", "find_empty_ground", "furnish_outdoor_area",
+  "sculpt_relief", "place_terrain_ramp", "lay_terrain_road", "design_terrain", "read_relief", "check_relief", "inspect_terrain",
+  "read_tileset_reference", "lay_beodeul_grass", "place_props", "paint_road", "paint_tiles", "set_tile_passability", "fill_region", "fill_region_wfc", "create_transfer_pair",
+  "find_events", "upsert_event", "remove_event", "store_search", "store_install",
+  "move_object", "dress_room", "place_npc", "add_people", "add_event",
+  "list_tileset_references", "read_tileset_reference", "get_database_records", "list_npc_graphics", "inspect", "ask_user",
 ];
 function parseArchetypeRecommendedTools(task: string): string[] {
   const m = /\(권장 도구:\s*([^)\n]+)\)/u.exec(task);
@@ -325,12 +340,14 @@ export function exposeV2Tools(env: PiAssistantV2Env, allTools: readonly PiToolSh
   // 변주 카드의 구조 축이 이름 댄 도구(decks.ts AxisOption.tools)도 짓는 턴에 처음부터 싣는다 — 카드가 «이 도구로 지어라» 라고 하는데 목록에 없으면 모델이 찾지 않는다
   // (2026-11-26 variant-remeasure 호러: «낮과 밤 두 번» 판이 configure_time_system 을 한 번도 싣지 않았다).
   const structureTools = new Set(intent.wholeGame && !repairTurn ? gameVariation(env.ctx.project, env.request.projectKey ? String(env.request.projectKey) : undefined, task).variation?.structure?.tools ?? [] : []);
+  // declare_turn 으로 명시 선언한 킷(FALLEN_TIERS 비-whole 킷 · STORE_TIERS · audio · terrain · dress) 도구는 V2_UP_FRONT 밖이어도 바로 실린다.
+  const explicitKitSet = new Set(declaredKitTools(intent.tools, intent.audio));
   const pinned = (name: string) => intent.wholeGame && (WHOLE_GAME_ALWAYS.has(name) || structureTools.has(name) || (repairTurn ? WHOLE_GAME_REPAIR.has(name) : WHOLE_GAME_FIRST_BUILD.has(name)));
   const unwanted = (name: string) => DECLARED_VERBS.has(name) && !declaredVerbWanted(name, intent, env.ctx.project, env.request.projectKey ? String(env.request.projectKey) : undefined, task, lean, openingPolicy.allowGeneratedOpeningCg);
   // declare_turn 은 늘 처음부터 — 첫 호출이다.
   const isLazy = (t: PiToolShape) => t.name === "declare_turn" ? false : hideForOpeningPolicy(t.name) || unwanted(t.name) || !!options.later?.has(t.name) ? true : small ? !small.has(t.name) : pinned(t.name) ? false : later(t.name) || (placeLazy && PLACE_BUILD_VERBS.has(t.name))
-    // v1 도구는 늘 V2_UP_FRONT ∩ 이 요청 묶음만 처음부터 싣는다 — 도구는 선언 전에 다 지어지고(verbs.ts), 나머지는 load_tools·이름 호출·선언 뒤 싣기(turn/declare.ts)로 온다.
-    || (!!getTool(t.name) && (!V2_UP_FRONT.has(t.name) || !offeredSet.has(t.name)));
+    // v1 도구는 V2_UP_FRONT 또는 명시 선언 킷 ∩ 이 요청 묶음만 처음부터 싣는다 — 나머지는 load_tools·이름 호출·선언 뒤 싣기(turn/declare.ts)로 온다.
+    || (!!getTool(t.name) && ((!V2_UP_FRONT.has(t.name) && !explicitKitSet.has(t.name)) || !offeredSet.has(t.name)));
   const seen: ShapeIndex = new Map();
   const upFront = tools.filter((t) => !isLazy(t)).map((t) => collapseRepeats(englishToolCopy(t, true), seen));
   const lazy = new Map<string, PiToolShape>();
@@ -372,6 +389,24 @@ export function exposeV2Tools(env: PiAssistantV2Env, allTools: readonly PiToolSh
         unknown.length ? `Unknown tool name(s): ${unknown.join(", ")}. Loadable names: ${[...lazy.keys()].filter((n) => !loaded.has(n)).join(", ")}.` : "",
       ].filter(Boolean);
       const summary = lines.join("\n") || "Nothing to load — pass names:[…] from the lists in this tool's description.";
+      try {
+        env.emit({
+          type: "execution_status",
+          name: "v2.flow.load_tools",
+          ok: unknown.length === 0,
+          at: Date.now(),
+          summary: `[load_tools] loaded=${got.length} already=${already.length} unknown=${unknown.length}`,
+          data: {
+            stage: "load_tools",
+            where: "src/ai/v2/tools/toolExposure.ts#loadTools.execute",
+            decision: unknown.length ? "partial_or_unknown" : "loaded",
+            inputs: { requested: names, lazyToolsVia: env.lazyToolsVia ?? "declareTool" },
+            effect: { loaded: got.map((t) => t.name), already, unknown },
+          },
+        });
+      } catch {
+        // 흐름 로그 발행 실패로 성공한 load_tools 결과를 깨뜨리지 않는다.
+      }
       return { content: [{ type: "text", text: JSON.stringify({ ok: got.length > 0 || already.length > 0, summary }) }], details: { ok: got.length > 0 || already.length > 0, summary } } as Awaited<ReturnType<PiToolShape["execute"]>>;
     },
   } as PiToolShape;
@@ -385,7 +420,7 @@ export function exposeV2Tools(env: PiAssistantV2Env, allTools: readonly PiToolSh
 /** 묶음 밖 도구 이름 — 자료집 도구를 맨 앞에(이름만, 묶음 이름표는 처음 싣는 글자를 먹어 뺐다). */
 function loadableByDomain(names: readonly string[]): string {
   const db = (name: string) => (getTool(name)?.domains ?? []).includes("database");
-  return [...names.filter(db), ...names.filter((name) => !db(name))].join(", ");
+  return [...names.filter(db), ...names.filter((name) => !db(name))].join(",");
 }
 
 /** 없는 도구 이름을 부른 호출에 돌려줄 영어 글(실행기가 v2 에서 «tool not found» 대신 쓴다). */

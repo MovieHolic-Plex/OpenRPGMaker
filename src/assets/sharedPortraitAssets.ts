@@ -114,44 +114,44 @@ const modernPortraits = MODERN_PORTRAIT_SETS.flatMap((set) => {
  * 한 게임의 캐스트를 위해 같은 경로(portraits2 시트 → 정리)로 새로 그린 흉상 세트. 대사 표정 5개·흉상만.
  * 폴른 스타 심문관 발렌(2026-10-25, scripts/content/portraits/fallen_valen.py → cast-portrait 하네스 눈가림 검수 통과).
  */
-export const CAST_PORTRAIT_SETS: readonly { readonly stem: string; readonly name: string }[] = [
+export const CAST_PORTRAIT_SETS: readonly { readonly stem: string; readonly name: string; readonly hasFull?: boolean }[] = [
   { stem: "fs-inquisitor-valen", name: "심문관 · 푸른 장발 금테" },
-  { stem: "sc-blaze-ace", name: "열혈 에이스 카이" },
-  { stem: "sc-flora-botanist", name: "약초 원예사 플로라" },
-  { stem: "sc-volt-skater", name: "일렉트릭 보더 볼트" },
-  { stem: "sc-nurse-serena", name: "몬스터 치유사 세레나" },
-  { stem: "sc-bug-leo", name: "곤충채집 소년 레오" },
-  { stem: "sc-prof-cedar", name: "몬스터 생태박사 시더" },
-  { stem: "sc-frost-kimono", name: "설산 무녀 관장 유키" },
-  { stem: "sc-ruin-hiker", name: "고대유적 탐사가 바위" },
-  { stem: "sc-pyro-leader", name: "화염 관장 볼케이노" },
-  { stem: "sc-aqua-diver", name: "심해 관장 코랄" },
-  { stem: "sc-thunder-dj", name: "일렉트로 관장 비트" },
-  { stem: "sc-fighting-sensei", name: "격투 사범 강철" },
-  { stem: "sc-psychic-oracle", name: "점성술 관장 루나" },
-  { stem: "sc-steel-knight", name: "강철 관장 아이언" },
-  { stem: "sc-dragon-tamer", name: "드래곤 관장 드레이크" },
-  { stem: "sc-fairy-idol", name: "페어리 스타 리본" },
-  { stem: "sc-rival-silver", name: "냉혹한 라이벌 실버" },
-  { stem: "sc-rival-bianca", name: "명랑 라이벌 벨라" },
-  { stem: "sc-nebula-grunt-m", name: "네뷸라단 단원 남" },
-  { stem: "sc-nebula-grunt-f", name: "네뷸라단 단원 여" },
-  { stem: "sc-nebula-admin", name: "네뷸라단 간부 아레스" },
-  { stem: "sc-ranger-red", name: "몬스터 레인저 레온" },
-  { stem: "sc-biker-punk", name: "폭주 배틀러 스파크" },
-  { stem: "sc-hex-medium", name: "영계 영매사 미즈키" },
-  { stem: "sc-mart-clerk", name: "상점 점원 민트" },
-  { stem: "sc-breeder-hana", name: "몬스터 브리더 하나" },
-  { stem: "sc-chef-pierre", name: "배틀 카페 셰프 피에르" },
-  { stem: "sc-sailor-anchovy", name: "항구 선원 마린" },
-  { stem: "sc-gentleman-duke", name: "신사 수집가 아서" },
-  { stem: "sc-school-kid", name: "트레이너 스쿨 유나" },
-  { stem: "sc-archaeo-curator", name: "박물관 학예사 올리비아" },
-  { stem: "sc-officer-patrol", name: "마을 순찰경관 제니" },
+  { stem: "sc-blaze-ace", name: "열혈 에이스 카이", hasFull: true },
+  { stem: "sc-flora-botanist", name: "약초 원예사 플로라", hasFull: true },
+  { stem: "sc-volt-skater", name: "일렉트릭 보더 볼트", hasFull: true },
+  { stem: "sc-nurse-serena", name: "몬스터 치유사 세레나", hasFull: true },
+  { stem: "sc-bug-leo", name: "곤충채집 소년 레오", hasFull: true },
+  { stem: "sc-prof-cedar", name: "몬스터 생태박사 시더", hasFull: true },
+  { stem: "sc-frost-kimono", name: "설산 무녀 관장 유키", hasFull: true },
+  { stem: "sc-ruin-hiker", name: "고대유적 탐사가 바위", hasFull: true },
+  { stem: "sc-pyro-leader", name: "화염 관장 볼케이노", hasFull: true },
+  { stem: "sc-aqua-diver", name: "심해 관장 코랄", hasFull: true },
+  { stem: "sc-thunder-dj", name: "일렉트로 관장 비트", hasFull: true },
+  { stem: "sc-fighting-sensei", name: "격투 사범 강철", hasFull: true },
+  { stem: "sc-psychic-oracle", name: "점성술 관장 루나", hasFull: true },
+  { stem: "sc-steel-knight", name: "강철 관장 아이언", hasFull: true },
+  { stem: "sc-dragon-tamer", name: "드래곤 관장 드레이크", hasFull: true },
+  { stem: "sc-fairy-idol", name: "페어리 스타 리본", hasFull: true },
+  { stem: "sc-rival-silver", name: "냉혹한 라이벌 실버", hasFull: true },
+  { stem: "sc-rival-bianca", name: "명랑 라이벌 벨라", hasFull: true },
+  { stem: "sc-nebula-grunt-m", name: "네뷸라단 단원 남", hasFull: true },
+  { stem: "sc-nebula-grunt-f", name: "네뷸라단 단원 여", hasFull: true },
+  { stem: "sc-nebula-admin", name: "네뷸라단 간부 아레스", hasFull: true },
+  { stem: "sc-ranger-red", name: "몬스터 레인저 레온", hasFull: true },
+  { stem: "sc-biker-punk", name: "폭주 배틀러 스파크", hasFull: true },
+  { stem: "sc-hex-medium", name: "영계 영매사 미즈키", hasFull: true },
+  { stem: "sc-mart-clerk", name: "상점 점원 민트", hasFull: true },
+  { stem: "sc-breeder-hana", name: "몬스터 브리더 하나", hasFull: true },
+  { stem: "sc-chef-pierre", name: "배틀 카페 셰프 피에르", hasFull: true },
+  { stem: "sc-sailor-anchovy", name: "항구 선원 마린", hasFull: true },
+  { stem: "sc-gentleman-duke", name: "신사 수집가 아서", hasFull: true },
+  { stem: "sc-school-kid", name: "트레이너 스쿨 유나", hasFull: true },
+  { stem: "sc-archaeo-curator", name: "박물관 학예사 올리비아", hasFull: true },
+  { stem: "sc-officer-patrol", name: "마을 순찰경관 제니", hasFull: true },
 ];
 const castPortraits = CAST_PORTRAIT_SETS.flatMap((set) => {
   const setId = `shared-${set.stem}-expressions`;
-  return SHARED_PORTRAIT_DIALOGUE_EXPRESSIONS.map((expression) => ({
+  const busts = SHARED_PORTRAIT_DIALOGUE_EXPRESSIONS.map((expression) => ({
     id: sharedPortraitId(setId, "bust", expression),
     name: `${set.name} · ${MODE_LABELS.bust} ${SHARED_PORTRAIT_EXPRESSION_LABELS[expression]}`,
     path: `assets/shared/portraits/${set.stem}/bust-${expression}.png`,
@@ -160,6 +160,19 @@ const castPortraits = CAST_PORTRAIT_SETS.flatMap((set) => {
     expression,
     rendering: "pixel" as const,
   }));
+  if (!set.hasFull) return busts;
+  return [
+    ...busts,
+    {
+      id: sharedPortraitId(setId, "full", "base"),
+      name: `${set.name} · ${MODE_LABELS.full} ${SHARED_PORTRAIT_EXPRESSION_LABELS.base}`,
+      path: `assets/shared/portraits/${set.stem}/full-base.png`,
+      setId,
+      mode: "full" as const,
+      expression: "base" as const,
+      rendering: "pixel" as const,
+    },
+  ];
 });
 /**
  * FantasyPeople 칩셋(oprn-charset-fantasy-people1~)의 짝 흉상·전신 도트 초상(2026-11-29, 72px 흉상·144px 전신·24색 이진 알파).
@@ -529,6 +542,101 @@ export const PAIRED_CHARSET_PORTRAIT_SETS: readonly {
   { stem: "sc-astra-professor", name: "아스트라 천문박사", faceId: "generated-faceset-missing-scarloxy-people8-11" },
   { stem: "sc-astra-hero", name: "아스트라 주인공", faceId: "generated-faceset-missing-scarloxy-people8-12" },
   { stem: "sc-astra-nurse", name: "아스트라 센터 직원", faceId: "generated-faceset-missing-scarloxy-people8-13" },
+  { stem: "ud-1-0", name: "감염된 시민 좀비", faceId: "generated-faceset-missing-undead1-00" },
+  { stem: "ud-1-1", name: "감염된 여학생 좀비", faceId: "generated-faceset-missing-undead1-01" },
+  { stem: "ud-1-2", name: "감염된 직장인 좀비", faceId: "generated-faceset-missing-undead1-02" },
+  { stem: "ud-1-3", name: "감염된 경찰관 좀비", faceId: "generated-faceset-missing-undead1-03" },
+  { stem: "ud-1-4", name: "방호복 생물재해 좀비", faceId: "generated-faceset-missing-undead1-04" },
+  { stem: "ud-1-5", name: "폐병원 간호사 좀비", faceId: "generated-faceset-missing-undead1-05" },
+  { stem: "ud-1-6", name: "변이 거구 좀비", faceId: "generated-faceset-missing-undead1-06" },
+  { stem: "ud-1-7", name: "굶주린 구울 추적자", faceId: "generated-faceset-missing-undead1-07" },
+  { stem: "ud-2-0", name: "역병 걸린 마을 좀비", faceId: "generated-faceset-missing-undead1-08" },
+  { stem: "ud-2-1", name: "타락한 망자 기사", faceId: "generated-faceset-missing-undead1-09" },
+  { stem: "ud-2-2", name: "해골 보병 전사", faceId: "generated-faceset-missing-undead1-10" },
+  { stem: "ud-2-3", name: "해골 숲 사수", faceId: "generated-faceset-missing-undead1-11" },
+  { stem: "ud-2-4", name: "고대 사막 미라", faceId: "generated-faceset-missing-undead1-12" },
+  { stem: "ud-2-5", name: "부적 붙은 강시", faceId: "generated-faceset-missing-undead1-13" },
+  { stem: "ud-2-6", name: "통곡의 밴시 망령", faceId: "generated-faceset-missing-undead1-14" },
+  { stem: "ud-2-7", name: "기워 만든 누더기 골렘", faceId: "generated-faceset-missing-undead1-15" },
+  { stem: "rtp-actor3-5", name: "무도가", faceId: "generated-faceset-missing-people-10" },
+  { stem: "rtp-actor4-5", name: "금발 남성 갑옷 전사", faceId: "generated-faceset-missing-party-people-00" },
+  { stem: "rtp-people2-0", name: "중절모 신사", faceId: "generated-faceset-missing-party-people-01" },
+  { stem: "rtp-people2-4", name: "닌자 소녀", faceId: "generated-faceset-missing-people-00" },
+  { stem: "rtp-people4-0", name: "빵모자 아이", faceId: "generated-faceset-missing-party-people-02" },
+  { stem: "rtp-people4-1", name: "삐쭉머리 남자아이", faceId: "generated-faceset-missing-people-01" },
+  { stem: "rtp-people4-2", name: "이국적인 모자 청년", faceId: "generated-faceset-missing-people-02" },
+  { stem: "rtp-people4-3", name: "머리 장식 이국 여성", faceId: "generated-faceset-missing-people-03" },
+  { stem: "rtp-people4-4", name: "대머리 이국 주민", faceId: "generated-faceset-missing-people-04" },
+  { stem: "rtp-people4-5", name: "노란 전통옷 남성", faceId: "generated-faceset-missing-people-05" },
+  { stem: "rtp-people4-6", name: "터번 노인", faceId: "generated-faceset-missing-party-people-03" },
+  { stem: "rtp-people4-7", name: "터번 노파", faceId: "generated-faceset-missing-party-people-04" },
+  { stem: "rtp-people5-0", name: "청년 병사", faceId: "generated-faceset-missing-people-06" },
+  { stem: "rtp-people5-1", name: "어린 소녀", faceId: "generated-faceset-missing-party-people-05" },
+  { stem: "rtp-people5-2", name: "청년 전사", faceId: "generated-faceset-missing-people-07" },
+  { stem: "rtp-people5-3", name: "전통 의상 여성", faceId: "generated-faceset-missing-people-08" },
+  { stem: "rtp-people5-4", name: "난쟁이 병사", faceId: "generated-faceset-missing-people-09" },
+  { stem: "rtp-people5-5", name: "하녀", faceId: "generated-faceset-missing-party-people-06" },
+  { stem: "rtp-people5-6", name: "여관 주인", faceId: "generated-faceset-missing-party-people-07" },
+  { stem: "rtp-people5-7", name: "노학자", faceId: "generated-faceset-missing-party-people-08" },
+  { stem: "sc-legacy1-0", name: "초록 모자 트레이너 소년", faceId: "generated-faceset-missing-scarloxy-00" },
+  { stem: "sc-legacy1-1", name: "금발 소년", faceId: "generated-faceset-missing-scarloxy-01" },
+  { stem: "sc-legacy1-2", name: "초록 벙거지 소년", faceId: "generated-faceset-missing-scarloxy-02" },
+  { stem: "sc-legacy1-3", name: "보라 머리 소녀", faceId: "generated-faceset-missing-scarloxy-03" },
+  { stem: "sc-legacy1-4", name: "갈래머리 소녀", faceId: "generated-faceset-missing-scarloxy-04" },
+  { stem: "sc-legacy1-5", name: "보라 머리 소년", faceId: "generated-faceset-missing-scarloxy-05" },
+  { stem: "sc-legacy1-6", name: "밀짚모자 농부", faceId: "generated-faceset-missing-scarloxy-06" },
+  { stem: "sc-legacy1-7", name: "물 도장 보스", faceId: "generated-faceset-missing-scarloxy-07" },
+  { stem: "sc-legacy2-0", name: "불 도장 보스", faceId: "generated-faceset-missing-scarloxy-08" },
+  { stem: "sc-legacy2-1", name: "풀 도장 보스", faceId: "generated-faceset-missing-scarloxy-09" },
+  { stem: "rtp-animal-1", name: "갈색 고양이", faceId: "generated-faceset-missing-people-11" },
+  { stem: "mon-m2-4", name: "스톤 골렘", faceId: "easyrpg-faceset-monster-12" },
+  { stem: "mon-m2-5", name: "드레이크", faceId: "easyrpg-faceset-monster-13" },
+  { stem: "mon-m2-6", name: "악마", faceId: "easyrpg-faceset-monster-14" },
+  { stem: "mon-m2-7", name: "마왕", faceId: "easyrpg-faceset-monster-15" },
+  { stem: "mon-m3-0", name: "붉은 머리 하피", faceId: "generated-faceset-missing-people-12" },
+  { stem: "mon-m3-1", name: "해골 용", faceId: "generated-faceset-missing-party-monster1-00" },
+  { stem: "mon-m3-2", name: "검은 두건 괴물", faceId: "generated-faceset-missing-people-14" },
+  { stem: "mon-m3-3", name: "보라 갑옷 괴물", faceId: "generated-faceset-missing-people-15" },
+  { stem: "mon-m3-4", name: "갈색 원뿔 변신 괴물", faceId: "generated-faceset-missing-party-monster1-01" },
+  { stem: "mon-m3-5", name: "붉은 드래곤", faceId: "generated-faceset-missing-monster-01" },
+  { stem: "mon-m3-6", name: "붉은 변신 마법사", faceId: "generated-faceset-missing-party-monster1-02" },
+  { stem: "mon-m4-1", name: "버섯 요정", faceId: "generated-faceset-missing-party-monster1-05" },
+  { stem: "mon-m4-2", name: "갓파", faceId: "generated-faceset-missing-party-monster1-06" },
+  { stem: "mon-m4-3", name: "구미호", faceId: "generated-faceset-missing-party-monster1-07" },
+  { stem: "mon-m4-4", name: "너구리 둔갑사", faceId: "generated-faceset-missing-party-monster1-08" },
+  { stem: "mon-m4-6", name: "얼음 요정", faceId: "generated-faceset-missing-party-monster1-10" },
+  { stem: "mon-m5-0", name: "미믹", faceId: "generated-faceset-missing-monster-00" },
+  { stem: "mon-m5-1", name: "저주 갑옷", faceId: "generated-faceset-missing-party-monster1-12" },
+  { stem: "mon-m5-2", name: "초롱 귀신", faceId: "generated-faceset-missing-party-monster1-13" },
+  { stem: "mon-m5-4", name: "마도서 괴물", faceId: "generated-faceset-missing-party-monster1-15" },
+  { stem: "mon-m5-5", name: "허수아비 괴물", faceId: "generated-faceset-missing-party-monster2-00" },
+  { stem: "mon-m6-0", name: "예티", faceId: "generated-faceset-missing-party-monster2-02" },
+  { stem: "mon-m3-7", name: "보라 투구 마족", faceId: "generated-faceset-missing-party-monster1-03" },
+  { stem: "mon-m4-0", name: "트렌트", faceId: "generated-faceset-missing-party-monster1-04" },
+  { stem: "mon-m4-5", name: "이끼 골렘", faceId: "generated-faceset-missing-party-monster1-09" },
+  { stem: "mon-m4-7", name: "만드라고라", faceId: "generated-faceset-missing-party-monster1-11" },
+  { stem: "mon-m5-3", name: "저주 인형", faceId: "generated-faceset-missing-party-monster1-14" },
+  { stem: "mon-m5-6", name: "태엽 병정", faceId: "generated-faceset-missing-people-13" },
+  { stem: "mon-m5-7", name: "촛불 임프", faceId: "generated-faceset-missing-party-monster2-01" },
+  { stem: "mon-m6-1", name: "인어 전사", faceId: "generated-faceset-missing-party-monster2-03" },
+  { stem: "mon-m6-2", name: "사이클롭스", faceId: "generated-faceset-missing-party-monster2-04" },
+  { stem: "mon-m6-3", name: "나방 인간", faceId: "generated-faceset-missing-party-monster2-05" },
+  { stem: "mon-m6-4", name: "바실리스크", faceId: "generated-faceset-missing-party-monster2-06" },
+  { stem: "mon-m6-5", name: "지니", faceId: "generated-faceset-missing-party-monster2-07" },
+  { stem: "mon-m6-6", name: "키메라", faceId: "generated-faceset-missing-party-monster2-08" },
+  { stem: "mon-m6-7", name: "타락 천사", faceId: "generated-faceset-missing-party-monster2-09" },
+  { stem: "ub-archlich-overlord", name: "리치 대군주", faceId: "generated-faceset-missing-undead-boss1-00" },
+  { stem: "ub-bone-dragon", name: "고대 해골 드래곤", faceId: "generated-faceset-missing-undead-boss1-01" },
+  { stem: "ub-flesh-abomination", name: "거대 시체 누더기 괴수", faceId: "generated-faceset-missing-undead-boss1-02" },
+  { stem: "ub-dread-deathlord", name: "심연 사령 기마왕", faceId: "generated-faceset-missing-undead-boss1-03" },
+  { stem: "veh-raft", name: "뗏목", faceId: "generated-faceset-missing-party-vehicles-00" },
+  { stem: "veh-boat", name: "배", faceId: "generated-faceset-missing-party-vehicles-01" },
+  { stem: "veh-ship", name: "함선", faceId: "generated-faceset-missing-party-vehicles-02" },
+  { stem: "veh-balloon", name: "열기구", faceId: "generated-faceset-missing-party-vehicles-03" },
+  { stem: "veh-airship", name: "굴착기", faceId: "generated-faceset-missing-party-vehicles-04" },
+  { stem: "veh-tank", name: "탱크", faceId: "generated-faceset-missing-party-vehicles-05" },
+  { stem: "veh-seaplane", name: "비공정", faceId: "generated-faceset-missing-party-vehicles-06" },
+  { stem: "veh-spaceship", name: "우주선", faceId: "generated-faceset-missing-party-vehicles-07" },
 ];
 const pairedCharsetPortraits = PAIRED_CHARSET_PORTRAIT_SETS.flatMap((set) => {
   const setId = `shared-${set.stem}-expressions`;
@@ -613,18 +721,35 @@ export function sharedPortraitReferenceNote(setId: string): string {
   return `${VARIANT_NOTES[setId] ?? ""} 원본 얼굴·표정 얼굴·흉상·전신은 별도 그림이다. 복장과 장식을 각각 확인한다.`.trim();
 }
 
+export type SharedPortraitStyle = "pixel-hd" | "smooth";
+
 export function findSharedPortrait(resourceId: string | undefined): SharedPortraitAsset | undefined {
   return resourceId === undefined ? undefined : BY_ID.get(resourceId);
 }
 
-/** 초상 노드의 `data-portrait-render`. 공용 세트 밖(업로드·원본 얼굴)은 도트로 본다. */
-export function sharedPortraitRendering(resourceId: string | undefined): SharedPortraitAsset["rendering"] {
-  return findSharedPortrait(resourceId)?.rendering ?? "pixel";
+/** 256px Smooth 동반 파일 경로. 현대 연애 세트처럼 이미 smooth 인 초상은 원래 경로를 그대로 쓴다. */
+export function sharedPortraitSmoothPath(asset: SharedPortraitAsset): string {
+  return asset.rendering === "smooth"
+    ? asset.path
+    : asset.path.replace(/^assets\/shared\/portraits\//u, "assets/shared/portraits-smooth/");
 }
 
-export function resolveSharedPortraitUrl(resourceId: string): string | null {
+/** 초상 노드의 `data-portrait-render`. 현대 연애 초상, 프로젝트 화풍이 smooth 인 공용 초상, 256px smooth 생성 흉상은 smooth. */
+export function sharedPortraitRendering(
+  resourceId: string | undefined,
+  portraitStyle?: SharedPortraitStyle,
+): SharedPortraitAsset["rendering"] {
+  const shared = findSharedPortrait(resourceId);
+  if (shared) return portraitStyle === "smooth" ? "smooth" : shared.rendering;
+  if (resourceId?.startsWith("appearance-bust-smooth")) return "smooth";
+  return "pixel";
+}
+
+export function resolveSharedPortraitUrl(resourceId: string, portraitStyle: SharedPortraitStyle = "pixel-hd"): string | null {
   const asset = BY_ID.get(resourceId);
-  return asset ? `/${asset.path}` : null;
+  if (!asset) return null;
+  const resolvedPath = portraitStyle === "smooth" ? sharedPortraitSmoothPath(asset) : asset.path;
+  return `/${resolvedPath}`;
 }
 
 /** 같은 세트·같은 모양의 다른 표정. 공용 초상이 아니거나 그 세트에 그 표정이 없으면 undefined. */

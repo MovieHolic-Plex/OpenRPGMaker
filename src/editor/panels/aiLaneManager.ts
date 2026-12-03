@@ -266,6 +266,7 @@ export function createLaneManager(options: LaneManagerOptions = {}): LaneManager
       summary: `${lane.spec.label} — ${lane.spec.agentLabel}`,
       toolNames: ["pi_agent"],
       snapshotMapId: lane.spec.mapIds[0] ?? null,
+      ownedProposal: true,
     });
     if (!applied.ok) {
       return {

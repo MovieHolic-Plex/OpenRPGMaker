@@ -114,17 +114,31 @@ export function prepareAppearanceGeneration(project: Project, args: Record<strin
   readonly record: CharacterAppearanceRecord;
   readonly slot: "face" | "bust";
   readonly expressions: readonly string[];
+  readonly replace: boolean;
+  readonly portraitStyle: "pixel-hd" | "smooth";
 } {
   const slot = args.slot ?? "face";
   if (slot !== "face" && slot !== "bust") throw new ToolError("얼굴 또는 상반신만 생성할 수 있습니다.", { code: "invalid-args" });
   const expressions = parseAppearanceExpressions(args.expressions);
+  const replace = args.replace === true;
+  const rawStyle = args.portraitStyle;
+  if (rawStyle !== undefined && rawStyle !== "pixel-hd" && rawStyle !== "smooth") {
+    throw new ToolError("portraitStyle 은 'pixel-hd'(144px 고밀도 도트·기본) 또는 'smooth'(256px 일러스트)만 허용됩니다.", { code: "invalid-args" });
+  }
+  const portraitStyle: "pixel-hd" | "smooth" = rawStyle === "smooth"
+    ? "smooth"
+    : rawStyle === "pixel-hd"
+      ? "pixel-hd"
+      : (project.system.portraitStyle === "smooth" ? "smooth" : "pixel-hd");
   const record = project.database.characterAppearances?.find((entry) => entry.id === args.appearanceId);
   if (!record) {
     throw new ToolError("외형을 찾을 수 없습니다. upsert_character_appearance 로 외형을 만들거나, name 을 함께 넣어 generate_character_appearance 를 부르세요.", { code: "not-found" });
   }
   const fillingExpressions = expressions.length > 0;
-  if (record[slot] && !fillingExpressions) throw new ToolError("이미 그림이 있는 칸은 조수가 교체할 수 없습니다.", { code: "appearance-slot-occupied" });
-  return { record, slot, expressions };
+  if (record[slot] && !fillingExpressions && !replace) {
+    throw new ToolError("이미 그림이 있는 칸입니다. 새 그림으로 교체하려면 replace: true 를 함께 넘기세요.", { code: "appearance-slot-occupied" });
+  }
+  return { record, slot, expressions, replace, portraitStyle };
 }
 
 /** 쓰기 경로: 외형이 없으면 name 으로 만든 뒤 생성 칸을 준비한다. */
@@ -132,6 +146,8 @@ export function prepareOrCreateAppearanceGeneration(draft: Project, args: Record
   readonly record: CharacterAppearanceRecord;
   readonly slot: "face" | "bust";
   readonly expressions: readonly string[];
+  readonly replace: boolean;
+  readonly portraitStyle: "pixel-hd" | "smooth";
   readonly created: boolean;
 } {
   const appearances = draft.database.characterAppearances ?? [];
@@ -193,22 +209,31 @@ export const CHARACTER_APPEARANCE_TOOLS: readonly ToolDefinition[] = [
   },
   {
     name: APPEARANCE_GENERATION_TOOL,
-    description: "캐릭터 외형의 빈 얼굴 또는 흉상 칸을 프로젝트 그림체(픽셀 페이스 또는 페인티드 초상)와, 있으면 걷기 칩·기존 얼굴에 맞춰 그려 바로 채운다. 외형이 없으면 name 으로 만든다. 이미 채운 칸은 바꾸지 않는다. 여러 표정이 필요하면 expressions 를 준다(한 장을 페이스셋 격자라고 부르지 않는다). 배우는 appearanceId 로 잇고, 흉상은 외형.bust 에만 둔다. 생성 실패를 임시 SVG 등록으로 바꾸지 않는다.",
+    description: "캐릭터의 맞춤 흉상(bust: 기본 144px 고밀도 도트 'pixel-hd', 선택 시 256px 매끈 일러스트 'smooth') 또는 얼굴(face)을 그려 외형에 바로 채운다(face-gen 스킬 참고). 외형이 없으면 name 으로 자동 생성하고, actorIds 로 배우까지 한 번에 잇는다. 이미 그림이 있는 칸을 새로 그리려면 replace: true. 어설픈 번들 대역 대신 주요 인물·특정 외형 요청에 적극 사용한다. 여러 표정은 expressions 로 일관되게 생성한다.",
     mode: "read",
     parameters: {
       type: "object",
       properties: {
         ...APPEARANCE_SHARED_PROPS,
-        slot: { type: "string", enum: ["face", "bust"], description: "생성할 빈 칸. 기본 face" },
+        slot: { type: "string", enum: ["face", "bust"], description: "생성할 칸. 대화용 흉상은 bust(기본 144px 고밀도 도트, smooth 선택 시 256px), 얼굴칸은 face. 기본 face" },
+        portraitStyle: {
+          type: "string",
+          enum: ["pixel-hd", "smooth"],
+          description: "흉상 출력 스타일. 'pixel-hd'(기본·추천: 144px 고밀도 도트, 도트 맵과 조화) 또는 'smooth'(256px 매끈한 일러스트).",
+        },
         expressions: {
           type: "array",
           items: { type: "string" },
           description: "같은 인물의 표정 이름들(예: neutral, happy, sad, angry, surprised). 있으면 일관된 표정 세트를 각각 그리고 외형의 표정 칸에 잇는다",
         },
+        replace: {
+          type: "boolean",
+          description: "true 면 이미 그림이 있는 칸·표정도 새로 그려 교체한다. 기본 false",
+        },
       },
       additionalProperties: false,
     },
-    invalidArgsExample: { name: "아리아", slot: "face", description: "짧은 갈색 머리의 젊은 여자 기사" },
+    invalidArgsExample: { name: "아리아", slot: "bust", portraitStyle: "pixel-hd", description: "짧은 갈색 머리의 젊은 여자 기사, 청록 망토와 은색 갑옷" },
     run(project, args) {
       // 레코드 생성은 upsert_character_appearance 또는 그림 생성 실행기(Pi·편집기 핸드오프)가 한다.
       // 이 레지스트리 run 은 생성기가 없는 경로에서 빈 외형만 남기지 않도록 기존 레코드만 검사한다.

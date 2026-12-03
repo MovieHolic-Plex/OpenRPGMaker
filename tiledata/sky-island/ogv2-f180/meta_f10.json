@@ -1,0 +1,104 @@
+[
+  {
+    "id": "si-f18-prop-teleport-waystone",
+    "name": "천공 고대 대리석 전이 비석 제단",
+    "type": "prop",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "sky-island",
+      "sanctum",
+      "teleport",
+      "waystone",
+      "marble",
+      "obelisk",
+      "aether"
+    ],
+    "description": "네 모서리의 시안빛 마력 오벨리스크 기둥이 둘러싼 고대 문양 각인 순백 운해 대리석 전이 제단."
+  },
+  {
+    "id": "si-f18-prop-wind-chime-pergola",
+    "name": "황동 풍경·하늘등나무 백석 파골라 정자",
+    "type": "prop",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "sky-island",
+      "sanctum",
+      "garden",
+      "pergola",
+      "pavilion",
+      "wind-chime",
+      "wisteria"
+    ],
+    "description": "백석 기단과 삼나무 격자 지붕 위로 하늘등나무 꽃송이가 늘어지고 황동 풍경이 매달린 천공 정원 파골라."
+  },
+  {
+    "id": "si-f18-prop-anchor-capstan",
+    "name": "비공정 계류 청동 캡스턴 윈치·천공 닻",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "sky-island",
+      "dock",
+      "airship",
+      "capstan",
+      "winch",
+      "anchor",
+      "chain"
+    ],
+    "description": "강철 쇠사슬이 감긴 중량 주조 청동 계류 캡스턴 윈치와 나무 받침목에 거치된 대형 비공정 천공 닻."
+  },
+  {
+    "id": "si-f18-prop-cloud-sheep-pen",
+    "name": "구름양 목초지 백석·삼나무 우리",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "pasture",
+      "pen",
+      "fence",
+      "manger",
+      "wool-bale",
+      "bucket"
+    ],
+    "description": "건초 여물통과 맑은 물양동이, 가죽 끈으로 묶은 폭신한 흰 양털 더미가 놓인 백석·삼나무 모서리 우리."
+  },
+  {
+    "id": "si-f18-prop-aether-brazier-pair",
+    "name": "성소 삼각 청동 에테르 화로 한 쌍",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "sky-island",
+      "sanctum",
+      "brazier",
+      "aether",
+      "flame",
+      "bronze",
+      "light"
+    ],
+    "description": "백석 원반 받침 위 세 발 주조 청동 화반에서 눈부신 시안백색 에테르 불꽃이 타오르는 성소 화로 한 쌍."
+  },
+  {
+    "id": "si-f18-prop-carrier-bird-roost",
+    "name": "천공 우편 전서조 황동 돔 둥지탑",
+    "type": "prop",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "sky-island",
+      "dock",
+      "post",
+      "dovecote",
+      "roost",
+      "brass-dome",
+      "mail-tube"
+    ],
+    "description": "조각 기둥과 가죽 서신 통이 매달린 발코니 위로 흰 전서조가 깃든 황동 돔 지붕 천공 우편 둥지탑."
+  }
+]

@@ -1,5 +1,6 @@
 // 필드의 탈것: 타기·내리기와 세워 둔 탈것 스프라이트. 통행·착륙·위치 규칙은 project/vehicles.ts.
 // 탑승 중 주인공 그림(playerSpriteResources)과 동료 숨김(playSceneFollowers)은 session.vehicle 에서 파생된다.
+import { isGiantAirshipCharsetTextureKey } from "@/assets/giantAirshipCharsets";
 import { charsetFrameIndex } from "@/assets/easyrpgRtp";
 import { characterSpriteX, characterSpriteY, placeCharacterSprite, updateCharacterDepth } from "@/player/characterDepth";
 import type { Dir } from "@/player/input";
@@ -18,7 +19,7 @@ import {
   parkedVehiclesAt,
   setParkedVehicleLocation,
   vehicleCanEnter,
-  vehicleSheet,
+  vehicleSheetForProject,
   VEHICLE_IDS,
   vehicleCharacterIndex,
   vehicleLocation,
@@ -105,7 +106,8 @@ export function syncVehicleSprites(scene: PlaySceneContext): void {
       sprites.delete(id);
       sprite = undefined;
     }
-    if (!location || location.mapId !== scene.map.id || !scene.textures.exists(vehicleSheet(id).textureKey)) {
+    const sheet = vehicleSheetForProject(project, id);
+    if (!location || location.mapId !== scene.map.id || !scene.textures.exists(sheet.textureKey)) {
       sprite?.destroy();
       sprites.delete(id);
       continue;
@@ -114,15 +116,18 @@ export function syncVehicleSprites(scene: PlaySceneContext): void {
     const x = characterSpriteX(location.x, tileSize);
     const y = characterSpriteY(location.y, tileSize);
     if (!sprite) {
-      sprite = scene.add.sprite(x, y, vehicleSheet(id).textureKey, frame);
+      sprite = scene.add.sprite(x, y, sheet.textureKey, frame);
       placeCharacterSprite(sprite, "same");
       sprites.set(id, sprite);
     } else {
-      sprite.setTexture(vehicleSheet(id).textureKey, frame);
+      sprite.setTexture(sheet.textureKey, frame);
       sprite.setPosition(x, y);
       updateCharacterDepth(sprite, "same");
     }
-    sprite.setScale(mapCharacterScale(sprite.width, tileSize, projectReferenceTileSize(project)) * mapCharacterSizeFactor(scene.map));
+    const scale = isGiantAirshipCharsetTextureKey(sheet.textureKey)
+      ? (tileSize / 16) * mapCharacterSizeFactor(scene.map)
+      : mapCharacterScale(sprite.width, tileSize, projectReferenceTileSize(project)) * mapCharacterSizeFactor(scene.map);
+    sprite.setScale(scale);
   }
 }
 

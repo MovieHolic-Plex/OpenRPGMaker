@@ -1,6 +1,7 @@
 import { monsterKitSheet } from "./monsterKitAssets";
 import { RESOURCE_SLICING } from "./resourceSlicing";
 import beodeulCitySheet from "./beodeulCitySheet.json" with { type: "json" };
+import beodeulFantasySheet from "./beodeulFantasySheet.json" with { type: "json" };
 import joseonBaramSheet from "./joseonBaramSheet.json" with { type: "json" };
 import modernCitySheet from "./modernCitySheet.json" with { type: "json" };
 import jpCitySheet from "./jpCitySheet.json" with { type: "json" };
@@ -11,6 +12,10 @@ import murimWuxiaSheet from "./murimWuxiaSheet.json" with { type: "json" };
 import skyIslandSheet from "./skyIslandSheet.json" with { type: "json" };
 import beodeulWavePlacesSheet from "./beodeulWavePlacesSheet.json" with { type: "json" };
 import steampunkCitySheet from "./steampunkCitySheet.json" with { type: "json" };
+import cyberpunkCitySheet from "./cyberpunkCitySheet.json" with { type: "json" };
+import farmValleySheet from "./farmValleySheet.json" with { type: "json" };
+import hunterGateSheet from "./hunterGateSheet.json" with { type: "json" };
+import occultZombieSheet from "./occultZombieSheet.json" with { type: "json" };
 import modernCampusSheet from "./modernCampusSheet.json" with { type: "json" };
 import sfStationSheet from "./sfStationSheet.json" with { type: "json" };
 import wastelandRuinsSheet from "./wastelandRuinsSheet.json" with { type: "json" };
@@ -70,6 +75,8 @@ export function bundledChipsetTilesPerRow(key: string): number {
   if (key === "tex_beodeul_houses") return 128;
   if (key === "tex_beodeul_stands") return 128;
   if (key === "tex_beodeul_water") return 128;
+  if (key === "tex_beodeul_water_palettes") return 8;
+  if (key === "tex_beodeul_tree_shadows") return 8;
   if (key === 'tex_beodeul_architecture') return 16;
   if (key === 'tex_beodeul_forms') return 16;
   if (key === 'tex_beodeul_reviewed') return 16;
@@ -80,6 +87,7 @@ export function bundledChipsetTilesPerRow(key: string): number {
   if (key === "tex_shared_forest_village_objects") return 6;
   if (key === "tex_slates_32") return 56;
   if (key === "tex_beodeul_city") return beodeulCitySheet.tilesPerRow;
+  if (key === "tex_beodeul_fantasy") return beodeulFantasySheet.tilesPerRow;
   if (key === "tex_joseon_baram") return joseonBaramSheet.tilesPerRow;
   if (key === "tex_modern_city") return modernCitySheet.tilesPerRow;
   if (key === "tex_jp_city") return jpCitySheet.tilesPerRow;
@@ -90,6 +98,10 @@ export function bundledChipsetTilesPerRow(key: string): number {
   if (key === "tex_sky_island") return skyIslandSheet.tilesPerRow;
   if (key === "tex_beodeul_wave_places") return beodeulWavePlacesSheet.tilesPerRow;
   if (key === "tex_steampunk_city") return steampunkCitySheet.tilesPerRow;
+  if (key === "tex_cyberpunk_city") return cyberpunkCitySheet.tilesPerRow;
+  if (key === "tex_farm_valley") return farmValleySheet.tilesPerRow;
+  if (key === "tex_hunter_gate") return hunterGateSheet.tilesPerRow;
+  if (key === "tex_occult_zombie") return occultZombieSheet.tilesPerRow;
   if (key === "tex_modern_campus") return modernCampusSheet.tilesPerRow;
   if (key === "tex_sf_station") return sfStationSheet.tilesPerRow;
   if (key === "tex_wasteland_ruins") return wastelandRuinsSheet.tilesPerRow;

@@ -5,6 +5,7 @@
 // 새 규칙을 만들지 않는다 — 자리·착지·봉쇄 검사는 create_transfer_pair, 실내는 build_hand_interior_room, 적은 place_field_enemy 가 한다.
 // 이 파일은 그 도구들을 순서대로 부르고, 이벤트가 길을 막지 않는 칸(지워도 닿는 칸 수가 하나만 주는 칸)만 고른다.
 import { isPassable } from "@/project/collision";
+import { inferFieldBiome, rankFieldTroopsForBiome } from "@/project/fieldMonsterBiome";
 import type { GameMap, Project } from "@/project/types";
 import { FITTED_TROOP_PREFIX, fitTroopCopy } from "./bossThreatScaling";
 import { applyVariantLook, VARIANT_LOOKS, type VariantLook } from "./mapVariantLook";
@@ -195,7 +196,7 @@ function storyTroops(project: Project): Set<string> {
   return used;
 }
 
-export function pickTroops(project: Project, given: unknown): { field: string[]; midBoss?: string; boss?: string } {
+export function pickTroops(project: Project, given: unknown, map?: GameMap): { field: string[]; midBoss?: string; boss?: string } {
   // 맞춘 사본(troop_fit_*)은 고를 거리가 아니다 — 원본을 고르고 pickFittedTroops 가 다시 맞춘다.
   const all = project.database.troops.map((t) => t.id).filter((id) => !id.startsWith(FITTED_TROOP_PREFIX)).sort((a, b) => troopStrength(project, a) - troopStrength(project, b));
   const known = (id: unknown): id is string => typeof id === "string" && all.includes(id);
@@ -204,13 +205,16 @@ export function pickTroops(project: Project, given: unknown): { field: string[];
   const story = storyTroops(project);
   const fresh = all.filter((id) => !story.has(id));
   const pool = fresh.length >= 3 ? fresh : all;
-  // 잡몹은 가장 약한 3분의 1 — 단 이 게임 맵들이 이미 쓰는 무작위 조우 적 그룹(생성기가 Lv1 파티에 맞춘 세기)보다 약한 무리는 뺀다.
-  // 바닥 없이 끌어오면 피해를 한 번도 못 주는 무리(ff2 광산 해골 궁수)가 섞였다(R6 qa-game 경고).
-  const weakest = pool.slice(0, Math.max(1, Math.ceil(pool.length / 3)));
+  // 잡몹은 가장 약한 절반(최소 1, 보스급은 제외)에서 맵의 필드 바이옴(들판·숲·동굴·설원·사막…)에 어울리는 종을 우선 고른다.
+  const fieldCutoff = pool.length > 2 ? Math.min(pool.length - 1, Math.max(1, Math.ceil(pool.length * 0.7))) : 1;
+  const weakest = pool.slice(0, fieldCutoff);
   const tuned = Object.values(project.maps).flatMap((m) => (m.encounterTable ?? []).map((e) => e.troopId)).filter((id) => all.includes(id));
   const floor = Math.min(...tuned.map((id) => troopStrength(project, id)));
   const sturdy = weakest.filter((id) => troopStrength(project, id) >= floor);
-  const field = givenField.length ? givenField : sturdy.length ? sturdy : weakest;
+  const rawField = sturdy.length ? sturdy : weakest;
+  const biome = inferFieldBiome(project, map);
+  const ranked = rankFieldTroopsForBiome(project, rawField, biome, { excludeBoss: true, uniqueArt: true });
+  const field = givenField.length ? givenField : (ranked.length ? ranked : rawField);
   const strong = pool.filter((id) => !weakest.includes(id));
   return {
     field,
@@ -223,8 +227,8 @@ export function pickTroops(project: Project, given: unknown): { field: string[];
  * pickTroops 로 고른 그룹을 시작 파티에 맞춘 사본으로 바꾼다(준 그룹은 그대로) — 일반 JRPG 경로(가도·던전·장)가 쓰는 값.
  * 원본 DB 적은 건드리지 않는다. 시작 파티가 없으면 고른 그대로.
  */
-export function pickFittedTroops(project: Project, given: unknown): { field: string[]; midBoss?: string; boss?: string } {
-  const picked = pickTroops(project, given);
+export function pickFittedTroops(project: Project, given: unknown, map?: GameMap): { field: string[]; midBoss?: string; boss?: string } {
+  const picked = pickTroops(project, given, map);
   const givenField = list(given, "field").length > 0;
   const givenMid = picked.midBoss !== undefined && text(given, "midBoss") === picked.midBoss;
   const givenBoss = picked.boss !== undefined && text(given, "boss") === picked.boss;

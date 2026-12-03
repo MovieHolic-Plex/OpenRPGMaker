@@ -10,8 +10,8 @@ import {
 import { graftedTilesetImageUrl, setSkippedGraftSourceResolver, setUploadedGraftSourceUrlResolver } from "@/assets/tileGraftImageCache";
 import { isExportAssetMode, withInlineAsset } from "@/assets/inlineAssetStore";
 import { activeTileGraftSourceChipsets, setUploadedGraftGeometryResolver, tileGraftsTextureSuffix, uploadedGraftGeometryIn } from "@/assets/tileGrafts";
-import { sliceChipsetBandSources } from "@/assets/chipsetTextureBands";
-import { bakeTilesetTextureCanvas, tilesetTextureNeedsBake } from "@/assets/tileGraftTexture";
+import { chipsetBandRects, sliceChipsetBandSources } from "@/assets/chipsetTextureBands";
+import { bakeTilesetTextureCanvas, registerPatchableGraftTexture, tilesetTextureNeedsBake } from "@/assets/tileGraftTexture";
 import { normalizeRgbHexColor } from "@/assets/transparentColorKey";
 import { rawChipsetTextureKey } from "@/assets/chipsetTransparency";
 import { INTERIOR_TEXTURE_KEY } from "@/project/tilesetHarness/themePacks";
@@ -137,13 +137,24 @@ export function ensureTilesetTexture(scene: Phaser.Scene, tileset: TilesetDef): 
 
   // addCanvas 는 캔버스 전체를 getImageData 로 읽는다. 한 장으로 addImage 하면 2048 을 넘는 시트
   // (버들항 2048×7664, 이식 꼬리까지 더 김)가 GL 한도에 걸려 칸 전체가 빈다. 2048 이하 띠로 나눠 올린다.
+  const canvasWidth = canvas.width;
+  const canvasHeight = canvas.height;
   const sliced = sliceChipsetBandSources(canvas, tileset.tileSize);
   const bands = sliced && sliced.canvases.length > 1 ? sliced.canvases : null;
+  if (bands) {
+    // 띠 캔버스들로 복사가 끝난 원본 초대형 캔버스(~63MB)를 즉시 해제한다.
+    canvas.width = 0;
+    canvas.height = 0;
+  }
   const texture = bands
     ? scene.textures.create(textureKey, bands)
     : scene.textures.addImage(textureKey, canvas as unknown as HTMLImageElement);
   if (!texture) return baseKey;
   if (bands && sliced) (texture as { __oprnBandCols?: number }).__oprnBandCols = sliced.columns;
+  if (textureKey.includes("__grafts_")) {
+    const bandRects = bands ? chipsetBandRects(canvasWidth, canvasHeight, tileset.tileSize) : null;
+    registerPatchableGraftTexture(scene, textureKey, tileset, bandRects, sliced?.columns ?? 1);
+  }
 
   // 확장 타일셋(count > 480)은 확장분 프레임까지 등록한다(기본 480 은 불변).
   if (tileset.image.type === "uploaded") registerUploadedTilesetFrames(scene, tileset, textureKey);
@@ -194,17 +205,20 @@ export function tilesetTileBackgroundStyle(
 ): string {
   const column = tile % tileset.tilesPerRow;
   const row = Math.floor(tile / tileset.tilesPerRow);
-  const cellSize = previewSizeCss(previewSize);
+  const bgImage = imageVariable ? `background-image:var(${imageVariable})` : `background-image:${cssUrl(imageUrl)}`;
+  if (typeof previewSize === "number") {
+    return `${bgImage};background-size:${tileset.tilesPerRow * previewSize}px auto;background-position:${-column * previewSize}px ${-row * previewSize}px`;
+  }
   return [
-    imageVariable ? `background-image:var(${imageVariable})` : `background-image:${cssUrl(imageUrl)}`,
-    `background-size:calc(${tileset.tilesPerRow} * ${cellSize}) auto`,
-    `background-position:calc(${-column} * ${cellSize}) calc(${-row} * ${cellSize})`,
+    bgImage,
+    `background-size:calc(${tileset.tilesPerRow} * ${previewSize}) auto`,
+    `background-position:calc(${-column} * ${previewSize}) calc(${-row} * ${previewSize})`,
   ].join(";");
 }
 
-function previewSizeCss(previewSize: number | string): string {
-  return typeof previewSize === "number" ? `${previewSize}px` : previewSize;
-}
+const BUNDLED_TILESET_URL_BY_KEY: ReadonlyMap<string, string> = new Map(
+  [...BUNDLED_EASYRPG_CHIPSET_ASSETS, ...BUNDLED_REFERENCE_CHIPSET_ASSETS].map((candidate) => [candidate.textureKey, `/${candidate.path}`]),
+);
 
 /** 타일셋에 붙이기 전 후보 그래픽의 URL — 그래픽 고르기 미리보기가 쓴다. */
 export function tilesetImageSourceUrl(image: TilesetDef["image"]): string {
@@ -217,9 +231,7 @@ export function tilesetImageSourceUrl(image: TilesetDef["image"]): string {
 
 function bundledTilesetImageUrl(textureKey: string): string | null {
   if (textureKey === TEX_TILESET) return DEFAULT_TILESET_IMAGE_URL;
-  const asset = [...BUNDLED_EASYRPG_CHIPSET_ASSETS, ...BUNDLED_REFERENCE_CHIPSET_ASSETS]
-    .find((candidate) => candidate.textureKey === textureKey);
-  return asset ? `/${asset.path}` : null;
+  return BUNDLED_TILESET_URL_BY_KEY.get(textureKey) ?? null;
 }
 
 function cssUrl(url: string): string {

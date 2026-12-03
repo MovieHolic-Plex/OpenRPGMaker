@@ -64,7 +64,7 @@ function writesOf(command: RawCommand): Write[] {
 
 const playerDriven = (page: PageRef): boolean => {
   const kind = (page.trigger as { kind?: string } | undefined)?.kind;
-  return kind === "action" || kind === "playerTouch" || kind === "eventTouch" || kind === "touch";
+  return kind === "action" || kind === "playerTouch" || kind === "eventTouch" || kind === "touch" || kind === "locationTransition";
 };
 
 interface StoryEvent {
@@ -150,7 +150,10 @@ function storyEvents(project: Project): StoryEvent[] {
       mapId: page.map.id, mapName: page.map.name ?? page.map.id, eventId: page.event.id, name: page.event.name ?? page.event.id,
       x: page.event.x, y: page.event.y, pageIndex: page.pageIndex, ends, milestone, setsObjective,
       // 다른 맵으로 옮기는 페이지는 출구다 — 런타임이 「→ 목적지」 글자를 띄운다(2026-10-29 vm8: 들어가면 끝나는 입구 단계를 문 이동에 실었다).
-      visible: pageVisible(project, page, page.map, page.event.x, page.event.y) || leavesMap(page.commands, page.map.id),
+      // 구역 진입(locationTransition) 이벤트는 넓은 구역에 접근할 때 자동 발동하므로 투명 마커여도 숨은 1칸 이벤트가 아니다.
+      visible: pageVisible(project, page, page.map, page.event.x, page.event.y)
+        || leavesMap(page.commands, page.map.id)
+        || (page.trigger as { kind?: string } | undefined)?.kind === "locationTransition",
     });
   }
   return out;

@@ -8,6 +8,109 @@ export function getCharacterAppearance(project: Pick<Project, "database">, appea
   return appearanceId === undefined ? undefined : project.database.characterAppearances?.find((record) => record.id === appearanceId);
 }
 
+/** 텍스처 키/리소스 id + 슬롯 번호에 1:1 묶인 프로젝트 외형 레코드(스토어 캐릭터 팩·char-gen-v2·공방 캐릭터). */
+export function findAppearanceForCharset(
+  project: Pick<Project, "database"> | undefined,
+  textureKeyOrId: string | undefined,
+  characterIndex = 0,
+): CharacterAppearanceRecord | undefined {
+  if (!project || !textureKeyOrId) return undefined;
+  const list = project.database.characterAppearances;
+  if (!list?.length) return undefined;
+  const trimmed = textureKeyOrId.trim();
+  const normalized = trimmed.toLowerCase().replace(/^tex[-_]/u, "").replace(/_/gu, "-");
+  return list.find((record) => {
+    const cs = record.charset;
+    if (!cs || (cs.characterIndex ?? 0) !== characterIndex) return false;
+    if (cs.resourceId === trimmed) return true;
+    return cs.resourceId.toLowerCase().replace(/^tex[-_]/u, "").replace(/_/gu, "-") === normalized;
+  });
+}
+
+/** 외형 레코드에서 대표 초상(face/bust/full) 하나를 고른다. prefer:'bust'는 대화창 흉상 우선, 'face'는 얼굴 우선. */
+export function appearancePrimaryPortrait(
+  appearance: CharacterAppearanceRecord | undefined,
+  prefer: "face" | "bust" | "full" = "face",
+): { readonly resourceId: string; readonly mode: "face" | "bust" | "full" } | undefined {
+  if (!appearance) return undefined;
+  const faceId = appearance.face?.resourceId ?? appearance.portraitExpressions?.face?.base ?? appearance.portraitExpressions?.face?.neutral;
+  const bustId = appearance.bust?.resourceId ?? appearance.portraitExpressions?.bust?.base ?? appearance.portraitExpressions?.bust?.neutral;
+  const fullId = appearance.full?.resourceId ?? appearance.portraitExpressions?.full?.base ?? appearance.portraitExpressions?.full?.neutral;
+  const order: readonly (readonly ["face" | "bust" | "full", string | undefined])[] =
+    prefer === "bust"
+      ? [["bust", bustId], ["face", faceId], ["full", fullId]]
+      : prefer === "full"
+        ? [["full", fullId], ["bust", bustId], ["face", faceId]]
+        : [["face", faceId], ["bust", bustId], ["full", fullId]];
+  for (const [mode, resourceId] of order) {
+    if (resourceId) return { resourceId, mode };
+  }
+  return undefined;
+}
+
+/** 프로젝트 외형 레코드의 얼굴/초상 id → 같은 인물의 흉상 기본 그림(없으면 undefined). */
+export function appearanceBustForFace(
+  project: Pick<Project, "database"> | undefined,
+  faceResourceId: string | undefined,
+): string | undefined {
+  if (!project || !faceResourceId) return undefined;
+  for (const record of project.database.characterAppearances ?? []) {
+    const bustId = record.bust?.resourceId ?? record.portraitExpressions?.bust?.base ?? record.portraitExpressions?.bust?.neutral;
+    if (!bustId) continue;
+    if (record.face?.resourceId === faceResourceId || record.bust?.resourceId === faceResourceId || record.full?.resourceId === faceResourceId) {
+      return bustId;
+    }
+    const sets = record.portraitExpressions;
+    if (sets) {
+      for (const map of [sets.face, sets.bust, sets.full]) {
+        if (map && Object.values(map).includes(faceResourceId)) return bustId;
+      }
+    }
+  }
+  return undefined;
+}
+
+/** 프로젝트 외형 레코드에 등록된 초상 리소스의 표시 모드(face/bust/full). 파일명에 -bust/-full 이 없어도 정확히 판정한다. */
+export function appearancePresentationForResource(
+  project: Pick<Project, "database"> | undefined,
+  resourceId: string | undefined,
+): "face" | "bust" | "full" | undefined {
+  if (!project || !resourceId) return undefined;
+  for (const record of project.database.characterAppearances ?? []) {
+    if (record.full?.resourceId === resourceId || (record.portraitExpressions?.full && Object.values(record.portraitExpressions.full).includes(resourceId))) {
+      return "full";
+    }
+    if (record.bust?.resourceId === resourceId || (record.portraitExpressions?.bust && Object.values(record.portraitExpressions.bust).includes(resourceId))) {
+      return "bust";
+    }
+    if (record.face?.resourceId === resourceId || (record.portraitExpressions?.face && Object.values(record.portraitExpressions.face).includes(resourceId))) {
+      return "face";
+    }
+  }
+  return undefined;
+}
+
+/** 프로젝트 외형 레코드에서 AI 도구(list_npc_graphics)에 보여 줄 초상 후보 목록. */
+export function appearancePortraitOptions(
+  appearance: CharacterAppearanceRecord,
+): { readonly mode: "face" | "bust" | "full"; readonly resourceId: string; readonly note?: string }[] {
+  const out: { readonly mode: "face" | "bust" | "full"; readonly resourceId: string; readonly note?: string }[] = [];
+  const seen = new Set<string>();
+  const add = (mode: "face" | "bust" | "full", resourceId: string | undefined, exprCount: number) => {
+    if (!resourceId || seen.has(resourceId)) return;
+    seen.add(resourceId);
+    const note = exprCount > 1 ? `프로젝트 외형(${mode} 표정 ${exprCount}종)` : "프로젝트 외형";
+    out.push({ mode, resourceId, note });
+  };
+  const faceExprs = Object.keys(appearance.portraitExpressions?.face ?? {}).length;
+  const bustExprs = Object.keys(appearance.portraitExpressions?.bust ?? {}).length;
+  const fullExprs = Object.keys(appearance.portraitExpressions?.full ?? {}).length;
+  add("face", appearance.face?.resourceId ?? appearance.portraitExpressions?.face?.base, faceExprs);
+  add("bust", appearance.bust?.resourceId ?? appearance.portraitExpressions?.bust?.base, bustExprs);
+  add("full", appearance.full?.resourceId ?? appearance.portraitExpressions?.full?.base, fullExprs);
+  return out;
+}
+
 /**
  * 외형에 흉상·전신·얼굴 칸이 비어 있어도 걷기 칩의 검토된 짝이 공용 흉상·전신이면 그 인물의 그림을 돌려준다.
  * 현대 연애 인물 칩 12종이 이 경우다(48px 얼굴이 없고 대응표가 흉상 base 를 짝으로 잇는다, 2026-10-16) —

@@ -268,6 +268,7 @@ function detachSharedArraysForMutation(target: TilesetDef): void {
   target.terrain = [...target.terrain];
   if (target.tileMeta) target.tileMeta = [...target.tileMeta];
   if (target.tileGrafts) target.tileGrafts = [...target.tileGrafts];
+  if (target.animationStrips) target.animationStrips = [...target.animationStrips];
   if (target.structureKits) target.structureKits = [...target.structureKits];
 }
 

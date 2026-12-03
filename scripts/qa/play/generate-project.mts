@@ -37,6 +37,7 @@ const builders: Record<string, () => Promise<Built>> = {
   "astra-horizon": () => flagship("emerald-crown"),
   "first-love": () => flagship("first-love"),
   "maou-konbini": () => flagship("maou-konbini"),
+  "storm-bastion": () => flagship("storm-bastion"),
   "shitamachi-fourth-season": () => flagship("shitamachi-fourth-season"),
   "scarloxy-demo": async () => {
     const { createScarloxyDemoProject } = await import("../../../src/project/defaults/defaultProject");

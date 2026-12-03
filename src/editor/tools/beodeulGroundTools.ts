@@ -99,7 +99,10 @@ export function dressBeodeulGround(project:Project,mapId:string,style:'natural'|
     const x=p.x+dx,y=p.y+dy;
     if(x>=0&&y>=0&&x<map.width&&y<map.height) protectedCells.add(y*map.width+x);
   }
-  const grass=(i:number)=>native(layerTileAt(map,1,i))===737&&!map.relief?.levels[i]&&!(map.terrainDesign?.waterDepth?.[i]??0);
+  const grass=(i:number)=>{
+    const baseTile=native(layerTileAt(map,1,i));
+    return (baseTile===737||baseTile===7528||baseTile===4618)&&!map.relief?.ramps?.[i]&&!(map.terrainDesign?.waterDepth?.[i]??0);
+  };
   const free=(x:number,y:number)=>{
     if(x<0||y<0||x>=map.width||y>=map.height) return false;
     const i=y*map.width+x;
@@ -114,10 +117,14 @@ export function dressBeodeulGround(project:Project,mapId:string,style:'natural'|
   const placements:Array<{recipe:string;x:number;y:number;layer:number;width:number;height:number}>=[];
   const stamp=(id:string,x:number,y:number,support=false)=>{
     const r=BEODEUL_GROUND_RECIPES.find(r=>r.id===id)!;
+    let baseLv:number|undefined;
     for(let dy=0;dy<r.height;dy++) for(let dx=0;dx<r.width;dx++){
       if(r.rows[dy]?.[dx]===-1) continue;
       const tx=x+dx,ty=y+dy,i=ty*map.width+tx;
-      if(tx<0||ty<0||tx>=map.width||ty>=map.height||!grass(i)||map.relief?.levels[i]) return false;
+      if(tx<0||ty<0||tx>=map.width||ty>=map.height||!grass(i)) return false;
+      const lv=map.relief?.levels?.[i]??0;
+      if(baseLv===undefined) baseLv=lv;
+      else if(lv!==baseLv) return false;
       if(support){
         if((r.layer===2?layer2(i):layerTileAt(map,r.layer as TileLayerNo,i))>=0||criticalCells.has(i)) return false;
         // Only the foundation's wall row may sit over an existing layer-3 object.

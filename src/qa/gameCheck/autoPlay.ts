@@ -12,6 +12,7 @@ import { actorKnownSkillIds, partyKnownSkillIds, partySkillContext, type PartySk
 import { ANY_FRIENDSHIP_KEY, evalCondition, friendshipValueOf, type PlaySession } from "@/project/session";
 import type { Condition, GameEvent, Project } from "@/project/types";
 import { footprintBounds, normalizeCharacterFootprint, normalizePassRows, passageBounds } from "@/project/footprint";
+import { findLocationById, pointInLocation } from "@/project/mapNamedLocations";
 import { runSceneTest, type SceneStep, type SceneTestResult } from "@/testing/sceneTestRunner";
 import { numberInputAnswer } from "@/testing/numberInputAnswer";
 import { initiallyOn } from "./progression";
@@ -1168,10 +1169,18 @@ function pathMoves(project: Project, session: PlaySession, mapId: string, from: 
   const occupied = new Set((map.events ?? []).filter((event) => event.id !== target.id && !harmless(event) && !ignoreIds?.has(event.id)).flatMap(cellsOf)
     .filter((cell) => !relayCells.has(cell) && !warps.has(cell)));
   const targetPage = target.pages?.length ? resolveEventPage(target, session) : undefined;
+  const targetTrigger = targetPage?.trigger ?? target.trigger;
+  const targetLoc = targetTrigger?.kind === "locationTransition" ? findLocationById(map, targetTrigger.locationId) : undefined;
   const body = footprintBounds(target.x, target.y, normalizeCharacterFootprint(targetPage?.footprint));
   const inBody = (x: number, y: number) => x >= body.left && x <= body.right && y >= body.top && y <= body.bottom;
   const faceCell = (x: number, y: number) => DIRS.map((d) => ({ x: x + d.dx, y: y + d.dy })).find((c) => (c.x === target.x && c.y === target.y) || inBody(c.x, c.y));
-  const isGoal = (x: number, y: number) => adjacent ? !inBody(x, y) && !(x === target.x && y === target.y) && !!faceCell(x, y) : (x === target.x && y === target.y) || relayCells.has(`${x},${y}`);
+  const isGoal = (x: number, y: number) => {
+    if (targetLoc && targetTrigger?.kind === "locationTransition") {
+      const inside = pointInLocation(targetLoc, { x, y });
+      return targetTrigger.transition === "leave" ? !inside : inside;
+    }
+    return adjacent ? !inBody(x, y) && !(x === target.x && y === target.y) && !!faceCell(x, y) : (x === target.x && y === target.y) || relayCells.has(`${x},${y}`);
+  };
   const key = (x: number, y: number) => `${x},${y}`;
   const previous = new Map<string, { from: string; dir: typeof DIRS[number]["dir"] }>();
   const queue = [from];
@@ -1184,7 +1193,7 @@ function pathMoves(project: Project, session: PlaySession, mapId: string, from: 
       const ny = current.y + d.dy;
       const k = key(nx, ny);
       if (seen.has(k) || occupied.has(k)) continue;
-      if (!(nx === target.x && ny === target.y && !adjacent) && !canMove(project, map, current.x, current.y, nx, ny)) continue;
+      if (!(nx === target.x && ny === target.y && !adjacent && targetTrigger?.kind !== "locationTransition") && !canMove(project, map, current.x, current.y, nx, ny)) continue;
       if (adjacent && ((nx === target.x && ny === target.y) || inBody(nx, ny))) continue;
       const warp = warps.get(k);
       if (warp) {
@@ -1344,7 +1353,10 @@ function fireEvent(driver: Driver, event: GameEvent, visit: CommandVisit): strin
   const trigger = triggerOf(event, session);
   if (trigger === "auto" || trigger === "parallel") return null;
   if (trigger === "none") return `${event.name ?? event.id} 의 현재 활성 페이지가 없습니다(페이지 조건이 안 맞음).`;
-  const touch = trigger === "touch" || trigger === "playerTouch" || trigger === "eventTouch";
+  const activePage = event.pages?.length ? resolveEventPage(event, session) : undefined;
+  const activeTrigger = activePage?.trigger ?? event.trigger;
+  const locationStep = trigger === "locationTransition";
+  const touch = trigger === "touch" || trigger === "playerTouch" || trigger === "eventTouch" || locationStep;
   const mapId = session.currentMapId;
   if (honestMode && driver.project.maps[mapId]) {
     const refusal = honestRefusal({
@@ -1354,20 +1366,40 @@ function fireEvent(driver: Driver, event: GameEvent, visit: CommandVisit): strin
     }, event, touch, (variableId) => numberInputAnswer(driver.project, variableId));
     if (refusal) return refusal;
   }
-  // 이미 접촉 이벤트 칸 위에 서 있으면(패배 뒤 센터 출입문 위로 옮겨졌을 때) 한 칸 비켰다가 다시 밟는다 — 제자리는 발동하지 않는다.
-  if (touch && session.x === event.x && session.y === event.y) {
+  // 구역 진입(enter)인데 이미 안에 서 있거나, 이탈(leave)인데 이미 밖에 서 있으면 경계 반대로 한 번 건넌 뒤 다시 목표 방향을 밟는다.
+  if (locationStep && activeTrigger?.kind === "locationTransition" && driver.project.maps[mapId]) {
     const map = runtimeMap(driver.project.maps[mapId]!, session);
+    const loc = findLocationById(map, activeTrigger.locationId);
+    if (loc) {
+      const inside = pointInLocation(loc, { x: session.x, y: session.y });
+      const needsPrime = (activeTrigger.transition === "enter" && inside) || (activeTrigger.transition === "leave" && !inside);
+      if (needsPrime) {
+        const primeTrigger = { ...activeTrigger, transition: activeTrigger.transition === "enter" ? "leave" as const : "enter" as const };
+        const primeEvent: GameEvent = { ...event, trigger: primeTrigger, pages: activePage ? [{ ...activePage, trigger: primeTrigger }] : undefined };
+        const primeMoves = pathMoves(driver.project, session, mapId, { x: session.x, y: session.y }, primeEvent, false, undefined, driver.last.movedEvents);
+        if (primeMoves && primeMoves.length > 0) {
+          const primed = tryCommit(driver, primeMoves);
+          if (!primed.ok) return `${event.name ?? event.id} 구역 경계 준비 이동 중 멈췄습니다: ${primed.reason}`;
+          if (driver.last.session.currentMapId !== mapId) return `${event.name ?? event.id} 구역 경계 준비 이동 중 다른 맵으로 넘어갔습니다.`;
+        }
+      }
+    }
+  }
+  const liveSession = driver.last.session;
+  // 이미 접촉 이벤트 칸 위에 서 있으면(패배 뒤 센터 출입문 위로 옮겨졌을 때) 한 칸 비켰다가 다시 밟는다 — 제자리는 발동하지 않는다.
+  if (!locationStep && touch && liveSession.x === event.x && liveSession.y === event.y) {
+    const map = runtimeMap(driver.project.maps[mapId]!, liveSession);
     const opposite = { up: "down", down: "up", left: "right", right: "left" } as const;
-    const aside = DIRS.find((d) => canMove(driver.project, map, session.x, session.y, session.x + d.dx, session.y + d.dy)
-      && canMove(driver.project, map, session.x + d.dx, session.y + d.dy, session.x, session.y)
-      && !(map.events ?? []).some((other) => other.x === session.x + d.dx && other.y === session.y + d.dy));
+    const aside = DIRS.find((d) => canMove(driver.project, map, liveSession.x, liveSession.y, liveSession.x + d.dx, liveSession.y + d.dy)
+      && canMove(driver.project, map, liveSession.x + d.dx, liveSession.y + d.dy, liveSession.x, liveSession.y)
+      && !(map.events ?? []).some((other) => other.x === liveSession.x + d.dx && other.y === liveSession.y + d.dy));
     if (aside) {
       const stepped = tryCommit(driver, [{ kind: "move", dir: aside.dir }, { kind: "move", dir: opposite[aside.dir] }]);
       if (!stepped.ok) return `${event.name ?? event.id} 칸에서 비켰다 다시 밟다 멈췄습니다: ${stepped.reason}`;
       return resolveChoices(driver, choiceSequence(visit, driver.caps));
     }
   }
-  let moves = pathMoves(driver.project, session, mapId, { x: session.x, y: session.y }, event, !touch, undefined, driver.last.movedEvents);
+  let moves = pathMoves(driver.project, liveSession, mapId, { x: liveSession.x, y: liveSession.y }, event, !touch, undefined, driver.last.movedEvents);
   let skillNote = "";
   if (!moves) {
     // 필드 스킬 문: 바위·물길을 필드 스킬(skill.fieldCommonEventId)로 열어야 지나가는 길이면 아는 스킬을 써 열어 본다.

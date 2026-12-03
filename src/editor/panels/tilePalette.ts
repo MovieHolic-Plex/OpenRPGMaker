@@ -7,6 +7,7 @@ import { editorState } from "@/editor/editorState";
 import type { Layer } from "@/editor/editorState";
 import { recentTilesView, recordRecentTile } from "@/editor/panels/tileBrushTools";
 import { renderEventEditor } from "@/editor/panels/eventEditor";
+import { isCanvasPortalBadgesShown, toggleCanvasPortalBadges } from "@/editor/panels/canvasPortalBadges";
 import { openNewEventEditorModal } from "@/editor/panels/eventEditor/modal";
 import { afterOpeningPaint } from "@/editor/ui/afterOpeningPaint";
 import { makeTileToolbar } from "@/editor/panels/tileToolbar";
@@ -150,6 +151,8 @@ function mountPaletteShell(container: HTMLElement, shell: HTMLElement): void {
   const firstAux = Array.from(container.childNodes).find((node) => isAuxiliaryPaletteChild(node)) ?? null;
   if (firstAux) container.insertBefore(shell, firstAux);
   else container.append(shell);
+  const pane = shell.firstElementChild;
+  container.closest(".left-column-body")?.classList.toggle("has-event-pane", Boolean(pane?.classList.contains("is-event")));
   ensureReliefSidePanel(container);
 }
 
@@ -268,7 +271,16 @@ export function refreshTilePalette(container: HTMLElement): void {
 if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
   window.addEventListener(TILE_GRAFT_IMAGE_BAKED_EVENT, () => {
     const root = document.querySelector<HTMLElement>('[data-testid="left-palette-root"]');
-    if (root && renderedPaletteInputs.has(root)) preservePaletteViewport(() => refreshTilePalette(root));
+    if (!root) return;
+    const rendered = renderedPaletteInputs.get(root);
+    if (!rendered) return;
+    if (rendered.shell.parentElement === root && !root.querySelector("[data-sidebar-surface]")) {
+      const inputs = paletteRenderInputs();
+      if (inputs && inputs.length === rendered.inputs.length && inputs.every((value, index) => value === rendered.inputs[index])) {
+        return;
+      }
+    }
+    preservePaletteViewport(() => refreshTilePalette(root));
   });
 }
 
@@ -307,7 +319,10 @@ export function renderTilePalette(container: HTMLElement): void {
     if (map) appendStandaloneMapHeader(root, map);
     // 이벤트 레이어에는 붓이 없다 — 「붓 설정 ▾」(타일 도구 줄)과 타일셋 이름 단추는 이 화면과 무관해 그리지 않는다
     // (btn-vqa-map PR 8, 2026-11-24). 되돌리기는 캔버스 알약에, 타일셋 바꾸기는 타일 레이어 머리에 있다.
-    root.append(...makeTileSection("이벤트", undefined, map, []));
+    const [eventHeader, eventSettingsBody] = makeTileSection("이벤트", undefined, map, []);
+    eventHeader?.append(makeEventPortalBadgesToggle());
+    root.append(eventHeader!, eventSettingsBody!);
+    root.classList.add("has-tile-head");
     const renderEvents = (): void => {
       renderEventEditor(root);
       if (map) offerNewEventInEmptyList(root, map);
@@ -636,6 +651,44 @@ function makeTileSection(label: string, tileset: TilesetDef | undefined, map: Ga
   return [header, body];
 }
 
+let activePortalToggleButton: HTMLButtonElement | null = null;
+let portalToggleSubscribed = false;
+
+function syncPortalToggleButton(button: HTMLButtonElement, shown: boolean): void {
+  button.classList.toggle("is-active", shown);
+  button.setAttribute("aria-pressed", String(shown));
+  button.title = shown
+    ? "포털 배지 숨기기 — 맵 위 이동 이벤트 바로가기 배지를 끕니다"
+    : "포털 배지 보기 — 맵 위 이동 이벤트 바로가기 배지를 켭니다";
+}
+
+function makeEventPortalBadgesToggle(): HTMLButtonElement {
+  const button = el("button", {
+    class: "tile-section-settings tile-section-portal-toggle",
+    attrs: {
+      type: "button",
+      "aria-label": "포털 배지 보이기/숨기기",
+    },
+    dataset: { testid: "event-portal-badges-toggle" },
+    children: [
+      el("span", { class: "tile-section-portal-toggle-arrow", text: "⇢", attrs: { "aria-hidden": "true" } }),
+      el("span", { text: "포털 배지" }),
+    ],
+    on: { click: () => { toggleCanvasPortalBadges(); } },
+  }) as HTMLButtonElement;
+  syncPortalToggleButton(button, isCanvasPortalBadgesShown());
+  activePortalToggleButton = button;
+  if (!portalToggleSubscribed) {
+    portalToggleSubscribed = true;
+    editorState.subscribe((state) => {
+      if (activePortalToggleButton?.isConnected) {
+        syncPortalToggleButton(activePortalToggleButton, state.showPortalBadges);
+      }
+    });
+  }
+  return button;
+}
+
 /**
  * 머리의 「찾기 ▾」와 그 아래 접힌 칸. 붓 설정·타일셋 바꾸기·옛 분류 셀렉트는 여기 둔다.
  * 브러시·낱장 탭과 검색은 접지 않고 머리 바로 아래에 둔다.
@@ -761,6 +814,7 @@ function makePaletteSurface(input: {
   if (assist.clusterRow && !hasWorldmapBrushes(tileset)) options.append(assist.clusterRow);
   const [sectionHead, settings] = makeTileSection("타일", tileset, map, [toolbar, options]);
   root.append(sectionHead!, settings!);
+  root.classList.add("has-tile-head");
   const settingsTail = (): void => {
     settings!.append(makeSelectedTileStatus(state.selectedTile, tileset, map));
     appendPaletteUtilities(settings!, tileset, state, assist.section);
@@ -795,7 +849,10 @@ function makePaletteSurface(input: {
     resetChipsetScroll = true;
     renderPalettePreservingViewport();
   };
-  if (smart && smartView === "tiles") root.append(makePaletteContextChrome(tileset, rerenderPalette));
+  if (smart && smartView === "tiles") {
+    root.append(makePaletteContextChrome(tileset, rerenderPalette));
+    root.classList.add("has-context-head");
+  }
   if (smart && smartView !== "tiles") {
     const catalogBody = makePaletteSmartBody(
       tileset,
@@ -804,6 +861,7 @@ function makePaletteSurface(input: {
       syncMountedSmartPaletteSelection,
     );
     root.append(catalogBody);
+    if (catalogBody.querySelector(".palette-context-head")) root.classList.add("has-context-head");
     settingsTail();
     const scrollBody = catalogBody.querySelector<HTMLElement>('[data-testid="palette-smart-body"]') ?? catalogBody;
     return { root, palette: scrollBody, sheetSlot: null };
@@ -1226,12 +1284,18 @@ function filteredTileIndexes(tileset: TilesetDef): readonly number[] {
  * 커스텀 판은 필터 예외·최근 분류도 제자리에서 맞춘다. RM2K 필터는 칸 집합이
  * 달라지므로 다시 그린다. 열린 보조 창/없는 대상 칸도 전체 갱신으로 돌아간다.
  */
-function syncMountedSmartPaletteSelection(): boolean {
+export function syncMountedSmartPaletteSelection(): boolean {
   if (typeof document === "undefined") return false;
   const root = document.querySelector<HTMLElement>('[data-testid="left-palette-root"]');
   if (!root || root.querySelector("[data-sidebar-surface]")) return false;
   const state = editorState.get();
   if (state.layer === "event" || isObjectEditMode(state)) return false;
+  if (!root.querySelector('[data-testid="palette-smart"]')) return false;
+  const rendered = renderedPaletteInputs.get(root);
+  const nextInputs = rendered && rendered.shell.parentElement === root ? paletteRenderInputs() : null;
+  if (rendered && nextInputs && nextInputs.length === rendered.inputs.length && nextInputs.every((v, i) => v === rendered.inputs[i])) {
+    return true;
+  }
   const tileset = currentTilesetForPalette();
   const map = store.getCurrent().maps[currentMapId()];
   if (!tileset || !map) return false;
@@ -1264,7 +1328,10 @@ function syncMountedSmartPaletteSelection(): boolean {
 export function syncMountedPaletteSelection(): boolean {
   if (typeof document === "undefined") return false;
   const root = document.querySelector<HTMLElement>('[data-testid="left-palette-root"]');
-  if (!root?.querySelector("[data-testid='tile-palette']")) return false;
+  if (!root) return false;
+  if (!root.querySelector("[data-testid='tile-palette']")) {
+    return syncMountedSmartPaletteSelection();
+  }
   if (root.querySelector("[data-sidebar-surface]")) return false;
   const state = editorState.get();
   if (state.layer === "event") return false;
@@ -1523,20 +1590,21 @@ function preservePaletteViewport(action: () => void): void {
   const scroll = rawScroll && shouldResetSheet ? { ...rawScroll, sheetLeft: 0, sheetTop: 0 } : rawScroll;
   const windowScroll = { x: window.scrollX, y: window.scrollY };
   action();
-  const restore = (): void => {
+  const restore = (): boolean => {
     const nextContainer = document.querySelector<HTMLElement>('[data-testid="left-palette-root"]');
     const nextPalette = nextContainer ? paletteViewportElement(nextContainer) : null;
     // 다시 그려지지 않았으면(선택만 제자리에서 옮긴 클릭) 스크롤도 그대로다. 여기서 scrollTop 을
     // 쓰면 방금 바뀐 활성 칸 때문에 레이아웃을 강제로 네 번 더 돈다.
-    if (nextContainer === container && nextPalette === palette) return;
+    if (nextContainer === container && nextPalette === palette) return false;
     if (scroll && nextContainer && nextPalette) applyPaletteScroll(nextContainer, nextPalette, scroll);
     if (palette && container && scroll) applyPaletteScroll(container, palette, scroll);
     window.scrollTo(windowScroll.x, windowScroll.y);
+    return true;
   };
-  restore();
-  window.setTimeout(restore, 0);
-  window.setTimeout(restore, 50);
-  window.requestAnimationFrame(restore);
+  if (!restore()) return;
+  window.setTimeout(() => { restore(); }, 0);
+  window.setTimeout(() => { restore(); }, 50);
+  window.requestAnimationFrame(() => { restore(); });
 }
 
 function readPaletteScroll(container: HTMLElement): PaletteScroll {

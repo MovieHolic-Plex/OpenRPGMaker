@@ -3,7 +3,8 @@ import { eventWithoutDraft, mapWithCommittedEvents, projectWithoutEventDrafts, p
 import { hasEventDraftVaultEntries } from "@/project/eventDraftVault";
 import { hasChangedWorkingEventDraft, store, type ProjectChangeAnnotation, type ProjectChangeCell, type WorkingEventAdoption } from "@/project/store";
 import { canWriteTeamProject } from "@/project/teamAccess";
-import { cloneProjectSharingSharedDictionaries } from "@/project/projectClone";
+import { cloneProjectSharingSharedDictionaries, isStoreOwnedEntry } from "@/project/projectClone";
+import { shareContentDigests } from "@/project/persistence/core/contentDigest";
 import { cloneTilesetDictionaryPreservingLazy, copyTilesetDictionaryPreservingLazy } from "@/project/defaults/lazyDefaultTilesets";
 import { jsonEqual } from "@/util/structuralJson";
 import { reliefChangedCells, type ReliefChangeCell } from "@/project/relief/changes";
@@ -23,8 +24,11 @@ export const MAP_EDIT_HISTORY_EVENT = "oprn:map-edit-history-change";
  * 나머지만 다시 복제하고, 공유 항목은 스토어의 쓰기 시 복제 계약으로 보호한다.
  */
 function projectSnapshotSharingTilesets(project: Project): Project {
-  const { tilesets, assets, ...rest } = project;
-  const snapshot = projectWithoutEventDrafts({ ...rest, tilesets: {}, assets: { ...assets, uploaded: {} } } as Project);
+  const { tilesets, assets, database, ...rest } = project;
+  const shareBattleAnimations = Array.isArray(database?.battleAnimations) && isStoreOwnedEntry(database.battleAnimations);
+  const databaseForClone = shareBattleAnimations ? { ...database, battleAnimations: [] } : database;
+  const snapshot = projectWithoutEventDrafts({ ...rest, tilesets: {}, assets: { ...assets, uploaded: {} }, database: databaseForClone } as Project);
+  if (shareBattleAnimations) snapshot.database.battleAnimations = database.battleAnimations;
   // 키 순서를 원본과 맞춘다(직렬화 바이트가 같아야 하는 dedup·디버그 소비자가 있다).
   const ordered: Record<string, unknown> = {};
   for (const key of Object.keys(project)) {
@@ -34,7 +38,9 @@ function projectSnapshotSharingTilesets(project: Project): Project {
         ? { ...(snapshot.assets as object), uploaded: { ...assets.uploaded } }
         : (snapshot as unknown as Record<string, unknown>)[key];
   }
-  return ordered as unknown as Project;
+  const result = ordered as unknown as Project;
+  shareContentDigests(project, result);
+  return result;
 }
 
 type WorkingEvent = { readonly mapId: string; readonly eventId: string };
@@ -233,9 +239,25 @@ function applySnapshotToProject(base: Project, snapshot: HistorySnapshot): Proje
   // 타일셋·업로드 항목은 store의 쓰기 시 복제 계약을 따른다. 매 undo/redo마다
   // 전체 사전을 깊게 복제하면 기본 프로젝트에서도 Chromium 탭이 죽는다.
   if (snapshot.kind === "project") return cloneProjectSharingSharedDictionaries(snapshot.before);
-  const next = cloneProjectSharingSharedDictionaries(base);
-  next.maps[snapshot.mapId] = structuredClone(snapshot.before);
-  if (snapshot.beforeTilesets) next.tilesets = cloneTilesetDictionaryPreservingLazy(snapshot.beforeTilesets);
+  // 단일 맵 복원은 변경되지 않은 나머지 맵을 structuredClone 하지 않고 공유한다 —
+  // 36맵·3,800오브젝트 프로젝트에서 Ctrl+Z 1회가 35개 맵을 매번 통복제하던 1s+ 병목 제거.
+  // switches/variables/session 은 store.replace 의 ensureSwitchVariableSlots 가 제자리 보정할 수 있으므로
+  // 얕게 복제해 persistedBaseline 이 오염되지 않도록 한다.
+  const next: Project = {
+    ...base,
+    switches: [...base.switches],
+    variables: [...base.variables],
+    session: {
+      ...base.session,
+      switches: { ...base.session.switches },
+      variables: { ...base.session.variables },
+    },
+    maps: {
+      ...base.maps,
+      [snapshot.mapId]: structuredClone(snapshot.before),
+    },
+    ...(snapshot.beforeTilesets ? { tilesets: cloneTilesetDictionaryPreservingLazy(snapshot.beforeTilesets) } : {}),
+  };
   if (snapshot.mapId === next.startMapId) keepStartInsideRestoredMap(next);
   return next;
 }
@@ -243,11 +265,13 @@ function applySnapshotToProject(base: Project, snapshot: HistorySnapshot): Proje
 /** A history jump submits once; intermediate snapshots need no project copies. */
 function applyHistorySnapshots(base: Project, snapshots: readonly HistorySnapshot[]): Project {
   let source = base;
+  let hasProjectSnapshot = false;
   const maps = new Map<MapId, MapSnapshot>();
   let tilesets: Project["tilesets"] | undefined;
   for (const snapshot of snapshots) {
     if (snapshot.kind === "project") {
       source = snapshot.before;
+      hasProjectSnapshot = true;
       maps.clear();
       tilesets = undefined;
     } else {
@@ -257,7 +281,19 @@ function applyHistorySnapshots(base: Project, snapshots: readonly HistorySnapsho
   }
   // Own all mutable branches, as ordinary restoration does. Shared assets keep
   // the established COW contract; no snapshot/current map is mutated in place.
-  const next = cloneProjectSharingSharedDictionaries(source);
+  const next: Project = hasProjectSnapshot
+    ? cloneProjectSharingSharedDictionaries(source)
+    : {
+      ...source,
+      switches: [...source.switches],
+      variables: [...source.variables],
+      session: {
+        ...source.session,
+        switches: { ...source.session.switches },
+        variables: { ...source.session.variables },
+      },
+      maps: { ...source.maps },
+    };
   for (const [mapId, snapshot] of maps) next.maps[mapId] = structuredClone(snapshot.before);
   if (tilesets) next.tilesets = cloneTilesetDictionaryPreservingLazy(tilesets);
   if (maps.has(next.startMapId)) keepStartInsideRestoredMap(next);
@@ -314,18 +350,23 @@ function applyHistoryJump(snapshots: readonly HistorySnapshot[], commit: (before
   return applied;
 }
 
-type RestoredCells = { readonly cells: ProjectChangeCell[]; readonly reliefCells?: readonly ReliefChangeCell[] };
+type RestoredCells = {
+  readonly cells: ProjectChangeCell[];
+  readonly reliefCells?: readonly ReliefChangeCell[];
+  readonly structurePlacementsChanged?: true;
+};
 
 /**
- * Only dense base-layer and height edits qualify. Every other map shape uses full restoration.
+ * Only dense base-layer, structurePlacements, and height edits qualify. Every other map shape uses full restoration.
  * 지형 리뷰 F8: 높이 붓 획을 되돌리면 store.replace 가 relief 를 맵 전체 다시 굽기해 120×120 에서 2초 멈춘다.
  * 높이만(같은 양식) 달라진 칸은 붓 획과 같은 부분 갱신(reliefCells)으로 돌려놓는다.
  */
 function restoredTileCells(current: GameMap | undefined, restored: GameMap): RestoredCells | undefined {
   if (!current || current.width !== restored.width || current.height !== restored.height) return undefined;
-  const { lowerTiles: lowerBefore, upperTiles: upperBefore, relief: reliefBefore, ...beforeRest } = current;
-  const { lowerTiles: lowerAfter, upperTiles: upperAfter, relief: reliefAfter, ...afterRest } = restored;
+  const { lowerTiles: lowerBefore, upperTiles: upperBefore, relief: reliefBefore, structurePlacements: spBefore, ...beforeRest } = current;
+  const { lowerTiles: lowerAfter, upperTiles: upperAfter, relief: reliefAfter, structurePlacements: spAfter, ...afterRest } = restored;
   if (!jsonEqual(beforeRest, afterRest)) return undefined;
+  const structurePlacementsChanged = !jsonEqual(spBefore, spAfter);
   let reliefCells: ReliefChangeCell[] | undefined;
   if (!jsonEqual(reliefBefore, reliefAfter)) {
     const { levels: _a, ramps: _b, wallDecor: _c, ...reliefRestBefore } = reliefBefore ?? { levels: [] };
@@ -347,8 +388,17 @@ function restoredTileCells(current: GameMap | undefined, restored: GameMap): Res
       if (cells.length > 4096) return undefined;
     }
   }
-  if (reliefCells) return { cells, reliefCells };
-  return cells.length ? { cells } : undefined;
+  if (reliefCells) return { cells, reliefCells, ...(structurePlacementsChanged ? { structurePlacementsChanged: true as const } : {}) };
+  return cells.length || structurePlacementsChanged
+    ? { cells, ...(structurePlacementsChanged ? { structurePlacementsChanged: true as const } : {}) }
+    : undefined;
+}
+
+function onlyEventsChangedOnMap(current: GameMap | undefined, restored: GameMap): boolean {
+  if (!current || current.width !== restored.width || current.height !== restored.height) return false;
+  const { events: _evBefore, ...beforeRest } = current;
+  const { events: _evAfter, ...afterRest } = restored;
+  return jsonEqual(beforeRest, afterRest);
 }
 
 function replaceWithSnapshot(snapshot: HistorySnapshot): void {
@@ -362,7 +412,7 @@ function replaceWithSnapshot(snapshot: HistorySnapshot): void {
     ? restoredTileCells(map, snapshot.before)
     : undefined;
   if (restored && snapshot.kind === "map") {
-    const { cells, reliefCells } = restored;
+    const { cells, reliefCells, structurePlacementsChanged } = restored;
     // Copy-on-write tile adoption keeps unrelated maps and persistence baselines
     // intact, and emits the same cell descriptor as the original paint stroke.
     store.updateMapTiles(snapshot.mapId, draft => {
@@ -371,6 +421,10 @@ function replaceWithSnapshot(snapshot: HistorySnapshot): void {
         if (cell.layer === "lower") draft.lowerTiles[index] = snapshot.before.lowerTiles[index];
         else draft.upperTiles[index] = snapshot.before.upperTiles[index];
       }
+      if (structurePlacementsChanged) {
+        if (snapshot.before.structurePlacements) draft.structurePlacements = structuredClone(snapshot.before.structurePlacements);
+        else delete draft.structurePlacements;
+      }
       if (reliefCells) {
         if (snapshot.before.relief) draft.relief = structuredClone(snapshot.before.relief);
         else delete draft.relief;
@@ -378,7 +432,14 @@ function replaceWithSnapshot(snapshot: HistorySnapshot): void {
     }, reliefCells ? { cells, relief: true, reliefCells } : { cells });
     return;
   }
-  store.replace(applySnapshotToProject(current, snapshot));
+  const eventOnly = snapshot.kind === "map" && !snapshot.beforeTilesets && !hasEventDraftVaultEntries()
+    && !snapshot.includeEventDrafts && onlyEventsChangedOnMap(map, snapshot.before);
+  store.replace(applySnapshotToProject(current, snapshot), {
+    ownedIncoming: true,
+    ...(eventOnly && snapshot.kind === "map"
+      ? { renderCells: { mapId: snapshot.mapId, cells: [{ x: 0, y: 0, layer: "event" as const }] } }
+      : {}),
+  });
 }
 
 /** replace 가 쓰기 거부로 현재 프로젝트를 그대로 두면 false. 호출자가 스택을 되돌린다. */
@@ -438,7 +499,9 @@ installProjectSwitchHistoryReset();
  */
 function isLargeHistorySnapshot(snapshot: HistorySnapshot): boolean {
   if (snapshot.kind === "map") {
-    return (snapshot.before.width * snapshot.before.height) >= 10000;
+    return (snapshot.before.width * snapshot.before.height) >= 10000
+      || (snapshot.before.events?.length ?? 0) >= 40
+      || (snapshot.before.structurePlacements?.length ?? 0) >= 40;
   }
   const project = snapshot.before;
   const mapCount = Object.keys(project.maps ?? {}).length;

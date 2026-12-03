@@ -134,7 +134,7 @@ export const GENRE_LOCK_PRESETS: Readonly<Record<GenreLockPresetId, GenreLockPre
       families: ["scarloxy-people", "oprn-creature", "rtp-creature", "object", "uploaded", "other"],
       kitNoun: "몬스터 수집 캐릭터 칩",
       playerDefault: { resourceId: "scarloxy-charset-people1", characterIndex: 0 },
-      promptLine: "캐릭터 그림(플레이어·NPC·트레이너 걷기 그림)도 이 장르 칩만 쓴다 — 사람은 Scarloxy 트레이너 칩(scarloxy-charset-people1 0~7 · people2 0~1: 모자 트레이너·소년·소녀·농부·도장 보스)과 그 변형 직군 칩(oprn-charset-scarloxy-people1~13: 경찰·연구원·간호사·단원·낚시꾼·점원·수영 선수·뱃사람·노인·마을 주민·어린이·점쟁이·불/물/땅/격투/비행/독/벌레/고스트/강철/드래곤 도장 보스·남학생·역무원·등대지기·포획 대회 참가자·사육사, people11~13 은 모자·머리색·후드·조끼 차림의 일반 트레이너/마을 소년·소녀 22종 …; list_npc_graphics 에 '점원'·'뱃사람'·'노인' 같은 직군 말로 찾는다), "
+      promptLine: "캐릭터 그림(플레이어·NPC·트레이너 걷기 그림)도 이 장르 칩만 쓴다 — 사람은 Scarloxy 트레이너 칩(scarloxy-charset-people1 0~7 · people2 0~1: 모자 트레이너·소년·소녀·농부·도장 보스)과 그 변형 직군 칩(oprn-charset-scarloxy-people1~18, 126종: 경찰·연구원·간호사·단원·낚시꾼·점원·수영 선수·뱃사람·노인·마을 주민·어린이·점쟁이·속성별 도장 보스·학생·역무원·등대지기·포획 대회 참가자·사육사·아스트라 캐스트·배틀 카페 셰프 등; list_npc_graphics 에 '점원'·'뱃사람'·'노인'·'관장' 같은 직군 말로 찾는다), "
         + "몬스터·동물은 OPRN 몬스터 칩(Monster4~6)·몬스터 수집 따라다니기 칩·RTP 동물이다.",
       enforceLine: "RTP Actor·People·마법 학교·공용 공방 사람 칩은 거부되고, list_npc_graphics 는 허용 칩만 보여 준다.",
     },
@@ -150,7 +150,7 @@ export const GENRE_LOCK_PRESETS: Readonly<Record<GenreLockPresetId, GenreLockPre
       // 새 스킨이 생기면 이 목록에 넣기 전까지 몬스터 프로젝트로는 바뀌지 않는다(허용 밖 스킨으로 「바꾸는」 것만 막는다).
       skins: ["pokemon", "retro2003"],
       kitNoun: "몬스터 수집 얼굴·전투 그림",
-      faceLine: "얼굴·흉상·전신 초상도 이 장르 것만 쓴다 — 사람은 Scarloxy 트레이너 얼굴(generated-faceset-missing-scarloxy-00~09: 걷기 칩과 짝으로 자동 붙는다), 몬스터는 OPRN·RTP 몬스터 얼굴이다. "
+      faceLine: "얼굴·흉상·전신 초상도 이 장르 것만 쓴다 — 사람은 Scarloxy 트레이너·NPC 126종 전원에게 1:1 짝 얼굴·흉상·전신 초상이 연결되어 있어 걷기 칩과 함께 자동 붙고 list_npc_graphics 의 face/portraitOptions 로 바로 고른다. 몬스터는 OPRN·RTP 몬스터 얼굴이다. "
         + "맞는 얼굴이 없으면 판타지 사람 얼굴로 때우지 말고 얼굴 없이 두거나 캐릭터 외형 DB 에 외형을 만들어 generate_character_appearance 로 사용자가 후보를 받게 한다.",
       battleLine: "전투 그림도 이 장르 것만 쓴다 — 몬스터는 list_resources(kind:monster)의 Scarloxy 몬스터·하네스 몬스터(앞·뒷모습)이고 일반 JRPG 적 그림(slime·bat·golem …)은 거부된다, "
         + "트레이너 전투 그림은 troop.trainerSprite 에 battle-trainers 역할 id(앞모습 boy·girl·fisher·hiker·bug_catcher·gym_rock·gym_water·scientist·punk·elder, 뒷모습 hero_m·hero_f)를, "
@@ -169,7 +169,7 @@ export const GENRE_LOCK_PRESETS: Readonly<Record<GenreLockPresetId, GenreLockPre
     ],
     hiddenToolPatterns: [
       /^(author|dress|harmonize|naturalize|refine|compose)_beodeul_/u,
-      /^(compose|link|build|list)_(campus|desert_east|jp_city|modern_city|murim_wuxia|pirate_isles|prehistoric|sengoku_edo|sf_station|sky_island|snow_north|steampunk|gothic|wizarding|wasteland)/u,
+      /^(compose|link|build|list)_(campus|cyberpunk|desert_east|jp_city|modern_city|murim_wuxia|pirate_isles|prehistoric|sengoku_edo|sf_station|sky_island|snow_north|steampunk|gothic|wizarding|wasteland)/u,
       /^apply_beodeul_/u,
     ],
     // 몬스터 게임 제작 도구는 숨기지 않는다(위 패턴에 안 걸린다). 전투 깊이·필드 기술은 도구 인자 한 곳에서 정해진다 — 상태·이벤트로 흉내 내지 않는다.
@@ -203,7 +203,7 @@ export const GENRE_LOCK_PRESETS: Readonly<Record<GenreLockPresetId, GenreLockPre
     hiddenToolPatterns: [
       /^(author|dress|harmonize|naturalize|refine|compose)_beodeul_/u,
       /^apply_beodeul_/u,
-      /^(compose|link|build|list)_(desert_east|murim_wuxia|pirate_isles|prehistoric|sengoku_edo|sf_station|sky_island|snow_north|steampunk|gothic|wizarding|wasteland)/u,
+      /^(compose|link|build|list)_(cyberpunk|desert_east|murim_wuxia|pirate_isles|prehistoric|sengoku_edo|sf_station|sky_island|snow_north|steampunk|gothic|wizarding|wasteland)/u,
     ],
     // 연애 마무리 4가지(2026-10-16 실제 Argon 첫 측정에서 전부 빠졌다): 제목, 인물마다 다른 칩, 호감으로 갈리는 엔딩, 자리표시 이름.
     promptExtra: "연애 게임 마무리: ① 게임 제목은 기본값(「새 게임」·「새 프로젝트」)으로 두지 말고 set_title_screen {title, logoSubtitle} 로 이 게임의 이름과 부제를 정한다 — 부제도 코드가 깔아 둔 「마음이 닿는 계절」 그대로 두지 말고 이 게임 내용에 맞게 바꾼다. "

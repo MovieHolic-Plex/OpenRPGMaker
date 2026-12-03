@@ -27,6 +27,7 @@ import {
   type BundledLookJsonKey,
 } from "@/assets/bundledLookJson";
 import { applyKitDisplayNames } from "../kitDisplayNames";
+import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "./lazyDefaultTilesets";
 
 export type { BundledJsonKey, BundledJsonReader, BundledLookJsonKey };
 export { BUNDLED_JSON_KEYS, BUNDLED_LOOK_JSON_KEYS, bundledLookJsonLoaded, preloadBundledLookJson };
@@ -97,6 +98,10 @@ const TEXTURE_KEYS: Readonly<Record<string, BundledJsonKey>> = {
   tex_murim_wuxia: "murimWuxiaTileset",
   tex_modern_campus: "modernCampusTileset",
   tex_steampunk_city: "steampunkCityTileset",
+  tex_cyberpunk_city: "cyberpunkCityTileset",
+  tex_farm_valley: "farmValleyTileset",
+  tex_hunter_gate: "hunterGateTileset",
+  tex_occult_zombie: "occultZombieTileset",
   tex_snow_north: "snowNorthTileset",
   tex_desert_east: "desertEastTileset",
   tex_prehistoric: "prehistoricTileset",
@@ -136,7 +141,7 @@ export function bundledJsonKeysForProject(project: {
     readonly look?: unknown;
     readonly tileGrafts?: readonly { readonly sourceChipset?: unknown }[];
   }>>;
-}): { readonly keys: BundledJsonKey[]; readonly lookKeys: BundledLookJsonKey[] } {
+}, options?: { readonly mapsOnly?: boolean }): { readonly keys: BundledJsonKey[]; readonly lookKeys: BundledLookJsonKey[] } {
   const keys = new Set<BundledJsonKey>();
   const lookKeys = new Set<BundledLookJsonKey>();
   const addForTexture = (textureKey: unknown): void => {
@@ -149,26 +154,55 @@ export function bundledJsonKeysForProject(project: {
     const lookKey = LOOK_TEXTURE_KEYS[textureKey];
     if (lookKey) lookKeys.add(lookKey);
   };
+  const addForTilesetId = (tilesetId: string): void => {
+    if (tilesetId === "beodeul_city" || tilesetId === "default") {
+      addForTexture("tex_beodeul_city");
+      lookKeys.add("beodeulStands");
+      lookKeys.add("beodeulHouseSets");
+      return;
+    }
+    addForTexture(`tex_${tilesetId}`);
+  };
   let needsRelief = false;
+  const mapTilesetIds = new Set<string>();
+  const tilesets = project.tilesets;
+  const hasPending = hasPendingDefaultTilesets(tilesets);
   for (const map of Object.values(project.maps ?? {})) {
     if (map?.relief) needsRelief = true;
-    const ts = map?.tilesetId ? project.tilesets?.[map.tilesetId] : undefined;
-    if (ts?.image?.type === "bundled") addForTexture(ts.image.id);
-  }
-  for (const [tilesetId, ts] of Object.entries(project.tilesets ?? {})) {
-    if (!ts) continue;
-    // 집 벌·서 있는 기물 표는 텍스처가 아니라 타일셋 id(beodeul_city)로 찾는다(houseSetTableFor·tilesetStands) — 텍스처로만 모으면
-    // 폴른 스타처럼 look 없는 beodeul_city 는 첫 필드 진입 때 동기 XHR 로 읽어 끊겼다(VQA #9).
-    if (tilesetId === "beodeul_city") { lookKeys.add("beodeulStands"); lookKeys.add("beodeulHouseSets"); }
-    if (ts.image?.type === "bundled") addForTexture(ts.image.id);
-    if (ts.look) {
-      lookKeys.add("beodeulLooks");
-      lookKeys.add("beodeulStands");
-      lookKeys.add("beodeulWater");
-      lookKeys.add("beodeulHouseSets");
+    if (map?.tilesetId) {
+      mapTilesetIds.add(map.tilesetId);
+      if (hasPending && pendingDefaultTilesetBuilder(tilesets, map.tilesetId)) {
+        // 아직 깨어나지 않은 지연 기본 번들 타일셋도 id 로부터 정의 JSON 키를 미리 수집한다(지연 자리를 깨우지 않는다).
+        addForTilesetId(map.tilesetId);
+      } else {
+        const ts = tilesets?.[map.tilesetId];
+        if (ts?.image?.type === "bundled") addForTexture(ts.image.id);
+      }
     }
-    if (Array.isArray(ts.tileGrafts)) {
-      for (const graft of ts.tileGrafts) addForTexture(graft?.sourceChipset);
+  }
+  const mapsOnly = options?.mapsOnly === true;
+  if (tilesets) {
+    for (const tilesetId of Object.keys(tilesets)) {
+      if (mapsOnly && !mapTilesetIds.has(tilesetId)) continue;
+      if (hasPending && pendingDefaultTilesetBuilder(tilesets, tilesetId)) {
+        addForTilesetId(tilesetId);
+        continue;
+      }
+      const ts = tilesets[tilesetId];
+      if (!ts) continue;
+      // 집 벌·서 있는 기물 표는 텍스처가 아니라 타일셋 id(beodeul_city)로 찾는다(houseSetTableFor·tilesetStands) — 텍스처로만 모으면
+      // 폴른 스타처럼 look 없는 beodeul_city 는 첫 필드 진입 때 동기 XHR 로 읽어 끊겼다(VQA #9).
+      if (tilesetId === "beodeul_city") { lookKeys.add("beodeulStands"); lookKeys.add("beodeulHouseSets"); }
+      if (ts.image?.type === "bundled") addForTexture(ts.image.id);
+      if (ts.look) {
+        lookKeys.add("beodeulLooks");
+        lookKeys.add("beodeulStands");
+        lookKeys.add("beodeulWater");
+        lookKeys.add("beodeulHouseSets");
+      }
+      if (Array.isArray(ts.tileGrafts)) {
+        for (const graft of ts.tileGrafts) addForTexture(graft?.sourceChipset);
+      }
     }
   }
   if (needsRelief) {
@@ -189,8 +223,8 @@ export function preloadBundledJsonForProject(project: {
     readonly look?: unknown;
     readonly tileGrafts?: readonly { readonly sourceChipset?: unknown }[];
   }>>;
-}): Promise<void> {
-  const { keys, lookKeys } = bundledJsonKeysForProject(project);
+}, options?: { readonly mapsOnly?: boolean }): Promise<void> {
+  const { keys, lookKeys } = bundledJsonKeysForProject(project, options);
   return Promise.all([
     keys.length > 0 ? preloadBundledJson(keys) : undefined,
     lookKeys.length > 0 ? preloadBundledLookJson(lookKeys) : undefined,

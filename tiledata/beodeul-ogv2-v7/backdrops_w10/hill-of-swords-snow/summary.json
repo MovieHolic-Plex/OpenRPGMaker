@@ -1,0 +1,196 @@
+{
+  "item": {
+    "key": "hill-of-swords-snow",
+    "ko": "눈보라 검의 추모 언덕",
+    "en": "Snowy Hill of Blades",
+    "indoor": false,
+    "timeOfDay": "dusk",
+    "light": "dim",
+    "placeWords": [
+      "empty snowy memorial hill",
+      "weathered planted greatswords",
+      "twilight clouds",
+      "distant blizzard"
+    ],
+    "paletteHex": [
+      "#242738",
+      "#34394d",
+      "#475066",
+      "#5b6580",
+      "#707c96",
+      "#8995af",
+      "#a1acc1",
+      "#bcc5d3",
+      "#d9dfe3",
+      "#e7e8e4",
+      "#554555",
+      "#76596a",
+      "#977283",
+      "#bc93a0",
+      "#39353c",
+      "#514a50",
+      "#6b6267",
+      "#8a8081"
+    ],
+    "note": "A line of dozens of weathered, varied greatswords planted across a distant snowy ridge silhouettes against blue-violet twilight. Use broad cloud bands and restrained windblown snow above the ridge. Keep every sword and its shadow behind the battler area. The entire bottom 45% is a calm level matte snowfield, colored muted grey-periwinkle with barely perceptible large patches and no tracks, drifts, rocks, or snow specks. Depict an empty environment with no people, creatures, monsters, lettering, or UI.",
+    "candidates": 2
+  },
+  "facts": {
+    "mapId": "map_hill_of_swords_snow",
+    "mapName": "눈보라 검의 추모 언덕",
+    "tilesetName": "버들항 v7",
+    "indoor": false,
+    "timeOfDay": "dusk",
+    "timeCertain": true,
+    "light": "dim",
+    "evidence": [
+      "spec"
+    ],
+    "placeWords": [
+      "empty snowy memorial hill",
+      "weathered planted greatswords",
+      "twilight clouds",
+      "distant blizzard"
+    ],
+    "captureLuma": 0.42,
+    "palette": [
+      "#242738",
+      "#34394d",
+      "#475066",
+      "#5b6580",
+      "#707c96",
+      "#8995af",
+      "#a1acc1",
+      "#bcc5d3",
+      "#d9dfe3",
+      "#e7e8e4",
+      "#554555",
+      "#76596a",
+      "#977283",
+      "#bc93a0",
+      "#39353c",
+      "#514a50",
+      "#6b6267",
+      "#8a8081"
+    ],
+    "note": "A line of dozens of weathered, varied greatswords planted across a distant snowy ridge silhouettes against blue-violet twilight. Use broad cloud bands and restrained windblown snow above the ridge. Keep every sword and its shadow behind the battler area. The entire bottom 45% is a calm level matte snowfield, colored muted grey-periwinkle with barely perceptible large patches and no tracks, drifts, rocks, or snow specks. Depict an empty environment with no people, creatures, monsters, lettering, or UI."
+  },
+  "passedCount": 2,
+  "candidates": [
+    {
+      "letter": "A",
+      "promptSha256": "97b8b1343990d4c14e29e6e84eeaa506d3ffe02f99a5002f808006b6603ccf2e",
+      "rawSha256": "4c667671e435996cad25eb8a5154ce0ad50056ebbabb82692e267b698aff13c7",
+      "nativePixelSha256": "9834a2c900bd0b8aa87f856e3647a5272e4f08cc817c9242496f5c1e918ccf28",
+      "storedPixelSha256": "94dc4e04ed458ca83587b44be65c49ca85cd3e747d7927dc101d21ff0f7726ef",
+      "colors": 18,
+      "palette": [
+        "#242738",
+        "#34394d",
+        "#475066",
+        "#5b6580",
+        "#707c96",
+        "#8995af",
+        "#554555",
+        "#76596a",
+        "#977283",
+        "#bc93a0",
+        "#7e668e",
+        "#7e668f",
+        "#7f668f",
+        "#e0918f",
+        "#e7988f",
+        "#e79b92",
+        "#f09e91",
+        "#e3c4bb"
+      ],
+      "extras": [
+        "#7e668e",
+        "#7e668f",
+        "#7f668f",
+        "#e0918f",
+        "#e7988f",
+        "#e79b92",
+        "#f09e91",
+        "#e3c4bb"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "18",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.003 / 위 0.317",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.48 (캡처 0.42)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    },
+    {
+      "letter": "B",
+      "promptSha256": "d36dea9d18275cd5e73963779c12b2922329b0056249e8bce2602d7f705b7c2d",
+      "rawSha256": "9c4f1c28258342bbb95f9152d748bcca6d398250b6aaa04f54ae7a8570f08199",
+      "nativePixelSha256": "1aa52622c174df7766e58e6596105a831db3af63d41c62bd8a2de346626336d9",
+      "storedPixelSha256": "1fc005f93ec23596d44a49a0a454f77b88b4a2f5d12d109fb0c6d952ed0e3d00",
+      "colors": 14,
+      "palette": [
+        "#242738",
+        "#34394d",
+        "#475066",
+        "#5b6580",
+        "#707c96",
+        "#8995af",
+        "#a1acc1",
+        "#977283",
+        "#bc93a0",
+        "#b47b94",
+        "#b37c95",
+        "#b47c95",
+        "#e18d98",
+        "#e29299"
+      ],
+      "extras": [
+        "#b47b94",
+        "#b37c95",
+        "#b47c95",
+        "#e18d98",
+        "#e29299"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "14",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.004 / 위 0.234",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.48 (캡처 0.42)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    }
+  ]
+}

@@ -83,25 +83,51 @@ export function roofScene(b: Board, r: () => number, kitId: string, x: number, y
   return n;
 }
 
-/** 세워 둔 차(옆모습 5×2) — 밑줄 baseY. */
-export function parkCar(b: Board, r: () => number, x: number, baseY: number, allow: readonly Use[] = ["walk", "yard", "road"]): boolean {
-  const ids = slotKits(b, "parked"); if (!ids.length) return false;
-  const id = pick(r, ids); const k = b.kit(id);
-  if (!b.fits(id, x, baseY - k.height + 1, allow)) return false;
-  b.stamp(id, x, baseY - k.height + 1, "veh"); b.props.push({ kit: id, x, y: baseY - k.height + 1 }); return true;
+function canUseVeh(b: Board, id: string): boolean {
+  if (!id.startsWith("mc-prop-kr-")) return true;
+  const n = b.krCount.get(id) ?? 0;
+  const max = Number(b.pal.kit(id)?.tags?.find((t) => t.startsWith("max:"))?.slice(4) ?? 3);
+  return n < max;
 }
-/** 주차 줄: x0..x1 에 차를 세운다(빈자리엔 고깔). rate = 찬 자리 비율. */
+function noteVeh(b: Board, id: string, recent?: string[], window = 4) {
+  if (id.startsWith("mc-prop-kr-")) b.krCount.set(id, (b.krCount.get(id) ?? 0) + 1);
+  if (recent) { recent.push(id); if (recent.length > window) recent.shift(); }
+}
+/** 세워 둔 차(옆모습 4~6×2) — 밑줄 baseY. */
+export function parkCar(b: Board, r: () => number, x: number, baseY: number, allow: readonly Use[] = ["walk", "yard", "road"]): boolean {
+  return parkCarSpan(b, r, x, b.W - 1, baseY, allow) > 0;
+}
+function parkCarSpan(b: Board, r: () => number, x: number, x1: number, baseY: number, allow: readonly Use[], recent?: string[]): number {
+  const maxW = x1 - x + 1;
+  const all = [...new Set(slotKits(b, "parked"))].filter((id) => b.kit(id).width <= maxW && canUseVeh(b, id));
+  if (!all.length) return 0;
+  const fresh = all.filter((id) => !(recent ?? []).includes(id));
+  const nonAdj = fresh.length ? fresh : all.filter((id) => id !== recent?.[recent.length - 1]);
+  const id = pick(r, nonAdj.length ? nonAdj : all), k = b.kit(id);
+  if (!b.fits(id, x, baseY - k.height + 1, allow)) return 0;
+  b.stamp(id, x, baseY - k.height + 1, "veh"); b.props.push({ kit: id, x, y: baseY - k.height + 1 });
+  noteVeh(b, id, recent, 4);
+  return k.width;
+}
+/** 주차 줄: x0..x1 에 차를 세운다(빈자리엔 고깔, 인접 중복 방지·버스 6칸 수용). rate = 찬 자리 비율. */
 export function parkingLane(b: Board, r: () => number, x0: number, x1: number, baseY: number, rate: number, allow: readonly Use[] = ["walk", "yard", "road"]): number {
+  const recent: string[] = [];
   let n = 0;
-  for (let x = x0 + Math.floor(r() * 3); x + 4 <= x1; x += 6) {
-    if (r() < rate) { if (parkCar(b, r, x, baseY, allow)) n++; }
-    else if (r() < 0.5) putOn(b, pick(r, ["mc-prop-cone-a", "mc-prop-cone-b"]), x + 2, baseY, allow);
-    putDecal(b, "mc-prop-kr-bay-side", x + 5, baseY - 1, allow);      // 칸 사이 구분선(그림이 있을 때)
+  for (let x = x0 + Math.floor(r() * 3); x + 4 <= x1;) {
+    let step = 6;
+    if (r() < rate) {
+      const w = parkCarSpan(b, r, x, x1, baseY, allow, recent);
+      if (w > 0) { n++; step = Math.max(5, w + 1); }
+    } else if (r() < 0.5) putOn(b, pick(r, ["mc-prop-cone-a", "mc-prop-cone-b"]), x + 2, baseY, allow);
+    putDecal(b, "mc-prop-kr-bay-side", x + step - 1, baseY - 1, allow);      // 칸 사이 구분선(그림이 있을 때)
+    x += step;
   }
   return n;
 }
 function noseCars(b: Board, r: () => number, x0: number, x1: number, topY: number, rate: number): number {
-  const ids = slotKits(b, "parkedNose").filter((id) => b.kit(id).width <= 3 && b.kit(id).height <= 3); let n = 0, first = true;
+  const ids = [...new Set(slotKits(b, "parkedNose"))].filter((id) => b.kit(id).width <= 3 && b.kit(id).height <= 3);
+  const recent: string[] = [];
+  let n = 0, first = true;
   for (let x = x0; x + 2 <= x1 && ids.length; x += 3) {
     // 주차 칸 하나 = 3×3. 칸 표시(그림이 있을 때)를 먼저 깔고 차를 그 위에 세운다 — 빈 칸에도 표시는 남는다.
     let free = true;
@@ -111,9 +137,15 @@ function noseCars(b: Board, r: () => number, x0: number, x1: number, topY: numbe
     const marked = putDecal(b, first && !park && b.pal.kit("mc-prop-kr-bay-disabled") ? "mc-prop-kr-bay-disabled" : "mc-prop-kr-bay-nose", x, topY, ["walk", "yard"]);
     first = false;
     if (!park) continue;
-    const id = pick(r, ids), k = b.kit(id), cx = x + Math.ceil((3 - k.width) / 2), cy = topY + 3 - k.height;
+    const uncapped = ids.filter((id) => canUseVeh(b, id));
+    if (!uncapped.length) continue;
+    const fresh = uncapped.filter((id) => !recent.includes(id));
+    const nonAdj = fresh.length ? fresh : uncapped.filter((id) => id !== recent[recent.length - 1]);
+    const id = pick(r, nonAdj.length ? nonAdj : uncapped), k = b.kit(id), cx = x + Math.ceil((3 - k.width) / 2), cy = topY + 3 - k.height;
     if (!marked && !b.fits(id, cx, cy, ["walk", "yard"])) continue;
-    b.stamp(id, cx, cy, "veh"); b.props.push({ kit: id, x: cx, y: cy }); n++;
+    b.stamp(id, cx, cy, "veh"); b.props.push({ kit: id, x: cx, y: cy });
+    noteVeh(b, id, recent, 3);
+    n++;
   }
   return n;
 }

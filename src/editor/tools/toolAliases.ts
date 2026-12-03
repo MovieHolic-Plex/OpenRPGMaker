@@ -18,7 +18,7 @@ export interface ToolAlias {
 export const TOOL_ALIASES: readonly ToolAlias[] = [
   // ── 인물·성장·장비 ──
   { terms: ["배우", "캐릭터 만들", "파티원", "동료 만들", "주인공 만들", "actor", "character record", "party member"], tools: ["upsert_actor", "upsert_class", "upsert_character_profile"], label: "배우" },
-  { terms: ["흉상", "페이스셋", "페이스 셋", "faceset", "대화창 얼굴", "초상", "외형 그림", "캐릭터 외형", "appearance", "bust portrait", "character portrait"], tools: ["upsert_character_appearance", "generate_character_appearance", "upsert_actor"], label: "캐릭터 얼굴·흉상" },
+  { terms: ["흉상", "페이스셋", "페이스 셋", "faceset", "face-gen", "초상 생성", "흉상 생성", "얼굴 그려", "흉상 그려", "대화창 얼굴", "초상", "외형 그림", "캐릭터 외형", "appearance", "bust portrait", "character portrait"], tools: ["generate_character_appearance", "upsert_character_appearance", "upsert_actor", "read_assistant_skill"], label: "캐릭터 얼굴·흉상 (face-gen)" },
   { terms: ["직업", "클래스", "class", "job"], tools: ["upsert_class", "define_promotion"], label: "직업" },
   { terms: ["손님", "전투 중 합류", "합류했다", "원군", "지원군", "도우러 온", "guest", "battle guest"], tools: ["add_battle_guest", "simulate_battle"], label: "전투 중 손님" },
   { terms: ["연계기", "합체기", "듀얼 테크", "트리플 테크", "쿼드 테크", "4인 연계기", "협동기", "combo tech", "dual tech", "triple tech", "연계"], tools: ["upsert_combo_tech", "list_combo_techs", "upsert_skill"], label: "연계기(듀얼·트리플·4인 테크)" },
@@ -83,7 +83,12 @@ export const TOOL_ALIASES: readonly ToolAlias[] = [
   { terms: ["눈 마을", "설원 마을", "북방", "눈덮인", "snow village", "snow north", "눈 맵"], tools: ["compose_snow_north_map", "link_snow_north_interior"], label: "설원 마을" },
   { terms: ["설원 길", "고갯길", "서리 가도", "얼음 들판", "눈보라", "snow route", "snow path", "blizzard path"], tools: ["author_snow_route"], label: "설원 고갯길" },
   { terms: ["사막", "오아시스", "바자르", "피라미드", "desert", "oasis", "bazaar"], tools: ["compose_desert_east_map", "compose_desert_east_room"], label: "사막 테마" },
-  { terms: ["증기", "스팀펑크", "기계 도시", "제국 도시", "steampunk", "industrial city"], tools: ["compose_steampunk_city_map", "link_steampunk_interior"], label: "스팀펑크 테마" },
+  { terms: ["증기", "스팀펑크", "기계 도시", "제국 도시", "steampunk", "industrial city"], tools: ["compose_steampunk_city_map", "link_steampunk_interior", "build_hand_interior_room"], label: "스팀펑크 테마" },
+  { terms: ["사이버펑크", "사이버 펑크", "네온 시티", "네온 거리", "구룡", "메가코프", "리퍼닥", "넷러너", "cyberpunk", "neon city", "ripperdoc", "netrunner", "megacorp"], tools: ["compose_cyberpunk_city_map", "link_cyberpunk_city_interior", "build_hand_interior_room"], label: "사이버펑크 네온 시티 테마" },
+  { terms: ["무림", "무협", "강호", "객잔", "표국", "문파", "마교", "murim", "wuxia", "jianghu"], tools: ["compose_murim_wuxia_map", "link_murim_wuxia_interior", "build_hand_interior_room"], label: "무림 강호 테마" },
+  { terms: ["농장", "목장", "과수원", "양조장", "직판장", "귀농", "스타듀", "farm valley", "homestead", "ranch"], tools: ["compose_farm_valley_map", "link_farm_valley_interior", "build_hand_interior_room"], label: "농장·목장 힐링 테마" },
+  { terms: ["헌터", "각성자", "레드게이트", "차원 게이트", "헌터협회", "마정석", "hunter gate", "red gate", "dungeon break"], tools: ["compose_hunter_gate_map", "link_hunter_gate_interior", "build_hand_interior_room"], label: "헌터·던전 게이트 테마" },
+  { terms: ["오컬트", "퇴마", "무당", "천지신당", "당산나무", "격리구역", "폐병원", "k-occult", "quarantine", "shaman shrine"], tools: ["compose_occult_zombie_map", "link_occult_zombie_interior", "build_hand_interior_room"], label: "K-오컬트·도심 격리 테마" },
   { terms: ["천공", "하늘섬", "공중", "sky island", "floating island"], tools: ["compose_sky_island_map", "link_sky_island_interior"], label: "천공섬 테마" },
   { terms: ["해적", "섬 맵", "섬 마을", "pirate", "isles", "island"], tools: ["compose_pirate_isles_map"], label: "해적 섬 테마" },
   { terms: ["선사", "원시", "공룡", "prehistoric", "stone age"], tools: ["compose_prehistoric_map", "link_prehistoric_interior"], label: "선사 테마" },
@@ -99,7 +104,7 @@ export const TOOL_ALIASES: readonly ToolAlias[] = [
   { terms: ["마법학교", "호그와트", "호그스미드", "퀴디치", "wizarding", "hogwarts", "hogsmeade", "magic school"], tools: ["compose_wizarding_world_map", "link_wizarding_world_interior", "build_wizarding_space", "list_wizarding_spaces"], label: "마법 학교·호그스미드" },
   { terms: ["고딕", "저택", "묘지", "gothic", "manor", "graveyard"], tools: ["build_gothic_place", "list_gothic_places"], label: "고딕" },
   // ── 이벤트·연출·플래그 ──
-  { terms: ["없는 기물", "없는 소품", "없는 가구", "기물 그리", "소품 그리", "가구 그리", "새로 그려", "그려 넣", "missing prop", "missing object", "draw a prop", "object-gen", "object gen"], tools: ["generate_missing_object", "list_spatial_designs", "list_hand_interior_parts"], label: "없는 기물 그리기(먼저 찾기)" },
+  { terms: ["없는 기물", "없는 소품", "없는 가구", "missing prop", "missing object"], tools: ["list_spatial_designs", "list_hand_interior_parts", "ask_missing_tiles"], label: "기물·소품 찾기(없으면 스토어)" },
   { terms: ["대사", "윤문", "말투", "다듬", "대사 줄", "대사 길", "어투", "문체", "톤 맞", "dialogue", "line polish", "rewrite lines", "voice"], tools: ["get_story_outline", "read_story_script", "list_dialogue", "get_dialogue_context", "rewrite_dialogue", "set_speaker_voice", "set_scene_summaries", "lint_dialogue"], label: "대사 관리·윤문" },
   { terms: ["윤문 검사", "번역투", "번역체", "AI 티", "AI티", "문장 검사", "린트", "general-good-writing", "polish-lint", "lint dialogue", "translationese"], tools: ["lint_dialogue", "read_assistant_skill"], label: "윤문 검사" },
   { terms: ["줄거리", "스토리 흐름", "전체 흐름", "이야기 흐름", "대본", "시나리오 읽", "1막", "2막", "막 전체", "장면 순서", "story outline", "screenplay", "script", "plot"], tools: ["get_story_outline", "read_story_script", "set_scene_summaries"], label: "이야기 흐름·대본 읽기" },

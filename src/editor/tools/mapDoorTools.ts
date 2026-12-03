@@ -4,6 +4,7 @@
 // 문 그림은 칩셋 타일이라 프레임이 없다. 문이 「어떻게」 열리는지(유리 자동문은 양옆으로 미끄러지고, 여닫이는 경첩으로 접히고,
 // 셔터는 말려 올라간다)와 「얼마나 큰지」(1×1·1×2·2×2 두 짝)를 map.doors 에 적으면 런타임(player/playSceneDoors.ts)이 그 문 그림
 // 전체를 그 종류대로 연다. 추론 규칙은 project/mapDoorKinds.ts 한 곳 — 런타임도 정의가 없는 옛 맵에 같은 규칙을 쓴다.
+import { buildingEntrances } from "@/ai/v2/place/entrances";
 import { DOOR_KINDS, inferMapDoor, recordInferredMapDoor, removeMapDoorsOver, upsertMapDoor, type DoorKind, type InferredMapDoor } from "@/project/mapDoorKinds";
 import { doorKindName } from "@/project/eventCommands/doorAnimation";
 import { isPassable } from "@/project/collision";
@@ -84,9 +85,20 @@ export function widenDoorTriggers(project: Project, map: GameMap, rect: { x: num
 
 /** 이동 문을 놓은 도구가 부른다 — 옛 여닫이 연출로 맞지 않는 문(자동문·미닫이·셔터·두 짝)만 map.doors 에 적고, 넓은 문이면 발판을 넓힌다. */
 export function recordDoorForGate(project: Project, map: GameMap, gate: Cell): { door?: InferredMapDoor; widened: string[] } {
-  const door = recordInferredMapDoor(readOnlyTilesetsView(project), map, gate);
-  if (!door) return { widened: [] };
-  return { door, widened: widenDoorTriggers(project, map, door.rect) };
+  const ro = readOnlyTilesetsView(project);
+  const door = recordInferredMapDoor(ro, map, gate);
+  if (door) return { door, widened: widenDoorTriggers(project, map, door.rect) };
+  // 타일 이름표에 «문» 글자가 없어 inferMapDoor 가 null 이어도, 구조 키트가 폭 2칸 이상 entrance 를 선언한 건물 문이면
+  // 같은 줄의 옆 문 칸에도 이동 발판을 복제해 오른쪽 짝에 부딪혀도 정상 입장되게 한다.
+  const entrances = buildingEntrances(ro, map);
+  const hit = entrances.find((e) => e.x === gate.x && (e.y === gate.y || e.front.y === gate.y));
+  if (!hit) return { widened: [] };
+  let left = hit.x, right = hit.x;
+  while (entrances.some((e) => e.y === hit.y && e.x === left - 1 && e.kit === hit.kit)) left -= 1;
+  while (entrances.some((e) => e.y === hit.y && e.x === right + 1 && e.kit === hit.kit)) right += 1;
+  const w = right - left + 1;
+  if (w < 2) return { widened: [] };
+  return { widened: widenDoorTriggers(project, map, { x: left, y: hit.y, w, h: 1 }) };
 }
 
 /**

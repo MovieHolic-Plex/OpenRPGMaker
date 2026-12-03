@@ -204,6 +204,8 @@ describe("shared command resolver consumers", () => {
   });
 
   it("event pages create shop transaction branches the same way staging does", () => {
+    // 새 이벤트 페이지는 빈 목록으로 태어난다 — 교체할 첫 명령을 먼저 깐다(#5185).
+    addEventPageCommandAt(mapId, eventId, pageId, [], { kind: "text", body: "seed" });
     const shopCommand: Command = { kind: "shop", itemIds: [] };
     replaceEventPageCommandAt(mapId, eventId, pageId, [0], shopCommand);
     addEventPageCommandAt(mapId, eventId, pageId, [0, SHOP_TRANSACTION_BRANCH_INDEX], { kind: "text", body: "persisted shop" });
@@ -222,6 +224,8 @@ describe("shared command resolver consumers", () => {
   });
 
   it("creates missing shop transaction branches through the shared resolver for page edits", () => {
+    // 새 이벤트 페이지는 빈 목록으로 태어난다 — 교체할 첫 명령을 먼저 깐다(#5185).
+    addEventPageCommandAt(mapId, eventId, pageId, [], { kind: "text", body: "seed" });
     replaceEventPageCommandAt(mapId, eventId, pageId, [0], { kind: "shop", itemIds: [], branchOnTransaction: true });
 
     addEventPageCommandAt(mapId, eventId, pageId, [0, SHOP_TRANSACTION_BRANCH_INDEX], {

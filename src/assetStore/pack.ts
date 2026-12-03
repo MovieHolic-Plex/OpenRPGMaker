@@ -8,6 +8,7 @@ import {
   STORE_BLOB_MIMES,
   STORE_LIMITS,
   STORE_PACK_SCHEMA,
+  STORE_PORTRAIT_EXPRESSIONS,
   blobPlaceholder,
   mapStrings,
   placeholderSha,
@@ -26,9 +27,11 @@ import {
   type StoreLicense,
   type StorePackAsset,
   type StorePackCharacter,
+  type StorePackCharacterPortraits,
   type StorePackManifest,
   type StorePackObject,
   type StorePackPlugin,
+  type StorePortraitExpression,
 } from "./format";
 import { PLUGIN_API_VERSION, PLUGIN_LIMITS, type PluginManifest, type PluginPermission, type ProjectPlugin } from "../project/plugins/types";
 import { coercePluginParams, diffPluginPermissions, validatePluginManifest } from "../project/plugins/validate";
@@ -96,6 +99,24 @@ export function closeSelection(project: Project, selection: PackSelection): { ti
   for (const id of [...assetIds]) {
     const sheetId = uploaded.has(id) ? project.assets.uploaded[id]!.meta.pixelEnemySheet?.sheetResourceId : undefined;
     if (sheetId) assetIds.add(sheetId);
+  }
+  // 선택한 캐릭터 시트(charset)에 characterAppearances 로 묶인 업로드 짝 초상(얼굴·흉상·전신·표정)도 함께 동반 패키징한다.
+  for (const record of project.database?.characterAppearances ?? []) {
+    const csId = record.charset?.resourceId;
+    if (!csId || !assetIds.has(csId) || project.assets.uploaded[csId]?.kind !== "charset") continue;
+    const linkedIds = [
+      record.face?.resourceId,
+      record.bust?.resourceId,
+      record.full?.resourceId,
+      ...Object.values(record.portraitExpressions?.face ?? {}),
+      ...Object.values(record.portraitExpressions?.bust ?? {}),
+      ...Object.values(record.portraitExpressions?.full ?? {}),
+    ];
+    for (const linkedId of linkedIds) {
+      if (!linkedId || !uploaded.has(linkedId)) continue;
+      const linked = project.assets.uploaded[linkedId]!;
+      if (storePublishBlockReason(linked.id, linked.name, linked.origin) === null) assetIds.add(linkedId);
+    }
   }
   for (const id of assetIds) if (!uploaded.has(id)) missing.push(`에셋 ${id}`);
   return { tilesetIds: [...tilesetIds], assetIds: [...assetIds].filter((id) => uploaded.has(id)), missing };
@@ -287,13 +308,48 @@ export function packObjects(tilesets: Readonly<Record<string, TilesetDef>>): Sto
   return out;
 }
 
-/** 팩에 넣는 캐릭터 시트의 칸 설명(프로젝트 charsetLabels 중 그 시트 것). */
+const VALID_PORTRAIT_EXPR = new Set<string>(STORE_PORTRAIT_EXPRESSIONS);
+
+function packCharacterPortraits(
+  appearance: CharacterAppearanceRecord | undefined,
+  assets: Readonly<Record<string, StorePackAsset>>,
+): StorePackCharacterPortraits | undefined {
+  if (!appearance) return undefined;
+  const faceCandidate = appearance.face?.resourceId ?? appearance.portraitExpressions?.face?.base;
+  const face = faceCandidate && assets[faceCandidate]?.kind === "faceset" ? faceCandidate : undefined;
+  const collect = (mode: "bust" | "full"): Partial<Record<StorePortraitExpression, string>> | undefined => {
+    const map: Partial<Record<StorePortraitExpression, string>> = {};
+    for (const [expr, id] of Object.entries(appearance.portraitExpressions?.[mode] ?? {})) {
+      if (id && VALID_PORTRAIT_EXPR.has(expr) && assets[id]?.kind === "picture") {
+        map[expr as StorePortraitExpression] = id;
+      }
+    }
+    const baseId = appearance[mode]?.resourceId;
+    if (baseId && assets[baseId]?.kind === "picture" && !map.base) map.base = baseId;
+    return map.base ? map : undefined;
+  };
+  const bust = collect("bust");
+  const full = collect("full");
+  if (!face && !bust && !full) return undefined;
+  return { ...(face ? { face } : {}), ...(bust ? { bust } : {}), ...(full ? { full } : {}) };
+}
+
+/** 팩에 넣는 캐릭터 시트의 칸 설명(프로젝트 charsetLabels + characterAppearances 중 그 시트 것, 짝 초상 포함). */
 export function packCharacters(project: Project, assets: Readonly<Record<string, StorePackAsset>>): StorePackCharacter[] {
   const out: StorePackCharacter[] = [];
+  const seen = new Set<string>();
+  const appearanceFor = (textureKey: string, characterIndex: number): CharacterAppearanceRecord | undefined =>
+    (project.database?.characterAppearances ?? []).find(
+      (record) => record.charset?.resourceId === textureKey && (record.charset.characterIndex ?? 0) === characterIndex,
+    );
   for (const entry of project.charsetLabels ?? []) {
     const asset = assets[entry.textureKey];
     const label = entry.label.trim();
     if (!asset || asset.kind !== "charset" || !label || entry.characterIndex < 0 || entry.characterIndex > 7) continue;
+    const key = `${entry.textureKey}#${entry.characterIndex}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const portraits = packCharacterPortraits(appearanceFor(entry.textureKey, entry.characterIndex), assets);
     out.push({
       asset: entry.textureKey,
       characterIndex: entry.characterIndex,
@@ -302,6 +358,25 @@ export function packCharacters(project: Project, assets: Readonly<Record<string,
       ...(entry.gender ? { gender: entry.gender } : {}),
       ...(entry.age ? { age: entry.age } : {}),
       ...(entry.appearance ? { appearance: entry.appearance } : {}),
+      ...(portraits ? { portraits } : {}),
+    });
+  }
+  for (const record of project.database?.characterAppearances ?? []) {
+    const cs = record.charset;
+    if (!cs || cs.characterIndex < 0 || cs.characterIndex > 7) continue;
+    const asset = assets[cs.resourceId];
+    const label = record.name.trim();
+    if (!asset || asset.kind !== "charset" || !label) continue;
+    const key = `${cs.resourceId}#${cs.characterIndex}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const portraits = packCharacterPortraits(record, assets);
+    out.push({
+      asset: cs.resourceId,
+      characterIndex: cs.characterIndex,
+      label,
+      ...(record.description?.trim() ? { appearance: record.description.trim() } : {}),
+      ...(portraits ? { portraits } : {}),
     });
   }
   return out;

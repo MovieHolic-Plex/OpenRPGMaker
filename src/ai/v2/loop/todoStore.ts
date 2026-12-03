@@ -260,11 +260,21 @@ export class TodoStore {
     return opened;
   }
 
-  start(item: TodoItem): void {
+  start(item: TodoItem, { resetBlocked = false }: { resetBlocked?: boolean } = {}): void {
     for (const i of this.items) if (i.status === "in_progress" && i !== item) i.status = "pending";
-    if (item.status === "blocked") delete item.blockedReason;
+    const m = this.metaOf(item.id);
+    if (item.status === "blocked") {
+      delete item.blockedReason;
+      if (resetBlocked) {
+        // 막힌 항목을 모델이 todo(op:"start")로 명시 재시작하면 시도 수와 같은 실패 연속을 새로 센다(restore reopen 과 같은 규칙).
+        item.attempts = 0;
+        delete m.failSig;
+        delete m.sigStreak;
+        delete m.targetFp;
+      }
+    }
     item.status = "in_progress";
-    delete this.metaOf(item.id).closedBy;
+    delete m.closedBy;
   }
 
   /** 끝 표시. 확인 결과가 ✗ 면 끝나지 않는다(진행 중으로 남음, 실패 세기는 부르는 쪽이 recordFailure 로) — 돌려주는 값: 실제로 끝났나. */

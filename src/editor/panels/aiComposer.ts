@@ -621,7 +621,10 @@ export function createComposerElements(options: ComposerOptions): ComposerElemen
     dispose: () => {
       teamMenu?.dispose();
       popoverResize?.disconnect();
-      if (typeof window !== "undefined") window.removeEventListener("resize", positionPopover);
+      if (typeof window !== "undefined") {
+        window.removeEventListener("resize", positionPopover);
+        if (modelSelect) window.removeEventListener(AI_CONFIG_CHANGED_EVENT, syncModelSelect);
+      }
       options.input.removeEventListener("focus", onInputFocus);
       options.input.removeEventListener("blur", onInputBlur);
       if (typeof document === "undefined" || typeof document.removeEventListener !== "function") return;

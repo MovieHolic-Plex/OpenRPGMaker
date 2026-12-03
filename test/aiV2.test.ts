@@ -449,7 +449,7 @@ describe("aiV2BuilderCover", () => {
       // 구성기 방에 온 칸 배치: 다음 호출은 실제 값이 찬 호출 하나(뼈대 place_object({"mapId":…}) 가 아니다).
       const refused = await t.call("edit_place", { patch: { mapId: house.id, addAnchors: [{ what: "촌장의 책상", near: { x: 4, y: 5 } }] }, todoId: "house" });
       expect(refused.ok).toBe(false);
-      expect(refused.body).toContain(`draw_object({"object":{"what":"촌장의 책상","mapId":"${house.id}","at":{"x":4,"y":5}}})`);
+      expect(refused.body).toContain(`find_pieces({"query":"촌장의 책상","mapId":"${house.id}"})`);
       expect(refused.body).not.toContain("[Next call]");
       // 그 거절은 house 항목의 것이다 — 다른 항목(deco)의 막힘을 되돌리지 않는다.
       const blocked = await t.call("todo", { op: "block", task: "deco", reason: "광장에 놓을 그림이 없다" });
@@ -916,8 +916,8 @@ describe("aiV2DeclaredSpots", () => {
       expect(labels("desert_east")).toHaveLength(4);
       expect(labels("desert_east").every((l) => l.includes("돌계단 입구") && !l.includes("지구라트"))).toBe(true);
       expect(labels("modern_city").some((l) => l.includes("비상계단 아파트"))).toBe(false);
-      // 실내 계단 둘(오르는·내려가는 2×2) + 거리의 지하 입구 해치 2×2(2026-11-13 이야기 기물 — 역할 terrain·꼬리표 «계단»).
-      expect(labels("steampunk_city")).toHaveLength(12);
+      // 실내 계단 둘(오르는·내려가는 2×2) + 거리 해치 2×2 + v3 보일러 피트·고가 철도교·기차역 승강장 석조 계단(#5635).
+      expect(labels("steampunk_city")).toHaveLength(74);
       expect(labels("steampunk_city").every((l) => l.includes("계단"))).toBe(true);
       // 제 꼬리표를 쓰는 번들은 표면 계약에 적는다.
       expect(tilesetSurface(blank.tilesets.joseon_baram).stairs.size).toBeGreaterThan(20);
@@ -934,8 +934,8 @@ describe("aiV2DeclaredSpots", () => {
       expect(spec.objects["stairs-up-wood"]!.stairs).toBe("up");
       put("door-open-western", 5, 2);
       put("stairs-up-wood", 9, 4);
-      // 세로로 이어진 그림은 맨 아래 칸(사람이 서서 여는·오르는 쪽) 하나.
-      expect(declaredDoorCells(ctx.project, map)).toEqual([{ x: 5, y: 4 }]);
+      // 세로로 이어진 그림은 맨 아래 칸(사람이 서서 여는·오르는 쪽) — 2칸 폭 문은 아래 두 칸.
+      expect(declaredDoorCells(ctx.project, map)).toEqual([{ x: 5, y: 4 }, { x: 6, y: 4 }]);
       expect(declaredStairCells(ctx.project, map)).toEqual([{ x: 9, y: 4 }]);
     });
   });

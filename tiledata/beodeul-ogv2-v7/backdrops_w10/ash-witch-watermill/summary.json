@@ -1,0 +1,201 @@
+{
+  "item": {
+    "key": "ash-witch-watermill",
+    "ko": "잿빛 마녀의 수차 은신처",
+    "en": "Ash Witch Watermill",
+    "indoor": true,
+    "timeOfDay": "night",
+    "light": "dark",
+    "placeWords": [
+      "old watermill workshop",
+      "stone-and-timber wall",
+      "violet crucible",
+      "hanging herb bundles",
+      "mill gears"
+    ],
+    "paletteHex": [
+      "#171520",
+      "#221d2c",
+      "#312638",
+      "#463748",
+      "#625063",
+      "#7c6c7a",
+      "#958892",
+      "#382825",
+      "#4a342d",
+      "#5e4539",
+      "#795947",
+      "#9c795e",
+      "#3b3d32",
+      "#5a6144",
+      "#82835c",
+      "#694b82",
+      "#9870ab",
+      "#d6ade3"
+    ],
+    "note": "An unoccupied rustic watermill workshop at night, with a dormant drive shaft, stone and timber walls, hanging herbs, and a small luminous violet crucible on a rear workbench. Use compact violet light against deep plum and brown shadows. The bottom 45% is continuous calm dark wood, with only a few low-contrast long board seams. Keep gear parts, bottles, furniture, bright spill, and reflections beyond it. Depict an empty environment with no people, creatures, monsters, lettering, or UI.",
+    "candidates": 2
+  },
+  "facts": {
+    "mapId": "map_ash_witch_watermill",
+    "mapName": "잿빛 마녀의 수차 은신처",
+    "tilesetName": "버들항 v7",
+    "indoor": true,
+    "timeOfDay": "night",
+    "timeCertain": true,
+    "light": "dark",
+    "evidence": [
+      "spec"
+    ],
+    "placeWords": [
+      "old watermill workshop",
+      "stone-and-timber wall",
+      "violet crucible",
+      "hanging herb bundles",
+      "mill gears"
+    ],
+    "captureLuma": 0.24,
+    "palette": [
+      "#171520",
+      "#221d2c",
+      "#312638",
+      "#463748",
+      "#625063",
+      "#7c6c7a",
+      "#958892",
+      "#382825",
+      "#4a342d",
+      "#5e4539",
+      "#795947",
+      "#9c795e",
+      "#3b3d32",
+      "#5a6144",
+      "#82835c",
+      "#694b82",
+      "#9870ab",
+      "#d6ade3"
+    ],
+    "note": "An unoccupied rustic watermill workshop at night, with a dormant drive shaft, stone and timber walls, hanging herbs, and a small luminous violet crucible on a rear workbench. Use compact violet light against deep plum and brown shadows. The bottom 45% is continuous calm dark wood, with only a few low-contrast long board seams. Keep gear parts, bottles, furniture, bright spill, and reflections beyond it. Depict an empty environment with no people, creatures, monsters, lettering, or UI."
+  },
+  "passedCount": 1,
+  "candidates": [
+    {
+      "letter": "A",
+      "promptSha256": "830793ddd3f2c2fdcbcf26e231afd5c4e4b64746feda0f9678c6a8a84797a9f8",
+      "rawSha256": "7b617bf916d8b4ecaafdb4329bde5285cd6592e485b797312c879217585929cb",
+      "nativePixelSha256": "7b855b3ca1587c6a41e254f8b1d018d5752be5ed573ad82717af58fd90c99033",
+      "storedPixelSha256": "4f5d9692f1c6d751b54e95e159a84f94218719cf86a8fcfe0047bb2c0ffbde7d",
+      "colors": 21,
+      "palette": [
+        "#171520",
+        "#221d2c",
+        "#312638",
+        "#463748",
+        "#625063",
+        "#7c6c7a",
+        "#382825",
+        "#4a342d",
+        "#5e4539",
+        "#795947",
+        "#9c795e",
+        "#5a6144",
+        "#694b82",
+        "#9870ab",
+        "#1e2055",
+        "#1e2155",
+        "#1f2257",
+        "#5a3464",
+        "#673275",
+        "#665aa9",
+        "#ba68f5"
+      ],
+      "extras": [
+        "#1e2055",
+        "#1e2155",
+        "#1f2257",
+        "#5a3464",
+        "#673275",
+        "#665aa9",
+        "#ba68f5"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "21",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": false,
+          "value": "아래 0.269 / 위 0.458",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "위쪽 밝기 0.18 (캡처 0.24)",
+          "rule": "밤·어두운 장면: 위쪽 평균 밝기 ≤0.42"
+        }
+      },
+      "allMachineOk": false
+    },
+    {
+      "letter": "B",
+      "promptSha256": "5d8d67063230b74230dde710800e1a81c8508913a82b7a6c11299d1c8885b641",
+      "rawSha256": "dd8c15526263faa0f3c3e0162454e8e2b3a35f6357249901f5b696d3694456f0",
+      "nativePixelSha256": "e728c8806f02b70826ca46eef5a74d2217ed0638762df4b44503727cc073cb2d",
+      "storedPixelSha256": "734aa6a94097faf14273988a42ba0a7addb63678c0e5d5adcdc8d2ae6ec98e9f",
+      "colors": 17,
+      "palette": [
+        "#171520",
+        "#221d2c",
+        "#312638",
+        "#463748",
+        "#625063",
+        "#7c6c7a",
+        "#382825",
+        "#4a342d",
+        "#5e4539",
+        "#795947",
+        "#9c795e",
+        "#3b3d32",
+        "#5a6144",
+        "#694b82",
+        "#0d0711",
+        "#5a3363",
+        "#5e3569"
+      ],
+      "extras": [
+        "#0d0711",
+        "#5a3363",
+        "#5e3569"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "17",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.213 / 위 0.474",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "위쪽 밝기 0.18 (캡처 0.24)",
+          "rule": "밤·어두운 장면: 위쪽 평균 밝기 ≤0.42"
+        }
+      },
+      "allMachineOk": true
+    }
+  ]
+}

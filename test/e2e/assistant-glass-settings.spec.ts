@@ -336,6 +336,7 @@ test.describe("adjustable assistant glass - real editor", () => {
         if (await page.getByTestId("editor-ai-sidebar").evaluate((n) => n.classList.contains("is-collapsed")).catch(() => false)) {
           await page.getByTestId("left-column-restore").click();
         }
+        await page.locator(".map-item.active [data-testid^='map-thread-count-'], [data-testid^='map-thread-count-']").first().click();
         const history = page.locator("[data-testid^='ai-thread-row-']").filter({ hasText: "GLASS_P2_LONG_TRANSCRIPT" }).first();
         await expect(history).toBeVisible();
         await screenshot(page, `${id}-history`, log);

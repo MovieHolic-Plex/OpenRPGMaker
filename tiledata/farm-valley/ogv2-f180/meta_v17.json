@@ -1,0 +1,183 @@
+[
+  {
+    "id": "fm-f18-in-grange-rostrum-desk",
+    "name": "마을회관 촌장 연단 책상",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "grange",
+      "town-hall",
+      "rostrum",
+      "lectern",
+      "desk",
+      "gavel"
+    ],
+    "description": "붉은 리본으로 묶은 황금 밀다발 문장이 양각된 참나무 전면 패널과 플루팅 기둥을 갖추고, 상판 위에 황동 의사봉·울림판·회의 장부·깃펜이 놓인 마을회관 촌장 연단 책상."
+  },
+  {
+    "id": "fm-f18-in-harvest-trophy-case",
+    "name": "수확제 황금 트로피 진열장",
+    "type": "tall_furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "grange",
+      "harvest-festival",
+      "trophy-case",
+      "mahogany",
+      "rosette",
+      "cabinet"
+    ],
+    "description": "양개 유리문 마호가니 진열장 상단에 황금·은빛 수확제 우승컵과 파란 로제트 리본이 빛나고, 하단 선반에 특대 호박·에메랄드 멜론·과일 병조림이 전시된 수확제 트로피 진열장."
+  },
+  {
+    "id": "fm-f18-in-community-banquet-row",
+    "name": "마을 잔치 긴 연회 식탁",
+    "type": "low_furniture",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "grange",
+      "banquet",
+      "feast",
+      "dining-table",
+      "cider",
+      "roast"
+    ],
+    "description": "긴 나무 벤치가 앞뒤로 놓인 삼나무 트레슬 연회 식탁 위로 윤기 나는 통구이 플래터, 버터 옥수수 접시, 격자 파이, 황금빛 사과주 피처와 잔들이 풍성하게 차려진 마을 잔치 식탁."
+  },
+  {
+    "id": "fm-f18-in-bonsai-orchid-table",
+    "name": "온실 희귀 난초·분재 진열대",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "conservatory",
+      "greenhouse",
+      "orchid",
+      "bonsai",
+      "cloche",
+      "plant-table"
+    ],
+    "description": "배수 살대 구조의 삼나무 온실 작업대 위에 만개한 분홍 호접란·푸른 반다 난초·구름 수관 소나무 분재·유리 클로슈 속 보석란이 진열되고 하단에 구리 분무기와 화분이 놓인 진열대."
+  },
+  {
+    "id": "fm-f18-in-seedling-heat-lamp",
+    "name": "어린 모종 육묘 트레이·보온등",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "conservatory",
+      "greenhouse",
+      "seedling",
+      "grow-lamp",
+      "sprouts",
+      "tray"
+    ],
+    "description": "아연도금 강철 육묘 셀 트레이에 파릇파릇하게 돋아난 어린 떡잎 모종들을 황동 아치형 보온등의 따스한 호박빛 전구와 구리 반사갓이 비추는 육묘 트레이·보온등."
+  },
+  {
+    "id": "fm-f18-in-checkered-tea-table",
+    "name": "체크 식탁보 시골 다과상",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "parlor",
+      "tea-table",
+      "gingham",
+      "teapot",
+      "scones",
+      "cottage"
+    ],
+    "description": "빨강·하양 깅엄 체크 식탁보가 단정히 드리워진 정사각 응접 탁자 위에 푸른 꽃무늬 백자 티포트와 찻잔 한 쌍, 클로티드 크림·딸기잼을 얹은 스콘 접시가 놓인 시골 다과상."
+  },
+  {
+    "id": "fm-f18-in-counter-divider",
+    "name": "시골 상점 나무 카운터 칸막이",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 1,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "shop",
+      "counter",
+      "divider",
+      "flip-gate",
+      "pine",
+      "partition"
+    ],
+    "description": "따뜻한 꿀빛 소나무 몰딩 패널 카운터와 황동 경첩·걸쇠로 여닫는 플립 상판 및 살대 반문(half-gate)이 결합된 허리 높이의 시골 상점 카운터 칸막이."
+  },
+  {
+    "id": "fm-f18-in-cellar-crate-stack",
+    "name": "양조장 와인 나무상자 더미",
+    "type": "container",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "winery",
+      "cellar",
+      "crate",
+      "wine-bottles",
+      "straw",
+      "vintage"
+    ],
+    "description": "포도송이 문양이 찍힌 소나무 출하 상자 위로 밀짚 완충재를 가득 채운 오픈 나무상자가 비스듬히 포개져, 밀랍·금박 봉인된 에메랄드·버건디 빈티지 와인병들이 담긴 상자 더미."
+  },
+  {
+    "id": "fm-f18-in-iron-ingot-crate",
+    "name": "대장간 무쇠·구리 주괴 상자",
+    "type": "container",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "smithy",
+      "forge",
+      "crate",
+      "ingots",
+      "iron",
+      "copper"
+    ],
+    "description": "리벳 박힌 연철 모서리 띠와 쇠고리 손잡이·모루 엠블럼으로 보강된 튼튼한 참나무 상자 안에 서늘하게 빛나는 강철 주괴와 붉은 광택의 구리 주괴가 층층이 쌓인 대장간 주괴 상자."
+  },
+  {
+    "id": "fm-f18-in-woven-runner-rug",
+    "name": "회관 수확문양 긴 복도 러그",
+    "type": "low_furniture",
+    "place": "ground",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "indoor",
+      "grange",
+      "rug",
+      "runner",
+      "carpet",
+      "ground",
+      "woven"
+    ],
+    "description": "차분한 세이지 그린 직조 바탕에 황금 밀이삭 다이아몬드 메달리온 3개와 크림색 가드 띠, 따뜻한 러셋 테두리 및 양끝 매듭 술을 짠 보행 가능한 회관 복도 러그."
+  }
+]

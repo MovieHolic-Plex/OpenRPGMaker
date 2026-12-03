@@ -6,6 +6,9 @@ import { afterBootSettled } from "@/util/bootSettled";
 import { isTopModal, registerModal, unregisterModal } from "@/editor/ui/modalStack";
 import { store } from "@/project/store";
 import { pendingLazyBundledTilesetIds, preloadPendingLazyBundledTilesets } from "@/project/bundledTilesetDiff";
+import { preloadBundledTilesetDefinitions } from "@/project/defaults/defaultAssets";
+import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
+import { yieldToIdleSlice } from "@/util/yieldToTask";
 
 /**
  * 자료집 본문은 수 MB 편집 표면이다. 편집기 첫 화면 그래프에는 넣지 않는다.
@@ -31,10 +34,9 @@ function loadDatabaseModal(): Promise<DatabaseModalModule> {
   if (!modulePromise) {
     modulePromise = import("@/editor/panels/databaseModal").then((mod) => {
       readyModule = mod;
-      // 창을 여는 중이면 그 경로가 본문을 그린다. 아닐 때만 미리 그린다.
-      // 아직 되돌리지 않은 번들 타일셋이 있으면 미리 그리지 않는다 — 탭 수 세기가 모든 타일셋의 킷을 읽어 번들 정의를 모두
-      // 읽고 되돌린다(로드가 맵이 쓰는 것만 되돌린 의미가 사라진다). 그때는 여는 순간 정의를 비동기로 읽고 그린다.
-      if (!pending && !hasPendingLazyTilesets()) mod.prewarmDatabaseModal();
+      // 부팅 직후 visibility:hidden DOM 모달을 body 에 마운트하면 2.5MB CSS(:has() 수백 개)의
+      // 전체 스타일 재계산 + en 로케일 domTranslator 스파이크(450~700ms)가 터진다.
+      // 모듈 청크만 미리 받아 두고 DOM 생성은 실제 클릭 경로(opening shell + deferInitialBody)에 맡긴다.
       return mod;
     }).catch((error: unknown) => {
       modulePromise = null;
@@ -46,14 +48,22 @@ function loadDatabaseModal(): Promise<DatabaseModalModule> {
 
 function hasPendingLazyTilesets(): boolean {
   const project = store.getCurrent();
-  return !!project && pendingLazyBundledTilesetIds(project.tilesets).length > 0;
+  return !!project && (hasPendingDefaultTilesets(project.tilesets) || pendingLazyBundledTilesetIds(project.tilesets).length > 0);
 }
 
-/** 자료집은 모든 타일셋을 읽는다 — 지연 번들 타일셋의 정의를 먼저 비동기로 읽는다(bundledTilesetDiff.ts). */
+/** 자료집은 모든 타일셋을 읽는다 — 지연 번들 타일셋(diff·기본 지연 자리 모두)의 정의를 먼저 비동기로 읽는다. */
 function loadDatabaseModalWithTilesets(): Promise<DatabaseModalModule> {
   const project = store.getCurrent();
-  const definitions = project ? preloadPendingLazyBundledTilesets(project.tilesets) : null;
-  return definitions ? Promise.all([loadDatabaseModal(), definitions]).then(([mod]) => mod) : loadDatabaseModal();
+  if (!project || !hasPendingLazyTilesets()) return loadDatabaseModal();
+  const pendingDefaults = hasPendingDefaultTilesets(project.tilesets)
+    ? Object.keys(project.tilesets).filter((id) => Boolean(pendingDefaultTilesetBuilder(project.tilesets, id)))
+    : [];
+  const diffPreload = preloadPendingLazyBundledTilesets(project.tilesets);
+  const defaultPreload = pendingDefaults.length > 0 ? preloadBundledTilesetDefinitions(pendingDefaults) : null;
+  const waits: Promise<unknown>[] = [loadDatabaseModal()];
+  if (diffPreload) waits.push(diffPreload);
+  if (defaultPreload) waits.push(defaultPreload);
+  return waits.length > 1 ? Promise.all(waits).then(([mod]) => mod as DatabaseModalModule) : loadDatabaseModal();
 }
 
 function runningUnderTest(): boolean {
@@ -76,8 +86,7 @@ export function scheduleDatabaseModalPrefetch(): void {
   // 부팅 중이면 첫 화면(부팅 로더 걷힘) 뒤로 미룬다 — 자료집 묶음 읽기·숨은 창 만들기(약 0.3~0.5s)가 편집 화면이 뜨기 전 메인 스레드를
   // 쓰던 것을 뒤로 옮긴다(2026-10-15 실측, 웜 부팅). 그 사이 자료집을 먼저 누르면 클릭 경로가 본문을 읽고 연다(위 머리말).
   const afterFirstFrame = (): void => {
-    if (typeof requestAnimationFrame === "function") requestAnimationFrame(start);
-    else setTimeout(start, 0);
+    void yieldToIdleSlice(2_500).then(start);
   };
   afterBootSettled(afterFirstFrame);
 }

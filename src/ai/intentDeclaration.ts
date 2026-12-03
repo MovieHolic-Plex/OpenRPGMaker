@@ -10,6 +10,7 @@
 // 「무엇이 사실인가」(열린 모달, 선택 사각형, 현재 맵, 타일셋 라벨)와 「지켜졌나」(승인·클립·스펙·검증)는
 // 코드가 그대로 맡는다. 이 모듈은 순수 함수만 둔다 — 네트워크는 intentDeclarationClient 가 안다.
 import { regionPlaceRequest, type RegionPlaceKind } from "./regionPlaceIntent";
+import { formatRegionSnapshotLines, type EffectiveRegionScope } from "./regionScopePolicy";
 import { COMBINED_TOWN_TILESET_ID } from "@/project/defaults/constants";
 import { parseFunctionalRequirements, parseFunctionalRefinements, type FunctionalCriterion, type FunctionalRefinement, type UnresolvedFunctionalRequirement } from "./functionalAcceptance";
 import type { AdventureRequirements } from "./adventureCompletion";
@@ -222,7 +223,7 @@ Fields:
 - "clarifyOptions": clarify 가 있을 때 2~4개의 짧은 선택지 라벨. 없으면 [].
 - "needsPlan": 여러 산출물·여러 맵·마을/도시/RPG/캠페인·퀘스트 체인처럼 한두 번의 툴 호출로 끝나지 않으면 true. NPC 한 명, 소품 몇 개, 시설 하나, 질문은 false. 생성/수정 분류와 작업 규모는 독립이다. 「이 맵에 집을 만들어라」는 현재 맵의 집 한 채 시공이므로 space="outdoor", targetMapId=현재 맵 id, clarify=null, needsPlan=false다. 집 한 채(place_terrain_house)는 별도 다단계 계획의 근거가 아니다. 마을 전체나 여러 독립 시설을 조성하는 요청은 true.
 - "resetsContext": 사용자가 이전 작업과 무관한 새 작업·처음부터·프로젝트 초기화를 명시하면 true.
-- "tools": 입력 툴 목록에서 이 요청에 쓸 가능성이 높은 이름만, 최대 8개. 모르면 []. 포켓몬/Pokemon/에메랄드 같은 전체 게임 생성·보수는 read_monster_game, configure_monster_style, build_monster_game, review_monster_game을 선택한다. 포켓몬풍 게임의 시야선 트레이너(눈이 마주치면 배틀)·관장 부하는 place_trainer, 18타입 상성표(악·강철·페어리)는 set_type_chart, 야생 레벨 범위·풀숲 칸에서만 나오는 조우는 set_encounter_table, 패배 시 돈 절반·경험치 나누기·상금 공식은 set_game_over·configure_game_systems 를 선택한다. 비전머신·필드 기술(절단·괴력·파도타기·폭포 오르기·플래시 같은, 길을 막은 바위·덩굴·물길·어둠을 기술로 여는 요청)은 place_field_obstacle, 기술을 몬스터에게 가르치는 기술머신 아이템은 upsert_item, 종마다 가르칠 수 있는 기술은 define_monster_species를 선택한다. 높이·언덕·구릉·단차·고도·오르막·내리막·산길·절벽·경사로·평탄화 요청은 read_relief·sculpt_relief·check_relief를 우선 고른다. 길 연결까지 요청하면 design_terrain·lay_terrain_road·check_terrain_access를 함께 고른다. 일반 paint_tiles/fill_region으로 높이를 흉내 내지 않는다. 이 요청은 needsPlan:true이며 마을 하나로 축소하지 않는다. 이벤트·컷씬·함정 요청이 장소·지형·건물·사물(화산·용암·늪·유적·성소·제단·다리 등)을 말하면 그 무대를 짓는 공간 시공 도구(build_scene_setting·fill_region·stamp_object·place_props 등)도 tools에 포함한다 — 이벤트 도구만 고르면 무대 없이 대사만 남는다. 기존 캠페인 보수는 재생성하지 않는다.
+- "tools": 입력 툴 목록에서 이 요청에 쓸 가능성이 높은 이름만, 최대 8개. 모르면 []. 포켓몬/Pokemon/에메랄드 같은 전체 게임 생성·보수는 read_monster_game, configure_monster_style, build_monster_game, review_monster_game을 선택한다. 포켓몬풍 게임의 시야선 트레이너(눈이 마주치면 배틀)·관장 부하는 place_trainer, 18타입 상성표(악·강철·페어리)는 set_type_chart, 야생 레벨 범위·풀숲 칸에서만 나오는 조우는 set_encounter_table, 패배 시 돈 절반·경험치 나누기·상금 공식은 set_game_over·configure_game_systems 를 선택한다. 비전머신·필드 기술(절단·괴력·파도타기·폭포 오르기·플래시 같은, 길을 막은 바위·덩굴·물길·어둠을 기술로 여는 요청)은 place_field_obstacle, 기술을 몬스터에게 가르치는 기술머신 아이템은 upsert_item, 종마다 가르칠 수 있는 기술은 define_monster_species를 선택한다. 높이·언덕·구릉·단차·고도·오르막·내리막·산길·절벽·계단·경사로·평탄화 요청은 1:1 평지 격자 언덕 도구(read_relief·sculpt_relief·check_relief·place_terrain_ramp)를 우선 고른다(구 map.relief 들어올림 방식 금지). 길 연결까지 요청하면 design_terrain·lay_terrain_road·check_terrain_access를 함께 고른다. 일반 paint_tiles/fill_region으로 절벽을 수동 흉내 내지 않는다. 이 요청은 needsPlan:true이며 마을 하나로 축소하지 않는다. 이벤트·컷씬·함정 요청이 장소·지형·건물·사물(화산·용암·늪·유적·성소·제단·다리 등)을 말하면 그 무대를 짓는 공간 시공 도구(build_scene_setting·fill_region·stamp_object·place_props 등)도 tools에 포함한다 — 이벤트 도구만 고르면 무대 없이 대사만 남는다. 기존 캠페인 보수는 재생성하지 않는다.
 - "viewNavigation": 사용자가 편집 화면에서 특정 맵·NPC·장소의 위치를 찾아 보여달라고 요청했을 때만 true. 예: '상점 어디야?', '그 NPC 찾아줘', '만든 마을 보여줘'. '마을 만들어줘', '버그 찾아줘', '타일 목록 보여줘', '화면 옮기지 말고 위치만 알려줘'는 false. 작업·검수·진행 보고를 위한 화면 이동을 추론하지 않는다.
 - "readBeforeWrite": 사용자가 '기존 데이터를 먼저 읽고 이어 작업', '조회 후 실제 ID만 참조'를 명시하면 {"project":true,"collections":["items","enemies","troops"],"references":true}. project 는 프로젝트/기존 맵·이벤트 선행 조회, collections 는 작업에 필요한 DB 컬렉션 이름(실제 조회가 모두 성공하기 전 첫 쓰기 금지), references 는 참조 ID 조회 증거를 뜻한다. 필요한 컬렉션만 선택한다. 그런 조건이 없으면 생략한다. 이것은 작성 요청의 절차 계약이며 별도 허락 질문이 아니다.
 - "adventure": 시작 마을·던전 탐험·파티 모험을 구성하라는 전체 모험 저작 요청이면 {"village":true,"dungeon":true,"party":true,"battle":true,"world":true,"characters":true,"appearance":true}. 각 항목은 요청한 것만 true. 단순 NPC 추가/질문/DB 시드만/입구 표지판만 요청은 생략한다. 모험 JRPG 장르 프리셋 또는 "중세 게임 RPG를 만들어줘"처럼 프로젝트 전체를 처음 만드는 요청은 세계관·핵심 인물·주인공 외형/장비를 먼저 저작해야 하므로 world/characters/appearance를 true로 선언한다. 모험 JRPG 장르 프리셋 + 파티·던전 탐험 + 시작 마을·기본 전투 적은 네 항목과 새 세 항목 모두 true다.
@@ -613,11 +614,17 @@ const THEME_ENTRANCE_KIT_TILESETS: ReadonlySet<string> = new Set([
   COMBINED_TOWN_TILESET_ID,
   "forest_harmony",
   "joseon_baram",
+  "modern_city",
+  "murim_wuxia",
   "snow_north",
   "desert_east",
   "pirate_isles",
   "steampunk_city",
   "sengoku_edo",
+  "sky_island",
+  "wasteland_ruins",
+  "sf_station",
+  "wizarding_world",
 ]);
 
 /** build_region_place 가 실제로 외관·구조 키트를 지원하는 칩셋인지 검사한다(미지원 칩셋에서 호출 거절 왕복 방지). */
@@ -646,13 +653,32 @@ export function formatRegionPlaceNote(scope: ScopeNoteInput, requestText: string
  * 조수 v2 턴의 선택 영역 노트. v2 는 의도 선언을 건너뛰므로 선택 사각형이 모델에 전혀 닿지 않았다(「여기에」가 가리킬 곳이 없었다).
  * 장소 짓기면 레시피 노트, 아니면 「이 사각형이 대상, 나머지는 보존」.
  */
-export function formatV2RegionNote(scope: ScopeNoteInput, requestText: string, tilesetId?: string | null): string {
-  const place = formatRegionPlaceNote(scope, requestText, tilesetId);
+export function formatV2RegionNote(
+  scope: ScopeNoteInput,
+  requestText: string,
+  tilesetId?: string | null,
+  resolvedScope?: EffectiveRegionScope | null,
+): string {
+  // 선택한 영역 안에 이미 건물·기물·문 연결이 있으면 빈 땅 신축용 build_region_place 단축 경로로 보내지 않는다
+  // (기존 대상 교체·실내 신축·주변 꾸미기 모두 스냅샷의 실물 좌표를 받아 LLM이 직접 판단해 처리한다).
+  const hasExistingContent = (resolvedScope?.overlappingHouses.length ?? 0) > 0
+    || (resolvedScope?.tileBreakdown?.buildingCount ?? 0) > 0
+    || (resolvedScope?.doorTransfers.length ?? 0) > 0;
+  const place = hasExistingContent ? null : formatRegionPlaceNote(scope, requestText, tilesetId);
   if (place) return place;
   const { mapId, region } = scope;
+  const writeBox = resolvedScope?.effective ?? region;
+  const snapshotLines = resolvedScope ? formatRegionSnapshotLines(resolvedScope) : [];
+  const hasExistingDoorLinks = (resolvedScope?.doorTransfers.length ?? 0) > 0;
   return [
     `[선택 영역] 사용자가 맵 \`${mapId}\` 의 (${region.x},${region.y}) ${region.width}×${region.height} 사각형을 고르고 이 요청을 보냈다 — 「여기」「이 자리」는 이 사각형이다.`,
-    "- 이 사각형 밖의 타일·이벤트는 바꾸지 않는다. 좌표를 받는 도구에는 이 사각형 안의 칸을 쓴다.",
+    ...snapshotLines,
+    resolvedScope?.expanded
+      ? `- 바깥 맵 수정은 위 작업 허용 범위 (${writeBox.x},${writeBox.y}) ${writeBox.width}×${writeBox.height} 안에서만 한다. 좌표를 받는 도구에는 이 허용 범위 안의 칸을 쓴다.`
+      : "- 이 사각형 밖의 바깥 맵 타일·이벤트는 바꾸지 않는다. 좌표를 받는 도구에는 이 사각형 안의 칸을 쓴다.",
+    hasExistingDoorLinks
+      ? "- 기존 실내 연결이 이미 있으므로, 집을 교체할 때는 새 실내 맵을 중복으로 만들지 말고 기존 실내 연결의 입구·복귀 좌표만 새 문에 맞춘다."
+      : "- 새 집·상점·건물을 짓는 경우(외관만 요청하거나 기존 집 교체가 아니라면) 새 실내 맵을 함께 만들고, 건물의 실제 문 칸(entrances/doorFront)과 실내 출구를 create_transfer_pair(또는 link_*_interior)로 잇는다.",
   ].join("\n");
 }
 
@@ -661,21 +687,34 @@ export function formatV2RegionNote(scope: ScopeNoteInput, requestText: string, t
  * 마을 시공 시그니처를, 새 맵/실내 시공이면 참고용임을 알린다. 옛 가이드의 키워드 분기(bare 집 → 야외 집
  * 강제)는 없다 — 「수집 이벤트 놔줘」가 집 시공 지시를 받던 경로다.
  */
-export function formatScopeNote(scope: ScopeNoteInput, intent: IntentDeclaration, requestText?: string, tilesetId?: string | null): string {
+export function formatScopeNote(
+  scope: ScopeNoteInput,
+  intent: IntentDeclaration,
+  requestText?: string,
+  tilesetId?: string | null,
+  resolvedScope?: EffectiveRegionScope | null,
+): string {
   const { mapId, region } = scope;
   const where = `맵 \`${mapId}\` 의 (${region.x},${region.y}) ${region.width}×${region.height}`;
-  const place = requestText ? formatRegionPlaceNote(scope, requestText, tilesetId) : null;
+  const hasExistingHouse = (resolvedScope?.overlappingHouses.length ?? 0) > 0;
+  const place = requestText && !hasExistingHouse ? formatRegionPlaceNote(scope, requestText, tilesetId) : null;
   if (place) return place;
   const inside = intent.source !== "llm" || intent.useSelection;
+  const snapshotLines = resolvedScope ? formatRegionSnapshotLines(resolvedScope) : [];
   if (inside) {
+    const writeBox = resolvedScope?.effective ?? region;
     return [
       `[선택 영역] 이 작업의 대상은 ${where} 사각형이다.`,
-      "- 영역 밖 타일·이벤트는 수정하지 말 것. create_map·duplicate_map 으로 새 맵을 만들지 말고 이 맵 안에서 끝낸다.",
+      ...snapshotLines,
+      resolvedScope?.expanded
+        ? `- 바깥 맵 수정은 작업 허용 범위 (${writeBox.x},${writeBox.y}) ${writeBox.width}×${writeBox.height} 안에서만 한다. create_map·duplicate_map 으로 새 맵을 만들지 말고 이 맵 안에서 끝낸다(기존 집 교체 시 기존 실내 연결 유지).`
+        : "- 영역 밖 타일·이벤트는 수정하지 말 것. create_map·duplicate_map 으로 새 맵을 만들지 말고 이 맵 안에서 끝낸다.",
       `- tile_query ask:"labels" 는 mapId:"${mapId}" 를 넣어 이 맵 타일셋 라벨만 조회.`,
     ].join("\n");
   }
   return [
     `[선택 영역] 사용자가 ${where} 를 선택했지만 이 요청은 새 맵/실내 시공이다.`,
+    ...snapshotLines,
     "- 선택 영역은 참고용이며 영역 밖 작업을 허용한다. 현재 맵 타일은 불필요하면 건드리지 말 것.",
   ].join("\n");
 }

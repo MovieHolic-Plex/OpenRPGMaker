@@ -1,8 +1,12 @@
 import { projectCharsetAssets, type CharsetPickerAsset } from "@/assets/charsetCatalog";
-import { applyCharsetFrameCrop, charsetFrameCropPosition } from "@/assets/charsetFrameCrop";
+import { applyCharsetFrameCrop, charsetFrameCropPosition, type CharsetCellDimensions } from "@/assets/charsetFrameCrop";
 import { findCharsetSemantic, upsertCharsetLabelOverride } from "@/assets/charsetSemantics";
+import { findGiantBossCharsetAsset, findGiantBossCharsetSemantic, giantBossOccupiedSlots } from "@/assets/giantBossCharsets";
+import { findGiantAirshipCharsetAsset, findGiantAirshipCharsetSemantic, giantAirshipOccupiedSlots } from "@/assets/giantAirshipCharsets";
 import {
   CHARSET_CHARACTER_COUNT,
+  CHARSET_FRAME_HEIGHT,
+  CHARSET_FRAME_WIDTH,
   charsetFrameIndex,
   decodeCharsetFrameIndex,
   type CharsetFrameSelection,
@@ -166,7 +170,7 @@ export function renderNpcGraphicPicker(
   return root;
 
   function applySelection(next: NpcGraphicSelection): void {
-    const indices = sharedCharacterIndices(next.asset.textureKey);
+    const indices = occupiedSlotsFor(next.asset.textureKey);
     selection = indices && !indices.includes(next.characterIndex) ? {...next, characterIndex:indices[0] ?? 0} : next;
     directSpriteId = next.asset.textureKey;
     clearRecovery();
@@ -189,7 +193,16 @@ export function renderNpcGraphicPicker(
       directInput.focus();
       return;
     }
-    updateEventPage(mapId, eventId, page.id, { graphic: result.graphic });
+    const giant = findGiantBossCharsetAsset(result.graphic.sprite?.id) ?? findGiantAirshipCharsetAsset(result.graphic.sprite?.id);
+    if (giant) {
+      updateEventPage(mapId, eventId, page.id, {
+        graphic: { ...result.graphic, scale: 1, scaleMode: "auto" },
+        footprint: giant.footprint,
+        passRows: giant.passRows,
+      });
+    } else {
+      updateEventPage(mapId, eventId, page.id, { graphic: result.graphic });
+    }
     close();
   }
 
@@ -202,7 +215,7 @@ export function renderNpcGraphicPicker(
     applyWalkPreviewStyle(walkPreview, selection);
     for (const button of slotButtons) {
       const slot = Number(button.dataset.slot ?? "-1");
-      const indices = sharedCharacterIndices(selection.asset.textureKey);
+      const indices = occupiedSlotsFor(selection.asset.textureKey);
       button.hidden = indices !== undefined && !indices.includes(slot);
       setClass(button, "active", slot === selection.characterIndex);
       applyPreviewStyle(button, { ...selection, characterIndex: slot }, SLOT_SCALE);
@@ -214,25 +227,46 @@ export function renderNpcGraphicPicker(
   }
 }
 
+function occupiedSlotsFor(textureKey: string): readonly number[] | undefined {
+  return sharedCharacterIndices(textureKey)
+    ?? giantBossOccupiedSlots(textureKey)
+    ?? giantAirshipOccupiedSlots(textureKey);
+}
+
 function initialSelection(page: EventPage, assets: readonly CharsetPickerAsset[], first: CharsetPickerAsset): NpcGraphicSelection {
   const asset = page.graphic.sprite ? assets.find((a) => a.textureKey === page.graphic.sprite?.id) : undefined;
   if (!asset) {
     return { asset: first, ...DEFAULT_SELECTION };
   }
-  return { asset, ...decodeCharsetFrameIndex(page.graphic.pattern ?? charsetFrameIndex(DEFAULT_SELECTION)) };
+  const decoded = decodeCharsetFrameIndex(page.graphic.pattern ?? charsetFrameIndex(DEFAULT_SELECTION));
+  const indices = occupiedSlotsFor(asset.textureKey);
+  const characterIndex = indices && !indices.includes(decoded.characterIndex) ? (indices[0] ?? 0) : decoded.characterIndex;
+  return { asset, ...decoded, characterIndex };
+}
+
+function assetCellOptions(asset: CharsetPickerAsset): { readonly cellSize?: CharsetCellDimensions; readonly fit: number } {
+  if (!asset.cellWidth && !asset.cellHeight) return { fit: 1 };
+  const cellW = asset.cellWidth ?? CHARSET_FRAME_WIDTH;
+  const cellH = asset.cellHeight ?? CHARSET_FRAME_HEIGHT;
+  return {
+    cellSize: { cellWidth: cellW, cellHeight: cellH },
+    fit: Math.min(1, CHARSET_FRAME_WIDTH / cellW, CHARSET_FRAME_HEIGHT / cellH),
+  };
 }
 
 function applyPreviewStyle(target: HTMLElement, selection: NpcGraphicSelection, scale: number): void {
+  const { cellSize, fit } = assetCellOptions(selection.asset);
   applyFrameDataset(target, selection);
-  applyCharsetFrameCrop(target, selection.asset.path, selection, scale);
+  applyCharsetFrameCrop(target, selection.asset.path, selection, scale * fit, cellSize);
 }
 
 function applyWalkPreviewStyle(target: HTMLElement, selection: NpcGraphicSelection): void {
+  const { cellSize, fit } = assetCellOptions(selection.asset);
   applyPreviewStyle(target, selection, WALK_PREVIEW_SCALE);
   for (const pattern of WALK_PATTERNS) {
     target.style.setProperty(
       `--npc-walk-frame-${pattern}`,
-      charsetFrameCropPosition({ ...selection, pattern }, WALK_PREVIEW_SCALE)
+      charsetFrameCropPosition({ ...selection, pattern }, WALK_PREVIEW_SCALE * fit, cellSize)
     );
   }
 }
@@ -262,12 +296,18 @@ function graphicForConfirmedSelection(
   }
   const assets = currentCharsetAssets();
   if (!assets.some((a) => a.textureKey === id)) return { status: "no-match" };
-  return { status: "matched", graphic: {
+  const indices = occupiedSlotsFor(id);
+  const characterIndex = indices && !indices.includes(selection.characterIndex)
+    ? (indices[0] ?? 0)
+    : selection.characterIndex;
+  const nextGraphic: EventPageGraphic = {
     ...graphic,
     sprite: { type: store.getCurrent().assets.uploaded[id] || id.startsWith(HARNESS_CHARACTER_PREFIX) ? "uploaded" : "bundled", id },
     direction: selection.direction,
-    pattern: charsetFrameIndex(selection),
-  } };
+    pattern: charsetFrameIndex({ ...selection, characterIndex }),
+  };
+  delete nextGraphic.appearanceId;
+  return { status: "matched", graphic: nextGraphic };
 }
 
 function graphicWithoutSprite(graphic: EventPageGraphic): EventPageGraphic {
@@ -285,7 +325,9 @@ function slotTeachState(textureKey: string, characterIndex: number): { label: st
       taught: true,
     };
   }
-  const bundled = findCharsetSemantic(textureKey, characterIndex);
+  const bundled = findCharsetSemantic(textureKey, characterIndex)
+    ?? findGiantBossCharsetSemantic(textureKey, characterIndex)
+    ?? findGiantAirshipCharsetSemantic(textureKey, characterIndex);
   return {
     label: bundled?.label ?? `칸 ${characterIndex}`,
     tags: (bundled?.tags ?? []).filter((tag) => tag !== bundled?.label).join(", "),

@@ -29,7 +29,7 @@ const colorKeyCanvasCache = new Map<string, HTMLCanvasElement>();
 
 function colorKeyCacheId(
   sourceKey: string | Pick<TilesetDef, "image" | "transparentColor">,
-  source: HTMLImageElement | HTMLCanvasElement,
+  source: HTMLImageElement | HTMLCanvasElement | ImageBitmap,
   keys: readonly RgbColor[] | null,
 ): string | null {
   if (!(source instanceof HTMLImageElement)) return null;
@@ -55,7 +55,7 @@ function cloneCachedCanvas(cached: HTMLCanvasElement): HTMLCanvasElement | null 
 
 export function createTransparentColorKeyCanvas(
   sourceKey: string | Pick<TilesetDef, "image" | "transparentColor">,
-  source: HTMLImageElement | HTMLCanvasElement
+  source: HTMLImageElement | HTMLCanvasElement | ImageBitmap
 ): HTMLCanvasElement | null {
   const keys = typeof sourceKey === "string" ? transparentColorKeysForChipset(sourceKey) : resolveTransparentColorKeys(sourceKey);
   const cacheKey = colorKeyCacheId(sourceKey, source, keys);
@@ -96,11 +96,11 @@ export function isTransparentColorKeySourceImage(source: object): source is HTML
   return source instanceof HTMLImageElement || source instanceof HTMLCanvasElement;
 }
 
-function sourceImageWidth(source: HTMLImageElement | HTMLCanvasElement): number {
+function sourceImageWidth(source: HTMLImageElement | HTMLCanvasElement | ImageBitmap): number {
   return source instanceof HTMLImageElement ? source.naturalWidth || source.width : source.width;
 }
 
-function sourceImageHeight(source: HTMLImageElement | HTMLCanvasElement): number {
+function sourceImageHeight(source: HTMLImageElement | HTMLCanvasElement | ImageBitmap): number {
   return source instanceof HTMLImageElement ? source.naturalHeight || source.height : source.height;
 }
 

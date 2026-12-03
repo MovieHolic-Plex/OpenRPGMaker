@@ -1,5 +1,7 @@
 # building-kit — 버들항 계열 테마 건물을 부품 조립으로
 
+> **통합 안내 (`building-gen`):** 이 하네스는 5대 `*-gen` 라인업에 맞춰 **[`building-gen`](building-gen.md)** 으로 통합되었다(`npm run harness -- building-gen <parts|combine|vqa|pack|status>`, 스킬 `assistant-skills/building-gen/SKILL.md`). 기존 `building-kit` ID와 모든 명령은 호환 별칭으로 그대로 동작한다. 아래는 부품·조립 문법·마감·`massing` 상세 정본이다.
+
 ## 목적과 구조
 
 버들항 계열(`oprn-atlas`)의 테마 건물(중세 판타지 왕국 `fantasy-kingdom` · 사막 오아시스 `desert-oasis` · 설원·북방 `northern-snow` · 버들항 귀족 구역 `beodeul-noble`)을 **잠긴 팔레트 + 재사용 부품(지붕·벽·창·문·층 띠·기단·굴뚝/탑)** 조립과 마감 손질로 제작한다.

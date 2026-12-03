@@ -1,0 +1,78 @@
+[
+  {
+    "id": "mu-f18-bld-martial-duel-pavilion",
+    "name": "비무대 주석루·대전고 심판각",
+    "type": "building",
+    "w": 8,
+    "h": 6,
+    "passage": "blocked",
+    "signSlot": {
+      "dx": 2,
+      "dy": 2,
+      "w": 4,
+      "h": 1,
+      "note": "다국어 간판 오버레이 슬롯 (교차 방천화극·주홍 전고 무림 픽토그램 현판 내장)"
+    },
+    "tags": [
+      "murim",
+      "wuxia",
+      "tournament",
+      "duel",
+      "pavilion",
+      "war-drum",
+      "building"
+    ],
+    "description": "비첨이 치켜올라간 중층 청기와 팔작지붕과 청회 화강석 높은 기단·한백옥 조각 난간, 수묵 산수 병풍 앞 맹주 주석안과 대형 주홍 뇌고·황동 징·십팔반병기 거치대, 교차 방천화극·전고 무림 픽토그램 현판을 갖춘 비무대 주석루."
+  },
+  {
+    "id": "mu-f18-bld-mechanism-trap-tower",
+    "name": "기관진법각·제갈연노 감시탑",
+    "type": "building",
+    "w": 6,
+    "h": 8,
+    "passage": "blocked",
+    "signSlot": {
+      "dx": 1,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "note": "다국어 간판 오버레이 슬롯 (맞물린 청동 톱니바퀴·팔괘 진법반 무림 픽토그램 현판 내장)"
+    },
+    "tags": [
+      "murim",
+      "wuxia",
+      "mechanism",
+      "trap-tower",
+      "zhuge",
+      "crossbow",
+      "bagua",
+      "building"
+    ],
+    "description": "청동 혼천 기륜 상륜과 팔각 청기와 중층 지붕, 제갈연노가 돌출된 상부 사격 감시구, 탑 허리를 두른 맞물린 청동 톱니바퀴 기륜 띠와 추 사슬이 달린 휘주 백회벽·화강석 성채 기단, 청동 기륜·팔괘 진법반 픽토그램 현판과 기관 자물쇠 철문을 갖춘 기관진법각."
+  },
+  {
+    "id": "mu-f18-bld-shadow-assassin-pavilion",
+    "name": "흑살루·영자각 암살단 본루",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "passage": "blocked",
+    "signSlot": {
+      "dx": 1,
+      "dy": 2,
+      "w": 4,
+      "h": 1,
+      "note": "다국어 간판 오버레이 슬롯 (은빛 초승달·비수 암기 무림 픽토그램 현판 내장)"
+    },
+    "tags": [
+      "murim",
+      "wuxia",
+      "assassin",
+      "shadow-guild",
+      "pavilion",
+      "night-raven",
+      "building"
+    ],
+    "description": "은빛 초승달 상륜과 밤까마귀가 내려앉은 급경사 심야 흑청 기와 비첨 지붕, 흑단·주칠 마름모 살창과 혈홍 비단 주렴, 비수가 꽂힌 현상 지령목과 청옥 향로, 은빛 초승달·비수 암기 픽토그램 현판을 갖춘 암살단 본루 흑살루."
+  }
+]

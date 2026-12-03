@@ -7,9 +7,10 @@ import type { Project } from "@/project/types";
 import { HAND_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
 import { JOSEON_CARD } from "../place/builders/joseon";
 import { WIZARDING_CARD } from "../place/builders/wizarding";
-import { PEOPLE_CARD } from "../place/people";
+import { STEAMPUNK_CARD } from "../place/builders/steampunk";
+import { CYBERPUNK_CARD } from "../place/builders/cyberpunk";
+import { PEOPLE_CARD, peopleCardFor } from "../place/people";
 import { EVENT_CARD } from "../story/events";
-import { DRAW_OBJECT_CARD } from "../place/drawObject";
 import { MONSTER_TOWN_CARD } from "../place/builders/monsterTown";
 import { SCENE_CARD } from "../story/scene";
 import { DRESS_CARD, TERRAIN_CARD } from "./mapEditCards";
@@ -29,17 +30,22 @@ import { V2_CORE_PROMPT, V2_DIRECT_CORE_PROMPT, V2_FAST_REGION_CORE_PROMPT, WORL
 import { isWorldPaceMap } from "@/project/worldMapPace";
 import { v2Cards, PlaceSpecKind, PLACE_SPEC_INDEX, interiorCatalogCard } from "./placeSpecs";
 import { projectBrief } from "./projectBrief";
+import { assetCatalogCardsFor } from "./assetCatalogs";
 import { lifeSimClosedCard } from "@/editor/tools/lifeSimClosure";
+import { storeAutoSearchActive } from "@/assetStore/storeAccess";
+
+const STORE_AUTO_SEARCH_CARD =
+  "[Asset store auto-search: ON] When the project lacks a fitting character, portrait, object kit or tileset for the user's request, proactively search the asset store with store_search{query, kind} (load via load_tools or declare kit 'store_assets') before settling for an ill-fitting stand-in, and install a matching pack with store_install{slug} when appropriate.";
 export interface V2PromptOptions {
   readonly model?: string | null;
   readonly canGenerateImages?: boolean;
 }
 
 /** 지시문이 처음부터 싣는 화풍 판 카드 — 지금 맵(없으면 시작 맵)의 칩셋이 그 화풍일 때. make_place 의 화풍 관문(tools/context.ts styleGate)이 같은 답을 쓴다. */
-export function stylePromptCards(project: Project, currentMapId?: string): ReadonlySet<"joseon" | "wizarding" | "monster"> {
+export function stylePromptCards(project: Project, currentMapId?: string): ReadonlySet<"joseon" | "wizarding" | "steampunk" | "cyberpunk" | "monster"> {
   const id = project.maps[currentMapId ?? project.startMapId]?.tilesetId;
   const monster = /^oprn-monster/u.test(project.tilesets?.[id ?? ""]?.family ?? "");
-  return new Set(id === "joseon_baram" ? ["joseon"] : id === "wizarding_world" ? ["wizarding"] : monster ? ["monster"] : []);
+  return new Set(id === "joseon_baram" ? ["joseon"] : id === "wizarding_world" ? ["wizarding"] : id === "steampunk_city" ? ["steampunk"] : id === "cyberpunk_city" ? ["cyberpunk"] : monster ? ["monster"] : []);
 }
 
 /** 요청·프로젝트가 맞을 때만 싣는 카드. lean 이면(장소를 짓지 않는 요청·구성기 세계) 실내 칩셋 목록은 싣지 않는다 — read_specs 가 준다. */
@@ -49,11 +55,14 @@ export function conditionalCards(project: Project, currentMapId?: string, task =
   const { audio, tools } = intent;
   const tileset = project.tilesets[project.maps[currentMapId ?? project.startMapId]?.tilesetId ?? ""];
   // 카드는 프로젝트 상태로만 싣는다 — 요청 낱말로 싣지 않는다(2026-11-30 하네스 걷기). 필요한 카드는 모델이 read_specs 로 꺼낸다.
-  const monster = stylePromptCards(project, currentMapId).has("monster");
+  const promptStyles = stylePromptCards(project, currentMapId);
+  const monster = promptStyles.has("monster");
   const contract = project.gameDesignBrief?.implementation?.harnessId === "romance-scene";
-  // 조선·마법 학교 판 목록은 지금 맵이 그 칩셋일 때만 싣는다 — 요청 낱말로 싣지 않는다. 모델이 그 화풍을 처음 고르면 make_place 가 카드를 돌려준다(styleGate).
-  const joseon = stylePromptCards(project, currentMapId).has("joseon");
-  const wizarding = stylePromptCards(project, currentMapId).has("wizarding");
+  // 조선·마법 학교·스팀펑크·사이버펑크 판 목록은 지금 맵이 그 칩셋일 때만 싣는다 — 요청 낱말로 싣지 않는다. 모델이 그 화풍을 처음 고르면 make_place 가 카드를 돌려준다(styleGate).
+  const joseon = promptStyles.has("joseon");
+  const wizarding = promptStyles.has("wizarding");
+  const steampunk = promptStyles.has("steampunk");
+  const cyberpunk = promptStyles.has("cyberpunk");
   // 실내 칩셋 목록(약 1.6만 자)은 지금 맵이 손 도트 실내일 때만 싣는다. 그 밖에는 read_specs{names:["interior"]}·make_place 실내 관문이 준다.
   const interior = !lean && tileset?.id === HAND_INTERIOR_TILESET_ID;
   const soundCard = audio.sound ? [`[Sound-effect request — use these tools]\n${SOUND_TIER.card}`] : [];
@@ -62,9 +71,11 @@ export function conditionalCards(project: Project, currentMapId?: string, task =
     : tools.game ? [gameCardFor(intent, openingPolicy), ...[fallenCard(tools, openingPolicy)].filter(Boolean), ...soundCard]
       : [...(audio.music ? [`[Music request — use these tools]\n${MUSIC_TIER.card}`] : []), ...soundCard];
   return [
-    ...(interior ? [interiorCatalogCard(project, currentMapId, task, key)] : []), ...(monster ? [MONSTER_TOWN_CARD] : []), ...(joseon ? [JOSEON_CARD] : []), ...(wizarding ? [WIZARDING_CARD] : []),
+    ...(interior ? [interiorCatalogCard(project, currentMapId, task, key)] : []), ...(monster ? [MONSTER_TOWN_CARD] : []), ...(joseon ? [JOSEON_CARD] : []), ...(wizarding ? [WIZARDING_CARD] : []), ...(steampunk ? [STEAMPUNK_CARD] : []), ...(cyberpunk ? [CYBERPUNK_CARD] : []),
     ...(contract ? [SCENE_CARD] : []), ...byRequest,
+    ...assetCatalogCardsFor(project, intent, currentMapId),
     ...(tools.terrain && !audio.only ? [TERRAIN_CARD] : []), ...(tools.dress && !audio.only ? [DRESS_CARD] : []), ...(tools.store ? [storeCard(tools)] : []),
+    ...(storeAutoSearchActive() && !audio.only ? [STORE_AUTO_SEARCH_CARD] : []),
     ...(makeGameOn() && intent.makeGame ? [MAKE_GAME_CARD] : []),
     // 농사·낚시를 말한 요청 — 생활 시스템이 닫혀 있으면 흉내 내지 않고 알린다(editor/tools/lifeSimClosure.ts).
     ...lifeSimClosedCard(intent.topics),
@@ -83,13 +94,15 @@ export function smallJobCardKinds(project: Project, task: string): readonly Plac
   const intent = classifyRequest(task, project);
   return intent.scope !== "audio" && intent.job.people ? ["people"] : [];
 }
-function smallJobCards(intent: RequestIntent): string[] {
+function smallJobCards(intent: RequestIntent, project: Project, currentMapId?: string): string[] {
   if (intent.scope === "audio") return [];
   const events = intent.wholeGame || (!intent.job.moveOnly && (intent.scope !== "question" || intent.job.logic));
-  return [...(intent.job.people ? [PEOPLE_CARD] : []), ...(events ? [EVENT_CARD] : []), PLACE_SPEC_INDEX];
+  return [...(intent.job.people ? [peopleCardFor(project, currentMapId)] : []), ...(events ? [EVENT_CARD] : []), PLACE_SPEC_INDEX];
 }
 
-const WORLD_CARDS: readonly string[] = [PEOPLE_CARD, EVENT_CARD, DRAW_OBJECT_CARD];
+function worldCards(project: Project, currentMapId?: string, includePeopleCatalog = false): readonly string[] {
+  return [includePeopleCatalog ? peopleCardFor(project, currentMapId) : PEOPLE_CARD, EVENT_CARD];
+}
 
 /**
  * 지식 카드 — 청사진 쓰는 법·세계·변주·요청 종류별 카드·조건 카드. 지시문(buildV2SystemPrompt)과 선언 뒤 카드(turn/declare.ts)가 같은 함수를 쓴다:
@@ -98,10 +111,11 @@ const WORLD_CARDS: readonly string[] = [PEOPLE_CARD, EVENT_CARD, DRAW_OBJECT_CAR
 export function knowledgeCards(project: Project, currentMapId?: string, task?: string, projectKey?: string, options?: V2PromptOptions): string[] {
   const intent = classifyRequest(task, project);
   const lean = leanPromptFor(project, task);
+  const includePeopleCatalog = intent.wholeGame || intent.job.people || intent.topics.includes("hero");
   // 이 게임의 세계(게임마다 다른 칩셋 한 벌) — 청사진 카드 바로 뒤에 싣는다. 구성기 세계면 장소 설계 카드는 싣지 않는다.
   const world = worldForRequest(project, projectKey, task);
   const composed = isComposedWorld(world);
-  const cards = lean ? smallJobCards(intent) : composed ? WORLD_CARDS : v2Cards(projectKey, task);
+  const cards = lean ? smallJobCards(intent, project, currentMapId) : composed ? worldCards(project, currentMapId, includePeopleCatalog) : v2Cards(projectKey, task, project, currentMapId, includePeopleCatalog);
   // 청사진은 핵심 지시 바로 뒤에 박아 매 모델 차례가 대조하게 한다. 청사진 쓰는 법(카드)은 게임 하나를 짓는 턴과 장소를 짓는 턴에만 싣는다.
   const blueprintCard = intent.wholeGame || (!!project.gameBlueprint && !lean);
   // 이 게임의 변주 — 첫 게임 하나를 짓는 턴에만(청사진이 있으면 장소는 이미 정해졌다). 세계 카드 바로 뒤.
@@ -123,7 +137,7 @@ export function buildV2SystemPrompt(project: Project, currentMapId?: string, tas
       ? V2_DIRECT_CORE_PROMPT
       : V2_CORE_PROMPT;
   // 앞 실행이 남긴 열린 할 일 — «계속» 은 낱말로 알아보지 않는다. 이어 하는 요청이면 모델이 scope continue 를 선언하고, 그때 목록이 되살아난다.
-  const offer = !fast && !todo?.initialized && hasOpenPriorTodo(project) ? ["[Unfinished list from the previous run] If this request carries on that work, declare scope continue — the open items come back."] : [];
+  const offer = !fast && !todo?.initialized && hasOpenPriorTodo(project) ? ["[Unfinished list from the previous run] If this request carries on that work, declare scope continue — the open items come back (a blocked item stays blocked; reopen one the user asks about again with todo(op:\"start\", task:<id>))."] : [];
   // 월드맵 개념 전체는 월드맵이 있는 프로젝트에만 — 그 밖에는 한 줄(core.ts WORLD_MAP_LINE, read_specs world_map 으로 꺼낸다).
   const worldMap = Object.values(project.maps ?? {}).some(isWorldPaceMap) ? WORLD_MAP_CONCEPT : WORLD_MAP_LINE;
   return [core, ...(fast ? [] : [DECLARE_TURN_LINE]), worldMap, ...carried, ...offer, ...blueprintPin(project), "[Knowledge cards]", ...knowledgeCards(project, currentMapId, task, projectKey, options), projectBrief(project, currentMapId)];

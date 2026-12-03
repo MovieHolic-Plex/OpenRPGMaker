@@ -1,0 +1,90 @@
+{
+  "packId": "joseon-ogv2-sinsu-guilds",
+  "title": "Joseon Sinsu Guardian Shrines & Class Guild Halls (object-gen-v2 Carbon Medium)",
+  "summary": "6 authentic 3/4 Joseon / Baram-ui Nara landmark buildings (4 Sinsu Guardian Shrines + 2 Class Guild Halls) generated via object-gen-v2 Carbon Medium 1-pass.",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "tags": ["joseon", "baram", "sinsu", "shrine", "guild", "landmark", "object-gen-v2", "3/4"],
+  "items": [
+    {
+      "id": "js-ogv2-shrine-cheongryong",
+      "name": "청룡 신전",
+      "type": "building",
+      "w": 5,
+      "h": 5,
+      "block": [
+        [0, 2], [1, 2], [2, 2], [3, 2], [4, 2],
+        [0, 3], [1, 3], [2, 3], [3, 3], [4, 3],
+        [0, 4], [1, 4], [3, 4], [4, 4]
+      ],
+      "tags": ["조선", "바람의나라", "사신수", "청룡", "신전", "성소"]
+    },
+    {
+      "id": "js-ogv2-shrine-baekho",
+      "name": "백호 신전",
+      "type": "building",
+      "w": 5,
+      "h": 5,
+      "block": [
+        [0, 2], [1, 2], [2, 2], [3, 2], [4, 2],
+        [0, 3], [1, 3], [2, 3], [3, 3], [4, 3],
+        [0, 4], [1, 4], [3, 4], [4, 4]
+      ],
+      "tags": ["조선", "바람의나라", "사신수", "백호", "신전", "성소"]
+    },
+    {
+      "id": "js-ogv2-shrine-jujak",
+      "name": "주작 신전",
+      "type": "building",
+      "w": 5,
+      "h": 5,
+      "block": [
+        [0, 2], [1, 2], [2, 2], [3, 2], [4, 2],
+        [0, 3], [1, 3], [2, 3], [3, 3], [4, 3],
+        [0, 4], [1, 4], [3, 4], [4, 4]
+      ],
+      "tags": ["조선", "바람의나라", "사신수", "주작", "신전", "성소"]
+    },
+    {
+      "id": "js-ogv2-shrine-hyeonmu",
+      "name": "현무 신전",
+      "type": "building",
+      "w": 5,
+      "h": 5,
+      "block": [
+        [0, 2], [1, 2], [2, 2], [3, 2], [4, 2],
+        [0, 3], [1, 3], [2, 3], [3, 3], [4, 3],
+        [0, 4], [1, 4], [2, 4], [3, 4], [4, 4]
+      ],
+      "tags": ["조선", "바람의나라", "사신수", "현무", "신전", "성소"]
+    },
+    {
+      "id": "js-ogv2-guild-martial",
+      "name": "무관 도장 (전사·도적 길드)",
+      "type": "building",
+      "w": 5,
+      "h": 4,
+      "block": [
+        [0, 1], [1, 1], [2, 1], [3, 1], [4, 1],
+        [0, 2], [1, 2], [2, 2], [3, 2], [4, 2],
+        [0, 3], [1, 3], [3, 3], [4, 3]
+      ],
+      "tags": ["조선", "바람의나라", "무관", "도장", "전사", "도적", "길드"]
+    },
+    {
+      "id": "js-ogv2-guild-arcane",
+      "name": "선관 도장 (주술사·도사 길드)",
+      "type": "building",
+      "w": 5,
+      "h": 4,
+      "block": [
+        [0, 1], [1, 1], [2, 1], [3, 1], [4, 1],
+        [0, 2], [1, 2], [2, 2], [3, 2], [4, 2],
+        [0, 3], [1, 3], [3, 3], [4, 3]
+      ],
+      "tags": ["조선", "바람의나라", "선관", "도장", "주술사", "도사", "길드"]
+    }
+  ]
+}

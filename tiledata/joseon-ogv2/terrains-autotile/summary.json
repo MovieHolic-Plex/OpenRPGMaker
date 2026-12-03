@@ -1,0 +1,154 @@
+{
+  "dirt-road": {
+    "inside": "js-trn-dirt-road",
+    "outside": "js-trn-grass",
+    "mode": "ground",
+    "masks": 47,
+    "innerVariants": 16,
+    "sheet": "tiledata/joseon-ogv2/terrains-autotile/assembled/dirt-road.png"
+  },
+  "courtyard": {
+    "inside": "js-trn-courtyard",
+    "outside": "js-trn-grass",
+    "mode": "ground",
+    "masks": 47,
+    "innerVariants": 16,
+    "sheet": "tiledata/joseon-ogv2/terrains-autotile/assembled/courtyard.png"
+  },
+  "stone-avenue": {
+    "inside": "js-trn-stone-avenue",
+    "outside": "js-trn-grass",
+    "mode": "ground",
+    "masks": 47,
+    "innerVariants": 16,
+    "sheet": "tiledata/joseon-ogv2/terrains-autotile/assembled/stone-avenue.png"
+  },
+  "stone-avenue-forest": {
+    "inside": "js-trn-stone-avenue",
+    "outside": "js-trn-forest-leaf",
+    "mode": "ground",
+    "masks": 47,
+    "innerVariants": 16,
+    "sheet": "tiledata/joseon-ogv2/terrains-autotile/assembled/stone-avenue-forest.png"
+  },
+  "palace-court": {
+    "inside": "js-trn-palace-court",
+    "outside": "js-trn-grass",
+    "mode": "ground",
+    "masks": 47,
+    "innerVariants": 16,
+    "sheet": "tiledata/joseon-ogv2/terrains-autotile/assembled/palace-court.png"
+  },
+  "river-water": {
+    "inside": "js-trn-river-water",
+    "outside": "js-trn-grass",
+    "mode": "water",
+    "masks": 47,
+    "innerVariants": 16,
+    "sheet": "tiledata/joseon-ogv2/terrains-autotile/assembled/river-water.png"
+  },
+  "river-water-forest": {
+    "inside": "js-trn-river-water",
+    "outside": "js-trn-forest-leaf",
+    "mode": "water",
+    "masks": 47,
+    "innerVariants": 16,
+    "sheet": "tiledata/joseon-ogv2/terrains-autotile/assembled/river-water-forest.png"
+  },
+  "moat-water": {
+    "inside": "js-trn-moat-water",
+    "outside": "js-trn-grass",
+    "mode": "water",
+    "masks": 47,
+    "innerVariants": 16,
+    "sheet": "tiledata/joseon-ogv2/terrains-autotile/assembled/moat-water.png"
+  },
+  "forest-leaf": {
+    "inside": "js-trn-forest-leaf",
+    "outside": "js-trn-grass",
+    "mode": "feathered",
+    "masks": 47,
+    "innerVariants": 16,
+    "sheet": "tiledata/joseon-ogv2/terrains-autotile/assembled/forest-leaf.png"
+  },
+  "tall-reed": {
+    "inside": "js-trn-tall-reed",
+    "outside": "js-trn-grass",
+    "mode": "feathered",
+    "masks": 47,
+    "innerVariants": 16,
+    "sheet": "tiledata/joseon-ogv2/terrains-autotile/assembled/tall-reed.png"
+  },
+  "mountain-rock": {
+    "inside": "js-trn-mountain-rock",
+    "outside": "js-trn-grass",
+    "mode": "ground",
+    "masks": 47,
+    "innerVariants": 16,
+    "sheet": "tiledata/joseon-ogv2/terrains-autotile/assembled/mountain-rock.png"
+  },
+  "rice-paddy": {
+    "inside": "js-trn-rice-paddy",
+    "outside": "js-trn-grass",
+    "mode": "ground",
+    "masks": 47,
+    "innerVariants": 16,
+    "sheet": "tiledata/joseon-ogv2/terrains-autotile/assembled/rice-paddy.png"
+  },
+  "crop-field": {
+    "inside": "js-trn-crop-field",
+    "outside": "js-trn-grass",
+    "mode": "ground",
+    "masks": 47,
+    "innerVariants": 16,
+    "sheet": "tiledata/joseon-ogv2/terrains-autotile/assembled/crop-field.png"
+  },
+  "snow-field": {
+    "inside": "js-trn-snow-field",
+    "outside": "js-trn-grass",
+    "mode": "feathered",
+    "masks": 47,
+    "innerVariants": 16,
+    "sheet": "tiledata/joseon-ogv2/terrains-autotile/assembled/snow-field.png"
+  },
+  "frozen-ice": {
+    "inside": "js-trn-frozen-ice",
+    "outside": "js-trn-snow-field",
+    "mode": "ground",
+    "masks": 47,
+    "innerVariants": 16,
+    "sheet": "tiledata/joseon-ogv2/terrains-autotile/assembled/frozen-ice.png"
+  },
+  "coral-seabed": {
+    "inside": "js-trn-coral-seabed",
+    "outside": "js-trn-river-water",
+    "mode": "ground",
+    "masks": 47,
+    "innerVariants": 16,
+    "sheet": "tiledata/joseon-ogv2/terrains-autotile/assembled/coral-seabed.png"
+  },
+  "haunted-soil": {
+    "inside": "js-trn-haunted-soil",
+    "outside": "js-trn-grass",
+    "mode": "feathered",
+    "masks": 47,
+    "innerVariants": 16,
+    "sheet": "tiledata/joseon-ogv2/terrains-autotile/assembled/haunted-soil.png"
+  },
+  "dungeon-flagstone": {
+    "inside": "js-trn-dungeon-flagstone",
+    "outside": "js-trn-haunted-soil",
+    "mode": "ground",
+    "masks": 47,
+    "innerVariants": 16,
+    "sheet": "tiledata/joseon-ogv2/terrains-autotile/assembled/dungeon-flagstone.png"
+  },
+  "lava-basalt": {
+    "inside": "js-trn-lava-basalt",
+    "outside": "js-trn-mountain-rock",
+    "mode": "ground",
+    "masks": 47,
+    "innerVariants": 16,
+    "sheet": "tiledata/joseon-ogv2/terrains-autotile/assembled/lava-basalt.png"
+  }
+}

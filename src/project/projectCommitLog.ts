@@ -25,7 +25,7 @@ import { projectWireView } from "./io/serialize";
 import { primeBundledTilesetDiffViews } from "./bundledTilesetDiff";
 import { jsonContentDigest, primeSharedEntryDigests, trustSharedProjectEntries, withTrustedSharedEntries } from "./persistence/core/contentDigest";
 import { afterBootSettled } from "@/util/bootSettled";
-import { yieldToTask } from "@/util/yieldToTask";
+import { yieldToIdleSlice } from "@/util/yieldToTask";
 import type { CommitReviewStatus } from "./persistence/types";
 import { projectRepository } from "./persistence/repository";
 import type { ChangeSummary } from "@/project/types";
@@ -243,15 +243,7 @@ export function resetManualProjectCommitBaseline(project: Project): void {
   // (타일셋 객체가 새로 복제되면 요약 기억이 맞지 않아 전부 다시 해시한다). 한가할 때 세고,
   // 그 전에 사람 저장 커밋이 오면 그 자리에서 먼저 센다(settlePendingManualDigest) — 결과는 같다.
   pendingManualDigestProject = project;
-  if (!pendingManualDigestScheduled) {
-    pendingManualDigestScheduled = true;
-    // 첫 화면 뒤에 시작하고(src/util/bootSettled.ts), 타일셋은 하나씩 양보하며 먼저 요약한다 — 문서 전체를 한 번에 세면
-    // 98MB 타일셋 프로젝트에서 첫 화면 뒤 메인 스레드가 5~6s 멈췄다(2026-10-14 실측).
-    afterBootSettled(() => scheduleWhenIdle(() => {
-      pendingManualDigestScheduled = false;
-      void settlePendingManualDigestSliced();
-    }));
-  }
+  schedulePendingManualDigestWarmup();
   // 프로젝트 전환/재베이스라인 시 남아 있던 pending 엔트리를 버린다 — 안 버리면 이전
   // 프로젝트의 편집이 다음 프로젝트의 첫 커밋에 실려 엉뚱한 맵 id 로 읽힌다.
   // AI 적용 경로에서는 바로 앞의 커밋이 이미 드레인했으므로 no-op 이다.
@@ -260,17 +252,74 @@ export function resetManualProjectCommitBaseline(project: Project): void {
 
 let pendingManualDigestProject: Project | null = null;
 let pendingManualDigestScheduled = false;
+let pendingManualDigestDebounce: ReturnType<typeof setTimeout> | null = null;
+let aiBackgroundActivityCount = 0;
+const aiIdleWaiters: (() => void)[] = [];
+
+/**
+ * 조수 실행 중에는 추측성 유휴 예열(primeBundledTilesetDiffViews · manualCommitDigest · baseline warm)을 잠시 미룬다.
+ * 사용자가 중간에 직접 저장하면 recordManualProjectCommitNow -> settlePendingManualDigest 가 즉시 계산하므로 정확성은 동일하다.
+ */
+export function isAiBackgroundActivityActive(): boolean {
+  return aiBackgroundActivityCount > 0;
+}
+
+export function onAiBackgroundActivityIdle(cb: () => void): void {
+  if (aiBackgroundActivityCount === 0) {
+    cb();
+    return;
+  }
+  aiIdleWaiters.push(cb);
+}
+
+export function beginAiBackgroundActivity(): void {
+  aiBackgroundActivityCount += 1;
+}
+
+export function endAiBackgroundActivity(): void {
+  aiBackgroundActivityCount = Math.max(0, aiBackgroundActivityCount - 1);
+  if (aiBackgroundActivityCount === 0) {
+    if (pendingManualDigestProject) schedulePendingManualDigestWarmup();
+    if (aiIdleWaiters.length) {
+      const waiters = aiIdleWaiters.splice(0, aiIdleWaiters.length);
+      for (const cb of waiters) cb();
+    }
+  }
+}
+
+function schedulePendingManualDigestWarmup(): void {
+  if (aiBackgroundActivityCount > 0) return;
+  if (pendingManualDigestDebounce !== null) {
+    clearTimeout(pendingManualDigestDebounce);
+    pendingManualDigestDebounce = null;
+  }
+  if (pendingManualDigestScheduled) return;
+  // 연속 체크포인트마다 번들 타일셋 diff 예열이 깨어나지 않게 2초 동안 변화가 잦아든 뒤 시작한다.
+  pendingManualDigestDebounce = setTimeout(() => {
+    pendingManualDigestDebounce = null;
+    if (!pendingManualDigestProject || aiBackgroundActivityCount > 0 || pendingManualDigestScheduled) return;
+    pendingManualDigestScheduled = true;
+    // 첫 화면 뒤에 시작하고(src/util/bootSettled.ts), 타일셋은 하나씩 양보하며 먼저 요약한다 — 문서 전체를 한 번에 세면
+    // 98MB 타일셋 프로젝트에서 첫 화면 뒤 메인 스레드가 5~6s 멈췄다(2026-10-14 실측).
+    afterBootSettled(() => scheduleWhenIdle(() => {
+      pendingManualDigestScheduled = false;
+      void settlePendingManualDigestSliced();
+    }));
+  }, 2_000);
+  (pendingManualDigestDebounce as { unref?: () => void }).unref?.();
+}
 
 /** 한가한 때의 기준 요약: 번들 타일셋 차이와 공유 항목을 양보하며 먼저 데운 뒤 센다. 그 사이 새 기준·사람 저장 커밋이 오면 그쪽이 센다. */
 async function settlePendingManualDigestSliced(): Promise<void> {
+  await yieldToIdleSlice();
   const project = pendingManualDigestProject;
-  if (!project) return;
+  if (!project || aiBackgroundActivityCount > 0) return;
   const withoutDrafts = projectViewWithoutEventDrafts(project);
-  const stale = () => pendingManualDigestProject !== project;
-  await primeBundledTilesetDiffViews(withoutDrafts, yieldToTask, stale);
+  const stale = () => pendingManualDigestProject !== project || aiBackgroundActivityCount > 0;
+  await primeBundledTilesetDiffViews(withoutDrafts, yieldToIdleSlice, stale);
   if (stale()) return;
   const view = projectWireView(withoutDrafts);
-  await primeSharedEntryDigests(view, yieldToTask, stale);
+  await primeSharedEntryDigests(view, yieldToIdleSlice, stale);
   if (!stale()) settlePendingManualDigest(view);
 }
 

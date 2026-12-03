@@ -473,11 +473,18 @@ export const RUNTIME_UI_STRINGS: Readonly<Record<RuntimeUiKey, Row>> = {
 
 export const RUNTIME_UI_KEYS = Object.keys(RUNTIME_UI_STRINGS) as readonly RuntimeUiKey[];
 
+export const RUNTIME_LOCALE_CHANGED_EVENT = "oprn:runtime-locale-changed";
+
 let runtimeUiLocaleOverride: SupportedLocale | null = null;
 
 /** 인게임 언어 전환(플레이어 설정 등). null 을 주면 프로젝트 기본 설정으로 되돌린다. */
 export function setRuntimeUiLocaleOverride(locale: SupportedLocale | string | null): void {
-  runtimeUiLocaleOverride = locale === null ? null : matchSupportedLocale(locale);
+  const next = locale === null ? null : matchSupportedLocale(locale);
+  const changed = next !== runtimeUiLocaleOverride;
+  runtimeUiLocaleOverride = next;
+  if (changed && typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
+    window.dispatchEvent(new CustomEvent(RUNTIME_LOCALE_CHANGED_EVENT, { detail: { locale: next } }));
+  }
 }
 
 /** 현재 설정된 인게임 언어 오버라이드. 없으면 null. */

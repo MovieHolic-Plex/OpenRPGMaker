@@ -1,0 +1,104 @@
+[
+  {
+    "id": "mu-f18-str-bronze-bell-pavilion",
+    "name": "무림 문파 주칠 청기와 대범종 종루",
+    "type": "structure",
+    "w": 4,
+    "h": 5,
+    "tags": [
+      "murim-wuxia",
+      "structure",
+      "pavilion",
+      "bell-tower",
+      "bronze-bell",
+      "celadon-roof",
+      "sect-courtyard"
+    ],
+    "description": "청회 화강석 계단 기단과 네 개의 붉은 주칠 기둥 위로 팔작 청기와 지붕이 날렵하게 솟아오르고, 연화 당좌가 새겨진 거대 청동 대범종과 매달린 원목 당목이 자리한 무림 문파 종루."
+  },
+  {
+    "id": "mu-f18-prop-patriarch-jade-statue",
+    "name": "연화 좌대 개파조사 백옥 검선상",
+    "type": "prop",
+    "w": 3,
+    "h": 5,
+    "tags": [
+      "murim-wuxia",
+      "prop",
+      "statue",
+      "jade-statue",
+      "patriarch",
+      "sword-immortal",
+      "lotus-plinth"
+    ],
+    "description": "청화강암 기단과 양각 백옥 연화대 위에서 바람에 나부끼는 도포 소매와 표대를 휘날리며 가슴 앞에 보검(장검)을 곧게 세워 쥔 무림 개파조사 검선 조각상."
+  },
+  {
+    "id": "mu-f18-prop-guardian-stone-lion-pair",
+    "name": "산문 수호 청화강암 석사자 한 쌍",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "prop",
+      "statue",
+      "guardian-lion",
+      "stone-lion",
+      "shanmen",
+      "courtyard"
+    ],
+    "description": "조각된 청화강암 좌대 위에서 나발 갈기와 방울 목걸이를 두르고 수구(비단 공)를 밟은 수사자와 새끼 사자를 품은 암사자가 마주 서서 산문을 지키는 석사자 한 쌍."
+  },
+  {
+    "id": "mu-f18-prop-taihu-scholar-rock",
+    "name": "강남 청석 수반 태호석과 분재 소나무",
+    "type": "prop",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "murim-wuxia",
+      "prop",
+      "garden",
+      "taihu-rock",
+      "scholar-rock",
+      "bonsai-pine",
+      "jiangnan"
+    ],
+    "description": "비취빛 물이 담긴 청석 수반 위로 세 곳의 자연 투공 구멍과 구름 같은 운두 기암이 솟아오르고 오른쪽 바위 틈에서 굽은 분재 소나무 가지가 뻗어 나온 강남 태호석 수석."
+  },
+  {
+    "id": "mu-f18-prop-plum-blossom-tree",
+    "name": "고목 홍매화 나무와 낙화 이끼 바위",
+    "type": "prop",
+    "w": 4,
+    "h": 5,
+    "tags": [
+      "murim-wuxia",
+      "prop",
+      "flora",
+      "tree",
+      "plum-blossom",
+      "crimson-plum",
+      "garden"
+    ],
+    "description": "용트림치듯 굽이치는 흑갈색 고목 줄기 위로 진홍빛·연분홍빛 오판 홍매화 꽃무리가 풍성하게 피어나고 아래쪽 이끼 낀 정원석과 뿌리 둔덕 위에 붉은 꽃잎이 흩날려 떨어진 고목 홍매화."
+  },
+  {
+    "id": "mu-f18-prop-wooden-man-alley-dummies",
+    "name": "문파 연무장 청석 좌대 기관 목인장 쌍",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "prop",
+      "martial-arts",
+      "wooden-dummy",
+      "training",
+      "dojo",
+      "shaolin"
+    ],
+    "description": "청석 수련 좌대 위에 가로 탄성 목재 틀로 매단 현수식 소림 목인장과 청동 기어 회전축·철제 테두리·단혈 과녁을 갖춘 기관 회전 목인장이 나란히 배치된 무림 연무장 수련구."
+  }
+]

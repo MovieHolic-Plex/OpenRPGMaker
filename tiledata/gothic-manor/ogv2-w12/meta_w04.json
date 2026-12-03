@@ -1,0 +1,187 @@
+[
+  {
+    "id": "gm-w12-ter-cobble-dark",
+    "name": "젖은 밤안개 성채 판석 바닥",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "gothic-manor",
+      "terrain",
+      "cobble",
+      "stone",
+      "dark"
+    ],
+    "description": "젖은 밤안개가 내려앉은 8px 엇갈림 고딕 성채 판석 바닥"
+  },
+  {
+    "id": "gm-w12-ter-graveyard-soil",
+    "name": "묘지 다진 흙바닥",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "gothic-manor",
+      "terrain",
+      "soil",
+      "graveyard",
+      "earth"
+    ],
+    "description": "묘지 산책로와 봉분 주변의 습기 어린 다진 흙바닥"
+  },
+  {
+    "id": "gm-w12-ter-dead-lawn",
+    "name": "시든 저택 잔디밭",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "gothic-manor",
+      "terrain",
+      "lawn",
+      "grass",
+      "withered"
+    ],
+    "description": "황록색 이끼와 시든 풀포기가 엉킨 고딕 대저택 잔디밭"
+  },
+  {
+    "id": "gm-w12-ter-manor-parquet",
+    "name": "대저택 고목 헤링본 마루",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "gothic-manor",
+      "terrain",
+      "floor",
+      "parquet",
+      "wood",
+      "indoor"
+    ],
+    "description": "대저택 복도와 홀에 깔린 짙은 호두나무 헤링본 원목 마루"
+  },
+  {
+    "id": "gm-w12-manor-main-wing",
+    "name": "폭풍의 고딕 대저택 본관",
+    "type": "building",
+    "w": 10,
+    "h": 8,
+    "tags": [
+      "gothic-manor",
+      "building",
+      "manor",
+      "mansion",
+      "exterior"
+    ],
+    "description": "청회색 슬레이트 첨탑 지붕과 장미창, 촛불 비치는 아치창과 쌍문 현관 포치를 갖춘 고딕 대저택 본관"
+  },
+  {
+    "id": "gm-w12-crimson-chapel",
+    "name": "핏빛 스테인드글라스 고딕 예배당",
+    "type": "building",
+    "w": 8,
+    "h": 9,
+    "tags": [
+      "gothic-manor",
+      "building",
+      "chapel",
+      "church",
+      "stained-glass"
+    ],
+    "description": "종탑 첨탑과 단차 석조 버트레스 기둥, 진홍·청색 장미 스테인드글라스와 아치 정문이 선명한 고딕 예배당"
+  },
+  {
+    "id": "gm-w12-clock-belltower",
+    "name": "자정 괘종 종탑 별관",
+    "type": "building",
+    "w": 5,
+    "h": 9,
+    "tags": [
+      "gothic-manor",
+      "building",
+      "clocktower",
+      "belltower",
+      "gargoyle"
+    ],
+    "description": "자정을 가리키는 로마 숫자 발광 시계판과 가고일 처마, 검푸른 뾰족 첨탑 지붕의 종탑 별관"
+  },
+  {
+    "id": "gm-w12-family-mausoleum",
+    "name": "귀족 가문 석조 영묘 납골당",
+    "type": "building",
+    "w": 5,
+    "h": 6,
+    "tags": [
+      "gothic-manor",
+      "building",
+      "mausoleum",
+      "crypt",
+      "graveyard"
+    ],
+    "description": "석관 지붕과 날개 해골 부조 박공, 쇠창살 석문을 갖춘 귀족 가문 석조 영묘"
+  },
+  {
+    "id": "gm-w12-conservatory-glass",
+    "name": "독초가 자라는 깨진 유리 온실 별채",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "tags": [
+      "gothic-manor",
+      "building",
+      "conservatory",
+      "greenhouse",
+      "glass"
+    ],
+    "description": "주철 아치 격자 지붕의 깨진 유리창 사이로 맹독성 덩굴과 독초가 삐져나온 고딕 온실 별채"
+  },
+  {
+    "id": "gm-w12-caretaker-lodge",
+    "name": "묘지기 석조 오두막",
+    "type": "building",
+    "w": 5,
+    "h": 6,
+    "tags": [
+      "gothic-manor",
+      "building",
+      "cottage",
+      "lodge",
+      "caretaker"
+    ],
+    "description": "밤연기 피어오르는 돌굴뚝과 어두운 목조 박공, 따뜻한 랜턴 현관을 지닌 묘지기 석조 오두막"
+  },
+  {
+    "id": "gm-w12-wrought-iron-gate",
+    "name": "대저택 정문 주철 아치 대문과 가고일 석기둥",
+    "type": "structure",
+    "w": 6,
+    "h": 4,
+    "tags": [
+      "gothic-manor",
+      "structure",
+      "gate",
+      "iron",
+      "gargoyle"
+    ],
+    "description": "가고일 석조 조각상이 내려다보는 한 쌍의 교각과 뾰족 주철 창살 아치 정문"
+  },
+  {
+    "id": "gm-w12-stone-iron-fence-h",
+    "name": "석조 기단 위 뾰족 주철 창살 가로 담장",
+    "type": "structure",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "gothic-manor",
+      "structure",
+      "fence",
+      "wall",
+      "iron"
+    ],
+    "description": "좌우 연속 배치가 가능한 3/4 석조 기단과 뾰족 창살 주철 가로 담장"
+  }
+]

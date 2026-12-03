@@ -1,0 +1,232 @@
+{
+  "id": "building-gen",
+  "harness": "building-gen",
+  "aliases": [
+    "building-kit"
+  ],
+  "version": 2,
+  "family": "oprn-atlas",
+  "tileSize": 16,
+  "summary": "Unified 3/4 modular architectural generator (18 worlds · 20 kits · 116 high-craft compounds via harness/building-gen + legacy building-kit Archetype x Kit combinator).",
+  "concepts": {
+    "Kit": "Locked world palette + reusable 16px modular parts (roof, gable_valley ^, wall, band, 4x3+ grand portals, unbroken porch_column, skybridge, terrace_stair).",
+    "Topology": "8 non-boxy compound layouts (courtyard_u, skybridge_twin, asymmetric_tower_l, cruciform_portico, terrace_acropolis, canopy_annex, arcade_hall, cloister_quad).",
+    "Pack": "Deduplicated oprn-store-pack/1 bundle (Track 1) & pin-safe bundled chipset bake + legacy retirement (Track 2)."
+  },
+  "themes": {
+    "fantasy-kingdom": {
+      "seed": "harness-data/building-kit/fantasy-kingdom/seed.json",
+      "palette": "harness-data/building-kit/fantasy-kingdom/palette.json",
+      "backdrop": "grass",
+      "groups": [
+        "COLOSSAL",
+        "CATHEDRAL_ARCANE",
+        "BRICK_TUDOR",
+        "GARRISON"
+      ]
+    },
+    "beodeul-noble": {
+      "seed": "harness-data/building-kit/beodeul-noble/seed.json",
+      "palette": "harness-data/building-kit/beodeul-noble/palette.json",
+      "backdrop": "grass",
+      "groups": [
+        "NOBLE",
+        "RUIN"
+      ]
+    },
+    "desert-oasis": {
+      "seed": "harness-data/building-kit/desert-oasis/seed.json",
+      "palette": "harness-data/building-kit/desert-oasis/palette.json",
+      "backdrop": "sand",
+      "groups": [
+        "DESERT"
+      ]
+    },
+    "northern-snow": {
+      "seed": "harness-data/building-kit/northern-snow/seed.json",
+      "palette": "harness-data/building-kit/northern-snow/palette.json",
+      "backdrop": "snow",
+      "groups": [
+        "SNOW"
+      ]
+    }
+  },
+  "invariants": {
+    "binaryAlpha": true,
+    "forbidPureBlack": true,
+    "paletteLocked": true,
+    "unbrokenPorchColumns": true,
+    "stairOverbiteContinuity": true
+  },
+  "baseline": {
+    "curatedSpecs": 64,
+    "groups": 8,
+    "defaultCombinatorTarget": 240,
+    "multiWorldKits": 20,
+    "multiWorldCompounds": 116
+  },
+  "skill": "assistant-skills/building-gen/SKILL.md",
+  "doc": "openwiki/harnesses/building-gen.md",
+  "kits": [
+    {
+      "id": "beodeul-city-bgen-v1",
+      "tilesetId": "beodeul_city",
+      "kitSpec": "tiledata/beodeul-city/bgen-v1/kit.json",
+      "palette": "harness/building-gen/palettes/beodeul-city.json",
+      "generatorScript": "scripts/content/beodeul-bgen-v1/{b1_beodeul_harbour_civic,b2_beodeul_noble_citadel,b3_beodeul_civic_guilds}.py",
+      "summary": "버들항 실화소 100색 잠금 · 95종 조립 부품 + 항구·왕성·시청사·연금술관·대장간·대도서관 로툰다 L·XL 12동"
+    },
+    {
+      "id": "ref34-modular-kit",
+      "tilesetId": "wizarding_world",
+      "kitSpec": "tiledata/ref34-modular-kit/kit.spec.json",
+      "palette": "harness/building-gen/palettes/fable-city.json",
+      "generatorScript": "scripts/content/modular-compound-pilot/m3_ref34_modular_kit.py",
+      "summary": "유럽풍 평옥상 9-Slice 맨사드 대저택 & 교차박공 통기둥 산장 여관 66종 부품 · 4종 이질 토폴로지 L 4동"
+    },
+    {
+      "id": "wizarding-world-bgen-v1",
+      "tilesetId": "wizarding_world",
+      "kitSpec": "tiledata/wizarding-world/bgen-v1/kit.json",
+      "palette": "harness/building-gen/palettes/fable-city.json",
+      "generatorScript": "scripts/content/bgen-100-w7/w7_wizarding_academy.py",
+      "summary": "마법학교 대연회장 천문탑·약초학 유리온실·마법 상점가·부엉이탑 구름다리·호숫가 지하감옥 62종 부품 · L·XL 5동"
+    },
+    {
+      "id": "murim-wuxia-bgen-v1",
+      "tilesetId": "murim_wuxia",
+      "kitSpec": "tiledata/murim-wuxia/bgen-v1/kit.json",
+      "palette": "harness/building-gen/palettes/murim-wuxia.json",
+      "generatorScript": "scripts/content/bgen-100-w1/w1_murim_bgen.py",
+      "summary": "무림·강호 30종 조립 부품(청기와 치미·주칠 통기둥·오버바이트 석계단) + 8대 표준 토폴로지 전수 구현 L·XL 8동"
+    },
+    {
+      "id": "sengoku-edo-bgen-v1",
+      "tilesetId": "sengoku_edo",
+      "kitSpec": "tiledata/sengoku-edo/bgen-v1/kit.json",
+      "palette": "harness/building-gen/palettes/sengoku-edo.json",
+      "generatorScript": "scripts/content/bgen-100-w1/w1_sengoku_bgen.py",
+      "summary": "전국·에도 30종 조립 부품(이시가키 석축·나마코카베·노렌·주칠 신사 누문) + 천수각·어전·마치야·료칸·신사·도장 6동"
+    },
+    {
+      "id": "occult-zombie-bgen-v1",
+      "tilesetId": "occult_zombie",
+      "kitSpec": "tiledata/occult-zombie/bgen-v1/kit.json",
+      "palette": "harness/building-gen/palettes/occult-zombie.json",
+      "generatorScript": "scripts/content/bgen-100-w2/w2_occult_bgen.py",
+      "summary": "K-오컬트·도심 격리 32종 조립 부품(녹색 우레탄 옥상·필로티·구급 캐노피) + 권역응급센터·봉쇄 고교·방공호 등 6동"
+    },
+    {
+      "id": "modern-city-bgen-v1",
+      "tilesetId": "modern_city",
+      "kitSpec": "tiledata/modern-city/bgen-v1/kit.json",
+      "palette": "harness/building-gen/palettes/fable-city.json",
+      "generatorScript": "scripts/content/bgen-100-w2/w2_modern_city_bgen.py",
+      "summary": "현대 도심 32종 조립 부품(루프탑 가든 9-Slice·커튼월·회전문 아트리움) + 백화점·미디어타워·중앙은행·시청·호텔 6동"
+    },
+    {
+      "id": "modern-campus-bgen-v1",
+      "tilesetId": "modern_campus",
+      "kitSpec": "tiledata/modern-campus/bgen-v1/kit.json",
+      "palette": "harness/building-gen/palettes/fable-city.json",
+      "generatorScript": "scripts/content/bgen-100-w2/w2_modern_campus_bgen.py",
+      "summary": "현대 대학 캠퍼스 32종 조립 부품(아이비 적벽돌·시계탑·천문돔) + 대학본관·도서관 브리지·학생회관·기숙사 등 6동"
+    },
+    {
+      "id": "farm-valley-bgen-v1",
+      "tilesetId": "farm_valley",
+      "kitSpec": "tiledata/farm-valley/bgen-v1/kit.json",
+      "palette": "harness/building-gen/palettes/farm-valley.json",
+      "generatorScript": "scripts/content/bgen-100-w3/w3_farm_bgen.py",
+      "summary": "목가 농장·목장 30종 조립 부품(갬브럴 외양간·원통 사일로·유리온실·풍차) + 대외양간·목장 본채·대온실·와이너리 등 6동"
+    },
+    {
+      "id": "gothic-manor-bgen-v1",
+      "tilesetId": "gothic_manor",
+      "kitSpec": "tiledata/gothic-manor/bgen-v1/kit.json",
+      "palette": "harness/building-gen/palettes/gothic-manor.json",
+      "generatorScript": "scripts/content/bgen-100-w3/w3_gothic_bgen.py",
+      "summary": "고딕 뱀파이어 30종 조립 부품(납 평옥상 맨사드·핏빛 장미창·가고일 첨탑) + 대저택·대수도원·납골 성소·요양원·대영묘 5동"
+    },
+    {
+      "id": "snow-north-bgen-v1",
+      "tilesetId": "snow_north",
+      "kitSpec": "tiledata/snow-north/bgen-v1/kit.json",
+      "palette": "harness/building-gen/palettes/snow-north.json",
+      "generatorScript": "scripts/content/bgen-100-w3/w3_snow_bgen.py",
+      "summary": "북방 설원·바이킹 28종 조립 부품(용머리 용마루·봉화 원통탑·노천온천) + 미드홀·봉화대·온천 산장·빙석 요새·길드 5동"
+    },
+    {
+      "id": "hunter-gate-bgen-v1",
+      "tilesetId": "hunter_gate",
+      "kitSpec": "tiledata/hunter-gate/bgen-v1/kit.json",
+      "palette": "harness/building-gen/palettes/hunter-gate.json",
+      "generatorScript": "scripts/content/bgen-100-w4/w4_hunter_bgen.py",
+      "summary": "헌터·차원게이트 30종 조립 부품(청록 마나 글래스·헬리패드·S급 마나코어 돔) + 각성자협회·방벽기지·레이드길드 등 6동"
+    },
+    {
+      "id": "cyberpunk-city-bgen-v1",
+      "tilesetId": "cyberpunk_city",
+      "kitSpec": "tiledata/cyberpunk-city/bgen-v1/kit.json",
+      "palette": "harness/building-gen/palettes/fable-city.json",
+      "generatorScript": "scripts/content/bgen-100-w4/w4_cyberpunk_bgen.py",
+      "summary": "사이버펑크 네온 시티 30종 조립 부품(홀로그램 크라운·구룡 캡슐합·사이버 네온) + 메가코프 타워·캡슐합·리퍼닥 클리닉 등 5동"
+    },
+    {
+      "id": "sf-station-bgen-v1",
+      "tilesetId": "sf_station",
+      "kitSpec": "tiledata/sf-station/bgen-v1/kit.json",
+      "palette": "harness/building-gen/palettes/fable-city.json",
+      "generatorScript": "scripts/content/bgen-100-w4/w4_sf_station_bgen.py",
+      "summary": "SF 궤도·행성 기지 30종 조립 부품(지오데식 레이더 돔·가압 에어록 브리지·토카막 코어) + 궤도 사령부·바이오돔·격납고 등 5동"
+    },
+    {
+      "id": "steampunk-city-bgen-v1",
+      "tilesetId": "steampunk_city",
+      "kitSpec": "tiledata/steampunk-city/bgen-v1/kit.json",
+      "palette": "harness/building-gen/palettes/fable-city.json",
+      "generatorScript": "scripts/content/bgen-100-w5/w5_steampunk_bgen.py",
+      "summary": "스팀펑크 빅토리아 30종 조립 부품(황동 시계탑·주철 유리 대역사·비행정 계류돔) + 의사당·증기역·비행정 타워·주물공장 등 6동"
+    },
+    {
+      "id": "pirate-isles-bgen-v1",
+      "tilesetId": "pirate_isles",
+      "kitSpec": "tiledata/pirate-isles/bgen-v1/kit.json",
+      "palette": "harness/building-gen/palettes/pirate-isles.json",
+      "generatorScript": "scripts/content/bgen-100-w5/w5_pirate_bgen.py",
+      "summary": "대항해 해적 군도 30종 조립 부품(산호석 포안 요새·줄무늬 등대·럼주 베란다) + 총독 요새·해적 선술집·조선소·등대·밀수 상관 5동"
+    },
+    {
+      "id": "desert-east-bgen-v1",
+      "tilesetId": "desert_east",
+      "kitSpec": "tiledata/desert-east/bgen-v1/kit.json",
+      "palette": "harness/building-gen/palettes/fable-city.json",
+      "generatorScript": "scripts/content/bgen-100-w5/w5_desert_bgen.py",
+      "summary": "사막·실크로드 오아시스 30종 조립 부품(황금·청록 양파돔·피슈타크 이완·바드기르 풍탑) + 술탄 궁전·바자르·마드라사·지구라트·카라반사라이 5동"
+    },
+    {
+      "id": "sky-island-bgen-v1",
+      "tilesetId": "sky_island",
+      "kitSpec": "tiledata/sky-island/bgen-v1/kit.json",
+      "palette": "harness/building-gen/palettes/sky-island.json",
+      "generatorScript": "scripts/content/bgen-100-w6/w6_sky_bgen.py",
+      "summary": "천공 부유섬 28종 조립 부품(백대리석 금장·청슬레이트·천구의 크라운) + 에테르 대신전·구름다리 학술원·비공정 부두·수도원·천문대 5동"
+    },
+    {
+      "id": "wasteland-ruins-bgen-v1",
+      "tilesetId": "wasteland_ruins",
+      "kitSpec": "tiledata/wasteland-ruins/bgen-v1/kit.json",
+      "palette": "harness/building-gen/palettes/wasteland-ruins.json",
+      "generatorScript": "scripts/content/bgen-100-w6/w6_wasteland_bgen.py",
+      "summary": "포스트 아포칼립스 황무지 28종 조립 부품(골함석 방벽·디젤 연통·리벳 급수탑) + 워로드 요새·고가도로 정착촌·장터·정수탑·정비창 5동"
+    },
+    {
+      "id": "prehistoric-bgen-v1",
+      "tilesetId": "prehistoric",
+      "kitSpec": "tiledata/prehistoric/bgen-v1/kit.json",
+      "palette": "harness/building-gen/palettes/prehistoric.json",
+      "generatorScript": "scripts/content/bgen-100-w6/w6_prehistoric_bgen.py",
+      "summary": "선사 원시 세계 28종 조립 부품(매머드 상아 용마루·억새 이엉·밧줄 구름다리·현무암 거석) + 대족장 연회장·화산 제단·절벽 움집·공방·신전 5동"
+    }
+  ]
+}

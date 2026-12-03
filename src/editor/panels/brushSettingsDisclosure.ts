@@ -20,6 +20,13 @@ export function isBrushSettingsOpen(): boolean {
   return open;
 }
 
+const openListeners = new Set<() => void>();
+
+export function onBrushSettingsOpen(cb: () => void): () => void {
+  openListeners.add(cb);
+  return () => { openListeners.delete(cb); };
+}
+
 /** 제자리에서 펴고 접는다 — 팔레트를 다시 짓지 않는다. */
 export function setBrushSettingsOpen(next: boolean): void {
   open = next;
@@ -29,6 +36,9 @@ export function setBrushSettingsOpen(next: boolean): void {
   if (typeof document === "undefined") return;
   for (const body of document.querySelectorAll<HTMLElement>('[data-testid="palette-brush-settings"]')) body.hidden = !next;
   for (const toggle of document.querySelectorAll<HTMLElement>('[data-testid="palette-brush-settings-toggle"]')) toggle.setAttribute("aria-expanded", String(next));
+  if (next) {
+    for (const listener of openListeners) listener();
+  }
 }
 
 export function resetBrushSettingsForTests(): void {

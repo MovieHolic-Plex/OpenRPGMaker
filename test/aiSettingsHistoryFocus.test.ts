@@ -105,7 +105,7 @@ it("excludes hidden, inert, disabled and negative-tabindex controls from setting
 
 it("escapes the select, then settings and restores each opener", () => {
   const modal = openAiSettingsModal();
-  control("ai-settings-tab-display").click();
+  control("ai-settings-tab-work").click();
   const trigger = modal.querySelector<HTMLButtonElement>('[data-custom-select-for="ai-font-size"]');
   if (!trigger) throw new Error("Missing font select trigger");
   trigger.click();

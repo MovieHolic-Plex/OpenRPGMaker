@@ -10,6 +10,7 @@ import { isPassable } from "@/project/collision";
 import { preloadBundledJson } from "@/project/defaults/bundledJson";
 import { bundledTilesetById, preloadBundledTilesetDefinitions } from "@/project/defaults/defaultAssets";
 import { readTileset } from "@/project/lazyTilesetRead";
+import { formatNonEntrancePartsNote, resolveKitParts } from "@/project/kitSemantics";
 import { lookKit } from "@/project/kitLook";
 import { footprintFromUpper, footprintRefusal } from "@/project/objectFootprint";
 import { checkKitPlacement } from "@/project/kitPlacementRules";
@@ -24,6 +25,7 @@ import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 import { requireMap } from "./mapHelpers";
 import { familyObjectBundlesFor } from "@/project/familyObjectBundles";
 import { eraAffinityRank, tilesetEraGroup } from "@/project/mapSettingIntent";
+import { BEODEUL_OBJECT_PACK_TAG } from "@/assets/beodeulPlaceableObjects";
 import { OBJECT_FILTER_PROPERTIES, collapseVariants, describeObjectFilter, matchesPlace, formatCounts, kitSurface, matchesObjectFilter, objectQueryRank, parseObjectFilter, topCounts, variantFoldCatalog } from "./objectSearch";
 
 const KIND_TAGS = new Set(["decal", "prop", "tall", "wallmount", "door", "overhead"]);
@@ -253,6 +255,9 @@ const listTilesetObjects: ToolDefinition = {
         return { kit, source, searchable, index, rank: objectQueryRank(searchable, query), placed: matchesPlace(searchable, filter.place) };
       })
       .filter(({ kit, searchable }) => {
+        if (query.normalize("NFKC").toLocaleLowerCase().trim() === BEODEUL_OBJECT_PACK_TAG.normalize("NFKC").toLocaleLowerCase()) {
+          return (kit.ai?.tags ?? []).includes(BEODEUL_OBJECT_PACK_TAG) && matchesObjectFilter(searchable, filter);
+        }
         const fields = [kit.id, kit.name ?? "", kit.ai?.description ?? "", ...(kit.ai?.tags ?? [])].map(value => value.toLocaleLowerCase());
         return words.every(word => fields.some(field => field.includes(word))) && matchesObjectFilter(searchable, filter);
       })
@@ -330,7 +335,7 @@ const listTilesetObjects: ToolDefinition = {
     const familyCount = ranked.filter(({ source }) => source === "family").length;
     return {
       summary: total === 0
-        ? `${map.name} 타일셋(${map.tilesetId})과 같은 화풍에 ${label ? `${label} 에 맞는 ` : ""}물체가 없습니다. 다른 칩셋 소품 킷은 list_spatial_designs({kind:"object", query}) 로 찾고 stamp_object 로 놓는다 — 거기에도 없을 때만 generate_missing_object.`
+        ? `${map.name} 타일셋(${map.tilesetId})과 같은 화풍에 ${label ? `${label} 에 맞는 ` : ""}물체가 없습니다. 다른 칩셋 소품 킷은 list_spatial_designs({kind:"object", query}) 로 찾고 stamp_object 로 놓는다 — 거기에도 없으면 store_search 나 ask_missing_tiles 로 스토어에서 찾는다.`
         : `${map.name} 타일셋의 물체 ${total}개${label ? `(${label})` : ""}${familyCount ? ` — 계열 묶음 ${familyCount}개 포함` : ""}${styleRows.length ? ` · 같은 화풍 타 시트 ${styleRows.length}개 포함` : ""}${folded ? ` · 변형 ${folded}개는 variantIds 로 접음` : ""}${filter.place !== undefined ? ` · 장소 맞음 ${placedCount}개가 앞` : ""}`
           + `${total > objects.length ? ` · ${offset + 1}~${offset + objects.length}번째` : ""}${tagCounts.length ? ` · 많은 태그: ${formatCounts(tagCounts)}` : ""}`,
       data: { tilesetId: map.tilesetId, total, objects, ...(offset + limit < total ? { nextOffset: offset + limit } : {}),
@@ -575,7 +580,13 @@ const stampTilesetObject: ToolDefinition = {
     for (const w of writes) map[w.layer]![w.index] = w.tile;
     const cells = [...new Map(writes.map((w) => [w.index, w])).values()];
     const blockedCells = cells.filter((c) => !isPassable(draft, map, c.x, c.y)).map((c) => ({ x: c.x, y: c.y }));
-    const doorCells = kind === "door" ? cells.filter((c) => c.y === oy + height - 1).map((c) => ({ x: c.x, y: c.y })) : [];
+    const resolvedParts = resolveKitParts(kit, { x: ox, y: oy }, repeatX, repeatY);
+    const entrances = resolvedParts
+      .filter((p) => p.kind === "entrance")
+      .map((p) => ({ x: p.x, y: p.y, width: p.width, front: p.front ?? { x: p.x, y: p.y + 1 }, note: p.note }));
+    const doorCells = kind === "door"
+      ? cells.filter((c) => c.y === oy + height - 1).map((c) => ({ x: c.x, y: c.y }))
+      : entrances.flatMap((e) => Array.from({ length: e.width }, (_, dx) => ({ x: e.x + dx, y: e.y })));
     const warnings: string[] = [];
     if (kind === "door" && doorCells.some((c) => !wallUnder(draft, map, c.x, c.y))) {
       warnings.push("문 아래층이 외벽이 아닙니다 — 문은 외벽 맨 아래 줄에 찍는다.");
@@ -585,10 +596,14 @@ const stampTilesetObject: ToolDefinition = {
     }
     const laneWarning = centerLineWarning(draft, map, kit.id, ox, oy);
     if (laneWarning) warnings.push(laneWarning);
+    const entranceText = entrances.length
+      ? ` · 입구 문 ${entrances.map((e) => `(${e.x},${e.y})${e.width > 1 ? ` 폭${e.width}` : ""} [문앞 (${e.front.x},${e.front.y})]`).join(" ")} — 들어가게 하려면 실내 맵을 만들고 create_transfer_pair 로 이 문 칸에 잇는다`
+      : "";
+    const partsText = formatNonEntrancePartsNote(resolvedParts);
     return {
-      summary: `${map.name}에 ${kit.name}(${kit.id}) ${repeatX * repeatY > 1 ? `${repeatX}×${repeatY}번 ` : ""}찍음${familyInstalled ? " (계열 묶음에서 이 타일셋으로 이식)" : ""} — (${ox},${oy}) ${width}×${height}${stacked ? ` (아래 물체 위 4층에 올림)` : ""}${blockedCells.length ? `, 막힌 칸 ${blockedCells.length}` : ""}${plainSwapped ? `, 밑 벽 ${plainSwapped}칸을 창 없는 벽으로` : ""}`,
+      summary: `${map.name}에 ${kit.name}(${kit.id}) ${repeatX * repeatY > 1 ? `${repeatX}×${repeatY}번 ` : ""}찍음${familyInstalled ? " (계열 묶음에서 이 타일셋으로 이식)" : ""} — (${ox},${oy}) ${width}×${height}${stacked ? ` (아래 물체 위 4층에 올림)` : ""}${blockedCells.length ? `, 막힌 칸 ${blockedCells.length}` : ""}${plainSwapped ? `, 밑 벽 ${plainSwapped}칸을 창 없는 벽으로` : ""}${entranceText}${partsText}`,
       ...(warnings.length ? { warnings } : {}),
-      data: { objectId: kit.id, footprint: { x: ox, y: oy, w: width, h: height }, blockedCells, ...(doorCells.length ? { doorCells } : {}) },
+      data: { objectId: kit.id, footprint: { x: ox, y: oy, w: width, h: height }, blockedCells, ...(doorCells.length ? { doorCells } : {}), ...(entrances.length ? { entrances } : {}), ...(resolvedParts.length ? { parts: resolvedParts } : {}) },
     };
   },
 };

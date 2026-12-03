@@ -8,7 +8,8 @@ import { isBareTileMap } from "../blankStart";
 import { searchParts } from "@/editor/handInterior/parts";
 import { kitHandObjects } from "@/project/roomKit";
 import type { Project, TilesetDef } from "@/project/types";
-import { HAND_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
+import { CAMPUS_INTERIOR_TILESET_ID, CYBERPUNK_INTERIOR_TILESET_ID, GOTHIC_INTERIOR_TILESET_ID, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, JP_INTERIOR_TILESET_ID, MODERN_CITY_INTERIOR_TILESET_ID, MURIM_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_TILESET_ID, STEAMPUNK_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
+import { placeStyleOf, type PlaceStyleId } from "./placeStyles";
 import { layoutCatalog } from "./interiorLayout";
 import { nearIds } from "./unknownWords";
 import { gameColour, paletteFamilies } from "./interiorPalette";
@@ -122,23 +123,27 @@ function carpetsFirst(catalog: string, game: { colour: string; ids: string[] } |
 }
 
 const cache = new Map<string, string>();
-/** 목록 카드 글(영어). 같은 칩셋·같은 방 종류면 캐시한다. */
-export function chipsetCatalog(tileset: TilesetDef | undefined, text = "", key = ""): string | undefined {
-  const S = effectiveSpec(tileset);
-  if (!tileset || !S || !Object.keys(S.objects).length) return undefined;
+/** 목록 카드 글(영어). 같은 칩셋·같은 방 종류면 캐시한다. 번들 방 사양만 있을 때도(빈 프로젝트) 생성한다. */
+export function chipsetCatalogForSpec(tilesetId: string, S: HandInteriorSpec | undefined, text = "", key = ""): string | undefined {
+  if (!S || !Object.keys(S.objects).length) return undefined;
   const sug = suggestedPieces(S, text, 70, key);
   const plan = planLine(S, sug.kinds, key);
-  const cacheKey = `${tileset.id}|${Object.keys(S.objects).length}|${sug.kinds.join(",")}|${sug.ids.join(",")}|${plan ?? ""}`;
+  const cacheKey = `${tilesetId}|${Object.keys(S.objects).length}|${sug.kinds.join(",")}|${sug.ids.join(",")}|${plan ?? ""}`;
   const hit = cache.get(cacheKey); if (hit) return hit;
   const suggested = sug.ids.map((id) => entry(S, id)).filter(Boolean);
   const out = [
-    `[Interior catalog — chipset ${tileset.id}, 16px cells; exact ids for make_place spec.layout. Generated from the chipset's own room tables and pieces.]`,
+    `[Interior catalog — chipset ${tilesetId}, 16px cells; exact ids for make_place spec.layout. Generated from the chipset's own room tables and pieces.]`,
     ...(suggested.length ? [`suggested for this request${sug.kinds.length ? ` (room examples: ${sug.kinds.join(", ")})` : ""}: ${suggested.join(", ")}${sug.sized.length ? `; sized pieces used there: ${sug.sized.join(", ")}` : ""}`] : []),
     ...(plan ? [plan] : []),
     carpetsFirst(layoutCatalog(S), sug.kinds.length ? gameColour(S, key) : undefined),
   ].join("\n");
   cache.set(cacheKey, out);
   return out;
+}
+/** 목록 카드 글(영어). 같은 칩셋·같은 방 종류면 캐시한다. */
+export function chipsetCatalog(tileset: TilesetDef | undefined, text = "", key = ""): string | undefined {
+  if (!tileset) return undefined;
+  return chipsetCatalogForSpec(tileset.id, effectiveSpec(tileset), text, key);
 }
 
 /** 실내 칸 배치에 쓰는 칩셋 — 지금 맵의 칩셋이 방 역할표를 가진 실내 칩셋이면 그것, 아니면 손 도트 실내 v5. 목록 카드·find_pieces 가 같은 규칙을 쓴다. */
@@ -168,9 +173,54 @@ export function gameInteriorTable(project: Project | undefined, mapId?: string):
   return outdoor[0]?.tilesetId;
 }
 
+const STYLE_TO_ROOM_TILESET: Partial<Record<PlaceStyleId, string>> = {
+  fantasy: HAND_INTERIOR_TILESET_ID,
+  modern: MODERN_CITY_INTERIOR_TILESET_ID,
+  "kr-modern": MODERN_CITY_INTERIOR_TILESET_ID,
+  "jp-modern": JP_INTERIOR_TILESET_ID,
+  cyberpunk: CYBERPUNK_INTERIOR_TILESET_ID,
+  steampunk: STEAMPUNK_INTERIOR_TILESET_ID,
+  wizarding: WIZARDING_INTERIOR_TILESET_ID,
+  sengoku: SENGOKU_INTERIOR_TILESET_ID,
+  murim: MURIM_INTERIOR_TILESET_ID,
+  campus: CAMPUS_INTERIOR_TILESET_ID,
+  gothic: GOTHIC_INTERIOR_TILESET_ID,
+};
+
+/**
+ * Resolve an interior room spec by explicit tileset id, place style id, or current project map.
+ * Works on blank projects before the bundled tileset has been copied into project.tilesets.
+ */
+export function resolveInteriorSpec(
+  project: Project | undefined,
+  opts: { readonly style?: string; readonly tileset?: string; readonly currentMapId?: string } = {},
+): { readonly id: string; readonly spec: HandInteriorSpec } | undefined {
+  const byId = (id: string | undefined): { readonly id: string; readonly spec: HandInteriorSpec } | undefined => {
+    const clean = id?.trim();
+    if (!clean) return undefined;
+    const fromProject = effectiveSpec(project?.tilesets[clean]);
+    if (fromProject) return { id: clean, spec: fromProject };
+    const builtin = HAND_INTERIOR_SPECS[clean];
+    return builtin ? { id: clean, spec: builtin } : undefined;
+  };
+  if (opts.tileset?.trim()) return byId(opts.tileset);
+  if (opts.style?.trim()) {
+    const raw = opts.style.trim();
+    const mapped = STYLE_TO_ROOM_TILESET[placeStyleOf({ style: raw }) ?? "fantasy"];
+    if (!HAND_INTERIOR_SPECS[raw] && mapped === HAND_INTERIOR_TILESET_ID) {
+      const gameTbl = gameInteriorTable(project, opts.currentMapId);
+      if (gameTbl) { const resolvedGame = byId(gameTbl); if (resolvedGame) return resolvedGame; }
+    }
+    return byId(HAND_INTERIOR_SPECS[raw] ? raw : mapped);
+  }
+  const t = interiorTilesetFor(project, opts.currentMapId);
+  const s = effectiveSpec(t);
+  return t && s ? { id: t.id, spec: s } : byId(HAND_INTERIOR_TILESET_ID);
+}
+
 const PLACE: Record<string, string> = { floor: "floor piece -> objects", wall: "against-wall -> wall_items, y = wall row + 3", hang: "wall-mounted -> wall_items, upper face row y = wall row + 1", flat: "walkable decal -> objects", door: "door leaf -> a door's piece", sidedoor: "side door leaf" };
-/** find_pieces — 한 범주(또는 낱말에 맞는 것)의 기물 전부(영어): id · 크기 · 놓는 자리 · 솟음 · 쓰인 방 종류 · 짝. */
-export function findPieces(S: HandInteriorSpec, category = "", tags: readonly string[] = [], max = 80): { categories: string[]; total: number; lines: string[]; unknownCategory?: { asked: string; near: string[] } } {
+/** find_pieces — 한 범주(또는 낱말에 맞는 것)의 기물 전부: id(ko) · 크기 · 놓는 자리 · 솟음 · 설명(desc) · 쓰인 방 종류 · 짝 + 바닥/벽면 id 목록. */
+export function findPieces(S: HandInteriorSpec, category = "", tags: readonly string[] = [], max = 80): { categories: string[]; floors: string[]; walls: string[]; total: number; lines: string[]; unknownCategory?: { asked: string; near: string[] } } {
   const cats = new Map<string, number>(); for (const o of Object.values(S.objects)) cats.set(o.category, (cats.get(o.category) ?? 0) + 1);
   const asked = String(category ?? "").trim();
   const cat = cats.has(asked) ? asked : "";
@@ -188,7 +238,17 @@ export function findPieces(S: HandInteriorSpec, category = "", tags: readonly st
       : o.stairs === "down" ? `STAIRS DOWN, a ${o.w}x${Math.max(1, o.h)} hole -> objects; the row south of it stays free floor` : PLACE[o.kind] ?? "objects";
     const used = [...(rooms.get(id) ?? [])].slice(0, 4).join(", ");
     const pair = (o.pair ?? []).filter((p) => S.objects[p]).slice(0, 3).join(", ");
-    return `${id} | ${o.w}x${Math.max(1, o.h)} | ${o.category} | ${place}${up > 0 ? ` | art +${up} up` : ""}${used ? ` | used in: ${used}` : ""}${pair ? ` | goes with: ${pair}` : ""}`;
+    const ko = o.ko?.trim() ? `${o.ko.trim()}` : "";
+    const desc = o.desc?.trim() ? o.desc.trim().slice(0, 96) : "";
+    const where = o.place?.trim() && o.place.trim() !== desc ? o.place.trim().slice(0, 56) : "";
+    return `${id} | ${o.w}x${Math.max(1, o.h)} | ${o.category} | ${place}${ko ? ` | ${ko}` : ""}${up > 0 ? ` | art +${up} up` : ""}${desc ? ` | ${desc}` : ""}${where ? ` | spot: ${where}` : ""}${used ? ` | used in: ${used}` : ""}${pair ? ` | goes with: ${pair}` : ""}`;
   });
-  return { categories: [...cats].sort((a, b) => b[1] - a[1]).map(([c, n]) => `${c} (${n})`), total: unknown ? lines.length : ids.length, lines, ...(unknown ? { unknownCategory: { asked, near: nearCats } } : {}) };
+  return {
+    categories: [...cats].sort((a, b) => b[1] - a[1]).map(([c, n]) => `${c} (${n})`),
+    floors: Object.entries(S.floors).map(([id, f]) => (f.ko ? `${id}(${f.ko})` : id)),
+    walls: Object.entries(S.walls).map(([id, w]) => (w.ko ? `${id}(${w.ko})` : id)),
+    total: unknown ? lines.length : ids.length,
+    lines,
+    ...(unknown ? { unknownCategory: { asked, near: nearCats } } : {}),
+  };
 }

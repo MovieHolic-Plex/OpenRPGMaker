@@ -1,0 +1,1313 @@
+{
+  "kitId": "desert-east-bgen-v1",
+  "title": "사막·동양 실크로드(desert_east) 조립형 중·대형(L·XL) 5종 시공 건축 키트 v1",
+  "summary": "사암 9-Slice 파라펫·황금 양파돔·이완 대문·바드기르 풍탑·지구라트 조립 부품 30종 및 랜드마크 5종",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/building-gen/palettes/fable-city.json",
+  "partsDir": "parts",
+  "assembledDir": "assembled",
+  "tags": [
+    "desert-east",
+    "oasis",
+    "buildings",
+    "modular",
+    "3/4",
+    "building-gen"
+  ],
+  "parts": [
+    {
+      "id": "de_deck_nw",
+      "name": "사암 평지붕 파라펫 좌상귀",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1,
+      "file": "de_deck_nw.png"
+    },
+    {
+      "id": "de_deck_n",
+      "name": "사암 평지붕 파라펫 북단",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1,
+      "file": "de_deck_n.png"
+    },
+    {
+      "id": "de_deck_ne",
+      "name": "사암 평지붕 파라펫 우상귀",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1,
+      "file": "de_deck_ne.png"
+    },
+    {
+      "id": "de_deck_w",
+      "name": "사암 평지붕 파라펫 서단",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1,
+      "file": "de_deck_w.png"
+    },
+    {
+      "id": "de_deck_fill",
+      "name": "사암 평지붕 테라스 상판",
+      "role": "deck_fill",
+      "w": 1,
+      "h": 1,
+      "file": "de_deck_fill.png"
+    },
+    {
+      "id": "de_deck_e",
+      "name": "사암 평지붕 파라펫 동단",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1,
+      "file": "de_deck_e.png"
+    },
+    {
+      "id": "de_deck_sw",
+      "name": "사암 평지붕 청유리 코니스 좌하귀",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1,
+      "file": "de_deck_sw.png"
+    },
+    {
+      "id": "de_deck_s",
+      "name": "사암 평지붕 청유리 코니스 남단",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1,
+      "file": "de_deck_s.png"
+    },
+    {
+      "id": "de_deck_se",
+      "name": "사암 평지붕 청유리 코니스 우하귀",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1,
+      "file": "de_deck_se.png"
+    },
+    {
+      "id": "de_wall_sand2f_l",
+      "name": "사암·청유리 띠장식 2층 외벽 (l)",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "file": "de_wall_sand2f_l.png"
+    },
+    {
+      "id": "de_wall_sand2f_mA",
+      "name": "사암·청유리 띠장식 2층 외벽 (mA)",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "de_wall_sand2f_mA.png"
+    },
+    {
+      "id": "de_wall_sand2f_mB",
+      "name": "사암·청유리 띠장식 2층 외벽 (mB)",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "de_wall_sand2f_mB.png"
+    },
+    {
+      "id": "de_wall_sand2f_r",
+      "name": "사암·청유리 띠장식 2층 외벽 (r)",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "file": "de_wall_sand2f_r.png"
+    },
+    {
+      "id": "de_wall_plinth1f_l",
+      "name": "사암 암석주초 1층 외벽 (l)",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "de_wall_plinth1f_l.png"
+    },
+    {
+      "id": "de_wall_plinth1f_mA",
+      "name": "사암 암석주초 1층 외벽 (mA)",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "de_wall_plinth1f_mA.png"
+    },
+    {
+      "id": "de_wall_plinth1f_r",
+      "name": "사암 암석주초 1층 외벽 (r)",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "de_wall_plinth1f_r.png"
+    },
+    {
+      "id": "de_band_cloister_m",
+      "name": "마드라사 청유리 타일 회랑 처마띠",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "file": "de_band_cloister_m.png"
+    },
+    {
+      "id": "de_win_mashrabiya",
+      "name": "청록 말발굽아치·목조 마슈라비야 쌍창",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "de_win_mashrabiya.png"
+    },
+    {
+      "id": "de_portal_iwan_pishtaq",
+      "name": "청유리 타일 말발굽 아치 이완 대문",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "de_portal_iwan_pishtaq.png"
+    },
+    {
+      "id": "de_portal_sun_sanctuary",
+      "name": "고대 지구라트 태양신 황금 성소 대문",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "de_portal_sun_sanctuary.png"
+    },
+    {
+      "id": "de_canopy_silk_awning",
+      "name": "카라반사라이 비단 차양 캐노피 현관",
+      "role": "canopy_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "de_canopy_silk_awning.png"
+    },
+    {
+      "id": "de_arcade_souk_carpet",
+      "name": "실크로드 바자르 양탄자·향신료 열주 아케이드",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "de_arcade_souk_carpet.png"
+    },
+    {
+      "id": "de_piloti_cloister_2w",
+      "name": "마드라사 청유리 말발굽아치 개방 회랑 2w",
+      "role": "piloti_bay",
+      "w": 2,
+      "h": 2,
+      "grounded": true,
+      "file": "de_piloti_cloister_2w.png"
+    },
+    {
+      "id": "de_crown_golden_dome",
+      "name": "술탄 황금·청록 양파돔 크라운",
+      "role": "crown",
+      "w": 4,
+      "h": 3,
+      "projection": "radial_34",
+      "file": "de_crown_golden_dome.png"
+    },
+    {
+      "id": "de_tower_minaret_top",
+      "name": "청유리 무카르나스 첨탑 미나레트",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "radial_34",
+      "file": "de_tower_minaret_top.png"
+    },
+    {
+      "id": "de_chimney_badgir_wind",
+      "name": "페르시아 사암 풍탑(바드기르) 통풍구",
+      "role": "chimney_topdown",
+      "w": 2,
+      "h": 2,
+      "file": "de_chimney_badgir_wind.png"
+    },
+    {
+      "id": "de_col_sandstone_3h",
+      "name": "사암 연꽃주두 전경 통기둥 3h",
+      "role": "porch_column",
+      "w": 1,
+      "h": 3,
+      "minShaftPx": 42,
+      "file": "de_col_sandstone_3h.png"
+    },
+    {
+      "id": "de_terrace_ziggurat_2w",
+      "name": "고대 사암 지구라트 감실 단차 축대 2w",
+      "role": "wall_fence",
+      "w": 2,
+      "h": 2,
+      "grounded": true,
+      "file": "de_terrace_ziggurat_2w.png"
+    },
+    {
+      "id": "de_stair_obelisk_4w",
+      "name": "황금 오벨리스크 쌍탑 사암 대계단 4w",
+      "role": "terrace_stair",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "de_stair_obelisk_4w.png"
+    },
+    {
+      "id": "de_stair_sandstone_2w",
+      "name": "사암 오버바이트 현관 석계단 2w",
+      "role": "terrace_stair",
+      "w": 2,
+      "h": 2,
+      "grounded": true,
+      "file": "de_stair_sandstone_2w.png"
+    }
+  ],
+  "compounds": [
+    {
+      "id": "de-bgen-sultan-golden-dome-palace",
+      "name": "술탄 황금 돔 오아시스 대궁전",
+      "topology": "courtyard_u",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 11,
+      "door": {
+        "dx": 7,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 9,
+        "dy": 4,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "술탄 황금궁전",
+        "en": "SULTAN PALACE",
+        "ja": "スルタン黄金宮",
+        "zh": "苏丹黄金宫殿"
+      },
+      "passableCells": [
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          10
+        ]
+      ],
+      "tags": [
+        "desert-east",
+        "palace",
+        "sultan",
+        "golden-dome",
+        "courtyard"
+      ],
+      "description": "3/4 황금·청록 양파돔과 청유리 타일 말발굽 아치 이완 대문이 솟은 북측 대전과 좌·우 9-Slice 평지붕 사암 회랑이 오아시스 중정을 ㄷ자로 감싸는 대궁전.",
+      "stamps": [
+        {
+          "part": "de_chimney_badgir_wind",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "de_chimney_badgir_wind",
+          "x": 12,
+          "y": 0
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 16,
+          "h": 2,
+          "nw": "de_deck_nw",
+          "n": "de_deck_n",
+          "ne": "de_deck_ne",
+          "w_edge": "de_deck_w",
+          "center": "de_deck_fill",
+          "e_edge": "de_deck_e",
+          "sw": "de_deck_sw",
+          "s": "de_deck_s",
+          "se": "de_deck_se"
+        },
+        {
+          "part": "de_crown_golden_dome",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 16,
+          "left": "de_wall_sand2f_l",
+          "mids": [
+            "de_wall_sand2f_mA",
+            "de_wall_sand2f_mB"
+          ],
+          "right": "de_wall_sand2f_r"
+        },
+        {
+          "part": "de_win_mashrabiya",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "de_win_mashrabiya",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 16,
+          "left": "de_wall_plinth1f_l",
+          "mids": [
+            "de_wall_plinth1f_mA"
+          ],
+          "right": "de_wall_plinth1f_r"
+        },
+        {
+          "part": "de_portal_iwan_pishtaq",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "de_stair_sandstone_2w",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "h": 3,
+          "nw": "de_deck_nw",
+          "n": "de_deck_n",
+          "ne": "de_deck_ne",
+          "w_edge": "de_deck_w",
+          "center": "de_deck_fill",
+          "e_edge": "de_deck_e",
+          "sw": "de_deck_sw",
+          "s": "de_deck_s",
+          "se": "de_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "de_wall_sand2f_l",
+          "mids": [
+            "de_wall_sand2f_mB"
+          ],
+          "right": "de_wall_sand2f_r"
+        },
+        {
+          "part": "de_win_mashrabiya",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "de_wall_plinth1f_l",
+          "mids": [
+            "de_wall_plinth1f_mA"
+          ],
+          "right": "de_wall_plinth1f_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "de_wall_plinth1f_l",
+          "mids": [
+            "de_wall_plinth1f_mA"
+          ],
+          "right": "de_wall_plinth1f_r"
+        },
+        {
+          "part": "de_arcade_souk_carpet",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 12,
+          "y": 3,
+          "w": 4,
+          "h": 3,
+          "nw": "de_deck_nw",
+          "n": "de_deck_n",
+          "ne": "de_deck_ne",
+          "w_edge": "de_deck_w",
+          "center": "de_deck_fill",
+          "e_edge": "de_deck_e",
+          "sw": "de_deck_sw",
+          "s": "de_deck_s",
+          "se": "de_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 6,
+          "w": 4,
+          "left": "de_wall_sand2f_l",
+          "mids": [
+            "de_wall_sand2f_mB"
+          ],
+          "right": "de_wall_sand2f_r"
+        },
+        {
+          "part": "de_win_mashrabiya",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 8,
+          "w": 4,
+          "left": "de_wall_plinth1f_l",
+          "mids": [
+            "de_wall_plinth1f_mA"
+          ],
+          "right": "de_wall_plinth1f_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 9,
+          "w": 4,
+          "left": "de_wall_plinth1f_l",
+          "mids": [
+            "de_wall_plinth1f_mA"
+          ],
+          "right": "de_wall_plinth1f_r"
+        },
+        {
+          "part": "de_arcade_souk_carpet",
+          "x": 12,
+          "y": 9
+        }
+      ]
+    },
+    {
+      "id": "de-bgen-grand-souk-bazaar",
+      "name": "실크로드 대상 바자르 아케이드",
+      "topology": "arcade_hall",
+      "tier": "large",
+      "w": 14,
+      "h": 9,
+      "door": {
+        "dx": 6,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 8,
+        "dy": 6,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "실크로드 바자르",
+        "en": "GRAND BAZAAR",
+        "ja": "大バザール",
+        "zh": "丝路大巴扎"
+      },
+      "tags": [
+        "desert-east",
+        "souk",
+        "bazaar",
+        "market",
+        "badgir"
+      ],
+      "description": "쌍둥이 사암 풍탑(바드기르)과 황금 돔 아래 1층 비단 차양·페르시아 양탄자·향신료 열주 회랑이 펼쳐지고 중앙 이완 대문이 돌출된 대상 바자르.",
+      "stamps": [
+        {
+          "part": "de_chimney_badgir_wind",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "de_chimney_badgir_wind",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 14,
+          "h": 3,
+          "nw": "de_deck_nw",
+          "n": "de_deck_n",
+          "ne": "de_deck_ne",
+          "w_edge": "de_deck_w",
+          "center": "de_deck_fill",
+          "e_edge": "de_deck_e",
+          "sw": "de_deck_sw",
+          "s": "de_deck_s",
+          "se": "de_deck_se"
+        },
+        {
+          "part": "de_crown_golden_dome",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 14,
+          "left": "de_wall_sand2f_l",
+          "mids": [
+            "de_wall_sand2f_mA",
+            "de_wall_sand2f_mB"
+          ],
+          "right": "de_wall_sand2f_r"
+        },
+        {
+          "part": "de_win_mashrabiya",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "de_win_mashrabiya",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "de_wall_plinth1f_l",
+          "mids": [
+            "de_wall_plinth1f_mA"
+          ],
+          "right": "de_wall_plinth1f_r"
+        },
+        {
+          "part": "de_arcade_souk_carpet",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "de_arcade_souk_carpet",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 3,
+          "w": 4,
+          "h": 3,
+          "nw": "de_deck_nw",
+          "n": "de_deck_n",
+          "ne": "de_deck_ne",
+          "w_edge": "de_deck_w",
+          "center": "de_deck_fill",
+          "e_edge": "de_deck_e",
+          "sw": "de_deck_sw",
+          "s": "de_deck_s",
+          "se": "de_deck_se"
+        },
+        {
+          "part": "de_portal_iwan_pishtaq",
+          "x": 5,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "de-bgen-minaret-madrasa-cloister",
+      "name": "청유리 타일 마드라사 대학원",
+      "topology": "cloister_quad",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 6,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 8,
+        "dy": 3,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "청유리 마드라사",
+        "en": "ROYAL MADRASA",
+        "ja": "青釉マドラサ",
+        "zh": "青釉经学院"
+      },
+      "passableCells": [
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "tags": [
+        "desert-east",
+        "madrasa",
+        "minaret",
+        "cloister",
+        "academy"
+      ],
+      "description": "무카르나스 발코니 청유리 첨탑 미나레트와 황금 돔 북측 강당, 동·서 학사동, 남측 말발굽아치 열주 회랑이 안뜰을 ㅁ자로 감싸는 마드라사 대학원.",
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 1,
+          "w": 11,
+          "h": 2,
+          "nw": "de_deck_nw",
+          "n": "de_deck_n",
+          "ne": "de_deck_ne",
+          "w_edge": "de_deck_w",
+          "center": "de_deck_fill",
+          "e_edge": "de_deck_e",
+          "sw": "de_deck_sw",
+          "s": "de_deck_s",
+          "se": "de_deck_se"
+        },
+        {
+          "part": "de_crown_golden_dome",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 11,
+          "left": "de_wall_sand2f_mA",
+          "mids": [
+            "de_wall_sand2f_mA",
+            "de_wall_sand2f_mB"
+          ],
+          "right": "de_wall_sand2f_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 11,
+          "left": "de_wall_plinth1f_mA",
+          "mids": [
+            "de_wall_plinth1f_mA"
+          ],
+          "right": "de_wall_plinth1f_r"
+        },
+        {
+          "part": "de_portal_iwan_pishtaq",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "h": 3,
+          "nw": "de_deck_nw",
+          "n": "de_deck_n",
+          "ne": "de_deck_ne",
+          "w_edge": "de_deck_w",
+          "center": "de_deck_fill",
+          "e_edge": "de_deck_e",
+          "sw": "de_deck_sw",
+          "s": "de_deck_s",
+          "se": "de_deck_se"
+        },
+        {
+          "part": "de_tower_minaret_top",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "de_wall_sand2f_l",
+          "mids": [
+            "de_wall_sand2f_mB"
+          ],
+          "right": "de_wall_sand2f_r"
+        },
+        {
+          "part": "de_win_mashrabiya",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "de_wall_plinth1f_l",
+          "mids": [
+            "de_wall_plinth1f_mA"
+          ],
+          "right": "de_wall_plinth1f_r"
+        },
+        {
+          "part": "de_win_mashrabiya",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 10,
+          "y": 3,
+          "w": 4,
+          "h": 3,
+          "nw": "de_deck_nw",
+          "n": "de_deck_n",
+          "ne": "de_deck_ne",
+          "w_edge": "de_deck_w",
+          "center": "de_deck_fill",
+          "e_edge": "de_deck_e",
+          "sw": "de_deck_sw",
+          "s": "de_deck_s",
+          "se": "de_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 4,
+          "left": "de_wall_sand2f_l",
+          "mids": [
+            "de_wall_sand2f_mB"
+          ],
+          "right": "de_wall_sand2f_r"
+        },
+        {
+          "part": "de_win_mashrabiya",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 4,
+          "left": "de_wall_plinth1f_l",
+          "mids": [
+            "de_wall_plinth1f_mA"
+          ],
+          "right": "de_wall_plinth1f_r"
+        },
+        {
+          "part": "de_win_mashrabiya",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "de_piloti_cloister_2w",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "de_piloti_cloister_2w",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "de_piloti_cloister_2w",
+          "x": 8,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "de-bgen-sandstone-ziggurat-temple",
+      "name": "고대 태양신 사암 지구라트 신전",
+      "topology": "terrace_acropolis",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 11,
+      "door": {
+        "dx": 7,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 9,
+        "dy": 6,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "태양신 지구라트",
+        "en": "SUN ZIGGURAT",
+        "ja": "太陽神ジッグラト",
+        "zh": "太阳神金字形神塔"
+      },
+      "tags": [
+        "desert-east",
+        "ziggurat",
+        "temple",
+        "ancient",
+        "obelisk"
+      ],
+      "description": "3단으로 체감되는 사암 감실 단차 테라스와 쌍둥이 황금 오벨리스크 중앙 대계단 위에 날개 달린 태양원반 황금 성소문을 세운 고대 지구라트 신전.",
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 2,
+          "w": 6,
+          "h": 3,
+          "nw": "de_deck_nw",
+          "n": "de_deck_n",
+          "ne": "de_deck_ne",
+          "w_edge": "de_deck_w",
+          "center": "de_deck_fill",
+          "e_edge": "de_deck_e",
+          "sw": "de_deck_sw",
+          "s": "de_deck_s",
+          "se": "de_deck_se"
+        },
+        {
+          "part": "de_crown_golden_dome",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 4,
+          "w": 12,
+          "h": 3,
+          "nw": "de_deck_nw",
+          "n": "de_deck_n",
+          "ne": "de_deck_ne",
+          "w_edge": "de_deck_w",
+          "center": "de_deck_fill",
+          "e_edge": "de_deck_e",
+          "sw": "de_deck_sw",
+          "s": "de_deck_s",
+          "se": "de_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 12,
+          "left": "de_wall_plinth1f_l",
+          "mids": [
+            "de_wall_plinth1f_mA"
+          ],
+          "right": "de_wall_plinth1f_r"
+        },
+        {
+          "part": "de_terrace_ziggurat_2w",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "de_terrace_ziggurat_2w",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "de_terrace_ziggurat_2w",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "de_terrace_ziggurat_2w",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "de_portal_sun_sanctuary",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "de_terrace_ziggurat_2w",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "de_terrace_ziggurat_2w",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "de_terrace_ziggurat_2w",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "de_terrace_ziggurat_2w",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "de_terrace_ziggurat_2w",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "part": "de_terrace_ziggurat_2w",
+          "x": 14,
+          "y": 9
+        },
+        {
+          "part": "de_stair_obelisk_4w",
+          "x": 6,
+          "y": 9
+        }
+      ]
+    },
+    {
+      "id": "de-bgen-caravanserai-oasis-inn",
+      "name": "낙타 대상 카라반사라이 여관",
+      "topology": "canopy_annex",
+      "tier": "large",
+      "w": 12,
+      "h": 9,
+      "door": {
+        "dx": 3,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 5,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "카라반사라이",
+        "en": "CARAVANSERAI",
+        "ja": "キャラバンサライ",
+        "zh": "沙漠商队驿站"
+      },
+      "tags": [
+        "desert-east",
+        "caravanserai",
+        "inn",
+        "oasis",
+        "canopy"
+      ],
+      "description": "사암 풍탑 본관 남향으로 붉은·황금 비단 차양 캐노피와 연꽃주두 사암 통기둥, 오버바이트 석계단이 돌출되고 우측에 낙타·양탄자 행랑을 둔 대상 여관.",
+      "stamps": [
+        {
+          "part": "de_chimney_badgir_wind",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "h": 2,
+          "nw": "de_deck_nw",
+          "n": "de_deck_n",
+          "ne": "de_deck_ne",
+          "w_edge": "de_deck_w",
+          "center": "de_deck_fill",
+          "e_edge": "de_deck_e",
+          "sw": "de_deck_sw",
+          "s": "de_deck_s",
+          "se": "de_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "left": "de_wall_sand2f_l",
+          "mids": [
+            "de_wall_sand2f_mA",
+            "de_wall_sand2f_mB"
+          ],
+          "right": "de_wall_sand2f_mA"
+        },
+        {
+          "part": "de_win_mashrabiya",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "de_win_mashrabiya",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 8,
+          "left": "de_wall_plinth1f_l",
+          "mids": [
+            "de_wall_plinth1f_mA"
+          ],
+          "right": "de_wall_plinth1f_mA"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "de_wall_plinth1f_l",
+          "mids": [
+            "de_wall_plinth1f_mA"
+          ],
+          "right": "de_wall_plinth1f_mA"
+        },
+        {
+          "part": "de_canopy_silk_awning",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "de_col_sandstone_3h",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "de_col_sandstone_3h",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "de_stair_sandstone_2w",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 7,
+          "y": 3,
+          "w": 5,
+          "h": 3,
+          "nw": "de_deck_nw",
+          "n": "de_deck_n",
+          "ne": "de_deck_ne",
+          "w_edge": "de_deck_w",
+          "center": "de_deck_fill",
+          "e_edge": "de_deck_e",
+          "sw": "de_deck_sw",
+          "s": "de_deck_s",
+          "se": "de_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "left": "de_wall_plinth1f_mA",
+          "mids": [
+            "de_wall_plinth1f_mA"
+          ],
+          "right": "de_wall_plinth1f_r"
+        },
+        {
+          "part": "de_arcade_souk_carpet",
+          "x": 8,
+          "y": 6
+        }
+      ]
+    }
+  ]
+}

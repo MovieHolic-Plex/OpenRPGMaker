@@ -33,6 +33,7 @@ import { disposeDatabaseCinematicsIn } from "@/editor/panels/databaseCinematicVi
 import { inventoryCatalogSession, selectedRecordIdForSession, setSelectedRecordId } from "@/editor/panels/databaseRecordViewSession";
 import { invalidateFarmSpatialConfirmationContext } from "@/editor/panels/databaseFarmSpatialView";
 import { isStructureKitEditorOpen } from "@/editor/panels/structureKitEditorDialog";
+import { isStructureObjectEditorOpen } from "@/editor/panels/structureObjectEditorDialog";
 import { DATABASE_APPLY_BUTTON_HINT, DATABASE_FOOTER_ACTION_TEST_IDS, databaseFooterStatus, type DatabaseFooterStatus } from "@/editor/panels/databaseWorkbench";
 import {
   createEditorModalDirtyCloseController,
@@ -372,7 +373,7 @@ export function openDatabaseModal(initialTab?: DatabaseTab, options?: DatabaseMo
     // 구조물 편집기가 떠 있으면 undo/redo 를 통째로 넘긴다. undo 는 프로젝트를 갈아치우므로
     // 편집기가 보고 있던 킷이 사라지고, 그 뒤의 칠하기가 전부 헛일이 된다.
     // (편집기를 닫은 다음에는 평소대로 되돌릴 수 있다.)
-    if (isStructureKitEditorOpen()) return;
+    if (isStructureKitEditorOpen() || isStructureObjectEditorOpen()) return;
     // undo/redo 후에도 부분 갱신 경로를 타서 스크롤/선택/검색 상태를 보존한다.
     if (handleHistoryHotkey(event)) {
       refreshDatabasePanel(body);

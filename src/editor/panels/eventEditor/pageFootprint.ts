@@ -13,8 +13,11 @@ import {
   normalizeCharacterScale,
   normalizePassRows,
 } from "@/project/footprint";
-import { eventGraphicRenderScale, renderFootprintPreview } from "./eventGraphicPreview";
+import { eventGraphicEditableScale, renderFootprintPreview } from "./eventGraphicPreview";
 import { isAutomaticCharacterScale } from "@/project/characterScale";
+import { resolveEventAppearanceGraphic } from "@/project/characterAppearances";
+import { findGiantBossCharsetAsset } from "@/assets/giantBossCharsets";
+import { findGiantAirshipCharsetAsset } from "@/assets/giantAirshipCharsets";
 import { BLEND_MODE_LABELS, BLEND_MODE_NAMES, normalizeBlendMode } from "@/project/blendMode";
 import { mapTileSize } from "@/project/tileGeometry";
 import { store } from "@/project/store";
@@ -30,7 +33,16 @@ import type { CharacterFootprint, EventPage, MapId } from "@/project/types";
  *
  * 축 중 큰 쪽을 쓰는 이유: 1x3 기둥에 폭(1)을 쓰면 3칸 몸에 2칸짜리 그림이 붙는다.
  */
-export function derivedScaleForBody(footprint: CharacterFootprint): number {
+export function derivedScaleForBody(footprint: CharacterFootprint, graphic?: EventPage["graphic"]): number {
+  const effective = graphic ? resolveEventAppearanceGraphic(store.getCurrent(), graphic) : undefined;
+  const giant = findGiantBossCharsetAsset(effective?.sprite?.id) ?? findGiantAirshipCharsetAsset(effective?.sprite?.id);
+  if (giant) {
+    const ratio = Math.max(
+      footprint.width / giant.footprint.width,
+      footprint.height / giant.footprint.height,
+    );
+    return normalizeCharacterScale(Math.max(0.5, Math.round(ratio * 4) / 4));
+  }
   return Math.max(footprint.width, footprint.height);
 }
 
@@ -71,7 +83,7 @@ export function renderPageFootprint(mapId: MapId, eventId: string, page: EventPa
   const passInput = axisInput("event-page-pass-rows", passRows, body.height);
   const scaleInput = el("input", {
     attrs: { type: "number", min: "0.25", max: "8", step: "0.25" },
-    value: String(eventGraphicRenderScale(page.graphic, tileSize)),
+    value: String(eventGraphicEditableScale(page.graphic, tileSize)),
     dataset: { testid: "event-page-body-scale" },
   }) as HTMLInputElement;
   const manualToggle = el("input", {
@@ -119,7 +131,7 @@ export function renderPageFootprint(mapId: MapId, eventId: string, page: EventPa
     const rows = Math.min(clamp(next.rows, CHARACTER_FOOTPRINT_AXIS_MAX), footprint.height);
     const scale = manualToggle.checked
       ? normalizeCharacterScale(Number.parseFloat(scaleInput.value))
-      : derivedScaleForBody(footprint);
+      : derivedScaleForBody(footprint, latestGraphic);
     const graphic: EventPage["graphic"] = withPose(withBlendMode(
       { ...latestGraphic, scale, scaleMode: manualToggle.checked ? "manual" : "auto" },
       blendSelect.value,
@@ -135,7 +147,7 @@ export function renderPageFootprint(mapId: MapId, eventId: string, page: EventPa
     heightInput.value = String(footprint.height);
     passInput.value = String(rows);
     passInput.max = String(footprint.height);
-    scaleInput.value = String(eventGraphicRenderScale(graphic, tileSize));
+    scaleInput.value = String(eventGraphicEditableScale(graphic, tileSize));
     summary.textContent = footprintSummary(footprint, rows);
     previewHost.replaceChildren(renderFootprintPreview({ graphic, footprint, passRows: rows, tileSize }));
   }

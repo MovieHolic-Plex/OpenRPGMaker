@@ -92,12 +92,14 @@ export interface LintOptions {
   readonly skipRoundtrip?: boolean;
   /** 있으면 클러스터 규칙은 이 맵만 본다. 없으면 프로젝트 전체. */
   readonly clusterMapIds?: readonly string[];
+  /** 커밋 게이트(commitChangeset) 기준 프로젝트 — 같은 스토어 소유 타일셋 참조는 첫 체크포인트 왕복 직렬화를 생략한다. */
+  readonly unchangedBaseline?: Project;
 }
 
 export function projectLint(project: Project, opts: LintOptions = {}): LintIssue[] {
   const issues: LintIssue[] = [];
   const analysis = createEventPlacementAnalysis(project);
-  if (!opts.skipRoundtrip) checkRoundtrip(project, issues);
+  if (!opts.skipRoundtrip) checkRoundtrip(project, issues, opts.unchangedBaseline);
   checkReferences(project, issues);
   checkStartPosition(project, issues);
   checkTransfers(project, issues);
@@ -205,7 +207,7 @@ export function warmRoundtripCheck(project: Project): void {
 }
 
 // (a) 직렬화 왕복: serialize→deserialize가 throw하면 error로 수집.
-function checkRoundtrip(project: Project, issues: LintIssue[]): void {
+function checkRoundtrip(project: Project, issues: LintIssue[], unchangedBaseline?: Project): void {
   // 선택 층(2층·4층·그림자)은 불러올 때 길이가 틀리면 경고만 하고 버려지므로 왕복이 던지지 않는다.
   // 저장 쪽에서는 여전히 오류로 잡는다.
   for (const map of Object.values(project.maps)) {
@@ -219,8 +221,8 @@ function checkRoundtrip(project: Project, issues: LintIssue[]): void {
   }
   try {
     // 이미 왕복을 통과한 타일셋·업로드 자산 항목(같은 객체)은 뼈대로, 나머지는 serialize 와 같은 글로 되읽는다(sharedDictionaryJson).
-    runFastRoundtripCheck(project);
-    markRoundtripPassed(project);
+    const baselineSkipped = runFastRoundtripCheck(project, unchangedBaseline);
+    markRoundtripPassed(project, baselineSkipped);
   } catch (cause) {
     issues.push({
       severity: "error",
@@ -402,9 +404,17 @@ function checkEventUnreachable(project: Project, issues: LintIssue[], analysis: 
       }
       const immobile = eventIsMovable(event) && !placement.hasMovementStep(event);
       // 모든 페이지가 자동·병렬 실행이면 플레이어가 닿지 않아도 돈다(장면 분위기 이벤트 등) — 상호작용 자리를 요구하지 않는다.
-      const runsUnattended = (event.pages?.length ? event.pages.map((page) => page.trigger.kind) : [event.trigger.kind])
-        .every((kind) => kind === "auto" || kind === "parallel");
-      if (!immobile && (runsUnattended || placement.hasInteractionPosition(event))) continue;
+      // 구역 진입·이탈(locationTransition) 이벤트는 자기 호스트 칸이 아니라 참조 구역(MapNamedLocation) 안 도달 가능 칸으로 발동한다.
+      const pagesOrRoot = event.pages?.length ? event.pages.map((page) => page.trigger) : [event.trigger];
+      const runsUnattended = pagesOrRoot.every((t) => t.kind === "auto" || t.kind === "parallel");
+      const hasReachableLocation = pagesOrRoot.some((t) => {
+        if (t.kind !== "locationTransition") return false;
+        const loc = (map.locations ?? []).find((l) => l.id === t.locationId);
+        return loc ? placement.hasReachableLocationCell(loc, event.id) : false;
+      });
+      const locationOnly = pagesOrRoot.every((t) => t.kind === "locationTransition");
+      const reachable = runsUnattended || hasReachableLocation || (!locationOnly && placement.hasInteractionPosition(event));
+      if (!immobile && reachable) continue;
       issues.push({
         severity: "warning",
         code: immobile ? "event-immobile" : "event-unreachable",
@@ -1242,6 +1252,18 @@ function checkSystemOptInConsistency(project: Project, issues: LintIssue[]): voi
   // 11. action combat maps but system switch off
   if (actionCombatMaps.length > 0 && system.actionCombat?.enabled !== true) {
     issues.push({ severity: "warning", code: "opt-in:action-combat-map-without-system", message: "맵이 액션 전투를 켰으나 시스템 스위치가 꺼져 무시됩니다." });
+  }
+  // 11b. actionCombat + fieldCommand collision on the same map
+  for (const m of maps) {
+    const fcActive = m.fieldCommandPreset ? m.fieldCommandPreset !== "off" : system.fieldCommand?.enabled === true;
+    const acActive = m.actionCombat === true && system.actionCombat?.enabled === true;
+    if (fcActive && acActive) {
+      issues.push({
+        severity: "warning",
+        code: "opt-in:combat-engine-conflict",
+        message: `맵 '${m.name}' 에 실시간 액션 전투와 현장 커맨드 전투가 동시에 켜져 있습니다(전투 이벤트는 현장 커맨드로, 필드 스폰 접촉은 액션 전투로 갈립니다).`,
+      });
+    }
   }
   // 12. craftRecipes but no calling commands
   if ((system.craftRecipes ?? []).length > 0 && craftRecipeCalls === 0) {

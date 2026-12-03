@@ -108,6 +108,6 @@
 }
 
 /* 방향 C(2026-11-30): 왼쪽 위 어두운 실시간 작업 카드는 아래 진행 줄(canvas-live-line)로 합쳐졌다. */
-body:has(.canvas-command-bar) .ai-canvas-activity {
+body.has-canvas-command-bar .ai-canvas-activity {
   display: none;
 }

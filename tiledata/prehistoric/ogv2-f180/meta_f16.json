@@ -1,0 +1,108 @@
+[
+  {
+    "id": "pr-f18-ter-fern-jungle-turf",
+    "name": "태고 양치·이끼 에메랄드 밀림 바닥",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "prehistoric",
+      "terrain",
+      "jungle",
+      "fern",
+      "moss",
+      "turf"
+    ],
+    "description": "에메랄드 양치식물 잎사귀와 원시 이끼가 촘촘히 뒤엉킨 태고 밀림 잔디 바닥 (64x64 심리스)"
+  },
+  {
+    "id": "pr-f18-ter-volcanic-basalt-path",
+    "name": "화산 주상절리 육각 현무암 옛길",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "prehistoric",
+      "terrain",
+      "volcanic",
+      "basalt",
+      "stone",
+      "path"
+    ],
+    "description": "발길에 닳은 어두운 육각 주상절리 화산 현무암 돌길이 자연스럽게 맞물린 원시 바닥 (16px 비정렬 줄눈)"
+  },
+  {
+    "id": "pr-f18-ter-red-canyon-ochre",
+    "name": "적토 협곡 다진 황토·자갈 땅",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "prehistoric",
+      "terrain",
+      "canyon",
+      "ochre",
+      "earth",
+      "soil"
+    ],
+    "description": "뜨거운 태양에 단단히 구워진 붉은 적토 협곡 황토바닥과 잔자갈 알갱이 결 (64x64 심리스)"
+  },
+  {
+    "id": "pr-f18-ter-mammoth-hide-mat",
+    "name": "족장 움집 매머드 무두가죽·갈대 자리 바닥",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "prehistoric",
+      "terrain",
+      "indoor",
+      "hide",
+      "pelt",
+      "reed",
+      "mat"
+    ],
+    "description": "촘촘히 엮은 갈대 돗자리 위로 힘줄 바느질 마감한 매머드 무두가죽을 덧댄 원시 부족 움집 실내 바닥"
+  },
+  {
+    "id": "pr-f18-ter-boiling-tar-pit",
+    "name": "태고 끓어오르는 흑청 타르 늪",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "terrain",
+      "tar",
+      "pit",
+      "asphalt",
+      "blocked"
+    ],
+    "description": "검푸른 아스팔트 역청 기포가 묵직하게 부풀어 오르며 터지는 통행 불가 태고 타르 구덩이"
+  },
+  {
+    "id": "pr-f18-ter-geothermal-spring",
+    "name": "김 피어오르는 옥빛 지열 온천수",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "passage": "blocked",
+    "tags": [
+      "prehistoric",
+      "terrain",
+      "spring",
+      "geothermal",
+      "water",
+      "teal",
+      "blocked"
+    ],
+    "description": "에메랄드·청록 미네랄 용출수와 하얀 수증기 김이 은은하게 피어오르는 통행 불가 원시 지열 온천 연못"
+  }
+]

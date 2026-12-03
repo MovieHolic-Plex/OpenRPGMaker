@@ -1,0 +1,22 @@
+{
+  "kits": [
+    "mc-prop-kr-road-6lane",
+    "mc-prop-kr-road-4lane",
+    "mc-prop-kr-road-2lane-ew",
+    "mc-prop-kr-road-2lane-ns"
+  ],
+  "tileCount": 28,
+  "layerMismatches": 0,
+  "exampleSize": [
+    12,
+    12
+  ],
+  "normalErrors": 0,
+  "tamperErrorCodes": [
+    "E_CROSSWALK_OVERWRITTEN",
+    "E_LANE_ROW_TRUNCATED",
+    "E_ROAD_IN_UPPER_LAYER"
+  ],
+  "tamperErrorCount": 12,
+  "tamperDiffPixels": 2048
+}

@@ -1,0 +1,200 @@
+[
+  {
+    "id": "mu-w12-sutra-pagoda",
+    "name": "장경각 삼층 목탑",
+    "type": "building",
+    "w": 6,
+    "h": 9,
+    "signSlot": {
+      "dx": 1,
+      "dy": 6,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "murim",
+      "sect",
+      "pagoda",
+      "shaolin",
+      "sutra",
+      "tower",
+      "building"
+    ],
+    "description": "소림·명문정파 삼층 장경각 목탑 (3단 겹처마 청기와·풍경·주칠 난간·금빛 팔정법륜 쌍연화 픽토그램 현판)"
+  },
+  {
+    "id": "mu-w12-alchemy-furnace-hall",
+    "name": "단약방 팔괘 연단전",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "tags": [
+      "murim",
+      "sect",
+      "alchemy",
+      "bagua",
+      "furnace",
+      "hall",
+      "building"
+    ],
+    "description": "단약방 팔괘 연단전 (옥상 청동 연기 배출구·태극 팔괘경·청동 장식문·주홍 기둥)"
+  },
+  {
+    "id": "mu-w12-demon-blood-altar",
+    "name": "천마신교 흑요석 혈단",
+    "type": "structure",
+    "w": 6,
+    "h": 5,
+    "tags": [
+      "murim",
+      "demon-cult",
+      "altar",
+      "obsidian",
+      "blood",
+      "brazier"
+    ],
+    "description": "천마신교 흑요석 혈단 제단 (흑요 계단·적색 혈지·혈화 화로 4기·마교 깃발)"
+  },
+  {
+    "id": "mu-w12-poison-valley-cauldron",
+    "name": "만독곡 백독 대가마솥",
+    "type": "structure",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "murim",
+      "poison-valley",
+      "cauldron",
+      "venom",
+      "bronze",
+      "skull"
+    ],
+    "description": "만독곡 청동 백독 대가마솥 (녹색 독무 기포·해골 조각·장작불)"
+  },
+  {
+    "id": "mu-w12-sword-graveyard",
+    "name": "은거지 검총 칼무덤",
+    "type": "structure",
+    "w": 5,
+    "h": 4,
+    "tags": [
+      "murim",
+      "sword-graveyard",
+      "greatsword",
+      "hermit",
+      "blades",
+      "mound"
+    ],
+    "description": "고수 은거지 검총 칼무덤 (바위 언덕에 꽂힌 수십 자루 고검과 중앙 현철중검·검총 비석)"
+  },
+  {
+    "id": "mu-w12-plum-blossom-poles",
+    "name": "경공 매화장 말뚝 진법",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim",
+      "training",
+      "qinggong",
+      "plum-blossom-poles",
+      "martial-arts"
+    ],
+    "description": "경공 수련용 매화장 말뚝 진법 (높낮이가 다른 통나무 말뚝 11본)"
+  },
+  {
+    "id": "mu-w12-wooden-dummy-pair",
+    "name": "무관 목인장 한 쌍",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "murim",
+      "training",
+      "wooden-dummy",
+      "murenzhuang",
+      "martial-arts"
+    ],
+    "description": "무관 목인장 수련 인형 한 쌍 (팔다리 빗장 목인장 2기와 타격 흔적)"
+  },
+  {
+    "id": "mu-w12-bamboo-bridge-v",
+    "name": "산곡 청죽 세로 출렁다리",
+    "type": "structure",
+    "w": 3,
+    "h": 5,
+    "tags": [
+      "murim",
+      "bridge",
+      "bamboo",
+      "vertical",
+      "mountain",
+      "gorge"
+    ],
+    "description": "산곡 청죽 엮음 세로 출렁다리 (청죽 대나무 난간·널빤지 상판·석조 교대)"
+  },
+  {
+    "id": "mu-w12-weeping-willow",
+    "name": "강변 수양버들 거목",
+    "type": "organic",
+    "w": 4,
+    "h": 5,
+    "tags": [
+      "murim",
+      "tree",
+      "willow",
+      "weeping-willow",
+      "riverside",
+      "organic"
+    ],
+    "description": "강변 수양버들 거목 (늘어진 연녹색 버들가지 군집 수관과 기암 뿌리)"
+  },
+  {
+    "id": "mu-w12-red-maple-tree",
+    "name": "화산파 단풍 고목",
+    "type": "organic",
+    "w": 4,
+    "h": 5,
+    "tags": [
+      "murim",
+      "tree",
+      "maple",
+      "mount-hua",
+      "crimson",
+      "organic"
+    ],
+    "description": "화산파 단풍 고목 (단풍잎 다층 클러스터 수관 maple/red 램프와 낙엽)"
+  },
+  {
+    "id": "mu-w12-stone-chess-pavilion",
+    "name": "산정 육각 바둑 정자",
+    "type": "structure",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "murim",
+      "pavilion",
+      "weiqi",
+      "baduk",
+      "hexagonal",
+      "mountain"
+    ],
+    "description": "산정 육각 바둑 정자 (청기와 육각 지붕·돌바둑판과 돌의자)"
+  },
+  {
+    "id": "mu-w12-cliff-waterfall-pool",
+    "name": "절벽 폭포수와 수련 담소",
+    "type": "structure",
+    "w": 4,
+    "h": 5,
+    "tags": [
+      "murim",
+      "waterfall",
+      "cliff",
+      "pool",
+      "meditation",
+      "nature"
+    ],
+    "description": "절벽 폭포수와 수련 담소 바위 웅덩이 (glass/coolwhite 물보라와 암벽·수련암)"
+  }
+]

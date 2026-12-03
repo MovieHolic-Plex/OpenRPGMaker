@@ -378,6 +378,7 @@ export function auditProjectAssetLicenses(project: Project): ProjectAssetLicense
       || /generated\/charsets\/modern[123]/u.test(lowerPath)
       || lowerPath.startsWith("assets/shared/faceset/")
       || lowerPath.startsWith("assets/shared/portraits/")
+      || lowerPath.startsWith("assets/shared/portraits-smooth/")
       || lowerId.startsWith("shared-faceset-")
       || lowerId.startsWith("shared-portrait-")
       || lowerId.startsWith("generated-faceset-missing-people")
@@ -386,12 +387,14 @@ export function auditProjectAssetLicenses(project: Project): ProjectAssetLicense
       || lowerId.startsWith("generated-faceset-missing-fantasy-")
       || lowerId.startsWith("generated-faceset-missing-heroes")
       || lowerId.startsWith("generated-faceset-missing-wizarding")
+      || lowerId.startsWith("generated-faceset-missing-undead")
       || lowerPath.includes("generated/faceset/missing-people")
       || lowerPath.includes("generated/faceset/missing-monster")
       || lowerPath.includes("generated/faceset/missing-party-")
       || lowerPath.includes("generated/faceset/missing-fantasy-")
       || lowerPath.includes("generated/faceset/missing-heroes")
       || lowerPath.includes("generated/faceset/missing-wizarding")
+      || lowerPath.includes("generated/faceset/missing-undead")
     ) {
       usesEasyRpgRtpGraphics = true;
     }
@@ -404,6 +407,7 @@ export function auditProjectAssetLicenses(project: Project): ProjectAssetLicense
       || lowerPath.startsWith("assets/generated/opening/")
       || lowerPath.startsWith("assets/stills/pack/")
       || lowerPath.startsWith("assets/shared/portraits/")
+      || lowerPath.startsWith("assets/shared/portraits-smooth/")
       || lowerId.startsWith("shared-portrait-")
       || lowerPath.startsWith("assets/generated/faceset/missing-")
       || lowerId.startsWith("generated-faceset-missing-")

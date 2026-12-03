@@ -28,7 +28,7 @@ import type { GameMap, Project, StructureKitDef, TilesetDef } from "@/project/ty
 import { protectedHouseCells } from "./houseProtection";
 import { roadCutAt } from "./roadCutGuard";
 import { CONSTRUCTION_TOOLS_V3 } from "./v3/constructionTools";
-import { ToolError } from "./types";
+import { activeToolLockRegion, ToolError } from "./types";
 
 type Cell = { x: number; y: number };
 export type BuildingStamp = { readonly name: string; readonly objectId: string; readonly source: TilesetDef; readonly pattern: StampPattern; readonly kit: StructureKitDef };
@@ -183,10 +183,14 @@ function survey(project: Project, map: GameMap, ts: TilesetDef): Survey {
   for (let i = 0; i < N; i += 1) if (isLine(map.upperTiles[i] ?? -1) || isLine(map.upperOverlayTiles?.[i] ?? -1)) scene.add(i);
   const walk = new Uint8Array(N), road = new Uint8Array(N);
   const depth = map.terrainDesign?.waterDepth;
+  const lock = activeToolLockRegion(project);
+  const mapLock = lock && lock.mapId === map.id ? lock : null;
   for (let i = 0; i < N; i += 1) {
     const x = i % W, y = (i - x) / W;
     if (isRoadCell(project, map, x, y)) road[i] = 1;
     if (isPassable(project, map, x, y)) { walk[i] = 1; continue; }
+    // 드래그 선택 영역 잠금 밖의 소품은 clearBuildingSite 가 치우지 못하므로 치워서 통행 가능(walk=2) 후보에서 제외한다.
+    if (mapLock && (x < mapLock.x || y < mapLock.y || x >= mapLock.x + mapLock.width || y >= mapLock.y + mapLock.height)) continue;
     if (owned.has(i) || (depth?.[i] ?? 0) > 0) continue;
     if ((map.upperTiles[i] ?? -1) < 0 && (map.upperOverlayTiles?.[i] ?? -1) < 0) continue;
     const ground = passabilityOf(ts, map.lowerTiles[i] ?? -1, map.lowerOverlayTiles?.[i] ?? -1, -1, -1);
@@ -279,8 +283,13 @@ function siteChecker(project: Project, map: GameMap, ts: TilesetDef, b: Building
   const fronts = doors.filter((d) => !isDrawn(d.x, d.y + 1));
   const level = (i: number): number => map.relief?.levels?.[i] ?? 0;
 
+  const lock = activeToolLockRegion(project);
+  const mapLock = lock && lock.mapId === map.id ? lock : null;
+  const fitsLock = (ox: number, oy: number): boolean => !mapLock
+    || (ox >= mapLock.x && oy >= mapLock.y && ox + pw <= mapLock.x + mapLock.width && oy + ph <= mapLock.y + mapLock.height);
   const check = (ox: number, oy: number): { why: string } | { ways: number[][]; clutter: number; onScene: boolean } => {
     if (ox < 0 || oy < 0 || ox + pw > W || oy + ph > H) return { why: "it runs off the map" };
+    if (!fitsLock(ox, oy)) return { why: `it extends outside the selected region (${mapLock!.x},${mapLock!.y} ${mapLock!.width}x${mapLock!.height})` };
     const cover = new Set<number>(); let onRoad = false, clutter = 0, onScene = false;
     for (const d of drawn) {
       const c = (oy + d.y) * W + ox + d.x;
@@ -385,11 +394,16 @@ export function clearBuildingSite(project: Project, map: GameMap, b: BuildingSta
   const { pattern } = b, pw = pattern.width;
   const names = new Map<string, number>(); let loose = 0;
   /** 칸 i 에 걸린 그림을 통째로 걷는다. any = 걷은 것이 있다 · whole = 여러 칸짜리 그림을 걷었다. */
+  const lock = activeToolLockRegion(project);
+  const mapLock = lock && lock.mapId === map.id ? lock : null;
+  const inLockCell = (cx: number, cy: number): boolean => !mapLock
+    || (cx >= mapLock.x && cy >= mapLock.y && cx < mapLock.x + mapLock.width && cy < mapLock.y + mapLock.height);
   const lift = (i: number): { any: boolean; whole: boolean } => {
     let any = false, whole = false;
     for (let guard = 0; guard < 4; guard += 1) {
       const found = pictureAt(map, index, i);
       if (!found) break;
+      if (mapLock && found.hits.some((h) => !inLockCell(h.c % W, Math.floor(h.c / W)))) break;
       removePicture(map, found); any = true; if (found.p.n > 1) whole = true;
       names.set(found.p.name, (names.get(found.p.name) ?? 0) + 1);
     }
@@ -425,6 +439,7 @@ export function clearBuildingSite(project: Project, map: GameMap, b: BuildingSta
     for (const [dx, dy] of STEPS) {
       const nx = x + dx, ny = y + dy;
       if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+      if (!inLockCell(nx, ny)) continue;
       const n = ny * W + nx;
       if (footprint.has(n) || owned.has(n)) continue;
       const on3 = labelOf(map.upperTiles[n] ?? -1) === label, on4 = labelOf(map.upperOverlayTiles?.[n] ?? -1) === label;
@@ -438,7 +453,9 @@ export function clearBuildingSite(project: Project, map: GameMap, b: BuildingSta
   }
   const opened: number[] = [];
   for (const way of site.ways) for (const c of way) {
-    if (isPassable(project, map, c % W, Math.floor(c / W))) continue;
+    const wx = c % W, wy = Math.floor(c / W);
+    if (!inLockCell(wx, wy)) continue;
+    if (isPassable(project, map, wx, wy)) continue;
     if (lift(c).any) opened.push(c);
   }
   const cleared = [...names.values()].reduce((a, n) => a + n, 0);
@@ -488,10 +505,16 @@ export function paveBuildingWays(project: Project, map: GameMap, site: BuildingS
     }
     return [];
   };
+  const lock = activeToolLockRegion(project);
+  const mapLock = lock && lock.mapId === map.id ? lock : null;
   const cells = new Set<number>();
   for (const way of site.ways) {
     if (!way.some((c) => opened.includes(c))) continue;
-    for (const c of [...way.slice(0, -1), ...toRoad(way[way.length - 1]!)]) if (!(ramps?.[c] ?? 0) && !onRoad(c)) cells.add(c);
+    for (const c of [...way.slice(0, -1), ...toRoad(way[way.length - 1]!)]) {
+      const cx = c % W, cy = Math.floor(c / W);
+      if (mapLock && (cx < mapLock.x || cy < mapLock.y || cx >= mapLock.x + mapLock.width || cy >= mapLock.y + mapLock.height)) continue;
+      if (!(ramps?.[c] ?? 0) && !onRoad(c)) cells.add(c);
+    }
   }
   let paved = 0;
   for (const c of cells) {

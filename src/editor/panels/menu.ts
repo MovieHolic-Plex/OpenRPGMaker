@@ -5,6 +5,7 @@ import { openLeftDrawer, toggleLeftColumn } from "./leftColumnDrawer";
 import { openMapPropertiesDialog } from "./mapPropertiesDialog";
 import { toggleWorldBoard } from "./worldBoardModal";
 import { FLOATING_MAP_SWITCHER_OPEN_EVENT, FLOATING_MINIMAP_TOGGLE_EVENT, FLOATING_MOOD_POPOVER_OPEN_EVENT, isFloatingMinimapShown } from "./floatingMinimapHud";
+import { isCanvasPortalBadgesShown, toggleCanvasPortalBadges } from "./canvasPortalBadges";
 import { isTextEditingElement } from "@/editor/hotkeys";
 import { hasOpenModalLayer } from "@/editor/ui/modalStack";
 import { captureFocus, restoreFocus } from "./sidebarFocus";
@@ -54,7 +55,7 @@ import {
 import { openPublishingDialog } from "./publishingDialog";
 import { createWebPlayerExportPackage, webExportFileName } from "@/project/webExport";
 import { installDelayedTooltips } from "@/editor/delayedTooltipRollout";
-import { store, type AutoSaveState } from "@/project/store";
+import { isTileCellChange, store, type AutoSaveState } from "@/project/store";
 import type { Project } from "@/project/types";
 import { downloadBlob } from "@/util/downloadBlob";
 import { clearChildren, el } from "@/util/dom";
@@ -363,13 +364,16 @@ function renderStatusStrip(): HTMLElement {
   const paintTool = (): void => {
     const next = toolLabel(editorState.get().tool);
     if (tool.textContent !== next) tool.textContent = next;
-    tool.title = `지금 도구: ${next}`;
+    const nextTitle = `지금 도구: ${next}`;
+    if (tool.title !== nextTitle) tool.title = nextTitle;
   };
   const paintSave = (state: AutoSaveState): void => {
     const next = autosaveStripText(state);
     if (save.textContent !== next) save.textContent = next;
-    save.title = autosaveStatusText(state);
-    save.dataset.autosaveKind = isSessionNotPersisted(state) ? "unsaved-session" : state.kind;
+    const nextTitle = autosaveStatusText(state);
+    if (save.title !== nextTitle) save.title = nextTitle;
+    const nextKind = isSessionNotPersisted(state) ? "unsaved-session" : state.kind;
+    if (save.dataset.autosaveKind !== nextKind) save.dataset.autosaveKind = nextKind;
   };
   paintTool();
   paintSave(store.getAutoSaveState());
@@ -402,11 +406,15 @@ function renderMapCrumb(topbar: HTMLElement): HTMLElement {
   const paint = (): void => {
     const next = currentMapName();
     if (name && name.textContent !== next) name.textContent = next;
-    crumb.title = `${t("현재 맵")}: ${next}`;
+    const nextTitle = `${t("현재 맵")}: ${next}`;
+    if (crumb.title !== nextTitle) crumb.title = nextTitle;
   };
   paint();
   const offState = editorState.subscribe(paint);
-  const offStore = store.subscribe(paint);
+  const offStore = store.subscribe((_project, change) => {
+    if (isTileCellChange(change)) return;
+    paint();
+  });
   disposeMapCrumb = () => { offState(); offStore(); };
   return crumb;
 }
@@ -422,6 +430,7 @@ function mapMenuCommands(): readonly MenuCommand[] {
     { kind: "separator" },
     item(t("맵 바꾸기…"), "menu-map-switch", () => window.dispatchEvent(new Event(FLOATING_MAP_SWITCHER_OPEN_EVENT)), "map"),
     item(isFloatingMinimapShown() ? t("미니맵 숨기기") : t("미니맵 보기"), "menu-map-minimap", () => window.dispatchEvent(new Event(FLOATING_MINIMAP_TOGGLE_EVENT))),
+    item(isCanvasPortalBadgesShown() ? t("포털 배지 숨기기") : t("포털 배지 보기"), "menu-map-portal-badges", () => { toggleCanvasPortalBadges(); }),
   ];
 }
 
@@ -455,7 +464,8 @@ export function projectCrumbLabel(full: string): string {
  */
 function watchProjectMenuLabel(button: HTMLElement): () => void {
   let shown = projectMenuLabel();
-  return store.subscribe(() => {
+  return store.subscribe((_project, change) => {
+    if (isTileCellChange(change)) return;
     const next = projectMenuLabel();
     if (next === shown || !button.isConnected) return;
     shown = next;
@@ -505,8 +515,9 @@ function renderSaveButton(): HTMLElement {
     if ((state.kind === "error" && !notPersisted) || blocked) saveFailureEpisode = true;
     else if (state.kind === "saved" || state.kind === "idle" || notPersisted) saveFailureEpisode = false;
     // 저장하지 않는 세션은 실패가 아니다 — 빨간 「저장 실패」 대신 회색 「저장 안 됨 · 이 탭만」.
-    button.dataset.autosaveKind = notPersisted ? "unsaved-session" : state.kind;
-    button.classList.toggle("is-failing", saveFailureEpisode);
+    const nextKind = notPersisted ? "unsaved-session" : state.kind;
+    if (button.dataset.autosaveKind !== nextKind) button.dataset.autosaveKind = nextKind;
+    if (button.classList.contains("is-failing") !== saveFailureEpisode) button.classList.toggle("is-failing", saveFailureEpisode);
     // 방향 C(시안 mock-C): 평소에는 옅은 「저장됨」 한 낱말 — 시각은 올렸을 때(title)만. 예제는 「예제」 한 낱말이고,
     // 이 탭에만 있어 저장되지 않는다는 말은 title · aria-label · 상태 줄(toolbar-save-autosave)이 그대로 한다.
     const demo = notPersisted && !blocked && flagshipDemoIdForLocation() !== null;
@@ -514,13 +525,16 @@ function renderSaveButton(): HTMLElement {
     if (label.textContent !== text) label.textContent = text;
     const quietDetail = demo ? t("예제 · 저장 안 됨") : state.kind === "saved" && !blocked ? autosaveStripText(state) : null;
     const actionLabel = failureDetail !== null ? "저장 실패 상세" : quietDetail ? `${quietDetail} — ${saveLabel}` : saveLabel;
-    button.title = actionLabel;
-    button.setAttribute("aria-label", actionLabel);
-    retry.textContent = blocked ? "복구" : "다시 저장";
-    retry.disabled = !blocked && (state.kind === "pending" || state.kind === "saving");
+    if (button.title !== actionLabel) button.title = actionLabel;
+    if (button.getAttribute("aria-label") !== actionLabel) button.setAttribute("aria-label", actionLabel);
+    const retryText = blocked ? "복구" : "다시 저장";
+    if (retry.textContent !== retryText) retry.textContent = retryText;
+    const retryDisabled = !blocked && (state.kind === "pending" || state.kind === "saving");
+    if (retry.disabled !== retryDisabled) retry.disabled = retryDisabled;
     details.setMessage(failureDetail);
     const retries = state.kind === "error" && !notPersisted && state.retryCount ? ` (${state.retryCount}회)` : "";
-    status.textContent = `${autosaveStatusText(state)}${retries}`;
+    const statusText = `${autosaveStatusText(state)}${retries}`;
+    if (status.textContent !== statusText) status.textContent = statusText;
   };
   paint(store.getAutoSaveState());
   const unsubscribe = store.subscribeAutoSave((state) => {
@@ -1223,6 +1237,7 @@ function sampleProjectCommands(): readonly MenuCommand[] {
     item("시타마치 사계절 (기본 현대 연애 데모)", "menu-project-demo-shitamachi", () => void loadFlagshipDemoInEditor("shitamachi-fourth-season")),
     item("첫사랑 (기본 오피스 로맨스 데모)", "menu-project-demo-first-love", () => void loadFlagshipDemoInEditor("first-love")),
     item("전생한 마왕, 편의점 알바 시작하다 (기본 현대 코미디 데모)", "menu-project-demo-maou-konbini", () => void loadFlagshipDemoInEditor("maou-konbini")),
+    item("폭풍의 수문 요새 (현장 커맨드·합체기 전술 데모)", "menu-project-demo-storm-bastion", () => void loadFlagshipDemoInEditor("storm-bastion")),
     { kind: "separator" },
     item("Scarloxy 몬스터 초원 데모", "menu-project-scarloxy-demo", () => void newScarloxyDemoProject()),
   ];

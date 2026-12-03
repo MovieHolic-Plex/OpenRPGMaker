@@ -1,10 +1,16 @@
-/** Authored 2D timeline. Times are shot-local milliseconds, geometry is stage pixels. */
-export type AnimaticEase = 'linear' | 'ease-in' | 'ease-out' | 'ease-in-out' | 'step';
+/** Authored 2D timeline (with optional declarative 3D/2.5D Pro engine). Times are shot-local milliseconds, geometry is stage pixels. */
+import {
+  opening3DCaptionText,
+  opening3DResourceIds,
+  validateOpening3DSpec,
+  type Opening3DEngineSpec,
+} from './openingEngineCatalog';
+export type AnimaticEase = 'linear' | 'ease-in' | 'ease-out' | 'ease-in-out' | 'back-out' | 'step';
 export type AnimaticKey = { atMs: number; value: number; ease?: AnimaticEase };
 export type AnimaticProperty = 'x' | 'y' | 'scaleX' | 'scaleY' | 'rotation' | 'opacity' | 'frame';
 export type AnimaticTracks = Partial<Record<AnimaticProperty, AnimaticKey[]>>;
-export type AnimaticLayerKind = 'image' | 'text' | 'shape' | 'particles' | 'shaft' | 'glow' | 'emote' | 'caption';
-export const ANIMATIC_LAYER_KINDS: readonly AnimaticLayerKind[] = ['image', 'text', 'shape', 'particles', 'shaft', 'glow', 'emote', 'caption'];
+export type AnimaticLayerKind = 'image' | 'text' | 'shape' | 'particles' | 'shaft' | 'glow' | 'emote' | 'caption' | 'path';
+export const ANIMATIC_LAYER_KINDS: readonly AnimaticLayerKind[] = ['image', 'text', 'shape', 'particles', 'shaft', 'glow', 'emote', 'caption', 'path'];
 /** Integer-pixel composition: the whole shot rasterises into one low-resolution buffer, then upscales by an integer factor. */
 export type AnimaticPixelGrid = { width: number; height: number };
 /** Seeded intensity modulation. 'pulse' breathes on a sine; 'flicker' steps on hashed noise (torch, failing light). */
@@ -38,6 +44,51 @@ export type AnimaticCaptionCue = { atMs: number; text: string; color?: string; t
 export type AnimaticCaption = { cues: AnimaticCaptionCue[]; safeArea?: number; fadeOutMs?: number };
 /** Stride-matched walk: the sprite frame advances with travelled distance, so feet do not slide. */
 export type AnimaticWalk = { stride: number; frames: number[]; holdFrame?: number; phase?: number };
+/** Stage-space layer clipping mask (for comic/manga split panels & custom reveal frames) with optional border stroke. */
+export type AnimaticClip = {
+  kind: 'rect' | 'polygon';
+  x?: number; y?: number; width?: number; height?: number;
+  points?: [number, number][];
+  borderColor?: string;
+  borderWidth?: number;
+};
+/** Subtle cinema vignette around the frame edges. */
+export type AnimaticVignette = { strength?: number; color?: string };
+/** Scrub-safe deterministic film grain overlay. */
+export type AnimaticGrain = { strength?: number; seed?: number };
+/** CRT scanlines + optional VHS tracking glitch bar overlay. */
+export type AnimaticScanlines = { opacity?: number; step?: number; glitch?: number; tint?: string };
+/** Tactile surface texture overlay. */
+export type AnimaticPaperKind = 'parchment' | 'notebook' | 'woodcut' | 'halftone' | 'blueprint' | 'film-sprocket' | 'newspaper' | 'hanji' | 'radar';
+export const ANIMATIC_PAPER_KINDS: readonly AnimaticPaperKind[] = ['parchment', 'notebook', 'woodcut', 'halftone', 'blueprint', 'film-sprocket', 'newspaper', 'hanji', 'radar'];
+export type AnimaticPaper = { kind: AnimaticPaperKind; opacity?: number };
+/** Mode 7 inspired pseudo-3D scrolling perspective ground plane. */
+export type AnimaticGroundStyle = 'snow' | 'desert' | 'grid' | 'water' | 'road' | 'ocean' | 'starfield';
+export const ANIMATIC_GROUND_STYLES: readonly AnimaticGroundStyle[] = ['snow', 'desert', 'grid', 'water', 'road', 'ocean', 'starfield'];
+export type AnimaticGround = {
+  horizonY: number;
+  colorA: string;
+  colorB: string;
+  fogColor?: string;
+  speed?: number;
+  style?: AnimaticGroundStyle;
+};
+/** Vector polyline / arrow / filled contour with progressive draw-on animation. */
+export type AnimaticPath = {
+  points: [number, number][];
+  lineWidth?: number;
+  dash?: number[];
+  arrowHead?: boolean;
+  drawMs?: number;
+  closed?: boolean;
+  fillColor?: string;
+  /** Smooth quadratic curve through midpoints + subtle dark casing for map readability. */
+  smooth?: boolean;
+};
+/** Hand-drawn 6-12fps line-boil micro-jitter. */
+export type AnimaticBoil = { fps?: number; px?: number; seed?: number };
+/** Sticker / standee border drawn around an image or shape layer. */
+export type AnimaticOutline = { color: string; width: number };
 export type AnimaticLayer = {
   id: string;
   kind: AnimaticLayerKind;
@@ -49,7 +100,7 @@ export type AnimaticLayer = {
   resourceId?: string;
   text?: string;
   color?: string;
-  shape?: 'rect' | 'ellipse' | 'line';
+  shape?: 'rect' | 'ellipse' | 'line' | 'ring' | 'diamond';
   x: number; y: number; width: number; height: number;
   anchorX?: number; anchorY?: number;
   scaleX?: number; scaleY?: number; rotation?: number; opacity?: number;
@@ -60,7 +111,7 @@ export type AnimaticLayer = {
   sampling?: 'nearest' | 'linear';
   crop?: { x: number; y: number; width: number; height: number };
   sheet?: { frameWidth: number; frameHeight: number; columns: number; count: number; fps: number; loop?: boolean };
-  typography?: { fontSize?: number; weight?: number; align?: 'left' | 'center' | 'right'; typewriterMs?: number };
+  typography?: { fontSize?: number; weight?: number; align?: 'left' | 'center' | 'right'; typewriterMs?: number; style?: 'cinematic' | 'ink' | 'neon' };
   /**
    * 'meteors' = shooting stars: each particle streaks diagonally (down-left by default, angle = rotation of the layer)
    * for a short burst, then waits its turn again. speed = streak px/s (default 260), size = head thickness.
@@ -77,6 +128,10 @@ export type AnimaticLayer = {
   emote?: AnimaticEmote;
   caption?: AnimaticCaption;
   walk?: AnimaticWalk;
+  clip?: AnimaticClip;
+  path?: AnimaticPath;
+  boil?: AnimaticBoil;
+  outline?: AnimaticOutline;
 };
 export type AnimaticCamera = {
   x?: number; y?: number; zoom?: number; rotation?: number;
@@ -98,6 +153,13 @@ export type OpeningAnimatic = {
   upscale?: 'smooth' | 'nearest';
   layers: AnimaticLayer[]; camera?: AnimaticCamera; audioCues?: AnimaticAudioCue[];
   transition?: { kind: 'cut' | 'fade' | 'wipe-left' | 'wipe-right' | 'iris' | 'flash' | 'dither'; durationMs: number; color?: string };
+  vignette?: AnimaticVignette;
+  grain?: AnimaticGrain;
+  scanlines?: AnimaticScanlines;
+  paper?: AnimaticPaper;
+  ground?: AnimaticGround;
+  /** Optional declarative 3D/2.5D Pro opening engine (HD-2D, Depth-Mesh-2.5D, PS1, RenderPixelatedPass 3D, Ultra-HD Voxel). */
+  engine3d?: Opening3DEngineSpec;
 };
 /**
  * Seeded particle presets. petals = cherry-blossom petals drifting down and sideways while they tumble (two-tone flake, the flat
@@ -110,7 +172,7 @@ export const ANIMATIC_TRANSITION_KINDS = ['cut', 'fade', 'wipe-left', 'wipe-righ
 export const ANIMATIC_REGION_MODES = ['scroll-x', 'scroll-y', 'palette-cycle', 'strip'] as const;
 export const ANIMATIC_EMOTE_PRESETS = ['exclaim', 'question', 'ellipsis', 'heart', 'sweat'] as const;
 export const ANIMATIC_PROPERTIES: AnimaticProperty[] = ['x', 'y', 'scaleX', 'scaleY', 'rotation', 'opacity', 'frame'];
-const EASES: AnimaticEase[] = ['linear', 'ease-in', 'ease-out', 'ease-in-out', 'step'];
+const EASES: AnimaticEase[] = ['linear', 'ease-in', 'ease-out', 'ease-in-out', 'back-out', 'step'];
 const COLOR = /^(?:#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})|(?:rgba?|hsla?)\([\d\s.,%+-]+\)|transparent|black|white)$/i;
 /** Parses every color form the validator accepts (hex 3/4/6/8, rgb[a], hsl[a], black/white/transparent) to [r,g,b,a 0..1]. */
 export function parseCssColor(input: string): [number, number, number, number] | null {
@@ -187,7 +249,7 @@ export function validateAnimaticTracks(value: unknown, properties: string[], dur
 /** Strict and additive: unsupported animation fields are errors, never silently discarded. */
 export function validateOpeningAnimatic(value: unknown, durationMs: number, path = 'animatic'): asserts value is OpeningAnimatic {
   number(durationMs, path + '.durationMs', 1, 120000, true);
-  const a = object(value, path); fields(a, ['width', 'height', 'background', 'letterbox', 'pixelGrid', 'upscale', 'layers', 'camera', 'audioCues', 'transition'], path);
+  const a = object(value, path); fields(a, ['width', 'height', 'background', 'letterbox', 'pixelGrid', 'upscale', 'layers', 'camera', 'audioCues', 'transition', 'vignette', 'grain', 'scanlines', 'paper', 'ground', 'engine3d'], path);
   option(a.upscale, ['smooth', 'nearest'], path + '.upscale');
   number(a.width, path + '.width', 64, ANIMATIC_LIMITS.dimension, true); number(a.height, path + '.height', 64, ANIMATIC_LIMITS.dimension, true);
   color(a.background, path + '.background'); if (a.letterbox !== undefined) number(a.letterbox, path + '.letterbox', 0, 0.25);
@@ -200,7 +262,7 @@ export function validateOpeningAnimatic(value: unknown, durationMs: number, path
   const ids = new Set<string>();
   for (const [i, raw] of a.layers.entries()) {
     const p = `${path}.layers[${i}]`, l = object(raw, p);
-    fields(l, ['id', 'kind', 'role', 'characterRole', 'stateFrames', 'resourceId', 'text', 'color', 'shape', 'x', 'y', 'width', 'height', 'anchorX', 'anchorY', 'scaleX', 'scaleY', 'rotation', 'opacity', 'startMs', 'endMs', 'space', 'parallax', 'blend', 'keys', 'sampling', 'crop', 'sheet', 'typography', 'particles', 'region', 'shaft', 'glow', 'emote', 'caption', 'walk', 'tint'], p);
+    fields(l, ['id', 'kind', 'role', 'characterRole', 'stateFrames', 'resourceId', 'text', 'color', 'shape', 'x', 'y', 'width', 'height', 'anchorX', 'anchorY', 'scaleX', 'scaleY', 'rotation', 'opacity', 'startMs', 'endMs', 'space', 'parallax', 'blend', 'keys', 'sampling', 'crop', 'sheet', 'typography', 'particles', 'region', 'shaft', 'glow', 'emote', 'caption', 'walk', 'tint', 'clip', 'path', 'boil', 'outline'], p);
     id(l.id, p + '.id'); if (ids.has(String(l.id))) throw Error(p + ': duplicate layer id'); ids.add(String(l.id));
     option(l.kind, ANIMATIC_LAYER_KINDS, p + '.kind'); if (!l.kind) throw Error(p + ': kind required');
     option(l.role, ['background', 'actor', 'foreground', 'prop', 'effect', 'credit'], p + '.role');
@@ -233,7 +295,7 @@ export function validateOpeningAnimatic(value: unknown, durationMs: number, path
     if (l.kind === 'text' || l.kind === 'caption') { if (l.kind === 'text' && (typeof l.text !== 'string' || l.text.length > 4000)) throw Error(p + ': text length must be0..4000'); }
     else if (l.text !== undefined || l.typography !== undefined) throw Error(p + ': typography on nontext layer');
     if (l.kind === 'text' && typeof l.text !== 'string') throw Error(p + ': text layer requires text');
-    if (l.kind === 'shape') option(l.shape, ['rect', 'ellipse', 'line'], p + '.shape');
+    if (l.kind === 'shape') option(l.shape, ['rect', 'ellipse', 'line', 'ring', 'diamond'], p + '.shape');
     else if (l.shape !== undefined) throw Error(p + ': shape on nonshape layer');
     if (l.crop !== undefined) {
       const crop = object(l.crop, p + '.crop'); fields(crop, ['x', 'y', 'width', 'height'], p + '.crop');
@@ -248,7 +310,7 @@ export function validateOpeningAnimatic(value: unknown, durationMs: number, path
       for (const k of (l.keys as AnimaticTracks | undefined)?.frame ?? []) if (k.value >= Number(s.count)) throw Error(p + ': frame key exceeds sheet count');
     } else if ((l.keys as AnimaticTracks | undefined)?.frame) throw Error(p + ': frame keys require a sprite sheet');
     if (l.typography !== undefined) {
-      const t = object(l.typography, p + '.typography'); fields(t, ['fontSize', 'weight', 'align', 'typewriterMs'], p + '.typography');
+      const t = object(l.typography, p + '.typography'); fields(t, ['fontSize', 'weight', 'align', 'typewriterMs', 'style'], p + '.typography');
       if (t.fontSize !== undefined) number(t.fontSize, p + '.fontSize', 8, 300);
       if (t.weight !== undefined) {
         if (t.weight === 'normal' || t.weight === 'regular') t.weight = 400;
@@ -257,7 +319,9 @@ export function validateOpeningAnimatic(value: unknown, durationMs: number, path
         else if (t.weight === 'bold' || t.weight === 'heavy' || t.weight === 'black') t.weight = 700;
         number(t.weight, p + '.weight', 100, 900, true);
       }
-      option(t.align, ['left', 'center', 'right'], p + '.align'); if (t.typewriterMs !== undefined) number(t.typewriterMs, p + '.typewriterMs', 0, durationMs, true);
+      option(t.align, ['left', 'center', 'right'], p + '.align');
+      option(t.style, ['cinematic', 'ink', 'neon'], p + '.style');
+      if (t.typewriterMs !== undefined) number(t.typewriterMs, p + '.typewriterMs', 0, durationMs, true);
     }
     if (l.kind === 'particles') {
       const q = object(l.particles, p + '.particles'); fields(q, ['preset', 'count', 'seed', 'speed', 'size'], p + '.particles');
@@ -336,6 +400,56 @@ export function validateOpeningAnimatic(value: unknown, durationMs: number, path
       if (w.holdFrame !== undefined) number(w.holdFrame, p + '.walk.holdFrame', 0, count - 1, true);
       if (w.phase !== undefined) number(w.phase, p + '.walk.phase', 0, 1);
     }
+    if (l.clip !== undefined) {
+      const cl = object(l.clip, p + '.clip');
+      fields(cl, ['kind', 'x', 'y', 'width', 'height', 'points', 'borderColor', 'borderWidth'], p + '.clip');
+      option(cl.kind, ['rect', 'polygon'], p + '.clip.kind');
+      if (!cl.kind) throw Error(p + '.clip.kind: required');
+      if (cl.kind === 'rect') {
+        for (const k of ['x', 'y']) number(cl[k], p + '.clip.' + k, -20000, 20000);
+        for (const k of ['width', 'height']) number(cl[k], p + '.clip.' + k, 1, 20000);
+      } else {
+        if (!Array.isArray(cl.points) || cl.points.length < 3 || cl.points.length > 12) throw Error(p + '.clip.points: 3..12 vertices required');
+        for (const [pi, pt] of cl.points.entries()) {
+          if (!Array.isArray(pt) || pt.length !== 2) throw Error(`${p}.clip.points[${pi}]: [x, y] pair required`);
+          number(pt[0], `${p}.clip.points[${pi}][0]`, -20000, 20000);
+          number(pt[1], `${p}.clip.points[${pi}][1]`, -20000, 20000);
+        }
+      }
+      color(cl.borderColor, p + '.clip.borderColor');
+      if (cl.borderWidth !== undefined) number(cl.borderWidth, p + '.clip.borderWidth', 0, 24);
+    }
+    if (l.kind === 'path') {
+      const ptObj = object(l.path, p + '.path');
+      fields(ptObj, ['points', 'lineWidth', 'dash', 'arrowHead', 'drawMs', 'closed', 'fillColor', 'smooth'], p + '.path');
+      if (!Array.isArray(ptObj.points) || ptObj.points.length < 2 || ptObj.points.length > 64) throw Error(p + '.path.points: 2..64 points required');
+      for (const [pi, pt] of ptObj.points.entries()) {
+        if (!Array.isArray(pt) || pt.length !== 2) throw Error(`${p}.path.points[${pi}]: [x, y] pair required`);
+        number(pt[0], `${p}.path.points[${pi}][0]`, -20000, 20000);
+        number(pt[1], `${p}.path.points[${pi}][1]`, -20000, 20000);
+      }
+      if (ptObj.lineWidth !== undefined) number(ptObj.lineWidth, p + '.path.lineWidth', 0.5, 40);
+      if (ptObj.dash !== undefined) {
+        if (!Array.isArray(ptObj.dash) || ptObj.dash.length > 8) throw Error(p + '.path.dash: up to 8 numbers');
+        for (const [di, dv] of ptObj.dash.entries()) number(dv, `${p}.path.dash[${di}]`, 0.5, 200);
+      }
+      boolean(ptObj.arrowHead, p + '.path.arrowHead');
+      boolean(ptObj.closed, p + '.path.closed');
+      boolean(ptObj.smooth, p + '.path.smooth');
+      if (ptObj.drawMs !== undefined) number(ptObj.drawMs, p + '.path.drawMs', 0, durationMs, true);
+      color(ptObj.fillColor, p + '.path.fillColor');
+    } else if (l.path !== undefined) throw Error(p + ': path fields on non-path layer');
+    if (l.boil !== undefined) {
+      const b = object(l.boil, p + '.boil'); fields(b, ['fps', 'px', 'seed'], p + '.boil');
+      if (b.fps !== undefined) number(b.fps, p + '.boil.fps', 1, 30);
+      if (b.px !== undefined) number(b.px, p + '.boil.px', 0, 12);
+      if (b.seed !== undefined) number(b.seed, p + '.boil.seed', 0, 2147483647, true);
+    }
+    if (l.outline !== undefined) {
+      const o = object(l.outline, p + '.outline'); fields(o, ['color', 'width'], p + '.outline');
+      if (typeof o.color !== 'string') throw Error(p + '.outline.color: required'); color(o.color, p + '.outline.color');
+      number(o.width, p + '.outline.width', 0.5, 24);
+    }
   }
   if (a.camera !== undefined) {
     const c = object(a.camera, path + '.camera'); fields(c, ['x', 'y', 'zoom', 'rotation', 'keys', 'shake'], path + '.camera');
@@ -355,6 +469,39 @@ export function validateOpeningAnimatic(value: unknown, durationMs: number, path
     option(t.kind, ANIMATIC_TRANSITION_KINDS, path + '.transition.kind'); if (!t.kind) throw Error(path + ': transition kind required');
     number(t.durationMs, path + '.transition.durationMs', 0, Math.min(3000, durationMs), true); color(t.color, path + '.transition.color');
   }
+  if (a.vignette !== undefined) {
+    const v = object(a.vignette, path + '.vignette'); fields(v, ['strength', 'color'], path + '.vignette');
+    if (v.strength !== undefined) number(v.strength, path + '.vignette.strength', 0, 1);
+    color(v.color, path + '.vignette.color');
+  }
+  if (a.grain !== undefined) {
+    const g = object(a.grain, path + '.grain'); fields(g, ['strength', 'seed'], path + '.grain');
+    if (g.strength !== undefined) number(g.strength, path + '.grain.strength', 0, 0.5);
+    if (g.seed !== undefined) number(g.seed, path + '.grain.seed', 0, 2147483647, true);
+  }
+  if (a.scanlines !== undefined) {
+    const sc = object(a.scanlines, path + '.scanlines'); fields(sc, ['opacity', 'step', 'glitch', 'tint'], path + '.scanlines');
+    if (sc.opacity !== undefined) number(sc.opacity, path + '.scanlines.opacity', 0, 1);
+    if (sc.step !== undefined) number(sc.step, path + '.scanlines.step', 2, 16, true);
+    if (sc.glitch !== undefined) number(sc.glitch, path + '.scanlines.glitch', 0, 1);
+    color(sc.tint, path + '.scanlines.tint');
+  }
+  if (a.paper !== undefined) {
+    const pp = object(a.paper, path + '.paper'); fields(pp, ['kind', 'opacity'], path + '.paper');
+    option(pp.kind, ANIMATIC_PAPER_KINDS, path + '.paper.kind');
+    if (!pp.kind) throw Error(path + '.paper.kind: required');
+    if (pp.opacity !== undefined) number(pp.opacity, path + '.paper.opacity', 0, 1);
+  }
+  if (a.ground !== undefined) {
+    const gr = object(a.ground, path + '.ground'); fields(gr, ['horizonY', 'colorA', 'colorB', 'fogColor', 'speed', 'style'], path + '.ground');
+    number(gr.horizonY, path + '.ground.horizonY', 0, Number(a.height));
+    if (typeof gr.colorA !== 'string') throw Error(path + '.ground.colorA: required'); color(gr.colorA, path + '.ground.colorA');
+    if (typeof gr.colorB !== 'string') throw Error(path + '.ground.colorB: required'); color(gr.colorB, path + '.ground.colorB');
+    color(gr.fogColor, path + '.ground.fogColor');
+    if (gr.speed !== undefined) number(gr.speed, path + '.ground.speed', -20, 20);
+    option(gr.style, ANIMATIC_GROUND_STYLES, path + '.ground.style');
+  }
+  if (a.engine3d !== undefined) validateOpening3DSpec(a.engine3d, path + '.engine3d');
   if (a.audioCues !== undefined) {
     if (!Array.isArray(a.audioCues) || a.audioCues.length > ANIMATIC_LIMITS.audioCues) throw Error(path + ': at most32 audio cues');
     const cueIds = new Set<string>();
@@ -371,11 +518,11 @@ export function validateOpeningAnimatic(value: unknown, durationMs: number, path
   }
 }
 export function animaticResourceIds(a: OpeningAnimatic): string[] {
-  return [...new Set([...a.layers.flatMap(l => l.kind === 'image' ? [l.resourceId!] : []), ...(a.audioCues ?? []).map(c => c.resourceId)])];
+  return [...new Set([...a.layers.flatMap(l => l.kind === 'image' ? [l.resourceId!] : []), ...(a.audioCues ?? []).map(c => c.resourceId), ...opening3DResourceIds(a.engine3d)])];
 }
 /** Caption cue text, which reading-time checks must count like narration. */
 export function animaticCaptionText(a: OpeningAnimatic): string[] {
-  return a.layers.flatMap(l => l.kind === 'caption' ? (l.caption?.cues ?? []).map(c => c.text) : []);
+  return [...a.layers.flatMap(l => l.kind === 'caption' ? (l.caption?.cues ?? []).map(c => c.text) : []), ...opening3DCaptionText(a.engine3d)];
 }
 export function sampleAnimaticTrack(keys: AnimaticKey[] | undefined, atMs: number, fallback: number): number {
   if (!keys?.length) return fallback;
@@ -383,7 +530,13 @@ export function sampleAnimaticTrack(keys: AnimaticKey[] | undefined, atMs: numbe
   for (let i = 1; i < keys.length; i++) {
     const a = keys[i - 1], b = keys[i]; if (atMs > b.atMs) continue;
     let t = (atMs - a.atMs) / (b.atMs - a.atMs);
-    switch (b.ease ?? 'linear') { case 'step': t = atMs < b.atMs ? 0 : 1; break; case 'ease-in': t *= t; break; case 'ease-out': t = 1 - (1 - t) ** 2; break; case 'ease-in-out': t = t * t * (3 - 2 * t); break; }
+    switch (b.ease ?? 'linear') {
+      case 'step': t = atMs < b.atMs ? 0 : 1; break;
+      case 'ease-in': t *= t; break;
+      case 'ease-out': t = 1 - (1 - t) ** 2; break;
+      case 'ease-in-out': t = t * t * (3 - 2 * t); break;
+      case 'back-out': { const c1 = 1.70158, c3 = c1 + 1; t = 1 + c3 * (t - 1) ** 3 + c1 * (t - 1) ** 2; break; }
+    }
     return a.value + (b.value - a.value) * t;
   }
   return keys[keys.length - 1].value;

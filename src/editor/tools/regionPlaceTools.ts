@@ -138,7 +138,7 @@ function riverColumn(work: Project, mapId: MapId, region: Rect): number | null {
   const water = new Set<number>([
     ...kitDef(work, "bd-river-straight-ns").rows.flatMap((row) => row.tiles),
     ...(tileset?.tileGroups ?? []).filter((group) => group.id === "beodeul:water").flatMap((group) => group.tileIds),
-    ...(tileset?.autotileGroups ?? []).filter((group) => group.id === "beodeul_canal_lake_47").flatMap((group) => group.memberTileIds),
+    ...(tileset?.autotileGroups ?? []).filter((group) => group.id === "beodeul_canal_lake_47" || group.id.startsWith("beodeul_water_") || group.id.startsWith("beodeul_lakeshore_")).flatMap((group) => group.memberTileIds),
   ]);
   const y = region.y + Math.floor(region.height / 2);
   const wet: number[] = [];
@@ -497,16 +497,18 @@ function beodeulCandidates(work: Project, mapId: MapId, region: Rect, big: boole
     .map((k) => ({ kitId: k.id }));
 }
 
-interface KitEntrance { readonly id: string; readonly width: number; readonly height: number; readonly door: { dx: number; dy: number } }
+interface KitEntrance { readonly id: string; readonly width: number; readonly height: number; readonly door: { dx: number; dy: number; w: number } }
 
-/** 레시피가 고른 구조 키트 중 이 타일셋에 있고 입구 부위가 있는 것. */
+/** 레시피가 고른 구조 키트 중 이 타일셋에 있고 입구 부위가 있는 것. dy 는 2칸 높이 문(h≥2)도 포함해 항상 문 맨 아랫칸(실제 출입구)을 가리킨다. */
 function recipeKits(work: Project, tilesetId: string, kitIds: readonly string[]): KitEntrance[] {
   const kits = work.tilesets[tilesetId]?.structureKits ?? [];
   const out: KitEntrance[] = [];
   for (const id of kitIds) {
-    const kit = kits.find((entry) => entry.id === id) as { id: string; width?: number; height?: number; parts?: { kind: string; dx: number; dy: number }[] } | undefined;
+    const kit = kits.find((entry) => entry.id === id) as { id: string; width?: number; height?: number; parts?: { kind: string; dx: number; dy: number; w?: number; h?: number }[] } | undefined;
     const door = kit?.parts?.find((part) => part.kind === "entrance");
-    if (kit && door && kit.width && kit.height) out.push({ id: kit.id, width: kit.width, height: kit.height, door: { dx: door.dx, dy: door.dy } });
+    if (kit && door && kit.width && kit.height) {
+      out.push({ id: kit.id, width: kit.width, height: kit.height, door: { dx: door.dx, dy: door.dy + (door.h ?? 1) - 1, w: door.w ?? 1 } });
+    }
   }
   return out;
 }
@@ -903,7 +905,7 @@ function buildingRecipe(work: Project, mapId: MapId, region: Rect, recipe: Build
     const exit = interior.exits?.[0];
     if (!interior.mapId || !exit) throw new ToolError(`${recipe.label} 실내에 출구가 없다`, { code: "interior-no-exit" });
     pair = callTool(project, "create_transfer_pair", {
-      a: { mapId, x: exterior.door.x, y: exterior.door.y },
+      a: { mapId, x: exterior.front.x, y: exterior.front.y, doorAt: exterior.door },
       b: { mapId: interior.mapId, x: exit.x, y: exit.y },
     }).data as { eventIdA: string; eventIdB: string };
   }

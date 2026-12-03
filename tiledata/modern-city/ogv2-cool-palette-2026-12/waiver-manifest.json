@@ -1,0 +1,90 @@
+{
+  "note": "object-gate owner-waive manifest for owner-ogv2-modern-cool-2026-12-03 (post-#5696: 4 modern_city ground tiles + 6 mc-bgen + 1 mc-bld-kr-laundry + 6 ca-bgen).",
+  "items": [
+    {
+      "png": "tiledata/modern-city/ogv2-cool-palette-2026-12/pieces/mc-ground-crosswalk-ew.png",
+      "kind": "terrain",
+      "label": "modern_city/cool_palette_2026_12/mc-ground-crosswalk-ew"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-cool-palette-2026-12/pieces/mc-ground-crosswalk-ns.png",
+      "kind": "terrain",
+      "label": "modern_city/cool_palette_2026_12/mc-ground-crosswalk-ns"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-cool-palette-2026-12/pieces/mc-ground-plaza-a.png",
+      "kind": "terrain",
+      "label": "modern_city/cool_palette_2026_12/mc-ground-plaza-a"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-cool-palette-2026-12/pieces/mc-ground-plaza-b.png",
+      "kind": "terrain",
+      "label": "modern_city/cool_palette_2026_12/mc-ground-plaza-b"
+    },
+    {
+      "png": "tiledata/modern-city/bgen-v1/assembled/mc-bgen-atrium-department-store.png",
+      "kind": "structure",
+      "label": "modern_city/cool_palette_2026_12/mc-bgen-atrium-department-store"
+    },
+    {
+      "png": "tiledata/modern-city/bgen-v1/assembled/mc-bgen-twin-skybridge-plaza.png",
+      "kind": "structure",
+      "label": "modern_city/cool_palette_2026_12/mc-bgen-twin-skybridge-plaza"
+    },
+    {
+      "png": "tiledata/modern-city/bgen-v1/assembled/mc-bgen-central-bank-arcade.png",
+      "kind": "structure",
+      "label": "modern_city/cool_palette_2026_12/mc-bgen-central-bank-arcade"
+    },
+    {
+      "png": "tiledata/modern-city/bgen-v1/assembled/mc-bgen-metropolitan-city-hall.png",
+      "kind": "structure",
+      "label": "modern_city/cool_palette_2026_12/mc-bgen-metropolitan-city-hall"
+    },
+    {
+      "png": "tiledata/modern-city/bgen-v1/assembled/mc-bgen-terrace-culture-complex.png",
+      "kind": "structure",
+      "label": "modern_city/cool_palette_2026_12/mc-bgen-terrace-culture-complex"
+    },
+    {
+      "png": "tiledata/modern-city/bgen-v1/assembled/mc-bgen-grand-hotel-courtyard.png",
+      "kind": "structure",
+      "label": "modern_city/cool_palette_2026_12/mc-bgen-grand-hotel-courtyard"
+    },
+    {
+      "png": "tiledata/modern-campus/bgen-v1/assembled/ca-bgen-university-founders-hall.png",
+      "kind": "structure",
+      "label": "modern_campus/cool_palette_2026_12/ca-bgen-university-founders-hall"
+    },
+    {
+      "png": "tiledata/modern-campus/bgen-v1/assembled/ca-bgen-science-library-skybridge.png",
+      "kind": "structure",
+      "label": "modern_campus/cool_palette_2026_12/ca-bgen-science-library-skybridge"
+    },
+    {
+      "png": "tiledata/modern-campus/bgen-v1/assembled/ca-bgen-student-union-canopy.png",
+      "kind": "structure",
+      "label": "modern_campus/cool_palette_2026_12/ca-bgen-student-union-canopy"
+    },
+    {
+      "png": "tiledata/modern-campus/bgen-v1/assembled/ca-bgen-quadrangle-dorm-cloister.png",
+      "kind": "structure",
+      "label": "modern_campus/cool_palette_2026_12/ca-bgen-quadrangle-dorm-cloister"
+    },
+    {
+      "png": "tiledata/modern-campus/bgen-v1/assembled/ca-bgen-observatory-bell-wing.png",
+      "kind": "structure",
+      "label": "modern_campus/cool_palette_2026_12/ca-bgen-observatory-bell-wing"
+    },
+    {
+      "png": "tiledata/modern-campus/bgen-v1/assembled/ca-bgen-amphitheater-lecture-terrace.png",
+      "kind": "structure",
+      "label": "modern_campus/cool_palette_2026_12/ca-bgen-amphitheater-lecture-terrace"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-phase1-kr-blds/pieces/mc-bld-kr-laundry.png",
+      "kind": "structure",
+      "label": "modern_city/cool_palette_2026_12/mc-bld-kr-laundry"
+    }
+  ]
+}

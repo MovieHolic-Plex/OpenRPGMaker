@@ -156,13 +156,11 @@ export function mountAiSelectionContextStrip(
     }
   };
 
-  // 오른쪽 아래 「✦ 조수」 는 늘 보인다(오너 2026-11-28 「오른쪽 하단엔 강제로 보이게」). 전에는 조수가 「열림」이면 숨었는데,
-  // 상단 「조수」·알약 「조수에게 맡기기」 도 열림이면 숨으므로(#5226) 열림으로 기억됐지만 화면에 없는 상태에서 입구가 하나도
-  // 남지 않았다(Windows 앱 보고). 열림/접힘은 숨김이 아니라 data-assistant-open 으로만 알린다.
+  // 안 D(퀵액션 + ⌘K 분리): 하단 중앙 바가 평소 숨으므로, 조수 패널이 접혀 있을 때만 우하단 「✦ 조수」 알약을 보여
+  // 1클릭 복귀 입구를 보장하고 열려 있을 때는 겹치지 않게 숨긴다.
   const syncPillVisibility = (): void => {
     const collapsed = aiPanel.classList.contains("is-collapsed");
-    // 방향 C(2026-11-30): 조수 입구는 아래 한 줄 바의 ✦ 하나다 — 이 알약은 DOM 에만 남는다.
-    pill.hidden = true;
+    pill.hidden = !collapsed || aiPanel.classList.contains("is-studio");
     pill.dataset.assistantOpen = String(!collapsed);
   };
 

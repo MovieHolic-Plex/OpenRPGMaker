@@ -1,0 +1,205 @@
+{
+  "item": {
+    "key": "misty-totem-bog",
+    "ko": "안개 늪지 고목 성소",
+    "en": "Misty Totem Bog",
+    "indoor": false,
+    "timeOfDay": "dusk",
+    "light": "dim",
+    "placeWords": [
+      "swamp mudbank",
+      "gnarled dead willows",
+      "antler-shaped wooden totems",
+      "pale lanterns",
+      "low violet mist"
+    ],
+    "paletteHex": [
+      "#161b22",
+      "#222832",
+      "#303641",
+      "#414955",
+      "#585b68",
+      "#747382",
+      "#9895a0",
+      "#b6b6b5",
+      "#283b37",
+      "#3b5148",
+      "#52685c",
+      "#6e8172",
+      "#2b2428",
+      "#3b3031",
+      "#50433e",
+      "#64564b",
+      "#aab694",
+      "#e2dfb3"
+    ],
+    "note": "Stage gnarled dead swamp willows, antler-shaped wooden totems without carvings, and pale lanterns in receding layers of dusk mist behind the bank. A few pale glows should punctuate the soft violet and green silhouettes. The bottom 45% is one continuous matte dark mudbank with two or three very broad, close-value patches. Keep all roots, props, fog, puddles, and reflections out of that floor. Depict an empty environment with no people, creatures, monsters, lettering, or UI.",
+    "candidates": 2
+  },
+  "facts": {
+    "mapId": "map_misty_totem_bog",
+    "mapName": "안개 늪지 고목 성소",
+    "tilesetName": "버들항 v7",
+    "indoor": false,
+    "timeOfDay": "dusk",
+    "timeCertain": true,
+    "light": "dim",
+    "evidence": [
+      "spec"
+    ],
+    "placeWords": [
+      "swamp mudbank",
+      "gnarled dead willows",
+      "antler-shaped wooden totems",
+      "pale lanterns",
+      "low violet mist"
+    ],
+    "captureLuma": 0.42,
+    "palette": [
+      "#161b22",
+      "#222832",
+      "#303641",
+      "#414955",
+      "#585b68",
+      "#747382",
+      "#9895a0",
+      "#b6b6b5",
+      "#283b37",
+      "#3b5148",
+      "#52685c",
+      "#6e8172",
+      "#2b2428",
+      "#3b3031",
+      "#50433e",
+      "#64564b",
+      "#aab694",
+      "#e2dfb3"
+    ],
+    "note": "Stage gnarled dead swamp willows, antler-shaped wooden totems without carvings, and pale lanterns in receding layers of dusk mist behind the bank. A few pale glows should punctuate the soft violet and green silhouettes. The bottom 45% is one continuous matte dark mudbank with two or three very broad, close-value patches. Keep all roots, props, fog, puddles, and reflections out of that floor. Depict an empty environment with no people, creatures, monsters, lettering, or UI."
+  },
+  "passedCount": 2,
+  "candidates": [
+    {
+      "letter": "A",
+      "promptSha256": "86cf7aaeb781a06e7e75f939498b81186c1267f04ad85963db9a414bb923d0e9",
+      "rawSha256": "1047e08852e36ec5bc1ad6f031c583e71213e90f594ca0eca751e7327a49b8de",
+      "nativePixelSha256": "b5059a8cfe0e3fbf998b01bb598b2aa3d88751ab9d080793ecb33bff76f93c25",
+      "storedPixelSha256": "6ecd4371691661759b68d842a224a007c3c575a6de8099fb5ac074f848f6dee1",
+      "colors": 20,
+      "palette": [
+        "#222832",
+        "#303641",
+        "#414955",
+        "#585b68",
+        "#747382",
+        "#283b37",
+        "#3b5148",
+        "#52685c",
+        "#2b2428",
+        "#3b3031",
+        "#50433e",
+        "#64564b",
+        "#e2dfb3",
+        "#967a93",
+        "#986a73",
+        "#98798f",
+        "#977e98",
+        "#bb8174",
+        "#c8876e",
+        "#e0a27c"
+      ],
+      "extras": [
+        "#967a93",
+        "#986a73",
+        "#98798f",
+        "#977e98",
+        "#bb8174",
+        "#c8876e",
+        "#e0a27c"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "20",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.025 / 위 0.328",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.30 (캡처 0.42)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    },
+    {
+      "letter": "B",
+      "promptSha256": "290b20efac61d58c2872811756fd98c74de0755685bb2cd9e6e3dd69f87223fe",
+      "rawSha256": "366fa25be3c3e2bc4c16affc7d51ed1a7d057deec4404e3923cce73800ab1120",
+      "nativePixelSha256": "183e4f934f192bbbf4354965d38770457c550cb2d91f98230b8cd88b987da746",
+      "storedPixelSha256": "b304bfa8c3bd765a59eec0a2ae80044a76c44352756f7fcb582d81189383abbb",
+      "colors": 18,
+      "palette": [
+        "#414955",
+        "#585b68",
+        "#747382",
+        "#3b5148",
+        "#52685c",
+        "#6e8172",
+        "#2b2428",
+        "#3b3031",
+        "#50433e",
+        "#64564b",
+        "#e2dfb3",
+        "#9e726a",
+        "#9e736f",
+        "#9f7470",
+        "#927c9d",
+        "#947f9e",
+        "#eabf95",
+        "#eac096"
+      ],
+      "extras": [
+        "#9e726a",
+        "#9e736f",
+        "#9f7470",
+        "#927c9d",
+        "#947f9e",
+        "#eabf95",
+        "#eac096"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "18",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.026 / 위 0.383",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.27 (캡처 0.42)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    }
+  ]
+}

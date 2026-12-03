@@ -36,6 +36,7 @@ import { ENEMY_STILL_MOTION_DEFAULT, normalizeEnemyStillMotion } from "@/project
 import { DEFAULT_MENU_SKIN_ID, isMenuSkinId } from "@/player/menuSkins/registry";
 import { normalizeBattleAnimationRecord } from "@/project/databaseAnimationRecordModel";
 import { normalizeActionCombatConfig, normalizeActionSkillProfile, normalizeActionWeaponProfile } from "@/project/actionCombat";
+import { normalizeFieldCommandConfig, normalizeFieldSkillProfile } from "@/project/fieldCommandCombat";
 import { normalizeEnemyRecord, normalizeTroopRecord } from "@/project/databaseEnemyTroopRecordModel";
 import { normalizeSystemFontConfig } from "@/project/fontRegistry";
 import { uiLookById } from "@/project/uiLook";
@@ -273,6 +274,7 @@ export function normalizeSystemRecords(system: Partial<SystemRecords> & Pick<Sys
   const typeChart = normalizeTypeChart(system.typeChart);
   const timeSystem = normalizeTimeSystemConfig(system.timeSystem);
   const actionCombat = normalizeActionCombatConfig(system.actionCombat);
+  const fieldCommand = normalizeFieldCommandConfig(system.fieldCommand);
   const playerFootprint = normalizeCharacterFootprint(system.playerFootprint);
   const genreLock = normalizeGenreLock(system.genreLock);
   const peopleChipLock = normalizePeopleChipLock(system.peopleChipLock);
@@ -377,6 +379,8 @@ export function normalizeSystemRecords(system: Partial<SystemRecords> & Pick<Sys
   if (menuTheme) records.menuTheme = menuTheme;
   // 대화창 스타일도 같은 계약 — 기본(glass)과 미등록 값은 저장하지 않는다.
   if (isDialogueStyleId(system.dialogueStyle) && system.dialogueStyle !== DEFAULT_DIALOGUE_STYLE_ID) records.dialogueStyle = system.dialogueStyle;
+  // 공용 초상화 화풍 — 기본(pixel-hd 144px 도트)은 저장하지 않고 명시적 smooth(256px 일러스트) 선택만 남긴다.
+  if (system.portraitStyle === "smooth") records.portraitStyle = "smooth";
   // 프로젝트 기본 대화 방식 — 기본(box)은 저장하지 않고 말풍선(balloon) 선택만 남긴다.
   if (system.dialogueContainer === "balloon") records.dialogueContainer = "balloon";
   // 조수가 입힌 UI 모습 한 벌의 id(project/uiLook.ts) — 목록에 없는 값은 버린다.
@@ -457,6 +461,7 @@ export function normalizeSystemRecords(system: Partial<SystemRecords> & Pick<Sys
   if (system.fieldGuides === "off" || system.fieldGuides === "arrows" || system.fieldGuides === "on") records.fieldGuides = system.fieldGuides;
   if (emotionCycle) records.emotionCycle = emotionCycle;
   if (actionCombat) records.actionCombat = actionCombat;
+  if (fieldCommand) records.fieldCommand = fieldCommand;
   if (Array.isArray(system.toolActions)) records.toolActions = system.toolActions;
   if (Array.isArray(system.craftRecipes)) records.craftRecipes = system.craftRecipes;
   if (Array.isArray(system.itemUpgrades)) records.itemUpgrades = system.itemUpgrades;
@@ -892,7 +897,11 @@ export function normalizeSkillRecord(record: Partial<SkillRecord> & Pick<SkillRe
       : {}),
     ...(() => {
       const actionSkill = normalizeActionSkillProfile(record.actionSkill);
-      return actionSkill ? { actionSkill } : {};
+      const fieldSkill = normalizeFieldSkillProfile(record.fieldSkill);
+      return {
+        ...(actionSkill ? { actionSkill } : {}),
+        ...(fieldSkill ? { fieldSkill } : {}),
+      };
     })(),
     // 연계기·범위기는 값이 있을 때만 남긴다 — 없는 옆 프로젝트는 바이트 그대로.
     ...(() => {

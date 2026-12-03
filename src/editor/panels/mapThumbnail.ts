@@ -4,11 +4,14 @@
 // 않고 맵 id 해시로 만든 대체 무늬를 남긴다. 캐시 키는 맵 내용 시그니처라서 타일을
 // 고치면 자동으로 다시 렌더된다. 캐시는 렌더된 캔버스를 그대로 들고 있는다 — data URL
 // 로 두면 재렌더마다 이미지 디코드를 기다려야 해서 행이 한 번 비어 보인다.
-import { drawMapTileLayer, loadTilesetImage } from "@/editor/mapTileDraw";
+import { drawMapTileLayers, loadTilesetImage } from "@/editor/mapTileDraw";
+import { drawMapTileLayer } from "@/editor/mapTileDrawCore";
+import { isMapGestureActive, waitForMapGestureIdle } from "@/editor/mapGestureState";
+import { isAiBackgroundActivityActive, onAiBackgroundActivityIdle } from "@/project/projectCommitLog";
 import { store } from "@/project/store";
 import type { GameMap, MapId, Project, TilesetDef } from "@/project/types";
 import { el } from "@/util/dom";
-import { yieldToTask } from "@/util/yieldToTask";
+import { yieldToIdleSlice, yieldToTask } from "@/util/yieldToTask";
 
 export const MAP_THUMB_WIDTH = 40;
 export const MAP_THUMB_HEIGHT = 30;
@@ -47,16 +50,45 @@ const STAGE_MAX_EDGE = 512;
 const CACHE_PIXEL_BUDGET = 4_000_000;
 /** Shared intermediate stage cache (content-only, independent of target thumbnail size). */
 const STAGE_CACHE_MAX = 16;
-/** Row chunk size for yielding on large maps so thumbnail rasterization never blocks input frames. */
-const STAGE_ROW_CHUNK = 16;
+/** Max rows per slice check so large-map thumbnail rasterization never produces Long Tasks. */
+const STAGE_ROW_CHUNK = 8;
+/** Max main-thread budget per slice (ms) before yielding to user input / browser frames. */
+const STAGE_SLICE_BUDGET_MS = 4;
 
 const renderedCache = new Map<string, HTMLCanvasElement>();
 const stageCache = new Map<string, HTMLCanvasElement>();
+const renderedMapIds = new Set<MapId>();
 const inFlightStages = new Map<string, Promise<HTMLCanvasElement | null>>();
+const stickyInFlightStages = new Set<string>();
 const mapContentHashes = new WeakMap<GameMap, number>();
 const pendingTestIdsByKey = new Map<string, Set<string>>();
+const pendingTimersByKey = new Map<string, number>();
+const pendingStartsByKey = new Map<string, () => void>();
+const pendingKeyByTestId = new Map<string, string>();
+const UPDATE_COALESCE_MS = 220;
+/** Longer trailing coalesce while AI background runs are actively emitting checkpoints. */
+const AI_UPDATE_COALESCE_MS = 900;
+let aiIdleFlushArmed = false;
 let active = 0;
 const waiting: (() => void)[] = [];
+
+function armAiIdleThumbnailFlush(): void {
+  if (aiIdleFlushArmed) return;
+  aiIdleFlushArmed = true;
+  onAiBackgroundActivityIdle(() => {
+    aiIdleFlushArmed = false;
+    if (pendingStartsByKey.size === 0) return;
+    for (const [key, start] of [...pendingStartsByKey]) {
+      const timer = pendingTimersByKey.get(key);
+      if (timer !== undefined && typeof window !== "undefined") {
+        window.clearTimeout(timer);
+        pendingTimersByKey.delete(key);
+      }
+      pendingStartsByKey.delete(key);
+      start();
+    }
+  });
+}
 
 export function createMapThumbnail(mapId: MapId, options: MapThumbnailOptions = {}): HTMLElement {
   const width = Math.max(1, Math.round(options.width ?? MAP_THUMB_WIDTH));
@@ -84,6 +116,7 @@ export function createMapThumbnail(mapId: MapId, options: MapThumbnailOptions = 
   canvas.dataset.thumbKey = key;
   const cached = renderedCache.get(key);
   if (cached) {
+    releasePendingTestId(testId, key);
     // 최근 쓴 것을 뒤로 보낸다(LRU) — 화면에 보이는 썸네일이 먼저 버려지지 않게.
     renderedCache.delete(key);
     renderedCache.set(key, cached);
@@ -93,18 +126,35 @@ export function createMapThumbnail(mapId: MapId, options: MapThumbnailOptions = 
 
   if (options.seedFrom && options.seedFrom.width > 0 && options.seedFrom.height > 0) blit(canvas, options.seedFrom, "pending");
   else paintFallback(canvas, mapId);
+  releasePendingTestId(testId, key);
+  pendingKeyByTestId.set(testId, key);
   const waitingTestIds = pendingTestIdsByKey.get(key);
   if (waitingTestIds) {
     // Another thumbnail with a different testId (e.g. a second agent viewing the same map) is already rendering this key; register so we also receive the completed blit.
     waitingTestIds.add(testId);
   } else {
     pendingTestIdsByKey.set(key, new Set([testId]));
-    // Let the editor canvas paint once before thumbnail rasterization starts. Canvas previews are
-    // intentionally asynchronous, but a resolved Promise still runs before the browser gets a
-    // paint opportunity and can make opening a large map feel frozen.
-    const start = (): void => { void paintFromMap(project, map, key, width, height); };
-    if (typeof window !== "undefined" && typeof window.setTimeout === "function") window.setTimeout(start, 0);
-    else start();
+    // Let the editor canvas paint once before thumbnail rasterization starts.
+    // When this map already has a rendered preview on screen, coalesce rapid edits/AI checkpoints
+    // (paint drags, back-to-back checkpoints) instead of rasterizing thousands of tiles per event.
+    const start = (): void => {
+      pendingTimersByKey.delete(key);
+      pendingStartsByKey.delete(key);
+      void paintFromMap(project, map, key, width, height);
+    };
+    if (typeof window !== "undefined" && typeof window.setTimeout === "function") {
+      const largeRendered = renderedMapIds.has(mapId) && map.width * map.height > 1024;
+      const aiActive = largeRendered && isAiBackgroundActivityActive();
+      const delay = aiActive ? AI_UPDATE_COALESCE_MS : largeRendered ? UPDATE_COALESCE_MS : 0;
+      const timer = window.setTimeout(start, delay);
+      pendingTimersByKey.set(key, timer);
+      if (aiActive) {
+        pendingStartsByKey.set(key, start);
+        armAiIdleThumbnailFlush();
+      }
+    } else {
+      start();
+    }
   }
   return canvas;
 }
@@ -173,6 +223,39 @@ function hashMapContent(map: GameMap): number {
   return hash;
 }
 
+function releasePendingTestId(testId: string, nextKey?: string): void {
+  const priorKey = pendingKeyByTestId.get(testId);
+  if (!priorKey || priorKey === nextKey) return;
+  pendingKeyByTestId.delete(testId);
+  const priorSet = pendingTestIdsByKey.get(priorKey);
+  priorSet?.delete(testId);
+  if (priorSet && priorSet.size === 0) {
+    pendingTestIdsByKey.delete(priorKey);
+    const priorTimer = pendingTimersByKey.get(priorKey);
+    if (priorTimer !== undefined && typeof window !== "undefined") {
+      window.clearTimeout(priorTimer);
+      pendingTimersByKey.delete(priorKey);
+    }
+    pendingStartsByKey.delete(priorKey);
+  }
+}
+
+function clearPendingKey(key: string): void {
+  const doneIds = pendingTestIdsByKey.get(key);
+  if (doneIds) {
+    for (const id of doneIds) {
+      if (pendingKeyByTestId.get(id) === key) pendingKeyByTestId.delete(id);
+    }
+  }
+  pendingTestIdsByKey.delete(key);
+  pendingStartsByKey.delete(key);
+  const timer = pendingTimersByKey.get(key);
+  if (timer !== undefined && typeof window !== "undefined") {
+    window.clearTimeout(timer);
+    pendingTimersByKey.delete(key);
+  }
+}
+
 async function paintFromMap(
   project: Project,
   map: GameMap,
@@ -187,19 +270,24 @@ async function paintFromMap(
     for (const id of testIds) targets.push(...liveCanvasesFor(id, key));
     return targets;
   };
+  const isSuperseded = (): boolean => {
+    const testIds = pendingTestIdsByKey.get(key);
+    if (!testIds || testIds.size === 0) return true;
+    const currentProject = store.getCurrent();
+    const currentMap = currentProject.maps[map.id];
+    if (!currentMap) return true;
+    if (currentMap === map) return false;
+    // Allow key-preserving clones (e.g. non-tile metadata/event edits via updateMap) to complete.
+    return thumbnailKey(map.id, currentMap, width, height, currentProject.tilesets[currentMap.tilesetId]) !== key;
+  };
   const tileset = project.tilesets[map.tilesetId];
-  if (!tileset) {
-    pendingTestIdsByKey.delete(key);
-    return;
-  }
-  // If every canvas waiting on this key has already been unmounted or superseded by a newer checkpoint, skip work.
-  if (liveTargets().length === 0) {
-    pendingTestIdsByKey.delete(key);
+  if (!tileset || isSuperseded()) {
+    clearPendingKey(key);
     return;
   }
   await acquire();
   try {
-    if (liveTargets().length === 0) return;
+    if (isSuperseded()) return;
     const stage = await renderStage(map, tileset, width, height);
     if (!stage) return;
     renderedCache.set(key, stage);
@@ -208,7 +296,7 @@ async function paintFromMap(
   } catch {
     // 대체 무늬가 이미 그려져 있다 — 목록 렌더가 썸네일 하나 때문에 멈추면 안 된다.
   } finally {
-    pendingTestIdsByKey.delete(key);
+    clearPendingKey(key);
     release();
   }
 }
@@ -222,6 +310,7 @@ export function renderSharedMapStage(
   map: GameMap,
   tileset: TilesetDef,
   maxEdge = STAGE_MAX_EDGE,
+  options?: { readonly abortIfSuperseded?: boolean },
 ): Promise<HTMLCanvasElement | null> {
   const stageMaxEdge = Math.max(STAGE_MAX_EDGE, maxEdge);
   const sKey = stageCacheKey(map, tileset, stageMaxEdge);
@@ -231,10 +320,24 @@ export function renderSharedMapStage(
     stageCache.set(sKey, cached);
     return Promise.resolve(cached);
   }
+  const abortIfSuperseded = options?.abortIfSuperseded === true;
+  if (!abortIfSuperseded) stickyInFlightStages.add(sKey);
   const existing = inFlightStages.get(sKey);
   if (existing) return existing;
 
-  const task = (async (): Promise<HTMLCanvasElement | null> => {
+  const isStageSuperseded = (): boolean => {
+    if (!abortIfSuperseded || stickyInFlightStages.has(sKey)) return false;
+    const currentProject = store.getCurrent();
+    const currentMap = currentProject.maps[map.id];
+    if (!currentMap) return true;
+    if (currentMap === map) return false;
+    const currentTileset = currentProject.tilesets[currentMap.tilesetId];
+    if (!currentTileset) return true;
+    return stageCacheKey(currentMap, currentTileset, stageMaxEdge) !== sKey;
+  };
+
+  let task!: Promise<HTMLCanvasElement | null>;
+  task = (async (): Promise<HTMLCanvasElement | null> => {
     const tile = map.tileSize || tileset.tileSize || 16;
     const pixelWidth = map.width * tile;
     const pixelHeight = map.height * tile;
@@ -257,19 +360,36 @@ export function renderSharedMapStage(
     fullContext.fillRect(0, 0, stageWidth, stageHeight);
 
     const shouldSlice = typeof window !== "undefined" && map.width * map.height > 1024;
-    for (const layer of ["lower", "upper"] as const) {
-      if (!shouldSlice) {
-        drawMapTileLayer(fullContext, image, map, tileset, layer, stageScale);
-        continue;
-      }
-      for (let start = 0; start < map.height; start += STAGE_ROW_CHUNK) {
-        const end = Math.min(map.height, start + STAGE_ROW_CHUNK);
-        drawMapTileLayer(fullContext, image, map, tileset, layer, stageScale, { start, end });
-        if (end < map.height || layer === "lower") await yieldToTask();
+    const rowChunk = tileset.count > 4096 ? 4 : STAGE_ROW_CHUNK;
+    if (!shouldSlice) {
+      drawMapTileLayers(fullContext, image, map, tileset, stageScale);
+    } else {
+      const now = (): number => (typeof performance !== "undefined" ? performance.now() : Date.now());
+      let sliceStart = now();
+      for (const layer of ["lower", "upper"] as const) {
+        for (let start = 0; start < map.height; start += rowChunk) {
+          if (isMapGestureActive()) {
+            await waitForMapGestureIdle(undefined, 900);
+            sliceStart = now();
+          }
+          // Abort superseded thumbnail snapshots mid-render unless a snapshot caller (e.g. inline minimap) still needs this stage.
+          if (isStageSuperseded()) {
+            if (inFlightStages.get(sKey) === task) inFlightStages.delete(sKey);
+            return null;
+          }
+          const end = Math.min(map.height, start + rowChunk);
+          drawMapTileLayer(fullContext, image, map, tileset, layer, stageScale, { start, end });
+          if ((end < map.height || layer === "lower") && now() - sliceStart >= STAGE_SLICE_BUDGET_MS) {
+            if (isAiBackgroundActivityActive()) await yieldToIdleSlice();
+            else await yieldToTask();
+            sliceStart = now();
+          }
+        }
       }
     }
 
     stageCache.set(sKey, full);
+    renderedMapIds.add(map.id);
     while (stageCache.size > STAGE_CACHE_MAX) {
       const oldest = stageCache.keys().next();
       if (oldest.done) break;
@@ -280,7 +400,10 @@ export function renderSharedMapStage(
 
   inFlightStages.set(sKey, task);
   const cleanup = (): void => {
-    if (inFlightStages.get(sKey) === task) inFlightStages.delete(sKey);
+    if (inFlightStages.get(sKey) === task) {
+      inFlightStages.delete(sKey);
+      stickyInFlightStages.delete(sKey);
+    }
   };
   // Attach resolving handlers so a rejected `task` does not create a second unhandled rejection.
   void task.then(cleanup, cleanup);
@@ -294,7 +417,7 @@ async function renderStage(
   targetHeight: number,
 ): Promise<HTMLCanvasElement | null> {
   const stageMaxEdge = Math.max(STAGE_MAX_EDGE, targetWidth * BACKING_SCALE, targetHeight * BACKING_SCALE);
-  const full = await renderSharedMapStage(map, tileset, stageMaxEdge);
+  const full = await renderSharedMapStage(map, tileset, stageMaxEdge, { abortIfSuperseded: true });
   if (!full || typeof document === "undefined") return null;
   const stageWidth = full.width;
   const stageHeight = full.height;
