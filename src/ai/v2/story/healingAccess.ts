@@ -41,9 +41,12 @@ export function startHealingItem(project: Project): string | undefined {
   const amount = (i: Project["database"]["items"][number]) => (i.hpRecovery?.flat ?? 0) + Math.floor(((i.hpRecovery?.percentMax ?? 0) / 100) * heroHp);
   const items = project.database.items.filter((i) => heals.has(i.id) && (i.price ?? 0) > 0 && (i.price ?? 0) <= 1000 && amount(i) > 0)
     .sort((a, b) => (a.price ?? 0) - (b.price ?? 0) || a.id.localeCompare(b.id));
+  const isPotion = (i: Project["database"]["items"][number]) =>
+    i.type === "medicine" && ((i.name ?? "").endsWith("약") || i.id.toLowerCase().includes("potion"));
+  const potions = items.filter(isPotion);
   const medicine = items.filter((i) => i.type === "medicine");
   const pick = (list: typeof items) => list.find((i) => amount(i) >= heroHp / 4) ?? [...list].sort((a, b) => amount(b) - amount(a) || (a.price ?? 0) - (b.price ?? 0))[0];
-  return (pick(medicine) ?? pick(items))?.id;
+  return (pick(potions) ?? pick(medicine) ?? pick(items))?.id;
 }
 
 /** 시작 자리에서 걸어 3~8칸, 둘레 한 칸에 이벤트가 없는 칸(가까운 순·결정적). */
@@ -361,7 +364,8 @@ function supplyGoods(project: Project): string[] {
   const actor = lead ? normalizeActorRecord(lead) : undefined;
   const heroHp = actor ? parameterValueAtLevel(actor.parameterCurves.maxHp, actor.initialLevel) : 500;
   const amount = (i: Project["database"]["items"][number]) => (i.hpRecovery?.flat ?? 0) + Math.floor(((i.hpRecovery?.percentMax ?? 0) / 100) * heroHp);
-  const pool = priced.filter((i) => heals.has(i.id) && amount(i) > 0);
+  const named = priced.filter((i) => heals.has(i.id) && amount(i) > 0 && ((i.name ?? "").endsWith("약") || i.id.toLowerCase().includes("potion")));
+  const pool = named.length ? named : priced.filter((i) => heals.has(i.id) && amount(i) > 0);
   // 싼 약 하나(최대 HP 10분의 1 이상) + 보스전에 쓸 큰 약 하나(4분의 1 이상)
   const small = pool.find((i) => amount(i) >= heroHp / 10) ?? pool[0];
   const big = pool.find((i) => amount(i) >= heroHp / 4 && i.id !== small?.id);

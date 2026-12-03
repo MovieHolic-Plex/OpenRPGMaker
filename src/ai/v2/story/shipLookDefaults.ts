@@ -240,6 +240,7 @@ export function fillEnemyHpLook(project: Project): string[] {
 // ── 파티 모습·얼굴 ───────────────────────────────────────────────────────
 
 const DEFAULT_QUERIES = ["청년", "젊은 여성", "청년 남성", "파란 머리 청년", "금발 머리 청년", "소녀"] as const;
+const GENERIC_CHIP_TOKENS: ReadonlySet<string> = new Set(["여성", "남성", "여자", "남자", "소녀", "소년", "청년", "노인", "아이"]);
 
 export interface ChipPick { readonly resourceId: string; readonly index: number; readonly label: string; readonly face?: string; readonly appearanceId?: string }
 
@@ -254,13 +255,15 @@ export function pickChip(
     || Object.values(project?.assets?.uploaded ?? {}).some((a) => a.kind === "charset"),
   );
   const trimmed = (text ?? "").trim();
-  const textTokens = trimmed
-    ? [trimmed, ...trimmed.split(" ").map((w) => w.trim()).filter((w) => w.length >= 2 && w !== trimmed)]
+  const rawTokens = trimmed
+    ? trimmed.split(" ").map((w) => w.trim()).filter((w) => w.length >= 2)
     : [];
+  const specificTokens = rawTokens.filter((w) => !GENERIC_CHIP_TOKENS.has(w));
+  const genericTokens = rawTokens.filter((w) => GENERIC_CHIP_TOKENS.has(w));
+  const textQueries = trimmed ? [...new Set([trimmed, ...specificTokens, ...genericTokens])] : [];
   const tryQueries = (queries: readonly string[], allowUploadedFallback: boolean): ChipPick | undefined => {
     for (const query of queries) {
       const matches = queryNpcGraphics(query, 20, overrides);
-      const bestScore = matches[0]?.score ?? 0;
       const uploadedPicks: (ChipPick | undefined)[] = [undefined, undefined];
       const bundledPicks: (ChipPick | undefined)[] = [undefined, undefined];
       for (const match of matches) {
@@ -271,8 +274,6 @@ export function pickChip(
         const isUploaded = !asset && (entry.spriteType === "uploaded" || project?.assets?.uploaded?.[entry.textureKey]?.kind === "charset");
         if (!asset && !isUploaded) continue;
         if (!allowUploadedFallback && match.score <= 0) continue;
-        // When matching explicit role text, do not let a lower-scoring uploaded pack override a better-matching bundled role.
-        if (!allowUploadedFallback && isUploaded && match.score < bestScore) continue;
         const resourceId = asset ? asset.id : entry.textureKey;
         const key = `${resourceId}#${entry.characterIndex}`;
         if (avoid.has(key)) continue;
@@ -301,8 +302,8 @@ export function pickChip(
     }
     return undefined;
   };
-  if (textTokens.length) {
-    const direct = tryQueries(textTokens, false);
+  if (textQueries.length) {
+    const direct = tryQueries(textQueries, false);
     if (direct) return direct;
   }
   return tryQueries(DEFAULT_QUERIES, true);
