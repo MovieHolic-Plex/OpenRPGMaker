@@ -30,7 +30,7 @@ export interface SnowNorthKit {
   readonly width: number;
   readonly height: number;
   readonly rows: readonly { readonly tiles: readonly number[]; readonly upperTiles?: readonly number[] }[];
-  readonly door?: { readonly dx: number; readonly w: number };
+  readonly door?: { readonly dx: number; readonly dy?: number; readonly w: number };
 }
 
 export interface SnowNorthPalette {
@@ -80,6 +80,9 @@ const BUILDING_NAME: Readonly<Record<string, string>> = {
   "sn-longhouse": "씨족 긴 집", "sn-meadhall": "벌꿀술 회관", "sn-stave-church": "통널 교회", "sn-sauna": "사우나", "sn-smokehouse": "훈제막",
   "sn-fishing-hut": "얼음 낚시 오두막", "sn-ice-house": "얼음집", "sn-watchtower": "망루", "sn-storehouse": "다리 창고", "sn-mill": "물레방아간",
   "sn-barn": "헛간", "sn-smithy": "대장간", "sn-palisade-gate": "목책 문", "sn-ice-cave": "얼음 동굴", "sn-frozen-falls": "얼어붙은 폭포",
+  "sn-bgen-viking-dragon-meadhall": "바이킹 용머리 대연회장", "sn-bgen-frost-beacon-watchkeep": "서리 봉화대 성채 망루",
+  "sn-bgen-hotspring-timber-lodge": "설산 온천 통나무 산장", "sn-bgen-jarl-ice-citadel": "북방 야를의 빙석 요새관",
+  "sn-bgen-pine-guild-courtyard": "설원 모피·광산 길드 중정",
 };
 /** 굴뚝·연기 창 칸 x(건물 왼쪽 기준) — 연기(sn-smoke 1×2)는 건물 맨 윗줄 바로 위 두 칸에 놓는다. */
 const SMOKE_X: Readonly<Record<string, number>> = {
@@ -291,18 +294,27 @@ class Board {
     }
     return n;
   }
-  /** 건물: 문 칸 = 맨 아랫줄 entrance, 접근칸 = 그 바로 아래(다진 눈 길로 칠하고 아래 두 칸 예약). */
+  /** 건물: 문 칸 = entrance(dy 또는 맨 아랫줄), 접근칸 = 그 바로 아래(중정 통로는 원화 타일 유지·path 용도, 남단 입구 밖 두 칸 다진 눈길·예약). */
   building(kitId: string, x: number, y: number, pathGround = "pack", under = "snow"): SnowNorthBuilding {
     const kit = this.pal.kit(kitId)!;
     // 건물 밑 땅은 눈밭(가장자리 모양 칸이 지붕 밑에 끼지 않게)
     for (let yy = y; yy < y + kit.height; yy++) for (let xx = x; xx < x + kit.width; xx++) if (this.in(xx, yy)) this.ground[this.k(xx, yy)] = under;
     this.stamp(kitId, x, y, "bld");
     const doors: SnowNorthCell[] = [], access: SnowNorthCell[] = [];
+    const doorDy = kit.door?.dy ?? kit.height - 1;
     if (kit.door) for (let i = 0; i < kit.door.w; i++) {
-      const d = { x: x + kit.door.dx + i, y: y + kit.height - 1 };
+      const d = { x: x + kit.door.dx + i, y: y + doorDy };
       doors.push(d); access.push({ x: d.x, y: d.y + 1 });
+      for (let py = y + doorDy + 1; py < y + kit.height; py++) {
+        if (this.in(d.x, py) && this.walk(d.x, py)) {
+          this.use[this.k(d.x, py)] = "path";
+          this.reserved[this.k(d.x, py)] = true;
+        }
+      }
+      const mouthY = y + kit.height;
+      this.paintCell(pathGround, d.x, mouthY, "path");
+      this.reserve({ x: d.x, y: mouthY, w: 1, h: 2 });
     }
-    for (const a of access) { this.paintCell(pathGround, a.x, a.y, "path"); this.reserve({ x: a.x, y: a.y, w: 1, h: 2 }); }
     const b = { name: BUILDING_NAME[kitId] ?? kitId, kit: kitId, rect: { x, y, w: kit.width, h: kit.height }, doors, access };
     this.buildings.push(b);
     // 지붕을 낮춰 맨 윗줄이 통째로 빈 키트(2026-11-12 지붕 높이): 연기는 빈 줄만큼 내려 지붕 바로 위에 놓고, 그 빈 줄은 예약한다(걷는 땅이지만 소품·길을 놓지 않는다).
@@ -317,7 +329,7 @@ class Board {
     if (top) this.reserve({ x, y, w: kit.width, h: top });
     return b;
   }
-  /** 건물을 놓을 수 있나(발자국 + 여백 1 + 문 앞 두 칸이 걷는 땅). */
+  /** 건물을 놓을 수 있나(발자국 + 여백 1 + 건물 남단 입구 밖 두 칸이 걷는 땅). */
   canBuild(kitId: string, x: number, y: number, allow: readonly Use[] = OPEN_USES): boolean {
     if (!this.has(kitId)) return false;
     const kit = this.pal.kit(kitId)!;
@@ -648,11 +660,20 @@ function composeVillage(b: Board, rng: () => number): SnowNorthCell {
   // 큰 길: 광장 아래 → 목책 문(2칸 폭) → 맵 남쪽 끝
   b.paint("pack", { x: gx + 1, y: plaza.y + plaza.h, w: 2, h: H - plaza.y - plaza.h }, "path");
   b.zone("마을 큰길", "목책 문에서 광장까지", { x: gx + 1, y: plaza.y + plaza.h, w: 2, h: H - plaza.y - plaza.h });
-  // 4) 회관(광장 북쪽, 문이 광장으로)
-  const hall = pick(rng, ["sn-meadhall", "sn-longhouse"]);
-  const hs = b.kitSize(hall);
-  const hx = Math.floor(W / 2) - Math.floor(hs.w / 2), hy = plaza.y - hs.h;
-  if (hy >= iy0 - 1 && b.canBuild(hall, hx, hy, [...OPEN_USES, "forest"])) b.building(hall, hx, hy);
+  // 4) 회관(광장 북쪽, 문이 광장으로 — bgen 용머리 대연회장·빙석 요새관 우선, 좁으면 기존 회관 폴백)
+  const hallPool = [
+    ...shuffle(rng, ["sn-bgen-viking-dragon-meadhall", "sn-bgen-jarl-ice-citadel"]),
+    ...shuffle(rng, ["sn-meadhall", "sn-longhouse"]),
+  ];
+  for (const hall of hallPool) {
+    if (!b.has(hall)) continue;
+    const hs = b.kitSize(hall);
+    const hx = Math.floor(W / 2) - Math.floor(hs.w / 2), hy = plaza.y - hs.h;
+    if (hy >= 1 && b.canBuild(hall, hx, hy, [...OPEN_USES, "forest"])) {
+      b.building(hall, hx, hy);
+      break;
+    }
+  }
   // 5) 집: 광장 서쪽·동쪽 줄 + 남쪽 마당 줄
   const homes = shuffle(rng, ["sn-cabin-s", "sn-cabin-m", "sn-cabin-l", "sn-cabin-turf", "sn-cabin-m", "sn-cabin-s"]);
   const specials = shuffle(rng, ["sn-smithy", "sn-storehouse", "sn-sauna", "sn-smokehouse"]);
@@ -900,14 +921,28 @@ function composeMarket(b: Board, rng: () => number): SnowNorthCell {
   const { W, H } = b;
   const fh = 4;
   for (let x = 0; x < W; x++) { const e = fh + Math.round((vnoise(x, 0, 5, b.seed + 3) - 0.5) * 2); for (let y = 0; y <= e; y++) b.use[b.k(x, y)] = "forest"; }
-  // 북쪽 건물 줄: 회관 가운데 + 창고·대장간·선술집 대신 큰 집
+  // 북쪽 건물 줄: 회관/길드 중정 가운데 + 창고·대장간
   const row = ["sn-storehouse", "sn-meadhall", "sn-smithy"];
   const mid = Math.floor(W / 2);
-  const hs = b.kitSize("sn-meadhall");
-  const by = fh + 2;
-  const mx = mid - Math.floor(hs.w / 2);
-  b.building("sn-meadhall", mx, by);
-  const baseY = by + hs.h - 1;
+  let placedMarketHall: SnowNorthBuilding | null = null;
+  for (const hId of ["sn-bgen-pine-guild-courtyard", "sn-bgen-hotspring-timber-lodge", "sn-meadhall"]) {
+    if (!b.has(hId)) continue;
+    const hs = b.kitSize(hId);
+    const targetBaseY = fh + 2 + b.kitSize("sn-meadhall").h - 1;
+    const hy = Math.max(1, targetBaseY - hs.h + 1);
+    const mx = mid - Math.floor(hs.w / 2);
+    if (b.canBuild(hId, mx, hy, [...OPEN_USES, "forest"])) {
+      placedMarketHall = b.building(hId, mx, hy);
+      break;
+    }
+  }
+  if (!placedMarketHall) {
+    const hs = b.kitSize("sn-meadhall");
+    placedMarketHall = b.building("sn-meadhall", mid - Math.floor(hs.w / 2), fh + 2);
+  }
+  const hs = { w: placedMarketHall.rect.w, h: placedMarketHall.rect.h };
+  const mx = placedMarketHall.rect.x;
+  const baseY = placedMarketHall.rect.y + placedMarketHall.rect.h - 1;
   for (const [id, side] of [[row[0]!, -1], [row[2]!, 1]] as [string, number][]) {
     const s = b.kitSize(id); const y = baseY - s.h + 1;
     const xs = side < 0 ? XS(2, mx - s.w - 2).reverse() : XS(mx + hs.w + 2, W - s.w - 2);
@@ -1130,10 +1165,16 @@ export function snowNorthPaletteFromTileset(def: {
   const autos = new Map((def.autotileGroups ?? []).map((g) => [g.id, g] as const));
   const kits = new Map<string, SnowNorthKit>();
   for (const raw of def.structureKits ?? []) {
-    const k = raw as { id: string; width: number; height: number; rows: SnowNorthKit["rows"]; parts?: { kind: string; dx: number; w: number }[] };
+    const k = raw as { id: string; width: number; height: number; rows: SnowNorthKit["rows"]; parts?: { kind: string; dx: number; dy?: number; w: number }[] };
     if (!k?.id || !Array.isArray(k.rows)) continue;
     const part = k.parts?.find((p) => p.kind === "entrance");
-    kits.set(k.id, { id: k.id, width: k.width, height: k.height, rows: k.rows, door: part ? { dx: part.dx, w: part.w } : undefined });
+    kits.set(k.id, {
+      id: k.id,
+      width: k.width,
+      height: k.height,
+      rows: k.rows,
+      door: part ? { dx: part.dx, ...(typeof part.dy === "number" ? { dy: part.dy } : {}), w: part.w } : undefined,
+    });
   }
   const pass = def.passability ?? [], meta = def.tileMeta ?? [];
   const ok = (t: number) => t >= 0 && !!pass[t]?.up;

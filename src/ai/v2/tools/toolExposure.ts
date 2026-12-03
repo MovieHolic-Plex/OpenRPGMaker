@@ -233,8 +233,8 @@ export const loadedSchema = (tool: PiToolShape): string => `- ${tool.name}: ${to
 /** 버들항 칩셋으로만 짓는 도구 — 구성기 세계의 게임에는 싣지 않는다. */
 const BEODEUL_ONLY_TOOLS: ReadonlySet<string> = new Set(["author_forest_route"]);
 
-/** 작은 일의 처음 싣는 도구 글자 상한 — load_tools 설명(약 6.5천 자)을 더해 4만 자 안에 든다. */
-const SMALL_TOOL_CHARS = 32_500;
+/** 작은 일의 처음 싣는 도구 글자 상한 — load_tools 설명(약 6.5천 자)을 더해 4만 자 안에 든다(#5503 확률 명령 스키마 +250자 반영). */
+const SMALL_TOOL_CHARS = 32_750;
 const FAST_REGION_TOOL_CHARS = 72_000;
 const REGION_RECIPE_UP_FRONT: readonly string[] = [
   "build_region_place", "create_transfer_pair", "set_shop_stock", "build_hand_interior_room", "list_spatial_designs", "stamp_object",

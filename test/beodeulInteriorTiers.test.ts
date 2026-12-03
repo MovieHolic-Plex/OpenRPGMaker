@@ -253,7 +253,7 @@ describe("단은 문이 달린 집 킷이 정한다", () => {
     expect(fits(kindOf("inn").building!)).toEqual(expect.arrayContaining(["bd-house-inn", "bd-house-mk-inn", "bd-bld-ref-tavern-a", "bd-bld-ref-tavern-b"]));
     expect(fits(kindOf("hall").building!)).toEqual(expect.arrayContaining(["bd-bld-ref-guildhall-a", "bd-house-mk-town-hall", "bd-house-mk-great-hall"]));
     expect(fits(kindOf("church").building!)).toEqual(expect.arrayContaining(["bd-house-cathedral", "bd-house-mk-chapel"]));
-    expect(fits(kindOf("castle").building!)).toEqual(["bd-bld-ref-gatehall-a", "bd-bld-ref-keep-a"]);
+    expect(fits(kindOf("castle").building!)).toEqual(expect.arrayContaining(["bd-bld-ref-gatehall-a", "bd-bld-ref-keep-a", "bd-bgen-harbour-bastion-citadel", "bd-bgen-royal-terrace-palace"]));
     expect(fits(kindOf("church").building!)).toContain("bd-bld-ref-cathedral-a");
     // 살림집 킷은 어느 주문에도 맞지 않는다(쓰임이 적히지 않았다)
     for (const need of ["inn", "hall", "church", "castle"].map((id) => kindOf(id).building!)) expect(kitServesBuilding(kit("bd-house-h101_0"), need)).toBe(false);

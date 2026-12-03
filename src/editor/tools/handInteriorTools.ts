@@ -23,7 +23,7 @@ import { createWizardingWorldTileset, ensureWizardingWorldTileset } from "@/proj
 import { createModernCityTileset, ensureModernCityTileset } from "@/project/defaults/modernCity";
 import { createModernCampusTileset, ensureModernCampusTileset } from "@/project/defaults/modernCampus";
 import { createGothicManorTileset, ensureGothicManorTileset } from "@/project/defaults/gothicManor";
-import { kitHandObjects } from "@/project/roomKit";
+import { indoorKitHandObjects } from "@/project/roomKit";
 import { passabilityOf } from "@/project/collision";
 import { readMap, readTileset } from "@/project/lazyTilesetRead";
 import { isEntranceArt } from "@/ai/v2/place/entrances";
@@ -206,9 +206,9 @@ function specFor(project: Project, tilesetId: string): HandInteriorSpec {
   // 프로젝트에 아직 마법 학교 칩셋이 없으면(짓기 전 목록 보기) 번들 정의의 조립 부품을 읽는다.
   const tileset = readTileset(project.tilesets, tilesetId) ?? (tilesetId === WIZARDING_INTERIOR_TILESET_ID ? (bundledWizarding ??= createWizardingWorldTileset()) : undefined);
   const base = roomSpecOf(tileset) ?? HAND_INTERIOR_SPECS[tilesetId]!;
-  const kits = Object.keys(base.objects).length ? {} : kitHandObjects(tileset);
+  const kits = indoorKitHandObjects(tileset, base.objects);
   const workshop = workshopHandObjects(tileset);
-  return Object.keys(kits).length || Object.keys(workshop).length ? { ...base, objects: { ...base.objects, ...kits, ...workshop } as HandInteriorSpec["objects"] } : base;
+  return Object.keys(kits).length || Object.keys(workshop).length ? { ...base, objects: { ...kits, ...base.objects, ...workshop } as HandInteriorSpec["objects"] } : base;
 }
 const PAIR = { type: "object", properties: { a: { type: "string" }, b: { type: "string" } }, required: ["a", "b"], additionalProperties: false } as const;
 const XY = { type: "object", properties: { x: { type: "integer" }, y: { type: "integer" } }, required: ["x", "y"], additionalProperties: false } as const;

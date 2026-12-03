@@ -151,6 +151,11 @@ const PUDDLE_DECALS = [
 ] as const;
 
 const UNIQUE_HERO_BUILDINGS = new Set<string>([
+  "cp-bgen-megacorp-arcology-spire",
+  "cp-bgen-kowloon-skybridge-hab",
+  "cp-bgen-nightmarket-tech-arcade",
+  "cp-bgen-trauma-ripperdoc-clinic",
+  "cp-bgen-syndicate-club-courtyard",
   "cp-v1-bld-26",
   "cp-v1-bld-27",
   "cp-v1-bld-28",
@@ -427,7 +432,7 @@ class Board {
       this.stampRaw(kit.id, x, y, "building");
       for (const a of access) {
         const southY = Math.max(walkSpineY, y + kit.height);
-        for (let py = a.y; py <= Math.min(this.H - 2, southY); py++) {
+        for (let py = Math.max(a.y, y + kit.height); py <= Math.min(this.H - 2, southY); py++) {
           this.paintCell(a.x, py, walkMat);
         }
         this.reserve({ x: a.x, y: a.y, w: 1, h: Math.min(this.H - 1, southY) - a.y + 1 });
@@ -485,6 +490,11 @@ class Board {
         const adjB = b === prevKitId ? 10 : 0;
         const cntA = (this.usedBuildingCounts.get(a) ?? 0) + adjA;
         const cntB = (this.usedBuildingCounts.get(b) ?? 0) + adjB;
+        if (cntA === 0 && cntB === 0) {
+          const bgenA = a.includes("-bgen-") ? 0 : 1;
+          const bgenB = b.includes("-bgen-") ? 0 : 1;
+          if (bgenA !== bgenB) return bgenA - bgenB;
+        }
         return cntA - cntB;
       });
       const placed = this.placeBuildingFlush(cands, curX, frontApronY, walkSpineY, walkMat, true);
@@ -1071,9 +1081,9 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
     b.roadCorridor(2, s3WalkY, quayX + 2, s3WalkY, 1, "sidewalk", 1);
 
     const kPools = [
-      ["cp-v1-bld-11", "cp-v1-bld-14", "cp-v1-bld-08", "cp-v1-bld-01"],
-      ["cp-v1-bld-18", "cp-v1-bld-06", "cp-v1-bld-02", "cp-v1-bld-04"],
-      ["cp-v1-bld-12", "cp-v1-bld-03", "cp-v1-bld-01", "cp-v1-bld-07"],
+      ["cp-bgen-kowloon-skybridge-hab", "cp-v1-bld-11", "cp-v1-bld-14", "cp-v1-bld-08", "cp-v1-bld-01"],
+      ["cp-bgen-trauma-ripperdoc-clinic", "cp-v1-bld-18", "cp-v1-bld-06", "cp-v1-bld-02", "cp-v1-bld-04"],
+      ["cp-bgen-syndicate-club-courtyard", "cp-v1-bld-12", "cp-v1-bld-03", "cp-v1-bld-01", "cp-v1-bld-07"],
     ];
     for (const [tierIdx, fy, wy] of [[0, t1Y, s1WalkY], [1, t2Y, s2WalkY], [2, t3Y, s3WalkY]] as const) {
       const mat: GroundMat = tierIdx === 1 ? "alley" : "sidewalk";
@@ -1145,7 +1155,7 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
     b.decorateStreetHardwareAndReflections(8, 16, ["sidewalk", "alley", "catwalk", "tarmac"]);
   } else if (style === "neon_avenue") {
     // ── 3-Tier Kabukicho / Akihabara Neon Canyon + Storefront Clusters + Crosswalks + Overhead Banners ──
-    const t1Y = H >= 40 ? 8 : 7;
+    const t1Y = H >= 40 ? 9 : 7;
     const s1WalkY = t1Y + 2;
     const t2Y = Math.min(H - 16, t1Y + 12);
     const s2WalkY = t2Y + 2;
@@ -1171,9 +1181,9 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
     b.paint({ x: 2, y: t3Y + 2, w: W - 4, h: 4 }, "tarmac");
     b.roadCorridor(2, s3WalkY, W - 3, s3WalkY, 1, "tarmac", 1);
 
-    b.packBlockRow([["cp-v1-bld-12", "cp-v1-bld-13", "cp-v1-bld-16"]], SHOP_INFILL, 2, cx - 4, t1Y, s1WalkY, "sidewalk", [0, 1]);
+    b.packBlockRow([["cp-bgen-nightmarket-tech-arcade", "cp-v1-bld-12", "cp-v1-bld-13", "cp-v1-bld-16"]], SHOP_INFILL, 2, cx - 4, t1Y, s1WalkY, "sidewalk", [0, 1]);
     b.packBlockRow(
-      [["cp-v1-bld-34", "cp-v1-bld-16"], ["cp-v1-bld-10", "cp-v1-bld-07", "cp-v1-bld-03"]],
+      [["cp-bgen-trauma-ripperdoc-clinic", "cp-v1-bld-34", "cp-v1-bld-16"], ["cp-v1-bld-10", "cp-v1-bld-07", "cp-v1-bld-03"]],
       SHOP_INFILL,
       cx + 3,
       W - 3,
@@ -1183,9 +1193,9 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
       [0, 1],
     );
 
-    b.packBlockRow([["cp-v1-bld-21", "cp-v1-bld-11", "cp-v1-bld-09"]], SHOP_INFILL, 2, westAlleyX - 2, t2Y, s2WalkY, "sidewalk", [0]);
-    b.packBlockRow([["cp-v1-bld-10", "cp-v1-bld-03", "cp-v1-bld-05"]], SHOP_INFILL, westAlleyX + 2, cx - 4, t2Y, s2WalkY, "sidewalk", [0]);
-    b.packBlockRow([["cp-v1-bld-19", "cp-v1-bld-12", "cp-v1-bld-07"]], SHOP_INFILL, cx + 3, eastAlleyX - 2, t2Y, s2WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-bgen-syndicate-club-courtyard", "cp-v1-bld-21", "cp-v1-bld-11", "cp-v1-bld-09"]], SHOP_INFILL, 2, westAlleyX - 2, t2Y, s2WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-bgen-trauma-ripperdoc-clinic", "cp-v1-bld-10", "cp-v1-bld-03", "cp-v1-bld-05"]], SHOP_INFILL, westAlleyX + 2, cx - 4, t2Y, s2WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-bgen-nightmarket-tech-arcade", "cp-v1-bld-19", "cp-v1-bld-12", "cp-v1-bld-07"]], SHOP_INFILL, cx + 3, eastAlleyX - 2, t2Y, s2WalkY, "sidewalk", [0]);
     b.packBlockRow([["cp-v1-bld-20", "cp-v1-bld-09", "cp-v1-bld-05"]], SHOP_INFILL, eastAlleyX + 2, W - 3, t2Y, s2WalkY, "sidewalk", [0]);
 
     b.packBlockRow([["cp-v1-bld-14", "cp-v1-bld-21", "cp-v1-bld-03"]], SHOP_INFILL, 2, westAlleyX - 2, t3Y, s3WalkY, "sidewalk", [0]);
@@ -1321,8 +1331,8 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
       [0, 1],
     );
 
-    b.packBlockRow([["cp-v1-bld-11", "cp-v1-bld-01", "cp-v1-bld-04"]], SHOP_INFILL, 7, cx - courtHalf - 1, t2Y, s2WalkY, "plaza", [0]);
-    b.packBlockRow([["cp-v1-bld-14", "cp-v1-bld-03", "cp-v1-bld-05"]], SHOP_INFILL, cx + courtHalf + 1, W - 8, t2Y, s2WalkY, "plaza", [0]);
+    b.packBlockRow([["cp-bgen-nightmarket-tech-arcade", "cp-v1-bld-11", "cp-v1-bld-01", "cp-v1-bld-04"]], SHOP_INFILL, 7, cx - courtHalf - 1, t2Y, s2WalkY, "plaza", [0]);
+    b.packBlockRow([["cp-bgen-syndicate-club-courtyard", "cp-v1-bld-14", "cp-v1-bld-03", "cp-v1-bld-05"]], SHOP_INFILL, cx + courtHalf + 1, W - 8, t2Y, s2WalkY, "plaza", [0]);
 
     b.packBlockRow([["cp-v1-bld-21", "cp-v1-bld-19", "cp-v1-bld-09"]], SHOP_INFILL, 7, cx - 3, t3Y, s3WalkY, "plaza", [0, 1]);
     b.packBlockRow(
@@ -1445,8 +1455,8 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
     b.packBlockRow([["cp-v1-bld-42", "cp-v1-bld-06"]], DOCK_INFILL, cx + 3, eastBrX - 2, t1Y, s1WalkY, "sidewalk", [0]);
     b.packBlockRow([["cp-v1-bld-36", "cp-v1-bld-02"]], DOCK_INFILL, eastBrX + 2, W - 3, t1Y, s1WalkY, "sidewalk", [0]);
 
-    b.packBlockRow([["cp-v1-bld-18", "cp-v1-bld-06"]], DOCK_INFILL, 2, westBrX - 2, t2Y, s2WalkY, "sidewalk", [0]);
-    b.packBlockRow([["cp-v1-bld-30", "cp-v1-bld-08"]], DOCK_INFILL, westBrX + 2, cx - 4, t2Y, s2WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-bgen-kowloon-skybridge-hab", "cp-v1-bld-18", "cp-v1-bld-06"]], DOCK_INFILL, 2, westBrX - 2, t2Y, s2WalkY, "sidewalk", [0]);
+    b.packBlockRow([["cp-bgen-trauma-ripperdoc-clinic", "cp-v1-bld-30", "cp-v1-bld-08"]], DOCK_INFILL, westBrX + 2, cx - 4, t2Y, s2WalkY, "sidewalk", [0]);
     b.packBlockRow([["cp-v1-bld-20", "cp-v1-bld-10"]], DOCK_INFILL, cx + 3, eastBrX - 2, t2Y, s2WalkY, "sidewalk", [0]);
     b.packBlockRow([["cp-v1-bld-22", "cp-v1-bld-06"]], DOCK_INFILL, eastBrX + 2, W - 3, t2Y, s2WalkY, "sidewalk", [0]);
 
@@ -1512,9 +1522,9 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
     b.decorateStreetHardwareAndReflections(8, 15, ["sidewalk", "tarmac", "catwalk"]);
   } else if (style === "megacorp_plaza") {
     // ── 3-Tier Monumental Corporate Citadel + Drone Docks, Security Checkpoints, Holo Ribbons & Concourse ──
-    const t1Y = H >= 42 ? 10 : 9;
+    const t1Y = H >= 42 ? 12 : 9;
     const s1WalkY = t1Y + 2;
-    const t2Y = Math.min(H - 16, t1Y + 12);
+    const t2Y = Math.min(H - 15, t1Y + 12);
     const s2WalkY = t2Y + 2;
     const t3Y = H - 7;
     const s3WalkY = t3Y + 2;
@@ -1531,15 +1541,17 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
 
     const CORP_INFILL = ["cp-v1-bld-35", "cp-v1-bld-31", "cp-v1-bld-10", "cp-v1-bld-07", "cp-v1-bld-09", "cp-v1-bld-39"];
 
-    const hqId = seed % 2 === 0 ? "cp-v1-bld-32" : "cp-v1-bld-33";
+    const hqId = H >= 42 && pal.kit("cp-bgen-megacorp-arcology-spire")
+      ? "cp-bgen-megacorp-arcology-spire"
+      : (seed % 2 === 0 ? "cp-v1-bld-32" : "cp-v1-bld-33");
     const hqW = pal.kit(hqId)?.width ?? 10;
     const hqX = cx - Math.floor(hqW / 2);
     b.placeBuildingFlush([hqId, "cp-v1-bld-37", "cp-v1-bld-23"], hqX, t1Y, s1WalkY, "plaza", true);
     b.packBlockRow([["cp-v1-bld-31", "cp-v1-bld-37", "cp-v1-bld-23"]], CORP_INFILL, 2, hqX - 1, t1Y, s1WalkY, "plaza", [1, 0]);
     b.packBlockRow([["cp-v1-bld-34", "cp-v1-bld-42", "cp-v1-bld-29"]], CORP_INFILL, hqX + hqW + 1, W - 3, t1Y, s1WalkY, "plaza", [0, 1]);
 
-    b.packBlockRow([["cp-v1-bld-27", "cp-v1-bld-29", "cp-v1-bld-35"]], CORP_INFILL, 2, cx - courtHalf - 1, t2Y, s2WalkY, "plaza", [0, 1]);
-    b.packBlockRow([["cp-v1-bld-23", "cp-v1-bld-24", "cp-v1-bld-42"]], CORP_INFILL, cx + courtHalf + 1, W - 3, t2Y, s2WalkY, "plaza", [0, 1]);
+    b.packBlockRow([["cp-bgen-megacorp-arcology-spire", "cp-v1-bld-27", "cp-v1-bld-29", "cp-v1-bld-35"]], CORP_INFILL, 2, cx - courtHalf - 1, t2Y, s2WalkY, "plaza", [0, 1]);
+    b.packBlockRow([["cp-bgen-trauma-ripperdoc-clinic", "cp-v1-bld-23", "cp-v1-bld-24", "cp-v1-bld-42"]], CORP_INFILL, cx + courtHalf + 1, W - 3, t2Y, s2WalkY, "plaza", [0, 1]);
 
     b.packBlockRow(
       [["cp-v1-bld-17", "cp-v1-bld-37", "cp-v1-bld-29"], ["cp-v1-bld-subway-neon-entrance", "cp-v1-bld-10"]],
@@ -1638,8 +1650,8 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
     b.packBlockRow([["cp-v1-bld-16", "cp-v1-bld-40", "cp-v1-bld-39"]], MALL_INFILL, 2, atriumX - 1, t1Y, s1WalkY, "plaza", [0, 1]);
     b.packBlockRow([["cp-v1-bld-12", "cp-v1-bld-40", "cp-v1-bld-39"]], MALL_INFILL, atriumX + atriumW + 1, W - 3, t1Y, s1WalkY, "plaza", [1, 0]);
 
-    b.packBlockRow([["cp-v1-bld-40", "cp-v1-bld-39", "cp-v1-bld-05"]], MALL_INFILL, 2, westPromX - 2, t2Y, s2WalkY, "plaza", [0]);
-    b.packBlockRow([["cp-v1-bld-39", "cp-v1-bld-03", "cp-v1-bld-01"]], MALL_INFILL, westPromX + 2, cx - 4, t2Y, s2WalkY, "plaza", [0]);
+    b.packBlockRow([["cp-bgen-nightmarket-tech-arcade", "cp-v1-bld-40", "cp-v1-bld-39", "cp-v1-bld-05"]], MALL_INFILL, 2, westPromX - 2, t2Y, s2WalkY, "plaza", [0]);
+    b.packBlockRow([["cp-bgen-syndicate-club-courtyard", "cp-v1-bld-39", "cp-v1-bld-03", "cp-v1-bld-01"]], MALL_INFILL, westPromX + 2, cx - 4, t2Y, s2WalkY, "plaza", [0]);
     b.packBlockRow([["cp-v1-bld-39", "cp-v1-bld-09", "cp-v1-bld-01"]], MALL_INFILL, cx + 3, eastPromX - 2, t2Y, s2WalkY, "plaza", [0]);
     b.packBlockRow([["cp-v1-bld-40", "cp-v1-bld-10", "cp-v1-bld-05"]], MALL_INFILL, eastPromX + 2, W - 3, t2Y, s2WalkY, "plaza", [0]);
 

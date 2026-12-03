@@ -27,6 +27,7 @@ export const TURN_WORLDS = [
   "beodeul", "snow_north", "desert_east", "pirate_isles", "sky_island",
   "steampunk_city", "prehistoric", "sengoku_edo", "sf_station", "cyberpunk_city",
   "wasteland", "wizarding_world", "gothic_manor", "joseon_baram", "murim_wuxia",
+  "farm_valley", "hunter_gate", "occult_zombie",
   "none",
 ] as const;
 export type TurnWorld = typeof TURN_WORLDS[number];
@@ -70,7 +71,7 @@ export const TURN_DECLARATION_SCHEMA = {
     world: {
       type: "string",
       enum: [...TURN_WORLDS],
-      description: "when scope is wholeGame on a new project: pick the world chipset that matches the request's setting — beodeul (medieval countryside/fantasy) · snow_north (snowy north) · desert_east (Arabian desert/oasis/palace) · pirate_isles (tropical pirate islands) · sky_island (floating sky islands) · steampunk_city (Victorian brass/clocktower/steam/gears) · prehistoric (primeval/dinosaur) · sengoku_edo (Edo Japan) · sf_station (space station/moon) · cyberpunk_city (neon cyberpunk) · wasteland (post-apocalyptic ruins) · wizarding_world (magic school/castle/clocktower/dorm) · gothic_manor (haunted gothic manor/crypt) · joseon_baram (Joseon Korea) · murim_wuxia (wuxia martial world) · none (modern Korean/Japanese city, school, hospital, custom interior or unique setting that should NOT be forced into a preset world). Omit ONLY when the request has no specific setting and any world works.",
+      description: "when scope is wholeGame on a new project: pick the world chipset that matches the request's setting — beodeul (medieval countryside/fantasy) · snow_north (snowy north) · desert_east (Arabian desert/oasis/palace) · pirate_isles (tropical pirate islands) · sky_island (floating sky islands) · steampunk_city (Victorian brass/clocktower/steam/gears) · prehistoric (primeval/dinosaur) · sengoku_edo (Edo Japan) · sf_station (space station/moon) · cyberpunk_city (neon cyberpunk) · wasteland (post-apocalyptic ruins) · wizarding_world (magic school/castle/clocktower/dorm) · gothic_manor (haunted gothic manor/crypt) · joseon_baram (Joseon Korea) · murim_wuxia (wuxia martial world) · farm_valley (pastoral farm/ranch/orchard/festival valley) · hunter_gate (modern dungeon-gate hunter guild/bunker) · occult_zombie (quarantined zombie/occult outbreak district/shrine/hospital) · none (modern Korean/Japanese city, school, hospital, custom interior or unique setting that should NOT be forced into a preset world). Omit ONLY when the request has no specific setting and any world works.",
     },
     hero: { type: "object", properties: { gender: { type: "string", enum: [...HERO_GENDERS] }, age: { type: "string", enum: [...HERO_AGES] } }, description: "the player hero's look when the request says who the hero is (a girl → female child; a heroine → female young; an old man → male old)" },
     jobs: { type: "array", items: { type: "string", enum: [...TURN_JOBS] }, description: "small-job shape: people = place new people · logic = conditions, dialogue or events · move = move or remove existing things · sell = buying and selling" },

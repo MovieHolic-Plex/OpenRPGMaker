@@ -22,7 +22,7 @@ export interface CampusKit {
   readonly height: number;
   readonly rows: readonly { readonly tiles: readonly number[]; readonly upperTiles?: readonly number[] }[];
   /** 출입구 부품(가로 문 칸) — 없으면 문 없는 소품. */
-  readonly door?: { readonly dx: number; readonly w: number };
+  readonly door?: { readonly dx: number; readonly dy?: number; readonly w: number };
 }
 
 export interface CampusPalette {
@@ -69,6 +69,15 @@ export interface CampusResult {
 export const CAMPUS_MIN_SIZE: Readonly<Record<CampusStyle, { w: number; h: number }>> = { school: { w: 48, h: 36 }, university: { w: 52, h: 40 } };
 
 const BUILDING_NAME: Readonly<Record<string, string>> = {
+  "ca-bgen-university-founders-hall": "본관 시계탑 석조전",
+  "ca-bgen-science-library-skybridge": "중앙도서관·이공학관",
+  "ca-bgen-student-union-canopy": "학생회관·대강당",
+  "ca-bgen-quadrangle-dorm-cloister": "기숙사 중정 하우스",
+  "ca-bgen-observatory-bell-wing": "천문대·인문관 종탑동",
+  "ca-bgen-amphitheater-lecture-terrace": "노천극장·법학전문관",
+  "mc-ogv2-bld-kr-highschool": "본관",
+  "mc-ogv2-bld-kr-science-wing": "과학실험관 별관",
+  "mc-ogv2-bld-kr-art-music-hall": "예체능 실기관",
   "mc-bld-school-12": "본관", "mc-bld-school-8": "본관", "mc-bld-school-annex": "별관", "mc-bld-school-6": "별관", "mc-bld-cafeteria": "급식동",
   "mc-bld-gym": "체육관", "mc-bld-gym-green": "강당", "mc-bld-hall-12": "대강의동", "mc-bld-hall-9": "강의동", "mc-bld-hall-7": "학과동", "mc-bld-hall-6": "학과동",
   "mc-bld-library": "도서관", "mc-bld-admin": "대학 본부", "mc-bld-union": "학생회관", "mc-bld-lab": "연구동", "mc-bld-dorm-7": "기숙사", "mc-bld-dorm-5": "기숙사", "mc-bld-dorm-flat": "기숙사",
@@ -184,11 +193,12 @@ class Board {
       }
       this.tracker.refreshLast();
     }
-    const d = kit.door ?? { dx: Math.floor(kit.width / 2) - 1, w: 2 };
-    const doors = Array.from({ length: d.w }, (_, i) => ({ x: x + d.dx + i, y: y + kit.height - 1 }));
+    const d = kit.door ?? { dx: Math.floor(kit.width / 2) - 1, dy: kit.height - 1, w: 2 };
+    const doorDy = d.dy ?? kit.height - 1;
+    const doors = Array.from({ length: d.w }, (_, i) => ({ x: x + d.dx + i, y: y + doorDy }));
     const access = doors.map((c) => ({ x: c.x, y: c.y + 1 }));
-    // 접근칸과 그 아래 한 칸은 비운다(소품·나무 금지)
-    for (const a of access) { this.reserve({ x: a.x, y: a.y, w: 1, h: 2 }); }
+    // 접근칸에서 건물 남쪽 끝 아래 한 칸까지 비운다(소품·나무 금지)
+    for (const a of access) { this.reserve({ x: a.x, y: a.y, w: 1, h: Math.max(2, y + kit.height - a.y + 2) }); }
     const b = { name: BUILDING_NAME[kitId] ?? kitId, kit: kitId, rect: { x, y, w: kit.width, h: kit.height }, doors, access, entrance };
     this.buildings.push(b);
     return b;
@@ -198,12 +208,12 @@ class Board {
     if (!k) throw new Error(`캠퍼스 칩셋에 키트 ${id} 가 없다`);
     return { w: k.width, h: k.height };
   }
-  /** 문 접근칸에서 길(path·plaza·walk)까지 곧은 길(아래로 → 옆으로)을 낸다. */
+  /** 문 접근칸(또는 건물 남쪽 입구)에서 길(path·plaza·walk)까지 곧은 길(아래로 → 옆으로)을 낸다. */
   connect(b: CampusBuilding, piece = "pave-path"): void {
     if (!b.entrance) return; // 문 없는 벽면 앞에는 길을 내지 않는다(막다른 포석 금지)
     const isNet = (x: number, y: number) => this.in(x, y) && ["path", "plaza", "walk"].includes(this.use[y * this.W + x]!);
     const a0 = b.access[0]!, w = b.access.length;
-    let y = a0.y;
+    let y = Math.max(a0.y, b.rect.y + b.rect.h);
     const done = () => b.access.some((a) => isNet(a.x, y));
     for (let guard = 0; guard < this.H && !done(); guard++) {
       this.fill(piece, { x: a0.x, y, w, h: 1 }, "path");
@@ -288,7 +298,9 @@ class Board {
 }
 
 function pick<T>(rng: () => number, xs: readonly T[]): T { return xs[Math.floor(rng() * xs.length)]!; }
-function kitIdOf(name: string): string { return name.startsWith("mc-") ? name : name.startsWith("bld-") ? `mc-${name}` : `mc-bld-${name}`; }
+function kitIdOf(name: string): string {
+  return name.startsWith("mc-") || name.startsWith("ca-") ? name : name.startsWith("bld-") ? `mc-${name}` : `mc-bld-${name}`;
+}
 
 /** 남쪽 도로·보도(맨 아래 4줄). */
 function street(b: Board): { walkY: number } {
@@ -326,8 +338,10 @@ function composeSchool(b: Board, rng: () => number, want: readonly string[]): { 
   // 북쪽 담
   for (let x = 0; x < W; x++) { b.stamp("mc-wall-brick", x, 0, "wall"); }
   // 건물 북쪽 줄: [옆동][본관][체육관] 밑변 맞춤
-  const mainId = kitIdOf(want[0] ?? (W >= 52 ? "school-12" : "school-8"));
-  const sideId = kitIdOf(want[1] ?? pick(rng, ["school-annex", "school-6", "cafeteria"]));
+  const bgenSchoolMain = W >= 50 && H >= 38 && pal.kit("ca-bgen-observatory-bell-wing") ? "ca-bgen-observatory-bell-wing" : pal.kit("mc-ogv2-bld-kr-highschool") ? "mc-ogv2-bld-kr-highschool" : (W >= 52 ? "school-12" : "school-8");
+  const mainId = kitIdOf(want[0] ?? bgenSchoolMain);
+  const sideDefault = pal.kit("mc-ogv2-bld-kr-science-wing") ? ["mc-ogv2-bld-kr-science-wing", "mc-ogv2-bld-kr-art-music-hall", "school-annex", "cafeteria"] : ["school-annex", "school-6", "cafeteria"];
+  const sideId = kitIdOf(want[1] ?? pick(rng, sideDefault));
   const gymId = kitIdOf(want[2] ?? pick(rng, ["gym", "gym-green"]));
   const m = b.kitSize(mainId), s = b.kitSize(sideId), g = b.kitSize(gymId);
   const gap = 3;
@@ -425,7 +439,8 @@ function composeUniversity(b: Board, rng: () => number, want: readonly string[])
   // 남쪽 줄(본부·학생회관) — 문은 앞길(frontY)로
   const cx = Math.floor(W / 2) + Math.floor(rng() * 3) - 1;
   const bw = 3;                                          // 가로수길 폭
-  const southL = kitIdOf(want[3] ?? pick(rng, ["admin", "hall-9"]));
+  const hasBgenUniv = W >= 54 && H >= 42 && !!b.pal.kit("ca-bgen-university-founders-hall");
+  const southL = kitIdOf(want[3] ?? pick(rng, hasBgenUniv ? ["ca-bgen-student-union-canopy", "admin"] : ["admin", "hall-9"]));
   const southR = kitIdOf(want[4] ?? pick(rng, ["union", "lab", "hall-7"]));
   const sl = b.kitSize(southL), sr = b.kitSize(southR);
   b.fill("pave-brick", { x: 1, y: frontY, w: W - 2, h: 1 }, "walk");
@@ -446,9 +461,9 @@ function composeUniversity(b: Board, rng: () => number, want: readonly string[])
   // 같은 키트를 두 번 고르지 않는다(QA D6: 도서관 둘이 나란히 섰다)
   const used = new Set<string>([southL, southR]);
   const take = (w: string | undefined, xs: readonly string[]): string => { const id = kitIdOf(w ?? pick(rng, xs.filter((x) => !used.has(kitIdOf(x))))); used.add(id); return id; };
-  const northC = take(want[0], ["hall-12", "library"]);
-  const northL = take(want[1], ["hall-9", "hall-7", "lab"]);
-  const northR = take(want[2], ["library", "dorm-7", "hall-6", "dorm-5"]);
+  const northC = take(want[0], hasBgenUniv ? ["ca-bgen-university-founders-hall", "ca-bgen-science-library-skybridge"] : ["hall-12", "library"]);
+  const northL = take(want[1], hasBgenUniv ? ["ca-bgen-observatory-bell-wing", "hall-9", "lab"] : ["hall-9", "hall-7", "lab"]);
+  const northR = take(want[2], hasBgenUniv ? ["ca-bgen-quadrangle-dorm-cloister", "library", "dorm-7"] : ["library", "dorm-7", "hall-6", "dorm-5"]);
   const nc = b.kitSize(northC), nl = b.kitSize(northL), nr = b.kitSize(northR);
   const nH = Math.max(nc.h, nl.h, nr.h);
   const nBase = 1 + nH;                                  // 북쪽 줄 밑변 y
@@ -542,10 +557,10 @@ export function campusPaletteFromTileset(def: {
   const groups = new Map((def.tileGroups ?? []).map((g) => [g.id, g.tileIds] as const));
   const kits = new Map<string, CampusKit>();
   for (const raw of def.structureKits ?? []) {
-    const k = raw as { id: string; width: number; height: number; rows: CampusKit["rows"]; parts?: { kind: string; dx: number; w: number }[] };
+    const k = raw as { id: string; width: number; height: number; rows: CampusKit["rows"]; parts?: { kind: string; dx: number; dy?: number; w: number }[] };
     if (!k?.id || !Array.isArray(k.rows)) continue;
     const part = k.parts?.find((p) => p.kind === "entrance");
-    kits.set(k.id, { id: k.id, width: k.width, height: k.height, rows: k.rows, door: part ? { dx: part.dx, w: part.w } : undefined });
+    kits.set(k.id, { id: k.id, width: k.width, height: k.height, rows: k.rows, door: part ? { dx: part.dx, dy: part.dy, w: part.w } : undefined });
   }
   return {
     tile: (piece) => groups.get(`mc:mc-${piece.replace(/^mc-/, "")}`)?.[0] ?? -1,

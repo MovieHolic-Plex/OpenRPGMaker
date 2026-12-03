@@ -29,8 +29,8 @@ const DEFAULT_INDOOR: IndoorRoom = STEAMPUNK_ROOM_PRESETS[0]!;
 
 /** 야외 판(type village·street) — spec.preset. 없으면 상점가·광장. */
 export const STEAMPUNK_OUTDOOR_PRESETS: readonly OutdoorKind[] = [
-  { id: "street", about: "Victorian steam shopping avenue & clocktower plaza", style: "street", width: 50, height: 36, label: "빅토리아 증기 도시 상점가·광장" },
-  { id: "industrial", about: "sawtooth foundry district & steam rail station", style: "industrial", width: 52, height: 40, label: "톱니지붕 공장 지대·증기 철도역" },
+  { id: "street", about: "Victorian steam shopping avenue & clocktower plaza", style: "street", width: 52, height: 40, label: "빅토리아 증기 도시 상점가·광장" },
+  { id: "industrial", about: "sawtooth foundry district & steam rail station", style: "industrial", width: 54, height: 46, label: "톱니지붕 공장 지대·증기 철도역" },
   { id: "dock", about: "stone canal dock & airship mooring quay", style: "dock", width: 50, height: 38, label: "석조 운하 부두·비행정 계류장" },
 ];
 const DEFAULT_OUTDOOR: OutdoorKind = STEAMPUNK_OUTDOOR_PRESETS[0]!;

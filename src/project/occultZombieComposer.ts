@@ -79,6 +79,12 @@ export interface OccultZombiePalette {
 }
 
 const BUILDING_KO: Readonly<Record<string, string>> = {
+  "oz-bgen-quarantine-trauma-hospital": "격리 권역응급의료센터 본관",
+  "oz-bgen-barricaded-high-school": "봉쇄된 한국 고등학교 본관",
+  "oz-bgen-civil-defense-bunker": "방재청사 지하방공호 통제소",
+  "oz-bgen-skybridge-apartments": "격리 주상복합 트윈 오피스텔",
+  "oz-bgen-sealed-police-precinct": "바리케이드 지방경찰청 기동대",
+  "oz-bgen-virology-clock-institute": "구시가지 전염병 연구원",
   "oz-bld-abandoned-hospital": "폐쇄된 세광병원 본관",
   "oz-bld-shaman-shrine": "천지신당 무당 점집",
   "oz-bld-looted-mart": "약탈당한 우리마트",
@@ -86,7 +92,6 @@ const BUILDING_KO: Readonly<Record<string, string>> = {
   "oz-bld-military-checkpoint": "군 방역 격리구역 검문소",
   "oz-bld-subway-shelter-entrance": "지하철 대피소 계단 입구",
   "oz-bld-decon-medical-tent": "야전 제독 방역 에어텐트",
-  "oz-bld-sealed-ancestral-祠": "금줄 봉인 산속 폐사당",
 };
 
 export function occultZombiePaletteFromTileset(
@@ -456,8 +461,8 @@ class Stage {
           access.push({ x: cx, y: cy + 1 });
           this.keepClear[this.idx(cx, cy + 1)] = true;
         }
-        if (this.inBounds(cx, cy + 2)) {
-          this.keepClear[this.idx(cx, cy + 2)] = true;
+        for (let py = cy + 1; py <= y + k.height + 1; py++) {
+          if (this.inBounds(cx, py)) this.keepClear[this.idx(cx, py)] = true;
         }
       }
       this.buildings.push({
@@ -472,6 +477,20 @@ class Stage {
     }
 
     return true;
+  }
+
+  stampBuildingChoice(
+    candidates: readonly string[],
+    x: number,
+    y: number,
+    shifts: readonly [number, number][] = [[0, 0], [-1, 0], [1, 0], [-2, 0], [0, -1], [0, 1]],
+  ): string | undefined {
+    for (const id of candidates) {
+      for (const [sx, sy] of shifts) {
+        if (this.stampKit(id, x + sx, y + sy, { asBuilding: true })) return id;
+      }
+    }
+    return undefined;
   }
 
   /**
@@ -637,41 +656,38 @@ function composeQuarantineDistrict(pal: OccultZombiePalette, W: number, H: numbe
   st.reserveClear(rdX0 + 4, 0, 2, H); // Clear 2-tile N-S checkpoint lane (x=26..27)
   st.reserveClear(0, rdY0 + 2, W, 2); // Clear 2-tile E-W avenue lane (y=20..21)
 
-  // --- Stamp Major Landmarks & Buildings ---
-  // 1. NW: Boarded-up Sekwang Hospital (`oz-bld-abandoned-hospital`, 9x9)
-  const hospX = nwX + 4 + jitter;
+  // --- Stamp Major Landmarks & Buildings (building-gen modular compounds first, compact fallbacks) ---
+  const hospX = nwX + 2 + jitter;
   const hospY = nwY + 1;
-  st.stampKit("oz-bld-abandoned-hospital", hospX, hospY, { asBuilding: true });
+  st.stampBuildingChoice(["oz-bgen-quarantine-trauma-hospital", "oz-bld-abandoned-hospital"], hospX, hospY);
 
-  // 2. NE West: Looted Uri-Mart (`oz-bld-looted-mart`, 7x6)
   const martX = neX + 1;
-  const martY = neY + 2;
-  st.stampKit("oz-bld-looted-mart", martX, martY, { asBuilding: true });
-
-  // 3. NE East: Talisman-Sealed Red-Brick Villa #1 (`oz-bld-old-redbrick-villa`, 6x7)
-  const villa1X = neX + alleySplitW + 4; // 41
+  const martY = neY + 1;
+  const placedNeCompound = st.stampBuildingChoice(["oz-bgen-skybridge-apartments"], martX + 1, martY);
+  const villa1X = neX + alleySplitW + 4;
   const villa1Y = neY + 1 + jitter;
-  st.stampKit("oz-bld-old-redbrick-villa", villa1X, villa1Y, { asBuilding: true });
+  if (!placedNeCompound) {
+    st.stampKit("oz-bld-looted-mart", martX, martY + 1, { asBuilding: true });
+    st.stampKit("oz-bld-old-redbrick-villa", villa1X, villa1Y, { asBuilding: true });
+  }
 
-  // 4. SW West: Talisman-Sealed Red-Brick Villa #2 (`oz-bld-old-redbrick-villa`, 6x7)
   const villa2X = swX + 1;
   const villa2Y = swY + 1;
-  st.stampKit("oz-bld-old-redbrick-villa", villa2X, villa2Y, { asBuilding: true });
-
-  // 5. SW East: Sandbagged Subway Shelter Entrance (`oz-bld-subway-shelter-entrance`, 5x5)
   const subX = swX + 11 + jitter;
   const subY = swY + 1;
-  st.stampKit("oz-bld-subway-shelter-entrance", subX, subY, { asBuilding: true });
+  if (!st.stampBuildingChoice(["oz-bgen-barricaded-high-school"], villa2X + 1, villa2Y)) {
+    st.stampKit("oz-bld-old-redbrick-villa", villa2X, villa2Y, { asBuilding: true });
+    st.stampKit("oz-bld-subway-shelter-entrance", subX, subY, { asBuilding: true });
+  }
 
-  // 6. SE West: Military Quarantine Checkpoint (`oz-bld-military-checkpoint`, 7x5)
   const milX = seX + 1;
   const milY = seY + 1;
-  st.stampKit("oz-bld-military-checkpoint", milX, milY, { asBuilding: true });
-
-  // 7. SE East: Yellow Decon Medical Air-Tent (`oz-bld-decon-medical-tent`, 6x5)
   const tentX = seX + 10 + jitter;
   const tentY = seY + 1;
-  st.stampKit("oz-bld-decon-medical-tent", tentX, tentY, { asBuilding: true });
+  if (!st.stampBuildingChoice(["oz-bgen-sealed-police-precinct", "oz-bgen-civil-defense-bunker"], milX + 1, milY)) {
+    st.stampKit("oz-bld-military-checkpoint", milX, milY, { asBuilding: true });
+    st.stampKit("oz-bld-decon-medical-tent", tentX, tentY, { asBuilding: true });
+  }
 
   const mustReach: OccultZombieCell[] = [
     ...st.buildings.flatMap((b) => b.access),
@@ -790,23 +806,19 @@ function composeShamanCursedVillage(pal: OccultZombiePalette, W: number, H: numb
   st.reserveClear(midX + 8, 13, 1, 12);
 
   // --- Stamp K-Occult Buildings ---
-  // 1. NW Shrine Terrace: `천지신당` Shaman Divination & Exorcism House (`oz-bld-shaman-shrine`, 6x6)
-  const shamanX = 10 + jitter;
+  const shamanX = 8 + jitter;
   const shamanY = 3;
   st.stampKit("oz-bld-shaman-shrine", shamanX, shamanY, { asBuilding: true });
 
-  // 2. NE Forbidden Ridge: Talisman-Sealed Ancestral Shrine (`oz-bld-sealed-ancestral-祠`, 5x5)
-  const ancX = W - 16 - jitter; // 31..32 on W=48
-  const ancY = 3;
-  st.stampKit("oz-bld-sealed-ancestral-祠", ancX, ancY, { asBuilding: true });
+  const ancX = W - 16 - jitter;
+  const ancY = 2;
+  st.stampBuildingChoice(["oz-bgen-virology-clock-institute", "oz-bld-shaman-shrine"], ancX - 2, ancY);
 
-  // 3. East Village Edge: Talisman-Sealed Old Red-Brick Villa (`oz-bld-old-redbrick-villa`, 6x7)
-  const villaX = W - 10; // 38 on W=48
+  const villaX = W - 10;
   const villaY = 15;
   st.stampKit("oz-bld-old-redbrick-villa", villaX, villaY, { asBuilding: true });
 
-  // 4. SW Shrine Ridge: Secondary Sealed Mountain Spirit Shrine (`oz-bld-sealed-ancestral-祠`, 5x5)
-  st.stampKit("oz-bld-sealed-ancestral-祠", 7, 16, { asBuilding: true });
+  st.stampBuildingChoice(["oz-bgen-civil-defense-bunker", "oz-bld-subway-shelter-entrance"], 6, 15);
 
   const mustReach: OccultZombieCell[] = [
     ...st.buildings.flatMap((b) => b.access),

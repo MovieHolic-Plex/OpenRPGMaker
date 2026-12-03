@@ -203,6 +203,12 @@ class Board {
     return must.every((p) => this.inb(p.x, p.y) && seen[this.idx(p.x, p.y)] === 1);
   }
   kitSize(id: string): { w: number; h: number } | undefined { const k = this.kit(id); return k ? { w: k.width, h: k.height } : undefined; }
+  doorInfo(id: string): { dx: number; dy: number } | undefined {
+    const k = this.kit(id);
+    if (!k) return undefined;
+    const ent = (k.parts ?? []).find((p) => p.kind === "entrance");
+    return ent ? { dx: ent.dx, dy: ent.dy } : { dx: Math.floor(k.width / 2), dy: k.height - 1 };
+  }
 }
 
 // ─────────────────────────────── 실내(정거장·연구 기지)
@@ -438,9 +444,13 @@ function composeInterior(b: Board, kind: "station" | "lab"): { areas: SfArea[]; 
 }
 
 // ─────────────────────────────── 네온 거리
-const STREET_BUILDINGS_TALL = ["street-tower-l", "street-tower-m", "street-tower-s", "street-apartment", "street-capsule-hotel", "street-data-center"];
+const STREET_BUILDINGS_TALL = [
+  "bgen-orbital-command-hub", "bgen-twin-airlock-modules", "bgen-shuttle-gantry-hangar",
+  "street-tower-l", "street-tower-m", "street-tower-s", "street-apartment", "street-capsule-hotel", "street-data-center",
+];
 const STREET_BUILDINGS_LOW = ["street-noodle-shop", "street-arcade", "street-club", "street-clinic", "street-drone-garage", "street-transit-station", "street-capsule-hotel"];
 const STREET_ROLE_KO: Readonly<Record<string, string>> = {
+  "bgen-orbital-command-hub": "궤도 사령부 에어록 본부", "bgen-twin-airlock-modules": "감압 에어록 거주모듈", "bgen-shuttle-gantry-hangar": "행성 셔틀 정비 격납고",
   "street-tower-l": "대형 네온 타워", "street-tower-m": "중형 네온 타워", "street-tower-s": "소형 네온 타워", "street-apartment": "네온 아파트", "street-capsule-hotel": "캡슐 호텔",
   "street-data-center": "데이터 센터", "street-noodle-shop": "국수 가게", "street-arcade": "게임 아케이드", "street-club": "나이트클럽", "street-clinic": "네온 진료소",
   "street-drone-garage": "드론 차고", "street-transit-station": "환승 정거장",
@@ -453,13 +463,17 @@ function buildingRow(b: Board, ids: readonly string[], foot: number, topLimit: n
     const fits = ids.filter((id) => { const s = b.kitSize(id); return s && x + s.w <= b.w && foot - s.h + 1 >= topLimit; });
     if (!fits.length) break;
     fits.sort((a, c) => (used.get(a) ?? 0) - (used.get(c) ?? 0));
-    const id = b.chance(0.7) ? fits[0]! : b.pick(fits);
+    const bgenFits = fits.filter((id) => id.startsWith("bgen-") && (used.get(id) ?? 0) === 0);
+    const id = bgenFits.length ? b.pick(bgenFits) : (b.chance(0.7) ? fits[0]! : b.pick(fits));
     const s = b.kitSize(id)!;
-    if (b.stamp(id, x, foot - s.h + 1)) {
+    const topY = foot - s.h + 1;
+    if (b.stamp(id, x, topY)) {
       used.set(id, (used.get(id) ?? 0) + 1);
-      const door = { x: x + Math.floor(s.w / 2), y: foot };
-      doorFronts.push({ x: door.x, y: foot + 1 });
-      areas.push({ name: STREET_ROLE_KO[id] ?? id, x, y: foot - s.h + 1, w: s.w, h: s.h, tag: id.replace("street-", ""), door });
+      const di = b.doorInfo(id) ?? { dx: Math.floor(s.w / 2), dy: s.h - 1 };
+      const door = { x: x + di.dx, y: topY + di.dy };
+      doorFronts.push({ x: door.x, y: door.y + 1 });
+      if (foot + 1 !== door.y + 1) doorFronts.push({ x: door.x, y: foot + 1 });
+      areas.push({ name: STREET_ROLE_KO[id] ?? id, x, y: topY, w: s.w, h: s.h, tag: id.replace("street-", ""), door });
       // 건물 사이 골목 1~2칸: 실외기·상자·쓰레기통
       const gap = b.int(1, 2);
       for (let g = 0; g < gap; g++) for (let y = topLimit; y <= foot; y++) groundFill(x + s.w + g, y);
@@ -473,7 +487,7 @@ function composeStreet(b: Board): { areas: SfArea[]; spawn: { x: number; y: numb
   const { w: Wd, h: Hd } = b;
   const areas: SfArea[] = [];
   const doorFronts: { x: number; y: number }[] = [];
-  const foot1 = Math.min(10, Math.max(7, Hd - 20));              // 북쪽 건물 발 줄
+  const foot1 = Hd >= 30 ? 10 : Math.min(9, Math.max(7, Hd - 20)); // 북쪽 건물 발 줄
   const walk1 = foot1 + 1;                                         // 북쪽 보도 2줄
   const road = walk1 + 2;                                          // 도로 4줄
   const plaza = road + 4;                                          // 광장 줄
@@ -539,8 +553,12 @@ function composeStreet(b: Board): { areas: SfArea[]; spawn: { x: number; y: numb
 }
 
 // ─────────────────────────────── 달 기지
-const MOON_BUILDINGS = ["hab-dome", "hab-dome-l", "hab-dome-s", "greenhouse-dome", "hab-module", "hab-module-3", "lab-module", "hab-block", "control-tower", "reactor-building", "cooling-plant", "cargo-hangar", "airlock-wide"];
+const MOON_BUILDINGS = [
+  "bgen-shuttle-gantry-hangar", "bgen-hydroponic-biodome-quad", "bgen-fusion-reactor-terrace",
+  "hab-dome", "hab-dome-l", "hab-dome-s", "greenhouse-dome", "hab-module", "hab-module-3", "lab-module", "hab-block", "control-tower", "reactor-building", "cooling-plant", "cargo-hangar", "airlock-wide",
+];
 const MOON_ROLE_KO: Readonly<Record<string, string>> = {
+  "bgen-shuttle-gantry-hangar": "행성 셔틀 정비 격납고", "bgen-hydroponic-biodome-quad": "수경재배 바이오돔 클로이스터", "bgen-fusion-reactor-terrace": "핵융합 에너지 코어 플랫폼",
   "hab-dome": "거주 돔", "hab-dome-l": "큰 거주 돔", "hab-dome-s": "작은 거주 돔", "greenhouse-dome": "온실 돔", "hab-module": "거주 모듈", "hab-module-3": "3칸 거주 모듈",
   "lab-module": "연구 모듈", "hab-block": "거주 블록", "control-tower": "관제탑", "reactor-building": "반응로 건물", "cooling-plant": "냉각 설비", "cargo-hangar": "화물 격납고", "airlock-wide": "넓은 에어록",
 };
@@ -552,25 +570,30 @@ function composeMoonbase(b: Board): { areas: SfArea[]; spawn: { x: number; y: nu
   const areas: SfArea[] = [];
   for (let y = 0; y < Hd; y++) for (let x = 0; x < Wd; x++) b.setLower(x, y, b.floor("regolith"));
   const path = new Array<boolean>(Wd * Hd).fill(false);
-  const tallest = Math.max(1, ...MOON_BUILDINGS.map((id) => b.kitSize(id)?.h ?? 0));
-  const foot = Math.min(Math.floor(Hd * 0.55) + b.int(-1, 1) - 3, tallest); // 북쪽 건물 발 줄(문 앞 2칸 가지길) — 가장 큰 건물 지붕이 1줄에 닿는다
+  const foot = Hd >= 20 ? Math.min(9, Math.max(8, Hd - 12)) : Math.min(Math.floor(Hd * 0.55) + b.int(-1, 1) - 3, 7);
   const mainY = foot + 3;
-  // 북쪽 건물 줄 — 연구 모듈은 꼭 하나
+  // 북쪽 건물 줄 — 대형 격납고/바이오돔 우선 배치 후 연구 모듈 + 거주 돔
   const doorFronts: { x: number; y: number }[] = [];
-  // 돔 하나는 꼭(적대 검수: 상자 건물만 줄지으면 «사는 곳»으로 안 읽힘) — 연구 모듈 다음 자리에 돔을 둔다.
   const dome = b.pick(["hab-dome", "hab-dome-l", "greenhouse-dome"]);
-  const order = ["lab-module", dome, ...MOON_BUILDINGS.filter((id) => id !== "lab-module" && id !== dome).sort(() => b.rng() - 0.5)];
-  let x = b.int(1, 3);
+  const heroBgen = b.pick(["bgen-shuttle-gantry-hangar", "bgen-hydroponic-biodome-quad", "bgen-fusion-reactor-terrace"]);
+  const order = [heroBgen, "lab-module", dome, ...MOON_BUILDINGS.filter((id) => id !== heroBgen && id !== "lab-module" && id !== dome).sort(() => b.rng() - 0.5)];
+  let x = b.int(1, 2);
+  let placedBgen = false;
   for (const id of order) {
+    if (id.startsWith("bgen-") && placedBgen) continue;
     const s = b.kitSize(id); if (!s) continue;
     if (x + s.w > Wd - 1) continue;
-    if (foot - s.h + 1 < 1) continue;
-    if (!b.stamp(id, x, foot - s.h + 1)) continue;
-    const door = { x: x + Math.floor(s.w / 2), y: foot };
-    doorFronts.push({ x: door.x, y: foot + 1 });
-    areas.push({ name: MOON_ROLE_KO[id] ?? id, x, y: foot - s.h + 1, w: s.w, h: s.h, tag: id, door });
-    for (let y = foot + 1; y <= mainY; y++) for (const dx of [0, 1]) path[b.idx(Math.min(Wd - 1, door.x + dx - (s.w % 2 === 0 ? 1 : 0)), y)] = true;
-    x += s.w + b.int(2, 3);
+    const minTop = id.startsWith("bgen-") ? 0 : 1;
+    const topY = foot - s.h + 1;
+    if (topY < minTop) continue;
+    if (!b.stamp(id, x, topY)) continue;
+    if (id.startsWith("bgen-")) placedBgen = true;
+    const di = b.doorInfo(id) ?? { dx: Math.floor(s.w / 2), dy: s.h - 1 };
+    const door = { x: x + di.dx, y: topY + di.dy };
+    doorFronts.push({ x: door.x, y: door.y + 1 });
+    areas.push({ name: MOON_ROLE_KO[id] ?? id, x, y: topY, w: s.w, h: s.h, tag: id, door });
+    for (let y = foot + 1; y <= mainY; y++) for (const dx of [0, 1]) path[b.idx(Math.min(Wd - 1, Math.max(0, door.x + dx - (s.w % 2 === 0 ? 1 : 0))), y)] = true;
+    x += s.w + b.int(1, 2);
   }
   // 큰길(2줄) + 남쪽 «설비 길»(2줄) — 두 길을 세로 연결로 잇고, 설비 길 위·아래에 쓰임 마당(전력·연료·화물·통신)과 착륙장을 줄지어 놓는다.
   for (let y = mainY; y < mainY + 2; y++) for (let xx = 1; xx < Wd - 1; xx++) path[b.idx(xx, y)] = true;

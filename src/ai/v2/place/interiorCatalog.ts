@@ -6,7 +6,7 @@
 import { roomSpecOf, type HandInteriorSpec } from "@/editor/handInterior/builder";
 import { isBareTileMap } from "../blankStart";
 import { searchParts } from "@/editor/handInterior/parts";
-import { kitHandObjects } from "@/project/roomKit";
+import { indoorKitHandObjects } from "@/project/roomKit";
 import type { Project, TilesetDef } from "@/project/types";
 import { CAMPUS_INTERIOR_TILESET_ID, CYBERPUNK_INTERIOR_TILESET_ID, GOTHIC_INTERIOR_TILESET_ID, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, JP_INTERIOR_TILESET_ID, MODERN_CITY_INTERIOR_TILESET_ID, MURIM_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_TILESET_ID, STEAMPUNK_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
 import { placeStyleOf, type PlaceStyleId } from "./placeStyles";
@@ -14,12 +14,12 @@ import { layoutCatalog } from "./interiorLayout";
 import { nearIds } from "./unknownWords";
 import { gameColour, paletteFamilies } from "./interiorPalette";
 
-/** 칩셋의 실효 방 사양 — roomKit 역할표(roomSpecOf), 가구 표가 비면 조립 킷 기물(kitHandObjects). 편집기 도구 specFor 와 같은 규칙. */
+/** 칩셋의 실효 방 사양 — roomKit 역할표(roomSpecOf) + 실내 조립 킷 기물(indoorKitHandObjects). 편집기 도구 specFor 와 같은 규칙. */
 export function effectiveSpec(tileset: TilesetDef | undefined): HandInteriorSpec | undefined {
   const base = roomSpecOf(tileset);
   if (!base) return undefined;
-  const kits = Object.keys(base.objects).length ? {} : kitHandObjects(tileset);
-  return Object.keys(kits).length ? { ...base, objects: { ...base.objects, ...kits } as HandInteriorSpec["objects"] } : base;
+  const kits = indoorKitHandObjects(tileset, base.objects);
+  return Object.keys(kits).length ? { ...base, objects: { ...kits, ...base.objects } as HandInteriorSpec["objects"] } : base;
 }
 
 const RULE: Record<string, string> = { floor: "f", wall: "w", hang: "h", flat: "d", door: "door", sidedoor: "sidedoor" };

@@ -2,7 +2,7 @@
   "schema": "oprn-building-gen-ledger/1",
   "updatedAt": "2026-12-03",
   "kitCount": 20,
-  "totalParts": 731,
+  "totalParts": 732,
   "totalCompounds": 116,
   "kits": [
     {
@@ -2108,10 +2108,10 @@
       "palette": "harness/building-gen/palettes/sengoku-edo.json",
       "generatorScript": "scripts/content/bgen-100-w1/w1_sengoku_bgen.py",
       "summary": "전국·에도 30종 조립 부품(이시가키 석축·나마코카베·노렌·주칠 신사 누문) + 천수각·어전·마치야·료칸·신사·도장 6동",
-      "partsCount": 30,
+      "partsCount": 31,
       "compoundsCount": 6,
-      "dedupedTileCount": 275,
-      "sheetBlob": "82e764327b4aa4b28226197912c57b6053a78ef2361266b8e78a77ec5edd429d",
+      "dedupedTileCount": 292,
+      "sheetBlob": "c6285b74a6f275690b53f2983553da3e17b5e627e6ebb5e4fd42f2a82c59a285",
       "parts": [
         {
           "id": "se_roof_ibushi_l",
@@ -2139,7 +2139,7 @@
           "role": "roof_right",
           "w": 2,
           "h": 3,
-          "fileSha256": "d9df136a7675cacb454183f1445813f7c075ba42d09ab09f9acdc17304c7f9c4"
+          "fileSha256": "b46afd91ee0434dfb0b255d5bc7991573831bda9c43b4dd454f4a38ca9586574"
         },
         {
           "id": "se_gable_valley_4w",
@@ -2181,7 +2181,7 @@
           "role": "wall_mid",
           "w": 1,
           "h": 2,
-          "fileSha256": "bf35e9ce22929dd6e4a63fdda22b14fcc9e5f9ed956bc629c316097b09fabf9a"
+          "fileSha256": "49626d134ccf8f1ec4f894e545e11d81de7de88611eca810a1759dfd918d3e28"
         },
         {
           "id": "se_wall_shikkui_r",
@@ -2307,14 +2307,21 @@
           "role": "tower_top",
           "w": 4,
           "h": 4,
-          "fileSha256": "6bed9cbc1197569fd77edaf7c9c2ab9f10ff25cdc5aab350b1faae0e83f7ecfc"
+          "fileSha256": "136d7c45a9be467943f50df33ee245218b4a5d7293f8dc2c71fb5df07d0609a3"
+        },
+        {
+          "id": "se_roof_tenshu_skirt_4w",
+          "role": "crown",
+          "w": 4,
+          "h": 3,
+          "fileSha256": "9e32ceffe8c416be4ec62a9c75dc17d63ac5fa05ababb3dd6747d206b97123a2"
         },
         {
           "id": "se_crown_hiwadabuki_4w",
           "role": "crown",
           "w": 4,
           "h": 3,
-          "fileSha256": "70c14db40aa7eba3d6d345455a21d3616fb5584490fec84d25bc34b51d7bf765"
+          "fileSha256": "a53449dc091bc351ee35d4166dd3a60cf3dacc1f2c23e749f7dcc52d9f0312f6"
         },
         {
           "id": "se_chimney_onsen_2x2",
@@ -2332,7 +2339,7 @@
           "tier": "xlarge",
           "w": 15,
           "h": 12,
-          "fileSha256": "e2be571f5606913f05a25f51168d66da806a3450b78dbe6e01900c5e2cabfe53"
+          "fileSha256": "00616dd0644b85af83ab800de556f8dc4133adebe83861d23771266158f55805"
         },
         {
           "id": "se-bgen-daimyo-goten-courtyard",
@@ -2341,7 +2348,7 @@
           "tier": "large",
           "w": 14,
           "h": 10,
-          "fileSha256": "e54c4c324029f07d73c7a76fca6f727adc6682c575626f61243d0616020f9e4f"
+          "fileSha256": "31efa1435675c9bb9ce3de436afc581ff53ff05206cc3166fbeac37ee0237bfd"
         },
         {
           "id": "se-bgen-machiya-noren-arcade",
@@ -2350,7 +2357,7 @@
           "tier": "large",
           "w": 12,
           "h": 9,
-          "fileSha256": "edb2baee9172e776a91d14172dfa60691b3d29da23a55dd48931afc73a617f36"
+          "fileSha256": "7b6eefe901e9a7b98278ac834035d7cc4376acb17a0daa3f058cff83662e4907"
         },
         {
           "id": "se-bgen-kabuki-ryokan-skybridge",
@@ -2359,7 +2366,7 @@
           "tier": "large",
           "w": 14,
           "h": 10,
-          "fileSha256": "53e7350d2ec640bba3c01bce25c14d8c9ccb55a31408d5c43ace99f265550352"
+          "fileSha256": "e4c14e61b68b2e9e2b3e8fd33049eccb5e252dbfb74396c49497e6ae3a68f83f"
         },
         {
           "id": "se-bgen-shrine-romon-terrace",
@@ -2368,7 +2375,7 @@
           "tier": "large",
           "w": 14,
           "h": 10,
-          "fileSha256": "24a1023f331f30637a3b46a5d2d52d6054339bac16a1d14877ffa72a54644f81"
+          "fileSha256": "ed6dded0df73940fffb5c7abcfd2f581a5cb739ab8c13002ff2f60a00c8b4888"
         },
         {
           "id": "se-bgen-samurai-dojo-cloister",
@@ -2377,7 +2384,7 @@
           "tier": "large",
           "w": 12,
           "h": 10,
-          "fileSha256": "a8d2b4ed511858ded3030ec0d9ec9a8178e60e32de228618db51b9b3c546ab07"
+          "fileSha256": "4649abf0fdf5dcf9ca0cfff8e514fc6a81088b0fefe1e0b73829923275738647"
         }
       ]
     },
@@ -2692,98 +2699,98 @@
           "role": "deck_corner",
           "w": 1,
           "h": 1,
-          "fileSha256": "49ccdbbdb369f35716c20805f9212597aad1daad17712113744b7b74d5408323"
+          "fileSha256": "fc740db93738dac6ea49c78a51fb04c73199abf18746a123c22b03e3dc83d98d"
         },
         {
           "id": "mc_deck_n",
           "role": "deck_edge",
           "w": 1,
           "h": 1,
-          "fileSha256": "a25326bc2c4597552be478a3432fd800937a318e998db6a821e50a20596025df"
+          "fileSha256": "617368993b576d5398a58d464d55494a5f727f47d24fd33264cb91758ee4bdf5"
         },
         {
           "id": "mc_deck_ne",
           "role": "deck_corner",
           "w": 1,
           "h": 1,
-          "fileSha256": "f2ac3432fcaecbdb6f27f7044fc2807655401a8ba6b68fe6309c2a1f956033f4"
+          "fileSha256": "46324b7eb236a061aa078a59ec83434d4ae98c9f484ab70ac71f5aa5c0a3ffc4"
         },
         {
           "id": "mc_deck_w",
           "role": "deck_edge",
           "w": 1,
           "h": 1,
-          "fileSha256": "c4de32220535a1e7c87194316d110f6e399f294803a948bc6fc580abba02dbb8"
+          "fileSha256": "f7cea6e87c11c52ab4155b6abf6f2fa3e10b372cc036af6dbcdbce59eae9e361"
         },
         {
           "id": "mc_deck_c_a",
           "role": "deck_fill",
           "w": 1,
           "h": 1,
-          "fileSha256": "10087fcef11a34f58682594f2276ac6ff0f061ffe9f7808dee857c0147214d39"
+          "fileSha256": "3c1aed61fe922de04cf065fff45d198eb1283e8eced8daf8ec566139f6a340a2"
         },
         {
           "id": "mc_deck_c_b",
           "role": "deck_fill",
           "w": 1,
           "h": 1,
-          "fileSha256": "f6827b066db1847271425d4b9553b1cc530b8249434e39f1014773df794ec3b3"
+          "fileSha256": "97024db65b020d24ce61b4e62ed5673909ef06054fcccb302d90b7451421ca9c"
         },
         {
           "id": "mc_deck_e",
           "role": "deck_edge",
           "w": 1,
           "h": 1,
-          "fileSha256": "97be24644c38943d84ab8008c725fbf97cd8372bb18c8ecd301b710e71f972c4"
+          "fileSha256": "07265d6a3ad32aa80451bb62a40dc7f2652a49b1f4f529971171c474b2241f6e"
         },
         {
           "id": "mc_deck_sw",
           "role": "deck_corner",
           "w": 1,
           "h": 1,
-          "fileSha256": "eb00e8e95d32dd0f0888d35781b0c20297a41f22842ea223dacc5309ba5097ed"
+          "fileSha256": "dedf23ff8c288ccd870a9f7e78f0cf0707dcee814721f8041e0395519f26ff78"
         },
         {
           "id": "mc_deck_s",
           "role": "deck_edge",
           "w": 1,
           "h": 1,
-          "fileSha256": "2c1e5a912371ca999111f2cbca267441317f05cea8798a0b9deccc488ad96d2b"
+          "fileSha256": "176d3ae3de629a7f171c7299d5713f8538642d421e4de6f8558661b5108f7a4d"
         },
         {
           "id": "mc_deck_se",
           "role": "deck_corner",
           "w": 1,
           "h": 1,
-          "fileSha256": "ce0f709f33a36fb50685c2dad6f83ae296b558f0a3c6769bdb3e84a260804707"
+          "fileSha256": "062a8cb8bc03d5b6c51e76e7b3e8f72eee34fd4ec107f4666f10ad400c6ec86f"
         },
         {
           "id": "mc_roof_civic_l",
           "role": "roof_left",
           "w": 2,
           "h": 3,
-          "fileSha256": "8a4fc474dd5234c7aeea9b9268a44b05a25381b2c79265981489f73fbbfe15d7"
+          "fileSha256": "8379ccb2b58f0ed363fa56d3e96e27835ed93f28599830c4718d4897786a3c9e"
         },
         {
           "id": "mc_roof_civic_mA",
           "role": "roof_mid",
           "w": 1,
           "h": 3,
-          "fileSha256": "f3a8fb22024bdc37086f92982fd4fda821663c7158dd343484e13bce9f4c67f2"
+          "fileSha256": "237c6e6e5a12cd1ef9c3564fcc331c6cdd4a9de6f3a688e7bed8c6bae71e15fe"
         },
         {
           "id": "mc_roof_civic_mB",
           "role": "roof_mid",
           "w": 1,
           "h": 3,
-          "fileSha256": "1a39577dcc11e4f5dd414b2c739b9c179494acc528cbcdf59e2e4621022fdf25"
+          "fileSha256": "67ef1d57a37b2daa2abe574a6795307058ba54bc82f1f4deb058e4c35a9be3bc"
         },
         {
           "id": "mc_roof_civic_r",
           "role": "roof_right",
           "w": 2,
           "h": 3,
-          "fileSha256": "cb7651a1b64af050dff5a116bd56d4ebb49d5133ebe0a4aab5f52800e8087e09"
+          "fileSha256": "f1d14a769324fe9bc8de66465a4e3d62a9ad7a9e30a8e62a0418971d50f16f50"
         },
         {
           "id": "mc_gable_valley_4w",
@@ -2797,7 +2804,7 @@
           "role": "gable_front",
           "w": 4,
           "h": 2,
-          "fileSha256": "3638742db90e802ed5750719837035981868ae2dc01564df8a8ae463a125f456"
+          "fileSha256": "f6c9b329f7f66dcd2e6fb0b87ecd302c295f211f6ae1b093d41c0d42cd089d14"
         },
         {
           "id": "mc_wall_curtain_mA",
@@ -2818,98 +2825,98 @@
           "role": "wall_mid",
           "w": 1,
           "h": 2,
-          "fileSha256": "2ab9aa03d9d9bd3111f49e7435e07d9294ad575f91706768f26b352d2bb5f6da"
+          "fileSha256": "7745aa58aea4b56b903ca5944a7098e1dfb0e47111424c737d3d5140afcfe3fa"
         },
         {
           "id": "mc_wall_stone_mB",
           "role": "wall_mid",
           "w": 1,
           "h": 2,
-          "fileSha256": "cfd1787510767c91fe1829d927e6f51d3805d07fe737de29b44703c9a66aacc9"
+          "fileSha256": "d96aa6fa81b6102522730f59a982b060e0b38eec0690790c92d8ffe21a301d29"
         },
         {
           "id": "mc_wall_upper_r",
           "role": "wall_right",
           "w": 1,
           "h": 2,
-          "fileSha256": "63c11ba429bb56c279736d61f8a4384bad12956e9650367b78a55b7013170622"
+          "fileSha256": "06d43b2d4b16a8afaec71aa7446239134381a84b9aaba39d614a71c1847c9c22"
         },
         {
           "id": "mc_wall_1f_mA",
           "role": "wall_mid",
           "w": 1,
           "h": 2,
-          "fileSha256": "01c5d40ac2b7274cfb0cb799cfeb4ff51f2c0d5142163b3ff8d9ddd3fa9a4c57"
+          "fileSha256": "204c9d9de3ce0418578e5e8ade8a3b8d3f0247d2ab77364b3e9ee82dfe443b1f"
         },
         {
           "id": "mc_wall_1f_mB",
           "role": "wall_mid",
           "w": 1,
           "h": 2,
-          "fileSha256": "0989795ac54ea7dc7548a1358c0b4749e0bfa586dc2fb949c599a5b0fc1e4766"
+          "fileSha256": "df8c41f2ba5d1332fcef64f8b2928f7e064eb4c7bc1ad3c400ae770849ae5b0d"
         },
         {
           "id": "mc_wall_1f_r",
           "role": "wall_right",
           "w": 1,
           "h": 2,
-          "fileSha256": "82f4c748d3da9b3d8352662de9eef3480789176baabecc95794c4d547f4d5ae6"
+          "fileSha256": "88a57434fc22695c20a260c0f0fb47be127b59adbf4472951826e7467f815a16"
         },
         {
           "id": "mc_portal_revolving_lobby",
           "role": "canopy_portal",
           "w": 6,
           "h": 3,
-          "fileSha256": "a683dc3969a9bfcb12a999ea4497011e19ebb80a0544c5cb036eb9e7e98ef3eb"
+          "fileSha256": "1d9a1cf7512f73200fd333fd418aecf3534054643ebbed67d77941a9cd24cb35"
         },
         {
           "id": "mc_portal_civic_atrium",
           "role": "grand_portal",
           "w": 4,
           "h": 3,
-          "fileSha256": "e881dbf36db33087279efd35a040b5cc94888e76f2830cc9f9feb9e5ce615c4a"
+          "fileSha256": "e5fbe326e428b99a3556bfd0a56c36a1db6fc1af2acd2bd20bfac8b15c89d6ea"
         },
         {
           "id": "mc_porch_plaza_m",
           "role": "porch_mid",
           "w": 1,
           "h": 2,
-          "fileSha256": "7070081a20d57a90043a66900e957cb448349fb1540d2259dc4f666fadf683f7"
+          "fileSha256": "0df670fe7a04424daab8aea6ab614fa616c09f571f945be26e0d36517dc3dbc4"
         },
         {
           "id": "mc_col_granite_4h",
           "role": "porch_column",
           "w": 1,
           "h": 4,
-          "fileSha256": "470e868a0964d5cdba1f6d33a2c2fcbdda53a6c83fc6b269a50ab9f7675bed65"
+          "fileSha256": "dadd843ac75df3973ad2e9888ba29e0f2f847d91a34753b4af17e2c417ec8e04"
         },
         {
           "id": "mc_stair_escalator_4w",
           "role": "terrace_stair",
           "w": 4,
           "h": 2,
-          "fileSha256": "8f1f5c49fcc7a4a74181bee0d79a5ffb9f38ba43614c5a4953a5c8ecc0a7a2b4"
+          "fileSha256": "de2d9d68760cd3070eebd58e25eaa73c6cf6d011cdb67adf9b4fb30bd1c26d9c"
         },
         {
           "id": "mc_skybridge_media_2f",
           "role": "skybridge",
           "w": 4,
           "h": 3,
-          "fileSha256": "2df0b59fc9451fd678ee70a8e5f3990697c6fc5b98b0a8c6349fd87f89d19adf"
+          "fileSha256": "89387b3b0c0e43add744a5b5f109f2c78261c71b3d7487553ddfd7463a265d84"
         },
         {
           "id": "mc_arcade_granite_4w",
           "role": "arcade_bay",
           "w": 4,
           "h": 2,
-          "fileSha256": "169fcf6bf16389506db797b983545968ad2a5aeef633e990ec426ff3e460733b"
+          "fileSha256": "bcaccb235653454de269a47cb63ef15064dfdf068b7b6700f4ad2f042648713a"
         },
         {
           "id": "mc_crown_civic_cupola",
           "role": "crown",
           "w": 4,
           "h": 3,
-          "fileSha256": "1170e56d0a26bccfe19c2e0f0b876aeffb5e59422dbdf51f90b822ff362dc098"
+          "fileSha256": "04e3f3d1f07ed9e8f8b66e90c1365aee11f7a399a568a9a6ddb75f71a4b5a4a5"
         }
       ],
       "compounds": [
@@ -2920,7 +2927,7 @@
           "tier": "xlarge",
           "w": 16,
           "h": 12,
-          "fileSha256": "d98ac743cb768375b68997d44ece4ad7865579fb0f2b3554e3044ab54ce9bba7"
+          "fileSha256": "3596604e00b09ac4fff47154d15f0912607545ac3ac87bf1f75723fc9e18452e"
         },
         {
           "id": "mc-bgen-twin-skybridge-plaza",
@@ -2929,7 +2936,7 @@
           "tier": "large",
           "w": 14,
           "h": 10,
-          "fileSha256": "39fa22355b2de21f54ab05eafb3c2c4083d045af5f75216c4da23c77b7a5d868"
+          "fileSha256": "907dc3f981fd567ca723e7104a0052f5d994507be23f289ef85bf3324054638f"
         },
         {
           "id": "mc-bgen-central-bank-arcade",
@@ -2938,7 +2945,7 @@
           "tier": "large",
           "w": 12,
           "h": 9,
-          "fileSha256": "b01229b744e2bc35a8559ed263deeaaba26651856b3969fcf1cae906616ef860"
+          "fileSha256": "02a9447d7396ba3eac2e10a4e2840aa8689ee7253fe644335bc4eef8f7758654"
         },
         {
           "id": "mc-bgen-metropolitan-city-hall",
@@ -2947,7 +2954,7 @@
           "tier": "large",
           "w": 13,
           "h": 10,
-          "fileSha256": "03e4b86a135699b04b2a093f112664e4c6e8e6b4e89892f65a722917abc20664"
+          "fileSha256": "fbfc2156098775693695ec151bc604140595cc70d7b965281def33fad69e297e"
         },
         {
           "id": "mc-bgen-terrace-culture-complex",
@@ -2956,7 +2963,7 @@
           "tier": "large",
           "w": 13,
           "h": 11,
-          "fileSha256": "5698a53ed70ea222c15a44ceb23eba389f38c6bf02be956f36e92e5947bd6ae2"
+          "fileSha256": "ef788d0c94f651477a4f50836edbe8c888abba9378cd4c8a580483b12f8b143f"
         },
         {
           "id": "mc-bgen-grand-hotel-courtyard",
@@ -2965,7 +2972,7 @@
           "tier": "large",
           "w": 14,
           "h": 10,
-          "fileSha256": "609c545c6518e83e38692811fa87e7c8c2652b0a948485f3b5bd76294f5734d6"
+          "fileSha256": "6340de7dc5e4f308b6b53eeeadf00904bc3cbf76ddd1a6e9bb6afcd90c96afb9"
         }
       ]
     },
@@ -2986,28 +2993,28 @@
           "role": "deck_corner",
           "w": 1,
           "h": 1,
-          "fileSha256": "ad41c55f5af455f22f6ddeb12985811406b3a7057189c4249d2f8ea09bce3e24"
+          "fileSha256": "4f822044eb01b3dbb1852a69fb4854c1a07e83212f6037023e3f0c1fad847577"
         },
         {
           "id": "ca_deck_n",
           "role": "deck_edge",
           "w": 1,
           "h": 1,
-          "fileSha256": "a7e91b7e63727689db5adc1dcc319804d0424df22eacf772efcd32b308218665"
+          "fileSha256": "a257ebd6fc592e7062bedf42f26700773da12f1e4468b44ad675e7302b60f55b"
         },
         {
           "id": "ca_deck_ne",
           "role": "deck_corner",
           "w": 1,
           "h": 1,
-          "fileSha256": "d9be46356eb5dde0f957946b984964902cfbad6738ef595d832aeb87532b941e"
+          "fileSha256": "cc5ba4741b1951c4b2965a2344e63517006597ac423709b7b7c5345892df0413"
         },
         {
           "id": "ca_deck_w",
           "role": "deck_edge",
           "w": 1,
           "h": 1,
-          "fileSha256": "43da2478bcc32fec10dd50c2274c37fe40188553e346f9d35a5fe1693c14117f"
+          "fileSha256": "0ab132d400f006eebe1f32b3fd9ba6f998d2ead85bb81d722592b513d458af59"
         },
         {
           "id": "ca_deck_c",
@@ -3021,56 +3028,56 @@
           "role": "deck_edge",
           "w": 1,
           "h": 1,
-          "fileSha256": "92c4ca6f1eb76c008ca0d0ffe3bcb8ff8c8f4f03099d3d546b3bc2391a608104"
+          "fileSha256": "c607c956d05eb482ea3a3b46829201b6c8d6bf35c24d84f327d0a8ce87a94407"
         },
         {
           "id": "ca_deck_sw",
           "role": "deck_corner",
           "w": 1,
           "h": 1,
-          "fileSha256": "1d49c2bb9b3302a6e5c72e8125853d27adf61d3b4c0d6b2cd4dbc05a76ba0dc0"
+          "fileSha256": "915e604f0e322db71f8e4eab73b73c901d97855e77984c2f02348b68ff613e19"
         },
         {
           "id": "ca_deck_s",
           "role": "deck_edge",
           "w": 1,
           "h": 1,
-          "fileSha256": "73e86a477c895555f8f2306bf999c00506fd36be6107097211310cbfd96eef34"
+          "fileSha256": "1142e3cbb2c66c4d87349b0bf4b24d0e959a299afcd4552961ae079315079ef4"
         },
         {
           "id": "ca_deck_se",
           "role": "deck_corner",
           "w": 1,
           "h": 1,
-          "fileSha256": "4528557f2c9d1e56ab75930b6400c75938f350f0f9717e2ef155fedf9362bae4"
+          "fileSha256": "0e043a1d35f0338e36a2b47df79686a11dd2370261ded322f04581245175eec3"
         },
         {
           "id": "ca_roof_acad_l",
           "role": "roof_left",
           "w": 2,
           "h": 3,
-          "fileSha256": "91a3b326bdc3260fff630c7194f7c676240bd838367a72a2b10c57e03f38349a"
+          "fileSha256": "86f2f4bf73efcbbb44351ed403a49a850a70d4220dc71ab2ab765144853f39a2"
         },
         {
           "id": "ca_roof_acad_mA",
           "role": "roof_mid",
           "w": 1,
           "h": 3,
-          "fileSha256": "a7014556820cd47ec5a93e63524aaef757400498eed690c361636b9fb48e9537"
+          "fileSha256": "ee5f3e46a79dccb3ec10fef2bbf2fc5982376a297bf14023d39cc02fcb9cb790"
         },
         {
           "id": "ca_roof_acad_mB",
           "role": "roof_mid",
           "w": 1,
           "h": 3,
-          "fileSha256": "d83cf9027bf5c9e4dd5481b6b0eebc9e3a88c03783f4b58a2cf795e8c209a651"
+          "fileSha256": "6549a6876c9e60fb6705268db91ea9c3ac14da131ce95f23cb6b1170896f15d1"
         },
         {
           "id": "ca_roof_acad_r",
           "role": "roof_right",
           "w": 2,
           "h": 3,
-          "fileSha256": "26ac31bf5f8d60108356c5fa59cd810f868252601c0e4c29f088d35e0b0e3c44"
+          "fileSha256": "c32d4f5b6e5a36724b9949f4986cd18408d9b63def69d7401f9438bc01780d7f"
         },
         {
           "id": "ca_gable_valley_4w",
@@ -3084,126 +3091,126 @@
           "role": "gable_front",
           "w": 4,
           "h": 2,
-          "fileSha256": "baf258ee1c0ca71fb6ff37ec06640d6beef2e83c50da5bca4f67143e29525d6a"
+          "fileSha256": "b50ef185aad0150676ee5d4d9b3a4545c071e46b04de6a3ca86fcfa5f413a08e"
         },
         {
           "id": "ca_wall_ivybrick_mA",
           "role": "wall_mid",
           "w": 1,
           "h": 2,
-          "fileSha256": "a69ce41c42a9269fded1faa65ea57f8c0e800e3a316cd0baadb9483f90af1b75"
+          "fileSha256": "43465b6734980e7b11b5bc436a400b14177c5c4bf60cf8be3ac0a8dc01ff449d"
         },
         {
           "id": "ca_wall_ivybrick_mB",
           "role": "wall_mid",
           "w": 1,
           "h": 2,
-          "fileSha256": "0bc39706e22a55eba78ca594fec1013ba44bf7e5957777860648795eb54677a4"
+          "fileSha256": "eaec1a840550981bc6bab8bc9dc16b7c49482207a26e3ddffa22c1fbfa9c93a1"
         },
         {
           "id": "ca_wall_curtain_mA",
           "role": "wall_mid",
           "w": 1,
           "h": 2,
-          "fileSha256": "0a81b22b682c5a8e753ff8bf7d2213b79be5cccd632f6175ea1d1465ee1b6f03"
+          "fileSha256": "a8d5514597846da8c842b23963e41813b7ecf359d3212bcb9762a81347756954"
         },
         {
           "id": "ca_wall_curtain_mB",
           "role": "wall_mid",
           "w": 1,
           "h": 2,
-          "fileSha256": "c077cea5f67033016bfdd441374716a1f26bf26d511aa259278f0a647ea89f99"
+          "fileSha256": "e594fc6c8593c95bc973e0f03479c4da1bb9b4509140d7916f917d6d0063a652"
         },
         {
           "id": "ca_wall_upper_r",
           "role": "wall_right",
           "w": 1,
           "h": 2,
-          "fileSha256": "cc7841dd6e85cab3249f8689a0ee62e56487413bd14521df5ba0e4344bfaf907"
+          "fileSha256": "7526a995c4174b7630e691cfdef580234c36b0f28a6b62e6f83586e4706b62d9"
         },
         {
           "id": "ca_wall_1f_mA",
           "role": "wall_mid",
           "w": 1,
           "h": 2,
-          "fileSha256": "debd66c435e83dd7b7d811eb6e46045e4c85c0e75e3a6ffb0c7b950cba4b6e9b"
+          "fileSha256": "69586dc45edcc03a38bbd392428488e7c65e46fa3bf5ee5b977d37f4d6c73ddf"
         },
         {
           "id": "ca_wall_1f_mB",
           "role": "wall_mid",
           "w": 1,
           "h": 2,
-          "fileSha256": "cd5d698c1cd2415c5572ec01b1d5884257b292066fe18f45894cd9443b63a994"
+          "fileSha256": "e0a32d2483df0bbb4e3866f0846aa1f75ac62b310ea8eef599ddc81d5350d674"
         },
         {
           "id": "ca_wall_1f_r",
           "role": "wall_right",
           "w": 1,
           "h": 2,
-          "fileSha256": "c2f66d2df09c6dbd6a083414d6b17503fe14936c09a3edee7d00ba4a841253db"
+          "fileSha256": "5f44b8088c2975919a7338b92cd5a8e273a0c42821a32c166ce8b0925d2af302"
         },
         {
           "id": "ca_portal_founders_arch",
           "role": "grand_portal",
           "w": 4,
           "h": 3,
-          "fileSha256": "b861146f07d0fc77ada7d53d465266aa36b4670b5ee373ddfbf531e5dd89e1cd"
+          "fileSha256": "1722033025310908b989db266355e671dbb854fc61c7cd576690823f599c699e"
         },
         {
           "id": "ca_portal_union_canopy",
           "role": "canopy_portal",
           "w": 6,
           "h": 3,
-          "fileSha256": "753d24db7d103cb785886c791c20dc2234fd3b18cb201850a2ef88ed07c33928"
+          "fileSha256": "70eda83a6d7d90191e29d6dbc9ba08ff1c5963f60274c60b11508e5ff313e0d2"
         },
         {
           "id": "ca_porch_stone_m",
           "role": "porch_mid",
           "w": 1,
           "h": 2,
-          "fileSha256": "5ff5098de7de3013824cf6827797b650edd779358d6ff8111fe6f862224e9aa0"
+          "fileSha256": "9a650b4fe4f7b337dd14c2d94ad4703c990832cae39864e0b7a0c08f1d11413b"
         },
         {
           "id": "ca_col_collegiate_4h",
           "role": "porch_column",
           "w": 1,
           "h": 4,
-          "fileSha256": "560efea9e584fc7ac0b56300bf3aa718c67ff27aefb117938dde82e1076060ee"
+          "fileSha256": "6ec189bf248b135c5e7d0dbcd27395b5529d4a8c1e52863b099fe07b404d08be"
         },
         {
           "id": "ca_stair_campus_4w",
           "role": "terrace_stair",
           "w": 4,
           "h": 2,
-          "fileSha256": "34de125bfea08329ed80bbb3707d8c510c02912e72fc5a1ab6db0953b0518c71"
+          "fileSha256": "f7f7de12808cbf6299115b939b6d94646ab7b156a3ee6204cb4b74869809e132"
         },
         {
           "id": "ca_skybridge_library_2f",
           "role": "skybridge",
           "w": 4,
           "h": 3,
-          "fileSha256": "88db17d3b0be4a01097372460bde949ce5c94ed4d69c1db36a4d22106a6877ed"
+          "fileSha256": "a94d4fb5e15ce7605e7210fa5e103668fd5dcb94063aed1a6a058b6ba0a15774"
         },
         {
           "id": "ca_cloister_arcade_4w",
           "role": "piloti_bay",
           "w": 4,
           "h": 2,
-          "fileSha256": "939de751f891398192b5601a019d31b58fa8e2de43eadfb698840d21d3d5fec8"
+          "fileSha256": "ca1f7e5a1c3588591d1144471205b9f7da50cf32c4fc6bf0716a4c742961e86f"
         },
         {
           "id": "ca_crown_clock_spire",
           "role": "crown",
           "w": 4,
           "h": 3,
-          "fileSha256": "667b4d639ef70c3fc8f17bbb7d5147de975b09261ffc5d1ef5b476f606d0e28f"
+          "fileSha256": "8a6ead4229a4f0f5590056ca4bf3755c4309f9dafd442893a4c987ffb8323ea1"
         },
         {
           "id": "ca_tower_observatory_dome",
           "role": "tower_top",
           "w": 4,
           "h": 4,
-          "fileSha256": "2802d3d6abd28cfba94dbec4e9dfb94a88986599f66e82e0b312244935d466b3"
+          "fileSha256": "60d40ad818f9e45b425e9d6c4df10f64812ec49141a5296e2ab26ab4878f09e0"
         }
       ],
       "compounds": [
@@ -3214,7 +3221,7 @@
           "tier": "xlarge",
           "w": 16,
           "h": 11,
-          "fileSha256": "16bd3eb463c53438c0406f84ebd885fa589a859c84871025e865e941f0028202"
+          "fileSha256": "f3d03ca9a875822cd25b65ecff07d54031ca89c5f6b38c916255ac1b0f6a8051"
         },
         {
           "id": "ca-bgen-science-library-skybridge",
@@ -3223,7 +3230,7 @@
           "tier": "large",
           "w": 14,
           "h": 10,
-          "fileSha256": "6c5b89ee1baca97499bc8af9fc00e8e4114b05972b1ff61d1b69999f15d964a9"
+          "fileSha256": "43f6d7ae11055a0ca5493df0e45092f0b24dd0e3f73f84506537f3b799d5de38"
         },
         {
           "id": "ca-bgen-student-union-canopy",
@@ -3232,7 +3239,7 @@
           "tier": "large",
           "w": 12,
           "h": 9,
-          "fileSha256": "60736607248fa1d766f62f4e6a5bef38e64a518a6338f087df102ca24dfa0755"
+          "fileSha256": "710c04e9b2c6d864ca1e99c671916ef9c6a966be139545170170a04b1db0d15a"
         },
         {
           "id": "ca-bgen-quadrangle-dorm-cloister",
@@ -3241,7 +3248,7 @@
           "tier": "large",
           "w": 12,
           "h": 10,
-          "fileSha256": "b08c18eb93e206432b69a854848bc95dc5b0c7db67dae2ae3b1b37753aa8aca9"
+          "fileSha256": "71a3bb41d4339d839b34ad92e93d104f5663867abbe977bfa155cddce4ba6791"
         },
         {
           "id": "ca-bgen-observatory-bell-wing",
@@ -3250,7 +3257,7 @@
           "tier": "large",
           "w": 12,
           "h": 10,
-          "fileSha256": "6bb801fd90358a54ed288471a6b9a7ecc44b1b89a688f082ecf4b990fb65fc5c"
+          "fileSha256": "fced0f5f36af1e69761566b61f94b831732680bd9e3ffdfbf776b898f2011459"
         },
         {
           "id": "ca-bgen-amphitheater-lecture-terrace",
@@ -3259,7 +3266,7 @@
           "tier": "large",
           "w": 13,
           "h": 11,
-          "fileSha256": "c3d9dfe9e2a9f33d9a04362eaf9682659703769b77479618173e2b859d2b9309"
+          "fileSha256": "1c0c5597cac18cd00278ee03c7aa3c50dbf22b15d79b60b374391fe2dd5fcf87"
         }
       ]
     },
@@ -5981,8 +5988,8 @@
       "summary": "포스트 아포칼립스 황무지 28종 조립 부품(골함석 방벽·디젤 연통·리벳 급수탑) + 워로드 요새·고가도로 정착촌·장터·정수탑·정비창 5동",
       "partsCount": 28,
       "compoundsCount": 5,
-      "dedupedTileCount": 223,
-      "sheetBlob": "977d481bf8244e864cc70e1ac538898d18643e7ae57818c1d55eb1fa4663609d",
+      "dedupedTileCount": 243,
+      "sheetBlob": "4c26a480137cf9e5b0f556eb1060b8c120ba2889107ed732f4d9bbdc0d52cbde",
       "parts": [
         {
           "id": "wl_roof_iron_l",
@@ -6136,7 +6143,7 @@
           "role": "tower_top",
           "w": 4,
           "h": 4,
-          "fileSha256": "2bf2bb2147de59e63b74c53720b662b353cd5120898dfc13c55276ebf5cf022b"
+          "fileSha256": "a175b4c2406859df9f6028c289a06ba875d17f41dd27b0ed6df9dfcc73eb7325"
         },
         {
           "id": "wl_tower_shaft_4w",
@@ -6157,28 +6164,28 @@
           "role": "deck_edge",
           "w": 1,
           "h": 1,
-          "fileSha256": "d7c4f3fa1c9de8e6ad42ba302ebc5bf141fa3807e601faad6a67cfe89acda0dd"
+          "fileSha256": "af4718365069c3606dcd9b65b7cd8bd2ad594cbec1a93a21053394f3a9e24836"
         },
         {
           "id": "wl_deck_south",
           "role": "mansard_mid",
           "w": 1,
           "h": 1,
-          "fileSha256": "a799acba0e8ed2b2d231d6c5f4de5cb727c9dc5a3db912cd16fd6c0190ca0578"
+          "fileSha256": "42d3f311c31b13d7457d163e866233f247f85db8aa27888ce6fa74cbfdee494c"
         },
         {
           "id": "wl_deck_fill",
           "role": "deck_fill",
           "w": 1,
           "h": 1,
-          "fileSha256": "e5edab0e92f554de57755ed58cedeb7cbac014718f629f12e5eb35835107953a"
+          "fileSha256": "e3d6299d3299e4f5005b143ca4911fbc97ad10d6e035ead3ae304bc2e07eae4c"
         },
         {
-          "id": "wl_crown_rustdome_4w",
+          "id": "wl_crown_rustdome_6w",
           "role": "crown",
-          "w": 4,
-          "h": 2,
-          "fileSha256": "ebdaf204e512077e00e3015d84e19f37b742eb0ee580d9ce1f7349c181d5652b"
+          "w": 6,
+          "h": 3,
+          "fileSha256": "8bfcc28b0a8bbd63a86042bd7af848ccb466a28ffc41eb395444ab147bbb4928"
         }
       ],
       "compounds": [
@@ -6207,7 +6214,7 @@
           "tier": "large",
           "w": 12,
           "h": 9,
-          "fileSha256": "193c2fb192435df33583b25c10d0b8ae4198efe3d1a99268cb00629613e4d9fb"
+          "fileSha256": "e7e737ba9c1a67fc06173319a5e4372582f56e1b553a167895da3a67b2c48ba7"
         },
         {
           "id": "wl-bgen-water-purifier-watchkeep",
@@ -6216,7 +6223,7 @@
           "tier": "large",
           "w": 12,
           "h": 10,
-          "fileSha256": "874893699b6d11deb91fce6dae7715ba32bce6a12a54c4aa03c0a5d1876965cb"
+          "fileSha256": "0d811e89917ffd5fd1a23ef25efc110a9a8eb546b0ac8028e6e5d7f0e21420f9"
         },
         {
           "id": "wl-bgen-convoy-garage-depot",

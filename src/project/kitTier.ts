@@ -43,12 +43,32 @@ export interface BuildingNeed { readonly kinds: readonly string[]; readonly tier
 
 const tagOf = (kit: KitLike, head: string): string | undefined => kit.ai?.tags?.find((t) => t.startsWith(head))?.slice(head.length);
 
-/** 그 킷이 청한 건물에 맞나 — 단이 맞고, 안의 방 종류(interior: 태그)가 겹친다. 갈래를 적은 주문은 갈래(cat: 태그)도 같아야 하고, 그때는 안이 적히지 않은 킷도 받는다. */
+/** building-gen 조립형 건물의 역할 꼬리표 → 실내 방 종류·갈래 추론(명시적 interior:/cat: 태그가 없을 때만). */
+export function bgenBuildingSemantics(tags: readonly string[] | undefined): { readonly interior?: readonly string[]; readonly cat?: string } | undefined {
+  if (!tags?.includes("building-gen")) return undefined;
+  const has = (...words: string[]) => words.some((w) => tags.includes(w));
+  const cat = has("citadel", "fortress", "palace", "bastion") ? "castle" : has("harbour", "customs") ? "harbour" : "town";
+  const interior: string[] = [];
+  if (has("inn", "tavern")) interior.push("tavern");
+  if (has("cathedral", "chapel", "abbey", "sacred")) interior.push("chapel");
+  if (has("palace", "citadel", "fortress", "guild", "market", "academy", "library", "city-hall")) interior.push("great_hall");
+  if (has("city-hall", "government", "harbour", "customs")) interior.push("waiting_room");
+  if (has("library", "academy", "city-hall")) interior.push("study");
+  if (has("smithy", "blacksmith", "foundry", "forge")) interior.push("smithy");
+  if (has("alchemist", "apothecary")) interior.push("apothecary", "shop");
+  if (has("market", "shop")) interior.push("shop");
+  return { ...(interior.length ? { interior: [...new Set(interior)] } : {}), cat };
+}
+
+/** 그 킷이 청한 건물에 맞나 — 단이 맞고, 안의 방 종류(interior: 태그 또는 building-gen 의미 태그)가 겹친다. 갈래를 적은 주문(성)은 갈래(cat: 태그)도 같아야 하고, 그때는 안이 적히지 않은 킷도 받는다. */
 export function kitServesBuilding(kit: KitLike, need: BuildingNeed): boolean {
   const tier = kitTier(kit);
-  if (!tier || !need.tiers.includes(tier)) return false;
+  const bgen = bgenBuildingSemantics(kit.ai?.tags);
+  const tierFits = !!tier && (need.tiers.includes(tier) || (!!bgen && tier === "xlarge" && need.tiers.includes("large")));
+  if (!tierFits) return false;
+  const cat = tagOf(kit, "cat:") ?? bgen?.cat;
   // 갈래를 적은 주문(성)은 그 갈래의 킷만 받는다.
-  if (need.cat && tagOf(kit, "cat:") !== need.cat) return false;
-  const inside = tagOf(kit, "interior:")?.split("+");
+  if (need.cat && cat !== need.cat) return false;
+  const inside = tagOf(kit, "interior:")?.split("+") ?? (bgen?.interior ? [...bgen.interior] : undefined);
   return inside ? inside.some((k) => need.kinds.includes(k)) : !!need.cat;
 }

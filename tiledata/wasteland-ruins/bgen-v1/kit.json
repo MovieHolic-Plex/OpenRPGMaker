@@ -253,12 +253,15 @@
       "file": "wl_deck_fill.png"
     },
     {
-      "id": "wl_crown_rustdome_4w",
-      "name": "황무지 녹슨 지오데식 돔·안테나 크라운",
+      "id": "wl_crown_rustdome_6w",
+      "name": "황무지 녹슨 지오데식 채광 돔·클레어스토리 크라운 6x3",
       "role": "crown",
-      "w": 4,
-      "h": 2,
-      "file": "wl_crown_rustdome_4w.png"
+      "w": 6,
+      "h": 3,
+      "projection": "radial_34",
+      "minEllipseSagPx": 9,
+      "minEllipseRatio": 0.28,
+      "file": "wl_crown_rustdome_6w.png"
     }
   ],
   "compounds": [
@@ -735,14 +738,6 @@
           0
         ],
         [
-          3,
-          0
-        ],
-        [
-          8,
-          0
-        ],
-        [
           9,
           0
         ],
@@ -778,37 +773,29 @@
         "arcade",
         "rustdome"
       ],
-      "description": "1층 군용 캔버스 천막과 철기둥 개방 장터 아케이드 위로 9-Slice 철판 감시 데크와 녹슨 지오데식 돔이 얹힌 교역소",
+      "description": "1층 군용 캔버스 천막과 철기둥 개방 장터 아케이드 위로 3/4 골함석 우진각 지붕과 채광창 클레어스토리 지오데식 대형 돔이 얹힌 교역소",
       "stamps": [
         {
-          "macro": "deck_9slice",
+          "macro": "ridge_span",
           "x": 0,
           "y": 1,
           "w": 12,
-          "h": 3,
-          "nw": "wl_deck_north",
-          "ne": "wl_deck_north",
-          "sw": "wl_deck_south",
-          "se": "wl_deck_south",
-          "n": [
-            "wl_deck_north"
+          "left": "wl_roof_iron_l",
+          "mids": [
+            "wl_roof_iron_mB",
+            "wl_roof_iron_mA",
+            "wl_roof_iron_mA",
+            "wl_roof_iron_mA",
+            "wl_roof_iron_mA",
+            "wl_roof_iron_mA",
+            "wl_roof_iron_mA",
+            "wl_roof_iron_mB"
           ],
-          "s": [
-            "wl_deck_south"
-          ],
-          "w_edge": [
-            "wl_deck_fill"
-          ],
-          "e_edge": [
-            "wl_deck_fill"
-          ],
-          "center": [
-            "wl_deck_fill"
-          ]
+          "right": "wl_roof_iron_r"
         },
         {
-          "part": "wl_crown_rustdome_4w",
-          "x": 4,
+          "part": "wl_crown_rustdome_6w",
+          "x": 3,
           "y": 0
         },
         {

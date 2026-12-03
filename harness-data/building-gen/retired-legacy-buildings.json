@@ -1,7 +1,7 @@
 {
   "schema": "oprn-building-gen-retirement/1",
   "updatedAt": "2026-12-02",
-  "totalRetiredBuildings": 735,
+  "totalRetiredBuildings": 729,
   "totalAddedBuildingGenCompounds": 116,
   "byTileset": {
     "beodeul_city": {
@@ -259,10 +259,8 @@
       ]
     },
     "prehistoric": {
-      "count": 14,
+      "count": 12,
       "ids": [
-        "ph-ogv2-bld-mammoth-rib-chieftain",
-        "ph-ogv2-bld-shaman-cave-shrine",
         "pr-f18-bld-mammoth-chieftain-hall",
         "pr-f18-bld-obsidian-flint-smithy",
         "pr-f18-bld-shaman-spirit-cave",
@@ -389,7 +387,7 @@
       ]
     },
     "modern_city": {
-      "count": 351,
+      "count": 350,
       "ids": [
         "mc-bld-tower10-A",
         "mc-bld-tower10-B",
@@ -692,7 +690,6 @@
         "mc-bld-kr-hardware",
         "mc-bld-kr-market",
         "mc-bld-kr-cobbler",
-        "mc-bld-kr-bank",
         "mc-bld-kr-clinic",
         "mc-bld-kr-jumin",
         "mc-bld-kr-post",
@@ -745,12 +742,9 @@
       ]
     },
     "modern_campus": {
-      "count": 13,
+      "count": 10,
       "ids": [
         "mc-c-campus-guard-booth",
-        "mc-ogv2-bld-kr-highschool",
-        "mc-ogv2-bld-kr-science-wing",
-        "mc-ogv2-bld-kr-art-music-hall",
         "mc-ogv2-bld-kr-maejeom-pavilion",
         "mc-ogv2-bld-kr-amphitheater-stage",
         "mc-ogv2-bld-kr-univ-gate",
