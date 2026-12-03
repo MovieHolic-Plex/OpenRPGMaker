@@ -12,8 +12,15 @@
 
 import { deadAlleyMouths } from "./composerDeadAlleys";
 import { exitRoadThroughWild, type ExitSide } from "./composerExitRoads";
+import {
+  createComposerPlacementTracker,
+  createDeferredPlacementRecorder,
+  type ComposerPlacementTracker,
+  type DeferredPlacementRecorder,
+  type RecordedStampCell,
+} from "./composerPlacements";
 import { activeKitLook, lookHash, lookKit } from "./kitLook";
-import type { StructureKitDef } from "./types";
+import type { StructureKitDef, StructurePlacement } from "./types";
 import { BuildingBudget, fillerOf, placeableRoles, type RoleNeed, type SettlementDecl, type SettlementProgram } from "./settlementProgram";
 
 export type DesertKind = "oasis" | "bazaar" | "palace" | "pyramid" | "caravanserai";
@@ -76,6 +83,7 @@ export interface DesertResult {
   readonly notes: string[];
   /** 목적표의 역할 가운데 놓지 못한 것(이 종류에 선언되지 않은 역할은 처음부터 빠진다). */
   readonly unplaced?: readonly RoleNeed[];
+  readonly placements?: StructurePlacement[];
 }
 
 export const DESERT_MIN_SIZE: Readonly<Record<DesertKind, { w: number; h: number }>> = {
@@ -172,6 +180,7 @@ class Board {
   readonly use: Use[];
   readonly reserved: boolean[];
   readonly V: Mat[];
+  readonly recorder: DeferredPlacementRecorder;
   readonly buildings: DesertBuilding[] = [];
   readonly zones: DesertZone[] = [];
   readonly props: { kit: string; x: number; y: number }[] = [];
@@ -186,6 +195,7 @@ class Board {
     this.use = new Array(W * H).fill("open");
     this.reserved = new Array(W * H).fill(false);
     this.V = new Array((W + 1) * (H + 1)).fill("s");
+    this.recorder = createDeferredPlacementRecorder(W, H);
   }
   in(x: number, y: number): boolean { return x >= 0 && y >= 0 && x < this.W && y < this.H; }
   k(x: number, y: number): number { return y * this.W + x; }
@@ -220,6 +230,7 @@ class Board {
   stamp(kitId: string, x: number, y: number, use: Use): DesertKit {
     const kit = this.pal.kit(kitId);
     if (!kit) throw new Error(`사막 칩셋에 키트 ${kitId} 가 없다`);
+    const cells: RecordedStampCell[] = [];
     kit.rows.forEach((row, r) => {
       for (let c = 0; c < kit.width; c++) {
         const X = x + c, Y = y + r;
@@ -229,12 +240,14 @@ class Board {
         if (lo < 0 && up < 0) { if (this.use[k] !== "road" && this.use[k] !== "plaza") this.use[k] = use; continue; }
         if (lo >= 0) this.lower[k] = lo;
         if (up >= 0) this.upper[k] = up;
+        cells.push({ idx: k, lo, up });
         // 그림이 있는 통행 칸(성문 통로·차양 밑·아치 밑)은 쓰임을 길로 남기고 예약 — 소품이 막지 않게
         const pass = (lo < 0 || this.pal.passable(lo)) && (up < 0 || this.pal.passable(up));
         this.use[k] = pass && use !== "prop" ? "road" : use;
         if (pass) this.reserved[k] = true;
       }
     });
+    this.recorder.record(kit.id, x, y, kit.width, kit.height, cells);
     return kit;
   }
   kitSize(id: string): { w: number; h: number } {
@@ -292,6 +305,8 @@ class Board {
         const k = this.k(x, y);
         this.lower[k] = -1; this.upper[k] = -1; this.use[k] = "open"; this.reserved[k] = false;
       }
+      const dropped = this.props[i];
+      if (dropped) this.recorder.removeAt(dropped.x, dropped.y, dropped.kit);
       this.props.splice(i, 1);
     }
     for (const c of road.cells) this.ground({ x: c.x, y: c.y, w: 1, h: 1 }, "r", "road");
@@ -323,40 +338,46 @@ class Board {
   }
 
   /** 땅 칠하기: 꼭짓점 재질 → 칸마다 모서리 왕 타일 또는 순수 재질 변주. 이미 키트가 아래층을 쓴 칸은 건드리지 않는다. */
-  paintGround(): void {
+  computeGroundLower(): number[] {
+    const out = new Array<number>(this.W * this.H);
     const s = this.seed;
     const sandVars = ["de-sand", "de-sand-b", "de-sand-c", "de-sand-d"].map((t) => this.pal.tile(t)).filter((t) => t >= 0);
     const ripple = this.pal.tile("de-sand-ripple"), pebble = this.pal.tile("de-sand-pebble");
     for (let y = 0; y < this.H; y++) for (let x = 0; x < this.W; x++) {
       const k = this.k(x, y);
-      if (this.lower[k] >= 0) continue;
       const c = [this.vget(x, y), this.vget(x + 1, y), this.vget(x, y + 1), this.vget(x + 1, y + 1)];
       const over = c.filter((m) => m !== "s");
       if (!over.length) {
-        // 순수 모래: 잔잔한 4변주를 칸마다 섞고, 덩이 잡음으로 물결 모래·자갈 모래 덩이
         const n = vnoise(x, y, 6, s + 11), q = vnoise(x + 300, y + 300, 5, s + 23);
-        if (ripple >= 0 && n > 0.66 && this.use[k] === "open") this.lower[k] = ripple;
-        else if (pebble >= 0 && q > 0.74 && hash2(x, y, s + 5) < 0.5 && this.use[k] === "open") this.lower[k] = pebble;
-        else this.lower[k] = sandVars[Math.floor(hash2(x, y, s + 3) * sandVars.length)] ?? sandVars[0]!;
+        if (ripple >= 0 && n > 0.66 && this.use[k] === "open") out[k] = ripple;
+        else if (pebble >= 0 && q > 0.74 && hash2(x, y, s + 5) < 0.5 && this.use[k] === "open") out[k] = pebble;
+        else out[k] = sandVars[Math.floor(hash2(x, y, s + 3) * sandVars.length)] ?? sandVars[0]!;
         continue;
       }
-      // 물이 끼면 물 벌(바탕 = 풀). 아니면 가장 많은 덧 재질 하나(나머지는 바탕 모래로 본다).
       let set: Exclude<Mat, "s">;
       if (over.includes("w")) set = "w";
       else {
         const cnt = new Map<Mat, number>(); for (const m of over) cnt.set(m, (cnt.get(m) ?? 0) + 1);
         set = [...cnt.entries()].sort((a, b) => b[1] - a[1])[0]![0] as Exclude<Mat, "s">;
       }
-      // 두 덧 재질이 만나는 칸(흙길↔포석, 풀↔포석)은 둘 다 많은 쪽으로 센다 — 사이에 모래 이(V자 틈)가 끼지 않게(적대 검수 2026-10-14).
       const idx = c.reduce((acc, m, i) => acc + ((set === "w" ? m === "w" : m !== "s") ? 1 << i : 0), 0);
       if (idx === 15) {
         const pure: Record<string, readonly string[]> = { r: ["de-road", "de-road-b"], f: ["de-flag", "de-flag-b"], g: ["de-grass", "de-grass-b", "de-grass-c"] };
         const vars = (pure[set] ?? []).map((t) => this.pal.tile(t)).filter((t) => t >= 0);
-        if (vars.length) { this.lower[k] = vars[Math.floor(hash2(x, y, s + 7) * vars.length)]!; continue; }
+        if (vars.length) { out[k] = vars[Math.floor(hash2(x, y, s + 7) * vars.length)]!; continue; }
       }
       const t = this.pal.wang(WANG_SET[set], idx);
-      this.lower[k] = t >= 0 ? t : sandVars[0]!;
+      out[k] = t >= 0 ? t : sandVars[0]!;
     }
+    return out;
+  }
+
+  paintGround(): number[] {
+    const ground = this.computeGroundLower();
+    for (let k = 0; k < ground.length; k++) {
+      if (this.lower[k]! < 0) this.lower[k] = ground[k]!;
+    }
+    return ground;
   }
 
   /** 트인 모래에 사구 덩이(꼭짓점 재질 d) — 마을·길·건물에서 margin 칸 떨어진 곳만. */
@@ -1208,7 +1229,7 @@ export function composeDesertEast(spec: DesertSpec, pal: DesertPalette): DesertR
     if (spec.program) { b.budget = new BuildingBudget(DESERT_SETTLEMENT, spec.kind, spec.program); b.exits = spec.exits ?? []; }
     try { start = (spec.program ? PROGRAM_COMPOSERS : COMPOSERS)[spec.kind](b, rng); } catch (e) { last = (e as Error).message; continue; }
     for (const side of spec.exits ?? []) b.exitRoad(side);
-    b.paintGround();
+    const baseLower = b.paintGround();
     // 남쪽 끝 시작 칸이 걸을 수 없으면 가까운 길 칸
     if (!b.walk(start.x, start.y)) {
       for (let d = 1; d < 6 && !b.walk(start.x, start.y); d++) for (const dx of [-d, d]) if (b.walk(start.x + dx, start.y)) { start = { x: start.x + dx, y: start.y }; break; }
@@ -1218,10 +1239,10 @@ export function composeDesertEast(spec: DesertSpec, pal: DesertPalette): DesertR
     const miss = b.buildings.flatMap((d) => d.access.filter((a) => !seen.has(b.k(a.x, a.y))).map((a) => `${d.name}(${a.x},${a.y})`));
     if (!miss.length) {
       if (attempt) b.notes.push(`씨앗 ${attempt}번 다시 짬(앞 판은 ${last})`);
-      return { lower: b.lower, upper: b.upper, buildings: b.buildings, zones: b.zones, start, props: b.props, notes: b.notes, ...(b.budget ? { unplaced: [...b.budget.unplaced()] } : {}) };
+      return { lower: b.lower, upper: b.upper, buildings: b.buildings, zones: b.zones, start, props: b.props, notes: b.notes, placements: b.recorder.build(baseLower), ...(b.budget ? { unplaced: [...b.budget.unplaced()] } : {}) };
     }
     last = `닿지 못한 문 ${miss.slice(0, 3).join(", ")}`;
-    if (spec.debugKeepUnreachable && attempt === 5) { b.notes.push(last); return { lower: b.lower, upper: b.upper, buildings: b.buildings, zones: b.zones, start, props: b.props, notes: b.notes }; }
+    if (spec.debugKeepUnreachable && attempt === 5) { b.notes.push(last); return { lower: b.lower, upper: b.upper, buildings: b.buildings, zones: b.zones, start, props: b.props, notes: b.notes, placements: b.recorder.build(baseLower) }; }
   }
   throw new Error(`배치를 짜지 못했다 — ${last}`);
 }
@@ -1330,17 +1351,20 @@ export interface DesertRoomResult {
   readonly start: DesertCell;
   readonly props: { kit: string; x: number; y: number }[];
   readonly notes: string[];
+  readonly placements?: StructurePlacement[];
 }
 
 type RUse = "ceil" | "wall" | "floor" | "aisle" | "prop";
 
 class Room {
   readonly lower: number[]; readonly upper: number[]; readonly use: RUse[];
+  readonly tracker: ComposerPlacementTracker;
   readonly props: { kit: string; x: number; y: number }[] = [];
   /** 강조 벽(창·벽감) 칸 x — 벽등을 그 위에 걸지 않는다. */
   readonly accent = new Set<number>();
   constructor(readonly W: number, readonly H: number, readonly pal: DesertPalette, readonly seed: number) {
     this.lower = new Array(W * H).fill(-1); this.upper = new Array(W * H).fill(-1); this.use = new Array(W * H).fill("ceil");
+    this.tracker = createComposerPlacementTracker(W, H, { lower: this.lower, upper: this.upper });
   }
   k(x: number, y: number) { return y * this.W + x; }
   u(x: number, y: number): RUse | undefined { return x >= 0 && y >= 0 && x < this.W && y < this.H ? this.use[this.k(x, y)] : undefined; }
@@ -1357,13 +1381,15 @@ class Room {
       else if (u === "prop") return false;
     }
     const before: [number, number, number, RUse][] = [];
-    kit.rows.forEach((row, j) => row.tiles.forEach((lo, i) => {
-      const k = this.k(x + i, y + j), up = row.upperTiles?.[i] ?? -1;
-      before.push([k, this.lower[k]!, this.upper[k]!, this.use[k]!]);
-      if (lo >= 0) this.lower[k] = lo;
-      if (up >= 0) this.upper[k] = up;
-      this.use[k] = "prop";
-    }));
+    this.tracker.track(kit.id, x, y, kit.width, kit.height, () => {
+      kit.rows.forEach((row, j) => row.tiles.forEach((lo, i) => {
+        const k = this.k(x + i, y + j), up = row.upperTiles?.[i] ?? -1;
+        before.push([k, this.lower[k]!, this.upper[k]!, this.use[k]!]);
+        if (lo >= 0) this.lower[k] = lo;
+        if (up >= 0) this.upper[k] = up;
+        this.use[k] = "prop";
+      }));
+    });
     this.props.push({ kit: id, x, y });
     this.placed.push({ index: this.props.length - 1, before });
     return true;
@@ -1383,6 +1409,8 @@ class Room {
       const at = [...this.placed].reverse().find(touches);
       if (!at) return cut;
       for (const [k, lo, up, use] of at.before) { this.lower[k] = lo; this.upper[k] = up; this.use[k] = use; }
+      const removed = this.props[at.index];
+      if (removed) this.tracker.removeAt(removed.x, removed.y, removed.kit);
       this.props.splice(at.index, 1);
       this.placed.splice(this.placed.indexOf(at), 1);
       for (const rec of this.placed) if (rec.index > at.index) rec.index -= 1;
@@ -1392,10 +1420,10 @@ class Room {
   /** put 하되, 그 때문에 문에서 닿지 않는 바닥이 생기면 되돌린다. */
   putSafe(id: string, x: number, y: number, door: DesertCell): boolean {
     const lo = this.lower.slice(), up = this.upper.slice(), us = this.use.slice(), n = this.props.length;
-    const m = this.placed.length;
+    const m = this.placed.length, plLen = this.tracker.placements.length;
     if (!this.put(id, x, y)) return false;
     if (!roomCut(this, door).length) return true;
-    this.lower.splice(0, lo.length, ...lo); this.upper.splice(0, up.length, ...up); this.use.splice(0, us.length, ...us); this.props.length = n; this.placed.length = m;
+    this.lower.splice(0, lo.length, ...lo); this.upper.splice(0, up.length, ...up); this.use.splice(0, us.length, ...us); this.props.length = n; this.placed.length = m; this.tracker.truncate(plLen);
     return false;
   }
   /** 벽걸이(등)는 벽 아랫줄 칸 위층에 겹친다. */
@@ -1405,7 +1433,10 @@ class Room {
     const up = kit.rows[0]?.upperTiles?.[0] ?? -1, lo = kit.rows[0]?.tiles[0] ?? -1;
     const t = up >= 0 ? up : lo;
     if (t < 0) return false;
-    this.upper[this.k(x, y)] = t; this.props.push({ kit: id, x, y });
+    this.tracker.track(kit.id, x, y, kit.width, kit.height, () => {
+      this.upper[this.k(x, y)] = t;
+    });
+    this.props.push({ kit: id, x, y });
     return true;
   }
   walk(x: number, y: number): boolean {
@@ -1696,11 +1727,13 @@ function roomCut(r: Room, start: DesertCell): string[] {
 function overlay(r: Room, id: string, x: number, y: number): void {
   const kit = r.pal.kit(id);
   if (!kit) return;
-  kit.rows.forEach((row, j) => row.tiles.forEach((lo, i) => {
-    const k = r.k(x + i, y + j), up = row.upperTiles?.[i] ?? -1;
-    const t = up >= 0 ? up : lo;
-    if (t >= 0) r.upper[k] = t;
-  }));
+  r.tracker.track(kit.id, x, y, kit.width, kit.height, () => {
+    kit.rows.forEach((row, j) => row.tiles.forEach((lo, i) => {
+      const k = r.k(x + i, y + j), up = row.upperTiles?.[i] ?? -1;
+      const t = up >= 0 ? up : lo;
+      if (t >= 0) r.upper[k] = t;
+    }));
+  });
   r.props.push({ kit: id, x, y });
 }
 
@@ -1720,7 +1753,7 @@ export function composeDesertRoom(spec: DesertRoomSpec, pal: DesertPalette): Des
     // 모든 빈 바닥이 문에서 닿는가
     const start = { x: doors[0]!.x, y: doors[0]!.y - 1 };
     const cut = rescue ? r.openCuts(start) : roomCut(r, start);
-    if (!cut.length) return { lower: r.lower, upper: r.upper, doors, start, props: r.props, notes: [...(attempt ? [`씨앗 ${attempt}번 다시`] : []), ...(rescue ? ["길을 막던 가구를 걷어 냈다"] : [])] };
+    if (!cut.length) return { lower: r.lower, upper: r.upper, doors, start, props: r.props, notes: [...(attempt ? [`씨앗 ${attempt}번 다시`] : []), ...(rescue ? ["길을 막던 가구를 걷어 냈다"] : [])], placements: r.tracker.placements };
     last = `문에서 닿지 않는 바닥 ${cut.slice(0, 4).join(" ")}`;
   }
   throw new Error(`방을 짜지 못했다 — ${last}`);

@@ -66,10 +66,12 @@ function attachBackgroundInputWatch(): void {
   document.addEventListener("pointerdown", onActivity, { capture: true, passive: true });
   document.addEventListener("pointermove", onActivity, { capture: true, passive: true });
   detachInputActivityWatch = () => {
-    document.removeEventListener("keydown", onActivity, { capture: true });
-    document.removeEventListener("input", onActivity, { capture: true });
-    document.removeEventListener("pointerdown", onActivity, { capture: true });
-    document.removeEventListener("pointermove", onActivity, { capture: true });
+    if (typeof document !== "undefined" && typeof document.removeEventListener === "function") {
+      document.removeEventListener("keydown", onActivity, { capture: true });
+      document.removeEventListener("input", onActivity, { capture: true });
+      document.removeEventListener("pointerdown", onActivity, { capture: true });
+      document.removeEventListener("pointermove", onActivity, { capture: true });
+    }
     detachInputActivityWatch = null;
   };
 }

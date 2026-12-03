@@ -4,6 +4,7 @@
 //
 // 규약은 structurePlacements.ts 를 그대로 따른다 — 배열 순서 = 겹침 순서(나중이 이김), 복원은 날것 대입.
 
+import { setLayerTileAt } from "@/project/mapLayers";
 import { clearTileStack } from "@/project/mapOverlayTiles";
 import { structurePlacementsOf, structureRectFitsMap, type StructureRect } from "@/project/structurePlacements";
 import type { GameMap, StructurePlacement } from "@/project/types";
@@ -141,8 +142,18 @@ export function restoreStructureCells(
     const tile = cell.layer === "lower" ? placement.before.lower[local] : placement.before.upper[local];
     if (tile === undefined) continue;
     clearTileStack(map, cell.layer, index);
-    if (cell.layer === "lower") map.lowerTiles[index] = tile;
-    else map.upperTiles[index] = tile;
+    if (cell.layer === "lower") {
+      map.lowerTiles[index] = tile;
+      const lo2 = placement.before.lowerOverlay?.[local];
+      if (lo2 !== undefined) setLayerTileAt(map, 2, index, lo2);
+    } else {
+      map.upperTiles[index] = tile;
+      const up2 = placement.before.upperOverlay?.[local];
+      if (up2 !== undefined) setLayerTileAt(map, 4, index, up2);
+      // 실내 flat 가구(러그·발깔개)는 킷 셀은 upper 이지만 실제 그림은 2층(lowerOverlayTiles)에 깔린다.
+      const lo2 = placement.before.lowerOverlay?.[local];
+      if (lo2 !== undefined) setLayerTileAt(map, 2, index, lo2);
+    }
     restored += 1;
   }
   return restored;

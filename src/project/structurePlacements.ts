@@ -9,6 +9,7 @@
 //     오토타일이 원본과 다른 그림을 만든다.
 
 import { TILE } from "@/project/defaults/constants";
+import { layerTileAt, setLayerTileAt } from "@/project/mapLayers";
 import { clearTileStack } from "@/project/mapOverlayTiles";
 import type { GameMap, StructurePlacement } from "@/project/types";
 import { genId } from "@/util/id";
@@ -21,10 +22,12 @@ export interface StructureRect {
   readonly h: number;
 }
 
-/** 한 배치 영역의 타일 스냅샷. 행 우선(길이 w*h). */
+/** 한 배치 영역의 타일 스냅샷. 행 우선(길이 w*h). 2·4층은 겹침 타일이 있을 때만 채운다. */
 export interface StructureTiles {
   readonly lower: number[];
   readonly upper: number[];
+  readonly lowerOverlay?: number[];
+  readonly upperOverlay?: number[];
 }
 
 export interface StructureRestoreResult {
@@ -60,12 +63,21 @@ export function structureRectContains(rect: StructureRect, x: number, y: number)
   return x >= rect.x && y >= rect.y && x < rect.x + rect.w && y < rect.y + rect.h;
 }
 
+/** 배치의 실제 발자국에 (x, y)가 포함되는가. 비정형 조립 기물(`tiles.mask`)이면 마스크가 1인 칸만 참. */
+export function structurePlacementContainsCell(placement: StructurePlacement, x: number, y: number): boolean {
+  if (!structureRectContains(placement, x, y)) return false;
+  const mask = placement.tiles?.mask;
+  if (!mask) return true;
+  const cell = (y - placement.y) * placement.w + (x - placement.x);
+  return mask[cell] === 1;
+}
+
 /** 지정 칸을 덮는 배치 — **뒤에서부터** 찾아 나중에 찍은 것을 돌려준다. */
 export function structurePlacementAt(map: GameMap, x: number, y: number): StructurePlacement | undefined {
   const placements = structurePlacementsOf(map);
   for (let index = placements.length - 1; index >= 0; index -= 1) {
     const placement = placements[index];
-    if (placement && structureRectContains(placement, x, y)) return placement;
+    if (placement && structurePlacementContainsCell(placement, x, y)) return placement;
   }
   return undefined;
 }
@@ -100,6 +112,10 @@ export function structurePlacementsBlockingGrowth(
 export function captureStructureTiles(map: GameMap, rect: StructureRect): StructureTiles {
   const lower: number[] = [];
   const upper: number[] = [];
+  const lowerOverlay: number[] = [];
+  const upperOverlay: number[] = [];
+  let hasLowerOverlay = false;
+  let hasUpperOverlay = false;
   for (let row = 0; row < rect.h; row += 1) {
     for (let column = 0; column < rect.w; column += 1) {
       const x = rect.x + column;
@@ -107,14 +123,27 @@ export function captureStructureTiles(map: GameMap, rect: StructureRect): Struct
       if (x < 0 || y < 0 || x >= map.width || y >= map.height) {
         lower.push(TILE.EMPTY);
         upper.push(TILE.EMPTY);
+        lowerOverlay.push(TILE.EMPTY);
+        upperOverlay.push(TILE.EMPTY);
         continue;
       }
       const index = y * map.width + x;
       lower.push(map.lowerTiles[index] ?? TILE.EMPTY);
       upper.push(map.upperTiles[index] ?? TILE.EMPTY);
+      const lo2 = layerTileAt(map, 2, index);
+      const up2 = layerTileAt(map, 4, index);
+      if (lo2 >= 0) hasLowerOverlay = true;
+      if (up2 >= 0) hasUpperOverlay = true;
+      lowerOverlay.push(lo2);
+      upperOverlay.push(up2);
     }
   }
-  return { lower, upper };
+  return {
+    lower,
+    upper,
+    ...(hasLowerOverlay ? { lowerOverlay } : {}),
+    ...(hasUpperOverlay ? { upperOverlay } : {}),
+  };
 }
 
 /**
@@ -134,6 +163,14 @@ export function structureTilesHash(tiles: StructureTiles): string {
   for (const tile of tiles.lower) feed(tile + 2);
   feed(0xffff);
   for (const tile of tiles.upper) feed(tile + 2);
+  if (tiles.lowerOverlay) {
+    feed(0xfffe);
+    for (const tile of tiles.lowerOverlay) feed(tile + 2);
+  }
+  if (tiles.upperOverlay) {
+    feed(0xfffd);
+    for (const tile of tiles.upperOverlay) feed(tile + 2);
+  }
   return a.toString(16).padStart(8, "0") + b.toString(16).padStart(8, "0");
 }
 
@@ -148,13 +185,34 @@ export interface StructurePlacementInput {
   readonly before: StructureTiles;
   readonly id?: string;
   readonly stampedAt?: string;
+  readonly source?: "ai";
+  readonly label?: string;
+  readonly tiles?: NonNullable<StructurePlacement["tiles"]>;
 }
 
 /**
  * 배치 레코드를 만든다. **찍은 직후의 맵**을 넘겨야 한다 — afterHash 를 그 맵에서 되읽기 때문이다.
  * before 는 찍기 직전에 captureStructureTiles 로 떠 둔 것을 넘긴다.
+ * 찍힌 결과에 2·4층 타일이 생겼으면 직전 빈 2·4층(-1)도 함께 기록해 지우기·이동 시 잔상이 남지 않게 한다.
  */
 export function makeStructurePlacement(stampedMap: GameMap, input: StructurePlacementInput): StructurePlacement {
+  const after = captureStructureTiles(stampedMap, input.rect);
+  const count = input.rect.w * input.rect.h;
+  const lowerOverlay = input.before.lowerOverlay
+    ? [...input.before.lowerOverlay]
+    : after.lowerOverlay ? new Array<number>(count).fill(TILE.EMPTY) : undefined;
+  const upperOverlay = input.before.upperOverlay
+    ? [...input.before.upperOverlay]
+    : after.upperOverlay ? new Array<number>(count).fill(TILE.EMPTY) : undefined;
+  const tiles = input.tiles
+    ? {
+      lower: [...input.tiles.lower],
+      upper: [...input.tiles.upper],
+      ...(input.tiles.lowerOverlay ? { lowerOverlay: [...input.tiles.lowerOverlay] } : {}),
+      ...(input.tiles.upperOverlay ? { upperOverlay: [...input.tiles.upperOverlay] } : {}),
+      ...(input.tiles.mask ? { mask: [...input.tiles.mask] } : {}),
+    }
+    : undefined;
   return {
     id: input.id ?? genId("sp"),
     kitId: input.kitId,
@@ -163,9 +221,106 @@ export function makeStructurePlacement(stampedMap: GameMap, input: StructurePlac
     w: input.rect.w,
     h: input.rect.h,
     stampedAt: input.stampedAt ?? new Date().toISOString(),
-    before: { lower: [...input.before.lower], upper: [...input.before.upper] },
-    afterHash: structureTilesHash(captureStructureTiles(stampedMap, input.rect)),
+    ...(input.source ? { source: input.source } : {}),
+    ...(input.label ? { label: input.label } : {}),
+    ...(tiles ? { tiles } : {}),
+    before: {
+      lower: [...input.before.lower],
+      upper: [...input.before.upper],
+      ...(lowerOverlay ? { lowerOverlay } : {}),
+      ...(upperOverlay ? { upperOverlay } : {}),
+    },
+    afterHash: structureTilesHash(after),
   };
+}
+
+export interface AssembledStructurePlacementInput {
+  readonly kitId: string;
+  readonly label: string;
+  readonly rect: StructureRect;
+  readonly before: StructureTiles;
+  readonly id?: string;
+  readonly stampedAt?: string;
+  readonly source?: "ai";
+}
+
+/**
+ * 타일 조립(build_house · ㄱ/ㄴ자 houseKit · 대형 구조물 등) 전후 스냅샷 차이로
+ * 인라인 조립 기물(`tiles` + 비정형 `mask`) 레코드를 자동 생성한다.
+ * rect 안에서 실제로 바뀐 칸·층만 추출하므로 ㄱ/ㄴ/ㄷ자 대형 건물의 빈 모서리 바닥이 오염되지 않는다.
+ */
+export function makeAssembledStructurePlacement(
+  stampedMap: GameMap,
+  input: AssembledStructurePlacementInput,
+): StructurePlacement | null {
+  if (!structureRectFitsMap(input.rect, stampedMap)) return null;
+  const after = captureStructureTiles(stampedMap, input.rect);
+  const count = input.rect.w * input.rect.h;
+  const lower = new Array<number>(count).fill(TILE.EMPTY);
+  const upper = new Array<number>(count).fill(TILE.EMPTY);
+  const lowerOverlay = new Array<number>(count).fill(TILE.EMPTY);
+  const upperOverlay = new Array<number>(count).fill(TILE.EMPTY);
+  const mask = new Array<number>(count).fill(0);
+  let hasLowerOverlay = false;
+  let hasUpperOverlay = false;
+  let touchedCount = 0;
+
+  for (let i = 0; i < count; i += 1) {
+    let touched = false;
+    const bLo = input.before.lower[i] ?? TILE.EMPTY;
+    const aLo = after.lower[i] ?? TILE.EMPTY;
+    if (aLo !== bLo && aLo >= 0) {
+      lower[i] = aLo;
+      touched = true;
+    }
+    const bUp = input.before.upper[i] ?? TILE.EMPTY;
+    const aUp = after.upper[i] ?? TILE.EMPTY;
+    if (aUp !== bUp && aUp >= 0) {
+      upper[i] = aUp;
+      touched = true;
+    }
+    const bLo2 = input.before.lowerOverlay?.[i] ?? TILE.EMPTY;
+    const aLo2 = after.lowerOverlay?.[i] ?? TILE.EMPTY;
+    if (aLo2 !== bLo2 && aLo2 >= 0) {
+      lowerOverlay[i] = aLo2;
+      hasLowerOverlay = true;
+      touched = true;
+    }
+    const bUp2 = input.before.upperOverlay?.[i] ?? TILE.EMPTY;
+    const aUp2 = after.upperOverlay?.[i] ?? TILE.EMPTY;
+    if (aUp2 !== bUp2 && aUp2 >= 0) {
+      upperOverlay[i] = aUp2;
+      hasUpperOverlay = true;
+      touched = true;
+    }
+    if (touched) {
+      mask[i] = 1;
+      touchedCount += 1;
+    }
+  }
+  if (touchedCount === 0) return null;
+  const hasHoles = touchedCount < count;
+  return makeStructurePlacement(stampedMap, {
+    ...input,
+    tiles: {
+      lower,
+      upper,
+      ...(hasLowerOverlay ? { lowerOverlay } : {}),
+      ...(hasUpperOverlay ? { upperOverlay } : {}),
+      ...(hasHoles ? { mask } : {}),
+    },
+  });
+}
+
+/** 타일 조립 직후의 맵에 인라인 조립 기물 배치를 덧붙인다. 바뀐 칸이 없으면 null. */
+export function appendAssembledStructurePlacement(
+  map: GameMap,
+  input: AssembledStructurePlacementInput,
+): StructurePlacement | null {
+  const placement = makeAssembledStructurePlacement(map, input);
+  if (!placement) return null;
+  map.structurePlacements = [...structurePlacementsOf(map), placement];
+  return placement;
 }
 
 /** 찍은 직후의 맵에 배치를 덧붙인다(배열 끝 = 가장 나중). */
@@ -205,8 +360,10 @@ export function cellsOwnedByLaterPlacements(map: GameMap, placementId: string): 
   const owned = new Set<number>();
   if (index < 0) return owned;
   for (const later of placements.slice(index + 1)) {
+    const mask = later.tiles?.mask;
     for (let row = 0; row < later.h; row += 1) {
       for (let column = 0; column < later.w; column += 1) {
+        if (mask && mask[row * later.w + column] !== 1) continue;
         const x = later.x + column;
         const y = later.y + row;
         if (x < 0 || y < 0 || x >= map.width || y >= map.height) continue;
@@ -228,10 +385,13 @@ export function restoreStructurePlacementTiles(
   options: { readonly skipCells?: ReadonlySet<number> } = {},
 ): StructureRestoreResult {
   const skipCells = options.skipCells ?? new Set<number>();
+  const mask = placement.tiles?.mask;
   let restored = 0;
   let skipped = 0;
   for (let row = 0; row < placement.h; row += 1) {
     for (let column = 0; column < placement.w; column += 1) {
+      const cell = row * placement.w + column;
+      if (mask && mask[cell] !== 1) continue;
       const x = placement.x + column;
       const y = placement.y + row;
       if (x < 0 || y < 0 || x >= map.width || y >= map.height) continue;
@@ -240,7 +400,6 @@ export function restoreStructurePlacementTiles(
         skipped += 1;
         continue;
       }
-      const cell = row * placement.w + column;
       const lower = placement.before.lower[cell];
       const upper = placement.before.upper[cell];
       // 빈 타일(TILE.EMPTY = -1)도 정당한 복원 대상이다 — undefined(기록 손상)만 건너뛴다.
@@ -249,14 +408,31 @@ export function restoreStructurePlacementTiles(
       clearTileStack(map, "upper", index);
       map.lowerTiles[index] = lower;
       map.upperTiles[index] = upper;
+      if (placement.before.lowerOverlay !== undefined) {
+        const lo2 = placement.before.lowerOverlay[cell];
+        if (lo2 !== undefined) setLayerTileAt(map, 2, index, lo2);
+      }
+      if (placement.before.upperOverlay !== undefined) {
+        const up2 = placement.before.upperOverlay[cell];
+        if (up2 !== undefined) setLayerTileAt(map, 4, index, up2);
+      }
       restored += 1;
     }
   }
   return { restored, skipped };
 }
 
-/** `before` 길이가 w*h 와 맞는가 — 손상된 기록은 정합성 수리에서 떨어뜨린다. */
+/** `before` 와(있다면) 인라인 `tiles` 길이가 w*h 와 맞는가 — 손상된 기록은 정합성 수리에서 떨어뜨린다. */
 export function structurePlacementBeforeIsWellFormed(placement: StructurePlacement): boolean {
   const expected = placement.w * placement.h;
-  return placement.before?.lower?.length === expected && placement.before?.upper?.length === expected;
+  if (placement.before?.lower?.length !== expected || placement.before?.upper?.length !== expected) return false;
+  if (placement.before.lowerOverlay !== undefined && placement.before.lowerOverlay.length !== expected) return false;
+  if (placement.before.upperOverlay !== undefined && placement.before.upperOverlay.length !== expected) return false;
+  if (placement.tiles !== undefined) {
+    if (placement.tiles.lower?.length !== expected || placement.tiles.upper?.length !== expected) return false;
+    if (placement.tiles.lowerOverlay !== undefined && placement.tiles.lowerOverlay.length !== expected) return false;
+    if (placement.tiles.upperOverlay !== undefined && placement.tiles.upperOverlay.length !== expected) return false;
+    if (placement.tiles.mask !== undefined && placement.tiles.mask.length !== expected) return false;
+  }
+  return true;
 }

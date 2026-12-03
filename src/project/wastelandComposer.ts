@@ -17,9 +17,11 @@
 //   3. 골함석 가로·세로 방벽은 드럼/타이어 땜질 없이 모듈 세그먼트 반복으로 모서리와 게이트하우스 타워에 빈틈없이 직결된다.
 //   4. 기물을 놓을 때마다 출발 칸(spawn)에서 모든 건물 출입구 앞 접근칸과 맵 출구(must)까지 걸어 닿는지 BFS 로 검증하고 막히면 즉시 롤백한다.
 
+import { applyComposerPlacements } from "@/project/composerPlacements";
 import { setLayerTileAt, layerTileAt } from "@/project/mapLayers";
 import { addMapLocation, COMPOSED_LAYOUT_TAG } from "@/project/mapNamedLocations";
-import type { GameMap, StructureKitDef, TilesetDef } from "@/project/types";
+import { captureStructureTiles, makeStructurePlacement, structureRectFitsMap } from "@/project/structurePlacements";
+import type { GameMap, StructureKitDef, StructurePlacement, TilesetDef } from "@/project/types";
 
 export type WastelandKind = "settlement" | "ruined-city" | "shanty";
 export const WASTELAND_KINDS: readonly WastelandKind[] = ["settlement", "ruined-city", "shanty"];
@@ -211,6 +213,7 @@ class Board {
   readonly keep: boolean[];
   readonly cellRole: CellRole[];
   readonly placed: WlPlaced[] = [];
+  readonly placements: StructurePlacement[] = [];
   readonly counts = new Map<string, number>();
   skipped = 0;
   readonly rng: () => number;
@@ -499,11 +502,14 @@ class Board {
     }
     if (!this.canStamp(cid, x, y, opts)) return false;
 
+    const rect = { x, y, w: k.width, h: k.height };
+    const before = structureRectFitsMap(rect, this.map) ? captureStructureTiles(this.map, rect) : undefined;
     const snaps = this.applyKit(k, x, y, opts.role ?? "prop");
     if (!this.reachesAll(spawn, must)) {
       this.rollback(snaps);
       return false;
     }
+    if (before) this.placements.push(makeStructurePlacement(this.map, { kitId: k.id, rect, before, source: "ai" }));
     this.placed.push({ id: cid, x, y });
     this.counts.set(cid, (this.counts.get(cid) ?? 0) + 1);
     return true;
@@ -542,6 +548,8 @@ class Board {
       }
     }
 
+    const rect = { x, y, w: 6, h: 4 };
+    const before = structureRectFitsMap(rect, this.map) ? captureStructureTiles(this.map, rect) : undefined;
     const snaps: CellSnapshot[] = [];
     for (let ry = 0; ry < 4; ry++) {
       const row = k.rows[ry];
@@ -560,6 +568,7 @@ class Board {
       return false;
     }
 
+    if (before) this.placements.push(makeStructurePlacement(this.map, { kitId: k.id, rect, before, source: "ai" }));
     this.markKeep(gateRoadX, y, 2, 4);
     this.placed.push({ id: cid, x, y });
     this.counts.set(cid, (this.counts.get(cid) ?? 0) + 1);
@@ -1665,6 +1674,7 @@ export function composeWastelandMap(map: GameMap, tileset: TilesetDef, kind: Was
 
   fillRemainingPockets(b, kind, out.spawn, out.must);
   sprinkleSubtleRoadCracks(b);
+  applyComposerPlacements(map, tileset, b.placements);
 
   const counts = new Map<string, number>();
   for (const p of b.placed) {

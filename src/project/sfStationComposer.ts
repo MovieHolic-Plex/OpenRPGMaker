@@ -13,9 +13,11 @@
 // 기물을 놓을 때마다 통행 검사(출발점에서 모든 문 앞·방 가운데 칸이 닿는가)를 하고, 막으면 되돌린다.
 // 이 파일은 순수 함수다: GameMap·TilesetDef 를 받아 칸을 쓴다(도구 compose_sf_station_map 이 복제본에서 부른다).
 
+import { applyComposerPlacements } from "@/project/composerPlacements";
 import { setLayerTileAt, layerTileAt } from "@/project/mapLayers";
 import { addMapLocation, COMPOSED_LAYOUT_TAG } from "@/project/mapNamedLocations";
-import type { GameMap, StructureKitDef, TilesetDef } from "@/project/types";
+import { captureStructureTiles, makeStructurePlacement, structureRectFitsMap } from "@/project/structurePlacements";
+import type { GameMap, StructureKitDef, StructurePlacement, TilesetDef } from "@/project/types";
 
 export type SfMapKind = "station" | "lab" | "street" | "moonbase";
 export const SF_MAP_KINDS: readonly SfMapKind[] = ["station", "lab", "street", "moonbase"];
@@ -61,6 +63,7 @@ class Board {
   readonly taken: boolean[];
   private journal: { layer: 1 | 2 | 3; i: number; prev: number }[] | null = null;
   readonly placed: SfPlaced[] = [];
+  readonly placements: StructurePlacement[] = [];
   skipped = 0;
   readonly rng: () => number;
 
@@ -147,6 +150,8 @@ class Board {
         if (ground < 0 || !this.passableTile(ground)) return false;
       }
     }
+    const rect = { x, y, w: k.width, h: k.height };
+    const before = structureRectFitsMap(rect, this.map) ? captureStructureTiles(this.map, rect) : undefined;
     for (let r = 0; r < k.height; r++) for (let c = 0; c < k.width; c++) {
       const lo = k.rows[r]!.tiles[c] ?? -1, up = k.rows[r]!.upperTiles?.[c] ?? -1;
       const i = this.idx(x + c, y + r);
@@ -156,6 +161,7 @@ class Board {
         else { this.put(3, i, up); this.taken[i] = true; }
       }
     }
+    if (before) this.placements.push(makeStructurePlacement(this.map, { kitId: k.id, rect, before, source: "ai" }));
     this.placed.push({ id, x, y });
     return true;
   }
@@ -164,6 +170,7 @@ class Board {
   stampSafe(id: string, x: number, y: number, start: { x: number; y: number }, must: readonly { x: number; y: number }[], opts: { onWall?: boolean } = {}): boolean {
     this.journal = [];
     const takenBefore = this.taken.slice();
+    const plLen = this.placements.length;
     const ok = this.stamp(id, x, y, opts);
     const journal = this.journal;
     this.journal = null;
@@ -172,6 +179,7 @@ class Board {
     for (let j = journal.length - 1; j >= 0; j--) setLayerTileAt(this.map, journal[j]!.layer, journal[j]!.i, journal[j]!.prev);
     for (let i = 0; i < this.taken.length; i++) this.taken[i] = takenBefore[i]!;
     this.placed.pop();
+    this.placements.length = plLen;
     return false;
   }
 
@@ -634,6 +642,7 @@ export function composeSfStationMap(map: GameMap, tileset: TilesetDef, kind: SfM
   const b = new Board(map, tileset, seed + (kind === "station" ? 0 : kind === "lab" ? 7919 : kind === "street" ? 15887 : 23861));
   for (let i = 0; i < map.width * map.height; i++) { setLayerTileAt(map, 2, i, -1); setLayerTileAt(map, 3, i, -1); setLayerTileAt(map, 4, i, -1); }
   const out = kind === "street" ? composeStreet(b) : kind === "moonbase" ? composeMoonbase(b) : composeInterior(b, kind);
+  applyComposerPlacements(map, tileset, b.placements);
   const counts = new Map<string, number>();
   for (const p of b.placed) counts.set(p.id, (counts.get(p.id) ?? 0) + 1);
   const top = [...counts.entries()].sort((a, c) => c[1] - a[1]).slice(0, 8).map(([id, n]) => `${id}×${n}`).join(", ");
