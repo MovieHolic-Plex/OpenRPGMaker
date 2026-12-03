@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.519.0 — 2026-12-03
+
+### 주요 변경
+
+- **events** — add general 확률 event command (#5503) (`a8198d7`)
+
+### 기능
+
+- **events** — add general 확률 event command (#5503) (`a8198d7`)
+
 ## 0.518.1 — 2026-12-03
 
 ### 주요 변경
