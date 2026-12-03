@@ -390,9 +390,9 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
       // 한 킷은 한 주문만 채운다(여관과 회관을 한 건물이 겸하지 않는다).
       let stood = 0;
       for (const need of needs) { const at = left.findIndex((k) => kitServesBuilding(k, need)); if (at >= 0) { left.splice(at, 1); stood++; } }
-      const askedBuilt = Array.isArray((data as { asked?: unknown[] } | undefined)?.asked)
-        ? ((data as { asked: { kit?: string; door?: unknown }[] }).asked).filter((a) => !!a.kit && !!a.door).length
-        : 0;
+      const askedRows = ((data as { asked?: { asked?: string; kit?: string; door?: unknown }[] } | undefined)?.asked ?? []);
+      const askedBuilt = askedRows.filter((a) => !!a.kit && !!a.door && wanted.buildings.includes(a.asked ?? "")
+        && (data?.doors ?? []).some((d) => d.kit === a.kit && d.reached !== false)).length;
       stood += askedBuilt;
       const totalWanted = needs.length + wanted.buildings.length;
       const houseDelta = wantHouses === undefined ? 0 : Math.abs(houses! - wantHouses);

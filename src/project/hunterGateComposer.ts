@@ -548,20 +548,22 @@ function composeRedGateOutbreak(
   }
 
   // 4. Central & Southern Rift Outbreak Containment Zone
-  // 4a. West Tactical Raid Command Outpost Bunker + Supply Pallet Depot
+  // 4a. Epicenter S-Rank Crimson Red Gate (`6x6`) placed first so it never drops out
+  const redGateX = ox(22);
+  const redGateY = plazaTopY + 5; // y = 26
+  b.stampKit("hg-str-red-gate-srank", redGateX, redGateY);
+
+  // 4b. West Tactical Raid Command Outpost Bunker + Supply Pallet Depot
   const bunkerX = plazaLeftX + 1;
   const bunkerY = plazaTopY + 1;
-  if (!b.stampKit("hg-bgen-srank-gate-bunker", bunkerX, bunkerY, { recordAs: "building" })) {
+  const bgenBunkerW = b.pal.kit("hg-bgen-srank-gate-bunker")?.width ?? 15;
+  const bgenBunkerX = Math.max(2, Math.min(bunkerX, redGateX - bgenBunkerW - 1));
+  if (!b.stampKit("hg-bgen-srank-gate-bunker", bgenBunkerX, bunkerY, { recordAs: "building" })) {
     b.stampKit("hg-bld-raid-outpost-bunker", bunkerX, bunkerY, { recordAs: "building" });
   }
   b.stampKit("hg-prop-supply-crate-pallet", bunkerX, bunkerY + 7);
   b.stampKit("hg-prop-supply-crate-pallet", bunkerX + 4, bunkerY + 7);
   b.stampKit("hg-prop-rank-board-kiosk", bunkerX + 1, bunkerY + 10);
-
-  // 4b. Epicenter S-Rank Crimson Red Gate (`6x6`) + 4-Corner Mana Suppression Pylons + Floodlights
-  const redGateX = ox(22);
-  const redGateY = plazaTopY + 5; // y = 26
-  b.stampKit("hg-str-red-gate-srank", redGateX, redGateY);
 
   const pylonCoords: readonly [number, number][] = [
     [redGateX - 4, redGateY - 2],

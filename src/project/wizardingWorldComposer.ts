@@ -447,14 +447,14 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     style === "hogsmeade_village" ? "snow"
     : style === "forbidden_forest" ? "dirt"
     : "stone";
-  const northStop = style === "castle_courtyard" ? 12 : 0;
+  const northStop = style === "castle_courtyard" ? 15 : 0;
   b.roadLine(cx, H - 1, cx, northStop, 3, mainMat);
   b.roadLine(0, cy, W - 1, cy, 3, mainMat);
 
   if (style === "castle_courtyard") {
     // Grand Hogwarts Gothic Courtyard with rounded limestone terrace, Great Hall, Owlery Skybridge & Herbology Cloister
     b.paintRounded({ x: 9, y: 8, w: W - 18, h: H - 17 }, "stone", 3);
-    const placedHall = b.placeBuildingChoice(["wz-bgen-astronomy-great-hall"], cx - 8, 1, 14, "stone");
+    const placedHall = b.placeBuildingChoice(["wz-bgen-astronomy-great-hall"], cx - 8, 2, 15, "stone");
     if (!placedHall) {
       b.placeBuilding("wz-v2-bld-great-hall", cx - 4, 2, 13, "stone");
       b.placeBuilding("wz-v2-bld-clocktower", 10, 4, 15, "stone");

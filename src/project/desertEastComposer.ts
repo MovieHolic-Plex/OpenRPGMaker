@@ -149,7 +149,7 @@ const BUILDING_NAME: Readonly<Record<string, string>> = {
   "de-house-dome-4": "돔 집", "de-house-dome-white": "흰 돔 집", "de-house-2f": "2층 집", "de-house-shop": "가게", "de-house-windtower": "바람탑 집",
   "de-house-wide-5": "넓은 흙집", "de-house-hut-2": "흙움막", "de-domed-hall": "회당", "de-palace": "궁전", "de-tent-bedouin": "유목 천막", "de-tent-pavilion": "정자 천막", "de-pyramid-door": "피라미드 입구", "de-ziggurat": "지구라트",
   "de-bgen-sultan-golden-dome-palace": "술탄 황금돔 궁전", "de-bgen-grand-caravanserai-inn": "대상숙 카라반사라이", "de-bgen-bazaar-silk-arcade": "실크 바자르 아케이드",
-  "de-bgen-minaret-friday-mosque": "미나렛 대사원", "de-bgen-sandstone-citadel-gate": "사암 성채 관문", "de-bgen-windcatcher- courtyard-riad": "바드기르 중정 저택",
+  "de-bgen-minaret-friday-mosque": "미나렛 대사원", "de-bgen-sandstone-citadel-gate": "사암 성채 관문", "de-bgen-windcatcher-courtyard-riad": "바드기르 중정 저택",
 };
 
 /** 트인 모래에 흩어 둔 것(wildDesert·scatter) — 나가는 길이 지나면 걷어도 되는 소품. */

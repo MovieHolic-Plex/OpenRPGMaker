@@ -438,9 +438,10 @@ export function composeMurimWuxia(spec: MurimSpec, pal: MurimPalette): MurimResu
 
   if (style === "sect_mountain") {
     // ── 명문정파 본산 (Orthodox Sect Mountain Sanctuary) ──
-    const terraceLeft = 9;
-    const terraceRight = W - 9;
-    const upperRoadY = 14;
+    const terraceLeft = 8;
+    const terraceRight = W - 8;
+    const useSectBgen = H >= 42 && W >= 50 && Boolean(pal.kit("mu-bgen-orthodox-sect-palace"));
+    const upperRoadY = useSectBgen ? 17 : 14;
     const lowerRoadY = H - 11;
 
     // Northern mountain cliff rim with central mountain pass & cascading waterfall pool
@@ -452,9 +453,11 @@ export function composeMurimWuxia(spec: MurimSpec, pal: MurimPalette): MurimResu
     // Grand bluestone terrace + cardinal & ceremonial bypass roads around Main Hall
     b.paint({ x: terraceLeft, y: 8, w: terraceRight - terraceLeft, h: lowerRoadY - 6 }, "stone");
     b.roadLine(cx, H - 1, cx, upperRoadY, 3, "stone");
-    b.roadLine(cx - 5, upperRoadY, cx - 5, 3, 1, "stone");
-    b.roadLine(cx + 5, upperRoadY, cx + 5, 3, 1, "stone");
-    b.roadLine(cx - 5, 3, cx + 5, 3, 1, "stone");
+    const sectBypassW = useSectBgen ? 9 : 5;
+    const sectBypassE = useSectBgen ? 8 : 5;
+    b.roadLine(cx - sectBypassW, upperRoadY, cx - sectBypassW, 3, 1, "stone");
+    b.roadLine(cx + sectBypassE, upperRoadY, cx + sectBypassE, 3, 1, "stone");
+    b.roadLine(cx - sectBypassW, 3, cx + sectBypassE, 3, 1, "stone");
     b.roadLine(cx, 2, cx, 0, 3, "stone");
     b.roadLine(0, cy, W - 1, cy, 3, "stone");
     b.roadLine(terraceLeft, upperRoadY, terraceRight, upperRoadY, 2, "stone");
@@ -463,14 +466,16 @@ export function composeMurimWuxia(spec: MurimSpec, pal: MurimPalette): MurimResu
     b.roadLine(terraceRight, upperRoadY, terraceRight, lowerRoadY, 2, "stone");
 
     // Upper Sanctuary Halls: building-gen Orthodox Palace / Bell-Scripture Pavilion first, legacy wing fallback
-    const placedSectCompound = b.placeBuildingChoice(["mu-bgen-orthodox-sect-palace"], cx - 8, 2, upperRoadY, "stone");
+    const placedSectCompound = useSectBgen
+      ? b.placeBuildingChoice(["mu-bgen-orthodox-sect-palace"], cx - 8, 4, upperRoadY, "stone")
+      : undefined;
     if (!placedSectCompound) {
       const mainHallKit = pal.kit("mu-ogv2-bld-sect-main-hall") ? "mu-ogv2-bld-sect-main-hall" : "mu-bld-sect-main-hall";
       b.placeBuilding(mainHallKit, cx - 3, 4, upperRoadY, "stone");
       b.placeBuilding("mu-bld-zhangmen-hall", 11, 6, upperRoadY, "stone");
       b.placeBuilding("mu-w12-sutra-pagoda", W - 17, 3, upperRoadY, "stone");
     } else {
-      b.placeBuildingChoice(["mu-bgen-bell-scripture-pavilion", "mu-w12-sutra-pagoda"], W - 20, 3, upperRoadY, "stone");
+      b.placeBuildingChoice(["mu-bgen-bell-scripture-pavilion", "mu-w12-sutra-pagoda"], W - 16, 4, upperRoadY, "stone");
     }
 
     // Lower Sanctuary Wings: Martial Dojo & Octagonal Alchemy Furnace Hall
@@ -603,7 +608,8 @@ export function composeMurimWuxia(spec: MurimSpec, pal: MurimPalette): MurimResu
   } else if (style === "demon_sanctum") {
     // ── 마교 혈마전 총단 (Unorthodox Blood Cult Fortress & Poison Gorge) ──
     const chasmY = H - 9; // 5-row bamboo suspension bridge spans chasmY .. chasmY + 4
-    const upperRoadY = 13;
+    const useDemonBgen = H >= 40 && W >= 48 && Boolean(pal.kit("mu-bgen-demon-cult-terrace-altar"));
+    const upperRoadY = useDemonBgen ? 16 : 13;
     const lowerRoadY = chasmY - 2;
 
     // Northern Crag Cliff Rim + Cascading Mountain Waterfall
@@ -617,18 +623,20 @@ export function composeMurimWuxia(spec: MurimSpec, pal: MurimPalette): MurimResu
     b.paint({ x: cx - 6, y: chasmY + 1, w: 13, h: 3 }, "water");
 
     // Fortress Bluestone Citadel Platform & Roads (with bypass around Demon Hall)
-    b.paint({ x: 9, y: 8, w: W - 18, h: lowerRoadY - 7 }, "stone");
+    b.paint({ x: 8, y: 8, w: W - 16, h: lowerRoadY - 7 }, "stone");
     b.roadLine(cx, H - 1, cx, chasmY + 4, 3, "stone");
     b.roadLine(cx, chasmY, cx, upperRoadY, 3, "stone");
-    b.roadLine(cx - 5, upperRoadY, cx - 5, 3, 1, "stone");
-    b.roadLine(cx + 5, upperRoadY, cx + 5, 3, 1, "stone");
-    b.roadLine(cx - 5, 3, cx + 5, 3, 1, "stone");
+    const demonBypassW = useDemonBgen ? 9 : 5;
+    const demonBypassE = useDemonBgen ? 8 : 5;
+    b.roadLine(cx - demonBypassW, upperRoadY, cx - demonBypassW, 3, 1, "stone");
+    b.roadLine(cx + demonBypassE, upperRoadY, cx + demonBypassE, 3, 1, "stone");
+    b.roadLine(cx - demonBypassW, 3, cx + demonBypassE, 3, 1, "stone");
     b.roadLine(cx, 2, cx, 0, 3, "stone");
     b.roadLine(0, cy, W - 1, cy, 3, "stone");
-    b.roadLine(9, upperRoadY, W - 9, upperRoadY, 2, "stone");
-    b.roadLine(9, lowerRoadY, W - 9, lowerRoadY, 2, "stone");
-    b.roadLine(9, upperRoadY, 9, lowerRoadY, 2, "stone");
-    b.roadLine(W - 9, upperRoadY, W - 9, lowerRoadY, 2, "stone");
+    b.roadLine(8, upperRoadY, W - 8, upperRoadY, 2, "stone");
+    b.roadLine(8, lowerRoadY, W - 8, lowerRoadY, 2, "stone");
+    b.roadLine(8, upperRoadY, 8, lowerRoadY, 2, "stone");
+    b.roadLine(W - 8, upperRoadY, W - 8, lowerRoadY, 2, "stone");
 
     // Restore 3-row gorge water under bridge handrails before stamping Bamboo Suspension Bridge
     b.paint({ x: cx - 1, y: chasmY + 1, w: 3, h: 3 }, "water");
@@ -636,7 +644,10 @@ export function composeMurimWuxia(spec: MurimSpec, pal: MurimPalette): MurimResu
     b.reserve({ x: cx - 1, y: chasmY - 1, w: 3, h: 7 });
 
     // Upper Crag Halls: Demon Cult Terrace Altar (building-gen first)
-    if (!b.placeBuildingChoice(["mu-bgen-demon-cult-terrace-altar"], cx - 8, 2, upperRoadY, "stone")) {
+    const placedDemonCompound = useDemonBgen
+      ? b.placeBuildingChoice(["mu-bgen-demon-cult-terrace-altar"], cx - 8, 4, upperRoadY, "stone")
+      : undefined;
+    if (!placedDemonCompound) {
       b.placeBuilding("mu-bld-demon-hall", cx - 3, 4, upperRoadY, "stone");
       b.placeBuilding("mu-w12-alchemy-furnace-hall", 11, 4, upperRoadY, "stone");
       b.placeBuilding("mu-w12-black-market-den", W - 17, 4, upperRoadY, "stone");
@@ -719,15 +730,18 @@ export function composeMurimWuxia(spec: MurimSpec, pal: MurimPalette): MurimResu
 
   } else if (style === "martial_dojo") {
     // ── 무관·비무대 (Walled Martial Dojo & Leitai Tournament Arena) ──
-    const upperRoadY = 13;
+    const useDojoBgen = W >= 44 && Boolean(pal.kit("mu-bgen-martial-arena-portico"));
+    const upperRoadY = useDojoBgen ? 14 : 13;
     const lowerRoadY = H - 9;
 
-    b.paint({ x: 8, y: 6, w: W - 16, h: H - 12 }, "stone");
+    b.paint({ x: 8, y: useDojoBgen ? 2 : 6, w: W - 16, h: useDojoBgen ? H - 8 : H - 12 }, "stone");
     b.roadLine(cx, H - 1, cx, upperRoadY, 3, "stone");
-    b.roadLine(cx - 5, upperRoadY, cx - 5, 2, 1, "stone");
-    b.roadLine(cx + 4, upperRoadY, cx + 4, 2, 1, "stone");
-    b.roadLine(cx - 5, 2, cx + 4, 2, 1, "stone");
-    b.roadLine(cx, 2, cx, 0, 3, "stone");
+    const dojoBypassW = useDojoBgen ? 7 : 5;
+    const dojoBypassE = useDojoBgen ? 6 : 4;
+    b.roadLine(cx - dojoBypassW, upperRoadY, cx - dojoBypassW, 2, 1, "stone");
+    b.roadLine(cx + dojoBypassE, upperRoadY, cx + dojoBypassE, 2, 1, "stone");
+    b.roadLine(cx - dojoBypassW, 2, cx + dojoBypassE, 2, 1, "stone");
+    b.roadLine(cx, 1, cx, 0, 3, "stone");
     b.roadLine(0, cy, W - 1, cy, 3, "stone");
     b.roadLine(9, upperRoadY, W - 9, upperRoadY, 2, "stone");
     b.roadLine(9, lowerRoadY, W - 9, lowerRoadY, 2, "stone");
@@ -740,12 +754,15 @@ export function composeMurimWuxia(spec: MurimSpec, pal: MurimPalette): MurimResu
     }
 
     // Grand Martial Halls & Escort Compound
-    if (!b.placeBuildingChoice(["mu-bgen-martial-arena-portico"], cx - 6, 3, upperRoadY, "stone")) {
+    const placedDojoHero = useDojoBgen
+      ? b.placeBuildingChoice(["mu-bgen-martial-arena-portico"], cx - 6, 3, upperRoadY, "stone")
+      : undefined;
+    if (!placedDojoHero) {
       b.placeBuilding("mu-bld-martial-dojo", cx - 3, 4, upperRoadY, "stone");
       b.placeBuilding("mu-ogv2-bld-biaoju-gate", 10, 5, upperRoadY, "stone");
       b.placeBuilding("mu-bld-sword-forge", W - 16, 5, upperRoadY, "stone");
     } else {
-      b.placeBuildingChoice(["mu-bgen-sword-forge-arcade", "mu-bld-sword-forge"], W - 21, 3, upperRoadY, "stone");
+      b.placeBuildingChoice(["mu-bgen-sword-forge-arcade", "mu-bld-sword-forge"], W - 16, 4, upperRoadY, "stone");
     }
     b.placeBuilding("mu-bld-weapon-shop", 10, cy + 2, lowerRoadY, "stone");
     b.placeBuilding("mu-bld-medicine-hall", W - 15, cy + 2, lowerRoadY, "stone");

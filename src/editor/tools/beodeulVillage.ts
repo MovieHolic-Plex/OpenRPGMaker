@@ -948,8 +948,11 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
     } else if (layout.anchor) {
       const ks = bgenFirst(doorKits(anchorIds)).filter((k) => !spots.some((sp) => sp.k.id === k.id));
       const ksBgen = ks.filter((k) => k.id.includes("-bgen-")), ksRest = ks.filter((k) => !k.id.includes("-bgen-"));
-      if (ksBgen.length) place("anchor", ksBgen, layout.anchor) ?? (ksRest.length ? place("anchor", ksRest, layout.anchor) : null);
-      else if (ksRest.length) place("anchor", ksRest, layout.anchor);
+      if (ksBgen.length) {
+        const failedBefore = report.failed.length;
+        const seated = place("anchor", ksBgen, layout.anchor);
+        if (!seated && ksRest.length) { report.failed.length = failedBefore; place("anchor", ksRest, layout.anchor); }
+      } else if (ksRest.length) place("anchor", ksRest, layout.anchor);
     }
     // 일터 건물은 종류가 정한다(대장간 마을의 대장간·방앗간 마을의 방앗간) — 종류에 일터 건물이 없으면(나루터·빨래터) 세우지 않는다.
     const kindWork = villageKind ? doorKits(villageKind.work) : [];

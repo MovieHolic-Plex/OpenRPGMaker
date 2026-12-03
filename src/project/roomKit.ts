@@ -293,7 +293,8 @@ export function kitHandObjects(tileset: TilesetDef | undefined): Record<string, 
   return out;
 }
 
-const NON_INDOOR_ID_TOKEN = /(?:^|[-:])(?:bgen|bld|house|wall|iwall|floor|ter|at|sf|tree|pine|birch|palm|bush|veh|car|truck|bus|van|sedan|taxi|lorry|barge|boat|ship|bridge|road|rail|fence|gate|turret|arch|viaduct|perim|lake|courtyard|grounds|hogsmeade|outdoor|street|alley|dock|harbor|stall)(?:[-:]|$)/iu;
+const ALWAYS_NON_INDOOR_ID_TOKEN = /(?:^|[-:])(?:bgen|bld|house|iwall|ter|at|sf|veh|car|truck|bus|van|sedan|taxi|lorry|barge|boat|ship|bridge|road|rail|viaduct|perim|lake|hogsmeade|outdoor)(?:[-:]|$)/iu;
+const UNMARKED_OUTDOOR_ID_TOKEN = /(?:^|[-:])(?:wall|floor|tree|pine|birch|palm|bush|fence|gate|turret|arch|courtyard|grounds|street|alley|dock|harbor|stall)(?:[-:]|$)/iu;
 const OUTDOOR_ONLY_TAG = /^(?:outdoor|야외|거리|호수|정원|마당|부두)$/iu;
 const OUTDOOR_ONLY_PLACE = /차량|자동차|트럭|버스|가로수|가로등|신호등|전봇대|야외 전용|야외 배치|도로 위|인도 위|물 위|가게 정면|외벽/u;
 const INDOOR_TAG = /^(?:indoor|interior|실내|가구|furniture)$/iu;
@@ -326,12 +327,14 @@ export function indoorKitHandObjects(
     if (!kit || kit.ai?.supersededBy) continue;
     if ((kit.parts ?? []).some((p) => p.kind === "entrance")) continue;
     if (item.cells.every((c) => coveredTiles.has(c[2]))) continue;
-    if (NON_INDOOR_ID_TOKEN.test(id)) continue;
+    if (ALWAYS_NON_INDOOR_ID_TOKEN.test(id)) continue;
     const tags = kit.ai?.tags ?? [];
     const place = `${kit.ai?.placementRules ?? ""} ${kit.ai?.description ?? ""}`;
     if (tags.some((t) => OUTDOOR_ONLY_TAG.test(t)) || OUTDOOR_ONLY_PLACE.test(place)) continue;
+    const hasIndoorMarker = id.includes("-in-") || id.includes(":in:") || tags.some((t) => INDOOR_TAG.test(t));
+    if (!hasIndoorMarker && UNMARKED_OUTDOOR_ID_TOKEN.test(id)) continue;
     const isPureIndoorTileset = tileset.id === "atlas_biome_interior";
-    const isIndoorKit = isPureIndoorTileset || id.includes("-in-") || id.includes(":in:") || tags.some((t) => INDOOR_TAG.test(t));
+    const isIndoorKit = isPureIndoorTileset || hasIndoorMarker;
     if (!isIndoorKit) continue;
     out[id] = item;
   }

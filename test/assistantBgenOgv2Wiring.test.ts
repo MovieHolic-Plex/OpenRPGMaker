@@ -44,31 +44,27 @@ function bfsReach(project: Project, map: GameMap, start: { x: number; y: number 
   return seen;
 }
 
-function countPlacedBgenOrOgv2Buildings(project: Project, map: GameMap): string[] {
+function countPlacedBgenOrOgv2Buildings(
+  project: Project,
+  map: GameMap,
+  doors?: readonly { kit?: string }[],
+): string[] {
   const ts = project.tilesets[map.tilesetId];
   if (!ts) return [];
-  const usedTiles = new Set<number>();
-  for (const t of map.lowerTiles) if (t >= 0) usedTiles.add(t);
-  for (const t of map.lowerOverlayTiles ?? []) if (t >= 0) usedTiles.add(t);
-  for (const t of map.upperTiles) if (t >= 0) usedTiles.add(t);
-  for (const t of map.upperOverlayTiles ?? []) if (t >= 0) usedTiles.add(t);
-  const placedIds = new Set(((map as unknown as { structurePlacements?: { kitId?: string }[] }).structurePlacements ?? []).map((s) => s.kitId ?? ""));
+  const recordedIds = new Set<string>([
+    ...(((map as unknown as { structurePlacements?: { kitId?: string }[] }).structurePlacements ?? [])
+      .map((s) => s.kitId ?? "")
+      .filter(Boolean)),
+    ...((map.locations ?? []).flatMap((l) => l.tags ?? [])),
+    ...((doors ?? []).map((d) => (d.kit ?? "").split(/\s+/u)[0] ?? "").filter(Boolean)),
+  ]);
   const found: string[] = [];
   for (const k of ts.structureKits ?? []) {
     if (k.ai?.supersededBy) continue;
     const isBgen = k.id.includes("-bgen-");
     const isOgv2Bld = k.id.includes("-ogv2-") && (k.id.includes("-bld-") || (k.parts ?? []).some((p) => p.kind === "entrance"));
     if (!isBgen && !isOgv2Bld) continue;
-    if (placedIds.has(k.id)) {
-      found.push(k.id);
-      continue;
-    }
-    const kTiles: number[] = [];
-    for (const r of k.rows ?? []) {
-      for (const t of r.tiles ?? []) if (t >= 0) kTiles.push(t);
-      for (const t of r.upperTiles ?? []) if (t >= 0) kTiles.push(t);
-    }
-    if (kTiles.length >= 6 && kTiles.filter((t) => usedTiles.has(t)).length >= Math.ceil(kTiles.length * 0.7)) {
+    if (recordedIds.has(k.id) || (k.id.startsWith("pi-") && recordedIds.has(k.id.slice(3)))) {
       found.push(k.id);
     }
   }
@@ -155,16 +151,37 @@ describe("assistant wiring for building-gen (bgen) & object-gen-v2 (ogv2) kits",
       expect(res.mapIds.length, `${worldId}:${kindId}`).toBe(1);
       const builtP = run.ctx.project;
       const map = builtP.maps[res.mapIds[0]!]!;
-      const placed = countPlacedBgenOrOgv2Buildings(builtP, map);
+      const state = (res.state ?? {}) as { start?: { x: number; y: number }; doors?: { x: number; y: number; kit?: string }[] };
+      const placed = countPlacedBgenOrOgv2Buildings(builtP, map, state.doors);
       expect(placed.length, `${worldId}:${kindId} should place >=1 bgen/ogv2 building`).toBeGreaterThanOrEqual(1);
 
-      const state = (res.state ?? {}) as { entryCell?: { x: number; y: number }; doors?: { x: number; y: number }[] };
-      if (state.entryCell && state.doors?.length) {
-        const seen = bfsReach(builtP, map, state.entryCell);
-        for (const d of state.doors) {
-          expect(seen.has(d.y * map.width + d.x), `${worldId}:${kindId} door (${d.x},${d.y})`).toBe(true);
-        }
+      expect(state.start, `${worldId}:${kindId} state.start`).toBeDefined();
+      const seen = bfsReach(builtP, map, state.start!);
+      for (const d of state.doors ?? []) {
+        expect(seen.has(d.y * map.width + d.x), `${worldId}:${kindId} door (${d.x},${d.y}) [${d.kit ?? ""}]`).toBe(true);
       }
+      if (worldId === "wizarding_world" && kindId === "courtyard") {
+        expect(placed).toContain("wz-bgen-astronomy-great-hall");
+      }
+      if (worldId === "murim_wuxia" && kindId === "sect-mountain") {
+        expect(placed).toContain("mu-bgen-orthodox-sect-palace");
+      }
+      if (worldId === "hunter_gate" && kindId === "red-gate") {
+        expect(placed).toContain("hg-bgen-srank-gate-bunker");
+        const gateKit = builtP.tilesets.hunter_gate!.structureKits?.find((k) => k.id === "hg-str-red-gate-srank")!;
+        const sampleGateTile = gateKit.rows.flatMap((r) => [...r.tiles, ...(r.upperTiles ?? [])]).find((t) => t >= 0)!;
+        expect(map.lowerTiles.includes(sampleGateTile) || map.upperTiles.includes(sampleGateTile)).toBe(true);
+      }
+    }
+
+    // pirate_isles:fort places bgen-colonial-governor-bastion inside the courtyard
+    {
+      const piWorld = WORLDS.find((w) => w.id === "pirate_isles")!;
+      const fortKind = piWorld.kinds.find((k) => k.id === "fort")!;
+      const run = makeRun(freshProject());
+      const res = WORLD_PLACE_BUILDER.build(run, worldPlaceSpec(piWorld, fortKind, "해적 요새"));
+      const map = run.ctx.project.maps[res.mapIds[0]!]!;
+      expect(countPlacedBgenOrOgv2Buildings(run.ctx.project, map)).toContain("pi-bgen-colonial-governor-bastion");
     }
 
     // modern_city & modern_campus composers

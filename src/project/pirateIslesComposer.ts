@@ -948,7 +948,9 @@ function composeFort(b: Board): { areas: PirateArea[]; spawn: Pt } {
   }
   tidyCoast(b);
   // 요새 사각: 성벽 두께 2(윗면) + 남쪽 바깥 앞면 2. 안뜰 위쪽 벽의 앞면 2줄은 안뜰 안. 안뜰은 쓸 만큼만(빈 포석 마당이 남지 않게).
-  const fw = Math.min(Wd - 10, 22 + b.int(0, 3)), fh = Math.min(shore - 8, 15 + b.int(0, 1));
+  const wantGovernorBastion = Wd >= 38 && shore >= 25 && b.has("bgen-colonial-governor-bastion");
+  const fw = wantGovernorBastion ? Math.min(Wd - 10, 24 + b.int(0, 2)) : Math.min(Wd - 10, 22 + b.int(0, 3));
+  const fh = wantGovernorBastion ? Math.min(shore - 6, 19) : Math.min(shore - 8, 15 + b.int(0, 1));
   const fx = Math.floor((Wd - fw) / 2) + b.int(-2, 2), fy = 3;
   b.rect(fx, fy, fw, fh, "F");
   b.rect(fx + 2, fy + 2, fw - 4, fh - 4, "c");                        // 안뜰 포석
@@ -981,9 +983,13 @@ function composeFort(b: Board): { areas: PirateArea[]; spawn: Pt } {
   for (let x = cx0; x < cx0 + cw; x++) { b.near[b.idx(x, cy0)] = true; b.near[b.idx(x, cy0 + ch - 1)] = true; }
   for (let y = cy0; y < cy0 + ch; y++) { b.near[b.idx(cx0, y)] = true; b.near[b.idx(cx0 + cw - 1, y)] = true; }
   // 병영(북쪽, 앞면에서 한 줄 띄움) — 옆에 보급 마당(상자·자루·통)
-  const barId = cw >= 20 && ch >= 14 && b.has("bgen-colonial-governor-bastion")
+  const fitsCourt = (id: string): boolean => {
+    const s = b.kitSize(id);
+    return !!s && s.w + 3 <= cw && s.h + 2 <= ch;
+  };
+  const barId = fitsCourt("bgen-colonial-governor-bastion")
     ? "bgen-colonial-governor-bastion"
-    : b.has("ogv2-bld-governor-fort") && cw >= 11 && ch >= 10
+    : fitsCourt("ogv2-bld-governor-fort")
       ? "ogv2-bld-governor-fort"
       : "fort-barracks";
   const bar = plotOf(b, barId, cx0 + 2, cy0 + 1);
