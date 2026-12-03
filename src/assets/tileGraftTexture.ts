@@ -148,6 +148,11 @@ function uploadPatchedBandRect(source: PhaserTextureSourceLike, bandCanvas: HTML
       gl.UNSIGNED_BYTE,
       subUploadCanvas,
     );
+    // 256×256 을 넘는 일시 버퍼는 직후 축소해 싱글톤 캔버스에 수 MB 백킹이 남지 않게 한다.
+    if (dirtyW > 256 || dirtyH > 256) {
+      subUploadCanvas.width = 1;
+      subUploadCanvas.height = 1;
+    }
   } catch {
     source.update?.();
   }

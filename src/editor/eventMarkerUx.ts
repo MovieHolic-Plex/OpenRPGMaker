@@ -85,29 +85,72 @@ export { eventDisplayName };
  *  - 이 이벤트가 다른 이벤트를 부르는 줄(callMapEvent)이 있고 그 대상이 죽어 있는 경우
  *  - 다른 이벤트가 이 이벤트를 부르는데 이 이벤트(대상)의 페이지가 비어 있는 경우
  */
+type ProjectCallGraph = {
+  readonly byId: ReadonlyMap<string, GameEvent>;
+  readonly callersByTarget: ReadonlyMap<string, ReadonlySet<string>>;
+};
+const projectCallGraphCache = new WeakMap<object, ProjectCallGraph>();
+
+function projectCallGraph(project: Project): ProjectCallGraph {
+  const cached = projectCallGraphCache.get(project);
+  if (cached) return cached;
+  const byId = new Map<string, GameEvent>();
+  const callersByTarget = new Map<string, Set<string>>();
+  for (const map of Object.values(project?.maps ?? {})) {
+    for (const candidate of map.events ?? []) {
+      if (!byId.has(candidate.id)) byId.set(candidate.id, candidate);
+      const pages = candidate?.pages;
+      if (pages?.length) {
+        for (let p = 0; p < pages.length; p += 1) {
+          const cmds = pages[p]?.commands;
+          if (!cmds) continue;
+          for (let c = 0; c < cmds.length; c += 1) {
+            const cmd = cmds[c];
+            if (cmd?.kind === "callMapEvent" && cmd.eventId) {
+              let set = callersByTarget.get(cmd.eventId);
+              if (!set) { set = new Set<string>(); callersByTarget.set(cmd.eventId, set); }
+              set.add(candidate.id);
+            }
+          }
+        }
+      } else if (candidate?.commands) {
+        for (let c = 0; c < candidate.commands.length; c += 1) {
+          const cmd = candidate.commands[c];
+          if (cmd?.kind === "callMapEvent" && cmd.eventId) {
+            let set = callersByTarget.get(cmd.eventId);
+            if (!set) { set = new Set<string>(); callersByTarget.set(cmd.eventId, set); }
+            set.add(candidate.id);
+          }
+        }
+      }
+    }
+  }
+  const graph: ProjectCallGraph = { byId, callersByTarget };
+  projectCallGraphCache.set(project, graph);
+  return graph;
+}
+
 export function collectCallTargetWarnings(project: Project, event: GameEvent): readonly string[] {
   const warnings: string[] = [];
   const commands = event?.pages?.length
     ? event.pages.flatMap((page) => page.commands ?? [])
     : event?.commands ?? [];
-  const allEvents = Object.values(project?.maps ?? {}).flatMap((map) => map.events ?? []);
+  const graph = projectCallGraph(project);
   for (const command of commands) {
     if (command.kind !== "callMapEvent" || !command.eventId) continue;
-    const target = allEvents.find((entry) => entry.id === command.eventId);
+    const target = graph.byId.get(command.eventId);
     const status = callMapEventTargetStatus(project, target);
     if (status.problem) warnings.push(status.problem.message);
   }
-  for (const candidate of allEvents) {
-    if (candidate.id === event.id) continue;
-    const candidateCommands = candidate?.pages?.length
-      ? candidate.pages.flatMap((page) => page.commands ?? [])
-      : candidate?.commands ?? [];
-    const callsThis = candidateCommands.some((command) => command.kind === "callMapEvent" && command.eventId === event.id);
-    if (!callsThis) continue;
-    const status = callMapEventTargetStatus(project, event);
-    if (status.problem) {
-      warnings.push(status.problem.message);
-      break;
+  const callers = graph.callersByTarget.get(event.id);
+  if (callers) {
+    for (const callerId of callers) {
+      if (callerId === event.id) continue;
+      const status = callMapEventTargetStatus(project, event);
+      if (status.problem) {
+        warnings.push(status.problem.message);
+        break;
+      }
     }
   }
   return warnings;

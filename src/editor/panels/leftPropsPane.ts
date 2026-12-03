@@ -6,7 +6,7 @@ import { resolveCurrentMapId } from "@/editor/mapSelection";
 import { selectInteractivePropBrush, selectPaletteStamp } from "@/editor/panels/tileToolbarActions";
 import { createInteractivePropStripPreview } from "@/editor/panels/eventEditor/interactivePropPicker";
 import { searchInteractiveProps } from "@/project/interactiveProps";
-import { isTileCellChange, store } from "@/project/store";
+import { isEventOnlyMapChange, isTileCellChange, store } from "@/project/store";
 import type { TilesetDef } from "@/project/types";
 import { el } from "@/util/dom";
 
@@ -388,7 +388,7 @@ export function createLeftPropsPane(): { root: HTMLElement; show(): void; dispos
     schedule();
   });
   const unsubscribeStore = store.subscribe((_project, change) => {
-    if (isTileCellChange(change)) return;
+    if (isTileCellChange(change) || isEventOnlyMapChange(change)) return;
     clearForeignStamp();
     schedule();
   });

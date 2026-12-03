@@ -45,18 +45,19 @@ export function loadTilesetImage(tileset: TilesetDef): Promise<TilesetCanvasImag
   const sourceKey = color ? { image: { ...tileset.image }, transparentColor: color } : knownKey;
   // 색키 후처리가 없는 대형 아틀라스(버들항 2048×8432 등)는 브라우저에서 팔레트·기물 패널과
   // 오프-메인스레드 ImageBitmap 을 공유해 썸네일 첫 drawImage 의 200ms+ 동기 디코드 스파이크를 없앤다.
-  if (!sourceKey && tileset.count > 4096 && typeof createImageBitmap === "function") {
+  // 이미 decodedImagePromises 에 실린 URL 은 중복 요청 없이 기존 디코드를 재사용한다.
+  if (!sourceKey && tileset.count > 4096 && typeof createImageBitmap === "function" && !decodedImagePromises.has(url)) {
     const shared = readySharedTilesetBitmap(url);
     if (shared && !(shared instanceof Promise)) {
       if (shared instanceof HTMLImageElement || shared instanceof HTMLCanvasElement || (typeof ImageBitmap !== "undefined" && shared instanceof ImageBitmap)) {
         return Promise.resolve(shared);
       }
     }
-    return Promise.resolve(shared).then((bitmap): Promise<TilesetCanvasImage> | TilesetCanvasImage => {
+    return Promise.resolve(shared).then((bitmap): TilesetCanvasImage => {
       if (bitmap && (bitmap instanceof HTMLImageElement || bitmap instanceof HTMLCanvasElement || (typeof ImageBitmap !== "undefined" && bitmap instanceof ImageBitmap))) {
         return bitmap;
       }
-      return loadDecodedImage(url);
+      throw new MapTileDrawError("타일셋 이미지를 읽지 못했습니다.");
     });
   }
   const cacheKey = JSON.stringify([url, color ?? knownKey]);

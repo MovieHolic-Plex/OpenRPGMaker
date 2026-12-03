@@ -4875,8 +4875,15 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   const setComposerPlaceholder = (text: string): void => {
     if (sourceAttributeOf(input, "placeholder") === text) return;
     input.setAttribute("placeholder", text);
+    // placeholder 변경은 CSS min/max-height 를 바꾸지 않으므로 force(getComputedStyle 재계산) 없이
+    // 입력창이 화면에 보일 때만 가볍게 높이를 맞춘다(맵 전환마다 70ms+ 스타일 재계산 방지).
     if (!input.value && typeof requestAnimationFrame === "function") {
-      requestAnimationFrame(() => { if (!disposed && !input.value) syncInputHeight(true); });
+      requestAnimationFrame(() => {
+        if (!disposed && !input.value && input.isConnected && input.offsetParent !== null) {
+          const prevHeight = Number.parseFloat(input.style.height);
+          syncInputHeight(Number.isFinite(prevHeight) && prevHeight > 44);
+        }
+      });
     }
   };
   const refreshComposerPlaceholder = (): void => {
@@ -4999,17 +5006,32 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
       if (previous.selection !== state.selection) refreshContextChips();
       return;
     }
+    // 이벤트 선택만 바뀐 통지는 조수 컨텍스트 칩·레일·패널 크기에 영향을 주지 않는다.
+    if (
+      previous.currentMapId === state.currentMapId
+      && previous.layer === state.layer
+      && previous.tool === state.tool
+      && previous.selection === state.selection
+      && (
+        previous.selectedEventId !== state.selectedEventId
+        || previous.selectedEventPageId !== state.selectedEventPageId
+        || previous.pendingEventCoordinate !== state.pendingEventCoordinate
+      )
+    ) {
+      return;
+    }
     // 맵을 바꾸면 재사용 선택은 그 맵의 것이 아니다 — 칩보다 먼저 범위를 갈아끈는다.
     planningReuseControl?.refresh();
     refreshContextChips();
     refreshComposerPlaceholder();
     // 패널 표면(폭·여백 변수·핸들 위치)은 편집기 상태를 읽지 않는다 — 데크 크기 변화는 ResizeObserver 가,
-    // 팝오버는 onPopoverChange 가 따로 맞춘다. 맵을 바꿀 때만 다시 맞추고 그 밖의 통지에서는 강제 레이아웃(rect 읽기)을 피한다.
+    // 팝오버는 onPopoverChange 가 따로 맞춘다. 맵 전환 시 DOM 변경 직후 동기 rect 읽기로
+    // 강제 레이아웃을 유발하지 않도록 다음 프레임으로 합쳐 적용한다.
     if (previous.currentMapId !== state.currentMapId) {
       if (state.currentMapId && store.getCurrent().maps[state.currentMapId]) {
         void markMapSeen(scopeOf(viewed), state.currentMapId, now());
       }
-      applyAssistantViewPolicy();
+      scheduleAssistantViewPolicy();
     }
     if (studioShell?.attached()) {
       studioShell.refreshScenes();
@@ -5148,6 +5170,24 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     on: { click: openHarness },
   });
   let applyAssistantViewPolicy: () => void = () => {};
+  let assistantViewPolicyRaf: number | null = null;
+  const cancelAssistantViewPolicy = (): void => {
+    if (assistantViewPolicyRaf !== null && typeof cancelAnimationFrame === "function") {
+      cancelAnimationFrame(assistantViewPolicyRaf);
+    }
+    assistantViewPolicyRaf = null;
+  };
+  const scheduleAssistantViewPolicy = (): void => {
+    if (typeof requestAnimationFrame !== "function") {
+      applyAssistantViewPolicy();
+      return;
+    }
+    if (assistantViewPolicyRaf !== null) return;
+    assistantViewPolicyRaf = requestAnimationFrame(() => {
+      assistantViewPolicyRaf = null;
+      if (!disposed) applyAssistantViewPolicy();
+    });
+  };
   let syncGlassIdle: () => void = () => {};
   // 도크 전환 진입점 5개(`chat-dock-toggle` 숨은 토글 · `ai-dock-mode-btn` 모드 배지 ·
   // `ai-chat-detach` 떼기 · 두 ☰ 메뉴의 「도크 전환」 항목)는 전부 걷었다. 남겨 두면
@@ -6220,7 +6260,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
   // 구 이름은 `refreshDockLabels` 였다 — 도크별 버튼 라벨을 다시 계산하는 일이 본업이었고,
   // 그 일이 없어진 지금 남은 것은 "패널 표면을 현재 상태에 맞춰 다시 그린다" 하나다.
   applyAssistantViewPolicy = (): void => {
-    panel.dataset.chatDock = "float";
+    if (panel.dataset.chatDock !== "float") panel.dataset.chatDock = "float";
     applyComposerViewPolicy();
     syncCommandBarClearance();
     applySize();
@@ -6709,6 +6749,7 @@ export function renderAiChatPanel(options: AiChatPanelOptions = {}): HTMLElement
     clearWarmupTimers();
     flushWarmupWaiters();
     cancelInputHeightSync();
+    cancelAssistantViewPolicy();
     activePanelThreads = null;
     teamBusOwner = null;
     offLeadOrchestrator();

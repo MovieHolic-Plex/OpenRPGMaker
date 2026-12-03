@@ -143,8 +143,19 @@ export type ProjectChangeDescriptor =
   | ({ readonly scope: "system" | "assets" | "project" } & ProjectChangeAnnotation);
 
 /** Tile-grid-only edit (paint, fill, erase) or relief-brush edit: emitted per pointer sample, never touches events or metadata. */
-export function isTileCellChange(change: ProjectChangeDescriptor | undefined): change is Extract<ProjectChangeDescriptor, { scope: "map" }> {
-  return change?.scope === "map" && (!!change.cells?.length || change.relief === true);
+export function isTileCellChange(change: ProjectChangeDescriptor | undefined): boolean {
+  if (change?.scope !== "map") return false;
+  if (change.eventId) return false;
+  if (change.relief === true) return true;
+  if (!change.cells?.length) return false;
+  return change.cells.every((cell) => cell.layer !== "event");
+}
+
+/** 맵 안의 이벤트만 추가·수정·삭제된 통지인가(타일셋·기물 카탈로그·맵 구조는 그대로). */
+export function isEventOnlyMapChange(change: ProjectChangeDescriptor | undefined): boolean {
+  if (change?.scope !== "map") return false;
+  if (change.eventId) return true;
+  return Boolean(change.cells?.length) && change.cells!.every((cell) => cell.layer === "event");
 }
 
 /** Identity of the project that is actually loaded in this editor session. */
@@ -781,6 +792,10 @@ class ProjectStore {
     return this.projectEditHolds === 0 && canWriteTeamProject();
   }
 
+  public isProjectEditable(): boolean {
+    return this.canEditProject();
+  }
+
   /** 새 폴더가 열렸거나 확인한 예제로 이동하는 순간, 이전 문서의 저장·재시도 권한을 끝낸다. */
   leaveProjectSession(): void {
     this.contentLineage += 1;
@@ -1130,6 +1145,7 @@ class ProjectStore {
     removeLegacySpriteReferences(summary.cleanupTarget);
     applyCleanedProjection(draft, summary.cleanupTarget);
     this.current = draft;
+    trustStoreOwnedEntries(this.current);
     syncEventDraftVaultFromProject(this.current);
     this.markLocalMutation(change);
     this.emit(change);
@@ -2070,10 +2086,7 @@ class ProjectStore {
   }
 
   private async normalizeCurrentProject(options: { readonly persistIfChanged?: boolean } = {}): Promise<void> {
-    if (!canWriteTeamProject()) {
-      trustStoreOwnedEntries(this.current);
-      return;
-    }
+    if (!canWriteTeamProject()) return;
     const persistIfChanged = options.persistIfChanged !== false;
     // Helpers can report transient changes while reaching the same final structure.
     // 변경 판정은 내용 요약(`jsonContentDigest`)으로 한다 — 키 순서를 무시하고 모든 필드·배열 자리·값을 본다

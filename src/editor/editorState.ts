@@ -371,10 +371,24 @@ const PALETTE_REFRESH_KEYS = [
   "pendingEventCoordinate",
 ] as const satisfies readonly (keyof EditorState)[];
 
+const EVENT_ONLY_PALETTE_KEYS: ReadonlySet<keyof EditorState> = new Set<keyof EditorState>([
+  "selectedEventId",
+  "selectedEventPageId",
+  "pendingEventCoordinate",
+]);
+
 /** 좌측 타일 팔레트(이벤트 레이어일 때는 이벤트 목록)가 다시 그려져야 하는 통지인가. */
 export function editorStateNeedsPaletteRefresh(previous: EditorState, next: EditorState): boolean {
   if (previous === next) return false;
-  return PALETTE_REFRESH_KEYS.some((key) => previous[key] !== next[key]);
+  return PALETTE_REFRESH_KEYS.some((key) => {
+    if (previous[key] === next[key]) return false;
+    // 이벤트 선택 필드는 이벤트 레이어 목록에서만 읽는다. 오브젝트/타일 레이어에서
+    // 상호작용 기물을 놓거나 되돌릴 때 selectedEventId 가 바뀌어도 팔레트/기물 시트를 다시 짓지 않는다.
+    if (EVENT_ONLY_PALETTE_KEYS.has(key) && previous.layer !== "event" && next.layer !== "event") {
+      return false;
+    }
+    return true;
+  });
 }
 
 /**

@@ -954,7 +954,7 @@ function syncBrushCardNodeActive(button: HTMLElement): void {
   } else {
     const cardId = button.dataset.brushCardId ?? "";
     const paintTile = Number(button.dataset.paletteTile ?? "-1");
-    active = Boolean(cardId) && activeTerrainId === cardId && state.selectedTile === paintTile && !state.activePaletteStamp;
+    active = Boolean(cardId) && activeTerrainId === cardId && state.selectedTile === paintTile && !state.activePaletteStamp && !state.activeInteractivePropId;
   }
   button.classList.toggle("is-active", active);
   const selected = active ? "true" : "false";
