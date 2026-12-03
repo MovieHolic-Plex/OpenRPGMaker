@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.522.0 — 2026-12-03
+
+### 주요 변경
+
+- **assistant** — wire building-gen & object-gen-v2 kits across Beodeul, 18 world composers, and indoor catalogs (#5746) (`fc2b6c6`)
+
+### 기능
+
+- **assistant** — wire building-gen & object-gen-v2 kits across Beodeul, 18 world composers, and indoor catalogs (#5746) (`fc2b6c6`)
+
 ## 0.521.0 — 2026-12-03
 
 ### 주요 변경
