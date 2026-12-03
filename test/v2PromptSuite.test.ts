@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { createBlankProject } from "@/project/defaults";
 import type { Project } from "@/project/types";
 import { classifyRequest } from "@/ai/v2/request/intent";
+import { BATTLE_WORDS } from "@/ai/v2/request/combat";
+import { clearTurnDeclaration, declareTurn } from "@/ai/v2/request/declaration";
 import { worldRequestWords, gameVariation, worldForRequest } from "@/ai/v2/request/world";
 import { WELCOME_GENRE_PRESETS, buildWelcomeFreeTextPrompt, buildWelcomeGenrePresetPrompt, textAsksForTurnBattle } from "@/editor/welcomeGenrePresets";
 import { GOAL_GENRE_PRESET_BRIEF_PREFIX } from "@/ai/genrePresetBrief";
@@ -53,15 +55,30 @@ describe("aiAssembledPromptJudges", () => {
         expect(topics).not.toContain("quest");
       });
     });
-    describe("a declined fight is not a fight", () => {
+    describe("combat intent follows declareTurn instead of natural-language negation heuristics", () => {
       const user = "전투 없이 마을 사람과 이야기만 하는 빵집 게임";
-      it("turns on no battle topic and no battle-screen guidance", () => {
-        const own = judged(user);
-        expect(own.combat).toBe(false);
-        expect(own.topics).not.toContain("battle");
-        expect(textAsksForTurnBattle(user)).toBe(false);
-        expect(buildWelcomeFreeTextPrompt(user)).not.toContain("전투 화면:");
-        expect(textAsksForTurnBattle("용사와 마왕의 전투")).toBe(true);
+      const peaceful = "마을 사람과 이야기만 하는 빵집 게임";
+      const fight = "용사와 마왕의 전투";
+      it("turns on battle only when declared via declareTurn", () => {
+        try {
+          declareTurn(user, { scope: "wholeGame" });
+          const own = judged(user);
+          expect(own.combat).toBe(false);
+          expect(own.topics).not.toContain("battle");
+          expect(BATTLE_WORDS.test(user)).toBe(false);
+
+          declareTurn(fight, { scope: "wholeGame", foes: true, boss: true });
+          const battle = judged(fight);
+          expect(battle.combat).toBe(true);
+          expect(battle.topics).toContain("battle");
+          expect(BATTLE_WORDS.test(fight)).toBe(true);
+          expect(textAsksForTurnBattle(peaceful)).toBe(false);
+          expect(buildWelcomeFreeTextPrompt(peaceful)).not.toContain("전투 화면:");
+          expect(textAsksForTurnBattle(fight)).toBe(true);
+        } finally {
+          clearTurnDeclaration(user);
+          clearTurnDeclaration(fight);
+        }
       });
     });
     describe("genre chips are judged like their label alone", () => {
@@ -309,7 +326,13 @@ describe("variationPrompt", () => {
       expect(at).toBeLessThan(free.findIndex((line) => line.startsWith("사용자 지시:")));
       const jrpg = createNewProjectSeed("adventure-jrpg");
       const preset = buildWelcomeGenrePresetPrompt(WELCOME_GENRE_PRESETS.find((p) => p.id === "adventure-jrpg")!);
-      expect(orchestrate(jrpg, preset, keyOf(1)).filter((line) => line.includes(VARIATION_MARK)).length).toBe(1);
+      const presetWords = worldRequestWords(preset);
+      try {
+        declareTurn(presetWords, { scope: "wholeGame", genre: "adventure" });
+        expect(orchestrate(jrpg, preset, keyOf(1)).filter((line) => line.includes(VARIATION_MARK)).length).toBe(1);
+      } finally {
+        clearTurnDeclaration(presetWords);
+      }
     });
 
     it("has no card without a key, for a small job, or for a monster-collect game", () => {

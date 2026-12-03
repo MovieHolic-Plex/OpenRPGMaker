@@ -148,20 +148,29 @@ describe("v2 가 세우는 적은 현행 그림이 있는 종", () => {
     expect(whelp.gaps).toEqual([]);
   });
 
-  it("테마 표에 없는 세계(버들항)의 싸우는 단계 — 낱말이 가리키는 종의 그림이 어느 묶음에든 있으면 그 종, 대역은 쓰인 종을 피해 돌지 않는다", () => {
+  it("테마 표에 없는 세계(버들항)의 싸우는 단계 — 명시 적 ID·정확한 DB 이름으로 매칭하고, 대역은 쓰인 종을 피해 고른다", () => {
     const project = createBlankProject() as Project;
-    // 새 프로젝트는 옛 묶음 그림을 싣지 않는다(오너 2026-11-24 «최신 몬스터들 반영», 2026-11-16 «에셋을 자유롭게» 를 대신한다):
-    // 낱말이 짚은 마왕은 대역 현행 그림으로 서고 마왕 그림은 그릴 목록에 남는다.
-    const lord = themeBossTroop(project, project.startMapId, "동굴 속 마왕", true, 0);
+    // 정확한 DB 이름(마왕) · 명시 ID(enemy_demon_lord)는 대역 현행 그림으로 서고 마왕 그림은 그릴 목록에 남는다.
+    const lord = themeBossTroop(project, project.startMapId, "마왕", true, 0);
     expect(leadArt(project, lord.troopId)).toBe("generated-enemy-wraith-dark");
     expect(lord.gaps.map((line) => parseArtGap(line)?.wanted)).toEqual(["demon-lord"]);
-    // r7-harbour R4 · P6: 대역(창백한 유령)이 이미 길 적이어도 «해골 병사» 는 다이어 울프로 돌지 않는다 — 해골 그림은 그릴 목록.
-    const soldier = themeBossTroop(project, project.startMapId, "해골 병사", false, 0, new Set(["enemy_ghost_pale"]));
+    const lordById = themeBossTroop(project, project.startMapId, "enemy_demon_lord", true, 0);
+    expect(leadArt(project, lordById.troopId)).toBe("generated-enemy-wraith-dark");
+    expect(lordById.gaps.map((line) => parseArtGap(line)?.wanted)).toEqual(["demon-lord"]);
+    // 자연어 구문("동굴 속 마왕")은 키워드 정규식으로 추측하지 않고 기본 우두머리 + 제 이름 그릴 목록으로 둔다.
+    const proseLord = themeBossTroop(project, project.startMapId, "동굴 속 마왕", true, 0);
+    expect(proseLord.gaps.map((line) => parseArtGap(line)?.wanted)).toEqual(["동굴 속 마왕"]);
+    // 대역(창백한 유령)이 이미 쓰였으면 «해골»(enemy_skeleton_bone)은 쓰인 종을 피해 어둠 망령으로 서고 해골 그림은 그릴 목록.
+    const soldier = themeBossTroop(project, project.startMapId, "해골", false, 0, new Set(["enemy_ghost_pale"]));
     expect(leadArt(project, soldier.troopId)).toBe("generated-enemy-wraith-dark");
     expect(soldier.gaps.map((line) => parseArtGap(line)?.wanted)).toEqual(["skeleton-bone"]);
-    const wolf = themeBossTroop(project, project.startMapId, "늑대 우두머리", false, 1);
+    // 정확한 DB 이름(회색 늑대) · 명시 ID(enemy_wolf_grey)는 현행 그림 그대로 서며 그릴 목록이 비어 있다.
+    const wolf = themeBossTroop(project, project.startMapId, "회색 늑대", false, 1);
     expect(leadArt(project, wolf.troopId)).toBe("generated-enemy-wolf-grey");
     expect(wolf.gaps).toEqual([]);
+    const wolfById = themeBossTroop(project, project.startMapId, "enemy_wolf_grey", false, 1);
+    expect(leadArt(project, wolfById.troopId)).toBe("generated-enemy-wolf-grey");
+    expect(wolfById.gaps).toEqual([]);
   });
 });
 

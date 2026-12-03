@@ -476,14 +476,14 @@ export const isComposedWorld = (world: WorldSetting | undefined): world is World
  *  - 무엇이든 좋다는 요청·모험/RPG 요청(fitsAnyWorld)이면 프로젝트 열쇠 해시로 풀에서 하나(같은 게임은 늘 같은 세계, 다른 게임은 다른 세계). 열쇠가 없으면 undefined.
  * 후보는 프로젝트에 칩셋이 실제로 있는 세계만.
  */
-export function pickWorld(project: Pick<Project, "tilesets" | "maps">, projectKey: string | undefined, request: string): WorldSetting | undefined {
+export function pickWorld(project: Pick<Project, "tilesets" | "maps">, projectKey: string | undefined, request: string, task: string = request): WorldSetting | undefined {
   const have = WORLDS.filter((w) => project.tilesets[w.tilesetId]);
   const lived = Object.values(project.maps).filter((m) => isLivedMap(m));
   if (lived.length) return have.find((w) => w.composer && lived.some((m) => m.tilesetId === w.tilesetId));
   const named = have.find((w) => w.named(request));
   if (named) return named;
-  if (hasThemeWord(request) || !projectKey?.trim() || !fitsAnyWorld(request)) return undefined;
-  const pool = have.filter((w) => w.pool === "fantasy" || (w.pool === "open" && !FANTASY_WORDS.test(request)));
+  if (hasThemeWord(request) || !projectKey?.trim() || !fitsAnyWorld(task)) return undefined;
+  const pool = have.filter((w) => w.pool === "fantasy" || (w.pool === "open" && !FANTASY_WORDS.test(task)));
   return pool.length >= 2 ? pool[projectKeyHash(`world|${projectKey}`) % pool.length] : undefined;
 }
 

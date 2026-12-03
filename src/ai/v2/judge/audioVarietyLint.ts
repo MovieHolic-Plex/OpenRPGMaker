@@ -63,11 +63,15 @@ function collect(project: Project): { battles: Battle[]; se: Map<string, { calls
   return { battles, se };
 }
 
+const BOSS_ID_TOKENS = ["boss", "king", "queen", "lord", "demon", "dragon"] as const;
+
 export function looksLikeBoss(project: Project, troopId: string): boolean {
   const troop = project.database.troops.find((t) => t.id === troopId);
   if (!troop) return false;
   const meta = troop as unknown as { isBoss?: boolean; role?: string };
-  if (meta.isBoss === true || meta.role === "boss" || troop.id.endsWith("_boss")) return true;
+  if (meta.isBoss === true || meta.role === "boss") return true;
+  const lowId = troop.id.toLowerCase();
+  if (BOSS_ID_TOKENS.some((tok) => lowId.includes(tok))) return true;
   const enemyIds = troop.members?.map((m) => m.enemyId) ?? troop.enemyIds;
   return enemyIds.some((id) => project.database.enemies.find((e) => e.id === id)?.collapseEffect === "bossSink");
 }

@@ -7,7 +7,7 @@ import { enemyIdentityProblems } from "./enemyChecks";
 import { hudTitleChoiceProblems } from "./hudTitleChecks";
 import { mapMusicVarietyProblems } from "./mapMusicChecks";
 import { musicAsked, soundOnly } from "../request/readers";
-import { asksSingleHouseBuild } from "../request/place";
+import { EXTERIOR_ONLY_WORDS } from "../request/place";
 import { userText } from "../request/text";
 import { buildingEntrances } from "../place/entrances";
 import { tagged, type Finding } from "./finding";
@@ -101,8 +101,8 @@ export function worldChecks({ before, after, task, changed, kinds, asked }: Game
       }
     }
   }
-  // 1f2) 집·건물 한 채를 짓는 요청인데 바깥 맵에 새 건물 외관만 찍고 실내 맵·문 이동 이벤트를 안 달았다(외관만 요청·마을 전체 짓기 제외).
-  if (!buildsWholeGame(after, task) && asksSingleHouseBuild(userText(task))) {
+  // 1f2) 기존 바깥 맵에 새 건물 외관(문 있는 집 킷)을 찍고 실내 맵·문 이동 이벤트를 안 달았다(전체 게임 짓기·외관만 요청·새 마을 통째 짓기 제외).
+  if (!buildsWholeGame(after, task) && !EXTERIOR_ONLY_WORDS.test(userText(task))) {
     const isIndoorMap = (map: unknown): boolean => {
       const m = map as { mapRole?: string; climate?: { mode?: string } } | undefined;
       return Boolean(m && (m.mapRole === "interior" || m.climate?.mode === "indoor"));
@@ -125,7 +125,8 @@ export function worldChecks({ before, after, task, changed, kinds, asked }: Game
       const m = map as unknown as { mapRole?: string; climate?: { mode?: string } };
       if (m.mapRole === "interior" || m.mapRole === "dungeon" || m.climate?.mode === "indoor") continue;
       const prevMap = before.maps[map.id];
-      const prevDoors = new Set(prevMap ? buildingEntrances(before, prevMap).map((d) => `${d.x},${d.y}`) : []);
+      if (!prevMap) continue;
+      const prevDoors = new Set(buildingEntrances(before, prevMap).map((d) => `${d.x},${d.y}`));
       for (const d of buildingEntrances(after, map)) {
         if (prevDoors.has(`${d.x},${d.y}`)) continue;
         const linked = (map.events ?? []).some((ev) =>
@@ -134,7 +135,7 @@ export function worldChecks({ before, after, task, changed, kinds, asked }: Game
         if (!linked) unlinked.push({ mapId: map.id, mapName: map.name ?? map.id, x: d.x, y: d.y, front: d.front });
       }
     }
-    if (unlinked.length) {
+    if (unlinked.length > 0 && unlinked.length <= 2) {
       const d = unlinked[0]!;
       problems.push(tagged(
         "game",

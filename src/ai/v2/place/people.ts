@@ -7,6 +7,8 @@
 // 놓기는 v1 place_npc, 그림은 graphic.query, 대사는 페이지(첫 만남 / 두 번째부터).
 import type { Dir, GameEvent, GameMap, Project } from "@/project/types";
 import { applyCharsetLabelOverrides, CHARSET_SEMANTICS, type CharsetSemanticEntry } from "@/assets/charsetSemantics";
+import { findNpcGraphicMatches } from "@/assets/charsetQuery";
+import { matchGiantBossCharset } from "@/assets/giantBossCharsets";
 import { charsetFamilyOf } from "@/project/charsetFamily";
 import { sharedCharacterSemantics } from "@/project/sharedCharacters";
 import { appearancePrimaryPortrait, findAppearanceForCharset } from "@/project/characterAppearances";
@@ -249,7 +251,8 @@ const resKey = (s: string): string => {
 };
 
 /**
- * 명시적 칩/라벨이 일치하면 그 칩을 돌려주고, 없으면 이 맵 화풍의 중립 주민 칩 중에서 아직 안 쓴 칩(짝 얼굴·흉상 우선)을 결정론적으로 고른다.
+ * 명시적 칩/라벨·거대 보스·카탈로그 검색(업로드/스토어 캐릭터 우선, 맵 화풍·흉상 우선) 순서로 고르고,
+ * 없으면 이 맵 화풍의 중립 주민 칩 중에서 아직 안 쓴 칩을 결정론적으로 고른다.
  */
 export function pickPersonGraphic(project: Project, map: GameMap, role: string | undefined, looks: string | undefined, ownFace = false): PersonGraphic | undefined {
   for (const candidate of [looks, role]) {
@@ -258,6 +261,25 @@ export function pickPersonGraphic(project: Project, map: GameMap, role: string |
   }
 
   const monsterOk = monsterAssetCatalogFilters(project, activeMonsterTurn())?.charset;
+  const asked = `${role ?? ""} ${looks ?? ""}`.trim();
+
+  // 거대 보스(3×3 시트) 일치: add_people/place_npc 에서 리치 대군주·해골 드래곤 등 거대 보스 역할을 놓을 때
+  const giant = matchGiantBossCharset(looks) ?? matchGiantBossCharset(role);
+  if (giant && (!monsterOk || monsterOk({ textureKey: giant.asset.textureKey }))) {
+    const tk = giant.asset.textureKey;
+    const appearance = findAppearanceForCharset(project, tk, giant.characterIndex);
+    const row = sharedCharsetRow(tk, giant.characterIndex);
+    const face = appearancePrimaryPortrait(appearance, "face")?.resourceId
+      ?? (row?.status === "mapped" && row.faceResourceId ? row.faceResourceId : undefined);
+    return {
+      textureKey: tk,
+      characterIndex: giant.characterIndex,
+      label: giant.semantic.label,
+      query: asked || giant.semantic.label,
+      ...(face ? { faceResourceId: face } : {}),
+    };
+  }
+
   const used = new Map<string, number>();
   for (const e of eventsOf(map)) {
     const g = e.pages?.[0]?.graphic as { sprite?: { id?: string }; pattern?: number } | undefined;
@@ -284,21 +306,15 @@ export function pickPersonGraphic(project: Project, map: GameMap, role: string |
   const heroLooks = new Set(partyChips.map((chip) => lookOfChip(chip.id, chip.index)).filter((look): look is string => !!look));
   const heroBusts = new Set(partyChips.map((chip) => bustOfChip(chip.id, chip.index, project)).filter((bust): bust is string => !!bust));
 
-  const all = allCharsetEntries(project).filter((e) => isCatalogWalkablePerson(e) && (!monsterOk || monsterOk(e)));
-  const family = all.filter((e) => familyFits(map, e.textureKey, false, project));
-  const basePool = family.length ? family : all;
-  if (!basePool.length) return undefined;
+  const isUploadedCharset = (e: CharsetSemanticEntry): boolean => {
+    const lowKey = e.textureKey.toLowerCase();
+    return e.spriteType === "uploaded"
+      || project.assets?.uploaded?.[e.textureKey]?.kind === "charset"
+      || lowKey.startsWith("store_")
+      || lowKey.startsWith("workshop_");
+  };
 
-  const plain = basePool.filter((e) => e.tags.includes("주민") || e.tags.includes("사복"));
-  const pool = plain.length ? plain : basePool;
-
-  const asked = `${role ?? ""} ${looks ?? ""}`.trim();
-  const nameHash = [...asked].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7);
-  const rotate = pool.length > 1 ? nameHash % pool.length : 0;
-
-  let best: (PersonGraphic & { score: number }) | undefined;
-  pool.forEach((e, idx) => {
-    const rank = rotate ? (idx - rotate + pool.length) % pool.length : idx;
+  const scoreCandidate = (e: CharsetSemanticEntry, rank: number, query: string): PersonGraphic & { score: number } => {
     const key = `${e.textureKey}#${e.characterIndex}`;
     const appearance = findAppearanceForCharset(project, e.textureKey, e.characterIndex);
     const row = sharedCharsetRow(e.textureKey, e.characterIndex);
@@ -310,21 +326,59 @@ export function pickPersonGraphic(project: Project, map: GameMap, role: string |
     const heroTwin = heroes.has(`${resKey(e.textureKey)}#${e.characterIndex}`)
       || heroLooks.has(lookOfChip(e.textureKey, e.characterIndex) ?? "")
       || heroBusts.has(bust ?? "");
+    const uploadedBonus = isUploadedCharset(e) ? -500 : 0;
+    const fam = charsetFamilyOf(project, e.textureKey);
+    const familyRank = fam === "fantasy-people" ? 0 : fam === "rtp-people" ? 20 : 10;
     const score = rank
+      + uploadedBonus
+      + familyRank
       + (bust ? 0 : face ? 150 : 250)
       + (ownFace ? (held ? 6000 + 15 * Math.min(mine, 3) : 0) : mine ? 15 * Math.min(mine, 4) : usedElsewhere.has(key) ? 8 : 0)
       + (heroTwin ? 96000 : 0);
-    if (!best || score < best.score) {
-      best = {
-        textureKey: e.textureKey,
-        characterIndex: e.characterIndex,
-        label: e.label,
-        query: asked || "villager",
-        score,
-        ...(face ? { faceResourceId: face } : {}),
-        ...(ownFace && held ? { shared: true as const } : {}),
-      };
-    }
+    return {
+      textureKey: e.textureKey,
+      characterIndex: e.characterIndex,
+      label: e.label,
+      query,
+      score,
+      ...(face ? { faceResourceId: face } : {}),
+      ...(ownFace && held ? { shared: true as const } : {}),
+    };
+  };
+
+  // 역할·외형 카탈로그 검색: 업로드/스토어 커스텀 캐릭터와 맵 화풍 일치(FantasyPeople 등) 칩을 우선 고른다.
+  const overrides = (project as unknown as { charsetLabels?: Parameters<typeof applyCharsetLabelOverrides>[1] }).charsetLabels;
+  const queries = [...new Set([looks, role].map((s) => (s ?? "").trim()).filter(Boolean))];
+  let matchedBest: (PersonGraphic & { score: number }) | undefined;
+  queries.forEach((q, qi) => {
+    const matches = findNpcGraphicMatches(q, overrides, true)
+      .filter((m) => isCatalogWalkablePerson(m.entry) && (!monsterOk || monsterOk(m.entry)) && familyFits(map, m.entry.textureKey, false, project));
+    matches.slice(0, ownFace ? 40 : 20).forEach((m, idx) => {
+      const scored = scoreCandidate(m.entry, qi * 25 + idx, q);
+      if (!matchedBest || scored.score < matchedBest.score) matchedBest = scored;
+    });
+  });
+  if (matchedBest) {
+    const { score: _score, ...pick } = matchedBest;
+    return pick;
+  }
+
+  const all = allCharsetEntries(project).filter((e) => isCatalogWalkablePerson(e) && (!monsterOk || monsterOk(e)));
+  const family = all.filter((e) => familyFits(map, e.textureKey, false, project));
+  const basePool = family.length ? family : all;
+  if (!basePool.length) return undefined;
+
+  const plain = basePool.filter((e) => e.tags.includes("주민") || e.tags.includes("사복"));
+  const pool = plain.length ? plain : basePool;
+
+  const nameHash = [...asked].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) >>> 0, 7);
+  const rotate = pool.length > 1 ? nameHash % pool.length : 0;
+
+  let best: (PersonGraphic & { score: number }) | undefined;
+  pool.forEach((e, idx) => {
+    const rank = rotate ? (idx - rotate + pool.length) % pool.length : idx;
+    const scored = scoreCandidate(e, rank, asked || "villager");
+    if (!best || scored.score < best.score) best = scored;
   });
   if (!best) return undefined;
   const { score: _score, ...pick } = best;

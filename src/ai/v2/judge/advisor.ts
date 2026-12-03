@@ -18,7 +18,7 @@ const obj = (v: unknown): Obj | undefined => (v && typeof v === "object" && !Arr
 const clip = (s: string, n: number): string => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
 type AdvisorLevel = "aside" | "concern" | "blocker";
-type AdvisorSourceKind = "claim" | "removal" | "unreachable" | "missing" | "note";
+type AdvisorSourceKind = "claim" | "removal" | "unreachable" | "missing" | "note" | "request";
 interface AdvisorNote {
   readonly level: AdvisorLevel;
   readonly sourceKind?: AdvisorSourceKind;
@@ -409,7 +409,7 @@ export async function adviseTurn(input: AdvisorInput, sideChat: (messages: reado
 
 /** 요청 자체를 두고 한 지적(보고 주장·삭제·빠진 부분) — 음악만 바라는 요청에서도 일감이다. 나머지는 프로젝트에 이미 있던 것에 대한 지적이다. */
 const isAboutThisRequest = (n: AdvisorNote): boolean =>
-  n.sourceKind === "claim" || n.sourceKind === "removal" || n.sourceKind === "missing";
+  Boolean(n.claim) || n.sourceKind === "claim" || n.sourceKind === "removal" || n.sourceKind === "missing" || n.sourceKind === "request";
 /**
  * 음악·효과음만 바라는 요청(musicWords.audioOnly)이면 요청 밖 지적(출하 차단·끊긴 고리·그 밖의 우려)을 참고(aside)로 낮춘다 — 일감으로 넘기지 않는다.
  */

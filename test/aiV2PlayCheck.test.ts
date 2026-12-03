@@ -205,8 +205,9 @@ describe("aiV2PlayerLines", () => {
       expect(stepGoal(step("battle", "폭주 자동인형", "폭주 자동인형"))).toBe("폭주 자동인형을 쓰러뜨리자");
       expect(stepGoal(step("puzzle", "압력 밸브"))).toBe("압력 밸브의 번호를 맞히자");
       expect(stepGoal(step("find", "감시탑 일지"))).toBe("감시탑 일지를 살펴보자");
-      // 종류를 적지 않은 옛 청사진: 이벤트 이름의 행동 낱말은 뗀다.
-      expect(stepGoal(step(undefined, "책상 조사"))).toBe("책상을 살펴보자");
+      // 종류를 적지 않은 청사진: 이벤트 이름을 정규식으로 깎지 않고 그대로 쓴다.
+      expect(stepGoal(step(undefined, "책상"))).toBe("책상을 살펴보자");
+      expect(stepGoal(step(undefined, "책상 조사"))).toBe("책상 조사를 살펴보자");
       for (const kind of ["talk", "find", "battle", "puzzle", "choice", undefined] as const) expect(stepGoal(step(kind, "선장 바르가", "선장 바르가"))).not.toContain("선택한다");
     });
   });

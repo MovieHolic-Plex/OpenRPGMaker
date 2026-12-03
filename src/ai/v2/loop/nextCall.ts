@@ -50,8 +50,24 @@ export function skeletonFor(verb: string, mapId?: string, extra: Obj = {}): Obj 
   }
 }
 
-/** 거절 텍스트 기반 다음 호출 강제 주입 제거 — LLM이 거절 사유를 읽고 직접 후속 도구를 고른다. */
-export function nextAfterFailure(_tool: string, _args: unknown, _failure: string, _project: Project, _available: ReadonlySet<string>, _used: ReadonlySet<string> = new Set()): NextCall | undefined {
+/** 구조화된 인자 결함(예: 적 없는 upsert_troop)에 대해서만 다음 호출을 제안한다(거절 문장 정규식 스크래핑 없음). */
+export function nextAfterFailure(tool: string, args: unknown, _failure: string, project: Project, available: ReadonlySet<string>, _used: ReadonlySet<string> = new Set()): NextCall | undefined {
+  if (tool === "upsert_troop" && available.has("upsert_troop") && args && typeof args === "object" && !Array.isArray(args)) {
+    const rec = args as Obj;
+    const nested = rec.troop && typeof rec.troop === "object" && !Array.isArray(rec.troop) ? (rec.troop as Obj) : undefined;
+    const troop = nested ?? rec;
+    const ids = Array.isArray(troop.enemyIds) ? troop.enemyIds : [];
+    const members = Array.isArray(troop.members) ? troop.members : [];
+    if (ids.length === 0 && members.length === 0) {
+      const enemies = (project.database?.enemies ?? []) as { id: string; name?: string }[];
+      const pick = enemies.find((e) => !e.id.toLowerCase().includes("slime")) ?? enemies[0];
+      if (pick) {
+        const fixed = { ...troop, enemyIds: [pick.id] };
+        const nextArgs = nested ? { ...rec, troop: fixed } : fixed;
+        return { verb: "upsert_troop", args: nextArgs, why: "troop needs at least one enemy", exact: true };
+      }
+    }
+  }
   return undefined;
 }
 

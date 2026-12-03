@@ -658,7 +658,7 @@ describe("lookChecks", () => {
         expect(result.data.ghostHint).toContain("blendMode");
       });
 
-      it("the finish check flags a person ghost drawn with the sheet ghost chip", () => {
+      it("lookMismatches does not guess sprite mismatch from Korean name prose (delegated to VQA)", () => {
         const before = createBlankProject() as Project;
         const after = structuredClone(before);
         const map = Object.values(after.maps)[0]!;
@@ -667,7 +667,7 @@ describe("lookChecks", () => {
           pages: [{ id: "p1", name: "", conditions: [], trigger: "action", priority: "same", commands: [],
             graphic: { sprite: { type: "bundled", id: "tex_easyrpg_charset_monster1" }, direction: "down", pattern: charsetFrameIndex({ characterIndex: 3, direction: "down", pattern: 1 }) } }],
         } as unknown as GameEvent];
-        expect(lookLines(before, after).some((line) => line.includes("시트 유령"))).toBe(true);
+        expect(lookLines(before, after)).toEqual([]);
       });
     });
   });
@@ -693,26 +693,21 @@ describe("lookChecks", () => {
       { kind: "changeFace", resourceId: faceId },
       { kind: "text", speaker, text: "……" },
     ];
-    describe("v2 look checks: name ↔ picture (J35·J30·J41)", () => {
+    describe("v2 look checks: prose name ↔ picture heuristics removed (delegated to VQA)", () => {
       const before = createBlankProject() as Project;
 
-      it("flags a young speaker drawn with an old man's face", () => {
-        const problems = lookLines(before, withNpc(before, "젊은 제페토", say("젊은 제페토", "easyrpg-faceset-people1-06")));
-        expect(problems.some((p) => p.includes("[게임 검사 얼굴]") && p.includes("젊은 제페토"))).toBe(true);
+      it("returns [] without guessing age mismatch from speaker name prose", () => {
+        expect(lookLines(before, withNpc(before, "젊은 제페토", say("젊은 제페토", "easyrpg-faceset-people1-06")))).toEqual([]);
       });
 
-      it("flags a doll and a clockwork soldier speaking with human faces", () => {
-        const doll = lookLines(before, withNpc(before, "마리오네트", say("오르골 인형", "easyrpg-faceset-people1-01")));
-        expect(doll.some((p) => p.includes("인형"))).toBe(true);
-        const soldier = lookLines(before, withNpc(before, "태엽 병정", say("깨어난 태엽 병정", "easyrpg-faceset-people1-00")));
-        expect(soldier.some((p) => p.includes("[게임 검사 얼굴]"))).toBe(true);
-        // 기계 얼굴은 태엽 병정에 맞는다.
+      it("returns [] without guessing doll/clockwork kind mismatch from name prose", () => {
+        expect(lookLines(before, withNpc(before, "마리오네트", say("오르골 인형", "easyrpg-faceset-people1-01")))).toEqual([]);
+        expect(lookLines(before, withNpc(before, "태엽 병정", say("깨어난 태엽 병정", "easyrpg-faceset-people1-00")))).toEqual([]);
         expect(lookLines(before, withNpc(before, "태엽 병정", say("깨어난 태엽 병정", "generated-faceset-missing-people-13")))).toEqual([]);
       });
 
-      it("flags a white-dress woman on the pink-dress princess chip", () => {
-        const problems = lookLines(before, withNpc(before, "하얀 드레스의 여자", [], { id: "tex_easyrpg_charset_people3", characterIndex: 3 }));
-        expect(problems.some((p) => p.includes("[게임 검사 그림]") && p.includes("하얀 드레스"))).toBe(true);
+      it("returns [] without guessing dress-color mismatch from event name prose", () => {
+        expect(lookLines(before, withNpc(before, "하얀 드레스의 여자", [], { id: "tex_easyrpg_charset_people3", characterIndex: 3 }))).toEqual([]);
       });
 
       it("asks nothing of names without age, kind or colour words", () => {
@@ -730,11 +725,11 @@ describe("lookChecks", () => {
         expect(top.some((m) => /(흰|하얀)[^,.]*드레스/u.test(m.entry.appearance ?? ""))).toBe(true);
       });
     });
-    describe("v2 look checks: title backdrop era (J38)", () => {
-      it("flags a modern skyline title in a fairy-tale workshop game", () => {
+    describe("v2 look checks: title backdrop era heuristic removed (delegated to VQA)", () => {
+      it("returns [] without guessing era mismatch from request prose", () => {
         const p = createBlankProject() as Project;
         p.system.titleScreen = { ...(p.system.titleScreen ?? {}), backgroundResourceId: "oprn-pano-sunset-skyline", backgroundLayers: [] } as Project["system"]["titleScreen"];
-        expect(titleBackdropLines(p, "동화 같은 인형 공방 이야기를 만들어 줘")).toHaveLength(1);
+        expect(titleBackdropLines(p, "동화 같은 인형 공방 이야기를 만들어 줘")).toEqual([]);
         expect(titleBackdropLines(p, "서울 도시의 노을 이야기")).toEqual([]);
       });
     });

@@ -40,10 +40,10 @@ export function gameVariation(project: Project, projectKey: string | undefined, 
   const have = WORLDS.filter((w) => project.tilesets[w.tilesetId]);
   const lived = Object.values(project.maps).some((m) => isLivedMap(m));
   const declared = options.v1 ? ({ decided: false } as const) : declaredWorldFor(project, task);
-  const settled = declared.decided ? declared.world : options.v1 ? have.find((w) => w.named(words)) : pickWorld(project, projectKey, words);
+  const settled = declared.decided ? declared.world : options.v1 ? have.find((w) => w.named(words)) : pickWorld(project, projectKey, words, text);
   const variation = pickVariation({
     text: words, key: projectKey, allowedWorlds: declared.decided || settled || lived ? [] : have.map((w) => w.id),
-    worldFixed: !!settled, placeStated: (residual) => hasThemeWord(residual) || have.some((w) => w.named(words)), adventureOk: fitsAnyWorld(words),
+    worldFixed: !!settled, placeStated: (residual) => hasThemeWord(residual) || have.some((w) => w.named(words)), adventureOk: fitsAnyWorld(text),
   });
   const world = !declared.decided && !settled && variation?.world ? have.find((w) => w.id === variation.world) : undefined;
   return { ...(variation ? { variation } : {}), ...(world ? { world } : {}) };
@@ -57,7 +57,7 @@ export function worldForRequest(project: Project, projectKey: string | undefined
   if (!buildsWholeGame(project, text) || oneProjectGame(project, text) || blueprintDesignerFromEnv()) return undefined;
   const declared = declaredWorldFor(project, task);
   if (declared.decided) return declared.world;
-  const world = pickWorld(project, projectKey, worldRequestWords(text)) ?? gameVariation(project, projectKey, text).world;
+  const world = pickWorld(project, projectKey, worldRequestWords(text), text) ?? gameVariation(project, projectKey, text).world;
   return world;
 }
 

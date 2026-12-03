@@ -192,16 +192,18 @@ const PRE_RULES: readonly PreRule[] = [
         return { args: isObj(args.troop) ? { ...args, troop: fixed } : fixed, note: `the troop had no enemy — put the name-matching enemy ${top[0]!.e.id} (${top[0]!.e.name}) in enemyIds` };
       }
       const rawPool = top.length ? top.map((c) => c.e) : enemies;
+      const isSlimeEnemy = (e: { id: string }): boolean => e.id.toLowerCase().includes("slime");
+      const ordered = top.length ? rawPool : [...rawPool.filter((e) => !isSlimeEnemy(e)), ...rawPool.filter(isSlimeEnemy)];
       const picked: typeof enemies = [];
       const seenArt = new Set<string>();
-      for (const e of rawPool) {
+      for (const e of ordered) {
         const art = String((e as { monsterResourceId?: unknown }).monsterResourceId ?? e.id);
         if (seenArt.has(art)) continue;
         seenArt.add(art);
         picked.push(e);
         if (picked.length >= 6) break;
       }
-      const cands = (picked.length ? picked : rawPool.slice(0, 6)).map((e) => `${e.id}(${e.name ?? ""})`).join(", ");
+      const cands = (picked.length ? picked : ordered.slice(0, 6)).map((e) => `${e.id}(${e.name ?? ""})`).join(", ");
       return { reject: `A troop needs at least one enemy — call again with an enemy id in enemyIds: upsert_troop({troop:{id:"${String(troop.id ?? "troop_…")}", name:"${String(troop.name ?? "")}", enemyIds:["<enemy id>"]}}). Candidates: ${cands}` };
     },
   },

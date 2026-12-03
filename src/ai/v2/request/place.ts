@@ -2,7 +2,28 @@
 import type { PlaceSpec, Side } from "../shared/types";
 import { declaredTurn } from "./declaration";
 
-export const EXTERIOR_ONLY_WORDS = { test: (_task: string): boolean => false } as const;
+const EXTERIOR_ONLY_MARKERS = [
+  "외관만",
+  "겉만",
+  "실내 없이",
+  "실내는 없",
+  "실내 없",
+  "안은 없",
+  "내부 없",
+  "내부는 없",
+  "exterior only",
+  "outside only",
+  "facade only",
+  "no interior",
+  "without interior",
+] as const;
+
+export const EXTERIOR_ONLY_WORDS = {
+  test: (task: string): boolean => {
+    const low = task.toLowerCase();
+    return EXTERIOR_ONLY_MARKERS.some((marker) => low.includes(marker));
+  },
+} as const;
 
 export const HOUSE_BUILD_WORDS = { test: (_task: string): boolean => false } as const;
 
