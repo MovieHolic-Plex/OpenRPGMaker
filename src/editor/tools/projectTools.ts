@@ -1,5 +1,5 @@
 import { TOUCH_STICK_MODES, isTouchStickMode, normalizeTouchControls, resolveTouchControls } from "@/project/touchControls";
-import { ensureHighResFullbodyPlayResolution, keepsExplicitDefaultResolution, normalizePlayResolution } from "@/project/playResolution";
+import { ensureHighResFullbodyPlayResolution, keepsExplicitDefaultResolution, normalizePlayResolution, resolvePlayResolution } from "@/project/playResolution";
 import { isAdaptiveDefaultEligible, resolvePlaySurfaceScaleMode } from "@/project/playSurfaceScaleMode";
 import { isCatalogBgmAvailable } from '@/assets/audioResourceCatalog';
 import { createBlankProject } from "@/project/defaults";
@@ -211,7 +211,7 @@ const setProjectSettings: ToolDefinition = {
         description:
           "프로젝트 기본 카메라 배율(0.25~6, 생략=1). 사용자가 전역 배율 변경을 직접 요청했을 때만 설정한다(도트 게임 ≤540p는 정수 1·2만, 특정 방 확대는 set_map_properties의 zoom 사용)."
           + " 1920x1080 배경 아트를 1:1로 쓰려면 playResolution 1440x1080 + cameraZoom 4.5."
-          + " cameraZoom > 1 프로젝트는 화면 배율 기본값이 adaptive 대신 fit 이 된다."
+          + " cameraZoom > 1 프로젝트는 화면 배율 기본값이 adaptive 대신 fit 이 된다(단, dual-fullbody-veil 은 integer 기본·명시 playSurfaceScale 우선)."
           + " 이벤트 명령(m2-201)은 이 값을 일시적으로 덮어쓴다.",
       },
       playResolution: {
@@ -219,7 +219,7 @@ const setProjectSettings: ToolDefinition = {
         description:
           "게임 논리 해상도(픽셀 밀도). 사용자가 해상도·화면 비율 변경을 직접 요청했을 때만 설정한다 — 임의로 바꾸면 모든 맵의 시야와 UI 비율이 어긋난다. "
           + "고해상도(>540p)로 올릴 때는 cameraZoom을 함께 맞춰야 한다(예: 1440x1080 + cameraZoom 4.5). "
-          + "고해상도(>640×400) 또는 cameraZoom > 1 프로젝트는 화면 배율 기본값이 adaptive 가 아닌 fit 이 된다.",
+          + "고해상도(>640×400) 또는 cameraZoom > 1 프로젝트는 화면 배율 기본값이 adaptive 가 아닌 fit 이 된다(단, dual-fullbody-veil 은 integer 기본·명시 playSurfaceScale 우선).",
         properties: {
           width: { type: "integer", minimum: 160, maximum: 1920 },
           height: { type: "integer", minimum: 120, maximum: 1080 },
@@ -820,7 +820,11 @@ const setProjectSettings: ToolDefinition = {
       draft.session.partyActorIds = [...ids];
       changed.push("초기 파티");
     }
-    if (viewportChanged && draft.system.playSurfaceScale === "adaptive" && !isAdaptiveDefaultEligible(draft.system)) {
+    if (
+      viewportChanged
+      && draft.system.playSurfaceScale === "adaptive"
+      && !isAdaptiveDefaultEligible({ ...draft.system, playResolution: resolvePlayResolution(draft.system) })
+    ) {
       delete draft.system.playSurfaceScale;
       const fallbackMode = resolvePlaySurfaceScaleMode(draft);
       changed.push(`화면맞춤=자동(${fallbackMode})`);

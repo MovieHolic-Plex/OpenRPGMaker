@@ -397,12 +397,12 @@ const PRE_RULES: readonly PreRule[] = [
     tool: /^set_play_settings$/u, id: "play-surface-scale-adaptive",
     apply(args, project) {
       if (args.playSurfaceScale !== "adaptive") return undefined;
-      if (isAdaptiveDefaultEligible(project.system)) return undefined;
+      const res = resolvePlayResolution(project.system);
+      if (isAdaptiveDefaultEligible({ ...project.system, playResolution: res })) return undefined;
       const fallback = resolvePlaySurfaceScaleMode({
         meta: project.meta,
         system: { ...project.system, playSurfaceScale: undefined },
       });
-      const res = resolvePlayResolution(project.system);
       const zoom = resolveCameraZoom(project.system);
       return {
         args: { ...args, playSurfaceScale: fallback },

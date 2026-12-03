@@ -218,6 +218,33 @@ describe("adaptive viewport & portrait layout modes", () => {
   });
 
   it("normalizes playResolution and clears stale playSurfaceScale='adaptive' in set_project_settings", () => {
+    // 480×270 (cameraZoom 1, adaptive) → 320×240 기본 해상도로 내릴 때는 실효 해상도가 320×240(적격)이므로 adaptive 를 유지한다.
+    const toDefaultCtx = { project: freshBlankProject() };
+    toDefaultCtx.project.system.playResolution = { width: 480, height: 270 };
+    toDefaultCtx.project.system.playSurfaceScale = "adaptive";
+    const toDefault = runTool(toDefaultCtx, "set_project_settings", {
+      playResolution: { width: 320, height: 240 },
+    });
+    expect(toDefault.ok).toBe(true);
+    expect(toDefaultCtx.project.system.playResolution).toBeUndefined();
+    expect(toDefaultCtx.project.system.playSurfaceScale).toBe("adaptive");
+    expect(resolvePlaySurfaceScaleMode(toDefaultCtx.project)).toBe("adaptive");
+
+    // 480×270 (adaptive) → 고해상도(1280×720) 로 올리면 adaptive 저장값이 정리되어 fit 으로 폴백한다.
+    const hdOnlyCtx = { project: freshBlankProject() };
+    hdOnlyCtx.project.system.playResolution = { width: 480, height: 270 };
+    hdOnlyCtx.project.system.playSurfaceScale = "adaptive";
+    const hdOnly = runTool(hdOnlyCtx, "set_project_settings", {
+      playResolution: { width: 1280, height: 720 },
+    });
+    expect(hdOnly.ok).toBe(true);
+    expect(hdOnlyCtx.project.system.playResolution).toEqual({ width: 1280, height: 720 });
+    expect(hdOnlyCtx.project.system.playSurfaceScale).toBeUndefined();
+    expect(resolvePlaySurfaceScaleMode(hdOnlyCtx.project)).toBe("fit");
+    if (hdOnly.ok) {
+      expect((hdOnly.data as { changed: string[] }).changed).toContain("화면맞춤=자동(fit)");
+    }
+
     const ctx = { project: freshBlankProject() };
     ctx.project.system.playResolution = { width: 480, height: 270 };
     ctx.project.system.playSurfaceScale = "adaptive";
@@ -284,6 +311,16 @@ describe("adaptive viewport & portrait layout modes", () => {
     if (okPixel.kind === "ok") {
       expect((okPixel.args as Record<string, unknown>).playSurfaceScale).toBe("adaptive");
       expect(okPixel.notes).toEqual([]);
+    }
+
+    // 기본 320×240(playResolution 생략) 1× 프로젝트에서도 명시적 adaptive 설정을 허용한다.
+    const default320 = freshBlankProject();
+    delete default320.system.playResolution;
+    const okDefault320 = preCheck("set_play_settings", schema, { playSurfaceScale: "adaptive" }, default320);
+    expect(okDefault320.kind).toBe("ok");
+    if (okDefault320.kind === "ok") {
+      expect((okDefault320.args as Record<string, unknown>).playSurfaceScale).toBe("adaptive");
+      expect(okDefault320.notes).toEqual([]);
     }
 
     // HD 1280×720 + cameraZoom 3 프로젝트에서는 adaptive 를 fit 으로 교정하고 사유를 남긴다.
