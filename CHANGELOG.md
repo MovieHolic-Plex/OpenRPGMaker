@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.522.1 — 2026-12-03
+
+### 주요 변경
+
+- **editor,beodeul-city** — remove default dim tint & mood preview, neutral-limestone Beodeul paving & plaster (#5750) (`d459668`)
+
+### 수정
+
+- **editor,beodeul-city** — remove default dim tint & mood preview, neutral-limestone Beodeul paving & plaster (#5750) (`d459668`)
+
 ## 0.522.0 — 2026-12-03
 
 ### 주요 변경
