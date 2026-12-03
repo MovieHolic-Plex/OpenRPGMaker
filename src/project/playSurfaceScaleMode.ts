@@ -65,18 +65,28 @@ export function isAdaptiveDefaultEligible(
   return resolution.width <= ADAPTIVE_DEFAULT_MAX_WIDTH && resolution.height <= ADAPTIVE_DEFAULT_MAX_HEIGHT;
 }
 
+/** 양쪽 전신(dual-fullbody-veil) 대화창/VN 룩 프로젝트 여부 — `dialogueStyle` 또는 `meta.oprnVnLook.preset` 모두 지원. */
+export function isDualFullbodyVeilStyle(project: {
+  readonly meta?: Pick<Project["meta"], "oprnVnLook">;
+  readonly system?: Pick<Project["system"], "dialogueStyle">;
+}): boolean {
+  return project.system?.dialogueStyle === "dual-fullbody-veil"
+    || project.meta?.oprnVnLook?.preset === "dual-fullbody-veil";
+}
+
 /** 이 프로젝트를 플레이할 때 쓸 배율 정책. 저작값 > 몬스터 수집/양쪽 전신(정수 고정) > 저해상도(≤640×400, 1× 줌) 반응형 기본 > 고해상도·옛 프로젝트 fit. */
 export function resolvePlaySurfaceScaleMode(
-  project: Pick<Project, "meta"> & {
+  project: {
+    readonly meta?: Pick<Project["meta"], "oprnMonsterStyle" | "oprnVnLook">;
     readonly system: Pick<Project["system"], "playSurfaceScale" | "playResolution" | "dialogueStyle"> & {
       readonly cameraZoom?: Project["system"]["cameraZoom"];
     };
   },
 ): PlaySurfaceScaleMode {
-  if (isEmeraldMonsterStyle(project)) return "integer";
+  if (project.meta && isEmeraldMonsterStyle({ meta: project.meta as Project["meta"] })) return "integer";
   const authored = normalizePlaySurfaceScale(project.system.playSurfaceScale);
   if (authored) return authored;
-  if (project.system.dialogueStyle === "dual-fullbody-veil") return "integer";
+  if (isDualFullbodyVeilStyle(project)) return "integer";
   return isAdaptiveDefaultEligible(project.system) ? "adaptive" : "fit";
 }
 

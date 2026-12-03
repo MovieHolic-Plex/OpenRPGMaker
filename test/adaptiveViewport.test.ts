@@ -1,4 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { preCheck } from "@/ai/v2/loop/argGuard";
+import { getTool } from "@/editor/tools/toolRegistry";
+import { runTool } from "@/editor/tools/toolRunner";
 import { calculateAdaptiveViewport } from "@/player/playSurfaceScale";
 import { calculateTouchLayout } from "@/player/playSurface";
 import { BATTLE_WIDE_LOGICAL_WIDTH_MAX, calculateBattleAssetZoom, calculateBattleStageWidth } from "@/player/battleStageScale";
@@ -9,6 +12,7 @@ import {
   resolvePortraitLayout,
 } from "@/project/playSurfaceScaleMode";
 import { resolveStartViewProfile } from "@/start/projectStart";
+import { freshBlankProject } from "./support/blankProject";
 
 const zeroSafe = { top: 0, right: 0, bottom: 0, left: 0 };
 
@@ -31,6 +35,12 @@ describe("adaptive viewport & portrait layout modes", () => {
     expect(resolvePlaySurfaceScaleMode({
       meta: { title: "VN" } as never,
       system: { playResolution: { width: 1024, height: 768 }, dialogueStyle: "dual-fullbody-veil" },
+    })).toBe("integer");
+
+    // set_vn_look({ preset: "dual-fullbody-veil" }) 는 dialogueStyle 없이 meta.oprnVnLook 만 기록한다.
+    expect(resolvePlaySurfaceScaleMode({
+      meta: { oprnVnLook: { version: 1, preset: "dual-fullbody-veil" } },
+      system: { playResolution: { width: 1024, height: 768 }, cameraZoom: 3.2 },
     })).toBe("integer");
 
     expect(resolvePlaySurfaceScaleMode({
@@ -205,5 +215,110 @@ describe("adaptive viewport & portrait layout modes", () => {
     expect(calculateBattleStageWidth(640, 180, true)).toBe(BATTLE_WIDE_LOGICAL_WIDTH_MAX);
     // 16:9 FHD (480×270): 기존과 동일한 853
     expect(calculateBattleStageWidth(480, 270, true)).toBe(853);
+  });
+
+  it("normalizes playResolution and clears stale playSurfaceScale='adaptive' in set_project_settings", () => {
+    const ctx = { project: freshBlankProject() };
+    ctx.project.system.playResolution = { width: 480, height: 270 };
+    ctx.project.system.playSurfaceScale = "adaptive";
+
+    // 고해상도(1280×720) + cameraZoom: 3 으로 올리면 adaptive 저장값이 정리되어 fit 으로 폴백한다.
+    const upgrade = runTool(ctx, "set_project_settings", {
+      playResolution: { width: 1280, height: 720 },
+      cameraZoom: 3,
+    });
+    expect(upgrade.ok).toBe(true);
+    expect(ctx.project.system.playResolution).toEqual({ width: 1280, height: 720 });
+    expect(ctx.project.system.cameraZoom).toBe(3);
+    expect(ctx.project.system.playSurfaceScale).toBeUndefined();
+    expect(resolvePlaySurfaceScaleMode(ctx.project)).toBe("fit");
+    if (upgrade.ok) {
+      expect((upgrade.data as { changed: string[] }).changed).toContain("화면맞춤=자동(fit)");
+    }
+
+    // 기본값(320×240)은 normalizePlayResolution 규칙대로 생략 저장되며, 경계 밖 해상도는 클램프된다.
+    const resetDefault = runTool(ctx, "set_project_settings", {
+      playResolution: { width: 320, height: 240 },
+      cameraZoom: 1,
+    });
+    expect(resetDefault.ok).toBe(true);
+    expect(ctx.project.system.playResolution).toBeUndefined();
+
+    // 스키마 경계 안의 소수/정규화 및 양쪽 전신(dual-fullbody-veil)에서의 keepDefault 확인
+    const rawDraft = freshBlankProject();
+    getTool("set_project_settings")!.run(rawDraft, {
+      playResolution: { width: 2400, height: 1400 },
+      cameraZoom: 4,
+    });
+    expect(rawDraft.system.playResolution).toEqual({ width: 1920, height: 1080 });
+
+    // 양쪽 전신(dual-fullbody-veil)에서는 adaptive 정리 시 integer 로 폴백하고 320×240 도 명시 저장(keepDefault)을 유지한다.
+    const vnCtx = { project: freshBlankProject() };
+    vnCtx.project.system.dialogueStyle = "dual-fullbody-veil";
+    vnCtx.project.system.playSurfaceScale = "adaptive";
+    const vnUpgrade = runTool(vnCtx, "set_project_settings", {
+      playResolution: { width: 1024, height: 768 },
+      cameraZoom: 3.2,
+    });
+    expect(vnUpgrade.ok).toBe(true);
+    expect(vnCtx.project.system.playSurfaceScale).toBeUndefined();
+    if (vnUpgrade.ok) {
+      expect((vnUpgrade.data as { changed: string[] }).changed).toContain("화면맞춤=자동(integer)");
+    }
+    const vnExplicitDefault = runTool(vnCtx, "set_project_settings", {
+      playResolution: { width: 320, height: 240 },
+      cameraZoom: 1,
+    });
+    expect(vnExplicitDefault.ok).toBe(true);
+    expect(vnCtx.project.system.playResolution).toEqual({ width: 320, height: 240 });
+  });
+
+  it("rewrites set_play_settings playSurfaceScale='adaptive' on HD/zoomed/VN projects while allowing 480×270 1×", () => {
+    const schema = getTool("set_play_settings")!.parameters;
+
+    // 480×270 1× 도트 프로젝트에서는 adaptive 를 그대로 허용한다.
+    const pixel = freshBlankProject();
+    pixel.system.playResolution = { width: 480, height: 270 };
+    const okPixel = preCheck("set_play_settings", schema, { playSurfaceScale: "adaptive" }, pixel);
+    expect(okPixel.kind).toBe("ok");
+    if (okPixel.kind === "ok") {
+      expect((okPixel.args as Record<string, unknown>).playSurfaceScale).toBe("adaptive");
+      expect(okPixel.notes).toEqual([]);
+    }
+
+    // HD 1280×720 + cameraZoom 3 프로젝트에서는 adaptive 를 fit 으로 교정하고 사유를 남긴다.
+    const hd = freshBlankProject();
+    hd.system.playResolution = { width: 1280, height: 720 };
+    hd.system.cameraZoom = 3;
+    const fixedHd = preCheck("set_play_settings", schema, { playSurfaceScale: "adaptive" }, hd);
+    expect(fixedHd.kind).toBe("ok");
+    if (fixedHd.kind === "ok") {
+      expect((fixedHd.args as Record<string, unknown>).playSurfaceScale).toBe("fit");
+      expect(fixedHd.notes.join(" ")).toContain("640×400");
+      expect(fixedHd.notes.join(" ")).toContain('"fit"');
+    }
+
+    // 480×270 이라도 cameraZoom > 1 이면 adaptive 대신 fit 으로 교정한다.
+    const zoomed = freshBlankProject();
+    zoomed.system.playResolution = { width: 480, height: 270 };
+    zoomed.system.cameraZoom = 2;
+    const fixedZoomed = preCheck("set_play_settings", schema, { playSurfaceScale: "adaptive" }, zoomed);
+    expect(fixedZoomed.kind).toBe("ok");
+    if (fixedZoomed.kind === "ok") {
+      expect((fixedZoomed.args as Record<string, unknown>).playSurfaceScale).toBe("fit");
+      expect(fixedZoomed.notes.length).toBeGreaterThan(0);
+    }
+
+    // dual-fullbody-veil(meta.oprnVnLook 포함) 프로젝트에서는 adaptive 대신 integer 로 교정한다.
+    const vn = freshBlankProject();
+    vn.meta.oprnVnLook = { version: 1, preset: "dual-fullbody-veil" };
+    vn.system.playResolution = { width: 1024, height: 768 };
+    vn.system.cameraZoom = 3.2;
+    const fixedVn = preCheck("set_play_settings", schema, { playSurfaceScale: "adaptive" }, vn);
+    expect(fixedVn.kind).toBe("ok");
+    if (fixedVn.kind === "ok") {
+      expect((fixedVn.args as Record<string, unknown>).playSurfaceScale).toBe("integer");
+      expect(fixedVn.notes.join(" ")).toContain('"integer"');
+    }
   });
 });

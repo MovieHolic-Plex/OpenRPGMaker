@@ -389,7 +389,7 @@ const setPlaySettings: ToolDefinition = {
   name: "set_play_settings",
   description:
     "Set play-screen options that set_project_settings does not cover: menuUiStyle (ESC menu design), pointerMovement (click/tap a tile to walk there), "
-    + "playSurfaceScale (adaptive = responsive integer pixel viewport with zero letterbox, integer = fixed whole-number zoom with borders, fit = fill the window), "
+    + "playSurfaceScale (adaptive = responsive integer pixel viewport with zero letterbox — reserved for low-res 1× pixel-art viewports ≤640×400 with cameraZoom 1; HD >640×400 or zoomed projects should use fit or integer; integer = fixed whole-number zoom with borders, fit = fill the window), "
     + "portraitLayout (ds = top 55% portrait camera + bottom 45% UI/pad deck, fullbleed = 100% portrait world + translucent floating UI), "
     + "gallery (menu entry for unlocked pictures: enabled, label). Only the fields you send change.",
   mode: "write",
