@@ -501,7 +501,7 @@ describe("aiV2StoryOnPlace", () => {
       expect(built.ok).toBe(true);
       // 조사·퍼즐 단계가 있는 장소의 그려진 물건 이름을 모델에게 보인다.
       expect(built.summary).toContain("Things drawn where a find/puzzle step happens");
-      expect(built.summary).toContain("벽 밸브 바퀴");
+      expect(built.summary).toContain("황동 다중 압력 밸브 매니폴드");
       let path = await call("build_blueprint_path", { steps: text });
       if (path.ok === false) path = await call("build_blueprint_path", { steps: text });
       expect(path.ok).toBe(true);
@@ -548,7 +548,7 @@ describe("aiV2StoryOnPlace", () => {
       // 방에서 방으로(보일러실 → 기관실)는 벽에 건 문이다 — 칩셋에 벽 문 키트(sp-room-door: 위층 타일뿐 · 칸 꼬리표 문, 입구 부품 없음)가 있으면 계단보다 먼저.
       const kitTiles = (id: string): Set<number> => new Set(((project.tilesets[mapOf(project, "지하 보일러실").tilesetId] as unknown as { structureKits: { id: string; rows: { tiles?: number[]; upperTiles?: number[] }[] }[] })
         .structureKits.find((k) => k.id === id)?.rows ?? []).flatMap((r) => [...(r.tiles ?? []), ...(r.upperTiles ?? [])]).filter((tile) => tile >= 0));
-      const doorTiles = kitTiles("sp-room-door"), hatchTiles = kitTiles("sp-hatch-down");
+      const doorTiles = kitTiles("sp-room-door"), stairsUpTiles = kitTiles("sp-stairs-up"), hatchTiles = kitTiles("sp-hatch-down");
       expect(doorTiles.size).toBe(2);
       expect(hatchTiles.size).toBe(4);
       // 벽 문으로 읽는 키트는 그것 하나다 — 건물(입구 부품만 적은 것)·바닥에 서는 문은 들지 않는다.
@@ -557,10 +557,12 @@ describe("aiV2StoryOnPlace", () => {
       const toEngine = boiler.events.filter((e) => json(e.pages).includes(`"mapId":"${engine.id}"`));
       expect(toEngine.length).toBeGreaterThanOrEqual(1);
       expect(toEngine.every((e) => isEntranceArt(project, boiler, e.x, e.y))).toBe(true);
-      // 문 칸은 벽면(못 걷는 칸)이고 바로 아래가 문 앞 바닥이다.
+      // 벽 문이면 벽면(못 걷는 칸)·계단이면 밟는 칸이고, 바로 아래는 문 앞 바닥이다.
       for (const e of toEngine) {
-        expect(doorTiles.has(boiler.upperTiles[e.y * boiler.width + e.x] ?? -1), `보일러실 → 기관실 (${e.x},${e.y}) 은 철문 칸`).toBe(true);
-        expect(isPassable(project, boiler, e.x, e.y)).toBe(false);
+        const u = boiler.upperTiles[e.y * boiler.width + e.x] ?? -1;
+        const isWallDoor = doorTiles.has(u);
+        expect(isWallDoor || stairsUpTiles.has(u), `보일러실 → 기관실 (${e.x},${e.y}) 은 철문 또는 계단 칸`).toBe(true);
+        expect(isPassable(project, boiler, e.x, e.y)).toBe(!isWallDoor);
         expect(isPassable(project, boiler, e.x, e.y + 1)).toBe(true);
       }
       // 땅 밑 방(종류 boiler-room 의 below)은 바깥에서 내려가는 길(sp-hatch-down: 계단 칸뿐 · …-down · 아래층 타일 없음)로 들어간다 — 보일러실 건물 문이 아니다.

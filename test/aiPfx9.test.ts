@@ -14,7 +14,7 @@ import { dropPatchFill } from "@/ai/v2/tools/support";
 import { V2Session } from "@/ai/v2/turn/session";
 import type { PiAssistantV2Env } from "@/ai/v2/shared/env";
 import type { PlacePatch, PlaceSpec } from "@/ai/v2/shared/types";
-import { isIndoorMap, placeSpecFor, placeTypeFromName } from "@/ai/v2/place/placeGuess";
+import { isIndoorMap, placeSpecFor } from "@/ai/v2/place/placeGuess";
 import { isolateTimers } from "./mergedTeardown";
 
 describe("aiSpecGateFreshMap", { timeout: 120000 }, () => {
@@ -265,7 +265,8 @@ describe("aiV2LayRefusals", () => {
 });
 
 // 끝맺음 자동 짓기는 장소 종류를 «아는 사실» 에서 읽는다(2026-11-16, openwiki/assistant-v2.md 「자동 짓기는 종류를 아는 사실에서 읽는다」):
-// 모델이 make_place 로 청한 명세(거절됐어도) · 청사진에 적은 종류 · 이름이 말하는 종류 차례다. 그래도 모르면 짓지 않고 모델에게 돌려준다.
+// 모델이 make_place 로 청한 명세(거절됐어도) · 청사진에 적은 종류 차례다. 그래도 모르면 짓지 않고 모델에게 돌려준다.
+// 2026-12-01(하네스 걷기 §10 6번, AUDIT 6.14): 이름 낱말(「○○ 안」 · 동굴 · 마을)과 장르 낱말(추리·방탈출 = 실내)로는 더 추측하지 않는다.
 // 종전에는 이름 낱말이 맞지 않으면 모험 장르는 마을 한 장으로 떨어졌다 — r5a 재생에서 실내로 청했다 거절된 「방앗간 안」 이 42×45 강마을로 섰다.
 describe("aiV2PlaceTypeKnown", () => {
   isolateTimers();
@@ -276,13 +277,10 @@ describe("aiV2PlaceTypeKnown", () => {
   const NOTE = (names: string[]) => `NOT built, place type unknown: ${names.map((n) => `"${n}"`).join(", ")}. Build each with make_place and a type (interior, village, dungeon, cave).`;
   describe("장소 종류 — 아는 사실이 추측보다 먼저다(placeSpecFor)", () => {
     const project = createBlankProject();
-    const spec = (name: string, facts = {}, genre = "JRPG") => placeSpecFor(name, project, genre, TASK, facts);
+    const spec = (name: string, facts = {}) => placeSpecFor(name, project, facts);
 
-    it("다섯 이름은 아는 것이 없어도 마을이 되지 않는다", () => {
-      for (const name of FIVE) expect(spec(name)?.type, name).not.toBe("village");
-      // 「○○ 안」 은 이름이 스스로 실내라고 말한다. 나머지 넷은 모른다 = 짓지 않는다.
-      expect(spec("방앗간 안")?.type).toBe("interior");
-      for (const name of FIVE.slice(1)) expect(spec(name), name).toBeUndefined();
+    it("아는 것이 없으면 이름이 무엇이든 짓지 않는다 — 이름 낱말로 추측하지 않는다", () => {
+      for (const name of [...FIVE, "수정 동굴", "달빛 여관", "잊힌 유적", "물레강 마을", "마을 회관 내부"]) expect(spec(name), name).toBeUndefined();
     });
 
     it("모델이 make_place 로 청한 명세가 가장 먼저다 — 종류·방 목록을 그대로, 맵 id·씨앗·거절된 칸 배치는 뺀다", () => {
@@ -305,21 +303,8 @@ describe("aiV2PlaceTypeKnown", () => {
       expect(spec("물때 어물전", { kind: "lake" })).toBeUndefined();
     });
 
-    it("이름이 말하는 종류는 그대로 읽는다 — 마을은 끝 낱말이 마을 낱말일 때만", () => {
-      expect(placeTypeFromName("수정 동굴")).toBe("cave");
-      expect(placeTypeFromName("달빛 여관")).toBe("interior");
-      expect(placeTypeFromName("잊힌 유적")).toBe("dungeon");
-      expect(placeTypeFromName("물레강 마을")).toBe("village");
-      expect(placeTypeFromName("갈매기 포구")).toBe("village");
-      expect(placeTypeFromName("버들항구")).toBe("village");
-      expect(placeTypeFromName("포구 회관")).toBeUndefined();
-      expect(placeTypeFromName("마을 회관 내부")).toBe("interior");
-      expect(placeTypeFromName("동굴 안")).toBe("cave");
-    });
-
-    it("건물 안이 기본인 장르는 모르는 장소를 실내로 짓는다(종전 그대로)", () => {
-      expect(spec("물때 어물전", {}, "추리")?.type).toBe("interior");
-      expect(spec("포구 회관", {}, "방탈출")?.type).toBe("interior");
+    it("장르 낱말로 실내를 고르지 않는다 — 시그니처에 장르·요청 글이 없다", () => {
+      expect(placeSpecFor.length).toBe(2);
     });
   });
   function turn() {
@@ -359,16 +344,14 @@ describe("aiV2PlaceTypeKnown", () => {
     wall_items: [{ id: "window", wall: "outer", x: 2, y: 1 }, { id: "window", wall: "outer", x: 11, y: 1 }],
     objects: [{ id: "sack pile", x: 10, y: 3, purpose: "곡식 자루 더미" }, { id: "barrel stack", x: 1, y: 8 }, { id: "crate stack", x: 11, y: 8 }, { id: "crate", x: 9, y: 6 }, { id: "stool", x: 4, y: 8 }, { id: "stool", x: 30, y: 30 }] } };
   describe("끝맺음 자동 짓기 — 종류를 모르는 장소는 마을로 세우지 않는다", () => {
-    it("아는 것이 없으면 짓지 않고, 자동 견본 배제 실내와 종류 미지정 장소를 구분해 안내한다", async () => {
+    it("아는 것이 없으면 짓지 않고, 종류를 적어 지으라는 글 한 줄을 맨 앞에 돌려준다 — 「물레강 마을」 「방앗간 안」 도 이름으로 짓지 않는다", async () => {
       const t = turn();
       await writeBlueprint(t, blueprint());
       const notes = await t.session.buildPlaces!();
-      // 자동 견본 복사가 배제된 방앗간 안 + 종류를 모르는 네 곳이 모두 지어지지 않은 목록에 오른다.
-      expect(notes[0]).toBe(NOTE(["방앗간 안", "말순네 농가", "바닷가 등대", "물때 어물전", "포구 회관"]));
-      expect(notes.some((n) => n.includes("「방앗간 안」은 자동 견본 복사가 비활성화되어"))).toBe(true);
-      // 바깥 맵은 마을 하나뿐이다 — 종전에는 여섯 장소가 모두 마을 한 장씩이었다.
-      expect(t.maps().filter((m) => !isIndoorMap(m)).map((m) => m.name)).toEqual(["물레강 마을"]);
-      for (const name of FIVE) expect(t.mapNamed(name), name).toBeUndefined();
+      // 청사진 단계 차례로 적는다.
+      expect(notes[0]).toBe(NOTE(["방앗간 안", "물레강 마을", "말순네 농가", "바닷가 등대", "물때 어물전", "포구 회관"]));
+      // 종전에는 여섯 장소가 모두 마을 한 장씩이었다.
+      for (const name of ["방앗간 안", "물레강 마을", "말순네 농가", "바닷가 등대", "물때 어물전", "포구 회관"]) expect(t.mapNamed(name), name).toBeUndefined();
     }, SLOW);
 
     it("실내로 청했다 칸 배치가 거절된 장소는 마을로 서지 않고 실내 직접 설계 안내를 남긴다", async () => {
@@ -382,10 +365,10 @@ describe("aiV2PlaceTypeKnown", () => {
       expect(t.mapNamed("말순네 농가")).toBeUndefined();
       expect(t.session.placeFacts.get("말순네농가")?.asked?.type).toBe("interior");
       const notes = await t.session.buildPlaces!();
-      expect(notes[0]).toBe(NOTE(["방앗간 안", "말순네 농가", "바닷가 등대", "물때 어물전", "포구 회관"]));
+      expect(notes[0]).toBe(NOTE(["방앗간 안", "물레강 마을", "말순네 농가", "바닷가 등대", "물때 어물전", "포구 회관"]));
       expect(notes.some((n) => n.includes("「말순네 농가」은 자동 견본 복사가 비활성화되어"))).toBe(true);
       expect(t.mapNamed("말순네 농가")).toBeUndefined();
-      expect(t.maps().filter((m) => !isIndoorMap(m)).map((m) => m.name)).toEqual(["물레강 마을"]);
+      expect(t.mapNamed("물레강 마을")).toBeUndefined();
     }, SLOW);
 
     it("청사진에 적은 종류와 칸 배치 없이 청한 종류를 실내로 기억해 마을로 짓지 않고 layout 설계를 안내한다", async () => {
