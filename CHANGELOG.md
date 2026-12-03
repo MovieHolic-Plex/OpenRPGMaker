@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.520.2 — 2026-12-03
+
+### 주요 변경
+
+- **project** — preserve lazy bundled tileset mutations and isolate cloned baselines on reload (#5748) (`b9a44ab`)
+
+### 수정
+
+- **project** — preserve lazy bundled tileset mutations and isolate cloned baselines on reload (#5748) (`b9a44ab`)
+
 ## 0.520.1 — 2026-12-03
 
 ### 주요 변경
