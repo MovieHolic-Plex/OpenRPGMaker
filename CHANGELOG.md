@@ -6,6 +6,17 @@
 
 <!-- releases -->
 
+## 0.522.2 — 2026-12-03
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-v2** — remove 1,552 legacy NL/keyword regex heuristics and upgrade map VQA to structured JSON (#5751) (`21d7ace`)
+
+</details>
+
 ## 0.522.1 — 2026-12-03
 
 ### 주요 변경
