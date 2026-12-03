@@ -1,7 +1,7 @@
 {
   "kitId": "sengoku-edo-bgen-v1",
   "title": "전국·에도(sengoku_edo) 조립형 중·대형(L·XL) 6종 시공 건축 키트 v1",
-  "summary": "전국·에도 잠금 팔레트(pv=0·av=0·#000000=0) 30종 소형 조립 부품 + 6종 다중 토폴로지 L·XL 6동",
+  "summary": "전국·에도 잠금 팔레트(pv=0·av=0·#000000=0) 31종 소형 조립 부품 + 6종 다중 토폴로지 L·XL 6동",
   "model": "gemini-4-carbon (thought_level: medium)",
   "license": "CC0",
   "palette": "../../../harness/building-gen/palettes/sengoku-edo.json",
@@ -258,6 +258,17 @@
       "file": "se_tower_tenshu_top.png"
     },
     {
+      "id": "se_roof_tenshu_skirt_4w",
+      "name": "전국·에도 천수각 중층 치도리하후·이부시 초중지붕 4x3",
+      "role": "crown",
+      "w": 4,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 18,
+      "requireOverhang": false,
+      "file": "se_roof_tenshu_skirt_4w.png"
+    },
+    {
       "id": "se_crown_hiwadabuki_4w",
       "name": "전국·에도 신사 히와다부키(노송수피)·치기·가쓰오기 본전 지붕 4x3",
       "role": "crown",
@@ -322,7 +333,7 @@
           "y": 5
         },
         {
-          "part": "se_wall_shikkui_mB",
+          "part": "se_wall_shikkui_mA",
           "x": 6,
           "y": 5
         },
@@ -332,7 +343,7 @@
           "y": 5
         },
         {
-          "part": "se_wall_shikkui_mB",
+          "part": "se_wall_shikkui_mA",
           "x": 8,
           "y": 5
         },
@@ -342,7 +353,7 @@
           "y": 5
         },
         {
-          "part": "se_wall_shikkui_mB",
+          "part": "se_wall_shikkui_mA",
           "x": 10,
           "y": 5
         },
@@ -432,11 +443,6 @@
           "y": 7
         },
         {
-          "part": "se_col_hinoki_3h",
-          "x": 10,
-          "y": 5
-        },
-        {
           "macro": "gable_wing",
           "x": 0,
           "y": 3,
@@ -456,12 +462,12 @@
           "y": 8
         },
         {
-          "part": "se_wall_shikkui_mB",
+          "part": "se_wall_shikkui_mA",
           "x": 2,
           "y": 8
         },
         {
-          "part": "se_wall_shikkui_mB",
+          "part": "se_wall_shikkui_mA",
           "x": 3,
           "y": 8
         },
@@ -521,7 +527,7 @@
           "y": 8
         },
         {
-          "part": "se_wall_shikkui_mB",
+          "part": "se_wall_shikkui_mA",
           "x": 13,
           "y": 8
         },
@@ -536,27 +542,7 @@
           "y": 8
         },
         {
-          "part": "se_band_hisashi_m",
-          "x": 11,
-          "y": 7
-        },
-        {
-          "part": "se_band_hisashi_m",
-          "x": 12,
-          "y": 7
-        },
-        {
-          "part": "se_band_hisashi_m",
-          "x": 13,
-          "y": 7
-        },
-        {
-          "part": "se_band_hisashi_r",
-          "x": 14,
-          "y": 7
-        },
-        {
-          "part": "se_gable_front_4w",
+          "part": "se_roof_tenshu_skirt_4w",
           "x": 11,
           "y": 5
         },

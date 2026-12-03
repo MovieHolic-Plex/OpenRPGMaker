@@ -465,7 +465,7 @@ def make_roof_and_gable_parts(pal: LoadedPalette) -> list[tuple[dict[str, Any], 
         rib_r = 31 - int(round(25 * (1.0 - t_rib) + 1 * t_rib))
         for x in range(max(0, rib_r - 1), x_end + 1):
             if x == rib_r - 1:
-                cv_r.px(x, y, wh[5] if (y % 3 != 0) else ib[4])
+                cv_r.px(x, y, ib[5] if (y % 3 != 0) else ib[3])
             elif x == rib_r:
                 cv_r.px(x, y, rt[1])
             elif x > rib_r:
@@ -603,11 +603,11 @@ def make_wall_band_and_column_parts(pal: LoadedPalette) -> list[tuple[dict[str, 
                 else:
                     cv.px(x, y, shikkui_plaster_px(cv, x, y, shade=0, seed=seed))
         if with_sama:
-            # Castle triangular & square `狭間 (sama)` arrow/musket loophole framed in raised white shikkui!
-            for dy, hw in ((0, 0), (1, 1), (2, 2), (3, 2)):
-                for dx in range(-hw - 1, hw + 2):
-                    cv.px(8 + dx, 11 + dy, wh[6] if abs(dx) > hw else ku[1])
-            cv.hline(5, 11, 15, wh[4])
+            # Subtle castle rectangular/square `狭間 (sama)` loophole framed in raised shikkui & stone sill
+            cv.rect(5, 11, 10, 15, wh[6])
+            cv.rect(6, 12, 9, 14, st[1])
+            cv.rect(7, 12, 8, 14, ku[2])
+            cv.hline(5, 10, 16, st[3])
 
     # 8..11. se_wall_shikkui_l / mA / mB / r (1x2 = 16x32)
     cv_sl = Canvas(1, 2, pal)
@@ -1148,25 +1148,43 @@ def make_portal_arcade_and_special_parts(pal: LoadedPalette) -> list[tuple[dict[
     # 28. se_tower_tenshu_top (4x4 = 64x64, tower_top, projection="pavilion_34", minSideEavePx=14)
     #     62px overhanging Tenshukaku irimoya/pavilion roof + Twin Golden Kinshachi + 46px Shikkui & Koran Gallery!
     cv_tt = Canvas(4, 4, pal)
-    # Lower koshi-yane skirt collar (`x=9..54, y=52..63`, width=46px -> 16px >= 8px overhang!)
+    # Flared koshi-yane base collar (`x=4..59, y=52..63`, seating seamlessly onto 2F skirt roof below!)
     for y in range(52, 64):
-        for x in range(9, 55):
-            cv_tt.px(x, y, ibushi_kawara_px(cv_tt, x, y, 52, 61, seed=271) if y < 60 else (wh[5] if y == 60 else ced[2]))
-    # Top-floor Tenshu white shikkui watch-chamber + black-and-gold `高欄 (Koran)` balcony (`x=9..54, y=34..51`)
-    for y in range(34, 48):
+        spread = int(round(((y - 52) / 11.0) * 5.0))
+        xl_c, xr_c = 9 - spread, 54 + spread
+        for x in range(xl_c, xr_c + 1):
+            if y == 63:
+                col = rt[0] if (x % 4 in (2, 3)) else st[0]
+            elif y == 62:
+                col = ced[3] if (x % 2 == 0) else ced[1]
+            elif y == 61:
+                col = cha[6] if (x % 4 == 0) else ced[2]
+            elif y == 60:
+                col = wh[5] if (x % 4 == 0) else ib[4]
+            elif x <= xl_c + 1:
+                col = ib[6]
+            elif x >= xr_c - 1:
+                col = rt[0]
+            else:
+                col = ibushi_kawara_px(cv_tt, x, y, 52, 59, seed=271)
+            cv_tt.px(x, y, col)
+
+    # Top-floor Tenshu white shikkui watch-chamber + black-and-gold `高欄 (Koran)` balcony (`x=10..53, y=33..51`)
+    for y in range(33, 48):
         for x in range(11, 53):
-            cv_tt.px(x, y, shikkui_plaster_px(cv_tt, x, y - 34, seed=273))
-    # Central castle arched `화두창 (Katou-mado)` window (`x=25..38, y=36..46`)
+            cv_tt.px(x, y, shikkui_plaster_px(cv_tt, x, y - 33, shade=(-1 if y <= 35 else 0), seed=273))
+    # Central castle cusped `화두창 (Katou-mado)` window (`x=24..39, y=36..46`)
     for y in range(36, 47):
-        for x in range(25, 39):
-            if x in (25, 38) or y == 36:
+        arch_inset = 2 if y == 36 else (1 if y == 37 else 0)
+        for x in range(24 + arch_inset, 40 - arch_inset):
+            if x in (24 + arch_inset, 39 - arch_inset) or y == 36:
                 cv_tt.px(x, y, ku[2])
             elif x % 3 == 0:
                 cv_tt.px(x, y, cha[5])
             else:
-                cv_tt.px(x, y, org[5] if y < 42 else yl[4])
-    for px0 in (11, 21, 40, 50):
-        paint_hinoki_post_v(cv_tt, px0, 34, 47, width=2)
+                cv_tt.px(x, y, yl[5] if (y < 41 and x < 33) else org[5])
+    for px0 in (11, 21, 41, 50):
+        paint_hinoki_post_v(cv_tt, px0, 33, 47, width=2)
     # Black-lacquer & gold-giboshi lookout balustrade (`x=9..54, y=47..51`)
     for gx_f in (10, 24, 39, 53):
         cv_tt.px(gx_f, 46, org[5])
@@ -1177,32 +1195,62 @@ def make_portal_arcade_and_special_parts(pal: LoadedPalette) -> list[tuple[dict[
         cv_tt.px(x, 50, ku[2])
         cv_tt.px(x, 51, cha[5])
 
-    # Overhanging 3/4 Silver Ibushi Tenshukaku Roof (`x=1..62, y=6..33`, 20px vertical side eaves `y=14..33`!)
-    cv_tt.hline(22, 41, 6, wh[6])
-    cv_tt.hline(22, 41, 7, ib[5])
-    paint_gold_shachihoko(cv_tt, 22, 6, facing_right=False)
-    paint_gold_shachihoko(cv_tt, 41, 6, facing_right=True)
-    for y in range(8, 34):
-        hw = 10.0 + ((y - 8) / 6.0) * 20.5 if y < 14 else 30.5
+    # Overhanging 3/4 Silver Ibushi Irimoya Tenshukaku Roof (`x=1..62, y=6..32`, 18px vertical side eaves `y=15..32`!)
+    cv_tt.hline(19, 44, 6, wh[6])
+    cv_tt.hline(18, 45, 7, ib[6])
+    cv_tt.hline(18, 45, 8, wh[5])
+    paint_gold_shachihoko(cv_tt, 19, 6, facing_right=False)
+    paint_gold_shachihoko(cv_tt, 44, 6, facing_right=True)
+    for y in range(9, 33):
+        if y < 16:
+            hw = 14.0 + ((y - 9) / 7.0) * 16.5
+        else:
+            hw = 30.5
         xa, xb = max(1, int(round(31.5 - hw))), min(62, int(round(31.5 + hw)))
-        fh_hw = 10.0 + ((y - 8) / 25.0) * 20.5
+        fh_hw = 13.5 + ((y - 9) / 23.0) * 16.5
         f_lx, f_rx = 31.5 - fh_hw, 31.5 + fh_hw
         for x in range(xa, xb + 1):
-            if y == 33:
-                col = cha[6] if x % 4 == 0 else ced[2]
-            elif y == 32:
-                col = wh[5] if x % 4 == 0 else ib[4]
-            elif abs(x - f_lx) <= 1.1:
-                col = wh[6]
-            elif abs(x - f_rx) <= 1.1:
-                col = wh[4] if y % 3 != 0 else rt[1]
+            m4 = x % 4
+            if y == 32:
+                col = cha[6] if m4 == 0 else (ced[4] if m4 == 1 else ced[2])
+            elif y == 31:
+                col = wh[5] if m4 == 0 else (ib[5] if m4 == 1 else ib[2])
+            elif y == 30:
+                col = ib[6] if m4 in (0, 1) else ib[3]
+            elif abs(x - f_lx) <= 0.75:
+                col = wh[5] if (y % 2 == 0) else ib[6]
+            elif abs(x - f_rx) <= 0.75:
+                col = ib[4] if (y % 2 == 0) else rt[1]
             elif x < f_lx:
-                col = ib[7] if (y % 3 == 0) else (ib[6] if (x + y) % 2 == 0 else ib[5])
+                # Sunlit West side hip facet (clean angled courses + crisp outer edge)
+                if x == xa:
+                    col = ib[7]
+                else:
+                    hb = (y - 9) % 4
+                    col = ib[7] if hb == 0 else (ib[6] if (x + y) % 3 != 0 else ib[5])
             elif x > f_rx:
-                col = rt[0] if x == xb else (ib[3] if y % 3 == 0 else ib[2])
+                # Shaded East side hip facet
+                if x == xb:
+                    col = rt[0]
+                else:
+                    hb = (y - 9) % 4
+                    col = ib[3] if hb == 0 else (ib[2] if (x + y) % 3 != 0 else rt[1])
             else:
-                col = ibushi_kawara_px(cv_tt, x, y, 8, 31, seed=277)
+                col = ibushi_kawara_px(cv_tt, x, y, 9, 29, seed=277)
             cv_tt.px(x, y, col)
+    # Subtle central irimoya mini-gablet ornament (`치도리 소박공`) on main Tenshu roof (`x=25..38, y=20..29`)
+    for dy_d in range(0, 9):
+        hw_d = min(6, 1 + (dy_d * 5) // 7)
+        yy_d = 21 + dy_d
+        for xx_d in range(32 - hw_d, 32 + hw_d):
+            if abs(xx_d - 31.5) >= hw_d - 1.1:
+                cv_tt.px(xx_d, yy_d, wh[6] if xx_d < 32 else ib[4])
+            elif dy_d <= 1:
+                cv_tt.px(xx_d, yy_d, org[5])
+            elif yy_d >= 28:
+                cv_tt.px(xx_d, yy_d, ced[3])
+            else:
+                cv_tt.px(xx_d, yy_d, wh[5] if xx_d % 2 == 0 else ku[3])
     out.append((
         {
             "id": "se_tower_tenshu_top",
@@ -1216,14 +1264,128 @@ def make_portal_arcade_and_special_parts(pal: LoadedPalette) -> list[tuple[dict[
         cv_tt.to_image(),
     ))
 
+    # 28b. se_roof_tenshu_skirt_4w (4x3 = 64x48, crown, projection="pavilion_34", minSideEavePx=18, requireOverhang=False)
+    #      3F Shikkui Neck (`y=0..5`, tucked seamlessly under 3F koshi-yane!) + 2F Hipped Skirt Roof & Chidori-hafu Dormer!
+    cv_ts = Canvas(4, 3, pal)
+    for y in range(0, 6):
+        for x in range(0, 60):
+            if x < 6:
+                # Shaded inner valley tucking flush against the main curtain roof (`x=11` left shoulder — zero white slit!)
+                col = rt[0] if y == 0 else (ib[2] if (x + y) % 2 == 0 else ib[3])
+            elif x >= 58:
+                col = rt[0]
+            elif y == 0:
+                col = st[1]  # soffit cast shadow directly under 3F koshi-yane eaves
+            elif y == 1:
+                col = wh[3]
+            elif x in (6, 7, 22, 41, 56, 57):
+                col = cha[5] if x < 32 else ced[3]
+            else:
+                col = shikkui_plaster_px(cv_ts, x, y, seed=281)
+            cv_ts.px(x, y, col)
+
+    for y in range(6, 43):
+        if y < 13:
+            t_up = (y - 6) / 7.0
+            r_inset = int(round(((1.0 - t_up) ** 1.1) * 10))
+            x_beg, x_end = 0, 63 - r_inset
+        else:
+            x_beg, x_end = 0, 63  # 30px vertical side eaves (`y=13..42`) + eave band `y=43..47`!
+        t_rib = (y - 6) / 36.0
+        rib_r = 62 - int(round(14 * (1.0 - t_rib) + 1 * t_rib))
+        for x in range(x_beg, x_end + 1):
+            if y == 6:
+                col = wh[5] if (x % 4 in (1, 2)) else ib[5]
+            elif y == 7:
+                col = ib[4] if (x % 4 != 0) else ib[2]
+            elif x == rib_r - 1:
+                col = ib[5] if (y % 3 != 0) else ib[3]
+            elif x == rib_r:
+                col = rt[1]
+            elif x > rib_r:
+                if x == x_end:
+                    col = rt[0]
+                else:
+                    hb = (y - 6) % 4
+                    col = ib[3] if hb == 0 else (ib[2] if (x + y) % 3 != 0 else rt[1])
+            else:
+                col = ibushi_kawara_px(cv_ts, x, y, 8, 42, seed=283)
+            cv_ts.px(x, y, col)
+    paint_ibushi_ridge_and_eave(cv_ts, 0, 63, ridge_y=5, eave_y=43)
+    for y in range(5, 13):
+        t_up = max(0.0, (y - 6) / 7.0)
+        r_inset = int(round(((1.0 - t_up) ** 1.1) * 10))
+        x_end = 63 - r_inset if y >= 6 else 59
+        if x_end < 63:
+            cv_ts.hline(x_end + 1, 63, y, None)
+    cv_ts.vline(63, 43, 47, rt[0])
+
+    # Integrated Chidori-hafu (`千鳥破風`) triangular dormer rising smoothly INSIDE the 2F skirt roof (`x=8..55, y=10..43`)
+    for x in range(8, 56):
+        dx = abs(x - 31.5)
+        apex_y = 10 + int(round(dx * 0.82))  # rises to apex at (31.5, 10) well below ridge y=3!
+        is_left = x < 32
+        # Diagonal roof cap of dormer (`4px` thick above bargeboard, blending into main roof)
+        roof_top = max(6, apex_y - 5)
+        for y in range(roof_top, min(43, apex_y)):
+            if y == roof_top:
+                cv_ts.px(x, y, ib[4] if is_left else rt[0])
+            else:
+                cv_ts.px(x, y, ib[6] if is_left and (x + y) % 2 == 0 else (ib[5] if is_left else ib[2]))
+        for y in range(apex_y, 43):
+            if y == apex_y:
+                cv_ts.px(x, y, ib[2] if is_left else rt[0])
+            elif y in (apex_y + 1, apex_y + 2):
+                cv_ts.px(x, y, wh[6] if is_left else wh[4])
+            elif y == apex_y + 3:
+                cv_ts.px(x, y, ced[4] if is_left else ced[2])
+            elif y >= 40:
+                cv_ts.px(x, y, cha[6] if y == 40 else (ced[3] if y == 41 else ku[2]))
+            else:
+                cv_ts.px(x, y, shikkui_plaster_px(cv_ts, x, y, seed=289))
+    # Dormer side hinoki posts & central vertical `renji-mado` lattice (`x=24..39, y=25..39`)
+    paint_hinoki_post_v(cv_ts, 10, 32, 42, width=2)
+    paint_hinoki_post_v(cv_ts, 52, 32, 42, width=2)
+    cv_ts.rect(23, 24, 40, 39, ced[3])
+    for y in range(25, 39):
+        for x in range(24, 40):
+            cv_ts.px(x, y, cha[6] if (x % 2 == 0) else ku[2])
+    # Golden Oni-gawara ridge finial + Gegyo (`懸魚`) apex pendant (`x=30..33, y=8..16`)
+    for gx_o, gy_o, col_o in [
+        (31, 8, ib[6]), (32, 8, ib[5]),
+        (30, 9, org[5]), (31, 9, yl[5]), (32, 9, org[5]), (33, 9, org[4]),
+        (31, 14, org[5]), (32, 14, org[5]),
+        (30, 15, org[5]), (31, 15, yl[4]), (32, 15, org[4]), (33, 15, org[3]),
+        (31, 16, org[4]), (32, 16, org[3]),
+    ]:
+        cv_ts.px(gx_o, gy_o, col_o)
+    out.append((
+        {
+            "id": "se_roof_tenshu_skirt_4w",
+            "name": "전국·에도 천수각 중층 치도리하후·이부시 초중지붕 4x3",
+            "role": "crown",
+            "w": 4,
+            "h": 3,
+            "projection": "pavilion_34",
+            "minSideEavePx": 18,
+            "requireOverhang": False,
+        },
+        cv_ts.to_image(),
+    ))
+
     # 29. se_crown_hiwadabuki_4w (4x3 = 64x48, crown, projection="pavilion_34", minSideEavePx=10)
     #     Sacred Shrine `히와다부키 (Hiwadabuki)` Cypress-Bark Roof + Golden Crossed `千木 (Chigi)` & `鰹木 (Katsuogi)`!
     cv_hw = Canvas(4, 3, pal)
-    # Narrower vermilion-and-shikkui Honden sanctuary collar (`x=10..53` = 44px wide at `y=31..43` -> 16px >= 8px overhang!)
-    for y in range(31, 44):
+    # Narrower vermilion-and-shikkui Honden sanctuary collar (`x=10..53` = 44px wide at `y=31..41` + flared tile saddle `y=42..46`!)
+    for y in range(31, 47):
+        if y >= 42:
+            sp = y - 41
+            for x in range(10 - sp, 54 + sp):
+                cv_hw.px(x, y, ib[4] if y == 42 else (ib[2] if y < 45 else rt[0]))
+            continue
         for x in range(10, 54):
-            if y >= 41:
-                cv_hw.px(x, y, mp[4] if y == 41 else cha[4])
+            if y >= 39:
+                cv_hw.px(x, y, mp[4] if y == 39 else cha[3])
             elif x in (10, 11, 24, 39, 52, 53):
                 cv_hw.px(x, y, mp[4])
             else:
@@ -1355,24 +1517,22 @@ def build_compound_specs() -> list[dict[str, Any]]:
     c1: list[dict[str, Any]] = [
         # Main Tamon-Yagura Curtain Keep (`x=0..11, y=2..9`)
         {"macro": "ridge_span", "x": 0, "y": 2, "w": 12, "left": "se_roof_ibushi_l", "mids": r_mids, "right": "se_roof_ibushi_r"},
-        *_wall_stamps(4, 5, 7, left_outer=False, right_outer=False, castle_sama=True),
+        *_wall_stamps(4, 5, 7, left_outer=False, right_outer=False, castle_sama=False),
         {"part": "se_win_renji_koshi", "x": 5, "y": 5},
         {"part": "se_win_renji_koshi", "x": 8, "y": 5},
         *_band_stamps(4, 7, 7, left_outer=False, right_outer=False),
         *_wall_stamps(4, 8, 7, kind_1f="ishigaki", left_outer=False, right_outer=False),
         {"part": "se_portal_karahafu_goten", "x": 4, "y": 7},
-        {"part": "se_col_hinoki_3h", "x": 10, "y": 5},
         # Forward-stepping Left 4w Chidori-Hafu Turret Wing (`x=0..3, y=3..11`)
         {"macro": "gable_wing", "x": 0, "y": 3, "valley": "se_gable_valley_4w", "slope": "se_gable_slope_4w", "slopeRows": 1, "front": "se_gable_front_4w"},
-        *_wall_stamps(0, 8, 4, left_outer=True, right_outer=False, castle_sama=True),
+        *_wall_stamps(0, 8, 4, left_outer=True, right_outer=False, castle_sama=False),
         {"part": "se_win_renji_koshi", "x": 1, "y": 8},
         *_wall_stamps(0, 10, 4, kind_1f="ishigaki", left_outer=True, right_outer=False),
         # Right Forward-Protruding 4-Tier Tenshukaku Main Donjon (`삼중 천수각 고층탑`, `x=11..14, y=1..11`)
         *_wall_stamps(11, 10, 4, kind_1f="ishigaki", left_outer=False, right_outer=True),
-        *_wall_stamps(11, 8, 4, left_outer=False, right_outer=True, castle_sama=True),
+        *_wall_stamps(11, 8, 4, left_outer=False, right_outer=True, castle_sama=False),
         {"part": "se_win_renji_koshi", "x": 12, "y": 8},
-        *_band_stamps(11, 7, 4, left_outer=False, right_outer=True),
-        {"part": "se_gable_front_4w", "x": 11, "y": 5},
+        {"part": "se_roof_tenshu_skirt_4w", "x": 11, "y": 5},
         {"part": "se_tower_tenshu_top", "x": 11, "y": 1},
     ]
 

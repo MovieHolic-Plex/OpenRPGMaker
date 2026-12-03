@@ -740,36 +740,73 @@ def build_parts(pal: LoadedPalette) -> list[tuple[dict[str, Any], Image.Image]]:
     cv.rect(30, 45, 33, 59, te[4])
     cv.vline(31, 46, 58, te[5])
 
-    # B. Overhanging 62px (`R_tank=30.5`, `x=1..62`) Riveted Cylindrical Water Tank + Conical Rusted Roof (`ry/rx >= 0.52`!)
-    R_tank = 30.5
-    for y in range(2, 43):
-        for x in range(1, 63):
+    # B. Overhanging 62px (`R_cone=30.8`, `R_tank=29.5`) Riveted Cylindrical Water Tank + True 3/4 Elliptical Conical Roof!
+    R_tank = 29.5
+    R_cone = 30.8
+    # First paint cylindrical riveted tank body (`y=13..43`) with curved 3/4 bottom catwalk
+    for y in range(13, 44):
+        for x in range(2, 62):
             dx = x - cx
-            if y < 18:
-                # 3/4 Conical rusted-steel cap rising to apex at y=2, widest equator y=18 (`top_battlement_b = 16px`!)
-                hw = 2.0 + ((y - 2) / 16.0) * 28.5
-                if abs(dx) > hw:
-                    continue
-                u = (dx / max(1.0, hw) + 1.0) * 0.5
-                col = ch[6] if u < 0.30 else (ak[4] if u < 0.65 else ch[2])
+            if abs(dx) > R_tank:
+                continue
+            y_bot_tank = 28.0 + 14.5 * math.sqrt(max(0.0, 1.0 - (dx / R_tank) ** 2))
+            if y > y_bot_tank:
+                continue
+            u = (dx / R_tank + 1.0) * 0.5
+            sag_t = int(round(10.5 * math.sqrt(max(0.0, 1.0 - (dx / R_tank) ** 2))))
+            if abs(y - y_bot_tank) <= 1.8:
+                col = ch[6] if ((x // 3) % 2 == 0 and u < 0.72) else sl[2]
+            elif (y - sag_t) % 6 == 0:
+                col = sl[5] if u < 0.55 else sl[2]
+            elif int(round(dx)) in (-20, -10, 0, 10, 20):
+                col = sl[2] if u >= 0.55 else ch[4]
             else:
-                if abs(dx) > R_tank:
-                    continue
-                y_bot_tank = 27.0 + 15.0 * math.sqrt(max(0.0, 1.0 - (dx / R_tank) ** 2))
-                if y > y_bot_tank:
-                    continue
-                u = (dx / R_tank + 1.0) * 0.5
-                sag_t = int(round(11.0 * math.sqrt(max(0.0, 1.0 - (dx / R_tank) ** 2))))
-                if abs(y - y_bot_tank) <= 1.8:
-                    # Projecting rusted catwalk rim & safety rail
-                    col = ch[6] if ((x // 3) % 2 == 0 and u < 0.7) else sl[2]
-                elif (y - sag_t) % 6 == 0:
-                    col = sl[5] if u < 0.55 else sl[2]
-                elif int(dx) % 8 == 0:
-                    col = ch[4]
-                else:
-                    col = sl[5] if u < 0.28 else (sl[4] if u < 0.60 else (sl[2] if u < 0.85 else sl[1]))
+                col = sl[5] if u < 0.26 else (sl[4] if u < 0.58 else (sl[2] if u < 0.84 else sl[1]))
             cv.px(x, y, col)
+
+    # Next paint overhanging 3/4 conical rusted-steel roof (`apex=(31.5, 2)` -> curved elliptical eave `y=14..21.5`!)
+    for x in range(1, 63):
+        dx = x - cx
+        if abs(dx) > R_cone:
+            continue
+        nx_c = dx / R_cone
+        y_eave = 14.0 + 7.5 * math.sqrt(max(0.0, 1.0 - nx_c * nx_c))
+        y_top_line = 2.0 + abs(nx_c) * 12.0
+        y_start = int(math.ceil(y_top_line))
+        y_end = int(math.floor(y_eave))
+        for y in range(max(2, y_start), y_end + 1):
+            t_cone = max(0.08, (y - 2.0) / max(1.0, y_eave - 2.0))
+            local_nx = nx_c / max(0.18, t_cone)
+            u_c = max(0.0, min(1.0, (local_nx + 1.0) * 0.5))
+            # Radial standing-seam ribs converging smoothly toward apex!
+            ang = math.atan2(y - 1.5, dx)
+            seam = abs(((ang * 180.0 / math.pi) % 22.5) - 11.25) < (1.9 / max(0.35, t_cone))
+            if y >= y_end - 1:
+                # Bolted curved elliptical eave rim
+                col = sl[5] if (u_c < 0.45 and x % 3 != 0) else (ch[5] if x % 4 == 1 and u_c < 0.7 else sl[2])
+            elif seam and y >= 5:
+                col = sl[5] if u_c < 0.42 else (ch[3] if u_c < 0.72 else sl[1])
+            else:
+                if u_c < 0.22:
+                    col = ch[6] if (x + y) % 3 != 0 else sl[5]
+                elif u_c < 0.44:
+                    col = ch[5] if (y % 5 != 0) else ak[5]
+                elif u_c < 0.68:
+                    col = ak[4] if (x + y) % 4 != 0 else ch[4]
+                elif u_c < 0.86:
+                    col = ch[2]
+                else:
+                    col = ak[1] if (y % 2 == 0) else sl[1]
+            cv.px(x, y, col)
+        # Cast 2px curved soffit shadow onto tank cylinder directly beneath conical overhang!
+        if abs(dx) <= R_tank:
+            for sy_sh in (y_end + 1, y_end + 2):
+                if sy_sh < 40:
+                    cv.px(x, sy_sh, asph[1] if sy_sh == y_end + 1 else sl[1])
+    # Riveted top pressure-relief cap finial at cone apex (`x=29..34, y=1..3`)
+    cv.hline(30, 33, 1, sl[5])
+    cv.hline(29, 34, 2, ch[6])
+    cv.hline(29, 34, 3, sl[2])
     out.append((
         {"id": "wl_tower_watertank_4w", "name": "황무지 리벳 철제 오아시스 급수탑 상부", "role": "tower_top", "w": 4, "h": 4, "projection": "radial_34"},
         cv.to_image(),
@@ -832,65 +869,167 @@ def build_parts(pal: LoadedPalette) -> list[tuple[dict[str, Any], Image.Image]]:
         cv.to_image(),
     ))
 
-    # 25-27. 9-Slice Upper Watch-Deck (`deck_9slice`: north/edge, south mansard lip, center steel grating)
+    # 25-27. 9-Slice Dark Tarred-Steel Watch-Deck (`deck_9slice` — strong dark contrast vs grey bunker-slab ground!)
     # 25. wl_deck_north (1x1 = 16x16, deck_edge)
     cv = Canvas(1, 1, pal)
-    cv.rect(0, 0, 15, 15, cn[3])
+    cv.rect(0, 0, 15, 15, asph[2])
     cv.hline(0, 15, 0, sl[5])
     cv.hline(0, 15, 1, ch[5])
-    cv.hline(0, 15, 2, sl[2])
+    cv.hline(0, 15, 2, asph[0])
     for y in range(3, 16):
         for x in range(16):
-            cv.px(x, y, cn[2] if (y == 9 or x == 0) else (sl[3] if (x + y) % 5 == 0 else cn[3]))
+            cv.px(x, y, asph[1] if (y == 9 or x == 0) else (sl[2] if (x + y) % 5 == 0 else asph[2]))
     out.append(({"id": "wl_deck_north", "name": "황무지 상층 감시 데크 북측 난간", "role": "deck_edge", "w": 1, "h": 1}, cv.to_image()))
 
-    # 26. wl_deck_south (1x1 = 16x16, mansard_mid: Sandbag/Hazard Parapet + Short Corrugated Mansard Skirt)
+    # 26. wl_deck_south (1x1 = 16x16, mansard_mid: Riveted Gunmetal Parapet + Rusted Steel Fascia)
     cv = Canvas(1, 1, pal)
     for x in range(16):
-        cv.px(x, 0, cn[3])
-        cv.px(x, 1, yl[4] if (x % 8 != 0) else sw[2])  # sandbag parapet top
-        cv.px(x, 2, yl[3] if (x % 8 != 0) else sw[1])
-        cv.px(x, 3, ch[6] if ((x // 3) % 2 == 0) else sl[1])
+        cv.px(x, 0, asph[2])
+        cv.px(x, 1, sl[5] if (x % 4 != 0) else ch[6])
+        cv.px(x, 2, sl[2])
+        cv.px(x, 3, ch[6] if ((x // 3) % 2 == 0) else asph[1])
         for y in range(4, 15):
             rib = x % 4
-            cv.px(x, y, ak[5] if rib == 1 else (ch[4] if rib == 2 else sl[2]))
-        cv.px(x, 15, sl[1])
+            patch = (x >= 8 and 6 <= y <= 12)
+            if patch:
+                cv.px(x, y, sl[4] if rib == 1 else (sl[3] if rib == 2 else sl[1]))
+            else:
+                cv.px(x, y, ch[5] if rib == 1 else (ak[4] if rib == 2 else sl[1]))
+        cv.px(x, 15, asph[0])
     out.append(({"id": "wl_deck_south", "name": "황무지 상층 감시 데크 남측 파라펫·처마", "role": "mansard_mid", "w": 1, "h": 1}, cv.to_image()))
 
-    # 27. wl_deck_fill (1x1 = 16x16, deck_fill: Calm Welded Steel-Slab Watch-Deck)
+    # 27. wl_deck_fill (1x1 = 16x16, deck_fill: Dark Tarred & Riveted Gunmetal Deck Plates)
     cv = Canvas(1, 1, pal)
     for y in range(16):
         for x in range(16):
             joint = (y in (0, 8)) or (x == 0 and y < 8) or (x == 8 and y >= 8)
             rivet = (y in (1, 9)) and (x in (2, 10))
-            cv.px(x, y, cn[2] if joint else (sl[4] if rivet else (cn[3] if (x + y) % 7 != 0 else sl[3])))
+            cv.px(x, y, asph[1] if joint else (sl[4] if rivet else (asph[2] if (x + y) % 6 != 0 else sl[1])))
     out.append(({"id": "wl_deck_fill", "name": "황무지 상층 철판 그레이팅 데크 상판", "role": "deck_fill", "w": 1, "h": 1}, cv.to_image()))
 
-    # 28. wl_crown_rustdome_4w (4x2 = 64x32, crown: Rusted Geodesic Salvage Bazaar Dome + Radar Mast)
-    cv = Canvas(4, 2, pal)
-    for y in range(4, 31):
-        for x in range(4, 60):
-            dx = (x - 31.5) / 26.0
-            if abs(dx) > 1.0:
-                continue
-            y_top_d = 24.0 - 19.0 * math.sqrt(max(0.0, 1.0 - dx * dx))
-            y_bot_d = 24.0 + 6.0 * math.sqrt(max(0.0, 1.0 - dx * dx))
-            if y_top_d <= y <= y_bot_d:
-                u = (dx + 1.0) * 0.5
-                rib = (int(round(dx * 12)) % 3 == 0) or (abs(y - 16) <= 0.8)
-                if y >= y_bot_d - 1.5:
-                    col = sl[2]
-                elif rib:
-                    col = sl[5] if u < 0.55 else sl[2]
-                elif (-0.25 <= dx <= 0.25) and (14 <= y <= 21):
-                    col = te[4] if u < 0.5 else gl[3]  # salvaged skylight panel
+    # 28. wl_crown_rustdome_6w (6x3 = 96x48, crown, projection="radial_34", minEllipseSagPx=10, minEllipseRatio=0.32)
+    #     Monumental 3/4 Triangulated Geodesic Salvage Dome + Lit Clerestory Tension Drum + Elliptical Oculus Vent!
+    cv = Canvas(6, 3, pal)
+    cx_d = 47.5
+    rx_drum = 42.5
+    rx_dome = 40.5
+
+    # A. 3/4 Cylindrical Riveted Steel Clerestory Drum (`y=24..46`, deep +11px 3/4 elliptical base sag!)
+    for x in range(4, 92):
+        dx = x - cx_d
+        if abs(dx) > rx_drum:
+            continue
+        nx = dx / rx_drum
+        sq = math.sqrt(max(0.0, 1.0 - nx * nx))
+        y_drum_top = int(round(23.5 + 8.5 * sq))
+        y_drum_bot = int(round(34.0 + 11.5 * sq))
+        u = (nx + 1.0) * 0.5
+        # Clerestory amber market windows spaced evenly in cylindrical angle, with mullion bars & dark steel bezel!
+        phi_deg = math.degrees(math.asin(max(-1.0, min(1.0, nx))))
+        w_mod = (phi_deg + 90.0) % 24.0
+        in_win = (abs(nx) < 0.80) and (abs(w_mod - 12.0) < 4.2)
+        in_win_frame = (abs(nx) < 0.82) and (abs(w_mod - 12.0) < 5.2) and not in_win
+        is_mullion = abs(w_mod - 12.0) < 0.75
+        for y in range(y_drum_top, min(48, y_drum_bot + 1)):
+            if y == y_drum_bot:
+                col = asph[0]  # deep roof-seating contact shadow
+            elif y >= y_drum_bot - 2:
+                # Flared bolted base flange ring
+                col = ch[6] if (x % 4 == 1 and u < 0.68) else (sl[4] if u < 0.4 else sl[1])
+            elif y <= y_drum_top + 1:
+                col = sl[5] if u < 0.5 else sl[2]
+            elif (y_drum_top + 3 <= y <= y_drum_bot - 4) and (in_win or in_win_frame):
+                if in_win_frame or y in (y_drum_top + 3, y_drum_bot - 4) or is_mullion or y == (y_drum_top + y_drum_bot) // 2:
+                    col = sl[1]
                 else:
-                    col = ch[6] if u < 0.28 else (ak[4] if u < 0.62 else ch[2])
+                    col = yl[4] if (u < 0.55 and y == y_drum_top + 4) else (ch[6] if u < 0.68 else ak[4])
+            else:
+                col = sl[4] if u < 0.26 else (sl[3] if u < 0.56 else (sl[2] if u < 0.80 else sl[1]))
+            cv.px(x, y, col)
+
+    # B. True 3D Spherical Triangulated Geodesic Dome (`y=5..33`, crisp 1-2px gunmetal I-beam ribs + rich rust/steel facets!)
+    for x in range(6, 90):
+        dx = x - cx_d
+        if abs(dx) > rx_dome:
+            continue
+        nx = dx / rx_dome
+        sq_x = math.sqrt(max(0.0, 1.0 - nx * nx))
+        y_top_d = 5.0 + 19.0 * (1.0 - sq_x)
+        y_eq_d = 24.0 + 8.8 * sq_x
+        y0_d = max(5, int(math.ceil(y_top_d)))
+        y1_d = int(math.floor(y_eq_d))
+        for y in range(y0_d, y1_d + 1):
+            t_v = max(0.0, min(1.0, (y - y_top_d) / max(1.0, y_eq_d - y_top_d)))
+            theta = t_v * (math.pi * 0.5)
+            phi = math.asin(max(-1.0, min(1.0, nx)))
+
+            sx_n = math.sin(theta) * math.sin(phi)
+            sy_n = -math.cos(theta) * 0.78 + math.sin(theta) * math.cos(phi) * 0.35
+            sz_n = math.sin(theta) * math.cos(phi) * 0.85 + math.cos(theta) * 0.48
+            ndotl = max(0.0, min(1.0, (-0.56 * sx_n - 0.50 * sy_n + 0.66 * sz_n + 0.22) / 1.18))
+
+            # Crisp 1-2px geodesic triangulated lattice (`f_lat < 0.09`, `d_diag > 0.46`)!
+            u_lat = t_v * 3.0
+            lat_i = int(math.floor(u_lat))
+            f_lat = u_lat - lat_i
+            u_lon = (phi / math.pi + 0.5) * 7.0
+            f1 = (u_lon + u_lat * 0.65) % 1.0
+            f2 = (u_lon - u_lat * 0.65) % 1.0
+            is_ring_dark = (lat_i > 0 and f_lat < 0.08) or (t_v > 0.94)
+            is_ring_hi = (lat_i > 0 and 0.08 <= f_lat < 0.14 and ndotl > 0.45)
+            is_strut_dark = (f1 < 0.06 or f1 > 0.94) or (f2 < 0.06 or f2 > 0.94)
+            is_strut_hi = ((0.06 <= f1 < 0.11) or (0.06 <= f2 < 0.11)) and ndotl > 0.48
+
+            tri_a = int(math.floor(u_lon + u_lat * 0.65))
+            tri_b = int(math.floor(u_lon - u_lat * 0.65))
+            f_hash = _hash2(tri_a + 17, tri_b + lat_i * 7, 91)
+
+            if y == y0_d or abs(dx) >= rx_dome - 1.0:
+                col = sl[4] if dx < -8 else (sl[2] if dx < 10 else asph[0])
+            elif is_ring_dark or is_strut_dark:
+                col = sl[2] if ndotl > 0.68 else sl[1]
+            elif is_ring_hi or is_strut_hi:
+                col = sl[5] if ndotl > 0.68 else sl[4]
+            elif lat_i == 1 and (-0.46 <= nx <= 0.26) and (f_hash % 3 == 0):
+                # Curved armored teal-glass skylight facets
+                col = gl[4] if ndotl > 0.72 else (te[4] if ndotl > 0.50 else gl[2])
+            elif (f_hash % 5) in (0, 1, 2):
+                # Rich oxidized copper-rust salvage triangular plates
+                col = ch[6] if ndotl > 0.78 else (ch[5] if ndotl > 0.60 else (ak[4] if ndotl > 0.42 else (ch[3] if ndotl > 0.25 else ch[2])))
+            else:
+                # Weathered gunmetal steel triangular plates
+                col = sl[5] if ndotl > 0.76 else (sl[4] if ndotl > 0.56 else (sl[3] if ndotl > 0.38 else (sl[2] if ndotl > 0.22 else sl[1])))
+            cv.px(x, y, col)
+
+    # C. 3/4 Elliptical Apex Compression Ring & Recessed Exhaust Louvre (`cx=47.5, y=3..9`) + Off-center Comm Mast
+    for y in range(3, 10):
+        for x in range(35, 61):
+            ex = (x - cx_d) / 11.5
+            ey = (y - 6.0) / 3.2
+            r2 = ex * ex + ey * ey
+            if r2 <= 1.0:
+                if r2 >= 0.52:
+                    col = sl[6] if (x < 48 and y <= 6) else (ch[5] if y == 8 else sl[3])
+                else:
+                    col = asph[0] if y in (5, 6) else sl[1]
                 cv.px(x, y, col)
-    # Salvage radio/radar antenna mast on apex
-    cv.vline(31, 0, 6, sl[5])
-    cv.hline(28, 34, 2, ch[5])
-    out.append(({"id": "wl_crown_rustdome_4w", "name": "황무지 녹슨 지오데식 돔·안테나 크라운", "role": "crown", "w": 4, "h": 2}, cv.to_image()))
+    # Rugged off-center anemometer / salvage comm whip (NOT a centered church cross!)
+    cv.vline(56, 0, 5, sl[4])
+    cv.px(55, 1, ch[6])
+    cv.px(57, 1, sl[5])
+    out.append((
+        {
+            "id": "wl_crown_rustdome_6w",
+            "name": "황무지 녹슨 지오데식 채광 돔·클레어스토리 크라운 6x3",
+            "role": "crown",
+            "w": 6,
+            "h": 3,
+            "projection": "radial_34",
+            "minEllipseSagPx": 9,
+            "minEllipseRatio": 0.28,
+        },
+        cv.to_image(),
+    ))
 
     return out
 
@@ -991,7 +1130,7 @@ def build_compounds() -> list[dict[str, Any]]:
                 {"part": "wl_skybridge_truss_4w", "x": 5, "y": 4},
             ],
         },
-        # 3. wl-bgen-rustdome-bazaar-arcade (arcade_hall, L 12x9 = 108 cells — uses deck_9slice!)
+        # 3. wl-bgen-rustdome-bazaar-arcade (arcade_hall, L 12x9 = 108 cells — 3/4 Iron Hip Roof + 6x3 Geodesic Rustdome!)
         {
             "id": "wl-bgen-rustdome-bazaar-arcade",
             "name": "녹슨 돔 교역소 장터 아케이드",
@@ -1008,30 +1147,32 @@ def build_compounds() -> list[dict[str, Any]]:
                 "zh": "锈穹顶集市",
             },
             "passableCells": [
-                [0, 0], [1, 0], [2, 0], [3, 0], [8, 0], [9, 0], [10, 0], [11, 0],
+                [0, 0], [1, 0], [2, 0], [9, 0], [10, 0], [11, 0],
                 [1, 8], [2, 8], [9, 8], [10, 8],
             ],
             "tags": ["wasteland-ruins", "bazaar", "market", "arcade", "rustdome"],
-            "description": "1층 군용 캔버스 천막과 철기둥 개방 장터 아케이드 위로 9-Slice 철판 감시 데크와 녹슨 지오데식 돔이 얹힌 교역소",
+            "description": "1층 군용 캔버스 천막과 철기둥 개방 장터 아케이드 위로 3/4 골함석 우진각 지붕과 채광창 클레어스토리 지오데식 대형 돔이 얹힌 교역소",
             "stamps": [
-                # Upper 9-Slice Steel-Grating Watch-Deck (x=0..11, y=1..3) + Central Geodesic Rustdome (x=4..7, y=0..1)
+                # Contrasting 3/4 Corrugated Gunmetal & Rust Hip Roof (`x=0..11, y=1..3`) with skylights cleanly flanking the central `x=3..8` dome!
                 {
-                    "macro": "deck_9slice",
+                    "macro": "ridge_span",
                     "x": 0,
                     "y": 1,
                     "w": 12,
-                    "h": 3,
-                    "nw": "wl_deck_north",
-                    "ne": "wl_deck_north",
-                    "sw": "wl_deck_south",
-                    "se": "wl_deck_south",
-                    "n": ["wl_deck_north"],
-                    "s": ["wl_deck_south"],
-                    "w_edge": ["wl_deck_fill"],
-                    "e_edge": ["wl_deck_fill"],
-                    "center": ["wl_deck_fill"],
+                    "left": "wl_roof_iron_l",
+                    "mids": [
+                        "wl_roof_iron_mB",
+                        "wl_roof_iron_mA",
+                        "wl_roof_iron_mA",
+                        "wl_roof_iron_mA",
+                        "wl_roof_iron_mA",
+                        "wl_roof_iron_mA",
+                        "wl_roof_iron_mA",
+                        "wl_roof_iron_mB",
+                    ],
+                    "right": "wl_roof_iron_r",
                 },
-                {"part": "wl_crown_rustdome_4w", "x": 4, "y": 0},
+                {"part": "wl_crown_rustdome_6w", "x": 3, "y": 0},
                 # 2F Bunker Gallery Wall (x=0..11, y=4..5)
                 {"macro": "wall_span", "x": 0, "y": 4, "w": 12, "left": "wl_wall_bunker2f_l", "mids": ["wl_wall_bunker2f_mA"], "right": "wl_wall_bunker2f_r"},
                 {"part": "wl_win_slit_grille", "x": 2, "y": 4},

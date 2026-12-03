@@ -214,42 +214,42 @@
       "height": 144
     },
     {
-      "pixelSha256": "b6c98073989735f4a9aa42d1c4eda43899c565932e8655cdd45570f987d6f050",
+      "pixelSha256": "aae292385b2e3cf1b2006a39f629469b2a0b3b9cef433ca65a125497d5ef5e78",
       "kind": "structure",
       "label": "sengoku_edo/se-bgen-tenshukaku-castle-keep",
       "width": 240,
       "height": 192
     },
     {
-      "pixelSha256": "9bdcc330ef7f967b31a356668ff26320d0526008facee94f05674a1a0e14537b",
+      "pixelSha256": "474584deb2fb759b8570d45812264cc41520de7cb17bb61a8b196a57f5f7fd42",
       "kind": "structure",
       "label": "sengoku_edo/se-bgen-daimyo-goten-courtyard",
       "width": 224,
       "height": 160
     },
     {
-      "pixelSha256": "a58736948be39fbb1700a3844d2c8cea545ac5aa0e96f56a22e9120615f2adde",
+      "pixelSha256": "f122981727c4411b9b0d7c456acf1991bc4e1c4da378054a0ea18234956be71d",
       "kind": "structure",
       "label": "sengoku_edo/se-bgen-machiya-noren-arcade",
       "width": 192,
       "height": 144
     },
     {
-      "pixelSha256": "d62b4c869bcae417b300a119d53d67f4583d3e30e3a2b3967947f86e15c575ce",
+      "pixelSha256": "79adc6e0fcf68a2e09c918492fac4c822525e083470806086adf4f924144d5a3",
       "kind": "structure",
       "label": "sengoku_edo/se-bgen-kabuki-ryokan-skybridge",
       "width": 224,
       "height": 160
     },
     {
-      "pixelSha256": "3e51be7c497357bf0ea68f33b484e0fd5b01f8dfa9d69ac6cc34e88a935a7d78",
+      "pixelSha256": "994a4e9d4d1446b32e3c47448a6070e691840759a3a190279c16c01235e9200d",
       "kind": "structure",
       "label": "sengoku_edo/se-bgen-shrine-romon-terrace",
       "width": 224,
       "height": 160
     },
     {
-      "pixelSha256": "853695df75ded9a3765ba339179fff8992c33f53d78a60188bc85470f874b2be",
+      "pixelSha256": "2d68fb378739f97ea698acc06b0ff4d4747f4658a004efa4912e154cde4137f3",
       "kind": "structure",
       "label": "sengoku_edo/se-bgen-samurai-dojo-cloister",
       "width": 192,
@@ -298,84 +298,84 @@
       "height": 160
     },
     {
-      "pixelSha256": "978b6d94894d2bbe0e124349c219489b2e8f545dfc67baf349319d58a9693805",
+      "pixelSha256": "e2529111c8634732974ac15fc9116b6c661cdab79ce0e3e23e59078b8d14169b",
       "kind": "structure",
       "label": "modern_city/mc-bgen-atrium-department-store",
       "width": 256,
       "height": 192
     },
     {
-      "pixelSha256": "ed942612a6d2595c8fe70f7769e4f29daa49b47dc6ea3710473de7b6c4ce1b3e",
+      "pixelSha256": "268e0c10767b909a7bc391d9f6f59a63935de6ecff96da380b112c27cbaac910",
       "kind": "structure",
       "label": "modern_city/mc-bgen-twin-skybridge-plaza",
       "width": 224,
       "height": 160
     },
     {
-      "pixelSha256": "998bc8a1abe9d51b15935b055ad49cc4c845a9b6fdd85804bc72c5428f43cc5f",
+      "pixelSha256": "0107bed6c94300aeee29f7ca3684a53ccd81bb0c89ee60a7c531c8613a7be6d4",
       "kind": "structure",
       "label": "modern_city/mc-bgen-central-bank-arcade",
       "width": 192,
       "height": 144
     },
     {
-      "pixelSha256": "9b79ec52ff4e22550a8252c6bc651a31448230479d8938c5212cf923e0de8584",
+      "pixelSha256": "65955f86520148ea873666ae558589e8cf21ae2a50b1d26aed86ed6579f0bf35",
       "kind": "structure",
       "label": "modern_city/mc-bgen-metropolitan-city-hall",
       "width": 208,
       "height": 160
     },
     {
-      "pixelSha256": "5503d255242d3a0f90a1fc8dcd2bc765df4f22842a48b6558f1531146951b56a",
+      "pixelSha256": "081d644075abffc4f4d2b61275617e79661d84f94872b2f26c04a7513d3dbeeb",
       "kind": "structure",
       "label": "modern_city/mc-bgen-terrace-culture-complex",
       "width": 208,
       "height": 176
     },
     {
-      "pixelSha256": "318bca204d52cbfac4bbb95952599303f39032fc48263cafec0ae5bd9ad1c5f5",
+      "pixelSha256": "bcb0d3a655f618f704fd80191b66e641b253d9a497d5220ce10592a88861b087",
       "kind": "structure",
       "label": "modern_city/mc-bgen-grand-hotel-courtyard",
       "width": 224,
       "height": 160
     },
     {
-      "pixelSha256": "1afc3a467334cc865a060d6e72d9f5cd5c73308fdab34258978d4c52ccec4040",
+      "pixelSha256": "61768d8597144af2851ea463266fe2b83d1c1173b9b476f335b8ebbd27d70449",
       "kind": "structure",
       "label": "modern_campus/ca-bgen-university-founders-hall",
       "width": 256,
       "height": 176
     },
     {
-      "pixelSha256": "9a983f8a5b760a6e36e37b9c8197d63f63cbeb0290b36823fae05e78f719261a",
+      "pixelSha256": "7062e307444ac6bcdce64d1724f7ddf03c30df8b3a7740b083c4f3ac9651f55e",
       "kind": "structure",
       "label": "modern_campus/ca-bgen-science-library-skybridge",
       "width": 224,
       "height": 160
     },
     {
-      "pixelSha256": "29f4c8d90676b5819363979eb1c1c33ffd232a52b10c2748fdaef37cca2b16ff",
+      "pixelSha256": "b776298420c30e7c52706b3495d8a0844f03a2cbf150245adb5588ac66fc0f23",
       "kind": "structure",
       "label": "modern_campus/ca-bgen-student-union-canopy",
       "width": 192,
       "height": 144
     },
     {
-      "pixelSha256": "50f8ddd621e17b458aa20ad2e182c9a43f9fd2ce68120755940fcdd39eb0a81d",
+      "pixelSha256": "ab998c18e1d1cce13dff73143f44443d105fbc51a7af4dc5574de41f2723ed3e",
       "kind": "structure",
       "label": "modern_campus/ca-bgen-quadrangle-dorm-cloister",
       "width": 192,
       "height": 160
     },
     {
-      "pixelSha256": "5b4bcacd1509379dc13df7cb1c99dd235fb6528715e776f0d0abae7f406fab8d",
+      "pixelSha256": "e5731a543b492230a270e91f3f7eb222af36867d2b6dc9efb1d6e9422c742d08",
       "kind": "structure",
       "label": "modern_campus/ca-bgen-observatory-bell-wing",
       "width": 192,
       "height": 160
     },
     {
-      "pixelSha256": "64fc6a1046384710ae3d77c97203e751b8edfcc67b51628efb9037c917fc6656",
+      "pixelSha256": "c368d2a2d853ebfdf090ff1775d70dbb4a861b877e0d71bc9a8b47055c10d371",
       "kind": "structure",
       "label": "modern_campus/ca-bgen-amphitheater-lecture-terrace",
       "width": 208,
@@ -767,14 +767,14 @@
       "height": 160
     },
     {
-      "pixelSha256": "46ea3c96ecd2329ae040956370b6f0de744bc033c0e47c928132fa6f18b2722c",
+      "pixelSha256": "6e2564c9c78c4d9fe59968dc382305b301caf75ade24d9e14164fd87514aca4b",
       "kind": "structure",
       "label": "wasteland_ruins/wl-bgen-rustdome-bazaar-arcade",
       "width": 192,
       "height": 144
     },
     {
-      "pixelSha256": "486f5140d73d67b193e252776bce9eb765d72153f05a3139907ca3a4f0eae887",
+      "pixelSha256": "acf6ebbea064e7887c5fc8fb295b9491d7dd343b23a88713e7d96cc2c4b5a64b",
       "kind": "structure",
       "label": "wasteland_ruins/wl-bgen-water-purifier-watchkeep",
       "width": 192,

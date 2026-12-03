@@ -174,7 +174,6 @@ class Board {
   building(id: string, x: number, y: number): SengokuBuilding {
     const kit = this.stamp(id, x, y, "bld");
     this.reserve({ x, y, w: kit.width, h: kit.height });
-    for (let yy = y; yy < y + kit.height; yy++) for (let xx = x; xx < x + kit.width; xx++) if (this.in(xx, yy)) { const i = yy * this.W + xx; if (this.use[i] === "grass") this.use[i] = "bld"; }
     const d = kit.door;
     const doorDy = d?.dy ?? kit.height - 1;
     const doors = d ? Array.from({ length: d.w }, (_, i) => ({ x: x + d.dx + i, y: y + doorDy })) : [];
@@ -187,12 +186,20 @@ class Board {
     if (doors.length) this.buildings.push(b);
     return b;
   }
-  /** 접근칸(또는 중정 남단 입구)에서 걷는 길망(road·stone·yard·bridge)까지 아래로 → 옆으로 곧은 길. */
+  /** 접근칸(및 오목한 중정 통로)에서 걷는 길망(road·stone·yard·bridge)까지 아래로 → 옆으로 곧은 길. */
   connect(b: SengokuBuilding, piece: string, use: Use): void {
     if (!b.access.length) return;
     const isNet = (x: number, y: number) => { const u = this.u(x, y); return u !== null && WALKWAY.includes(u); };
     const a0 = b.access[0]!, w = b.access.length;
-    const mouthY = Math.max(a0.y, b.rect.y + b.rect.h);
+    const southY = b.rect.y + b.rect.h;
+    if (a0.y < southY) {
+      for (let yy = a0.y; yy < southY; yy++) {
+        for (let dx = 0; dx < w; dx++) {
+          if (!isNet(a0.x + dx, yy)) this.fill(piece, { x: a0.x + dx, y: yy, w: 1, h: 1 }, use);
+        }
+      }
+    }
+    const mouthY = Math.max(a0.y, southY);
     if (b.access.every((a) => isNet(a.x, mouthY))) return;
     let y = mouthY;
     for (let guard = 0; guard < this.H; guard++) {
@@ -340,8 +347,11 @@ function castleBlock(b: Board, cx: number, y0: number): { below: number; bridgeX
   b.water({ x: x0 - 3, y: 0, w: 3, h: wb + 6 });
   b.water({ x: x1 + 1, y: 0, w: 3, h: wb + 6 });
   b.water({ x: x0 - 3, y: wb + 1, w: x1 - x0 + 7, h: 5 });
-  // 성 안: 풀밭 + 돌길(천수각 문 → 성문)
+  // 성 안: 풀밭 + 돌길(천수각 오목 전정 + 천수각 문 → 성문)
   const keep = b.building(keepId, kx, y0);
+  if (keepId === "bgen-tenshukaku-castle-keep") {
+    b.fill("cobble", { x: kx + 4, y: y0 + 10, w: 7, h: 2 }, "stone");
+  }
   const gx = cx - 2;                                           // 성문 통로 = gx+2, gx+3 = cx, cx+1
   const kax = keep.access[0]?.x ?? cx;
   b.fill("cobble", { x: cx, y: ky + 1, w: 2, h: Math.max(1, wb - ky - 3) }, "stone");
@@ -380,16 +390,38 @@ function composeCastleTown(b: Board): SengokuCell {
   const msx0 = cx - 1, msx1 = cx + 2;                          // 남북 대로(4칸)
   b.fill("road", { x: msx0, y: roadA, w: 4, h: H - roadA }, "road");
   const shops = ["machiya-a", "machiya-b", "machiya-c", "shop-rice", "shop-sake", "shop-cloth", "chaya", "smithy"];
-  const rows: { base: number; road: number }[] = [];
-  let y = roadA + 3 + 1;                                       // 뒤 풀밭 1줄
-  while (y + 5 + 3 <= H) { const base = y + 4; rows.push({ base, road: base + 1 }); y = base + 4 + 1; }
+  const rows: { base: number; road: number; tallHero?: boolean }[] = [];
+  const canFitTownArcade = b.has("bgen-machiya-noren-arcade") && roadA + 3 + 9 + 3 + 1 + 5 + 3 <= H;
+  if (canFitTownArcade) {
+    const base0 = roadA + 3 + 8;                               // 9칸 높이 상점가 수용 (y = roadA+3 .. base0)
+    rows.push({ base: base0, road: base0 + 1, tallHero: true });
+    let y = base0 + 4 + 1;
+    while (y + 5 + 3 <= H) { const base = y + 4; rows.push({ base, road: base + 1 }); y = base + 4 + 1; }
+  } else {
+    let y = roadA + 3 + 1;
+    while (y + 5 + 3 <= H) { const base = y + 4; rows.push({ base, road: base + 1 }); y = base + 4 + 1; }
+  }
   if (!rows.length) b.notes.push("집 줄을 놓을 높이가 없다");
   const skip: [number, number][] = [[msx0 - 1, msx1 + 1]];
   rows.forEach((r, ri) => {
     b.fill("road", { x: 0, y: r.road, w: W, h: Math.min(3, H - r.road) }, "road");
-    const left = houseRow(b, 1, msx0 - 2, r.base, shops, skip, 5);
-    const right = houseRow(b, msx1 + 2, W - 2, r.base, ri === 0 ? ["ryokan", ...shops] : shops, skip, ri === 0 ? 6 : 5);
-    shopFronts(b, [...left, ...right], r.road);
+    const placedRow: SengokuBuilding[] = [];
+    let leftX0 = 1;
+    let rightX0 = msx1 + 2;
+    if (r.tallHero && b.has("bgen-machiya-noren-arcade")) {
+      const ms = b.size("bgen-machiya-noren-arcade");
+      const heroOnRight = rng() < 0.5;
+      if (!heroOnRight && leftX0 + ms.w - 1 <= msx0 - 2 && b.free({ x: leftX0, y: r.base - ms.h + 1, w: ms.w, h: ms.h }, 0, ["grass", "yard"])) {
+        placedRow.push(b.building("bgen-machiya-noren-arcade", leftX0, r.base - ms.h + 1));
+        leftX0 += ms.w + 1;
+      } else if (rightX0 + ms.w - 1 <= W - 2 && b.free({ x: rightX0, y: r.base - ms.h + 1, w: ms.w, h: ms.h }, 0, ["grass", "yard"])) {
+        placedRow.push(b.building("bgen-machiya-noren-arcade", rightX0, r.base - ms.h + 1));
+        rightX0 += ms.w + 1;
+      }
+    }
+    const left = houseRow(b, leftX0, msx0 - 2, r.base, shops, skip, 5);
+    const right = houseRow(b, rightX0, W - 2, r.base, ri === 0 ? ["ryokan", ...shops] : shops, skip, ri === 0 ? 6 : 5);
+    shopFronts(b, [...placedRow, ...left, ...right], r.road);
     lanternsAlong(b, 3, W - 3, r.road + 1, 9, ["road"]);
   });
   // 시장 터: 큰길 남북 대로 교차점 옆 노점 몇
@@ -418,7 +450,12 @@ function composeInnStreet(b: Board): SengokuCell {
   if (b.has(heroInn)) {
     const hs = b.size(heroInn);
     if (hs.h <= base + 1 && 1 + hs.w < W - 12 && b.free({ x: 1, y: base - hs.h + 1, w: hs.w, h: hs.h }, 0, ["grass", "yard"])) {
-      houses.push(b.building(heroInn, 1, base - hs.h + 1));
+      const hb = b.building(heroInn, 1, base - hs.h + 1);
+      if (heroInn === "bgen-kabuki-ryokan-skybridge") {
+        b.fill("cobble", { x: hb.rect.x, y: hb.rect.y + 9, w: 10, h: 1 }, "stone");
+        b.fill("cobble", { x: hb.rect.x + 6, y: hb.rect.y + 7, w: 4, h: 2 }, "stone");
+      }
+      houses.push(hb);
       rowStartX = 1 + hs.w + 1;
     }
   }
@@ -483,6 +520,12 @@ function compound(b: Board, x0: number, x1: number, top: number, wallY: number, 
   const hx = x0 + 1 + Math.floor(rng() * Math.max(1, x1 - x0 - hs.w - 1));
   const hy = top + 1;
   const house = b.building(main, Math.min(hx, x1 - hs.w), hy);
+  if (main === "bgen-daimyo-goten-courtyard") {
+    b.fill("gravel", { x: house.rect.x + 4, y: hy + 7, w: 6, h: 3 }, "gravel");
+    b.fill("cobble", { x: house.rect.x + 6, y: hy + 7, w: 2, h: 3 }, "stone");
+  } else if (main === "bgen-samurai-dojo-cloister") {
+    b.fill("gravel", { x: house.rect.x + 4, y: hy + 5, w: 4, h: 3 }, "gravel");
+  }
   // 대문: 담 줄 가운데쯤, 통로 2칸(문루 가운데)
   const gx = Math.max(x0 + 1, Math.min(x1 - gs.w, house.access[0] ? house.access[0].x - 1 : x0 + 2));
   b.stamp("samurai-gate", gx, wallY - gs.h + 1, "wall");

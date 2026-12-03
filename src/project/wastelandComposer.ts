@@ -1256,7 +1256,7 @@ function composeSettlement(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
   b.paintRect(citX0, citY0, citX1 - citX0 + 1, citY1 - citY0 + 1, "slab");
 
   const citWalkY = Wd >= 48 && Hd >= 38 ? citY0 + 12 : citY0 + 8;
-  b.markKeep(citX0 + 2, citWalkY, citX1 - citX0 - 3, 1);
+  b.markKeep(citX0 + 4, citWalkY, Math.max(4, citX1 - citX0 - 7), 1);
 
   // 1) 북쪽 중앙 랜드마크: Vault 07 방폭 게이트(성채 북벽 중앙에 매립!)
   const vaultX = gateRoadX - 3;
@@ -1278,63 +1278,87 @@ function composeSettlement(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
   b.buildVerticalWall(citX0, citY0 + 2, citY1 - 2, [], spawn, must);
   b.buildVerticalWall(citX1, citY0 + 2, citY1 - 2, [], spawn, must);
 
-  // 성채 내부 모서리 저격 망루 & 정문 앞 제독 아치
-  b.stampSafe("wl-w12-sniper-watchtower", citX0 + 1, citY1 - 6, spawn, must, { role: "building" });
-  b.stampSafe("wl-w12-sniper-watchtower", citX1 - 3, citY1 - 6, spawn, must, { role: "building" });
+  // 성채 내부 모서리 저격 망루(citWalkY 통로 간섭 없이 남서·남동 성벽 코너 직결!) & 정문 앞 기관총 진지
+  b.stampSafe("wl-w12-sniper-watchtower", citX0 + 1, citY1 - 5, spawn, must, { role: "building" });
+  b.stampSafe("wl-w12-sniper-watchtower", citX1 - 3, citY1 - 5, spawn, must, { role: "building" });
   b.stampFirst(["wl-w12-sandbag-mg-nest"], [{ x: gateRoadX + 4, y: citY1 + 1 }], spawn, must, { role: "wall" });
 
-  // 3) 북쪽 상단 날개 건물 줄 (여유 맵에서는 bgen 정수탑·장터·수송단 본부 우선 배치!)
+  // 3) 북쪽 상단 날개 건물 줄 (여유 맵에서는 bgen 정수탑·장터·수송단 본부 + 수경 바이오돔 우선 배치!)
   const topWingFootY = Wd >= 48 && Hd >= 38 ? citY0 + 11 : citY0 + 7;
   const leftWingPool = flipX
     ? ["wl-bgen-water-purifier-watchkeep", "wl-bgen-rustdome-bazaar-arcade", "wl-ogv2-bld-hydro-dome", "wl-ogv2-bld-scrap-clinic", "wl-w12-wind-solar-station"]
-    : ["wl-bgen-convoy-garage-depot", "wl-bgen-water-purifier-watchkeep", "wl-ogv2-bld-water-purifier", "wl-ogv2-bld-hydro-dome", "wl-ogv2-bld-scrap-clinic"];
+    : ["wl-bgen-convoy-garage-depot", "wl-bgen-water-purifier-watchkeep", "wl-ogv2-bld-hydro-dome", "wl-ogv2-bld-water-purifier", "wl-ogv2-bld-scrap-clinic"];
   const rightWingPool = flipX
-    ? ["wl-bgen-convoy-garage-depot", "wl-ogv2-bld-water-purifier", "wl-ogv2-bld-rust-gas-diner", "wl-ogv2-bld-scrap-clinic"]
-    : ["wl-bgen-rustdome-bazaar-arcade", "wl-ogv2-bld-scrap-clinic", "wl-ogv2-bld-rust-gas-diner", "wl-w12-wind-solar-station"];
+    ? ["wl-bgen-convoy-garage-depot", "wl-ogv2-bld-hydro-dome", "wl-ogv2-bld-water-purifier", "wl-ogv2-bld-rust-gas-diner", "wl-ogv2-bld-scrap-clinic"]
+    : ["wl-bgen-rustdome-bazaar-arcade", "wl-ogv2-bld-hydro-dome", "wl-ogv2-bld-scrap-clinic", "wl-ogv2-bld-rust-gas-diner", "wl-w12-wind-solar-station"];
 
   b.packBuildingRow(leftWingPool, citX0 + 2, vaultX - 2, topWingFootY, spawn, must, areas, [1, 2], "slab");
   b.packBuildingRow(rightWingPool, vaultX + 9, citX1 - 2, topWingFootY, spawn, must, areas, [1, 2], "slab");
 
-  // 4) 성채 중단 좌·우 구획 (정수 급수탑 · 풍력/태양광 · 스크랩 살룬 · 2층 컨테이너 거처 + 야외 전용 소품만!)
+  // 4) 성채 중단·하단 마당 구획 (제염 아치·무전 마스트·교역 매대·모닥불·정비대; 대형 높이 맵에서는 2열 중형 건물 동반!)
   const midFootY = citY1 - 3;
-  if (midFootY - citWalkY >= 6) {
+  if (citY1 - citWalkY >= 5) {
     b.stampFirst(
       ["wl-ogv2-rad-decon-arch"],
-      [{ x: gateRoadX - 4, y: citWalkY + 2 }, { x: gateRoadX + 3, y: citWalkY + 2 }],
+      [{ x: gateRoadX - 4, y: citWalkY + 1 }, { x: gateRoadX + 3, y: citWalkY + 1 }],
       spawn,
       must,
       { role: "prop" },
     );
     b.stampFirst(
       ["wl-w12-siren-radio-mast", "wl-ogv2-radio-beacon-mast"],
-      [{ x: gateRoadX + 3, y: citWalkY + 1 }, { x: gateRoadX - 4, y: citWalkY + 1 }],
+      [{ x: gateRoadX + 3, y: citWalkY + 1 }, { x: gateRoadX - 3, y: citWalkY + 1 }],
       spawn,
       must,
       { role: "prop" },
     );
 
-    b.packBuildingRow(
-      ["wl-w12-water-purifier-tower", "wl-w12-scrap-saloon-bar", "wl-w12-wind-solar-station"],
-      citX0 + 5,
-      gateRoadX - 5,
-      midFootY,
-      spawn,
-      must,
-      areas,
-      [1, 2],
-      "slab",
-    );
-    b.packBuildingRow(
-      ["wl-w12-container-shanty-2f", "wl-ogv2-bld-watchtower-sniper"],
-      gateRoadX + 6,
-      citX1 - 5,
-      midFootY,
-      spawn,
-      must,
-      areas,
-      [1, 2],
-      "slab",
-    );
+    if (midFootY - citWalkY >= 6) {
+      b.packBuildingRow(
+        ["wl-w12-water-purifier-tower", "wl-w12-scrap-saloon-bar", "wl-w12-wind-solar-station"],
+        citX0 + 5,
+        gateRoadX - 5,
+        midFootY,
+        spawn,
+        must,
+        areas,
+        [1, 2],
+        "slab",
+      );
+      b.packBuildingRow(
+        ["wl-w12-container-shanty-2f", "wl-ogv2-bld-watchtower-sniper"],
+        gateRoadX + 6,
+        citX1 - 5,
+        midFootY,
+        spawn,
+        must,
+        areas,
+        [1, 2],
+        "slab",
+      );
+    } else {
+      b.stampFirst(
+        ["wl-w12-salvage-market-stall"],
+        [{ x: citX0 + 6, y: citWalkY + 1 }, { x: citX0 + 5, y: citWalkY + 1 }],
+        spawn,
+        must,
+        { role: "prop" },
+      );
+      b.stampFirst(
+        ["wl-ogv2-scrap-barter-stall"],
+        [{ x: citX1 - 9, y: citWalkY + 1 }, { x: gateRoadX + 6, y: citWalkY + 1 }],
+        spawn,
+        must,
+        { role: "prop" },
+      );
+      b.stampFirst(
+        ["wl-w12-burn-barrel-camp"],
+        [{ x: citX0 + 12, y: citWalkY + 1 }, { x: gateRoadX - 8, y: citWalkY + 1 }],
+        spawn,
+        must,
+        { role: "prop" },
+      );
+    }
 
     // 실내 기물(wl-w12-in-*) 완전 배제 — 순수 야외 정착지 기물만 자연스럽게 분산!
     b.scatterPropsInBox(
@@ -1348,9 +1372,9 @@ function composeSettlement(b: Board): { areas: WlArea[]; spawn: Pt; must: Pt[] }
       ],
       5,
       citX0 + 4,
-      citWalkY + 2,
+      citWalkY + 1,
       citX1 - 4,
-      citY1 - 3,
+      citY1 - 2,
       spawn,
       must,
       1,

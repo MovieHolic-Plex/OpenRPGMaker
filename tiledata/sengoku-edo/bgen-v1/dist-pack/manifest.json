@@ -1,7 +1,7 @@
 {
   "schema": "oprn-store-pack/1",
   "title": "전국·에도(sengoku_edo) 조립형 중·대형(L·XL) 6종 시공 건축 키트 v1",
-  "summary": "전국·에도 잠금 팔레트(pv=0·av=0·#000000=0) 30종 소형 조립 부품 + 6종 다중 토폴로지 L·XL 6동",
+  "summary": "전국·에도 잠금 팔레트(pv=0·av=0·#000000=0) 31종 소형 조립 부품 + 6종 다중 토폴로지 L·XL 6동",
   "description": "Generated with building-gen 0.1.0 (gemini-4-carbon (thought_level: medium)).",
   "tags": [
     "sengoku",
@@ -21,14 +21,14 @@
         "id": "tex_sengoku-edo-bgen-v1",
         "name": "sengoku-edo-bgen-v1.png",
         "kind": "tileset",
-        "blob": "82e764327b4aa4b28226197912c57b6053a78ef2361266b8e78a77ec5edd429d",
+        "blob": "c6285b74a6f275690b53f2983553da3e17b5e627e6ebb5e4fd42f2a82c59a285",
         "mime": "image/png",
         "meta": {
           "width": 256,
-          "height": 288,
+          "height": 304,
           "tileSize": 16,
           "tilesPerRow": 16,
-          "frameCount": 275
+          "frameCount": 292
         },
         "generation": {
           "method": "generative-model",
@@ -48,7 +48,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 16,
-        "count": 275,
+        "count": 292,
         "passability": [
           {
             "up": true,
@@ -309,6 +309,18 @@
             "right": false
           },
           {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
             "up": false,
             "down": false,
             "left": false,
@@ -1429,6 +1441,96 @@
             "down": true,
             "left": true,
             "right": true
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -1745,6 +1847,8 @@
           "lower",
           "lower",
           "lower",
+          "upper",
+          "lower",
           "lower",
           "lower",
           "lower",
@@ -1767,19 +1871,19 @@
           "lower",
           "lower",
           "lower",
-          "upper",
-          "upper",
+          "lower",
           "lower",
           "lower",
+          "upper",
           "lower",
           "lower",
           "lower",
           "lower",
           "lower",
           "lower",
+          "lower",
           "upper",
           "upper",
-          "lower",
           "lower",
           "lower",
           "lower",
@@ -1939,6 +2043,9 @@
           "upper",
           "upper",
           "upper",
+          "upper",
+          "lower",
+          "lower",
           "upper",
           "upper",
           "upper",
@@ -1958,6 +2065,18 @@
           "lower",
           "lower",
           "lower",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
+          "upper",
           "upper",
           "upper",
           "upper",
@@ -1979,6 +2098,23 @@
           "upper"
         ],
         "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -3177,75 +3313,6 @@
             "confidence": "high"
           },
           {
-            "label": "백회벽 삼중 천수각·이시가키 망루 성채 (9,6)",
-            "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "lower",
-            "tags": [
-              "building-gen",
-              "modular-compound",
-              "topology:asymmetric_tower_l",
-              "tier:xlarge",
-              "xlarge",
-              "building",
-              "landmark",
-              "sengoku",
-              "castle",
-              "tenshukaku",
-              "ishigaki",
-              "fortress"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "백회벽 삼중 천수각·이시가키 망루 성채 (10,6)",
-            "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "lower",
-            "tags": [
-              "building-gen",
-              "modular-compound",
-              "topology:asymmetric_tower_l",
-              "tier:xlarge",
-              "xlarge",
-              "building",
-              "landmark",
-              "sengoku",
-              "castle",
-              "tenshukaku",
-              "ishigaki",
-              "fortress"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "백회벽 삼중 천수각·이시가키 망루 성채 (11,6)",
-            "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "lower",
-            "tags": [
-              "building-gen",
-              "modular-compound",
-              "topology:asymmetric_tower_l",
-              "tier:xlarge",
-              "xlarge",
-              "building",
-              "landmark",
-              "sengoku",
-              "castle",
-              "tenshukaku",
-              "ishigaki",
-              "fortress"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
             "label": "백회벽 삼중 천수각·이시가키 망루 성채 (12,6)",
             "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
             "role": "building",
@@ -3316,6 +3383,98 @@
           },
           {
             "label": "백회벽 삼중 천수각·이시가키 망루 성채 (15,6)",
+            "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "sengoku",
+              "castle",
+              "tenshukaku",
+              "ishigaki",
+              "fortress"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백회벽 삼중 천수각·이시가키 망루 성채 (1,7)",
+            "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "sengoku",
+              "castle",
+              "tenshukaku",
+              "ishigaki",
+              "fortress"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백회벽 삼중 천수각·이시가키 망루 성채 (2,7)",
+            "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "sengoku",
+              "castle",
+              "tenshukaku",
+              "ishigaki",
+              "fortress"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백회벽 삼중 천수각·이시가키 망루 성채 (3,7)",
+            "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "sengoku",
+              "castle",
+              "tenshukaku",
+              "ishigaki",
+              "fortress"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백회벽 삼중 천수각·이시가키 망루 성채 (4,7)",
             "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
             "role": "building",
             "passage": "blocked",
@@ -3407,80 +3566,11 @@
             "confidence": "high"
           },
           {
-            "label": "백회벽 삼중 천수각·이시가키 망루 성채 (9,7)",
-            "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "lower",
-            "tags": [
-              "building-gen",
-              "modular-compound",
-              "topology:asymmetric_tower_l",
-              "tier:xlarge",
-              "xlarge",
-              "building",
-              "landmark",
-              "sengoku",
-              "castle",
-              "tenshukaku",
-              "ishigaki",
-              "fortress"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "백회벽 삼중 천수각·이시가키 망루 성채 (10,7)",
-            "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "lower",
-            "tags": [
-              "building-gen",
-              "modular-compound",
-              "topology:asymmetric_tower_l",
-              "tier:xlarge",
-              "xlarge",
-              "building",
-              "landmark",
-              "sengoku",
-              "castle",
-              "tenshukaku",
-              "ishigaki",
-              "fortress"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "백회벽 삼중 천수각·이시가키 망루 성채 (11,7)",
-            "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "lower",
-            "tags": [
-              "building-gen",
-              "modular-compound",
-              "topology:asymmetric_tower_l",
-              "tier:xlarge",
-              "xlarge",
-              "building",
-              "landmark",
-              "sengoku",
-              "castle",
-              "tenshukaku",
-              "ishigaki",
-              "fortress"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
             "label": "백회벽 삼중 천수각·이시가키 망루 성채 (12,7)",
             "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
             "role": "building",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "building-gen",
               "modular-compound",
@@ -3546,6 +3636,98 @@
           },
           {
             "label": "백회벽 삼중 천수각·이시가키 망루 성채 (15,7)",
+            "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "sengoku",
+              "castle",
+              "tenshukaku",
+              "ishigaki",
+              "fortress"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백회벽 삼중 천수각·이시가키 망루 성채 (1,8)",
+            "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "sengoku",
+              "castle",
+              "tenshukaku",
+              "ishigaki",
+              "fortress"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백회벽 삼중 천수각·이시가키 망루 성채 (2,8)",
+            "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "sengoku",
+              "castle",
+              "tenshukaku",
+              "ishigaki",
+              "fortress"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백회벽 삼중 천수각·이시가키 망루 성채 (3,8)",
+            "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "sengoku",
+              "castle",
+              "tenshukaku",
+              "ishigaki",
+              "fortress"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백회벽 삼중 천수각·이시가키 망루 성채 (4,8)",
             "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
             "role": "building",
             "passage": "blocked",
@@ -3752,11 +3934,57 @@
             "confidence": "high"
           },
           {
+            "label": "백회벽 삼중 천수각·이시가키 망루 성채 (13,8)",
+            "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "sengoku",
+              "castle",
+              "tenshukaku",
+              "ishigaki",
+              "fortress"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "백회벽 삼중 천수각·이시가키 망루 성채 (14,8)",
+            "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:asymmetric_tower_l",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "sengoku",
+              "castle",
+              "tenshukaku",
+              "ishigaki",
+              "fortress"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "백회벽 삼중 천수각·이시가키 망루 성채 (15,8)",
             "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
             "role": "building",
             "passage": "blocked",
-            "defaultLayer": "upper",
+            "defaultLayer": "lower",
             "tags": [
               "building-gen",
               "modular-compound",
@@ -3780,29 +4008,6 @@
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "upper",
-            "tags": [
-              "building-gen",
-              "modular-compound",
-              "topology:asymmetric_tower_l",
-              "tier:xlarge",
-              "xlarge",
-              "building",
-              "landmark",
-              "sengoku",
-              "castle",
-              "tenshukaku",
-              "ishigaki",
-              "fortress"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "백회벽 삼중 천수각·이시가키 망루 성채 (4,9)",
-            "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "lower",
             "tags": [
               "building-gen",
               "modular-compound",
@@ -4010,29 +4215,6 @@
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "upper",
-            "tags": [
-              "building-gen",
-              "modular-compound",
-              "topology:asymmetric_tower_l",
-              "tier:xlarge",
-              "xlarge",
-              "building",
-              "landmark",
-              "sengoku",
-              "castle",
-              "tenshukaku",
-              "ishigaki",
-              "fortress"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "백회벽 삼중 천수각·이시가키 망루 성채 (4,10)",
-            "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "lower",
             "tags": [
               "building-gen",
               "modular-compound",
@@ -7659,6 +7841,34 @@
             "confidence": "high"
           },
           {
+            "label": "전국·에도 백회벽 총안구(사마) 상층 중앙 B (1,1)",
+            "description": "Modular part se_wall_shikkui_mB (wall_mid)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:wall_mid"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "전국·에도 백회벽 총안구(사마) 상층 중앙 B (1,2)",
+            "description": "Modular part se_wall_shikkui_mB (wall_mid)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:wall_mid"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
             "label": "전국·에도 이부시 눈썹처마(히사시) 띠 좌측 (1,1)",
             "description": "Modular part se_band_hisashi_l (band_left)",
             "role": "building",
@@ -7668,6 +7878,20 @@
               "building-gen",
               "modular-part",
               "part-role:band_left"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "전국·에도 이부시 눈썹처마(히사시) 띠 우측 (1,1)",
+            "description": "Modular part se_band_hisashi_r (band_right)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:band_right"
             ],
             "source": "authored",
             "confidence": "high"
@@ -8004,6 +8228,174 @@
               "building-gen",
               "modular-part",
               "part-role:tower_top"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "전국·에도 천수각 중층 치도리하후·이부시 초중지붕 4x3 (1,1)",
+            "description": "Modular part se_roof_tenshu_skirt_4w (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "전국·에도 천수각 중층 치도리하후·이부시 초중지붕 4x3 (2,1)",
+            "description": "Modular part se_roof_tenshu_skirt_4w (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "전국·에도 천수각 중층 치도리하후·이부시 초중지붕 4x3 (3,1)",
+            "description": "Modular part se_roof_tenshu_skirt_4w (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "전국·에도 천수각 중층 치도리하후·이부시 초중지붕 4x3 (4,1)",
+            "description": "Modular part se_roof_tenshu_skirt_4w (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "전국·에도 천수각 중층 치도리하후·이부시 초중지붕 4x3 (1,2)",
+            "description": "Modular part se_roof_tenshu_skirt_4w (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "전국·에도 천수각 중층 치도리하후·이부시 초중지붕 4x3 (2,2)",
+            "description": "Modular part se_roof_tenshu_skirt_4w (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "전국·에도 천수각 중층 치도리하후·이부시 초중지붕 4x3 (3,2)",
+            "description": "Modular part se_roof_tenshu_skirt_4w (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "전국·에도 천수각 중층 치도리하후·이부시 초중지붕 4x3 (4,2)",
+            "description": "Modular part se_roof_tenshu_skirt_4w (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "전국·에도 천수각 중층 치도리하후·이부시 초중지붕 4x3 (1,3)",
+            "description": "Modular part se_roof_tenshu_skirt_4w (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "전국·에도 천수각 중층 치도리하후·이부시 초중지붕 4x3 (2,3)",
+            "description": "Modular part se_roof_tenshu_skirt_4w (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "전국·에도 천수각 중층 치도리하후·이부시 초중지붕 4x3 (3,3)",
+            "description": "Modular part se_roof_tenshu_skirt_4w (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "전국·에도 천수각 중층 치도리하후·이부시 초중지붕 4x3 (4,3)",
+            "description": "Modular part se_roof_tenshu_skirt_4w (crown)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:crown"
             ],
             "source": "authored",
             "confidence": "high"
@@ -8378,13 +8770,13 @@
                   38,
                   39,
                   37,
+                  38,
+                  39,
+                  37,
                   40,
                   41,
                   42,
-                  43,
-                  44,
-                  45,
-                  46
+                  -1
                 ],
                 "upperTiles": [
                   -1,
@@ -8401,26 +8793,26 @@
                   -1,
                   -1,
                   -1,
-                  -1
+                  43
                 ]
               },
               {
                 "tiles": [
-                  43,
                   44,
                   45,
                   46,
                   47,
                   48,
                   49,
-                  47,
                   50,
+                  48,
+                  49,
+                  50,
+                  48,
                   51,
                   52,
-                  -1,
-                  54,
-                  55,
-                  -1
+                  53,
+                  54
                 ],
                 "upperTiles": [
                   -1,
@@ -8434,38 +8826,35 @@
                   -1,
                   -1,
                   -1,
-                  53,
                   -1,
                   -1,
-                  56
+                  -1,
+                  -1
                 ]
               },
               {
                 "tiles": [
                   -1,
-                  54,
-                  55,
-                  -1,
+                  56,
                   57,
-                  58,
+                  -1,
                   59,
                   60,
                   61,
                   62,
                   63,
                   64,
-                  64,
-                  64,
-                  -1
+                  65,
+                  66,
+                  67,
+                  68,
+                  69
                 ],
                 "upperTiles": [
-                  53,
+                  55,
                   -1,
                   -1,
-                  56,
-                  -1,
-                  -1,
-                  -1,
+                  58,
                   -1,
                   -1,
                   -1,
@@ -8473,7 +8862,10 @@
                   -1,
                   -1,
                   -1,
-                  65
+                  -1,
+                  -1,
+                  -1,
+                  -1
                 ]
               },
               {
@@ -8481,21 +8873,21 @@
                   -1,
                   38,
                   39,
-                  67,
-                  68,
-                  69,
-                  70,
+                  37,
                   71,
                   72,
                   73,
                   74,
+                  75,
+                  76,
+                  77,
                   37,
                   38,
                   39,
                   -1
                 ],
                 "upperTiles": [
-                  66,
+                  70,
                   -1,
                   -1,
                   -1,
@@ -8509,65 +8901,29 @@
                   -1,
                   -1,
                   -1,
-                  75
+                  78
                 ]
               },
               {
                 "tiles": [
                   -1,
-                  48,
                   49,
-                  77,
-                  78,
-                  79,
+                  50,
+                  48,
                   80,
                   81,
                   82,
                   83,
                   84,
-                  47,
+                  85,
+                  86,
                   48,
                   49,
+                  50,
                   -1
                 ],
                 "upperTiles": [
-                  76,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  85
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  74,
-                  74,
-                  74,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  74,
-                  74,
-                  74,
-                  -1
-                ],
-                "upperTiles": [
-                  86,
+                  79,
                   -1,
                   -1,
                   -1,
@@ -8587,9 +8943,9 @@
               {
                 "tiles": [
                   -1,
-                  84,
-                  84,
-                  84,
+                  77,
+                  77,
+                  77,
                   -1,
                   -1,
                   -1,
@@ -8597,9 +8953,9 @@
                   -1,
                   -1,
                   -1,
-                  84,
-                  84,
-                  84,
+                  77,
+                  77,
+                  77,
                   -1
                 ],
                 "upperTiles": [
@@ -8618,6 +8974,42 @@
                   -1,
                   -1,
                   89
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  86,
+                  86,
+                  86,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  86,
+                  86,
+                  86,
+                  -1
+                ],
+                "upperTiles": [
+                  90,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  91
                 ]
               }
             ],
@@ -8711,7 +9103,7 @@
                   6,
                   7,
                   8,
-                  90
+                  92
                 ]
               },
               {
@@ -8726,9 +9118,9 @@
                   18,
                   17,
                   18,
-                  91,
-                  92,
                   93,
+                  94,
+                  95,
                   -1
                 ],
                 "upperTiles": [
@@ -8745,7 +9137,7 @@
                   -1,
                   -1,
                   -1,
-                  94
+                  96
                 ]
               },
               {
@@ -8760,10 +9152,10 @@
                   29,
                   28,
                   29,
-                  95,
+                  97,
                   25,
                   26,
-                  96
+                  98
                 ],
                 "upperTiles": [
                   -1,
@@ -8818,20 +9210,20 @@
               },
               {
                 "tiles": [
-                  43,
                   44,
                   45,
                   46,
-                  97,
-                  98,
+                  47,
                   99,
                   100,
                   101,
                   102,
-                  43,
+                  103,
+                  104,
                   44,
                   45,
-                  46
+                  46,
+                  47
                 ],
                 "upperTiles": [
                   -1,
@@ -8853,22 +9245,22 @@
               {
                 "tiles": [
                   -1,
-                  54,
-                  55,
-                  103,
-                  68,
-                  69,
-                  70,
+                  56,
+                  57,
+                  105,
                   71,
                   72,
                   73,
-                  104,
-                  54,
-                  55,
+                  74,
+                  75,
+                  76,
+                  106,
+                  56,
+                  57,
                   -1
                 ],
                 "upperTiles": [
-                  53,
+                  55,
                   -1,
                   -1,
                   -1,
@@ -8881,28 +9273,28 @@
                   -1,
                   -1,
                   -1,
-                  56
+                  58
                 ]
               },
               {
                 "tiles": [
                   -1,
                   38,
-                  41,
-                  105,
-                  78,
-                  79,
+                  39,
+                  107,
                   80,
                   81,
                   82,
                   83,
-                  105,
+                  84,
+                  85,
+                  107,
                   38,
-                  41,
+                  39,
                   -1
                 ],
                 "upperTiles": [
-                  66,
+                  70,
                   -1,
                   -1,
                   -1,
@@ -8915,48 +9307,14 @@
                   -1,
                   -1,
                   -1,
-                  75
+                  78
                 ]
               },
               {
                 "tiles": [
                   -1,
-                  48,
-                  51,
-                  106,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  106,
-                  48,
-                  51,
-                  -1
-                ],
-                "upperTiles": [
-                  76,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  85
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  107,
-                  107,
+                  49,
+                  50,
                   108,
                   -1,
                   -1,
@@ -8965,12 +9323,12 @@
                   -1,
                   -1,
                   108,
-                  107,
-                  107,
+                  49,
+                  50,
                   -1
                 ],
                 "upperTiles": [
-                  86,
+                  79,
                   -1,
                   -1,
                   -1,
@@ -8991,14 +9349,14 @@
                   -1,
                   109,
                   109,
-                  109,
+                  110,
                   -1,
                   -1,
                   -1,
                   -1,
                   -1,
                   -1,
-                  109,
+                  110,
                   109,
                   109,
                   -1
@@ -9018,6 +9376,40 @@
                   -1,
                   -1,
                   89
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  111,
+                  111,
+                  111,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  111,
+                  111,
+                  111,
+                  -1
+                ],
+                "upperTiles": [
+                  90,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  91
                 ]
               }
             ],
@@ -9106,8 +9498,8 @@
                 ],
                 "upperTiles": [
                   -1,
-                  110,
-                  111,
+                  112,
+                  113,
                   -1,
                   -1,
                   -1,
@@ -9136,8 +9528,8 @@
                 ],
                 "upperTiles": [
                   4,
-                  112,
-                  113,
+                  114,
+                  115,
                   6,
                   6,
                   6,
@@ -9146,26 +9538,26 @@
                   6,
                   6,
                   8,
-                  90
+                  92
                 ]
               },
               {
                 "tiles": [
                   -1,
-                  115,
-                  17,
-                  17,
-                  91,
-                  116,
-                  15,
                   117,
+                  17,
+                  17,
+                  93,
+                  118,
+                  15,
+                  119,
                   17,
                   17,
                   19,
                   -1
                 ],
                 "upperTiles": [
-                  114,
+                  116,
                   -1,
                   -1,
                   -1,
@@ -9176,23 +9568,23 @@
                   -1,
                   -1,
                   -1,
-                  118
+                  120
                 ]
               },
               {
                 "tiles": [
-                  119,
-                  120,
+                  121,
+                  122,
                   28,
                   28,
-                  95,
+                  97,
                   25,
                   26,
-                  121,
+                  123,
                   28,
                   28,
                   30,
-                  122
+                  124
                 ],
                 "upperTiles": [
                   -1,
@@ -9213,19 +9605,19 @@
                 "tiles": [
                   -1,
                   38,
-                  41,
+                  39,
                   37,
-                  43,
                   44,
                   45,
                   46,
+                  47,
                   37,
                   38,
-                  41,
+                  39,
                   -1
                 ],
                 "upperTiles": [
-                  66,
+                  70,
                   -1,
                   -1,
                   -1,
@@ -9236,56 +9628,56 @@
                   -1,
                   -1,
                   -1,
-                  75
+                  78
                 ]
               },
               {
                 "tiles": [
                   -1,
+                  49,
+                  50,
                   48,
-                  51,
-                  47,
-                  123,
-                  54,
-                  55,
-                  124,
-                  47,
-                  48,
-                  51,
-                  -1
-                ],
-                "upperTiles": [
-                  76,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  85
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
+                  125,
+                  56,
+                  57,
                   126,
-                  127,
+                  48,
+                  49,
+                  50,
+                  -1
+                ],
+                "upperTiles": [
+                  79,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  87
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
                   128,
                   129,
-                  64,
-                  64,
                   130,
                   131,
-                  126,
-                  127,
+                  65,
+                  65,
+                  132,
+                  133,
+                  128,
+                  129,
                   -1
                 ],
                 "upperTiles": [
-                  125,
+                  127,
                   -1,
                   -1,
                   -1,
@@ -9296,26 +9688,26 @@
                   -1,
                   -1,
                   -1,
-                  132
+                  134
                 ]
               },
               {
                 "tiles": [
                   -1,
-                  134,
-                  135,
                   136,
                   137,
-                  126,
-                  127,
                   138,
                   139,
-                  134,
-                  135,
+                  128,
+                  129,
+                  140,
+                  141,
+                  136,
+                  137,
                   -1
                 ],
                 "upperTiles": [
-                  133,
+                  135,
                   -1,
                   -1,
                   -1,
@@ -9326,7 +9718,7 @@
                   -1,
                   -1,
                   -1,
-                  140
+                  142
                 ]
               },
               {
@@ -9336,8 +9728,8 @@
                   -1,
                   -1,
                   -1,
-                  134,
-                  135,
+                  136,
+                  137,
                   -1,
                   -1,
                   -1,
@@ -9349,10 +9741,10 @@
                   -1,
                   -1,
                   -1,
-                  133,
+                  135,
                   -1,
                   -1,
-                  140,
+                  142,
                   -1,
                   -1,
                   -1,
@@ -9447,8 +9839,8 @@
                 ],
                 "upperTiles": [
                   -1,
-                  110,
-                  111,
+                  112,
+                  113,
                   -1,
                   -1,
                   -1,
@@ -9481,11 +9873,11 @@
                 ],
                 "upperTiles": [
                   4,
-                  112,
-                  113,
+                  114,
+                  115,
                   6,
                   8,
-                  90,
+                  92,
                   -1,
                   -1,
                   -1,
@@ -9499,7 +9891,7 @@
               {
                 "tiles": [
                   -1,
-                  115,
+                  117,
                   17,
                   17,
                   19,
@@ -9514,12 +9906,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  114,
+                  116,
                   -1,
                   -1,
                   -1,
                   -1,
-                  118,
+                  120,
                   -1,
                   -1,
                   -1,
@@ -9532,12 +9924,12 @@
               },
               {
                 "tiles": [
-                  119,
-                  120,
+                  121,
+                  122,
                   28,
                   28,
                   30,
-                  122,
+                  124,
                   -1,
                   -1,
                   -1,
@@ -9561,7 +9953,7 @@
                   4,
                   5,
                   8,
-                  90
+                  92
                 ]
               },
               {
@@ -9569,7 +9961,7 @@
                   -1,
                   37,
                   38,
-                  41,
+                  39,
                   37,
                   -1,
                   -1,
@@ -9577,55 +9969,55 @@
                   -1,
                   -1,
                   -1,
-                  115,
+                  117,
                   19,
                   -1
                 ],
                 "upperTiles": [
-                  66,
+                  70,
                   -1,
                   -1,
                   -1,
                   -1,
-                  75,
+                  78,
                   -1,
                   -1,
                   -1,
                   -1,
-                  114,
+                  116,
                   -1,
                   -1,
-                  118
+                  120
                 ]
               },
               {
                 "tiles": [
                   -1,
-                  47,
                   48,
-                  51,
-                  47,
+                  49,
+                  50,
+                  48,
                   -1,
                   -1,
                   -1,
                   -1,
                   -1,
-                  119,
-                  120,
+                  121,
+                  122,
                   30,
-                  122
+                  124
                 ],
                 "upperTiles": [
-                  76,
+                  79,
                   -1,
                   -1,
                   -1,
                   -1,
-                  85,
-                  141,
-                  142,
+                  87,
                   143,
                   144,
+                  145,
+                  146,
                   -1,
                   -1,
                   -1,
@@ -9646,12 +10038,10 @@
                   -1,
                   -1,
                   38,
-                  41,
+                  39,
                   -1
                 ],
                 "upperTiles": [
-                  145,
-                  146,
                   147,
                   148,
                   149,
@@ -9660,27 +10050,29 @@
                   152,
                   153,
                   154,
-                  66,
+                  155,
+                  156,
+                  70,
                   -1,
                   -1,
-                  75
+                  78
                 ]
               },
               {
                 "tiles": [
-                  68,
-                  69,
-                  70,
                   71,
                   72,
                   73,
+                  74,
+                  75,
+                  76,
                   -1,
                   -1,
                   -1,
                   -1,
                   -1,
-                  48,
-                  51,
+                  49,
+                  50,
                   -1
                 ],
                 "upperTiles": [
@@ -9690,31 +10082,31 @@
                   -1,
                   -1,
                   -1,
-                  155,
-                  156,
                   157,
                   158,
-                  76,
+                  159,
+                  160,
+                  79,
                   -1,
                   -1,
-                  85
+                  87
                 ]
               },
               {
                 "tiles": [
-                  78,
-                  79,
                   80,
                   81,
                   82,
                   83,
+                  84,
+                  85,
                   -1,
                   -1,
                   -1,
                   -1,
                   -1,
-                  126,
-                  127,
+                  128,
+                  129,
                   -1
                 ],
                 "upperTiles": [
@@ -9728,10 +10120,10 @@
                   -1,
                   -1,
                   -1,
-                  125,
+                  127,
                   -1,
                   -1,
-                  132
+                  134
                 ]
               },
               {
@@ -9747,8 +10139,8 @@
                   -1,
                   -1,
                   -1,
-                  134,
-                  135,
+                  136,
+                  137,
                   -1
                 ],
                 "upperTiles": [
@@ -9762,10 +10154,10 @@
                   -1,
                   -1,
                   -1,
-                  133,
+                  135,
                   -1,
                   -1,
-                  140
+                  142
                 ]
               }
             ],
@@ -9860,10 +10252,10 @@
                   -1,
                   -1,
                   -1,
-                  159,
-                  160,
                   161,
                   162,
+                  163,
+                  164,
                   -1,
                   -1,
                   -1,
@@ -9879,8 +10271,8 @@
                   -1,
                   -1,
                   -1,
-                  164,
-                  165,
+                  166,
+                  167,
                   -1,
                   -1,
                   -1,
@@ -9894,10 +10286,10 @@
                   -1,
                   -1,
                   -1,
-                  163,
+                  165,
                   -1,
                   -1,
-                  166,
+                  168,
                   -1,
                   -1,
                   -1,
@@ -9913,8 +10305,8 @@
                   -1,
                   -1,
                   -1,
-                  168,
-                  169,
+                  170,
+                  171,
                   -1,
                   -1,
                   -1,
@@ -9928,14 +10320,14 @@
                   5,
                   6,
                   6,
-                  167,
+                  169,
                   -1,
                   -1,
-                  170,
+                  172,
                   6,
                   6,
                   8,
-                  90,
+                  92,
                   -1
                 ]
               },
@@ -9943,7 +10335,7 @@
                 "tiles": [
                   -1,
                   -1,
-                  115,
+                  117,
                   17,
                   17,
                   17,
@@ -9958,7 +10350,7 @@
                 ],
                 "upperTiles": [
                   -1,
-                  114,
+                  116,
                   -1,
                   -1,
                   -1,
@@ -9969,15 +10361,15 @@
                   -1,
                   -1,
                   -1,
-                  118,
+                  120,
                   -1
                 ]
               },
               {
                 "tiles": [
                   -1,
-                  119,
-                  120,
+                  121,
+                  122,
                   28,
                   28,
                   28,
@@ -9987,7 +10379,7 @@
                   28,
                   28,
                   30,
-                  122,
+                  124,
                   -1
                 ],
                 "upperTiles": [
@@ -10012,21 +10404,21 @@
                   -1,
                   -1,
                   38,
-                  171,
-                  172,
                   173,
                   174,
                   175,
                   176,
                   177,
                   178,
-                  41,
+                  179,
+                  180,
+                  39,
                   -1,
                   -1
                 ],
                 "upperTiles": [
                   -1,
-                  66,
+                  70,
                   -1,
                   -1,
                   -1,
@@ -10037,7 +10429,7 @@
                   -1,
                   -1,
                   -1,
-                  75,
+                  78,
                   -1
                 ]
               },
@@ -10045,8 +10437,6 @@
                 "tiles": [
                   -1,
                   -1,
-                  179,
-                  180,
                   181,
                   182,
                   183,
@@ -10055,40 +10445,8 @@
                   186,
                   187,
                   188,
-                  -1,
-                  -1
-                ],
-                "upperTiles": [
-                  -1,
-                  86,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  87,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  -1,
-                  84,
                   189,
                   190,
-                  191,
-                  192,
-                  193,
-                  194,
-                  195,
-                  189,
-                  84,
                   -1,
                   -1
                 ],
@@ -10111,20 +10469,54 @@
               },
               {
                 "tiles": [
+                  -1,
+                  -1,
+                  86,
+                  191,
+                  192,
+                  193,
+                  194,
+                  195,
                   196,
                   197,
-                  196,
-                  197,
+                  191,
+                  86,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  -1,
+                  90,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  91,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  198,
+                  199,
                   198,
                   199,
                   200,
-                  200,
                   201,
                   202,
-                  196,
-                  197,
-                  196,
-                  197
+                  202,
+                  203,
+                  204,
+                  198,
+                  199,
+                  198,
+                  199
                 ],
                 "upperTiles": [
                   -1,
@@ -10145,20 +10537,20 @@
               },
               {
                 "tiles": [
-                  203,
-                  204,
-                  203,
-                  204,
+                  205,
+                  206,
                   205,
                   206,
                   207,
-                  207,
                   208,
                   209,
-                  203,
-                  204,
-                  203,
-                  204
+                  209,
+                  210,
+                  211,
+                  205,
+                  206,
+                  205,
+                  206
                 ],
                 "upperTiles": [
                   -1,
@@ -10273,7 +10665,7 @@
                   6,
                   6,
                   8,
-                  90
+                  92
                 ]
               },
               {
@@ -10281,14 +10673,14 @@
                   -1,
                   14,
                   15,
-                  117,
+                  119,
                   17,
                   17,
                   17,
                   17,
-                  91,
-                  116,
                   93,
+                  118,
+                  95,
                   -1
                 ],
                 "upperTiles": [
@@ -10303,7 +10695,7 @@
                   -1,
                   -1,
                   -1,
-                  94
+                  96
                 ]
               },
               {
@@ -10311,15 +10703,15 @@
                   24,
                   25,
                   26,
-                  121,
+                  123,
                   28,
                   28,
                   28,
                   28,
-                  95,
+                  97,
                   25,
                   26,
-                  96
+                  98
                 ],
                 "upperTiles": [
                   -1,
@@ -10342,10 +10734,10 @@
                   25,
                   26,
                   36,
-                  210,
-                  211,
                   212,
                   213,
+                  214,
+                  215,
                   35,
                   25,
                   26,
@@ -10368,18 +10760,18 @@
               },
               {
                 "tiles": [
-                  43,
                   44,
                   45,
                   46,
-                  214,
-                  215,
+                  47,
                   216,
                   217,
-                  43,
+                  218,
+                  219,
                   44,
                   45,
-                  46
+                  46,
+                  47
                 ],
                 "upperTiles": [
                   -1,
@@ -10399,50 +10791,50 @@
               {
                 "tiles": [
                   -1,
-                  54,
-                  55,
+                  56,
+                  57,
                   -1,
                   -1,
                   -1,
                   -1,
-                  -1,
-                  -1,
-                  54,
-                  55,
-                  -1
-                ],
-                "upperTiles": [
-                  53,
                   -1,
                   -1,
                   56,
+                  57,
+                  -1
+                ],
+                "upperTiles": [
+                  55,
+                  -1,
+                  -1,
+                  58,
                   -1,
                   -1,
                   -1,
                   -1,
-                  53,
+                  55,
                   -1,
                   -1,
-                  56
+                  58
                 ]
               },
               {
                 "tiles": [
                   -1,
                   38,
-                  41,
-                  105,
+                  39,
+                  107,
                   -1,
                   -1,
                   -1,
                   -1,
-                  105,
+                  107,
                   38,
-                  41,
+                  39,
                   -1
                 ],
                 "upperTiles": [
-                  66,
+                  70,
                   -1,
                   -1,
                   -1,
@@ -10453,63 +10845,33 @@
                   -1,
                   -1,
                   -1,
-                  75
+                  78
                 ]
               },
               {
                 "tiles": [
                   -1,
-                  48,
-                  51,
-                  106,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  106,
-                  48,
-                  51,
-                  -1
-                ],
-                "upperTiles": [
-                  76,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  85
-                ]
-              },
-              {
-                "tiles": [
-                  -1,
-                  218,
-                  219,
+                  49,
+                  50,
                   108,
                   -1,
                   -1,
                   -1,
                   -1,
                   108,
-                  218,
-                  219,
+                  49,
+                  50,
                   -1
                 ],
                 "upperTiles": [
-                  86,
+                  79,
                   -1,
                   -1,
                   -1,
-                  220,
-                  221,
-                  222,
-                  223,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
                   -1,
                   -1,
                   -1,
@@ -10519,16 +10881,16 @@
               {
                 "tiles": [
                   -1,
-                  224,
-                  225,
-                  109,
+                  220,
+                  221,
+                  110,
                   -1,
                   -1,
                   -1,
                   -1,
-                  109,
-                  224,
-                  225,
+                  110,
+                  220,
+                  221,
                   -1
                 ],
                 "upperTiles": [
@@ -10536,14 +10898,44 @@
                   -1,
                   -1,
                   -1,
-                  226,
-                  227,
-                  228,
-                  229,
+                  222,
+                  223,
+                  224,
+                  225,
                   -1,
                   -1,
                   -1,
                   89
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  226,
+                  227,
+                  111,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  111,
+                  226,
+                  227,
+                  -1
+                ],
+                "upperTiles": [
+                  90,
+                  -1,
+                  -1,
+                  -1,
+                  228,
+                  229,
+                  230,
+                  231,
+                  -1,
+                  -1,
+                  -1,
+                  91
                 ]
               }
             ],
@@ -10628,17 +11020,17 @@
               {
                 "tiles": [
                   -1,
-                  115
+                  117
                 ],
                 "upperTiles": [
-                  114,
+                  116,
                   -1
                 ]
               },
               {
                 "tiles": [
-                  119,
-                  120
+                  121,
+                  122
                 ],
                 "upperTiles": [
                   -1,
@@ -10790,7 +11182,7 @@
                 ],
                 "upperTiles": [
                   8,
-                  90
+                  92
                 ]
               },
               {
@@ -10800,13 +11192,13 @@
                 ],
                 "upperTiles": [
                   -1,
-                  118
+                  120
                 ]
               },
               {
                 "tiles": [
                   30,
-                  122
+                  124
                 ],
                 "upperTiles": [
                   -1,
@@ -10851,10 +11243,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  230,
-                  231,
                   232,
-                  233
+                  233,
+                  234,
+                  235
                 ]
               },
               {
@@ -10865,10 +11257,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  234,
-                  235,
                   236,
-                  237
+                  237,
+                  238,
+                  239
                 ]
               }
             ],
@@ -10947,10 +11339,10 @@
             "rows": [
               {
                 "tiles": [
-                  43,
                   44,
                   45,
-                  46
+                  46,
+                  47
                 ],
                 "upperTiles": [
                   -1,
@@ -10962,15 +11354,15 @@
               {
                 "tiles": [
                   -1,
-                  54,
-                  55,
+                  56,
+                  57,
                   -1
                 ],
                 "upperTiles": [
-                  53,
+                  55,
                   -1,
                   -1,
-                  56
+                  58
                 ]
               }
             ],
@@ -11008,7 +11400,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  66
+                  70
                 ]
               },
               {
@@ -11016,7 +11408,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  76
+                  79
                 ]
               }
             ],
@@ -11059,7 +11451,7 @@
               },
               {
                 "tiles": [
-                  47
+                  48
                 ],
                 "upperTiles": [
                   -1
@@ -11097,7 +11489,7 @@
             "rows": [
               {
                 "tiles": [
-                  67
+                  240
                 ],
                 "upperTiles": [
                   -1
@@ -11105,7 +11497,7 @@
               },
               {
                 "tiles": [
-                  77
+                  241
                 ],
                 "upperTiles": [
                   -1
@@ -11146,7 +11538,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  75
+                  78
                 ]
               },
               {
@@ -11154,7 +11546,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  85
+                  87
                 ]
               }
             ],
@@ -11192,7 +11584,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  86
+                  88
                 ]
               },
               {
@@ -11200,7 +11592,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  88
+                  90
                 ]
               }
             ],
@@ -11235,7 +11627,7 @@
             "rows": [
               {
                 "tiles": [
-                  74
+                  77
                 ],
                 "upperTiles": [
                   -1
@@ -11243,7 +11635,7 @@
               },
               {
                 "tiles": [
-                  84
+                  86
                 ],
                 "upperTiles": [
                   -1
@@ -11284,7 +11676,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  87
+                  89
                 ]
               },
               {
@@ -11292,7 +11684,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  89
+                  91
                 ]
               }
             ],
@@ -11327,7 +11719,7 @@
             "rows": [
               {
                 "tiles": [
-                  107
+                  109
                 ],
                 "upperTiles": [
                   -1
@@ -11335,7 +11727,7 @@
               },
               {
                 "tiles": [
-                  109
+                  111
                 ],
                 "upperTiles": [
                   -1
@@ -11376,7 +11768,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  238
+                  242
                 ]
               }
             ],
@@ -11411,7 +11803,7 @@
             "rows": [
               {
                 "tiles": [
-                  64
+                  65
                 ],
                 "upperTiles": [
                   -1
@@ -11452,7 +11844,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  65
+                  243
                 ]
               }
             ],
@@ -11490,7 +11882,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  239
+                  244
                 ]
               },
               {
@@ -11498,7 +11890,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  240
+                  245
                 ]
               },
               {
@@ -11506,7 +11898,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  241
+                  246
                 ]
               }
             ],
@@ -11545,8 +11937,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  242,
-                  243
+                  247,
+                  248
                 ]
               },
               {
@@ -11555,8 +11947,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  244,
-                  245
+                  249,
+                  250
                 ]
               }
             ],
@@ -11599,22 +11991,22 @@
                   -1
                 ],
                 "upperTiles": [
-                  145,
-                  146,
                   147,
                   148,
                   149,
-                  150
+                  150,
+                  151,
+                  152
                 ]
               },
               {
                 "tiles": [
-                  68,
-                  69,
-                  70,
                   71,
                   72,
-                  73
+                  73,
+                  74,
+                  75,
+                  76
                 ],
                 "upperTiles": [
                   -1,
@@ -11627,12 +12019,12 @@
               },
               {
                 "tiles": [
-                  78,
-                  79,
                   80,
                   81,
                   82,
-                  83
+                  83,
+                  84,
+                  85
                 ],
                 "upperTiles": [
                   -1,
@@ -11675,12 +12067,12 @@
             "rows": [
               {
                 "tiles": [
-                  172,
-                  173,
                   174,
                   175,
                   176,
-                  177
+                  177,
+                  178,
+                  179
                 ],
                 "upperTiles": [
                   -1,
@@ -11693,12 +12085,12 @@
               },
               {
                 "tiles": [
-                  181,
-                  182,
                   183,
                   184,
                   185,
-                  186
+                  186,
+                  187,
+                  188
                 ],
                 "upperTiles": [
                   -1,
@@ -11711,12 +12103,12 @@
               },
               {
                 "tiles": [
-                  190,
-                  191,
                   192,
                   193,
                   194,
-                  195
+                  195,
+                  196,
+                  197
                 ],
                 "upperTiles": [
                   -1,
@@ -11760,29 +12152,29 @@
               {
                 "tiles": [
                   -1,
-                  126,
-                  127,
+                  128,
+                  129,
                   -1
                 ],
                 "upperTiles": [
-                  125,
+                  127,
                   -1,
                   -1,
-                  132
+                  134
                 ]
               },
               {
                 "tiles": [
                   -1,
-                  134,
-                  135,
+                  136,
+                  137,
                   -1
                 ],
                 "upperTiles": [
-                  133,
+                  135,
                   -1,
                   -1,
-                  140
+                  142
                 ]
               }
             ],
@@ -11823,10 +12215,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  220,
-                  221,
                   222,
-                  223
+                  223,
+                  224,
+                  225
                 ]
               },
               {
@@ -11837,10 +12229,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  246,
-                  227,
-                  228,
-                  247
+                  251,
+                  229,
+                  230,
+                  252
                 ]
               }
             ],
@@ -11881,10 +12273,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  141,
-                  142,
                   143,
-                  144
+                  144,
+                  145,
+                  146
                 ]
               },
               {
@@ -11895,10 +12287,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  151,
-                  152,
                   153,
-                  154
+                  154,
+                  155,
+                  156
                 ]
               },
               {
@@ -11909,10 +12301,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  155,
-                  248,
-                  249,
-                  158
+                  157,
+                  253,
+                  254,
+                  160
                 ]
               }
             ],
@@ -11947,8 +12339,8 @@
             "rows": [
               {
                 "tiles": [
-                  196,
-                  197
+                  198,
+                  199
                 ],
                 "upperTiles": [
                   -1,
@@ -11957,8 +12349,8 @@
               },
               {
                 "tiles": [
-                  203,
-                  204
+                  205,
+                  206
                 ],
                 "upperTiles": [
                   -1,
@@ -11997,12 +12389,12 @@
             "rows": [
               {
                 "tiles": [
-                  198,
-                  250,
-                  251,
-                  251,
-                  252,
-                  202
+                  200,
+                  255,
+                  256,
+                  256,
+                  257,
+                  204
                 ],
                 "upperTiles": [
                   -1,
@@ -12015,12 +12407,12 @@
               },
               {
                 "tiles": [
-                  205,
-                  253,
-                  254,
-                  254,
-                  255,
-                  209
+                  207,
+                  258,
+                  259,
+                  259,
+                  260,
+                  211
                 ],
                 "upperTiles": [
                   -1,
@@ -12069,10 +12461,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  256,
-                  257,
-                  258,
-                  259
+                  261,
+                  262,
+                  263,
+                  264
                 ]
               },
               {
@@ -12083,7 +12475,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  260,
+                  265,
                   -1,
                   -1,
                   12
@@ -12097,7 +12489,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  261,
+                  266,
                   -1,
                   -1,
                   23
@@ -12111,7 +12503,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  262,
+                  267,
                   -1,
                   -1,
                   34
@@ -12140,6 +12532,78 @@
             }
           },
           {
+            "id": "mod-se_roof_tenshu_skirt_4w",
+            "kind": "section",
+            "name": "[부품] 전국·에도 천수각 중층 치도리하후·이부시 초중지붕 4x3",
+            "width": 4,
+            "height": 3,
+            "tileSize": 16,
+            "rows": [
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  268,
+                  269,
+                  270,
+                  271
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  272,
+                  273,
+                  274,
+                  275
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  276,
+                  277,
+                  278,
+                  279
+                ]
+              }
+            ],
+            "learnedFrom": "pack-preset",
+            "ai": {
+              "description": "전국·에도 천수각 중층 치도리하후·이부시 초중지붕 4x3 — building-gen 조립 부품 (crown).",
+              "placementRules": "조립형 L·XL 건물 시공 부품.",
+              "tags": [
+                "building-gen",
+                "modular-part",
+                "part-role:crown"
+              ],
+              "role": "building",
+              "repeatability": "fixed",
+              "layerHome": "upper",
+              "origin": "ai",
+              "confidence": "high",
+              "snap": "floor",
+              "anchor": {
+                "dx": 0,
+                "dy": 2
+              }
+            }
+          },
+          {
             "id": "mod-se_crown_hiwadabuki_4w",
             "kind": "section",
             "name": "[부품] 전국·에도 신사 히와다부키(노송수피)·치기·가쓰오기 본전 지붕 4x3",
@@ -12155,10 +12619,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  263,
-                  264,
-                  265,
-                  266
+                  280,
+                  281,
+                  282,
+                  283
                 ]
               },
               {
@@ -12169,10 +12633,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  163,
-                  267,
-                  268,
-                  166
+                  165,
+                  284,
+                  285,
+                  168
                 ]
               },
               {
@@ -12183,10 +12647,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  269,
-                  270,
-                  271,
-                  272
+                  286,
+                  287,
+                  288,
+                  289
                 ]
               }
             ],
@@ -12225,8 +12689,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  110,
-                  111
+                  112,
+                  113
                 ]
               },
               {
@@ -12235,8 +12699,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  273,
-                  274
+                  290,
+                  291
                 ]
               }
             ],
@@ -12266,18 +12730,18 @@
     }
   },
   "previews": [
-    "d7f8a8a5750ba83f9032fa13693a7ae3dbc38a23f5c55c91397e22bd2692a5e6"
+    "a1a7278ee18c1bccaccddf79135228ab514117fb4a2488f5ee40447351d14860"
   ],
   "blobs": [
     {
-      "sha256": "82e764327b4aa4b28226197912c57b6053a78ef2361266b8e78a77ec5edd429d",
+      "sha256": "c6285b74a6f275690b53f2983553da3e17b5e627e6ebb5e4fd42f2a82c59a285",
       "mime": "image/png",
-      "bytes": 28235
+      "bytes": 31752
     },
     {
-      "sha256": "d7f8a8a5750ba83f9032fa13693a7ae3dbc38a23f5c55c91397e22bd2692a5e6",
+      "sha256": "a1a7278ee18c1bccaccddf79135228ab514117fb4a2488f5ee40447351d14860",
       "mime": "image/png",
-      "bytes": 36842
+      "bytes": 41390
     }
   ]
 }
