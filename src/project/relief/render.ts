@@ -1340,10 +1340,19 @@ export function renderRelief(h: HeightGrid, opt: ReliefRenderOptions = {}): Reli
     const o = i * 4;
     // 지도 끝의 둑도 주인 윗단의 재질을 쓴다. 빈 여백(src=-1)에 그린 둑은 띠 분리 때 버려졌었다.
     const py = mpy[i] < 0 ? Math.floor(src[i] / W) * T : mpy[i];
-    const sample = (padFill[i] || southFill[i]) && opt.ground.sampleBase ? opt.ground.sampleBase : opt.ground.sample;
-    let sampled = sample(i % PW + ox, py + oy, rgba, o);
+    const useBase = Boolean((padFill[i] || southFill[i]) && opt.ground.sampleBase);
+    let sampled = useBase
+      ? opt.ground.sampleBase!(i % PW + ox, py + oy, rgba, o)
+      : opt.ground.sample(i % PW + ox, py + oy, rgba, o);
     // 깎아지른 양식: 둥근 윤곽이 윗면을 빈 곳 칸(바닥 타일 없음) 위로 조금 넓힌다 — 그 화소는 이웃 땅 칸의 바닥을 읽는다(하늘 구멍 방지)
-    if (!sampled && S?.sheer && kind[i] === 0 && lev[i]! > 0) for (const [dx, dy] of [[0, -16], [-16, 0], [16, 0], [0, 16], [-16, -16], [16, -16]] as const) if ((sampled = sample(i % PW + ox + dx, py + oy + dy, rgba, o))) break;
+    if (!sampled && S?.sheer && kind[i] === 0 && lev[i]! > 0) {
+      for (const [dx, dy] of [[0, -16], [-16, 0], [16, 0], [0, 16], [-16, -16], [16, -16]] as const) {
+        sampled = useBase
+          ? opt.ground.sampleBase!(i % PW + ox + dx, py + oy + dy, rgba, o)
+          : opt.ground.sample(i % PW + ox + dx, py + oy + dy, rgba, o);
+        if (sampled) break;
+      }
+    }
     if (sampled) {
       // 무늬는 실제 하층 타일, 외곽선·안쪽 밝은 턱은 지형의 명암을 쓴다.
       // kind=0을 무조건 덮으면 북·동·서 절벽 경계가 같은 잔디색에 묻힌다.

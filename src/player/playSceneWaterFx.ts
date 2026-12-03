@@ -54,6 +54,8 @@ type WaterFxState = {
   hasAnyLiquid: boolean;
   shimmerGraphics: Phaser.GameObjects.Graphics | null;
   reflectionSprites: Phaser.GameObjects.Sprite[];
+  bridgeMaskField: ReliefLiftField | null;
+  bridgeMask: Uint8Array | undefined;
   lastTick: number;
 };
 
@@ -181,11 +183,13 @@ export function computeWaterReflectionSlices(input: {
 
   // 8fps 정수 픽셀 스냅 물결(비정수 흔들림으로 도트가 흐려지는 문제 제거).
   const rippleX = Math.round(Math.sin(tick * 0.45) * 0.75);
-  const refX = Math.round(player.x) + rippleX;
-  const refY = Math.round(footScreenY + REFLECT_WATER_GAP_PX + hopLiftPx);
-
   const displayW = frameW * absScaleX;
   const displayH = frameH * reflectScaleY;
+  // 저작된 발 앵커가 프레임 바닥 위(baseOrigin.y < 1)에 있을 때 뒤집힌 발 위치가 아래로 밀리지 않도록 보정한다.
+  const anchorOffsetY = (1 - baseOrigin.y) * displayH;
+  const refX = Math.round(player.x) + rippleX;
+  const refY = Math.round(footScreenY + REFLECT_WATER_GAP_PX + hopLiftPx - anchorOffsetY);
+
   const refLeft = refX - displayW * baseOrigin.x;
   const refRight = refLeft + displayW;
   const refTop = refY;
@@ -568,6 +572,8 @@ export function updateWaterFx(scene: PlaySceneContext): void {
       hasAnyLiquid: built.hasAnyLiquid,
       shimmerGraphics: null,
       reflectionSprites: [],
+      bridgeMaskField: null,
+      bridgeMask: undefined,
       lastTick: -1,
     };
     states.set(scene, state);
@@ -747,6 +753,11 @@ export function updateWaterFx(scene: PlaySceneContext): void {
     return;
   }
 
+  if (state.bridgeMaskField !== reliefField) {
+    state.bridgeMaskField = reliefField;
+    state.bridgeMask = reliefField && map.relief ? reliefBridgeMask(map.relief) : undefined;
+  }
+
   const slices = computeWaterReflectionSlices({
     map,
     size,
@@ -772,7 +783,7 @@ export function updateWaterFx(scene: PlaySceneContext): void {
     tick,
     reliefField,
     playerLiftPx: reliefField ? spriteReliefLiftPx(map, player) : 0,
-    bridges: map.relief ? reliefBridgeMask(map.relief) : undefined,
+    bridges: state.bridgeMask,
   });
 
   if (slices.length === 0 || typeof scene.add?.sprite !== "function") {
