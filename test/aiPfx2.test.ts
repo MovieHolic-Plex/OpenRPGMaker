@@ -501,7 +501,7 @@ describe("aiV2StoryOnPlace", () => {
       expect(built.ok).toBe(true);
       // 조사·퍼즐 단계가 있는 장소의 그려진 물건 이름을 모델에게 보인다.
       expect(built.summary).toContain("Things drawn where a find/puzzle step happens");
-      expect(built.summary).toContain("벽 밸브 바퀴");
+      expect(built.summary).toContain("황동 다중 압력 밸브 매니폴드");
       let path = await call("build_blueprint_path", { steps: text });
       if (path.ok === false) path = await call("build_blueprint_path", { steps: text });
       expect(path.ok).toBe(true);

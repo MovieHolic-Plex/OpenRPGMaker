@@ -198,9 +198,10 @@ function buildBlueprintPathCore(run: BuildRun, text: readonly PathStepText[] = [
   // 갇힌 방에서 걸어 나가는 이동부터 치운다(경로 막힘 blueprint-escape-leak) — 그 뒤 사슬·출구 마감이 틈을 메운다.
   const sealed = sealEscapeExits(run);
   // 이미 지은 경로가 자리만 틀렸으면(닿지 않음·길목 막음) 옮기기만 한다 — 모델이 지은 숫자 자물쇠를 줍기로 덮어쓰지 않는다.
+  // 아직 짓지 않은 장소(blueprint-place-missing)가 있으면 walkBlueprint 가 그 단계의 이벤트 누락을 생략하므로 «이미 이어져 있다» 로 건너뛰지 않는다.
   if (!text.length) {
     const fixed = repairBlueprintReach(run);
-    if (!walkBlueprint(run.ctx.project).blockers.some((b) => BLUEPRINT_PATH_IDS.has(b.id))) {
+    if (!walkBlueprint(run.ctx.project).blockers.some((b) => b.id === "blueprint-place-missing" || BLUEPRINT_PATH_IDS.has(b.id))) {
       if (sealed.length) for (const mapId of Object.keys(run.ctx.project.maps)) for (const n of dressInteriorExits(run, mapId).notes) sealed.push(n);
       return { ok: true, mapIds: [], summary: (sealed.length ? `${sealed.join(" / ")}. ` : "") + (fixed.moved.length ? `청사진 경로는 이미 엔딩까지 이어져 있어 다시 짓지 않고 자리만 고쳤다 — 걸어 가서 조사할 수 있게 옮김: ${fixed.moved.join(", ")}` : "청사진 경로가 이미 엔딩까지 이어져 있다 — 다시 짓지 않았다(대사를 바꾸려면 steps[{id,lines}] 를 준다)."), warnings: fixed.stuck.map((s) => `조사할 자리를 못 찾았다: ${s}`), missingArt: [], calls: [] };
     }
