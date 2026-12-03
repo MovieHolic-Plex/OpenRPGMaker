@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.521.0 — 2026-12-03
+
+### 주요 변경
+
+- **event-editor,player** — support field object graphics & redesign event graphic picker UI (#5749) (`b4950d5`)
+
+### 기능
+
+- **event-editor,player** — support field object graphics & redesign event graphic picker UI (#5749) (`b4950d5`)
+
 ## 0.520.2 — 2026-12-03
 
 ### 주요 변경
