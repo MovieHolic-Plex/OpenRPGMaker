@@ -18,8 +18,7 @@ import { placeLayoutProblems } from "../place/builders/placeLayout";
 import { V2Session } from "../turn/session";
 import { placeFixVerbs } from "./placeFix";
 import { repairCapOf } from "../turn/session";
-import { stageOpensBattle } from "../story/stageBattle";
-import { findingKey, findingLine, tagged, type Finding } from "./finding";
+import { findingBody, findingKey, findingLine, tagged, type Finding } from "./finding";
 import { findingEn, refNames, type RefNames } from "./findingEn";
 import { endsAtMvp } from "./blueprintScale";
 import { jsonEqual } from "@/util/structuralJson";
@@ -82,7 +81,7 @@ function gameFindings(before: Project, after: Project, task: string, writes?: St
  */
 export function v2BaselineGameKeys(project: Project, task: string): Set<string> {
   const baselineGame = gameFindings(project, project, task).filter(
-    (f) => !(f.judge === "game" && /^\[게임 검사 [^\]]+\] 요청(?:에|은)(?=\s)/u.test(f.ko)),
+    (f) => !(f.requestScoped === true || (f.judge === "game" && (findingBody(f).startsWith("요청에 ") || findingBody(f).startsWith("요청은 ")))),
   );
   return new Set([...baselineGame, ...autoPlayFindings(project, task)].map(textKey));
 }
@@ -93,24 +92,9 @@ function autoPlayFindings(project: Project, task: string): readonly Finding[] {
   try { return playProblems(project); } catch { return []; }
 }
 
-/**
- * 연출 비평가는 지도 틀만 본다 — 전투 화면은 그 틀에 없다. 컷신(또는 그 사람)이 지금 전투를 연다면 «싸움이 안 보인다»류 지적은 지난 일이다
- * (2026-10-30 omo-loop-1030b terra boss-room r1·r3: 컷신에 전투를 patch_event_page 로 붙이고 run_scene_test 로 전투 진입까지 확인했는데,
- * 붙이기 전에 받은 연출 비평 «요청한 싸움은 보이지 않는다»가 관문 항목으로 남아 두 판 모두 막힘으로 끝났다).
- */
-const FIGHT_WORD = /싸움|싸우|전투|결투|battle|fight/iu;
-
-function withoutStaleFightCritique(project: Project, session: V2Session, open: ReturnType<V2Session["unresolved"]>): ReturnType<V2Session["unresolved"]> {
-  return open.map((o) => {
-    const st = o.name.includes("컷신(") ? session.stages.get(o.mapId) : undefined;
-    if (!st || !stageOpensBattle(project, o.mapId, st.eventIds)) return o;
-    return { ...o, problems: o.problems.filter((p) => !(p.startsWith("[연출 비평]") && FIGHT_WORD.test(p))) };
-  }).filter((o) => o.problems.length);
-}
-
 export function v2GateProblems(session: V2Session, env?: PiAssistantV2Env): { problems: V2GateProblem[]; leftovers: string[]; missing: string[] } {
   if (session.questions.length) return { problems: [], leftovers: [], missing: [] };
-  const open = env ? withoutStaleFightCritique(env.ctx.project, session, session.unresolved()) : session.unresolved();
+  const open = session.unresolved();
   const missing = [...session.missingArt];
   const fixable = open.filter((o) => o.rounds < o.cap);
   // 게임 내용 검사(날씨·엔딩·상태·물건 고르기·깃발·부작용) — 요청 낱말과 실제로 바뀐 이벤트를 맞댄다.

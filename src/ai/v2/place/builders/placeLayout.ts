@@ -42,6 +42,7 @@ export const LAYOUT_CRITIQUE_ROUNDS = 2;
 export const LAYOUT_REPAIRS = 3;
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
+const stripRejectedPrefix = (s: string): string => { const idx = s.indexOf("Rejected:"); return idx >= 0 ? s.slice(idx + 9).trimStart() : s; };
 export const hasDungeonLayout = (spec: PlaceSpec): boolean => isObj(spec.dungeonLayout) && Array.isArray((spec.dungeonLayout as BboxDungeonLayout).rooms) && (spec.dungeonLayout as BboxDungeonLayout).rooms!.length >= 2;
 export const hasVillageLayout = (spec: PlaceSpec): boolean => isObj(spec.villageLayout) && (((spec.villageLayout as BboxVillageLayout).roads as unknown[] | undefined)?.length ?? 0) + (((spec.villageLayout as BboxVillageLayout).buildings as unknown[] | undefined)?.length ?? 0) > 0;
 /** 칸 배치 던전을 받는 명세(type dungeon — 동굴은 옛 빌더). */
@@ -91,7 +92,7 @@ function buildDungeon(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): P
   if (previous) for (const id of previous.result.mapIds.slice(1)) if (run.ctx.project.maps[id]) run.call("remove_map", { mapId: id });
   const laid = run.call("lay_dungeon_layout", { layout: L, name: spec.name, ...(mapId ? { mapId } : {}), ...(gate ? { entrance: gate } : {}) });
   if (!laid.ok) {
-    const errors = [String(laid.summary ?? "").replace(/^.*?Rejected:\s*/su, "")];
+    const errors = [stripRejectedPrefix(String(laid.summary ?? ""))];
     return { ok: false, mapIds: [], summary: `Rejected: ${errors.length} problem(s) in dungeonLayout`, warnings: errors, missingArt: [], calls: run.calls.slice(firstCall), state: { bbox: "dungeon", rejected: errors } };
   }
   const data = (laid.data ?? {}) as { mapId: string; entrance: { x: number; y: number }; entryStair: { x: number; y: number; front: { x: number; y: number } }; enemies: { x: number; y: number }[]; chests: { x: number; y: number }[]; boss: { x: number; y: number } | null; anchors: Record<string, unknown>; rooms: unknown[] };
@@ -177,7 +178,7 @@ function buildVillage(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): P
   if (!pre.ok) return { ok: false, mapIds: [], summary: `Rejected: ${pre.errors.length} problem(s) in villageLayout`, warnings: pre.errors, missingArt: [], calls: [], state: { bbox: "village", rejected: pre.errors, terrain: T } };
   const laid = run.call("lay_village_layout", { layout: spec.villageLayout, terrain: T, name: spec.name, ...(mapId ? { mapId } : {}) });
   if (!laid.ok) {
-    const errors = [String(laid.summary ?? "").replace(/^.*?Rejected:\s*/su, "")];
+    const errors = [stripRejectedPrefix(String(laid.summary ?? ""))];
     return { ok: false, mapIds: [], summary: `Rejected: ${errors.length} problem(s) in villageLayout`, warnings: errors, missingArt: [], calls: run.calls.slice(firstCall), state: { bbox: "village", rejected: errors, terrain: T } };
   }
   const data = (laid.data ?? {}) as { mapId: string; entrance: { x: number; y: number } | null; stats: Record<string, number> };
@@ -496,7 +497,7 @@ export function placeLayoutProblems(project: Project, session: object, fixable: 
       const evAt = (x: number, y: number, re: RegExp) => map.events.some((e) => re.test(e.id) && Math.abs(e.x - x) + Math.abs(e.y - y) <= 2);
       const missing: string[] = [];
       if (d.boss && !evAt(d.boss.x, d.boss.y, /_boss$/)) missing.push(`boss at (${d.boss.x},${d.boss.y})`);
-      for (const c of d.chests ?? []) if (!map.events.some((e) => /chest/.test(e.id) && e.x === c.x && e.y === c.y)) missing.push(`chest at (${c.x},${c.y})`);
+      for (const c of d.chests ?? []) if (!map.events.some((e) => e.id.includes("chest") && e.x === c.x && e.y === c.y)) missing.push(`chest at (${c.x},${c.y})`);
       const foes = map.events.filter((e) => /_v2foe\d/.test(e.id)).length;
       if (foes < (d.enemies ?? []).length) missing.push(`${(d.enemies ?? []).length - foes} enemy(ies)`);
       if (missing.length) add("items", `layout items missing on the map: ${missing.slice(0, 6).join(", ")} — move them to free walkable cells in your layout and re-lay with edit_place set.${field}.`);

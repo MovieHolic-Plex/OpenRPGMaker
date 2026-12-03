@@ -30,26 +30,27 @@ const JP_COMMON_REGIONS: readonly string[] = ["rail_crossing_neighborhood", "aba
 const OLD_STREET_SHOPS: ReadonlySet<string> = new Set(["konbini", "izakaya", "ramen", "cafe", "sento", "bento", "machiya", "apartment", "office", "garage"]);
 
 /** 계획에서 확인할 수 있는 거리 소품 id — spec.features 에 그대로 쓴다. 계획의 찍기 id 또는 공원 구획으로 확인한다. */
+const hasId = (p: PlanView, ...needles: string[]): boolean => p.ids.some((id) => needles.some((n) => id.includes(n)));
 export const JP_STREET_PROPS: Readonly<Record<string, readonly [string, (plan: PlanView) => boolean]>> = {
-  vending: ["자판기", (p) => p.ids.some((id) => /vending/.test(id))],
+  vending: ["자판기", (p) => hasId(p, "vending")],
   park: ["공원", (p) => p.parks > 0],
-  crosswalk: ["횡단보도", (p) => p.ids.some((id) => /crosswalk/.test(id))],
-  signal: ["신호등", (p) => p.ids.some((id) => /signal/.test(id))],
-  "bus-stop": ["버스 정류장", (p) => p.ids.some((id) => /bus-stop/.test(id))],
-  "post-box": ["우체통", (p) => p.ids.some((id) => /post-?box/.test(id))],
-  river: ["하천", (p) => p.ids.some((id) => /jp-river/.test(id))],
-  bridge: ["다리", (p) => p.ids.some((id) => /bridge/.test(id))],
-  bench: ["벤치", (p) => p.ids.some((id) => /bench/.test(id))],
-  sakura: ["벚나무", (p) => p.ids.some((id) => /sakura/.test(id))],
-  bicycle: ["자전거", (p) => p.ids.some((id) => /bike/.test(id))],
-  car: ["자동차", (p) => p.ids.some((id) => /car-|parking|coin/.test(id))],
-  lamp: ["가로등", (p) => p.ids.some((id) => /lamp|lantern-post/.test(id))],
-  "street-trees": ["가로수", (p) => p.ids.some((id) => /tree-/.test(id))],
-  nobori: ["노보리", (p) => p.ids.some((id) => /nobori|street-flag/.test(id))],
-  supermarket: ["슈퍼마켓 건물", (p) => p.ids.some((id) => /supermarket/.test(id))],
-  clinic: ["의원 건물", (p) => p.ids.some((id) => /clinic/.test(id))],
-  "post-office": ["우체국 건물", (p) => p.ids.some((id) => /post-office/.test(id))],
-  mansion: ["맨션", (p) => p.ids.some((id) => /mansion/.test(id))],
+  crosswalk: ["횡단보도", (p) => hasId(p, "crosswalk")],
+  signal: ["신호등", (p) => hasId(p, "signal")],
+  "bus-stop": ["버스 정류장", (p) => hasId(p, "bus-stop")],
+  "post-box": ["우체통", (p) => hasId(p, "post-box", "postbox")],
+  river: ["하천", (p) => hasId(p, "jp-river")],
+  bridge: ["다리", (p) => hasId(p, "bridge")],
+  bench: ["벤치", (p) => hasId(p, "bench")],
+  sakura: ["벚나무", (p) => hasId(p, "sakura")],
+  bicycle: ["자전거", (p) => hasId(p, "bike")],
+  car: ["자동차", (p) => hasId(p, "car-", "parking", "coin")],
+  lamp: ["가로등", (p) => hasId(p, "lamp", "lantern-post")],
+  "street-trees": ["가로수", (p) => hasId(p, "tree-")],
+  nobori: ["노보리", (p) => hasId(p, "nobori", "street-flag")],
+  supermarket: ["슈퍼마켓 건물", (p) => hasId(p, "supermarket")],
+  clinic: ["의원 건물", (p) => hasId(p, "clinic")],
+  "post-office": ["우체국 건물", (p) => hasId(p, "post-office")],
+  mansion: ["맨션", (p) => hasId(p, "mansion")],
 };
 /** 주택가 짜임이 아닌 거리에도 집을 섞어 달라는 feature id. */
 const HOUSES_FEATURE = "houses";
@@ -61,7 +62,8 @@ const ASKABLE_KITS = NEW_BUILDING_KITS.filter((b) => b.cat !== "sacred" && b.cat
 // 소품 id 와 같은 꼬리(clinic · mansion)는 거리에서 소품으로 읽는다(소품 확인이 그 건물을 찾는다) — 카드의 꼬리 줄에서 뺀다.
 const KIT_TAILS: readonly string[] = ASKABLE_KITS.map((b) => b.id.slice("jp-bldg-f-".length)).filter((tail) => !Object.hasOwn(JP_STREET_PROPS, tail));
 const KIT_TAILS_LINE = KIT_TAILS.join(" ");
-const SHOP_HINT_TAILS = KIT_TAILS.filter((tail) => /^(furuhon|kissa|kusuri|ramen|pan|izakaya|sushi|hana|tokoya|sentaku|konbini|office)$/u.test(tail)).join("·");
+const SHOP_HINT_SET = new Set(["furuhon", "kissa", "kusuri", "ramen", "pan", "izakaya", "sushi", "hana", "tokoya", "sentaku", "konbini", "office"]);
+const SHOP_HINT_TAILS = KIT_TAILS.filter((tail) => SHOP_HINT_SET.has(tail)).join("·");
 /** 가게 feature → 키트 id: 키트 id 그대로(kit:jp_city/ 앞붙임 허용, 옛 가족 키트도) 또는 새 가족 꼬리(«ramen» → jp-bldg-f-ramen). 이름·별칭으로 찾지 않는다. */
 export function jpKitForFeature(feature: string): string | undefined {
   const w = feature.trim().toLowerCase().replace(/^kit:jp_city\//u, "");
@@ -119,7 +121,11 @@ function planView(mapId: string, w: number, h: number, seed: number, style: JpSt
     // 새 거리 조각(jp-st-*)은 이름이 다르다 — 확인 규칙이 읽는 낱말로 옮겨 적는다(자판기·횡단보도·정류장·하천·다리·주차).
     if (sp.fable) {
       const st = sids.filter((id) => id.includes("/jp-st-")).map((id) => id.split("/jp-st-")[1]!.split("--")[0]!);
-      for (const [re, word] of [[/^vend-/, "vending"], [/^mark-zebra/, "crosswalk"], [/^busstop/, "bus-stop"], [/^(paymachine|sign-p)$/, "parking"], [/^bridge-/, "bridge"]] as const) if (st.some((n) => re.test(n))) sids.push(word);
+      if (st.some((n) => n.startsWith("vend-"))) sids.push("vending");
+      if (st.some((n) => n.startsWith("mark-zebra"))) sids.push("crosswalk");
+      if (st.some((n) => n.startsWith("busstop"))) sids.push("bus-stop");
+      if (st.some((n) => n === "paymachine" || n === "sign-p")) sids.push("parking");
+      if (st.some((n) => n.startsWith("bridge-"))) sids.push("bridge");
       if (sp.fable.gfam.includes(GROUND_FAMILIES.indexOf("water"))) sids.push("jp-river");
     }
     return { ids: sids, parks: sp.pieces.filter((u) => u === "park").length };

@@ -15,39 +15,14 @@ import { unreachableEvents } from "../judge/eventReach";
 import { PERSON_SPOT_BAD, personSpotContext, personSpotCost } from "../place/personSpot";
 import type { BuildRun } from "../shared/types";
 
-/** 물건 낱말 → 탁상 물건(goods) 후보, 바닥 소품(objects) 후보. 앞이 먼저. */
-const THINGS: readonly [RegExp, readonly string[], readonly string[]][] = [
-  [/일기|diary|journal|수첩|노트|notebook/iu, ["openbook", "book"], ["diary stand", "book pile"]],
-  [/마도서|마법서|spell ?book|grimoire/iu, ["openbook", "bookb"], ["spellbook stand", "floating book", "book pile"]],
-  [/책|book|서적|장부|ledger/iu, ["book", "bookstack", "openbook"], ["book pile"]],
-  [/편지|letter|쪽지|메모|memo|note|서류|문서|기록|record|paper|사진|photo|유서|계약서|신문|newspaper|전단/iu, ["papers", "openbook"], ["book pile"]],
-  [/두루마리|scroll|지도|\bmap\b|설계도|도면/iu, ["scroll"], ["scroll pile"]],
-  [/열쇠|key/iu, ["keys"], []],
-  [/물약|약병|potion|약|bottle|병\b/iu, ["potion", "bottle", "vial"], []],
-  [/촛대|양초|candle/iu, ["candlestick", "candle"], []],
-  [/보석|브로치|반지|목걸이|gem|jewel|ring|brooch|necklace/iu, ["gem", "gemr"], []],
-  [/동전|금화|coin|돈/iu, ["coins"], []],
-  [/작은 ?상자|보석함|함\b|box|casket/iu, ["sealbox", "box"], []],
-  // 「비밀번호 입력」「자물쇠」처럼 이름이 물건이 아닌 번호 자물쇠 단계 — 문맥 낱말(examineSpot.examineHint)로 금고를 세운다(2026-10-29 flash).
-  [/금고|자물쇠|비밀번호|암호|safe|lock|password|code/iu, ["cashbox", "sealbox"], ["safe", "royal chest"]],
-  [/상자|궤짝|chest|crate/iu, ["sealbox", "box"], ["chest", "sea chest", "crate"]],
-  [/찻잔|잔\b|컵|cup|mug/iu, ["cup", "mug"], []],
-  // 추리 단서(2026-10-29 vm mystery 「젖은 장화 자국 위치를 못 찾았다」) — 바닥 자국은 물웅덩이, 천·단추는 옷감, 장물·돈주머니는 자루.
-  [/장화|발자국|자국|진흙|흙탕|물기|젖은|footprint|mud|boot/iu, [], ["drip puddle", "straw pile"]],
-  [/천\s*조각|옷감|헝겊|단추|소매|cloth|button|fabric/iu, ["clothfold", "spools", "yarn"], ["luggage trunk"]],
-  [/장물|돈주머니|금주머니|주머니|보물|금시계|시계|pouch|loot/iu, ["coins", "gem"], ["loot sacks", "coin pile"]],
-  [/증거품|증거|단서|흔적|evidence|clue/iu, ["sealbox", "papers"], ["luggage trunk", "chest"]],
-  [/깃펜|펜\b|quill|잉크|ink/iu, ["quill", "inkwell"], []],
-];
-
-/** 윗면 그림 칸 타일(책상·탁자·카운터·협탁의 윗면) — 빌더의 surfaceCells 와 같은 눈. */
+/** 윗면 그림 칸 타일(표면 메타데이터 o.surface 기준). */
 const surfaceCache = new WeakMap<HandInteriorSpec, Set<number>>();
 function surfaceTiles(spec: HandInteriorSpec): Set<number> {
   const hit = surfaceCache.get(spec);
   if (hit) return hit;
   const out = new Set<number>();
   for (const [id, o] of Object.entries(spec.objects)) {
-    if (!(o.surface || /counter|table|desk|booth|zashiki|kotatsu|chabudai|reception|teller/iu.test(id))) continue;
+    if (!o.surface) continue;
     const row = surfaceRowOf(id, o as { surfaceRow?: number });
     for (const [, dy, tile] of o.cells) if (row !== undefined ? dy === row : dy >= 0 && dy < Math.max(1, o.h)) out.add(tile);
   }
@@ -69,13 +44,12 @@ function isTransparent(graphic: unknown): boolean {
 
 /** 칩 그림 사물(문·상자·철창…)인가 — 사람 칩이 아니라 Object 시트. */
 function isObjectSheetGraphic(graphic: unknown): boolean {
-  const id = String((graphic as { sprite?: { id?: string } } | undefined)?.sprite?.id ?? "");
-  return /charset_object|_object\d|objects?$/iu.test(id);
+  const id = String((graphic as { sprite?: { id?: string } } | undefined)?.sprite?.id ?? "").toLowerCase();
+  return id.includes("charset_object") || id.includes("_object") || id.endsWith("object") || id.endsWith("objects");
 }
 
 /**
- * 조사 이벤트 하나의 물건을 보이게 한다. 바꾼 것을 한 줄로 돌려준다(안 바꿨으면 undefined).
- * 손 도트 실내 칩셋이 아니거나, 이벤트가 이미 보이는 그림(칩)을 가졌거나, 이름이 아는 물건이 아니면 아무것도 안 한다.
+ * 조사 이벤트 하나의 물건을 보이게 한다. hint 또는 이벤트 이름이 spec.goods / spec.objects 의 명시적 ID 와 일치할 때만 적용한다.
  */
 export function showExaminedThing(run: BuildRun, mapId: string, eventId: string, hint = ""): string | undefined {
   const map0 = run.ctx.project.maps[mapId];
@@ -85,12 +59,14 @@ export function showExaminedThing(run: BuildRun, mapId: string, eventId: string,
   if (!spec) return undefined;
   if (!(ev0.pages ?? []).every((p) => isTransparent(p.graphic))) return undefined;
   const name = ev0.name ?? "";
-  // 이름에 물건이 없으면(「조사 시작」) 문맥 낱말(단계 역할·대사 — examineSpot.examineHint)로 고른다.
-  const thing = THINGS.find(([re]) => re.test(name)) ?? (hint ? THINGS.find(([re]) => re.test(hint)) : undefined);
-  if (!thing) return undefined;
-  // 이미 그 물건 그림 위·앞에 섰다(금고 위의 금고 이벤트) — 그대로.
+  const keys = [hint, name].map((s) => s.trim().toLowerCase()).filter(Boolean);
+  const goodsKey = keys.find((k) => spec.goods[k] !== undefined);
+  const objectKey = keys.find((k) => spec.objects[k] !== undefined);
+  if (!goodsKey && !objectKey) return undefined;
+  // 이미 그 물건 그림 위·앞에 섰다 — 그대로.
   if (objectEventFit(run.ctx.project, map0, ev0)?.ok) return undefined;
-  const goods = thing[1].map((g) => [g, spec.goods[g]] as const).find(([, t]) => t !== undefined);
+  const goods: readonly [string, number] | undefined = goodsKey ? [goodsKey, spec.goods[goodsKey]!] : undefined;
+  const objectIds: readonly string[] = objectKey ? [objectKey] : [];
   const surfaces = surfaceTiles(spec);
   // 책상 윗면에 다른 탁상 물건(지구의·촛대)이 이미 있으면 바꿔 얹는다 — 「일기장」 자리에 지구의가 있으면 그 칸을 조사할 까닭이 안 보인다.
   const goodsTiles = new Set(Object.values(spec.goods));
@@ -141,7 +117,7 @@ export function showExaminedThing(run: BuildRun, mapId: string, eventId: string,
     ev = run.ctx.project.maps[mapId]!.events.find((e) => e.id === eventId)!;
   }
   const before = access(run.ctx.project, mapId);
-  for (const id of thing[2]) {
+  for (const id of objectIds) {
     const o = spec.objects[id];
     const kitId = o && o.w === 1 ? handObjectKitId(run.ctx.project, map.tilesetId, id) : undefined;
     if (!o || !kitId) continue;

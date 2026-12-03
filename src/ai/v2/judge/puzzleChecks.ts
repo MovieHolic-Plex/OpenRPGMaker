@@ -211,8 +211,19 @@ export function placeholderTexts(project: Project, changedIds?: ReadonlySet<stri
   }
   if (includeSystem) {
     const opening = obj(project.system.opening);
-    const lines = JSON.stringify(opening ?? {}).match(/"(?:narration|text|caption|title|subtitle)":"((?:[^"\\]|\\.)*)"/gu) ?? [];
-    const hit = lines.find((l) => /@(?:player|this)\b|\{\{|\{(?:name|player|hero|이름)\}|\\\\n|TODO/u.test(l));
+    const TEXT_KEYS = new Set(["narration", "text", "caption", "title", "subtitle"]);
+    const lines: string[] = [];
+    const collectOpening = (node: unknown): void => {
+      if (Array.isArray(node)) { node.forEach(collectOpening); return; }
+      const o = obj(node);
+      if (!o) return;
+      for (const [k, v] of Object.entries(o)) {
+        if (TEXT_KEYS.has(k) && typeof v === "string") lines.push(v);
+        else if (v && typeof v === "object") collectOpening(v);
+      }
+    };
+    collectOpening(opening);
+    const hit = lines.find((l) => BAD.test(l));
     if (hit) out.push(`오프닝: ${hit.slice(0, 60)}`);
     for (const ending of project.endings ?? []) {
       const pres = obj((ending as unknown as Obj).presentation);
@@ -223,21 +234,9 @@ export function placeholderTexts(project: Project, changedIds?: ReadonlySet<stri
   return out;
 }
 
-/** 동료로 따라오는데 파티에 없다(J14): 배우 없이 그림만 따라오는 addFollower 인데 이야기는 「합류」라고 한다. */
-export function unjoinedFollowers(project: Project, changedIds: ReadonlySet<string>, task: string): string[] {
-  const JOIN = /합류|동료|파티에|함께\s*(가|간|싸우|다니|나가)|데려(가|간)|같이\s*(가|다니|나가)|따라(와|오|가)|손을\s*잡|join/iu;
-  const out: string[] = [];
-  for (const map of Object.values(project.maps)) for (const ev of map.events ?? []) {
-    if (!changedIds.has(ev.id)) continue;
-    let follower: Obj | undefined, joinsParty = false, says = false;
-    for (const page of (ev.pages ?? []) as unknown as Obj[]) walk(page.commands, (cmd) => {
-      if (cmd.kind === "addFollower" && !cmd.actorId) follower ??= cmd;
-      if (cmd.kind === "changeParty" && cmd.action === "add") joinsParty = true;
-      if (cmd.kind === "text" && JOIN.test(String(cmd.body ?? ""))) says = true;
-    });
-    if (follower && !joinsParty && (says || JOIN.test(task))) out.push(`「${ev.name || ev.id}」(${ev.id}) 의 ${String(follower.name ?? "동료")}`);
-  }
-  return out;
+/** 자연어 대사·요청 키워드로 파티 합류 의도를 추측하는 휴리스틱을 제거했다. */
+export function unjoinedFollowers(_project: Project, _changedIds: ReadonlySet<string>, _task: string): string[] {
+  return [];
 }
 
 /**

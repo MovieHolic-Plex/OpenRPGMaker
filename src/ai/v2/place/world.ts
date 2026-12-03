@@ -33,8 +33,23 @@ import type { PlaceSpec } from "../shared/types";
 import { WASTELAND_WORDS, BEODEUL_WORDS, FANTASY_WORDS, JOSEON_WORLD_WORDS, fitsAnyWorld } from "../request/genre";
 import { MVP_PLACES } from "../judge/blueprintScale";
 
-const WIZARDING_WORLD_WORDS = /호그와트|호그스미드|마법\s*학교|마법학교|마법\s*학원|마법\s*수업|마법약\s*(?:교실|수업)|퀴디치|\b(?:wizarding|hogwarts|hogsmeade|quidditch|magic\s*school|wizard\s*academy)\b/iu;
-const GOTHIC_WORLD_WORDS = /고딕|흉가|폐성|공동묘지|납골당|악마성|흡혈귀|뱀파이어|드라큘라|\b(?:gothic|castlevania|vampire|dracula|haunted\s*manor)\b|(?:호러|공포|괴담|유령)\s*저택|저택\s*(?:호러|공포|괴담)/iu;
+const matchesExplicitWorldId = (text: string, id: string): boolean => {
+  const low = text.trim().toLowerCase();
+  return low === id || low.includes(id);
+};
+
+export interface DoorMatcher {
+  readonly kits: readonly string[];
+  test(kit: string): boolean;
+}
+
+const doorKits = (...kits: readonly string[]): DoorMatcher => ({
+  kits,
+  test: (kit: string) => {
+    const low = kit.trim().toLowerCase();
+    return low.length > 0 && kits.some((k) => low === k || low.includes(k));
+  },
+});
 
 /** 구성기 호출 하나로 짓는 종류 — 맵 크기는 구성기가 받는 크기(실내는 방 크기 그대로). */
 interface ComposedKind {
@@ -62,8 +77,8 @@ export interface WorldKind {
   readonly danger?: true;
   /** 실내 종류: 이름 없는 «누구의 집» 요청이 받는 살림집(make_place) — 없으면 가장 작은 방. 가게 앞채(마치야)가 농가보다 한 줄 작아 촌장 집이 가게가 되지 않게. */
   readonly home?: true;
-  /** 실내 종류: 이 방으로 들어가는 문이 어느 집 문인가(구성기가 돌려주는 집 키트·이름에 맞춘다) — 얼음 동굴 방은 얼음 동굴 입구, 묘실은 피라미드 입구. */
-  readonly door?: RegExp;
+  /** 실내 종류: 이 방으로 들어가는 문이 어느 집 문인가(구성기가 돌려주는 집 키트 id 에 맞춘다). */
+  readonly door?: DoorMatcher;
   /**
    * 실내 종류: 땅 밑에 있는 방이다 — 바깥 맵에서는 내려가는 길(해치·바닥 계단: 땅에 얹는 …-down 계단 키트, place/stairLinks.stampWayDown)로 들어간다.
    * 그 칩셋에 그런 키트가 없으면 예전처럼 door 의 건물 문. 장소 이름의 «지하» 를 읽지 않으려고 종류에 적는다.
@@ -111,8 +126,8 @@ export interface WorldSetting {
 
 const out = (id: string, ko: string, about: string, size: readonly [number, number], flags: { danger?: true; value?: string } = {}): WorldKind =>
   ({ id, ko, about, ...(flags.danger ? { danger: true as const } : {}), compose: { value: flags.value ?? id, size } });
-const room = (id: string, ko: string, about: string, size: readonly [number, number], door: RegExp, flags: { danger?: true; home?: true; below?: true; value?: string; tool?: string } = {}): WorldKind =>
-  ({ id, ko, about, indoor: true, door, ...(flags.danger ? { danger: true as const } : {}), ...(flags.home ? { home: true as const } : {}), ...(flags.below ? { below: true as const } : {}), compose: { value: flags.value ?? id, size, ...(flags.tool ? { tool: flags.tool } : {}) } });
+const room = (id: string, ko: string, about: string, size: readonly [number, number], door: readonly string[], flags: { danger?: true; home?: true; below?: true; value?: string; tool?: string } = {}): WorldKind =>
+  ({ id, ko, about, indoor: true, door: doorKits(...door), ...(flags.danger ? { danger: true as const } : {}), ...(flags.home ? { home: true as const } : {}), ...(flags.below ? { below: true as const } : {}), compose: { value: flags.value ?? id, size, ...(flags.tool ? { tool: flags.tool } : {}) } });
 const classic = (id: string, ko: string, about: string, spec: WorldKind["spec"], flags: { indoor?: true; danger?: true; building?: BuildingNeed } = {}): WorldKind => ({ id, ko, about, ...flags, spec });
 
 /** 세계 표. 방 크기는 구성기가 짜는 크기 그대로(100칸 미만 방은 세는 맵이 못 되어 싣지 않는다: 사우나 11×9·사막 가게 10×8). 찻집은 13×9 에서만 짜진다(12×9 는 문에서 안 닿는 바닥이 남는다 — scripts/qa/assistant-v2/worldProbe.mts 로 잰다). */
@@ -149,10 +164,10 @@ export const WORLDS: readonly WorldSetting[] = [
       out("market", "겨울 장터", "winter market square with stalls", [42, 32]),
       out("lake", "얼어붙은 호수", "frozen lake with ice-fishing holes and huts", [42, 32]),
       out("ice-cliff", "얼음 절벽", "snowy cliff with the mouth of an ice cave", [38, 30], { value: "cave", danger: true }),
-      room("cabin", "통나무 오두막", "one-room log cabin", [12, 10], /cabin|오두막/u),
-      room("longhall", "회관", "chieftain's long hall with a hearth", [20, 12], /meadhall|citadel|회관|대연회장|요새관/u),
-      room("tavern", "선술집", "mead tavern", [16, 12], /meadhall|smokehouse|훈제막/u),
-      room("ice-cave", "얼음 동굴", "inside of the ice cave", [18, 12], /ice-cave|얼음 동굴/u, { danger: true }),
+      room("cabin", "통나무 오두막", "one-room log cabin", [12, 10], ["cabin"]),
+      room("longhall", "회관", "chieftain's long hall with a hearth", [20, 12], ["meadhall", "citadel"]),
+      room("tavern", "선술집", "mead tavern", [16, 12], ["meadhall", "smokehouse"]),
+      room("ice-cave", "얼음 동굴", "inside of the ice cave", [18, 12], ["ice-cave"], { danger: true }),
     ],
   },
   {
@@ -166,11 +181,11 @@ export const WORLDS: readonly WorldSetting[] = [
       out("caravanserai", "대상 숙소", "walled caravan inn yard", [40, 34]),
       out("palace", "궁전", "palace grounds with gardens", [48, 40]),
       out("pyramid", "피라미드 유적", "pyramid ruins in the dunes", [48, 38], { danger: true }),
-      room("teahouse", "찻집", "tea house", [13, 9], /shop|가게|회당/u, { tool: "compose_desert_east_room" }),
-      room("inn", "여관", "inn room", [12, 9], /-2f|2층|adobe-5/u, { tool: "compose_desert_east_room" }),
-      room("hammam", "목욕탕", "bath house", [12, 10], /dome|돔/u, { tool: "compose_desert_east_room" }),
-      room("throne-hall", "알현실", "palace audience hall", [16, 13], /palace|궁전/u, { value: "palace_hall", tool: "compose_desert_east_room" }),
-      room("tomb", "묘실", "burial chamber inside the pyramid", [13, 16], /pyramid|피라미드/u, { tool: "compose_desert_east_room", danger: true }),
+      room("teahouse", "찻집", "tea house", [13, 9], ["shop"], { tool: "compose_desert_east_room" }),
+      room("inn", "여관", "inn room", [12, 9], ["-2f", "adobe-5"], { tool: "compose_desert_east_room" }),
+      room("hammam", "목욕탕", "bath house", [12, 10], ["dome"], { tool: "compose_desert_east_room" }),
+      room("throne-hall", "알현실", "palace audience hall", [16, 13], ["palace"], { value: "palace_hall", tool: "compose_desert_east_room" }),
+      room("tomb", "묘실", "burial chamber inside the pyramid", [13, 16], ["pyramid"], { tool: "compose_desert_east_room", danger: true }),
     ],
   },
   {
@@ -184,10 +199,10 @@ export const WORLDS: readonly WorldSetting[] = [
       out("field", "들판", "open coastal grassland: a sand road from edge to edge, a lone hut with a garden, a rest spot, groves", [48, 34]),
       out("fort", "요새", "stone fort with cannons", [48, 40], { danger: true }),
       out("wreck", "난파선 암초", "shipwreck on a reef", [46, 36], { danger: true }),
-      room("ship", "해적선", "deck of a pirate ship", [30, 22], /harbor-office|warehouse|항만|부두/u),
-      room("tavern", "해적 술집", "tavern interior", [26, 20], /tavern|술집/u),
-      room("hut", "오두막", "beach hut interior", [14, 12], /hut|오두막/u),
-      room("cave", "보물 동굴", "sea cave with treasure", [30, 24], /cave|동굴/u, { danger: true }),
+      room("ship", "해적선", "deck of a pirate ship", [30, 22], ["harbor-office", "warehouse"]),
+      room("tavern", "해적 술집", "tavern interior", [26, 20], ["tavern"]),
+      room("hut", "오두막", "beach hut interior", [14, 12], ["hut"]),
+      room("cave", "보물 동굴", "sea cave with treasure", [30, 24], ["cave"], { danger: true }),
     ],
   },
   {
@@ -199,10 +214,10 @@ export const WORLDS: readonly WorldSetting[] = [
       out("dock", "비공정 부두", "airship dock", [52, 30]),
       out("archipelago", "섬 사슬", "chain of small islands and bridges", [54, 42]),
       out("shrine", "신전 섬", "shrine island", [46, 40], { danger: true }),
-      room("cottage", "오두막", "cottage interior", [11, 11], /cottage|지붕/u, { value: "room-cottage" }),
-      room("cabin", "비공정 선실", "airship cabin", [11, 10], /dockhouse|lighthouse|부두|등대/u, { value: "room-cabin" }),
-      room("observatory", "천문대", "observatory room", [13, 12], /observatory|천문대/u, { value: "room-observatory" }),
-      room("shrine-hall", "신전 안", "inner hall of the shrine", [13, 14], /shrine|신전/u, { value: "room-shrine", danger: true }),
+      room("cottage", "오두막", "cottage interior", [11, 11], ["cottage"], { value: "room-cottage" }),
+      room("cabin", "비공정 선실", "airship cabin", [11, 10], ["dockhouse", "lighthouse"], { value: "room-cabin" }),
+      room("observatory", "천문대", "observatory room", [13, 12], ["observatory"], { value: "room-observatory" }),
+      room("shrine-hall", "신전 안", "inner hall of the shrine", [13, 14], ["shrine"], { value: "room-shrine", danger: true }),
     ],
   },
   {
@@ -213,13 +228,13 @@ export const WORLDS: readonly WorldSetting[] = [
       out("street", "증기 도시 거리", "brick street of 40 modular Victorian buildings, shops and clocktower", [52, 40]),
       out("industrial", "공장 지대", "factory district with boiler houses, steam trains and foundry chimneys", [54, 46], { danger: true }),
       out("dock", "운하·비공정 부두", "canal dock, mooring spire and brass airship moorings", [50, 38]),
-      room("inn", "여관 안", "Victorian inn lobby and guest suite", [13, 16], /inn|hotel|house|여관|호텔|연립/u, { value: "sp-inn", tool: ROOM_PROGRAM_TOOL, home: true }),
-      room("tavern", "선술집 안", "brass taproom and velvet snug lounge", [14, 16], /tavern|pub|bakery|선술집|펍|제과/u, { value: "sp-tavern", tool: ROOM_PROGRAM_TOOL }),
-      room("workshop", "시계태엽 공방 안", "clockwork inventor workshop and blueprint study", [13, 15], /workshop|gears|forge|clock|공방|태엽|대장간|시계탑/u, { value: "sp-workshop", tool: ROOM_PROGRAM_TOOL }),
-      room("lab", "전류·연금 연구실 안", "voltaic tesla laboratory and alchemical chamber", [13, 15], /apoth|lab|conservatory|observatory|약방|연구|온실|천문/u, { value: "sp-lab", tool: ROOM_PROGRAM_TOOL }),
-      room("boiler-room", "지하 보일러실 안", "riveted boiler furnace room and coal bunker below the street", [13, 15], /boiler|pump|warehouse|보일러|펌프|창고/u, { value: "sp-boiler-room", tool: ROOM_PROGRAM_TOOL, danger: true, below: true }),
-      room("engine-room", "터빈 기관실 안", "steam turbine hall and pressure valve control room", [14, 15], /factory|station|power|공장|역|발전/u, { value: "sp-engine-room", tool: ROOM_PROGRAM_TOOL, danger: true }),
-      room("airship-cabin", "비공정 함교·선실 안", "brass airship helm bridge and navigation chart cabin", [13, 16], /airship|mooring|dock|비공정|계류|부두/u, { value: "sp-airship-cabin", tool: ROOM_PROGRAM_TOOL }),
+      room("inn", "여관 안", "Victorian inn lobby and guest suite", [13, 16], ["inn", "hotel", "house"], { value: "sp-inn", tool: ROOM_PROGRAM_TOOL, home: true }),
+      room("tavern", "선술집 안", "brass taproom and velvet snug lounge", [14, 16], ["tavern", "pub", "bakery"], { value: "sp-tavern", tool: ROOM_PROGRAM_TOOL }),
+      room("workshop", "시계태엽 공방 안", "clockwork inventor workshop and blueprint study", [13, 15], ["workshop", "gears", "forge", "clock"], { value: "sp-workshop", tool: ROOM_PROGRAM_TOOL }),
+      room("lab", "전류·연금 연구실 안", "voltaic tesla laboratory and alchemical chamber", [13, 15], ["apoth", "lab", "conservatory", "observatory"], { value: "sp-lab", tool: ROOM_PROGRAM_TOOL }),
+      room("boiler-room", "지하 보일러실 안", "riveted boiler furnace room and coal bunker below the street", [13, 15], ["boiler", "pump", "warehouse"], { value: "sp-boiler-room", tool: ROOM_PROGRAM_TOOL, danger: true, below: true }),
+      room("engine-room", "터빈 기관실 안", "steam turbine hall and pressure valve control room", [14, 15], ["factory", "station", "power"], { value: "sp-engine-room", tool: ROOM_PROGRAM_TOOL, danger: true }),
+      room("airship-cabin", "비공정 함교·선실 안", "brass airship helm bridge and navigation chart cabin", [13, 16], ["airship", "mooring", "dock"], { value: "sp-airship-cabin", tool: ROOM_PROGRAM_TOOL }),
     ],
   },
   {
@@ -231,10 +246,10 @@ export const WORLDS: readonly WorldSetting[] = [
       out("fossil", "화석 계곡", "valley of giant fossils", [46, 34]),
       out("swamp", "늪", "swamp of reeds and mud", [44, 34], { danger: true }),
       out("volcano", "화산 기슭", "foot of a volcano with lava", [44, 34], { danger: true }),
-      room("chieftain-hut", "족장 움집", "chieftain's hut", [16, 13], /chief|족장/u),
-      room("shaman-hut", "주술사 움집", "shaman's hut", [13, 11], /tipi|천막/u),
-      room("cave-dwelling", "동굴 거처", "cave home with paintings", [18, 13], /cave-mouth|동굴/u),
-      room("cave-gallery", "벽화 동굴", "deep painted cave", [24, 12], /cave-mouth|동굴/u, { danger: true }),
+      room("chieftain-hut", "족장 움집", "chieftain's hut", [16, 13], ["chief"]),
+      room("shaman-hut", "주술사 움집", "shaman's hut", [13, 11], ["tipi"]),
+      room("cave-dwelling", "동굴 거처", "cave home with paintings", [18, 13], ["cave-mouth"]),
+      room("cave-gallery", "벽화 동굴", "deep painted cave", [24, 12], ["cave-mouth"], { danger: true }),
     ],
   },
   {
@@ -250,12 +265,12 @@ export const WORLDS: readonly WorldSetting[] = [
       out("castle", "성", "castle keep and yard", [44, 38], { danger: true }),
       // 실내 — 방 구성기는 없고 손으로 짠 방 견본의 «방 구성» 여섯(src/assets/sengokuEdoRoomTemplates.json programs)을 방 구성 도구로 짓는다. 없을 때는
       // «촌장 집» 이 «실내 종류 없음» 으로 거절되고 턴이 질문으로 끝났다(2026-11-12 Haiku). 여관 2층(ryokan-2f)은 거리 문이 아니라 계단으로 가는 층이라 싣지 않는다.
-      room("farmhouse", "농가 안", "farmhouse: hearth room and earthen kitchen", [11, 15], /minka|농가/u, { value: "minka", tool: ROOM_PROGRAM_TOOL, home: true }),
-      room("townhouse", "마치야 안", "merchant townhouse: shop front and kitchen", [11, 14], /machiya|마치야|shop|가게|술도가|포목|smithy|대장간/u, { value: "machiya", tool: ROOM_PROGRAM_TOOL }),
-      room("inn", "여관 안", "inn ground floor: guest room, kitchen, bath", [10, 21], /ryokan|여관|onsen|온천/u, { value: "ryokan-1f", tool: ROOM_PROGRAM_TOOL }),
-      room("samurai-house", "무가 저택 안", "samurai residence: tatami rooms, tea room, study", [16, 14], /samurai-house|goten|무가|어전/u, { tool: ROOM_PROGRAM_TOOL }),
-      room("dojo", "도장 안", "sword school hall with a study", [13, 16], /dojo|도장/u, { tool: ROOM_PROGRAM_TOOL }),
-      room("castle-hall", "성 알현실", "castle audience hall with a waiting room", [21, 10], /castle-keep|천수각/u, { tool: ROOM_PROGRAM_TOOL }),
+      room("farmhouse", "농가 안", "farmhouse: hearth room and earthen kitchen", [11, 15], ["minka"], { value: "minka", tool: ROOM_PROGRAM_TOOL, home: true }),
+      room("townhouse", "마치야 안", "merchant townhouse: shop front and kitchen", [11, 14], ["machiya", "shop", "smithy"], { value: "machiya", tool: ROOM_PROGRAM_TOOL }),
+      room("inn", "여관 안", "inn ground floor: guest room, kitchen, bath", [10, 21], ["ryokan", "onsen"], { value: "ryokan-1f", tool: ROOM_PROGRAM_TOOL }),
+      room("samurai-house", "무가 저택 안", "samurai residence: tatami rooms, tea room, study", [16, 14], ["samurai-house", "goten"], { tool: ROOM_PROGRAM_TOOL }),
+      room("dojo", "도장 안", "sword school hall with a study", [13, 16], ["dojo"], { tool: ROOM_PROGRAM_TOOL }),
+      room("castle-hall", "성 알현실", "castle audience hall with a waiting room", [21, 10], ["castle-keep"], { tool: ROOM_PROGRAM_TOOL }),
     ],
   },
   {
@@ -280,12 +295,12 @@ export const WORLDS: readonly WorldSetting[] = [
       out("megacorp-plaza", "메가코프 본사 광장", "sleek corporate tower plaza with holographic totems, synth-turf planters and checkpoints", [54, 42], { value: "megacorp_plaza", danger: true }),
       out("canal-docks", "네온 배수 운하 부두", "industrial neon coolant canal with steel catwalk bridges, cargo drones and warehouses", [52, 40], { value: "canal_docks" }),
       out("cyber-mall", "사이버 아케이드 상가", "neon commercial arcade of clubs, VR parlors, pawnshops and clinics", [50, 38], { value: "cyber_mall" }),
-      room("capsule-hab", "캡슐 햅 숙소 안", "compact Kowloon capsule apartment and neon alley lounge", [12, 15], /hab|capsule|apt|kowloon|캡슐|아파트|구룡/u, { value: "cp-capsule-hab", tool: ROOM_PROGRAM_TOOL, home: true }),
-      room("ripperdoc", "리퍼닥 클리닉 안", "underground cyberware operating clinic and recovery ward", [13, 15], /ripperdoc|clinic|med|바이오|리퍼닥|클리닉/u, { value: "cp-ripperdoc", tool: ROOM_PROGRAM_TOOL }),
-      room("neon-club", "네온 나이트클럽 안", "pulsing synthwave dancehall and crimson VIP bar", [14, 17], /club|bar|arcade|클럽|바|아케이드/u, { value: "cp-neon-club", tool: ROOM_PROGRAM_TOOL }),
-      room("netrunner-den", "넷러너 해커 벙커 안", "ice-bath netrunner rig bunker and encrypted server vault", [13, 15], /netrunner|data|server|pawn|해커|넷러너|서버|전당포/u, { value: "cp-netrunner-den", tool: ROOM_PROGRAM_TOOL, danger: true }),
-      room("megacorp-lobby", "메가코프 타워 로비 안", "corporate security atrium and executive hologram suite", [14, 16], /megacorp|corp|tower|bank|hq|메가코프|본사|타워|은행/u, { value: "cp-megacorp-lobby", tool: ROOM_PROGRAM_TOOL, danger: true }),
-      room("ramen-bar", "심야 네온 라멘 바 안", "steaming cyber ramen counter hall and back kitchen", [12, 15], /ramen|noodle|market|diner|라멘|식당|포장마차/u, { value: "cp-ramen-bar", tool: ROOM_PROGRAM_TOOL }),
+      room("capsule-hab", "캡슐 햅 숙소 안", "compact Kowloon capsule apartment and neon alley lounge", [12, 15], ["hab", "capsule", "apt", "kowloon"], { value: "cp-capsule-hab", tool: ROOM_PROGRAM_TOOL, home: true }),
+      room("ripperdoc", "리퍼닥 클리닉 안", "underground cyberware operating clinic and recovery ward", [13, 15], ["ripperdoc", "clinic", "med"], { value: "cp-ripperdoc", tool: ROOM_PROGRAM_TOOL }),
+      room("neon-club", "네온 나이트클럽 안", "pulsing synthwave dancehall and crimson VIP bar", [14, 17], ["club", "bar", "arcade"], { value: "cp-neon-club", tool: ROOM_PROGRAM_TOOL }),
+      room("netrunner-den", "넷러너 해커 벙커 안", "ice-bath netrunner rig bunker and encrypted server vault", [13, 15], ["netrunner", "data", "server", "pawn"], { value: "cp-netrunner-den", tool: ROOM_PROGRAM_TOOL, danger: true }),
+      room("megacorp-lobby", "메가코프 타워 로비 안", "corporate security atrium and executive hologram suite", [14, 16], ["megacorp", "corp", "tower", "bank", "hq"], { value: "cp-megacorp-lobby", tool: ROOM_PROGRAM_TOOL, danger: true }),
+      room("ramen-bar", "심야 네온 라멘 바 안", "steaming cyber ramen counter hall and back kitchen", [12, 15], ["ramen", "noodle", "market", "diner"], { value: "cp-ramen-bar", tool: ROOM_PROGRAM_TOOL }),
     ],
   },
   {
@@ -299,7 +314,7 @@ export const WORLDS: readonly WorldSetting[] = [
     ],
   },
   {
-    id: "wizarding_world", tilesetId: "wizarding_world", name: "School of Witchcraft & Wizardry", ko: "마법 학교", pool: "fantasy", named: (t) => WIZARDING_WORLD_WORDS.test(t) || /\bwizarding_world\b/iu.test(t),
+    id: "wizarding_world", tilesetId: "wizarding_world", name: "School of Witchcraft & Wizardry", ko: "마법 학교", pool: "fantasy", named: (t) => matchesExplicitWorldId(t, "wizarding_world"),
     pitch: "A gothic stone castle courtyard, snow-dusted Hogsmeade shops, an outdoor Quidditch pitch, Black Lake boathouse, house dormitories and potion dungeons; classes, rivalries and vanished professors.",
     composer: { tool: "compose_wizarding_world_map", param: "style" },
     kinds: [
@@ -309,36 +324,36 @@ export const WORLDS: readonly WorldSetting[] = [
       out("boathouse", "검은 호수 선착장", "black lake shore with viaduct stone bridge, gothic boathouse and lantern rowboats", [52, 42], { value: "black_lake" }),
       out("forest", "금지된 숲 가장자리", "forbidden forest edge with gamekeeper hut, giant pumpkin patch, whomping willow and horseless coaches", [52, 42], { value: "forbidden_forest", danger: true }),
       out("greenhouse-yard", "약초학 온실 정원", "herbology glass conservatory complex and apothecary courtyard", [50, 40], { value: "greenhouse_grounds" }),
-      room("great-hall", "성채 대연회장 안", "candlelit great hall with four-house banners, sorting lectern, feast tables and portrait corridor", [16, 18], /great-hall|대연회장|본관/u, { value: "wz-great-hall", tool: ROOM_PROGRAM_TOOL }),
-      room("dorm", "기숙사 침실 안", "house dormitory with crimson four-poster beds, trunks and fireplace lounge", [13, 16], /clocktower|astronomy-tower|hagrid-hut|시계탑|천문탑|오두막/u, { value: "wz-dorm", tool: ROOM_PROGRAM_TOOL, home: true }),
-      room("common-room", "기숙사 휴게실 안", "house common room with green-flame hearth, velvet sofas, wizard chess and study", [13, 16], /clocktower|astronomy-tower|great-hall|시계탑|천문탑|대연회장/u, { value: "wz-common-room", tool: ROOM_PROGRAM_TOOL }),
-      room("potions", "지하 마법약 교실 안", "dungeon potions laboratory with emerald cauldrons, glowing vial cabinets and reagent store", [14, 16], /apothecary-magic|boathouse|clocktower|마법약방|선착장|시계탑/u, { value: "wz-potions", tool: ROOM_PROGRAM_TOOL, danger: true }),
-      room("library", "마법 도서관·천문실 안", "chained grimoire library stacks with banker lamps and astronomy orrery study", [14, 16], /astronomy-tower|tome-scroll-shop|great-hall|천문탑|서점|대연회장/u, { value: "wz-library", tool: ROOM_PROGRAM_TOOL, danger: true }),
-      room("greenhouse", "약초학 온실 안", "glass conservatory with mandrake potting benches and glowing herb planters", [14, 16], /greenhouse|hagrid-hut|온실|오두막/u, { value: "wz-greenhouse", tool: ROOM_PROGRAM_TOOL }),
-      room("infirmary", "성채 병동 안", "castle hospital wing with white iron ward beds, folding screen and healer office", [14, 16], /clocktower|great-hall|시계탑|대연회장/u, { value: "wz-infirmary", tool: ROOM_PROGRAM_TOOL }),
-      room("owlery", "부엉이 우편탑 안", "owlery tower roost and parchment post counter", [13, 16], /owl-post-tower|우편탑|부엉이탑/u, { value: "wz-owlery", tool: ROOM_PROGRAM_TOOL }),
-      room("honeydukes", "허니듀크 과자점 안", "pastel sweetshop packed with candy jars, tasting tables and backroom", [13, 16], /honeydukes|joke-shop|과자점|장난감점/u, { value: "wz-honeydukes", tool: ROOM_PROGRAM_TOOL }),
-      room("wandshop", "지팡이·마도서 상점 안", "wandmaker parlor stacked with ribboned wand boxes and tome archive", [13, 16], /wand-shop|tome-scroll-shop|joke-shop|지팡이점|서점|장난감점/u, { value: "wz-wandshop", tool: ROOM_PROGRAM_TOOL }),
-      room("three-broomsticks", "스리브룸스틱스 주점 안", "warm butterbeer tavern with oak keg bar, hearth and booths", [14, 16], /three-broomsticks|boathouse|hagrid-hut|주점|선착장|오두막/u, { value: "wz-three-broomsticks", tool: ROOM_PROGRAM_TOOL }),
+      room("great-hall", "성채 대연회장 안", "candlelit great hall with four-house banners, sorting lectern, feast tables and portrait corridor", [16, 18], ["great-hall"], { value: "wz-great-hall", tool: ROOM_PROGRAM_TOOL }),
+      room("dorm", "기숙사 침실 안", "house dormitory with crimson four-poster beds, trunks and fireplace lounge", [13, 16], ["clocktower", "astronomy-tower", "hagrid-hut"], { value: "wz-dorm", tool: ROOM_PROGRAM_TOOL, home: true }),
+      room("common-room", "기숙사 휴게실 안", "house common room with green-flame hearth, velvet sofas, wizard chess and study", [13, 16], ["clocktower", "astronomy-tower", "great-hall"], { value: "wz-common-room", tool: ROOM_PROGRAM_TOOL }),
+      room("potions", "지하 마법약 교실 안", "dungeon potions laboratory with emerald cauldrons, glowing vial cabinets and reagent store", [14, 16], ["apothecary-magic", "boathouse", "clocktower"], { value: "wz-potions", tool: ROOM_PROGRAM_TOOL, danger: true }),
+      room("library", "마법 도서관·천문실 안", "chained grimoire library stacks with banker lamps and astronomy orrery study", [14, 16], ["astronomy-tower", "tome-scroll-shop", "great-hall"], { value: "wz-library", tool: ROOM_PROGRAM_TOOL, danger: true }),
+      room("greenhouse", "약초학 온실 안", "glass conservatory with mandrake potting benches and glowing herb planters", [14, 16], ["greenhouse", "hagrid-hut"], { value: "wz-greenhouse", tool: ROOM_PROGRAM_TOOL }),
+      room("infirmary", "성채 병동 안", "castle hospital wing with white iron ward beds, folding screen and healer office", [14, 16], ["clocktower", "great-hall"], { value: "wz-infirmary", tool: ROOM_PROGRAM_TOOL }),
+      room("owlery", "부엉이 우편탑 안", "owlery tower roost and parchment post counter", [13, 16], ["owl-post-tower"], { value: "wz-owlery", tool: ROOM_PROGRAM_TOOL }),
+      room("honeydukes", "허니듀크 과자점 안", "pastel sweetshop packed with candy jars, tasting tables and backroom", [13, 16], ["honeydukes", "joke-shop"], { value: "wz-honeydukes", tool: ROOM_PROGRAM_TOOL }),
+      room("wandshop", "지팡이·마도서 상점 안", "wandmaker parlor stacked with ribboned wand boxes and tome archive", [13, 16], ["wand-shop", "tome-scroll-shop", "joke-shop"], { value: "wz-wandshop", tool: ROOM_PROGRAM_TOOL }),
+      room("three-broomsticks", "스리브룸스틱스 주점 안", "warm butterbeer tavern with oak keg bar, hearth and booths", [14, 16], ["three-broomsticks", "boathouse", "hagrid-hut"], { value: "wz-three-broomsticks", tool: ROOM_PROGRAM_TOOL }),
     ],
   },
   {
-    id: "gothic_manor", tilesetId: "gothic_manor", name: "Gothic Manor & Graveyard", ko: "고딕 저택", pool: "named", named: (t) => GOTHIC_WORLD_WORDS.test(t),
+    id: "gothic_manor", tilesetId: "gothic_manor", name: "Gothic Manor & Graveyard", ko: "고딕 저택", pool: "named", named: (t) => matchesExplicitWorldId(t, "gothic_manor"),
     pitch: "An iron-fenced manor in the fog, a chapel graveyard and a cursed gallery; family secrets, candlelight and things stirring in the crypt.",
     composer: { tool: "build_gothic_place", param: "place", newMap: true },
     kinds: [
       out("manor-grounds", "흉가 저택과 정원", "iron-fenced manor grounds with carriage house and greenhouse", [42, 34]),
       out("graveyard", "공동묘지와 예배당", "foggy cemetery with chapel, mausoleum and crypt", [38, 32], { danger: true }),
       out("gallery-plaza", "미술관 앞마당", "gothic art gallery forecourt", [36, 28]),
-      room("hall", "저택 현관 홀", "grand manor entrance hall with stairs", [16, 12], /manor|저택/u),
-      room("dining", "저택 식당", "long banquet dining room", [16, 12], /manor|저택|carriage|마차/u, { value: "hall:dining" }),
-      room("bedroom", "저택 침실", "manor master bedroom with canopy bed", [16, 12], /manor|저택|cottage|오두막/u, { home: true }),
-      room("library", "저택 서재", "candlelit manor study and bookshelves", [18, 13], /manor|저택|belltower|종탑/u),
-      room("kitchen", "저택 부엌", "manor kitchen and pantry", [16, 12], /carriage|마차|cottage|greenhouse|온실/u),
-      room("cellar", "지하실 창고", "wine cellar beneath the manor", [16, 12], /carriage|마차|manor|저택/u, { danger: true }),
-      room("chapel", "예배당 안", "stained-glass gothic chapel interior", [17, 16], /chapel|예배당|mausoleum|영묘/u),
-      room("crypt", "지하 납골당", "stone burial crypt with sarcophagi", [16, 13], /crypt|납골당|mausoleum|영묘/u, { danger: true }),
-      room("gallery", "미술관 전시실", "cursed portrait and sculpture gallery hall", [20, 13], /gallery|미술관/u, { danger: true }),
+      room("hall", "저택 현관 홀", "grand manor entrance hall with stairs", [16, 12], ["manor"]),
+      room("dining", "저택 식당", "long banquet dining room", [16, 12], ["manor", "carriage"], { value: "hall:dining" }),
+      room("bedroom", "저택 침실", "manor master bedroom with canopy bed", [16, 12], ["manor", "cottage"], { home: true }),
+      room("library", "저택 서재", "candlelit manor study and bookshelves", [18, 13], ["manor", "belltower"]),
+      room("kitchen", "저택 부엌", "manor kitchen and pantry", [16, 12], ["carriage", "cottage", "greenhouse"]),
+      room("cellar", "지하실 창고", "wine cellar beneath the manor", [16, 12], ["carriage", "manor"], { danger: true }),
+      room("chapel", "예배당 안", "stained-glass gothic chapel interior", [17, 16], ["chapel", "mausoleum"]),
+      room("crypt", "지하 납골당", "stone burial crypt with sarcophagi", [16, 13], ["crypt", "mausoleum"], { danger: true }),
+      room("gallery", "미술관 전시실", "cursed portrait and sculpture gallery hall", [20, 13], ["gallery"], { danger: true }),
     ],
   },
   {
@@ -350,14 +365,14 @@ export const WORLDS: readonly WorldSetting[] = [
       out("capital", "성곽 도성", "walled fortress capital with gates, shrines and magistrate", [96, 96], { value: "gungnae-96x96" }),
       out("field", "사냥터 들판", "mountain hunting ground and pine pass", [96, 96], { value: "joseon-field-96x96", danger: true }),
       out("cave", "산속 동굴", "rocky mountain cave hideout", [48, 48], { value: "joseon-cave-48x48", danger: true }),
-      room("house", "민가 안", "commoner hanok room with ondol floor", [15, 15], /thatch_hut|thatch_house|민가|초가/u, { value: "joseon-in-house-15x15", home: true }),
-      room("inn", "주막 안", "roadside jumak tavern interior", [22, 16], /jumak|thatch_house_4|gn_thatch|주막|초가/u, { value: "joseon-in-inn-22x16" }),
-      room("office", "관아 동헌", "magistrate court and government office hall", [17, 15], /gwanah|giwa_house_6|관아|기와집 6/u, { value: "joseon-in-office-17x15" }),
-      room("school", "서당 안", "village confucian schoolroom", [16, 14], /seodang|seowon|giwa_numa|giwa_sadang|서당|서원|기와/u, { value: "joseon-in-school-16x14" }),
-      room("pharmacy", "약방 안", "herbal apothecary clinic", [12, 10], /giwa_house_4|giwa_house_3|기와집/u, { value: "joseon-in-pharmacy-12x10" }),
-      room("smith", "대장간 안", "village blacksmith workshop", [12, 10], /thatch_gotgan|smith|곳간|초가/u, { value: "joseon-in-smith-12x10" }),
-      room("throne", "궁궐 어좌전", "royal palace throne hall", [24, 24], /gwanah|giwa_house_6|관아/u, { value: "joseon-in-throne-24x24", danger: true }),
-      room("library", "궁궐 서고", "royal archive and scroll library", [20, 12], /giwa_sadang|giwa_house|사당|기와/u, { value: "joseon-in-library-20x12" }),
+      room("house", "민가 안", "commoner hanok room with ondol floor", [15, 15], ["thatch_hut", "thatch_house"], { value: "joseon-in-house-15x15", home: true }),
+      room("inn", "주막 안", "roadside jumak tavern interior", [22, 16], ["jumak", "thatch_house_4", "gn_thatch"], { value: "joseon-in-inn-22x16" }),
+      room("office", "관아 동헌", "magistrate court and government office hall", [17, 15], ["gwanah", "giwa_house_6"], { value: "joseon-in-office-17x15" }),
+      room("school", "서당 안", "village confucian schoolroom", [16, 14], ["seodang", "seowon", "giwa_numa", "giwa_sadang"], { value: "joseon-in-school-16x14" }),
+      room("pharmacy", "약방 안", "herbal apothecary clinic", [12, 10], ["giwa_house_4", "giwa_house_3"], { value: "joseon-in-pharmacy-12x10" }),
+      room("smith", "대장간 안", "village blacksmith workshop", [12, 10], ["thatch_gotgan", "smith"], { value: "joseon-in-smith-12x10" }),
+      room("throne", "궁궐 어좌전", "royal palace throne hall", [24, 24], ["gwanah", "giwa_house_6"], { value: "joseon-in-throne-24x24", danger: true }),
+      room("library", "궁궐 서고", "royal archive and scroll library", [20, 12], ["giwa_sadang", "giwa_house"], { value: "joseon-in-library-20x12" }),
     ],
   },
   {
@@ -371,12 +386,12 @@ export const WORLDS: readonly WorldSetting[] = [
       out("martial-dojo", "무관 비무장", "walled martial training compound with leitai stage and wooden dummies", [50, 40], { value: "martial_dojo", danger: true }),
       out("scholar-quarter", "강남 사합원 거리", "white-walled Jiangnan canal street with silk shop, moneychanger and courtyard homes", [52, 40], { value: "scholar_quarter" }),
       out("demon-sanctum", "마교 혈마전 총단", "unorthodox blood-cult fortress amidst mountain crags", [52, 42], { value: "demon_sanctum", danger: true }),
-      room("quarters", "사합원 거처 안", "courtyard residence bedroom and calligraphy study", [12, 14], /scholar-home|beggar-hut|사합원|오두막/u, { value: "mu-quarters", tool: ROOM_PROGRAM_TOOL, home: true }),
-      room("inn", "객잔 안", "jianghu inn tavern hall with wine shelves, banquet tables and wok kitchen", [13, 15], /inn-keshe|river-tavern|teahouse|객잔|주루|다관/u, { value: "mu-inn-1f", tool: ROOM_PROGRAM_TOOL }),
-      room("sect-hall", "문파 대웅전 안", "sect master tiger-skin throne hall and secret manual archive", [15, 16], /sect-main-hall|zhangmen-hall|scripture-tower|demon-hall|대웅전|정심원|장경각|혈마전/u, { value: "mu-sect-hall", tool: ROOM_PROGRAM_TOOL, danger: true }),
-      room("dojo", "무관 연무관 안", "indoor martial training hall with weapon racks, sword shrine and wooden dummies", [13, 15], /martial-dojo|biaoju-gate|연무관|표국/u, { value: "mu-dojo", tool: ROOM_PROGRAM_TOOL }),
-      room("elixir-hall", "의관 단약방 안", "herbal apothecary and pill-refining clinic", [12, 14], /elixir-hall|medicine-hall|단약방|의관/u, { value: "mu-elixir-hall", tool: ROOM_PROGRAM_TOOL }),
-      room("shop", "신병각 전장 안", "jianghu weapon shop and silver exchange counter", [12, 14], /weapon-shop|qianzhuang|silk-shop|sword-forge|병기점|전장|포목점|대장간/u, { value: "mu-shop", tool: ROOM_PROGRAM_TOOL }),
+      room("quarters", "사합원 거처 안", "courtyard residence bedroom and calligraphy study", [12, 14], ["scholar-home", "beggar-hut"], { value: "mu-quarters", tool: ROOM_PROGRAM_TOOL, home: true }),
+      room("inn", "객잔 안", "jianghu inn tavern hall with wine shelves, banquet tables and wok kitchen", [13, 15], ["inn-keshe", "river-tavern", "teahouse"], { value: "mu-inn-1f", tool: ROOM_PROGRAM_TOOL }),
+      room("sect-hall", "문파 대웅전 안", "sect master tiger-skin throne hall and secret manual archive", [15, 16], ["sect-main-hall", "zhangmen-hall", "scripture-tower", "demon-hall"], { value: "mu-sect-hall", tool: ROOM_PROGRAM_TOOL, danger: true }),
+      room("dojo", "무관 연무관 안", "indoor martial training hall with weapon racks, sword shrine and wooden dummies", [13, 15], ["martial-dojo", "biaoju-gate"], { value: "mu-dojo", tool: ROOM_PROGRAM_TOOL }),
+      room("elixir-hall", "의관 단약방 안", "herbal apothecary and pill-refining clinic", [12, 14], ["elixir-hall", "medicine-hall"], { value: "mu-elixir-hall", tool: ROOM_PROGRAM_TOOL }),
+      room("shop", "신병각 전장 안", "jianghu weapon shop and silver exchange counter", [12, 14], ["weapon-shop", "qianzhuang", "silk-shop", "sword-forge"], { value: "mu-shop", tool: ROOM_PROGRAM_TOOL }),
     ],
   },
   {
@@ -386,12 +401,12 @@ export const WORLDS: readonly WorldSetting[] = [
     kinds: [
       out("homestead", "목초지 본가 농장", "homestead farm with cottage, red barn, silo, crops and pasture", [50, 40], { value: "homestead_farm" }),
       out("orchard-market", "과수원·양조장 장터", "orchard, winery brewery, windmill and farmers' market square", [48, 38], { value: "orchard_winery_market" }),
-      room("farmhouse", "농가 살림집 안", "cozy farmhouse kitchen, hearth parlor and patchwork bedroom", [13, 15], /farmhouse|cottage|본가|농가/u, { value: "fv-farmhouse", tool: ROOM_PROGRAM_TOOL, home: true }),
-      room("general-store", "종자·농자재 잡화점 안", "country seed and farm-supply general store", [12, 14], /market|seed|store|직판장|잡화점/u, { value: "fv-general-store", tool: ROOM_PROGRAM_TOOL }),
-      room("winery-cellar", "양조장 숙성고 안", "artisan oak-cask winery cellar and tasting bar", [13, 15], /winery|brewery|mill|양조장|방앗간/u, { value: "fv-winery-cellar", tool: ROOM_PROGRAM_TOOL }),
-      room("cider-tavern", "사과주 여관·빵집 안", "warm country cider tavern and hearth bakery", [13, 15], /tavern|bakery|inn|여관|주점|빵집/u, { value: "fv-cider-tavern", tool: ROOM_PROGRAM_TOOL }),
-      room("dairy-barn", "낙농·치즈 공방 안", "dairy creamery, cheese aging rack and tack barn", [12, 14], /barn|creamery|stable|외양간|치즈|마구간/u, { value: "fv-dairy-barn", tool: ROOM_PROGRAM_TOOL }),
-      room("smithy", "시골 대장간 공방 안", "village plowshare forge and carpentry workshop", [12, 14], /smithy|silo|windmill|대장간|사일로/u, { value: "fv-country-smithy", tool: ROOM_PROGRAM_TOOL }),
+      room("farmhouse", "농가 살림집 안", "cozy farmhouse kitchen, hearth parlor and patchwork bedroom", [13, 15], ["farmhouse", "cottage"], { value: "fv-farmhouse", tool: ROOM_PROGRAM_TOOL, home: true }),
+      room("general-store", "종자·농자재 잡화점 안", "country seed and farm-supply general store", [12, 14], ["market", "seed", "store"], { value: "fv-general-store", tool: ROOM_PROGRAM_TOOL }),
+      room("winery-cellar", "양조장 숙성고 안", "artisan oak-cask winery cellar and tasting bar", [13, 15], ["winery", "brewery", "mill"], { value: "fv-winery-cellar", tool: ROOM_PROGRAM_TOOL }),
+      room("cider-tavern", "사과주 여관·빵집 안", "warm country cider tavern and hearth bakery", [13, 15], ["tavern", "bakery", "inn"], { value: "fv-cider-tavern", tool: ROOM_PROGRAM_TOOL }),
+      room("dairy-barn", "낙농·치즈 공방 안", "dairy creamery, cheese aging rack and tack barn", [12, 14], ["barn", "creamery", "stable"], { value: "fv-dairy-barn", tool: ROOM_PROGRAM_TOOL }),
+      room("smithy", "시골 대장간 공방 안", "village plowshare forge and carpentry workshop", [12, 14], ["smithy", "silo", "windmill"], { value: "fv-country-smithy", tool: ROOM_PROGRAM_TOOL }),
     ],
   },
   {
@@ -402,12 +417,12 @@ export const WORLDS: readonly WorldSetting[] = [
       out("red-gate", "도심 레드게이트 통제구역", "cordoned urban S-Rank Red Gate breach with scanner trucks and raid outpost", [52, 42], { value: "red_gate_outbreak", danger: true }),
       out("guild-district", "헌터협회·길드 본부 지구", "Hunter Association HQ, top guild tower, mana exchange and awakening clinic plaza", [46, 36], { value: "guild_awakening_hq" }),
       out("abyss-raid", "심연 군주 레이드 던전", "abyssal mana-crystal cavern and boss throne raid hall", [48, 40], { value: "abyss_boss_raid", danger: true }),
-      room("awakening-center", "마력 각성 심사센터 안", "mana orb evaluation chamber and hunter license desk", [13, 15], /assoc|awakening|academy|협회|각성|아카데미/u, { value: "hg-awakening-center", tool: ROOM_PROGRAM_TOOL }),
-      room("guild-lobby", "S급 길드 본부 로비 안", "executive hunter guild atrium, trophy hall and master office", [14, 16], /guild-tower|guild|길드/u, { value: "hg-guild-lobby", tool: ROOM_PROGRAM_TOOL, home: true }),
-      room("raid-briefing", "게이트 상황실·브리핑룸 안", "holographic gate radar command center and squad locker room", [13, 15], /outpost|monitoring|bunker|전초기지|관측|지휘/u, { value: "hg-raid-briefing", tool: ROOM_PROGRAM_TOOL, danger: true }),
-      room("rune-armory", "룬 무구·성유물 상점 안", "mana forge workshop and awakened weapon showcase", [13, 14], /armory|forge|artifact|무구|단조/u, { value: "hg-rune-armory", tool: ROOM_PROGRAM_TOOL }),
-      room("relic-exchange", "마정석 경매·거래소 안", "mana crystal exchange teller hall and relic auction stage", [13, 15], /exchange|auction|거래소|경매/u, { value: "hg-relic-exchange", tool: ROOM_PROGRAM_TOOL }),
-      room("hunter-ward", "이능력 치료·엘릭서 병동 안", "mana recovery pods, trauma ward and elixir alchemy lab", [12, 14], /clinic|med|elixir|치료|회복|연구소/u, { value: "hg-hunter-ward", tool: ROOM_PROGRAM_TOOL }),
+      room("awakening-center", "마력 각성 심사센터 안", "mana orb evaluation chamber and hunter license desk", [13, 15], ["assoc", "awakening", "academy"], { value: "hg-awakening-center", tool: ROOM_PROGRAM_TOOL }),
+      room("guild-lobby", "S급 길드 본부 로비 안", "executive hunter guild atrium, trophy hall and master office", [14, 16], ["guild-tower", "guild"], { value: "hg-guild-lobby", tool: ROOM_PROGRAM_TOOL, home: true }),
+      room("raid-briefing", "게이트 상황실·브리핑룸 안", "holographic gate radar command center and squad locker room", [13, 15], ["outpost", "monitoring", "bunker"], { value: "hg-raid-briefing", tool: ROOM_PROGRAM_TOOL, danger: true }),
+      room("rune-armory", "룬 무구·성유물 상점 안", "mana forge workshop and awakened weapon showcase", [13, 14], ["armory", "forge", "artifact"], { value: "hg-rune-armory", tool: ROOM_PROGRAM_TOOL }),
+      room("relic-exchange", "마정석 경매·거래소 안", "mana crystal exchange teller hall and relic auction stage", [13, 15], ["exchange", "auction"], { value: "hg-relic-exchange", tool: ROOM_PROGRAM_TOOL }),
+      room("hunter-ward", "이능력 치료·엘릭서 병동 안", "mana recovery pods, trauma ward and elixir alchemy lab", [12, 14], ["clinic", "med", "elixir"], { value: "hg-hunter-ward", tool: ROOM_PROGRAM_TOOL }),
     ],
   },
   {
@@ -417,12 +432,12 @@ export const WORLDS: readonly WorldSetting[] = [
     kinds: [
       out("quarantine-block", "도심 감염 격리구역", "barricaded Korean city block with abandoned hospital, looted mart, military checkpoint and subway shelter", [50, 40], { value: "quarantine_district", danger: true }),
       out("shaman-village", "당산나무 무당 저주 마을", "mountain shaman shrine village with sacred dangsan tree, jangseung totems, gut ritual altar and sealed well", [48, 38], { value: "shaman_cursed_village", danger: true }),
-      room("hospital-ward", "폐쇄 종합병원 병동 안", "abandoned operating room, ICU beds and morgue coolers", [13, 15], /hospital|tent|pharmacy|병원|의무|약국/u, { value: "oz-hospital-ward", tool: ROOM_PROGRAM_TOOL, danger: true }),
-      room("shaman-sanctum", "천지신당 내당 안", "candlelit Korean shaman spirit altar, talisman desk and cursed jar cabinet", [12, 14], /shrine|ancestral|hermit|bell|신당|사당|점집/u, { value: "oz-shaman-sanctum", tool: ROOM_PROGRAM_TOOL }),
-      room("subway-shelter", "지하철 생존자 대피소 안", "underground metro concourse camp with pop-up tents, ration table and emergency radio", [14, 15], /subway|shelter|villa|rooftop|지하철|대피소|빌라/u, { value: "oz-subway-shelter", tool: ROOM_PROGRAM_TOOL, home: true }),
-      room("cursed-classroom", "봉쇄 고등학교 교실 안", "barricaded Korean classroom and eerie science infirmary", [13, 15], /school|bookshop|학교|고교|서점/u, { value: "oz-cursed-classroom", tool: ROOM_PROGRAM_TOOL, danger: true }),
-      room("looted-mart", "약탈 마트·약국 안", "ransacked supermarket aisles, dairy coolers and shuttered checkout", [13, 14], /mart|convenience|마트|편의점/u, { value: "oz-looted-mart-in", tool: ROOM_PROGRAM_TOOL }),
-      room("police-outpost", "파출소·방역 무기고 안", "barricaded police box dispatch room, gun locker and holding cell", [12, 14], /checkpoint|police|fire|검문소|파출소|안전센터/u, { value: "oz-police-outpost", tool: ROOM_PROGRAM_TOOL }),
+      room("hospital-ward", "폐쇄 종합병원 병동 안", "abandoned operating room, ICU beds and morgue coolers", [13, 15], ["hospital", "tent", "pharmacy"], { value: "oz-hospital-ward", tool: ROOM_PROGRAM_TOOL, danger: true }),
+      room("shaman-sanctum", "천지신당 내당 안", "candlelit Korean shaman spirit altar, talisman desk and cursed jar cabinet", [12, 14], ["shrine", "ancestral", "hermit", "bell"], { value: "oz-shaman-sanctum", tool: ROOM_PROGRAM_TOOL }),
+      room("subway-shelter", "지하철 생존자 대피소 안", "underground metro concourse camp with pop-up tents, ration table and emergency radio", [14, 15], ["subway", "shelter", "villa", "rooftop"], { value: "oz-subway-shelter", tool: ROOM_PROGRAM_TOOL, home: true }),
+      room("cursed-classroom", "봉쇄 고등학교 교실 안", "barricaded Korean classroom and eerie science infirmary", [13, 15], ["school", "bookshop"], { value: "oz-cursed-classroom", tool: ROOM_PROGRAM_TOOL, danger: true }),
+      room("looted-mart", "약탈 마트·약국 안", "ransacked supermarket aisles, dairy coolers and shuttered checkout", [13, 14], ["mart", "convenience"], { value: "oz-looted-mart-in", tool: ROOM_PROGRAM_TOOL }),
+      room("police-outpost", "파출소·방역 무기고 안", "barricaded police box dispatch room, gun locker and holding cell", [12, 14], ["checkpoint", "police", "fire"], { value: "oz-police-outpost", tool: ROOM_PROGRAM_TOOL }),
     ],
   },
 ];
@@ -439,8 +454,12 @@ export function worldById(id: string | undefined): WorldSetting | undefined {
   return id ? WORLDS.find((w) => w.id === id) : undefined;
 }
 export function worldKind(world: WorldSetting, kind: string): WorldKind | undefined {
-  const k = kind.trim().toLowerCase().replace(/[\s_]+/gu, "-");
-  return world.kinds.find((x) => x.id === k) ?? world.kinds.find((x) => x.compose?.value === kind.trim());
+  const raw = kind.trim();
+  const k = raw.toLowerCase().replace(/[\s_]+/gu, "-");
+  const n = norm(raw);
+  return world.kinds.find((x) => x.id === k)
+    ?? world.kinds.find((x) => x.compose?.value === raw)
+    ?? world.kinds.find((x) => norm(x.ko) === n);
 }
 /** 이 게임의 세계(청사진이 정한 것). */
 export function worldOf(project: Pick<Project, "gameBlueprint">): WorldSetting | undefined {
@@ -538,9 +557,10 @@ export function worldPlaceProblems(bp: Pick<GameBlueprint, "places" | "steps">, 
   return problems;
 }
 
-/** 장소 이름·모델이 적은 종류 낱말이 실내를 말하나(«촌장의 집»·«여관»·interior) — 메울 때 실내 종류를 먼저 고른다. 모르면 {}. */
-const INDOOR_NAME = /집$|집\s*안|\s안$|안쪽 방|내부|[가-힣]실$|방$|여관|주점|술집|주막|가게|상점|공방|회관|저택|서재|창고|오두막|선실|성당|예배당|\b(?:house|home|inn|tavern|shop|store|room|interior|inside|hall|cabin|hut|cellar)\b/iu;
-const indoorHint = (name: string, kindWord = ""): { indoor?: boolean } => (INDOOR_NAME.test(name.trim()) || INDOOR_NAME.test(kindWord.trim()) ? { indoor: true } : {});
+const indoorHint = (_name: string, kindWord = ""): { indoor?: boolean } => {
+  const low = kindWord.trim().toLowerCase();
+  return low === "interior" || low === "indoor" ? { indoor: true } : {};
+};
 
 /**
  * 돌려보낸 뒤에도 남은 문제를 함수가 메운다(막다른 길을 만들지 않는다): 모르는 종류는 남는 종류로, 단계가 가리키는 없는 장소는 장소로 더한다.

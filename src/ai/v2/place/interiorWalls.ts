@@ -33,7 +33,10 @@ import { spaceChecks } from "./interiorSpace";
 import { carpetMiss, isInteriorDoorLeaf, knownObject, unknownWordLines } from "./unknownWords";
 import { cellFrontNote, floorChecks, isPrisonCell, requiredCheck, varietyNotes, type RequiredEntry, type RequiredResult } from "../judge/interiorRoomChecks";
 
-const WINDOW = /window|stained glass/u;
+const isWindowId = (id: string): boolean => {
+  const low = id.toLowerCase();
+  return low.includes("window") || low.includes("stained glass");
+};
 const SIZED = /^([a-z-]+) (\d+)x(\d+)$/u;
 const N4: readonly (readonly [number, number])[] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 
@@ -294,7 +297,7 @@ export function checkWallLayout(raw: unknown, S: HandInteriorSpec, tileset: Tile
       }
     }
     if (k === undefined) return bad(`wall_item "${o.id}" at ${P(o.x, o.y)}: unknown wall "${o.wall ?? ""}" — name the wall it hangs on / stands against.`);
-    if (WINDOW.test(o.id) && !walls[k]!.outer) bad(`"${o.id}" at ${P(o.x, o.y)} is a window on interior wall "${wname}" — windows go on the outer wall only.`);
+    if (isWindowId(o.id) && !walls[k]!.outer) bad(`"${o.id}" at ${P(o.x, o.y)} is a window on interior wall "${wname}" — windows go on the outer wall only.`);
     for (const p of expand({ ...o, wall: wname }, src)) {
       const cols = Array.from({ length: Math.max(1, d.w) }, (_, i) => p.x + i);
       const hang = d.kind === "hang";
@@ -409,7 +412,7 @@ export function checkWallLayout(raw: unknown, S: HandInteriorSpec, tileset: Tile
       const ids = Object.keys(S.objects).filter((id) => S.objects[id]!.stairs === want);
       if (!ids.length) continue;
       if (want === "up") {
-        const id = ids.find((i) => /wood/u.test(i)) ?? ids[0]!;
+        const id = ids.find((i) => i.includes("wood")) ?? ids[0]!;
         const spots = upSpots(id).filter((s) => cells.has(idx(s.x, s.y)));
         const xs = comps[c]!.map((i) => i % W), ys = comps[c]!.map((i) => Math.floor(i / W));
         stairSoft.push(`room "${r.id}" says "stairs": "up" but has no stairs up (${ids.map((i) => `"${i}"`).join(" / ")}, a ${S.objects[id]!.w}x3 kit on a north wall, in "wall_items").${spots.length ? fixedUp(id, spots[0]!.x, spots[0]!.y, spots[0]!.k) : fixedUp(id, Math.round((Math.min(...xs) + Math.max(...xs)) / 2), Math.max(...ys))}`);
@@ -526,7 +529,7 @@ export function checkWallLayout(raw: unknown, S: HandInteriorSpec, tileset: Tile
     for (const cp of Array.isArray(L.carpets) ? L.carpets : []) { const id = num(cp?.x) && num(cp?.y) && inMap(cp.x, cp.y) ? compRoom(idx(cp.x, cp.y)) : undefined; if (id) rugs.set(id, (rugs.get(id) ?? 0) + 1); }
     for (const p of objs) {
       const d = S.objects[p.id]; const id = roomIdAt(p.x, p.y + fp(p.id).h - 1) ?? roomIdAt(p.x, p.y); if (!id) continue;
-      if (d?.kind === "flat") { if (/rug|runner|carpet/u.test(p.id)) rugs.set(id, (rugs.get(id) ?? 0) + 1); continue; }
+      if (d?.kind === "flat") { const low = p.id.toLowerCase(); if (low.includes("rug") || low.includes("runner") || low.includes("carpet")) rugs.set(id, (rugs.get(id) ?? 0) + 1); continue; }
       if (d?.kind === "hang" || isDoorPiece(p.id)) continue;
       pieces.set(id, (pieces.get(id) ?? 0) + 1);
     }
@@ -549,7 +552,7 @@ export function checkWallLayout(raw: unknown, S: HandInteriorSpec, tileset: Tile
     for (const p of objs) { const d = S.objects[p.id]; if (isDoorPiece(p.id) || d?.kind === "flat") continue; const id = roomIdAt(p.x, p.y + fp(p.id).h - 1) ?? roomIdAt(p.x, d?.kind === "hang" ? p.y + 2 : p.y); if (id) byRoom.set(id, [...(byRoom.get(id) ?? []), p.id]); }
     const vr = varietyNotes(roomList.map(([, r]) => ({ id: r.id, ...(r.purpose ? { purpose: String(r.purpose) } : {}), ...(r.repeat ? { repeat: true } : {}), pieces: byRoom.get(r.id) ?? [] })), S);
     // 감방 앞: 가로 벽 문의 쇠창살 문짝 또는 bars 난간이 방에 맞닿아야 한다
-    const barred = (cells: Set<number>) => doors.some((d) => d.piece && /iron gate|bars/u.test(d.piece) && d.cells.some((j) => near(cells, j))) || [...railCells].some((j) => near(cells, j) && lines.some((l) => l.id === "bars" && l.cells?.some((c) => idx(c.x, c.y) === j)));
+    const barred = (cells: Set<number>) => doors.some((d) => d.piece && (d.piece.includes("iron gate") || d.piece.includes("bars")) && d.cells.some((j) => near(cells, j))) || [...railCells].some((j) => near(cells, j) && lines.some((l) => l.id === "bars" && l.cells?.some((c) => idx(c.x, c.y) === j)));
     const near = (cells: Set<number>, j: number) => { const x = j % W, y = (j - x) / W; return ([[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]] as const).some(([dx, dy]) => inMap(x + dx, y + dy) && cells.has(idx(x + dx, y + dy))); };
     let barredN = 0, openN = 0; const cellNotes: string[] = [];
     for (const [c, r] of roomList) if (isPrisonCell({ id: r.id, ...(r.purpose ? { purpose: String(r.purpose) } : {}) })) { if (barred(new Set(comps[c]!))) barredN++; else { openN++; cellNotes.push(cellFrontNote(r.id)); } }

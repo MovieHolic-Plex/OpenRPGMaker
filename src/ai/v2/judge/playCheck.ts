@@ -19,7 +19,19 @@ import type { Finding } from "./finding";
 export const AUTOPLAY_GATE_PREFIX = "game:autoplay:";
 const PLAY_CHECK_BUDGET_MS = 90_000;
 const TIMED_OUT = "자동 플레이 시간 상한 초과";
-const FAILED_RUN = /^자동 플레이\((.+?)\)가 「(.+?)」에서 실패했습니다/u;
+
+function failedStepKey(message: string): string {
+  if (message.startsWith("자동 플레이(")) {
+    const marker = ")가 「";
+    const start = message.indexOf(marker);
+    if (start >= 0) {
+      const from = start + marker.length;
+      const end = message.indexOf("」에서 실패했습니다", from);
+      if (end > from) return message.slice(from, end);
+    }
+  }
+  return message.slice(0, 80);
+}
 
 /** 막힌 실행·단계마다 하나 — target.ref 가 그 단계다(관문 열쇠가 된다). */
 export function playProblems(project: Project): readonly Finding[] {
@@ -29,7 +41,7 @@ export function playProblems(project: Project): readonly Finding[] {
     const out: Finding[] = [];
     for (const finding of report.findings) {
       if (finding.code !== "autoplay-failed" || finding.message.includes(TIMED_OUT)) continue;
-      const key = FAILED_RUN.exec(finding.message)?.[2] ?? finding.message.slice(0, 80);
+      const key = failedStepKey(finding.message);
       if (seen.has(key)) continue;
       seen.add(key);
       const where = whereText(finding.where);

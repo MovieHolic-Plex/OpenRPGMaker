@@ -5,7 +5,7 @@ import { FACTORY_HERO_ARMS } from "../genreDefaults";
 import { isStageWrite, type StageWrites } from "../shared/stageWrites";
 import type { Obj } from "./gameCheckReads";
 import { NO_ASKS, type TodoAsk } from "../todo/types";
-import { tagged, type Finding } from "./finding";
+import { findingBody, tagged, type Finding } from "./finding";
 
 /** 장비 칸에서 사라진 것이 모두 공장 기본 장비인가. */
 function onlyFactoryGearRemoved(before: unknown, after: unknown): boolean {
@@ -75,7 +75,8 @@ export function unaskedChanges(before: Project, after: Project, _writes?: StageW
     for (const map of Object.values(before.maps)) {
       if (!after.maps[map.id]) continue;
       for (const ev of map.events ?? []) {
-        if (ids.has(ev.id) || names.has(ev.name || ev.id) || /placeholder|자리표시/iu.test(`${ev.id} ${ev.name ?? ""}`)) continue;
+        const isPlaceholder = (ev as unknown as { isPlaceholder?: boolean }).isPlaceholder === true || ev.id.toLowerCase().includes("placeholder");
+        if (ids.has(ev.id) || names.has(ev.name || ev.id) || isPlaceholder) continue;
         const size = (ev.pages ?? []).reduce((n, pg) => n + (pg.commands?.length ?? 0), 0);
         const auto = (ev.pages ?? []).some((pg) => ["auto", "parallel"].includes(String((pg.trigger as { kind?: string } | undefined)?.kind ?? "")));
         if (size < 3) continue;
@@ -136,6 +137,6 @@ export function databaseChangeReport(before: Project, after: Project, writes?: S
   const terms = Object.keys({ ...t0, ...t1 }).filter((k) => JSON.stringify(t0[k]) !== JSON.stringify(t1[k]));
   if (terms.length) out.push(`용어: ${terms.slice(0, 8).map((k) => `${k} «${String(t0[k] ?? "")}»→«${String(t1[k] ?? "")}»`).join(", ")}`);
   // 배우·직업의 전투 데이터를 비운 것은 따로 한 줄(메뉴에서 숨기라는 요청을 데이터 지우기로 흉내 낸 2026-10-25 T4 — 이제 막지 않고 보이게 적는다).
-  for (const f of battleDataEmptied(before, after, "", writes).slice(0, 4)) out.push(`⚠ 비운 전투 데이터: ${f.ko.replace(/^\[[^\]]*\]\s*/u, "").split(" — ")[0]}`);
+  for (const f of battleDataEmptied(before, after, "", writes).slice(0, 4)) out.push(`⚠ 비운 전투 데이터: ${findingBody(f).split(" — ")[0]}`);
   return out;
 }

@@ -19,7 +19,14 @@ export const isStoryRoom = (project: Project, mapId: string): boolean => {
   return !!map && (!!placeThemeOf(project, mapId)?.kind?.indoor || map.width * map.height < ROOM_CELLS);
 };
 
-const FIGHT_OR_REST = /"kind":"(?:recoverAll|inn)"|"kind":"battleProcessing"[^}]*"canEscape":false/u;
+function hasFightOrRest(node: unknown): boolean {
+  if (Array.isArray(node)) return node.some(hasFightOrRest);
+  if (!node || typeof node !== "object") return false;
+  const r = node as Record<string, unknown>;
+  if (r.kind === "recoverAll" || r.kind === "inn") return true;
+  if (r.kind === "battleProcessing" && r.canEscape === false) return true;
+  return Object.values(r).some((v) => v && typeof v === "object" && hasFightOrRest(v));
+}
 
 /**
  * 보스 방인가 — 도망 못 치는 싸움이나 쉼터가 선 방, 또는 청사진의 싸우는 단계가 쓰는 방(지어지기 전에도 안다 — 보스 곁에는 쉼터가 선다).
@@ -29,7 +36,7 @@ const FIGHT_OR_REST = /"kind":"(?:recoverAll|inn)"|"kind":"battleProcessing"[^}]
 export function isBossRoom(project: Project, mapId: string): boolean {
   const map = project.maps[mapId];
   if (!map || !isStoryRoom(project, mapId)) return false;
-  return map.events.some((e) => FIGHT_OR_REST.test(JSON.stringify(e.pages ?? [])))
+  return map.events.some((e) => hasFightOrRest(e.pages ?? []))
     || (project.gameBlueprint?.steps ?? []).some((step) => step.kind === "battle" && step.place.trim() === (map.name ?? "").trim());
 }
 
@@ -37,7 +44,7 @@ export function isBossRoom(project: Project, mapId: string): boolean {
 export function storyThings(project: Project, mapId: string): Cell[] {
   const map = project.maps[mapId];
   const stepIds = new Set((project.gameBlueprint?.steps ?? []).flatMap((step) => (step.built?.mapId === mapId ? [step.built.eventId] : [])));
-  return (map?.events ?? []).filter((e) => stepIds.has(e.id) || FIGHT_OR_REST.test(JSON.stringify(e.pages ?? []))).map((e) => ({ x: e.x, y: e.y }));
+  return (map?.events ?? []).filter((e) => stepIds.has(e.id) || hasFightOrRest(e.pages ?? [])).map((e) => ({ x: e.x, y: e.y }));
 }
 
 /** 들어오는 칸에서 그것들까지 걷는 가장 짧은 길의 칸(이벤트는 지나지 못한다 — 그 곁 칸까지). */

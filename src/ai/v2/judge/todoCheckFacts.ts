@@ -69,13 +69,19 @@ export function liveFacts(project: Project): Live {
   let f = liveCache.get(project);
   if (f) return f;
   const given = new Set<string>();
-  const ids = (node: unknown) => JSON.stringify(node ?? null).replace(/"itemId":"([^"]+)"/gu, (m, id: string) => { given.add(id); return m; });
+  const collectItemIds = (node: unknown): void => {
+    if (Array.isArray(node)) { node.forEach(collectItemIds); return; }
+    if (!node || typeof node !== "object") return;
+    const o = node as Obj;
+    if (typeof o.itemId === "string" && o.itemId) given.add(o.itemId);
+    for (const v of Object.values(o)) if (v && typeof v === "object") collectItemIds(v);
+  };
   // 얻는 길: 아이템 넣기 명령, 상점 품목, 적 드롭.
-  const gives = (c: Cmd) => { if (c.kind === "changeItem" && (c.op === "+=" || c.op === "=") && typeof c.itemId === "string") given.add(c.itemId); else if (/shop/iu.test(c.kind)) ids(c); };
+  const gives = (c: Cmd) => { if (c.kind === "changeItem" && (c.op === "+=" || c.op === "=") && typeof c.itemId === "string") given.add(c.itemId); else if (/shop/iu.test(c.kind)) collectItemIds(c); };
   for (const map of Object.values(project.maps)) for (const ev of map.events ?? []) eventCmds(ev).forEach(gives);
   for (const ce of (project.commonEvents ?? []) as unknown as Obj[]) walk(ce.commands, gives);
   for (const [id, n] of Object.entries(((project.session as unknown as Obj | undefined)?.items as Record<string, number> | undefined) ?? {})) if (n > 0) given.add(id);
-  for (const e of project.database.enemies ?? []) ids((e as unknown as Obj).drops ?? (e as unknown as Obj).dropItems);
+  for (const e of project.database.enemies ?? []) collectItemIds((e as unknown as Obj).drops ?? (e as unknown as Obj).dropItems);
   f = {
     written: writtenStateIds(project).switches,
     given,
@@ -375,25 +381,25 @@ export const startOf = (project: Project, ctx: TodoCheckContext) => (ctx.startMa
  * 2026-11-30 하네스 걷기 §10 4번(6.10): 맵 이름 낱말(마을·숲·방·던전…)로 종류를 맞추던 표(KIND_WORDS)는 지웠다 —
  * 종류는 모델이 todo check.placeKind 로 적고, 지은 맵은 칩셋·기후(indoor) 데이터로만 본다.
  */
-const TILESET_KINDS: Partial<Record<TodoPlaceKind, RegExp>> = {
-  cave: /cave|grotto/iu,
-  dungeon: /dungeon|crypt|tower|ruin|labyrinth/iu,
-  interior: /interior|house|inn|room/iu,
+const TILESET_KIND_TOKENS: Partial<Record<TodoPlaceKind, readonly string[]>> = {
+  cave: ["cave", "grotto"],
+  dungeon: ["dungeon", "crypt", "tower", "ruin", "labyrinth"],
+  interior: ["interior", "house", "inn", "room"],
 };
 
 export const GROUP: Record<TodoPlaceKind, "in" | "out"> = { village: "out", street: "out", field: "out", cave: "in", dungeon: "in", interior: "in" };
 
 export function mapKinds(map: GameMap): Set<TodoPlaceKind> {
-  const tileset = String(map.tilesetId ?? "");
+  const tileset = String(map.tilesetId ?? "").toLowerCase();
   const out = new Set<TodoPlaceKind>();
-  for (const [k, re] of Object.entries(TILESET_KINDS) as [TodoPlaceKind, RegExp][]) if (re.test(tileset)) out.add(k);
+  for (const [k, tokens] of Object.entries(TILESET_KIND_TOKENS) as [TodoPlaceKind, readonly string[]][]) {
+    if (tokens.some((tok) => tileset.includes(tok))) out.add(k);
+  }
   if ((map.climate as { mode?: string } | undefined)?.mode === "indoor") out.add("interior");
   return out;
 }
 
 // ───────────── 보스 ─────────────
-
-const BOSS_WORD = /boss|보스|마왕|군주|수문장|문지기|대장|두목|우두머리|왕$/iu;
 
 export function troopOf(project: Project, id: unknown) { return project.database.troops.find((t) => t.id === id); }
 
@@ -409,7 +415,13 @@ export function troopNames(project: Project, id: unknown): string[] {
 }
 
 export function isBossBattle(project: Project, ev: GameEvent, c: Cmd): boolean {
-  if (/boss|보스/iu.test(`${ev.id} ${String(c.troopId ?? "")}`)) return true;
   if (c.canEscape === false) return true;
-  return [String(ev.name ?? ""), ...troopNames(project, c.troopId)].some((n) => BOSS_WORD.test(n));
+  const evMeta = ev as unknown as Obj;
+  if (evMeta.isBoss === true || evMeta.role === "boss" || ev.id.endsWith("_boss")) return true;
+  const troop = troopOf(project, c.troopId);
+  if (!troop) return false;
+  const trMeta = troop as unknown as Obj;
+  if (trMeta.isBoss === true || trMeta.role === "boss" || troop.id.endsWith("_boss")) return true;
+  const enemyIds = troop.members?.map((m) => m.enemyId) ?? troop.enemyIds;
+  return enemyIds.some((id) => project.database.enemies.find((e) => e.id === id)?.collapseEffect === "bossSink");
 }

@@ -112,8 +112,8 @@ const inBounds = (map: GameMap, x: number, y: number) => x >= 0 && y >= 0 && x <
 
 type PreOutcome = { kind: "ok"; args: unknown; notes: string[] } | { kind: "reject"; message: string };
 interface PreRule {
-  /** 이 규칙이 보는 도구(정규식 또는 이름) */
-  readonly tool: RegExp;
+  /** 이 규칙이 보는 도구 이름 목록 */
+  readonly tools: readonly string[];
   /** 규칙 이름(기록용) — 원래 거절 글 요지 */
   readonly id: string;
   readonly apply: (args: Obj, project: Project) => { args?: Obj; note?: string; reject?: string } | undefined;
@@ -154,7 +154,7 @@ function objectBox(project: Project, objectId: unknown): { w: number; h: number;
 }
 const PRE_RULES: readonly PreRule[] = [
   {
-    tool: /^create_transfer_pair$/u, id: "transfer-doorAt",
+    tools: ["create_transfer_pair"], id: "transfer-doorAt",
     apply(args, project) {
       const a = fixTransferEnd(project, args.a, "A"), b = fixTransferEnd(project, args.b, "B");
       if (!a.end && !b.end) return undefined;
@@ -163,7 +163,7 @@ const PRE_RULES: readonly PreRule[] = [
   },
   {
     // 'patrol 은 behavior:"patrol" 또는 "chase"(순찰+추격) 에서만 씁니다' — 제자리 보초에 순찰 칸을 같이 보내면 거절된다.
-    tool: /^place_field_enemy$/u, id: "field-enemy-patrol-behavior",
+    tools: ["place_field_enemy"], id: "field-enemy-patrol-behavior",
     apply(args) {
       const behavior = String(args.behavior ?? "stationary");
       if (args.patrol === undefined || behavior === "patrol" || behavior === "chase") return undefined;
@@ -172,8 +172,8 @@ const PRE_RULES: readonly PreRule[] = [
     },
   },
   {
-    // '트룹에는 최소 1마리의 적(enemyIds/members)이 필요합니다' — 비면 이름이 맞는 적 하나를 찾아 넣는다(하나뿐일 때).
-    tool: /^upsert_troop$/u, id: "troop-members",
+    // '트룹에는 최소 1마리의 적(enemyIds/members)이 필요합니다' — 비면 정확히 이름이 맞는 적 하나를 넣거나 후보를 안내한다.
+    tools: ["upsert_troop"], id: "troop-members",
     apply(args, project) {
       const troop = isObj(args.troop) ? args.troop : args;
       const ids = Array.isArray(troop.enemyIds) ? troop.enemyIds : [];
@@ -183,7 +183,7 @@ const PRE_RULES: readonly PreRule[] = [
       const existing = (project.database?.troops ?? []).find((t) => String((t as { id?: unknown }).id) === String(troop.id ?? ""));
       if (existing) return undefined;
       const enemies = (project.database?.enemies ?? []) as { id: string; name?: string }[];
-      const name = String(troop.name ?? "").replace(/\s*(보스|무리|그룹|일당|부대|boss)\s*$/iu, "");
+      const name = String(troop.name ?? "").trim();
       const scored = enemies.map((e) => ({ e, s: nameScore(name, e.name) })).filter((c) => c.s > 0);
       const best = Math.max(0, ...scored.map((c) => c.s));
       const top = scored.filter((c) => c.s === best);
@@ -194,9 +194,7 @@ const PRE_RULES: readonly PreRule[] = [
       const rawPool = top.length ? top.map((c) => c.e) : enemies;
       const picked: typeof enemies = [];
       const seenArt = new Set<string>();
-      const nonSlime = rawPool.filter((e) => !/(?:slime|ooze|슬라임|점액)/iu.test(`${e.id} ${e.name ?? ""}`));
-      const ordered = top.length ? rawPool : [...nonSlime, ...rawPool];
-      for (const e of ordered) {
+      for (const e of rawPool) {
         const art = String((e as { monsterResourceId?: unknown }).monsterResourceId ?? e.id);
         if (seenArt.has(art)) continue;
         seenArt.add(art);
@@ -208,9 +206,8 @@ const PRE_RULES: readonly PreRule[] = [
     },
   },
   {
-    // upsert_event 에 id 없이 이름·좌표만(새 이벤트를 MV 식으로 적는 작은 모델 습관, 2026-11-01 deepseek·flash 대조) —
-    // 같은 이름 이벤트가 그 맵에 하나뿐이면 그 id(고치기), 없고 좌표가 있으면 새 id 를 붙인다(새로 만들기). 둘 다 아니면 그대로(원래 거절).
-    tool: /^upsert_event$/u, id: "event-new-id",
+    // upsert_event 에 id 없이 이름·좌표만 — 같은 이름 이벤트가 그 맵에 하나뿐이면 그 id(고치기), 없고 좌표가 있으면 새 id 를 붙인다.
+    tools: ["upsert_event"], id: "event-new-id",
     apply(args, project) {
       const inner = isObj(args.event) ? args.event : args;
       if (typeof inner.id === "string" && inner.id.trim()) return undefined;
@@ -234,7 +231,7 @@ const PRE_RULES: readonly PreRule[] = [
   },
   {
     // 이벤트 id 가 그 맵에 없다 — 다른 맵에 하나뿐이면 맵을, 이벤트 이름이면 id 로 바꾼다.
-    tool: /^(get_event|move_event|patch_event_page|add_event_page|remove_event|duplicate_event)$/u, id: "event-id",
+    tools: ["get_event", "move_event", "patch_event_page", "add_event_page", "remove_event", "duplicate_event"], id: "event-id",
     apply(args, project) {
       if (typeof args.eventId !== "string" || !args.eventId.trim()) return undefined;
       const mapId = findMapId(project, args.mapId) ?? (typeof args.mapId === "string" ? args.mapId : undefined);
@@ -249,7 +246,7 @@ const PRE_RULES: readonly PreRule[] = [
   {
     // stamp_object: 맵 밖(완전히 벗어남)이면 맵 안 가장 가까운 자리로, 입구 기물을 출입구 이벤트 곁에 찍으면 입구 칸을 그 이벤트에 맞추고,
     // 완성된 집·이동 도착 칸을 덮으면 가장 가까운 빈 자리로.
-    tool: /^stamp_object$/u, id: "stamp-place",
+    tools: ["stamp_object"], id: "stamp-place",
     apply(args, project) {
       const map = typeof args.mapId === "string" ? project.maps[args.mapId] : undefined;
       const x = num(args.x), y = num(args.y);
@@ -291,7 +288,7 @@ const PRE_RULES: readonly PreRule[] = [
   },
   {
     // set_map_properties: 린트 오기(cameraZoom)로 인한 실패(30건)와 도트 화면 소수 줌 스래싱(1.4~2.5, 15건)·과확대(3× → 10×5.6칸)를 실행 전에 막는다.
-    tool: /^set_map_properties$/u, id: "set-map-zoom",
+    tools: ["set_map_properties"], id: "set-map-zoom",
     apply(args, project) {
       const notes: string[] = [];
       let next: Obj = args;
@@ -330,7 +327,7 @@ const PRE_RULES: readonly PreRule[] = [
   },
   {
     // set_project_settings: 도트 화면 전역 과확대·소수 배율 스래싱과 배율 없는 HD playResolution 급변을 막는다.
-    tool: /^set_project_settings$/u, id: "project-view-zoom",
+    tools: ["set_project_settings"], id: "project-view-zoom",
     apply(args, project) {
       const rawRes = isObj(args.playResolution) ? args.playResolution : undefined;
       if (rawRes) {
@@ -394,7 +391,7 @@ const PRE_RULES: readonly PreRule[] = [
   {
     // set_play_settings: adaptive 는 저해상도 1× 도트 화면(≤640×400, cameraZoom 1) 전용이다.
     // 고해상도(>640×400) 또는 cameraZoom > 1 프로젝트에 adaptive 를 요청하면 fit(dual-fullbody-veil/에메랄드는 integer)으로 고친다.
-    tool: /^set_play_settings$/u, id: "play-surface-scale-adaptive",
+    tools: ["set_play_settings"], id: "play-surface-scale-adaptive",
     apply(args, project) {
       if (args.playSurfaceScale !== "adaptive") return undefined;
       const res = resolvePlayResolution(project.system);
@@ -446,7 +443,7 @@ export function preCheck(toolName: string, schema: unknown, rawArgs: unknown, pr
     if (hit) { args = next; notes.push(`${SEED_START_MAP_ID} (the empty start map) was removed when the first place was built — used ${project.startMapId} («${project.maps[project.startMapId]!.name ?? ""}») instead`); }
   }
   for (const rule of PRE_RULES) {
-    if (!rule.tool.test(toolName)) continue;
+    if (!rule.tools.includes(toolName)) continue;
     let out;
     try { out = rule.apply({ ...args, __tool: toolName } as Obj, project); } catch { out = undefined; }
     if (!out) continue;
@@ -459,45 +456,7 @@ export function preCheck(toolName: string, schema: unknown, rawArgs: unknown, pr
 
 // ───────────── 거절 뒤 결정적 다시 부르기 ─────────────
 
-/** 거절 글 하나로 다시 부를 인자(차례로 시도) — 없으면 빈 배열. 각 후보에 고침 글. */
-export function retryCandidates(toolName: string, schema: unknown, args: unknown, failure: string, project: Project): { args: Obj; note: string }[] {
-  if (!isObj(args)) return [];
-  const out: { args: Obj; note: string }[] = [];
-  const body = failure.replace(/^[^:]*실행 실패:\s*/u, "");
-  // ① 「<칸> 은/는 …」 형 검증 거절: 그 칸이 선택 칸이고 값이 기본값처럼 보이거나(0·빈 것), 글이 «…에서만/…만 허용»이면 빼고 다시.
-  const field = /^(?:Error:\s*)?([A-Za-z_][\w]*(?:\.[A-Za-z_][\w]*)*)\s*(?:은|는|이|가|에는)\s/u.exec(body)?.[1];
-  if (field) {
-    const parts = field.split(".");
-    const top = parts[0]!;
-    const s = schema as Schema | undefined;
-    const rawReal = getTool(toolName)?.parameters as Schema | undefined;
-    const realRoot = ((rawReal ? flatWrapperShape(toolName, rawReal)?.parameters : undefined) ?? rawReal) as Schema | undefined;
-    const holder = isObj(args[top]) || top in args ? args : Object.values(args).find((v) => isObj(v) && top in (v as Obj)) as Obj | undefined;
-    const holderKey = holder === args ? undefined : Object.keys(args).find((k) => args[k] === holder);
-    const exposedHolder = holderKey ? s?.properties?.[holderKey] : s;
-    const holderSchema = exposedHolder?.properties ? exposedHolder : (holderKey ? realRoot?.properties?.[holderKey] : realRoot);
-    const value = holder?.[top];
-    const optional = !!holderSchema?.properties?.[top] && !(holderSchema.required ?? []).includes(top);
-    const defaultLike = value === 0 || value === false || value === null || value === "" || (Array.isArray(value) && value.length === 0);
-    if (holder && value !== undefined && optional && (defaultLike || /에서만|만 허용|만 씁니다|다릅니다/u.test(body))) {
-      const { [top]: _drop, ...rest } = holder;
-      out.push({ args: holderKey ? { ...args, [holderKey]: rest } : rest, note: `${field} was rejected — called again without the optional field ${holderKey ? `${holderKey}.` : ""}${top}` });
-    }
-  }
-  // ①-b 캐릭터 칩 관문(「캐릭터 그림 선택을 되돌렸습니다」): 페이지 고치기에 그림 말고 다른 칸도 있으면 그림만 빼고 다시 — 나머지는 저장된다.
-  if (/캐릭터 그림 선택을 되돌렸습니다/u.test(body) && toolName === "patch_event_page" && isObj(args.set) && "graphic" in args.set && Object.keys(args.set).length > 1) {
-    const { graphic: _g, ...set } = args.set;
-    out.push({ args: { ...args, set }, note: "the graphic was not picked from a list_npc_graphics result you have seen — saved the other page fields and left the graphic as it was" });
-  }
-  // ② 「존재하지 않는 이벤트 'X'」·「이벤트를 찾을 수 없습니다: X」: X 가 이벤트 이름이고 하나뿐이면 인자 속 X 를 id 로 바꿔 다시.
-  const ghost = /존재하지 않는 이벤트 '([^']+)'|이벤트를 찾을 수 없습니다:\s*([^\s(]+)/u.exec(body);
-  const ghostName = ghost?.[1] ?? ghost?.[2];
-  if (ghostName) {
-    const hit = locateEvent(project, typeof args.mapId === "string" ? args.mapId : undefined, ghostName);
-    if (hit && hit.eventId !== ghostName) {
-      const replaced = JSON.parse(JSON.stringify(args).split(JSON.stringify(ghostName)).join(JSON.stringify(hit.eventId))) as Obj;
-      out.push({ args: hit.mapId && typeof args.mapId === "string" && args.mapId !== hit.mapId ? { ...replaced, mapId: hit.mapId } : replaced, note: `${hit.how} — called again with that id` });
-    }
-  }
-  return out;
+/** 거절 문장 스크래핑 기반 자동 재시도 제거 — LLM이 거절 사유를 읽고 직접 수정해 재호출한다. */
+export function retryCandidates(_toolName: string, _schema: unknown, _args: unknown, _failure: string, _project: Project): { args: Obj; note: string }[] {
+  return [];
 }

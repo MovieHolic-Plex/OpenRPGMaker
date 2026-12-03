@@ -50,8 +50,9 @@ function doorsOf(project: Project, map: GameMap, data: Record<string, unknown>):
   }
   const entrances = (Array.isArray(data.entrances) ? data.entrances : []) as Record<string, unknown>[];
   const dedupEntrances = entrances.filter((e, i, all) => !all.some((o, j) => j < i && o.kit === e.kit && o.y === e.y && Math.abs(Number(o.x) - Number(e.x)) === 1));
-  const yardProp = /fountain|well|gazebo|folly/iu;
-  for (const e of [...dedupEntrances.filter((x) => !yardProp.test(String(x.kit ?? ""))), ...dedupEntrances.filter((x) => yardProp.test(String(x.kit ?? "")))]) {
+  const yardTokens = ["fountain", "well", "gazebo", "folly"];
+  const isYardProp = (kit: unknown): boolean => { const k = String(kit ?? "").toLowerCase(); return yardTokens.some((tok) => k.includes(tok)); };
+  for (const e of [...dedupEntrances.filter((x) => !isYardProp(x.kit)), ...dedupEntrances.filter((x) => isYardProp(x.kit))]) {
     const door = cellOf(e);
     add(cellOf(e.access) ?? (door ? { x: door.x, y: door.y + 1 } : undefined), `${String(e.kit ?? "")} ${String(e.building ?? "")}`.trim());
   }

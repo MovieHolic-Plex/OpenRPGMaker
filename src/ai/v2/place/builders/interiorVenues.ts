@@ -15,10 +15,6 @@ interface VenueBuild {
 }
 export interface InteriorVenue {
   readonly id: string;
-  /** 장소 이름·구역 낱말이 이것에 맞으면 이 견본으로 짓는다. */
-  readonly words: RegExp;
-  /** 이 견본이 이미 갖춘 주인공 물건 낱말(요청 앵커가 여기 맞으면 따로 놓지 않는다). */
-  readonly provides: readonly RegExp[];
   /** 견본이 올라가는 계단을 품을 수 있으면 그 자리(뒤집기 전). */
   readonly stairs?: { readonly id: string; readonly x: number; readonly y: number; readonly w: number };
   build(variant: number, withStairs: boolean): VenueBuild;
@@ -68,8 +64,6 @@ function mirror(spec: HandInteriorSpec, width: number, o: Obj): Obj {
 function observatoryVenue(spec: HandInteriorSpec): InteriorVenue {
   return {
     id: "observatory",
-    words: /천문|관측|observ|astronom|별지기|망원경/iu,
-    provides: [/망원경|telescope/iu, /책장|서가|bookshel|서고/iu, /책상|desk|도표|별자리|성도|chart|지도/iu, /지구본|지구의|globe/iu, /천체|혼천|orrery/iu, /두루마리|scroll/iu],
     build(variant) {
       const W = OBS_PLAN[0]!.length;
       const flip = variant % 2 === 1;
@@ -103,8 +97,6 @@ const TAVERN_GOODS_ALT: Obj[] = [{id: "mug", x: 2, y: 5}, {id: "beer", x: 3, y: 
 function tavernVenue(spec: HandInteriorSpec): InteriorVenue {
   return {
     id: "tavern",
-    words: /선술집|주점|술집|주막|tavern|\bpub\b|\binn\b|여관/iu,
-    provides: [/바|카운터|counter|bar/iu, /식탁|탁자|테이블|table/iu, /벽난로|화로|fireplace/iu, /의자|chair|stool/iu, /술통|keg|barrel|통/iu, /피아노|piano/iu, /다트|dart/iu, /계단|stair/iu, /깔개|러그|rug/iu],
     stairs: { id: TAVERN_STAIRS.id, x: TAVERN_STAIRS.x, y: TAVERN_STAIRS.y, w: 3 },
     build(variant, withStairs) {
       const W = 16;

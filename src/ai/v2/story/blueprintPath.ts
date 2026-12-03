@@ -35,7 +35,7 @@ import { stageMysteryCase } from "./mysteryCase";
 import { PathStepText, norm, sameName, mapFor, josa, lookLine } from "./blueprintPathNames";
 import { gateKeyedEntrances, gateEntrySteps } from "./blueprintPathGates";
 import { gateBattleSteps, orderStepBattles, fitUnwinnableStepBattles } from "./blueprintPathBattles";
-import { storedStepText, modelCode, fixLookLines, tellCode, stepObjectives } from "./blueprintPathText";
+import { storedStepText, modelCode, fixLookLines, stepObjectives } from "./blueprintPathText";
 import { hostStepThing } from "./stepThings";
 import { wayOutSpot } from "./stepWayOut";
 
@@ -82,8 +82,16 @@ export function sealEscapeExits(run: BuildRun): string[] {
   const places = new Set(bp.steps.flatMap((s) => { const m = mapFor(project, s.place); return m ? [m.id] : []; }));
   if (first && !places.has(project.startMapId)) {
     // 장소 밖 시작 맵에서 첫 장소로 들어오던 착지 칸 — 없으면 시작을 옮기지 않는다(시작 맵에서 걸어 들어오는 게임은 그대로).
-    const landing = (project.maps[project.startMapId]?.events ?? []).flatMap((e) => JSON.stringify(e.pages ?? []).match(/\{[^{}]*"kind":"transfer"[^{}]*\}/gu) ?? [])
-      .map((t) => JSON.parse(t) as { mapId?: string; x?: number; y?: number }).find((t) => t.mapId === first.id && typeof t.x === "number" && typeof t.y === "number");
+    let landing: { x: number; y: number } | undefined;
+    for (const e of project.maps[project.startMapId]?.events ?? []) {
+      for (const p of e.pages ?? []) {
+        walk(p.commands, (cmd) => {
+          if (!landing && cmd.kind === "transfer" && cmd.mapId === first.id && typeof cmd.x === "number" && typeof cmd.y === "number") {
+            landing = { x: cmd.x, y: cmd.y };
+          }
+        });
+      }
+    }
     if (landing) {
       const moved = run.call("set_start_position", { mapId: first.id, x: landing.x, y: landing.y });
       if (moved.ok) notes.push(`방탈출 시작을 「${first.name ?? first.id}」(${landing.x},${landing.y})로 옮김(장소 밖 시작 맵에서 들어오던 자리)`);
@@ -99,7 +107,13 @@ export function sealEscapeExits(run: BuildRun): string[] {
     for (const m of Object.values(run.ctx.project.maps)) {
       if (places.has(m.id)) continue;
       for (const ev of m.events ?? []) {
-        if (!/"kind":"transfer"/u.test(JSON.stringify(ev.pages ?? [])) || ![...places].some((id) => JSON.stringify(ev.pages ?? []).includes(`"mapId":"${id}"`))) continue;
+        let transfersIntoPlace = false;
+        for (const p of ev.pages ?? []) {
+          walk(p.commands, (cmd) => {
+            if (cmd.kind === "transfer" && typeof cmd.mapId === "string" && places.has(cmd.mapId)) transfersIntoPlace = true;
+          });
+        }
+        if (!transfersIntoPlace) continue;
         const r = run.call("remove_event", { mapId: m.id, eventId: ev.id });
         if (r.ok) notes.push(`못 가는 바깥 맵 「${m.name ?? m.id}」에서 방으로 들어오던 이동 (${ev.x},${ev.y}) 지움`);
       }
@@ -146,7 +160,11 @@ function stepCode(seed: string): string {
   }
 }
 
-const RICH_KIND = /battle|shop|monster|trainer|recruit|encounter|party|gym|league|starter|capture/iu;
+const RICH_KINDS = new Set([
+  "battleProcessing", "startBattle", "shop", "recruit", "encounter",
+  "trainerBattle", "party", "gym", "league", "starter", "capture",
+]);
+const isRichKind = (kind: string): boolean => RICH_KINDS.has(kind) || kind.startsWith("monster");
 
 interface BlueprintPathResult extends ContentBuildResult {
   /** 실제 이름에 맞춘 청사진(지은 경우). */
@@ -217,14 +235,15 @@ function buildBlueprintPathCore(run: BuildRun, text: readonly PathStepText[] = [
   const rich = new Set(bp.steps.flatMap((step) => {
     const map = mapFor(project0, step.place);
     const ev = map?.events.find((e) => e.id === step.event || norm(String((e as { name?: string }).name ?? "")) === norm(step.event));
-    const kinds = JSON.stringify(ev?.pages ?? []).match(/"kind":"([A-Za-z_]+)"/gu) ?? [];
+    const kinds: string[] = [];
+    for (const p of ev?.pages ?? []) walk(p.commands, (cmd) => { if (typeof cmd.kind === "string") kinds.push(cmd.kind); });
     // 이 함수가 지은 싸우는 단계(kind battle 의 사슬 고리)는 다시 짓는다 — 대사만 바꿔 다시 부를 수 있게.
     if (step.kind === "battle" && ev?.id.startsWith("ev_chain_")) return [];
-    const rich = kinds.filter((k) => RICH_KIND.test(k));
+    const richKinds = kinds.filter(isRichKind);
     // 상점만 든 사람(어물전 주인)은 그 단계의 대사·고르기를 짓고 상점은 새 페이지에 옮겨 단다(아래 shopKept) — 상점 때문에 단계를 통째로 건너뛰지 않는다.
     // 경로가 이미 이 이벤트에 지은 단계(step.built)는 다시 짓지 않는다 — 대사를 바꾸려면 lines 를 보낸다.
-    if (rich.length && rich.every((k) => k === '"kind":"shop"') && step.kind !== "battle" && step.built?.eventId !== ev!.id) { shopOnly.set(step.id, shopCommandsOf(ev!)); return []; }
-    return rich.length ? [step.id] : [];
+    if (richKinds.length && richKinds.every((k) => k === "shop") && step.kind !== "battle" && step.built?.eventId !== ev!.id) { shopOnly.set(step.id, shopCommandsOf(ev!)); return []; }
+    return richKinds.length ? [step.id] : [];
   }));
   // 1) 엔딩 — 청사진 ending 이름과 같은 엔딩이 있으면 그것, 없으면 하나뿐인 엔딩, 그래도 없으면 새로 정의한다.
   const endings = (project0.endings ?? []) as { id: string; name?: string }[];
@@ -287,8 +306,6 @@ function buildBlueprintPathCore(run: BuildRun, text: readonly PathStepText[] = [
   const ownText: string[] = [];
   // 바로 앞 단계가 모델(또는 앞선 빌드)이 지은 이벤트 그대로면 — 번호 단계의 답을 그 이벤트 대사에 적는다(따로 쪽지를 세우지 않는다).
   let prevKept: { mapId: string; eventId: string; gives: string; event: string } | undefined;
-  // 그대로 둔 단계 이벤트를 gives 로 — 번호 단계 needs 가 단서 여럿(「일기장 단서, 그림 뒤 단서」)이면 번호를 나눠 적는다.
-  const keptByGives = new Map<string, { mapId: string; eventId: string; gives: string; event: string }>();
   /** 앞 단계의 사람·물건이 알려 준 번호(자물쇠 단계가 code 를 안 줬으면 가장 최근 것이 정답). */
   const heard: string[] = [];
   /** 단계마다 — 자물쇠 단계가 받은 정답(없으면 undefined). 앞 단계의 글이 이 번호를 담으면 그 단계가 번호를 알려 주는 단계다. */
@@ -354,12 +371,10 @@ function buildBlueprintPathCore(run: BuildRun, text: readonly PathStepText[] = [
       kept.push(`${step.id} ${step.event}`);
       ids.push(existing.id);
       prevKept = { mapId: map.id, eventId: existing.id, gives: step.gives, event: step.event };
-      keptByGives.set(norm(step.gives), prevKept);
       fixLookLines(run, map.id, existing.id, step.event);
       return;
     }
     const needs = k > 0 ? prevGives : undefined;
-    const needText = step.needs && !/^(시작|없음|none|start)$/iu.test(step.needs.trim()) ? step.needs : needs;
     // 잠긴 글은 «왜 아직인가» 만 말한다 — 앞 단계의 사람·물건을 가리키지 않는다(어디로 갈지는 「현재 목표」 줄의 일이다. needs·gives 는 깃발 이름이라 화면에 내지 않는다).
     // 사람 앞의 글은 서술 한 줄이다(괄호 없는 줄은 그 사람의 말이 된다). 물건·자물쇠는 사슬 빌더의 기본 글(puzzle.ts «지금은 손댈 수 없다» 등).
     const lockedPerson = personal && k > 0 ? [`(${who}${josa(who!, "은", "는")} ${step.kind === "battle" ? "아직 움직이지 않는다" : "아직 할 말이 없는 듯하다"}.)`] : undefined;
@@ -369,49 +384,22 @@ function buildBlueprintPathCore(run: BuildRun, text: readonly PathStepText[] = [
     // 번호·암호 단계(「비밀번호 입력」「숫자 자물쇠」): 모델이 code 를 안 줬어도 함수가 정답을 정하고, 앞 단계 대사에 답이 없으면
     // 그 답을 적은 단서 고리를 바로 앞에 둔다(앞 단계 결과로 열린다) — 이 단계는 그 단서를 읽어야 열리고 번호를 맞혀야 넘어간다.
     let clueLearn: string | undefined;
-    // 모델이 code 를 안 줬어도 앞 단계·이 단계 대사(또는 그대로 둔 앞 이벤트 대사)에 번호를 적었으면 그 번호가 정답이다 — 함수가 새 번호를 정하면
-    // 단서 번호가 둘이 된다(2026-10-29 vm3 flash escape: 책상 「비밀번호는 4862다」 + 함수 쪽지 「5858」).
-    // 번호를 넣는 곳은 자물쇠 단계(kind:"puzzle")뿐이다. 종류를 적은 다른 단계(talk·find·choice·battle)가 code 를 주면 그 사람·물건이 번호를 «알려 주는» 단계다 —
-    // 그 사람에게 자물쇠를 달지 않고, 그 대사에 번호가 들어 있게 하고, 뒤의 자물쇠 단계가 그 번호로 열린다
-    // (2026-11-12 r1w-fun: 「주술사에게 숫자를 전해 듣는다」 talk 단계에 code 가 있다고 주술사가 번호 자물쇠가 됐고, 번호는 그림 없는 «번호 쪽지» 에 적혔다).
     const tells = step.kind && step.kind !== "puzzle" ? t?.code?.trim() || undefined : undefined;
     const told0 = !tells && isCodeStep(step) && !t?.code ? modelCode(run, [...steps.slice(0, k).flatMap((st) => byId.get(st.id)?.lines ?? []), ...(t?.lines ?? [])], keptBefore) : undefined;
     const code = !tells && (isCodeStep(step) || t?.code) ? (t?.code ?? heard.at(-1) ?? told0 ?? stepCode(`${bp.title}|${step.id}|${step.event}`)) : undefined;
     if (tells) heard.push(tells);
     if (code) {
-      // 앞선 고리 어느 것이든 그 대사에 번호가 있으면 이미 알려 준 것이다 — 사슬은 순서대로만 열리므로 이 단계에 닿은 플레이어는 그 대사를 지났다.
-      // 바로 앞 단계만 보면 두세 단계 앞의 기록이 알려 준 번호를 같은 방의 «번호 쪽지»로 한 번 더 읽어야 자물쇠가 열렸다.
-      // 플레이어가 그 고리에서 읽는 글 전부 — 이긴 뒤 글(상대가 떨어뜨린 쪽지)에 적힌 번호도 이미 알려 준 것이다(같은 번호의 쪽지를 한 번 더 세우지 않는다).
-      // 번호 글자가 그대로 있어야만 하는 것이 아니다 — 조각을 잇거나 노래의 수 낱말을 차례로 읽어 그 번호가 나오면 모델의 단서가 이미 답을 정한 것이다(project/codeReading). 그때 답을 적은 쪽지를 덧붙이면 수수께끼가 빈 껍데기가 된다.
-      let told = codeReadable(code, links.map((l) => [...(l.lines ?? []), ...(l.choice?.options ?? []).flatMap((o) => o.lines ?? []), ...(l.battle?.winLines ?? []), ...(l.reward?.lines ?? [])]));
-      // 앞 단계가 그대로 둔 단서 이벤트(「비밀번호 단서」를 주는 책상)면 그 대사에 번호를 적는다 — 2026-10-29 vm2 flash: 「『비밀번호 단서』를
-      // 알아냈다」 뿐이라 판정자가 단서 내용을 읽을 수 없었다.
-      // needs 가 단서 여럿이고 모두 그대로 둔 앞 단계면 번호를 그 순서로 나눠 적는다(2026-10-29 vm4 argon 방탈출: 「첫 번째 숫자 단서」 책상 +
-      // 「두 번째 숫자 단서」 그림 → 금고). 하나만 적으면 다른 단서는 «알아냈다»뿐인 빈 단서가 된다.
-      const parts = (step.needs ?? "").split(/\s*(?:[,，、·+]|\s와\s|\s과\s|\sand\s)\s*/u).map((x) => x.trim()).filter(Boolean);
-      const holders = parts.map((x) => keptByGives.get(norm(x)));
-      if (!told && parts.length >= 2 && parts.length <= code.length && holders.every((h) => !!h && /단서|번호|암호|쪽지|힌트|메모|숫자|clue|hint|note|code/iu.test(h.gives))) {
-        const size = Math.ceil(code.length / parts.length);
-        const ord = ["첫", "두", "세", "네", "다섯", "여섯"];
-        told = holders.every((h, i) => {
-          const piece = code.slice(i * size, (i + 1) * size);
-          if (!piece) return true;
-          return tellCode(run, h!, code, `${h!.gives}: 번호의 ${ord[i] ?? String(i + 1)} 번째 조각 「${piece}」가 적혀 있다.${i === parts.length - 1 || (i + 1) * size >= code.length ? ` 조각을 차례로 이으면 ${digitWord(code.length)} 번호다.` : ""}`);
-        });
-      }
-      if (!told && keptBefore && /단서|번호|암호|쪽지|힌트|메모|clue|hint|note|code/iu.test(keptBefore.gives)) told = tellCode(run, keptBefore, code);
+      const told = codeReadable(code, links.map((l) => [...(l.lines ?? []), ...(l.choice?.options ?? []).flatMap((o) => o.lines ?? []), ...(l.battle?.winLines ?? []), ...(l.reward?.lines ?? [])]));
       if (!told) {
-        const gated = Boolean(base.needs || base.needsCondition?.length);
-        const keyed = gated && needText ? /^(.+?)\s*열쇠$/u.exec(needText.trim()) : null;
-        const clueName = keyed ? `잠긴 ${keyed[1]}` : "번호 쪽지";
-        const near = spotFor(map, `${keyed ? keyed[1] : "쪽지"} 앞`, !!step.kind, 0.55);
+        const clueName = "번호 쪽지";
+        const near = spotFor(map, "쪽지 앞", !!step.kind, 0.55);
         const noteHost = hostStepThing(run, map.id, clueName, near, undefined, taken.get(map.id));
         if (noteHost) taken.set(map.id, [...(taken.get(map.id) ?? []), noteHost.cell]);
         const where = { cell: noteHost?.cell ?? near };
         const learn = `${step.event} 번호`;
         const note = `쪽지에는 ${digitWord(code.length)} 숫자 「${code}」. 어딘가의 번호인 것 같다.`;
         links.push({ ...base, eventId: undefined, person: undefined, speaker: undefined, thing: true, ...(noteHost ? { onArt: true } : {}), name: clueName, at: where.cell, role: "clue", learn,
-          lines: keyed && needText ? [`${needText}${josa(needText, "으로", "로")} 열자 안에 쪽지가 있다.`, note] : [`${clueName}${josa(clueName, "을", "를")} 살펴보았다.`, note],
+          lines: [`${clueName}${josa(clueName, "을", "를")} 살펴보았다.`, note],
         });
         linkStep.push(-1);
         base = { mapId: map.id, ...seat, needs: learn, ...(base.thing ? { thing: base.thing } : {}), ...(base.onArt ? { onArt: true } : {}), ...(base.person ? { person: base.person, speaker: base.speaker } : {}) };
@@ -433,7 +421,8 @@ function buildBlueprintPathCore(run: BuildRun, text: readonly PathStepText[] = [
     if (needsBridge) bridged.push(step.id);
     // 자물쇠의 번호가 든 goal 은 잇는 줄에 쓰지 않는다(이름으로 지은 줄이 선다).
     const nextGoal = nextStep ? byId.get(nextStep.id)?.goal : undefined;
-    const lines = needsBridge ? [...toldLines, nextStepLine({ ...nextStep!, text: { goal: nextGoal && !/\d{3,}/u.test(nextGoal) ? nextGoal : undefined } }, bridgeMap && bridgeMap.id !== map.id ? String(bridgeMap.name ?? "").trim() : undefined)] : toldLines;
+    const leaksCode = Boolean(nextGoal && lockCodes.some((c) => Boolean(c && nextGoal.includes(c))));
+    const lines = needsBridge ? [...toldLines, nextStepLine({ ...nextStep!, text: { goal: nextGoal && !leaksCode ? nextGoal : undefined } }, bridgeMap && bridgeMap.id !== map.id ? String(bridgeMap.name ?? "").trim() : undefined)] : toldLines;
     // 고르기(choice): 고른 것마다 깃발 — 엔딩 직전에 그 선택의 결과 한 줄(later)이 달라진다.
     const options = step.kind === "choice" ? (t?.choices ?? []).filter((o) => o?.text?.trim()).slice(0, 4) : [];
     const choice = options.length >= 2 ? { options: options.map((o, i) => ({ text: o.text.trim(), ...(o.lines?.length ? { lines: o.lines } : {}), flag: `${step.id} 선택 ${i + 1}` })) } : undefined;

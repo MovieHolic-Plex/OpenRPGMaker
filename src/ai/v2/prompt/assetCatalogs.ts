@@ -87,9 +87,11 @@ export function iconCatalogCard(project: Project): string {
 
 export function monsterCatalogCard(project: Project, currentMapId?: string): string {
   const map = project.maps[currentMapId ?? project.startMapId];
+  const tsLower = (map?.tilesetId ?? "").toLowerCase();
   const monsterCollect = project.system?.battleParty === "monsters"
     || project.system?.monsterBattleParty === true
-    || /^(?:emerald_)?monster_/i.test(map?.tilesetId ?? "");
+    || tsLower.startsWith("monster_")
+    || tsLower.startsWith("emerald_monster_");
   const all = listMonsterResources(project).filter((m) => monsterCollect || !m.resourceId.startsWith("harness-monster-"));
   if (!all.length) return "";
 
@@ -187,16 +189,30 @@ export function openingBackdropCatalogCard(project: Project): string {
 
 type InteractivePropEntry = { readonly id: string; readonly name?: string; readonly era?: string };
 
+const TILESET_ERA: Readonly<Record<string, string>> = {
+  jp_city: "modern",
+  modern_city: "modern",
+  hunter_gate: "modern",
+  occult_zombie: "modern",
+  joseon_baram: "joseon",
+  murim_wuxia: "murim",
+  steampunk_city: "steampunk",
+  sf_station: "scifi",
+  cyberpunk_city: "scifi",
+  beodeul_dungeon: "dungeon",
+  beodeul_city: "fantasy",
+  wizarding_world: "fantasy",
+  gothic_manor: "fantasy",
+  snow_north: "fantasy",
+  desert_east: "fantasy",
+  pirate_isles: "fantasy",
+  sky_island: "fantasy",
+  farm_valley: "fantasy",
+};
+
 function mapEraOf(project: Project, currentMapId?: string): string | undefined {
   const ts = project.maps[currentMapId ?? project.startMapId]?.tilesetId ?? "";
-  if (/jp_|modern|city_modern|campus|school|office/i.test(ts)) return "modern";
-  if (/joseon/i.test(ts)) return "joseon";
-  if (/murim|wuxia/i.test(ts)) return "murim";
-  if (/steampunk/i.test(ts)) return "steampunk";
-  if (/cyberpunk|sci[-_]?fi|space/i.test(ts)) return "scifi";
-  if (/dungeon|cave/i.test(ts)) return "dungeon";
-  if (/beodeul|fantasy|wizard|interior/i.test(ts)) return "fantasy";
-  return undefined;
+  return TILESET_ERA[ts];
 }
 
 export function interactivePropCatalogCard(project: Project, currentMapId?: string): string {

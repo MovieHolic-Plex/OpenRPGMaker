@@ -19,12 +19,8 @@ import { pickDungeonGateSpot } from "@/editor/tools/dungeonLinkTools";
 type Cell = { x: number; y: number };
 interface TransferSpot { readonly x: number; readonly y: number; readonly doorAt?: Cell; readonly note: string }
 
-const VERTICAL_PLACE = /\d\s*층|지하|탑|관측|다락|옥상|위층|아래층|floor|tower|basement|attic/iu;
-const BELOW_PLACE = /지하|basement/iu;
-/** 그 장소로 가는 계단이 오르는 계단인가 내려가는 계단인가 — 장소 이름이 위·아래층이라고 말할 때만(from 이 지하면 나가는 길은 오르는 계단). */
-export function stairWay(toName: string, fromName: string): "up" | "down" | undefined {
-  if (BELOW_PLACE.test(toName)) return "down";
-  if (VERTICAL_PLACE.test(toName) || BELOW_PLACE.test(fromName)) return "up";
+/** 층 이동 방향은 장소 이름 키워드 추론 대신 명시적 옵션/종류 메타(WorldKind.below 등)로 전달한다. */
+export function stairWay(_toName: string, _fromName: string): "up" | "down" | undefined {
   return undefined;
 }
 const sideScore = (map: GameMap, c: Cell, side: Side) => {
@@ -96,7 +92,7 @@ export function pickTransferSpot(run: BuildRun, mapId: string, opts: TransferSpo
   const reach = reachableCells(project, map);
   if (!reach) return undefined;
   const w = map.width;
-  const vertical = opts.vertical ?? VERTICAL_PLACE.test(opts.otherName ?? "");
+  const vertical = opts.vertical ?? false;
   const rank = <T extends Cell>(cs: readonly T[]): T[] => [...cs].sort((a, b) => sideScore(map, a, opts.side) - sideScore(map, b, opts.side) || a.y - b.y || a.x - b.x);
   const other = opts.otherName ? Object.values(project.maps).find((m) => m.id !== mapId && m.name === opts.otherName) : undefined;
   const buildingDoor = opts.buildingDoor ?? (!!other && isRoomMap(project, other));

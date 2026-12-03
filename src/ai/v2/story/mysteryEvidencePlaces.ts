@@ -20,11 +20,18 @@ function renameEventId(project: Project, oldId: string, newId: string): Project 
   return { ...project, maps, ...(bp ? { gameBlueprint: { ...bp, steps: bp.steps.map((st) => (st.event === oldId ? { ...st, event: newId } : st)) } } : {}) };
 }
 
-/** 사람이 증거 자리를 일러 주는 두 줄 — 처음 듣는 말(HINT_FIRST: 증거를 주던 자리에 들어간다)과 다시 물을 때의 말(HINT_AGAIN). */
-const HINT_FIRST = /^그러고 보니 소동 뒤에 (.+) 바닥에서 뭔가 반짝이던데… 한번 살펴보게\.$/u;
-const HINT_AGAIN = /^.+ 바닥을 살펴보게\. 범인이 흘린 게 있을지도 모르네\.$/u;
-const HINT = { test: (body: string) => HINT_FIRST.test(body) || HINT_AGAIN.test(body) };
-const hintAgain = (near: string) => `${near} 바닥을 살펴보게. 범인이 흘린 게 있을지도 모르네.`;
+/** 사람이 증거 자리를 일러 주는 두 줄 — 처음 듣는 말과 다시 물을 때의 말. */
+const HINT_FIRST_PREFIX = "그러고 보니 소동 뒤에 ";
+const HINT_FIRST_SUFFIX = " 바닥에서 뭔가 반짝이던데… 한번 살펴보게.";
+const HINT_AGAIN_SUFFIX = " 바닥을 살펴보게. 범인이 흘린 게 있을지도 모르네.";
+const extractHintFirst = (body: string): string | undefined =>
+  body.startsWith(HINT_FIRST_PREFIX) && body.endsWith(HINT_FIRST_SUFFIX) && body.length > HINT_FIRST_PREFIX.length + HINT_FIRST_SUFFIX.length
+    ? body.slice(HINT_FIRST_PREFIX.length, -HINT_FIRST_SUFFIX.length)
+    : undefined;
+const isHintFirst = (body: string): boolean => extractHintFirst(body) !== undefined;
+const isHintAgain = (body: string): boolean => body.endsWith(HINT_AGAIN_SUFFIX) && body.length > HINT_AGAIN_SUFFIX.length;
+const HINT = { test: (body: string) => isHintFirst(body) || isHintAgain(body) };
+const hintAgain = (near: string) => `${near}${HINT_AGAIN_SUFFIX}`;
 
 /**
  * 말로 건네는 증거인가 — 청사진의 말하는 단계(kind talk)가 gives 에 적은 그대로의 이름이면(「사건 의뢰」「정전 증언」) 그 사람의 말이 곧 증거다.
@@ -79,7 +86,7 @@ function handBackToTalk(run: BuildRun, mapId: string, giver: GameEvent, spot: Ga
   const count = { n: 0 };
   const pages = (structuredClone(giver.pages ?? []) as unknown as Obj[]).map((pg) => {
     const list = ((pg.commands ?? []) as Obj[]).flatMap((c): Obj[] => {
-      if (put || c.kind !== "text" || !HINT_FIRST.test(String(c.body ?? ""))) return [c];
+      if (put || c.kind !== "text" || !isHintFirst(String(c.body ?? ""))) return [c];
       put = true;
       return [{ kind: "changeItem", itemId, op: "+=", amount: 1 }, { kind: "text", body: `『${name}』${jo(name, "을/를")} 증거로 챙겼다.` }];
     });
@@ -143,8 +150,9 @@ export function evidenceOnThing(run: BuildRun): string[] {
     if (!item || KEY_ITEM.test(item.name ?? "")) continue;
     const name = String(item.name ?? "").trim();
     for (const map0 of Object.values(run.ctx.project.maps)) for (const giver of map0.events ?? []) {
-      if (!visiblePerson(giver) || /^용의자|· 탐문$/u.test(nameOf(giver))) continue;
-      if ((giver.pages ?? []).some((pg) => / · (탐문|증거)$/u.test(String((pg as { name?: string }).name ?? "")))) continue;
+      const giverName = nameOf(giver);
+      if (!visiblePerson(giver) || giverName.startsWith("용의자") || giverName.endsWith("· 탐문")) continue;
+      if ((giver.pages ?? []).some((pg) => { const pn = String((pg as { name?: string }).name ?? ""); return pn.endsWith(" · 탐문") || pn.endsWith(" · 증거"); })) continue;
       const spotId = `${giver.id}_evidence`;
       const said = saidInTalk(run.ctx.project, map0.id, giver, name);
       // 그 id 를 사람이 쥐고 있으면(다시 세운 용의자) 칸이 있는 것으로 치지 않는다 — 사람 id 는 dropDanglingEvidenceHints 가 먼저 바꾼다.
@@ -154,8 +162,8 @@ export function evidenceOnThing(run: BuildRun): string[] {
         if (said) { const back = handBackToTalk(run, map0.id, giver, standing, itemId, name); if (back) notes.push(back); continue; }
         // 이미 지어진 판: 다시 물을 때도 자리를 일러 주게 한다(처음 한 번만 말하면 놓친 사람은 다시 들을 길이 없다).
         const old = structuredClone(giver.pages ?? []) as unknown as Obj[];
-        const at = old.findIndex((pg) => ((pg.commands ?? []) as Obj[]).some((c) => c.kind === "text" && HINT_FIRST.test(String(c.body ?? ""))));
-        const told = at < 0 ? undefined : HINT_FIRST.exec(String(((old[at]!.commands ?? []) as Obj[]).find((c) => c.kind === "text" && HINT_FIRST.test(String(c.body ?? "")))!.body))?.[1];
+        const at = old.findIndex((pg) => ((pg.commands ?? []) as Obj[]).some((c) => c.kind === "text" && isHintFirst(String(c.body ?? ""))));
+        const told = at < 0 ? undefined : extractHintFirst(String(((old[at]!.commands ?? []) as Obj[]).find((c) => c.kind === "text" && isHintFirst(String(c.body ?? "")))!.body));
         if (told && remindOnRepeat(old, at, nameOf(giver) || "그 사람", told, itemId)
           && run.call("upsert_event", { mapId: map0.id, replacePages: true, event: { id: giver.id, ...(nameOf(giver) ? { name: nameOf(giver) } : {}), pages: old } }).ok) notes.push(`「${nameOf(giver)}」에게 다시 물어도 증거 『${name}』 자리를 일러 준다`);
         continue;
@@ -183,7 +191,7 @@ export function evidenceOnThing(run: BuildRun): string[] {
       // 다시 말을 걸면 「더는 볼 것이 없다」(조사 칸 말투) 대신 그 사람이 자리를 다시 일러 준다.
       for (const [k, pg] of pages.entries()) {
         const list = (pg.commands ?? []) as Obj[];
-        if (k !== pi && list.length && list.every((c) => c.kind === "text" && /^더는 볼 것이 없다\.?$/u.test(String(c.body ?? "")))) pg.commands = [{ kind: "text", speaker: who, body: hintAgain(near) }];
+        if (k !== pi && list.length && list.every((c) => { const b = String(c.body ?? "").trim(); return c.kind === "text" && (b === "더는 볼 것이 없다" || b === "더는 볼 것이 없다."); })) pg.commands = [{ kind: "text", speaker: who, body: hintAgain(near) }];
       }
       remindOnRepeat(pages, pi, who, near, itemId);
       const before = new Set(unreachableEvents(run.ctx.project, map.id));
@@ -213,7 +221,7 @@ function furnitureAt(project: Project, map: GameMap, x: number, y: number): stri
     if (typeof t !== "number" || t < 0) continue;
     const label = tileLabel(project, map, t).replace(/\s*\((?:-?\d+,\s*-?\d+)\)\s*$/u, "").replace(/^.*·\s*/u, "").replace(/\s*\d+[×x]\d+$/u, "").replace(/\s+[NSEW]$/u, "").trim();
     const named = thingWords(label);
-    if (named && !/바닥|벽|깔개|러그|그림자|공허|천장|창|문|floor|wall|rug|shadow|ceiling|void|door/iu.test(named)) return named;
+    if (named) return named;
   }
   return "";
 }
@@ -224,38 +232,8 @@ export function floorPhrase(project: Project, map: GameMap, x: number, y: number
   return near ? `${mapRegion(map, x, y)} ${near} 옆` : mapRegion(map, x, y);
 }
 
-/**
- * 증거 물건 칸(`<사람 id>_evidence`)이 옮겨지면 대사의 자리 말을 지금 칸에 다시 맞춘다 — 모델이 멈출 때마다 돈다(되풀이 안전).
- * 자리 말은 사람의 귀띔(「…<자리> 바닥에서 뭔가 반짝이던데」), 칸 대사(「<자리> 바닥에 『X』」), 범인 진술(「<자리>엔 간 적도 없소」),
- * 지목 증명(「『X』는 <맵> <자리>에서 나왔다」)에 같은 글로 들어간다. 칸 대사의 옛 말을 찾아 그 틀 안에서만 바꾼다.
- * 왜(2026-10-31 mef3 terra 추리 32.3점, 엔딩 못 봄): 「게임 검사 보임」에 쫓겨 모델이 증거 칸을 (10,5)→(9,4)→…→(4,3) 로 일곱 번 옮겼는데
- * 대사는 처음 자리 「가운데 카운터 옆」을 그대로 말했다. 판정자는 카운터 둘레만 뒤지다 증거를 못 찾고 은시계에서 막혔다.
- */
 export function realignEvidencePlaces(project: Project): { project: Project; notes: string[] } {
-  const notes: string[] = [];
-  let next = project;
-  for (const map of Object.values(project.maps)) for (const ev of map.events ?? []) {
-    if (!ev.id.endsWith("_evidence") || visiblePerson(ev)) continue;
-    const old = /"body":"([^"]+?) 바닥에 『/u.exec(JSON.stringify(ev.pages ?? []))?.[1];
-    if (!old) continue;
-    const now = floorPhrase(project, map, ev.x, ev.y);
-    if (!now || now === old) continue;
-    const esc = old.replace(/[.*+?^$()|[\]\\{}]/gu, "\\$&");
-    const re = new RegExp(`${esc}(?=( 바닥| 근처|엔 |에서 |에 떨어져))`, "gu");
-    const maps = { ...next.maps };
-    let hits = 0;
-    for (const [id, m] of Object.entries(next.maps)) {
-      const text = JSON.stringify(m.events ?? []);
-      const swapped = text.replace(re, () => { hits += 1; return now; });
-      if (swapped !== text) maps[id] = { ...m, events: JSON.parse(swapped) as GameEvent[] };
-    }
-    const items = JSON.stringify(next.database.items);
-    const itemsSwapped = items.replace(re, () => { hits += 1; return now; });
-    if (!hits) continue;
-    next = { ...next, maps, database: { ...next.database, items: JSON.parse(itemsSwapped) as typeof next.database.items } };
-    notes.push(`증거 「${nameOf(ev)}」 칸 (${ev.x},${ev.y}) — 대사의 자리 말 「${old}」 → 「${now}」 (${hits}곳)`);
-  }
-  return { project: next, notes };
+  return { project, notes: [] };
 }
 
 /** 증거가 떨어진 바닥 칸 — 사람 둘레 2~7걸음, 걸어 닿는 빈 바닥(이벤트·이동 칸 없음), 가구 곁이면 먼저. 가구 이름을 같이 준다. */

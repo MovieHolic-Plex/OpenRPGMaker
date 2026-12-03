@@ -59,11 +59,15 @@ export const ROOM_IDEAS: readonly RoomIdea[] = [
  * key(게임 열쇠·세션)를 주면 갈래 안의 차례를 그 열쇠로 섞는다 — 표의 차례 그대로면 같은 용도의 방은 늘 같은 그림 두셋을 받았다(2026-11-16 감독
  * «설계 예는 하나가 아니라 여럿에서 씨앗으로»). 같은 열쇠면 늘 같은 그림이다. 없으면 표의 차례.
  */
+const BED_KINDS = new Set(["bed", "bedroom", "inn_room", "guest", "dorm"]);
+const HALL_KINDS = new Set(["hall", "inn", "tavern", "bar", "pub", "dining"]);
+const STUDY_KINDS = new Set(["study", "library", "archive"]);
+
 export function roomIdeasFor(purpose: string, n = 2, key = ""): RoomIdea[] {
-  const p = purpose.toLowerCase();
-  const kind: RoomIdeaKind = /침실|객실|숙소|위층 방|inn_room|guest|bed|dorm/u.test(p) && !/서재|study/u.test(p) ? "bed"
-    : /여관|선술|주점|홀|식당|inn|tavern|hall|bar|pub/u.test(p) ? "hall"
-    : /서재|도서|서고|책|연구|study|library|archive/u.test(p) ? "study"
+  const p = purpose.trim().toLowerCase();
+  const kind: RoomIdeaKind = BED_KINDS.has(p) ? "bed"
+    : HALL_KINDS.has(p) ? "hall"
+    : STUDY_KINDS.has(p) ? "study"
     : "other";
   const order = (xs: RoomIdea[]) => (key.trim() ? xs.sort((a, b) => ideaHash(`${key}|${a.id}`) - ideaHash(`${key}|${b.id}`) || a.id.localeCompare(b.id)) : xs);
   const same = order(ROOM_IDEAS.filter((r) => r.kind === kind));

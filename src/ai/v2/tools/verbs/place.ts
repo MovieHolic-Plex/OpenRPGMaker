@@ -111,7 +111,7 @@ export function placeVerbs(c: VerbContext) {
       `${world.name}: ${mapIds.length}/${places.length} places stand${built.length ? ` (${built.length} built now)` : ""} — ${rows.filter((r) => r.map).map((r) => `«${r.place.name}» ${r.place.kind} ${r.map!.width}×${r.map!.height} mapId=${r.map!.id}`).join(" · ")}.`,
       ...(bgms.length ? [`BGM: ${bgms.map((b) => `«${b.mapName}» ← 「${b.title}」(스토어)`).join(" · ")}.`] : []),
       ...(adjusted.length ? [`Kinds chosen by code: ${adjusted.join("; ")}.`] : []),
-      ...(missing.length ? [`Not built: ${missing.join(", ")} — ${notes.filter((n) => /실패|없다/u.test(n)).join(" / ").slice(0, 400)}`] : []),
+      ...(missing.length ? [`Not built: ${missing.join(", ")} — ${notes.filter((n) => n.includes("실패") || n.includes("없다")).join(" / ").slice(0, 400)}`] : []),
       ...(unreached.length ? [`Not reachable on foot from the start: ${unreached.join(", ")} — link each with create_transfer_pair.`] : [`Every place is reachable on foot from the start («${project.maps[project.startMapId]?.name ?? project.startMapId}»).`]),
       ...(things.length ? [`Things drawn where a find/puzzle step happens (name one as that step's «on»): ${things.join(" · ")}.`] : []),
       ok ? "Next: build_blueprint_path once, then people and events per place (add_people, add_event). These maps are laid by composers in one pass — do not rebuild them with make_place or edit_place." : "",
@@ -450,7 +450,7 @@ export function placeVerbs(c: VerbContext) {
         // 거절된 배치는 기억한다 — 모델이 edit_place layoutPatch 로 그것을 고쳐 보내면 받아 준다(2026-10-31 6회차 terra-high 여관: 거절 뒤 layoutPatch 네 번이
         // «짓지 않은 맵»으로 거절돼 짓지 못하고 끝났다).
         const keys = [spec.name, spec.mapId, env.ctx.currentMapId].filter((k): k is string => !!k);
-        if (!result.ok && /^Rejected:/u.test(result.summary)) { session.layoutRejects.set(spec.name, layoutTries + 1); for (const k of keys) session.pendingLayouts.set(k, spec); }
+        if (!result.ok && result.summary.startsWith("Rejected:")) { session.layoutRejects.set(spec.name, layoutTries + 1); for (const k of keys) session.pendingLayouts.set(k, spec); }
         else if (result.ok) { session.layoutRejects.delete(spec.name); for (const [k, v] of [...session.pendingLayouts]) if (v.name === spec.name || keys.includes(k)) session.pendingLayouts.delete(k); }
       }
       // 칸 배치가 거절되면 자동 빌더로 몰래 대체하지 않고 문제 목록(칸 좌표)을 그대로 돌려준다 — 모델이 직접 배치를 고친다(2026-12-02).
@@ -463,11 +463,6 @@ export function placeVerbs(c: VerbContext) {
       result = withSetupDefaults(result, builder.id, run.ctx.project, String(task ?? ""), freshStart, session.stageWrites);
       if (keptNote || designed.notes.length) result = { ...result, warnings: [...(keptNote ? [keptNote] : []), ...designed.notes, ...result.warnings] };
       if (menuNote && result.ok) result = { ...result, warnings: [...result.warnings, menuNote] };
-      // 요청에 주민이 있는데 마을만 짓고 끝냈다(2026-10-30 씬 벤치 「강가 마을」: 「주민 몇 명」 요청 → NPC 0명) — 마을 결과에 다음 할 일로 붙인다
-      if (result.ok && builder.id === "village" && /주민|마을\s*사람|사람\s*몇|npc|villager|resident/i.test(String(task ?? ""))) {
-        const mapId = result.mapIds[0]; const npcs = mapId ? (run.ctx.project.maps[mapId]?.events ?? []).length : 0;
-        if (mapId && npcs < 2) result = { ...result, warnings: [...result.warnings, `요청에 주민이 있다 — 이 마을(${mapId})에는 아직 말을 걸 사람이 ${npcs}명이다. add_people 로 둘 이상(어부·주민 등 요청에 맞게, 모이는 곳·물가 곁) 둔다.`] };
-      }
       // 요청에 들어가는 장소(「서쪽 길 끝에 동굴」)가 있는데 마을만 지었다 — 모델이 동굴을 앵커·그림 카드로 처리해 맵에 아무것도 서지 않았다(2026-10-30 실조수 opus:
       // edit_place addAnchors 「동굴 입구」 → 거절, draw_object 「바위 동굴 입구」 → 대기 카드). 들어가는 장소는 던전 빌더가 짓고 바깥 문도 짓기가 잇는다 — 다음 할 일로 붙인다.
       if (result.ok && builder.id === "village" && DUNGEON_PLACE_WORD.test(String(task ?? "")) && ![...session.places.values()].some((r) => r.builder === "dungeon")) {
@@ -564,9 +559,8 @@ export function placeVerbs(c: VerbContext) {
         for (const e of ap.errors) shellNote.push(`skipped — ${e}`);
         patch = { ...patch, set: { ...(patch.set ?? {}), layout: ap.layout } };
       }
-      // 이미 있는 방(이 실행이 짓지 않은 방)의 「아늑하게·물건 더하기·뒷문」은 다시 짓지 않고 덧찍는다 — 다시 지으면 원래 바닥·가구가 바뀐다(2026-10-23 비교).
-      const doorWord = /뒷문|출입문|back ?door|^문$|^door$/iu;
-      const north = (patch.set?.exits ?? []).includes("north") || (patch.addAnchors ?? []).some((a) => doorWord.test(a.what.trim()));
+      // 이미 있는 방의 북쪽 출구는 patch.set.exits 로 명시 지정한다(앵커 문 키워드 추측 제거).
+      const north = (patch.set?.exits ?? []).includes("north");
       const stampOnly = !patch.addZones?.length && !patch.zones?.length && !patch.design && !patch.removeZones?.length && patch.variant === undefined && patch.seed === undefined && !patch.addFeatures?.length && !patch.removeFeatures?.length
         && Object.keys(patch.set ?? {}).every((k) => k === "exits");
       const prevStamp = record?.result.state as StampEditState | undefined;
@@ -579,7 +573,7 @@ export function placeVerbs(c: VerbContext) {
         const spec: PlaceSpec = { ...(record?.spec ?? { type: "interior", name: existing!.name, mapId: patch.mapId }), ...(north ? { exits: ["south", "north"] as const } : {}) };
         env.emit({ type: "execution_status", name: "v2.repair", ok: true, summary: `${spec.name} 덧찍어 고치는 중(${rounds + 1}바퀴)` });
         const before = record ? { project: env.ctx.project, record, seen: new Map(record.result.mapIds.map((m) => [m, session.seen.get(m)!] as const).filter(([, v]) => !!v)) } : undefined;
-        const editReq = { dressing: patch.dressing ?? 0, adds: (patch.addAnchors ?? []).filter((a) => !doorWord.test(a.what.trim())), north };
+        const editReq = { dressing: patch.dressing ?? 0, adds: patch.addAnchors ?? [], north };
         // 원래 방을 «똑같이» 다시 지을 인자를 찾으면 그 인자에서 고친다(가구 비키기·뒷문 자리 만들기가 된다). 못 찾으면 덧찍기.
         const prevAdopted = (record?.result.state as { adopted?: Parameters<typeof interiorEditFromArgs>[2] } | undefined)?.adopted;
         const exact = prevAdopted ?? (prevStamp?.stampEdit ? undefined : adoptExactInterior(run, patch.mapId));
@@ -638,8 +632,7 @@ export function placeVerbs(c: VerbContext) {
       }
       // 마을·던전·거리 빌더는 소품 하나하나·꾸밈 정도를 받지 않는다 — 그런 패치로 다시 지으면 같은 맵이 또 나오고 바퀴만 쓴다(2026-10-23 v2 실조수).
       if (builder.id !== interiorBuilder.id) {
-        const effective = !!(patch.set || patch.variant !== undefined || patch.seed !== undefined || patch.addFeatures?.length || patch.removeFeatures?.length || patch.addZones?.length || patch.removeZones?.length
-          || (patch.addAnchors ?? []).some((a) => /적|몬스터|박쥐|해골|거미|고블린|슬라임|늑대|좀비|유령|enem|monster|bat|skeleton|spider|goblin|slime|wolf|zombie|ghost|상자|chest|보스|boss|레버|lever|광장|plaza|우물|well|밭|field|자판기|vending|공원|park/iu.test(a.what)));
+        const effective = !!(patch.set || patch.variant !== undefined || patch.seed !== undefined || patch.addFeatures?.length || patch.removeFeatures?.length || patch.addZones?.length || patch.removeZones?.length);
         if (!effective) {
           // 물건 몇 개만 더하는 고침(addAnchors 뿐)은 다시 깔지 않고 선 맵에 그 이름의 칩셋 물건을 놓는다 — 걸어 닿던 칸을 끊는 자리는 건너뛴다.
           // 거절은 게임이 깨질 때만(2026-11-17 r7-jpcity 001.21: «주차장 (승합차·자전거 거치대)» 고침이 «다시 깔기만 된다» 로 거절되고 바퀴를 썼다).
@@ -692,7 +685,7 @@ export function placeVerbs(c: VerbContext) {
       env.emit({ type: "execution_status", name: "v2.repair", ok: true, summary: `${spec.name} 고치는 중(${record.rounds + 1}바퀴)` });
       const before = { project: env.ctx.project, record, seen: new Map(record.result.mapIds.map((m) => [m, session.seen.get(m)!] as const).filter(([, v]) => !!v)) };
       const built = onlyAnchors && prevForBuild && effectiveBuilder.id === interiorBuilder.id ? interiorAddAnchors(run, record, patch.addAnchors!) : effectiveBuilder.build(run, spec, prevForBuild);
-      if (hasLayout(spec)) { if (!built.ok && /^Rejected:/u.test(built.summary)) session.layoutRejects.set(spec.name, layoutTries + 1); else if (built.ok) session.layoutRejects.delete(spec.name); }
+      if (hasLayout(spec)) { if (!built.ok && built.summary.startsWith("Rejected:")) session.layoutRejects.set(spec.name, layoutTries + 1); else if (built.ok) session.layoutRejects.delete(spec.name); }
       const rejectedLayout = (built.state as { bbox?: "dungeon" | "village"; rejected?: string[] } | undefined);
       if (!built.ok && rejectedLayout?.bbox && rejectedLayout.rejected) {
         // 고친 배치가 거절되면 앞 장소를 그대로 둔다(바퀴는 셌다) — 문제 목록을 주고 다시 보내게.

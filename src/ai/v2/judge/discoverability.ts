@@ -23,8 +23,7 @@ import type { RuntimeEventView } from "@/project/runtimeEventState";
 import { computeReachableCells } from "@/project/lint/reachability";
 import { unreachableEvents } from "./eventReach";
 import { isObjectiveCommand } from "./objectiveCommand";
-import { transferTargets, Cell, bare, withWhere } from "./objectiveWhere";
-import { objectiveLandings } from "./objectiveRoutes";
+import { transferTargets, Cell } from "./objectiveWhere";
 
 type Key = `sw:${string}` | `var:${string}` | `item:${string}`;
 
@@ -48,8 +47,16 @@ function readers(project: Project): Map<Key, Set<string>> {
       if (command.kind === "fork") for (const leaf of conditionLeaves(command.condition)) for (const key of leafKeys(leaf)) add(key, owner);
     });
   }
-  const endings = JSON.stringify(project.endings ?? []);
-  for (const m of endings.matchAll(/"(switchId|variableId|itemId)":"([^"]+)"/gu)) add(`${m[1] === "switchId" ? "sw" : m[1] === "variableId" ? "var" : "item"}:${m[2]}` as Key, "");
+  const walkEnding = (node: unknown): void => {
+    if (Array.isArray(node)) { for (const x of node) walkEnding(x); return; }
+    if (!node || typeof node !== "object") return;
+    const o = node as Record<string, unknown>;
+    if (typeof o.switchId === "string" && o.switchId) add(`sw:${o.switchId}`, "");
+    if (typeof o.variableId === "string" && o.variableId) add(`var:${o.variableId}`, "");
+    if (typeof o.itemId === "string" && o.itemId) add(`item:${o.itemId}`, "");
+    for (const v of Object.values(o)) if (v && typeof v === "object") walkEnding(v);
+  };
+  walkEnding(project.endings ?? []);
   return out;
 }
 
@@ -227,25 +234,6 @@ export function objectiveGaps(project: Project): string[] {
   if (!atStart) gaps.push(OBJECTIVE_NOT_AT_START_MESSAGE);
   const startGap = startObjectiveReachGap(project);
   if (startGap) gaps.push(startGap);
-  // 「어디」 — 다른 장소 이름만 대고 그 입구가 어디인지 말하지 않는 목표(J105: 「지하철역의 지훈」 만 보고 역 입구를 못 찾았다).
-  let vague = 0;
-  const landings = objectiveLandings(project);
-  for (const page of allPages(project)) {
-    const pageMapId = page.map?.id ?? project.startMapId;
-    visitPageCommands(page, ({ command }) => {
-      if (vague >= 3 || !isObjectiveCommand(command)) return;
-      const message = String((command.fields as Record<string, unknown>).message);
-      // 이미 방위가 붙은 목표(「(… 입구: … 남동쪽)」·「(지하철역 북쪽)」)는 통과 — where 로 붙인 힌트는 글 속 장소 이름 힌트와 다를 수 있다.
-      if (/입구:|\([^()]*(북|남|동|서|가운데)[^()]*\)\s*$/u.test(message)) return;
-      const fromMapId = landings.get(command)?.mapId ?? pageMapId;
-      // 같은 맵 이벤트 이름 꼬리 「(마을 시작)」 도 「어디」다 — whereHint 가 같은 맵 대상에 붙이는 꼴이고 런타임 표시가 그 이벤트를 짚는다.
-      const labelTail = /\(([^():]+)\)\s*$/u.exec(message)?.[1];
-      if (labelTail && (project.maps[fromMapId]?.events ?? []).some((event) => bare(String(event.name ?? "")).length >= 2 && bare(String(event.name)) === bare(labelTail))) return;
-      if (withWhere(project, fromMapId, message) === message) return;
-      vague += 1;
-      gaps.push(`목표 「${message.slice(0, 40)}」 가 다른 장소 이름만 대고 그 입구가 어디인지 말하지 않는다 — 새 플레이어가 길을 못 찾는다. 같은 글로 set_objective 를 다시 부르면 「(지하철역 입구: 남동쪽)」 처럼 방위가 붙는다(where 로 대상 이벤트·장소를 줄 수도 있다).`);
-    });
-  }
   const stale = storyEvents(project).filter((event) => event.milestone && !event.ends && !event.setsObjective);
   for (const event of stale.slice(0, 4)) {
     gaps.push(`「${event.mapName}」 ${event.name}(${event.eventId}, ${event.x},${event.y}) 이 이야기를 한 단계 넘기는데 다음 목표를 바꾸지 않는다 — 앞 목표가 그대로 남아 새 플레이어가 길을 잃는다. set_objective{text: 다음에 할 일, eventId:'${event.eventId}'}.`);
@@ -295,9 +283,7 @@ export function startObjectiveReachGap(project: Project): string | undefined {
   });
   if (!message) return undefined;
   const targets = objectiveTargetViews(project, map, staticEventViews(map), message);
-  if (!targets.length) {
-    return /입구:/u.test(message) ? `시작 목표 「${message.slice(0, 50)}」 가 입구를 가리키는데 시작 맵 「${map.name ?? map.id}」 에서 그리로 가는 출구(옮기기 이벤트)를 찾지 못한다 — 출구를 잇거나 목표를 다시 건다(set_objective at:'start').` : undefined;
-  }
+  if (!targets.length) return undefined;
   const reach = computeReachableCells(project, map, sp.x, sp.y);
   // 몸 사각(가구 전체 3×1 책상)의 어느 칸 옆이든 닿으면 된다 — 런타임 조사는 몸 사각으로 받는다(2026-10-29 vm5 flash: 책상 가운데 앵커 앞이 의자).
   const near = (view: RuntimeEventView) => {
@@ -400,7 +386,7 @@ export function doorCellBlocked(project: Project, mapId: string, x: number, y: n
   return !!map && !isPassable(project, map, x, y);
 }
 
-/** 하루 세는 변수 — 어떤 이벤트가 += 로 올리고, 두 곳 넘게 페이지 조건(>=)으로 읽는 변수. */
+/** 하루 세는 변수 — 명시적 role: 'day_counter' 메타데이터가 있고 += 로 오르며 두 곳 넘게 조건으로 읽히는 변수만. */
 function dayVariables(project: Project): Set<string> {
   const raised = new Set<string>();
   const thresholds = new Map<string, Set<number>>();
@@ -416,21 +402,40 @@ function dayVariables(project: Project): Set<string> {
       }
     }
   }
-  // 이름이 날짜를 말하는 변수만 — 호감·진행도·처치 수도 += 로 오르고 >= 로 읽힌다(검토 지적).
-  const names = new Map<string, string>();
+  const dayIds = new Set<string>();
   const vars = (project as unknown as { variables?: unknown }).variables;
-  if (Array.isArray(vars)) for (const v of vars as { id?: string; name?: string }[]) { if (v?.id) names.set(v.id, v.name ?? ""); }
-  else if (vars && typeof vars === "object") for (const [id, v] of Object.entries(vars as Record<string, unknown>)) names.set(id, typeof v === "string" ? v : String((v as { name?: string })?.name ?? ""));
-  return new Set([...thresholds].filter(([id, values]) => raised.has(id) && values.size >= 2 && /일|날|day/iu.test(names.get(id) ?? "")).map(([id]) => id));
+  if (Array.isArray(vars)) {
+    for (const v of vars as { id?: string; role?: string }[]) if (v?.id && v.role === "day_counter") dayIds.add(v.id);
+  } else if (vars && typeof vars === "object") {
+    for (const [id, v] of Object.entries(vars as Record<string, unknown>)) if ((v as { role?: string } | null)?.role === "day_counter") dayIds.add(id);
+  }
+  return new Set([...thresholds].filter(([id, values]) => raised.has(id) && values.size >= 2 && dayIds.has(id)).map(([id]) => id));
 }
 
-/** 하루 변수와 비교하는 가장 큰 날(마지막 날 판정 fork 의 >= 7 등). */
+/** 하루 변수와 비교하는 가장 큰 날(마지막 날 판정 조건의 >= 7 등) — AST 직접 순회. */
 function maxDay(project: Project, dayVar: string): number | undefined {
   let best: number | undefined;
-  const text = JSON.stringify(Object.values(project.maps).map((map) => map.events));
-  const re = new RegExp(`"variableId":"${dayVar.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}","op":"(>=|==|>)","value":(\\d+)`, "gu");
-  for (const m of text.matchAll(re)) { const value = Number(m[2]) + (m[1] === ">" ? 1 : 0); if (best === undefined || value > best) best = value; }
+  const check = (leaf: Record<string, unknown>) => {
+    if (leaf.variableId !== dayVar || typeof leaf.value !== "number") return;
+    if (leaf.op !== ">=" && leaf.op !== "==" && leaf.op !== ">") return;
+    const value = leaf.value + (leaf.op === ">" ? 1 : 0);
+    if (best === undefined || value > best) best = value;
+  };
+  for (const page of allPages(project)) {
+    for (const cond of page.conditions) for (const leaf of conditionLeaves(cond)) check(leaf);
+    visitPageCommands(page, ({ command }) => {
+      if (command.kind === "fork") for (const leaf of conditionLeaves(command.condition)) check(leaf);
+    });
+  }
   return best;
+}
+
+function hasCommandMatching(node: unknown, predicate: (obj: Record<string, unknown>) => boolean): boolean {
+  if (Array.isArray(node)) return node.some((item) => hasCommandMatching(item, predicate));
+  if (!node || typeof node !== "object") return false;
+  const o = node as Record<string, unknown>;
+  if (predicate(o)) return true;
+  return Object.values(o).some((v) => v && typeof v === "object" && hasCommandMatching(v, predicate));
 }
 
 interface RepeatedDayPage { readonly mapName: string; readonly eventId: string; readonly name: string; readonly pageName: string; readonly from: number; readonly to: number; readonly line: string }
@@ -459,10 +464,10 @@ export function repeatedDayDialogue(project: Project): RepeatedDayPage[] {
       for (const entry of keyed) {
         const next = starts.find((start) => start > entry.start) ?? (lastDay !== undefined && lastDay >= entry.start ? lastDay + 1 : undefined);
         if (next === undefined || next - entry.start < 2) continue;
-        const commands = JSON.stringify(entry.page.commands ?? []);
-        if (!commands.includes('"kind":"text"')) continue;
+        const cmds = entry.page.commands ?? [];
+        if (!hasCommandMatching(cmds, (o) => o.kind === "text")) continue;
         // 그 안에서 날(또는 오늘 만남 스위치)로 가르면 반복이 아니다.
-        if (commands.includes(`"variableId":"${dayVar}"`) || /"kind":"setSelfSwitch"/u.test(commands)) continue;
+        if (hasCommandMatching(cmds, (o) => o.variableId === dayVar || o.kind === "setSelfSwitch")) continue;
         const line = (entry.page.commands ?? []).find((command) => (command as { kind?: string }).kind === "text") as { body?: string } | undefined;
         out.push({ mapName: map.name ?? map.id, eventId: event.id, name: event.name ?? event.id, pageName: (entry.page as { name?: string }).name ?? `페이지 ${entry.index}`, from: entry.start, to: next - 1, line: String(line?.body ?? "").slice(0, 30) });
       }

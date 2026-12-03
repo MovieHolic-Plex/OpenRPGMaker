@@ -9,10 +9,10 @@ import type { PlaceSpec, PlaceType } from "../shared/types";
 
 /** 맵 칩셋 → 이 계열 실내·거리를 짓는 style. */
 function styleOfTileset(tilesetId: string): string | undefined {
-  if (/wizard/u.test(tilesetId)) return "wizarding";
-  if (/sengoku|edo/u.test(tilesetId)) return "sengoku";
-  if (/jp_city/u.test(tilesetId)) return "jp-modern";
-  if (/modern_city|modern_campus|kr_modern/u.test(tilesetId)) return "modern";
+  if (tilesetId.includes("wizard")) return "wizarding";
+  if (tilesetId.includes("sengoku") || tilesetId.includes("edo")) return "sengoku";
+  if (tilesetId.includes("jp_city")) return "jp-modern";
+  if (tilesetId.includes("modern_city") || tilesetId.includes("modern_campus") || tilesetId.includes("kr_modern")) return "modern";
   return undefined;
 }
 
@@ -33,9 +33,11 @@ function typeFromKind(kind: string | undefined): { type: PlaceType; theme?: stri
   return (TYPES as readonly string[]).includes(k) ? { type: k as PlaceType } : undefined;
 }
 
+const INDOOR_TILESET_TOKENS = ["interior", "wizard", "sengoku", "modern_city", "campus", "gothic"] as const;
+
 /** 실내 맵인가 — 실내 기후 또는 실내 칩셋. 이미 선 맵은 이름이 아니라 맵이 사실이다. */
 export const isIndoorMap = (m: { readonly tilesetId: string }): boolean =>
-  (m as unknown as { climate?: { mode?: string } }).climate?.mode === "indoor" || /interior|wizard|sengoku|modern_city|campus|gothic/u.test(m.tilesetId);
+  (m as unknown as { climate?: { mode?: string } }).climate?.mode === "indoor" || INDOOR_TILESET_TOKENS.some((tok) => m.tilesetId.includes(tok));
 
 /**
  * 청사진 장소 하나를 짓는 명세 — 모델이 말한 사실만:

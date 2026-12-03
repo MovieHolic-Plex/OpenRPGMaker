@@ -53,10 +53,9 @@ export function hideLockCodes(project0: Project): { project: Project; notes: str
     for (const map of Object.values(project.maps)) for (const ev of map.events ?? []) each(ev.pages, (cmd) => {
       const fields = cmd.fields as { surface?: string; message?: string; targetEventId?: string } | undefined;
       if (cmd.kind !== "m2Command" || fields?.surface !== OBJECTIVE_SURFACE || !holds(fields.message, lock.text)) return;
-      const tail = / \([^()]*(?:입구|→|·)[^()]*\)$/u.exec(fields.message!)?.[0] ?? "";
       const line = goalFor(ev, fields.targetEventId);
       lines.add(line);
-      fields.message = `${line}${holds(tail, lock.text) ? "" : tail}`;
+      fields.message = line;
       chips += 1;
     });
     // 2) 청사진에 남긴 goal.

@@ -14,7 +14,6 @@ import { SMALL_ROOM_WORDS } from "../request/place";
 const ROOM_TAG = "hand-layout-room";
 const GRAPH_TAG = "room-graph";
 const mapLabel = (m: GameMap) => String((m as unknown as { displayName?: string }).displayName ?? "").trim() || String(m.name ?? m.id);
-const UPPER = /2층|3층|위층|다락|upper|floor\s*[2-9]|_f[2-9]\b/iu;
 
 const designedMap = (m: GameMap) => (m.locations ?? []).some((l) => (l.tags ?? []).includes(ROOM_TAG) && (l.tags ?? []).includes("model-designed"));
 const layoutMap = (m: GameMap) => (m.locations ?? []).some((l) => (l.tags ?? []).includes("interior-layout") && (l.tags ?? []).includes("decl"));
@@ -33,7 +32,7 @@ function covered(store: TodoStore, m: GameMap, kind: "room_zones" | "room_graph"
   return store.items.some((i) => i.check?.kind === kind && (i.refs?.mapIds?.includes(m.id) || normName(i.check.map, true) === label || store.meta.get(i.id)?.key === key));
 }
 
-const minZones = (m: GameMap, task: string) => (SMALL_ROOM_WORDS.test(task) || UPPER.test(`${m.name ?? ""} ${m.id}`) ? 1 : 2);
+const minZones = (_m: GameMap, task: string) => (SMALL_ROOM_WORDS.test(task) ? 1 : 2);
 
 /**
  * 빠진 맵마다 항목을 덧붙이고 바로 확인한다. 돌려주는 값: 열린 채 남은(✗) 새 항목.

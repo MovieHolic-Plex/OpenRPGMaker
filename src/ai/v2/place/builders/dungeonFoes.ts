@@ -6,45 +6,17 @@ import { type DungeonType } from "@/editor/dungeonKit/types";
 import type { EnemyRecord, Project } from "@/project/types";
 import type { BuildRun } from "../../shared/types";
 import { bossArtInUse, currentFoe, distinctBossFoe, hasCurrentArt, namedFoe } from "../../story/currentFoes";
-import { GIANT_BOSS_FOE_PATTERNS } from "@/assets/giantBossCharsets";
 import { artGapLine } from "@/project/artGap";
 
-/** 적 낱말 → 데이터베이스 적 id(보이는 잡몹). 「불 속성」처럼 종이 없는 말은 주제 적에 맡긴다. */
-export const FOE_WORDS: readonly [RegExp, string][] = [
-  [/늑대|wolf|wolves/, "enemy_wolf_grey"], [/유령|ghost|망령|spectre|specter/, "enemy_ghost_pale"], [/박쥐|bat\b|bats/, "enemy_bat_cave"],
-  [/거미|spider/, "enemy_spider_cave"], [/해골|skeleton/, "enemy_skeleton_bone"], [/좀비|zombie/, "enemy_zombie_rot"],
-  [/고블린|goblin/, "enemy_goblin_scout"], [/슬라임|slime/, "enemy_slime_blue"], [/미라|mummy|mummies/, "enemy_mummy_bandage"],
-  [/전갈|scorpion/, "enemy_scorpion_sand"], [/도마뱀|리자드|lizard/, "enemy_lizardman_spear"], [/독사|뱀|snake|viper/, "enemy_snake_viper"],
-  [/눈알|떠다니는\s*눈|부유하는\s*눈|floating\s*eye|eyeball|beholder/, "enemy_eye_floating"], [/갑옷|armou?r/, "enemy_armor_living"],
-  [/악마|demon|임프|imp\b|devil/, "enemy_imp_mischief"], [/골렘|golem/, "enemy_golem_stone"], [/쥐|\brats?\b/, "enemy_rat_giant"],
-  [/오크|\borcs?\b/, "enemy_orc_warrior"], [/가고일|gargoyle/, "enemy_gargoyle_stone"], [/식충|carnivor|plant/, "enemy_plant_carnivore"],
-  [/화염\s*지네|centipede/, "enemy_centipede_fire"], [/사냥개|hellhound|hound/, "enemy_hound_hell"], [/도깨비불|wisp/, "enemy_wisp_blue"],
-  // 사람인 적(2026-11-15 확인 빌드 r5: «밀수꾼 두목» 이 낱말 표에 없어 돌려 고른 «어둠 망령» 그림으로 섰다 — 복면 산적 그림은 있었다).
-  [/산적|도적|도둑|강도|밀수|해적|bandit|thief|thieves|robber|smuggler|pirate|outlaw/, "enemy_bandit_mask"],
-];
-
-/** 보스 낱말 → [적 id, 보스 이름]. 잡몹 낱말과 겹치지 않는 보스급만. 그림은 맵에서 잡몹과 구별되는 것으로 골랐다(1배 그림 대조, 2026-10-23). */
-export const BOSS_WORDS: readonly [RegExp, string, string][] = [
-  ...GIANT_BOSS_FOE_PATTERNS,
-  [/히드라|hydra/, "enemy_hydra_three", "늪의 히드라"], [/얼음\s*용|빙룡|청룡|ice\s*dragon|frost\s*dragon|blue\s*dragon/, "enemy_dragon_blue", "빙굴의 얼음 용"],
-  [/붉은\s*용|화룡|red\s*dragon|fire\s*dragon/, "enemy_dragon_red", "화산의 붉은 용"], [/본\s*드래곤|뼈\s*용/, "enemy_dragon_bone", "본 드래곤"],
-  // 피라미드 왕: 금빛 머리 장식의 본 드래곤 그림이 맵에서 파라오처럼 읽힌다(수정 골렘은 갈색 덩어리로 묘실 바닥에 묻혔다).
-  [/파라오|pharaoh|왕의\s*묘실|왕묘|묘실의?\s*왕|tomb\s*king|mummy\s*king|미라\s*왕/, "enemy_dragon_bone", "왕묘의 파라오"],
-  [/마왕|군주|demon\s*lord|overlord|archdemon/, "enemy_demon_lord", "마계의 군주"],
-  [/대마법사|마법사\s*보스|archmage|arch-?mage|wizard\s*boss|sorcerer/, "enemy_mage_rogue", "탑의 대마법사"], [/리치|lich/, "enemy_lich_frost", "리치"],
-  [/미노타우로스|minotaur/, "enemy_minotaur_maze", "미궁의 미노타우로스"], [/트롤|troll/, "enemy_troll_cave", "늙은 트롤"], [/베히모스|behemoth/, "enemy_behemoth_horn", "베히모스"],
-  [/숲의\s*주인|forest\s*lord|forest\s*guardian/, "enemy_troll_cave", "숲의 주인"],
-  [/드래곤|dragon|(^|\s)용(\s|$)/, "enemy_dragon_red", "용"],
-];
-
-/** 이름·외형 낱말 → 적 그림 id(보스 낱말 → 기사·망령 → 잡몹 낱말). 프로젝트 DB 에 있는 것만. add_boss_encounter 가 쓴다. */
+/** 직접 적 ID·이름 매칭 — 프로젝트 DB 의 적 id(또는 enemy_ 접두사 생략 id) · 정확한 이름과 대조한다. 자연어 키워드 사전은 두지 않는다. */
 export function enemyArtFor(project: Project, text: string): string | undefined {
-  const t = text.toLowerCase();
-  const has = (id: string) => project.database.enemies.some((e) => e.id === id);
-  const knights: readonly [RegExp, string][] = [[/해골\s*기사|skeleton\s*knight|죽음의\s*기사|death\s*knight/, "enemy_skeleton_knight"], [/타락한?\s*기사|흑기사|기사|knight/, "enemy_knight_fallen"], [/망령|사령|wraith/, "enemy_wraith_dark"]];
-  for (const [re, id] of BOSS_WORDS) if (re.test(t) && has(id)) return id;
-  for (const [re, id] of knights) if (re.test(t) && has(id)) return id;
-  for (const [re, id] of FOE_WORDS) if (re.test(t) && has(id)) return id;
+  const q = text.trim().toLowerCase();
+  if (!q) return undefined;
+  const enemies = project.database.enemies;
+  const exactId = enemies.find((e) => e.id.toLowerCase() === q || e.id.toLowerCase() === `enemy_${q}`);
+  if (exactId) return exactId.id;
+  const exactName = enemies.find((e) => (e.name ?? "").trim().toLowerCase() === q);
+  if (exactName) return exactName.id;
   return undefined;
 }
 

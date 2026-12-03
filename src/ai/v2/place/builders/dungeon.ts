@@ -15,7 +15,7 @@ import type { GameMap, Project } from "@/project/types";
 import { createBuildRun } from "../../shared/buildRun";
 import { carryFloorEvents, retargetIncoming } from "./dungeonRebuildCarry";
 import type { BuildRun, BuilderCall, PlaceBuildResult, PlaceBuilder, PlaceRecord, PlaceSpec } from "../../shared/types";
-import { FOE_WORDS, BOSS_WORDS, DungeonPlan, Pt, art, planTroops } from "./dungeonFoes";
+import { DungeonPlan, Pt, art, planTroops } from "./dungeonFoes";
 import { avoidGrammars, grammarDesign, grammarKindOf, pickGrammar, type GrammarPick } from "../placeGrammar";
 import { VARIETY_GATE, closestTwin, type Twin } from "../structureSimilarity";
 
@@ -110,12 +110,13 @@ export function dungeonArgs(spec: PlaceSpec, keepType?: DungeonType): DungeonPla
     if (key === "floorShapes" || key === "floorGimmicks") { args[key] = String(value).split(/[,\s·]+/).map((x) => x.trim().toLowerCase()).filter(Boolean); continue; }
     args[key] = value;
   }
-  // 적·보스는 features 에서만 읽는다. 이름의 「마왕성」이나 설계의 boss 역할은 적 종을 지정하지 않는다.
-  let rest = [...feats].join(" ");
+  // 적·보스는 features 에 명시된 enemy_* ID 만 직접 읽는다(자연어 키워드 사전 없음).
   let boss: [string, string] | undefined;
-  for (const [re, id, name] of BOSS_WORDS) if (re.test(rest)) { boss ??= [id, name]; rest = rest.replace(new RegExp(re.source, re.unicode ? "giu" : "gi"), " "); }
   const foes: string[] = [];
-  for (const [re, id] of FOE_WORDS) if (re.test(rest)) { if (!foes.includes(id)) foes.push(id); rest = rest.replace(new RegExp(re.source, "g"), " "); }
+  for (const f of feats) {
+    if (f.startsWith("boss:enemy_")) { const id = f.slice(5); boss ??= [id, ""]; }
+    else if (f.startsWith("enemy_") && !foes.includes(f)) foes.push(f);
+  }
   // 조수가 설계한 층(2026-10-29): 방·길·입구 쪽은 설계 그대로 도구에 넘긴다 — 함수는 조화(겹침·길·도달)만 하고 「고침:」으로 알린다.
   if (spec.dungeonDesign && typeof spec.dungeonDesign === "object") args.design = spec.dungeonDesign;
   if (Array.isArray(spec.floorDesigns) && spec.floorDesigns.length) args.floorDesigns = spec.floorDesigns;
@@ -165,6 +166,29 @@ const isFoe = (id: string): boolean => /_foe\d|_v2foe\d/.test(id);
 const isChest = (id: string): boolean => /_chest\d|_v2chest/.test(id);
 const isBoss = (id: string): boolean => /_boss$|_guardian$/.test(id);
 
+/** 이벤트 pages/commands 구조체를 직접 순회해 첫 troop_* ID 를 추출한다. */
+function firstTroopId(node: unknown): string | undefined {
+  if (typeof node === "string") return node.startsWith("troop_") ? node : undefined;
+  if (Array.isArray(node)) { for (const x of node) { const hit = firstTroopId(x); if (hit) return hit; } return undefined; }
+  if (node && typeof node === "object") {
+    const o = node as Record<string, unknown>;
+    if (typeof o.troopId === "string" && o.troopId.startsWith("troop_")) return o.troopId;
+    for (const v of Object.values(o)) { const hit = firstTroopId(v); if (hit) return hit; }
+  }
+  return undefined;
+}
+
+/** 이벤트 pages/commands 구조체를 직접 순회해 transfer 목적지 mapId 목록을 추출한다. */
+function transferMapIds(node: unknown, out: string[] = []): string[] {
+  if (Array.isArray(node)) { for (const x of node) transferMapIds(x, out); return out; }
+  if (node && typeof node === "object") {
+    const o = node as { kind?: unknown; mapId?: unknown };
+    if (o.kind === "transfer" && typeof o.mapId === "string") { out.push(o.mapId); return out; }
+    for (const v of Object.values(node)) transferMapIds(v, out);
+  }
+  return out;
+}
+
 /**
  * 보스를 크게 그린다(2026-10-23 3·4차 눈가림: 두 쪽 다 «붉은 용»·«숲의 주인»이 1칸 잡몹 크기라 보스로 안 읽혔다).
  * 그림 배율(graphic.scale, 자동 맞춤에 곱함)은 충돌과 따로라, 몸 사각(footprint 3×2, 발밑 한 줄만 막음)을 같이 줘서
@@ -177,15 +201,15 @@ export function enlargeBoss(run: BuildRun, mapId: string, d: Record<string, unkn
   const ev = map?.events.find((e) => eventRe.test(e.id));
   if (!map || !ev || !(ev.pages ?? []).some((pg) => pg.graphic?.sprite)) return undefined;
   const front = (d?.entryStair as { front?: Pt } | null | undefined)?.front ?? (d?.entrance as Pt | undefined);
-  const bossTroopId = JSON.stringify(ev).match(/troop_[a-z0-9_]+/)?.[0];
+  const bossTroopId = firstTroopId(ev.pages);
   const bossTroop = project.database.troops.find((t) => t.id === bossTroopId);
   const bossLeadId = bossTroop?.members?.[0]?.enemyId ?? bossTroop?.enemyIds?.[0];
   const bossLead = project.database.enemies.find((e) => e.id === bossLeadId);
   const bossTroopName = bossTroop?.name ?? "";
-  const genericEventName = /^(?:보스|던전\s*보스|수문장|중간\s*보스|필드\s*적|적|boss|guardian|enemy)$/iu;
   const primaryBossLabel = (bossHint ?? "").trim()
-    || (ev.name && !genericEventName.test(ev.name.trim()) ? ev.name.trim() : "")
-    || bossTroopName.trim();
+    || (bossLead?.name ?? "").trim()
+    || bossTroopName.trim()
+    || (ev.name ?? "").trim();
   const rawMatchedGiant = matchGiantBossCharset(primaryBossLabel, { bossContext: Boolean(bossHint) });
   const matchedGiant = rawMatchedGiant && (Boolean(bossHint) || !bossLead || giantBossMatchesEnemy(rawMatchedGiant.characterIndex, bossLead))
     ? rawMatchedGiant
@@ -365,11 +389,8 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
     for (const m of Object.values(run.ctx.project.maps)) {
       if (floors.has(m.id)) continue;
       for (const ev of m.events) {
-        const text = JSON.stringify(ev.pages ?? []);
-        for (const hit of text.matchAll(/\{[^{}]*"kind":"transfer"[^{}]*\}/gu)) {
-          const to = /"mapId":"([^"]+)"/u.exec(hit[0])?.[1] ?? "";
-          if (floors.has(to)) { linked.push({ mapId: m.id, mapName: m.name, event: ev, floor: to }); break; }
-        }
+        const hit = transferMapIds(ev.pages).find((to) => floors.has(to));
+        if (hit) linked.push({ mapId: m.id, mapName: m.name, event: ev, floor: hit });
       }
     }
     // 1층으로 들어오는 바깥 문 하나(맵 하나)는 지우고 다시 지은 입구에 그 칸 그대로 다시 잇는다(relink). 나머지 문(다른 맵·아래층으로 들어오는 문)은
@@ -525,7 +546,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   // 도구가 손잡이로 못 하는 것: 층마다 보이는 적 수, 맨 안쪽 상자. 잡몹 그룹은 실제로 놓인 적에서 읽는다.
   const floorData = (Array.isArray(data.floorData) ? data.floorData : [data]) as Record<string, unknown>[];
   const project = into.ctx.project;
-  const placedTroops = floors.flatMap((id) => (project.maps[id]?.events ?? []).filter((e) => isFoe(e.id)).flatMap((e) => JSON.stringify(e).match(/troop_[a-z0-9_]+/g)?.slice(0, 1) ?? []));
+  const placedTroops = floors.flatMap((id) => (project.maps[id]?.events ?? []).filter((e) => isFoe(e.id)).map((e) => firstTroopId(e.pages)).filter((t): t is string => !!t));
   const givenField = ((usedTroops as { field?: string[] } | undefined)?.field ?? []);
   const fieldTroops = [...new Set([...givenField, ...placedTroops])];
   if (!fieldTroops.length && plan.foes.length > 0) warnings.push("요청한 적 그룹을 찾지 못했다");
@@ -535,8 +556,8 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   // 16px 파티 옆에서 확대한 그림으로 읽혔다(2026-10-25 심사 J23 jrpg-herb 동굴 수문장).
   {
     const lastIdx = floors.length - 1;
-    const bEv = run.ctx.project.maps[floors[lastIdx]!]?.events.find((e) => /_boss$/.test(e.id));
-    const bTroopId = bEv ? JSON.stringify(bEv).match(/troop_[a-z0-9_]+/)?.[0] : undefined;
+    const bEv = run.ctx.project.maps[floors[lastIdx]!]?.events.find((e) => e.id.endsWith("_boss"));
+    const bTroopId = bEv ? firstTroopId(bEv.pages) : undefined;
     const bTroop = run.ctx.project.database.troops.find((t) => t.id === bTroopId);
     const bLead = bTroop?.members?.[0]?.enemyId ?? bTroop?.enemyIds?.[0];
     const bEnemy = run.ctx.project.database.enemies.find((e) => e.id === bLead);
@@ -553,10 +574,10 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   }
   // 보스 그림 확인: 보스가 잡몹·수문장과 같은 그림이면 보고한다.
   const last = floors[floors.length - 1]!;
-  const bossEv = run.ctx.project.maps[last]?.events.find((e) => /_boss$/.test(e.id));
+  const bossEv = run.ctx.project.maps[last]?.events.find((e) => e.id.endsWith("_boss"));
   if (bossEv) {
-    const bossTroop = JSON.stringify(bossEv).match(/troop_[a-z0-9_]+/)?.[0];
-    const others = floors.flatMap((id) => (run.ctx.project.maps[id]?.events ?? []).filter((e) => isFoe(e.id) || /_guardian$/.test(e.id))).map((e) => art(run.ctx.project, JSON.stringify(e).match(/troop_[a-z0-9_]+/)?.[0]));
+    const bossTroop = firstTroopId(bossEv.pages);
+    const others = floors.flatMap((id) => (run.ctx.project.maps[id]?.events ?? []).filter((e) => isFoe(e.id) || e.id.endsWith("_guardian"))).map((e) => art(run.ctx.project, firstTroopId(e.pages)));
     if (others.includes(art(run.ctx.project, bossTroop))) warnings.push("보스 그림이 잡몹·수문장 그림과 같다");
   } else if (plan.boss || feats.has("boss")) warnings.push("보스를 놓지 못했다");
   // 적을 둔 던전인데 이 게임에 회복할 길이 하나도 없으면 시작 맵에 회복의 샘·시작 회복약(2026-10-29 vm1 flash jrpg 「전투 못 이김」).

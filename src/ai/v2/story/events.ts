@@ -26,7 +26,7 @@ import { resolveWhere } from "../place/where";
 import { eventsOf, findMap, walkStart } from "../place/cells";
 import type { BuildRun, ContentBuildResult, EventBeat, EventSpec } from "../shared/types";
 import { Cell, PLAYER, WalkRecord, CutsceneStage, StageSim } from "./eventStage";
-import { ROAD, HERO_NEAR, MIN_WALK, roadsFor, planRoadWalk, approachSpot, approachSteps, towardSpot, arrivalCell, nearHero, dirTo } from "./eventWalks";
+import { isRoadTarget, isNearHeroTarget, MIN_WALK, roadsFor, planRoadWalk, approachSpot, approachSteps, towardSpot, arrivalCell, nearHero, dirTo } from "./eventWalks";
 import { AFTER_SCENE_LABEL, isHero, leaderCharset, npcFace, heroFace, defaultFollowUp, findNpcByName, afterPageChoice, CHOOSE_LABEL, chooseCommand } from "./eventCast";
 import { planClashBeat } from "./eventClash";
 
@@ -54,8 +54,6 @@ export const EVENT_CARD =
   "5) End on a consequence the player can see — someone leaves or joins, a door opens, the music changes, the objective changes. " +
   "6) Never write the same line twice; when talked to again, say what changed, shorter. Put the name in who, never «이름: …» inside text. " +
   "Do not add hints that repeat what the scene already showed.";
-/** 연기와 함께 나타나는 초자연적인 등장인물 낱말. */
-const UNCANNY = /마왕|환영|유령|망령|그림자|악마|악령|정령|마녀|사신|demon|ghost|spirit|phantom|shadow|wraith/iu;
 /** 게임 시작 컷신 자리(맵마다 하나)와 그 컷신이 만든 사람의 id 머리 — 다시 부르면 이것들을 바꾼다. */
 const START_HOST_ID = "ev_v2cut_start";
 const START_ACTOR_PREFIX = "ev_v2cut_a_";
@@ -67,8 +65,11 @@ const SCENE_WALK_LEG = 14;
 /** tint 비트의 화면 색 — 'r,g,b,알파' 덮개(밤은 푸른 어둠), sepia 는 회상 필터, clear 는 원래대로. */
 // 밤은 알파 0.3 — 0.5 는 장면 뒤 필드 전체를 대화 배경처럼 덮어 새 플레이어가 화면이 멈춘 줄 알았다(2026-10-27 toy-j91 J98).
 const TINT_TONES: Record<string, string> = { night: "20,30,80,0.3", dusk: "170,80,40,0.28", dawn: "255,190,150,0.18", sepia: "sepia", clear: "" };
-/** 말하는 사람이 없는 say = 내레이션(2026-10-25 장난감 가게 A/B: who 없는 say 가 「who.trim」 으로 도구를 죽였다). */
-const NARRATOR = /^(내레이션|나레이션|해설|narration|narrator|-)?$/iu;
+/** 말하는 사람이 없는 say = 내레이션. */
+const NARRATOR_IDS = new Set(["", "-", "narration", "narrator"]);
+const isNarration = (who: unknown): boolean => NARRATOR_IDS.has(String(who ?? "").trim().toLowerCase());
+const VALID_EMOTES = new Set(["exclamation", "question", "heart", "sweat", "anger", "ellipsis", "sleep", "sparkle", "idea", "music", "smile"]);
+const CAMERA_RETURN = new Set(["back", "return"]);
 export type EventBuildResult = ContentBuildResult & { readonly stage?: CutsceneStage };
 
 /** 구역 트리거로 쓰면 안 되는 빌더 내부 메타 로케이션 태그. */
@@ -221,7 +222,7 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
   // 1) 등장 인물 이름 모으기.
   const appearBeat = new Map<string, Extract<EventBeat, { do: "appear" }>>();
   const names: string[] = [];
-  const noteName = (n: string | undefined): void => { if (!n || NARRATOR.test(n.trim())) return; if (!isHero(n) && !names.includes(n)) names.push(n); };
+  const noteName = (n: string | undefined): void => { if (!n || isNarration(n)) return; if (!isHero(n) && !names.includes(n)) names.push(n); };
   for (const b of spec.beats) {
     if (b.do === "appear") { noteName(b.who); if (!appearBeat.has(b.who)) appearBeat.set(b.who, b); }
     else if (b.do === "say" || b.do === "walk" || b.do === "face" || b.do === "look" || b.do === "vanish") noteName(b.who);
@@ -234,7 +235,7 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
   }
   const knownName = (s: string): boolean => names.includes(s) || !!findNpcByName(map!, s);
   for (const b of spec.beats) {
-    if (b.do === "walk" && typeof b.to === "string" && !isHero(b.to) && !ROAD.test(b.to.trim()) && knownName(b.to)) noteName(b.to);
+    if (b.do === "walk" && typeof b.to === "string" && !isHero(b.to) && !isRoadTarget(b.to) && knownName(b.to)) noteName(b.to);
     if (b.do === "face" && !isHero(b.toward) && knownName(b.toward)) noteName(b.toward);
   }
 
@@ -360,12 +361,12 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
       cell ??= approachSpot(sim, hero.cell, hero.dir, used);
       if (!cell) warnings.push(`${name}: 주인공에게서 4~8칸 떨어져 걸어올 수 있는 자리를 못 찾았다.`);
     }
-    if (!cell && whereWord && HERO_NEAR.test(whereWord.trim())) {
+    if (!cell && whereWord && isNearHeroTarget(whereWord)) {
       cell = nearHero(sim, hero, used);
       if (!cell) warnings.push(`${name}: '${whereWord}' — 주인공 둘레 2~3칸에 설 빈 칸이 없다.`);
     }
     if (!cell) {
-      const r = whereWord && ROAD.test(whereWord.trim())
+      const r = whereWord && isRoadTarget(whereWord)
         ? (() => { const wp = planRoadWalk(sim, PLAYER); return wp ? { cell: wp.at(-1)!, note: undefined as string | undefined } : resolveWhere(project(), map!, undefined, { avoid: used }); })()
         : resolveWhere(project(), map!, whereWord, { ...(whereAt ? { at: whereAt } : {}), avoid: used });
       if (r.note) warnings.push(`${name}: ${r.note}`);
@@ -415,7 +416,7 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
     const keep = { ...a, cell: { ...a.cell } };
     const mid = rec.path[Math.floor(rec.path.length / 2)]!;
     a.cell = mid;
-    sim.snapshot(label);
+    sim.snapshot(label, true);
     a.cell = keep.cell;
   };
 
@@ -435,12 +436,11 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
           a.visible = true;
           const hero = sim.actors.get(PLAYER)!;
           a.dir = dirTo(a.cell, hero.cell);
-          // 바로 뒤 look(그림자·유령)은 보이기 전에 건다 — 맨 모습이 잠깐 보였다가 검게 바뀌었다(2026-10-24 밤 컷신 눈가림).
+          // 바로 뒤 look(그림자·유령)은 보이기 전에 건다 — 연기 연출도 명시적 look 비트 기준.
           const nb = spec.beats[i + 1];
-          if (nb && nb.do === "look" && nb.who === b.who && nb.as !== "normal") { out.push(lookCommand(id, nb.as)); lookedEarly.add(i + 1); }
-          // 초자연적인 등장(마왕·환영·유령·그림자 모습)은 빈 땅에서 «팍» 켜지면 그림이 깜빡 바뀐 것처럼 읽힌다(2026-10-31 씬 벤치 마왕 등장:
-          // 판정자 「나타나는 순간을 뚜렷하게 보기 어렵다」). 사라질 때(vanish)와 같은 연기를 먼저 피워 등장 순간을 보이게 한다. 보통 사람은 그대로.
-          if (UNCANNY.test(`${b.who} ${b.looks ?? ""}`) || (nb && nb.do === "look" && nb.who === b.who && nb.as !== "normal")) {
+          if (nb && nb.do === "look" && nb.who === b.who && nb.as !== "normal") {
+            out.push(lookCommand(id, nb.as));
+            lookedEarly.add(i + 1);
             out.push({ kind: "particles", preset: "smoke", target: id, durationMs: 700 });
             out.push({ kind: "wait", ms: 250 });
           }
@@ -456,7 +456,7 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
         if (!key) { warnings.push(`walk: 누군지 모르는 '${b.who}'.`); break; }
         const toName = typeof b.to === "string" ? b.to.trim() : "";
         // 사람에게 걸어가기: 곁(1칸)까지, 그다음 서로 마주 본다.
-        const targetKey = typeof b.to === "string" && !ROAD.test(toName) ? (isHero(toName) ? PLAYER : (knownName(toName) ? ensureActor(toName, i) : undefined)) : undefined;
+        const targetKey = typeof b.to === "string" && !isRoadTarget(toName) ? (isHero(toName) ? PLAYER : (knownName(toName) ? ensureActor(toName, i) : undefined)) : undefined;
         if (targetKey && targetKey !== key) {
           const target = sim.actors.get(targetKey)!;
           const leg = sim.walk(key, target.cell, 1);
@@ -472,13 +472,13 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
         }
         // 길로: 길에 들어서 길을 따라 4~9칸.
         let waypoints: Cell[] | undefined;
-        if (ROAD.test(toName)) {
+        if (isRoadTarget(toName)) {
           waypoints = planRoadWalk(sim, key);
           if (!waypoints) warnings.push(`${b.who}: '${toName}' 로 걸을 길(포석) 칸을 못 찾아 다른 곳으로 걸었다.`);
         }
         let intent = typeof b.to === "string" ? toName : `(${b.to.x},${b.to.y})`;
         if (!waypoints) {
-          const r = typeof b.to === "string" ? resolveWhere(project(), map!, ROAD.test(toName) ? undefined : toName, { avoid: used }) : resolveWhere(project(), map!, undefined, { at: b.to, avoid: used });
+          const r = typeof b.to === "string" ? resolveWhere(project(), map!, isRoadTarget(toName) ? undefined : toName, { avoid: used }) : resolveWhere(project(), map!, undefined, { at: b.to, avoid: used });
           if (r.note) warnings.push(`${b.who}: ${r.note}`);
           waypoints = [r.cell];
         }
@@ -529,7 +529,7 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
         break;
       }
       case "say": {
-        if (NARRATOR.test(String(b.who ?? "").trim())) { out.push({ kind: "say", text: b.text, context: "narration" }); break; }
+        if (isNarration(b.who)) { out.push({ kind: "say", text: b.text, context: "narration" }); break; }
         const key = keyOf(b.who) ?? ensureActor(b.who, i);
         if (!key) { warnings.push(`say: 누군지 모르는 '${b.who}'.`); break; }
         const beat: Record<string, unknown> = { kind: "say", text: b.text, actor: idFor(key) };
@@ -582,7 +582,7 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
         break;
       }
       case "flash": {
-        const color = typeof b.color === "string" && /^#[0-9a-f]{6}$/iu.test(b.color) ? b.color : /red|빨/iu.test(String(b.color ?? "")) ? "#ff4040" : "#ffffff";
+        const color = typeof b.color === "string" && /^#[0-9a-f]{6}$/iu.test(b.color) ? b.color : "#ffffff";
         const durationMs = Math.min(2000, Math.max(100, Number.isFinite(b.ms) ? Math.round(Number(b.ms)) : 400));
         out.push({ kind: "flash", color, durationMs });
         effects.push(`the screen flashes ${color}`);
@@ -600,9 +600,8 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
       case "emote": {
         const key = keyOf(b.who) ?? ensureActor(b.who, i);
         if (!key) { warnings.push(`emote: 누군지 모르는 '${b.who}'.`); break; }
-        const raw = String(b.emote ?? "").trim();
-        const table: [RegExp, string][] = [[/^!|놀|exclam|surpri/iu, "exclamation"], [/^\?|물음|question|confus/iu, "question"], [/♥|하트|heart|love|사랑/iu, "heart"], [/땀|sweat|당황/iu, "sweat"], [/화|분노|anger|angry|💢/iu, "anger"], [/…|\.\.\.|ellipsis|말없/iu, "ellipsis"], [/z{2,}|잠|sleep/iu, "sleep"], [/반짝|sparkle|✨/iu, "sparkle"], [/전구|idea|생각났/iu, "idea"], [/♪|노래|music/iu, "music"], [/미소|smile|웃/iu, "smile"]];
-        const emote = table.find(([re]) => re.test(raw))?.[1] ?? "exclamation";
+        const raw = String(b.emote ?? "").trim().toLowerCase();
+        const emote = VALID_EMOTES.has(raw) ? raw : "exclamation";
         out.push({ kind: "emote", target: idFor(key), emote, durationMs: 900 });
         effects.push(`a '${emote}' balloon pops over ${b.who}'s head`);
         break;
@@ -625,7 +624,6 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
               if (made.ok && id) resourceId = id;
             }
           }
-          const SYN: [RegExp, string[]][] = [[/sad|sorrow|슬픈|슬픔|비극|애도|tear/u, ["mystery", "night", "town"]], [/ghost|horror|유령|공포|귀신|scary|eerie|으스스/u, ["mystery", "dungeon", "night"]], [/festival|party|축제|잔치|celebrat/u, ["축제", "festival", "town"]], [/battle|fight|전투|싸움|boss|보스/u, ["battle"]], [/thunder|천둥|번개|lightning/u, ["explosion", "폭발", "boom"]], [/calm|peace|평화|잔잔|town|마을/u, ["town"]], [/wind|바람/u, ["wind"]]];
           // 환경음: 프로젝트에 이미 넣은 스토어 환경음(oprnSound group ambient)을 장소·날씨 낱말로 먼저 고른다 — store_find_sound{ambient} 와 같은 순위.
           if (!resourceId && action === "bgs") {
             const installed = Object.values(project().assets.uploaded ?? {}).flatMap((a) => {
@@ -634,9 +632,11 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
             });
             resourceId = rankStoreAmbience(installed, { query: q }, 1)[0]?.assetId;
           }
-          const tries = [q, ...(SYN.find(([re]) => re.test(q))?.[1] ?? [])];
           const kind = action === "bgm" ? "bgm" : "se";
-          if (!resourceId) for (const t of tries) { const hit = searchResources(kind, t)[0]; if (hit) { resourceId = hit.id.replace(/^(?:bgm|se):/u, ""); break; } }
+          if (!resourceId) {
+            const hit = searchResources(kind, q)[0];
+            if (hit) resourceId = hit.id.startsWith("bgm:") ? hit.id.slice(4) : hit.id.startsWith("se:") ? hit.id.slice(3) : hit.id;
+          }
           if (!resourceId) { warnings.push(`music: '${b.query}' 에 맞는 ${action} 음원을 못 찾아 이 비트는 뺐다 — ${action === "bgs" ? "store_find_sound{ambient:true, query} 로 환경음을 넣거나 " : ""}list_resources 로 음원 id 를 찾아 다시 준다.`); break; }
         }
         out.push(action === "stop" || action === "fade" ? { kind: "music", action } : { kind: "music", action, resourceId: resourceId! });
@@ -645,7 +645,7 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
       }
       case "camera": {
         const to = b.to;
-        if (typeof to === "string" && /^(back|return|복귀|돌아옴|주인공)$/iu.test(to.trim())) { out.push({ kind: "camera", mode: "return", durationMs: 600, wait: true }); break; }
+        if (typeof to === "string" && CAMERA_RETURN.has(to.trim().toLowerCase())) { out.push({ kind: "camera", mode: "return", durationMs: 600, wait: true }); break; }
         let cell: Cell | undefined;
         if (typeof to === "string") {
           const key = keyOf(to) ?? (knownName(to.trim()) ? ensureActor(to.trim(), i) : undefined);
@@ -705,10 +705,9 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
   if (gated.length > 0) {
     const key = `v2scene_${(run.calls.length * 7919 + gated.length * 104729 + Date.now()) % 1_000_000}`;
     // 스위치 하나만 선언한다 — create_quest_flags 는 안 쓰는 _done·_progress 까지 만들어 「선언만 하고 안 쓰는 깃발」이 됐다(2026-10-24 스위트).
-    const fl = run.call("declare_story_flag", { action: "declare", id: key.replace(/_/gu, "-"), kind: "switch", targetId: `sw_${key}_shown`, description: "장면 전에는 숨겨 둔 사람(장면이 켠다)" });
+    const fl = run.call("declare_story_flag", { action: "declare", id: key.replaceAll("_", "-"), kind: "switch", targetId: `sw_${key}_shown`, description: "장면 전에는 숨겨 둔 사람(장면이 켠다)" });
     gateSwitch = fl.ok ? ((fl.data ?? {}) as { flag?: { targetId?: string } }).flag?.targetId
-      // 앞서 실패한 장면이 같은 스위치를 이미 선언했으면 그것을 그대로 쓴다(「이미 등록되어 있습니다」로 장면이 깨졌다 — h-fog-ghost).
-      : /이미 등록/u.test(String(fl.summary)) ? `sw_${key}_shown` : undefined;
+      : String(fl.summary).includes("이미 등록") ? `sw_${key}_shown` : undefined;
     if (gateSwitch) {
       const cur = findMap(run.ctx.project, mapId);
       for (const id of gated) {
@@ -725,8 +724,8 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
   let goneSwitch: string | undefined;
   if (gone.length > 0) {
     const key = `v2gone_${(run.calls.length * 7919 + gone.length * 104729 + Date.now()) % 1_000_000}`;
-    const fl = run.call("declare_story_flag", { action: "declare", id: key.replace(/_/gu, "-"), kind: "switch", targetId: `sw_${key}`, description: "장면에서 사라진 사람(장면 끝에 켜면 맵에서 없어진다)" });
-    goneSwitch = fl.ok ? ((fl.data ?? {}) as { flag?: { targetId?: string } }).flag?.targetId : /이미 등록/u.test(String(fl.summary)) ? `sw_${key}` : undefined;
+    const fl = run.call("declare_story_flag", { action: "declare", id: key.replaceAll("_", "-"), kind: "switch", targetId: `sw_${key}`, description: "장면에서 사라진 사람(장면 끝에 켜면 맵에서 없어진다)" });
+    goneSwitch = fl.ok ? ((fl.data ?? {}) as { flag?: { targetId?: string } }).flag?.targetId : String(fl.summary).includes("이미 등록") ? `sw_${key}` : undefined;
     if (goneSwitch) {
       const cur = findMap(run.ctx.project, mapId);
       for (const id of gone) {
@@ -883,7 +882,7 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
       const baseCmds = (p0.commands ?? []) as unknown as { kind?: string; name?: string }[];
       const mark = baseCmds.findIndex((c) => c.kind === "label" && c.name === AFTER_SCENE_LABEL);
       const prevAfter = mark >= 0 ? npc.pages[pick + 1] : undefined;
-      const isAfter = !!prevAfter && /\(장면 뒤\)$/u.test(String(prevAfter.name ?? "")) && (prevAfter.conditions ?? []).some((c) => (c as { kind?: string; key?: string }).kind === "selfSwitch" && (c as { key?: string }).key === "D");
+      const isAfter = !!prevAfter && String(prevAfter.name ?? "").endsWith("(장면 뒤)") && (prevAfter.conditions ?? []).some((c) => (c as { kind?: string; key?: string }).kind === "selfSwitch" && (c as { key?: string }).key === "D");
       // 첫 대화에서 뺀 상점 창은 앞 「장면 뒤」 페이지에 남아 있다 — 다시 이을 때 원래 대사에 되살린다.
       const keptShops = isAfter ? ((prevAfter!.commands ?? []) as unknown as { kind?: string }[]).filter((c) => c.kind === "shop") : [];
       const original = mark >= 0 ? [...baseCmds.slice(0, mark), ...keptShops] : baseCmds;
@@ -916,7 +915,7 @@ export function buildEvent(run: BuildRun, spec: EventSpec): EventBuildResult {
   // 말없이 글만 나오는 조사·읽기(걷는 사람·나타나는 사람 없이 내레이션 한두 줄)는 연출한 장면이 아니다 — 무대(stage)를 싣지 않는다.
   // 실으면 연출 비평가가 「두 인물이 멀다」「표지판이 가려진다」 로 고치기 할 일을 열고, 고칠 장면이 없어 막힘으로 닫힌다(2026-11-11 작은 일 재측정 sign·examine).
   const plainRead = when !== "game-start" && !spec.after && !sim.walks.length && !actorIds.size
-    && spec.beats.every((b) => b.do === "say" && NARRATOR.test(String(b.who ?? "").trim()));
+    && spec.beats.every((b) => b.do === "say" && isNarration(b.who));
   const walkLine = sim.walks.map((w) => `${w.who} ${w.steps}걸음${w.onRoad ? `(길 ${w.onRoad})` : ""}→(${w.goal.x},${w.goal.y})`).join(", ");
   const bad = checks.filter((c) => !c.ok);
   const eventIds = [{ mapId, eventId: hostEventId }, ...[...actorIds.values()].map((eventId) => ({ mapId, eventId }))];

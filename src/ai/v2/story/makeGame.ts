@@ -50,14 +50,14 @@ export function villageDoors(result: PlaceBuildResult): Door[] {
   return Array.isArray(doors) ? (doors as Door[]).filter((d) => Number.isFinite(d.x) && Number.isFinite(d.y)) : [];
 }
 
-const KIT_WORDS: readonly [RegExp, RegExp][] = [
-  [/여관|inn|tavern|선술집|주점/iu, /inn|tavern/iu], [/대장간|smith|forge|무기/iu, /smith|forge/iu], [/가게|상점|shop|store|도구점|잡화/iu, /shop|store|market/iu],
-  [/교회|성당|church|chapel|신전/iu, /church|chapel|temple/iu], [/촌장|mayor|저택|manor/iu, /manor|mayor|hall|large/iu], [/방앗간|mill/iu, /mill/iu],
-];
-/** 실내 이름에 맞는 집 문(여관 → inn 킷)을 먼저, 없으면 아직 안 쓴 문 중 마을 가운데에 가까운 것. */
+/** 명시적 kit ID 가 일치하는 집 문을 먼저, 없으면 아직 안 쓴 문 중 마을 가운데에 가까운 것. */
 export function pickDoor(doors: readonly Door[], childName: string, used: ReadonlySet<string>, map: GameMap): Door | undefined {
   const free = doors.filter((d) => !used.has(`${d.x},${d.y}`));
-  for (const [want, kit] of KIT_WORDS) if (want.test(childName)) { const hit = free.find((d) => kit.test(d.kit ?? "")); if (hit) return hit; }
+  const key = childName.trim().toLowerCase();
+  if (key) {
+    const hit = free.find((d) => d.kit && d.kit.toLowerCase() === key);
+    if (hit) return hit;
+  }
   const cx = map.width / 2, cy = map.height / 2;
   return [...free].sort((a, b) => Math.abs(a.x - cx) + Math.abs(a.y - cy) - (Math.abs(b.x - cx) + Math.abs(b.y - cy)))[0];
 }

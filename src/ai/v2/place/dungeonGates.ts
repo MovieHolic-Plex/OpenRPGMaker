@@ -116,7 +116,7 @@ function entranceSideOf(design: { entrance?: unknown; rooms?: readonly { role?: 
   if (!design) return undefined;
   const said = SIDE_WORD[String(design.entrance ?? "").trim().toLowerCase()];
   if (said) return said;
-  const ent = (design.rooms ?? []).find((r) => /^entrance$|입구/u.test(String(r.role ?? "")));
+  const ent = (design.rooms ?? []).find((r) => { const role = String(r.role ?? "").trim().toLowerCase(); return role === "entrance" || role === "입구"; });
   const at = ent?.at;
   if (typeof at === "string") {
     const w = SIDE_WORD[at.trim().toLowerCase()];
@@ -138,30 +138,10 @@ export function gateFor(project: Project, outsideId: string, design: Parameters<
 }
 
 /**
- * 「지하 던전 가장 안쪽에 보스 방」처럼 요청이 이미 있는 던전 맵 «안쪽»에 새 장소를 지으라고 하면 그 던전 맵(부모).
- * 왜(2026-10-30 omo-loop-1030b terra boss-room r1~r3): 새 보스 방을 짓기 도구 기본 출구가 지금 보는 맵(버들마을)에 이었고, 조수가 지하 던전에서 또 이어
- * 보스 방이 마을 가장자리 (0,12)에서도 들어가지는 방이 됐다 — 두 맵에서 이어진 던전이라 다시 짓기(edit_place)도 거절됐다.
- * 이름이 요청에 나오고 그 뒤 몇 글자 안에 안쪽 낱말이 와야 한다. 새로 지을 이름과 같은 맵은 부모가 아니다.
+ * 부모 던전은 자연어 키워드로 추측하지 않고 명시적 연결 지시로 지정한다.
  */
-const INNER_WORD = /가장\s*안쪽|맨\s*안쪽|안쪽|가장\s*깊은|깊은\s*곳|깊숙|최심부|최하층|맨\s*끝|끝\s*(?:에|자락|방)|안에|속에|아래층|밑에|innermost|deepest|inside|bottom|end\s+of/iu;
-export function innerDungeonParent(project: Project, task: string, newName: string): GameMap | undefined {
-  const norm = (s: string) => s.replace(/\s+/gu, "");
-  const t = norm(task);
-  const hits: { map: GameMap; at: number }[] = [];
-  for (const map of Object.values(project.maps)) {
-    if ((map as unknown as { mapRole?: string }).mapRole !== "dungeon" || !map.name || norm(map.name) === norm(newName)) continue;
-    const name = norm(map.name);
-    if (name.length < 2) continue;
-    let at = t.indexOf(name);
-    while (at >= 0) {
-      const after = t.slice(at + name.length, at + name.length + 14);
-      if (INNER_WORD.test(after)) { hits.push({ map, at }); break; }
-      at = t.indexOf(name, at + 1);
-    }
-  }
-  // 이름이 긴(더 구체적인) 맵 먼저 — 「지하 던전」과 「던전」이 둘 다 맞으면 앞의 것.
-  hits.sort((a, b) => norm(b.map.name).length - norm(a.map.name).length || a.at - b.at);
-  return hits[0]?.map;
+export function innerDungeonParent(_project: Project, _task: string, _newName: string): GameMap | undefined {
+  return undefined;
 }
 
 /**

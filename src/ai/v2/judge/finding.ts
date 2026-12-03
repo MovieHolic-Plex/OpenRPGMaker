@@ -23,10 +23,18 @@ export interface Finding {
   /** 고치는 호출(동사 뼈대)을 알면. */
   readonly fix?: string;
   readonly evidence?: string;
+  /** 요청 범위 검사(이번 요청에 대해 직접 짚은 항목) 여부. */
+  readonly requestScoped?: boolean;
 }
 
 /** 보고·할 일에 실리는 관문 줄. */
 export const findingLine = (f: Finding): string => f.ko;
+
+/** 글머리 표지(`[...] `)를 제외한 순수 본문. */
+export function findingBody(f: Finding): string {
+  const i = f.ko.startsWith("[") ? f.ko.indexOf("] ") : -1;
+  return i >= 0 ? f.ko.slice(i + 2) : f.ko;
+}
 
 /** 관문 열쇠 — 글이 아니라 판정 묶음·규칙·대상에서 나온다. 글(이름·개수·목록)이 바뀌어도 같은 문제는 같은 항목이고, 시도 상한이 그 항목에서 센다. */
 export function findingKey(f: Finding): string {

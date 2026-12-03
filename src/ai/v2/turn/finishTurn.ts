@@ -28,7 +28,14 @@ export function turnFinish(turn: TurnContext & Pick<ReturnType<typeof turnRechec
       if (env && store.items.length) refreshChecks(env, true);
       if (env) stamp(env);
       const left = fastRegionNoTodo ? [] : session.unresolved().filter((o) => o.rounds >= o.cap || !store.items.length);
-      const leftovers = left.flatMap((o) => o.problems.slice(0, 3).map((p) => `${o.name}(${o.mapId}): ${p.replace(/ — (dress_room|네가 설계한 방이다).*$/u, "").slice(0, 200)}`));
+      const trimHintTail = (p: string): string => {
+        for (const marker of [" — dress_room", " — 네가 설계한 방이다"]) {
+          const idx = p.indexOf(marker);
+          if (idx >= 0) return p.slice(0, idx);
+        }
+        return p;
+      };
+      const leftovers = left.flatMap((o) => o.problems.slice(0, 3).map((p) => `${o.name}(${o.mapId}): ${trimHintTail(p).slice(0, 200)}`));
       // 작은 게임(청사진 scale)에는 권장 수 줄을 적지 않는다 — 요청이 청한 크기다(judge/blueprintScale.ts).
       try { if (env && buildsWholeGame(env.ctx.project, env.request.task) && !smallGame(env.ctx.project)) { const { counted } = countMaps(env.ctx.project); if (counted.length < RECOMMENDED_MAPS) autoNotes.push(`세는 맵 ${counted.length}/${RECOMMENDED_MAPS}장(권장) — ${RECOMMENDED_MAPS - counted.length}장 부족(차단 아님)`); } } catch { /* 이 줄이 없어도 최종 보고는 나간다 */ }
       try { if (env && buildsWholeGame(env.ctx.project, env.request.task) && !smallGame(env.ctx.project)) { const n = countQuests(env.ctx.project).counted.length; autoNotes.push(`세는 퀘스트 ${n}/${RECOMMENDED_QUESTS}개${n < RECOMMENDED_QUESTS ? ` — ${RECOMMENDED_QUESTS - n}개 부족` : ""}`); } } catch { /* 이 줄이 없어도 최종 보고는 나간다 */ }
@@ -44,7 +51,7 @@ export function turnFinish(turn: TurnContext & Pick<ReturnType<typeof turnRechec
         // 첫 판 MVP 를 지은 턴은 끝에 «다음에 해 볼 것» 2~3개를 붙인다 — 화면이 칩으로 그린다(src/ai/nextSteps.ts).
         const firstVersion = !!env && buildsWholeGame(env.ctx.project, env.request.task) && endsAtMvp(env.ctx.project);
         const shown = firstVersion && env ? `${report.text}\n\n${MVP_DONE_LINE}\n\n${nextStepsBlock(mvpNextSteps(env.ctx.project))}` : report.text;
-        if (store.items.length || /통과|없음|다\s*됐|완료/u.test(state.draft) || !state.draft) options.onEvent?.({ type: "assistant", text: shown });
+        if (store.items.length || leftovers.length || !state.draft.trim()) options.onEvent?.({ type: "assistant", text: shown });
       } else if (!(options.signal?.aborted) && !session.questions.length && directNoTodo) {
         reportBranch = "direct_no_todo";
         const complete = state.directClean === true && leftovers.length === 0 && !state.loopStop && !done.stoppedEarly && (done as { ok?: boolean }).ok !== false;

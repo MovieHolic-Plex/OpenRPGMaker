@@ -73,7 +73,7 @@ export function fillFieldHud(project: Project): string[] {
       return ["필드 HUD → minimal(시간 시스템 — 시계·목표 줄)"];
     }
     const namedMaps = Object.values(project.maps).filter((m) => !!m.name?.trim()).length;
-    const isRomance = project.system.genreLock?.preset === "romance" || /연애|로맨스|romance/iu.test(project.gameBlueprint?.genre ?? "");
+    const isRomance = project.system.genreLock?.preset === "romance";
     if (project.gameBlueprint && namedMaps >= 2 && !darkHorror && !isRomance) {
       const next = normalizeFieldHud({ theme: "collector", objective: true });
       delete next.widgets;
@@ -122,44 +122,18 @@ export function reconcileFieldHud(project: Project): string[] {
 
 // ── 전투 곡 ─────────────────────────────────────────────────────────────
 
-const BATTLE_MUSIC = /전투|battle|보스|boss|결전/iu;
+const OPRN_BATTLE_IDS: ReadonlySet<string> = new Set(OPRN_BGM_ASSETS.filter((a) => a.scenes.includes("battle")).map((a) => a.id));
 
-const NOT_BATTLE_LOOP = /승리|종료|end of battle|jend|victory|fanfare|팡파레|전투 전|준비/iu;
-
-const BOSS_TRACK = /보스|boss/iu;
-const OPRN_BOSS_ONLY: ReadonlySet<string> = new Set(OPRN_BGM_ASSETS.filter((a) => !a.scenes.includes("battle")).map((a) => a.id));
-
-const DARK_PREMISE = /마왕|공포|호러|암흑|어둠|저주|괴물|결전|horror|demon/iu;
-
-const DARK_MUSIC = /어둡|묵직|긴장|위협|시네마틱|오케스트라|보스|결전/u;
-
-/**
- * 전투 곡: 이 프로젝트에서 실제로 재생되는 음악 목록(listAudioResources — 런타임·도구가 쓰는 같은 목록)의 전투 곡 중 편집기 기본이 아닌 것.
- * 어두운 이야기(마왕·공포)는 어둡고 묵직한 곡, 아니면 그 밖의 곡을 먼저. 같은 프로젝트 → 같은 곡.
- */
 /** 이야기 글 — 청사진이 있으면 그것, 없으면(v1) 제목 + 요청 글. */
 export const premiseOf = (project: Project, story: string): string => project.gameBlueprint ? blueprintPremiseText(project, project.gameBlueprint) : `${project.meta.title ?? ""} ${story}`.trim();
 
 export function fillBattleBgm(project: Project, story: string): string[] {
   const fallback = String((factory().system as unknown as Obj).battleBgmResourceId ?? "");
   const premise = premiseOf(project, story);
-  const dark = DARK_PREMISE.test(premise);
-  const candidates = listAudioResources("music", project)
-    .filter((r) => r.id !== fallback && BATTLE_MUSIC.test(`${r.id} ${r.name} ${r.tags.join(" ")}`) && !NOT_BATTLE_LOOP.test(`${r.id} ${r.name} ${r.tags.join(" ")}`))
-    .map((r) => {
-      const text = `${r.name} ${r.tags.join(" ")} ${r.description}`;
-      // EasyRPG 곡은 마지막(오리지널 CC0 곡이 먼저), 이야기 분위기와 곡 분위기가 맞으면 앞.
-      const score = (r.id.startsWith("easyrpg-") ? 0 : 4) + (DARK_MUSIC.test(text) === dark ? 2 : 0);
-      return { r, score };
-    })
-    .sort((a, b) => b.score - a.score);
-  // 프로젝트 기본 전투곡은 일반 전투곡이다 — 보스전 곡은 보스 부대에(shipBattleMusic.ts). 같은 점수의 곡은 이야기 글로 갈라 어느 게임이든 같은 곡이 되지 않게 한다.
-  const regular = candidates.filter(({ r }) => !BOSS_TRACK.test(r.name) && !OPRN_BOSS_ONLY.has(r.id));
-  const ranked = regular.length ? regular : candidates;
-  // 이야기에 맞는 점수가 같은 곡이 셋보다 적으면 다음 곡으로 채워 갈라 쓴다.
-  const best = ranked.filter((entry) => entry.score === ranked[0]?.score);
-  const top = best.length >= 3 ? best : ranked.slice(0, 3);
-  const pick = top[stableHash(premise) % Math.max(1, top.length)]?.r;
+  const all = listAudioResources("music", project).filter((r) => r.id !== fallback);
+  const oprnBattle = all.filter((r) => OPRN_BATTLE_IDS.has(r.id));
+  const pool = oprnBattle.length ? oprnBattle : all.filter((r) => r.tags.includes("battle") || r.tags.includes("전투"));
+  const pick = pool[stableHash(premise) % Math.max(1, pool.length)];
   if (!pick) return [];
   project.system.battleBgmResourceId = pick.id;
   return [`전투 곡 ${fallback} → ${pick.id}(${pick.name})`, ...fillRegionBattleBgm(project)];
@@ -265,103 +239,55 @@ export function fillEnemyHpLook(project: Project): string[] {
 
 // ── 파티 모습·얼굴 ───────────────────────────────────────────────────────
 
-// 청사진 looks 는 영어로도 온다(«old woman» · «young woman») — 2026-11-24 초안 동료 «옆집 아주머니»·«리나(young woman)» 가 청년 남성 칩을 받았다.
-const FEMALE = /소녀|여자|여성|그녀|아가씨|공주|여학생|언니|누나|딸|어머니|엄마|할머니|아주머니|아줌마|이모|여왕|마녀|무녀|수녀|\b(?:woman|women|girl|female|lady)\b/iu;
-
-/** 이야기 낱말 → 공용 캐릭터 칩 검색어(남·여 순서). 짝 얼굴·흉상이 검토된 칩(FantasyPeople·Heroes1·RTP)을 폭넓게 고른다. */
-const ROLE_QUERIES: readonly { readonly re: RegExp; readonly male: readonly string[]; readonly female: readonly string[] }[] = [
-  { re: /치유|사제|성녀|클레릭|수녀|힐러|priest|cleric|healer|nun/iu, male: ["사제", "수도승", "청년 남성"], female: ["성녀", "클레릭", "수녀", "젊은 여성"] },
-  { re: /궁수|레인저|사냥꾼|활|archer|ranger|hunter/iu, male: ["궁수", "레인저", "청년 남성"], female: ["궁수", "엘프", "젊은 여성"] },
-  { re: /도적|암살|자객|의적|닌자|정찰|길잡이|thief|rogue|assassin|ninja|scout/iu, male: ["도적", "닌자", "정찰병", "청년 남성"], female: ["도적", "의적", "닌자", "젊은 여성"] },
-  { re: /음유|악사|가수|바드|bard|minstrel|singer/iu, male: ["음유시인", "청년 남성"], female: ["음유시인", "가수", "젊은 여성"] },
-  { re: /무도가|권법|격투|수도승|monk|martial|fighter/iu, male: ["무도가", "권법가", "청년 남성"], female: ["권법가", "무도가", "젊은 여성"] },
-  { re: /연금|약초|약사|alchemist|herbalist/iu, male: ["연금술사", "약초사", "청년 남성"], female: ["연금술사", "약초사", "젊은 여성"] },
-  { re: /마법사|마도|마녀|소환|마법|wizard|mage|witch|sorcer/iu, male: ["마법사", "연금술사", "청년 남성"], female: ["마법사", "마녀", "젊은 여성 마법사", "젊은 여성"] },
-  { re: /기사|성기사|병사|검사|전사|용사|마왕|모험|판타지|던전|RPG|knight|paladin|warrior|hero/iu, male: ["기사", "영웅", "전사", "청년 전사", "청년 남성"], female: ["여기사", "성기사", "영웅", "젊은 여성 마법사", "젊은 여성"] },
-  { re: /소녀|소년|아이|어린|girl|boy|child/iu, male: ["소년", "청년 남성"], female: ["소녀", "어린 소녀", "여자아이"] },
-];
-
-// 끝의 «금발 머리 청년»: 앞의 두 칩을 마을 사람이 먼저 쓴 게임에서도 흉상이 다 있는 칩이 남게.
-const DEFAULT_QUERIES = { male: ["청년", "청년 남성", "파란 머리 청년", "금발 머리 청년"], female: ["젊은 여성", "소녀", "청년 남성"] } as const;
-
-const PARTY_NON_FANTASY_RE = /트레이너|포켓몬|몬스터 ?수집|교복|여학생|남학생|정장|현대|캠퍼스|마법 ?학교|호그와트|퀴디치/iu;
+const DEFAULT_QUERIES = ["청년", "젊은 여성", "청년 남성", "파란 머리 청년", "금발 머리 청년", "소녀"] as const;
 
 export interface ChipPick { readonly resourceId: string; readonly index: number; readonly label: string; readonly face?: string; readonly appearanceId?: string }
 
 export function pickChip(
-  text: string,
+  _text: string,
   avoid: ReadonlySet<string>,
   overrides: Project["charsetLabels"],
   project?: Pick<Project, "assets" | "database">,
 ): ChipPick | undefined {
-  const female = FEMALE.test(text);
-  const role = ROLE_QUERIES.find((r) => r.re.test(text));
-  const roleQueries = role ? (female ? role.female : role.male) : [];
-  const defaultQueries = female ? DEFAULT_QUERIES.female : DEFAULT_QUERIES.male;
-  // 흉상(대화창)이 있는 짝 칩이 먼저다 — 측면 전투는 전용 전투 시트가 없어도 partyWalkChipBattler 가 걷기 칩 그대로 그리므로
-  // FantasyPeople(200종)·Heroes1(8종)·프로젝트에 넣은 char-gen-v2/스토어 캐릭터가 구 RTP 전투 시트 유무 때문에 밀리지 않게 한다.
-  // 다만 흉상은 «맞는 칩» 안에서만 앞선다: 성별이 어긋나거나 아이가 아닌데 아이 칩이면 흉상이 있어도 맞는 칩 뒤다.
-  const wanted = female ? "female" : "male";
-  const child = /소녀|소년|아이|어린|girl|boy|child/iu.test(text);
-  const allowNonFantasy = PARTY_NON_FANTASY_RE.test(text);
   const hasUploaded = Boolean(
     overrides?.some((o) => o.spriteType === "uploaded")
     || Object.values(project?.assets?.uploaded ?? {}).some((a) => a.kind === "charset"),
   );
-  // 역할 질의 구간(roleQueries) → 기본 질의 구간(defaultQueries) 순서로 찾는다.
-  // 같은 구간 안에서는 사용자가 char-gen-v2·스토어로 직접 넣은 캐릭터(uploaded)를 번들보다 우선하되,
-  // 역할이 다른 업로드 캐릭터가 기본 질의("젊은 여성")로 엉뚱한 직업(마법사)을 덮지 않게 구간을 분리한다.
-  const searchTier = (queries: readonly string[]): (ChipPick | undefined)[] => {
-    const uploadedPicks: (ChipPick | undefined)[] = [undefined, undefined, undefined, undefined];
-    const bundledPicks: (ChipPick | undefined)[] = [undefined, undefined, undefined, undefined];
-    for (const query of queries) {
-      for (const match of queryNpcGraphics(query, 20, overrides)) {
-        const entry = match.entry;
-        if (/^tex_oprn_charset_actor_poses/i.test(entry.textureKey)) continue;
-        if (!allowNonFantasy && /^tex_(?:oprn_charset_modern|oprn_charset_scarloxy_people|scarloxy_charset_people|oprn_charset_wizarding)/i.test(entry.textureKey)) continue;
-        const asset = findCharsetAsset(entry.textureKey);
-        const isUploaded = !asset && (entry.spriteType === "uploaded" || project?.assets?.uploaded?.[entry.textureKey]?.kind === "charset");
-        if (!asset && !isUploaded) continue;
-        const resourceId = asset ? asset.id : entry.textureKey;
-        const key = `${resourceId}#${entry.characterIndex}`;
-        if (avoid.has(key)) continue;
-        const appearance = findAppearanceForCharset(project, resourceId, entry.characterIndex);
-        const face = appearancePrimaryPortrait(appearance, "face")?.resourceId
-          ?? sharedFaceForCharset(entry.textureKey, entry.characterIndex)?.resourceId;
-        // 번들 칩은 짝 얼굴이 검토된 칩만 고른다. 프로젝트에 직접 넣은 char-gen-v2·스토어 캐릭터는 짝 초상이 없어도 후보로 허용한다.
-        if (!face && !isUploaded) continue;
-        const misfit = (!!entry.gender && entry.gender !== "none" && entry.gender !== wanted) || (entry.age === "child" && !child);
-        const hasBust = !!bustOfChip(resourceId, entry.characterIndex, project);
-        const slot = (misfit ? 2 : 0) + (hasBust ? 0 : 1);
-        const pick: ChipPick = {
-          resourceId,
-          index: entry.characterIndex,
-          label: entry.label,
-          ...(face ? { face } : {}),
-          ...(appearance ? { appearanceId: appearance.id } : {}),
-        };
-        if (isUploaded) {
-          uploadedPicks[slot] ??= pick;
-          if (slot === 0) return [uploadedPicks[0]];
-        } else {
-          bundledPicks[slot] ??= pick;
-          if (!hasUploaded && slot === 0) return [bundledPicks[0]];
-        }
+  const uploadedPicks: (ChipPick | undefined)[] = [undefined, undefined];
+  const bundledPicks: (ChipPick | undefined)[] = [undefined, undefined];
+  for (const query of DEFAULT_QUERIES) {
+    for (const match of queryNpcGraphics(query, 20, overrides)) {
+      const entry = match.entry;
+      if (/^tex_oprn_charset_actor_poses/i.test(entry.textureKey)) continue;
+      if (/^tex_(?:oprn_charset_modern|oprn_charset_scarloxy_people|scarloxy_charset_people|oprn_charset_wizarding)/i.test(entry.textureKey)) continue;
+      const asset = findCharsetAsset(entry.textureKey);
+      const isUploaded = !asset && (entry.spriteType === "uploaded" || project?.assets?.uploaded?.[entry.textureKey]?.kind === "charset");
+      if (!asset && !isUploaded) continue;
+      const resourceId = asset ? asset.id : entry.textureKey;
+      const key = `${resourceId}#${entry.characterIndex}`;
+      if (avoid.has(key)) continue;
+      const appearance = findAppearanceForCharset(project, resourceId, entry.characterIndex);
+      const face = appearancePrimaryPortrait(appearance, "face")?.resourceId
+        ?? sharedFaceForCharset(entry.textureKey, entry.characterIndex)?.resourceId;
+      if (!face && !isUploaded) continue;
+      const slot = bustOfChip(resourceId, entry.characterIndex, project) ? 0 : 1;
+      const pick: ChipPick = {
+        resourceId,
+        index: entry.characterIndex,
+        label: entry.label,
+        ...(face ? { face } : {}),
+        ...(appearance ? { appearanceId: appearance.id } : {}),
+      };
+      if (isUploaded) {
+        uploadedPicks[slot] ??= pick;
+        if (slot === 0) return uploadedPicks[0];
+      } else {
+        bundledPicks[slot] ??= pick;
+        if (!hasUploaded && slot === 0) return bundledPicks[0];
       }
     }
-    return [
-      uploadedPicks[0], uploadedPicks[1], bundledPicks[0], bundledPicks[1],
-      uploadedPicks[2], bundledPicks[2], uploadedPicks[3], bundledPicks[3],
-    ];
-  };
-  if (roleQueries.length > 0) {
-    const roleTier = searchTier(roleQueries);
-    const fitRole = roleTier.slice(0, 4).find((p) => !!p);
-    if (fitRole) return fitRole;
-    const defaultTier = searchTier(defaultQueries);
-    return defaultTier.slice(0, 4).find((p) => !!p) ?? roleTier.find((p) => !!p) ?? defaultTier.find((p) => !!p);
   }
-  return searchTier(defaultQueries).find((p) => !!p);
+  return uploadedPicks[0] ?? uploadedPicks[1] ?? bundledPicks[0] ?? bundledPicks[1];
 }
 
 /**
@@ -435,7 +361,7 @@ const hashText = (text: string): number => { let h = 2166136261; for (let i = 0;
  * 청사진 제목+인물 id 해시로 하나. 프로젝트의 다른 인물·이벤트·청사진 인물 이름에 든 이름은 건너뛴다 — 같은 이름뿐 아니라 그 이름을 품은 것도
  * (2026-11-12 Haiku r1h-mystery: 용의자 「이도윤 (조카)」가 있는 게임의 주인공이 「도윤」이 되어 엔딩이 «도윤은 … 이 여정을 끝까지 걸어냈다» 로 맺었다).
  */
-export function fillPartyNames(project: Project, story: string): string[] {
+export function fillPartyNames(project: Project, _story: string): string[] {
   const f = factory();
   const fActors = new Map(f.database.actors.map((a) => [a.id, a]));
   const taken = new Set<string>([...project.database.actors.map((a) => a.name.trim()), ...Object.values(project.maps).flatMap((m) => (m.events ?? []).map((e) => String(e.name ?? "").trim())),
@@ -446,9 +372,8 @@ export function fillPartyNames(project: Project, story: string): string[] {
   for (const id of project.system.startActorIds ?? []) {
     const actor = project.database.actors.find((a) => a.id === id);
     if (!actor || fActors.get(id)?.name !== actor.name) continue;
-    const chip = sharedChipLabel(actor.characterResourceId ?? "", actor.characterIndex ?? 0);
-    const premise = project.gameBlueprint ? blueprintPremiseText(project, project.gameBlueprint) : story;
-    const pool = FEMALE.test(`${chip} ${premise}`) ? FEMALE_NAMES : MALE_NAMES;
+    const gender = sharedChipGender(actor.characterResourceId ?? "", actor.characterIndex ?? 0);
+    const pool = gender === "female" ? FEMALE_NAMES : MALE_NAMES;
     const start = hashText(`${seed}|${id}`) % pool.length;
     const name = Array.from({ length: pool.length }, (_, i) => pool[(start + i) % pool.length]!).find((n) => !used(n));
     if (!name) continue;
@@ -475,10 +400,10 @@ function renameSpeaker(project: Project, from: string, to: string): number {
   return n;
 }
 
-/** 칩 이름표(「젊은 여성 마법사」) — 성별 낱말을 읽는 데만 쓴다. */
-function sharedChipLabel(resourceId: string, index: number): string {
+/** 칩의 구조화된 성별 메타데이터. */
+function sharedChipGender(resourceId: string, index: number): string {
   const textureKey = findCharsetAsset(resourceId)?.textureKey ?? resourceId;
-  return findNpcGraphicMatches("*").find((m) => m.entry.textureKey === textureKey && m.entry.characterIndex === index)?.entry.label ?? "";
+  return findNpcGraphicMatches("*").find((m) => m.entry.textureKey === textureKey && m.entry.characterIndex === index)?.entry.gender ?? "";
 }
 
 /**

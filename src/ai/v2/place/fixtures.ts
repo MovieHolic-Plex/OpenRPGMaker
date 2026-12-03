@@ -95,6 +95,20 @@ const tokens = (text: string): string[] => text.toLowerCase().split(/[^\p{L}\p{N
  * 이름(이벤트 이름·모델이 고른 on)이 이 그림을 가리키는 세기 — 0 이면 아니다.
  * 3 = 이름표가 그 이름을 통째로 담는다 · 2 = 이름의 물건 낱말(마지막 어절)이 이름표의 낱말이거나 그 키트만의 꼬리표다 · 1 = 그 낱말이 키트 이름의 괄호 속 부품 설명에 있다.
  */
+function parenContents(s: string): string[] {
+  const out: string[] = [];
+  let from = 0;
+  while (from < s.length) {
+    const open = s.indexOf("(", from);
+    if (open < 0) break;
+    const close = s.indexOf(")", open + 1);
+    if (close < 0) break;
+    out.push(s.slice(open + 1, close));
+    from = close + 1;
+  }
+  return out;
+}
+
 export function thingMatch(name: string, thing: { readonly label: string; readonly kitName?: string; readonly tags: readonly string[] }): number {
   const words = tokens(name);
   const head = words.at(-1);
@@ -102,7 +116,7 @@ export function thingMatch(name: string, thing: { readonly label: string; readon
   const names = [thing.label, ...(thing.kitName ? [thing.kitName] : [])];
   if (words.length > 1 && names.some((n) => labelHasWord(n, name))) return 3;
   if (names.some((n) => labelHasWord(n, head)) || thing.tags.some((t) => t.toLowerCase() === head)) return 2;
-  const notes = names.flatMap((n) => [...n.matchAll(/\(([^)]*)\)/gu)].flatMap((m) => tokens(m[1] ?? "")));
+  const notes = names.flatMap((n) => parenContents(n).flatMap((part) => tokens(part)));
   return notes.includes(head) ? 1 : 0;
 }
 

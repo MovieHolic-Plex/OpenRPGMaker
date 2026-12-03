@@ -52,11 +52,13 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   const hints = spec.hints ?? {};
   // 체육관 수를 안 적으면 첫 판 MVP(맵 5장 — mvpTrim.ts). 적으면 그 수의 전체 캐페인(사용자가 큰 게임을 청한 경우).
   const gymCount = typeof hints.gymCount === "number" && Number.isInteger(hints.gymCount) ? Math.max(0, Math.min(8, hints.gymCount)) : undefined;
+  const startTown = str(spec.name);
+  const townStem = startTown && startTown.endsWith("마을") ? startTown.slice(0, -2).trimEnd() : startTown;
   const names = {
-    startTown: str(spec.name),
+    startTown,
     ...(str(hints.professor) ? { professor: str(hints.professor) } : {}),
     // 첫 길 이름 기본값이 원래 마을 이름(「1번길 · 별싹 들판」)이라 마을 이름만 바꾸면 표지판이 어긋난다.
-    ...(str(hints.firstRoute) ? { firstRoute: str(hints.firstRoute) } : str(spec.name) ? { firstRoute: `1번길 · ${str(spec.name)!.replace(/\s*마을$/u, "")} 들판` } : {}),
+    ...(str(hints.firstRoute) ? { firstRoute: str(hints.firstRoute) } : townStem ? { firstRoute: `1번길 · ${townStem} 들판` } : {}),
     ...(str(hints.region) ? { region: str(hints.region) } : {}),
   };
   const theme = themeOf(spec);
@@ -71,7 +73,8 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   const res = run.call("build_monster_game", { mode: "create", ...(gymCount === undefined ? { scale: "mvp" } : { gymCount }), names, startLayout, ...(title ? { title } : {}), ...(theme ? { startTheme: theme } : {}) });
   if (!res.ok) {
     const why = String(res.summary ?? "");
-    return fail(`몬스터 마을 짓기 실패: ${why.slice(0, 300)}${/보존|authored/u.test(why) ? " — 생성기는 손대지 않은 빈 프로젝트에서만 짓는다(이미 맵이 있다)." : ""}`);
+    const preserved = why.includes("보존") || why.includes("authored");
+    return fail(`몬스터 마을 짓기 실패: ${why.slice(0, 300)}${preserved ? " — 생성기는 손대지 않은 빈 프로젝트에서만 짓는다(이미 맵이 있다)." : ""}`);
   }
   const project: Project = run.ctx.project;
   const townId = project.startMapId;
@@ -82,20 +85,20 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
 
   // 첫 마을 묶음: 마을 문이 가는 실내(+ 그 실내의 2층)와 북쪽 길(바깥 맵 중 가장 위쪽 문).
   const doors = transferTargets(town).filter((t) => project.maps[t.mapId]);
-  const isInterior = (id: string) => id.startsWith(`${townId}_`) || /rooms/u.test(project.maps[id]?.tilesetId ?? "") || /_lab$/u.test(id);
+  const isInterior = (id: string) => id.startsWith(`${townId}_`) || (project.maps[id]?.tilesetId ?? "").includes("rooms") || id.endsWith("_lab");
   const outdoor = doors.filter((d) => !isInterior(d.mapId)).sort((a, b) => a.event.y - b.event.y);
   const routeId = outdoor[0]?.mapId;
   if (routeId && outdoor[0]!.event.y > town.height / 3) warnings.push(`첫 길(${project.maps[routeId]?.name})의 문이 마을 북쪽이 아니다(${outdoor[0]!.event.x},${outdoor[0]!.event.y}).`);
-  const rooms = [...new Set(doors.filter((d) => isInterior(d.mapId) && !/school/u.test(d.mapId)).map((d) => d.mapId))];
+  const rooms = [...new Set(doors.filter((d) => isInterior(d.mapId) && !d.mapId.includes("school")).map((d) => d.mapId))];
   const upstairs = [...new Set(rooms.flatMap((id) => transferTargets(project.maps[id]!).map((t) => t.mapId)).filter((id) => id !== townId && project.maps[id] && !rooms.includes(id)))];
-  const roleOf = (id: string) => /_lab$/u.test(id) ? "lab" : /_center$/u.test(id) ? "center" : /_house$/u.test(id) ? "house" : /_mart$/u.test(id) ? "mart" : "other";
+  const roleOf = (id: string) => id.endsWith("_lab") ? "lab" : id.endsWith("_center") ? "center" : id.endsWith("_house") ? "house" : id.endsWith("_mart") ? "mart" : "other";
   const order = { lab: 0, center: 1, house: 2, mart: 3, other: 4 } as const;
   rooms.sort((a, b) => order[roleOf(a)] - order[roleOf(b)]);
 
   // 이름을 요청 낱말로: 주민의 집 → 주인공의 집, 회복 센터 → 몬스터 센터.
   for (const id of [...rooms, ...upstairs]) {
     const m = project.maps[id]!;
-    const next = m.name.replace(/주민의 집/u, "주인공의 집").replace(/회복 센터/u, "몬스터 센터");
+    const next = m.name.replace("주민의 집", "주인공의 집").replace("회복 센터", "몬스터 센터");
     if (next !== m.name) run.call("set_map_properties", { mapId: id, name: next });
   }
   // 기본 주민을 뺀다 — 마을 사람은 add_people 로 요청한 수만큼.

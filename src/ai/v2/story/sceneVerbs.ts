@@ -285,15 +285,15 @@ export function buildBossEncounter(run: BuildRun, spec: BossEncounterSpec): Cont
 function existingBossEvent(project: Project, mapId: string, at?: Pt): GameEvent | undefined {
   const map = project.maps[mapId];
   const bossy = (ev: GameEvent): boolean => {
-    let fight = false, named = /(^|_)boss($|_)|보스/iu.test(ev.id);
+    const idLower = ev.id.toLowerCase();
+    let fight = false, named = idLower === "boss" || idLower.endsWith("_boss") || idLower.includes("_boss_");
     const visit = (node: unknown): void => {
       if (Array.isArray(node)) { node.forEach(visit); return; }
       if (!node || typeof node !== "object") return;
       const cmd = node as Obj;
       if (cmd.kind === "battleProcessing" && cmd.canEscape === false) {
         fight = true;
-        const troop = project.database.troops.find((t) => t.id === cmd.troopId);
-        if (/boss|보스|마왕|군주/iu.test(`${String(cmd.troopId ?? "")} ${troop?.name ?? ""}`)) named = true;
+        if (String(cmd.troopId ?? "").toLowerCase().includes("boss")) named = true;
       }
       for (const v of Object.values(cmd)) if (v && typeof v === "object") visit(v);
     };
@@ -469,17 +469,16 @@ function nameFightAfter(project: Project, troopId: string | undefined, name: str
 function pickAfterSwitch(project: Project, spec: EndingSceneSpec): string | undefined {
   const switches = (project.switches ?? []) as { id: string; name?: string }[];
   if (spec.afterSwitchId) return switches.some((s) => s.id === spec.afterSwitchId) ? spec.afterSwitchId : undefined;
-  const beaten = switches.filter((s) => /_beaten$|격파|쓰러|처치|물리|무찌|clear|defeat/iu.test(`${s.id} ${s.name ?? ""}`));
+  const beaten = switches.filter((s) => s.id.endsWith("_beaten") || s.id.endsWith("_clear"));
   if (spec.after) {
-    const hit = beaten.find((s) => nameScore(spec.after!, String(s.name ?? "").replace(/\s*(격파|처치|쓰러뜨림)$/u, "")) > 0) ?? switches.find((s) => nameScore(spec.after!, String(s.name ?? "")) > 0);
+    const hit = beaten.find((s) => nameScore(spec.after!, String(s.name ?? "")) > 0) ?? switches.find((s) => nameScore(spec.after!, String(s.name ?? "")) > 0);
     if (hit) return hit.id;
-    // 격파 스위치가 가리키는 이벤트(sw_<이벤트 id>_clear|_beaten)의 이름·그 맵 이름으로 — 「마왕」 → 마왕의 동굴의 보스 처치 스위치.
     const scored = beaten.map((s) => {
       const evId = /^sw_(.+)_(?:clear|beaten)$/u.exec(s.id)?.[1];
       for (const m of Object.values(project.maps)) {
         const ev = (m.events ?? []).find((e) => e.id === evId);
         if (!ev) continue;
-        const score = Math.max(nameScore(spec.after!, String(ev.name ?? "")) * 2, nameScore(spec.after!, m.name)) + (/boss|보스/iu.test(`${ev.id} ${ev.name ?? ""}`) ? 1 : 0);
+        const score = Math.max(nameScore(spec.after!, String(ev.name ?? "")) * 2, nameScore(spec.after!, m.name)) + (ev.id.toLowerCase().includes("boss") ? 1 : 0);
         return { id: s.id, score: nameScore(spec.after!, String(ev.name ?? "")) || nameScore(spec.after!, m.name) ? score : 0 };
       }
       return { id: s.id, score: 0 };
@@ -489,11 +488,24 @@ function pickAfterSwitch(project: Project, spec: EndingSceneSpec): string | unde
   return beaten.length === 1 ? beaten[0]!.id : undefined;
 }
 
+function parseEndingLine(l: string | { readonly who?: string; readonly text: string }): { who?: string; text: string } {
+  if (typeof l !== "string") return { who: l.who, text: String(l.text ?? "") };
+  const ascii = l.indexOf(":");
+  const wide = l.indexOf("：");
+  const colon = ascii >= 0 && wide >= 0 ? Math.min(ascii, wide) : Math.max(ascii, wide);
+  if (colon >= 1 && colon <= 12) {
+    const who = l.slice(0, colon).trim();
+    const text = l.slice(colon + 1).trim();
+    if (who && text) return { who, text };
+  }
+  return { text: l };
+}
+
 export function buildEndingScene(run: BuildRun, spec: EndingSceneSpec): ContentBuildResult {
   const first = run.calls.length;
   const warnings: string[] = [];
   const title = String(spec.title ?? "").trim() || "엔딩";
-  const lines = (spec.lines ?? []).map((l) => typeof l === "string" ? (/^([^:：]{1,12})[:：]\s*(.+)$/u.exec(l) ? { who: /^([^:：]{1,12})[:：]/u.exec(l)![1]!.trim(), text: l.replace(/^[^:：]{1,12}[:：]\s*/u, "") } : { text: l }) : { who: l.who, text: String(l.text ?? "") })
+  const lines = (spec.lines ?? []).map(parseEndingLine)
     .filter((l) => l.text.trim()).slice(0, 16);
   if (!lines.length && !(spec.beats ?? []).some((b) => b.do === "say")) return result(false, run, first, "lines(엔딩 장면 대사 1줄 이상, 「이름: 대사」 또는 {who,text}) 또는 say 비트가 필요하다", warnings, []);
   const mapId = findMapId(run.ctx.project, spec.mapId) ?? (spec.mapId && run.ctx.project.maps[spec.mapId] ? spec.mapId : run.ctx.currentMapId);

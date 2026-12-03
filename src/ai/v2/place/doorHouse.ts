@@ -20,8 +20,26 @@ export interface DoorHouse { readonly kit: string; readonly label: string; reado
  * 킷 이름에서 칩셋 이름 머리와 크기 꼬리를 뗀 건물 이름(«버들항 첨탑 성당 12×13» → «첨탑 성당»).
  * 마을 결과의 문 목록(place/builders/village.ts doorBuildingName)도 이 함수를 쓴다 — 이름 떼는 규칙은 여기 하나다.
  */
+const isDigits = (s: string): boolean => s.length > 0 && [...s].every((c) => c >= "0" && c <= "9");
+
 export function kitLabel(def: Pick<StructureKitDef, "id" | "name"> | undefined): string {
-  return String(def?.name ?? def?.id ?? "").replace(/\s*\d+×\d+\s*$/u, "").replace(/^버들항\s+[^·]*건물\s*·\s*/u, "").replace(/^버들항\s+/u, "").trim();
+  let s = String(def?.name ?? def?.id ?? "").trim();
+  const lastSpace = s.lastIndexOf(" ");
+  if (lastSpace > 0) {
+    const tail = s.slice(lastSpace + 1);
+    const dims = tail.split("×");
+    if (dims.length === 2 && isDigits(dims[0]!) && isDigits(dims[1]!)) s = s.slice(0, lastSpace).trimEnd();
+  }
+  if (s.startsWith("버들항")) {
+    const rest = s.slice(3).trimStart();
+    const dot = rest.indexOf("·");
+    if (dot >= 0 && rest.slice(0, dot).trimEnd().endsWith("건물")) {
+      s = rest.slice(dot + 1).trim();
+    } else if (s.length > 3 && (s[3] === " " || s[3] === "\t")) {
+      s = rest;
+    }
+  }
+  return s.trim();
 }
 
 const LAYERS = ["lowerTiles", "lowerOverlayTiles", "upperTiles", "upperOverlayTiles"] as const;

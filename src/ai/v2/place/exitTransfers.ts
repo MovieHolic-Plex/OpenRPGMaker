@@ -83,9 +83,18 @@ export function doorFloorTransfers(run: BuildRun, mapId: string, laid?: Laid, ga
     const ev = map0.events.find((e) => e.id === id);
     if (!ev) continue;
     const w = map0.width, H = map0.height;
-    const meta = (project0.tilesets[map0.tilesetId]?.tileMeta ?? []) as unknown as ({ label?: string } | undefined)[];
-    const label = (t: number) => (t >= 0 ? String(meta[t]?.label ?? "") : "");
-    const doorArtAt = (m: GameMap, x: number, y: number) => x >= 0 && y >= 0 && x < w && y < H && [3, 4].some((L) => /문|door|arch/iu.test(label(layerTileAt(m, L as Layer, y * w + x))) && !/창문|문양|문서|window/iu.test(label(layerTileAt(m, L as Layer, y * w + x))));
+    const doorAndArchTiles = new Set<number>();
+    const stairTiles = new Set<number>();
+    for (const [objId, def] of Object.entries(k.S.objects)) {
+      const low = objId.toLowerCase();
+      if (def.kind === "door" || low === "iron gate open" || low.includes("arch")) {
+        for (const cell of def.cells) if (typeof cell[2] === "number" && cell[2] >= 0) doorAndArchTiles.add(cell[2]);
+      }
+      if (def.stairs) {
+        for (const cell of def.cells) if (typeof cell[2] === "number" && cell[2] >= 0) stairTiles.add(cell[2]);
+      }
+    }
+    const doorArtAt = (m: GameMap, x: number, y: number) => x >= 0 && y >= 0 && x < w && y < H && [3, 4].some((L) => doorAndArchTiles.has(layerTileAt(m, L as Layer, y * w + x)));
     const inn = innerOf(k, map0);
     // 이미 문 그림 위·옆이거나 남쪽 틈(방 짓기 출구)이면 그대로.
     if (ev.y === H - 1 && inn(ev.x, ev.y)) continue;
@@ -149,10 +158,9 @@ export function doorFloorTransfers(run: BuildRun, mapId: string, laid?: Laid, ga
         } });
       }
     }
-    // 층을 오가는 이동(지하실·2층·다락…)이고 맵에 쓰이지 않은 계단 그림이 있으면 그 계단이 먼저다(현관 홀의 「가는 계단통」 → 지하실).
-    const FLOOR_WORDS = /지하|층|다락|계단|basement|cellar|attic|upstairs|downstairs|floor/iu;
-    if (FLOOR_WORDS.test(String(project0.maps[destId]?.name ?? "")) || FLOOR_WORDS.test(String(map0.name ?? ""))) {
-      const stairCell = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < H && [3, 4].some((L) => /계단|stair/iu.test(label(layerTileAt(map0, L as Layer, y * w + x))) && !/난간|rail/iu.test(label(layerTileAt(map0, L as Layer, y * w + x))));
+    // 맵에 쓰이지 않은 계단 조각이 있으면 계단 아래를 우선 후보로 넣는다.
+    if (stairTiles.size > 0) {
+      const stairCell = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < H && [3, 4].some((L) => stairTiles.has(layerTileAt(map0, L as Layer, y * w + x)));
       const seen = new Set<number>();
       for (let i = 0; i < w * H; i++) {
         if (seen.has(i) || !stairCell(i % w, Math.floor(i / w))) continue;

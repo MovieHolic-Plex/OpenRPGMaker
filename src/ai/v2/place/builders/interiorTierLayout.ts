@@ -212,8 +212,9 @@ export function buildTierAroundLayout(run: BuildRun, spec: PlaceSpec, ask: TierA
     // 새 문 바로 안쪽 칸(드나드는 칸)을 덮는 견본 기물도 뺀다.
     const doorIn: Pt = [p2.side === "E" ? p2.door[0] + 1 : p2.door[0] - 1, p2.door[1]];   // 이 방 쪽 문 앞 칸(첫 줄이면 모델 벽 밖 · 둘째 줄이면 앞 방과의 벽 밖)
     const blocksDoor = (it: { id: string; x: number; y: number }) => { const d = S.objects[it.id]!; if (d.stairs) return false; const ax = p2.x0 + it.x, ay = p2.y0 + it.y; return doorIn[0] >= ax && doorIn[0] < ax + Math.max(1, d.w) && doorIn[1] >= ay && doorIn[1] < ay + Math.max(1, d.h); };
+    const isWindowHang = (id: string) => S.objects[id]?.kind === "hang" && (id.includes("window") || id.includes("stained glass"));
     const items = full.items.filter((it) => it.t === "o" && S.objects[it.id] && !["door", "sidedoor"].includes(S.objects[it.id]!.kind) && it.id !== "door mat"
-      && !(/window|stained glass/u.test(it.id) && p2.y0 > 1) && !blocksDoor(it));
+      && !(isWindowHang(it.id) && p2.y0 > 1) && !blocksDoor(it));
     const ko = en(p2.t.kind ?? p2.room.kind);
     return { id: `${p2.room.id}_annex`, kind: p2.t.kind ?? p2.room.kind, template: p2.t.id, x0, y0, x1: p2.x1 + dx, y1: p2.y1 + dy, floor: p2.t.floor ?? full.floor, wall: exteriorWall(S, o, p2.t.wall ?? full.wall) ?? full.wall, side: p2.side, doorAt: [p2.door[0] + dx, p2.door[1] + dy], ko,
       items: items.filter((it) => !["wall", "hang"].includes(S.objects[it.id]!.kind)).map((it) => ({ id: it.id, x: x0 + it.x, y: y0 + it.y, purpose: `${ko} (added)` })),

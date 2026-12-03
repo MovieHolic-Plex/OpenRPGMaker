@@ -4,7 +4,6 @@ import { scriptApiQuickRef } from "@/project/script/dts";
 import { getTool } from "@/editor/tools/toolRegistry";
 import type { AudioAsk } from "./audio";
 import type { CombatAsk } from "./combat";
-import { kw } from "./text";
 import { openingTierCard, type OpeningAuthoringPolicy } from "./openingPolicy";
 import { withoutClosedLifeToolNames } from "@/editor/tools/lifeSimClosure";
 
@@ -189,10 +188,9 @@ const STORE_TIERS: readonly { readonly kit: ToolKit; readonly tools: readonly st
   { kit: "store_news", tools: ["store_game_reviews", "store_game_changes", "store_game_post"], card: "· News post about complaints: read frequent complaints with store_game_reviews and what actually changed with store_game_changes → issue a store_game_post{title, body, comment} card that says «fixed» only for complaints actually fixed (others «looking into it»). It is posted when the user presses." },
 ];
 
-/** 상점·값·장비를 말하는 낱말. */
-/** 「가게」 — 「시장으로 가게 해 줘」「동굴로 가게 이어 줘」「주워 가게 되게」의 「가게」는 상점이 아니다(「가게 하나」는 상점이다). */
-export const SHOP_NOUN = String.raw`가게(?!\s*(?:해|할\s*수|하게|하도록|돼|되[게면어도]|이어))`;
-export const SHOP_WORDS = new RegExp(String.raw`상점|${SHOP_NOUN}|팔게|팔기|파는|팔아|판매|구입|사는|살 수|가격|${kw("값")}|골드|${kw("돈")}|무기|갑옷|방패|장비|장신구|반지|목걸이|shop|price|equipment`, "iu");
+/** 상점 키워드 게이팅 제거 — declare_turn.jobs("sell") / topics("items"|"equipment"|"sellPrice") 를 사용한다. */
+export const SHOP_NOUN = "";
+export const SHOP_WORDS = { test: (_task: string): boolean => false } as const;
 /**
  * 무거운 게임 도구 묶음 — 요청 낱말이 그 일을 말할 때만 싣는다.
  * 왜 (2026-10-25 조수 단독 게임 G12/G14 후속): 연애 게임 「서연 대사를 날마다 다르게」 한 턴에 도구 56개 스키마가 21만 자였고, 그중

@@ -35,9 +35,9 @@ export function stepGoalAt(step: StepNames, place?: string): string {
   return `${where}에서 ${goal}`;
 }
 
-/** 이름에서 뜻이 있는 낱말들(두 글자 이상, 조사 뗌) — 대사가 그 사람·장소를 말했는지 볼 때 쓴다. */
+/** 이름에서 뜻이 있는 낱말들(두 글자 이상) — 대사가 그 사람·장소를 말했는지 볼 때 쓴다. */
 const nameWords = (name: string | undefined): string[] => (name ?? "").split(/[\s:·,.「」『』()'"!?~-]+/u)
-  .map((word) => word.replace(/(?:에게서|에게|에서|으로|이|가|을|를|의|은|는|와|과|로|에|도)$/u, "")).filter((word) => Array.from(word).length >= 2);
+  .filter((word) => Array.from(word).length >= 2);
 
 /**
  * 이 단계의 글이 다음 갈 곳을 말했나 — 다음 단계의 사람·대상·장소 이름의 낱말이 하나라도 글에 나오면 말한 것이다(«서점 할아버지한테 가 보세요» ↔ 「서점 주인」).
@@ -64,23 +64,30 @@ export function wordlessLine(step: StepNames): string {
   return step.kind === "battle" ? `(${who}${josa(who, "이", "가")} 앞을 막아선다.)` : `(${who}${josa(who, "과", "와")} 이야기를 나누었다.)`;
 }
 
-/**
- * 그 사람을 이름으로 부르며 시작해 평서형(«…다.»)으로 끝나는 줄 — 그 사람의 말이 아니라 그 사람을 그린 서술이다.
- * 왜(2026-11-15 확인 빌드 r5): 모델이 쓴 «등대지기는 어두운 등불 앞에서 고개를 떨구고 있다.» 가 등대지기의 이름표와 얼굴 밑에 떴다.
- */
-const aboutSpeaker = (body: string, speaker: string): boolean => body.trimStart().startsWith(speaker) && /^(?:은|는|이|가|의|도)\s/u.test(body.trimStart().slice(speaker.length)) && /다[.…]?\s*$/u.test(body);
-
-/** 말하는 사람이 있는 대사 — 「(」로 시작하는 줄과 그 사람을 그린 줄은 서술이라 이름을 붙이지 않는다. */
+/** 말하는 사람이 있는 대사 — 「(」로 시작하는 줄은 서술이라 이름을 붙이지 않는다. */
 export const sayAs = (lines: readonly string[] | undefined, speaker: string | undefined): Record<string, unknown>[] => (lines ?? []).filter((l) => l.trim())
-  .map((body) => (speaker && !/^\s*[(（]/u.test(body) && !aboutSpeaker(body, speaker) ? { kind: "text", speaker, body } : { kind: "text", body }));
+  .map((body) => {
+    const lead = body.trimStart();
+    const isNarration = lead.startsWith("(") || lead.startsWith("（");
+    return speaker && !isNarration ? { kind: "text", speaker, body } : { kind: "text", body };
+  });
+
+function unwrapQuoted(body: string): string | undefined {
+  const t = body.trim();
+  if (t.length < 3) return undefined;
+  const pairs: readonly (readonly [string, string])[] = [['"', '"'], ["“", "”"], ["「", "」"]];
+  for (const [open, close] of pairs) {
+    if (t.startsWith(open) && t.endsWith(close)) return t.slice(open.length, -close.length);
+  }
+  return undefined;
+}
 
 /**
- * 이긴 뒤의 글 — 큰따옴표·낫표로 감싼 줄만 그 상대의 마지막 말(이름표)이고, 나머지는 서술이다: 쓰러진 상대가 제 쓰러짐을 제 입으로 말하지 않는다.
- * 작은따옴표는 인용한 글(떨어진 쪽지)이라 서술로 둔다.
+ * 이긴 뒤의 글 — 큰따옴표·낫표로 감싼 줄만 그 상대의 마지막 말(이름표)이고, 나머지는 서술이다.
  */
 export function afterWinLines(lines: readonly string[] | undefined, speaker: string | undefined): Record<string, unknown>[] {
   return (lines ?? []).filter((l) => l.trim()).map((body) => {
-    const said = speaker ? /^\s*(?:"(.+)"|“(.+)”|「(.+)」)\s*$/u.exec(body) : null;
-    return said ? { kind: "text", speaker, body: (said[1] ?? said[2] ?? said[3])! } : { kind: "text", body };
+    const said = speaker ? unwrapQuoted(body) : undefined;
+    return said ? { kind: "text", speaker, body: said } : { kind: "text", body };
   });
 }

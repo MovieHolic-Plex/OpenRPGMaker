@@ -24,7 +24,6 @@ import type { turnLateTools } from "./lateTools";
 import { mvpGame } from "../judge/blueprintScale";
 import { buildsWholeGame } from "../request/readers";
 import { classifyRequest } from "../request/intent";
-import { userText } from "../request/text";
 import { directV2Turn, fastApplyTurn, isFatalFastRegionProblem, noteFastWarnings } from "./fastApply";
 import { emitV2Flow } from "./flowLog";
 import { changedProjectKeys } from "../../piAgent/protocol";
@@ -316,7 +315,7 @@ export function turnAfterMain(turn: TurnContext & Pick<ReturnType<typeof turnRec
           env.emit({ type: "execution_status", name: "v2.gate.preexisting", ok: true, summary: `기존 결함(시작 저장본에 있었음 — 완료를 막지 않음): ${p.text.slice(0, 160)}` });
         }
         const intent = classifyRequest(env.request.task, env.ctx.project);
-        const asksScene = /컷신|장면|연출|cutscene/iu.test(userText(env.request.task));
+        const asksScene = intent.topics.includes("scene") || intent.topics.includes("opening") || intent.topics.includes("flashback");
         const relevant = intent.editOnly && !asksScene ? split.current.filter((p) => !p.key.startsWith("scene:")) : split.current;
         const prepared = prepareDirectGateRepair(relevant, toolNames, (name) => addRepairTool(env, name));
         const leftoverProblems = gate.leftovers.map((text, idx) => ({ key: `leftover:${idx}`, source: "gate" as const, text }));

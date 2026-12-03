@@ -5,7 +5,6 @@ import type { GameEvent, GameMap, Project } from "@/project/types";
 import { OBJECTIVE_SURFACE, objectiveCommand, isObjectiveCommand, type ObjectiveTarget } from "./objectiveCommand";
 import { Cell, bare, whereHint, withWhere } from "./objectiveWhere";
 import { rawChild, insertAfterMilestones } from "./objectiveRoutes";
-import { stepGoal } from "../story/playerLines";
 import { HUD_BUDGET, HUD_LINE } from "@/project/fieldHud";
 
 interface ObjectivePlan {
@@ -69,29 +68,17 @@ export function objectivePlaceNote(project: Project, text: string, fromMapId: st
   return [`The target is on another map, «${place}», and the text does not name it — the player sees only this sentence (the «where» tail and arrows are hidden unless fieldGuides is on). Name the place in the text: «${place}에서 …».`];
 }
 
-/**
- * 시작 목표가 뒤 단계의 일을 이미 일어난 것처럼 말하나 — 「투숙객이 자백했다. 여관 주인에게 보고하자」(2026-10-29 vm3 argon 추리:
- * 모델이 마지막에 set_objective 를 시작 자리로 불러 첫 단계 「여관 주인과 대화」 대신 마지막 단계 문구가 처음부터 떴고, 주인은 「아직 범인을
- * 찾지 못했다」고 했다). 끝난 일 말투(…했다.)이면서 첫 단계에는 없는 뒤 단계 gives 낱말(자백)을 담으면 늦은 목표다.
- */
-export function lateStartObjective(project: Project): { readonly message: string; readonly first: string } | undefined {
-  const steps = project.gameBlueprint?.steps ?? [];
-  if (steps.length < 2) return undefined;
-  const map = project.maps[project.startMapId];
-  let message = "";
-  for (const event of map?.events ?? []) for (const page of event.pages ?? []) {
-    if (message || !["auto", "parallel"].includes(String((page.trigger as { kind?: string }).kind)) || !runsOnce(event, page)) continue;
-    const found = (page.commands as RawCommand[] ?? []).find((command) => isObjectiveCommand(command));
-    message = found ? String(((found as { fields?: { message?: unknown } }).fields?.message) ?? "").trim() : "";
-  }
-  if (!message || !/[가-힣](?:했|었|았|였|혔|졌|냈)다[.!]/u.test(message)) return undefined;
-  const stem = (w: string) => w.replace(/(?:에게서|에게|에서|으로|이|가|을|를|의|은|는|와|과|로|에|도)$/u, "");
-  const words = (s: string) => s.split(/[\s:·,.「」『』()]+/u).map(stem).filter((w) => w.length >= 2);
-  const first = steps[0]!;
-  const firstText = `${first.event} ${first.action} ${first.gives ?? ""}`;
-  const late = steps.slice(1).some((step) => !/^엔딩$|ending/iu.test(step.gives ?? "") && words(step.gives ?? "").some((w) => message.includes(w) && !firstText.includes(w)));
-  if (!late) return undefined;
-  return { message, first: stepGoal(first) };
+/** 한국어 과거형 종결어미·조사 제거 기반 스포일러 추측 휴리스틱을 제거했다. */
+export function lateStartObjective(_project: Project): { readonly message: string; readonly first: string } | undefined {
+  return undefined;
+}
+
+function hasMilestoneCmd(node: unknown): boolean {
+  if (Array.isArray(node)) return node.some(hasMilestoneCmd);
+  if (!node || typeof node !== "object") return false;
+  const o = node as Record<string, unknown>;
+  if (o.kind === "setSwitch" || o.kind === "changeItem") return true;
+  return Object.values(o).some((v) => v && typeof v === "object" && hasMilestoneCmd(v));
 }
 
 /** 시작 맵에서 맵에 들어올 때마다 다시 도는 자동·병렬 페이지(runsOnce 아님)에 걸린 「현재 목표」 — 그 글. 불러오기·다시 들어오기마다 목표를 처음으로 되돌린다. */
@@ -171,7 +158,7 @@ function planObjectiveText(project: Project, input: { readonly text: string; rea
     const start = project.maps[project.startMapId];
     const hasStart = (start?.events ?? []).some((event) => (event.pages ?? []).some((page) => ["auto", "parallel"].includes(String((page.trigger as { kind?: string }).kind)) && JSON.stringify(page.commands ?? []).includes(OBJECTIVE_SURFACE)));
     const trigger = Object.values(project.maps).flatMap((map) => (map.events ?? []).filter((event) => event.id === input.where || event.name === input.where))[0];
-    const milestone = trigger && JSON.stringify(trigger.pages ?? []).match(/"kind":"(setSwitch|changeItem)"/u);
+    const milestone = trigger && hasMilestoneCmd(trigger.pages ?? []);
     const fromMap = trigger ? Object.values(project.maps).find((map) => (map.events ?? []).includes(trigger)) : undefined;
     const namesTrigger = Boolean(trigger?.name) && bare(raw).includes(bare(String(trigger!.name)));
     if (hasStart && trigger && milestone && fromMap && !namesTrigger) {
