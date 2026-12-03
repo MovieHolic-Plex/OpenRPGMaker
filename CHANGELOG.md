@@ -6,6 +6,25 @@
 
 <!-- releases -->
 
+## 0.520.0 — 2026-12-03
+
+### 주요 변경
+
+- **editor** — record AI & assembled buildings as movable objects with polygonal selection and 15 Beodeul styles (#5669) (`bfa6e11`)
+
+### 기능
+
+- **editor** — record AI & assembled buildings as movable objects with polygonal selection and 15 Beodeul styles (#5669) (`bfa6e11`)
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- v2: auto-build place kind only from model facts — no name/genre guessing (§10 item 6d, AUDIT 6.14) (#5611) (`61a7c2f`)
+
+</details>
+
 ## 0.519.0 — 2026-12-03
 
 ### 주요 변경
