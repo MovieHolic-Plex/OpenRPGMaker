@@ -1586,7 +1586,7 @@ METADATA_V29: list[dict[str, Any]] = [
     },
     {
         "id": "hg-f18-in-velvet-bidding-seats",
-        "name": "VIP 경매 벨벳 좌석열",
+        "name": "귀빈 경매 벨벳 좌석열",
         "type": "low_furniture",
         "w": 4,
         "h": 2,

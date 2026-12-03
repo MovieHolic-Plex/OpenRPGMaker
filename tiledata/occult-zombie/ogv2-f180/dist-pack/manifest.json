@@ -26647,7 +26647,7 @@
             "confidence": "high"
           },
           {
-            "label": "식당 외벽 LPG 가스통 케이지 (1,1)",
+            "label": "식당 외벽 프로판 가스통 케이지 (1,1)",
             "description": "Part of kit oz-f18-prop-lpg-gas-cylinder-rack. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -26665,7 +26665,7 @@
             "confidence": "high"
           },
           {
-            "label": "식당 외벽 LPG 가스통 케이지 (2,1)",
+            "label": "식당 외벽 프로판 가스통 케이지 (2,1)",
             "description": "Part of kit oz-f18-prop-lpg-gas-cylinder-rack. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -26683,7 +26683,7 @@
             "confidence": "high"
           },
           {
-            "label": "식당 외벽 LPG 가스통 케이지 (1,2)",
+            "label": "식당 외벽 프로판 가스통 케이지 (1,2)",
             "description": "Part of kit oz-f18-prop-lpg-gas-cylinder-rack. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -26701,7 +26701,7 @@
             "confidence": "high"
           },
           {
-            "label": "식당 외벽 LPG 가스통 케이지 (2,2)",
+            "label": "식당 외벽 프로판 가스통 케이지 (2,2)",
             "description": "Part of kit oz-f18-prop-lpg-gas-cylinder-rack. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -34998,7 +34998,7 @@
             "confidence": "high"
           },
           {
-            "label": "방치된 편의점 ATM 단말기 (1,1)",
+            "label": "방치된 편의점 현금인출기 단말기 (1,1)",
             "description": "Part of kit oz-f18-in-atm-kiosk-smashed. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -35016,7 +35016,7 @@
             "confidence": "high"
           },
           {
-            "label": "방치된 편의점 ATM 단말기 (2,1)",
+            "label": "방치된 편의점 현금인출기 단말기 (2,1)",
             "description": "Part of kit oz-f18-in-atm-kiosk-smashed. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -35034,7 +35034,7 @@
             "confidence": "high"
           },
           {
-            "label": "방치된 편의점 ATM 단말기 (1,2)",
+            "label": "방치된 편의점 현금인출기 단말기 (1,2)",
             "description": "Part of kit oz-f18-in-atm-kiosk-smashed. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -35052,7 +35052,7 @@
             "confidence": "high"
           },
           {
-            "label": "방치된 편의점 ATM 단말기 (2,2)",
+            "label": "방치된 편의점 현금인출기 단말기 (2,2)",
             "description": "Part of kit oz-f18-in-atm-kiosk-smashed. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -35070,7 +35070,7 @@
             "confidence": "high"
           },
           {
-            "label": "방치된 편의점 ATM 단말기 (1,3)",
+            "label": "방치된 편의점 현금인출기 단말기 (1,3)",
             "description": "Part of kit oz-f18-in-atm-kiosk-smashed. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -35088,7 +35088,7 @@
             "confidence": "high"
           },
           {
-            "label": "방치된 편의점 ATM 단말기 (2,3)",
+            "label": "방치된 편의점 현금인출기 단말기 (2,3)",
             "description": "Part of kit oz-f18-in-atm-kiosk-smashed. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -35619,7 +35619,7 @@
             "confidence": "high"
           },
           {
-            "label": "방역 상황실 CCTV 모니터 랙 (1,1)",
+            "label": "방역 상황실 감시카메라 모니터 랙 (1,1)",
             "description": "Part of kit oz-f18-in-cctv-monitor-rack. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -35634,7 +35634,7 @@
             "confidence": "high"
           },
           {
-            "label": "방역 상황실 CCTV 모니터 랙 (2,1)",
+            "label": "방역 상황실 감시카메라 모니터 랙 (2,1)",
             "description": "Part of kit oz-f18-in-cctv-monitor-rack. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -35649,7 +35649,7 @@
             "confidence": "high"
           },
           {
-            "label": "방역 상황실 CCTV 모니터 랙 (3,1)",
+            "label": "방역 상황실 감시카메라 모니터 랙 (3,1)",
             "description": "Part of kit oz-f18-in-cctv-monitor-rack. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -35664,7 +35664,7 @@
             "confidence": "high"
           },
           {
-            "label": "방역 상황실 CCTV 모니터 랙 (1,2)",
+            "label": "방역 상황실 감시카메라 모니터 랙 (1,2)",
             "description": "Part of kit oz-f18-in-cctv-monitor-rack. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -35679,7 +35679,7 @@
             "confidence": "high"
           },
           {
-            "label": "방역 상황실 CCTV 모니터 랙 (2,2)",
+            "label": "방역 상황실 감시카메라 모니터 랙 (2,2)",
             "description": "Part of kit oz-f18-in-cctv-monitor-rack. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -35694,7 +35694,7 @@
             "confidence": "high"
           },
           {
-            "label": "방역 상황실 CCTV 모니터 랙 (3,2)",
+            "label": "방역 상황실 감시카메라 모니터 랙 (3,2)",
             "description": "Part of kit oz-f18-in-cctv-monitor-rack. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -35709,7 +35709,7 @@
             "confidence": "high"
           },
           {
-            "label": "방역 상황실 CCTV 모니터 랙 (1,3)",
+            "label": "방역 상황실 감시카메라 모니터 랙 (1,3)",
             "description": "Part of kit oz-f18-in-cctv-monitor-rack. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -35724,7 +35724,7 @@
             "confidence": "high"
           },
           {
-            "label": "방역 상황실 CCTV 모니터 랙 (2,3)",
+            "label": "방역 상황실 감시카메라 모니터 랙 (2,3)",
             "description": "Part of kit oz-f18-in-cctv-monitor-rack. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -35739,7 +35739,7 @@
             "confidence": "high"
           },
           {
-            "label": "방역 상황실 CCTV 모니터 랙 (3,3)",
+            "label": "방역 상황실 감시카메라 모니터 랙 (3,3)",
             "description": "Part of kit oz-f18-in-cctv-monitor-rack. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -41757,7 +41757,7 @@
           {
             "id": "oz-f18-prop-lpg-gas-cylinder-rack",
             "kind": "section",
-            "name": "식당 외벽 LPG 가스통 케이지",
+            "name": "식당 외벽 프로판 가스통 케이지",
             "width": 2,
             "height": 2,
             "tileSize": 16,
@@ -41795,7 +41795,7 @@
                 "cage",
                 "alley",
                 "exterior",
-                "식당 외벽 LPG 가스통 케이지",
+                "식당 외벽 프로판 가스통 케이지",
                 "oz-f18-prop-lpg-gas-cylinder-rack"
               ],
               "role": "prop",
@@ -46107,7 +46107,7 @@
           {
             "id": "oz-f18-in-atm-kiosk-smashed",
             "kind": "section",
-            "name": "방치된 편의점 ATM 단말기",
+            "name": "방치된 편의점 현금인출기 단말기",
             "width": 2,
             "height": 3,
             "tileSize": 16,
@@ -46155,7 +46155,7 @@
                 "atm",
                 "kiosk",
                 "smashed",
-                "방치된 편의점 ATM 단말기",
+                "방치된 편의점 현금인출기 단말기",
                 "oz-f18-in-atm-kiosk-smashed"
               ],
               "role": "prop",
@@ -46433,7 +46433,7 @@
           {
             "id": "oz-f18-in-cctv-monitor-rack",
             "kind": "section",
-            "name": "방역 상황실 CCTV 모니터 랙",
+            "name": "방역 상황실 감시카메라 모니터 랙",
             "width": 3,
             "height": 3,
             "tileSize": 16,
@@ -46484,7 +46484,7 @@
                 "indoor",
                 "police",
                 "cctv",
-                "방역 상황실 CCTV 모니터 랙",
+                "방역 상황실 감시카메라 모니터 랙",
                 "oz-f18-in-cctv-monitor-rack"
               ],
               "role": "prop",

@@ -9,7 +9,7 @@ Generates 12 authentic 16px-grid 3/4 top-down pixel-art sprites strictly locked 
   2. hg-f18-in-trophy-monster-head    (3x2 = 48x32, wall_mounted, hang=True)     — S급 마수 박제 트로피 현판
   3. hg-f18-in-vip-contract-table     (3x2 = 48x32, low_furniture)               — 길드 스카우트 계약 테이블
   4. hg-f18-in-executive-bookshelf    (3x3 = 48x48, tall_furniture)              — 길드장 흑단 서가·성유물장
-  5. hg-f18-in-espresso-wet-bar       (3x2 = 48x32, low_furniture)               — 길드 VIP 라운지 에스프레소 바
+  5. hg-f18-in-espresso-wet-bar       (3x2 = 48x32, low_furniture)               — 길드 귀빈 라운지 에스프레소 바
   6. hg-f18-in-armored-vault-door     (3x3 = 48x48, structure)                   — 길드 금고 티타늄 원형 방폭문
   7. hg-f18-in-world-gate-wallmap     (4x2 = 64x32, wall_mounted, hang=True)     — 전세계 게이트 변이 상황판
   8. hg-f18-in-tactical-briefing-rows (4x2 = 64x32, low_furniture)               — 공격대 전술 브리핑 데스크열
@@ -2037,7 +2037,7 @@ SPRITE_SPECS: List[SpriteSpec] = [
         build_espresso_wet_bar,
         {
             "id": "hg-f18-in-espresso-wet-bar",
-            "name": "길드 VIP 라운지 에스프레소 바",
+            "name": "길드 귀빈 라운지 에스프레소 바",
             "type": "low_furniture",
             "w": 3,
             "h": 2,

@@ -674,7 +674,7 @@ function getTilesetSignIndex(tileset: TilesetDef): CachedTilesetSignIndex {
   return built;
 }
 
-const CUSTOM_SIGN_RE = /@sign(?:\.([a-z]{2}))?\s*:\s*([^\n|]+)/giu;
+const CUSTOM_SIGN_RE = /@sign(?:\.([a-z]{2}))?\s*:\s*([^\n|]+?)(?=\s+@sign(?:\.[a-z]{2})?\s*:|[\n|]|$)/giu;
 
 /**
  * 건물 문·간판 근처 이벤트 이름/노트에 `@sign:상호명` 또는 `@sign.en:SHOP NAME` 지시가 있으면 읽는다.

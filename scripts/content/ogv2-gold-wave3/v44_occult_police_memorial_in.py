@@ -311,7 +311,7 @@ def draw_12_battery_inverter() -> Image.Image:
 SPECS = [
     ("oz-f18-in-gun-riot-gear-cage", "파출소 총기·진압방패 무기고", "tall_furniture", 3, 3, {}, ["occult-zombie", "indoor", "police", "armory"], "진압방패·방탄조끼·산탄총이 철망 안에 잠긴 파출소 무기고", draw_1_gun_riot_cage),
     ("oz-f18-in-quarantine-map-whiteboard", "감염 확산 구역 상황 화이트보드", "wall_mounted", 3, 2, {"hang": True}, ["occult-zombie", "indoor", "police", "whiteboard"], "격리 구역 지도와 붉은 실 동선이 핀으로 고정된 수사 상황 화이트보드", draw_2_quarantine_whiteboard),
-    ("oz-f18-in-cctv-monitor-rack", "방역 상황실 CCTV 모니터 랙", "tall_furniture", 3, 3, {}, ["occult-zombie", "indoor", "police", "cctv"], "어두운 복도와 노이즈 화면이 비치는 6분할 보안 CCTV 모니터 랙", draw_3_cctv_rack),
+    ("oz-f18-in-cctv-monitor-rack", "방역 상황실 감시카메라 모니터 랙", "tall_furniture", 3, 3, {}, ["occult-zombie", "indoor", "police", "cctv"], "어두운 복도와 노이즈 화면이 비치는 6분할 보안 CCTV 모니터 랙", draw_3_cctv_rack),
     ("oz-f18-in-police-dispatch-desk", "파출소 당직 무전 데스크", "low_furniture", 3, 2, {}, ["occult-zombie", "indoor", "police", "desk"], "기지국 무전기와 듀얼 모니터가 놓인 파출소 당직 상황 데스크", draw_4_police_dispatch_desk),
     ("oz-f18-in-evidence-steel-cabinet", "기괴 사건 증거물 철제 캐비닛", "tall_furniture", 2, 3, {}, ["occult-zombie", "indoor", "police", "cabinet"], "노란 폴리스 테이프와 봉인된 붉은 함이 얹힌 4단 증거물 캐비닛", draw_5_evidence_cabinet),
     ("oz-f18-in-holding-cell-bars", "파출소 유치장 쇠창살 격벽", "structure", 4, 3, {}, ["occult-zombie", "indoor", "police", "cell"], "나무 벤치가 놓인 파출소 유치장 강철 쇠창살 격벽과 미닫이 창살문", draw_6_holding_cell_bars),

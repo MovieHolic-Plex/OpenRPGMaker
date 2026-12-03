@@ -157,6 +157,8 @@ function mapToolCalls(town: string, blank: string): Array<[string, Record<string
     ["place_lift", { mapId: town, x: 20, y: 20, direction: "up", distance: 2, toMapId: blank, toX: 12, toY: 12 }],
     ["set_action_combat", { enabled: true }],
     ["make_action_enemy", { enemyId: "enemy_slime", actionProfile: { contactDamage: 1, moveIntervalMs: 400 } }],
+    ["set_field_command_combat", { enabled: true, preset: "terrainPhysics", mapId: blank, mapMode: "terrainPhysics" }],
+    ["author_field_command_scene", { mapId: blank, preset: "terrainPhysics" }],
     ["create_map", { id: "map_trap_room", name: "덫 방", width: 20, height: 15 }],
     ["author_map_puzzle", { mapId: "map_trap_room", presetId: "lever_secret_passage", x: 10, y: 7 }],
     ["create_map", { id: "map_trap_route", name: "덫 길", width: 20, height: 15 }],

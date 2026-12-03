@@ -18,7 +18,7 @@ Sprites authored (16px grid, ZERO text/letters/Hangul/Hanja/numbers, emerald-gre
   7.  oz-f18-in-cardboard-box-pallet       (3x2 = 48x32 px, container)      — 창고 구호물자 박스 팔레트
   8.  oz-f18-in-pharmacy-herb-cabinet      (3x3 = 48x48 px, tall_furniture) — 약국 전문의약품·한약장 선반
   9.  oz-f18-in-ice-cream-chest-freezer    (3x2 = 48x32 px, low_furniture)  — 성애 낀 아이스크림 평대 냉동고
-  10. oz-f18-in-atm-kiosk-smashed          (2x3 = 32x48 px, tall_furniture) — 방치된 편의점 ATM 단말기
+  10. oz-f18-in-atm-kiosk-smashed          (2x3 = 32x48 px, tall_furniture) — 방치된 편의점 현금인출기 단말기
   11. oz-f18-in-mart-security-shutter-in   (4x3 = 64x48 px, structure)      — 마트 내부 철제 방화 셔터
   12. oz-f18-in-spilled-rice-sack-pile     (2x2 = 32x32 px, container)      — 비축 쌀포대·생수통 더미
 """
@@ -1712,7 +1712,7 @@ def build_ice_cream_chest_freezer(pal: Palette) -> PixelCanvas:
 
 # =============================================================================
 # 10. oz-f18-in-atm-kiosk-smashed (32x48, tall_furniture)
-#     방치된 편의점 ATM 단말기 (ZERO text/digits!)
+#     방치된 편의점 현금인출기 단말기 (ZERO text/digits!)
 # =============================================================================
 
 
@@ -2342,7 +2342,7 @@ SPRITE_SPECS: List[SpriteSpec] = [
         build_atm_kiosk_smashed,
         {
             "id": "oz-f18-in-atm-kiosk-smashed",
-            "name": "방치된 편의점 ATM 단말기",
+            "name": "방치된 편의점 현금인출기 단말기",
             "type": "tall_furniture",
             "w": 2,
             "h": 3,

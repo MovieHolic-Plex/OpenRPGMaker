@@ -1,7 +1,7 @@
 [
   {
     "id": "wl-f18-in-uv-hydroponic-planter",
-    "name": "청보라 UV 생장등 2단 아연도금 수경재배 랙과 양액 탱크",
+    "name": "청보라 자외선 생장등 2단 아연도금 수경재배 랙과 양액 탱크",
     "type": "furniture",
     "w": 4,
     "h": 3,
@@ -78,7 +78,7 @@
   },
   {
     "id": "wl-f18-in-salvage-electronics-desk",
-    "name": "녹색 CRT 오실로스코프·납땜 인두·확대경 램프 고물 전자 작업대",
+    "name": "녹색 브라운관 오실로스코프·납땜 인두·확대경 램프 고물 전자 작업대",
     "type": "furniture",
     "w": 4,
     "h": 3,

@@ -29168,7 +29168,7 @@
             "confidence": "high"
           },
           {
-            "label": "길드 VIP 라운지 에스프레소 바 (1,1)",
+            "label": "길드 귀빈 라운지 에스프레소 바 (1,1)",
             "description": "Part of kit hg-f18-in-espresso-wet-bar. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -29186,7 +29186,7 @@
             "confidence": "high"
           },
           {
-            "label": "길드 VIP 라운지 에스프레소 바 (2,1)",
+            "label": "길드 귀빈 라운지 에스프레소 바 (2,1)",
             "description": "Part of kit hg-f18-in-espresso-wet-bar. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -29204,7 +29204,7 @@
             "confidence": "high"
           },
           {
-            "label": "길드 VIP 라운지 에스프레소 바 (3,1)",
+            "label": "길드 귀빈 라운지 에스프레소 바 (3,1)",
             "description": "Part of kit hg-f18-in-espresso-wet-bar. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -29222,7 +29222,7 @@
             "confidence": "high"
           },
           {
-            "label": "길드 VIP 라운지 에스프레소 바 (1,2)",
+            "label": "길드 귀빈 라운지 에스프레소 바 (1,2)",
             "description": "Part of kit hg-f18-in-espresso-wet-bar. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -29240,7 +29240,7 @@
             "confidence": "high"
           },
           {
-            "label": "길드 VIP 라운지 에스프레소 바 (2,2)",
+            "label": "길드 귀빈 라운지 에스프레소 바 (2,2)",
             "description": "Part of kit hg-f18-in-espresso-wet-bar. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -29258,7 +29258,7 @@
             "confidence": "high"
           },
           {
-            "label": "길드 VIP 라운지 에스프레소 바 (3,2)",
+            "label": "길드 귀빈 라운지 에스프레소 바 (3,2)",
             "description": "Part of kit hg-f18-in-espresso-wet-bar. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -31303,7 +31303,7 @@
             "confidence": "high"
           },
           {
-            "label": "VIP 경매 벨벳 좌석열 (1,1)",
+            "label": "귀빈 경매 벨벳 좌석열 (1,1)",
             "description": "Part of kit hg-f18-in-velvet-bidding-seats. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -31321,7 +31321,7 @@
             "confidence": "high"
           },
           {
-            "label": "VIP 경매 벨벳 좌석열 (2,1)",
+            "label": "귀빈 경매 벨벳 좌석열 (2,1)",
             "description": "Part of kit hg-f18-in-velvet-bidding-seats. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -31339,7 +31339,7 @@
             "confidence": "high"
           },
           {
-            "label": "VIP 경매 벨벳 좌석열 (3,1)",
+            "label": "귀빈 경매 벨벳 좌석열 (3,1)",
             "description": "Part of kit hg-f18-in-velvet-bidding-seats. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -31357,7 +31357,7 @@
             "confidence": "high"
           },
           {
-            "label": "VIP 경매 벨벳 좌석열 (4,1)",
+            "label": "귀빈 경매 벨벳 좌석열 (4,1)",
             "description": "Part of kit hg-f18-in-velvet-bidding-seats. Stamp as a whole kit.",
             "role": "prop",
             "passage": "overhead",
@@ -31375,7 +31375,7 @@
             "confidence": "high"
           },
           {
-            "label": "VIP 경매 벨벳 좌석열 (1,2)",
+            "label": "귀빈 경매 벨벳 좌석열 (1,2)",
             "description": "Part of kit hg-f18-in-velvet-bidding-seats. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -31393,7 +31393,7 @@
             "confidence": "high"
           },
           {
-            "label": "VIP 경매 벨벳 좌석열 (2,2)",
+            "label": "귀빈 경매 벨벳 좌석열 (2,2)",
             "description": "Part of kit hg-f18-in-velvet-bidding-seats. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -31411,7 +31411,7 @@
             "confidence": "high"
           },
           {
-            "label": "VIP 경매 벨벳 좌석열 (3,2)",
+            "label": "귀빈 경매 벨벳 좌석열 (3,2)",
             "description": "Part of kit hg-f18-in-velvet-bidding-seats. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -31429,7 +31429,7 @@
             "confidence": "high"
           },
           {
-            "label": "VIP 경매 벨벳 좌석열 (4,2)",
+            "label": "귀빈 경매 벨벳 좌석열 (4,2)",
             "description": "Part of kit hg-f18-in-velvet-bidding-seats. Stamp as a whole kit.",
             "role": "prop",
             "passage": "blocked",
@@ -41896,7 +41896,7 @@
           {
             "id": "hg-f18-in-espresso-wet-bar",
             "kind": "section",
-            "name": "길드 VIP 라운지 에스프레소 바",
+            "name": "길드 귀빈 라운지 에스프레소 바",
             "width": 3,
             "height": 2,
             "tileSize": 16,
@@ -41938,7 +41938,7 @@
                 "espresso",
                 "lounge",
                 "counter",
-                "길드 VIP 라운지 에스프레소 바",
+                "길드 귀빈 라운지 에스프레소 바",
                 "hg-f18-in-espresso-wet-bar"
               ],
               "role": "prop",
@@ -42884,7 +42884,7 @@
           {
             "id": "hg-f18-in-velvet-bidding-seats",
             "kind": "section",
-            "name": "VIP 경매 벨벳 좌석열",
+            "name": "귀빈 경매 벨벳 좌석열",
             "width": 4,
             "height": 2,
             "tileSize": 16,
@@ -42930,7 +42930,7 @@
                 "velvet-chair",
                 "bidding-paddle",
                 "low-furniture",
-                "VIP 경매 벨벳 좌석열",
+                "귀빈 경매 벨벳 좌석열",
                 "hg-f18-in-velvet-bidding-seats"
               ],
               "role": "prop",

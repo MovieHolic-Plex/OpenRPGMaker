@@ -30,7 +30,7 @@
   },
   {
     "id": "oz-f18-in-cctv-monitor-rack",
-    "name": "방역 상황실 CCTV 모니터 랙",
+    "name": "방역 상황실 감시카메라 모니터 랙",
     "type": "tall_furniture",
     "w": 3,
     "h": 3,

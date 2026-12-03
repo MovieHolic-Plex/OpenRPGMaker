@@ -4556,7 +4556,7 @@
     },
     {
       "id": "hg-f18-in-espresso-wet-bar",
-      "name": "길드 VIP 라운지 에스프레소 바",
+      "name": "길드 귀빈 라운지 에스프레소 바",
       "type": "low_furniture",
       "w": 3,
       "h": 2,
@@ -4570,7 +4570,7 @@
         "counter"
       ],
       "words": [
-        "길드 VIP 라운지 에스프레소 바",
+        "길드 귀빈 라운지 에스프레소 바",
         "hg-f18-in-espresso-wet-bar"
       ],
       "description": "다크 마블 상판 위에 크롬 듀얼그룹 에스프레소 머신과 크리스탈 디캔터 세트를 갖추고 하단 앰버 간접조명이 은은하게 비치는 VIP 라운지 웨트 바.",
@@ -5137,7 +5137,7 @@
     },
     {
       "id": "hg-f18-in-velvet-bidding-seats",
-      "name": "VIP 경매 벨벳 좌석열",
+      "name": "귀빈 경매 벨벳 좌석열",
       "type": "low_furniture",
       "w": 4,
       "h": 2,
@@ -5151,7 +5151,7 @@
         "low-furniture"
       ],
       "words": [
-        "VIP 경매 벨벳 좌석열",
+        "귀빈 경매 벨벳 좌석열",
         "hg-f18-in-velvet-bidding-seats"
       ],
       "description": "다이아몬드 퀼팅 진홍색 벨벳 등받이와 조각된 마호가니·황동 팔걸이, 무문자 황금 입찰 패들이 놓인 보조 거치대를 갖춘 4연석 VIP 경매 좌석열",

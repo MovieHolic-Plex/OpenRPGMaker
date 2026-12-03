@@ -34,13 +34,33 @@ WORLD_BUNDLES: dict[str, tuple[str, str, str, list[str], str]] = {
     "sky_island": ("skyIsland", "sky-island", "si", ["하늘섬", "천공 유적"], "sky_aether"),
     "snow_north": ("snowNorth", "snow-north", "sn", ["설원", "북방 바이킹"], "nordic_timber"),
     "wasteland_ruins": ("wastelandRuins", "wasteland-ruins", "wl", ["포스트 아포칼립스", "폐허 도시", "황무지 정착지"], "wasteland_rust"),
-    "wizarding_world": ("wizardingWorld", "wizarding-world", "wz", ["마법 학교", "판타지 성채"], "gothic_wrought"),
-    "steampunk_city": ("steampunkCity", "steampunk-city", "sp", ["스팀펑크", "빅토리아 증기"], "gothic_wrought"),
-    "cyberpunk_city": ("cyberpunkCity", "cyberpunk-city", "cp", ["사이버펑크", "네온 메가코프"], "hunter_steel"),
-    "modern_city": ("modernCity", "modern-city", "mc", ["현대 도시", "도심 거리"], "hunter_steel"),
-    "modern_campus": ("modernCampus", "modern-campus", "ca", ["현대 학교", "캠퍼스"], "hunter_steel"),
-    "desert_east": ("desertEast", "desert-east", "de", ["사막·동양풍", "오아시스 바자르"], "pirate_driftwood"),
-    "sf_station": ("sfStation", "sf-station", "sf", ["SF 정거장", "우주 식민지"], "hunter_steel"),
+    "wizarding_world": ("wizardingWorld", "wizarding-world", "wz", ["마법 학교", "판타지 성채"], "wizarding_gilt"),
+    "steampunk_city": ("steampunkCity", "steampunk-city", "sp", ["스팀펑크", "빅토리아 증기"], "steampunk_brass"),
+    "cyberpunk_city": ("cyberpunkCity", "cyberpunk-city", "cp", ["사이버펑크", "네온 메가코프"], "cyberpunk_neon"),
+    "modern_city": ("modernCity", "modern-city", "mc", ["현대 도시", "도심 거리"], "campus_modern"),
+    "modern_campus": ("modernCampus", "modern-campus", "ca", ["현대 학교", "캠퍼스"], "campus_modern"),
+    "desert_east": ("desertEast", "desert-east", "de", ["사막·동양풍", "오아시스 바자르"], "desert_sandstone"),
+    "sf_station": ("sfStation", "sf-station", "sf", ["SF 정거장", "우주 식민지"], "sf_holo"),
+}
+
+SIGNBOARD_17_WORLDS = {
+    "farm_valley",
+    "hunter_gate",
+    "occult_zombie",
+    "murim_wuxia",
+    "wasteland_ruins",
+    "sky_island",
+    "prehistoric",
+    "snow_north",
+    "sengoku_edo",
+    "pirate_isles",
+    "cyberpunk_city",
+    "steampunk_city",
+    "wizarding_world",
+    "modern_campus",
+    "sf_station",
+    "desert_east",
+    "gothic_manor",
 }
 
 PROTECTED_KIT_PREFIXES = (
@@ -48,16 +68,14 @@ PROTECTED_KIT_PREFIXES = (
     "bd-out-",
     "bd-manor-",
     "bd-wall-",
-    "bd-house-rv-",
-    "bd-house-mk-",
-    "bd-house-village-",
+    "bd-house-",
     "jp-bldg-f-",
     "wmi-",
 )
 
 
 def scan_code_referenced_kit_ids(repo_root: Path) -> set[str]:
-    """Scan TypeScript/Python harness sources (excluding src/assets JSONs) for literal kit IDs."""
+    """Scan TypeScript/Python/JSON project sources (excluding src/assets JSONs) for literal kit IDs."""
     pat = re.compile(r"\b[a-z]{2,4}-[a-z0-9_-]{2,64}\b")
     refs: set[str] = set()
     for sub in ("src", "test"):
@@ -69,7 +87,7 @@ def scan_code_referenced_kit_ids(repo_root: Path) -> set[str]:
             if "assets" in parts or "fixtures" in parts or "__pycache__" in parts:
                 continue
             for fn in fns:
-                if not fn.endswith((".ts", ".mts", ".tsx", ".py")):
+                if not fn.endswith((".ts", ".mts", ".tsx", ".py", ".json")):
                     continue
                 try:
                     txt = (Path(dp) / fn).read_text(encoding="utf-8", errors="ignore")
@@ -414,7 +432,10 @@ def bake_seed_to_bundles(
         else:
             pin_diffs = 0
 
-        # Aggressive legacy building retirement (preserving code-referenced & protected structural kits)
+        # Canonical OPRN legacy building retirement:
+        # Mark unreferenced legacy buildings with ai.supersededBy="building-gen" + retiredObjects.json
+        # so Editor Palette, DB Album, Spatial Gallery, list_structure_kits, and sharedObjects hide them,
+        # while keeping their structureKits definitions intact for saved games, frozen demos, and composers.
         kept_kits: list[dict[str, Any]] = []
         retired_here: list[str] = []
         for k in ts.get("structureKits", []):
@@ -423,6 +444,11 @@ def bake_seed_to_bundles(
                 continue
             if retire_legacy and _is_legacy_building_kit(k):
                 if kid not in code_refs and not kid.startswith(PROTECTED_KIT_PREFIXES):
+                    k_copy = dict(k)
+                    ai_copy = dict(k_copy.get("ai") or {})
+                    ai_copy["supersededBy"] = "building-gen"
+                    k_copy["ai"] = ai_copy
+                    kept_kits.append(k_copy)
                     retired_here.append(kid)
                     all_retired_ids.add(kid)
                     continue
@@ -454,11 +480,28 @@ def bake_seed_to_bundles(
             "newCount": int(ts["count"]),
             "addedCompounds": len(new_kits),
             "retiredLegacyBuildings": len(retired_here),
-            "activeStructureKits": len(ts["structureKits"]),
+            "activeStructureKits": len(ts["structureKits"]) - len(retired_here),
             "pinDiffs": pin_diffs,
         }
 
-    # Sync multilingualSignboards.json (remove retired legacy signboards + upsert building-gen signboards)
+    # Sync src/assets/retiredObjects.json with canonical retirement entries
+    retired_json_path = repo_root / "src" / "assets" / "retiredObjects.json"
+    if retire_legacy and retired_json_path.is_file():
+        r_doc = json.loads(retired_json_path.read_text(encoding="utf-8"))
+        r_objs = r_doc.setdefault("objects", {})
+        for tid, r_ids in retired_by_world.items():
+            if not r_ids:
+                continue
+            world_bucket = r_objs.setdefault(tid, {})
+            for kid in r_ids:
+                if kid not in world_bucket:
+                    world_bucket[kid] = {
+                        "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
+                        "replacedBy": "building-gen",
+                    }
+        retired_json_path.write_text(json.dumps(r_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    # Sync multilingualSignboards.json (upsert building-gen signboards in the 17 genre worlds, keep existing entries)
     sb_path = repo_root / "src" / "assets" / "multilingualSignboards.json"
     sb_added = 0
     if sb_path.is_file():
@@ -466,6 +509,8 @@ def bake_seed_to_bundles(
         new_sb_entries: list[dict[str, Any]] = []
         new_sb_ids: set[str] = set()
         for tid, pairs in grouped_compounds.items():
+            if tid not in SIGNBOARD_17_WORLDS:
+                continue
             _stem, _slug, _pfx, _themes, default_sign = WORLD_BUNDLES[tid]
             for _entry, comp in pairs:
                 if comp.sign_slot and comp.labels:
@@ -491,7 +536,7 @@ def bake_seed_to_bundles(
         sb_added = len(new_sb_entries)
         sb_doc["entries"] = [
             e for e in sb_doc.get("entries", [])
-            if e.get("kitId") not in new_sb_ids and e.get("kitId") not in all_retired_ids
+            if e.get("kitId") not in new_sb_ids
         ] + new_sb_entries
         sb_path.write_text(json.dumps(sb_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

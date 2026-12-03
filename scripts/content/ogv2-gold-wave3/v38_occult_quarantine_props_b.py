@@ -1914,7 +1914,7 @@ METADATA_V38 = [
     },
     {
         "id": "oz-f18-prop-lpg-gas-cylinder-rack",
-        "name": "식당 외벽 LPG 가스통 케이지",
+        "name": "식당 외벽 프로판 가스통 케이지",
         "type": "container",
         "w": 2,
         "h": 2,
