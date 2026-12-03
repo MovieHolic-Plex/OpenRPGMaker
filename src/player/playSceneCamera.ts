@@ -13,7 +13,7 @@ import { store } from "@/project/store";
 import { CAMERA_ZOOM_LIMITS, pixelSnappedCameraZoom, resolveMapCameraZoom } from "@/project/cameraZoom";
 import { bumpPerfCounter } from "@/player/runtimePerfCounters";
 import { runtimeMapViewZoom } from "@/player/runtimeViewScale";
-import { reliefTopOverhangPx } from "@/player/playSceneRelief";
+import { reliefBottomInsetPx, reliefTopOverhangPx } from "@/player/playSceneRelief";
 import { normalizeVisualTopOverhangPx } from "@/project/mapVisualBounds";
 
 export type ScrollMapDirection = "down" | "left" | "right" | "up";
@@ -133,9 +133,10 @@ export function smallMapFillZoom(
   if (!map || !(camera.width > 0) || !(camera.height > 0)) return 0;
   const tile = mapTileSize(map);
   const overhang = Math.max(reliefTopOverhangPx(map, tile), normalizeVisualTopOverhangPx(map.visualTopOverhangPx) ?? 0);
+  const bottomInset = reliefBottomInsetPx(map, tile);
   // 사방 최소 반 칸 여백 — 맨 끝 줄의 문·출구 통로가 화면 끝에 붙어 잘려 보이지 않게(가로·세로 각 한 칸 더).
   const mapWidth = Math.max(tile, map.width * tile) + tile;
-  const mapHeight = Math.max(tile, map.height * tile + overhang) + tile;
+  const mapHeight = Math.max(tile, map.height * tile + overhang - bottomInset) + tile;
   // 기본 시야(base) 대비 비율로 고른다 — 한 축만 넘치는 길쭉한 맵은 좁은 축을 채우는 만큼(상한 1.5배) 키운다(smallMapFitScale).
   const base = options.base !== undefined && Number.isFinite(options.base) && options.base > 0 ? options.base : 1;
   const mapFits = camera.width / base >= mapWidth - tile && camera.height / base >= mapHeight - tile;
@@ -155,12 +156,16 @@ function syncRuntimeCameraBounds(camera: Phaser.Cameras.Scene2D.Camera, map: Gam
   const viewHeight = camera.height / zoom;
   const mapWidth = Math.max(tile, map.width * tile);
   // 높이 지형: 북쪽 끝 고지대는 월드 y=0 위로 그려진다 — 경계를 그만큼 위로 넓혀야 잘리지 않는다.
+  // 반대로 깎아지른(sheer) 양식에서 남쪽 끝 전체가 위로 들린 경우 하단 연장 여백(bottomInset)만큼 줄여 마지막 행에 맞춘다.
   const overhang = Math.max(reliefTopOverhangPx(map, tile),
     normalizeVisualTopOverhangPx(map.visualTopOverhangPx) ?? 0);
-  const mapHeight = Math.max(tile, map.height * tile + overhang);
+  const bottomInset = reliefBottomInsetPx(map, tile);
+  const mapHeight = Math.max(tile, map.height * tile + overhang - bottomInset);
   const paddingX = Math.max(0, (viewWidth - mapWidth) / 2);
   const paddingY = Math.max(0, (viewHeight - mapHeight) / 2);
-  camera.setBounds(-paddingX, -paddingY - overhang, Math.max(viewWidth, mapWidth), Math.max(viewHeight, mapHeight));
+  const boundsX = paddingX === 0 ? 0 : -paddingX;
+  const boundsY = paddingY + overhang === 0 ? 0 : -(paddingY + overhang);
+  camera.setBounds(boundsX, boundsY, Math.max(viewWidth, mapWidth), Math.max(viewHeight, mapHeight));
 }
 
 export function calculateScrollMapPanTarget(input: ScrollMapPanInput): ScrollMapPanTarget {
