@@ -160,10 +160,10 @@ const BOSS_KIN: Readonly<Record<string, readonly string[]>> = {
   hound_hell: ["wolf_dire", "spirit_fire"],
 };
 
-const BOSS_EVENT = /_boss(?:_|$)/u;
+const isBossId = (id: string): boolean => id.endsWith("_boss") || id.includes("_boss_");
 
 /**
- * 이 게임의 보스들이 이미 쓰는 적 그림 — 보스 이벤트(id·무리 id 가 …_boss)의 전투 무리에서 앞장선 적의 그림. skip 맵(지금 다시 짓는 던전)은 뺀다.
+ * 이 게임의 보스들이 이미 쓰는 적 그림 — 도망 불가 보스전 또는 _boss 식별자의 전투 무리에서 앞장선 적의 그림. skip 맵은 뺀다.
  */
 export function bossArtInUse(project: Project, skip: (map: { id: string; name?: string }) => boolean = () => false): Set<string> {
   const used = new Set<string>();
@@ -171,7 +171,7 @@ export function bossArtInUse(project: Project, skip: (map: { id: string; name?: 
     if (skip(map)) continue;
     for (const ev of map.events ?? []) walk(ev.pages ?? [], (c) => {
       if (c.kind !== "battleProcessing" || typeof c.troopId !== "string") return;
-      if (!BOSS_EVENT.test(ev.id) && !BOSS_EVENT.test(c.troopId)) return;
+      if (c.canEscape !== false && !isBossId(ev.id) && !isBossId(c.troopId)) return;
       const a = artOf(project, leadEnemyId(project, c.troopId));
       if (a) used.add(a);
     });

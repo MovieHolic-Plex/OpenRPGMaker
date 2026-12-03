@@ -64,12 +64,13 @@ export function objectVerbs(c: VerbContext) {
           const msg = String(res.summary).slice(0, 200);
           placed = { ok: false, summary: msg };
           // 칩셋에 팩 물체 자체가 없거나 이름이 없는 구조적 오류면 121칸을 반복 시도(100초+ 낭비)하지 않고 즉시 탈출한다.
-          if (/팩 물체가 없습니다|물체를 찾지 못했습니다/.test(msg)) {
+          if (msg.includes("팩 물체가 없습니다") || msg.includes("물체를 찾지 못했습니다")) {
             placed = { ok: false, summary: `${msg} → list_spatial_designs({kind:"object", query:"...", mapId:"${p.mapId}"}) 로 실제 kit:id 를 찾아 stamp_object 로 배치하세요.` };
             notFound = true;
             break search;
           }
-          if (/찾지 못했|없습니다|not found|unknown object/iu.test(msg)) {
+          const lower = msg.toLowerCase();
+          if (msg.includes("찾지 못했") || msg.includes("없습니다") || lower.includes("not found") || lower.includes("unknown object")) {
             notFound = true;
             break search;
           }

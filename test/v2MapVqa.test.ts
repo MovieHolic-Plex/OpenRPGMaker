@@ -496,4 +496,33 @@ describe("v2 map screenshot VQA (mapsOnly · direct · fastRegion · declared wh
     expect(inspectRound2).toBeUndefined();
     expect(inspectEvents.some((e) => e.name === "v2.flow.after_main.branch" && (e.data as { decision?: string } | undefined)?.decision === "direct_gate_clean_exit")).toBe(true);
   });
+
+  it("classifies VQA defects purely from structured fixable/category fields without regex false positives", async () => {
+    const { parseVqaReply, vqaClassify } = await import("@/ai/v2/judge/vqa");
+    const shots = [{ where: "맵 «2층 복도» (24×12칸)", kind: "map" as const, ref: "map_hall", image: "data:image/png;base64,AAAA" }];
+    const parsed = parseVqaReply(JSON.stringify({
+      defects: [
+        {
+          image: 1,
+          where: "2층 복도 중앙 및 출입구 옆 여백",
+          what: "소품이 맥락 없이 흩어져 통로 동선이 끊기고 공포 분위기와 긴장감을 해침",
+          severity: "blocker",
+          fixable: true,
+          category: "layout",
+        },
+        {
+          image: 1,
+          where: "화면 상단",
+          what: "에디터 렌더에 런타임 HUD가 없음",
+          severity: "polish",
+          fixable: false,
+          category: "runtime-hud",
+        },
+      ],
+    }), shots);
+    expect(parsed.problem).toBeUndefined();
+    expect(parsed.defects).toHaveLength(2);
+    expect(vqaClassify(parsed.defects[0]!)).toMatchObject({ fixable: true, kind: "fixable" });
+    expect(vqaClassify(parsed.defects[1]!)).toMatchObject({ fixable: false, kind: "runtime-hud" });
+  });
 });

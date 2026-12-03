@@ -15,8 +15,16 @@ type Kit = { id: string; name?: string; width?: number; height?: number; rows?: 
 /** 방 안에 놓는 것이라고 칩셋이 적는 꼬리표 — 바깥 맵의 내려가는 길로는 쓰지 않는다. */
 const INDOOR_TAG = new Set(["실내", "indoor", "interior"]);
 
+const endsWithToken = (id: string, tok: string): boolean => {
+  const low = id.toLowerCase();
+  if (low === tok) return true;
+  if (!low.endsWith(tok)) return false;
+  const prev = low[low.length - tok.length - 1];
+  return prev === "-" || prev === "_" || prev === ":" || prev === " ";
+};
+
 /** 오르는 계단인가 내려가는 계단인가 — 키트가 id 끝에 적어 둔 것(…-up · …-down). 안 적었으면 undefined. */
-const kitWay = (kit: Kit): "up" | "down" | undefined => (/(^|[-_: ])up$/iu.test(kit.id) ? "up" : /(^|[-_: ])down$/iu.test(kit.id) ? "down" : undefined);
+const kitWay = (kit: Kit): "up" | "down" | undefined => (endsWithToken(kit.id, "up") ? "up" : endsWithToken(kit.id, "down") ? "down" : undefined);
 
 /**
  * 바깥 땅에 얹는 내려가는 길(해치·바닥 계단 구멍)인가 — 내려가는 계단 키트(…-down) 가운데 «실내» 꼬리표가 없고(증기 도시: 실내 계단 둘에는 있고 해치에는 없다),

@@ -22,7 +22,7 @@ import { tagged, type Finding } from "./finding";
 type Obj = Record<string, unknown>;
 const obj = (v: unknown): Obj | undefined => (v && typeof v === "object" && !Array.isArray(v) ? (v as Obj) : undefined);
 
-interface Line { readonly speaker: string; readonly body: string; readonly pageIndex: number; readonly path: string }
+interface Line { readonly speaker: string; readonly body: string; readonly pageIndex: number; readonly path: string; readonly source?: string }
 interface ScenePage {
   readonly mapId: string; readonly mapName: string; readonly eventId: string; readonly eventName: string; readonly pageIndex: number;
   readonly trigger: string; readonly cmds: Obj[]; readonly lines: Line[]; readonly cutscene: boolean;
@@ -56,7 +56,7 @@ const samePlay = (a: string, b: string): boolean => a.startsWith(b) || b.startsW
 const norm = (s: string): string => s.replace(/[\s.,!?…~·'"“”‘’「」『』()\-—:：]/gu, "").toLowerCase();
 
 function linesOf(cmds: readonly Obj[], pageIndex: number): Line[] {
-  return cmds.filter((c) => c.kind === "text" && typeof c.body === "string" && c.body.trim()).map((c) => ({ speaker: String(c.speaker ?? "").trim(), body: String(c.body).trim(), pageIndex, path: pathOf(c) }));
+  return cmds.filter((c) => c.kind === "text" && typeof c.body === "string" && c.body.trim()).map((c) => ({ speaker: String(c.speaker ?? "").trim(), body: String(c.body).trim(), pageIndex, path: pathOf(c), ...(typeof c.source === "string" ? { source: c.source } : {}) }));
 }
 
 /** 컷신 페이지인가 — 장면 동사가 지은 이벤트(id) 또는 컷신 제어·레터박스가 든 페이지. 트리거만으로는 보지 않는다:
@@ -171,8 +171,6 @@ function strayAfterScene(project: Project, p: ScenePage, id: string): number | u
  * 레버로 치우는 막이(`ev_<맵>_lever_gate[_x_y]`)도 길 폭만큼의 칸이 한 막이다 — 세 칸짜리 «막힌 바위» 가 «같은 줄이 두 번» 으로 돌아갔다(2026-11-15 r5a 재생).
  */
 const BUILT_SIGN_EVENT = /^ev_(?:world_)?gate_|^ev_locked_door_|^ev_dead_end_|^ev_.+_rest$|^ev_.+_lever_gate(?:_\d+_\d+)?$/u;
-/** 함수가 여러 자리에 같은 글로 적는 안내 줄 — 남은 단서 목록(«· 아직 …»)과 그 단계 이벤트의 자리(«「X」은 … 에 있다.»). */
-const BUILT_HINT_LINE = /^·\s|^「[^」]{1,40}」[은는이가]\s.{1,60}에 있다[.。]?$/u;
 /** 전투 패배·도망 갈래의 줄(«눈앞이 캄캄해졌다…» «다시 준비해서 돌아오자.») — 트레이너마다 같은 관례 문구다. */
 const BATTLE_OUTCOME_PATH = /\.(?:defeatBranch|escapeBranch|loseBranch)(?:\/|$)/u;
 /**
@@ -199,7 +197,7 @@ export function sceneCraftFindings(before: Project, after: Project, task: string
     // 함수가 일부러 같은 글로 지은 것은 반복으로 세지 않는다 — 모델에게 «고쳐라» 로 돌려보내면 함수가 다시 같은 글로 짓는다:
     // 다시 읽기 쪽(rereadPage.ts), 길목·잠긴 문·막힌 길 표지(같은 관문의 여러 칸), 남은 단서 목록 줄(«· 아직 …»), 길 안내 줄(«「X」은 … 에 있다.»).
     // 보스 앞 회복 줄(story/restLine)도 함수가 보스마다 같은 글로 짓는다.
-    if (isRereadMarker(p.lines[0]?.body) || BUILT_SIGN_EVENT.test(p.eventId) || BUILT_HINT_LINE.test(line.body.trim()) || line.body.trim() === REST_LINE || BATTLE_OUTCOME_PATH.test(line.path)) continue;
+    if (isRereadMarker(p.lines[0]?.body) || BUILT_SIGN_EVENT.test(p.eventId) || line.source === "auto_hint" || line.body.trim().startsWith("· ") || line.body.trim() === REST_LINE || BATTLE_OUTCOME_PATH.test(line.path)) continue;
     const k = norm(line.body);
     if (k.length < 8 || oldLines.has(k)) continue;
     const first = seen.get(k);

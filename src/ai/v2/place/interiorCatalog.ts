@@ -34,7 +34,7 @@ const entry = (S: HandInteriorSpec, id: string): string | undefined => {
 function roomKindsFor(S: HandInteriorSpec, text: string): string[] {
   const t = text.toLowerCase();
   return Object.entries(S.rooms?.kinds ?? {}).filter(([k, v]) => {
-    const words = [k.replace(/_/gu, " "), v.ko, ...(v.alias ?? [])].filter((w) => w && w.length >= 2);
+    const words = [k.replaceAll("_", " "), v.ko, ...(v.alias ?? [])].filter((w) => w && w.length >= 2);
     return words.some((w) => t.includes(w.toLowerCase()));
   }).map(([k]) => k);
 }
@@ -97,7 +97,7 @@ function planLine(S: HandInteriorSpec, kinds: readonly string[], key: string): s
   const own = ex.filter(([, , room]) => room === kind);
   const buildings = new Set(own.map(([b]) => b));
   const side = [...new Set(ex.filter(([b, , room]) => buildings.has(b) && room !== kind && room !== "entrance" && room !== "corridor").map(([, , room]) => room))]
-    .sort((a, b) => h(`side|${a}`) - h(`side|${b}`) || a.localeCompare(b)).slice(0, 1 + (h("count") % 2)).map((r) => r.replace(/_/gu, " "));
+    .sort((a, b) => h(`side|${a}`) - h(`side|${b}`) || a.localeCompare(b)).slice(0, 1 + (h("count") % 2)).map((r) => r.replaceAll("_", " "));
   // 랜드마크가 동·서 끝에 설 수 있는 방 = 그 예제 방에 그 쪽을 보는 기물이 둘 이상(제단과 회중석처럼 방 전체가 그쪽을 본다). 의자 하나로는 방의 축이 아니다.
   const facing = new Map<string, Set<string>>();
   for (const [, , , items] of own) for (const [id] of items) { const f = S.objects[id]?.facing; if (f === "E" || f === "W") (facing.get(f) ?? facing.set(f, new Set()).get(f)!).add(id); }
@@ -106,7 +106,7 @@ function planLine(S: HandInteriorSpec, kinds: readonly string[], key: string): s
   const sides = ["west", "east", "north"].filter((s) => !end.startsWith(s) && !(s === "north" && end === "north wall"));
   const turned = end === "east end" ? [...facing.get("E")!] : end === "west end" ? [...facing.get("W")!] : [];
   const cloth = gameColour(S, key);
-  return `plan for this game (seeded per game so two games' ${kind.replace(/_/gu, " ")} rooms differ; anything the request names wins): landmark at the ${end}${turned.length ? ` (pieces that face it: ${turned.join(", ")})` : ""}`
+  return `plan for this game (seeded per game so two games' ${kind.replaceAll("_", " ")} rooms differ; anything the request names wins): landmark at the ${end}${turned.length ? ` (pieces that face it: ${turned.join(", ")})` : ""}`
     + `${side.length ? `; side rooms: ${side.join(", ")}, on the ${pick(sides, "side")} side` : ""}; entrance ${pick(["left of centre", "at the centre", "right of centre"], "door")} of the south wall.${cloth?.ids.length ? ` This game's cloth colour: ${cloth.colour} (${cloth.ids.join(", ")}).` : ""}`;
 }
 
@@ -114,11 +114,13 @@ function planLine(S: HandInteriorSpec, kinds: readonly string[], key: string): s
 function carpetsFirst(catalog: string, game: { colour: string; ids: string[] } | undefined): string {
   if (!game) return catalog;
   return catalog.split("\n").map((line) => {
-    const m = /^(carpets[^:]*: )(.*)$/u.exec(line);
-    if (!m) return line;
-    const items = m[2]!.split(", ");
+    if (!line.startsWith("carpets")) return line;
+    const colon = line.indexOf(": ");
+    if (colon < 0) return line;
+    const prefix = line.slice(0, colon + 2);
+    const items = line.slice(colon + 2).split(", ");
     const mine = items.filter((id) => game.ids.includes(id));
-    return mine.length ? m[1] + [...mine, ...items.filter((id) => !mine.includes(id))].join(", ") : line;
+    return mine.length ? prefix + [...mine, ...items.filter((id) => !mine.includes(id))].join(", ") : line;
   }).join("\n");
 }
 

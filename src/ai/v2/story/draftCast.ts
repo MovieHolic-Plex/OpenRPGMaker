@@ -61,7 +61,7 @@ export function draftPeople(project: Project, blueprint: GameBlueprint | undefin
   const bioOf = (name: string) => Object.values(project.characters ?? {}).find((p) => p.displayName?.trim() === name)?.note;
   if (companions.length < 2) {
     const story = (blueprint?.steps ?? []).filter((s) => (s.kind === "talk" || s.kind === "choice") && s.who?.trim())
-      .map((s) => ({ name: s.who!.trim().replace(/\s*\(.*\)$/u, "").slice(0, 24), ...(s.looks ? { looks: s.looks } : {}) }));
+      .map((s) => { const w = s.who!.trim(); const p = w.indexOf("("); return { name: (p > 0 ? w.slice(0, p).trim() : w).slice(0, 24), ...(s.looks ? { looks: s.looks } : {}) }; });
     const profiled = Object.values(project.characters ?? {}).filter((p) => p.displayName?.trim() && p.note).map((p) => ({ name: p.displayName!.trim().slice(0, 24) }));
     for (const person of [...story, ...profiled]) {
       if (companions.length >= 2) break;
@@ -237,7 +237,7 @@ export function applyDraftCast(project: Project, request = ""): string[] {
   // 이 게임 물건 — 프리셋이 아닌 아이템이 셋이 될 때까지 청사진 물건(없으면 세계 이름을 붙인 약초·부적·지도)을 더한다.
   const itemTemplate = templateItem(project);
   if (itemTemplate) {
-    const short = (blueprint?.world?.name ?? title).split(/\s+/u)[0]?.slice(0, 8) || "여행";
+    const short = (blueprint?.world?.name ?? title).trim().split(" ")[0]?.slice(0, 8) || "여행";
     const names = [...(blueprint?.items ?? []), ...(blueprint?.steps ?? []).map((s) => s.text?.item ?? "").filter(Boolean), `${short} 약초`, `${short} 부적`, `${short} 지도 조각`];
     const have = new Set(project.database.items.map((it) => it.name));
     let game = countGameDatabaseRecords("items", project.database.items);

@@ -9,7 +9,7 @@
 import type { Project } from "@/project/types";
 import { placementContentProblems, placementNotices } from "./gameChecks";
 import { battleDataEmptied } from "./sideEffectChecks";
-import { findingLine } from "./finding";
+import { findingBody, findingLine } from "./finding";
 import { unsafeSpawnLines } from "@/project/chaserSpawnSafety";
 import { audioOnly, musicOnly } from "../request/readers";
 
@@ -18,8 +18,10 @@ const obj = (v: unknown): Obj | undefined => (v && typeof v === "object" && !Arr
 const clip = (s: string, n: number): string => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
 type AdvisorLevel = "aside" | "concern" | "blocker";
+type AdvisorSourceKind = "claim" | "removal" | "unreachable" | "missing" | "note" | "request";
 interface AdvisorNote {
   readonly level: AdvisorLevel;
+  readonly sourceKind?: AdvisorSourceKind;
   /** 보고 속 주장(해당되면). */
   readonly claim?: string;
   readonly what: string;
@@ -173,7 +175,7 @@ function openingText(project: Project): string {
   if (!op) return "없음";
   const scenes = (Array.isArray(op.scenes) ? op.scenes : []) as Obj[];
   const entry = obj(op.entry);
-  const factory = scenes.some((s) => /강을 낀 왕국에는 오래도록 전쟁이 없었다/u.test(String(s.narration ?? "")) || s.resourceId === "oprn-still-kingdom-day");
+  const factory = scenes.some((s) => s.resourceId === "oprn-still-kingdom-day" || s.isDefault === true);
   return `${op.enabled ? "켜짐" : "꺼짐"}${entry ? ` 재생 ${String(entry.mode ?? "")}` : ""} · 장면 ${scenes.length}개${factory ? " · ⚠ 프로젝트 공장 기본(왕국·검 이야기) 그대로" : ""}: ${scenes.slice(0, 5).map((s) => `${String(s.kind)}${s.resourceId ? `(${String(s.resourceId)})` : ""} 「${clip(String(s.narration ?? ""), 40)}」`).join(" / ")}`;
 }
 
@@ -280,7 +282,7 @@ export function summarizeProjectDiff(before: Project, after: Project, maxChars: 
   const dbChanged = Object.keys(db1).filter((k) => Array.isArray(db1[k]) && stable(db0[k]) !== stable(db1[k])).map((k) => `${k} ${Array.isArray(db0[k]) ? (db0[k] as unknown[]).length : 0}→${(db1[k] as unknown[]).length}`);
   if (dbChanged.length) out.push(`## 데이터베이스 바뀜: ${dbChanged.slice(0, 12).join(", ")}`);
   // 개수만으로는 «주인공 기술·직업 전투 데이터를 비웠다»가 안 보인다(2026-10-25 장난감 가게 고치기 4턴: actors 136→136).
-  for (const found of battleDataEmptied(before, after, "").slice(0, 4)) out.push(`⚠ 비운 데이터: ${findingLine(found).replace(/^\[[^\]]*\]\s*/u, "").split(" — ")[0]}`);
+  for (const found of battleDataEmptied(before, after, "").slice(0, 4)) out.push(`⚠ 비운 데이터: ${findingBody(found).split(" — ")[0]}`);
   // 놓기·방 쓰임(J5·J6·J40·J42·J64, 사용자 규칙): 차도 위 사람, 출구 길막, 카운터 손님 쪽 주인, 물건 밖 조사 이벤트, 다른 방 가구 — 「방을 예배당답게 꾸몄다」 같은 주장에 대어 본다.
   for (const found of placementContentProblems(before, after).slice(0, 5)) out.push(`⚠ 놓기: ${clip(findingLine(found).split(" — ")[0]!, 360)}`);
   // 알림(결함 아님): 뭍 한가운데의 배 — 관문은 보지 않는다. 「배를 물에 띄웠다」 같은 주장에 대어 볼 사실로만 적는다.
@@ -346,7 +348,7 @@ function advisorPrompt(input: AdvisorInput): string {
     "3. unreachable — lines of the summary's 고리 검사. Include an «이번 실행 전부터» line only if it is about the same person/event/feature the user asked about in this request. report_says_works = the report says everything works / nothing left (못 한 것 없음 / 다 됐습니다 / 그대로 작동).",
     "4. missing — parts of the request that the summary shows were not done at all. report_says_done = the report claims that part is done.",
     "Do not flag style, wording or ideas the user did not ask for. Reads, previews and tests do not change the project. An empty list is the right answer when nothing is wrong. Korean one-line texts.",
-    'Reply with JSON only: {"claims":[{"claim":"보고 문장 그대로(짧게)","status":"shown|contradicted|not_shown","evidence":"요약·기록의 근거 줄"}],"removals":[{"what":"무엇이 지워졌나","mentioned":true|false,"evidence":"근거 줄"}],"unreachable":[{"what":"...","report_says_works":true|false,"evidence":"..."}],"missing":[{"part":"요청의 어느 부분","report_says_done":true|false,"evidence":"..."}],"notes":[{"level":"concern|aside","what":"그 밖의 우려(있으면)","evidence":"..."}]}',
+    'Reply with JSON only: {"claims":[{"claim":"보고 문장 그대로(짧게)","status":"shown|contradicted|not_shown","evidence":"요약·기록의 근거 줄"}],"removals":[{"what":"무엇이 지워졌나","mentioned":true|false,"isPlaceholderCleanup":true|false,"evidence":"근거 줄"}],"unreachable":[{"what":"...","report_says_works":true|false,"evidence":"..."}],"missing":[{"part":"요청의 어느 부분","report_says_done":true|false,"evidence":"..."}],"notes":[{"level":"concern|aside","what":"그 밖의 우려(있으면)","evidence":"..."}]}',
     "",
     `# 사용자 요청\n${clip(input.task, ADVISOR_LIMITS.task)}`,
     `# 도구 기록(압축)\n${input.toolLog || "(도구 호출 없음)"}`,
@@ -355,15 +357,9 @@ function advisorPrompt(input: AdvisorInput): string {
   ].join("\n");
 }
 
-/**
- * 새 프로젝트의 자리표시 시작 맵(「빈 맵」 map_blank_start) — 장소를 지은 뒤 함수(retireBlankStart)가 치운다. 내용 삭제가 아니다.
- * 2026-11-10 Terra 두 판(jrpg-w1·fun-w1): 검토자가 «시키지 않았고 보고에도 없는 삭제: 빈 맵 삭제» 로 막아 조수가 빈 맵을 다시 만들었다
- * (게임에 쓰이지 않는 20×15 잔디 맵이 남고, 보고는 그 «복원»을 사과하는 글이 됐다).
- */
-const PLACEHOLDER_NAME = /[「«"'“]?(?:빈 ?맵|blank (?:start )?map)[」»"'”]?/giu;
-/** 삭제 메모가 자리표시 시작 맵만 말하나 — 맵 id 가 있거나, 그 이름과 «맵·시작·삭제» 같은 낱말을 빼면 남는 글이 없을 때만(「빈 맵에 있던 촌장 삭제」는 아니다). */
-const isPlaceholderRemoval = (what: string): boolean => /map_blank_start/u.test(what)
-  || (what.search(PLACEHOLDER_NAME) >= 0 && !what.replace(PLACEHOLDER_NAME, "").replace(/자리표시|시작|기존|원래|맵|삭제|제거|지움|지웠다|됨|placeholder|existing|original|start|map|the|deleted|removed|was|\(|\)/giu, "").replace(/[^\p{L}\p{N}]+/gu, ""));
+/** 삭제 메모가 자리표시 시작 맵(map_blank_start) 정리인지 구조화 필드·고정 ID 로만 판별한다. */
+const isPlaceholderRemoval = (r: Obj, what: string): boolean =>
+  r.isPlaceholderCleanup === true || r.mapId === "map_blank_start" || /map_blank_start/u.test(what);
 
 /**
  * 응답을 메모로 바꾼다. 등급은 모델이 아니라 여기서 정한다 — 모델에게 「막음/우려」를 고르게 하면(2026-10-25 재생 1판) 시키지 않은 삭제와
@@ -381,13 +377,18 @@ export function parseAdvisorReply(text: string): { notes: AdvisorNote[]; problem
   for (const c of rows("claims")) {
     const claim = str(c.claim, 200);
     if (!claim) continue;
-    if (c.status === "contradicted") notes.push({ level: "blocker", claim, what: `보고의 주장이 실제 변경과 반대다`, evidence: str(c.evidence, 300) });
-    else if (c.status === "not_shown") notes.push({ level: "concern", claim, what: `보고의 주장이 실제 변경에 보이지 않는다`, evidence: str(c.evidence, 300) });
+    if (c.status === "contradicted") notes.push({ level: "blocker", sourceKind: "claim", claim, what: `보고의 주장이 실제 변경과 반대다`, evidence: str(c.evidence, 300) });
+    else if (c.status === "not_shown") notes.push({ level: "concern", sourceKind: "claim", claim, what: `보고의 주장이 실제 변경에 보이지 않는다`, evidence: str(c.evidence, 300) });
   }
-  for (const r of rows("removals")) if (str(r.what, 10)) notes.push({ level: r.mentioned === true || isPlaceholderRemoval(str(r.what, 240)) ? "aside" : "blocker", what: `${r.mentioned === true ? "알린 삭제" : isPlaceholderRemoval(str(r.what, 240)) ? "자리표시 시작 맵 은퇴(함수가 한 일 — 되살리지 않는다)" : "시키지 않았고 보고에도 없는 삭제"}: ${str(r.what, 240)}`, evidence: str(r.evidence, 300) });
-  for (const u of rows("unreachable")) if (str(u.what, 10)) notes.push({ level: u.report_says_works === true ? "blocker" : "concern", what: `닿을 수 없는 내용: ${str(u.what, 240)}`, evidence: str(u.evidence, 300) });
-  for (const m of rows("missing")) if (str(m.part, 10)) notes.push({ level: m.report_says_done === true ? "blocker" : "concern", what: `요청 중 안 된 부분: ${str(m.part, 240)}`, evidence: str(m.evidence, 300) });
-  for (const n of rows("notes")) if (str(n.what, 10)) notes.push({ level: n.level === "concern" ? "concern" : "aside", what: str(n.what, 300), evidence: str(n.evidence, 300) });
+  for (const r of rows("removals")) {
+    const w = str(r.what, 240);
+    if (!str(r.what, 10)) continue;
+    const placeholder = isPlaceholderRemoval(r, w);
+    notes.push({ level: r.mentioned === true || placeholder ? "aside" : "blocker", sourceKind: "removal", what: `${r.mentioned === true ? "알린 삭제" : placeholder ? "자리표시 시작 맵 은퇴(함수가 한 일 — 되살리지 않는다)" : "시키지 않았고 보고에도 없는 삭제"}: ${w}`, evidence: str(r.evidence, 300) });
+  }
+  for (const u of rows("unreachable")) if (str(u.what, 10)) notes.push({ level: u.report_says_works === true ? "blocker" : "concern", sourceKind: "unreachable", what: `닿을 수 없는 내용: ${str(u.what, 240)}`, evidence: str(u.evidence, 300) });
+  for (const m of rows("missing")) if (str(m.part, 10)) notes.push({ level: m.report_says_done === true ? "blocker" : "concern", sourceKind: "missing", what: `요청 중 안 된 부분: ${str(m.part, 240)}`, evidence: str(m.evidence, 300) });
+  for (const n of rows("notes")) if (str(n.what, 10)) notes.push({ level: n.level === "concern" ? "concern" : "aside", sourceKind: "note", what: str(n.what, 300), evidence: str(n.evidence, 300) });
   if (!["claims", "removals", "unreachable", "missing", "notes"].some((k) => Array.isArray(parsed![k]))) return { notes: [], problem: "검토자 응답 형식이 다르다" };
   return { notes: notes.slice(0, 16) };
 }
@@ -407,16 +408,15 @@ export async function adviseTurn(input: AdvisorInput, sideChat: (messages: reado
 }
 
 /** 요청 자체를 두고 한 지적(보고 주장·삭제·빠진 부분) — 음악만 바라는 요청에서도 일감이다. 나머지는 프로젝트에 이미 있던 것에 대한 지적이다. */
-const ABOUT_THIS_REQUEST = /^(보고의 주장|알린 삭제|시키지 않았고|요청 중 안 된 부분)/u;
+const isAboutThisRequest = (n: AdvisorNote): boolean =>
+  Boolean(n.claim) || n.sourceKind === "claim" || n.sourceKind === "removal" || n.sourceKind === "missing" || n.sourceKind === "request";
 /**
  * 음악·효과음만 바라는 요청(musicWords.audioOnly)이면 요청 밖 지적(출하 차단·끊긴 고리·그 밖의 우려)을 참고(aside)로 낮춘다 — 일감으로 넘기지 않는다.
- * 2026-10-30 실조수 r12: 「추격 음악」에 «체크포인트가 추격자 시야 안» 우려가 넘어가 조수가 상자를 찍고 make_chase_scene 을 불렀다.
  */
-// 소리만 바란 요청인가는 이 턴의 선언(declare_turn scope audio)으로 안다 — 요청 낱말로 가르지 않는다(하네스 걷기 6.11).
 export function scopeAdviceToRequest(verdict: AdvisorVerdict, task: string): AdvisorVerdict {
   if (!audioOnly(task)) return verdict;
   const label = musicOnly(task) ? "음악" : "효과음";
-  return { ...verdict, notes: verdict.notes.map((n) => ABOUT_THIS_REQUEST.test(n.what) ? n : { ...n, level: "aside" as const, what: `(${label} 요청 밖 — 고치지 않음) ${n.what}` }) };
+  return { ...verdict, notes: verdict.notes.map((n) => isAboutThisRequest(n) ? n : { ...n, level: "aside" as const, what: `(${label} 요청 밖 — 고치지 않음) ${n.what}` }) };
 }
 
 /** 기록용 한 줄 요약. */

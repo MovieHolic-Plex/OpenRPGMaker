@@ -77,6 +77,20 @@ export function buildingEntrances(project: Project, map: GameMap): Entrance[] {
 type RoomTiles = { readonly doors: ReadonlySet<number>; readonly stairs: ReadonlySet<number>; readonly seats: ReadonlySet<number>; readonly windows: ReadonlySet<number> };
 const roomCache = new Map<string, RoomTiles>();
 
+const hasLowerWord = (text: string, word: string): boolean => {
+  let from = 0;
+  const isAlpha = (c: string) => c >= "a" && c <= "z";
+  while (from <= text.length - word.length) {
+    const idx = text.indexOf(word, from);
+    if (idx < 0) return false;
+    const before = idx > 0 ? text[idx - 1]! : "";
+    const after = idx + word.length < text.length ? text[idx + word.length]! : "";
+    if (!isAlpha(before) && !isAlpha(after)) return true;
+    from = idx + 1;
+  }
+  return false;
+};
+
 function roomKitTiles(tileset: TilesetDef | undefined): RoomTiles {
   const S = roomSpecOf(tileset);
   const key = `${tileset?.id}|${S ? Object.keys(S.objects).length : 0}`;
@@ -84,9 +98,8 @@ function roomKitTiles(tileset: TilesetDef | undefined): RoomTiles {
   if (hit) return hit;
   const doors = new Set<number>(), stairs = new Set<number>(), seats = new Set<number>(), windows = new Set<number>();
   for (const [id, d] of Object.entries(S?.objects ?? {})) {
-    // 창 = 갈래가 window 이거나, 벽에 거는 기물인데 키트가 붙인 이름(id)이 window 인 것(「tall stained window」 — 이름표는 「큰 색유리창」 한 낱말이다).
     const into = d.stairs ? stairs : d.kind === "door" || d.kind === "sidedoor" || d.use?.includes("travel") ? doors
-      : d.use?.includes("sit") ? seats : d.category === "window" || (d.kind === "hang" && /(^|[^a-z])window($|[^a-z])/u.test(id)) ? windows : undefined;
+      : d.use?.includes("sit") ? seats : d.category === "window" || (d.kind === "hang" && hasLowerWord(id, "window")) ? windows : undefined;
     if (into) for (const cell of d.cells) { const t = cell[2]; if (typeof t === "number" && t >= 0) into.add(t); }
   }
   const out = { doors, stairs, seats, windows };

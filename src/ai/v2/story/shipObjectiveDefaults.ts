@@ -3,7 +3,7 @@ import type { Project } from "@/project/types";
 import { doorCellBlocked, offArtEntrances, sideQuestObjectives, staleMilestoneTargets } from "../judge/discoverability";
 import { lateStartObjective, planObjective, repeatingStartObjectives } from "../judge/objectivePlan";
 import { withWhere } from "../judge/objectiveWhere";
-import { OBJECTIVE_SURFACE, objectiveCommand } from "../judge/objectiveCommand";
+import { OBJECTIVE_SURFACE, objectiveCommand, objectiveTargetOf } from "../judge/objectiveCommand";
 import { Obj } from "./shipLookDefaults";
 import { stepGoalAt } from "./playerLines";
 
@@ -49,6 +49,17 @@ function vanishesWhenRead(project: Project, mapId: string, eventId: string): boo
   });
 }
 
+function extractFindTarget(message: string): string | undefined {
+  const open = message.indexOf("「");
+  const close = open >= 0 ? message.indexOf("」", open + 1) : -1;
+  if (open < 0 || close <= open + 1) return undefined;
+  const prefix = message.slice(0, open);
+  if (prefix && !prefix.endsWith("에서 ")) return undefined;
+  const tail = message.slice(close + 1);
+  if (!tail.startsWith("을 찾아가자") && !tail.startsWith("를 찾아가자")) return undefined;
+  return message.slice(open + 1, close);
+}
+
 /**
  * 「「X」를 찾아가자」 목표가 그 이벤트가 켜자마자 사라지는 X(치워진 바위)를 가리키면 그 목표를 뗀다 — 아래 fillStaleObjectives 가 다음 대상으로 다시 건다.
  * 왜(2026-10-29 vm6 terra jrpg 판정 major): 레버를 당기자 목표가 「「막힌 바위」를 찾아가자」가 됐는데 바위는 그 레버로 굴러가 사라졌다 —
@@ -67,9 +78,11 @@ function dropVanishedTargetObjectives(project: Project): string[] {
     if (!written.size) continue;
     const keep = (cmds as unknown as Record<string, unknown>[]).filter((c) => {
       if (c.kind !== "m2Command" || c.commandId !== "m2-214-ui-command") return true;
-      const name = /^(?:[^「」()]+에서 )?「([^」]+)」[을를] 찾아가자/u.exec(String((c.fields as Record<string, unknown> | undefined)?.message ?? ""))?.[1];
+      const target = objectiveTargetOf(c as never);
+      const targetEv = target && target.mapId === map.id ? (map.events ?? []).find((o) => o.id === target.eventId && o.id !== ev.id) : undefined;
+      const name = targetEv ? String(targetEv.name ?? targetEv.id) : extractFindTarget(String((c.fields as Record<string, unknown> | undefined)?.message ?? ""));
       if (!name) return true;
-      const hits = (map.events ?? []).filter((o) => o.id !== ev.id && String(o.name ?? "") === name);
+      const hits = targetEv ? [targetEv] : (map.events ?? []).filter((o) => o.id !== ev.id && String(o.name ?? "") === name);
       const gone = hits.length > 0 && hits.every((o) => vanishesWhenRead(project, map.id, o.id) && (o.pages ?? []).some((p) => (p.conditions ?? []).some((cond) => { const r = cond as { kind?: string; switchId?: string; value?: boolean }; return r.kind === "switch" && r.value !== false && written.has(`sw:${r.switchId}`); })));
       if (gone) out.push(`목표 「「${name}」 찾아가자」(${ev.name ?? ev.id}) 는 이 이벤트가 치우는 대상이라 뗌`);
       return !gone;
@@ -84,7 +97,7 @@ function dropVanishedTargetObjectives(project: Project): string[] {
  * 곁 퀘스트는 본편 「현재 목표」 줄을 바꾸지 않는다: 도착 칸을 밟자 본편 목표가 「「사미라」를 찾아가자」 로 바뀌어 화살표가 온 길을 가리켰다.
  * 모델이 set_objective 로 직접 건 글(「찾아가자」 꼴이 아닌 것)은 그대로 둔다.
  */
-function dropSideQuestObjectives(project: Project, ours: (message: string) => boolean = (message) => /^(?:[^「」()]+에서 )?「[^」]+」[을를] 찾아가자/u.test(message)): string[] {
+function dropSideQuestObjectives(project: Project, ours: (message: string) => boolean = (message) => extractFindTarget(message) !== undefined): string[] {
   const out: string[] = [];
   for (const hit of sideQuestObjectives(project)) {
     if (!ours(hit.message)) continue;

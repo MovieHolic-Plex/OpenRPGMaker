@@ -3,7 +3,7 @@ import { gatesThatOpenNothing, lockBypasses, placeholderTexts, selfRevealingLock
 import { unsafeSpawnLines } from "@/project/chaserSpawnSafety";
 import { tagged, type Finding } from "./finding";
 import { instantEndings, skippableClues, slowChasers, vanishingChasers, duplicateMaps, flatPerDayPeople, deadClues } from "./storyFlowChecks";
-import { type GameCheck, Obj, obj, dayCounterVariables, allCommands, flatConditions } from "./gameCheckReads";
+import { type GameCheck, Obj, obj, dayCounterVariables, allCommands, flatConditions, walkCommands } from "./gameCheckReads";
 
 /** 이야기 흐름 — 시작하자마자 끝남, 건너뛰는 단서, 추격자, 카메라 배율, 위험한 시작 칸, 퍼즐 사슬, 겹친 맵, 날마다 다른 대사. */
 export function storyChecks({ before, after, task, changed, asked }: GameCheck): Finding[] {
@@ -22,8 +22,18 @@ export function storyChecks({ before, after, task, changed, asked }: GameCheck):
     if (clues.length) problems.push(tagged("game", "퍼즐", `${clues.slice(0, 3).join(" / ")}. 단서 전 페이지에서는 보상 항목을 빼고 「뭔가 단서가 필요하다」 대사만 두며, 보상은 단서 스위치 조건 페이지에만 남긴다.`, { variant: "skippable-clue" }));
     if (asked.has("clue_lock")) {
       // 숫자·글자를 입력하는 자물쇠는 답을 알아야 풀리니 단서 스위치로 막지 않아도 된다 — 고르기 창으로 찍어 맞힐 수 있는 퍼즐만 본다.
+      const hasChoiceReward = (options: unknown): boolean => {
+        if (!Array.isArray(options)) return false;
+        let hit = false;
+        for (const opt of options) {
+          const branch = obj(opt)?.branch;
+          walkCommands(branch, (c) => { if (c.kind === "changeItem" || c.kind === "setSwitch") hit = true; });
+          if (hit) return true;
+        }
+        return false;
+      };
       const guessable = changed.some((ev) => !allCommands(ev).some((r) => /^input/u.test(String(r.cmd.kind)))
-        && allCommands(ev).some((r) => r.cmd.kind === "choices" && JSON.stringify(r.cmd.options ?? []).match(/"kind":"(changeItem|setSwitch)"/u)));
+        && allCommands(ev).some((r) => r.cmd.kind === "choices" && hasChoiceReward(r.cmd.options)));
       const dead = guessable ? deadClues(after, changedIds) : [];
       if (dead.length) problems.push(tagged("game", "퍼즐", `${dead.slice(0, 3).join(" / ")} — 퍼즐 이벤트가 그 스위치를 보지 않아 단서를 안 읽어도 풀린다. 퍼즐 이벤트의 첫 페이지는 「뭔가 단서가 필요하다」 대사만 두고, 정답 고르기·보상은 그 단서 스위치 조건의 다음 페이지로 옮긴다.`, { variant: "unread-clue" }));
     }
@@ -95,12 +105,11 @@ export function sceneChecks({ before, after, changed, cmds, kinds, asked }: Game
   // (2026-10-25 폴른 과업 fs-end-act: 숲에 가기도 전에 촌장 첫 대화에서 마을 습격 + 「제1막 끝」).
   if (asked.has("after_step")) {
     for (const r of cmds) {
-      const endingText = r.cmd.kind === "text" && /제\s*\d+\s*막\s*끝|막이?\s*끝|THE END/iu.test(String(r.cmd.body ?? ""));
-      if ((r.cmd.kind !== "triggerEnding" && !endingText) || r.ev.mapId === "common") continue;
+      if (r.cmd.kind !== "triggerEnding" || r.ev.mapId === "common") continue;
       const gated = flatConditions(r.page.conditions).length > 0 || r.guards.length > 0;
       const trig = String(obj(r.page.trigger)?.kind ?? "action");
       if (gated || (trig !== "action" && trig !== "touch" && trig !== "autorun")) continue;
-      problems.push(tagged("game", "순서", `요청은 앞 일을 마친 «뒤»에 일어나는 이야기인데 「${r.ev.name}」(${r.ev.id}) ${r.pageIndex + 1}쪽의 ${endingText ? "막 끝 장면" : `엔딩(triggerEnding ${String(r.cmd.endingId ?? "")})`}이 조건 없는 페이지에 있어 처음 말 걸거나 밟자마자 터진다. 앞 일(숲 끝·보스·조사)을 마치는 이벤트가 스위치를 켜고(declare_story_flag), 이 장면은 그 스위치 조건의 더 높은 번호 페이지로 옮긴다 — 조건 전 페이지에는 「아직」 대사를 둔다.`));
+      problems.push(tagged("game", "순서", `요청은 앞 일을 마친 «뒤»에 일어나는 이야기인데 「${r.ev.name}」(${r.ev.id}) ${r.pageIndex + 1}쪽의 엔딩(triggerEnding ${String(r.cmd.endingId ?? "")})이 조건 없는 페이지에 있어 처음 말 걸거나 밟자마자 터진다. 앞 일(숲 끝·보스·조사)을 마치는 이벤트가 스위치를 켜고(declare_story_flag), 이 장면은 그 스위치 조건의 더 높은 번호 페이지로 옮긴다 — 조건 전 페이지에는 「아직」 대사를 둔다.`));
       break;
     }
   }
@@ -121,8 +130,7 @@ export function sceneChecks({ before, after, changed, cmds, kinds, asked }: Game
   if ((after.system.timeSystem as { enabled?: boolean } | undefined)?.enabled) {
     const nightTint = (cmd: Obj): boolean => {
       const fields = (cmd.fields ?? {}) as Obj;
-      const text = `${String(fields.value ?? "")} ${String(fields.color ?? "")} ${String(cmd.tone ?? cmd.color ?? "")}`;
-      if (/night|밤|dusk|midnight/iu.test(text)) return true;
+      if (fields.timePhase === "night" || cmd.tone === "night" || fields.tone === "night") return true;
       const rgba = String(fields.value ?? "").split(",").map(Number);
       return rgba.length >= 3 && rgba.slice(0, 3).every((v) => Number.isFinite(v) && v <= 90) && (rgba[3] === undefined || rgba[3] >= 0.25);
     };
@@ -160,8 +168,8 @@ export function sceneChecks({ before, after, changed, cmds, kinds, asked }: Game
   }
   // 새 게임인데 오프닝이 공장 기본(「강을 낀 왕국…」) 그대로 켜져 있다 — 첫 화면부터 다른 이야기가 나온다(2026-10-25 조수 단독 게임 G3).
   {
-    const op = after.system.opening as { enabled?: boolean; scenes?: { narration?: string; resourceId?: string }[] } | undefined;
-    const factory = !!op?.enabled && (op.scenes ?? []).some((sc) => /강을 낀 왕국에는 오래도록 전쟁이 없었다/u.test(sc.narration ?? "") || sc.resourceId === "oprn-still-kingdom-day");
+    const op = after.system.opening as { enabled?: boolean; scenes?: { narration?: string; resourceId?: string; isDefault?: boolean }[] } | undefined;
+    const factory = !!op?.enabled && (op.scenes ?? []).some((sc) => sc.resourceId === "oprn-still-kingdom-day" || sc.isDefault === true);
     // 새 게임인가는 데이터로 — 제목이 바뀌었거나 청사진(게임 하나)이 있다. 요청 글의 «게임 만들어» 낱말로 보지 않는다.
     const newGame = after.meta.title !== before.meta.title || !!after.gameBlueprint;
     // 요청이 오프닝을 고치라는데 공장 기본이 그대로면, 설정(켜기·음악)만 바꿨어도 문제다 — 「오프닝을 새로 만들었다」는 거짓 보고가 났다(2026-10-25 G35).

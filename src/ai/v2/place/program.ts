@@ -203,13 +203,33 @@ export function roleDoors(project: Project, map: GameMap): RoleDoor[] {
   return out;
 }
 
+function firstTransferMapId(node: unknown): string | undefined {
+  if (Array.isArray(node)) {
+    for (const item of node) {
+      const hit = firstTransferMapId(item);
+      if (hit) return hit;
+    }
+    return undefined;
+  }
+  if (!node || typeof node !== "object") return undefined;
+  const rec = node as Record<string, unknown>;
+  if (rec.kind === "transfer" && typeof rec.mapId === "string" && rec.mapId) return rec.mapId;
+  for (const val of Object.values(rec)) {
+    if (val && typeof val === "object") {
+      const hit = firstTransferMapId(val);
+      if (hit) return hit;
+    }
+  }
+  return undefined;
+}
+
 /** 그 역할 건물 문으로 들어가면 나오는 맵(문 칸이나 문 앞 칸의 이동). */
 export function roomBehind(map: GameMap, door: RoleDoor): string | undefined {
   for (const ev of map.events ?? []) {
     if (ev.y !== door.door.y && ev.y !== door.front.y) continue;
     if (ev.x < door.door.x || ev.x >= door.door.x + door.width) continue;
-    const hit = /"kind":"transfer"[^}]*?"mapId":"([^"]+)"/u.exec(JSON.stringify(ev.pages ?? []));
-    if (hit) return hit[1];
+    const hit = firstTransferMapId(ev.pages ?? []);
+    if (hit) return hit;
   }
   return undefined;
 }

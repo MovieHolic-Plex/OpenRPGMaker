@@ -35,15 +35,15 @@ export function gameVariation(project: Project, projectKey: string | undefined, 
   if (preset && !options.preset) return {};
   if (!(buildsWholeGame(project, text) || (options.preset && preset)) || oneProjectGame(project, text) || blueprintDesignerFromEnv()) return {};
   // 몬스터 수집 게임은 정해진 길(몬스터 마을 빌더)이 있다 — 변주를 얹지 않는다.
-  if (MONSTER_WORDS.test(withoutIntentNote(text))) return {};
+  if (MONSTER_WORDS.test(text)) return {};
   const words = worldRequestWords(text);
   const have = WORLDS.filter((w) => project.tilesets[w.tilesetId]);
   const lived = Object.values(project.maps).some((m) => isLivedMap(m));
   const declared = options.v1 ? ({ decided: false } as const) : declaredWorldFor(project, task);
-  const settled = declared.decided ? declared.world : options.v1 ? have.find((w) => w.named(words)) : pickWorld(project, projectKey, words);
+  const settled = declared.decided ? declared.world : options.v1 ? have.find((w) => w.named(words)) : pickWorld(project, projectKey, words, text);
   const variation = pickVariation({
     text: words, key: projectKey, allowedWorlds: declared.decided || settled || lived ? [] : have.map((w) => w.id),
-    worldFixed: !!settled, placeStated: (residual) => hasThemeWord(residual) || have.some((w) => w.named(words)), adventureOk: fitsAnyWorld(words),
+    worldFixed: !!settled, placeStated: (residual) => hasThemeWord(residual) || have.some((w) => w.named(words)), adventureOk: fitsAnyWorld(text),
   });
   const world = !declared.decided && !settled && variation?.world ? have.find((w) => w.id === variation.world) : undefined;
   return { ...(variation ? { variation } : {}), ...(world ? { world } : {}) };
@@ -57,7 +57,7 @@ export function worldForRequest(project: Project, projectKey: string | undefined
   if (!buildsWholeGame(project, text) || oneProjectGame(project, text) || blueprintDesignerFromEnv()) return undefined;
   const declared = declaredWorldFor(project, task);
   if (declared.decided) return declared.world;
-  const world = pickWorld(project, projectKey, worldRequestWords(text)) ?? gameVariation(project, projectKey, text).world;
+  const world = pickWorld(project, projectKey, worldRequestWords(text), text) ?? gameVariation(project, projectKey, text).world;
   return world;
 }
 
@@ -69,11 +69,19 @@ export function worldForRequest(project: Project, projectKey: string | undefined
  */
 export function worldRequestWords(task: string): string {
   const own = withoutIntentNote(task);
-  const intent = /^사용자 의도:[ \t]*([\s\S]*?)(?:\n\s*\n|$)/mu.exec(own);
-  if (!intent) return own;
-  // 장르 줄은 이제 경계선 앞에 이름만 있다(예전 저장본은 «이름 — 계약» 꼴).
-  const genre = /^선택한 시작 장르:[ \t]*(.+?)(?:[ \t]+—.*)?$/mu.exec(own);
-  return [intent[1]!.trim(), genre?.[1]?.trim()].filter(Boolean).join("\n");
+  const lines = own.split("\n");
+  const intentIdx = lines.findIndex((l) => l.startsWith("사용자 의도:"));
+  if (intentIdx < 0) return own;
+  const intentParts: string[] = [lines[intentIdx]!.slice("사용자 의도:".length).trim()];
+  for (let i = intentIdx + 1; i < lines.length; i++) {
+    if (!lines[i]!.trim()) break;
+    intentParts.push(lines[i]!);
+  }
+  const genreLine = lines.find((l) => l.startsWith("선택한 시작 장르:"));
+  const genreRaw = genreLine ? genreLine.slice("선택한 시작 장르:".length).trim() : "";
+  const dashIdx = genreRaw.indexOf(" —");
+  const genre = (dashIdx >= 0 ? genreRaw.slice(0, dashIdx) : genreRaw).trim();
+  return [intentParts.join("\n").trim(), genre].filter(Boolean).join("\n");
 }
 
 /** 구성기 세계(world.ts)의 게임이면 장소는 build_places 가 짓는다 — 모델이 칸을 설계하는 장소 카드(실내·마을·던전·거리)와 짓기 동사는 처음부터 싣지 않는다. */

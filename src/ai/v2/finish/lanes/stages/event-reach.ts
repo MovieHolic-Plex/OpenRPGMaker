@@ -5,15 +5,26 @@ import { unreachableEvents } from "../../../judge/eventReach";
 import { repairEventReach } from "../../../place/reachRepairs";
 import { recordArtGaps } from "@/project/artGap";
 
+const PROGRESS_KINDS = new Set(["battleProcessing", "setSwitch", "changeItem", "triggerEnding"]);
+const TRANSFER_KINDS = new Set(["transfer"]);
+
+function hasCommandKind(node: unknown, kinds: ReadonlySet<string>): boolean {
+  if (Array.isArray(node)) return node.some((x) => hasCommandKind(x, kinds));
+  if (!node || typeof node !== "object") return false;
+  const r = node as Record<string, unknown>;
+  if (typeof r.kind === "string" && kinds.has(r.kind)) return true;
+  return Object.values(r).some((v) => v && typeof v === "object" && hasCommandKind(v, kinds));
+}
+
 export const stage: FinishStage = {
   id: "event-reach", phase: "lane-map", order: 150,
   run(ctx, mapId) {
     const { env, notes, run } = ctx;
     const live = env.ctx.project.maps[mapId];
     const progress = (ev: NonNullable<typeof live>["events"][number]) => {
-      const text = JSON.stringify(ev.pages ?? []);
-      const acts = (ev.pages ?? []).some((p) => { const t = p.trigger as unknown; const k = typeof t === "string" ? t : (t as { kind?: string } | undefined)?.kind; return k !== "auto" && k !== "autorun" && k !== "parallel"; });
-      return acts && /"kind":"(?:battleProcessing|setSwitch|changeItem|triggerEnding)"/u.test(text) && !/"kind":"transfer"/u.test(text);
+      const pages = ev.pages ?? [];
+      const acts = pages.some((p) => { const t = p.trigger as unknown; const k = typeof t === "string" ? t : (t as { kind?: string } | undefined)?.kind; return k !== "auto" && k !== "autorun" && k !== "parallel"; });
+      return acts && hasCommandKind(pages, PROGRESS_KINDS) && !hasCommandKind(pages, TRANSFER_KINDS);
     };
     const lost = live ? unreachableEvents(env.ctx.project, mapId).filter((id) => { const ev = live.events.find((e) => e.id === id); return !!ev && progress(ev); }) : [];
     if (lost.length) {

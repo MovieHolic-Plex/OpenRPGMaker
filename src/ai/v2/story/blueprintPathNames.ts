@@ -22,7 +22,8 @@ export interface PathStepText {
   readonly item?: string;
 }
 
-export const norm = (s: string) => s.normalize("NFC").replace(/[\s·・,.!?'"「」『』()[\]~\-_/]+/gu, "").toLowerCase();
+const STRIP_CHARS = new Set([..." ·・,.!?'\"「」『』()[]~-_/\t\n\r"]);
+export const norm = (s: string) => [...s.normalize("NFC").toLowerCase()].filter((ch) => !STRIP_CHARS.has(ch)).join("");
 
 export function sameName(a: string, b: string): boolean {
   const x = norm(a), y = norm(b);
@@ -39,10 +40,8 @@ export function mapFor(project: Project, place: string): GameMap | undefined {
   return maps.find((m) => m.id === place || norm(m.name ?? "") === norm(place)) ?? maps.find((m) => sameName(m.name ?? "", place));
 }
 
-/** 들고 다니는 물건 낱말이면 아이템, 아니면(알게 된 것·켜진 장치·호감) 스위치. */
-const ITEM_WORD = /열쇠|키\b|카드|쪽지|메모|편지|지도|부적|반지|목걸이|도구|상자|병|약|책|일지|사진|조각|부품|톱니|태엽|램프|등불|key|card|note|letter|map|amulet|ring|tool|potion|book|photo|piece|gear/iu;
-
-export const isItem = (gives: string) => ITEM_WORD.test(gives) && !/엔딩|ending|열림|풀림|알게|비밀번호|암호|번호|단서/iu.test(gives);
+/** 아이템 여부는 명시적 step.text.item 필드로 지정한다(자연어 추측 제거). */
+export const isItem = (_gives: string): boolean => false;
 
 export const josa = (word: string, withBatchim: string, without: string) => {
   const last = word.trim().at(-1) ?? "";
@@ -57,8 +56,7 @@ export const towardJosa = (word: string): string => {
   return code % 28 === 0 || code % 28 === 8 ? "로" : "으로";
 };
 
-/** 「책상 조사를 살펴보았다」처럼 이벤트 이름의 행동 낱말까지 읽지 않게 — 「책상을 살펴보았다」. */
-export const eventNoun = (event: string): string => event.replace(/\s*(조사하기|조사|살펴보기|확인하기|확인|열기|탈출하기|탈출|찾기|수색)$/u, "").trim() || event;
+export const eventNoun = (event: string): string => event.trim() || event;
 export const lookLine = (event: string): string => {
   const noun = eventNoun(event);
   return `${noun}${josa(noun, "을", "를")} 살펴보았다.`;

@@ -23,18 +23,31 @@ const withSteps = (places: readonly string[], actions: readonly string[] = place
 };
 
 describe("variationStructureProblems", () => {
-  it("reads floors and days from names", () => {
-    expect([floorOf("1층 로비"), floorOf("지하 2층 수장고"), floorOf("지하실"), floorOf("미술관")]).toEqual([1, -2, -1, undefined]);
-    expect([dayOf("첫째 날 밤"), dayOf("둘째 날"), dayOf("3일째 아침"), dayOf("그날")]).toEqual([1, 2, 3, undefined]);
+  it("does not regex-parse floors or days from natural-language names", () => {
+    expect([floorOf("1층 로비"), floorOf("지하 2층 수장고"), floorOf("지하실"), floorOf("미술관")]).toEqual([undefined, undefined, undefined, undefined]);
+    expect([dayOf("첫째 날 밤"), dayOf("둘째 날"), dayOf("3일째 아침"), dayOf("그날")]).toEqual([undefined, undefined, undefined, undefined]);
   });
 
-  it("«층을 내려간다» needs the steps to go down floor by floor", () => {
-    const key = keyWhere((v) => v.structure?.order === "descend");
+  it("checks structure devices from project AST rather than floor words in map names", () => {
+    const descendKey = keyWhere((v) => v.structure?.order === "descend");
     const before = SEED;
-    const up = variationStructureProblems(before, withSteps(["1층 로비", "지하 1층 수장고", "2층 예배당"]), HORROR, key);
-    expect(up.some((f) => f.ko.includes("층을 내려가지 않는다"))).toBe(true);
-    const down = variationStructureProblems(before, withSteps(["1층 로비", "지하 1층 수장고", "지하 2층 감옥"]), HORROR, key);
-    expect(down.some((f) => f.ko.includes("층을 내려가지 않는다"))).toBe(false);
+    expect(variationStructureProblems(before, withSteps(["1층 로비", "지하 1층 수장고", "2층 예배당"]), HORROR, descendKey)).toEqual([]);
+    const timeKey = keyWhere((v) => !!v.structure?.tools?.includes("configure_time_system"));
+    const after = withSteps(["미술관", "지하실", "감옥"]);
+    expect(variationStructureProblems(before, after, HORROR, timeKey).some((f) => f.ko.includes("configure_time_system"))).toBe(true);
+    const map = after.maps[after.startMapId]!;
+    const timed: Project = {
+      ...after,
+      system: { ...after.system, timeSystem: { enabled: true } as never },
+      maps: {
+        ...after.maps,
+        [map.id]: {
+          ...map,
+          events: [...(map.events ?? []), { id: "ev_clock", name: "시계", x: 1, y: 1, pages: [{ id: "p", conditions: [], trigger: { kind: "action" }, commands: [{ kind: "timePhase" }] }] } as never],
+        },
+      },
+    };
+    expect(variationStructureProblems(before, timed, HORROR, timeKey).some((f) => f.ko.includes("configure_time_system"))).toBe(false);
   });
 
   it("a chase card needs a chaser in the game", () => {
@@ -47,17 +60,27 @@ describe("variationStructureProblems", () => {
     expect(variationStructureProblems(before, chased, HORROR, key).some((f) => f.ko.includes("make_chase_scene"))).toBe(false);
   });
 
-  it("the team path has no blueprint steps: the world graph order (start → goal) is the route", () => {
-    const key = keyWhere((v) => v.structure?.order === "descend");
+  it("the team path has no blueprint steps: worldGraph nodes still trigger structure device checks", () => {
+    const key = keyWhere((v) => !!v.structure?.tools?.includes("make_chase_scene"));
     const base = SEED as Project;
     const map = base.maps[base.startMapId]!;
-    const graph = (names: readonly string[]): Project => ({
+    const graph = (names: readonly string[], withChaser = false): Project => ({
       ...base,
-      maps: Object.fromEntries(names.map((name, i) => [`m${i}`, { ...map, id: `m${i}`, name }])),
+      maps: Object.fromEntries(names.map((name, i) => [
+        `m${i}`,
+        {
+          ...map,
+          id: `m${i}`,
+          name,
+          events: withChaser && i === 0
+            ? [...(map.events ?? []), { id: "chaser_x", name: "추격자", x: 1, y: 1, pages: [{ id: "p", conditions: [], trigger: { kind: "autorun" }, movement: { type: "chase" }, commands: [] }] } as never]
+            : (map.events ?? []),
+        },
+      ])),
       worldGraph: { nodes: names.map((_, i) => ({ id: `n${i}`, mapId: `m${i}` })), edges: [] },
     } as never);
-    expect(variationStructureProblems(base, graph(["1층 로비", "2층 예배당"]), HORROR, key).some((f) => f.ko.includes("층을 내려가지 않는다"))).toBe(true);
-    expect(variationStructureProblems(base, graph(["1층 로비", "지하 1층 감옥"]), HORROR, key).some((f) => f.ko.includes("층을 내려가지 않는다"))).toBe(false);
+    expect(variationStructureProblems(base, graph(["1층 로비", "지하 1층 감옥"]), HORROR, key).some((f) => f.ko.includes("make_chase_scene"))).toBe(true);
+    expect(variationStructureProblems(base, graph(["1층 로비", "지하 1층 감옥"], true), HORROR, key).some((f) => f.ko.includes("make_chase_scene"))).toBe(false);
   });
 
   it("no blueprint yet, or no key: nothing to check", () => {

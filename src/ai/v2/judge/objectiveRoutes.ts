@@ -1,11 +1,17 @@
-// 목표 꼬리 다시 맞추기 — 이미 걸린 목표의 「어디」를 지금 맵·도착 칸 기준으로 고쳐 쓴다(끝맺음 objective-routes 단계). 목표가 읽히는 착지 자리와 이정표 뒤 끼워 넣기도 여기.
+// 목표 대상 다시 맞추기 — 이미 걸린 목표의 구조화된 target 을 지금 맵·단계·전투 잠금 기준으로 맞춘다(끝맺음 objective-routes 단계).
 import { allPages, childLists, visitPageCommands, type RawCommand } from "@/qa/gameCheck/walk";
 import type { GameMap, Project } from "@/project/types";
-import { mapRoute } from "@/player/objectiveTarget";
-import { josa } from "@/util/josa";
 import { objectiveCommand, isObjectiveCommand, objectiveTargetOf, setObjectiveTarget, type ObjectiveTarget } from "./objectiveCommand";
-import { Cell, landmarkWord, bare, withWhere } from "./objectiveWhere";
+import { Cell, withWhere } from "./objectiveWhere";
 import { stepGoal, stepGoalAt } from "../story/playerLines";
+
+function stripTrailingParen(text: string): string {
+  const trimmed = text.trimEnd();
+  if (!trimmed.endsWith(")")) return trimmed;
+  const open = trimmed.lastIndexOf("(");
+  if (open < 0 || trimmed.slice(open + 1, -1).includes("(")) return trimmed;
+  return trimmed.slice(0, open).trimEnd();
+}
 
 /**
  * 전투 승리 스위치로 잠긴 이벤트 → 그 스위치를 켜는 전투 이벤트(같은 맵·다른 맵). 잠김 = 그 스위치를 조건으로 단 페이지와 달지 않은
@@ -121,7 +127,7 @@ export function refreshObjectiveRoutes(project: Project): number {
           // 대상 묶기: 단계 목표(와 같은 글의 시작 목표)는 다음 단계를 넘기는 이벤트를 든다. 그 밖의 목표는 건 쪽이 적은 대상을 두되 없어진 이벤트면 뗀다.
           // 용의자 목표처럼 다른 것을 말하는 목표에 다음 단계를 묶으면 표시가 글과 다른 곳에 선다 — 글이 단계의 할 일 그대로일 때만 묶는다.
           {
-            const text0 = String((command.fields as Record<string, unknown>).message ?? "").replace(/\s*\([^()]*\)\s*$/u, "").trim().replace(/[.。!]+$/u, "").slice(0, 60);
+            const text0 = stripTrailingParen(String((command.fields as Record<string, unknown>).message ?? "")).trim().replace(/[.。!]+$/u, "").slice(0, 60);
             const had = objectiveTargetOf(command);
             const alive = had && (project.maps[had.mapId]?.events ?? []).some((e) => e.id === had.eventId) ? had : undefined;
             const bound = advance && stepTexts.includes(text0) ? { mapId: advance.map.id, eventId: advance.event.id } : alive;
@@ -132,95 +138,22 @@ export function refreshObjectiveRoutes(project: Project): number {
           const landing = landings.get(command);
           const from = landing?.mapId ?? map.id;
           const origin = landing ? { x: landing.x, y: landing.y } : pageOrigin;
-          const tail = /\s*\(([^()]*?)\s*입구:[^()]*\)\s*$/u.exec(message);
-          if (!tail) {
-            // 같은 맵 꼬리 「(마왕과의 결전)」 또는 글에 잠긴 이벤트 이름이 나오면 그 잠금을 여는 전투로 돌린다.
-            // 「(북서쪽)」 처럼 방위 한 낱말만 있는 꼬리는 꼬리가 없는 것으로 본다 — 다른 맵 입구까지 이어 주는 꼬리로 다시 쓴다
-            // (2026-10-29 vm4 deepseek jrpg: 「…돌문에 동굴 열쇠를 쓰자 (북서쪽)」 — 돌문은 동굴 맵 안이고 마을 입구는 언덕 아래 길로만 닿았다).
-            const tail0 = /\s*\(([^()]*)\)\s*$/u.exec(message);
-            const plainTail = tail0 && !/^(?:북|남|동|서|북동|북서|남동|남서|가운데)쪽?$/u.test(tail0[1]!.trim()) ? tail0 : null;
-            const base = tail0 ? message.slice(0, tail0.index).trimEnd() : message;
-            const gated = [...holders.keys()].map((id) => find(id)).find((ref) => ref && bare(String(ref.event.name ?? "")).length >= 2
-              && (plainTail ? bare(plainTail[1]!) === bare(String(ref.event.name)) : bare(base).includes(bare(String(ref.event.name)))));
-            const holder = holderFor(gated);
-            if (!gated || !holder) {
-              // 꼬리 없는 목표가 글에 나온 이벤트·장소로 「어디」를 붙일 수 있으면 붙인다 — 출하 검사 objective-missing 과 같은 판정(withWhere).
-              // 2026-10-29 vm1 argon jrpg: 보스에 「마왕」 이름이 붙은 뒤 「마왕과 최후의 결전을 벌여 승리한다」(동굴의 문 이벤트) 가
-              // 「(시작 마을 입구: 남쪽 → 마왕의 방 · 마왕)」 을 붙일 수 있게 됐는데, 위 가지는 잠긴 이벤트 이름을 담은 글만 고쳐 출하 검사가 남았다.
-              if (plainTail) {
-                // 시작 목표 꼬리 첫 조각이 어느 이벤트·맵 이름도 아니면(「(동굴 입구 도착 / 회복의 샘: …)」 — 지운 옛 단계 이름) 첫 청사진 단계 대상과 그 자리로 바꾼다.
-                // 왜(2026-10-29 vm8 flash jrpg): 시작 목표가 없는 「동굴 입구 도착」을 가리켜, 판정자는 먼저 얻어야 할 「동굴 열쇠」를 모른 채 잠긴 동굴 문부터 갔다.
-                const parts = plainTail[1]!.split(/\s*\/\s*/u);
-                const head = parts[0]!.replace(/:.*$/u, "").trim();
-                const known = Object.values(project.maps).some((m) => bare(String(m.name ?? "")) === bare(head) || (m.events ?? []).some((e) => bare(String(e.name ?? "")) === bare(head)));
-                const first = opening ? find(steps[0]?.event) : undefined;
-                if (!known && first && head.length >= 2) {
-                  const spot = first.map.id === from ? landmarkWord(project, first.map, first.event.x, first.event.y, first.event.id) : `${first.map.name ?? first.map.id}`;
-                  const updated = `${base} (${String(first.event.name ?? steps[0]!.event)}: ${spot}${parts.length > 1 ? ` / ${parts.slice(1).join(" / ")}` : ""})`;
-                  if (updated !== message) { fields.message = updated; changed += 1; }
-                } else if (known && first && first.map.id === from && !parts[0]!.includes(":") && bare(head) === bare(String(first.event.name ?? ""))) {
-                  // 첫 단계 대상 이름만 있고 어디인지 없으면(「(마을 주민)」) 그 자리를 눈에 띄는 것에 기대어 붙인다(2026-10-29 vm8 terra jrpg «경고 전할 사람을 못 찾음»).
-                  const spot = landmarkWord(project, first.map, first.event.x, first.event.y, first.event.id);
-                  const updated = `${base} (${head}: ${spot}${parts.length > 1 ? ` / ${parts.slice(1).join(" / ")}` : ""})`;
-                  if (updated !== message) { fields.message = updated; changed += 1; }
-                }
-                continue;
-              }
-              // 건 쪽이 대상 이벤트를 적어 둔 목표(set_objective 의 where)는 그 대상으로 「어디」를 붙인다 — 글에 지나가며 나온 다른 맵 이름으로 붙이지 않는다.
-              // 왜(2026-11-16 확인 빌드 r6 P3): 시작 목표 «광장의 어부 마루에게 대성당 밑 종소리 소문을 물어보자» 에 «(대성당 입구: 이 맵 북동쪽 …)» 이 붙었다 —
-              // 어부 마루는 그 맵 광장에 있고(where 로 주었다), 대성당은 소문의 내용일 뿐이다. 대상이 같은 맵이면 꼬리를 붙이지 않는다(문장이 이미 이름을 댄다).
-              const own = objectiveTargetOf(command);
-              const ownMap = own && (project.maps[own.mapId]?.events ?? []).some((e) => e.id === own.eventId) ? own.mapId : undefined;
-              if (ownMap === from && !tail0) continue;
-              let updated = withWhere(project, from, base, ownMap && ownMap !== from ? own!.eventId : undefined, origin);
-              // 글에서 어디를 못 찾으면 다음 청사진 단계가 다른 맵에 있을 때 그 맵 입구로 — 이 목표를 거는 단계 다음이 곧 갈 곳이다.
-              if (updated === base && next && next.map.id !== from) updated = withWhere(project, from, base, next.event.id, origin);
-              if (updated === base && tail0) updated = message;
-              if (updated !== message) { fields.message = updated; changed += 1; }
-              continue;
-            }
-            const holderName = String(holder.event.name ?? "");
-            // 글이 잠긴 이벤트 이름을 담으면(런타임은 글에 나온 더 긴 이름을 고른다) 전투를 부르는 글로 바꾼다.
-            const text = bare(base).includes(bare(String(gated.event.name))) ? `${holderName}${josa(holderName, "을/를")} 쓰러뜨리자` : base;
-            const updated = withWhere(project, from, text, holder.event.id, origin);
+          const own = objectiveTargetOf(command);
+          const ownValid = own && (project.maps[own.mapId]?.events ?? []).some((e) => e.id === own.eventId) ? own : undefined;
+          const base = stripTrailingParen(message);
+          if (ownValid && ownValid.mapId !== from) {
+            const updated = withWhere(project, from, base, ownValid.eventId, origin);
             if (updated !== message) { fields.message = updated; changed += 1; }
-            continue;
+          } else if (!ownValid && !message.trimEnd().endsWith(")") && next && next.map.id !== from) {
+            const updated = withWhere(project, from, base, next.event.id, origin);
+            if (updated !== message) { fields.message = updated; changed += 1; }
           }
-          const named = Object.values(project.maps).find((m) => bare(m.name ?? "") === bare(tail[1]!));
-          if (!named) continue;
-          const base = message.slice(0, tail.index).trimEnd();
-          // 글이 이름을 댄 대상 · 목표를 걸 때 묶은 대상(꼬리의 이름)이 먼저다 — 함수가 단계 사이에 끼운 고리(번호 쪽지)는 청사진 단계가 아니라서,
-          // 다음 단계만 보면 「번호 쪽지를 살펴보자」 의 표시가 그다음 단계(봉인)에 섰다.
-          const bound = boundTarget(project, base, message.slice(tail.index), from, event.id);
-          // 묶은 대상이 없으면: 다음 단계 이벤트가 그 입구 맵(또는 그 맵을 거쳐 가는 곳)에 있으면 그 이벤트를, 아니면 입구 맵을 가리킨다.
-          const route = next && next.map.id !== from ? mapRoute(project, from, next.map.id) : undefined;
-          const where = bound ? bound.id : next && (next.map.id === from || route?.includes(named.id)) ? next.event.id : named.id;
-          const updated = withWhere(project, from, base, where, origin);
-          // 옮긴 뒤 맵이 바로 그 입구 맵이면 「입구」 꼬리는 틀린 말이다 — 꼬리 없는 글(이름이 이미 글에 있으면)도 쓴다.
-          if (updated !== message && (updated !== base || from === named.id)) { fields.message = updated; changed += 1; }
         }
       };
       visit((page.commands as RawCommand[] | undefined) ?? []);
     }
   }
   return changed;
-}
-
-/**
- * 목표의 대상 이벤트 — 글이 «무엇을·누구에게» 로 이름을 댄 이벤트가 하나뿐이면 그것(「번호 쪽지를 살펴보자」 → 번호 쪽지),
- * 아니면 꼬리 맨 끝이 이름을 댄 이벤트(「… → 번호 쪽지」 · 「… → 맵 · 번호 쪽지」 — 목표를 걸 때 묶은 대상). 둘 다 없으면 undefined.
- * 「파리드가 말한 …」 처럼 지나가며 부른 이름은 대상이 아니다(을·를·에게·한테·께 가 붙은 이름만). 목표를 거는 이벤트 자신과 목표·이동 이벤트는 뺀다.
- */
-function boundTarget(project: Project, base: string, tail: string, fromMapId: string, selfId: string): GameMap["events"][number] | undefined {
-  const events = Object.values(project.maps).flatMap((map) => (map.events ?? []).map((ev) => ({ map, ev, name: bare(String(ev.name ?? "")) })))
-    .filter((r) => r.ev.id !== selfId && !r.ev.id.startsWith("ev_objective") && !r.ev.id.startsWith("ev_gate_") && r.name.length >= 2)
-    .sort((a, b) => Number(b.map.id === fromMapId) - Number(a.map.id === fromMapId));
-  const text = bare(base);
-  const aimed = [...new Set(events.filter((r) => ["을", "를", "에게", "한테", "께"].some((p) => text.includes(`${r.name}${p}`))).map((r) => r.name))];
-  const whole = aimed.filter((n) => !aimed.some((o) => o !== n && o.includes(n)));
-  if (whole.length === 1) return events.find((r) => r.name === whole[0])!.ev;
-  const label = bare((/→\s*([^→()]+?)\s*\)\s*$/u.exec(tail)?.[1] ?? "").split("·").at(-1) ?? "");
-  return label.length >= 2 ? events.find((r) => r.name === label)?.ev : undefined;
 }
 
 /**

@@ -19,7 +19,10 @@ interface BriefItem { readonly id: string; readonly text: string; readonly fix: 
 
 const branches = (d: RouteDesign) => d.branches ?? [];
 const clearings = (d: RouteDesign) => d.clearings ?? [];
-const sideOf = (t?: string) => (/^r/iu.test(t ?? "") ? "right" : /^l/iu.test(t ?? "") ? "left" : "");
+const sideOf = (t?: string) => {
+  const s = (t ?? "").trim().toLowerCase();
+  return s.startsWith("r") ? "right" : s.startsWith("l") ? "left" : "";
+};
 
 /** 지시서 항목 — 문장은 모델에게 가는 영어, ok 는 보낸 설계 숫자만 본다. groups 가 겹치는 항목끼리는 함께 뽑지 않는다. */
 const BRIEF_ITEMS: readonly BriefItem[] = [
@@ -75,21 +78,13 @@ function designDistance(a: RouteDesign, b: RouteDesign): number {
   return s;
 }
 
-/** 숲길 도구가 맵 위치(tags forest-route)에 남긴 설계 줄 → 설계 숫자. 「굽이 5 · 휨 wide · 폭 normal · 들어옴 0.48 · … · 갈림 0.50왼11→chest · 빈터 0.80medium」 */
-function parseRouteLine(line: string): RouteDesign {
-  const num = (re: RegExp) => { const m = re.exec(line); return m ? Number(m[1]) : undefined; };
-  const word = (re: RegExp) => { const m = re.exec(line); return m && !/보통/u.test(m[1]!) ? m[1] : "normal"; };
-  const br = /갈림 ([^·]*)/u.exec(line)?.[1] ?? "";
-  const cl = /빈터 ([^·]*)$/u.exec(line)?.[1] ?? "";
-  return {
-    bends: num(/굽이 (\d+)/u), sway: word(/휨 (\S+)/u), width: word(/폭 (\S+)/u), entryAt: num(/들어옴 ([\d.]+)/u),
-    branches: [...br.matchAll(/([\d.]+)(왼|오)\d*→(\w+)/gu)].map((m) => ({ at: Number(m[1]), toward: m[2] === "왼" ? "left" : "right", end: m[3] })),
-    clearings: [...cl.matchAll(/([\d.]+)(small|medium|large)/gu)].map((m) => ({ at: Number(m[1]), size: m[2] })),
-  };
-}
+/** 이전 숲길 설계는 location 에 구조화된 routeDesign 메타데이터가 있을 때만 읽는다(한국어 note 역파싱 정규식 제거). */
 function earlierRoutes(project: Project | undefined): { label: string; d: RouteDesign }[] {
-  return Object.values(project?.maps ?? {}).flatMap((m) => (m.locations ?? []).filter((l) => (l.tags ?? []).includes("forest-route") && l.note)
-    .map((l) => ({ label: `earlier route in this project «${m.name}» (${l.note})`, d: parseRouteLine(l.note!) })));
+  return Object.values(project?.maps ?? {}).flatMap((m) =>
+    (m.locations ?? [])
+      .filter((l) => (l.tags ?? []).includes("forest-route") && !!(l as { routeDesign?: RouteDesign }).routeDesign)
+      .map((l) => ({ label: `earlier route in this project «${m.name}»`, d: (l as { routeDesign?: RouteDesign }).routeDesign! })),
+  );
 }
 
 const show = (d: RouteDesign) => JSON.stringify(d);
@@ -135,7 +130,7 @@ export function withForestRouteBrief(tools: PiToolShape[], project: () => Projec
       }
       const result = await tool.execute(id, params, signal);
       const body = (result.content.find((c) => c.type === "text") as { text?: string } | undefined)?.text ?? "";
-      let ok = true; try { ok = (JSON.parse(body.split("\n")[0] ?? "") as { ok?: unknown }).ok !== false; } catch { ok = !/실행 실패/u.test(body); }
+      let ok = true; try { ok = (JSON.parse(body.split("\n")[0] ?? "") as { ok?: unknown }).ok !== false; } catch { ok = !body.includes("실행 실패"); }
       if (!ok) return result;
       built = true;
       if (!problems.length) return result;

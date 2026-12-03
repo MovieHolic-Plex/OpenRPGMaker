@@ -98,7 +98,7 @@ export function runMachineChecks(project: Project, mapIds: readonly string[], en
         const rooms = Object.entries(layoutSpace.rooms ?? {});
         checks.push({ id: "bare-floor", mapId, ok: !(layoutSpace.open ?? 0), detail: `empty floor per room off the door-to-door walkways: ${rooms.map(([k, v]) => `${k} ${v.emptyPct ?? 0}%`).join(", ")}${layoutSpace.open ? ` — ${layoutSpace.open} space problem(s) still open from the layout checks (see the build warnings): shrink those rooms' walls or add purposeful groups with review_layout` : ""}` });
       } else if (designedMap && roomLocs.length >= 2) {
-        const per = roomLocs.filter((l) => !/corridor|hall ?way|복도/iu.test(l.name) && !graphCorr.has((l.tags ?? []).find((t) => t.startsWith("room:"))?.slice(5)))
+        const per = roomLocs.filter((l) => !(l.tags ?? []).includes("role:corridor") && !graphCorr.has((l.tags ?? []).find((t) => t.startsWith("room:"))?.slice(5)))
           .map((l) => ({ l, pct: roomBarePct(project, map, { name: l.name, x0: l.x, y0: l.y, x1: l.x + l.w - 1, y1: l.y + l.h - 1 }) }));
         const limit = INTERIOR_BARE_FLOOR_LIMIT + 5;
         const over = per.filter((r) => r.pct > limit).sort((a, b) => b.pct - a.pct);

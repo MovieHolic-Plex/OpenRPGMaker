@@ -10,6 +10,7 @@
 // 남는 길 위·곁의 「막힌 길」 표지(다시 끝맺을 때)는 걷는다. 새 그림은 그리지 않는다.
 import { isPassable } from "@/project/collision";
 import { tilesetSurface } from "@/project/tilesetSurface";
+import { isBuildingKit } from "@/editor/tools/buildingSite";
 import type { GameEvent, GameMap, Project } from "@/project/types";
 import type { BuildRun } from "../shared/types";
 import { isRoadCell, leavesMap } from "./surface";
@@ -33,7 +34,17 @@ export function stubRings(project: Project, map: GameMap, group: readonly Cell[]
   const road = (x: number, y: number) => isRoadCell(project, map, x, y) && isPassable(project, map, x, y);
   const land = arrivals(project, map.id);
   const events = (map.events ?? []).filter((e) => !e.id.startsWith(DEAD_END));
-  const rects = map.structurePlacements ?? [];
+  const ts = project.tilesets[map.tilesetId];
+  const kitById = new Map((ts?.structureKits ?? []).map((k) => [k.id, k]));
+  const isAnchorStructure = (r: { kitId: string; w: number; h: number }): boolean => {
+    if (r.kitId.startsWith("bd-wall-")) return true;
+    if (r.kitId.startsWith("bd-tree-") || r.kitId.startsWith("bd-mpart-bush-") || (r.w <= 1 && r.h <= 1)) return false;
+    const k = kitById.get(r.kitId);
+    if (!k) return true;
+    const hasEntrance = (k.parts ?? []).some((p) => p.kind === "entrance");
+    return hasEntrance || isBuildingKit(k);
+  };
+  const rects = (map.structurePlacements ?? []).filter(isAnchorStructure);
   // 가장자리 겹(edge)은 더 좁게 본다 — 그 칸 위의 이벤트·착지, 바로 곁(1칸)의 집·성문만. 집이 맵 끝 가까이 있어도 길은 가장자리 한 칸 앞에서 끝난다.
   const anchored = (c: Cell, edge: boolean): boolean => land.has(c.y * w + c.x)
     || events.some((e) => Math.max(Math.abs(e.x - c.x), Math.abs(e.y - c.y)) <= (edge || isRoadCell(project, map, e.x, e.y) ? 0 : 1))

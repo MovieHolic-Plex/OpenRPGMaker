@@ -46,6 +46,10 @@ export function createV2Tools(env: PiAssistantV2Env, session: V2Session): PiTool
   const { makeGame } = makeGameVerbs({ ...c, personItem, eventItem });
 
   const PLACE_STAMP_VERBS = new Set(["make_place", "build_places", "make_game"]);
+  const isFailureJsonText = (raw: string): boolean => {
+    if (!raw.startsWith("{")) return false;
+    try { return (JSON.parse(raw) as { ok?: unknown }).ok === false; } catch { return raw.startsWith('{"ok":false'); }
+  };
   // 기록 없이 끝난 실패(빌더 없음·맵 없음·상한)와 예외도 tool_end 에 ok:false·이유가 실리게 한다 — 안 그러면 편집기에 빈 「성공」 줄이 남는다.
   const guard = (tool: PiToolShape): PiToolShape => ({ ...tool, async execute(id, params, signal) {
     const beforeMaps = PLACE_STAMP_VERBS.has(tool.name) ? new Set(Object.keys(env.ctx.project.maps)) : undefined;
@@ -56,7 +60,7 @@ export function createV2Tools(env: PiAssistantV2Env, session: V2Session): PiTool
     try { result = await tool.execute(id, params, signal); }
     catch (error) { result = text({ ok: false, summary: `${tool.name} 실패: ${error instanceof Error ? error.message : String(error)}` }); }
     const firstText = String((result.content.find((c) => c.type === "text") as { text?: string } | undefined)?.text ?? "");
-    const verbSucceeded = !signal?.aborted && !/^\{"ok":false/u.test(firstText);
+    const verbSucceeded = !signal?.aborted && !isFailureJsonText(firstText);
     if (beforeMaps && beforeUntouched && verbSucceeded) {
       const initialNote = extractInitialMapIntentNote(String(task ?? ""));
       if (initialNote) {
@@ -79,7 +83,7 @@ export function createV2Tools(env: PiAssistantV2Env, session: V2Session): PiTool
       let parsed: { ok?: boolean; summary?: string; notFailure?: boolean } = {};
       try { parsed = first ? JSON.parse(first.text) as { ok?: boolean; summary?: string; notFailure?: boolean } : {}; } catch { /* 글 */ }
       // «아직 짓지 않았다(실패 아님)»(설계 받기·땅 미리보기·굴 입구 되돌림)는 정상 흐름이다 — tool_end 를 실패(FAIL)로 남기지 않는다.
-      const notFailure = parsed.notFailure === true || /\(실패 아님\)/u.test(String(parsed.summary ?? "").slice(0, 300));
+      const notFailure = parsed.notFailure === true || String(parsed.summary ?? "").slice(0, 300).includes("(실패 아님)");
       env.record({ toolCallId: id, name: tool.name, args: params, result: { ok: parsed.ok !== false || notFailure, summary: String(parsed.summary ?? (parsed.ok === false ? "실패" : `${tool.label} 완료`)), ...(notFailure && parsed.ok === false ? { notFailure: true } : {}) } as never });
     }
     return result;
@@ -101,7 +105,7 @@ export function createV2Tools(env: PiAssistantV2Env, session: V2Session): PiTool
   };
   // 모델이 고친 적·무리가 실제 싸움에 쓰이게(story/foughtCopy.ts) — 길 맞춤 사본이 있는 원본을 고치면 사본을 걷고, 모의전에는 어느 무리가 싸우는지 알린다.
   const settleFought = async (name: string, params: unknown, result: PiToolExecResult): Promise<PiToolExecResult> => {
-    if (!FOUGHT_COPY_TOOLS.has(name) || /^\{"ok":false/u.test(String((result.content[0] as { text?: string } | undefined)?.text ?? ""))) return result;
+    if (!FOUGHT_COPY_TOOLS.has(name) || isFailureJsonText(String((result.content[0] as { text?: string } | undefined)?.text ?? ""))) return result;
     let settled: ReturnType<typeof settleFoughtCopy>;
     try { settled = settleFoughtCopy(env.ctx.project, name, params); } catch { return result; }
     if (!settled) return result;
@@ -109,7 +113,7 @@ export function createV2Tools(env: PiAssistantV2Env, session: V2Session): PiTool
     return { ...result, content: [...result.content, { type: "text", text: settled.note }] };
   };
   const settleNewMapStoreBgm = async (beforeMaps: ReadonlySet<string>, params: unknown, result: PiToolExecResult): Promise<PiToolExecResult> => {
-    if (/^\{"ok":false/u.test(String((result.content[0] as { text?: string } | undefined)?.text ?? ""))) return result;
+    if (isFailureJsonText(String((result.content[0] as { text?: string } | undefined)?.text ?? ""))) return result;
     const obj = params && typeof params === "object" ? (params as Record<string, unknown>) : undefined;
     if (obj && (obj.bgm !== undefined || (typeof obj.bgmResourceId === "string" && obj.bgmResourceId.trim()))) return result;
     const created = Object.keys(env.ctx.project.maps).filter((id) => !beforeMaps.has(id));

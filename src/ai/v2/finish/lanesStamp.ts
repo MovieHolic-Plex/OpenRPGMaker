@@ -16,7 +16,7 @@ export function lanesStamp(project: Project): string {
     const map = project.maps[id]!;
     str(id); mix(map.width); mix(map.height);
     for (const [key, value] of Object.entries(map).sort(([a], [b]) => a.localeCompare(b))) {
-      if (!/Tiles$/u.test(key) || !Array.isArray(value)) continue;
+      if (!key.endsWith("Tiles") || !Array.isArray(value)) continue;
       str(key);
       for (const t of value as unknown[]) mix(typeof t === "number" ? t : -2);
     }

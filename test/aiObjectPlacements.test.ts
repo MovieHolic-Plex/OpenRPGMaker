@@ -175,11 +175,15 @@ describe("AI object placement recording (structurePlacements)", () => {
     expect(placements.every(structurePlacementBeforeIsWellFormed)).toBe(true);
   });
 
-  it("resolves Korean bank interior requests to bank room kinds instead of living fallback", () => {
-    expect(purposeOf("한솔은행 지점")?.id).toBe("bank");
+  it("resolves explicit bank purpose and room kind IDs without free-text keyword guessing", () => {
+    expect(purposeOf("bank")?.id).toBe("bank");
+    expect(purposeOf("은행")?.id).toBe("bank");
+    expect(purposeOf("bk-hall")?.id).toBe("bank");
+    expect(purposeOf("한솔은행 지점")).toBeUndefined();
     const notes: string[] = [];
-    const kind = resolveKind("modern_city", { kind: "한솔은행 지점", purpose: "한솔은행 지점" }, notes, "한솔은행 지점", true);
-    expect(kind).toBe("bk-hall");
+    expect(resolveKind("modern_city", { kind: "bk-hall" }, notes)).toBe("bk-hall");
+    expect(resolveKind("modern_city", { kind: "bk_hall" }, notes)).toBe("bk-hall");
+    expect(notes).toEqual([]);
   });
 
   it("records editable AI structurePlacements across all outdoor and room theme composers", () => {

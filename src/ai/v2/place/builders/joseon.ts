@@ -134,11 +134,11 @@ function target(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): { reuse
   return {};
 }
 
-const DOOR_ROOM_PREFER: Readonly<Record<string, RegExp>> = {
-  "joseon-in-inn-22x16": /jumak|inn/u,
-  "joseon-in-school-16x14": /seodang|seowon/u,
-  "joseon-in-office-17x15": /gwanah|giwa_house_6|giwa_house_5/u,
-  "joseon-in-smith-12x10": /smith/u,
+const DOOR_ROOM_PREFER: Readonly<Record<string, readonly string[]>> = {
+  "joseon-in-inn-22x16": ["jumak", "inn"],
+  "joseon-in-school-16x14": ["seodang", "seowon"],
+  "joseon-in-office-17x15": ["gwanah", "giwa_house_6", "giwa_house_5"],
+  "joseon-in-smith-12x10": ["smith"],
 };
 
 /** 마을·도성 구역(zones)에 대응하는 실내 방을 가져와 어울리는 건물 문과 link_joseon_interior 로 잇는다. */
@@ -156,7 +156,8 @@ function linkJoseonZoneDoors(
     const room = roomFor(zone.kind);
     if (!room) continue;
     const free = doors.filter((d) => !used.has(`${d.door[0]},${d.door[1]}`));
-    const door = free.find((d) => DOOR_ROOM_PREFER[room.id]?.test(d.piece)) ?? free[0];
+    const prefs = DOOR_ROOM_PREFER[room.id];
+    const door = (prefs ? free.find((d) => prefs.some((p) => d.piece.includes(p))) : undefined) ?? free[0];
     if (!door) { warnings.push(`「${zone.purpose ?? zone.kind}」을 이을 건물 문이 남지 않았다`); continue; }
     used.add(`${door.door[0]},${door.door[1]}`);
     const link = run.call("link_joseon_interior", { mapId, door: { x: door.door[0], y: door.door[1] }, place: room.id, name: `${spec.name} · ${zone.purpose?.trim() || room.label}` });

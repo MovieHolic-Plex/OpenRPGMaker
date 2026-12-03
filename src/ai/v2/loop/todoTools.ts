@@ -18,7 +18,7 @@ import { closeBuilderCovered } from "./builderCover";
 import { withActiveToolLockRegion } from "@/editor/tools/types";
 import { isRegistryTool, preCheck } from "./argGuard";
 import { correctionFor, englishFailureLine, englishVerbFailureHead, formatV2Failure, formatV2VerbFailure } from "./failureText";
-import { callInText, formatCall, nextAfterFailure, nextForItem, skeletonFor, strategyAfterRepeat, type NextCall } from "./nextCall";
+import { formatCall, nextAfterFailure, nextForItem, strategyAfterRepeat, type NextCall } from "./nextCall";
 import { isWriteRequest } from "../request/readers";
 
 const text = (value: unknown): PiToolExecResult => ({ content: [{ type: "text", text: typeof value === "string" ? value : JSON.stringify(value) }] });
@@ -35,9 +35,14 @@ function readResult(result: PiToolExecResult | undefined): { text: string; faile
   const first = result?.content.find((c) => c.type === "text") as { text?: string } | undefined;
   const body = first?.text ?? "";
   let failed = false;
-  try { const parsed = JSON.parse(body) as { ok?: unknown; notFailure?: unknown }; failed = parsed?.ok === false && parsed?.notFailure !== true; } catch { failed = /^\s*(실패|거절|Rejected:)|\bok\s*[:=]\s*false\b/u.test(body.slice(0, 200)); }
-  // «아직 짓지 않았다(실패 아님)»(마을 땅 미리보기·굴 입구 되돌림)는 정상 흐름이다 — 항목 실패로 세지 않는다.
-  if (failed && /\(실패 아님\)/u.test(body.slice(0, 300))) failed = false;
+  try {
+    const parsed = JSON.parse(body) as { ok?: unknown; notFailure?: unknown };
+    failed = parsed?.ok === false && parsed?.notFailure !== true;
+  } catch {
+    const head = body.slice(0, 200).trimStart();
+    failed = head.startsWith("실패") || head.startsWith("거절") || head.startsWith("Rejected:");
+  }
+  if (failed && body.slice(0, 300).includes("(실패 아님)")) failed = false;
   return { text: body, failed };
 }
 
@@ -250,31 +255,9 @@ function createTodoTool(env: PiAssistantV2Env, store: TodoStore, state: TodoTool
           const reason = String(p.reason ?? "").trim();
           if (!reason) { result = done(`${op} needs a reason (one line)`, false); break; }
           if (op === "block") {
-            // 거절 글이 대안 동사를 일렀는데 아직 안 써 봤으면 한 번 되돌린다(omo: 막힘은 «어렵다»가 아니라 다른 길이 없을 때만).
             const meta = store.meta.get(item.id) ?? {};
             const lately = state.failures.filter((f) => f.at >= state.callNo - 8);
-            // 되돌림은 이 항목의 거절이 이른 대안만 본다 — 다른 항목에서 난 거절 하나가 뒤따르는 항목들의 막힘을 하나씩 되돌리지 않게. 어느 항목 것인지 모르는 거절은 예전처럼 본다.
-            const recent = lately.filter((f) => f.item === undefined || f.item === item.id).at(-1);
-            const alternatives = recent ? [...verbNames].filter((n) => n !== recent.name && n !== "todo" && new RegExp(`(^|[^a-z_])${n}([^a-z_]|$)`, "u").test(recent.text) && (state.calledAt.get(n) ?? 0) < recent.at) : [];
-            if (alternatives.length && !meta.blockBounced) {
-              meta.blockBounced = true; store.meta.set(item.id, meta);
-              env.emit({ type: "execution_status", name: "v2.todo.block_bounce", ok: false, summary: `할 일 ${item.id} 막힘 되돌림 — ${recent!.name} 거절 글이 이른 ${alternatives.join(", ")} 를 아직 안 씀` });
-              // 되돌릴 때는 «무엇을 부를지»를 채운 호출 하나로 준다(H7 뼈대) — 2026-10-30 ce04 판: 막힘 되돌림이 판당 0.33, 모델은 같은 막힘을 다시 보냈다.
-              // 그 항목의 다음 호출이 대안 동사면 그것, 아니면 첫 대안 동사의 뼈대. 다음 차례 상태 카드가 그 호출을 보인다(H3 강제는 걸지 않는다 — 대안이 여럿이면 다른 대안도 맞다). 두 번째 막힘은 받는다(blockBounced).
-              const fromItem = nextForItem(item, env.ctx.project, verbNames);
-              const alt = alternatives[0]!;
-              // 거절 글이 인자를 다 채운 호출을 줬으면 그것을 그대로(뼈대로 바꾸지 않는다).
-              const given = callInText(recent!.text, alternatives);
-              const call: NextCall = given ?? (fromItem && alternatives.includes(fromItem.verb) ? fromItem
-                : { verb: alt, args: skeletonFor(alt, /\b(map_[\w-]+)/u.exec(`${item.content} ${recent!.text}`)?.[1]), why: `the ${recent!.name} rejection names ${alt}` });
-              const callText = formatCall(call);
-              store.meta.set(item.id, { ...meta, nextCall: { verb: call.verb, text: callText } });
-              result = done(`Not blocked yet — ${englishFailureLine(recent!.text, 220)} That ${recent!.name} rejection points to ${alternatives.join(", ")}, which you have not tried for ${item.id}. Next call: ${callText}. If that also fails, send todo block again with the reason — the second block is accepted.`, false);
-              break;
-            }
-            // 아무 도구도 거절하지 않았는데 막힘으로 닫으면 한 번 되돌린다 — 2026-10-31 asst-parity 사냥꾼 계약 terra: 시작 자리·게시판·단서 집계·일지를
-            // 한 번도 시도하지 않고(또는 성공한 호출 하나 뒤) 6.6분 만에 할 일 7개를 막힘으로 닫았다. 같은 장면을 Opus 는 set_start_position·stamp_object·
-            // 조건 페이지·공통 이벤트로 다 지었다. 두 번째 막힘은 받는다.
+            // 아무 도구도 거절하지 않았는데 막힘으로 닫으면 한 번 되돌린다. 두 번째 막힘은 받는다.
             if (!meta.blockBounced && item.attempts === 0 && !lately.length && isOpen(item.status)) {
               store.meta.set(item.id, { ...meta, blockBounced: true });
               let nc: NextCall | undefined;

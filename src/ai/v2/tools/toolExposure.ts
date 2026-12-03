@@ -250,8 +250,14 @@ const REGION_DIRECT_UP_FRONT: readonly string[] = [
   "list_tileset_references", "read_tileset_reference", "get_database_records", "list_npc_graphics", "inspect", "ask_user",
 ];
 function parseArchetypeRecommendedTools(task: string): string[] {
-  const m = /\(권장 도구:\s*([^)\n]+)\)/u.exec(task);
-  return m ? m[1]!.split(",").map((s) => s.trim()).filter(Boolean) : [];
+  const marker = "(권장 도구:";
+  const start = task.indexOf(marker);
+  if (start < 0) return [];
+  const rest = task.slice(start + marker.length);
+  const end = rest.indexOf(")");
+  const nl = rest.indexOf("\n");
+  if (end < 0 || (nl >= 0 && nl < end)) return [];
+  return rest.slice(0, end).split(",").map((s) => s.trim()).filter(Boolean);
 }
 /** 앞(급한 것)부터 상한 안에 드는 도구 이름 — 안 드는 것은 건너뛰고 필요할 때 싣는다. */
 function withinSmallBudget(ordered: readonly PiToolShape[], maxChars = SMALL_TOOL_CHARS): Set<string> {

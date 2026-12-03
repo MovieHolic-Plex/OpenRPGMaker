@@ -294,7 +294,11 @@ export function shuffledOptions(options: readonly string[], answer: string, seed
 function pickupDoneLines(link: ChainLink): readonly string[] {
   // 사람: 다시 말을 걸면 했던 말을 한 번 더 들려준다(단서를 다시 들을 수 있게) — 표식 줄로 시작하는 다시 읽기 쪽이다.
   if (link.speaker) return link.doneLines?.length ? link.doneLines : link.lines?.length ? [REREAD_PERSON, ...link.lines] : ["…"];
-  const generic = (lines: readonly string[] | undefined) => !lines?.length || lines.every((l) => /^(더는 볼 것이 없다|비어 있다|이미 .+)[.。]?$/u.test(l.trim()));
+  const isDefaultEmpty = (l: string) => {
+    const t = l.trim();
+    return t === "더는 볼 것이 없다" || t === "더는 볼 것이 없다." || t === "비어 있다" || t === "비어 있다.";
+  };
+  const generic = (lines: readonly string[] | undefined) => !lines?.length || lines.every(isDefaultEmpty);
   if (link.reward?.flag && !link.reward.item && generic(link.doneLines) && link.lines?.length) return [REREAD_THING, ...link.lines];
   return link.doneLines ?? ["비어 있다."];
 }
@@ -431,12 +435,6 @@ export function buildPuzzleChain(run: BuildRun, argsIn: ChainArgs): ContentBuild
       if (re.name) endingName = re.name;
       link = { ...link, endingId: link.endingId ?? re.id, reward: { ...link.reward, ending: undefined, lines: link.reward?.lines?.length ? link.reward.lines : epi } };
     }
-    // 번호 고리의 lines 는 입력 전 안내다. 성공 글(풀렸다·맞물린다)을 lines 에 두고 reward.lines 가 비었으면 성공 글로 옮긴다
-    // (2026-11-01 cheap r9 deepseek: 「철컥, 다이얼이 맞물린다」가 번호를 넣기 전에 나왔고, 맞힌 뒤엔 아무 말이 없었다).
-    if (link.code && (link.role === "code" || link.role === "ending") && link.lines?.length && !link.reward?.lines?.length && link.lines.some((l) => /풀렸|풀린다|풀리|열렸|열린다|맞물|떨어진|떨어졌|철컥|딸깍|찰칵|unlock|opens|opened|click/iu.test(l))) {
-      warnings.push(`${index + 1}번 고리(${link.role}): lines 가 성공 글이라 맞혔을 때 나오게 reward.lines 로 옮겼다(lines 는 입력 전 안내)`);
-      link = { ...link, lines: undefined, reward: { ...link.reward, lines: link.lines } };
-    }
     const host = link.sameAs !== undefined ? eventIds[link.sameAs] : undefined;
     if (host) link = { ...link, mapId: host.mapId, eventId: host.eventId, name: undefined, at: undefined };
     const mapId = link.mapId ?? args.mapId;
@@ -473,11 +471,6 @@ export function buildPuzzleChain(run: BuildRun, argsIn: ChainArgs): ContentBuild
       const ev = (args.eventId ? map.events.find((e) => e.id === args.eventId) : undefined) ?? (args.at ? map.events.find((e) => e.x === args.at!.x && e.y === args.at!.y) : undefined) ?? map.events.find((e) => e.name === args.name);
       if (ev && !claimedIds.has(ev.id)) return { ev };
       if (!ev && args.at) return { at: args.at };
-      // 맨 위에도 자리가 없으면: 번호를 받는 고리는 이름에 자물쇠·금고·lock 이 든 쓰지 않은 이벤트가 하나뿐일 때 그것(r8 flash 첫 시도).
-      if (!ev && link.code) {
-        const locks = free.filter((e) => /자물쇠|잠금|금고|비밀번호|키패드|lock|keypad|safe/iu.test(e.name!));
-        if (locks.length === 1) return { ev: locks[0]! };
-      }
       return undefined;
     })();
     if (top?.ev) warnings.push(`${index + 1}번 고리(${link.role}): 자리가 없어 사슬 맨 위에 준 자리 「${top.ev.name}」(${top.ev.id}) 를 썼다`);

@@ -13,7 +13,7 @@ import { Obj, ShipBlocker } from "./shipCheckReads";
 const SKY_ONLY = /^oprn-pano-(night|sky-day(?!-city)|sunset(?!-skyline)|clouds|sea)/u;
 
 export function isSkyOnlyImage(id: string | undefined): boolean {
-  return !!id && SKY_ONLY.test(id) && !/city|skyline/u.test(id);
+  return !!id && SKY_ONLY.test(id) && !id.includes("city") && !id.includes("skyline");
 }
 
 /** 오프닝 장면 하나가 «장소»를 보이는가: 맵 그대로(map-view)·장소 스틸·올린 그림이면 그렇다, 하늘 층·글 장면뿐이면 아니다. */

@@ -27,13 +27,23 @@ export function coveredCell(project: Project, map: GameMap, x: number, y: number
   });
 }
 
-const TOUCH = /touch|auto|parallel/iu;
+const isTouchOrAutoTrigger = (trigger: string): boolean => {
+  const low = trigger.toLowerCase();
+  return low.includes("touch") || low.includes("auto") || low.includes("parallel");
+};
+function hasTransferCommand(node: unknown): boolean {
+  if (Array.isArray(node)) return node.some(hasTransferCommand);
+  if (!node || typeof node !== "object") return false;
+  const r = node as Record<string, unknown>;
+  if (r.kind === "transfer") return true;
+  return Object.values(r).some((v) => v && typeof v === "object" && hasTransferCommand(v));
+}
 const shown = (ev: GameEvent) => (ev.pages ?? []).some((p) => {
   const g = (p.graphic ?? {}) as { transparent?: boolean; sprite?: unknown; appearanceId?: unknown };
   return (g.transparent !== true && Boolean(g.sprite || g.appearanceId)) || Boolean((p as { nearSparkle?: unknown }).nearSparkle);
 });
-const talkable = (ev: GameEvent) => (ev.pages ?? []).length > 0 && (ev.pages ?? []).every((p) => !TOUCH.test(String((typeof p.trigger === "string" ? p.trigger : p.trigger?.kind) ?? "action")))
-  && !/"kind":"transfer"/u.test(JSON.stringify(ev.pages ?? []));
+const talkable = (ev: GameEvent) => (ev.pages ?? []).length > 0 && (ev.pages ?? []).every((p) => !isTouchOrAutoTrigger(String((typeof p.trigger === "string" ? p.trigger : p.trigger?.kind) ?? "action")))
+  && !hasTransferCommand(ev.pages ?? []);
 const oneCell = (ev: GameEvent) => { const r = eventBodyRect(ev); return r.left === r.right && r.top === r.bottom; };
 const count = (a: Uint8Array | undefined) => (a ? a.reduce((n, v) => n + (v ? 1 : 0), 0) : 0);
 
