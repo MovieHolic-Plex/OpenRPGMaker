@@ -1,0 +1,103 @@
+[
+  {
+    "id": "si-f18-ter-cloud-sea-floor",
+    "name": "천공 다진 운해 구름바닥",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "sky-island",
+      "terrain",
+      "cloud",
+      "celeste",
+      "turf"
+    ],
+    "description": "부드럽게 뭉친 셀레스트·아이보리 구름결 위를 걸을 수 있는 다진 운해 바닥 (64x64 심리스)"
+  },
+  {
+    "id": "si-f18-ter-celeste-marble-pave",
+    "name": "천공성 백색 대리석 광장 포석",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "sky-island",
+      "terrain",
+      "marble",
+      "plaza",
+      "flagstone"
+    ],
+    "description": "은은한 셀레스트 광맥이 흐르는 천공성 백색 대리석 광장 포석 바닥 (16px 경계 비정렬 줄눈)"
+  },
+  {
+    "id": "si-f18-ter-aether-meadow",
+    "name": "부유섬 에테르 클로버 초원 잔디",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "sky-island",
+      "terrain",
+      "grass",
+      "meadow",
+      "clover",
+      "aether"
+    ],
+    "description": "에메랄드 세잎클로버와 시안빛 에테르 이슬이 맺힌 부유섬 초원 잔디 바닥"
+  },
+  {
+    "id": "si-f18-ter-wind-wood-deck",
+    "name": "비공정 선착장 풍화 천공삼나무 갑판",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "sky-island",
+      "terrain",
+      "wood",
+      "deck",
+      "airship",
+      "plank"
+    ],
+    "description": "고공 바람에 멋스럽게 풍화된 비공정 선착장 천공삼나무 엇갈림 판재 갑판 바닥"
+  },
+  {
+    "id": "si-f18-ter-sun-ruin-moss",
+    "name": "고대 천공신전 이끼 낀 석회암 유적 바닥",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "sky-island",
+      "terrain",
+      "ruin",
+      "limestone",
+      "moss",
+      "temple"
+    ],
+    "description": "햇살 머금은 고대 천공신전 석회암 판석 줄눈마다 비취색 이끼가 내려앉은 유적 바닥"
+  },
+  {
+    "id": "si-f18-ter-sky-abyss-cloud",
+    "name": "천공 심연 소용돌이 창공 운해",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "passage": "blocked",
+    "tags": [
+      "sky-island",
+      "terrain",
+      "abyss",
+      "cloud-sea",
+      "chasm",
+      "blocked"
+    ],
+    "description": "부유섬 절벽 아래 깊고 푸른 아주르·셀레스트 기류가 소용돌이치는 통행 불가 천공 심연 운해"
+  }
+]

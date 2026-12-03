@@ -138,7 +138,7 @@ function riverColumn(work: Project, mapId: MapId, region: Rect): number | null {
   const water = new Set<number>([
     ...kitDef(work, "bd-river-straight-ns").rows.flatMap((row) => row.tiles),
     ...(tileset?.tileGroups ?? []).filter((group) => group.id === "beodeul:water").flatMap((group) => group.tileIds),
-    ...(tileset?.autotileGroups ?? []).filter((group) => group.id === "beodeul_canal_lake_47").flatMap((group) => group.memberTileIds),
+    ...(tileset?.autotileGroups ?? []).filter((group) => group.id === "beodeul_canal_lake_47" || group.id.startsWith("beodeul_water_") || group.id.startsWith("beodeul_lakeshore_")).flatMap((group) => group.memberTileIds),
   ]);
   const y = region.y + Math.floor(region.height / 2);
   const wet: number[] = [];

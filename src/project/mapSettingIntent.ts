@@ -4,7 +4,8 @@
 //  - 구형 약한 모델용 하드 차단은 두지 않는다 — 사용자가 명시한 이종 건물·소품(예: 현대 거리에 한옥 기와집·버들항 카페)은 언제든 자유롭게 놓을 수 있다.
 //  - 대신 각 맵의 기본 칩셋 시대와 처음 기획 메모(map.note)를 프롬프트와 카탈로그 정렬의 **기본 나침반**으로 삼아,
 //    사용자가 순수 현대 맵을 기획한 뒤 「벤치랑 가로등 놓아 줘」처럼 일반 명사만 말했을 때 중세/판타지 소품으로 빗나가지 않게 유도한다.
-import type { TilesetDef } from "./types";
+import type { Project, TilesetDef } from "./types";
+import { readMap, readTileset } from "./lazyTilesetRead";
 
 export type MapEraGroupId =
   | "modern"
@@ -21,24 +22,27 @@ const MODERN_FAMILY_RE = /^oprn-(?:modern|jp|campus)$/iu;
 const EAST_ASIA_ID_RE = /^(?:joseon_baram|murim_wuxia|sengoku_edo)(?:$|[_-])/iu;
 const EAST_ASIA_FAMILY_RE = /^oprn-(?:joseon|murim|sengoku)$/iu;
 
-const SCIFI_ID_RE = /^(?:sf_station|steampunk_city|wasteland_ruins)(?:$|[_-])/iu;
-const SCIFI_FAMILY_RE = /^oprn-(?:scifi|steampunk|wasteland)$/iu;
+const SCIFI_ID_RE = /^(?:sf_station|steampunk_city|cyberpunk_city|wasteland_ruins)(?:$|[_-])/iu;
+const SCIFI_FAMILY_RE = /^oprn-(?:scifi|steampunk|cyberpunk|wasteland)$/iu;
 
 const MONSTER_ID_RE = /^(?:emerald_)?monster_(?:overworld|town|interior|cave|forest|mountain|gym|center|mart|harbor|ruins|desert|snow|safari|league|lab|ship)(?:$|[_-])/iu;
 const MONSTER_FAMILY_RE = /^oprn-monster/iu;
 
 const EXCLUDED_ID_RE = /^worldmap_|^world_structures_|^easyrpg_chipset_(?:world|ship)|_snapshot$/iu;
-const EXCLUDED_FAMILY_RE = /^worldmap|^reference-snapshot/iu;
+const EXCLUDED_FAMILY_RE = /^worldmap|^reference-snapshot|^uploaded:|^unknown:/iu;
 
 export function tilesetEraGroup(
-  tilesetOrId: Pick<TilesetDef, "id" | "family" | "tileSize"> | string | null | undefined,
+  tilesetOrId: Pick<TilesetDef, "id" | "family" | "tileSize"> & { readonly image?: { readonly type?: string } } | string | null | undefined,
   explicitFamily?: string,
 ): MapEraGroupId | undefined {
   if (!tilesetOrId) return undefined;
   const id = typeof tilesetOrId === "string" ? tilesetOrId : tilesetOrId.id;
   const family = explicitFamily ?? (typeof tilesetOrId === "string" ? "" : (tilesetOrId.family ?? ""));
   const tileSize = typeof tilesetOrId === "string" ? 16 : tilesetOrId.tileSize;
+  const imageType = typeof tilesetOrId === "string" ? undefined : tilesetOrId.image?.type;
   if (!id || tileSize !== 16) return undefined;
+  // 사용자가 직접 업로드한 커스텀 타일셋(family 미지정)은 시대 추론·경고 대상에서 제외한다.
+  if (imageType === "uploaded" && !family) return undefined;
   if (EXCLUDED_ID_RE.test(id) || (family && EXCLUDED_FAMILY_RE.test(family))) return undefined;
   if (MONSTER_ID_RE.test(id) || (family && MONSTER_FAMILY_RE.test(family))) return "monster";
   if (MODERN_ID_RE.test(id) || (family && MODERN_FAMILY_RE.test(family))) return "modern";
@@ -143,4 +147,238 @@ export function eraAffinityRank(params: {
   const noteEras = mentionedEraGroups(params.mapNote);
   if (entryEra && noteEras.has(entryEra)) return 2;
   return 0;
+}
+
+// ---------------------------------------------------------------------------
+// 비차단(에러 없음) 시대상·문화권 기본값 및 소프트 참고 유틸리티
+// ---------------------------------------------------------------------------
+
+export type InteriorStyleBucket =
+  | "medieval-wood"
+  | "joseon-trad"
+  | "sengoku-jp"
+  | "murim-cn"
+  | "modern-city"
+  | "jp-modern"
+  | "modern-campus"
+  | "wizarding"
+  | "steampunk"
+  | "cyberpunk";
+
+const KIT_PREFIX_TO_TILESET: readonly [RegExp, string][] = [
+  [/^(?:kit:joseon_baram\/|jb[-_])/iu, "joseon_baram"],
+  [/^(?:kit:beodeul_city\/|bd[-_])/iu, "beodeul_city"],
+  [/^(?:kit:modern_city\/|mc[-_])/iu, "modern_city"],
+  [/^(?:kit:jp_city\/|jp[-_])/iu, "jp_city"],
+  [/^(?:kit:modern_campus\/|campus[-_])/iu, "modern_campus"],
+  [/^(?:kit:sengoku_edo\/|sg[-_]|se[-_])/iu, "sengoku_edo"],
+  [/^(?:kit:murim_wuxia\/|mr[-_]|mw[-_])/iu, "murim_wuxia"],
+  [/^(?:kit:wizarding_world\/|wz[-_])/iu, "wizarding_world"],
+  [/^(?:kit:steampunk_city\/|sp[-_])/iu, "steampunk_city"],
+  [/^(?:kit:cyberpunk_city\/|cp[-_])/iu, "cyberpunk_city"],
+];
+
+/** 건물/오브젝트 kitId(또는 objectId)에서 원래 소속 칩셋 ID를 추론한다. */
+export function inferKitOriginTilesetId(kitId?: string | null): string | undefined {
+  if (!kitId || !kitId.trim()) return undefined;
+  const trimmed = kitId.trim();
+  const kitMatch = /^kit:([^/]+)\//u.exec(trimmed);
+  if (kitMatch?.[1]) return kitMatch[1];
+  for (const [re, tsId] of KIT_PREFIX_TO_TILESET) {
+    if (re.test(trimmed)) return tsId;
+  }
+  return undefined;
+}
+
+/** 타일셋 ID 또는 킷 원본 ID → 세부 실내/시대 버킷. 커스텀·업로드 타일셋은 undefined. */
+export function interiorStyleBucketOf(
+  project: Pick<Project, "tilesets">,
+  tilesetId?: string | null,
+): InteriorStyleBucket | undefined {
+  if (!tilesetId) return undefined;
+  // 읽기 전용 메타 확인 — draft.tilesets 직접 인덱싱은 매 stamp_object 호출마다
+  // 지연 타일셋 전체를 structuredClone + 커밋 시 jsonEqual 시키므로 readTileset 으로 읽는다.
+  const ts = readTileset(project.tilesets, tilesetId);
+  if (ts?.image?.type === "uploaded" && !ts.family) return undefined;
+  if (/^joseon_baram/iu.test(tilesetId) || ts?.family === "oprn-joseon") return "joseon-trad";
+  if (/^sengoku_edo/iu.test(tilesetId) || ts?.family === "oprn-sengoku") return "sengoku-jp";
+  if (/^murim_wuxia/iu.test(tilesetId) || ts?.family === "oprn-murim") return "murim-cn";
+  if (/^jp_city/iu.test(tilesetId) || ts?.family === "oprn-jp") return "jp-modern";
+  if (/^modern_campus/iu.test(tilesetId) || ts?.family === "oprn-campus") return "modern-campus";
+  if (/^modern_city/iu.test(tilesetId) || ts?.family === "oprn-modern") return "modern-city";
+  if (/^wizarding_world/iu.test(tilesetId) || ts?.family === "oprn-wizard") return "wizarding";
+  if (/^steampunk_city/iu.test(tilesetId) || ts?.family === "oprn-steampunk") return "steampunk";
+  if (/^(?:cyberpunk_city|sf_station)/iu.test(tilesetId) || ts?.family === "oprn-cyberpunk" || ts?.family === "oprn-scifi") return "cyberpunk";
+  const era = tilesetEraGroup(ts ?? tilesetId);
+  if (era === "medieval-fantasy") return "medieval-wood";
+  return undefined;
+}
+
+export interface RecommendedInteriorGuide {
+  readonly bucket: InteriorStyleBucket;
+  readonly label: string;
+  readonly defaultHandTileset: string;
+  readonly allowedBuckets: readonly InteriorStyleBucket[];
+  readonly avoidSummary: string;
+  readonly toolHint: string;
+}
+
+const INTERIOR_GUIDES: Readonly<Record<InteriorStyleBucket, RecommendedInteriorGuide>> = {
+  "medieval-wood": {
+    bucket: "medieval-wood",
+    label: "중세·판타지",
+    defaultHandTileset: "atlas_biome_interior",
+    allowedBuckets: ["medieval-wood", "wizarding"],
+    avoidSummary: "현대(modern_city·jp_city)·일본 다다미(sengoku_edo)·SF",
+    toolHint: "build_hand_interior_room(tileset:\"atlas_biome_interior\") 또는 make_place(type:\"interior\")",
+  },
+  "joseon-trad": {
+    bucket: "joseon-trad",
+    label: "전통 조선(초가·한옥)",
+    defaultHandTileset: "atlas_biome_interior",
+    allowedBuckets: ["joseon-trad", "medieval-wood"],
+    avoidSummary: "현대(modern_city·jp_city)·일본 다다미/쇼지(sengoku_edo)·SF",
+    toolHint: "조선 맵이면 link_joseon_interior(또는 소박한 목조 atlas_biome_interior) — 일본 다다미(sengoku_edo)나 현대 실내(modern_city)는 쓰지 않는다",
+  },
+  "sengoku-jp": {
+    bucket: "sengoku-jp",
+    label: "전국·에도 일본",
+    defaultHandTileset: "sengoku_edo",
+    allowedBuckets: ["sengoku-jp"],
+    avoidSummary: "현대 도시(modern_city)·서양 중세·SF",
+    toolHint: "build_hand_interior_room(tileset:\"sengoku_edo\")",
+  },
+  "murim-cn": {
+    bucket: "murim-cn",
+    label: "무림 강호",
+    defaultHandTileset: "murim_wuxia",
+    allowedBuckets: ["murim-cn", "medieval-wood"],
+    avoidSummary: "현대(modern_city·jp_city)·SF",
+    toolHint: "build_hand_interior_room(tileset:\"murim_wuxia\")",
+  },
+  "modern-city": {
+    bucket: "modern-city",
+    label: "현대 도시",
+    defaultHandTileset: "modern_city",
+    allowedBuckets: ["modern-city", "jp-modern", "modern-campus"],
+    avoidSummary: "중세 목조(atlas_biome_interior)·초가집·전국 다다미",
+    toolHint: "build_hand_interior_room(tileset:\"modern_city\")",
+  },
+  "jp-modern": {
+    bucket: "jp-modern",
+    label: "일본 현대 주택·거리",
+    defaultHandTileset: "jp_city",
+    allowedBuckets: ["jp-modern", "modern-city", "modern-campus"],
+    avoidSummary: "서양 중세(atlas_biome_interior)·SF",
+    toolHint: "build_hand_interior_room(tileset:\"jp_city\")",
+  },
+  "modern-campus": {
+    bucket: "modern-campus",
+    label: "현대 학교·캠퍼스",
+    defaultHandTileset: "modern_campus",
+    allowedBuckets: ["modern-campus", "modern-city", "jp-modern"],
+    avoidSummary: "중세 목조·초가집·SF",
+    toolHint: "build_hand_interior_room(tileset:\"modern_campus\")",
+  },
+  wizarding: {
+    bucket: "wizarding",
+    label: "마법 학교",
+    defaultHandTileset: "wizarding_world",
+    allowedBuckets: ["wizarding", "medieval-wood"],
+    avoidSummary: "현대 오피스(modern_city)·SF",
+    toolHint: "build_hand_interior_room(tileset:\"wizarding_world\")",
+  },
+  steampunk: {
+    bucket: "steampunk",
+    label: "스팀펑크",
+    defaultHandTileset: "steampunk_city",
+    allowedBuckets: ["steampunk", "medieval-wood"],
+    avoidSummary: "현대 편의점·일본 다다미",
+    toolHint: "build_hand_interior_room(tileset:\"steampunk_city\")",
+  },
+  cyberpunk: {
+    bucket: "cyberpunk",
+    label: "사이버펑크·SF",
+    defaultHandTileset: "cyberpunk_city",
+    allowedBuckets: ["cyberpunk", "modern-city"],
+    avoidSummary: "중세 목조·초가집·전통 한옥",
+    toolHint: "build_hand_interior_room(tileset:\"cyberpunk_city\")",
+  },
+};
+
+/** 외부 맵 + 선택된 건물 킷 기준으로 가장 자연스러운 시대·실내 가이드를 결정적으로 계산한다(자연어 정규식 없음). */
+export function resolveRecommendedInteriorGuide(
+  project: Pick<Project, "tilesets">,
+  exteriorTilesetId?: string | null,
+  houseKitIds: readonly (string | null | undefined)[] = [],
+): RecommendedInteriorGuide | undefined {
+  if (exteriorTilesetId) {
+    const extTs = readTileset(project.tilesets, exteriorTilesetId);
+    if (extTs?.image?.type === "uploaded" && !extTs.family) return undefined;
+  }
+  for (const kid of houseKitIds) {
+    const originTs = inferKitOriginTilesetId(kid);
+    const houseBucket = interiorStyleBucketOf(project, originTs);
+    if (houseBucket) return INTERIOR_GUIDES[houseBucket];
+  }
+  const mapBucket = interiorStyleBucketOf(project, exteriorTilesetId);
+  return mapBucket ? INTERIOR_GUIDES[mapBucket] : undefined;
+}
+
+/**
+ * 선택 영역 스냅샷에 넣을 1줄 시대·화풍 기준 안내를 만든다.
+ * 자연어 정규식으로 사용자 의도를 추측하지 않고 맵·건물 메타데이터 사실만 전달해 LLM이 예외·부정·크로스오버를 직접 판단한다.
+ * 커스텀/업로드 타일셋에는 간섭하지 않는다.
+ */
+export function formatEraGuidanceLine(
+  project: Pick<Project, "tilesets" | "maps">,
+  mapId: string,
+  houseKitIds: readonly (string | null | undefined)[] = [],
+): string | null {
+  const map = readMap(project.maps, mapId);
+  if (!map) return null;
+  const guide = resolveRecommendedInteriorGuide(project, map.tilesetId, houseKitIds);
+  if (!guide) return null;
+
+  const mapBucket = interiorStyleBucketOf(project, map.tilesetId);
+  const houseNote = mapBucket && mapBucket !== guide.bucket ? `(선택 건물 기준: ${guide.label})` : "";
+  return `- 시대·화풍 기준: 이 맵은 ${guide.label}(${map.tilesetId})${houseNote} · 기본 실내 툴은 ${guide.toolHint}. 사용자가 다른 시대·문화권 스타일을 직접 명시했다면 사용자 지시를 그대로 따르고, 별도 명시가 없다면 이 시대(${guide.avoidSummary} 혼용 지양)를 지킨다.`;
+}
+
+/**
+ * 비차단(절대 throw 안 함) 실내-외부 시대 불일치 소프트 참고 메모.
+ * 커스텀 타일셋이거나 시대가 어울리면 null 을 반환한다.
+ */
+export function describeEraDriftWarning(
+  project: Pick<Project, "tilesets">,
+  exteriorTilesetId: string | null | undefined,
+  interiorTilesetId: string | null | undefined,
+  houseKitId?: string | null,
+): string | null {
+  const guide = resolveRecommendedInteriorGuide(project, exteriorTilesetId, houseKitId ? [houseKitId] : []);
+  const intBucket = interiorStyleBucketOf(project, interiorTilesetId);
+  if (!guide || !intBucket) return null;
+  if (guide.allowedBuckets.includes(intBucket)) return null;
+  const intLabel = INTERIOR_GUIDES[intBucket].label;
+  return `⚠ 시대 참고: 바깥 건물/맵은 ${guide.label}(${houseKitId || exteriorTilesetId})인데 실내 칩셋은 ${intLabel}(${interiorTilesetId})입니다. 사용자가 의도한 크로스오버·반전 연출이라면 그대로 두고, 의도하지 않았다면 ${guide.toolHint} 로 시대를 맞추세요.`;
+}
+
+/**
+ * 비차단(절대 throw 안 함) 맵-오브젝트 시대 불일치 소프트 참고 메모.
+ */
+export function describeObjectEraDriftWarning(
+  project: Pick<Project, "tilesets">,
+  mapTilesetId: string | null | undefined,
+  objectTilesetId: string | null | undefined,
+  objectName: string,
+): string | null {
+  const mapBucket = interiorStyleBucketOf(project, mapTilesetId);
+  const objBucket = interiorStyleBucketOf(project, objectTilesetId);
+  if (!mapBucket || !objBucket) return null;
+  const mapGuide = INTERIOR_GUIDES[mapBucket];
+  if (mapGuide.allowedBuckets.includes(objBucket)) return null;
+  // 전통 초가/한옥을 중세 판타지 마을에 놓는 경우는 흔한 자연 교체라 과도한 경고를 피한다(현대·SF·일본 다다미 혼용만 짚는다).
+  if (mapBucket === "medieval-wood" && objBucket === "joseon-trad") return null;
+  const objLabel = INTERIOR_GUIDES[objBucket].label;
+  return `⚠ 시대 참고: 이 맵은 ${mapGuide.label}(${mapTilesetId})인데 배치한 「${objectName}」은(는) ${objLabel}(${objectTilesetId}) 계열입니다. 사용자가 명시한 타 시대 연출이 아니라면 같은 시대 오브젝트로 교체를 권장합니다.`;
 }

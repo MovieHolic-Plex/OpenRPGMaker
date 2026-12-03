@@ -20,6 +20,27 @@
         3
       ],
       "sha256": "b091516d25d579b1ebcec5d8a54728e6f30c7241a9c98417acae328024fd67e7"
+    },
+    {
+      "sheet": 2,
+      "id": "oprn-boss-charset-fantasy1",
+      "textureKey": "tex_oprn_boss_charset_fantasy1",
+      "fileName": "FantasyBoss1.png",
+      "path": "assets/generated/boss-charsets/FantasyBoss1.png",
+      "cellWidth": 48,
+      "cellHeight": 48,
+      "footprint": {
+        "width": 3,
+        "height": 3
+      },
+      "passRows": 2,
+      "occupiedSlots": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sha256": "22113ed8e8ad9fcf86762d69743b142813c19d24563675f987601da4ac289a6d"
     }
   ],
   "characters": [
@@ -44,6 +65,7 @@
         "거대보스",
         "3x3보스",
         "archlich",
+        "lich overlord",
         "lich"
       ],
       "sheet": 1,
@@ -70,7 +92,10 @@
         "언데드 보스",
         "거대보스",
         "3x3보스",
-        "bone dragon"
+        "bone dragon",
+        "skeleton dragon",
+        "undead dragon",
+        "dracolich"
       ],
       "sheet": 1,
       "index": 1
@@ -97,7 +122,10 @@
         "언데드 보스",
         "거대보스",
         "3x3보스",
-        "abomination"
+        "abomination",
+        "flesh abomination",
+        "corpse giant",
+        "stitched giant"
       ],
       "sheet": 1,
       "index": 2
@@ -124,9 +152,114 @@
         "거대보스",
         "3x3보스",
         "death knight",
+        "death lord",
+        "dread deathlord",
         "deathlord"
       ],
       "sheet": 1,
+      "index": 3
+    },
+    {
+      "id": "boss_ancient_red_dragon",
+      "name": "고대 화염 드래곤",
+      "desc": "3×3 거대 보스(48×48) — 진홍 비늘 날개와 황금 쌍뿔, 용암 불꽃이 이글거리는 황금 흉곽과 거대 발톱을 지닌 태고의 화룡 군주",
+      "genre": "fantasy",
+      "role": "거대 판타지 보스 · 화룡왕",
+      "tags": [
+        "고대 화염 드래곤",
+        "화룡왕",
+        "적룡왕",
+        "고대 적룡",
+        "드래곤 로드",
+        "화염 드래곤",
+        "드래곤 보스",
+        "보스",
+        "거대 보스",
+        "판타지 보스",
+        "거대보스",
+        "3x3보스",
+        "ancient red dragon",
+        "elder dragon",
+        "dragon lord"
+      ],
+      "sheet": 2,
+      "index": 0
+    },
+    {
+      "id": "boss_colossal_rune_titan",
+      "name": "태고의 룬 거신병",
+      "desc": "3×3 거대 보스(48×48) — 청동 뿔투구와 화강암 중장갑 견갑, 푸른 마력 원자로 흉부와 대지 분쇄 건틀릿을 지닌 고대 마도 거신",
+      "genre": "fantasy",
+      "role": "거대 판타지 보스 · 마도 타이탄",
+      "tags": [
+        "태고의 룬 거신병",
+        "룬 거신병",
+        "룬 타이탄",
+        "마도 거신",
+        "고대 거신병",
+        "타이탄",
+        "거신병",
+        "보스",
+        "거대 보스",
+        "판타지 보스",
+        "거대보스",
+        "3x3보스",
+        "colossal rune titan",
+        "rune titan",
+        "ancient colossus"
+      ],
+      "sheet": 2,
+      "index": 1
+    },
+    {
+      "id": "boss_abyssal_demon_archfiend",
+      "name": "심연의 대마왕",
+      "desc": "3×3 거대 보스(48×48) — 황금 대뿔과 네 장의 마익, 진홍 왕실 망토와 지옥불 대검·마염 오브를 휘두르는 심연의 아크데몬 군주",
+      "genre": "fantasy",
+      "role": "거대 판타지 보스 · 아크데몬",
+      "tags": [
+        "심연의 대마왕",
+        "대마왕",
+        "아크데몬",
+        "아크핀드",
+        "지옥 대군주",
+        "마왕 보스",
+        "보스",
+        "거대 보스",
+        "판타지 보스",
+        "거대보스",
+        "3x3보스",
+        "abyssal demon archfiend",
+        "demon overlord",
+        "archdemon",
+        "archfiend"
+      ],
+      "sheet": 2,
+      "index": 2
+    },
+    {
+      "id": "boss_hydra_behemoth",
+      "name": "삼두 마수 히드라",
+      "desc": "3×3 거대 보스(48×48) — 보라 독 지느러미가 돋친 세 개의 포효하는 독룡 머리와 에메랄드 중갑 몸통을 지닌 태고의 삼두 괴수",
+      "genre": "fantasy",
+      "role": "거대 판타지 보스 · 삼두 괴수",
+      "tags": [
+        "삼두 마수 히드라",
+        "태고 히드라",
+        "고대 히드라",
+        "거대 히드라",
+        "심연 히드라",
+        "히드라 보스",
+        "보스",
+        "거대 보스",
+        "판타지 보스",
+        "거대보스",
+        "3x3보스",
+        "three headed hydra",
+        "hydra behemoth",
+        "elder hydra"
+      ],
+      "sheet": 2,
       "index": 3
     }
   ]

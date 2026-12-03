@@ -11,8 +11,8 @@ import { getOhMyPiProvider } from "../../src/ai/ohMyPiProviders.ts";
 import { DEFAULT_IMAGE_PROVIDER_ID } from "../../src/ai/imageModelCatalog.ts";
 import type { PiAgentDoneEvent, PiAgentRequest } from "../../src/ai/piAgent/protocol.ts";
 import { buildV2SystemPrompt } from "../../src/ai/v2/prompt/systemPrompt.ts";
-import { vqaShotPlan, type VqaShot } from "../../src/ai/v2/judge/vqa.ts";
-import type { PiAssistantV2Env } from "../../src/ai/v2/shared/env.ts";
+import { changedVisualMapIds, vqaShotPlan, type VqaShot, type VqaShotPlanOptions } from "../../src/ai/v2/judge/vqa.ts";
+import { runBaseOf, type PiAssistantV2Env } from "../../src/ai/v2/shared/env.ts";
 import { createV2Turn } from "../../src/ai/v2/turn/turn.ts";
 import { cardHeadings, emitV2Flow } from "../../src/ai/v2/turn/flowLog.ts";
 
@@ -28,10 +28,10 @@ function litMapImage(dataUrl: string, map: GameMap, project: Project): { image: 
   } catch { return undefined; }
 }
 
-async function captureVqaShots(env: PiAssistantV2Env): Promise<{ shots: VqaShot[]; failed: string[] }> {
-  const changed = new Set(Object.keys(env.ctx.project.maps).filter((id) => env.request.project.maps[id] !== env.ctx.project.maps[id]));
+async function captureVqaShots(env: PiAssistantV2Env, options?: VqaShotPlanOptions): Promise<{ shots: VqaShot[]; failed: string[] }> {
+  const changed = options?.changedMapIds ?? changedVisualMapIds(runBaseOf(env), env.ctx.project);
   const shots: VqaShot[] = [], failed: string[] = [];
-  for (const item of vqaShotPlan(env.ctx.project, changed)) {
+  for (const item of vqaShotPlan(env.ctx.project, changed, options)) {
     try {
       let image: string | undefined;
       let where = item.where;

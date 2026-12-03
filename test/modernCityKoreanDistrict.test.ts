@@ -288,14 +288,14 @@ describe("한국 도시 지구 구성기", () => {
     expect(eupVeh.size).toBeGreaterThanOrEqual(4);
   });
 
-  it("한국 지역 전용 실내 13종이 모두 비사각형으로 지어지고 거리 건물 문과 양방향 연결된다", () => {
+  it("한국 지역 전용 실내 14종이 모두 비사각형으로 지어지고 거리 건물 문과 양방향 연결된다", () => {
     const built = street(fresh(), "eupnae-link", { seed: 1, district: "eupnae" });
     expect(built.res.ok, built.res.summary).toBe(true);
     let project = built.project;
     const krRegionalPrograms = [
       "mc_kr_nonghyup", "mc_kr_guncheong", "mc_kr_yeogwan", "mc_kr_dabang", "mc_kr_gukbap",
       "mc_kr_seedshop", "mc_kr_barber", "mc_kr_fishmarket", "mc_kr_hoehouse", "mc_kr_driedfish",
-      "mc_kr_oceancafe", "mc_kr_ferryterm", "mc_kr_hillhouse",
+      "mc_kr_oceancafe", "mc_kr_ferryterm", "mc_kr_hillhouse", "mc_kr_drivingschool",
     ] as const;
     const interiorIds: string[] = [];
     for (const prog of krRegionalPrograms) {
@@ -386,6 +386,74 @@ describe("한국 도시 지구 구성기", () => {
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
+  });
+
+  it("특수 복합 부지: 버스터미널 뒤편·측면 박차장에 대기버스들이 들어서고 학교 운동장·운전학원 코스가 조성된다", () => {
+    // 1) 지방 읍내: 버스터미널 복합 부지(뒤편·측면 3×5 정면 대기버스 + 측면 버스 최소 3대 이상)
+    const eup = composeModernCityStreet({ width: W, height: H, seed: 1, district: { korean: true, kind: "eupnae" } }, pal);
+    const term = eup.buildings.find((b) => b.kind === "kr-terminal");
+    expect(term, "읍내 버스터미널 본관").toBeTruthy();
+    expect(eup.notes.some((n) => n.startsWith("bus terminal compound"))).toBe(true);
+    const busProps = eup.props.filter((p) =>
+      p.kit.startsWith("mc-prop-kr-bus-nose-") ||
+      p.kit.startsWith("mc-prop-kr-bus-back-") ||
+      p.kit.startsWith("mc-prop-kr-intercity-bus-") ||
+      p.kit.startsWith("mc-prop-kr-express-bus-") ||
+      p.kit === "mc-prop-kr-city-bus-blue-r" ||
+      p.kit === "mc-prop-kr-maeul-bus-r",
+    );
+    expect(busProps.length, "터미널 대기·박차 버스 대수").toBeGreaterThanOrEqual(3);
+    expect(busProps.some((p) => (p.kit.startsWith("mc-prop-kr-bus-nose-") || p.kit.startsWith("mc-prop-kr-bus-back-")) && p.y <= term!.rect.y), "터미널 뒤편 남·북향 대기버스").toBe(true);
+    expect(busProps.some((p) => p.kit.startsWith("mc-prop-kr-bus-back-")), "터미널 북향 후면 대기버스").toBe(true);
+    expect(busProps.some((p) => p.kit === "mc-prop-kr-express-bus-r" || p.kit.startsWith("mc-prop-kr-intercity-bus-3d-")), "터미널 3/4 동·서향 대형 버스").toBe(true);
+
+    // 2) 빌라촌/단지: 학교 캠퍼스(북측 교사동 + 마사토 운동장 + 축구골대 + 열린 교문 보행 연결)
+    const villa = street(fresh(), "school-campus", { seed: 1, district: "villa-town" });
+    expect(villa.res.ok, villa.res.summary).toBe(true);
+    const villaComp = composeModernCityStreet({ width: W, height: H, seed: 1, district: { korean: true, kind: "villa-town" } }, pal);
+    const sch = villaComp.buildings.find((b) => b.kind === "kr-elementary" || b.kind === "school");
+    expect(sch, "학교 교사동").toBeTruthy();
+    expect(villaComp.notes.some((n) => n.startsWith("school campus"))).toBe(true);
+    expect(villaComp.props.some((p) => p.kit === "mc-prop-kr-soccer-goal-l")).toBe(true);
+    expect(villaComp.props.some((p) => p.kit === "mc-prop-kr-school-gate")).toBe(true);
+    const schAcc = sch!.access[0]!;
+    expect(isPassable(villa.project, villa.map, schAcc.x, schAcc.y), "교사동 현관 앞 보행 가능").toBe(true);
+
+    // 3) 운전면허교습소 명시 요청: 본관 + 장내기능 검정선 코스 + 기능교육 교습차 배치
+    const drv = composeModernCityStreet({ width: W, height: H, seed: 2, district: { korean: true, kind: "eupnae", wish: ["운전면허교습소"] } }, pal);
+    const acad = drv.buildings.find((b) => b.kind === "kr-drivingschool");
+    expect(acad, "자동차운전전문학원 본관").toBeTruthy();
+    expect(drv.notes.some((n) => n.startsWith("driving academy compound"))).toBe(true);
+    expect(drv.props.some((p) => p.kit === "mc-prop-kr-edu-car-r" || p.kit === "mc-prop-kr-edu-car-nose")).toBe(true);
+    const tparkTiles = new Set<number>(pal.kit("mc-prop-kr-course-tpark")!.rows.flatMap((row) => row.tiles.filter((t) => t >= 0)));
+    expect(drv.lower.some((t) => tparkTiles.has(t)), "장내기능 직각주차 코스 바닥 타일").toBe(true);
+    for (const cid of [
+      "mc-prop-kr-course-corner-nw",
+      "mc-prop-kr-course-corner-ne",
+      "mc-prop-kr-course-corner-sw",
+      "mc-prop-kr-course-corner-se",
+      "mc-prop-kr-course-start-v",
+      "mc-prop-kr-course-scurve",
+    ] as const) {
+      const kitTiles = new Set<number>(pal.kit(cid)!.rows.flatMap((row) => row.tiles.filter((t) => t >= 0)));
+      expect(drv.lower.some((t) => kitTiles.has(t)), `장내기능 순환 코스 바닥 ${cid}`).toBe(true);
+    }
+    const wireTiles = new Set<number>(pal.kit("mc-prop-kr-wire-span")!.rows.flatMap((row) => (row.upperTiles ?? []).filter((t) => t >= 0)));
+    const drvNote = drv.notes.find((n) => n.startsWith("driving academy compound "))!;
+    const mDrv = /\((\d+),(\d+)\)\.\.\((\d+),(\d+)\)/.exec(drvNote)!;
+    const [dx0, dy0, dx1, dy1] = [Number(mDrv[1]), Number(mDrv[2]), Number(mDrv[3]), Number(mDrv[4])];
+    for (let cy = dy0; cy <= dy1; cy++) {
+      for (let cx = dx0; cx <= dx1; cx++) {
+        expect(wireTiles.has(drv.upper[cy * W + cx]!), `운전학원 부지 위 전선 침범 금지 (${cx},${cy})`).toBe(false);
+        expect(wireTiles.has(drv.upper2[cy * W + cx]!), `운전학원 부지 위 전선 침범 금지 upper2 (${cx},${cy})`).toBe(false);
+      }
+    }
+    // 영문 별칭 "drivingschool" 및 shops 요청 시 좁은 잔여 칸에 단건 건물로 소진되지 않고 순환 코스 복합 부지로 조성되는지 검증
+    const drvEn = street(fresh(), "drv-en", { seed: 2, district: "eupnae", shops: ["drivingschool"] });
+    expect(drvEn.res.ok, drvEn.res.summary).toBe(true);
+    const drvEnData = drvEn.res.data as { buildings: { kind: string }[] };
+    expect(drvEnData.buildings.some((b) => b.kind === "kr-drivingschool"), "영문 drivingschool 별칭 매핑").toBe(true);
+    expect(drvEn.res.summary, "shops 요청도 장내기능 복합 부지로 조성").toContain("driving academy compound");
   });
 
   // 한국 건물 키트(mc-bld-kr-*) 단건 픽스처 — 기본 시트의 한국 키트를 비우고 지정한 여덟 키트만 복제해 급·제자리·옥상 규칙만 따로 잰다.

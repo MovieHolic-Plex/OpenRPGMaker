@@ -111,8 +111,8 @@ export function markPriorTurns(log: HTMLElement): void {
     body.append(node);
   }
 
-  // 맵별 대기열에서 아직 돌거나 기다리는 실행 카드(aiMapRunCard)는 다음 요청을 보냈다고 접지 않는다 — 진행이 보여야 한다.
-  const liveRun = '.ai-map-run-card[data-state="running"], .ai-map-run-card[data-state="waiting"]';
+  // 맵별 대기열 실행 카드나 리드 위임 워커 행이 아직 돌거나 기다리는 중이면 다음 요청을 보냈다고 접지 않는다.
+  const liveRun = '.ai-map-run-card[data-state="running"], .ai-map-run-card[data-state="waiting"], .ai-status-lead-card[data-state="running"], .ai-status-lead-card[data-state="waiting"]';
   const keepOpen = toWrap.some((node) => node.matches?.(liveRun) || node.querySelector?.(liveRun));
   const group = el("div", {
     class: keepOpen ? "ai-turn-group is-prior-turn" : "ai-turn-group is-prior-turn is-collapsed",
@@ -329,6 +329,12 @@ export function createConversationLogHost(options: {
         body.classList.add("ai-run-recap");
         body.dataset.testid = "ai-run-recap";
       }
+      return;
+    }
+    if (entry.kind === "status" && /^\[(완료|실패|취소됨|검토 대기)\]\s/u.test(entry.text)) {
+      closeToolActivity();
+      const body = appendBubble("system", entry.text, entry.at);
+      body.dataset.testid = "ai-lead-worker-report-restored";
       return;
     }
     if (entry.kind === "tool") {

@@ -1,0 +1,18 @@
+Use case: side-view JRPG battle background (battleback), one image, 16:9 landscape.
+
+Depict this original location: "영혼 성소 창공 꽃언덕" (outdoor), seen from the side at eye level.
+
+Place words: "hilltop sanctuary", "white-jade rotunda", "ruined marble arches", "radiant blue sky", "blue and white meadow".
+
+Time and light: daytime, evenly lit.
+
+Composition: Closer view of the most characteristic back wall, symmetrical and centered. The back wall or horizon and the place's distinctive objects stay in the UPPER HALF. The LOWER 45% is open, flat, uncluttered floor or ground where battle characters will stand: no furniture, props, holes or strong patterns there.
+
+Floor and ground are matte: no glossy reflections, no mirror-like highlights, no soft gradients on the floor.
+
+Style: 16-bit pixel art with large clear pixels, limited palette of about 24 colors, crisp hard pixel edges, no anti-aliasing, no soft gradients, no dithering noise, no photo texture.
+
+Forbidden: NO characters, people, silhouettes, animals or monsters. NO text, letters, numbers, readable signs, logos, UI, frame, border or watermark.
+
+Extra direction: Frame the scene at eye level from a broad hilltop shelf. Put a white-jade gazebo rotunda and broken marble arches on the distant ridge under clear radiant blue; make the carved forms legible through jade-blue shadows. Put small white flower clusters along the ridge near 46% height. The lower 45% is a calm flat meadow floor in muted sky-blue and off-white masses with very few low-contrast edges and no individual foreground flowers. Retain saturated sky-blue and blue-gray shadow masses rather than bleaching the whole frame.
+Crisp 16-bit 2D JRPG side-view pixel-art battle background (320x180 grid aesthetic), ZERO characters, ZERO creatures, ZERO text/UI, clean uncluttered ground plane in bottom 45% for battlers to stand on.

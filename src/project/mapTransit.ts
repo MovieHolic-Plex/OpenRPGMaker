@@ -42,6 +42,25 @@ export interface MapTransitStop {
   departSwitch?: string;
 }
 
+export interface MapTransitSignal {
+  /** 확장된 칸 경로(`expandTransitPath`)의 정지선 칸 번호(머리가 여기에 멈춘다). */
+  index: number;
+  /** 초록불이 들어오는 축 — `transitSignalAxis(clockSec) === axis` 일 때 통과. */
+  axis: "ew" | "ns";
+  /** 횡단보도 칸(사람이 여기 서 있으면 초록불이어도 정지선에서 기다린다). */
+  crossCells?: TransitPoint[];
+}
+
+export interface MapTransitSlowZone {
+  /** 확장된 칸 경로의 감속 구간 시작·끝 칸 번호. */
+  from: number;
+  to: number;
+  /** 순항 속도 배율(0.25~1, 예: 과속방지턱 0.45, 어린이보호구역 0.65). */
+  speedMul: number;
+  /** true 면 통과 시 차체 서스펜션 바운스 연출을 준다(과속방지턱). */
+  bump?: boolean;
+}
+
 export interface MapTransitRoute {
   id: string;
   name?: string;
@@ -59,6 +78,10 @@ export interface MapTransitRoute {
   /** 칸/초. 기본 road 4·bus 3·tram 2.5·train 5·subway 5. */
   speed?: number;
   stops?: MapTransitStop[];
+  /** 단독 횡단보도·T자 교차로 등 남북 교차 노선이 없는 구간의 신호등 정지선. */
+  signals?: MapTransitSignal[];
+  /** 과속방지턱·어린이보호구역 등 감속 구간. */
+  slowZones?: MapTransitSlowZone[];
   /** 차선 가운데 맞춤(칸, 0~0.99) — 동서 구간은 아래로(ew), 남북 구간은 오른쪽으로(ns) 몸을 민다. 기본 0. */
   laneShift?: { ew?: number; ns?: number };
   /** false 면 이 노선을 끈다. 기본 true. */
@@ -170,6 +193,8 @@ export interface NormalizedTransitRoute {
   headwaySec: number;
   speed: number;
   stops: Array<{ index: number; waitSec: number; name?: string; board?: MapTransitStop["board"]; departSwitch?: string }>;
+  signals: Array<{ index: number; axis: "ew" | "ns"; crossCells: TransitPoint[] }>;
+  slowZones: Array<{ from: number; to: number; speedMul: number; bump: boolean }>;
   callSwitch?: string;
   /** 차선 가운데 맞춤(칸) — 동서 구간 y·남북 구간 x 에 더한다. */
   laneShift: { ew: number; ns: number };
@@ -300,9 +325,26 @@ export function normalizeMapTransit(transit: MapTransit | undefined | null, mapS
       .filter((s) => s && Number.isFinite(s.index) && s.index >= 0 && s.index < cells.length)
       .map((s) => ({ index: Math.round(s.index), waitSec: clampNumber(s.waitSec, 0, 120, DEFAULT_WAIT[kind]), ...(s.name ? { name: String(s.name) } : {}), ...(s.board ? { board: s.board } : {}), ...(s.departSwitch ? { departSwitch: String(s.departSwitch) } : {}) }))
       .sort((a, b) => a.index - b.index);
+    const signals = (Array.isArray(raw.signals) ? raw.signals : [])
+      .filter((s) => s && Number.isFinite(s.index) && s.index >= 0 && s.index < cells.length && (s.axis === "ew" || s.axis === "ns"))
+      .map((s) => ({
+        index: Math.round(s.index),
+        axis: s.axis,
+        crossCells: Array.isArray(s.crossCells) ? s.crossCells.filter((c) => c && Number.isFinite(c.x) && Number.isFinite(c.y)).map((c) => ({ x: Math.round(c.x), y: Math.round(c.y) })) : [],
+      }))
+      .sort((a, b) => a.index - b.index);
+    const slowZones = (Array.isArray(raw.slowZones) ? raw.slowZones : [])
+      .filter((z) => z && Number.isFinite(z.from) && Number.isFinite(z.to))
+      .map((z) => ({
+        from: Math.min(Math.round(z.from), Math.round(z.to)),
+        to: Math.max(Math.round(z.from), Math.round(z.to)),
+        speedMul: clampNumber(z.speedMul, 0.25, 1, 0.55),
+        bump: z.bump === true,
+      }))
+      .sort((a, b) => a.from - b.from);
     const shiftOf = (v: unknown): number => clampNumber(v, 0, 0.99, 0);
     const laneShift = { ew: shiftOf(raw.laneShift?.ew), ns: shiftOf(raw.laneShift?.ns) };
-    routes.push({ id, name: raw.name ? String(raw.name) : id, kind, loop, cells, vehicles, count, headwaySec, speed, stops, laneShift, ...(raw.callSwitch ? { callSwitch: String(raw.callSwitch) } : {}) });
+    routes.push({ id, name: raw.name ? String(raw.name) : id, kind, loop, cells, vehicles, count, headwaySec, speed, stops, signals, slowZones, laneShift, ...(raw.callSwitch ? { callSwitch: String(raw.callSwitch) } : {}) });
   }
   return { routes, problems };
 }
@@ -323,6 +365,24 @@ export interface TransitVehicleState {
   def: TransitVehicleDef;
   /** 머리가 있는 경로 칸 번호(실수). 열린 노선은 끝을 넘어 몸이 다 빠질 때까지 커진다. */
   pos: number;
+  /** 직전 시뮬레이션 틱의 위치 — 렌더러가 60Hz/120Hz 서브프레임 보간에 쓴다. */
+  prevPos?: number;
+  /** 현재 주행 속도(칸/초) — 부드러운 가속·감속에 쓴다. */
+  vel?: number;
+  /** 차량 개별 순항 속도 배율(차종·개체별 자연스러운 편차). */
+  cruiseMul?: number;
+  /** 시뮬레이션이 판정한 실제 제동·정차 상태(브레이크등 점등 기준). */
+  braking?: boolean;
+  /** 완전히 멈춰 있는가(바퀴 회전·정차 판정). */
+  stopped?: boolean;
+  /** 주인공/행인 때문에 멈췄는가(경적/양보 연출 트리거). */
+  yieldedToPlayer?: boolean;
+  /** 과속방지턱 통과 바운스 잔여 시간(초). */
+  bumpSec?: number;
+  /** 마지막으로 밟은 방지턱 구간 인덱스(중복 트리거 방지). */
+  lastBumpZone?: number;
+  /** 정차 후 재출발 반응 지연(초) — 앞차가 출발할 때 자연스러운 시차. */
+  launchDelay?: number;
   /** 정류장에서 남은 대기(초). 0 이면 달린다. */
   wait: number;
   /** 지금 서 있는 정류장(대기 중일 때만). */
@@ -339,6 +399,8 @@ export interface TransitSim {
   routes: NormalizedTransitRoute[];
   vehicles: TransitVehicleState[];
   spawnClock: number[];
+  /** 노선별 다음 차량 스폰까지의 지터 적용 간격(초). */
+  nextHeadway?: number[];
   nextDef: number[];
   nextKey: number;
   clockSec: number;
@@ -348,6 +410,8 @@ export interface TransitSim {
 
 export interface TransitJunctionPass {
   box: number; entryDir: TransitDir; swept: Set<string>;
+  /** 정지선(상자 앞 STOP_LINE_GAP 칸)에 머리가 닿는 경로 위치(감속 예측용). */
+  stopPos?: number;
   /** 이 노선이 상자를 지나며 밟는 건널목 구역 — 앞 정지선부터 상자 건너 STOP_LINE_GAP 칸까지 몸이 지나는 칸(처음 쓸 때 만든다). */
   crossZone?: Set<string>;
 }
@@ -371,6 +435,10 @@ export interface TransitPose {
   dir: TransitDir;
   /** 교차로 90° 회전 직전·회전 중 깜빡이는 방향지시등(직진 중이면 null). */
   blinker?: "left" | "right" | null;
+  /** 90° 회전 진행률(0~1). 직진 중이면 undefined. */
+  turnProgress?: number;
+  /** 90° 회전 방향(+1 = 시계 방향/우회전, -1 = 반시계/좌회전). */
+  turnSign?: -1 | 1;
   /** 그림·막힘 사각(칸, 실수). */
   rect: { x: number; y: number; w: number; h: number };
   open: boolean;
@@ -438,7 +506,7 @@ function straightBodyCenter(head: TransitPoint, dir: TransitDir, length: number,
  * 몸 가운데·몸 방향. 꺾임 칸 c 를 머리가 지난 뒤 몸 길이 L 만큼(c ≤ pos < c+L) 몸 가운데가 들어오던 차선 중심선에서
  * 나가는 차선 중심선으로 사분원을 그리며 옮겨 간다(가운데 피벗). 몸 방향은 반쯤 돌았을 때 바뀐다 — 크기는 L×2 ↔ 2×L 그대로.
  */
-export function transitBodyAt(route: Pick<NormalizedTransitRoute, "cells" | "loop" | "laneShift">, pos: number, length: number): { center: TransitPoint; dir: TransitDir } {
+export function transitBodyAt(route: Pick<NormalizedTransitRoute, "cells" | "loop" | "laneShift">, pos: number, length: number): { center: TransitPoint; dir: TransitDir; turnProgress?: number; turnSign?: -1 | 1 } {
   const { cells, loop } = route;
   const n = cells.length;
   const shift = route.laneShift ?? { ew: 0, ns: 0 };
@@ -450,7 +518,7 @@ export function transitBodyAt(route: Pick<NormalizedTransitRoute, "cells" | "loo
       const ci = ((c % n) + n) % n;
       const u = transitDirAt(cells, (ci - 1 + n) % n, loop), w = transitDirAt(cells, ci, loop);
       if (u === w || isHorizontal(u) === isHorizontal(w)) continue;
-      const t = (p - c) / length;
+      const t = Math.max(0, Math.min(1, (p - c) / length));
       const corner = cells[ci]!;
       const p0 = straightBodyCenter(corner, u, length, shift);
       const wv = DIR_VEC[w], uv = DIR_VEC[u];
@@ -458,9 +526,16 @@ export function transitBodyAt(route: Pick<NormalizedTransitRoute, "cells" | "loo
       const du = (p1.x - p0.x) * uv.x + (p1.y - p0.y) * uv.y;
       const dw = (p1.x - p0.x) * wv.x + (p1.y - p0.y) * wv.y;
       const a = Math.sin((t * Math.PI) / 2), b = 1 - Math.cos((t * Math.PI) / 2);
+      const isLeft =
+        (u === "right" && w === "up") ||
+        (u === "up" && w === "left") ||
+        (u === "left" && w === "down") ||
+        (u === "down" && w === "right");
       return {
         center: { x: p0.x + uv.x * du * a + wv.x * dw * b, y: p0.y + uv.y * du * a + wv.y * dw * b },
         dir: t < 0.5 ? u : w,
+        turnProgress: t,
+        turnSign: isLeft ? -1 : 1,
       };
     }
   }
@@ -469,18 +544,33 @@ export function transitBodyAt(route: Pick<NormalizedTransitRoute, "cells" | "loo
 }
 
 /** 몸 사각(칸, 실수)과 몸 방향 — 길이 L 은 동서 L×2, 남북 2×L. */
-function transitBodyRect(route: Pick<NormalizedTransitRoute, "cells" | "loop" | "laneShift">, pos: number, length: number): { rect: TransitPose["rect"]; dir: TransitDir } {
+function transitBodyRect(route: Pick<NormalizedTransitRoute, "cells" | "loop" | "laneShift">, pos: number, length: number): { rect: TransitPose["rect"]; dir: TransitDir; turnProgress?: number; turnSign?: -1 | 1 } {
   const body = transitBodyAt(route, pos, length);
   const w = isHorizontal(body.dir) ? length : 2, h = isHorizontal(body.dir) ? 2 : length;
-  return { rect: { x: body.center.x - w / 2, y: body.center.y - h / 2, w, h }, dir: body.dir };
+  return { rect: { x: body.center.x - w / 2, y: body.center.y - h / 2, w, h }, dir: body.dir, ...(body.turnProgress !== undefined ? { turnProgress: body.turnProgress, turnSign: body.turnSign } : {}) };
+}
+
+/** 60Hz/120Hz 서브프레임 보간 위치 — 고리 노선의 끝→처음 래핑을 안전하게 처리한다. */
+export function transitInterpolatedPos(route: Pick<NormalizedTransitRoute, "cells" | "loop">, prevPos: number, pos: number, alpha: number): number {
+  const t = Math.max(0, Math.min(1, alpha));
+  if (route.loop && pos < prevPos - route.cells.length / 2) {
+    const n = route.cells.length;
+    const w = prevPos + (pos + n - prevPos) * t;
+    return w >= n ? w - n : w;
+  }
+  return prevPos + (pos - prevPos) * t;
+}
+
+export function transitPoseAt(sim: TransitSim, v: TransitVehicleState, pos: number): TransitPose {
+  const route = sim.routes[v.routeIndex]!;
+  const { head } = transitHeadAt(route, pos);
+  const { rect, dir, turnProgress, turnSign } = transitBodyRect(route, pos, v.def.length);
+  const blinker = transitCornerBlinker(route, pos);
+  return { head, dir, blinker, ...(turnProgress !== undefined ? { turnProgress, turnSign } : {}), rect, open: v.wait > 0 && v.stopAt !== null };
 }
 
 export function transitPose(sim: TransitSim, v: TransitVehicleState): TransitPose {
-  const route = sim.routes[v.routeIndex]!;
-  const { head } = transitHeadAt(route, v.pos);
-  const { rect, dir } = transitBodyRect(route, v.pos, v.def.length);
-  const blinker = transitCornerBlinker(route, v.pos);
-  return { head, dir, blinker, rect, open: v.wait > 0 && v.stopAt !== null };
+  return transitPoseAt(sim, v, v.pos);
 }
 
 /** 그림 한 칸의 화소(차 시트는 16px 칸으로 그린다 — 렌더러 SPRITE_CELL 과 같다). */
@@ -564,7 +654,7 @@ export function buildTransitJunctions(routes: readonly NormalizedTransitRoute[])
         if (b === undefined) continue;
         let pass = passes.get(b);
         // 들어오는 방향 = 처음 상자에 닿을 때 머리가 달리던 방향(꺾임은 상자 안에서 일어난다)
-        if (!pass) { pass = { box: b, entryDir: transitHeadAt(r, p).dir, swept: new Set() }; passes.set(b, pass); }
+        if (!pass) { pass = { box: b, entryDir: transitHeadAt(r, p).dir, swept: new Set(), stopPos: Math.max(lo, p - STOP_LINE_GAP) }; passes.set(b, pass); }
         pass.swept.add(k);
       }
     }
@@ -666,19 +756,56 @@ function junctionHolds(sim: TransitSim, v: TransitVehicleState, curRect: Transit
   return false;
 }
 
+/** 차량 물리 상수(칸/초²): 부드러운 출발 가속, 신호·앞차 감속, 긴급 제동. */
+const ROAD_ACCEL = 3.2;
+const ROAD_DECEL = 5.4;
+const RAIL_ACCEL = 2.4;
+const RAIL_DECEL = 3.2;
+
+/** 차종·개체별 자연스러운 순항 속도 편차(결정적 해시 — 시험 재현성 유지). */
+function vehicleCruiseMul(def: TransitVehicleDef, key: number): number {
+  const base =
+    def.kind === "moto" ? 1.12
+    : def.kind === "truck" ? 0.86
+    : def.kind === "bus" ? 0.92
+    : def.kind === "taxi" ? 1.04
+    : 1.0;
+  const h = (((key * 2654435761) >>> 0) % 1000) / 1000;
+  return base * (0.93 + h * 0.14);
+}
+
+/** 스폰 간격에 자연스러운 도시 교통 파동 지터를 준다(headwaySec < 5 는 시험 호환을 위해 고정). */
+function jitteredHeadway(headwaySec: number, routeIndex: number, seq: number): number {
+  if (headwaySec < 5) return headwaySec;
+  const h = ((((routeIndex + 1) * 73856093) ^ ((seq + 1) * 19349663)) >>> 0) % 1000 / 1000;
+  return headwaySec * (0.72 + h * 0.56);
+}
+
 export function createTransitSim(transit: MapTransit | undefined | null, mapSize?: { width: number; height: number }, warmupSec = 90): TransitSim {
   const { routes } = normalizeMapTransit(transit, mapSize);
-  const sim: TransitSim = { routes, vehicles: [], spawnClock: routes.map((r, i) => ((i * 2.3) % r.headwaySec)), nextDef: routes.map(() => 0), nextKey: 1, clockSec: 0 };
+  const sim: TransitSim = {
+    routes,
+    vehicles: [],
+    spawnClock: routes.map((r, i) => ((i * 2.3) % r.headwaySec)),
+    nextHeadway: routes.map((r, i) => jitteredHeadway(r.headwaySec, i, 0)),
+    nextDef: routes.map(() => 0),
+    nextKey: 1,
+    clockSec: 0,
+  };
   routes.forEach((r, ri) => {
     if (!r.loop) return;
     for (let k = 0; k < r.count; k += 1) {
       const def = r.vehicles[k % r.vehicles.length]!;
-      sim.vehicles.push({ key: sim.nextKey++, routeIndex: ri, def, pos: (k * r.cells.length) / r.count, wait: 0, stopAt: null, served: [], blockedSec: 0 });
+      const key = sim.nextKey++;
+      const pos = (k * r.cells.length) / r.count;
+      const mul = vehicleCruiseMul(def, key);
+      sim.vehicles.push({ key, routeIndex: ri, def, pos, prevPos: pos, vel: r.speed * mul, cruiseMul: mul, braking: false, stopped: false, wait: 0, stopAt: null, served: [], blockedSec: 0 });
     }
     sim.nextDef[ri] = r.count % r.vehicles.length;
   });
   // 처음 들어왔을 때 이미 차가 길에 흩어져 있게 — 막힘 없이 빨리 돌려 둔다.
   for (let t = 0; t < warmupSec; t += 0.25) stepTransitSim(sim, 0.25, () => false);
+  for (const v of sim.vehicles) v.prevPos = v.pos;
   sim.clockSec = 0;
   return sim;
 }
@@ -699,6 +826,80 @@ export function transitStopEase(r: Pick<NormalizedTransitRoute, "kind" | "speed"
   return Math.min(1, Math.max(0.12, ease));
 }
 
+/** 단독 횡단보도·신호등 정지선 확인 — 빨간불이거나 건널목에 사람이 있으면 남은 정지선 거리(칸)를 돌려준다. */
+function activeSignalHoldDist(sim: TransitSim, r: NormalizedTransitRoute, pos: number, isBlocked: (x: number, y: number) => boolean): number | null {
+  if (!r.signals.length) return null;
+  let best: number | null = null;
+  const axis = transitSignalAxis(sim.clockSec);
+  for (const s of r.signals) {
+    const dist = s.index - pos;
+    if (dist < -0.15 || dist > 6) continue;
+    const red = axis !== s.axis;
+    const ped = s.crossCells.some((c) => isBlocked(c.x, c.y));
+    if (!red && !ped) continue;
+    const d = Math.max(0, dist);
+    if (best === null || d < best) best = d;
+  }
+  return best;
+}
+
+/** 같은 방향·같은 차선(다른 노선 합류 포함)에 있는 선행 차량과의 연속 여유 거리(칸)와 선행차 속도. */
+function leadCarAhead(sim: TransitSim, v: TransitVehicleState, curPose: TransitPose): { gap: number; leadVel: number } | null {
+  const r = sim.routes[v.routeIndex]!;
+  const n = r.cells.length;
+  const dir = curPose.dir;
+  const vRect = curPose.rect;
+  let best: { gap: number; leadVel: number } | null = null;
+  for (const o of sim.vehicles) {
+    if (o === v) continue;
+    let gap: number | null = null;
+    if (o.routeIndex === v.routeIndex) {
+      let delta = o.pos - v.pos;
+      if (r.loop && delta < 0) delta += n;
+      if (delta > 0) gap = delta - o.def.length;
+    } else {
+      const oPose = transitPose(sim, o);
+      if (oPose.dir !== dir) continue;
+      const oRect = oPose.rect;
+      if (isHorizontal(dir)) {
+        // 세로 겹침 확인(같은 차선)
+        if (Math.min(vRect.y + vRect.h, oRect.y + oRect.h) - Math.max(vRect.y, oRect.y) <= 0.4) continue;
+        gap = dir === "right" ? oRect.x - (vRect.x + vRect.w) : vRect.x - (oRect.x + oRect.w);
+      } else {
+        if (Math.min(vRect.x + vRect.w, oRect.x + oRect.w) - Math.max(vRect.x, oRect.x) <= 0.4) continue;
+        gap = dir === "down" ? oRect.y - (vRect.y + vRect.h) : vRect.y - (oRect.y + oRect.h);
+      }
+    }
+    if (gap === null || gap < -0.5 || gap > 7.0) continue;
+    const leadVel = o.stopped ? 0 : (o.vel ?? sim.routes[o.routeIndex]!.speed);
+    if (!best || gap < best.gap) best = { gap, leadVel };
+  }
+  return best;
+}
+
+/** 교차로 90° 회전 직전·회전 중 감속 배율(코너링 시 자연스럽게 속도 줄임). */
+function cornerSpeedMul(route: Pick<NormalizedTransitRoute, "cells" | "loop">, pos: number, length: number): number {
+  const { cells, loop } = route;
+  const n = cells.length;
+  if (n < 3) return 1;
+  const p = loop ? ((pos % n) + n) % n : pos;
+  const start = loop ? 0 : 1;
+  const end = loop ? n : n - 1;
+  let mul = 1;
+  for (let c = start; c < end; c += 1) {
+    const u = transitDirAt(cells, (c - 1 + n) % n, loop);
+    const w = transitDirAt(cells, c, loop);
+    if (u === w || isHorizontal(u) === isHorizontal(w)) continue;
+    const dist = loop ? ((c - p + n / 2) % n) - n / 2 : c - p;
+    // 코너 진입 3칸 전부터 회전 끝(c + length)까지 자연스럽게 62% 속도로 감속
+    if (dist <= 3 && dist >= -length) {
+      if (dist > 0) mul = Math.min(mul, 0.62 + 0.38 * (dist / 3));
+      else mul = Math.min(mul, 0.62 + 0.25 * Math.min(1, -dist / Math.max(1, length)));
+    }
+  }
+  return mul;
+}
+
 /**
  * 한 걸음. `isBlocked(x, y)` 는 탈것이 들어가면 안 되는 칸(주인공·서 있는 이벤트) — 다음 몸 칸에 걸리면 그 자리에 선다.
  * 앞차와는 몸 사이 1칸 이상 띄운다(같은 칸을 차지하지 않는다).
@@ -706,27 +907,39 @@ export function transitStopEase(r: Pick<NormalizedTransitRoute, "kind" | "speed"
 export function stepTransitSim(sim: TransitSim, dtSec: number, isBlocked: (x: number, y: number) => boolean, switchOn: (id: string) => boolean = () => false): void {
   sim.clockSec += dtSec;
   sim.junctions ??= buildTransitJunctions(sim.routes);
+  sim.nextHeadway ??= sim.routes.map((r, i) => jitteredHeadway(r.headwaySec, i, 0));
   // 열린 노선: 간격마다 시작점에 새 차(시작 자리가 비었을 때만)
   sim.routes.forEach((r, ri) => {
     if (r.loop) return;
-    // 장면이 부르는 노선: 스위치가 꺼져 있으면 나오지 않고, 켜지는 걸음에 바로 나오도록 시계를 간격에 붙여 둔다.
-    if (r.callSwitch && !switchOn(r.callSwitch)) { sim.spawnClock[ri] = r.headwaySec; return; }
+    // 장면이 부르는 노선: 스위치가 꺼져 있으면 나오지 않고, 켜지는 걸음에 바로 나오도록 시계를 예정 간격에 붙여 둔다.
+    if (r.callSwitch && !switchOn(r.callSwitch)) { sim.spawnClock[ri] = sim.nextHeadway![ri] ?? r.headwaySec; return; }
     sim.spawnClock[ri] = (sim.spawnClock[ri] ?? 0) + dtSec;
-    if (sim.spawnClock[ri]! < r.headwaySec) return;
+    const targetHeadway = sim.nextHeadway![ri] ?? r.headwaySec;
+    if (sim.spawnClock[ri]! < targetHeadway) return;
     const def = r.vehicles[sim.nextDef[ri]! % r.vehicles.length]!;
-    const probe: TransitVehicleState = { key: 0, routeIndex: ri, def, pos: 0, wait: 0, stopAt: null, served: [], blockedSec: 0 };
+    const nextKey = sim.nextKey;
+    const mul = vehicleCruiseMul(def, nextKey);
+    const probe: TransitVehicleState = { key: 0, routeIndex: ri, def, pos: 0, prevPos: 0, vel: r.speed * mul, cruiseMul: mul, braking: false, stopped: false, wait: 0, stopAt: null, served: [], blockedSec: 0 };
     const occ = occupied(sim);
     const free = transitRectCells(transitPose(sim, probe).rect).every((c) => !occ.has(cellKey(c.x, c.y)) && !isBlocked(c.x, c.y));
     if (!free) return;
     sim.spawnClock[ri] = 0;
-    sim.nextDef[ri] = (sim.nextDef[ri]! + 1) % r.vehicles.length;
+    const seq = (sim.nextDef[ri]! + 1);
+    sim.nextDef[ri] = seq % r.vehicles.length;
+    sim.nextHeadway![ri] = jitteredHeadway(r.headwaySec, ri, nextKey);
     sim.vehicles.push({ ...probe, key: sim.nextKey++ });
   });
   const gone: TransitVehicleState[] = [];
   for (const v of sim.vehicles) {
     const r = sim.routes[v.routeIndex]!;
     const n = r.cells.length;
+    v.prevPos = v.pos;
+    if ((v.bumpSec ?? 0) > 0) v.bumpSec = Math.max(0, v.bumpSec! - dtSec);
     if (v.wait > 0) {
+      v.vel = 0;
+      v.braking = true;
+      v.stopped = true;
+      v.yieldedToPlayer = false;
       const holdAt = v.stopAt === null ? undefined : r.stops.find((s) => s.index === v.stopAt)?.departSwitch;
       if (holdAt) {
         if (!switchOn(holdAt)) continue;
@@ -736,7 +949,84 @@ export function stepTransitSim(sim: TransitSim, dtSec: number, isBlocked: (x: nu
       if (v.wait > 0) continue;
       v.stopAt = null;
     }
-    let next = v.pos + r.speed * transitStopEase(r, v) * dtSec;
+    const mul = v.cruiseMul ?? (v.cruiseMul = vehicleCruiseMul(v.def, v.key));
+    const baseCruise = r.speed * mul;
+    const isRail = r.kind === "train" || r.kind === "subway" || r.kind === "tram";
+    const accel = isRail ? RAIL_ACCEL : ROAD_ACCEL;
+    const decel = isRail ? RAIL_DECEL : ROAD_DECEL;
+    let curVel = v.vel ?? baseCruise;
+    let desiredVel = baseCruise * transitStopEase(r, v) * cornerSpeedMul(r, v.pos, v.def.length);
+    // 과속방지턱·어린이보호구역 감속 + 방지턱 서스펜션 바운스
+    for (let zi = 0; zi < r.slowZones.length; zi += 1) {
+      const z = r.slowZones[zi]!;
+      if (v.pos >= z.from - 2.5 && v.pos <= z.to) {
+        const approach = v.pos < z.from ? Math.max(0, (z.from - v.pos) / 2.5) : 0;
+        const zoneSpeed = baseCruise * (z.speedMul + (1 - z.speedMul) * approach);
+        if (zoneSpeed < desiredVel) desiredVel = zoneSpeed;
+      }
+      if (z.bump && v.pos >= z.from && v.pos <= z.to + 0.6 && v.lastBumpZone !== zi) {
+        v.bumpSec = 0.28;
+        v.lastBumpZone = zi;
+      }
+    }
+    // 교차로 빨간불·단독 횡단보도 신호 예측 감속
+    let hardSignalStop = false;
+    const sigDist = activeSignalHoldDist(sim, r, v.pos, isBlocked);
+    if (sigDist !== null) {
+      if (sigDist <= 0.12) { hardSignalStop = true; desiredVel = 0; }
+      else desiredVel = Math.min(desiredVel, Math.sqrt(2 * decel * sigDist));
+    }
+    const curPose = transitPose(sim, v);
+    const curRect = curPose.rect;
+    for (const pass of sim.junctions.byRoute[v.routeIndex] ?? []) {
+      const box = sim.junctions.boxes[pass.box]!;
+      if (touchesBox(curRect, box) || pass.stopPos === undefined) continue;
+      const dist = pass.stopPos - v.pos;
+      if (dist > 0 && dist <= 5.5) {
+        const red = transitSignalAxis(sim.clockSec) !== (isHorizontal(pass.entryDir) ? "ew" : "ns");
+        if (red || !junctionExitClear(sim, v, box)) {
+          desiredVel = Math.min(desiredVel, Math.sqrt(2 * decel * Math.max(0, dist)));
+        }
+      }
+    }
+    // 선행 차량 연속 추종 감속(앞차가 달리고 있으면 속도를 맞춰 따라가고, 서 있으면 1.35칸 앞에서 스르르 정지 — 정수 칸 덜그덕거림 제거)
+    const lead = leadCarAhead(sim, v, curPose);
+    if (lead !== null && lead.gap < 6.5) {
+      const targetGap = 1.45;
+      const freeDist = Math.max(0, lead.gap - targetGap);
+      const stopBound = freeDist <= 0.04 ? 0 : Math.sqrt(2 * decel * freeDist);
+      // 앞차가 달리는 중이면 앞차 속도와 정지 경계 중 부드러운 쪽을 따른다
+      const followVel = lead.leadVel > 0.25 && lead.gap > 1.25
+        ? Math.min(lead.leadVel * (lead.gap < 2.2 ? 0.92 : 1.04), stopBound + lead.leadVel * 0.65)
+        : stopBound;
+      desiredVel = Math.min(desiredVel, Math.max(0, followVel));
+    }
+    // 3~4칸 앞 보행자 사전 감속(한 번의 감속 단계 안에서 매끄럽게 처리 — 톱니바퀴 진동 방지)
+    const groundCells = (pos: number) => transitRectCells(transitGroundRect(v.def, transitPose(sim, { ...v, pos })));
+    const farPed = groundCells(v.pos + 3).some((c) => isBlocked(c.x, c.y)) || groundCells(v.pos + 4).some((c) => isBlocked(c.x, c.y));
+    if (farPed) desiredVel = Math.min(desiredVel, baseCruise * 0.32);
+    // 정차 후 자연스러운 출발 반응 시차(신호 대기 후에만 적용)
+    if (curVel < 0.05 && desiredVel > 0.2 && (v.launchDelay ?? 0) > 0) {
+      v.launchDelay = Math.max(0, v.launchDelay! - dtSec);
+      if (v.launchDelay > 0) {
+        v.vel = 0;
+        v.braking = true;
+        v.stopped = true;
+        v.yieldedToPlayer = false;
+        continue;
+      }
+    }
+    const prevVel = curVel;
+    if (desiredVel < curVel) curVel = Math.max(desiredVel, curVel - decel * dtSec);
+    else curVel = Math.min(desiredVel, curVel + accel * dtSec);
+    if (hardSignalStop) curVel = 0;
+    let next = v.pos + Math.max(0, curVel) * dtSec;
+    // 웜업 등 큰 dtSec 에서도 빨간불·횡단보도 정지선을 넘어가지 않도록 정지선에서 클램프한다.
+    if (sigDist !== null && next > v.pos + sigDist) {
+      next = v.pos + sigDist;
+      curVel = 0;
+      hardSignalStop = true;
+    }
     // 정류장: 이번에 지나칠 정류장이 있으면 거기서 선다(막히지 않았을 때만 확정)
     let reached: (typeof r.stops)[number] | null = null;
     for (const s of r.stops) {
@@ -744,43 +1034,56 @@ export function stepTransitSim(sim: TransitSim, dtSec: number, isBlocked: (x: nu
       if (v.pos <= s.index + 1e-6 && next >= s.index) { next = s.index; reached = s; break; }
     }
     // 막힘: 새로 들어갈 몸 칸이 주인공·다른 탈것과 겹치면 서 있는다(정류장 대기 설정은 그대로 둔다)
-    const curPose = transitPose(sim, v);
-    const curRect = curPose.rect;
     const cur = new Set(transitRectCells(curRect).map((c) => cellKey(c.x, c.y)));
     const nextPose = transitPose(sim, { ...v, pos: next });
     // 교차로: 빨간불·상자 안 엇갈린 탈것이면 정지선에서 기다린다(막힘 초에는 넣지 않는다 — 신호 대기는 막힘이 아니다).
-    if (junctionHolds(sim, v, curRect, nextPose.rect, nextPose.dir)) { v.stuckSec = 0; continue; }
+    if (hardSignalStop || junctionHolds(sim, v, curRect, nextPose.rect, nextPose.dir)) {
+      v.stuckSec = 0;
+      v.vel = 0;
+      v.braking = true;
+      v.stopped = true;
+      v.yieldedToPlayer = false;
+      v.launchDelay = 0.06 + (((v.key * 37) % 8) * 0.012);
+      continue;
+    }
     const occ = occupied(sim, v);
     // 앞차 간격: 머리 앞 한 칸까지 본다
     const ahead = transitHeadAt(r, next + 1);
     const aheadCells = transitRectCells(transitFootprintRect(ahead.head, ahead.dir, 1));
     const enter = transitRectCells(nextPose.rect).filter((c) => !cur.has(cellKey(c.x, c.y)));
-    // 사람 앞: 다음 몸 칸 전체와 머리 앞 두 칸에 사람(주인공·걷는 인물)이 있으면 선다. 새로 들어갈 칸만 보면 몸 밑으로
-    // 걸어 들어온 사람 위를 그대로 밀고 지나갔고, 머리 바로 앞에서야 서면 범퍼가 사람에게 닿은 뒤였다(첫사랑 r4 횡단보도).
-    // 사람이 비키면(isBlocked 가 거짓이 되면) 다음 걸음에 다시 간다.
-    // 몸 칸은 그림이 땅에 닿는 사각(transitGroundRect)으로 본다 — 몸보다 넓게 그린 차가 옆 행인 위에 겹쳐 서지 않게.
-    // 머리 앞 두 칸도 차선 맞춤(laneShift)이 들어간 몸 사각으로 본다 — 폭 6 도로(shift 0.5)에서 몸이 덮는 셋째 줄의 사람을
-    // 못 보고 범퍼가 닿을 때까지 다가갔다(첫사랑 r7: 사람 앞 0.07칸, 다른 줄은 2.07칸).
-    const groundCells = (pos: number) => transitRectCells(transitGroundRect(v.def, transitPose(sim, { ...v, pos })));
     const yieldCells = [...transitRectCells(transitGroundRect(v.def, nextPose)), ...groundCells(next + 1), ...groundCells(next + 2)];
     // 건널목: 정지선을 넘으려는데 앞 횡단보도·교차로·건너편 횡단보도에 사람이 있으면 정지선에서 선다(r5: 횡단보도 위에서 섰다).
     const byPlayer = yieldCells.some((c) => isBlocked(c.x, c.y)) || crossingHasPerson(sim, v, curRect, curPose.dir, nextPose.rect, nextPose.dir, isBlocked);
     const blockers = new Set<TransitVehicleState>();
     for (const c of [...enter, ...aheadCells]) { const o = occ.get(cellKey(c.x, c.y)); if (o) blockers.add(o); }
-    // 교차로 교착(가로·세로 탈것이 서로의 다음 칸을 막음): 막는 탈것이 전부 **엇갈린(직각) 방향**이고 STUCK_RELEASE_SEC 넘게
-    // 연달아 막혔으면 겹쳐서라도 지나간다 — 신호·상자 규칙(junctionHolds)이 막아 주지 못한 저작 노선의 마지막 안전판.
-    // 같은 방향 줄(같은 차선에 합류한 다른 노선·정류장 버스 뒤 등)과 주인공 앞에서는 끝까지 선다(앞차를 뚫고 지나가지 않는다).
     const crossOnly = blockers.size > 0 && [...blockers].every((o) => !(o.wait > 0) && isHorizontal(transitPose(sim, o).dir) !== isHorizontal(nextPose.dir));
     const releaseThreshold = STUCK_RELEASE_SEC;
     if (byPlayer || (blockers.size > 0 && !(crossOnly && (v.stuckSec ?? 0) >= releaseThreshold))) {
       v.blockedSec += dtSec;
       v.stuckSec = byPlayer || !crossOnly ? 0 : (v.stuckSec ?? 0) + dtSec;
+      v.vel = 0;
+      v.braking = true;
+      v.stopped = true;
+      v.yieldedToPlayer = byPlayer;
       continue;
     }
     if (blockers.size === 0) v.stuckSec = 0;
+    v.vel = curVel;
+    // 브레이크등 히스테리시스: 눈에 띄게 감속 중이거나 정차 직전일 때만 켜져 미세 깜빡임을 없앤다.
+    const activelySlowing = (prevVel - curVel) > decel * dtSec * 0.45 && curVel < baseCruise * 0.86;
+    v.braking = curVel < 0.12 || activelySlowing || farPed;
+    v.stopped = curVel < 0.05;
+    v.yieldedToPlayer = false;
     v.pos = next;
-    if (reached) { v.wait = reached.waitSec; v.stopAt = reached.index; v.served.push(reached.index); }
-    if (r.loop && v.pos >= n) { v.pos -= n; v.served = []; }
+    if (reached) {
+      v.wait = reached.waitSec;
+      v.stopAt = reached.index;
+      v.served.push(reached.index);
+      v.vel = 0;
+      v.braking = true;
+      v.stopped = true;
+    }
+    if (r.loop && v.pos >= n) { v.pos -= n; v.served = []; v.lastBumpZone = undefined; }
     if (!r.loop && v.pos - (n - 1) > v.def.length + 1) gone.push(v);
   }
   if (gone.length) sim.vehicles = sim.vehicles.filter((v) => !gone.includes(v));

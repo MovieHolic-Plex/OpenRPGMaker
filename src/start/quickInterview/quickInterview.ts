@@ -12,6 +12,7 @@ import { interviewSceneImage } from "@/editor/interviewSceneBank";
 import { cinematicInterviewSummary, SCENE_SLOTS } from "@/editor/cinematicInterviewQuestions";
 import { interviewPreset, type GameInterview, type InterviewGenre } from "@/project/gameInterview";
 import type { GameDesignAnswer, GameDesignAnswers, GameDesignBrief } from "@/project/gameDesignBrief";
+import { createStartCombatModePicker, START_COMBAT_FIELD_DIRECTIVE, type StartAdventureCombatMode } from "../combatModePicker";
 import { el } from "@/util/dom";
 
 export const QUICK_INTERVIEW_TESTIDS = {
@@ -50,6 +51,7 @@ export function createQuickInterview(options: QuickInterviewOptions): QuickInter
   let step = genre ? 1 : 0;
   let busy = false;
   let note = "";
+  let adventureCombatMode: StartAdventureCombatMode = "side";
   let front = 0;
 
   const sceneKey = (g: Genre | undefined, chosen: readonly Option[]) => (g ? [g.id, ...chosen.map((o) => o.id)].join("--") : "opening");
@@ -117,7 +119,8 @@ export function createQuickInterview(options: QuickInterviewOptions): QuickInter
       answers[slot] = answer;
       choiceIds[slot] = option.id;
     });
-    const interview: GameInterview = { version: 1, genre: g.id as InterviewGenre, concept: note.trim().slice(0, 1000), protagonist: "", notes: "", choiceIds };
+    const extraNotes = g.id === "adventure" && adventureCombatMode === "fieldCommand" ? START_COMBAT_FIELD_DIRECTIVE : "";
+    const interview: GameInterview = { version: 1, genre: g.id as InterviewGenre, concept: note.trim().slice(0, 1000), protagonist: "", notes: extraNotes, choiceIds };
     const brief: GameDesignBrief = { version: 1, presetId: interviewPreset(interview.genre), answers: answers as GameDesignBrief["answers"], summary: cinematicInterviewSummary(interview, answers), interview };
     return { brief, title: `${picks[0]?.label ?? g.label}`.slice(0, 80) };
   };
@@ -194,10 +197,14 @@ export function createQuickInterview(options: QuickInterviewOptions): QuickInter
         on: { click: () => { if (!busy) { step = index + 1; render(); } } },
         children: [el("small", { text: genre!.questions[index]!.label }), el("span", { text: o.label })],
       }));
+      const combatPicker = genre.id === "adventure"
+        ? createStartCombatModePicker(adventureCombatMode, (next) => { adventureCombatMode = next; })
+        : null;
       stage.replaceChildren(
         el("p", { class: "qi-eyebrow", text: genre.label }),
         el("h1", { class: "qi-title", text: "이 게임을 만들까요?" }),
         el("div", { class: "qi-chips", children: chips }),
+        ...(combatPicker ? [combatPicker.element] : []),
         el("div", { class: "qi-final", children: [input, make] }),
         error,
         el("p", { class: "qi-fine", text: "진행 방식과 처음 만들 범위는 추천안으로 정해요. 만든 뒤 「기획 수정」에서 바꿀 수 있어요." }),

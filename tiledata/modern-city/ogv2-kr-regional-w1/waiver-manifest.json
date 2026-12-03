@@ -1,5 +1,5 @@
 {
-  "note": "object-gate owner-waive manifest for owner-ogv2-kr-regional-w1-2026-11-30 (Korean Regional Wave 1 + Adversarial VQA Fleet/Roads/Wires: 45 cool-palette sprites).",
+  "note": "object-gate owner-waive manifest for owner-ogv2-kr-regional-w1-2026-11-30 (Korean Regional Wave 1 + Adversarial VQA + Special Compounds + 4-Dir 3/4 Buses + Connected Driving Circuit: 79 cool-palette sprites).",
   "items": [
     {
       "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-nonghyup.png",
@@ -70,6 +70,11 @@
       "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-hillhouse-B.png",
       "kind": "structure",
       "label": "modern_city/ogv2_kr_regional_w1_blds/mc-bld-kr-hillhouse-B"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-bld-kr-drivingschool.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_blds/mc-bld-kr-drivingschool"
     },
     {
       "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-intercity-bus-r.png",
@@ -187,6 +192,116 @@
       "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-wire-span"
     },
     {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-school-gate.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-school-gate"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-school-wall.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-school-wall"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-soccer-goal-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-soccer-goal-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-soccer-goal-r.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-soccer-goal-r"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-assembly-podium.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-assembly-podium"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-horizontal-bars.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-horizontal-bars"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-express-bus-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-express-bus-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-city-bus-blue-r.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-city-bus-blue-r"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-bus-nose-a.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-bus-nose-a"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-bus-nose-b.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-bus-nose-b"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-edu-car-r.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-edu-car-r"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-edu-car-nose.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-edu-car-nose"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-firetruck-r.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-firetruck-r"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-ambulance-119-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-ambulance-119-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-patrol-car-r.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-patrol-car-r"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-bus-platform-canopy.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-bus-platform-canopy"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-carwash-tunnel.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-carwash-tunnel"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-express-bus-r.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-express-bus-r"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-bus-back-a.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-bus-back-a"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-intercity-bus-3d-r.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-intercity-bus-3d-r"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-intercity-bus-3d-l.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-intercity-bus-3d-l"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-bus-back-b.png",
+      "kind": "structure",
+      "label": "modern_city/ogv2_kr_regional_w1_props/mc-prop-kr-bus-back-b"
+    },
+    {
       "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-pave-eupnae.png",
       "kind": "terrain",
       "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-pave-eupnae"
@@ -225,6 +340,61 @@
       "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-road-2lane-ns.png",
       "kind": "terrain",
       "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-road-2lane-ns"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-compound-asphalt.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-compound-asphalt"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-schoolyard-sand.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-schoolyard-sand"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-course-tpark.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-course-tpark"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-course-scurve.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-course-scurve"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-course-corner-nw.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-course-corner-nw"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-course-corner-ne.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-course-corner-ne"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-course-corner-sw.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-course-corner-sw"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-course-corner-se.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-course-corner-se"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-course-straight-h.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-course-straight-h"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-course-straight-v.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-course-straight-v"
+    },
+    {
+      "png": "tiledata/modern-city/ogv2-kr-regional-w1/pieces/mc-prop-kr-course-start-v.png",
+      "kind": "terrain",
+      "label": "modern_city/ogv2_kr_regional_w1_ground/mc-prop-kr-course-start-v"
     }
   ]
 }

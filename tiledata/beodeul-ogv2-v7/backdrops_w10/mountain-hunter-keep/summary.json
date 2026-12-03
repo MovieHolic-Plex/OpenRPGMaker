@@ -1,0 +1,206 @@
+{
+  "item": {
+    "key": "mountain-hunter-keep",
+    "ko": "산성 사냥꾼 교단 요새",
+    "en": "Mountain Keep Courtyard",
+    "indoor": false,
+    "timeOfDay": "day",
+    "light": "bright",
+    "placeWords": [
+      "wind-worn stone battlements",
+      "wooden pendulum training beams",
+      "snowy peaks",
+      "mountain courtyard"
+    ],
+    "paletteHex": [
+      "#242a36",
+      "#343d4b",
+      "#46525d",
+      "#5c6871",
+      "#707d84",
+      "#89969a",
+      "#a4aeaf",
+      "#c2cac8",
+      "#dce1d9",
+      "#455674",
+      "#607792",
+      "#8096ad",
+      "#a6bbcb",
+      "#d7e5eb",
+      "#40332c",
+      "#5a4538",
+      "#795b47",
+      "#a4815b"
+    ],
+    "note": "Daylight catches rugged battlements and simple pendulum training beams mounted against the rear wall. Blue ridges and jagged snowcaps rise beyond the masonry. Keep all equipment behind the floor line. Across the bottom 45%, make the flat grey flagstone court read as an open matte stage with a handful of broad slabs and barely visible seams. Avoid strong cast shadows, rubble, and raised steps there. Depict an empty environment with no people, creatures, monsters, lettering, or UI.",
+    "candidates": 2
+  },
+  "facts": {
+    "mapId": "map_mountain_hunter_keep",
+    "mapName": "산성 사냥꾼 교단 요새",
+    "tilesetName": "버들항 v7",
+    "indoor": false,
+    "timeOfDay": "day",
+    "timeCertain": true,
+    "light": "bright",
+    "evidence": [
+      "spec"
+    ],
+    "placeWords": [
+      "wind-worn stone battlements",
+      "wooden pendulum training beams",
+      "snowy peaks",
+      "mountain courtyard"
+    ],
+    "captureLuma": 0.52,
+    "palette": [
+      "#242a36",
+      "#343d4b",
+      "#46525d",
+      "#5c6871",
+      "#707d84",
+      "#89969a",
+      "#a4aeaf",
+      "#c2cac8",
+      "#dce1d9",
+      "#455674",
+      "#607792",
+      "#8096ad",
+      "#a6bbcb",
+      "#d7e5eb",
+      "#40332c",
+      "#5a4538",
+      "#795b47",
+      "#a4815b"
+    ],
+    "note": "Daylight catches rugged battlements and simple pendulum training beams mounted against the rear wall. Blue ridges and jagged snowcaps rise beyond the masonry. Keep all equipment behind the floor line. Across the bottom 45%, make the flat grey flagstone court read as an open matte stage with a handful of broad slabs and barely visible seams. Avoid strong cast shadows, rubble, and raised steps there. Depict an empty environment with no people, creatures, monsters, lettering, or UI."
+  },
+  "passedCount": 1,
+  "candidates": [
+    {
+      "letter": "A",
+      "promptSha256": "86c79e73a2a9bef58d49abc8064e957a653d8e76d8740a821ad91dbdacd8cbf0",
+      "rawSha256": "4bd2f68aa44cb4cca601685308128138ca2d21aa1af3e52124db1b14e46dc002",
+      "nativePixelSha256": "f2ba28513bb151e9d6abb02527319f0d65bba90b8b0414864110abb59ac5b073",
+      "storedPixelSha256": "5a252b1a473e9c4cf6f3a3a67360ce0a9e9fd5d5f8b55f1ef554c7736f8dabc1",
+      "colors": 21,
+      "palette": [
+        "#242a36",
+        "#343d4b",
+        "#46525d",
+        "#5c6871",
+        "#707d84",
+        "#89969a",
+        "#a4aeaf",
+        "#c2cac8",
+        "#455674",
+        "#607792",
+        "#8096ad",
+        "#a6bbcb",
+        "#d7e5eb",
+        "#40332c",
+        "#5a4538",
+        "#795b47",
+        "#a4815b",
+        "#426792",
+        "#436893",
+        "#956846",
+        "#956948"
+      ],
+      "extras": [
+        "#426792",
+        "#436893",
+        "#956846",
+        "#956948"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "21",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.102 / 위 0.337",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.50 (캡처 0.52)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    },
+    {
+      "letter": "B",
+      "promptSha256": "1de41435d735125eb494b585f861f06ed4e25575bfe943c47674942a9d26c1ec",
+      "rawSha256": "564c3ffe112d057a18964a794987af378c46e5ce213eca04a5adbd04268aaa8e",
+      "nativePixelSha256": "cf05d9b0e0113d245e3b5cd0a63d8f7159393f37ab75d7934b3a1ec1dd666f7b",
+      "storedPixelSha256": "86ddbe5eceac75f225b4b45fdd64752785826511439dfa86156d7585f3b9fcce",
+      "colors": 24,
+      "palette": [
+        "#242a36",
+        "#343d4b",
+        "#46525d",
+        "#5c6871",
+        "#707d84",
+        "#89969a",
+        "#a4aeaf",
+        "#c2cac8",
+        "#dce1d9",
+        "#455674",
+        "#607792",
+        "#8096ad",
+        "#a6bbcb",
+        "#d7e5eb",
+        "#40332c",
+        "#5a4538",
+        "#795b47",
+        "#a4815b",
+        "#101b28",
+        "#896e60",
+        "#5f87b4",
+        "#82a8cf",
+        "#85acd2",
+        "#eef8fd"
+      ],
+      "extras": [
+        "#101b28",
+        "#896e60",
+        "#5f87b4",
+        "#82a8cf",
+        "#85acd2",
+        "#eef8fd"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "24",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": false,
+          "value": "아래 0.240 / 위 0.403",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.50 (캡처 0.52)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": false
+    }
+  ]
+}

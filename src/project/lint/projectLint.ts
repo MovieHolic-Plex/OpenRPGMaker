@@ -404,9 +404,17 @@ function checkEventUnreachable(project: Project, issues: LintIssue[], analysis: 
       }
       const immobile = eventIsMovable(event) && !placement.hasMovementStep(event);
       // 모든 페이지가 자동·병렬 실행이면 플레이어가 닿지 않아도 돈다(장면 분위기 이벤트 등) — 상호작용 자리를 요구하지 않는다.
-      const runsUnattended = (event.pages?.length ? event.pages.map((page) => page.trigger.kind) : [event.trigger.kind])
-        .every((kind) => kind === "auto" || kind === "parallel");
-      if (!immobile && (runsUnattended || placement.hasInteractionPosition(event))) continue;
+      // 구역 진입·이탈(locationTransition) 이벤트는 자기 호스트 칸이 아니라 참조 구역(MapNamedLocation) 안 도달 가능 칸으로 발동한다.
+      const pagesOrRoot = event.pages?.length ? event.pages.map((page) => page.trigger) : [event.trigger];
+      const runsUnattended = pagesOrRoot.every((t) => t.kind === "auto" || t.kind === "parallel");
+      const hasReachableLocation = pagesOrRoot.some((t) => {
+        if (t.kind !== "locationTransition") return false;
+        const loc = (map.locations ?? []).find((l) => l.id === t.locationId);
+        return loc ? placement.hasReachableLocationCell(loc, event.id) : false;
+      });
+      const locationOnly = pagesOrRoot.every((t) => t.kind === "locationTransition");
+      const reachable = runsUnattended || hasReachableLocation || (!locationOnly && placement.hasInteractionPosition(event));
+      if (!immobile && reachable) continue;
       issues.push({
         severity: "warning",
         code: immobile ? "event-immobile" : "event-unreachable",
@@ -1244,6 +1252,18 @@ function checkSystemOptInConsistency(project: Project, issues: LintIssue[]): voi
   // 11. action combat maps but system switch off
   if (actionCombatMaps.length > 0 && system.actionCombat?.enabled !== true) {
     issues.push({ severity: "warning", code: "opt-in:action-combat-map-without-system", message: "맵이 액션 전투를 켰으나 시스템 스위치가 꺼져 무시됩니다." });
+  }
+  // 11b. actionCombat + fieldCommand collision on the same map
+  for (const m of maps) {
+    const fcActive = m.fieldCommandPreset ? m.fieldCommandPreset !== "off" : system.fieldCommand?.enabled === true;
+    const acActive = m.actionCombat === true && system.actionCombat?.enabled === true;
+    if (fcActive && acActive) {
+      issues.push({
+        severity: "warning",
+        code: "opt-in:combat-engine-conflict",
+        message: `맵 '${m.name}' 에 실시간 액션 전투와 현장 커맨드 전투가 동시에 켜져 있습니다(전투 이벤트는 현장 커맨드로, 필드 스폰 접촉은 액션 전투로 갈립니다).`,
+      });
+    }
   }
   // 12. craftRecipes but no calling commands
   if ((system.craftRecipes ?? []).length > 0 && craftRecipeCalls === 0) {

@@ -13,6 +13,7 @@ import { moveWorkspacePanel, toggleWorkspacePanel } from "@/editor/workspace/wor
 import { selectEditorMap } from "@/editor/mapSelection";
 import { openAudioTestDialog } from "@/editor/panels/audioTestDialog";
 import { openAiSettingsModal } from "@/editor/panels/aiSettingsModal";
+import { openCanvasQuickPrompt } from "@/editor/panels/canvasCommandBar";
 import { openHelpModal } from "@/editor/panels/helpModal";
 import { isBuildPaletteEnabled, setBuildPaletteEnabled } from "@/editor/panels/buildPalette";
 import { downloadCurrentMapScreenshot } from "@/editor/panels/editorZoomToolbar";
@@ -115,6 +116,14 @@ const TOPBAR_MOVED_COMMANDS: readonly EditorCommand[] = [
     run: () => { void import("@/editor/panels/menu").then((mod) => mod.toggleFullscreen()); },
   },
   // ⋯ 더 보기가 품던 셋(2026-11 개편 — 시안 톱바에는 ⋯ 가 없다). id 는 옛 메뉴 항목의 testid 다.
+  {
+    id: "canvas-quick-prompt",
+    label: "조수: 빠른 지시 바 열기",
+    category: "화면",
+    keywords: ["ai", "assistant", "quick", "prompt", "조수", "빠른 지시", "직접 지시", "시키"],
+    hotkey: "Ctrl+Shift+K",
+    run: () => openCanvasQuickPrompt(),
+  },
   {
     id: "topbar-ai-settings",
     label: "화면: AI 설정 열기",
@@ -262,7 +271,7 @@ export function listEditorCommands(): readonly EditorCommand[] {
         openSidebarInspection(id);
       },
     })),
-    // 왼쪽 열에서 뺀 진입(맵 연결·공방·에셋 스토어·검사)은 여기서만 연다 — 같은 서랍·같은 검사 메뉴다.
+    // 왼쪽 열에서 뺀 진입(맵 연결·에셋 스토어·검사)은 여기서만 연다 — 같은 서랍·같은 검사 메뉴다.
     {
       id: "inspect-rule-violations", label: "검사: 규칙 위반 보기", category: "화면",
       keywords: ["inspect", "audit", "lint", "rule", "검사", "규칙", "위반", "경고"],
@@ -273,7 +282,6 @@ export function listEditorCommands(): readonly EditorCommand[] {
       },
     },
     { id: "left-drawer-links", label: "화면: 맵 연결 보기", category: "화면", keywords: ["links", "connection", "graph", "연결", "맵 연결", "이동", "도달"], run: () => openLeftDrawer("links") },
-    { id: "left-drawer-workshop", label: "화면: 공방 열기", category: "화면", keywords: ["workshop", "harness", "공방", "도트", "후보"], run: () => openLeftDrawer("workshop") },
     { id: "left-drawer-store", label: "화면: 에셋 스토어 열기", category: "화면", keywords: ["store", "asset", "market", "스토어", "에셋", "장터"], run: () => openLeftDrawer("store") },
     { id: "left-column-toggle", label: "화면: 왼쪽 열 접기/펴기", category: "화면", keywords: ["sidebar", "left", "collapse", "사이드바", "왼쪽", "접기", "펴기"], run: () => toggleLeftColumn() },
     { id: "floating-minimap-toggle", label: "화면: 미니맵 보기/숨기기", category: "화면", keywords: ["minimap", "floating", "hud", "미니맵", "플로팅", "접기", "펴기"], run: () => window.dispatchEvent(new Event(FLOATING_MINIMAP_TOGGLE_EVENT)) },

@@ -62,71 +62,71 @@ def _paint_center_double_h(px, w: int, y_mid_above: int, y_mid_below: int) -> No
 
 
 def build_road_4lane() -> Image.Image:
-    """32x64 (2x4) Korean 4-lane road (2 westbound + double center line + 2 eastbound)."""
+    """32x64 (2x4) Korean two-way road guaranteeing >= 2 full tiles (32px) per lane!
+    - Westbound lane: y=0..29 (2 tiles = 30px clear)
+    - Center double line: y=30..33
+    - Eastbound lane: y=34..63 (2 tiles = 30px clear)
+    """
     im = _asphalt_base(32, 64, 501)
     px = im.load()
-    # Lane 1 / Lane 2 divider (westbound): boundary y=15..16
-    _paint_white_dash_h(px, 32, 15)
+    # Subtle outer shoulder lines (y=1, y=62)
+    for x in range(32):
+        px[x, 1] = PB.c("steel", 2)
+        px[x, 62] = PB.c("steel", 2)
     # Center double line between y=31 and y=32
     _paint_center_double_h(px, 32, 30, 33)
-    # Subtle tire-track wear along lane centers (y=7, 23, 40, 56)
-    for y_track in (7, 23, 40, 55):
+    # Twin tire-track wear inside each 2-tile (32px) lane: westbound (y=9, 21), eastbound (y=42, 54)
+    for y_track in (9, 21, 42, 54):
         for x in range(32):
-            if h2(x, y_track, 509) < 45:
+            if h2(x, y_track, 509) < 48:
                 px[x, y_track] = PB.c("asphalt", 1)
-    # Lane 3 / Lane 4 divider (eastbound): boundary y=47..48 (staggered phase by +16px for realism)
-    for x in range(32):
-        xm = (x + 16) % 32
-        if 3 <= xm <= 13:
-            px[x, 47] = PB.c("coolwhite", 4 if xm not in (3, 13) else 2)
-            px[x, 48] = PB.c("steel", 4 if xm not in (3, 13) else 2)
     return im
 
 
 def build_road_6lane() -> Image.Image:
-    """32x96 (2x6) Korean 6-lane arterial boulevard (3 westbound + double center + 3 eastbound)."""
+    """32x96 (2x6) Korean wide boulevard guaranteeing >= 2~3 tiles (46px) per carriageway!
+    - Westbound wide carriageway: y=0..45 (3 tiles = 46px clear, zero 1-tile micro-splits)
+    - Center double line: y=46..49
+    - Eastbound wide carriageway: y=50..95 (3 tiles = 46px clear)
+    """
     im = _asphalt_base(32, 96, 601)
     px = im.load()
-    # Westbound lane dividers at y=15..16 and y=31..32
-    _paint_white_dash_h(px, 32, 15)
     for x in range(32):
-        xm = (x + 16) % 32
-        if 3 <= xm <= 13:
-            px[x, 31] = PB.c("coolwhite", 4 if xm not in (3, 13) else 2)
-            px[x, 32] = PB.c("steel", 4 if xm not in (3, 13) else 2)
+        px[x, 2] = PB.c("coolwhite", 2)
+        px[x, 93] = PB.c("coolwhite", 2)
     # Center double line between y=47 and y=48
     _paint_center_double_h(px, 32, 46, 49)
-    # Eastbound lane dividers at y=63..64 and y=79..80
-    _paint_white_dash_h(px, 32, 63)
-    for x in range(32):
-        xm = (x + 16) % 32
-        if 3 <= xm <= 13:
-            px[x, 79] = PB.c("coolwhite", 4 if xm not in (3, 13) else 2)
-            px[x, 80] = PB.c("steel", 4 if xm not in (3, 13) else 2)
+    # Subtle tire-track wear inside each wide 3-tile carriageway
+    for y_track in (14, 30, 65, 81):
+        for x in range(32):
+            if h2(x, y_track, 613) < 46:
+                px[x, y_track] = PB.c("asphalt", 1)
     return im
 
 
 def build_road_2lane_ew() -> Image.Image:
-    """32x32 (2x2) Korean 2-lane collector road (horizontal) with dashed center line."""
+    """32x32 (2x2) Korean 1-lane horizontal side road (full 2-tile = 32px clear lane, no center split!)."""
     im = _asphalt_base(32, 32, 701)
     px = im.load()
     for x in range(32):
-        xm = x % 16
-        if 2 <= xm <= 10:
-            px[x, 15] = PB.c("wood", 4)
-            px[x, 16] = PB.c("stone", 4)
+        px[x, 1] = PB.c("coolwhite", 3) if (x % 8 != 0) else PB.c("steel", 2)
+        px[x, 30] = PB.c("coolwhite", 3) if (x % 8 != 4) else PB.c("steel", 2)
+        for y_track in (9, 22):
+            if h2(x, y_track, 709) < 45:
+                px[x, y_track] = PB.c("asphalt", 0)
     return im
 
 
 def build_road_2lane_ns() -> Image.Image:
-    """32x32 (2x2) Korean 2-lane collector road (vertical) with dashed center line."""
+    """32x32 (2x2) Korean 1-lane vertical side road (full 2-tile = 32px clear lane, no center split!)."""
     im = _asphalt_base(32, 32, 801)
     px = im.load()
     for y in range(32):
-        ym = y % 16
-        if 2 <= ym <= 10:
-            px[15, y] = PB.c("wood", 4)
-            px[16, y] = PB.c("stone", 4)
+        px[1, y] = PB.c("coolwhite", 3) if (y % 8 != 0) else PB.c("steel", 2)
+        px[30, y] = PB.c("coolwhite", 3) if (y % 8 != 4) else PB.c("steel", 2)
+        for x_track in (9, 22):
+            if h2(x_track, y, 809) < 45:
+                px[x_track, y] = PB.c("asphalt", 0)
     return im
 
 

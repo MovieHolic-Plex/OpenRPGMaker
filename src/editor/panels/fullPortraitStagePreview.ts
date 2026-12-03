@@ -3,6 +3,7 @@
 // 자료집 「대화창 → 전신 초상」과 얼굴 표시 명령의 「장면 크기」가 함께 쓴다.
 
 import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
+import { sharedPortraitRendering } from "@/assets/sharedPortraitAssets";
 import type { DialogueFullPortraitLayout } from "@/project/dialogueStyles";
 import { resolvePlayResolution } from "@/project/playResolution";
 import { store } from "@/project/store";
@@ -54,7 +55,7 @@ export function renderFullPortraitStage(options: FullPortraitStageOptions): HTML
     height: `${portraitHeight}px`,
     bottom: `${-drop}px`,
     [right ? "right" : "left"]: `${inset}px`,
-    imageRendering: options.veil ? "auto" : "pixelated",
+    imageRendering: options.veil || sharedPortraitRendering(options.resourceId, project.system.portraitStyle) === "smooth" ? "auto" : "pixelated",
     transform: options.flipHorizontally ? "scaleX(-1)" : "",
   });
   const stageChildren: HTMLElement[] = [portrait];
@@ -72,7 +73,7 @@ export function renderFullPortraitStage(options: FullPortraitStageOptions): HTML
       height: `${portraitHeight}px`,
       bottom: `${-drop}px`,
       [right ? "left" : "right"]: `${inset}px`,
-      imageRendering: options.veil ? "auto" : "pixelated",
+      imageRendering: options.veil || sharedPortraitRendering(options.resourceId, project.system.portraitStyle) === "smooth" ? "auto" : "pixelated",
       filter: options.veil ? "none" : "brightness(0.82) saturate(0.92)",
     });
     stageChildren.push(partnerNode);

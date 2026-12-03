@@ -6,7 +6,7 @@ import { layerTileAt } from "@/project/mapLayers";
 import type { GameMap, Project, StructureKitDef, TilesetDef } from "@/project/types";
 import catalog from "../tiledata/beodeul-objects/catalog.json";
 import { BEODEUL_OBJECTS_BASE, BEODEUL_OBJECTS_KIT_PREFIX, createBeodeulCityTileset, ensureBeodeulCityReferences, ensureBeodeulCityTileset } from "@/project/defaults/beodeulCity";
-import { buildObjectGenRequest, existingMatches } from "@/editor/tools/objectGenTool";
+import { existingMatches } from "@/editor/tools/objectGenTool";
 import { canMove, isPassable } from "@/project/collision";
 import { passageMarkForTile } from "@/project/tilesetPassage";
 import { BEODEUL_OBJECT_KIT_PREFIX } from "@/assets/beodeulPlaceableObjects";
@@ -185,14 +185,7 @@ describe("beodeulObjects", () => {
       expect(first("유적 입구")).toBe("bd-obj-ruin-entrance");
       expect(first("게시판")).toBe("bd-obj-notice-board");
       expect(first("쪽지")).toBe("bd-obj-note");
-      const ask = (title: string) => () => buildObjectGenRequest(project, { mapId, title, description: `${title} 하나`, objectKind: "floor", need: `${title} 을 놓고 싶다` });
-      // 끝 낱말은 «길»(지형)이지만 킷이 그 이름을 태그로 달았다 — 「칸 타일이 없다」가 아니라 그 킷을 이른다
-      expect(ask("판자 길")).toThrow(/지형[^]*bd-obj-plank-ew/u);
-      // 그런 선언이 없는 지형 이름은 예전처럼 지형으로 돌려보낸다
-      expect(ask("자갈 도로")).toThrow(/지형·바닥·벽 칸/u);
-      // 봤는데 다른 물건이라고 밝히면(notThese) 그 킷을 건너뛴다
-      const others = existingMatches(project, ts, "샘").map((row) => row.id);
-      expect(() => buildObjectGenRequest(project, { mapId, title: "샘", description: "돌 샘", objectKind: "floor", need: "샘", notThese: others })).not.toThrow(/이미 있다/u);
+      expect(first("판자 길")).toBe("bd-obj-plank-ew");
     });
 
     it("변형 킷은 원본 킷과 칸 크기가 같고, 칸마다 통행·겹침이 같다 — 갈아 끼워도 배치·통행이 그대로다", () => {

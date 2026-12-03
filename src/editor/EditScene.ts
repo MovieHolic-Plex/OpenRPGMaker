@@ -12,12 +12,14 @@ import { readCanvasSurroundColor, watchCanvasSurroundColor } from "@/editor/canv
 import {
   BAKED_TILE_TEXTURES_REMOVED_EVENT,
   ensureBundledProjectTextures,
+  ensureInteractivePropTexture,
   ensureUploadedCharsetTextures,
   loadBundledAssets,
   unloadedGraftSourcesForMap,
   registerBundledFrames,
   TILE_SIZE,
 } from "@/assets/bundled";
+import { interactivePropFromSpriteId } from "@/project/interactiveProps";
 import { subscribeAgentFocusHighlight, type AgentFocusTarget } from "@/editor/agentFocus";
 import { noteUserViewMove } from "@/editor/aiFollowCamera";
 import {
@@ -110,7 +112,7 @@ import {
   type EditSceneTileIndex,
   syncSelectionOverlay,
 } from "@/editor/editSceneRender";
-import { applyEditTileLayerPresentation, repaintEditGrid } from "@/editor/editSceneViewChrome";
+import { applyEditTileLayerPresentation, LAYER_DIM_TINT, repaintEditGrid } from "@/editor/editSceneViewChrome";
 import { markEditRenderActive, requestEditRenderFrame } from "@/editor/editRenderGate";
 import { createChipsetTileObject, createRawChipsetTileObject } from "@/editor/chipsetTileRender";
 import { pasteGhostLiftSteps, pasteGhostPieces, pasteStampLiftField } from "@/editor/pastePreviewGhost";
@@ -154,7 +156,7 @@ import { openEventEditorModal, openNewEventEditorModal } from "@/editor/panels/e
 import { getEditorMapViewport, setEditorMapViewport } from "@/editor/editorMapViewport";
 import { setClientPointTileResolver, setRegionClientRectResolver } from "@/editor/regionClientRect";
 import { isMapGestureActive, setMapGestureActive } from "@/editor/mapGestureState";
-import { isAiBackgroundActivityActive } from "@/project/projectCommitLog";
+import { isAiBackgroundActivityActive, onAiBackgroundActivityIdle } from "@/project/projectCommitLog";
 import { setCanvasPointerBridge, type CanvasGestureClaim, type CanvasPointerPoint } from "@/editor/canvasPointerBridge";
 import { resolveCanvasGestureOwner } from "@/editor/canvasPointerOwnership";
 import { repositionMapLocationLayer } from "@/editor/mapLocationLayer";
@@ -162,7 +164,7 @@ import { repositionRegionChunkOverlay } from "@/editor/regionTask/regionChunkOve
 import { repositionEventAiQueuePins } from "@/editor/eventAiQueue/eventAiQueueView";
 import { repositionAiMapPresence } from "@/editor/aiMapPresence";
 import { repositionCanvasPortalBadges } from "@/editor/panels/canvasPortalBadges";
-import { commandBarSelectionSlot } from "@/editor/panels/canvasCommandBar";
+import { commandBarSelectionSlot, syncCommandBarSelection } from "@/editor/panels/canvasCommandBar";
 import { computeMapViewport } from "@/ai/mapViewportContext";
 import {
   focusSelectionActionPrompt,
@@ -738,6 +740,7 @@ export class EditScene extends PhaserRuntime.Scene {
     window.addEventListener(REGION_TASK_MODAL_EVENT, this.handleRegionTaskModalToggle);
     window.addEventListener(AI_REGION_HANDOFF_EVENT, this.handleSelectionChipsDismiss);
     window.addEventListener(AI_SELECTION_CHIPS_DISMISS_EVENT, this.handleSelectionChipsDismiss);
+    window.addEventListener("oprn:locale-changed", this.requestTextureRedraw);
     this.unsubInlineApproval = subscribeInlineProposalActions(() => this.refreshAgentGhostDomMarkers());
     if (typeof window !== "undefined") {
       // e2e/진단 스펙용 후킹 — 카메라 수학을 스펙에 복제하지 않도록 엔진의 실제 값을 노출한다.
@@ -881,6 +884,7 @@ export class EditScene extends PhaserRuntime.Scene {
     window.removeEventListener(REGION_TASK_MODAL_EVENT, this.handleRegionTaskModalToggle);
     window.removeEventListener(AI_REGION_HANDOFF_EVENT, this.handleSelectionChipsDismiss);
     window.removeEventListener(AI_SELECTION_CHIPS_DISMISS_EVENT, this.handleSelectionChipsDismiss);
+    window.removeEventListener("oprn:locale-changed", this.requestTextureRedraw);
     this.unsubInlineApproval?.();
     this.unsubInlineApproval = null;
     if (typeof window !== "undefined") {
@@ -1068,7 +1072,14 @@ export class EditScene extends PhaserRuntime.Scene {
     }
     // Relief paging also follows small/non-lazy maps. Its page-window key
     // avoids work while the camera remains inside the same resident page range.
-    if (this.reliefStrips?.syncView()) this.requestRenderFrame();
+    if (this.reliefStrips) {
+      if (this.shouldDeferReliefRender()) {
+        this.reliefRenderDeferred = true;
+      } else if (this.reliefStrips.syncView()) {
+        this.scheduleReliefViewContinuation();
+        this.requestRenderFrame();
+      }
+    }
     syncTileCulling(this, view, this.activeTileSize());
   }
 
@@ -1083,6 +1094,7 @@ export class EditScene extends PhaserRuntime.Scene {
     this.navigationResizeObserver = new ResizeObserver(() => {
       this.overlayGeometryReadAtMs = 0;
       this.hostGeometryCache = null;
+      this.scale.updateBounds?.();
       markEditRenderActive(this.game);
       this.syncNavigationGeometry();
     });
@@ -1129,6 +1141,7 @@ export class EditScene extends PhaserRuntime.Scene {
     ) {
       this.fittingNavigationCanvas = true;
       try {
+        this.scale.getParentBounds?.();
         this.scale.resize(cssWidth, cssHeight);
       } finally {
         this.fittingNavigationCanvas = false;
@@ -1350,6 +1363,7 @@ export class EditScene extends PhaserRuntime.Scene {
     this.graftSourceCheckQueued = true;
     requestAnimationFrame(() => {
       this.graftSourceCheckQueued = false;
+      if (!this.textures) return;
       const project = store.getCurrent();
       const mapId = this.mapId();
       const map = mapId ? project.maps[mapId] : undefined;
@@ -1363,12 +1377,22 @@ export class EditScene extends PhaserRuntime.Scene {
         });
       if (missing.length === 0) return;
       for (const key of missing) this.graftSourcesRequestedAt.set(key, now);
-      ensureBundledProjectTextures(this, project, this.requestTextureRedraw);
+      const bakedKey = tilesetTextureKey(tileset);
+      const hadBaked = this.textures.exists(bakedKey);
+      ensureBundledProjectTextures(this, project, () => {
+        // 제자리 띠 패치가 끝났으면 기존 타일 스프라이트가 같은 텍스처·프레임을 그대로 가리키므로 전체 재렌더 없이 프레임만 한 번 다시 그린다.
+        if (hadBaked && this.textures?.exists(bakedKey)) {
+          requestEditRenderFrame(this.game);
+        } else {
+          this.requestTextureRedraw();
+        }
+      }, { onlyChipsetKeys: missing });
     });
   }
 
   private redrawForStoreChange(change: ProjectChangeDescriptor): void {
     if (change.scope === "map" && change.eventDraftStarted) return;
+    if (change.scope === "system" && change.label === "대화창 실측 기록") return;
     // 자료 보관함에서 방금 가져온 캐릭셋은 preload 가 끝난 뒤에 생긴다 — 텍스처를 뒤늦게
     // 실어 주지 않으면 그 캐릭셋을 쓴 이벤트가 새로고침 전까지 빈 칸으로 보인다.
     // 타일 칠하기(scope: "map")마다 업로드 목록을 훑지 않도록 자산/프로젝트 변경에서만 돈다.
@@ -1379,14 +1403,47 @@ export class EditScene extends PhaserRuntime.Scene {
     //     아직 씬에 없는 경우 — 건너뛰면 캔버스 전체가 빠진 텍스처(__MISSING)로 그려진다.
     const currentProject = store.getCurrent();
     const targetMapId = (change.scope === "map" ? change.mapId : undefined) ?? this.mapId();
-    const addsEventGraphic = change.scope === "map" && Boolean(change.eventId) && !change.cells?.length;
+    let handledInteractivePropTexture = false;
+    const hasEventCellChange = change.scope === "map"
+      && (Boolean(change.eventId) || Boolean(change.cells?.some((cell) => cell.layer === "event")));
+    const eventOnlyNeedsTexture = hasEventCellChange && Boolean(change.cells?.length) && (() => {
+      const targetMap = targetMapId ? currentProject.maps[targetMapId] : undefined;
+      if (!targetMap) return false;
+      const candidates = change.eventId
+        ? targetMap.events.filter((e) => e.id === change.eventId)
+        : targetMap.events;
+      let needsFullReload = false;
+      for (const ev of candidates) {
+        const spriteIds: string[] = [];
+        if (ev.sprite?.id) spriteIds.push(ev.sprite.id);
+        for (const page of ev.pages ?? []) {
+          if (page.graphic?.sprite?.id) spriteIds.push(page.graphic.sprite.id);
+          if (page.graphic?.appearanceId) {
+            const appearance = currentProject.database.characterAppearances?.find((a) => a.id === page.graphic?.appearanceId);
+            if (appearance?.charset?.resourceId) spriteIds.push(appearance.charset.resourceId);
+          }
+        }
+        for (const spriteId of spriteIds) {
+          if (!spriteId || this.textures?.exists(spriteId)) continue;
+          const prop = interactivePropFromSpriteId(spriteId, currentProject);
+          if (prop) {
+            ensureInteractivePropTexture(this, prop, currentProject, this.requestTextureRedraw);
+            handledInteractivePropTexture = true;
+          } else {
+            needsFullReload = true;
+          }
+        }
+      }
+      return needsFullReload;
+    })();
+    const addsEventGraphic = (change.scope === "map" && Boolean(change.eventId) && !change.cells?.length) || eventOnlyNeedsTexture;
     const needsTilesetTexture = change.scope === "map" && this.mapNeedsTilesetTexture(currentProject, targetMapId);
     if (change.scope !== "map" || addsEventGraphic || needsTilesetTexture) {
       ensureUploadedCharsetTextures(this, currentProject, this.requestTextureRedraw);
       ensureUploadedEventSpriteTextures(this, currentProject, this.requestTextureRedraw);
       ensureUploadedTilesetTextures(this, currentProject, this.requestTextureRedraw, { onlyMapTilesets: true });
       ensureBundledProjectTextures(this, currentProject, this.requestTextureRedraw);
-    } else {
+    } else if (!handledInteractivePropTexture) {
       this.queueGraftSourceCheck();
     }
     const mapId = this.mapId();
@@ -2133,6 +2190,20 @@ export class EditScene extends PhaserRuntime.Scene {
   private runStructureObjectAction(action: StructureObjectAction, placementId: string): void {
     const mapId = this.mapId();
     if (!mapId) return;
+    if (action === "edit") {
+      const map = store.getCurrent().maps[mapId];
+      const placement = map ? structurePlacementsOf(map).find((entry) => entry.id === placementId) : undefined;
+      if (!map || !placement) return;
+      void import("@/editor/panels/structureObjectEditorDialog").then(({ openStructureObjectEditor }) => {
+        openStructureObjectEditor({
+          tilesetId: map.tilesetId,
+          kitId: placement.kitId,
+          mapId,
+          placementId: placement.id,
+        });
+      });
+      return;
+    }
     let result: StructureObjectResult;
     switch (action) {
       case "duplicate": result = duplicateStructureObject(mapId, placementId); break;
@@ -2999,7 +3070,11 @@ export class EditScene extends PhaserRuntime.Scene {
     this.renderEventLayerClickFeedback();
     // 배경 미리보기는 타일 렌더와 별개다 — 토글·맵·그림이 바뀔 때만 스프라이트를 다시 만든다.
     this.renderMapBackgroundPreview();
-    this.renderReliefLayer();
+    if (!mapChanged && isAiBackgroundActivityActive()) {
+      this.scheduleReliefRender();
+    } else {
+      this.renderReliefLayer();
+    }
     this.rememberReliefTiles(renderedMap?.relief);
     this.renderAgentGhostPreview();
     // 청사진도 고스트와 같이 다시 그린다 — 청사진 스토어 구독만으로는 부족하다. 맵 전환은
@@ -3104,8 +3179,25 @@ export class EditScene extends PhaserRuntime.Scene {
    */
   private reliefRenderQueued = false;
   private reliefRenderDeferred = false;
+  private reliefViewContinuationQueued = false;
   private lastReliefRenderAt = 0;
   private lastReliefRenderCost = 0;
+  private scheduleReliefViewContinuation(): void {
+    if (this.reliefViewContinuationQueued) return;
+    this.reliefViewContinuationQueued = true;
+    const step = (): void => {
+      this.reliefViewContinuationQueued = false;
+      if (!this.reliefLayer || !this.reliefStrips) return;
+      if (this.shouldDeferReliefRender()) {
+        this.reliefRenderDeferred = true;
+        return;
+      }
+      const more = this.reliefStrips.syncView();
+      this.requestRenderFrame();
+      if (more) this.scheduleReliefViewContinuation();
+    };
+    requestAnimationFrame(step);
+  }
   private shouldDeferReliefRender(): boolean {
     const mapId = this.mapId();
     const map = mapId ? store.getCurrent().maps[mapId] : undefined;
@@ -3114,9 +3206,11 @@ export class EditScene extends PhaserRuntime.Scene {
     // the final state on release instead of starting a bake mid-gesture.
     const gestureBusy = this.isPainting
       || (this.cameraPanController?.active() ?? false)
-      || (this.dragOperationHandler?.busy() ?? false);
+      || (this.dragOperationHandler?.busy() ?? false)
+      || isMapGestureActive();
     return gestureBusy && !!map && map.width * map.height >= 512;
   }
+  private reliefIdleHooked = false;
   private scheduleReliefRender(): void {
     if (this.reliefRenderQueued) return;
     if (this.shouldDeferReliefRender()) {
@@ -3125,13 +3219,29 @@ export class EditScene extends PhaserRuntime.Scene {
     }
     this.reliefRenderDeferred = false;
     this.reliefRenderQueued = true;
-    const wait = this.isPainting
-      ? Math.max(0, this.lastReliefRenderAt + this.lastReliefRenderCost * 2 - performance.now())
-      : 0;
+    const aiBusy = isAiBackgroundActivityActive();
+    if (aiBusy && !this.reliefIdleHooked) {
+      this.reliefIdleHooked = true;
+      onAiBackgroundActivityIdle(() => {
+        this.reliefIdleHooked = false;
+        if (this.sys?.isActive()) this.scheduleReliefRender();
+      });
+    }
+    const minGap = aiBusy
+      ? Math.max(2400, this.lastReliefRenderCost * 10)
+      : this.isPainting
+        ? this.lastReliefRenderCost * 2
+        : 0;
+    const wait = minGap > 0 ? Math.max(0, this.lastReliefRenderAt + minGap - performance.now()) : 0;
     const run = (): void => {
       this.reliefRenderQueued = false;
       if (this.shouldDeferReliefRender()) {
         this.reliefRenderDeferred = true;
+        return;
+      }
+      if (isAiBackgroundActivityActive() && isUserInteracting(400)) {
+        this.reliefRenderQueued = true;
+        setTimeout(() => requestAnimationFrame(run), 240);
         return;
       }
       this.reliefRenderDeferred = false;
@@ -3159,7 +3269,7 @@ export class EditScene extends PhaserRuntime.Scene {
     const state = editorState.get();
     const active = isObjectEditMode(state) ? "objects" : state.layer;
     const ground = this.reliefGroundShown;
-    strips.setGroundAppearance(ground ? active === "upper" ? .58 : active === "event" ? .62 : 1 : 1, ground && active === "upper" ? 0xc8d9bf : null);
+    strips.setGroundAppearance(ground ? active === "upper" ? .58 : active === "event" ? .62 : 1 : 1, ground && active === "upper" ? LAYER_DIM_TINT : null);
   }
 
   private renderReliefLayer(forceFull = false): void {
@@ -3177,9 +3287,22 @@ export class EditScene extends PhaserRuntime.Scene {
     this.reliefGroundShown = !!ground;
     this.applyReliefGroundAppearance();
     const key = relief ? `${mapId}|${tileSize}|${map?.tilesetId}|${reliefSignature(relief)}|${ground?.signature ?? "none"}` : "";
-    if (!forceFull && key === this.reliefRenderKey) return;
-    strips.sync(map && relief && !reliefIsFlat(relief) ? relief : undefined, tileSize, forceFull, ground);
+    if (!forceFull && key === this.reliefRenderKey) {
+      if (strips.syncView()) {
+        this.scheduleReliefViewContinuation();
+        this.requestRenderFrame();
+      }
+      return;
+    }
+    const syncStats = strips.sync(
+      map && relief && !reliefIsFlat(relief) ? relief : undefined,
+      tileSize,
+      forceFull,
+      ground,
+      forceFull ? undefined : 8,
+    );
     this.reliefRenderKey = key;
+    if (syncStats.more) this.scheduleReliefViewContinuation();
     const decor = relief && !reliefIsFlat(relief) && textureKey && this.textures.exists(textureKey) ? relief.wallDecor ?? [] : [];
     // 장식 자리는 그 칸 들림을 따른다 — 장식 목록·들림이 그대로면(붓질 대부분) 다시 만들지 않는다
     const decorKey = decor.length
@@ -3777,6 +3900,7 @@ export class EditScene extends PhaserRuntime.Scene {
     if (this.rightRegionGesture) {
       this.finishRightRegionGesture(ptr);
       this.syncMapGestureFlag();
+      if (this.reliefRenderDeferred) this.scheduleReliefRender();
       return "right-region";
     }
     this.finishDragOperation(ptr);
@@ -4087,6 +4211,7 @@ export class EditScene extends PhaserRuntime.Scene {
       if (dock) {
         popup.classList.add("is-docked");
         dock.append(popup);
+        syncCommandBarSelection();
       } else {
         popup.classList.add("build-palette-floating");
         popup.style.left = "0px";
@@ -4112,6 +4237,7 @@ export class EditScene extends PhaserRuntime.Scene {
     }
     this.positionBuildPaletteOverlay(selection);
     if (wantPromptFocus && kind === "chips" && this.buildPalettePopup) {
+      if (this.buildPalettePopup.classList.contains("is-docked")) syncCommandBarSelection();
       focusSelectionActionPrompt(this.buildPalettePopup);
     }
     this.renderRegionTaskBadge();
@@ -4205,12 +4331,14 @@ export class EditScene extends PhaserRuntime.Scene {
   }
 
   private clearBuildPaletteOverlay(): void {
+    const wasDocked = this.buildPalettePopup?.classList.contains("is-docked") ?? false;
     this.buildPalettePopup?.remove();
     this.buildPalettePopup = null;
     this.buildPalettePopupKey = "";
     this.buildPalettePopupSize = null;
     this.buildPalettePopupObserver?.disconnect();
     this.buildPalettePopupObserver = null;
+    if (wasDocked) syncCommandBarSelection();
   }
 
   /**

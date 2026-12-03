@@ -349,12 +349,12 @@ export async function villageLayoutCard(env: PiAssistantV2Env, spec: PlaceSpec, 
   return res;
 }
 
-/** 거절된 배치: 문제 목록(칸 좌표) + 고친 호출. 남은 횟수가 없으면 undefined(부른 쪽이 옛 빌더로 짓는다). */
+/** 거절된 배치: 문제 목록(칸 좌표) + 고친 호출. 자동 빌더 폴백은 비활성화되어 있으므로 배치를 고쳐 다시 보낸다. */
 export function layoutRejectText(kind: "dungeon" | "village", spec: PlaceSpec, errors: readonly string[], left: number): PiToolExecResult {
   const field = kind === "dungeon" ? "dungeonLayout" : "villageLayout";
   return textRes({
     ok: false, notFailure: true,
-    summary: `Rejected: the checker found ${errors.length} problem(s) in spec.${field} of "${spec.name}" — nothing was built. Fixed call: fix every problem below and call make_place again with the same spec and the full corrected ${field} (same format). ${left} repair(s) left; after that the old automatic builder is used instead of your layout.`,
+    summary: `Rejected: the checker found ${errors.length} problem(s) in spec.${field} of "${spec.name}" — nothing was built. Fixed call: fix every problem below and call make_place again with the same spec and the full corrected ${field} (same format). Automatic builder fallback is disabled${left > 0 ? ` (${left} guided repair check(s) remaining)` : ""} — resend a valid ${field}.`,
     problems: errors.slice(0, 40),
   });
 }

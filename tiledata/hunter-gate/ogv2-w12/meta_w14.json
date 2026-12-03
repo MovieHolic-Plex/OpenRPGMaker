@@ -1,0 +1,192 @@
+[
+  {
+    "id": "hg-ter-plaza-granite",
+    "name": "헌터 협회 광장 화강석 바닥",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "hunter-gate",
+      "terrain",
+      "plaza",
+      "granite",
+      "stone"
+    ],
+    "description": "헌터 협회 광장의 저대비 화강석 장대석 포장 바닥 (8px 단 높이, 4x4 심리스)."
+  },
+  {
+    "id": "hg-ter-city-asphalt",
+    "name": "도심 통제 구역 아스팔트 도로",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "hunter-gate",
+      "terrain",
+      "asphalt",
+      "road",
+      "urban"
+    ],
+    "description": "게이트 발생으로 통제된 도심 구역의 다짐 아스팔트 노면 (4x4 심리스)."
+  },
+  {
+    "id": "hg-ter-abyss-slate",
+    "name": "차원 던전 내부 암회색 현무암 판석",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "hunter-gate",
+      "terrain",
+      "dungeon",
+      "slate",
+      "basalt"
+    ],
+    "description": "차원 균열 던전 회랑의 중후한 암회색 현무암 판석 바닥 (4x4 심리스)."
+  },
+  {
+    "id": "hg-ter-mana-cavern",
+    "name": "마정석 광산 청회색 암반 바닥",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "hunter-gate",
+      "terrain",
+      "cavern",
+      "mana",
+      "bedrock"
+    ],
+    "description": "마정석 채굴 동굴의 층리형 청회색 점판암 암반 바닥 (4x4 심리스)."
+  },
+  {
+    "id": "hg-ter-void-fissure",
+    "name": "심연 마기 액체 해자",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "passage": "blocked",
+    "tags": [
+      "hunter-gate",
+      "terrain",
+      "void",
+      "miasma",
+      "water"
+    ],
+    "description": "일렁이는 심연 마기가 흐르는 통행 불가 액체 해자 지형 (4x4 심리스)."
+  },
+  {
+    "id": "hg-ter-guild-marble",
+    "name": "협회 본부 백색 대리석 실내 타일",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "hunter-gate",
+      "terrain",
+      "indoor",
+      "marble",
+      "guild"
+    ],
+    "description": "헌터 협회 및 대형 길드 본부 로비의 광택 백색 대리석 실내 바닥 (4x4 심리스)."
+  },
+  {
+    "id": "hg-str-red-gate-srank",
+    "name": "S급 진홍 차원 균열 대게이트",
+    "type": "structure",
+    "w": 6,
+    "h": 6,
+    "tags": [
+      "hunter-gate",
+      "gate",
+      "red-gate",
+      "s-rank",
+      "portal",
+      "boss"
+    ],
+    "description": "도심 아스팔트를 찢고 솟은 S급 진홍 차원 균열 대게이트(일그러진 시공 소용돌이·검붉은 결정 기둥·부유 암석 파편)."
+  },
+  {
+    "id": "hg-str-blue-gate-arank",
+    "name": "A급 청색 차원 포털 게이트",
+    "type": "structure",
+    "w": 5,
+    "h": 5,
+    "tags": [
+      "hunter-gate",
+      "gate",
+      "blue-gate",
+      "a-rank",
+      "portal",
+      "mana"
+    ],
+    "description": "청록·푸른 마력이 일렁이는 A급 차원 포털 게이트(마력 고리·발광 수정 테두리)."
+  },
+  {
+    "id": "hg-str-mana-suppression-pylon",
+    "name": "협회 마력 봉인 파일럿 제어탑",
+    "type": "structure",
+    "w": 2,
+    "h": 4,
+    "tags": [
+      "hunter-gate",
+      "pylon",
+      "mana",
+      "suppression",
+      "device"
+    ],
+    "description": "게이트 폭주를 억제하는 헌터 협회 마력 봉인 파일럿 제어탑(청색 플라즈마 코어·고압 케이블)."
+  },
+  {
+    "id": "hg-veh-gate-scanner-truck",
+    "name": "협회 게이트 파장 관측 트럭",
+    "type": "vehicle",
+    "w": 5,
+    "h": 2,
+    "urbanClass": "truck-side",
+    "tags": [
+      "hunter-gate",
+      "vehicle",
+      "truck",
+      "scanner",
+      "radar"
+    ],
+    "description": "옥상 레이더 안테나와 마력 파장 계측기를 얹은 헌터 협회 특수 관측 트럭 (5x2 표준 트럭 규격)."
+  },
+  {
+    "id": "hg-prop-control-barricade",
+    "name": "협회 출입통제 방호 바리케이드",
+    "type": "structure",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "barricade",
+      "control",
+      "warning",
+      "urban"
+    ],
+    "description": "범용 경고 삼각형('!')과 양방향 해저드 셰브론('<< ! >>') 및 황색 스트로브 경광등이 달린 헌터 협회 방호 바리케이드."
+  },
+  {
+    "id": "hg-prop-portable-floodlight",
+    "name": "고출력 발전기 삼각대 투광등",
+    "type": "prop",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "floodlight",
+      "generator",
+      "light",
+      "equipment"
+    ],
+    "description": "게이트 입구를 비추는 휴대용 발전기 일체형 고출력 삼각대 투광등."
+  }
+]

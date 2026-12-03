@@ -57,7 +57,16 @@ export function relocateLocalTail(project: RelocationProject, tilesetId: string,
   if (tileset.tileMeta) tileset.tileMeta = move(tileset.tileMeta, () => ({ label: "", description: "" }))!;
   tileset.count = oldCount + shift;
   tileset.tileGrafts = (tileset.tileGrafts ?? []).map((graft) => (graft.targetTile >= from ? { ...graft, targetTile: graft.targetTile + shift } : graft));
-  if (tileset.animationStrips) tileset.animationStrips = tileset.animationStrips.map((strip) => (strip.baseTile >= from ? { ...strip, baseTile: strip.baseTile + shift } : strip));
+  if (tileset.animationStrips) tileset.animationStrips = tileset.animationStrips.map((strip) => {
+    const tailEnd = strip.tailTile !== undefined ? strip.tailTile + Math.max(0, strip.frames - 2) : -1;
+    // A strip whose tail spans across `from` cannot be split; only shift a tail lying cleanly at/after `from`.
+    const shiftTail = strip.tailTile !== undefined && strip.tailTile >= from && tailEnd < oldCount;
+    return {
+      ...strip,
+      baseTile: strip.baseTile >= from ? strip.baseTile + shift : strip.baseTile,
+      ...(strip.tailTile !== undefined ? { tailTile: shiftTail ? strip.tailTile + shift : strip.tailTile } : {}),
+    };
+  });
 
   // 칸 번호를 담는 칩셋 쪽 구조(설명 글·참고문서는 숫자를 칸 번호로 쓰지 않으므로 뺀다)
   const deep = (value: unknown): unknown => {

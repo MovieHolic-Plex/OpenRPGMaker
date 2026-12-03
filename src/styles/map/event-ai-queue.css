@@ -69,8 +69,8 @@
 
 @keyframes map-event-ai-badge-pulse {
   50% {
-    box-shadow: 0 0 0 5px color-mix(in srgb, var(--event-ai-tone, var(--accent)) 14%, transparent);
-    opacity: 0.88;
+    opacity: 0.72;
+    transform: scale(1.12);
   }
 }
 

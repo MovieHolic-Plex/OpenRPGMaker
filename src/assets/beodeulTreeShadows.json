@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "texture": "tex_beodeul_tree_shadows",
+  "path": "assets/beodeul-tree-shadows/chipset.png",
+  "tileSize": 16,
+  "tilesPerRow": 8,
+  "count": 32,
+  "usedTiles": 32,
+  "shadowRgb": [
+    22,
+    26,
+    38
+  ],
+  "alpha": {
+    "core": 142,
+    "outer": 74
+  },
+  "presets": {
+    "bush_xs": {
+      "id": "bush_xs",
+      "label": "작은 덤불 그림자 (1×1)",
+      "width": 2,
+      "height": 2,
+      "dx": 0,
+      "dyOffset": -1,
+      "rows": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    "tree_narrow": {
+      "id": "tree_narrow",
+      "label": "좁은 침엽수 그림자 (1×3)",
+      "width": 2,
+      "height": 2,
+      "dx": 0,
+      "dyOffset": -1,
+      "rows": [
+        [
+          4,
+          5
+        ],
+        [
+          6,
+          7
+        ]
+      ]
+    },
+    "tree_small": {
+      "id": "tree_small",
+      "label": "작은 나무·덤불 그림자 (2×2)",
+      "width": 3,
+      "height": 2,
+      "dx": 0,
+      "dyOffset": -1,
+      "rows": [
+        [
+          8,
+          9,
+          10
+        ],
+        [
+          11,
+          12,
+          13
+        ]
+      ]
+    },
+    "tree_large": {
+      "id": "tree_large",
+      "label": "큰 나무 그림자 (3×3~3×4)",
+      "width": 4,
+      "height": 2,
+      "dx": 0,
+      "dyOffset": -1,
+      "rows": [
+        [
+          14,
+          15,
+          16,
+          17
+        ],
+        [
+          18,
+          19,
+          20,
+          21
+        ]
+      ]
+    },
+    "tree_giant": {
+      "id": "tree_giant",
+      "label": "거목 그림자 (4×4+)",
+      "width": 5,
+      "height": 2,
+      "dx": 0,
+      "dyOffset": -1,
+      "rows": [
+        [
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        [
+          27,
+          28,
+          29,
+          30,
+          31
+        ]
+      ]
+    }
+  }
+}

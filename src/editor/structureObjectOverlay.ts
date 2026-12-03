@@ -230,9 +230,15 @@ export function drawStructureObjectSelection(
   }
 }
 
-export type StructureObjectAction = "duplicate" | "flip" | "front" | "back" | "unpack" | "delete";
+export type StructureObjectAction = "edit" | "duplicate" | "flip" | "front" | "back" | "unpack" | "delete";
 
 const ICONS: Record<StructureObjectAction, readonly SvgNodeSpec[]> = {
+  edit: [
+    { tag: "path", attrs: { d: "M4 6h14M4 11h14M4 16h14" } },
+    { tag: "circle", attrs: { cx: "8", cy: "6", r: "1.8" } },
+    { tag: "circle", attrs: { cx: "14", cy: "11", r: "1.8" } },
+    { tag: "circle", attrs: { cx: "10", cy: "16", r: "1.8" } },
+  ],
   duplicate: [
     { tag: "rect", attrs: { x: "7.5", y: "7.5", width: "11", height: "11", rx: "2" } },
     { tag: "path", attrs: { d: "M14.5 7.5V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v8.5a1 1 0 0 0 1 1h2.5" } },
@@ -261,6 +267,7 @@ const ICONS: Record<StructureObjectAction, readonly SvgNodeSpec[]> = {
 };
 
 const LABELS: Record<StructureObjectAction, string> = {
+  edit: "기물 편집",
   duplicate: "복제",
   flip: "뒤집기",
   front: "앞으로",
@@ -270,6 +277,7 @@ const LABELS: Record<StructureObjectAction, string> = {
 };
 
 const TITLES: Record<StructureObjectAction, string> = {
+  edit: "기물 편집 (통행 ○/✕/★ · 층 · 카운터 · 기능 지점 · AI 변형)",
   duplicate: "같은 기물을 바로 옆에 하나 더 놓기 (Ctrl+D)",
   flip: "좌우 뒤집기",
   front: "겹친 기물보다 앞(위)에 그리기",
@@ -394,7 +402,7 @@ export class StructureObjectActionBar {
     });
     // 짧은 이름 + 아이콘 단추만 — 글자 이름표·구성 수는 그리지 않는다(구성은 이름 툴팁에, 캔버스에는 호박/보라 둘레선).
     root.append(title, el("span", { class: "structure-object-bar-sep", attrs: { "aria-hidden": "true" } }));
-    const order: readonly (StructureObjectAction | "|")[] = ["duplicate", "flip", "front", "back", "|", "unpack", "|", "delete"];
+    const order: readonly (StructureObjectAction | "|")[] = ["edit", "|", "duplicate", "flip", "front", "back", "|", "unpack", "|", "delete"];
     for (const action of order) {
       if (action === "|") {
         root.append(el("span", { class: "structure-object-bar-sep", attrs: { "aria-hidden": "true" } }));
@@ -461,6 +469,7 @@ export class StructureObjectActionBar {
         button.disabled = disabled;
         button.title = disabled && reason ? `${TITLES[action]} — ${reason}` : TITLES[action];
       };
+      setDisabled("edit", !state.hasKit, "원본 기물 정의가 없습니다");
       setDisabled("duplicate", !state.hasKit, "원본 기물 정의가 없습니다");
       // 칩셋 타일에는 좌우 반전 그림이 없다(타일 번호만 저장한다). 반전 그림이 생기기 전까지는 끈 채로 이유를 보인다.
       setDisabled("flip", true, "이 칩셋에는 좌우 반전 그림이 없어 아직 뒤집을 수 없습니다");

@@ -1,0 +1,206 @@
+[
+  {
+    "id": "wl-w12-ter-cracked-tarmac",
+    "name": "갈라진 황무지 아스팔트 바닥",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "wasteland",
+      "terrain",
+      "ground",
+      "tarmac",
+      "asphalt",
+      "cracked"
+    ],
+    "description": "갈라진 틈과 골재 마모가 드러난 저대비 황무지 아스팔트 4x4 심리스 바닥 타일."
+  },
+  {
+    "id": "wl-w12-ter-rust-dust",
+    "name": "붉은 모래먼지 황무지 바닥",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "wasteland",
+      "terrain",
+      "ground",
+      "dust",
+      "rust",
+      "sand"
+    ],
+    "description": "바람결 모래 물결과 산화철 자갈이 깔린 저대비 붉은 황무지 흙먼지 4x4 심리스 바닥."
+  },
+  {
+    "id": "wl-w12-ter-bunker-slab",
+    "name": "방공호 콘크리트 타일 바닥",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "wasteland",
+      "terrain",
+      "ground",
+      "bunker",
+      "concrete",
+      "slab"
+    ],
+    "description": "볼트 홈과 신축 줄눈이 새겨진 저대비 방공호 프리캐스트 콘크리트 슬래브 4x4 심리스 바닥."
+  },
+  {
+    "id": "wl-w12-ter-toxic-sludge",
+    "name": "녹색 방사능 오염 웅덩이 바닥",
+    "type": "terrain",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "passage": "blocked",
+    "tags": [
+      "wasteland",
+      "terrain",
+      "ground",
+      "toxic",
+      "sludge",
+      "radioactive",
+      "hazard"
+    ],
+    "description": "점성 있는 녹색 오염수와 산성 기포가 소용돌이치는 통행 불가 방사능 슬러지 4x4 심리스 바닥."
+  },
+  {
+    "id": "wl-w12-vault-blast-gate",
+    "name": "지하 방공호 볼트 강철 방폭문 입구",
+    "type": "building",
+    "w": 8,
+    "h": 7,
+    "tags": [
+      "wasteland",
+      "building",
+      "vault",
+      "bunker",
+      "blast-gate",
+      "fortress"
+    ],
+    "description": "노란 경고 줄무늬 콘크리트 옹벽과 '07' 각인 대형 톱니 강철 방폭문을 갖춘 지하 볼트 입구."
+  },
+  {
+    "id": "wl-w12-container-shanty-2f",
+    "name": "수출 컨테이너 2층 적층 판잣집",
+    "type": "building",
+    "w": 7,
+    "h": 7,
+    "tags": [
+      "wasteland",
+      "building",
+      "container",
+      "shanty",
+      "housing",
+      "solar"
+    ],
+    "description": "파란 1층·붉은 2층 녹슨 컨테이너를 엇갈려 적층하고 외부 철계단과 태양광 패널을 얹은 생존자 주거지."
+  },
+  {
+    "id": "wl-w12-scrap-saloon-bar",
+    "name": "황무지 생존자 고철 주점",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "signSlot": {
+      "dx": 2,
+      "dy": 0,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "wasteland",
+      "building",
+      "saloon",
+      "bar",
+      "neon",
+      "shop"
+    ],
+    "description": "칵테일·번개·거품 맥주잔 네온 픽토그램 간판, 줄무늬 천막 차양, 프로판 가스통, 드럼통 야외 테라스를 갖춘 고철 주점."
+  },
+  {
+    "id": "wl-w12-water-purifier-tower",
+    "name": "급수탑 개조 정수 타워",
+    "type": "building",
+    "w": 6,
+    "h": 7,
+    "tags": [
+      "wasteland",
+      "building",
+      "water-tower",
+      "purifier",
+      "utility",
+      "tank"
+    ],
+    "description": "리벳 물탱크 아래 여과 실린더·수위 투시관·붉은 압력 밸브·철골 다리를 결합한 정착지 정수 타워."
+  },
+  {
+    "id": "wl-w12-wind-solar-station",
+    "name": "고철 풍력·태양광 발전 스테이션",
+    "type": "structure",
+    "w": 5,
+    "h": 6,
+    "tags": [
+      "wasteland",
+      "structure",
+      "wind-turbine",
+      "solar",
+      "power",
+      "battery"
+    ],
+    "description": "고철 3엽 프로펠러 풍력 타워와 경사 태양광 어레이·배터리 뱅크를 결합한 자가 발전 설비."
+  },
+  {
+    "id": "wl-w12-scrap-gatehouse",
+    "name": "가시철망·표지판 보강 고철 성문",
+    "type": "structure",
+    "w": 6,
+    "h": 4,
+    "tags": [
+      "wasteland",
+      "structure",
+      "gatehouse",
+      "gate",
+      "fortress",
+      "barbed-wire"
+    ],
+    "description": "가시철망, 모래주머니 망루, 도로 표지판 장갑판을 덧댄 정착지 이중 고철 성문."
+  },
+  {
+    "id": "wl-w12-corrugated-wall-h",
+    "name": "함석판·폐타이어 가로 방벽",
+    "type": "structure",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "wasteland",
+      "structure",
+      "wall",
+      "barricade",
+      "corrugated",
+      "horizontal"
+    ],
+    "description": "녹슨 함석판과 철골 기둥, 폐타이어·모래주머니로 하단을 보강한 가로형 방벽."
+  },
+  {
+    "id": "wl-w12-corrugated-wall-v",
+    "name": "함석판·철골 세로 방벽",
+    "type": "structure",
+    "w": 1,
+    "h": 4,
+    "tags": [
+      "wasteland",
+      "structure",
+      "wall",
+      "barricade",
+      "corrugated",
+      "vertical"
+    ],
+    "description": "H빔 기둥과 가시철망 상단, 양면 녹슨 함석판을 3/4 시점으로 조형한 세로형 방벽."
+  }
+]

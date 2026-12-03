@@ -1,0 +1,109 @@
+[
+  {
+    "id": "sn-f18-ter-powder-snowdrift",
+    "name": "북방 고원 바람결 순백 설원 바닥",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "snow-north",
+      "terrain",
+      "snow",
+      "powder",
+      "snowdrift",
+      "alpine"
+    ],
+    "description": "차가운 북풍이 빚어낸 부드러운 바람결 능선과 은빛 눈꽃이 반짝이는 순백 설원 바닥 (64x64 심리스)"
+  },
+  {
+    "id": "sn-f18-ter-nordic-frost-cobble",
+    "name": "피오르 서리 화강암 눈쌓인 조약돌길",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "snow-north",
+      "terrain",
+      "cobble",
+      "granite",
+      "frost",
+      "road"
+    ],
+    "description": "차가운 청회색 피오르 화강암 박석 줄눈 틈새마다 하얀 가랑눈과 서리가 소복이 내려앉은 북방 돌길 (16px 경계 비정렬)"
+  },
+  {
+    "id": "sn-f18-ter-glacial-ice-sheet",
+    "name": "빙하 호수 반투명 청빙 빙판 바닥",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "snow-north",
+      "terrain",
+      "ice",
+      "glacial",
+      "frozen-lake",
+      "cyan"
+    ],
+    "description": "맑고 시린 페일 시안빛 얼음장 아래로 은은한 다각형 빙열 광맥과 얼어붙은 기포가 비치는 빙하 호수 빙판"
+  },
+  {
+    "id": "sn-f18-ter-spruce-lodge-plank",
+    "name": "노르드 롱하우스 가문비나무 판재 마루",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "snow-north",
+      "terrain",
+      "indoor",
+      "wood",
+      "spruce",
+      "longhouse",
+      "plank"
+    ],
+    "description": "화덕 온기가 스민 풍화 노르드 가문비나무 널빤지와 나무 못 장부 이음이 맞물린 바이킹 롱하우스 실내 마루 바닥"
+  },
+  {
+    "id": "sn-f18-ter-fjord-sea-water",
+    "name": "북극 피오르 심해 남빛 빙해 수면",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "terrain",
+      "water",
+      "fjord",
+      "sea",
+      "arctic",
+      "blocked"
+    ],
+    "description": "깊고 시린 슬레이트 남빛 북극해 물결 위로 살얼음 서리 물거품 잔물결이 일렁이는 통행 불가 피오르 해수면"
+  },
+  {
+    "id": "sn-f18-ter-snow-hot-spring",
+    "name": "설원 노천 셀레스트 유황 온천수",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "passage": "blocked",
+    "tags": [
+      "snow-north",
+      "terrain",
+      "water",
+      "hot-spring",
+      "onsen",
+      "celeste",
+      "blocked"
+    ],
+    "description": "눈 덮인 설원 한가운데 영롱한 셀레스트·옥빛 미네랄 용출수와 따스한 하얀 수증기 김이 피어오르는 통행 불가 노천 온천수"
+  }
+]

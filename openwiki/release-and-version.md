@@ -270,9 +270,9 @@ DISPLAY=:78 xwininfo -root -tree | grep -i oprn   # 1272x766 창이 잡히면 �
 
 윈도 설치판(`oneClick: true`, `scripts/electron-builder.config.mjs`)은 `build/installer.nsh` 커스텀 훅으로 손상된 설치에서도 삭제·재설치가 막히지 않게 처리한다.
 
-- **잔여 프로세스 종료 (`customCheckAppRunning`·`customUnInstall`):** `OPRN Studio.exe` 프로세스 트리(`taskkill /F /T`)와 설치 폴더·`%LOCALAPPDATA%\OPRN Studio\agents` 아래 잔여 프로세스를 함께 종료한다.
-- **손상 설치 자가 복구 (`customUnInstallCheck`):** 재설치 시 기존 `Uninstall OPRN Studio.exe` 가 없거나 깨져 비정상 종료해도 중단(exit 2)하지 않고, 설치 폴더·손상된 `oprn-updater\pending`·`current.blockmap`·레지스트리를 직접 정리한 뒤 정상 설치를 이어 간다.
-- **잠긴 파일 격리·재부팅 예약 (`customRemoveFiles`):** `attrib -R -H -S` + 5회 재시도 후에도 잠긴 폴더는 `%TEMP%\oprn-uninstall-pending-*` 로 이름 변경해 원래 경로를 즉시 비우고 `/REBOOTOK` 으로 삭제를 예약한다. 자동 업데이트(`--updated`)는 5회 원자적 재시도 후에만 폴백하며 대화상자 없이 무음 유지한다.
+- **잔여 프로세스 종료 (`customCheckAppRunning`·`customUnInstall`):** 자동 업데이트(`--updated`)에서는 `nsProcess::_FindProcess` 로 기존 `OPRN Studio.exe` 가 스스로 종료될 때까지 최대 3초 대기한 뒤, 남은 `OPRN Studio.exe` 를 `/T` 없이 종료한다(`/T` 트리 종료는 앱이 띄운 설치기 본인까지 사살할 수 있어 금지). 설치 폴더·`agents` 아래 잔여 프로세스는 WMI(`Get-CimInstance`) 없이 64비트 `Sysnative` PowerShell 의 `[System.Diagnostics.Process]::GetProcesses()` 로 정리하며, 모든 `nsExec::Exec` 에 `/TIMEOUT=5000`(또는 `attrib` 10000ms)을 강제해 무한 대기를 차단한다.
+- **구버전 언인스톨러 행 우회 및 손상 설치 자가 복구 (`customCheckAppRunning`·`customUnInstallCheck`):** 재설치·업그레이드 시 구버전 `Uninstall OPRN Studio.exe` 를 타임아웃 없는 `ExecWait` 로 띄우면 구버전 WMI 행이나 `SpiderBanner` 뒤 숨은 모달 `MessageBox` 에 걸릴 수 있다. 설치기는 `KeepShortcuts` 판정 직전 `UninstallString` 만 비워 구버전 언인스톨러 루프를 우회하고, 직후 `customUnInstallCheck` 에서 기존 `$INSTDIR` 를 동일 볼륨 O(1) 이름 변경(`$INSTDIR.old-<tick>`)으로 즉시 비운 뒤 정리·재부팅 예약한다. 압축 해제 직전 `${DriveSpace}` 로 여유 공간(<2,200MB)을 점검하고, 단계별 `SpiderBanner` 문구 갱신과 `%LOCALAPPDATA%\oprn-updater\install.log` 진단 로그를 남긴다.
+- **잠긴 파일 격리·재부팅 예약 (`customRemoveFiles`):** 먼저 외부 프로세스 없이 고속 `RMDir /r` 을 시도하고, 남는 파일이 있을 때만 제한 재시도(최대 3회·`attrib /TIMEOUT=10000`) 후 `%TEMP%\oprn-uninstall-pending-*` 로 격리·`/REBOOTOK` 예약한다. 자동 업데이트(`--updated`) 언인스톨러 경로도 최대 2회 원자적 재시도 후 즉시 격리 폴백한다.
 - **완전 정리 및 데이터 보호 (`customUnInit`·`OPRN_CLEAN_ARTIFACTS`):** 일반 제거 시 `HKCU\Software\Classes\oprn` 프로토콜 핸들러, `%LOCALAPPDATA%\oprn-updater`(700MB~1.4GB), 바로 가기, 임시 폴더를 정리하고, 대화형 프롬프트(또는 `--purge`/`--delete-app-data`) 선택 시 `%APPDATA%\OPRN Studio`·`%APPDATA%\oprn`·`%LOCALAPPDATA%\OPRN Studio`(에이전트 CLI)까지 제거한다. `문서\OPRN Games` 프로젝트 폴더는 절대 삭제하지 않는다.
 - **설치기 자체 제거 및 단독 복구 도구:** 기본 언인스톨러가 손상돼도 `OPRN.Studio-Setup.exe --uninstall` (완전 삭제는 `--uninstall --purge` 또는 `/UNINSTALL --purge`) 로 즉시 삭제할 수 있다. 단독 경량 복구 언인스톨러(`build/standalone-uninstaller.nsi` → `npm run build:uninstaller`, ~70KB)와 무설치 스크립트(`scripts/uninstall-oprn.ps1`·`scripts/uninstall-oprn.sh`)도 함께 제공한다.
 - **NSIS CRC32 빌드 검증:** `scripts/nsis-wine-shim/extract-uninstaller.cjs` 가 추출 직후 `FH_FLAGS_UNINSTALL` 과 CRC32(`512..crcOffset`)를 검증해, 윈도 실행 시 `"Installer integrity check has failed"` 로 깨진 언인스톨러가 릴리스에 실리지 않게 막는다 (`test/nsisUninstaller.test.mjs`).
@@ -397,7 +397,8 @@ npm run release:auto -- --dry-run    # 계획만 (아무것도 쓰지 않음)
 
 **사전 차단 및 자가 복구 가드 (2026-11-29):**
 - **PR 조건부 `bake:demos` 가드 (`.github/workflows/ci-fast.yml`)**: 데모·번들 타일셋(`*Tileset.json` 등)·직렬화·충돌 코어 파일을 건드린 PR 에서만 `bake-flagship-demos.mjs --no-bgm --no-cache` 를 돌려 데모 굽기 깨짐이 `main` 으로 들어오는 일을 머지 전에 막는다(무관한 일반 PR 은 0초 스킵).
-- **실패 초안 자동 복구 (`evaluateDraftRecovery` · `scripts/release-scheduled.mjs`)**: `desktop-release` 실패·디스패치 누락으로 `draft` 초안이 남아 있을 때 `hold-release` 가 없고 새 `ci-fast` 초록 `origin/main` 커밋이 감지되면(커밋 SHA 당 최대 1회) `desktop-release -f tag=<초안> -f source_ref=<mainSha>` 를 자동 디스패치해 무인 복구한다.
+- **실패 초안 자동 복구 (`evaluateDraftRecovery` · `scripts/release-scheduled.mjs`)**: `desktop-release` 실패·디스패치 누락으로 `draft` 초안이 남아 있을 때 `hold-release` 가 없고 새 `ci-fast` 초록 `origin/main` 커밋이 감지되면(커밋 SHA 당 최대 1회) `desktop-release -f tag=<초안> -f source_ref=<mainSha>` 를 자동 디스패치해 무인 복구한다. 직전 실패가 코드 오류가 아닌 셀프호스트 러너 통신 끊김(`isRunnerDisconnectJob`: 실패 스텝 0 + 러너 통신 끊김 annotation)이면 새 커밋을 기다리지 않고 초안당 최대 1회(`draft-recovery-disconnect` 마커·실패 횟수 이중 상한) 5분 회차에서 즉시 재시도한다(2026-12-02).
+- **빨간 `main` PR 생성 차단 및 뒤처진 실패 자동 PR 자가 복구 (`decideAutoRelease` · `evaluateStaleAutoReleasePrRecovery`, 2026-12-01)**: `origin/main` 의 `ci-fast` 가 이미 실패(취소 제외) 상태이면 깨진 커밋 위에 `release/next` PR 을 열지 않고 다음 회차로 보류한다. 이미 열린 `auto-release` 라벨 PR 이 실패·방치된 뒤 새 초록 `origin/main` 커밋이 들어오면(사람 PR·`hold-release`·진행 중 워크플로 없음·생성 5분 경과 확인) 자동으로 닫고 같은 회차에서 새 릴리스를 재개한다.
 
 판정만 보려면: `node scripts/release-scheduled.mjs --dry-run` (로컬, gh 인증) 또는
 `gh workflow run auto-release.yml` (수동 실행의 기본이 건조 실행이다).

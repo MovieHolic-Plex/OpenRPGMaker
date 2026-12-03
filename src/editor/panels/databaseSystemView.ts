@@ -1336,6 +1336,25 @@ function optInSystemFields(project: Project, rerender: SystemRefresh): readonly 
     systemHelp("맵 속성에서 액션 전투를 켠 맵에만 적용됩니다. 다른 맵은 기존 전투 방식을 유지하며, 시스템을 꺼도 세부 값은 삭제하지 않습니다."),
     ...(system.actionCombat?.enabled === true ? actionCombatDetailFields(system.actionCombat) : []),
   ]));
+  const fieldCommandToggle = checkboxField("현장 커맨드 전투 (크로노식 심리스)", "db-field-system-field-command", system.fieldCommand?.enabled === true, (checked) => {
+    updateSystem((draft) => {
+      if (checked) {
+        draft.system.fieldCommand = {
+          enabled: true,
+          preset: draft.system.fieldCommand?.preset ?? "terrainPhysics",
+          moveRadiusTiles: draft.system.fieldCommand?.moveRadiusTiles ?? 3,
+          terrainPhysics: draft.system.fieldCommand?.terrainPhysics ?? true,
+        };
+      } else if (draft.system.fieldCommand) {
+        draft.system.fieldCommand.enabled = false;
+      }
+    });
+    rerender();
+  });
+  groups.push(rm2k3Fieldset("현장 커맨드 전투", [
+    fieldCommandToggle,
+    systemHelp("화면 암전 없이 라이브 맵 위에서 산개·반경 이동·기둥 엄폐·합체기로 싸웁니다. 세부 프리셋(①정통/②이동/③지형)은 「전투 화면」 탭과 맵 속성에서 조정합니다."),
+  ]));
   const care: HTMLElement[] = [];
 
   // 몬스터 돌봄 number fields

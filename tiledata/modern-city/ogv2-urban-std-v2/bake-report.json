@@ -8,12 +8,12 @@
       "count": 38
     }
   },
-  "tiles_before": 19520,
-  "tiles_after": 19520,
+  "tiles_before": 20514,
+  "tiles_after": 20514,
   "tiles_added_or_updated": 1048,
   "sheet_size": [
     768,
-    6512
+    6848
   ],
   "phase1_kr_buildings_restored": 6,
   "legacy_flat_buildings_replaced": 12,

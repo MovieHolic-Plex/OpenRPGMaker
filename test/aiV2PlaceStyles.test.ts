@@ -50,7 +50,8 @@ describe("builder dispatch reads style, never the name", () => {
     [{ type: "interior", name: "한양 주막", style: "joseon" }, JOSEON_BUILDER.id],
     [{ type: "village", name: "호그스미드" }, undefined],
     [{ type: "village", name: "호그스미드", style: "wizarding" }, WIZARDING_BUILDER.id],
-    [{ type: "interior", name: "Great Hall", style: "wizarding" }, WIZARDING_BUILDER.id],
+    // 자동 견본 복사 배제(2026-12-02): 테마 실내(type:"interior")도 interiorBuilder 로 보내 spec.layout 직접 설계를 요구한다.
+    [{ type: "interior", name: "Great Hall", style: "wizarding" }, "interior"],
     [{ type: "street", name: "서울 골목" }, undefined],
     [{ type: "street", name: "서울 골목", style: "kr-modern" }, MODERN_KR_BUILDER.id],
     [{ type: "street", name: "Shibuya", style: "jp-modern" }, JP_CITY_BUILDER.id],

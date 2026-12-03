@@ -375,7 +375,7 @@ export async function classifyPlainPiTurn(input: PlainPiTurnInput): Promise<Plai
         ...(snowNorth ? SNOW_NORTH_EXPOSED_TOOLS : []),
         ...villageTypeExposedTools(villageType),
         ...(villagePool ? villagePool.entry.tools : []),
-        ...(widen ? [...widenToolNames(widen.modifier), "build_from_plan", "generate_missing_object"] : []),
+        ...(widen ? [...widenToolNames(widen.modifier), "build_from_plan"] : []),
         ...(requestsOpeningProduction(text) || requestsFullGameOpeningProduction(text) || isRomanceGameRequest(text) ? OPENING_ANIMATIC_AUTHORING_TOOLS : []),
       ])];
       if (widen) intentNote = intentNote ? `${widen.note}\n\n${intentNote}` : widen.note;

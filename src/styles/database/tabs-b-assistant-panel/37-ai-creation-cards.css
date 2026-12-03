@@ -170,9 +170,9 @@
   to { opacity: 0; transform: scale(1.4) rotate(45deg); }
 }
 @keyframes ai-work-creation-glow {
-  from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--warning) 70%, transparent); transform: scale(0.7); }
-  60% { transform: scale(1.12); }
-  to { box-shadow: 0 0 0 10px transparent; transform: none; }
+  from { opacity: 0.65; transform: scale(0.7); }
+  60% { opacity: 1; transform: scale(1.12); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes ai-work-creation-walk {
   from { background-position: var(--walk-x) var(--walk-y); }

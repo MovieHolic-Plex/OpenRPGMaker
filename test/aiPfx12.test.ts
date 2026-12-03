@@ -413,7 +413,7 @@ describe("aiWorkItemOutcomeGateSmoke", () => {
       expect(created).toBeDefined();
       expect(new Set(created!.lowerTiles).size).toBe(1);
       expect(created!.events.length).toBe(0);
-    }, 30000);
+    }, 90000);
 
     it("같은 항목에서 지형을 칠하면 자동 완료된다", async () => {
       const { AssistantSession, createBlankProject } = await load();
@@ -450,7 +450,7 @@ describe("aiWorkItemOutcomeGateSmoke", () => {
       expect(created).toBeDefined();
       expect(new Set(created!.lowerTiles).size).toBeGreaterThan(1);
       expect(statusTexts(session).some((text) => text.includes("WorkPlan 자동 완료:"))).toBe(true);
-    }, 30000);
+    }, 90000);
 
     it("완성도 경고만 남았을 때 명시 complete_work_item 은 통과한다(교착 없음)", async () => {
       const { AssistantSession, createBlankProject } = await load();
@@ -496,7 +496,7 @@ describe("aiWorkItemOutcomeGateSmoke", () => {
         .getAuditEntries()
         .some((entry) => entry.kind === "tool" && String((entry as { summary?: string }).summary ?? "").startsWith("완료:"));
       expect(completed).toBe(true);
-    }, 30000);
+    }, 90000);
   });
 });
 

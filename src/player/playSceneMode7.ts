@@ -1,5 +1,6 @@
 import type Phaser from "phaser";
 import { getLoadedPhaser } from "@/app/phaserRuntime";
+import { isGiantAirshipCharsetTextureKey } from "@/assets/giantAirshipCharsets";
 import { tilesetAnimationKeyForTile, tilesetTextureKey } from "@/editor/tilesetImage";
 import { applyStoredCameraState } from "@/player/playSceneCamera";
 import { ensureFilterShaderNode } from "@/player/playSceneFilterShader";
@@ -867,7 +868,9 @@ function projectOverlayFromCamera(
     if (proj) {
       const liftEase = 1 - (1 - takeoffK) * (1 - takeoffK) * (1 - takeoffK);
       const groundScale = Math.max(0.75, proj.scale);
-      const baseShipScale = Math.max(1.45, player.scaleX * 1.08) * (0.86 + 0.14 * liftEase) * lerp(1.0, 1.12, hi);
+      const isGiantShip = isGiantAirshipCharsetTextureKey(player.texture.key);
+      const shipScaleBase = isGiantShip ? Math.max(1.25, player.scaleX * 0.72) : Math.max(1.45, player.scaleX * 1.08);
+      const baseShipScale = shipScaleBase * (0.86 + 0.14 * liftEase) * lerp(1.0, 1.12, hi);
       // 논리 캔버스 높이(vh) 비례 고도 오프셋 + 상단 잘림 방지 클램프
       const altitudePx = Math.round(vh * lerp(0.18, 0.25, hi) * liftEase);
       const bobWave = Math.sin(overlay.elapsedSec * lerp(3.2, 2.5, hi));
@@ -875,7 +878,7 @@ function projectOverlayFromCamera(
 
       // 고공일수록 그림자가 더 넓게 확산되고 옅어져 수천 미터 아래 지면과의 고도 차를 전달한다.
       const shadowPulse = 1 - bobWave * 0.04;
-      const shadowSpread = lerp(1.0, 1.4, hi);
+      const shadowSpread = lerp(1.0, 1.4, hi) * (isGiantShip ? 1.65 : 1.0);
       const shadowScale = Math.max(0.65, groundScale * 0.85) * shadowPulse * shadowSpread;
       const shadowY = Math.round(proj.y + lerp(3, 8, hi));
       overlay.airshipShadowOuter.setVisible(true);
@@ -902,7 +905,7 @@ function projectOverlayFromCamera(
       overlay.airshipSprite.setRotation(overlay.bankRad);
       overlay.airshipSprite.setDepth(100000);
 
-      const wakeLen = lerp(1.0, 1.45, hi);
+      const wakeLen = lerp(1.0, 1.45, hi) * (isGiantShip ? 1.45 : 1.0);
       for (let i = 0; i < overlay.airshipWake.length; i += 1) {
         const puff = overlay.airshipWake[i]!;
         const phase = (overlay.elapsedSec * lerp(2.4, 3.1, hi) + i * 0.33) % 1;

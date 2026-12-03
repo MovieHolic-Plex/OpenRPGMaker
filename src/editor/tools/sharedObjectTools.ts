@@ -7,22 +7,29 @@ import { footprintFromUpper, footprintRefusal, overlappedObjects } from "@/proje
 import { offPurposeProps } from "@/ai/v2/place/roomPurpose";
 import { isRetiredInteriorTileset, retiredInteriorMessage } from "@/project/retiredInteriorTilesets";
 import { regionReferenceScene, preloadRegionReferenceScene, type RegionReferenceScene } from "@/project/regionReferenceImport";
-import { installStampAssets, stampPattern, type StampPattern } from "@/project/objectStamp";
+import { installStampAssets, stampPattern, translateTiles, type StampPattern } from "@/project/objectStamp";
 import { readTileset } from "@/project/lazyTilesetRead";
 import { formatNonEntrancePartsNote, resolveKitParts } from "@/project/kitSemantics";
 import { appendStructurePlacement, captureStructureTiles, structureRectFitsMap } from "@/project/structurePlacements";
 import type { GameMap, Project, StructureKitDef, TilesetDef } from "@/project/types";
+import { BEODEUL_NATURE, createBeodeulNatureTileset } from "@/project/defaults/beodeulNature";
+import beodeulTreeShadowsCatalog from "@/assets/beodeulTreeShadows.json" with { type: "json" };
+import { standGrainTile } from "@/assets/tilesetStands";
 import { catalogEntry, resolveObjectAlias, sharedObjectDef, sharedObjects, sharedPlaces } from "./sharedDesignCatalog";
 import { rejectSettlementPropOnRoute } from "./routePropPolicy";
 import { roadCutAt } from "./roadCutGuard";
 import { squareSpot } from "./beodeulSquareGuard";
 import { isRoadCell } from "@/ai/v2/place/surface";
-import { protectedHouseCells } from "./houseProtection";
+import { demolishHousesInRegion, protectedHouseCells, type PreservedDoorTransfer } from "./houseProtection";
 import { chooseBuildingSite, clearBuildingSite, isBuildingKit, paveBuildingWays, type BuildingSite } from "./buildingSite";
 import { activeKitLook, lookKit, withKitSite } from "@/project/kitLook";
 import { rejectOnSceneStage } from "./sceneStageGuard";
-import { ToolError, type ToolDefinition } from "./types";
+import { activeToolLockRegion, ToolError, type ToolDefinition, type ToolLockRegion } from "./types";
 import { roomSpecOf, type HandInteriorSpec } from "@/editor/handInterior/builder";
+import { layerTileAt, setLayerTileAt, setShadowAt } from "@/project/mapLayers";
+import { TILE } from "@/project/defaults/constants";
+import { describeObjectEraDriftWarning } from "@/project/mapSettingIntent";
+import { flatHillStats } from "@/editor/flatGridTerrain";
 
 /** 손 도트 실내 깔개·카펫 그림 칸(flat 물건 + flat 줄). */
 const flatTileCache = new WeakMap<HandInteriorSpec, Set<number>>();
@@ -70,6 +77,244 @@ function isStandingPropKit(kit: StructureKitDef, pattern: StampPattern): boolean
   if (role && role !== "prop") return false;
   const label = `${kit.id} ${kit.name ?? ""} ${(kit.ai?.tags ?? []).join(" ")}`;
   return !/\bbridge\b|다리|wall|벽 걸이|벽걸이|벽면|torch|횃불|banner|현수막|sign-wall|창문|window|door|문짝|boat|나룻배|돛단배|어선|pier|부두|water|물 위|shadow|그림자|decal|wallmount|overhead/iu.test(label);
+}
+
+let cachedBeodeulTreeShadowTs: TilesetDef | undefined;
+let cachedBeodeulNatureTs: TilesetDef | undefined;
+
+type BeodeulTreeShadowPresetId = keyof typeof beodeulTreeShadowsCatalog.presets;
+
+/** 버들항 나무·덤불 2톤 솔리드 그림자 원본 타일셋(이식 전용 템플릿). */
+export function beodeulTreeShadowSource(): TilesetDef {
+  if (cachedBeodeulTreeShadowTs) return cachedBeodeulTreeShadowTs;
+  const n = beodeulTreeShadowsCatalog.count;
+  cachedBeodeulTreeShadowTs = {
+    id: "beodeul_tree_shadows",
+    name: "버들항 · 나무·덤불 2톤 솔리드 그림자",
+    image: { type: "bundled", id: beodeulTreeShadowsCatalog.texture },
+    kind: "custom",
+    family: "oprn-atlas",
+    tileSize: beodeulTreeShadowsCatalog.tileSize,
+    tilesPerRow: beodeulTreeShadowsCatalog.tilesPerRow,
+    count: n,
+    passability: Array.from({ length: n }, () => ({ up: true, down: true, left: true, right: true })),
+    priority: Array(n).fill("upper"),
+    terrain: Array(n).fill(0),
+    tileMeta: Array.from({ length: n }, () => ({ label: "버들항 나무 그림자", role: "prop", tags: ["shadow"] })),
+  } as unknown as TilesetDef;
+  return cachedBeodeulTreeShadowTs;
+}
+
+/** 버들항 나무·덤불 킷이면 크기에 맞는 솔리드 2톤 그림자 프리셋과 오프셋을 돌려준다. */
+export function resolveBeodeulTreeShadow(
+  kitDef: Pick<StructureKitDef, "id" | "name" | "ai"> | undefined,
+  width: number,
+  height: number,
+): { readonly rows: readonly (readonly number[])[]; readonly dx: number; readonly dy: number } | undefined {
+  if (!kitDef) return undefined;
+  const idAndTags = `${kitDef.id} ${kitDef.name ?? ""} ${(kitDef.ai?.tags ?? []).join(" ")}`;
+  if (/바닥 소품|decal|flat|carpet|rug/iu.test(idAndTags)) return undefined;
+  const isTree =
+    (/(?:^|[-_])(?:tree|fir|pine|oak|birch|willow|cypress|cedar|maple)(?:[-_]|$)/iu.test(kitDef.id)
+      || (kitDef.ai?.tags ?? []).some((t) => t === "tree" || t === "나무"))
+    && !/(?:fence|bridge|roof|wall|house|cabin|door|sign|bench|crate|vine|stump|log|planter)/iu.test(idAndTags);
+  const isBush = !isTree && /(?:^|[-_])(?:bush|shrub|hedge|bramble)(?:[-_]|$)|덤불|관목/iu.test(idAndTags)
+    && !/(?:fence|bridge|roof|wall|house|cabin|door|sign|bench|crate|tub|planter)/iu.test(idAndTags);
+  if (!isTree && !isBush) return undefined;
+  let presetId: BeodeulTreeShadowPresetId;
+  if (isBush) {
+    presetId = width <= 1 ? "bush_xs" : "tree_small";
+  } else if (width >= 4) {
+    presetId = "tree_giant";
+  } else if (width === 3) {
+    presetId = "tree_large";
+  } else if (width === 2) {
+    presetId = "tree_small";
+  } else {
+    presetId = "tree_narrow";
+  }
+  const preset = beodeulTreeShadowsCatalog.presets[presetId];
+  const dx = width >= 3 ? Math.floor((width - (preset.width - 1)) / 2) : 0;
+  const dy = height + preset.dyOffset;
+  return { rows: preset.rows, dx, dy };
+}
+
+let suppressAutoShadowDepth = 0;
+
+/** 마을 시공기처럼 그림자·지형 단을 마지막에 일괄 배치하는 호출부에서 stamp_object 의 개별 자동 그림자를 잠시 끈다. */
+export function withoutAutoShadow<T>(fn: () => T): T {
+  suppressAutoShadowDepth += 1;
+  try { return fn(); } finally { suppressAutoShadowDepth -= 1; }
+}
+
+function fallbackShadowRowsForBox(
+  width: number,
+  height: number,
+  kind: "tree" | "bush" | "house" | "prop",
+): { readonly rows: readonly (readonly number[])[]; readonly dx: number; readonly dy: number } {
+  const presets = beodeulTreeShadowsCatalog.presets;
+  if (kind === "house" && width >= 5) {
+    // 넓은 건물(만약 BEODEUL_NATURE.shadows 정본이 없는 manor/cathedral/테마 건물)은 발밑 전체 너비에 2톤 접지 그림자를 이어 붙인다.
+    const base = presets.tree_giant;
+    const span = width + 1;
+    const r0: number[] = [];
+    const r1: number[] = [];
+    for (let i = 0; i < span; i += 1) {
+      const col = i === 0 ? 0 : i === span - 1 ? base.width - 1 : 1 + ((i - 1) % Math.max(1, base.width - 2));
+      r0.push(base.rows[0]?.[col] ?? -1);
+      r1.push(base.rows[1]?.[col] ?? -1);
+    }
+    return { rows: [r0, r1], dx: 0, dy: height - 1 };
+  }
+  let presetId: BeodeulTreeShadowPresetId;
+  if (kind === "bush" || (kind === "prop" && width <= 1 && height <= 1)) {
+    presetId = width <= 1 ? "bush_xs" : "tree_small";
+  } else if (width >= 4) {
+    presetId = "tree_giant";
+  } else if (width === 3) {
+    presetId = "tree_large";
+  } else if (width === 2) {
+    presetId = "tree_small";
+  } else {
+    presetId = "tree_narrow";
+  }
+  const preset = presets[presetId];
+  const dx = width >= 3 ? Math.floor((width - (preset.width - 1)) / 2) : 0;
+  const dy = height + preset.dyOffset;
+  return { rows: preset.rows, dx, dy };
+}
+
+function isFlatNoShadowKit(kitDef: Pick<StructureKitDef, "id" | "name" | "ai">): boolean {
+  const text = `${kitDef.id} ${kitDef.name ?? ""} ${(kitDef.ai?.tags ?? []).join(" ")}`;
+  return /바닥 소품|decal|flat|carpet|rug|floor|road|path|water|pond|puddle|bridge|ground-cliff|ground-snow|ground-plat|ground-road|flowerbed|꽃밭|archgate|archway|아치|성문|mound|drift|눈더미|눈 둔덕/iu.test(text);
+}
+
+/**
+ * 버들항(beodeul_city) 16px 맵에 나무·덤불·건물·기물의 2층 저작 그림자를 찍는다(WFC·숲·야외 꾸미기·언덕 집 공용).
+ */
+export function stampBeodeulGenericShadow(
+  project: Project,
+  map: GameMap,
+  ox: number,
+  oy: number,
+  width: number,
+  height: number,
+  kind: "tree" | "bush" | "house" | "prop",
+  lock?: ToolLockRegion,
+): number {
+  const rawTs = project.tilesets[map.tilesetId];
+  if (!rawTs || rawTs.image.type !== "bundled" || rawTs.image.id !== "tex_beodeul_city" || rawTs.tileSize !== 16) return 0;
+  if (width <= 0 || height <= 0) return 0;
+  const box = fallbackShadowRowsForBox(width, height, kind);
+  return applyBeodeulShadowGrid(project, map, rawTs, beodeulTreeShadowSource(), box.rows, ox, oy, width, height, box.dx, box.dy, lock);
+}
+
+function applyBeodeulShadowGrid(
+  project: Project,
+  map: GameMap,
+  rawTs: TilesetDef,
+  sourceTs: TilesetDef,
+  rows: readonly (readonly number[])[],
+  ox: number,
+  oy: number,
+  width: number,
+  height: number,
+  shDx: number,
+  shDy: number,
+  lock: ToolLockRegion | undefined,
+): number {
+  let targetTs = rawTs;
+  const waterTiles = new Set<number>();
+  for (const g of targetTs.tileGroups ?? []) if (g.role === "water") for (const t of g.tileIds) waterTiles.add(t);
+  for (const g of targetTs.autotileGroups ?? []) if (/^beodeul_(?:water|canal|lakeshore)_/u.test(g.id)) for (const t of g.memberTileIds) waterTiles.add(t);
+  for (const g of targetTs.tileGrafts ?? []) if (g.sourceChipset === "tex_beodeul_water_palettes") waterTiles.add(g.targetTile);
+  const meta = (targetTs.tileMeta ?? []) as unknown as ({ tags?: string[] } | undefined)[];
+  const isWaterTile = (tile: number): boolean => tile >= 0 && (waterTiles.has(tile) || (meta[tile]?.tags ?? []).includes("water"));
+  const isGrain = standGrainTile(targetTs);
+
+  const flatLevels = !map.relief?.levels ? flatHillStats(map, targetTs)?.levels : undefined;
+  const levels = map.relief?.levels ?? flatLevels;
+  const ramps = map.relief?.ramps;
+  const footX = Math.max(0, Math.min(map.width - 1, ox + Math.floor(width / 2)));
+  const footY = Math.max(0, Math.min(map.height - 1, oy + height - 1));
+  const footLv = levels ? (levels[footY * map.width + footX] ?? 0) : 0;
+
+  const want = new Map<number, number>();
+  rows.forEach((row, j) => row.forEach((t, i) => {
+    if (t < 0) return;
+    const sx = ox + shDx + i;
+    const sy = oy + shDy + j;
+    if (sx < 0 || sy < 0 || sx >= map.width || sy >= map.height) return;
+    if (lock && lock.mapId === map.id && (sx < lock.x || sy < lock.y || sx >= lock.x + lock.width || sy >= lock.y + lock.height)) return;
+    const c = sy * map.width + sx;
+    if (ramps?.[c] || (levels && (levels[c] ?? 0) !== footLv)) return;
+    if (isWaterTile(layerTileAt(map, 1, c))) return;
+    const cur2 = layerTileAt(map, 2, c);
+    if (cur2 >= 0 && !isGrain(cur2)) return;
+    want.set(c, t);
+  }));
+  if (!want.size) return 0;
+
+  if (Object.isFrozen(targetTs) || Object.isFrozen(targetTs.passability)) {
+    const copy = structuredClone(targetTs);
+    if (Object.isFrozen(project.tilesets)) project.tilesets = { ...project.tilesets, [map.tilesetId]: copy };
+    else project.tilesets[map.tilesetId] = copy;
+    targetTs = copy;
+  }
+
+  const tr = translateTiles(sourceTs, targetTs, new Set(want.values()));
+  for (const [, to] of tr.map) {
+    targetTs.priority[to] = "upper";
+    targetTs.passability[to] = { up: true, down: true, left: true, right: true };
+  }
+  let written = 0;
+  for (const [c, srcTile] of want) {
+    const to = tr.map.get(srcTile);
+    if (to !== undefined && to >= 0) {
+      setLayerTileAt(map, 2, c, to);
+      written += 1;
+    }
+  }
+  return written;
+}
+
+/**
+ * 버들항(beodeul_city) 16px 맵에 나무·덤불·소품·건물 킷을 찍을 때 2층 저작 그림자를 자동으로 얹는다.
+ * - 나무·덤불: BEODEUL_NATURE.shadows 는 원본 1종 실루엣을 오려낸 빈 껍질이라 겉모습(stand)이 수종을 바꾸면
+ *   줄기 밑이 비고 옆에 초승달 조각이 붕 뜬다. 대신 집·모닥불과 동일한 슬레이트-네이비 톤(RGB 22,26,38 · 알파 142/74)으로
+ *   구운 속이 꽉 찬 2톤 투영 그림자(tex_beodeul_tree_shadows)를 발밑에 정렬해 모든 수종에 또렷하고 자연스럽게 붙인다.
+ * - 집·표지판·고정 기물: BEODEUL_NATURE.shadows[kitId] 정본을 우선 쓰고, 누락된 킷(manor·cathedral·테마 킷 등)은
+ *   발밑 폭에 맞춘 솔리드 2톤 접지 그림자로 채운다(바닥 데칼·꽃밭·도로 킷 제외).
+ * - 2층 그림자 칸은 priority:"upper" + 전방향 통행 true 로 이식해 1층 통행·물가 판정을 깨지 않는다.
+ */
+export function stampBeodeulObjectShadow(
+  project: Project,
+  map: GameMap,
+  kitDef: StructureKitDef | undefined,
+  ox: number,
+  oy: number,
+  pattern: Pick<StampPattern, "width" | "height">,
+  lock: ToolLockRegion | undefined,
+): number {
+  if (!kitDef) return 0;
+  const rawTs = project.tilesets[map.tilesetId];
+  if (!rawTs || rawTs.image.type !== "bundled" || rawTs.image.id !== "tex_beodeul_city" || rawTs.tileSize !== 16) return 0;
+
+  const treeShadow = resolveBeodeulTreeShadow(kitDef, pattern.width, pattern.height);
+  if (treeShadow) {
+    return applyBeodeulShadowGrid(project, map, rawTs, beodeulTreeShadowSource(), treeShadow.rows, ox, oy, pattern.width, pattern.height, treeShadow.dx, treeShadow.dy, lock);
+  }
+  const sh = BEODEUL_NATURE.shadows[kitDef.id] ?? (kitDef.ai?.variantOf ? BEODEUL_NATURE.shadows[kitDef.ai.variantOf] : undefined);
+  if (sh && sh.rows.length) {
+    const sourceTs = (cachedBeodeulNatureTs ??= createBeodeulNatureTileset());
+    return applyBeodeulShadowGrid(project, map, rawTs, sourceTs, sh.rows, ox, oy, pattern.width, pattern.height, sh.dx, sh.dy, lock);
+  }
+  if (isFlatNoShadowKit(kitDef)) return 0;
+  const kind: "house" | "prop" = /(?:^|[-_])(?:house|cabin|inn|manor|cathedral|smithy|barracks|cafe|mill|ware|lodge|stable|church|tower|shrine|hall|shop|tent)(?:[-_]|$)/iu.test(kitDef.id) || (pattern.width >= 4 && pattern.height >= 4)
+    ? "house"
+    : "prop";
+  const fallback = fallbackShadowRowsForBox(pattern.width, pattern.height, kind);
+  return applyBeodeulShadowGrid(project, map, rawTs, beodeulTreeShadowSource(), fallback.rows, ox, oy, pattern.width, pattern.height, fallback.dx, fallback.dy, lock);
 }
 
 const fail = (message: string): never => { throw new ToolError(message, { code: "invalid-args" }); };
@@ -181,6 +426,38 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
       // 놓기 규칙(물레방아는 물가에 걸쳐, 배는 물 위에, 건물은 뭍에 …) — 어기면 찍지 않는다(project/kitPlacementRules.ts).
       const kitDef = "kit" in resolved ? resolved.kit : undefined;
       const mapTileset = readTileset(project.tilesets, map.tilesetId);
+      // 드래그 선택 영역(lockRegion)에서 onOverlap:'replace' 로 새 건물·오브젝트를 찍으면 겹치는 기존 집을 먼저 바닥으로 정리하고 교체한다.
+      const lock = activeToolLockRegion(project);
+      let demolishedDoorTransfers: readonly PreservedDoorTransfer[] = [];
+      const replaceHouseNotes: string[] = [];
+      if (args.onOverlap === "replace" && lock && lock.mapId === map.id) {
+        const demolished = demolishHousesInRegion(
+          project,
+          map,
+          { x: Number(args.x), y: Number(args.y), w: pattern.width, h: pattern.height },
+          lock,
+        );
+        if (demolished.demolished.length > 0) {
+          const groundTile = inferReplacementGroundTile(map, mapTileset, demolished.cells);
+          for (const cell of demolished.cells) {
+            const idx = cell.y * map.width + cell.x;
+            if (groundTile >= 0) map.lowerTiles[idx] = groundTile;
+            setLayerTileAt(map, 2, idx, TILE.EMPTY);
+            setLayerTileAt(map, 3, idx, TILE.EMPTY);
+            setLayerTileAt(map, 4, idx, TILE.EMPTY);
+            setShadowAt(map, idx, 0);
+            if (map.lowerTileStacks) delete map.lowerTileStacks[idx];
+            if (map.upperTileStacks) delete map.upperTileStacks[idx];
+          }
+          replaceHouseNotes.push(`기존 집 ${demolished.demolished.length}채(${demolished.demolished.map((h) => h.label).join(", ")})를 철거하고 교체했다`);
+          if (demolished.preservedDoorTransfers.length > 0) {
+            demolishedDoorTransfers = demolished.preservedDoorTransfers;
+            replaceHouseNotes.push(
+              `기존 실내 연결 보존됨: ${demolished.preservedDoorTransfers.map((d) => `${d.eventName}[${d.eventId}]@(${d.x},${d.y})→${d.targetMapId}`).join(", ")} — 새 실내를 만들지 말고 새 입구 문에 재연결하세요`,
+            );
+          }
+        }
+      }
       // 건물 터 고치기(buildingSite.ts, 2026-11-16 r6): site:'fix' 면 어긋난 자리를 거절하지 않고 가장 가까운 맞는 자리로 옮기고, 발자국 아래와 문 앞 길을 치운다.
       const building = args.site === "fix" && isBuildingKit(kitDef) && layers !== "lower"
         ? { name: resolved.name, objectId, source: resolved.source, pattern, kit: kitDef } : undefined;
@@ -208,22 +485,36 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
       const overlapNotes: string[] = [];
       // 읍 광장(beodeulSquareGuard): 가운데 기물은 하나, 소품은 가장자리 줄에, 기물끼리 겹치지 않게 — nearest 는 규칙을 지키는 가까운 자리로, 아니면 거부한다.
       // 발자국 검사 밖에서 본다: 우물·수조(꼬리표 water)는 발자국 검사 대상이 아니어서 광장의 다른 기물 위에 그대로 찍혔다(2026-11-15 r5 «갈매기 포구»).
+      const lockActive = Boolean(lock && lock.mapId === map.id);
+      const cellInLock = (cx: number, cy: number): boolean =>
+        !lockActive || (cx >= lock!.x && cy >= lock!.y && cx < lock!.x + lock!.width && cy < lock!.y + lock!.height);
+      const patternFitsInLock = (ox: number, oy: number): boolean => {
+        if (!lockActive) return true;
+        for (let dy = 0; dy < pattern.height; dy += 1) {
+          for (let dx = 0; dx < pattern.width; dx += 1) {
+            const idx = dy * pattern.width + dx;
+            const hasTile = (pattern.lower[idx] ?? -1) >= 0 || (pattern.upper[idx] ?? -1) >= 0;
+            if (hasTile && !cellInLock(ox + dx, oy + dy)) return false;
+          }
+        }
+        return true;
+      };
       const squarePiece = !!kitDef && layers !== "lower" && kitDef.width <= 8 && kitDef.height <= 8 && !pattern.lower.some((t) => t >= 0) && pattern.upper.some((t) => t >= 0);
       const squareGate = (): void => {
         if (!squarePiece || !kitDef) return;
         const cells = footprintFromUpper(pattern.width, pattern.height, pattern.upper, resolved.source);
         const label = `「${resolved.name}」(${objectId})`, mode = String(args.onOverlap ?? "refuse");
         const feetAt = (ox: number, oy: number) => cells.filter((c) => c.foot).map((c) => ({ x: ox + c.dx, y: oy + c.dy }));
-        // 옮길 자리: 발자국 통과 · 발이 길 칸(거리·광장 테) 위가 아님(돌 수조가 거리 턱에 반쯤 걸쳐 섰다) · 보호 칸 밖
+        // 옮길 자리: 발자국 통과 · 발이 길 칸(거리·광장 테) 위가 아님(돌 수조가 거리 턱에 반쯤 걸쳐 섰다) · 보호 칸 밖 · 선택 잠금 영역 안
         let ownedCells: Set<number> | undefined; // 완성된 집·시공기 기물의 보호 칸 — 그 위로 옮기면 뒤에서 거절된다
         const owned = () => ownedCells ??= new Set(protectedHouseCells(map).map((c) => c.y * map.width + c.x));
         const hit = squareSpot(map, mapTileset, kitDef, { x: Number(args.x), y: Number(args.y) }, cells, label,
-          { replace: mode === "replace", free: (ox, oy) => !footprintRefusal(project, map, cells, ox, oy, label) && !feetAt(ox, oy).some((c) => isRoadCell(project, map, c.x, c.y)) && !cells.some((c) => owned().has((oy + c.dy) * map.width + ox + c.dx)) });
+          { replace: mode === "replace", free: (ox, oy) => patternFitsInLock(ox, oy) && !footprintRefusal(project, map, cells, ox, oy, label) && !feetAt(ox, oy).some((c) => isRoadCell(project, map, c.x, c.y)) && !cells.some((c) => owned().has((oy + c.dy) * map.width + ox + c.dx)) });
         if (!hit) return;
-        if (mode === "nearest" && hit.free) {
+        if (mode === "nearest" && hit.free && patternFitsInLock(hit.free.x, hit.free.y)) {
           overlapNotes.push(`${hit.message} — stamped on the nearest allowed spot (${hit.free.x},${hit.free.y}) instead`);
           args = { ...args, x: hit.free.x, y: hit.free.y };
-        } else throw new ToolError(`${hit.message}.${hit.free ? ` Nearest allowed spot: top-left (${hit.free.x},${hit.free.y}) — onOverlap:'nearest' stamps there.` : ""}`, { code: hit.code, mapId: map.id, ...(hit.free ?? {}) });
+        } else throw new ToolError(`${hit.message}.${hit.free && patternFitsInLock(hit.free.x, hit.free.y) ? ` Nearest allowed spot: top-left (${hit.free.x},${hit.free.y}) — onOverlap:'nearest' stamps there.` : ""}`, { code: hit.code, mapId: map.id, ...(hit.free && patternFitsInLock(hit.free.x, hit.free.y) ? hit.free : {}) });
       };
       squareGate();
       if (footprintChecked) {
@@ -239,11 +530,20 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
             for (const h of hit) for (const i of h.cells) { map.upperTiles[i] = -1; if (map.upperOverlayTiles) map.upperOverlayTiles[i] = -1; }
             overlapNotes.push(`겹친 가구 ${hit.map((h) => `「${h.label}」`).join("·")} 을(를) 걷어 내고 찍었다${offOnly && mode !== "replace" ? " — 이 방 쓰임에 안 맞는 가구였다" : ""}`);
             refusal = footprintRefusal(project, map, cells, Number(args.x), Number(args.y), label);
-          } else if (mode === "nearest" && refusal.suggestion) {
-            const at = refusal.suggestion.at;
-            overlapNotes.push(`(${String(args.x)},${String(args.y)}) 가 「${hit.map((h) => h.label).join("·")}」와 겹쳐 가장 가까운 빈 자리 (${at.x},${at.y}) 에 찍었다`);
-            args = { ...args, x: at.x, y: at.y };
-            refusal = footprintRefusal(project, map, cells, at.x, at.y, label);
+          } else if (mode === "nearest") {
+            let at = refusal.suggestion?.at && patternFitsInLock(refusal.suggestion.at.x, refusal.suggestion.at.y) ? refusal.suggestion.at : undefined;
+            if (!at && lockActive) {
+              for (let r = 1; r <= 6 && !at; r++) for (let dy = -r; dy <= r && !at; dy++) for (let dx = -r; dx <= r && !at; dx++) {
+                if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+                const ox = Number(args.x) + dx, oy = Number(args.y) + dy;
+                if (patternFitsInLock(ox, oy) && !footprintRefusal(project, map, cells, ox, oy, label)) at = { x: ox, y: oy };
+              }
+            }
+            if (at) {
+              overlapNotes.push(`(${String(args.x)},${String(args.y)}) 가 「${hit.map((h) => h.label).join("·")}」와 겹쳐 가장 가까운 빈 자리 (${at.x},${at.y}) 에 찍었다`);
+              args = { ...args, x: at.x, y: at.y };
+              refusal = footprintRefusal(project, map, cells, at.x, at.y, label);
+            }
           } else {
             refusal = { ...refusal, message: `${refusal.message} 그 자리에 꼭 놓아야 하면 onOverlap:'replace'(겹친 ${hit.map((h) => `「${h.label}」`).join("·") || "가구"}를 걷어 낸다), 가까운 빈 자리면 onOverlap:'nearest' 로 다시 부른다.` };
           }
@@ -257,7 +557,7 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
           for (let r = 1; r <= 6 && !free; r++) for (let dy = -r; dy <= r && !free; dy++) for (let dx = -r; dx <= r && !free; dx++) {
             if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
             const ox = Number(args.x) + dx, oy = Number(args.y) + dy;
-            if (!footprintRefusal(project, map, cells, ox, oy, label) && !roadCutAt(project, map, feetAt(ox, oy))) free = { x: ox, y: oy };
+            if (patternFitsInLock(ox, oy) && !footprintRefusal(project, map, cells, ox, oy, label) && !roadCutAt(project, map, feetAt(ox, oy))) free = { x: ox, y: oy };
           }
           if (mode === "nearest" && free) {
             overlapNotes.push(`(${String(args.x)},${String(args.y)}) 에 서면 (${cut.x},${cut.y}) 에서 길이 끊겨 길을 안 막는 가까운 자리 (${free.x},${free.y}) 에 찍었다`);
@@ -276,7 +576,7 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
           for (let r = 1; r <= 6 && !free; r++) for (let dy = -r; dy <= r && !free; dy++) for (let dx = -r; dx <= r && !free; dx++) {
             if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
             const ox = Number(args.x) + dx, oy = Number(args.y) + dy;
-            if (!footprintRefusal(project, map, cells, ox, oy, label) && !roadCutAt(project, map, feetAt(ox, oy)) && !personUnder(ox, oy)) free = { x: ox, y: oy };
+            if (patternFitsInLock(ox, oy) && !footprintRefusal(project, map, cells, ox, oy, label) && !roadCutAt(project, map, feetAt(ox, oy)) && !personUnder(ox, oy)) free = { x: ox, y: oy };
           }
           if (free) {
             overlapNotes.push(`(${String(args.x)},${String(args.y)}) has «${under.name ?? under.id}» standing on it, so the object was stamped on the nearest free spot (${free.x},${free.y}) instead — that person was not moved; leave them where they are.`);
@@ -285,6 +585,9 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
         }
       }
       squareGate(); // 겹침·길·사람을 비켜 옮긴 자리가 광장 가운데로 들어갔으면 다시 본다
+      if (lockActive && lock && !patternFitsInLock(Number(args.x), Number(args.y))) {
+        throw new ToolError(`「${resolved.name}」(${objectId}) ${pattern.width}×${pattern.height} at (${String(args.x)},${String(args.y)}) extends outside the selected lock region (${lock.x},${lock.y}) ${lock.width}×${lock.height} — pick a top-left inside [${lock.x}..${lock.x + lock.width - pattern.width}, ${lock.y}..${lock.y + lock.height - pattern.height}].`, { code: "out-of-lock-region", mapId: map.id });
+      }
       // 높이 단(map.relief): 그림은 한 단 위에만, 경사로 칸 금지, 남쪽 높은 칸이 아랫줄을 덮지 않게. relief 없는 맵은 그대로.
       const reliefBroken = checkReliefPlacement(map, resolved.source, objectId, resolved.name, pattern, Number(args.x), Number(args.y));
       if (reliefBroken) throw new ToolError(reliefBroken, { code: "relief-placement-rule", mapId: map.id });
@@ -300,6 +603,9 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
       try { result = stampPattern(project, map, resolved.source, pattern, Number(args.x), Number(args.y)); }
       catch (error) { return fail(error instanceof Error ? error.message : String(error)); }
       let recordedKitId: string | undefined = kitDef && resolved.source.id === map.tilesetId ? kitDef.id : undefined;
+      if (layers !== "lower" && suppressAutoShadowDepth === 0 && pattern.upper.some((t) => t >= 0)) {
+        stampBeodeulObjectShadow(project, map, kitDef, Number(args.x), Number(args.y), pattern, lock);
+      }
       // 타 타일셋의 건물 킷(입구 부위 있음)을 찍었으면 이식된 타일 번호로 대상 타일셋 structureKits 에도 등록한다 —
       // 그래야 buildingEntrances · isEntranceArt · create_transfer_pair 가 이식된 집의 문을 진짜 문으로 알아보고 부딪힘 트리거를 단다.
       // 부분 레이어("lower")로 먼저 찍고 나중에 "upper"/"both"로 다시 찍어도 기존 미매핑(-1) 칸이 최신 이식 타일로 보강되도록 병합한다.
@@ -373,9 +679,12 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
           }
         }
       }
+      const objEraNote = describeObjectEraDriftWarning(project, map.tilesetId, resolved.source.id, resolved.name);
       const warnings = [
+        ...replaceHouseNotes,
         ...siteNotes,
         ...overlapNotes,
+        ...(objEraNote ? [objEraNote] : []),
         ...(startNote ? [startNote] : []),
         ...(result.clipped ? [`맵 밖으로 나간 칸은 뺐다 — 찍힌 범위 ${JSON.stringify(result.rect)}`] : []),
         // 2026-10-07 적대적 검토: 모델이 꽃 상자를 가로수 수관 위에 찍어 소품이 나무 잎에 얹혀 보였다. 덮인 칸을 되돌려 알린다.
@@ -406,6 +715,7 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
       const { tileMap: _tileMap, ...publicResult } = result;
       return { summary: `「${resolved.name}」 → ${map.id} (${result.rect.x},${result.rect.y}) ${result.rect.width}×${result.rect.height} · ${result.cells}칸${entranceText}${partsText}`,
         data: { objectId, mapId: map.id, layers, ...publicResult, ...(entrances.length ? { entrances } : {}), ...(resolvedParts.length ? { parts: resolvedParts } : {}),
+          ...(demolishedDoorTransfers.length ? { preservedDoorTransfers: demolishedDoorTransfers } : {}),
           ...(site ? { site: { x: site.x, y: site.y, moved: !!site.movedWhy, cleared: siteCleared?.cleared ?? 0, opened: siteCleared?.opened.length ?? 0, paved: sitePaved?.paved ?? 0 } } : {}) }, ...(warnings.length ? { warnings } : {}) };
     },
   },
@@ -464,4 +774,45 @@ function boxedInNote(project: Project, map: GameMap, r: StampBounds, before: Map
 /** 이 맵의 방에서 쓰임에 안 맞는 가구 이름(위층) — 방 기록(hand-layout-room)의 쓰임과 가구 이름표로(src/ai/v2/place/roomPurpose.ts). */
 function offPurposeLabels(project: Project, map: GameMap): Set<string> {
   return new Set(offPurposeProps(project, map).flatMap((room) => room.props.map((prop) => prop.label)));
+}
+
+/** 철거한 집 자리의 하층 바닥으로 복원할 통행 가능 지면 타일을 주변 우선으로 추론한다. */
+function inferReplacementGroundTile(map: GameMap, tileset: TilesetDef | undefined, clearedCells: readonly { x: number; y: number }[]): number {
+  const clearedSet = new Set(clearedCells.map((c) => c.y * map.width + c.x));
+  const counts = new Map<number, number>();
+  const isWalkableGround = (tileId: number): boolean => {
+    if (tileId < 0 || tileId === TILE.EMPTY) return false;
+    const pf = tileset?.passability?.[tileId];
+    if (pf && !pf.up && !pf.down && !pf.left && !pf.right) return false;
+    const role = tileset?.tileMeta?.[tileId]?.role;
+    if (role === "wall" || role === "roof" || role === "prop" || role === "water") return false;
+    return true;
+  };
+  let minX = map.width, minY = map.height, maxX = -1, maxY = -1;
+  for (const c of clearedCells) {
+    if (c.x < minX) minX = c.x;
+    if (c.y < minY) minY = c.y;
+    if (c.x > maxX) maxX = c.x;
+    if (c.y > maxY) maxY = c.y;
+  }
+  for (let y = Math.max(0, minY - 2); y <= Math.min(map.height - 1, maxY + 2); y += 1) {
+    for (let x = Math.max(0, minX - 2); x <= Math.min(map.width - 1, maxX + 2); x += 1) {
+      const idx = y * map.width + x;
+      if (clearedSet.has(idx) || (map.upperTiles[idx] ?? -1) >= 0) continue;
+      const t = map.lowerTiles[idx] ?? -1;
+      if (isWalkableGround(t)) counts.set(t, (counts.get(t) ?? 0) + 1);
+    }
+  }
+  if (counts.size === 0) {
+    for (let i = 0; i < map.lowerTiles.length; i += 1) {
+      if (clearedSet.has(i) || (map.upperTiles[i] ?? -1) >= 0) continue;
+      const t = map.lowerTiles[i] ?? -1;
+      if (isWalkableGround(t)) counts.set(t, (counts.get(t) ?? 0) + 1);
+    }
+  }
+  let best = -1, bestCount = 0;
+  for (const [tileId, count] of counts) {
+    if (count > bestCount) { best = tileId; bestCount = count; }
+  }
+  return best;
 }

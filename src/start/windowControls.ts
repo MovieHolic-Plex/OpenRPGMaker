@@ -45,12 +45,42 @@ function setBodyState(state: WindowState): void {
   document.body.classList.toggle("is-window-maximized", state.maximized && !state.fullscreen);
 }
 
+function syncOpenModalBodyClass(): void {
+  const hasModal = Boolean(
+    document.querySelector("dialog[open]")
+    || Array.from(document.querySelectorAll('[aria-modal="true"]')).some((node) => !node.closest('[aria-hidden="true"]')),
+  );
+  document.body.classList.toggle("has-open-modal", hasModal);
+}
+
+function observeOpenModalBodyClass(): void {
+  if (typeof MutationObserver !== "function") return;
+  let queued = false;
+  const schedule = (): void => {
+    if (queued) return;
+    queued = true;
+    queueMicrotask(() => {
+      queued = false;
+      syncOpenModalBodyClass();
+    });
+  };
+  const observer = new MutationObserver(schedule);
+  observer.observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["aria-modal", "aria-hidden", "open"],
+  });
+  syncOpenModalBodyClass();
+}
+
 export function mountWindowControls(): void {
   const chrome = desktopWindowChrome();
   // 시작 화면 진입점과 편집기 진입점이 둘 다 부른다 — 한 번만 단다.
   if (!chrome || document.body.classList.contains("has-window-chrome")) return;
   document.body.classList.add("has-window-chrome", `window-chrome-${chrome.platform}`);
   document.body.classList.toggle("has-window-buttons", chrome.drawsOwnButtons);
+  observeOpenModalBodyClass();
   const bridge = window.oprn;
   let state: WindowState = { fullscreen: false, maximized: false };
   if (!chrome.drawsOwnButtons) {

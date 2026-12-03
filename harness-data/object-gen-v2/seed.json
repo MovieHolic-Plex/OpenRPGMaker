@@ -209,7 +209,168 @@
       "spec": "tiledata/modern-city/ogv2-kr-regional-w1/spec.json",
       "piecesDir": "tiledata/modern-city/ogv2-kr-regional-w1/pieces",
       "packDir": "tiledata/modern-city/ogv2-kr-regional-w1/dist-pack",
-      "count": 45
+      "count": 79
+    },
+    {
+      "id": "beodeul-ogv2-v4",
+      "spec": "tiledata/beodeul-ogv2-v4/spec.json",
+      "piecesDir": "tiledata/beodeul-ogv2-v4/pieces",
+      "packDir": "tiledata/beodeul-ogv2-v4/dist-pack",
+      "count": 80
+    },
+    {
+      "id": "beodeul-ogv2-v5",
+      "spec": "tiledata/beodeul-ogv2-v5/spec.json",
+      "piecesDir": "tiledata/beodeul-ogv2-v5/pieces",
+      "packDir": "tiledata/beodeul-ogv2-v5/dist-pack",
+      "count": 50
+    },
+    {
+      "id": "beodeul-ogv2-v6",
+      "spec": "tiledata/beodeul-ogv2-v6/spec.json",
+      "piecesDir": "tiledata/beodeul-ogv2-v6/pieces",
+      "packDir": "tiledata/beodeul-ogv2-v6/dist-pack",
+      "count": 60
+    },
+    {
+      "id": "beodeul-ogv2-v7-modular",
+      "spec": "tiledata/beodeul-ogv2-v7/modular/spec.json",
+      "piecesDir": "tiledata/beodeul-ogv2-v7/modular/pieces",
+      "packDir": "tiledata/beodeul-ogv2-v7/modular/dist-pack",
+      "count": 64
+    },
+    {
+      "id": "beodeul-ogv2-v7-kits",
+      "spec": "tiledata/beodeul-ogv2-v7/kits/spec.json",
+      "piecesDir": "tiledata/beodeul-ogv2-v7/kits/pieces",
+      "packDir": "tiledata/beodeul-ogv2-v7/kits/dist-pack",
+      "count": 66
+    },
+    {
+      "id": "beodeul-ogv2-v7-interiors",
+      "spec": "tiledata/beodeul-ogv2-v7/interiors/spec.json",
+      "piecesDir": "tiledata/beodeul-ogv2-v7/interiors/pieces",
+      "packDir": "tiledata/beodeul-ogv2-v7/interiors/dist-pack",
+      "count": 24
+    },
+    {
+      "id": "murim-wuxia-ogv2-w12",
+      "spec": "tiledata/murim-wuxia/ogv2-w12/spec.json",
+      "piecesDir": "tiledata/murim-wuxia/ogv2-w12/pieces",
+      "packDir": "tiledata/murim-wuxia/ogv2-w12/dist-pack",
+      "count": 42
+    },
+    {
+      "id": "gothic-manor-ogv2-w12",
+      "spec": "tiledata/gothic-manor/ogv2-w12/spec.json",
+      "piecesDir": "tiledata/gothic-manor/ogv2-w12/pieces",
+      "packDir": "tiledata/gothic-manor/ogv2-w12/dist-pack",
+      "count": 36
+    },
+    {
+      "id": "wasteland-ruins-ogv2-w12",
+      "spec": "tiledata/wasteland-ruins/ogv2-w12/spec.json",
+      "piecesDir": "tiledata/wasteland-ruins/ogv2-w12/pieces",
+      "packDir": "tiledata/wasteland-ruins/ogv2-w12/dist-pack",
+      "count": 37
+    },
+    {
+      "id": "farm-valley-ogv2-w12",
+      "spec": "tiledata/farm-valley/ogv2-w12/spec.json",
+      "piecesDir": "tiledata/farm-valley/ogv2-w12/pieces",
+      "packDir": "tiledata/farm-valley/ogv2-w12/dist-pack",
+      "count": 53
+    },
+    {
+      "id": "hunter-gate-ogv2-w12",
+      "spec": "tiledata/hunter-gate/ogv2-w12/spec.json",
+      "piecesDir": "tiledata/hunter-gate/ogv2-w12/pieces",
+      "packDir": "tiledata/hunter-gate/ogv2-w12/dist-pack",
+      "count": 52
+    },
+    {
+      "id": "occult-zombie-ogv2-w12",
+      "spec": "tiledata/occult-zombie/ogv2-w12/spec.json",
+      "piecesDir": "tiledata/occult-zombie/ogv2-w12/pieces",
+      "packDir": "tiledata/occult-zombie/ogv2-w12/dist-pack",
+      "count": 43
+    },
+    {
+      "id": "ogv2-mc-base-vehicles",
+      "spec": "tiledata/modern-city/ogv2-mc-base-vehicles/spec.json",
+      "piecesDir": "tiledata/modern-city/ogv2-mc-base-vehicles/pieces",
+      "packDir": "tiledata/modern-city/ogv2-mc-base-vehicles/dist-pack",
+      "count": 191
+    },
+    {
+      "id": "sky-island-ogv2-f180",
+      "spec": "tiledata/sky-island/ogv2-f180/spec.json",
+      "piecesDir": "tiledata/sky-island/ogv2-f180/pieces",
+      "packDir": "tiledata/sky-island/ogv2-f180/dist-pack",
+      "count": 84
+    },
+    {
+      "id": "prehistoric-ogv2-f180",
+      "spec": "tiledata/prehistoric/ogv2-f180/spec.json",
+      "piecesDir": "tiledata/prehistoric/ogv2-f180/pieces",
+      "packDir": "tiledata/prehistoric/ogv2-f180/dist-pack",
+      "count": 81
+    },
+    {
+      "id": "snow-north-ogv2-f180",
+      "spec": "tiledata/snow-north/ogv2-f180/spec.json",
+      "piecesDir": "tiledata/snow-north/ogv2-f180/pieces",
+      "packDir": "tiledata/snow-north/ogv2-f180/dist-pack",
+      "count": 71
+    },
+    {
+      "id": "murim-wuxia-ogv2-f180",
+      "spec": "tiledata/murim-wuxia/ogv2-f180/spec.json",
+      "piecesDir": "tiledata/murim-wuxia/ogv2-f180/pieces",
+      "packDir": "tiledata/murim-wuxia/ogv2-f180/dist-pack",
+      "count": 63
+    },
+    {
+      "id": "wasteland-ruins-ogv2-f180",
+      "spec": "tiledata/wasteland-ruins/ogv2-f180/spec.json",
+      "piecesDir": "tiledata/wasteland-ruins/ogv2-f180/pieces",
+      "packDir": "tiledata/wasteland-ruins/ogv2-f180/dist-pack",
+      "count": 53
+    },
+    {
+      "id": "sengoku-edo-ogv2-f180",
+      "spec": "tiledata/sengoku-edo/ogv2-f180/spec.json",
+      "piecesDir": "tiledata/sengoku-edo/ogv2-f180/pieces",
+      "packDir": "tiledata/sengoku-edo/ogv2-f180/dist-pack",
+      "count": 33
+    },
+    {
+      "id": "pirate-isles-ogv2-f180",
+      "spec": "tiledata/pirate-isles/ogv2-f180/spec.json",
+      "piecesDir": "tiledata/pirate-isles/ogv2-f180/pieces",
+      "packDir": "tiledata/pirate-isles/ogv2-f180/dist-pack",
+      "count": 24
+    },
+    {
+      "id": "farm-valley-ogv2-f180",
+      "spec": "tiledata/farm-valley/ogv2-f180/spec.json",
+      "piecesDir": "tiledata/farm-valley/ogv2-f180/pieces",
+      "packDir": "tiledata/farm-valley/ogv2-f180/dist-pack",
+      "count": 121
+    },
+    {
+      "id": "hunter-gate-ogv2-f180",
+      "spec": "tiledata/hunter-gate/ogv2-f180/spec.json",
+      "piecesDir": "tiledata/hunter-gate/ogv2-f180/pieces",
+      "packDir": "tiledata/hunter-gate/ogv2-f180/dist-pack",
+      "count": 132
+    },
+    {
+      "id": "occult-zombie-ogv2-f180",
+      "spec": "tiledata/occult-zombie/ogv2-f180/spec.json",
+      "piecesDir": "tiledata/occult-zombie/ogv2-f180/pieces",
+      "packDir": "tiledata/occult-zombie/ogv2-f180/dist-pack",
+      "count": 140
     }
   ]
 }

@@ -8,6 +8,7 @@ import {
 import type { CharsetLabelOverride } from "@/project/types";
 import { sharedCharacterSemantics } from '@/project/sharedCharacters';
 import { GIANT_BOSS_CHARSET_SEMANTICS } from "@/assets/giantBossCharsets";
+import { GIANT_AIRSHIP_CHARSET_SEMANTICS } from "@/assets/giantAirshipCharsets";
 
 type CharsetCategory = "actor" | "animal" | "monster" | "object" | "people" | "vehicle" | "pose";
 
@@ -191,6 +192,7 @@ function categoryOf(entry: CharsetSemanticEntry): CharsetCategory {
   if (isHeroesEntry(entry)) return 'actor';
   if (entry.textureKey.startsWith('tex_farming_charset_')) return 'animal';
   if (entry.textureKey.startsWith('tex_oprn_charset_undead') || entry.textureKey.startsWith('tex_oprn_boss_charset_')) return 'monster';
+  if (entry.textureKey.startsWith('tex_oprn_giant_airship')) return 'vehicle';
   const shortKey = textureShortKey(entry.textureKey);
   const base = shortKey.replace(/\d+$/, "");
   if (base === "vehicles") return "vehicle";
@@ -518,7 +520,7 @@ export function npcGraphicCatalogIsFiltered(): boolean {
 }
 
 function catalogFor(overrides?: readonly CharsetLabelOverride[]): readonly CharsetSemanticEntry[] {
-  const all = applyCharsetLabelOverrides([...CHARSET_SEMANTICS, ...GIANT_BOSS_CHARSET_SEMANTICS, ...sharedCharacterSemantics()], overrides);
+  const all = applyCharsetLabelOverrides([...CHARSET_SEMANTICS, ...GIANT_BOSS_CHARSET_SEMANTICS, ...GIANT_AIRSHIP_CHARSET_SEMANTICS, ...sharedCharacterSemantics()], overrides);
   return activeCatalogFilter ? all.filter(activeCatalogFilter) : all;
 }
 
@@ -735,6 +737,13 @@ export function isGenericNpcGraphicQuery(query: string): boolean {
     || n === "사람" || n === "주민" || n === "마을 사람";
 }
 
+/** 일반 몬스터 별칭 — 1등 고정이면 전부 monster1#0(슬라임)으로 몰린다. */
+export function isGenericMonsterGraphicQuery(query: string): boolean {
+  const n = normalizeQuery(query);
+  return n === "monster" || n === "enemy" || n === "몬스터" || n === "적"
+    || n === "괴물" || n === "마물";
+}
+
 /**
  * 맵 내 중복을 피하고, 일반 query(+seed)면 top-K에서 안정 샘플한다.
  * 구체 역할(상인/기사…)은 1등 유지 + avoid만 적용.
@@ -758,7 +767,7 @@ export function pickNpcGraphic(query: string, options: NpcGraphicPickOptions = {
     else if (exact.length > 0) matches = exact;
   }
 
-  const generic = isGenericNpcGraphicQuery(query);
+  const generic = isGenericNpcGraphicQuery(query) || isGenericMonsterGraphicQuery(query);
   if (!generic || !options.seed) return matches[0]!.entry;
 
   const pool = matches.slice(0, Math.min(topK, matches.length));

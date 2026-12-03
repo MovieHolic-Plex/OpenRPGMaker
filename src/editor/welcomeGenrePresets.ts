@@ -293,6 +293,9 @@ export function buildWelcomeGenrePresetPrompt(preset: WelcomeGenrePreset, brief?
       `게임 제목이 아직 「${UNNAMED_GAME_TITLE}」 같은 기본값이면 기획에 맞는 제목을 지어 set_project_settings({title}) 로 저장하세요(타이틀 화면에도 반영됩니다).`,
       ...(!brief.interview && preset.packId === "monster-collect" ? [MONSTER_COLLECT_AUTHORING_GUIDE] : []),
       ...(!brief.interview && preset.packId === "adventure-jrpg" ? [ADVENTURE_JRPG_AUTHORING_GUIDE, welcomeBattleLookLine()] : []),
+      ...(preset.packId === "adventure-jrpg" && /현장\s*커맨드|심리스\s*(?:필드\s*|현장\s*)?전투|공간\s*합체기/.test(`${brief.summary ?? ""} ${brief.answers?.activity?.text ?? ""} ${brief.interview?.notes ?? ""}`)
+        ? ["[현장 커맨드 전투 저작 지침] 사용자가 『맵 현장 · 심리스 현장 커맨드 전투』를 선택했습니다. set_field_command_combat 또는 author_field_command_scene(preset: \"terrainPhysics\") 으로 수면 감전 도랑·기둥 엄폐·2/3인 공간 합체기와 Monster1~8 / Undead1~2 / UndeadBoss1·FantasyBoss1(3×3) 4방향 필드 보행 적을 배치하세요."]
+        : []),
       ...(!brief.interview && preset.narrativeHorrorGenre === "moon-cutscene" && asksMemory ? [MOON_CUTSCENE_STAGING_LINE] : []),
       ...(!brief.interview && textAsksForMystery(brief.summary) ? [MYSTERY_AUTHORING_GUIDE] : []),
       ...(preset.id === "horror-gallery" ? [HORROR_GALLERY_AUTHORING_GUIDE] : []),

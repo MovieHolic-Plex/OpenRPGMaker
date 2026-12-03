@@ -36,8 +36,8 @@ from common import (  # noqa: E402
 # ---------------------------------------------------------------------------
 IRON = [R("kuro", 0), R("kuro", 1), R("kuro", 2), R("steel", 2), R("steel", 3), R("steel", 4), R("steel", 5)]
 STEEL = [R("steel", 0), R("steel", 1), R("steel", 2), R("steel", 3), R("steel", 4), R("steel", 5), R("steel", 6)]
-BRASS = [R("yellow", 0), R("yellow", 1), R("orange", 2), R("yellow", 2), R("yellow", 3), R("yellow", 4), R("yellow", 5)]
-COPPER = [R("cha", 0), R("orange", 1), R("rooftile", 3), R("orange", 2), R("orange", 3), R("orange", 4), R("cha", 7)]
+BRASS = [R("pewter_zinc", 0), R("pewter_zinc", 2), R("pewter_zinc", 4), R("pewter_zinc", 6), R("tarnished_silver", 9), R("tarnished_silver", 11), R("tarnished_silver", 13)]
+COPPER = [R("burnished_copper", 0), R("burnished_copper", 2), R("burnished_copper", 4), R("burnished_copper", 6), R("burnished_copper", 8), R("burnished_copper", 10), R("burnished_copper", 11)]
 PATINA = [R("teal", 0), R("midori", 1), R("teal", 1), R("teal", 2), R("teal", 3), R("teal", 4), R("teal", 5)]
 BRICK = [R("brick", 0), R("brick", 1), R("brick", 2), R("brick", 3), R("brick", 4), R("brick", 5), R("brick", 6)]
 STONE = [R("stone", 0), R("stone", 1), R("stone", 2), R("stone", 3), R("stone", 4), R("stone", 5), R("stone", 6)]
@@ -45,19 +45,38 @@ COBBLE = [R("pavement", 0), R("pavement", 1), R("pavement", 2), R("pavement", 3)
 CRIMSON = [R("maple", 0), R("red", 1), R("maple", 2), R("red", 2), R("red", 3), R("red", 4), R("red", 5)]
 MAHOGANY = [R("darkwood", 0), R("darkwood", 2), R("wood", 2), R("wood", 3), R("wood", 4), R("wood", 5), R("wood", 6)]
 OAK = [R("wood", 0), R("cedar", 1), R("cedar", 2), R("cedar", 3), R("cedar", 4), R("cedar", 5), R("cedar", 6)]
-CANVAS = [R("cream", 0), R("cream", 1), R("cream", 2), R("cream", 3), R("cream", 4), R("cream", 5), R("cream", 6)]
+CANVAS = [R("portland_ivory", 0), R("portland_ivory", 2), R("portland_ivory", 4), R("portland_ivory", 6), R("portland_ivory", 8), R("portland_ivory", 10), R("portland_ivory", 11)]
 GLASS_R = [R("glass", 0), R("glass", 1), R("glass", 2), R("glass", 3), R("glass", 4), R("glass", 5), R("glass", 6)]
 STEAM = [R("coolwhite", 0), R("coolwhite", 1), R("coolwhite", 2), R("coolwhite", 3), R("coolwhite", 4), R("coolwhite", 5), R("white", 6)]
 COAL_R = [R("kuro", 0), R("asphalt", 0), R("kuro", 1), R("asphalt", 2), R("kuro", 3), R("steel", 3), R("steel", 4)]
 MOSS_R = [R("foliage", 0), R("moss", 0), R("moss", 1), R("moss", 2), R("moss", 3), R("moss", 4), R("moss", 5)]
 LEAF_R = [R("foliage", 0), R("foliage", 1), R("foliage", 2), R("foliage", 3), R("foliage", 4), R("foliage", 5), R("foliage", 6)]
-AUTUMN_R = [R("maple", 0), R("maple", 2), R("brick", 3), R("orange", 2), R("orange", 3), R("orange", 4), R("yellow", 4)]
+AUTUMN_R = [R("maple", 0), R("maple", 2), R("brick", 3), R("terracotta_ornament", 4), R("terracotta_ornament", 6), R("terracotta_ornament", 8), R("terracotta_ornament", 10)]
 
 SHADOW_CORE = R("kuro", 0)
 SHADOW_RIM = R("asphalt", 0)
-GLOW_CORE = R("cream", 6)
-GLOW_MID = R("yellow", 5)
-GLOW_WARM = R("orange", 4)
+GLOW_CORE = R("gaslight_amber", 13)
+GLOW_MID = R("gaslight_amber", 9)
+GLOW_WARM = R("furnace_ember", 8)
+
+# Zero-yellow full-spectrum ramps for de-yellowed outdoor landmarks, vehicles & street props
+PRUSSIAN = [R("prussian_iron", 0), R("prussian_iron", 1), R("prussian_iron", 2), R("prussian_iron", 4), R("prussian_iron", 6), R("prussian_iron", 8), R("prussian_iron", 10)]
+SILVER = [R("pewter_zinc", 0), R("pewter_zinc", 2), R("pewter_zinc", 4), R("pewter_zinc", 6), R("tarnished_silver", 9), R("tarnished_silver", 11), R("tarnished_silver", 13)]
+RED_COPPER = [R("burnished_copper", 0), R("burnished_copper", 2), R("burnished_copper", 4), R("burnished_copper", 6), R("burnished_copper", 8), R("burnished_copper", 10), R("burnished_copper", 11)]
+VERDIGRIS = [R("verdigris_mint", 0), R("verdigris_mint", 2), R("verdigris_mint", 4), R("verdigris_mint", 6), R("verdigris_mint", 8), R("verdigris_mint", 10), R("verdigris_mint", 11)]
+WALNUT_W = [R("walnut_burl", 0), R("walnut_burl", 2), R("walnut_burl", 4), R("walnut_burl", 5), R("walnut_burl", 7), R("walnut_burl", 9), R("walnut_burl", 10)]
+TEAK_W = [R("teak_varnish", 0), R("teak_varnish", 2), R("teak_varnish", 4), R("teak_varnish", 6), R("teak_varnish", 8), R("teak_varnish", 9), R("teak_varnish", 10)]
+ROSEWOOD = [R("walnut_burl", 0), R("brick", 1), R("walnut_burl", 3), R("brick", 3), R("walnut_burl", 6), R("brick", 5), R("walnut_burl", 8)]
+DOVE_LINEN = [R("lavender_ashlar", 0), R("lavender_ashlar", 3), R("lavender_ashlar", 6), R("stone", 4), R("coolwhite", 3), R("coolwhite", 4), R("coolwhite", 5)]
+IVORY_R = [R("portland_ivory", 0), R("portland_ivory", 2), R("portland_ivory", 4), R("portland_ivory", 6), R("portland_ivory", 8), R("portland_ivory", 10), R("portland_ivory", 11)]
+CRIMSON_E = [R("crimson_enamel", 0), R("crimson_enamel", 2), R("crimson_enamel", 4), R("crimson_enamel", 6), R("crimson_enamel", 8), R("crimson_enamel", 10), R("crimson_enamel", 11)]
+COBALT_E = [R("cobalt_enamel", 0), R("cobalt_enamel", 2), R("cobalt_enamel", 4), R("cobalt_enamel", 6), R("cobalt_enamel", 8), R("cobalt_enamel", 10), R("cobalt_enamel", 11)]
+NAVY_CLOTH = [R("royal_navy_cloth", 0), R("royal_navy_cloth", 2), R("royal_navy_cloth", 4), R("royal_navy_cloth", 6), R("royal_navy_cloth", 8), R("royal_navy_cloth", 9), R("royal_navy_cloth", 10)]
+AETHER_CORE = R("coolwhite", 5)
+AETHER_MID = R("aether_cyan", 10)
+AETHER_RIM = R("aether_cyan", 7)
+EMBER_CORE = R("furnace_ember", 10)
+EMBER_MID = R("furnace_ember", 7)
 
 
 # ---------------------------------------------------------------------------
@@ -293,7 +312,13 @@ def draw_gear(
 
 
 def draw_spoked_wheel(
-    c: Canvas, cx: int, cy: int, r: int, tire_ramp: list[RGBA] = IRON, spoke_ramp: list[RGBA] = CRIMSON
+    c: Canvas,
+    cx: int,
+    cy: int,
+    r: int,
+    tire_ramp: list[RGBA] = IRON,
+    spoke_ramp: list[RGBA] = CRIMSON,
+    hub_ramp: list[RGBA] = BRASS,
 ) -> None:
     for y in range(cy - r, cy + r + 1):
         for x in range(cx - r, cx + r + 1):
@@ -306,18 +331,23 @@ def draw_spoked_wheel(
             elif d >= r - 1.75:
                 c.set(x, y, tire_ramp[4 if (dx + dy) < 0 else 2])
             elif d <= 1.4:
-                c.set(x, y, BRASS[5 if dx <= 0 else 3])
+                c.set(x, y, hub_ramp[5 if dx <= 0 else 3])
             elif abs(dx) <= 0.75 or abs(dy) <= 0.75 or abs(abs(dx) - abs(dy)) <= 0.65:
                 c.set(x, y, spoke_ramp[4 if dy <= 0 else 2])
             else:
                 c.set(x, y, SHADOW_CORE)
 
 
-def draw_arched_door(c: Canvas, cx: int, y_bot: int, w: int, h: int, frame_ramp: list[RGBA] = STONE) -> None:
+def draw_arched_door(
+    c: Canvas, cx: int, y_bot: int, w: int, h: int, frame_ramp: list[RGBA] = STONE, cool: bool = False
+) -> None:
     """Victorian arched double boarding/building entrance door centered on cx."""
     x0 = cx - w // 2
     y0 = y_bot - h + 1
     r = w // 2
+    trim_ramp = SILVER if cool else BRASS
+    fan_core = AETHER_CORE if cool else GLOW_CORE
+    fan_mid = AETHER_MID if cool else GLOW_MID
     # Stone / iron surround
     for dy in range(-2, h):
         y = y0 + dy
@@ -331,47 +361,52 @@ def draw_arched_door(c: Canvas, cx: int, y_bot: int, w: int, h: int, frame_ramp:
                     elif dist >= r - 0.3:
                         c.set(x, y, frame_ramp[5 if x < cx else 3])
                     else:
-                        # Warm amber fanlight transom
-                        c.set(x, y, GLOW_CORE if dist < r * 0.45 else (GLOW_MID if dy < r - 1 else BRASS[2]))
+                        c.set(x, y, fan_core if dist < r * 0.45 else (fan_mid if dy < r - 1 else trim_ramp[2]))
             else:
                 if dx in (-2, w + 1):
                     c.set(x, y, frame_ramp[0])
                 elif dx in (-1, w):
                     c.set(x, y, frame_ramp[4 if dx == -1 else 2])
                 elif dy == r:
-                    c.set(x, y, BRASS[3])
+                    c.set(x, y, trim_ramp[3])
                 else:
                     # Double mahogany & iron door leaves
+                    wood_r = WALNUT_W if cool else MAHOGANY
                     if dx == 0 or dx == w - 1 or dy == h - 1:
-                        c.set(x, y, MAHOGANY[0])
+                        c.set(x, y, wood_r[0])
                     elif x == cx - 1 or x == cx:
-                        c.set(x, y, MAHOGANY[1 if x == cx - 1 else 0])
+                        c.set(x, y, wood_r[1 if x == cx - 1 else 0])
                     else:
                         panel = (r + 2 <= dy <= h - 4) and (dx not in (1, w - 2))
-                        c.set(x, y, MAHOGANY[2 if panel else 4])
-    # Brass door handles & threshold step
-    c.set(cx - 2, y_bot - h // 2 + 2, BRASS[5])
-    c.set(cx + 1, y_bot - h // 2 + 2, BRASS[5])
+                        c.set(x, y, wood_r[2 if panel else 4])
+    # Door handles & threshold step
+    c.set(cx - 2, y_bot - h // 2 + 2, trim_ramp[5])
+    c.set(cx + 1, y_bot - h // 2 + 2, trim_ramp[5])
     c.fill_rect(x0 - 3, y_bot - 1, w + 6, 2, STONE[4])
     c.hline(x0 - 3, x0 + w + 2, y_bot, STONE[2])
 
 
-def draw_gas_lantern_head(c: Canvas, cx: int, y_top: int, small: bool = False) -> None:
+def draw_gas_lantern_head(c: Canvas, cx: int, y_top: int, small: bool = False, cool: bool = False) -> None:
+    cap_r = RED_COPPER if cool else COPPER
+    fin_r = SILVER if cool else BRASS
+    g_core = AETHER_CORE if cool else GLOW_CORE
+    g_mid = AETHER_MID if cool else GLOW_MID
+    g_rim = AETHER_RIM if cool else GLOW_WARM
     if small:
-        c.set(cx, y_top, COPPER[0])
-        c.hline(cx - 2, cx + 2, y_top + 1, COPPER[4])
-        c.hline(cx - 2, cx + 2, y_top + 2, COPPER[0])
+        c.set(cx, y_top, cap_r[0])
+        c.hline(cx - 2, cx + 2, y_top + 1, cap_r[4])
+        c.hline(cx - 2, cx + 2, y_top + 2, cap_r[0])
         for yy in range(y_top + 3, y_top + 6):
             c.set(cx - 2, yy, IRON[0])
-            c.set(cx - 1, yy, GLOW_CORE if yy == y_top + 4 else GLOW_MID)
-            c.set(cx, yy, GLOW_CORE)
-            c.set(cx + 1, yy, GLOW_WARM)
+            c.set(cx - 1, yy, g_core if yy == y_top + 4 else g_mid)
+            c.set(cx, yy, g_core)
+            c.set(cx + 1, yy, g_rim)
             c.set(cx + 2, yy, IRON[0])
         c.hline(cx - 1, cx + 1, y_top + 6, IRON[1])
     else:
-        c.set(cx, y_top, BRASS[4])
-        c.hline(cx - 1, cx + 1, y_top + 1, COPPER[4])
-        c.hline(cx - 3, cx + 3, y_top + 2, COPPER[5])
+        c.set(cx, y_top, fin_r[4])
+        c.hline(cx - 1, cx + 1, y_top + 1, cap_r[4])
+        c.hline(cx - 3, cx + 3, y_top + 2, cap_r[5])
         c.hline(cx - 3, cx + 3, y_top + 3, IRON[0])
         for yy in range(y_top + 4, y_top + 9):
             inset = 1 if yy >= y_top + 7 else 0
@@ -380,166 +415,150 @@ def draw_gas_lantern_head(c: Canvas, cx: int, y_top: int, small: bool = False) -
             c.set(xR, yy, IRON[0])
             for xx in range(xL + 1, xR):
                 d = abs(xx - cx) + abs(yy - (y_top + 5))
-                c.set(xx, yy, GLOW_CORE if d <= 1 else (GLOW_MID if d <= 2 else GLOW_WARM))
+                c.set(xx, yy, g_core if d <= 1 else (g_mid if d <= 2 else g_rim))
         c.hline(cx - 2, cx + 2, y_top + 9, IRON[0])
-        c.set(cx, y_top + 10, BRASS[3])
+        c.set(cx, y_top + 10, fin_r[3])
 
 
 # ---------------------------------------------------------------------------
 # GROUP 1: Iconic Landmarks & Heavy Structures (6)
 # ---------------------------------------------------------------------------
 def gen_bld_airship_mooring_tower() -> Image.Image:
-    """4x8 (64x128): Riveted iron lattice spire, brass docking ring, spiral stair & sky-platform."""
+    """4x8 (64x128): Riveted iron lattice spire, silver/copper docking ring, spiral stair & sky-platform."""
     c = Canvas(64, 128)
     draw_ground_shadow(c, 4, 121, 59, 126, taper=3)
 
     # 1. Heavy octagonal stone & brick base (y=92..125)
     draw_stone_plinth(c, 6, 114, 52, 12, top_h=3, seed=21)
     draw_brick_wall(c, 8, 92, 48, 23, BRICK, seed=22, quoins=True)
-    # Base cornice ledge (3/4 top strip)
     c.fill_rect(7, 89, 50, 4, IRON[0])
     c.hline(8, 55, 90, STONE[5])
     c.hline(8, 55, 91, STONE[3])
-    # Riveted corner iron buttresses on base
     for bx in (8, 50):
-        draw_cylinder_v(c, bx, 89, 6, 36, IRON, top_h=2, rivets=True)
-    # Copper vertical steam pipe feeding mast
-    draw_cylinder_v(c, 45, 88, 4, 34, COPPER, top_h=2)
-    draw_arched_door(c, 32, 125, 14, 21, STONE)
-    draw_gas_lantern_head(c, 19, 102, small=True)
-    draw_gas_lantern_head(c, 44, 102, small=True)
+        draw_cylinder_v(c, bx, 89, 6, 36, PRUSSIAN, top_h=2, rivets=True)
+    draw_cylinder_v(c, 45, 88, 4, 34, RED_COPPER, top_h=2)
+    draw_arched_door(c, 32, 125, 14, 21, STONE, cool=True)
+    draw_gas_lantern_head(c, 19, 102, small=True, cool=True)
+    draw_gas_lantern_head(c, 44, 102, small=True, cool=True)
 
-    # 2. Tapered iron lattice tower & central brass shaft + spiral stair (y=38..89)
+    # 2. Tapered iron lattice tower & central silver/copper shaft + mahogany spiral stair (y=38..89)
     for y in range(38, 90):
         t = (y - 38) / 52.0
         half_w = int(11 + t * 9)
         xL, xR = 32 - half_w, 32 + half_w - 1
-        # Rear shadow lattice
         if (y % 7) in (0, 1):
-            c.hline(xL + 2, xR - 2, y, IRON[1])
-        # Central brass elevator / steam mast core
-        draw_line(c, 29, y, 29, y, IRON[0])
-        c.set(30, y, BRASS[5 if y % 4 != 0 else 3])
-        c.set(31, y, BRASS[4])
-        c.set(32, y, BRASS[3])
-        c.set(33, y, BRASS[1])
-        c.set(34, y, IRON[0])
+            c.hline(xL + 2, xR - 2, y, PRUSSIAN[1])
+        # Central silver-steel & copper elevator / steam mast core
+        draw_line(c, 29, y, 29, y, PRUSSIAN[0])
+        c.set(30, y, SILVER[5 if y % 4 != 0 else 3])
+        c.set(31, y, RED_COPPER[5 if y % 6 == 0 else 4])
+        c.set(32, y, SILVER[3])
+        c.set(33, y, SILVER[1])
+        c.set(34, y, PRUSSIAN[0])
         # Spiral staircase wrapping around shaft!
         phase = (y - 38) % 16
         ang = (phase / 16.0) * 2.0 * math.pi
         sx = int(32 + math.sin(ang) * (half_w - 3))
         in_front = math.cos(ang) >= -0.15
         if in_front:
-            c.hline(sx - 3, sx + 3, y, OAK[4])
-            c.hline(sx - 3, sx + 3, y + 1, MAHOGANY[1])
-            c.set(sx + (3 if math.sin(ang) > 0 else -3), y - 2, BRASS[4])
-            c.set(sx + (3 if math.sin(ang) > 0 else -3), y - 1, IRON[2])
+            c.hline(sx - 3, sx + 3, y, TEAK_W[4])
+            c.hline(sx - 3, sx + 3, y + 1, WALNUT_W[1])
+            c.set(sx + (3 if math.sin(ang) > 0 else -3), y - 2, SILVER[5])
+            c.set(sx + (3 if math.sin(ang) > 0 else -3), y - 1, PRUSSIAN[2])
         # Outer riveted steel corner girders (3px each)
         for gx, shade in ((xL, 4), (xR - 2, 2)):
-            c.set(gx, y, IRON[0])
+            c.set(gx, y, PRUSSIAN[0])
             c.set(gx + 1, y, STEEL[shade + (1 if y % 4 == 1 else 0)])
-            c.set(gx + 2, y, IRON[0])
-        # X-bracing diagonals & horizontal collar beams
+            c.set(gx + 2, y, PRUSSIAN[0])
         if (y - 38) % 13 in (0, 1):
-            c.hline(xL, xR, y, IRON[0 if (y - 38) % 13 == 0 else 4])
+            c.hline(xL, xR, y, PRUSSIAN[0 if (y - 38) % 13 == 0 else 4])
         else:
             rel = ((y - 38) % 13) / 13.0
             d1 = int(xL + 2 + rel * (xR - xL - 4))
             d2 = int(xR - 2 - rel * (xR - xL - 4))
             c.set(d1, y, STEEL[3])
-            c.set(d1 + 1, y, IRON[0])
-            c.set(d2, y, IRON[2])
-            c.set(d2 - 1, y, IRON[0])
+            c.set(d1 + 1, y, PRUSSIAN[0])
+            c.set(d2, y, PRUSSIAN[2])
+            c.set(d2 - 1, y, PRUSSIAN[0])
 
-    # 3. Sky Boarding Platform (3/4 octagonal plank deck + railing, y=28..42)
+    # 3. Sky Boarding Platform (3/4 octagonal mahogany/teak plank deck + silver railing, y=28..42)
     for y in range(29, 40):
         dy = y - 29
         cut = max(0, 5 - dy) if dy < 5 else max(0, dy - 6)
         xL, xR = 6 + cut, 57 - cut
         for x in range(xL, xR + 1):
             if x in (xL, xR) or y in (29, 39):
-                c.set(x, y, IRON[0])
+                c.set(x, y, PRUSSIAN[0])
             elif y <= 36:
-                # 3/4 visible oak deck planks
-                plank = OAK[4 + ((x // 4 + y // 2) % 2)]
+                plank = WALNUT_W[4 + ((x // 4 + y // 2) % 2)]
                 if y == 33 and 24 <= x <= 39:
-                    plank = BRASS[3]  # central hatch plate
-                c.set(x, y, IRON[1] if x % 6 == 0 else plank)
+                    plank = VERDIGRIS[3]  # central hatch plate
+                c.set(x, y, PRUSSIAN[1] if x % 6 == 0 else plank)
             else:
-                # Riveted steel deck fascia
                 c.set(x, y, STEEL[4 if x % 4 == 1 else 2])
-    # Support struts under platform
-    draw_line(c, 9, 40, 20, 48, IRON[2], 2)
-    draw_line(c, 54, 40, 43, 48, IRON[1], 2)
-    # Front safety railing on platform + gangplank nose on right
-    c.hline(10, 53, 35, BRASS[4])
+    draw_line(c, 9, 40, 20, 48, PRUSSIAN[2], 2)
+    draw_line(c, 54, 40, 43, 48, PRUSSIAN[1], 2)
+    c.hline(10, 53, 35, SILVER[5])
     for rx in range(10, 54, 4):
-        c.vline(rx, 35, 38, IRON[0])
-    draw_box_34(c, 52, 31, 10, 6, 3, OAK, IRON, seed=5)
+        c.vline(rx, 35, 38, PRUSSIAN[0])
+    draw_box_34(c, 52, 31, 10, 6, 3, WALNUT_W, PRUSSIAN, seed=5)
 
-    # 4. Upper Spire & 3/4 Tilted Brass Docking Ring (y=2..33)
+    # 4. Upper Spire & 3/4 Tilted Silver-Steel & Copper Docking Ring (y=2..33)
     for y in range(6, 33):
         hw = max(1, int(1 + (y - 6) * 0.24))
         for x in range(32 - hw, 32 + hw + 1):
             if x in (32 - hw, 32 + hw):
-                c.set(x, y, IRON[0])
+                c.set(x, y, PRUSSIAN[0])
             else:
-                c.set(x, y, COPPER[5 if x < 32 else 3])
-    # Tilted 3/4 horizontal brass docking ring around masthead (cx=32, cy=18, rx=16, ry=6)
+                c.set(x, y, RED_COPPER[5 if x < 32 else 3])
     for y in range(10, 27):
         for x in range(13, 51):
             dx = (x - 31.5) / 16.5
             dy = (y - 18.0) / 6.2
             d = math.hypot(dx, dy)
             if 0.72 <= d <= 1.06:
-                # Back half behind spire tip skip if inside spire
                 if y < 18 and abs(x - 32) <= 3:
                     continue
                 is_rim = d < 0.79 or d > 0.99
-                c.set(x, y, BRASS[0] if is_rim else BRASS[5 if dy < 0 else 3])
-    # Radial docking spokes
-    draw_line(c, 18, 18, 29, 18, BRASS[3])
-    draw_line(c, 35, 18, 46, 18, BRASS[3])
-    # Beacon lantern finial at very top
-    c.vline(32, 2, 6, BRASS[4])
-    c.fill_rect(30, 4, 5, 4, GLOW_MID)
-    c.set(32, 5, GLOW_CORE)
-    c.stroke_rect(30, 4, 5, 4, IRON[0])
+                c.set(x, y, PRUSSIAN[0] if is_rim else SILVER[6 if dy < 0 else 4])
+    draw_line(c, 18, 18, 29, 18, RED_COPPER[4])
+    draw_line(c, 35, 18, 46, 18, RED_COPPER[4])
+    # Aether beacon lantern finial at very top
+    c.vline(32, 2, 6, SILVER[5])
+    c.fill_rect(30, 4, 5, 4, AETHER_MID)
+    c.set(32, 5, AETHER_CORE)
+    c.stroke_rect(30, 4, 5, 4, PRUSSIAN[0])
     return c.im
 
 
 def gen_bld_grand_clocktower() -> Image.Image:
-    """5x9 (80x144): Victorian brick & verdigris copper spire with giant illuminated gear clockface."""
+    """5x9 (80x144): Victorian brick & verdigris copper spire with illuminated opal clockface."""
     c = Canvas(80, 144)
     draw_ground_shadow(c, 6, 137, 73, 142, taper=3)
 
     # 1. Stepped Victorian Gothic stone plinth & brick shaft (y=76..141)
     draw_stone_plinth(c, 8, 126, 64, 16, top_h=3, seed=31)
     draw_brick_wall(c, 11, 76, 58, 51, BRICK, seed=32, quoins=True)
-    # Corner buttresses
     for bx in (9, 65):
         draw_stone_plinth(c, bx, 80, 6, 61, top_h=3, seed=33)
     # Tall Gothic lancet windows on brick shaft (y=84..104)
     for wx in (22, 37, 52):
         c.fill_rect(wx, 85, 6, 18, IRON[0])
         c.fill_rect(wx + 1, 87, 4, 15, GLASS_R[2])
-        c.vline(wx + 2, 88, 100, GLOW_WARM)
+        c.vline(wx + 2, 88, 100, AETHER_MID)
         c.hline(wx - 1, wx + 6, 103, STONE[5])
-    # Vertical copper steam pipe & exhaust vent on right shaft
-    draw_cylinder_v(c, 61, 76, 4, 50, COPPER, top_h=2)
-    # Grand arched double entrance at bottom center
-    draw_arched_door(c, 40, 141, 16, 24, STONE)
-    draw_gas_lantern_head(c, 25, 118, small=True)
-    draw_gas_lantern_head(c, 54, 118, small=True)
+    draw_cylinder_v(c, 61, 76, 4, 50, RED_COPPER, top_h=2)
+    draw_arched_door(c, 40, 141, 16, 24, STONE, cool=True)
+    draw_gas_lantern_head(c, 25, 118, small=True, cool=True)
+    draw_gas_lantern_head(c, 54, 118, small=True, cool=True)
 
     # 2. Corbeled Clock Stage & 3/4 Ledge (y=38..76)
     draw_stone_plinth(c, 7, 71, 66, 6, top_h=3, seed=34)
     draw_brick_wall(c, 9, 40, 62, 32, BRICK, seed=35, quoins=True)
-    # 3/4 top stone gallery roof over clock stage
     draw_box_34(c, 6, 35, 68, 7, 4, STONE, IRON, seed=36)
-    # Decorative brass corner spandrel gears behind clock bezel
+    # Decorative silver & copper corner spandrel gears behind clock bezel
     for gx, gy in ((20, 46), (59, 46), (20, 66), (59, 66)):
-        draw_gear(c, gx, gy, 5, 2, BRASS, teeth=6)
+        draw_gear(c, gx, gy, 5, 2, SILVER, teeth=6)
 
     # Giant Illuminated Clockface (cx=40, cy=56, r=14)
     cx, cy = 40, 56
@@ -548,45 +567,40 @@ def gen_bld_grand_clocktower() -> Image.Image:
             d = math.hypot(x - cx, y - cy)
             if d <= 15.8:
                 if d >= 14.6:
-                    c.set(x, y, BRASS[0])
+                    c.set(x, y, PRUSSIAN[0])
                 elif d >= 12.6:
-                    c.set(x, y, BRASS[5 if (x - cx + y - cy) < 0 else 3])
+                    c.set(x, y, RED_COPPER[5 if (x - cx + y - cy) < 0 else 3])
                 elif d >= 11.6:
-                    c.set(x, y, IRON[0])
+                    c.set(x, y, PRUSSIAN[0])
                 else:
-                    # Warm illuminated opal glass dial + subtle inner gear ring
                     if 5.2 <= d <= 6.6 and ((x + y) % 2 == 0):
-                        c.set(x, y, BRASS[4])
+                        c.set(x, y, SILVER[4])
                     elif d < 4.5:
-                        c.set(x, y, GLOW_CORE)
+                        c.set(x, y, AETHER_CORE)
                     else:
-                        c.set(x, y, CANVAS[6 if d < 9.0 else 5])
-    # 12 hour markers
+                        c.set(x, y, IVORY_R[6 if d < 9.0 else 5])
     for hr in range(12):
         ang = hr * (math.pi / 6.0)
         mx = int(round(cx + math.sin(ang) * 10.0))
         my = int(round(cy - math.cos(ang) * 10.0))
         c.set(mx, my, IRON[0])
-    # Clock hands (10:10 classic hero pose) + brass center boss
     draw_line(c, cx, cy, cx - 6, cy - 4, IRON[0], 2)
     draw_line(c, cx, cy, cx + 7, cy - 6, IRON[0], 1)
-    c.fill_rect(cx - 1, cy - 1, 3, 3, BRASS[5])
+    c.fill_rect(cx - 1, cy - 1, 3, 3, RED_COPPER[5])
 
-    # 3. Open Belfry with Hanging Brass Bell (y=22..35)
+    # 3. Open Belfry with Hanging Copper-Bronze Bell (y=22..35)
     c.fill_rect(16, 22, 48, 14, IRON[0])
     for bx in (17, 30, 46, 59):
         draw_stone_plinth(c, bx, 22, 4, 14, top_h=2, seed=37)
-    # Open arches showing dark belfry interior & gleaming brass bell in center
     c.fill_rect(22, 24, 8, 11, IRON[1])
     c.fill_rect(34, 23, 12, 12, IRON[1])
     c.fill_rect(50, 24, 8, 11, IRON[1])
-    # Brass bell at center (x=36..43, y=25..33)
     for by in range(25, 33):
         bw = 2 + (by - 25) // 2
         for bx in range(40 - bw, 40 + bw + 1):
-            c.set(bx, by, BRASS[5 if bx < 40 else 3])
-    c.hline(36, 43, 33, BRASS[4])
-    c.set(40, 34, BRASS[6])
+            c.set(bx, by, RED_COPPER[5 if bx < 40 else 3])
+    c.hline(36, 43, 33, RED_COPPER[4])
+    c.set(40, 34, SILVER[6])
 
     # 4. Steep Verdigris Copper Spire + Corner Pinnacles (y=2..23)
     for px in (12, 63):
@@ -595,8 +609,8 @@ def gen_bld_grand_clocktower() -> Image.Image:
             c.hline(px - pw, px + pw, py, PATINA[4])
             c.set(px - pw, py, PATINA[0])
             c.set(px + pw, py, PATINA[0])
-        c.set(px, 12, BRASS[5])
-        c.set(px, 13, BRASS[4])
+        c.set(px, 12, SILVER[6])
+        c.set(px, 13, SILVER[4])
     for y in range(5, 23):
         hw = int(1 + (y - 5) * 1.28)
         xL, xR = 40 - hw, 40 + hw
@@ -606,39 +620,34 @@ def gen_bld_grand_clocktower() -> Image.Image:
             else:
                 rel = (x - xL) / max(1, (xR - xL))
                 if abs(x - 40) == 0 or (hw > 8 and abs(x - 40) == hw // 2):
-                    c.set(x, y, PATINA[6 if x <= 40 else 2])  # standing seam rib
+                    c.set(x, y, PATINA[6 if x <= 40 else 2])
                 elif rel < 0.35:
                     c.set(x, y, PATINA[5])
                 elif rel < 0.68:
                     c.set(x, y, PATINA[4])
                 else:
                     c.set(x, y, PATINA[2])
-    # Brass finial & gear weathervane at apex
-    c.vline(40, 1, 6, BRASS[4])
-    c.hline(38, 42, 3, BRASS[5])
-    c.set(40, 1, BRASS[6])
+    c.vline(40, 1, 6, SILVER[5])
+    c.hline(38, 42, 3, SILVER[6])
+    c.set(40, 1, AETHER_CORE)
     return c.im
 
 
 def gen_bld_rotunda_pump_house() -> Image.Image:
-    """6x6 (96x96): Octagonal brick & verdigris copper dome steam-pumping station + brass flywheel."""
+    """6x6 (96x96): Octagonal brick & verdigris copper dome steam-pumping station + steel flywheel."""
     c = Canvas(96, 96)
     draw_ground_shadow(c, 5, 89, 91, 94, taper=4)
 
-    # 1. Octagonal 3/4 Red-Brick & Stone Body (x=8..74, y=44..91, leaving x=72..92 for giant flywheel)
-    # Three visible octagonal facets: left (x=8..21), center (x=22..59), right (x=60..73)
+    # 1. Octagonal 3/4 Red-Brick & Stone Body (x=8..74, y=44..91)
     for y in range(44, 91):
-        # Taper bottom skirt slightly for octagonal perspective at bottom
         bot_cut = max(0, y - 86)
         xL, xR = 8 + bot_cut, 73 - bot_cut
         for x in range(xL, xR + 1):
             if x in (xL, xR) or y == 90:
                 c.set(x, y, BRICK[0])
             elif y >= 82:
-                # Stone plinth band
                 c.set(x, y, STONE[5 if y == 82 else (2 if x >= 60 else 4)])
             elif x in (21, 22, 59, 60):
-                # Stone corner pilaster strips between octagon facets
                 c.set(x, y, STONE[5 if x < 40 else 3])
             else:
                 row = y // 3
@@ -651,7 +660,7 @@ def gen_bld_rotunda_pump_house() -> Image.Image:
                 else:
                     c.set(x, y, BRICK[1 if mortar else 2])
 
-    # Warm furnace-lit arched windows on left & right-center facets
+    # Deep reddish furnace-ember & cool glass arched windows (zero yellow!)
     for wx in (14, 28, 53):
         w_w = 5 if wx == 14 else 6
         for wy in range(53, 69):
@@ -661,7 +670,7 @@ def gen_bld_rotunda_pump_house() -> Image.Image:
                 elif wy == 60 or xx == wx + w_w // 2:
                     c.set(xx, wy, IRON[2])
                 else:
-                    c.set(xx, wy, GLOW_CORE if wy < 59 else GLOW_WARM)
+                    c.set(xx, wy, EMBER_CORE if wy < 59 else EMBER_MID)
         c.hline(wx - 1, wx + w_w, 69, STONE[5])
 
     # Riveted iron cornice ring (y=41..45)
@@ -669,12 +678,12 @@ def gen_bld_rotunda_pump_house() -> Image.Image:
     c.hline(7, 74, 42, STEEL[5])
     c.hline(7, 74, 43, STEEL[3])
     for rx in range(9, 74, 4):
-        c.set(rx, 43, BRASS[4])
+        c.set(rx, 43, SILVER[5])
 
     # 2. Huge 3/4 Verdigris Copper Octagonal Dome (y=10..41 — ~42% top plane!)
     cx_d = 41.0
     for y in range(11, 42):
-        t = (41 - y) / 30.0  # 0 at cornice -> 1 at crown
+        t = (41 - y) / 30.0
         hw = int(round(34.0 * math.sqrt(max(0.0, 1.0 - (t ** 1.75)))))
         xL, xR = int(cx_d - hw), int(cx_d + hw)
         for x in range(xL, xR + 1):
@@ -682,10 +691,9 @@ def gen_bld_rotunda_pump_house() -> Image.Image:
                 c.set(x, y, PATINA[0])
                 continue
             u = (x - cx_d) / max(1, hw)
-            # 5 standing copper ribs curving from crown to cornice
             rib = any(abs(u - ru) < 0.045 for ru in (-0.65, -0.25, 0.25, 0.65))
             if rib:
-                c.set(x, y, BRASS[4 if u < 0 else 2])
+                c.set(x, y, RED_COPPER[4 if u < 0 else 2])
             else:
                 light = -u * 0.6 + t * 0.45
                 if light > 0.35:
@@ -702,33 +710,26 @@ def gen_bld_rotunda_pump_house() -> Image.Image:
                     idx += 1
                 c.set(x, y, PATINA[idx])
 
-    # Brass & copper cupola steam lantern on crown (x=34..47, y=2..14)
-    draw_cylinder_v(c, 35, 5, 12, 9, COPPER, top_h=3, rivets=True)
-    c.fill_rect(37, 8, 8, 4, GLOW_MID)
-    c.hline(34, 47, 5, BRASS[4])
-    c.vline(41, 1, 5, BRASS[5])
-    # Puff of crisp white steam escaping cupola
+    # Reddish-copper & silver cupola steam lantern on crown (x=34..47, y=2..14)
+    draw_cylinder_v(c, 35, 5, 12, 9, RED_COPPER, top_h=3, rivets=True)
+    c.fill_rect(37, 8, 8, 4, AETHER_MID)
+    c.hline(34, 47, 5, SILVER[5])
+    c.vline(41, 1, 5, SILVER[6])
     for sx, sy, sr in ((46, 4, 2), (50, 3, 3), (54, 4, 2)):
         for yy in range(sy - sr, sy + sr + 1):
             for xx in range(sx - sr, sx + sr + 1):
                 if (xx - sx) ** 2 + (yy - sy) ** 2 <= sr * sr + 1:
                     c.set(xx, yy, STEAM[0 if yy == sy + sr else (6 if yy < sy else 4)])
 
-    # 3. External Brass Flywheel, Steam Cylinder & Copper Intake Pipes on Right (x=66..93, y=46..90)
-    # Stone machinery pad
+    # 3. External Machined Steel Flywheel, Steam Cylinder & Reddish-Copper Intake Pipes on Right
     draw_stone_plinth(c, 68, 80, 24, 11, top_h=3, seed=44)
-    # Horizontal steam piston cylinder coming out of wall
     draw_cylinder_h(c, 64, 64, 14, 9, STEEL)
-    # Giant vertical 3/4 Brass Flywheel (cx=81, cy=66, r=13)
-    draw_gear(c, 81, 66, 13, 9, BRASS, teeth=16)
-    draw_spoked_wheel(c, 81, 66, 11, BRASS, BRASS)
-    # Connecting steel piston rod
+    draw_gear(c, 81, 66, 13, 9, SILVER, teeth=16)
+    draw_spoked_wheel(c, 81, 66, 11, PRUSSIAN, SILVER, hub_ramp=RED_COPPER)
     draw_line(c, 68, 68, 81, 63, STEEL[6], 2)
-    # Curved heavy copper overhead & ground exhaust pipes
-    draw_cylinder_h(c, 66, 49, 20, 6, COPPER)
-    draw_cylinder_v(c, 82, 50, 6, 31, COPPER, top_h=2, rivets=True)
-    # Bottom-center double door (centered on main rotunda front at cx=41 -> tile x=2..3 -> x=34..49)
-    draw_arched_door(c, 41, 90, 14, 21, STONE)
+    draw_cylinder_h(c, 66, 49, 20, 6, RED_COPPER)
+    draw_cylinder_v(c, 82, 50, 6, 31, RED_COPPER, top_h=2, rivets=True)
+    draw_arched_door(c, 41, 90, 14, 21, STONE, cool=True)
     return c.im
 
 
@@ -815,12 +816,11 @@ def gen_prop_gantry_steam_crane() -> Image.Image:
 
 
 def gen_prop_canal_iron_bridge() -> Image.Image:
-    """6x4 (96x64): Walkable riveted arched iron & cobble bridge with corner gaslight posts."""
+    """6x4 (96x64): Walkable riveted arched iron & cobble bridge with corner Aether streetlamps."""
     c = Canvas(96, 64)
     draw_ground_shadow(c, 0, 58, 95, 62, taper=1)
 
     def arch_rise(x: int) -> int:
-        # Gentle 4px crown camber in the middle of the bridge
         u = (x - 47.5) / 48.0
         return int(round(4.0 * (1.0 - u * u)))
 
@@ -835,7 +835,7 @@ def gen_prop_canal_iron_bridge() -> Image.Image:
             if y in (y_top, y_bot):
                 c.set(x, y, COBBLE[1])
             elif y in (y_top + 1, y_bot - 1):
-                c.set(x, y, BRASS[3] if x % 8 < 6 else IRON[1])  # brass curb drain strip
+                c.set(x, y, STEEL[4] if x % 8 < 6 else PRUSSIAN[1])  # steel curb drain strip
             elif mortar:
                 c.set(x, y, COBBLE[2])
             else:
@@ -847,57 +847,52 @@ def gen_prop_canal_iron_bridge() -> Image.Image:
         rise = arch_rise(x)
         rt = 9 - rise
         rb = 17 - rise
-        c.set(x, rt, IRON[0])
-        c.set(x, rt + 1, BRASS[4] if x % 12 in (0, 1) else STEEL[5])
-        c.set(x, rb, IRON[0])
+        c.set(x, rt, PRUSSIAN[0])
+        c.set(x, rt + 1, RED_COPPER[5] if x % 12 in (0, 1) else STEEL[5])
+        c.set(x, rb, PRUSSIAN[0])
         if x % 4 == 0 or ((x + rb) % 6 == 0):
             for yy in range(rt + 2, rb):
-                c.set(x, yy, IRON[2 if x % 4 == 0 else 1])
+                c.set(x, yy, PRUSSIAN[2 if x % 4 == 0 else 1])
 
     # 3. South Parapet + Sweeping Riveted Cast-Iron Arch Girder & Masonry Abutments
     for x in range(14, 82):
         rise = arch_rise(x)
-        # Underside arch curve (high in center y=47, deep at abutments y=59)
         u = (x - 47.5) / 35.0
         y_arch_under = int(round(47 + 12 * (u * u)))
         rt = 33 - rise
         rb = 41 - rise
-        # South railing
-        c.set(x, rt, IRON[0])
+        c.set(x, rt, PRUSSIAN[0])
         c.set(x, rt + 1, STEEL[5])
         if x % 4 == 0:
-            c.vline(x, rt + 2, rb - 1, IRON[1])
-        # Spandrel web & heavy arch rib below deck
+            c.vline(x, rt + 2, rb - 1, PRUSSIAN[1])
         for y in range(rb, min(61, y_arch_under + 1)):
             if y == rb or y == y_arch_under:
-                c.set(x, y, IRON[0])
+                c.set(x, y, PRUSSIAN[0])
             elif y >= y_arch_under - 3:
                 c.set(x, y, STEEL[4 if y == y_arch_under - 2 else 3])
             else:
                 is_rib = (x % 8 == 0)
-                c.set(x, y, STEEL[4] if is_rib else IRON[2])
+                c.set(x, y, STEEL[4] if is_rib else PRUSSIAN[2])
                 if x % 8 == 4 and y % 3 == 0:
-                    c.set(x, y, BRASS[3])  # spandrel rivet rosette
+                    c.set(x, y, RED_COPPER[4])  # copper spandrel rivet rosette
 
-    # Brass keystone gear medallion at center of arch
-    draw_gear(c, 48, 44, 5, 2, BRASS, teeth=8)
+    # Machined silver-steel & verdigris keystone gear medallion at center of arch
+    draw_gear(c, 48, 44, 5, 2, SILVER, teeth=8)
 
-    # 4. Four Corner Stone Abutment Piers + Gaslight Posts on NW & NE corners (and low bollards on SW/SE)
+    # 4. Four Corner Stone Abutment Piers + Cool Aether Streetlamps on NW & NE corners
     for px in (2, 82):
-        # North pier + tall gaslight lantern
         draw_stone_plinth(c, px, 11, 12, 10, top_h=3, seed=62)
-        c.vline(px + 5, 8, 12, IRON[0])
+        c.vline(px + 5, 8, 12, PRUSSIAN[0])
         c.vline(px + 6, 8, 12, STEEL[4])
-        draw_gas_lantern_head(c, px + 6, 0, small=False)
-        # South masonry abutment pier + brass cap bollard
+        draw_gas_lantern_head(c, px + 6, 0, small=False, cool=True)
         draw_stone_plinth(c, px, 36, 13, 24, top_h=4, seed=63)
-        draw_cylinder_v(c, px + 3, 30, 7, 8, IRON, top_h=2)
-        c.hline(px + 4, px + 8, 30, BRASS[5])
+        draw_cylinder_v(c, px + 3, 30, 7, 8, PRUSSIAN, top_h=2)
+        c.hline(px + 4, px + 8, 30, RED_COPPER[5])
     return c.im
 
 
 def gen_prop_iron_arch_gate() -> Image.Image:
-    """6x4 (96x64): Wrought-iron & brick factory/park entrance arch with brass gear crest."""
+    """6x4 (96x64): Wrought-iron & brick factory/park entrance arch with silver/crimson gear crest."""
     c = Canvas(96, 64)
     draw_ground_shadow(c, 2, 58, 25, 62, taper=2)
     draw_ground_shadow(c, 70, 58, 93, 62, taper=2)
@@ -906,53 +901,49 @@ def gen_prop_iron_arch_gate() -> Image.Image:
     for px in (4, 75):
         draw_stone_plinth(c, px - 1, 50, 19, 11, top_h=3, seed=71)
         draw_brick_wall(c, px, 22, 17, 29, BRICK, seed=72, quoins=True)
-        # 3/4 stepped limestone pier cap
         draw_stone_plinth(c, px - 2, 16, 21, 7, top_h=4, seed=73)
-        # Brass factory crest plaque on front of each pier
-        c.fill_rect(px + 4, 32, 9, 7, BRASS[3])
-        c.stroke_rect(px + 4, 32, 9, 7, BRASS[0])
-        c.hline(px + 5, px + 11, 34, BRASS[5])
-        # Finial urn/orb atop pier
-        draw_cylinder_v(c, px + 5, 10, 7, 7, BRASS, top_h=2)
+        # Oxidized verdigris & silver factory crest plaque on front of each pier
+        c.fill_rect(px + 4, 32, 9, 7, VERDIGRIS[3])
+        c.stroke_rect(px + 4, 32, 9, 7, PRUSSIAN[0])
+        c.hline(px + 5, px + 11, 34, SILVER[5])
+        # Reddish-copper & verdigris finial urn atop pier
+        draw_cylinder_v(c, px + 5, 10, 7, 7, RED_COPPER, top_h=2)
 
     # Open-swung wrought-iron side gate leaves hugging inner pier faces (leaving center x=28..67 passable)
     for gx0, gx1 in ((21, 28), (67, 74)):
-        c.hline(gx0, gx1, 29, IRON[0])
-        c.hline(gx0, gx1, 54, IRON[0])
+        c.hline(gx0, gx1, 29, PRUSSIAN[0])
+        c.hline(gx0, gx1, 54, PRUSSIAN[0])
         for x in range(gx0, gx1 + 1, 2):
-            c.vline(x, 26, 57, IRON[0 if x % 4 == 0 else 3])
-            c.set(x, 25, BRASS[5])
-    # Inner bracket gaslights flanking gateway
-    draw_line(c, 21, 26, 25, 26, IRON[0], 2)
-    draw_gas_lantern_head(c, 25, 21, small=True)
-    draw_line(c, 70, 26, 74, 26, IRON[0], 2)
-    draw_gas_lantern_head(c, 70, 21, small=True)
+            c.vline(x, 26, 57, PRUSSIAN[0 if x % 4 == 0 else 3])
+            c.set(x, 25, SILVER[6])
+    # Inner bracket Aether-arc lanterns flanking gateway
+    draw_line(c, 21, 26, 25, 26, PRUSSIAN[0], 2)
+    draw_gas_lantern_head(c, 25, 21, small=True, cool=True)
+    draw_line(c, 70, 26, 74, 26, PRUSSIAN[0], 2)
+    draw_gas_lantern_head(c, 70, 21, small=True, cool=True)
 
     # 2. Overhead Sweeping Wrought-Iron Archway (x=14..81, y=3..24)
     for x in range(15, 81):
         u = (x - 47.5) / 34.0
         y_low = int(round(14 + 9 * (u * u)))
         y_high = int(round(5 + 10 * (u * u)))
-        # Upper & lower curved iron arch chords
-        c.set(x, y_high, IRON[0])
+        c.set(x, y_high, PRUSSIAN[0])
         c.set(x, y_high + 1, STEEL[5])
         c.set(x, y_low - 1, STEEL[3])
-        c.set(x, y_low, IRON[0])
-        # Vertical wrought-iron bars & scrollwork between chords
+        c.set(x, y_low, PRUSSIAN[0])
         if x % 3 == 0:
-            c.vline(x, y_high + 2, y_low - 2, IRON[1])
-            c.set(x, y_high - 1, BRASS[4])
+            c.vline(x, y_high + 2, y_low - 2, PRUSSIAN[1])
+            c.set(x, y_high - 1, SILVER[5])
         elif (x + y_high) % 4 == 0 and y_low - y_high > 4:
-            c.set(x, (y_high + y_low) // 2, BRASS[3])
+            c.set(x, (y_high + y_low) // 2, RED_COPPER[4])
 
-    # 3. Prominent Central Brass Gear & Winged Clockwork Crest (cx=48, cy=10)
-    c.fill_rect(38, 7, 20, 8, IRON[0])
-    c.fill_rect(39, 8, 18, 6, CRIMSON[2])
-    draw_gear(c, 48, 9, 8, 4, BRASS, teeth=10)
-    c.fill_rect(46, 8, 4, 3, GLOW_CORE)
-    # Side brass scroll wings
-    draw_line(c, 33, 10, 39, 8, BRASS[4], 2)
-    draw_line(c, 56, 8, 62, 10, BRASS[4], 2)
+    # 3. Prominent Central Silver-Steel Gear & Winged Clockwork Crest (cx=48, cy=10)
+    c.fill_rect(38, 7, 20, 8, PRUSSIAN[0])
+    c.fill_rect(39, 8, 18, 6, CRIMSON_E[3])
+    draw_gear(c, 48, 9, 8, 4, SILVER, teeth=10)
+    c.fill_rect(46, 8, 4, 3, AETHER_MID)
+    draw_line(c, 33, 10, 39, 8, SILVER[5], 2)
+    draw_line(c, 56, 8, 62, 10, SILVER[4], 2)
     return c.im
 
 
@@ -960,12 +951,11 @@ def gen_prop_iron_arch_gate() -> Image.Image:
 # GROUP 2: Airships, Trains, Boats & Steam Vehicles (10)
 # ---------------------------------------------------------------------------
 def gen_prop_brass_airship_dirigible() -> Image.Image:
-    """10x5 (160x80): Majestic ribbed canvas & brass-framed 3/4 dirigible, dorsal fin, gondola & propellers."""
+    """10x5 (160x80): Majestic cool silver-grey/dove-linen Imperial Airship, crimson/cobalt stripes, verdigris fins & mahogany gondola."""
     c = Canvas(160, 80)
-    # Hovering airship elliptical opaque ground shadow
     draw_ellipse_shadow(c, 82.0, 75.0, 58.0, 3.6)
 
-    # 1. Top Dorsal Stabilizing Fin (aft spine, x=14..52, y=2..14)
+    # 1. Top Dorsal Stabilizing Fin in Oxidized Verdigris-Mint & Steel (aft spine, x=14..52, y=2..14)
     for y in range(2, 15):
         x_start = 14 + (14 - y) // 2
         x_end = 52 - (14 - y) * 2
@@ -973,17 +963,16 @@ def gen_prop_brass_airship_dirigible() -> Image.Image:
             continue
         for x in range(x_start, x_end + 1):
             if y == 2 or x in (x_start, x_end):
-                c.set(x, y, BRASS[3 if y == 2 else 0])
+                c.set(x, y, SILVER[4 if y == 2 else 0])
             elif (x - x_start) % 6 == 0:
-                c.set(x, y, BRASS[4])
+                c.set(x, y, STEEL[5])
             else:
-                c.set(x, y, CRIMSON[4 if y < 8 else 3])
+                c.set(x, y, VERDIGRIS[5 if y < 8 else 3])
 
-    # 2. Main 3/4 Ribbed Canvas & Brass-Framed Envelope (x=8..153, y=7..48)
+    # 2. Main 3/4 Ribbed Silver-Grey / Dove-Linen Imperial Envelope (x=8..153, y=7..48)
     cx_e, cy_e = 82.0, 27.5
     for y in range(6, 50):
         for x in range(7, 155):
-            # Asymmetric streamlined airship profile: fuller bow on right, tapered tail on left
             u = (x - cx_e) / (71.0 if x >= cx_e else 74.0)
             if abs(u) > 1.0:
                 continue
@@ -995,71 +984,77 @@ def gen_prop_brass_airship_dirigible() -> Image.Image:
                 continue
             edge_dist = shape_r * (1.0 - abs(v))
             if edge_dist < 1.05:
-                c.set(x, y, CANVAS[0])
+                c.set(x, y, PRUSSIAN[0])
                 continue
 
-            # Riveted brass nose cone at bow (x >= 139) & tail cone (x <= 18)
+            # Riveted silver-steel & burnished-copper nose cone at bow (x >= 139) & tail cone (x <= 17)
             if x >= 139 or x <= 17:
-                c.set(x, y, BRASS[5 if v < -0.15 else (4 if v < 0.35 else 2)])
+                cone_r = RED_COPPER if (x >= 148 or x <= 12) else SILVER
+                c.set(x, y, cone_r[6 if v < -0.15 else (4 if v < 0.35 else 2)])
                 continue
 
-            # 8 curved 3/4 circumferential brass structural ribs!
+            # 8 curved 3/4 circumferential silver-steel structural ribs!
             rib_hit = False
             for rx_base in (28, 43, 58, 74, 90, 106, 121, 134):
                 curve = int(round(3.2 * (1.0 - v * v)))
                 if abs(x - (rx_base + curve)) <= 1:
                     rib_hit = True
                     is_lead = (x == rx_base + curve)
-                    c.set(x, y, BRASS[5 if (v < 0.15 and is_lead) else (3 if v < 0.5 else 1)])
+                    c.set(x, y, SILVER[6 if (v < 0.15 and is_lead) else (4 if v < 0.5 else 2)])
                     break
             if rib_hit:
                 continue
 
-            # Longitudinal brass dorsal & equatorial stringer girders (3/4 top-down cues!)
-            if abs(v + 0.48) < 0.065 or abs(v - 0.12) < 0.055:
-                c.set(x, y, BRASS[4 if v < 0 else 2])
+            # Longitudinal steel dorsal stringer girder (3/4 top-down cue!)
+            if abs(v + 0.48) < 0.065:
+                c.set(x, y, STEEL[6 if v < 0 else 3])
                 continue
 
-            # Crimson & gold imperial stripe along equator
-            if 0.16 <= v <= 0.34:
-                c.set(x, y, CRIMSON[4 if v < 0.25 else 2])
+            # Bold Imperial Crimson & Cobalt Enamel longitudinal hull stripes along equator!
+            if 0.08 <= v < 0.21:
+                c.set(x, y, CRIMSON_E[5 if v < 0.15 else 3])
+                continue
+            if 0.21 <= v < 0.25:
+                c.set(x, y, DOVE_LINEN[6])  # crisp coolwhite separating pinstripe!
+                continue
+            if 0.25 <= v <= 0.38:
+                c.set(x, y, COBALT_E[5 if v < 0.32 else 3])
                 continue
 
-            # 3/4 top-down canvas shading: wide sunlit dorsal plane (v in -0.92..+0.05)
+            # 3/4 top-down cool dove-linen / silver-grey envelope shading
             gore_seam = ((int((v + 1.0) * 6.0)) != (int((v + 0.94) * 6.0)))
             if v < -0.55:
                 idx = 5
             elif v < -0.12:
-                idx = 6  # bright sunlit top plane!
+                idx = 6  # bright coolwhite sunlit dorsal plane!
             elif v < 0.32:
                 idx = 4
             elif v < 0.68:
-                idx = 2
+                idx = 2  # lavender-ashlar mid-shadow
             else:
-                idx = 1
+                idx = 1  # deep lavender-ashlar belly shade
             if gore_seam and idx > 1:
                 idx -= 1
-            c.set(x, y, CANVAS[idx])
+            c.set(x, y, DOVE_LINEN[idx])
 
-    # Brass bowsprit lance at nose (x=152..158, y=26..29)
-    c.hline(151, 158, 27, BRASS[5])
-    c.hline(151, 157, 28, IRON[0])
+    # Silver-steel bowsprit lance at nose (x=151..158, y=27..28)
+    c.hline(151, 158, 27, SILVER[6])
+    c.hline(151, 157, 28, PRUSSIAN[0])
 
-    # Starboard 3/4 Horizontal Tail Fin protruding toward viewer (x=10..36, y=26..35)
+    # Starboard 3/4 Horizontal Verdigris-Mint Tail Fin protruding toward viewer (x=10..36, y=26..35)
     for y in range(26, 35):
         x0 = 10 + abs(y - 30)
         x1 = 36 - abs(y - 30)
         for x in range(x0, x1 + 1):
             if y in (26, 34) or x in (x0, x1):
-                c.set(x, y, IRON[0])
+                c.set(x, y, PRUSSIAN[0])
             else:
-                c.set(x, y, CRIMSON[5 if y < 30 else 3])
+                c.set(x, y, VERDIGRIS[5 if y < 30 else 3])
 
-    # 3. Suspension Steel Cables & Slung Mahogany Gondola (x=44..116, y=45..68)
+    # 3. Suspension Steel Cables & Dark Wrought-Iron + Mahogany Gondola with Cool Cyan Windows (x=44..116, y=45..68)
     for sx_top, sx_bot in ((50, 52), (66, 66), (82, 82), (98, 98), (112, 108)):
-        draw_line(c, sx_top, 45, sx_bot, 52, IRON[1], 1)
+        draw_line(c, sx_top, 45, sx_bot, 52, PRUSSIAN[2], 1)
 
-    # Gondola hull (3/4 roof deck y=51..55 + windowed cabin y=56..64 + iron keel y=65..67)
     for y in range(51, 68):
         taper = max(0, y - 63) * 2
         bow_cut = max(0, 55 - y) if y < 55 else 0
@@ -1067,70 +1062,71 @@ def gen_prop_brass_airship_dirigible() -> Image.Image:
         xR = 114 - taper - bow_cut
         for x in range(xL, xR + 1):
             if x in (xL, xR) or y in (51, 67):
-                c.set(x, y, MAHOGANY[0])
+                c.set(x, y, WALNUT_W[0])
             elif y <= 54:
-                c.set(x, y, COPPER[5 if y == 52 else 4])  # 3/4 copper gondola roof deck
+                c.set(x, y, RED_COPPER[5 if y == 52 else 3])  # 3/4 reddish-copper gondola roof deck
             elif y == 55:
-                c.set(x, y, BRASS[4])
+                c.set(x, y, SILVER[5])
             elif 57 <= y <= 61 and x >= 101:
-                # Forward panoramic bridge glass
-                c.set(x, y, GLASS_R[5 if (x + y) % 3 == 0 else 3])
+                # Forward panoramic cyan bridge glass
+                c.set(x, y, AETHER_CORE if (x + y) % 4 == 0 else AETHER_MID)
             elif 57 <= y <= 61 and ((x - 52) % 9 in (1, 2, 3, 4)) and x < 98:
-                # Illuminated brass-rimmed portholes
-                c.set(x, y, GLOW_CORE if y == 58 else GLOW_MID)
+                # Cool Aether-cyan illuminated cabin portholes!
+                c.set(x, y, AETHER_CORE if y == 58 else AETHER_MID)
             elif y >= 64:
-                c.set(x, y, IRON[3 if y == 64 else 1])
+                c.set(x, y, PRUSSIAN[3 if y == 64 else 1])
             else:
-                c.set(x, y, MAHOGANY[4 if y < 60 else 2])
+                c.set(x, y, WALNUT_W[4 if y < 60 else 2])
 
-    # Rear gondola copper boiler exhaust stack
-    draw_cylinder_v(c, 42, 46, 5, 14, COPPER, top_h=2)
+    # Rear gondola reddish-copper boiler exhaust stack
+    draw_cylinder_v(c, 42, 46, 5, 14, RED_COPPER, top_h=2)
 
-    # Twin Outboard Side Propeller Nacelles & Spinning Brass Blades (x=62 & x=92)
+    # Twin Outboard Side Propeller Nacelles & Spinning Silver-Steel Blades (x=64 & x=92)
     for px in (64, 92):
-        draw_line(c, px, 56, px + 2, 60, IRON[0], 2)
-        draw_cylinder_h(c, px - 4, 58, 9, 6, BRASS)
-        # 2-blade brass & steel airscrew with motion glint
+        draw_line(c, px, 56, px + 2, 60, PRUSSIAN[0], 2)
+        draw_cylinder_h(c, px - 4, 58, 9, 6, STEEL)
         for by in range(52, 70):
             dist = abs(by - 61)
             if dist >= 2:
-                c.set(px + 4, by, IRON[0])
-                c.set(px + 3, by, BRASS[5 if by < 61 else 3])
+                c.set(px + 4, by, PRUSSIAN[0])
+                c.set(px + 3, by, SILVER[6 if by < 61 else 4])
                 if dist in (3, 4, 5):
-                    c.set(px + 5, by, STEAM[4])
-        c.fill_rect(px + 2, 59, 4, 4, BRASS[6])
-        c.stroke_rect(px + 1, 58, 6, 6, IRON[0])
+                    c.set(px + 5, by, STEAM[5])
+        c.fill_rect(px + 2, 59, 4, 4, RED_COPPER[5])
+        c.stroke_rect(px + 1, 58, 6, 6, PRUSSIAN[0])
     return c.im
 
 
 def gen_prop_scout_steam_skiff() -> Image.Image:
-    """6x3 (96x48): Compact copper-prow sky-skiff airship with sleek dorsal gas-cell & wooden deck."""
+    """6x3 (96x48): Compact copper-prow sky-skiff airship with cool silver-linen gas-pod & mahogany deck."""
     c = Canvas(96, 48)
     draw_ellipse_shadow(c, 48.0, 44.0, 35.0, 2.5)
 
-    # 1. Compact Overhead Ribbed Sky-Skiff Gasbag Pod + Tail Fin (x=18..78, y=2..17)
+    # 1. Compact Overhead Ribbed Dove-Linen Sky-Skiff Gasbag Pod + Verdigris Tail Fin (x=18..78, y=2..17)
     for y in range(2, 9):
-        c.hline(18 + (8 - y) // 2, 32 - (8 - y), y, CRIMSON[4 if y < 6 else 2])
-    c.vline(18, 3, 8, BRASS[3])
+        c.hline(18 + (8 - y) // 2, 32 - (8 - y), y, VERDIGRIS[5 if y < 6 else 3])
+    c.vline(18, 3, 8, SILVER[4])
     for y in range(4, 17):
         v = (y - 10.0) / 6.2
         hw = int(29.0 * math.sqrt(max(0.0, 1.0 - v * v)))
         xL, xR = 48 - hw, 48 + hw
         for x in range(xL, xR + 1):
             if x in (xL, xR) or y in (4, 16):
-                c.set(x, y, CANVAS[0])
+                c.set(x, y, PRUSSIAN[0])
             elif x >= 71 or x <= 24:
-                c.set(x, y, COPPER[5 if v < 0 else 3])
+                c.set(x, y, RED_COPPER[5 if v < 0 else 3])
             elif (x - 28) % 9 == 0:
-                c.set(x, y, BRASS[5 if v < 0.2 else 2])
+                c.set(x, y, SILVER[5 if v < 0.2 else 3])
+            elif 0.12 <= v <= 0.34:
+                c.set(x, y, COBALT_E[5 if v < 0.24 else 3])
             else:
-                c.set(x, y, CANVAS[6 if v < -0.15 else (4 if v < 0.4 else 2)])
-    # Brass rigging struts connecting upper gas-pod to open skiff deck!
+                c.set(x, y, DOVE_LINEN[6 if v < -0.15 else (4 if v < 0.4 else 2)])
+    # Steel rigging struts connecting upper gas-pod to open skiff deck!
     for sx in (30, 46, 62):
-        draw_line(c, sx, 16, sx, 22, IRON[0], 1)
-        draw_line(c, sx + 1, 16, sx + 1, 22, BRASS[4], 1)
+        draw_line(c, sx, 16, sx, 22, PRUSSIAN[0], 1)
+        draw_line(c, sx + 1, 16, sx + 1, 22, SILVER[5], 1)
 
-    # 2. Sleek 3/4 Boat Hull with Wide Open Mahogany Deck & Hammered Copper Prow (x=8..90, y=19..38)
+    # 2. Sleek 3/4 Boat Hull with Open Mahogany/Teak Deck & Hammered Reddish-Copper Prow (x=8..90, y=19..38)
     for y in range(19, 39):
         if y <= 28:
             dy = abs(y - 23.5) / 5.0
@@ -1142,34 +1138,32 @@ def gen_prop_scout_steam_skiff() -> Image.Image:
             xR = int(89 - dy * 12)
         for x in range(xL, xR + 1):
             if x in (xL, xR) or y in (19, 38):
-                c.set(x, y, MAHOGANY[0])
+                c.set(x, y, WALNUT_W[0])
             elif x >= 74:
-                # Gleaming hammered copper armored prow ram!
-                c.set(x, y, COPPER[6 if y < 26 else (4 if y < 32 else 2)])
+                c.set(x, y, RED_COPPER[6 if y < 26 else (4 if y < 32 else 2)])
             elif y <= 27:
-                # 3/4 visible oak plank deck!
                 if y in (20, 27):
-                    c.set(x, y, BRASS[4])
+                    c.set(x, y, SILVER[4])
                 else:
-                    c.set(x, y, OAK[5 if (y % 2 == 0) else 3])
+                    c.set(x, y, TEAK_W[5 if (y % 2 == 0) else 3])
             elif y == 28:
-                c.set(x, y, BRASS[5])
+                c.set(x, y, SILVER[5])
             elif y >= 35:
-                c.set(x, y, IRON[3 if y == 35 else 1])
+                c.set(x, y, PRUSSIAN[3 if y == 35 else 1])
             else:
-                c.set(x, y, MAHOGANY[4 if y < 32 else 2])
+                c.set(x, y, WALNUT_W[4 if y < 32 else 2])
                 if x % 6 == 0 and y == 31:
-                    c.set(x, y, BRASS[4])
+                    c.set(x, y, SILVER[5])
 
-    # Aft Vertical Copper Steam Boiler + Twin Exhaust Stacks + Rear Pusher Propeller
-    draw_cylinder_v(c, 14, 15, 10, 12, COPPER, top_h=3, rivets=True)
-    c.hline(15, 22, 20, BRASS[5])
-    draw_line(c, 7, 22, 7, 34, BRASS[5], 2)
-    draw_line(c, 8, 22, 8, 34, IRON[0], 1)
-    c.fill_rect(6, 27, 4, 3, BRASS[6])
+    # Aft Vertical Reddish-Copper Steam Boiler + Pusher Propeller
+    draw_cylinder_v(c, 14, 15, 10, 12, RED_COPPER, top_h=3, rivets=True)
+    c.hline(15, 22, 20, SILVER[5])
+    draw_line(c, 7, 22, 7, 34, SILVER[5], 2)
+    draw_line(c, 8, 22, 8, 34, PRUSSIAN[0], 1)
+    c.fill_rect(6, 27, 4, 3, RED_COPPER[5])
 
-    # Mid-deck Brass Helm Wheel & Angled Glass Windscreen (x=54..69)
-    draw_spoked_wheel(c, 55, 24, 3, BRASS, BRASS)
+    # Mid-deck Silver Helm Wheel & Angled Glass Windscreen (x=54..69)
+    draw_spoked_wheel(c, 55, 24, 3, SILVER, SILVER, hub_ramp=RED_COPPER)
     draw_line(c, 65, 26, 70, 20, GLASS_R[6], 2)
 
     # Starboard Foreground Outrigger Winglet & Lift-Fan Pod (x=40..58, y=31..40)
@@ -1179,96 +1173,122 @@ def gen_prop_scout_steam_skiff() -> Image.Image:
             d = ((x - 49.0) / 9.0) ** 2 + ((y - 36.0) / 2.8) ** 2
             if d <= 1.0:
                 if d >= 0.7:
-                    c.set(x, y, BRASS[5 if y < 36 else 2])
+                    c.set(x, y, SILVER[5 if y < 36 else 2])
                 else:
                     blade = abs(x - 49) <= 2 or y == 36
-                    c.set(x, y, STEEL[6] if blade else IRON[1])
+                    c.set(x, y, STEEL[6] if blade else PRUSSIAN[1])
     return c.im
 
 
 def gen_prop_steam_locomotive() -> Image.Image:
-    """7x3 (112x48): 3/4 black-and-brass steam locomotive, top dome, bell, cowcatcher & crimson wheels."""
+    """7x3 (112x48): True 3/4 Prussian-iron, silver-steel & copper steam locomotive with crimson wheels."""
     c = Canvas(112, 48)
     draw_ground_shadow(c, 4, 42, 109, 46, taper=2)
 
-    # 1. Engineer's Cab at Rear (x=6..36, y=5..36) with 3/4 arched roof top plane (y=5..13)
-    draw_box_34(c, 6, 6, 30, 8, 5, CRIMSON, IRON, seed=81)
-    c.fill_rect(8, 13, 26, 22, IRON[0])
-    for y in range(14, 34):
-        for x in range(9, 33):
-            c.set(x, y, IRON[3 if y < 24 else 2])
-    # Brass-rimmed arched cab windows
-    for wx in (12, 22):
-        c.fill_rect(wx, 16, 7, 9, BRASS[3])
-        c.fill_rect(wx + 1, 17, 5, 7, GLASS_R[4])
-        c.set(wx + 2, 18, GLOW_MID)
-    c.hline(8, 34, 27, CRIMSON[4])
-    c.hline(8, 34, 28, BRASS[4])
+    # 1. Engineer's Cab at Rear (x=6..36, y=4..36) with wide 9px 3/4 crimson roof top plane & crisp eave
+    for y in range(4, 13):
+        inset = 2 if y == 4 else (1 if y == 5 else 0)
+        for x in range(6 + inset, 36 - inset):
+            if y == 4 or x in (6 + inset, 35 - inset):
+                c.set(x, y, CRIMSON_E[0])
+            elif y == 12:
+                c.set(x, y, PRUSSIAN[0])  # crisp roof overhang crease!
+            elif y == 11:
+                c.set(x, y, SILVER[5])    # silver rain-gutter trim
+            else:
+                c.set(x, y, CRIMSON_E[6 if y <= 7 else 5])
+    # 3/4 copper & glass cab roof ventilator hatch (x=15..26, y=6..9)
+    c.stroke_rect(15, 6, 11, 4, RED_COPPER[3])
+    c.fill_rect(16, 7, 9, 2, GLASS_R[4])
+    c.hline(17, 23, 7, AETHER_CORE)
 
-    # 2. Long Cylindrical 3/4 Black-Iron Boiler (x=33..96, y=11..32)
-    for y in range(11, 32):
-        t = (y - 11) / 20.0
-        for x in range(33, 96):
-            if y in (11, 31) or x == 95:
-                c.set(x, y, IRON[0])
+    # Shaded vertical cab side wall (y=13..34)
+    c.fill_rect(8, 13, 27, 22, PRUSSIAN[0])
+    c.hline(9, 33, 13, PRUSSIAN[1])  # under-eave cast shadow
+    for y in range(14, 34):
+        for x in range(9, 34):
+            c.set(x, y, PRUSSIAN[3 if y < 23 else 2])
+    # 3/4 raked front cab window on boiler shoulder (x=33..36, y=14..21)
+    c.fill_rect(33, 15, 3, 6, GLASS_R[5])
+    # Silver-rimmed arched cab side windows with cool cyan glass glint
+    for wx in (11, 21):
+        c.fill_rect(wx, 16, 8, 8, SILVER[4])
+        c.fill_rect(wx + 1, 17, 6, 6, GLASS_R[3])
+        c.set(wx + 2, 18, AETHER_CORE)
+        c.set(wx + 3, 19, GLASS_R[5])
+    c.hline(8, 34, 27, CRIMSON_E[4])
+    c.hline(8, 34, 28, SILVER[5])
+
+    # 2. Long Cylindrical 3/4 Boiler (x=34..96, y=9..31) with top walkway rail & elliptical front smokebox
+    # Far-side top silver handrail along north edge of boiler
+    c.hline(36, 90, 8, SILVER[4])
+    for post_x in (38, 50, 64, 78):
+        c.vline(post_x, 8, 10, SILVER[3])
+    for y in range(10, 32):
+        t = (y - 10) / 21.0
+        for x in range(34, 95):
+            if y in (10, 31):
+                c.set(x, y, PRUSSIAN[0])
                 continue
-            # Brass boiler bands every 16px
-            if x in (44, 45, 62, 63, 79, 80):
-                c.set(x, y, BRASS[5 if t < 0.4 else (3 if t < 0.75 else 1)])
+            if x in (46, 47, 63, 64, 79, 80):
+                c.set(x, y, SILVER[6 if t < 0.42 else (4 if t < 0.72 else 2)])
                 continue
-            # Smokebox front silver/graphite section (x >= 81)
-            ramp = STEEL if x >= 81 else IRON
-            if t < 0.18:
+            ramp = STEEL if x >= 81 else PRUSSIAN
+            # Broad 3/4 top-plane highlight across upper 42% of cylinder!
+            if t < 0.14:
+                idx = 5
+            elif t < 0.42:
+                idx = 6
+            elif t < 0.56:
                 idx = 4
-            elif t < 0.38:
-                idx = 6 if ramp is STEEL else 5  # bright 3/4 cylindrical top plane!
-            elif t < 0.62:
-                idx = 3
-            elif t < 0.82:
+            elif t < 0.78:
                 idx = 2
             else:
                 idx = 1
             c.set(x, y, ramp[idx])
 
-    # Boiler Top Fittings: Brass Steam Dome (x=52..61), Brass Bell (x=68..73), Smokestack (x=83..91)
-    draw_cylinder_v(c, 52, 4, 10, 9, BRASS, top_h=3)
-    c.hline(54, 59, 3, BRASS[5])
-    # Hanging brass bell in frame
-    c.vline(68, 5, 11, IRON[2])
-    c.vline(73, 5, 11, IRON[2])
-    c.hline(68, 73, 5, BRASS[4])
-    c.fill_rect(69, 7, 4, 4, BRASS[5])
-    # Flared diamond/crown smokestack + crisp steam puffs
-    draw_cylinder_v(c, 84, 2, 7, 11, IRON, top_h=2)
-    c.hline(83, 91, 2, BRASS[4])
-    c.hline(82, 92, 3, IRON[3])
-    for sx, sy, sw in ((76, 1, 6), (68, 1, 6), (60, 2, 5)):
+    # 3/4 Foreshortened Elliptical Front Smokebox Face (x=90..99, y=10..31)
+    for y in range(10, 32):
+        dy = (y - 20.5) / 10.5
+        if abs(dy) <= 1.0:
+            rx = int(round(4.2 * math.sqrt(max(0.0, 1.0 - dy * dy))))
+            for x in range(94 - rx, 95 + rx + 1):
+                edge = x in (94 - rx, 95 + rx) or abs(dy) > 0.88
+                c.set(x, y, PRUSSIAN[0] if edge else SILVER[5 if x < 95 else 3])
+    c.fill_rect(94, 19, 3, 3, RED_COPPER[5])  # central brass smokebox locking wheel
+
+    # Boiler Top Fittings with 3/4 oval tops: Copper Steam Dome (x=51..60), Sand Dome (x=67..74), Smokestack (x=83..90)
+    draw_cylinder_v(c, 51, 3, 10, 9, RED_COPPER, top_h=4)
+    c.hline(53, 58, 4, RED_COPPER[6])
+    draw_cylinder_v(c, 67, 5, 8, 7, SILVER, top_h=3)
+    draw_cylinder_v(c, 83, 2, 8, 10, PRUSSIAN, top_h=3)
+    c.hline(82, 91, 2, RED_COPPER[5])
+    c.hline(83, 90, 3, RED_COPPER[6])
+    for sx, sy, sw in ((75, 1, 6), (67, 1, 6), (59, 1, 5)):
         c.fill_rect(sx, sy, sw, 3, STEAM[5 if sy == 1 else 4])
         c.hline(sx, sx + sw - 1, sy + 3, STEAM[2])
 
-    # Front Smokebox Brass Door + Glowing Headlamp (x=93..101)
-    draw_cylinder_h(c, 93, 12, 7, 6, BRASS)
-    c.fill_rect(98, 13, 3, 4, GLOW_CORE)
-    c.set(95, 21, BRASS[5])  # smokebox numberplate star
+    # Top-mounted Aether Headlamp on front of smokebox (x=95..101, y=11..16)
+    draw_box_34(c, 95, 11, 6, 6, 2, RED_COPPER, SILVER, seed=80)
+    c.fill_rect(99, 13, 3, 3, AETHER_CORE)
+    c.set(100, 14, AETHER_MID)
 
-    # 3. Red Running Board, Crimson Driving Wheels, Piston & Cowcatcher (y=30..44)
-    c.hline(6, 98, 31, CRIMSON[4])
-    c.hline(6, 98, 32, IRON[0])
-    # 3 large crimson spoked driving wheels (r=6)
+    # 3. 3/4 Crimson Running Board Top Strip, Crimson Driving Wheels, Piston & Cowcatcher (y=29..44)
+    c.hline(6, 98, 29, CRIMSON_E[6])   # 3/4 sunlit running-board top surface
+    c.hline(6, 99, 30, CRIMSON_E[4])
+    c.hline(6, 99, 31, PRUSSIAN[0])
     for wcx in (22, 40, 58):
-        draw_spoked_wheel(c, wcx, 37, 6, STEEL, CRIMSON)
-    # 2 small front pilot wheels (r=4)
+        draw_spoked_wheel(c, wcx, 37, 6, STEEL, CRIMSON_E, hub_ramp=SILVER)
     for wcx in (75, 89):
-        draw_spoked_wheel(c, wcx, 39, 4, STEEL, CRIMSON)
-    # Brass & steel steam cylinder + polished connecting side-rod
-    draw_box_34(c, 76, 32, 13, 8, 3, BRASS, IRON, seed=82)
+        draw_spoked_wheel(c, wcx, 39, 4, STEEL, CRIMSON_E, hub_ramp=SILVER)
+    draw_box_34(c, 76, 31, 13, 9, 3, SILVER, PRUSSIAN, seed=82)
+    c.hline(77, 87, 34, PRUSSIAN[0])
     c.hline(21, 77, 37, STEEL[6])
-    c.hline(21, 77, 38, IRON[0])
-    # Angled iron cowcatcher pilot at nose (x=96..109, y=32..43)
+    c.hline(21, 77, 38, PRUSSIAN[0])
     for dy in range(11):
         y = 32 + dy
         x_end = 98 + dy
-        c.hline(96, x_end, y, IRON[0 if dy in (0, 10) else (4 if dy % 2 == 0 else 1)])
+        c.hline(96, x_end, y, PRUSSIAN[0 if dy in (0, 10) else (5 if dy < 3 else (4 if dy % 2 == 0 else 1))])
         c.set(x_end, y, STEEL[5])
     return c.im
 
@@ -1278,13 +1298,11 @@ def gen_prop_coal_tender_car() -> Image.Image:
     c = Canvas(64, 48)
     draw_ground_shadow(c, 3, 42, 60, 46, taper=2)
 
-    # 1. 3/4 Rim & Heaped Anthracite Coal Top Plane (x=6..57, y=8..24 — ~42% visible top!)
-    c.fill_rect(6, 12, 52, 12, IRON[0])
-    c.stroke_rect(7, 13, 50, 10, BRASS[3])
-    # Rear water-tank deck & brass fill hatch (x=8..19, y=13..22)
-    c.fill_rect(8, 14, 11, 8, IRON[3])
-    draw_cylinder_v(c, 10, 11, 7, 6, BRASS, top_h=2)
-    # Irregular heaped coal mound rising above rim (x=19..55, y=7..22)
+    # 1. 3/4 Rim & Heaped Anthracite Coal Top Plane (x=6..57, y=8..24)
+    c.fill_rect(6, 12, 52, 12, PRUSSIAN[0])
+    c.stroke_rect(7, 13, 50, 10, SILVER[4])
+    c.fill_rect(8, 14, 11, 8, PRUSSIAN[3])
+    draw_cylinder_v(c, 10, 11, 7, 6, RED_COPPER, top_h=2)
     for y in range(7, 23):
         arch = int(round(5.0 * math.sin(((y - 7) / 16.0) * math.pi)))
         xL = max(19, 25 - arch)
@@ -1297,127 +1315,176 @@ def gen_prop_coal_tender_car() -> Image.Image:
                 idx = 4 if (hv == 0 and y < 16) else (3 if hv in (1, 2) else (2 if hv == 3 else 1))
                 c.set(x, y, COAL_R[idx])
 
-    # 2. Riveted Black-and-Crimson Tender Side Body (x=6..57, y=23..36)
+    # 2. Riveted Prussian-Iron & Crimson Tender Side Body (x=6..57, y=23..36)
     for y in range(23, 36):
         for x in range(6, 58):
             if x in (6, 57) or y in (23, 35):
-                c.set(x, y, IRON[0])
+                c.set(x, y, PRUSSIAN[0])
             elif y == 24 or y == 33:
-                c.set(x, y, BRASS[4])
+                c.set(x, y, SILVER[5])
             elif 26 <= y <= 31 and 10 <= x <= 53 and x not in (24, 39):
-                c.set(x, y, CRIMSON[3 if y < 29 else 2])
+                c.set(x, y, CRIMSON_E[4 if y < 29 else 2])
             else:
                 rivet = (x % 4 == 0)
-                c.set(x, y, STEEL[4] if rivet else IRON[2])
+                c.set(x, y, STEEL[5] if rivet else PRUSSIAN[2])
 
-    # Couplers at left & right + twin 2-axle bogie wheelsets
-    c.fill_rect(2, 33, 5, 4, IRON[2])
-    c.fill_rect(57, 33, 5, 4, IRON[2])
-    c.hline(8, 55, 36, IRON[1])
+    c.fill_rect(2, 33, 5, 4, PRUSSIAN[2])
+    c.fill_rect(57, 33, 5, 4, PRUSSIAN[2])
+    c.hline(8, 55, 36, PRUSSIAN[1])
     for wcx in (15, 25, 39, 49):
-        draw_spoked_wheel(c, wcx, 39, 4, STEEL, IRON)
+        draw_spoked_wheel(c, wcx, 39, 4, STEEL, PRUSSIAN, hub_ramp=SILVER)
     c.hline(12, 28, 39, STEEL[4])
     c.hline(36, 52, 39, STEEL[4])
     return c.im
 
 
 def gen_prop_pullman_coach() -> Image.Image:
-    """6x3 (96x48): Victorian crimson-and-cream passenger railway carriage with clerestory roof."""
+    """6x3 (96x48): True 3/4 Victorian crimson-and-ivory passenger railway carriage with clerestory roof deck."""
     c = Canvas(96, 48)
     draw_ground_shadow(c, 3, 42, 92, 46, taper=2)
 
-    # 1. Curved 3/4 Coach Roof + Raised Clerestory Monitor Roof (y=5..21 — 42% visible top!)
-    # Lower curved roof deck (x=4..91, y=11..21)
+    # 1. Wide 3/4 Lower Coach Roof Deck (y=11..21) + Raised 3/4 Clerestory Monitor Roof (y=4..13)
     for y in range(11, 22):
-        t = (y - 11) / 10.0
-        inset = 2 if y in (11, 12) else 0
+        inset = 2 if y == 11 else (1 if y == 12 else 0)
         for x in range(4 + inset, 92 - inset):
-            if x in (4 + inset, 91 - inset) or y in (11, 21):
-                c.set(x, y, IRON[0])
+            if x in (4 + inset, 91 - inset) or y == 11:
+                c.set(x, y, PRUSSIAN[0])
+            elif y == 21:
+                c.set(x, y, PRUSSIAN[0])  # crisp roof overhang shadow crease!
+            elif y == 20:
+                c.set(x, y, SILVER[5])    # silver drip gutter
             else:
-                c.set(x, y, IRON[5 if t < 0.35 else (4 if t < 0.7 else 2)])
-    # Raised clerestory monitor along roof spine (x=12..83, y=5..14)
-    draw_box_34(c, 12, 5, 72, 9, 4, IRON, CRIMSON, seed=95)
+                # Sunlit 3/4 Prussian roof top plane with transverse seam ribs every 14px
+                rib = ((x - 8) % 14 == 0)
+                c.set(x, y, PRUSSIAN[3 if rib else (6 if y <= 16 else 5)])
+    # Raised 3/4 Clerestory Monitor Roof (x=12..84, y=4..13)
+    for y in range(4, 14):
+        inset = 1 if y == 4 else 0
+        for x in range(12 + inset, 84 - inset):
+            if x in (12 + inset, 83 - inset) or y in (4, 9, 13):
+                c.set(x, y, PRUSSIAN[0])
+            elif y < 9:
+                c.set(x, y, CRIMSON_E[6 if y <= 6 else 5])  # bright 3/4 crimson monitor top plane!
+            else:
+                c.set(x, y, CRIMSON_E[2])                   # shaded vertical clerestory wall
     for vx in range(16, 80, 6):
-        c.fill_rect(vx, 10, 4, 3, GLOW_MID)
+        c.fill_rect(vx, 10, 4, 3, AETHER_MID)
+        c.set(vx + 1, 10, AETHER_CORE)
     for lx in (26, 48, 70):
-        c.fill_rect(lx - 1, 3, 3, 3, BRASS[5])
+        draw_cylinder_v(c, lx - 2, 2, 5, 4, RED_COPPER, top_h=2)
 
-    # 2. Vestibule End Platforms (x=4..11, x=84..91) + Cream Window Fascia (y=21..30)
-    c.fill_rect(5, 21, 86, 17, IRON[0])
-    # Cream upper window band (x=11..84, y=22..29)
-    c.fill_rect(11, 22, 74, 8, CANVAS[5])
-    c.hline(11, 84, 22, CANVAS[3])
-    # 6 arched mahogany-framed passenger windows with warm interior gaslamp glow
+    # 2. Vestibule End Platforms + Cool Portland-Ivory Window Fascia (y=22..30)
+    c.fill_rect(5, 22, 86, 16, PRUSSIAN[0])
+    c.hline(11, 84, 22, IVORY_R[3])  # under-eave cast shadow
+    c.fill_rect(11, 23, 74, 7, IVORY_R[6])
+    # 6 arched walnut-framed passenger windows with cool Aether carriage lighting
     for wx in range(14, 79, 11):
-        c.fill_rect(wx, 23, 8, 6, MAHOGANY[2])
+        c.fill_rect(wx, 23, 8, 6, WALNUT_W[2])
         c.fill_rect(wx + 1, 24, 6, 5, GLASS_R[3])
-        c.fill_rect(wx + 2, 25, 2, 3, GLOW_MID)
-        c.set(wx + 4, 24, GLASS_R[6])
-    # Vestibule open ends with brass handrails & steps
+        c.fill_rect(wx + 2, 25, 2, 3, AETHER_MID)
+        c.set(wx + 4, 24, AETHER_CORE)
+    # Vestibule open ends with 3/4 walnut platform step & silver handrails
     for vx in (6, 85):
-        c.fill_rect(vx, 22, 5, 14, MAHOGANY[2])
-        c.fill_rect(vx + 1, 23, 3, 6, GLASS_R[2])
-        c.vline(vx + (0 if vx < 50 else 4), 22, 38, BRASS[5])
+        c.fill_rect(vx, 22, 5, 14, WALNUT_W[2])
+        c.fill_rect(vx + 1, 23, 3, 6, GLASS_R[3])
+        c.vline(vx + (0 if vx < 50 else 4), 22, 38, SILVER[5])
 
-    # 3. Rich Victorian Crimson Lower Waist with Gold Filigree Trim (y=30..37)
-    c.hline(11, 84, 30, BRASS[4])
+    # 3. Rich Victorian Crimson Lower Waist with Silver Filigree Trim (y=30..37)
+    c.hline(11, 84, 30, SILVER[5])
     for y in range(31, 37):
         for x in range(11, 85):
             panel = ((x - 12) % 12 in (0, 11)) or y == 36
-            c.set(x, y, CRIMSON[2 if panel else (4 if y < 34 else 3)])
-    c.hline(13, 82, 33, BRASS[3])
+            c.set(x, y, CRIMSON_E[2 if panel else (4 if y < 34 else 3)])
+    c.hline(13, 82, 33, SILVER[4])
 
-    # Couplers, underframe truss & twin 4-wheel passenger bogies
-    c.fill_rect(1, 34, 4, 3, IRON[2])
-    c.fill_rect(91, 34, 4, 3, IRON[2])
-    c.hline(10, 85, 38, IRON[1])
+    c.fill_rect(1, 34, 4, 3, PRUSSIAN[2])
+    c.fill_rect(91, 34, 4, 3, PRUSSIAN[2])
+    c.hline(10, 85, 38, PRUSSIAN[1])
     for wcx in (17, 27, 69, 79):
-        draw_spoked_wheel(c, wcx, 40, 4, STEEL, IRON)
+        draw_spoked_wheel(c, wcx, 40, 4, STEEL, PRUSSIAN, hub_ramp=SILVER)
     c.hline(14, 30, 40, STEEL[4])
     c.hline(66, 82, 40, STEEL[4])
     return c.im
 
 
 def gen_prop_steam_coupe_r() -> Image.Image:
-    """4x2 (64x32): Urban car-side standard. Brass-and-burgundy horseless steam automobile."""
+    """4x2 (64x32): True 3/4 urban car-side standard matching steam-coupe-n (skylight hatch + brass hood spine)."""
     c = Canvas(64, 32)
     draw_ground_shadow(c, 5, 26, 59, 30, taper=2)
 
-    # 1. Rear Vertical Copper/Brass Steam Boiler Trunk (x=6..16, y=8..22)
-    draw_cylinder_v(c, 7, 10, 9, 13, COPPER, top_h=3, rivets=True)
-    c.hline(8, 14, 15, BRASS[5])
-    draw_cylinder_v(c, 9, 5, 4, 6, BRASS, top_h=2)
-    c.fill_rect(5, 3, 4, 2, STEAM[5])
+    # 1. Rear Vertical Copper/Brass Steam Boiler Trunk with 4px 3/4 Oval Top Cap (x=6..15, y=7..22)
+    draw_cylinder_v(c, 6, 8, 10, 15, COPPER, top_h=4, rivets=True)
+    c.hline(8, 13, 9, COPPER[6])
+    c.hline(7, 14, 15, BRASS[5])
+    draw_cylinder_v(c, 9, 3, 4, 6, BRASS, top_h=2)
+    c.fill_rect(5, 2, 4, 2, STEAM[5])
 
-    # 2. Enclosed Burgundy Coupe Cabin with 3/4 Roof Top Plane (x=15..40, y=5..23)
-    draw_box_34(c, 15, 5, 25, 18, 6, CRIMSON, CRIMSON, seed=101)
-    # Brass roof luggage rail
-    c.hline(17, 37, 5, BRASS[4])
-    # Side passenger window + opera oval window
-    c.fill_rect(18, 12, 6, 6, IRON[0])
-    c.fill_rect(19, 13, 4, 4, GLASS_R[3])
+    # 2. Enclosed Burgundy Coupe Cabin with Wide 8px 3/4 Roof Top Plane & Skylight Hatch (x=15..42, y=4..23)
+    for y in range(4, 12):
+        inset = 2 if y == 4 else (1 if y == 5 else 0)
+        rx_end = 38 + max(0, (y - 5) // 2)
+        for x in range(15 + inset, rx_end + 1):
+            if y == 4 or x in (15 + inset, rx_end):
+                c.set(x, y, CRIMSON[0])
+            elif y == 11:
+                c.set(x, y, IRON[0])      # Crisp 3/4 roof-eave overhang crease!
+            else:
+                c.set(x, y, CRIMSON[6 if y <= 7 else 5])
+    # Brass-framed roof skylight hatch matching steam-coupe-n (x=21..32, y=6..9)!
+    c.stroke_rect(21, 6, 11, 4, BRASS[4])
+    c.fill_rect(22, 7, 9, 2, GLASS_R[4])
+    c.hline(23, 28, 7, GLASS_R[6])
+    # Brass drip-rail molding along roof eave
+    c.hline(16, 39, 10, BRASS[5])
+
+    # Wide 5px 3/4 Raked Front Windshield Glass Plane (x=37..44, y=6..14)
+    for y in range(6, 15):
+        wy = y - 6
+        wx0 = 37 + wy // 2
+        wx1 = wx0 + 3
+        for wx in range(wx0, wx1 + 1):
+            glint = (wx == wx0 + 1 and 1 <= wy <= 6)
+            c.set(wx, y, GLASS_R[6 if glint else (4 if wx <= wx0 + 2 else 2)])
+        c.set(wx1 + 1, y, IRON[0])
+
+    # Shaded Vertical Burgundy Cabin Side Body & Side Windows (x=15..41, y=12..22)
+    c.fill_rect(15, 12, 26, 11, IRON[0])
+    for y in range(12, 22):
+        for x in range(16, 40):
+            c.set(x, y, CRIMSON[3 if y < 18 else 2])
+    # Rear quarter window + front driver window
+    c.fill_rect(18, 13, 6, 5, IRON[0])
+    c.fill_rect(19, 14, 4, 3, GLASS_R[3])
     c.set(20, 14, GLASS_R[6])
-    c.fill_rect(26, 12, 11, 6, IRON[0])
-    c.fill_rect(27, 13, 9, 4, GLASS_R[2])
-    draw_line(c, 28, 16, 31, 13, GLASS_R[6])
-    # Angled glass front windshield (x=39..44, y=7..16)
-    draw_line(c, 39, 7, 44, 15, IRON[0], 2)
-    draw_line(c, 38, 8, 43, 15, GLASS_R[5], 2)
+    c.fill_rect(26, 13, 11, 5, IRON[0])
+    c.fill_rect(27, 14, 9, 3, GLASS_R[2])
+    draw_line(c, 28, 16, 31, 14, GLASS_R[6])
+    c.hline(27, 29, 19, BRASS[5])  # brass door handle
 
-    # 3. Tapered 3/4 Burgundy & Brass Louvered Hood + Radiator (x=41..57, y=13..23)
-    draw_box_34(c, 40, 13, 17, 10, 4, CRIMSON, CRIMSON, seed=102)
-    c.hline(41, 55, 16, BRASS[4])
+    # 3. 3/4 Burgundy & Brass Hood Top Plane (y=12..16) + Shaded Louvered Side (y=17..22)
+    for y in range(12, 17):
+        for x in range(41, 56):
+            if y == 12 or x == 55:
+                c.set(x, y, CRIMSON[0])
+            elif y == 14:
+                c.set(x, y, BRASS[5])    # center brass hood spine matching steam-coupe-n!
+            else:
+                c.set(x, y, CRIMSON[5 if y <= 14 else 4])
+    c.hline(41, 55, 17, IRON[0])         # crisp 3/4 hood shoulder crease!
+    for y in range(18, 23):
+        for x in range(41, 56):
+            c.set(x, y, CRIMSON[2 if y < 21 else 1])
     for lx in range(43, 53, 2):
-        c.vline(lx, 18, 21, BRASS[3])
-    # Brass radiator nose + glowing Acetylene headlamp
-    draw_cylinder_v(c, 55, 13, 4, 10, BRASS, top_h=2)
-    c.fill_rect(58, 15, 3, 4, GLOW_CORE)
+        c.vline(lx, 19, 21, BRASS[3])
+    # 3/4 Brass radiator nose + twin Acetylene headlamps (far & near)
+    draw_cylinder_v(c, 54, 12, 5, 11, BRASS, top_h=3)
+    c.fill_rect(57, 12, 2, 2, GLOW_MID)   # far-side headlamp peeking in 3/4
+    c.fill_rect(58, 15, 3, 4, GLOW_CORE)  # near-side headlamp
     c.stroke_rect(57, 14, 4, 5, BRASS[2])
 
     # Sweeping brass/iron running board & fenders + spoked wheels
-    c.hline(11, 55, 23, IRON[0])
-    c.hline(12, 54, 22, BRASS[3])
+    c.hline(11, 56, 23, IRON[0])
+    c.hline(12, 55, 22, BRASS[4])
     draw_spoked_wheel(c, 18, 24, 5, IRON, BRASS)
     draw_spoked_wheel(c, 48, 24, 5, IRON, BRASS)
     return c.im
@@ -1476,51 +1543,83 @@ def gen_prop_steam_coupe_n() -> Image.Image:
 
 
 def gen_prop_steam_lorry_r() -> Image.Image:
-    """5x2 (80x32): Urban truck-side standard (matching mc-prop-kr-porter-blue-r). 1-ton steam lorry."""
+    """5x2 (80x32): True 3/4 urban truck-side standard matching steam-lorry-n (canopy top + verdigris cab roof + boiler top)."""
     c = Canvas(80, 32)
     draw_ground_shadow(c, 4, 26, 76, 30, taper=2)
 
-    # 1. Rear Cargo Bed: Ribbed Canvas Tarp + Oak Crates with 3/4 Top Plane (x=4..48, y=4..24)
-    # Stacked wooden crates at tail (x=5..18, y=7..18)
-    draw_box_34(c, 5, 9, 7, 9, 3, OAK, MAHOGANY, seed=111)
-    draw_box_34(c, 11, 6, 9, 12, 4, OAK, OAK, seed=112)
-    # Ribbed olive-canvas tarp canopy with 3/4 top plane (x=19..48, y=4..18)
-    for y in range(4, 18):
-        inset = 1 if y in (4, 5) else 0
+    # 1. Rear Cargo Bed: Stacked Oak Crates + Ribbed Olive-Canvas Canopy with Crisp 3/4 Top Plane (x=4..48, y=3..24)
+    draw_box_34(c, 5, 8, 7, 10, 3, OAK, MAHOGANY, seed=111)
+    c.hline(6, 10, 11, IRON[0])
+    draw_box_34(c, 11, 5, 9, 13, 4, OAK, OAK, seed=112)
+    c.hline(12, 18, 9, IRON[0])
+    # Ribbed olive-canvas tarp canopy: bright 7px 3/4 top plane (y=3..9) + crisp ridge seam (y=10) + shaded side (y=11..17)
+    for y in range(3, 18):
+        inset = 2 if y == 3 else (1 if y == 4 else 0)
         for x in range(19 + inset, 48 - inset):
-            if x in (19 + inset, 47 - inset) or y == 4:
+            if x in (19 + inset, 47 - inset) or y == 3:
                 c.set(x, y, MOSS_R[0])
+            elif y == 10:
+                c.set(x, y, MOSS_R[1])  # crisp 3/4 canopy ridge crease!
             elif (x - 20) % 7 == 0:
-                c.set(x, y, OAK[4 if y < 11 else 2])  # wooden tarp bow rib + rope
+                c.set(x, y, OAK[5 if y < 10 else 2])
             else:
-                c.set(x, y, MOSS_R[6 if y < 9 else (5 if y < 13 else 3)])
-    # Rope tie-downs X-lacing on tarp side
-    draw_line(c, 22, 16, 33, 12, BRASS[4])
-    draw_line(c, 33, 12, 45, 16, BRASS[4])
+                c.set(x, y, MOSS_R[6 if y <= 6 else (5 if y < 10 else (3 if y < 14 else 2))])
+    draw_line(c, 22, 16, 33, 11, BRASS[4])
+    draw_line(c, 33, 11, 45, 16, BRASS[4])
     # Oak stake flatbed sideboards (x=4..48, y=17..23)
     draw_box_34(c, 4, 17, 45, 7, 2, OAK, MAHOGANY, seed=113)
+    c.hline(5, 47, 19, IRON[0])
     for sx in range(8, 46, 8):
         c.vline(sx, 18, 22, IRON[3])
     c.fill_rect(4, 21, 2, 3, CRIMSON[4])  # tail lamp
 
-    # 2. Riveted Dark-Teal Iron Cab with 3/4 Roof Top Plane (x=48..65, y=4..24)
-    draw_box_34(c, 48, 4, 17, 20, 6, PATINA, PATINA, seed=114)
-    # Cab roof ribs
-    c.hline(50, 61, 6, PATINA[6])
-    c.hline(50, 61, 8, PATINA[6])
-    # Cab window + angled windshield
-    c.fill_rect(51, 11, 10, 6, IRON[0])
-    c.fill_rect(52, 12, 8, 4, GLASS_R[2])
-    draw_line(c, 53, 15, 56, 12, GLASS_R[6])
-    c.hline(51, 54, 18, BRASS[4])  # brass door handle
+    # 2. Riveted Verdigris Iron Cab with Bold 8px 3/4 Roof Top Plane & Raked Windshield (x=48..65, y=3..24)
+    for y in range(3, 11):
+        inset = 1 if y in (3, 4) else 0
+        rx_end = 61 + max(0, (y - 4) // 2)
+        for x in range(48 + inset, rx_end + 1):
+            if y == 3 or x in (48 + inset, rx_end):
+                c.set(x, y, PATINA[0])
+            elif y == 10:
+                c.set(x, y, IRON[0])    # crisp 3/4 cab roof overhang crease!
+            else:
+                c.set(x, y, PATINA[6 if y <= 6 else 5])
+    c.hline(50, 60, 5, PATINA[6])
+    c.hline(50, 60, 7, PATINA[4])
+    # Brass roof hatch on cab top
+    c.fill_rect(52, 5, 5, 3, BRASS[4])
+    c.hline(53, 55, 6, BRASS[6])
 
-    # 3. Forward Vertical Steam Boiler Nose & Tall Brass Smokestack (x=64..76, y=2..24)
-    draw_cylinder_v(c, 64, 10, 12, 14, IRON, top_h=3, rivets=True)
+    # Wide 4px 3/4 Raked Front Windshield (x=60..66, y=5..14)
+    for y in range(5, 15):
+        wy = y - 5
+        wx0 = 60 + wy // 2
+        wx1 = wx0 + 3
+        for wx in range(wx0, wx1 + 1):
+            glint = (wx == wx0 + 1 and 1 <= wy <= 6)
+            c.set(wx, y, GLASS_R[6 if glint else (4 if wx <= wx0 + 2 else 2)])
+        c.set(wx1 + 1, y, IRON[0])
+
+    # Shaded Verdigris Cab Door & Side Window (x=48..64, y=11..23)
+    c.fill_rect(48, 11, 16, 13, IRON[0])
+    for y in range(11, 23):
+        for x in range(49, 63):
+            c.set(x, y, PATINA[3 if y < 18 else 2])
+    c.fill_rect(50, 12, 9, 5, IRON[0])
+    c.fill_rect(51, 13, 7, 3, GLASS_R[2])
+    draw_line(c, 52, 15, 55, 13, GLASS_R[6])
+    c.hline(50, 53, 18, BRASS[5])       # brass door handle
+    c.fill_rect(61, 12, 2, 3, BRASS[4]) # side mirror matching steam-lorry-n!
+
+    # 3. Forward Vertical Steam Boiler Nose with 4px 3/4 Oval Top Cap & Tall Brass Chimney (x=64..76, y=1..24)
+    draw_cylinder_v(c, 64, 9, 12, 15, IRON, top_h=4, rivets=True)
+    c.hline(66, 73, 10, STEEL[5])
     c.hline(65, 74, 14, BRASS[5])
     c.hline(65, 74, 19, BRASS[4])
-    draw_cylinder_v(c, 68, 2, 4, 9, BRASS, top_h=2)
+    draw_cylinder_v(c, 68, 1, 4, 9, BRASS, top_h=2)
     c.fill_rect(64, 1, 4, 2, STEAM[5])
-    # Front brass headlamp
+    # Front twin brass headlamps (far & near)
+    c.fill_rect(74, 11, 2, 2, GLOW_MID)
     c.fill_rect(75, 15, 3, 4, GLOW_CORE)
     c.stroke_rect(74, 14, 4, 5, BRASS[2])
 
@@ -1578,15 +1677,13 @@ def gen_prop_steam_lorry_n() -> Image.Image:
 
 
 def gen_prop_canal_steam_barge() -> Image.Image:
-    """6x3 (96x48): Iron-hulled canal cargo steamboat with brass funnel & timber crates."""
+    """6x3 (96x48): Iron-hulled canal cargo steamboat with copper/iron funnel & mahogany/navy crates."""
     c = Canvas(96, 48)
-    # Dark canal water / hull shadow cushion
     draw_ellipse_shadow(c, 48.0, 42.5, 44.0, 3.5)
 
     # 1. Broad-Beam 3/4 Riveted Iron Barge Hull (x=4..92, y=15..42)
     for y in range(15, 42):
         if y <= 29:
-            # Wide 3/4 deck & open hold opening!
             dy = abs(y - 22.0) / 7.5
             xL = int(5 + dy * 4)
             xR = int(91 - dy * 15)
@@ -1596,45 +1693,44 @@ def gen_prop_canal_steam_barge() -> Image.Image:
             xR = int(91 - dy * 13)
         for x in range(xL, xR + 1):
             if x in (xL, xR) or y in (15, 41):
-                c.set(x, y, IRON[0])
+                c.set(x, y, PRUSSIAN[0])
             elif y <= 28:
-                # Coaming & recessed wooden cargo floor
                 if y in (16, 28) or x < xL + 3 or x > xR - 4:
                     c.set(x, y, STEEL[4 if y == 16 else 3])
                 else:
-                    c.set(x, y, MAHOGANY[2 if (x + y) % 4 == 0 else 3])
+                    c.set(x, y, WALNUT_W[2 if (x + y) % 4 == 0 else 3])
             elif y == 29:
-                c.set(x, y, BRASS[4])  # gunwale rub-rail
+                c.set(x, y, RED_COPPER[4])  # reddish-copper gunwale rub-rail
             elif y >= 37:
-                # Oxide-red anti-fouling waterline + white wake ripple
                 c.set(x, y, GLASS_R[5] if (y == 40 and x % 5 < 3) else BRICK[3])
             else:
                 rivet = (x % 5 == 0 and y == 32)
-                c.set(x, y, STEEL[5] if rivet else IRON[3 if y < 34 else 2])
+                c.set(x, y, STEEL[5] if rivet else PRUSSIAN[3 if y < 34 else 2])
 
-    # Rope bow fender on right nose
+    # Rope/leather bow fender on right nose
     for fy in range(24, 33):
-        c.fill_rect(88 - abs(fy - 28), fy, 3, 2, OAK[4])
+        c.fill_rect(88 - abs(fy - 28), fy, 3, 2, TEAK_W[4])
 
-    # 2. Aft Wooden Wheelhouse + Tall Brass-Banded Steam Funnel (x=9..33, y=2..28)
-    draw_box_34(c, 9, 10, 17, 17, 5, COPPER, MAHOGANY, seed=121)
+    # 2. Aft Mahogany Wheelhouse + Tall Crimson-Banded Iron/Copper Steam Funnel (x=9..33, y=2..28)
+    draw_box_34(c, 9, 10, 17, 17, 5, RED_COPPER, WALNUT_W, seed=121)
     c.fill_rect(12, 16, 5, 5, GLASS_R[4])
     c.fill_rect(19, 16, 5, 5, GLASS_R[5])
-    c.set(20, 17, GLOW_MID)
-    # Tall brass-and-iron steamboat funnel
-    draw_cylinder_v(c, 26, 3, 7, 22, BRASS, top_h=2, rivets=True)
-    c.fill_rect(26, 3, 7, 4, IRON[1])
-    c.hline(26, 32, 3, IRON[0])
+    c.set(20, 17, AETHER_CORE)
+    # Tall iron-and-copper steamboat funnel with crimson company band
+    draw_cylinder_v(c, 26, 3, 7, 22, RED_COPPER, top_h=2, rivets=True)
+    c.fill_rect(26, 3, 7, 4, PRUSSIAN[1])
+    c.fill_rect(27, 8, 5, 4, CRIMSON_E[4])
+    c.hline(26, 32, 3, PRUSSIAN[0])
     c.fill_rect(19, 1, 7, 3, STEAM[5])
     c.fill_rect(13, 2, 6, 2, STEAM[4])
 
-    # 3. 3/4 Stacked Timber Cargo Crates & Brass-Hooped Barrels in Center Hold (x=35..74)
-    draw_box_34(c, 35, 11, 14, 15, 5, OAK, OAK, seed=122)
-    draw_line(c, 37, 17, 47, 24, MAHOGANY[2])
-    draw_box_34(c, 50, 13, 13, 13, 4, CANVAS, OAK, seed=123)
-    draw_cylinder_v(c, 64, 15, 8, 11, MAHOGANY, top_h=3)
-    c.hline(65, 70, 19, BRASS[4])
-    c.hline(65, 70, 23, BRASS[4])
+    # 3. 3/4 Stacked Mahogany/Teak Cargo Crates, Navy Tarp & Silver-Hooped Barrel in Center Hold
+    draw_box_34(c, 35, 11, 14, 15, 5, TEAK_W, WALNUT_W, seed=122)
+    draw_line(c, 37, 17, 47, 24, WALNUT_W[2])
+    draw_box_34(c, 50, 13, 13, 13, 4, NAVY_CLOTH, TEAK_W, seed=123)
+    draw_cylinder_v(c, 64, 15, 8, 11, WALNUT_W, top_h=3)
+    c.hline(65, 70, 19, SILVER[5])
+    c.hline(65, 70, 23, SILVER[5])
     return c.im
 
 
@@ -1644,7 +1740,6 @@ def gen_prop_canal_steam_barge() -> Image.Image:
 def gen_prop_railway_track_h() -> Image.Image:
     """4x2 (64x32): Steel rails on timber sleepers & crushed ballast (horizontally tileable)."""
     c = Canvas(64, 32)
-    # 1. Crushed granite ballast bed (y=4..27, tileable across x=0..63)
     for y in range(4, 28):
         jag = (hash2d(y, 13, 131) % 2)
         if (y == 4 and jag == 0) or (y == 27 and jag == 0):
@@ -1656,94 +1751,85 @@ def gen_prop_railway_track_h() -> Image.Image:
                 hv = hash2d(x, y, 132) % 6
                 c.set(x, y, COBBLE[3 + (1 if hv == 0 else (-1 if hv in (4, 5) else 0))])
 
-    # 2. 8 Creosoted Timber Sleepers/Ties with 3/4 top & dark front face (every 8px)
     for sx in range(1, 64, 8):
-        c.fill_rect(sx, 6, 5, 20, MAHOGANY[0])
-        c.fill_rect(sx + 1, 7, 3, 17, MAHOGANY[4])
-        c.vline(sx + 3, 7, 23, MAHOGANY[2])
-        c.hline(sx + 1, sx + 3, 24, MAHOGANY[1])
+        c.fill_rect(sx, 6, 5, 20, WALNUT_W[0])
+        c.fill_rect(sx + 1, 7, 3, 17, WALNUT_W[4])
+        c.vline(sx + 3, 7, 23, WALNUT_W[2])
+        c.hline(sx + 1, sx + 3, 24, WALNUT_W[1])
 
-    # 3. Twin Parallel Polished Steel I-Beam Rails (y=9..12 and y=19..22) + iron tie-plates
     for ry in (9, 19):
         for sx in range(1, 64, 8):
-            c.fill_rect(sx, ry - 1, 5, 6, IRON[1])
-            c.set(sx + 2, ry - 1, BRASS[3])
-        c.hline(0, 63, ry, IRON[0])
+            c.fill_rect(sx, ry - 1, 5, 6, PRUSSIAN[1])
+            c.set(sx + 2, ry - 1, SILVER[4])
+        c.hline(0, 63, ry, PRUSSIAN[0])
         c.hline(0, 63, ry + 1, STEEL[6])
         c.hline(0, 63, ry + 2, STEEL[4])
-        c.hline(0, 63, ry + 3, IRON[0])
+        c.hline(0, 63, ry + 3, PRUSSIAN[0])
     return c.im
 
 
 def gen_prop_railway_buffer() -> Image.Image:
-    """2x2 (32x32): Heavy iron & timber track buffer stop."""
+    """2x2 (32x32): Heavy iron & mahogany track buffer stop."""
     c = Canvas(32, 32)
     draw_ground_shadow(c, 2, 26, 29, 30, taper=2)
 
-    # Stub of ballast & rails entering from left (x=0..22)
     c.fill_rect(0, 11, 24, 16, COBBLE[2])
     for sx in (2, 10, 18):
-        c.fill_rect(sx, 12, 4, 14, MAHOGANY[3])
+        c.fill_rect(sx, 12, 4, 14, WALNUT_W[3])
     for ry in (14, 22):
         c.hline(0, 22, ry, STEEL[6])
-        c.hline(0, 22, ry + 1, IRON[0])
+        c.hline(0, 22, ry + 1, PRUSSIAN[0])
 
-    # Riveted A-frame steel buffer struts (x=9..28, y=7..27)
-    draw_line(c, 11, 9, 27, 25, IRON[0], 3)
+    draw_line(c, 11, 9, 27, 25, PRUSSIAN[0], 3)
     draw_line(c, 11, 10, 26, 25, STEEL[4], 2)
-    draw_line(c, 11, 24, 26, 24, IRON[0], 3)
+    draw_line(c, 11, 24, 26, 24, PRUSSIAN[0], 3)
     draw_cylinder_v(c, 9, 7, 5, 20, STEEL, top_h=2, rivets=True)
 
-    # Heavy transverse oak & crimson warning buffer beam + twin sprung brass buffers
-    draw_box_34(c, 6, 8, 6, 18, 4, CRIMSON, OAK, seed=141)
+    # Heavy transverse walnut & crimson warning buffer beam + twin sprung steel buffers
+    draw_box_34(c, 6, 8, 6, 18, 4, CRIMSON_E, WALNUT_W, seed=141)
     for by in (12, 20):
-        draw_cylinder_h(c, 2, by, 6, 4, BRASS)
-        c.vline(2, by - 1, by + 4, IRON[0])
+        draw_cylinder_h(c, 2, by, 6, 4, SILVER)
+        c.vline(2, by - 1, by + 4, PRUSSIAN[0])
 
     # Red stop lantern on top
-    c.fill_rect(10, 3, 4, 4, CRIMSON[4])
-    c.set(11, 4, GLOW_MID)
-    c.stroke_rect(9, 2, 6, 5, IRON[0])
+    c.fill_rect(10, 3, 4, 4, CRIMSON_E[4])
+    c.set(11, 4, CRIMSON_E[6])
+    c.stroke_rect(9, 2, 6, 5, PRUSSIAN[0])
     return c.im
 
 
 def gen_prop_overhead_pipe_arch() -> Image.Image:
-    """4x3 (64x48): Elevated insulated brass/copper steam pipe bridge."""
+    """4x3 (64x48): Elevated insulated verdigris/copper steam pipe bridge."""
     c = Canvas(64, 48)
     draw_ground_shadow(c, 2, 42, 16, 46, taper=2)
     draw_ground_shadow(c, 47, 42, 61, 46, taper=2)
 
-    # 1. Left & Right Steel Lattice Stanchions on Concrete Plinths (open walkway x=15..48!)
     for px in (4, 49):
         draw_stone_plinth(c, px - 1, 38, 13, 8, top_h=3, seed=151)
         for y in range(14, 39):
-            c.set(px, y, IRON[0])
+            c.set(px, y, PRUSSIAN[0])
             c.set(px + 1, y, STEEL[4])
             c.set(px + 9, y, STEEL[3])
-            c.set(px + 10, y, IRON[0])
+            c.set(px + 10, y, PRUSSIAN[0])
             if (y - 14) % 6 == 0:
-                c.hline(px + 1, px + 9, y, IRON[1])
+                c.hline(px + 1, px + 9, y, PRUSSIAN[1])
             else:
                 dx = ((y - 14) % 6) + 1
-                c.set(px + dx, y, IRON[2])
-                c.set(px + 9 - dx, y, IRON[2])
+                c.set(px + dx, y, PRUSSIAN[2])
+                c.set(px + 9 - dx, y, PRUSSIAN[2])
 
-    # 2. Overhead Catwalk Girder + Twin Insulated Copper/Brass Steam Pipes (y=3..18)
-    draw_box_34(c, 2, 13, 60, 5, 2, STEEL, IRON, seed=152)
-    # Upper lagged copper main pipe (y=4..10) + lower brass return pipe (y=9..14)
-    draw_cylinder_h(c, 1, 4, 62, 6, COPPER)
-    draw_cylinder_h(c, 1, 9, 62, 5, BRASS)
-    # Cream asbestos insulation bands & bolted brass flanges
+    draw_box_34(c, 2, 13, 60, 5, 2, STEEL, PRUSSIAN, seed=152)
+    draw_cylinder_h(c, 1, 4, 62, 6, RED_COPPER)
+    draw_cylinder_h(c, 1, 9, 62, 5, VERDIGRIS)
     for fx in (14, 26, 38, 50):
-        c.fill_rect(fx, 4, 5, 6, CANVAS[5])
-        c.hline(fx, fx + 4, 8, CANVAS[2])
-        c.vline(fx - 1, 3, 14, BRASS[4])
-        c.vline(fx + 5, 3, 14, IRON[0])
+        c.fill_rect(fx, 4, 5, 6, IVORY_R[5])
+        c.hline(fx, fx + 4, 8, IVORY_R[3])
+        c.vline(fx - 1, 3, 14, SILVER[5])
+        c.vline(fx + 5, 3, 14, PRUSSIAN[0])
 
-    # Central crimson handwheel valve & pressure gauge dial (x=29..35, y=1..12)
-    draw_spoked_wheel(c, 32, 10, 4, CRIMSON, CRIMSON)
-    c.fill_rect(30, 1, 5, 4, CANVAS[6])
-    c.stroke_rect(29, 0, 7, 5, BRASS[2])
+    draw_spoked_wheel(c, 32, 10, 4, CRIMSON_E, CRIMSON_E, hub_ramp=SILVER)
+    c.fill_rect(30, 1, 5, 4, IVORY_R[6])
+    c.stroke_rect(29, 0, 7, 5, PRUSSIAN[1])
     return c.im
 
 
@@ -2206,35 +2292,35 @@ def gen_prop_gear_fountain() -> Image.Image:
 
 
 def gen_prop_park_iron_bench() -> Image.Image:
-    """2x2 (32x32): Cast-iron & oak slat Victorian bench."""
+    """2x2 (32x32): Dark wrought-iron & mahogany/rosewood slat Victorian park bench."""
     c = Canvas(32, 32)
     draw_ground_shadow(c, 3, 25, 28, 28, taper=1)
 
-    # Rear/side cast-iron legs & backrest standards
+    # Rear/side dark wrought-iron legs & backrest standards
     for lx in (4, 15, 26):
-        c.vline(lx, 7, 26, IRON[0])
-        c.vline(lx + 1, 8, 26, STEEL[3])
-        c.set(lx, 6, BRASS[5])  # brass finial knob
+        c.vline(lx, 7, 26, PRUSSIAN[0])
+        c.vline(lx + 1, 8, 26, STEEL[4])
+        c.set(lx, 6, SILVER[5])  # silver-steel finial knob
 
-    # 3 Warm Oak Backrest Slats (x=5..26, y=8..16)
+    # 3 Deep Mahogany / Rosewood Backrest Slats (x=5..26, y=8..16 — 0% yellow!)
     for sy in (8, 11, 14):
-        c.hline(5, 26, sy, OAK[5])
-        c.hline(5, 26, sy + 1, OAK[3])
-        c.hline(5, 26, sy + 2, MAHOGANY[0])
+        c.hline(5, 26, sy, WALNUT_W[5])
+        c.hline(5, 26, sy + 1, ROSEWOOD[3])
+        c.hline(5, 26, sy + 2, WALNUT_W[0])
 
-    # Deep 3/4 Horizontal Oak Seat Plane (x=3..28, y=17..22 — 6px visible top seat!)
-    c.fill_rect(3, 17, 26, 6, MAHOGANY[0])
-    c.hline(4, 27, 18, OAK[6])
-    c.hline(4, 27, 19, OAK[4])
-    c.hline(4, 27, 20, OAK[5])
-    c.hline(4, 27, 21, MAHOGANY[2])
+    # Deep 3/4 Horizontal Mahogany / Rosewood Seat Plane (x=3..28, y=17..22 — 6px visible top seat!)
+    c.fill_rect(3, 17, 26, 6, WALNUT_W[0])
+    c.hline(4, 27, 18, WALNUT_W[6])
+    c.hline(4, 27, 19, ROSEWOOD[4])
+    c.hline(4, 27, 20, WALNUT_W[4])
+    c.hline(4, 27, 21, ROSEWOOD[1])
 
     # Ornate Scrolled Wrought-Iron Front Armrests & Curved Feet (x=3..6, x=25..28)
     for ax in (3, 25):
-        c.fill_rect(ax, 13, 3, 2, IRON[0])
+        c.fill_rect(ax, 13, 3, 2, PRUSSIAN[0])
         c.set(ax + 1, 13, STEEL[5])
-        c.vline(ax + 1, 14, 26, IRON[0])
-        c.set(ax + 2, 25, BRASS[4])
+        c.vline(ax + 1, 14, 26, PRUSSIAN[0])
+        c.set(ax + 2, 25, SILVER[4])
     return c.im
 
 
@@ -2557,7 +2643,7 @@ def gen_nat_autumn_elm_tree() -> Image.Image:
         (30.0, 12.0, 9.0, 7.5, 0),
         (20.0, 22.0, 10.0, 8.0, +1),
     ]
-    draw_multi_lobed_canopy(c, lobes, AUTUMN_R, R("yellow", 5), seed=322)
+    draw_multi_lobed_canopy(c, lobes, AUTUMN_R, R("terracotta_ornament", 11), seed=322)
     return c.im
 
 

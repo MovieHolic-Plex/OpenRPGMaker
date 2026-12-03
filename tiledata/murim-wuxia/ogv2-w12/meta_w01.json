@@ -1,0 +1,229 @@
+[
+  {
+    "id": "mu-w12-escort-bureau",
+    "name": "용문표국 본채 대문",
+    "type": "building",
+    "w": 8,
+    "h": 7,
+    "passage": "blocked",
+    "signSlot": {
+      "dx": 2,
+      "dy": 4,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "murim",
+      "wuxia",
+      "escort",
+      "gatehouse",
+      "building"
+    ],
+    "description": "용문표국 본채 대문·망루·청기와 겹처마·황금 반룡 표기 문장 현판·용문장 깃발·백회벽과 주칠 기둥"
+  },
+  {
+    "id": "mu-w12-grand-inn-2f",
+    "name": "용문객잔 이층 대주루",
+    "type": "building",
+    "w": 8,
+    "h": 8,
+    "passage": "blocked",
+    "signSlot": {
+      "dx": 2,
+      "dy": 5,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "murim",
+      "wuxia",
+      "inn",
+      "tavern",
+      "building"
+    ],
+    "description": "용문객잔 이층 목조 대주루(황금 주호·김 나는 찻사발 픽토그램 현판·호리병 주렴기·2층 난간 홍등·1층 열린 주방)"
+  },
+  {
+    "id": "mu-w12-courtesan-pavilion",
+    "name": "취홍루 강남 화방 기루",
+    "type": "building",
+    "w": 7,
+    "h": 7,
+    "passage": "blocked",
+    "signSlot": {
+      "dx": 2,
+      "dy": 4,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "murim",
+      "wuxia",
+      "pavilion",
+      "jiangnan",
+      "building"
+    ],
+    "description": "취홍루 강남 수변 화방 기루(진홍 모란연화·비파 픽토그램 현판·분홍 비단 휘장·조각 난간·유리기와)"
+  },
+  {
+    "id": "mu-w12-black-market-den",
+    "name": "귀시 암시장 비밀 전당포",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "passage": "blocked",
+    "signSlot": {
+      "dx": 1,
+      "dy": 2,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "murim",
+      "wuxia",
+      "black-market",
+      "pawnshop",
+      "building"
+    ],
+    "description": "귀시 암시장 비밀 전당포(귀면·방공동전 픽토그램 현판·고동전 당포기·검푸른 기와·귀화 등롱·철창 창구)"
+  },
+  {
+    "id": "mu-w12-herb-drying-pavilion",
+    "name": "약왕곡 약초 건조 정자 공방",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "passage": "blocked",
+    "signSlot": {
+      "dx": 1,
+      "dy": 2,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "murim",
+      "wuxia",
+      "apothecary",
+      "herbs",
+      "building"
+    ],
+    "description": "약왕곡 약초 건조 정자 공방(비취 약호리병·오엽산삼 픽토그램 현판·채반 위 오색 약재·호리병 간판)"
+  },
+  {
+    "id": "mu-w12-river-ferry-dock",
+    "name": "강호 나루터 목조 선착장",
+    "type": "structure",
+    "w": 6,
+    "h": 4,
+    "passage": "blocked",
+    "tags": [
+      "murim",
+      "wuxia",
+      "dock",
+      "ferry",
+      "boat",
+      "structure"
+    ],
+    "description": "강호 나루터 목조 선착장 & 삿갓 나룻배 계류대"
+  },
+  {
+    "id": "mu-w12-spectator-stand-n",
+    "name": "비무대회 귀빈 관람 단상",
+    "type": "structure",
+    "w": 6,
+    "h": 4,
+    "passage": "blocked",
+    "tags": [
+      "murim",
+      "wuxia",
+      "tournament",
+      "stand",
+      "dais",
+      "structure"
+    ],
+    "description": "비무대회 차양 귀빈 관람 단상(붉은 차양막·태사의·전투 북)"
+  },
+  {
+    "id": "mu-w12-tea-stall-canopy",
+    "name": "강호 고갯길 차막 노점",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "murim",
+      "wuxia",
+      "tea-stall",
+      "market",
+      "prop"
+    ],
+    "description": "강호 고갯길 차막 노점(갈대 차양·대나무 평상·주전자 화로)"
+  },
+  {
+    "id": "mu-w12-diviner-stall",
+    "name": "강호 산명가 점술 좌판",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "passage": "blocked",
+    "tags": [
+      "murim",
+      "wuxia",
+      "diviner",
+      "bagua",
+      "stall",
+      "prop"
+    ],
+    "description": "강호 산명가 점술 좌판(팔괘 깃발·산통·서안)"
+  },
+  {
+    "id": "mu-w12-weapon-rack-outdoor",
+    "name": "연무장 야외 십팔반병기 거치대",
+    "type": "prop",
+    "w": 4,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "murim",
+      "wuxia",
+      "weapons",
+      "rack",
+      "prop"
+    ],
+    "description": "연무장 야외 십팔반병기 거치대(언월도·장창·철퇴·보검)"
+  },
+  {
+    "id": "mu-w12-wine-jar-pyramid",
+    "name": "소흥주 붉은 봉인 술독 더미",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "murim",
+      "wuxia",
+      "wine",
+      "jars",
+      "tavern",
+      "prop"
+    ],
+    "description": "주루 앞 붉은 봉인 소흥주 술독 적재 더미"
+  },
+  {
+    "id": "mu-w12-horse-tethering-post",
+    "name": "객잔 앞 여물통과 말뚝",
+    "type": "prop",
+    "w": 4,
+    "h": 2,
+    "passage": "blocked",
+    "tags": [
+      "murim",
+      "wuxia",
+      "horse",
+      "trough",
+      "post",
+      "prop"
+    ],
+    "description": "객잔 앞 협객 준마 마구 여물통과 말뚝"
+  }
+]

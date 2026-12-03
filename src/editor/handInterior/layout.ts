@@ -915,7 +915,9 @@ function buildCandidatesForVariant(
         return e.kind === "h" && !/^(genkan|entrance)$/u.test(lower.kind) ? { a: e.a, b: e.b, open: true, span } : { a: e.a, b: e.b, open: true };
       }
       const door = DOOR_OF[A.kind]?.[e.kind] ?? DOOR_OF[B.kind]?.[e.kind];
-      return { a: e.a, b: e.b, ...(door && S.objects[door] ? { door } : vary?.v.plainDoorways ? { door: "none" } : {}) };
+      // beodeul_city 의 세로 칸막이(좌우 통로) 기본 sidedoor oak 은 정면 닫힌 나무문처럼 보여 통로가 막힌 것으로 읽힌다 — 트인 통로(door:"none")로 둔다.
+      const plainSide = e.kind === "v" && tilesetId === "beodeul_city";
+      return { a: e.a, b: e.b, ...(door && S.objects[door] ? { door } : (vary?.v.plainDoorways || plainSide) ? { door: "none" } : {}) };
     });
     // 변주 seed 의 동↔서 뒤집기는 점수를 다 매긴 뒤 결과 좌표에만 한다 — 왼·오른 쌍 규칙까지 거울로 뒤집힌 배치가 된다.
     const rooms: LayoutRoom[] = wants.map((w) => {

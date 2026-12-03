@@ -14,10 +14,11 @@ vi.mock("@/editor/aiBootIntent", () => ({
 }));
 vi.mock("@/editor/aiAssistantBridge", () => ({ openAiAssistantPanel: boot.openAiAssistantPanel }));
 
-import { commandBarSelectionSlot, mountCanvasCommandBar, sendCommandBarText } from "@/editor/panels/canvasCommandBar";
+import { commandBarSelectionSlot, mountCanvasCommandBar, openCanvasQuickPrompt, sendCommandBarText, syncCommandBarSelection } from "@/editor/panels/canvasCommandBar";
+import { buildPaletteEntries } from "@/editor/panels/commandPalette";
 import { liveLineText, mountCanvasLiveLine } from "@/editor/panels/canvasLiveLine";
 import { dispatchRegionTaskStatus } from "@/editor/regionTask/regionTaskStatus";
-import { renderSelectionActionChips } from "@/editor/selectionActionChips";
+import { focusSelectionActionPrompt, renderSelectionActionChips } from "@/editor/selectionActionChips";
 import { createBlankProject } from "@/project/defaults";
 import { store } from "@/project/store";
 import { editorState } from "@/editor/editorState";
@@ -120,24 +121,162 @@ describe("아래 한 줄 바", () => {
     dispose = null;
     expect(commandBarSelectionSlot()).toBeNull();
   });
+
+  it("안 D 슬림 바: 평소 숨김 상태(is-quick-open 없음) → openCanvasQuickPrompt 로 열고 Enter·Esc 로 닫는다", () => {
+    const live = document.createElement("div");
+    const bar = mountCanvasCommandBar(canvasArea, null, live);
+    dispose = bar.dispose;
+    const root = bar.root;
+    const input = q<HTMLTextAreaElement>(root, "canvas-command-input")!;
+
+    expect(root.classList.contains("is-slim")).toBe(true);
+    expect(root.classList.contains("is-quick-open")).toBe(false);
+
+    openCanvasQuickPrompt();
+    expect(root.classList.contains("is-quick-open")).toBe(true);
+    expect(document.activeElement).toBe(input);
+
+    // 입력 중 IME 조합 Enter·Esc 는 스포트라이트를 닫거나 전송하지 않는다.
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", isComposing: true, bubbles: true }));
+    expect(root.classList.contains("is-quick-open")).toBe(true);
+
+    // 입력에 초점이 있어도 Ctrl+Shift+K 재입력으로 토글 닫기가 동작한다(비라틴 자판 code=KeyK 포함).
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "ㅏ", code: "KeyK", ctrlKey: true, shiftKey: true, bubbles: true }));
+    expect(root.classList.contains("is-quick-open")).toBe(false);
+
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "ㅏ", code: "KeyK", ctrlKey: true, shiftKey: true, bubbles: true }));
+    expect(root.classList.contains("is-quick-open")).toBe(true);
+
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    expect(root.classList.contains("is-quick-open")).toBe(false);
+
+    openCanvasQuickPrompt();
+    input.value = "여기에 우물 놓아줘";
+    input.dispatchEvent(new Event("input"));
+    input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+    expect(boot.sendAiBootIntent).toHaveBeenCalledWith("여기에 우물 놓아줘");
+    expect(root.classList.contains("is-quick-open")).toBe(false);
+  });
+
+  it("슬림 바 도킹 직후 syncCommandBarSelection 이 동기 반영되어 MutationObserver 대기 없이 입력창에 바로 초점이 간다", () => {
+    // Break: MutationObserver 마이크로태스크를 기다리면 .is-slim 이 display:none 인 채로 .focus() 가 무시된다.
+    const project = createBlankProject();
+    store.replaceProject(project);
+    const live = document.createElement("div");
+    const bar = mountCanvasCommandBar(canvasArea, null, live);
+    dispose = bar.dispose;
+    const root = bar.root;
+    const slot = commandBarSelectionSlot()!;
+
+    expect(root.classList.contains("is-slim")).toBe(true);
+    expect(root.classList.contains("has-selection")).toBe(false);
+
+    const chips = renderSelectionActionChips({ mapId: project.startMapId, x: 1, y: 1, width: 3, height: 2 }, vi.fn());
+    chips.classList.add("is-docked");
+    slot.append(chips);
+    syncCommandBarSelection();
+
+    expect(root.classList.contains("has-selection")).toBe(true);
+    expect(q(root, "canvas-command-composer")!.hidden).toBe(true);
+    focusSelectionActionPrompt(chips);
+    const prompt = q<HTMLTextAreaElement>(chips, "selection-chip-prompt")!;
+    expect(document.activeElement).toBe(prompt);
+
+    chips.remove();
+    syncCommandBarSelection();
+    expect(root.classList.contains("has-selection")).toBe(false);
+    expect(q(root, "canvas-command-composer")!.hidden).toBe(false);
+  });
 });
 
-describe("선택 막대의 「선택한 W×H」 조각", () => {
-  it("크기를 말하고, 누르면 빠른 동작 줄을 펼친다(기능은 그대로 막대 안에 있다)", () => {
-    // Break: 꽂힌 막대에서 복사·지우기·NPC 빠른 동작에 닿을 길이 사라진다.
+describe("도킹 선택 막대: 프롬프트 우선 입력 + 위 미니 글리프 독(타이핑 시 자동 숨김)", () => {
+  it("드래그 도킹 직후 프롬프트가 먼저 열리고 포커스되며, 글자 없는 글리프 독은 타이핑·오버레이 시 숨겨진다", () => {
+    // Break: 드래그 직후 입력창 대신 퀵 버튼 줄이 먼저 뜨거나, 타이핑 중 글리프 독이 방해한다.
     const project = createBlankProject();
     store.replaceProject(project);
     const bar = renderSelectionActionChips({ mapId: project.startMapId, x: 2, y: 2, width: 4, height: 3 }, vi.fn());
+    bar.classList.add("is-docked");
     document.body.append(bar);
-    const chip = q<HTMLButtonElement>(bar, "selection-chip-size")!;
-    expect(chip.textContent).toContain("선택한 4×3");
-    expect(chip.getAttribute("aria-expanded")).toBe("false");
-    chip.click();
-    expect(bar.classList.contains("is-actions-open")).toBe(true);
-    expect(chip.getAttribute("aria-expanded")).toBe("true");
-    expect(q(bar, "selection-context-row")).not.toBeNull();
-    chip.click();
-    expect(bar.classList.contains("is-actions-open")).toBe(false);
+
+    const chip = q<HTMLElement>(bar, "selection-chip-size")!;
+    expect(chip.textContent).toContain("4×3");
+    const composer = q<HTMLElement>(bar, "selection-chip-composer")!;
+    const prompt = q<HTMLTextAreaElement>(bar, "selection-chip-prompt")!;
+    expect(composer.hidden).toBe(false);
+    expect(q(bar, "selection-chip-direct-prompt")).toBeNull();
+    expect(q(bar, "selection-chip-back-quick")).toBeNull();
+
+    focusSelectionActionPrompt(bar);
+    expect(document.activeElement).toBe(prompt);
+
+    // 바 위 글리프 독에는 글자 없는 퀵 심볼 3종 + 구역 태그 핀이 들어 있다.
+    const dock = q<HTMLElement>(bar, "selection-context-row")!;
+    expect(dock.classList.contains("selection-action-glyph-dock")).toBe(true);
+    const npcBtn = dock.querySelector<HTMLButtonElement>("[data-testid='selection-chip-quick-npc']")!;
+    const directBtn = dock.querySelector<HTMLButtonElement>("[data-testid='selection-chip-quick-direct']")!;
+    const encBtn = dock.querySelector<HTMLButtonElement>("[data-testid='selection-chip-quick-encounter']")!;
+    const zoneBtn = dock.querySelector<HTMLButtonElement>("[data-testid='selection-chip-zone-tag']")!;
+    expect(npcBtn.textContent?.trim()).toBe("");
+    expect(directBtn.textContent?.trim()).toBe("");
+    expect(encBtn.textContent?.trim()).toBe("");
+    expect(zoneBtn.textContent?.trim()).toBe("");
+    expect(npcBtn.getAttribute("aria-label")).toBe("NPC 추가");
+
+    // 한 글자라도 입력하면 is-typing 이 붙어 글리프 독이 자동 숨김 + inert 되고, 비우면 다시 보인다.
+    expect(bar.classList.contains("is-typing")).toBe(false);
+    expect(dock.inert).toBe(false);
+    prompt.value = "우물 놓아줘";
+    prompt.dispatchEvent(new Event("input"));
+    expect(bar.classList.contains("is-typing")).toBe(true);
+    expect(dock.inert).toBe(true);
+    expect(dock.getAttribute("aria-hidden")).toBe("true");
+    prompt.value = "";
+    prompt.dispatchEvent(new Event("input"));
+    expect(bar.classList.contains("is-typing")).toBe(false);
+    expect(dock.inert).toBe(false);
+    expect(dock.getAttribute("aria-hidden")).toBeNull();
+
+    // 글리프 독에서 퀵 액션을 1클릭하면 서랍이 열리고 has-overlay + inert 로 글리프 독이 숨는다.
+    npcBtn.click();
+    expect(q<HTMLElement>(bar, "selection-drawer")!.hidden).toBe(false);
+    expect(bar.classList.contains("has-overlay")).toBe(true);
+    expect(dock.inert).toBe(true);
+    expect(document.activeElement).toBe(prompt);
+
+    // 구역 태그를 열어도 도킹 입력 줄은 접히지 않고 구역 태그 서랍만 열린다.
+    zoneBtn.click();
+    expect(composer.hidden).toBe(false);
+    expect(q<HTMLElement>(bar, "selection-drawer")!.hidden).toBe(false);
+
+    // 직접 지시 이벤트(Ctrl+Shift+K)를 부르면 서랍을 접고 순수 입력으로 돌아온다.
+    npcBtn.click();
+    bar.dispatchEvent(new CustomEvent("oprn:open-selection-direct-prompt"));
+    expect(q<HTMLElement>(bar, "selection-drawer")!.hidden).toBe(true);
+    expect(bar.classList.contains("has-overlay")).toBe(false);
+    expect(dock.inert).toBe(false);
+    expect(document.activeElement).toBe(prompt);
+
+    // 오른쪽 「···」 팝오버를 열면 has-overlay + inert 가 붙고, Esc 로 닫힌다.
+    const moreBtn = q<HTMLButtonElement>(bar, "selection-chip-more")!;
+    const morePop = q<HTMLElement>(bar, "selection-more-popover")!;
+    moreBtn.click();
+    expect(morePop.hidden).toBe(false);
+    expect(bar.classList.contains("has-overlay")).toBe(true);
+    expect(dock.inert).toBe(true);
+    prompt.focus();
+    prompt.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    expect(morePop.hidden).toBe(true);
+    expect(bar.classList.contains("has-overlay")).toBe(false);
+    expect(dock.inert).toBe(false);
+  });
+
+  it("⌘K 팔레트에 자연어를 치면 조수에게 바로 시키기 항목이 첫 줄에 뜬다", () => {
+    const askAi = vi.fn();
+    const entries = buildPaletteEntries("마을 입구에 횃불 두 개 놓아줘", { commands: [], maps: [], askAi });
+    expect(entries[0]?.kind).toBe("ai");
+    expect(entries[0]?.id).toBe("ask-assistant");
+    entries[0]?.run();
+    expect(askAi).toHaveBeenCalledWith("마을 입구에 횃불 두 개 놓아줘");
   });
 });
 

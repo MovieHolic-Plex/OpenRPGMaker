@@ -1,6 +1,6 @@
 import propsJson from "@/editor/wfc/data/props.json";
 import { mulberry32 } from "@/editor/wfc/rng";
-import type { WfcDensity, WfcPropCell, WfcPropDef } from "@/editor/wfc/props";
+import type { WfcDensity, WfcPlacedProp, WfcPropCell, WfcPropDef } from "@/editor/wfc/props";
 
 /** Canopy share of the rectangle. Sparse / normal / dense. */
 export function forestCanopyShare(density: WfcDensity): number {
@@ -95,6 +95,8 @@ export function canopyRatio(roles: readonly ForestRole[]): number {
  * mass, and sparse bushes or flowers only in the grass fringe and the clearings.
  * The same sprite is not repeated on the next cell.
  */
+let activeFringeItems: WfcPlacedProp[] | null = null;
+
 export function planForestFringe(
   roles: readonly ForestRole[],
   width: number,
@@ -102,16 +104,33 @@ export function planForestFringe(
   seed: number,
   density: WfcDensity = "dense",
 ): WfcPropCell[] {
+  return planForestFringeDetailed(roles, width, height, seed, density).cells;
+}
+
+export function planForestFringeDetailed(
+  roles: readonly ForestRole[],
+  width: number,
+  height: number,
+  seed: number,
+  density: WfcDensity = "dense",
+): { readonly cells: WfcPropCell[]; readonly items: WfcPlacedProp[] } {
   const rng = mulberry32(seed ^ 0x51ed);
   const writes: WfcPropCell[] = [];
+  const items: WfcPlacedProp[] = [];
   const writeAt = new Map<number, number>();
   const occupied = new Uint8Array(roles.length);
-  placeTrailside(roles, width, height, rng, occupied, writes, writeAt);
-  placeClusters(roles, width, height, rng, occupied, writes, writeAt, density);
-  placeFront(roles, width, height, rng, occupied, writes, writeAt);
-  placeWoodland(roles, width, height, rng, occupied, writes, writeAt, forestDensityField(width, height, seed, density));
-  scatterFringe(roles, width, height, rng, occupied, writes, writeAt, density);
-  return writes;
+  const prev = activeFringeItems;
+  activeFringeItems = items;
+  try {
+    placeTrailside(roles, width, height, rng, occupied, writes, writeAt);
+    placeClusters(roles, width, height, rng, occupied, writes, writeAt, density);
+    placeFront(roles, width, height, rng, occupied, writes, writeAt);
+    placeWoodland(roles, width, height, rng, occupied, writes, writeAt, forestDensityField(width, height, seed, density));
+    scatterFringe(roles, width, height, rng, occupied, writes, writeAt, density);
+  } finally {
+    activeFringeItems = prev;
+  }
+  return { cells: writes, items };
 }
 
 /** Sand cells that belong to a walk touching the rectangle edge (or an outside path) and a clearing. */
@@ -453,6 +472,7 @@ function commit(
       occupied[index] = soft ? 2 : 1;
     }
   }
+  activeFringeItems?.push({ id: prop.id, kind: prop.kind, x, y, w: prop.w, h: prop.h });
   return true;
 }
 
@@ -750,18 +770,57 @@ function markClearing(roles: ForestRole[], width: number, height: number, x: num
 }
 
 function carvePond(roles: ForestRole[], width: number, height: number): void {
-  const cx = Math.floor(width / 2);
-  const cy = Math.floor(height / 2);
-  for (let y = cy - 2; y <= cy + 2; y += 1) {
-    for (let x = cx - 3; x <= cx + 3; x += 1) {
+  const midX = Math.floor(width / 2);
+  const midY = Math.floor(height / 2);
+  let bestCx = midX;
+  let bestCy = midY;
+  let bestScore = Infinity;
+  for (let cy = Math.max(2, midY - 3); cy <= Math.min(height - 3, midY + 3); cy += 1) {
+    for (let cx = Math.max(3, midX - 4); cx <= Math.min(width - 4, midX + 4); cx += 1) {
+      let pathHits = 0;
+      for (let y = cy - 1; y <= cy + 1; y += 1) {
+        for (let x = cx - 2; x <= cx + 2; x += 1) {
+          if (roles[y * width + x] === "path") pathHits += 1;
+        }
+      }
+      const dist = Math.hypot(cx - midX, cy - midY);
+      const score = pathHits * 100 + dist;
+      if (score < bestScore) {
+        bestScore = score;
+        bestCx = cx;
+        bestCy = cy;
+      }
+    }
+  }
+  const carved: number[] = [];
+  for (let y = bestCy - 1; y <= bestCy + 1; y += 1) {
+    for (let x = bestCx - 2; x <= bestCx + 2; x += 1) {
       if (x < 1 || y < 1 || x >= width - 1 || y >= height - 1) continue;
       const index = y * width + x;
       if (roles[index] === "path") continue;
-      const dx = Math.abs(x - cx);
-      const dy = Math.abs(y - cy);
-      if (dx <= 1 && dy === 0) roles[index] = "water";
-      else if (dx <= 2 && dy <= 1 && roles[index] !== "water") roles[index] = "shore";
+      const dx = Math.abs(x - bestCx);
+      const dy = Math.abs(y - bestCy);
+      if (dx <= 1 && dy === 0) {
+        roles[index] = "water";
+        carved.push(index);
+      } else if (dx <= 2 && dy <= 1 && roles[index] !== "water") {
+        roles[index] = "shore";
+        carved.push(index);
+      }
     }
+  }
+  // 길에 잘려 반대편에 고립된 1칸짜리 물웅덩이는 지워서 자연스러운 단일 연못만 남긴다.
+  for (const index of carved) {
+    const x = index % width;
+    const y = Math.floor(index / width);
+    let neighbors = 0;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+      const nx = x + dx, ny = y + dy;
+      if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+      const nr = roles[ny * width + nx];
+      if (nr === "water" || nr === "shore") neighbors += 1;
+    }
+    if (neighbors === 0) roles[index] = "grass";
   }
 }
 

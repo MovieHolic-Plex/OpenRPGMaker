@@ -50,7 +50,7 @@ export interface ComposedRooms {
   readonly doors: HandInteriorObject[];
   readonly exit: { readonly x: number; readonly y: number; readonly width: number };
   /** 이은 문마다 실제 틈 자리(조수가 가구를 문 앞에 놓지 않도록 돌려준다). */
-  readonly openings: { readonly a: string; readonly b: string; readonly x: number; readonly y: number; readonly kind: "h" | "v"; readonly open?: boolean; readonly pilaster?: boolean }[];
+  readonly openings: { readonly a: string; readonly b: string; readonly x: number; readonly y: number; readonly kind: "h" | "v"; readonly open?: boolean; readonly pilaster?: boolean; readonly span?: number }[];
 }
 
 const fail = (message: string, code = "rooms-invalid"): never => { throw new HandInteriorError(message, code); };
@@ -92,11 +92,11 @@ export function composeHandInteriorRooms(
       if (o!.kind !== kind) fail(`문 "${want}" 은 ${o!.kind} 종류 — ${kind === "door" ? "위·아래 방(가로 칸막이)은 door" : "왼·오른 방(세로 칸막이)은 sidedoor"} 종류를 쓴다`);
       return want;
     }
-    return Object.entries(S.objects).find(([, d]) => d.kind === kind)?.[0];
+    return Object.entries(S.objects).find(([id, d]) => d.kind === kind && !id.startsWith("x-"))?.[0];
   };
 
   const doors: HandInteriorObject[] = [];
-  const openings: { a: string; b: string; x: number; y: number; kind: "h" | "v"; open?: boolean; pilaster?: boolean }[] = [];
+  const openings: { a: string; b: string; x: number; y: number; kind: "h" | "v"; open?: boolean; pilaster?: boolean; span?: number }[] = [];
   const seamZones: HandInteriorZone[] = [];
   for (const c of connect) {
     const A = byId.get(c.a) ?? fail(`connect: 방 "${c.a}" 이 없다`), B = byId.get(c.b) ?? fail(`connect: 방 "${c.b}" 이 없다`);
@@ -170,9 +170,16 @@ export function withComposedRooms(input: HandInteriorInput & { rooms?: readonly 
   if (input.plan?.length) fail("plan 과 rooms 를 함께 줄 수 없다 — 하나만 준다(rooms 가 평면을 만든다)", "rooms-and-plan");
   const composed = composeHandInteriorRooms(input.rooms, input.connect ?? [], input.exit, S);
   const { rooms: _r, connect: _c, exit: _e, ...rest } = input;
+  const sideDoorAt = new Set([...composed.doors, ...(input.objects ?? []).filter((d) => S.objects[d.id]?.kind === "sidedoor")].map((d) => `${d.x},${d.y}`));
+  const openPassages = [
+    ...(input.passages ?? []),
+    ...composed.openings
+      .filter((o) => o.kind === "v" && !o.open && !sideDoorAt.has(`${o.x},${o.y}`))
+      .flatMap((o) => [{ x: o.x, y: o.y - 2 }, { x: o.x, y: o.y - 1 }]),
+  ];
   return {
     composed,
     input: { ...rest, plan: composed.plan, exitWidth: composed.exit.width, zones: [...composed.zones, ...(input.zones ?? [])],
-      objects: [...composed.doors, ...(input.objects ?? [])] },
+      objects: [...composed.doors, ...(input.objects ?? [])], ...(openPassages.length ? { passages: openPassages } : {}) },
   };
 }

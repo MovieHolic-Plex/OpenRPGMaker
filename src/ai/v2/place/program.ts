@@ -115,6 +115,9 @@ export function planPrograms(project: Pick<Project, "gameBlueprint">, world: Wor
     const kind = worldKind(world, place.kind);
     const role = kind?.indoor ? roleOfRoom(kind) : undefined;
     if (!role) continue;
+    // 청사진이 다른 실내(예: 시계탑 기계실 → 시계탑 종루)에서 들어간다고 명시했으면 바깥 역할 건물 문에 가로채 붙이지 않는다.
+    const explicitFrom = place.from ? listed.find((e) => sameKey(e.name) === sameKey(place.from!)) : undefined;
+    if (explicitFrom && worldKind(world, explicitFrom.kind)?.indoor) continue;
     const from = outdoor.find((e) => sameKey(e.place.name) === sameKey(place.from ?? "") && allows(e, role));
     const host = from ?? [...outdoor].filter((e) => allows(e, role)).sort((a, b) => rankOf(a, role) - rankOf(b, role) || a.index - b.index)[0];
     if (!host) continue;   // 그 역할을 둘 장소가 없으면 예전 길(문 낱말)로 단다

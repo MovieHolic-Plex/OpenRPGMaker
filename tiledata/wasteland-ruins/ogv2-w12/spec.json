@@ -1,0 +1,2263 @@
+{
+  "packId": "wasteland-ruins-ogv2-w12",
+  "title": "포스트 아포칼립스 황무지 Wave12 스토어 팩",
+  "summary": "Carbon Medium Gold-Standard 3/4 wasteland-ruins Wave 1+2 pack (37 sprites, wasteland-ruins.json)",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/wasteland-ruins.json",
+  "piecesDir": "pieces",
+  "items": [
+    {
+      "id": "wl-w12-ter-cracked-tarmac",
+      "name": "갈라진 황무지 아스팔트 바닥",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "wasteland",
+        "terrain",
+        "ground",
+        "tarmac",
+        "asphalt",
+        "cracked"
+      ],
+      "words": [
+        "갈라진 황무지 아스팔트 바닥",
+        "wl-w12-ter-cracked-tarmac"
+      ],
+      "description": "갈라진 틈과 골재 마모가 드러난 저대비 황무지 아스팔트 4x4 심리스 바닥 타일.",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "wl-w12-ter-rust-dust",
+      "name": "붉은 모래먼지 황무지 바닥",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "wasteland",
+        "terrain",
+        "ground",
+        "dust",
+        "rust",
+        "sand"
+      ],
+      "words": [
+        "붉은 모래먼지 황무지 바닥",
+        "wl-w12-ter-rust-dust"
+      ],
+      "description": "바람결 모래 물결과 산화철 자갈이 깔린 저대비 붉은 황무지 흙먼지 4x4 심리스 바닥.",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "wl-w12-ter-bunker-slab",
+      "name": "방공호 콘크리트 타일 바닥",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "wasteland",
+        "terrain",
+        "ground",
+        "bunker",
+        "concrete",
+        "slab"
+      ],
+      "words": [
+        "방공호 콘크리트 타일 바닥",
+        "wl-w12-ter-bunker-slab"
+      ],
+      "description": "볼트 홈과 신축 줄눈이 새겨진 저대비 방공호 프리캐스트 콘크리트 슬래브 4x4 심리스 바닥.",
+      "block": [],
+      "place": "ground"
+    },
+    {
+      "id": "wl-w12-ter-toxic-sludge",
+      "name": "녹색 방사능 오염 웅덩이 바닥",
+      "type": "terrain",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "wasteland",
+        "terrain",
+        "ground",
+        "toxic",
+        "sludge",
+        "radioactive",
+        "hazard"
+      ],
+      "words": [
+        "녹색 방사능 오염 웅덩이 바닥",
+        "wl-w12-ter-toxic-sludge"
+      ],
+      "description": "점성 있는 녹색 오염수와 산성 기포가 소용돌이치는 통행 불가 방사능 슬러지 4x4 심리스 바닥.",
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ],
+      "place": "ground",
+      "passage": "blocked"
+    },
+    {
+      "id": "wl-w12-vault-blast-gate",
+      "name": "지하 방공호 볼트 강철 방폭문 입구",
+      "type": "building",
+      "w": 8,
+      "h": 7,
+      "tags": [
+        "wasteland",
+        "building",
+        "vault",
+        "bunker",
+        "blast-gate",
+        "fortress"
+      ],
+      "words": [
+        "지하 방공호 볼트 강철 방폭문 입구",
+        "wl-w12-vault-blast-gate"
+      ],
+      "description": "노란 경고 줄무늬 콘크리트 옹벽과 '07' 각인 대형 톱니 강철 방폭문을 갖춘 지하 볼트 입구.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          7,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-container-shanty-2f",
+      "name": "수출 컨테이너 2층 적층 판잣집",
+      "type": "building",
+      "w": 7,
+      "h": 7,
+      "tags": [
+        "wasteland",
+        "building",
+        "container",
+        "shanty",
+        "housing",
+        "solar"
+      ],
+      "words": [
+        "수출 컨테이너 2층 적층 판잣집",
+        "wl-w12-container-shanty-2f"
+      ],
+      "description": "파란 1층·붉은 2층 녹슨 컨테이너를 엇갈려 적층하고 외부 철계단과 태양광 패널을 얹은 생존자 주거지.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-scrap-saloon-bar",
+      "name": "황무지 생존자 고철 주점",
+      "type": "building",
+      "w": 7,
+      "h": 6,
+      "tags": [
+        "wasteland",
+        "building",
+        "saloon",
+        "bar",
+        "neon",
+        "shop"
+      ],
+      "words": [
+        "황무지 생존자 고철 주점",
+        "wl-w12-scrap-saloon-bar"
+      ],
+      "description": "칵테일·번개·거품 맥주잔 네온 픽토그램 간판, 줄무늬 천막 차양, 프로판 가스통, 드럼통 야외 테라스를 갖춘 고철 주점.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-water-purifier-tower",
+      "name": "급수탑 개조 정수 타워",
+      "type": "building",
+      "w": 6,
+      "h": 7,
+      "tags": [
+        "wasteland",
+        "building",
+        "water-tower",
+        "purifier",
+        "utility",
+        "tank"
+      ],
+      "words": [
+        "급수탑 개조 정수 타워",
+        "wl-w12-water-purifier-tower"
+      ],
+      "description": "리벳 물탱크 아래 여과 실린더·수위 투시관·붉은 압력 밸브·철골 다리를 결합한 정착지 정수 타워.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-wind-solar-station",
+      "name": "고철 풍력·태양광 발전 스테이션",
+      "type": "structure",
+      "w": 5,
+      "h": 6,
+      "tags": [
+        "wasteland",
+        "structure",
+        "wind-turbine",
+        "solar",
+        "power",
+        "battery"
+      ],
+      "words": [
+        "고철 풍력·태양광 발전 스테이션",
+        "wl-w12-wind-solar-station"
+      ],
+      "description": "고철 3엽 프로펠러 풍력 타워와 경사 태양광 어레이·배터리 뱅크를 결합한 자가 발전 설비.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          5
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-scrap-gatehouse",
+      "name": "가시철망·표지판 보강 고철 성문",
+      "type": "structure",
+      "w": 6,
+      "h": 4,
+      "tags": [
+        "wasteland",
+        "structure",
+        "gatehouse",
+        "gate",
+        "fortress",
+        "barbed-wire"
+      ],
+      "words": [
+        "가시철망·표지판 보강 고철 성문",
+        "wl-w12-scrap-gatehouse"
+      ],
+      "description": "가시철망, 모래주머니 망루, 도로 표지판 장갑판을 덧댄 정착지 이중 고철 성문.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          5,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-corrugated-wall-h",
+      "name": "함석판·폐타이어 가로 방벽",
+      "type": "structure",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "wasteland",
+        "structure",
+        "wall",
+        "barricade",
+        "corrugated",
+        "horizontal"
+      ],
+      "words": [
+        "함석판·폐타이어 가로 방벽",
+        "wl-w12-corrugated-wall-h"
+      ],
+      "description": "녹슨 함석판과 철골 기둥, 폐타이어·모래주머니로 하단을 보강한 가로형 방벽.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-corrugated-wall-v",
+      "name": "함석판·철골 세로 방벽",
+      "type": "structure",
+      "w": 1,
+      "h": 4,
+      "tags": [
+        "wasteland",
+        "structure",
+        "wall",
+        "barricade",
+        "corrugated",
+        "vertical"
+      ],
+      "words": [
+        "함석판·철골 세로 방벽",
+        "wl-w12-corrugated-wall-v"
+      ],
+      "description": "H빔 기둥과 가시철망 상단, 양면 녹슨 함석판을 3/4 시점으로 조형한 세로형 방벽.",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-armored-rig-truck",
+      "name": "황무지 개조 장갑 화물트럭",
+      "type": "vehicle",
+      "w": 5,
+      "h": 2,
+      "tags": [
+        "wasteland",
+        "vehicle",
+        "truck",
+        "armored",
+        "plow",
+        "barricade"
+      ],
+      "words": [
+        "황무지 개조 장갑 화물트럭",
+        "wl-w12-armored-rig-truck"
+      ],
+      "description": "철망 창문과 전방 배토판·장갑판을 용접한 3/4 황무지 개조 화물트럭",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-rusted-bus-shelter",
+      "name": "녹슨 스쿨버스 바리케이드 거점",
+      "type": "vehicle",
+      "w": 6,
+      "h": 2,
+      "tags": [
+        "wasteland",
+        "vehicle",
+        "bus",
+        "barricade",
+        "shelter",
+        "rusted"
+      ],
+      "words": [
+        "녹슨 스쿨버스 바리케이드 거점",
+        "wl-w12-rusted-bus-shelter"
+      ],
+      "description": "바퀴가 빠진 채 벽돌과 모래주머니로 보강된 녹슨 스쿨버스 바리케이드 거점",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-wrecked-sedan",
+      "name": "보닛 열린 폐승용차 잔해",
+      "type": "vehicle",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "wasteland",
+        "vehicle",
+        "wreck",
+        "sedan",
+        "salvage"
+      ],
+      "words": [
+        "보닛 열린 폐승용차 잔해",
+        "wl-w12-wrecked-sedan"
+      ],
+      "description": "녹슨 엔진룸 보닛이 열리고 유리가 깨진 황무지 폐승용차 잔해",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-sniper-watchtower",
+      "name": "철골 모래주머니 감시 망루",
+      "type": "structure",
+      "w": 3,
+      "h": 5,
+      "tags": [
+        "wasteland",
+        "watchtower",
+        "sniper",
+        "sandbag",
+        "searchlight",
+        "defense"
+      ],
+      "words": [
+        "철골 모래주머니 감시 망루",
+        "wl-w12-sniper-watchtower"
+      ],
+      "description": "철골 비계 위 함석 지붕과 모래주머니 엄폐호·서치라이트가 달린 감시 망루",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-rad-hazard-drums",
+      "name": "방사능 폐기물 드럼통 더미",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "wasteland",
+        "hazard",
+        "radiation",
+        "drum",
+        "toxic"
+      ],
+      "words": [
+        "방사능 폐기물 드럼통 더미",
+        "wl-w12-rad-hazard-drums"
+      ],
+      "description": "노란 삼엽 방사능 표식 드럼통 더미와 바닥으로 번진 녹색 발광 누출액",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-burn-barrel-camp",
+      "name": "드럼통 화로 야영지",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "wasteland",
+        "camp",
+        "fire",
+        "barrel",
+        "bench",
+        "tire"
+      ],
+      "words": [
+        "드럼통 화로 야영지",
+        "wl-w12-burn-barrel-camp"
+      ],
+      "description": "불타오르는 녹슨 드럼통 화로와 폐타이어·벽돌 나무 판자 걸상 야영지",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-sandbag-mg-nest",
+      "name": "모래주머니 기관총 진지",
+      "type": "structure",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "wasteland",
+        "barricade",
+        "sandbag",
+        "turret",
+        "barbed-wire",
+        "defense"
+      ],
+      "words": [
+        "모래주머니 기관총 진지",
+        "wl-w12-sandbag-mg-nest"
+      ],
+      "description": "삼각대 중기관총이 거치된 반원형 모래주머니 진지와 전방 가시철망 바리케이드",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-salvage-market-stall",
+      "name": "고철 물물교환 노점",
+      "type": "prop",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "wasteland",
+        "market",
+        "stall",
+        "salvage",
+        "barter",
+        "shop"
+      ],
+      "words": [
+        "고철 물물교환 노점",
+        "wl-w12-salvage-market-stall"
+      ],
+      "description": "기워 만든 천막 아래 고철 부품·방독면·통조림을 진열한 황무지 물물교환 노점",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-mutant-egg-cluster",
+      "name": "발광 변이체 알 둥지",
+      "type": "organic",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "wasteland",
+        "mutant",
+        "organic",
+        "egg",
+        "biohazard",
+        "glow"
+      ],
+      "words": [
+        "발광 변이체 알 둥지",
+        "wl-w12-mutant-egg-cluster"
+      ],
+      "description": "보라색 생체 점액질 덩굴 위에 자라난 청록색 발광 변이체 알 군락",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-siren-radio-mast",
+      "name": "확성기 비상 무전 철탑",
+      "type": "prop",
+      "w": 2,
+      "h": 5,
+      "tags": [
+        "wasteland",
+        "radio",
+        "siren",
+        "antenna",
+        "tower",
+        "signal"
+      ],
+      "words": [
+        "확성기 비상 무전 철탑",
+        "wl-w12-siren-radio-mast"
+      ],
+      "description": "쌍방향 확성기 사이렌과 적색 경광등이 달린 비상 단파 무전 안테나 철탑",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          1,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-fuel-tank-skid",
+      "name": "녹슨 경유 저장 탱크와 수동 펌프",
+      "type": "structure",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "wasteland",
+        "fuel",
+        "tank",
+        "diesel",
+        "pump",
+        "industrial"
+      ],
+      "words": [
+        "녹슨 경유 저장 탱크와 수동 펌프",
+        "wl-w12-fuel-tank-skid"
+      ],
+      "description": "철제 스키드 위 녹슨 원통형 경유 저장 탱크와 유리 계량식 수동 주유 펌프",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-dead-joshua-cactus",
+      "name": "황무지 고목과 해골 표지판",
+      "type": "organic",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "wasteland",
+        "tree",
+        "desert",
+        "cairn",
+        "skull",
+        "signpost"
+      ],
+      "words": [
+        "황무지 고목과 해골 표지판",
+        "wl-w12-dead-joshua-cactus"
+      ],
+      "description": "백골화된 황무지 고목 조슈아트리와 사암 돌무더기·해골 경고 표지판",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-in-bunker-wall",
+      "name": "지하 벙커 격벽",
+      "type": "structure",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "wasteland",
+        "bunker",
+        "vault",
+        "wall",
+        "indoor",
+        "steel"
+      ],
+      "words": [
+        "지하 벙커 격벽",
+        "wl-w12-in-bunker-wall"
+      ],
+      "description": "리벳 강철 격벽과 황색 배관·경고등이 붙은 지하 벙커 실내 벽체",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-in-shanty-wall",
+      "name": "판잣집 실내 벽체",
+      "type": "structure",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "wasteland",
+        "shanty",
+        "scrap",
+        "wall",
+        "indoor",
+        "corrugated"
+      ],
+      "words": [
+        "판잣집 실내 벽체",
+        "wl-w12-in-shanty-wall"
+      ],
+      "description": "골강판과 합판 패치·배선관이 드러난 지상 판잣집 실내 벽체",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-in-hydroponics-rack",
+      "name": "수경재배 3단 선반",
+      "type": "tall_furniture",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "wasteland",
+        "bunker",
+        "hydroponics",
+        "plants",
+        "indoor",
+        "rack"
+      ],
+      "words": [
+        "수경재배 3단 선반",
+        "wl-w12-in-hydroponics-rack"
+      ],
+      "description": "자외선 식물생장등 아래 푸른 채소가 자라는 3단 수경재배 선반",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-in-weapon-mod-bench",
+      "name": "무기 개조 작업대",
+      "type": "low_furniture",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "wasteland",
+        "bunker",
+        "workbench",
+        "weapon",
+        "tools",
+        "indoor"
+      ],
+      "words": [
+        "무기 개조 작업대",
+        "wl-w12-in-weapon-mod-bench"
+      ],
+      "description": "바이스·용접 토치·총기 설계도·공구 타공판이 달린 무기 개조 작업대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-in-decon-shower",
+      "name": "방사능 제독 샤워부스",
+      "type": "tall_furniture",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "wasteland",
+        "bunker",
+        "decon",
+        "radiation",
+        "shower",
+        "indoor"
+      ],
+      "words": [
+        "방사능 제독 샤워부스",
+        "wl-w12-in-decon-shower"
+      ],
+      "description": "황색 안전 프레임과 노즐 파이프·경고등이 달린 방사능 제독 샤워부스",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-in-ham-radio-desk",
+      "name": "무전 통신 콘솔",
+      "type": "low_furniture",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "wasteland",
+        "bunker",
+        "radio",
+        "console",
+        "crt",
+        "indoor"
+      ],
+      "words": [
+        "무전 통신 콘솔",
+        "wl-w12-in-ham-radio-desk"
+      ],
+      "description": "브라운관 오실로스코프·마이크·황무지 지도가 놓인 무전 통신 콘솔",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-in-bunk-bed-iron",
+      "name": "방공호 2층 철침대",
+      "type": "tall_furniture",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "wasteland",
+        "bunker",
+        "bed",
+        "bunk",
+        "military",
+        "indoor"
+      ],
+      "words": [
+        "방공호 2층 철침대",
+        "wl-w12-in-bunk-bed-iron"
+      ],
+      "description": "군용 국방색 모포와 철제 사다리가 달린 방공호 2층 철침대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-in-ration-shelf",
+      "name": "비상식량 앵글 선반",
+      "type": "tall_furniture",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "wasteland",
+        "bunker",
+        "rations",
+        "shelf",
+        "supplies",
+        "indoor"
+      ],
+      "words": [
+        "비상식량 앵글 선반",
+        "wl-w12-in-ration-shelf"
+      ],
+      "description": "통조림·생수통·구급상자가 빽빽한 비상식량 철제 앵글 선반",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-in-water-filter-rig",
+      "name": "실내 정수 설비",
+      "type": "tall_furniture",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "wasteland",
+        "bunker",
+        "water",
+        "filter",
+        "purifier",
+        "indoor"
+      ],
+      "words": [
+        "실내 정수 설비",
+        "wl-w12-in-water-filter-rig"
+      ],
+      "description": "유리 여과 실린더와 압력 게이지가 연결된 실내 정수기",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-in-medbay-cot",
+      "name": "의무실 야전 들것 침대",
+      "type": "low_furniture",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "wasteland",
+        "bunker",
+        "medbay",
+        "cot",
+        "medical",
+        "indoor"
+      ],
+      "words": [
+        "의무실 야전 들것 침대",
+        "wl-w12-in-medbay-cot"
+      ],
+      "description": "야전 들것 침대와 수액 걸이·심전도 모니터",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-in-ammo-crate-stack",
+      "name": "탄약 상자·보급품 더미",
+      "type": "container",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "wasteland",
+        "bunker",
+        "ammo",
+        "crate",
+        "jerrycan",
+        "container"
+      ],
+      "words": [
+        "탄약 상자·보급품 더미",
+        "wl-w12-in-ammo-crate-stack"
+      ],
+      "description": "국방색 탄약 상자·연료 제리캔·방독면 보관함 더미",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-w12-in-vault-overseer-desk",
+      "name": "볼트 관리자 데스크",
+      "type": "low_furniture",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "wasteland",
+        "vault",
+        "overseer",
+        "desk",
+        "terminal",
+        "indoor"
+      ],
+      "words": [
+        "볼트 관리자 데스크",
+        "wl-w12-in-vault-overseer-desk"
+      ],
+      "description": "볼트 관리자용 둥근 강철 데스크와 브라운관 단말기",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "wl-sign-en-saloon-bar",
+      "name": "황무지 주점 영문 네온 간판 (오버레이)",
+      "type": "prop",
+      "w": 3,
+      "h": 1,
+      "tags": [
+        "간판",
+        "영어",
+        "네온",
+        "BAR"
+      ],
+      "words": [
+        "황무지 주점 영문 네온 간판 (오버레이)",
+        "wl-sign-en-saloon-bar"
+      ],
+      "description": "황무지 생존자 고철 주점 픽토그램 본체의 sign 슬롯에 덧씌우는 영문('BAR') 네온 간판 플레이트.",
+      "block": []
+    }
+  ]
+}

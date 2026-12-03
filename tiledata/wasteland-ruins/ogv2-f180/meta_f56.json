@@ -1,0 +1,116 @@
+[
+  {
+    "id": "wl-f18-bld-thunderdome-arena-gate",
+    "name": "황무지 썬더돔 검투장 대문",
+    "type": "building",
+    "w": 8,
+    "h": 7,
+    "signSlot": {
+      "dx": 2,
+      "dy": 3,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "wasteland-ruins",
+      "wasteland",
+      "building",
+      "arena",
+      "thunderdome",
+      "cage",
+      "gladiator",
+      "gate"
+    ],
+    "description": "용접 철근 격자와 녹슨 골함석 패치로 엮은 지오데식 돔 지붕, 불타오르는 드럼통 화로 한 쌍, 뿔 달린 해골·배기관 전리품 장식, 교차 원형 톱날·뿔해골 픽토그램 현판과 쇠창살 성문을 갖춘 황무지 검투장 대문"
+  },
+  {
+    "id": "wl-f18-bld-railcar-diner-shack",
+    "name": "폐전철 객차 정착지 다이너",
+    "type": "building",
+    "w": 8,
+    "h": 5,
+    "signSlot": {
+      "dx": 2,
+      "dy": 0,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "wasteland-ruins",
+      "wasteland",
+      "building",
+      "diner",
+      "railcar",
+      "subway",
+      "restaurant",
+      "shack"
+    ],
+    "description": "침목 각재 받침 위에 얹힌 리벳 스테인리스·산화철 폐전철 객차 동체, 옥상 주방 환풍기와 물탱크, 줄무늬 고철 차양과 야외 스툴 카운터, 네온 커피잔·버거·포크 픽토그램 옥상 간판을 갖춘 정착지 다이너"
+  },
+  {
+    "id": "wl-f18-bld-rad-medbay-clinic",
+    "name": "방사능 제독 응급 의무동",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "signSlot": {
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "wasteland-ruins",
+      "wasteland",
+      "building",
+      "medbay",
+      "clinic",
+      "hazmat",
+      "decon",
+      "bunker"
+    ],
+    "description": "옥상 에메랄드 의무 패드와 대형 HEPA 공기정화 스크러버가 설치된 백색·슬레이트 조립식 방호 벙커 지붕, 제독 경고 줄무늬 에어록 이중문과 야외 제독 샤워기, 에메랄드 십자·심전도 파형·방사능 픽토그램 현판을 갖춘 의무동"
+  },
+  {
+    "id": "wl-f18-bld-hydro-greenhouse-dome",
+    "name": "수경재배 유리돔 생존자 온실",
+    "type": "building",
+    "w": 7,
+    "h": 6,
+    "signSlot": {
+      "dx": 2,
+      "dy": 3,
+      "w": 3,
+      "h": 1
+    },
+    "tags": [
+      "wasteland-ruins",
+      "wasteland",
+      "building",
+      "greenhouse",
+      "hydroponics",
+      "dome",
+      "farm",
+      "water"
+    ],
+    "description": "골함석으로 덧댄 다면체 유리·강철 지오데식 온실 지붕 너머로 보랏빛 UV 생장등과 푸른 수경재배 작물단이 비치고, 옥상 중력식 물탱크와 빗물받이 드럼통, 새싹 잎·물방울 픽토그램 현판을 갖춘 생존자 온실"
+  },
+  {
+    "id": "wl-f18-bld-corrugated-survivor-shack",
+    "name": "폐타이어 양철 생존자 판잣집",
+    "type": "building",
+    "w": 5,
+    "h": 5,
+    "tags": [
+      "wasteland-ruins",
+      "wasteland",
+      "building",
+      "shack",
+      "shanty",
+      "corrugated",
+      "survivor",
+      "house"
+    ],
+    "description": "바람에 날리지 않도록 헌 타이어와 시멘트 블록을 얹은 경사 골함석 패치 지붕, 철사로 고정한 녹슨 연통 굴뚝, 쇠창살 방범창과 리벳 강철문, 외부 프로판통·물통을 갖춘 황무지 정착민 판잣집"
+  }
+]

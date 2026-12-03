@@ -381,21 +381,9 @@ function castTreeShadows(project: Project, map: GameMap, tileset: Project["tiles
   for (const [c, t] of want) if (layerTileAt(map, 2, c) < 0) setLayerTileAt(map, 2, c, tr.map.get(t)!);
 }
 
-/** 숲 남쪽 끝 바로 아래 칸에 원본 숲 그늘(이끼 치마) — planBeodeulCanopy 와 같은 칸 고르기. */
-function mossSkirt(project: Project, map: GameMap, tileset: Project["tilesets"][string], forest: ReadonlySet<number>, ok: (c: number) => boolean): void {
-  const W = map.width, H = map.height, P = BEODEUL_NATURE.forestPeriod.leaf, shades = BEODEUL_NATURE.forestShade.leaf;
-  const want = new Map<number, number>();
-  for (const c of forest) {
-    const x = c % W, y = (c - x) / W, s = c + W;
-    if (y + 1 >= H || forest.has(s) || !ok(s)) continue;
-    const nw = x > 0 && forest.has(c - 1), ne = x + 1 < W && forest.has(c + 1);
-    const t = shades[(x % P) * 4 + (nw ? 2 : 0) + (ne ? 1 : 0)];
-    if (t !== undefined && t >= 0) want.set(s, t);
-  }
-  if (!want.size) return;
-  const tr = translateTiles(beodeulNatureTileset(project), tileset, new Set(want.values()));
-  for (const to of tr.map.values()) { tileset.priority[to] = "lower"; tileset.passability[to] = { up: true, down: true, left: true, right: true }; }
-  for (const [c, t] of want) if (layerTileAt(map, 2, c) < 0) setLayerTileAt(map, 2, c, tr.map.get(t)!);
+/** 숲 남쪽 끝 바로 아래 칸의 forestShade(이끼 치마) — 지저분한 반투명 점묘·낙엽 노이즈 문제로 배치 생략(2026-12-02, planBeodeulCanopy 와 동일). */
+function mossSkirt(_project: Project, _map: GameMap, _tileset: Project["tilesets"][string], _forest: ReadonlySet<number>, _ok: (c: number) => boolean): void {
+  // no-op: trees already carry crisp baked root/contact shadows.
 }
 
 /**

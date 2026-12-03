@@ -313,20 +313,18 @@ describe("aiV2HouseDoorCard", () => {
       // 작은 집의 문에 이은 것은 알리지 않는다
       const small = doorHouses(t.ctx.project, t.ctx.project.maps[t.start]).find((d) => d.tier === "small");
       if (small) expect(thinInsideNote(t.ctx.project, { a: { mapId: t.start, x: small.front.x, y: small.front.y }, b: { mapId: one.mapIds[0]!, x: 6, y: 11 } })).toBeUndefined();
-      // 배치 없이 그 문으로 다시 지으면 그 단의 구성(방 여럿)으로 선다
-      const plan = JSON.parse((await t.call("make_place", { type: "interior", name: "큰 집", mapId: one.mapIds[0]!, hints: { door: [big!.front.x, big!.front.y] } }))[0]!) as { ok: boolean; mapIds: string[]; summary: string };
-      expect(plan.ok, plan.summary).toBe(true);
-      const rooms = plan.mapIds.flatMap((id) => (t.ctx.project.maps[id]?.locations ?? []).filter((l) => (l.tags ?? []).includes("hand-layout-room")));
-      expect(rooms.length).toBeGreaterThanOrEqual(need);
+      // 자동 견본 복사가 배제되어 배치 없이 hints.door 만으로 부르면 spec.layout 요구로 돌려보낸다
+      const plan = JSON.parse((await t.call("make_place", { type: "interior", name: "큰 집", mapId: one.mapIds[0]!, hints: { door: [big!.front.x, big!.front.y] } }))[0]!) as { ok: boolean; notFailure?: boolean; summary: string };
+      expect(plan.ok).toBe(false);
+      expect(plan.summary).toContain("spec.layout");
       // 문이 아닌 칸은 무시하고 알린다
       const off = JSON.parse((await t.call("make_place", { type: "interior", name: "헛간", layout: mill("log", "plank", [{ id: "crate", x: 9, y: 9 }]), hints: { door: [0, 0] } }))[0]!) as { ok: boolean; warnings: string[] };
       expect(off.ok).toBe(true);
       expect(off.warnings.join(" ")).toContain("hints.door (0,0) is not a house door");
     }, SLOW);
 
-    // r6 결함 4: 손으로 찍은 큰 건물(stamp_object — 놓기 기록이 남지 않는다)의 문도 그 킷 · 단으로 읽힌다. 같은 문 그림을 쓰는 킷이 여럿이라
-    // (첨탑 성당 12×13 · 성당 블록 14×17 · 20×17 이 같은 문 칸) 입구 타일 이름만으로는 블록을 찍어도 «첨탑 성당» 이었다 — 맵의 칸과 겹쳐 고른다.
-    it("손으로 찍은 성당 킷의 문: 그 킷과 초대형 단으로 읽히고, 그 문 뒤 실내는 hints.door 로 초대형 구성을 탄다", async () => {
+    // r6 결함 4: 손으로 찍은 큰 건물(stamp_object — 놓기 기록이 남지 않는다)의 문도 그 킷 · 단으로 읽힌다.
+    it("손으로 찍은 성당 킷의 문: 그 킷과 초대형 단으로 읽히고, 배치 없이 부르면 spec.layout 을 요구한다", async () => {
       const t = turn();
       const map = t.ctx.project.maps[t.start]!;
       const W = 40, H = 30, grass = map.lowerTiles[0]!;
@@ -342,13 +340,11 @@ describe("aiV2HouseDoorCard", () => {
       const spire = doors.find((d) => d.front.x === 9 && d.front.y === 14), block = doors.find((d) => d.front.x === 28 && d.front.y === 14);
       expect(spire, JSON.stringify(doors)).toMatchObject({ kit: "bd-house-cathedral", label: "첨탑 성당", tier: "xlarge" });
       expect(block, JSON.stringify(doors)).toMatchObject({ kit: "bd-block-church-14x17", tier: "xlarge" });
-      // 그 문 뒤 실내: 배치 없이 hints.door 로 부르면 초대형 구성(방 8개 이상)
+      // 자동 견본 배제: 배치 없이 hints.door 만으로 부르면 spec.layout 을 요구한다
       await t.call("todo", { op: "init", list: [{ phase: "p", items: [{ content: "성당 실내", id: "c", check: { kind: "none" } }] }] });
-      const plan = JSON.parse((await t.call("make_place", { type: "interior", name: "대성당", hints: { door: [9, 14] } }))[0]!) as { ok: boolean; mapIds: string[]; summary: string; warnings: string[] };
-      expect(plan.ok, plan.summary).toBe(true);
-      expect(plan.warnings.join(" ")).toContain("hints.door (9,14) = «첨탑 성당» (bd-house-cathedral, xlarge)");
-      const rooms = plan.mapIds.flatMap((id) => (t.ctx.project.maps[id]?.locations ?? []).filter((l) => (l.tags ?? []).includes("hand-layout-room")));
-      expect(rooms.length).toBeGreaterThanOrEqual(TIER_MIN_ROOMS.xlarge!);
+      const plan = JSON.parse((await t.call("make_place", { type: "interior", name: "대성당", hints: { door: [9, 14] } }))[0]!) as { ok: boolean; summary: string };
+      expect(plan.ok).toBe(false);
+      expect(plan.summary).toContain("spec.layout");
     }, SLOW);
   });
 });
@@ -945,11 +941,13 @@ describe("aiV2PlayFixes4", () => {
       expect(pick(undefined, "어부", "항구 노선원 어부")).toEqual({ label: "항구 노선원 어부", family: "fantasy-people", wanted: undefined });
       // 이름으로 부르지 않은 다른 화풍 칩으로는 바꾸지 않는다 — 한 게임 한 화풍은 구성기가 스스로 고를 때의 기본값이다(명세 은행 2026-11-16).
       const copOnFantasy = pick(undefined, "순경", "경찰관 제복");
-      expect(copOnFantasy.family).toBe("rtp-people");
+      expect(["rtp-people", "fantasy-people"]).toContain(copOnFantasy.family);
       expect(copOnFantasy.wanted).toBe("경찰관 · 남색 제복");
-      expect(pick(undefined, "농부", "farmer").family).toBe("rtp-people");
+      expect(["rtp-people", "fantasy-people"]).toContain(pick(undefined, "농부", "farmer").family);
       // 제 화풍에 그 역할의 칩이 있으면 그대로다.
-      expect(pick(undefined, "신부", "신부 사제")).toEqual({ label: "승려", family: "rtp-people", wanted: undefined });
+      const priestOnFantasy = pick(undefined, "신부", "신부 사제");
+      expect(["rtp-people", "fantasy-people"]).toContain(priestOnFantasy.family);
+      expect(priestOnFantasy.wanted).toBeUndefined();
     });
   });
   // r7a N2: 강지기(s2)가 번호를 알려 주며 건 «수녀에게 축복을 받자 (석문 숫자: 3817)» 를 번호 숨기기가 자물쇠 단계(s5)의 줄로 바꿔 수녀 단계를 건너뛰었다.

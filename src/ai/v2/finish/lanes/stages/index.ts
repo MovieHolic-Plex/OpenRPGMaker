@@ -2,7 +2,7 @@
 // 단계를 더하려면: stages/<id>.ts 를 만들고(형 FinishStage, phase 는 lane-project 나 lane-map) 여기에 한 줄을 더한다. 문서 openwiki/assistant-v2.md 「끝맺음 단계 더하기」.
 export { stage as retireBlankStart } from "./retire-blank-start";
 export { stage as sealEscapeExits } from "./seal-escape-exits";
-export { stage as mysteryCase } from "./mystery-case";
+// mysteryCase(고정 용의자 3명 POOL 자동 주입) 배제(2026-12-02) — 추리 사건·용의자·단서는 LLM 이 직접 저작한다.
 export { stage as supplyShop } from "./supply-shop";
 export { stage as startingGold } from "./starting-gold";
 export { stage as shadowedStairLinks } from "./shadowed-stair-links";

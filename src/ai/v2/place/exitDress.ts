@@ -132,7 +132,7 @@ export function doorPiece(S: HandInteriorSpec, locked: boolean): { id: string; c
     for (const [id, d] of entries) {
       if (!re.test(id) || (!OPEN_GATE.test(id) && /side|train|elev|psd|gate|mat|round|toilet|security|ticket/u.test(id))) continue;
       const dys = d.cells.map((c) => c[1]!);
-      if (d.kind === "door" && d.w === 1 && Math.min(...dys) === 0 && Math.max(...dys) === 2) return { id, cells: d.cells, anchorDy: -2 };
+      if (d.kind === "door" && (d.w === 1 || d.w === 2) && Math.min(...dys) === 0 && Math.max(...dys) === 2) return { id, cells: d.cells, anchorDy: -2 };
       if (d.kind === "floor" && d.w === 1 && Math.min(...dys) === -1 && Math.max(...dys) === 0) return { id, cells: d.cells, anchorDy: 0 };
     }
   }
@@ -472,7 +472,7 @@ export function dressInteriorExits(run: BuildRun, mapId: string, laid?: Laid): E
         const trial = { ...base0, events: base0.events.filter((e) => !(lenientMode && movable.has(e.id) && e.x === c.x && e.y === c.y)).map((e) => e.id === door.id ? { ...e, x: c.x, y: c.y } : e) } as GameMap;
         return unreachableEvents({ ...probeProject, maps: { ...probeProject.maps, [mapId]: trial } } as Project, mapId).every((id) => before.has(id) || id === door.id || (lenientMode && movable.has(id)));
       };
-      const fits = (c: Cell & { clear?: number[] }, on: GameMap = map) => piece.cells.every(([dx, dy, , layer]) => { const i = (c.y + piece.anchorDy + dy!) * w + c.x + dx!; return i >= 0 && (free(on, (layer === 2 ? 2 : 3) as Layer, i) || !!c.clear?.includes(i)); });
+      const fits = (c: Cell & { clear?: number[] }, on: GameMap = map) => piece.cells.every(([dx, dy, , layer]) => { const nx = c.x + dx!, ny = c.y + piece.anchorDy + dy!; if (nx < 0 || nx >= w || ny < 0) return false; const i = ny * w + nx; return free(on, (layer === 2 ? 2 : 3) as Layer, i) || !!c.clear?.includes(i); });
       at = strict.find((c) => fits(c) && keepsReach(c, false));
       if (!at) { at = lenient.find((c) => fits(c) && keepsReach(c, true)); if (at) evicting = true; }
       // 방탈출 출구가 안 보이는데 북벽 발치가 모두 차 있으면: 발치의 한 칸짜리 소품(1×1 책상·상자 — 같은 이름 이웃 없음, 이벤트 없음) 하나를

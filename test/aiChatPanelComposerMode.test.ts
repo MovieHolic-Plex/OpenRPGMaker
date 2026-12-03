@@ -12,7 +12,7 @@ import { openAiThread } from "@/editor/aiAssistantBridge";
 import { requestAiRegionHandoff } from "@/editor/aiRegionHandoff";
 import { editorState } from "@/editor/editorState";
 import { openAssistantDecisions, requestAssistantDecision } from "@/editor/panels/aiDecisionPrompt";
-import { deleteThread, openThread, renameThread, renderAiChatPanel, startThreadFor, teardownAiChatPanel, whenAiChatPanelSettled } from "@/editor/panels/aiChatPanel";
+import { deleteThread, openLead, openThread, renameThread, renderAiChatPanel, startThreadFor, teardownAiChatPanel, whenAiChatPanelSettled } from "@/editor/panels/aiChatPanel";
 import { renderEventAiAssist } from "@/editor/panels/eventEditor/aiAssist";
 import { activeTools } from "@/editor/tools";
 import type { IntentDeclaration } from "@/ai/intentDeclaration";
@@ -126,6 +126,13 @@ async function send(panel: FakeElement, text: string): Promise<void> {
 const lastCommand = () => vi.mocked(runPiCommand).mock.calls.at(-1)?.[0];
 const lastPlan = () => vi.mocked(runPiCommand).mock.calls.at(-1)?.[2];
 
+/** 초기 패널은 프로젝트 상주 리드 스레드에서 시작하므로, 워커 직행(다이얼·분류·종료 4축 등)을 검증하는 테스트는 워커 스레드를 연다. */
+function renderWorkerPanel(clock = () => 37_000): FakeElement {
+  const panel = renderAiChatPanel({ clock }) as unknown as FakeElement;
+  startThreadFor(editorState.get().currentMapId ?? null);
+  return panel;
+}
+
 beforeEach(() => {
   vi.stubEnv("VITE_LLM_API_URL", "");
   vi.stubEnv("VITE_LLM_API_KEY", "");
@@ -212,7 +219,7 @@ describe("자율성 다이얼 → Pi 실행 계획", () => {
   });
 
   it("다이얼의 읽기 전용·계획이 Pi 노브로 실린다", async () => {
-    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const panel = renderWorkerPanel();
     selectAutonomy(panel, "readonly");
     await send(panel, "이벤트가 몇 개지?");
     // maxTurns 는 budgetCap(도구 호출 예산)이 아니라 piMaxTurns(턴 예산)에서 온다 — 둘을
@@ -226,7 +233,7 @@ describe("자율성 다이얼 → Pi 실행 계획", () => {
   });
 
   it("팀 비트가 실행 모드를 정하고, 조회 턴은 단독으로 돈다", async () => {
-    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const panel = renderWorkerPanel();
     saveAiConfig({ ...loadAiConfig(), piTeam: true });
     await send(panel, "집 한 채 지어줘");
     expect(lastCommand()?.mode).toBe("team");
@@ -237,7 +244,7 @@ describe("자율성 다이얼 → Pi 실행 계획", () => {
   });
 
   it("명시 /pi 는 다이얼보다 세다", async () => {
-    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const panel = renderWorkerPanel();
     selectAutonomy(panel, "readonly");
     await send(panel, "/pi 집 한 채 지어줘");
     // 사용자가 직접 쓴 명령이다 — 읽기 전용으로 강등하면 아무 일도 일어나지 않는다.
@@ -249,7 +256,7 @@ describe("자율성 다이얼 → Pi 실행 계획", () => {
   it("do 레벨의 질문 발화는 읽기 전용으로 승격하고 사용자에게 알린다", async () => {
     // Break: 「균형」에서 "편집하지 마" 질문에 쓰기 툴이 달려 가면 툴 미사용이 모델 선의일 뿐이다.
     intentDecl.mode = "question";
-    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const panel = renderWorkerPanel();
     await send(panel, "이 맵의 이름과 크기만 알려줘. 편집하지 마.");
     expect(lastPlan()).toMatchObject({ readOnly: true });
     expect(intentDecl.calls).toBeGreaterThan(0);
@@ -260,7 +267,7 @@ describe("자율성 다이얼 → Pi 실행 계획", () => {
   it("do 레벨의 수정 발화는 승격하지 않는다 — 오판 역방향 사고 방지", async () => {
     // Break: "편집해줘"가 읽기 전용으로 돌면 아무 일도 안 하는 런이 된다.
     intentDecl.mode = "modify";
-    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const panel = renderWorkerPanel();
     await send(panel, "집 한 채 지어줘");
     expect(lastPlan()).toMatchObject({ readOnly: false, planOnly: false });
   });
@@ -278,7 +285,7 @@ describe("자율성 다이얼 → Pi 실행 계획", () => {
     ["modify", "llm", false, "어느 집인가요?", false],
   ] as const)("기존 의도 판정을 재사용한다: %s/%s/plan=%s/clarify=%s", async (mode, source, needsPlan, clarify, routineEdit) => {
     Object.assign(intentDecl, { mode, source, needsPlan, clarify });
-    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const panel = renderWorkerPanel();
     await send(panel, "맵 이름을 숲길로 바꿔줘");
     expect(lastPlan()).toMatchObject({ routineEdit });
     expect(intentDecl.calls).toBe(1);
@@ -287,7 +294,7 @@ describe("자율성 다이얼 → Pi 실행 계획", () => {
   it.each(["create", "modify"])("%s 분류·감사 오류가 있으면 기존 절차를 유지한다", async mode => {
     intentDecl.mode = mode;
     intentDecl.error = "Request coverage extraction failed";
-    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const panel = renderWorkerPanel();
     await send(panel, "맵 이름을 숲길로 바꿔줘");
     expect(lastPlan()).toMatchObject({ routineEdit: false });
   });
@@ -297,7 +304,7 @@ describe("자율성 다이얼 → Pi 실행 계획", () => {
     intentDecl.tools = ["author_house"];
     const mapId = store.getCurrent().startMapId;
     editorState.set({ currentMapId: mapId });
-    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const panel = renderWorkerPanel();
     await send(panel, "이 맵에 집을 만들어라");
     expect(lastCommand()).toMatchObject({ mode: "single", mapIds: [mapId], task: "이 맵에 집을 만들어라" });
     expect(lastPlan()).toMatchObject({ routineEdit: true, readOnly: false, planOnly: false });
@@ -307,7 +314,7 @@ describe("자율성 다이얼 → Pi 실행 계획", () => {
   it("실제 입력창이 선언한 툴 이름을 Pi 초기 후보로 보낸다", async () => {
     intentDecl.mode = "modify";
     intentDecl.tools = ["place_npc"];
-    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const panel = renderWorkerPanel();
     await send(panel, "NPC 하나 놓아줘");
     expect(lastPlan()?.initialToolNames).toEqual(expect.arrayContaining(["find_tools", "place_npc", "get_database_records"]));
     expect(lastPlan()?.initialToolNames?.length).toBeLessThan(80);
@@ -318,7 +325,7 @@ describe("자율성 다이얼 → Pi 실행 계획", () => {
     intentDecl.mode = "create";
     intentDecl.needsPlan = true;
     intentDecl.adventure = { village: true, dungeon: true, party: true, battle: true, world: true, characters: true, appearance: true };
-    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const panel = renderWorkerPanel();
     await send(panel, "중세 게임 RPG 만들어줘");
     expect(lastPlan()?.initialToolNames).toEqual(expect.arrayContaining(["set_world_canon", "upsert_character_profile", "upsert_actor", "set_party", "set_session_start"]));
     expect(lastPlan()?.initialToolNames?.length).toBeLessThan(80);
@@ -326,7 +333,7 @@ describe("자율성 다이얼 → Pi 실행 계획", () => {
 
   it("분류 실패는 전체 후보로 복귀한다", async () => {
     intentDecl.source = "fallback";
-    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const panel = renderWorkerPanel();
     await send(panel, "이것저것 해줘");
     expect(new Set(lastPlan()?.initialToolNames)).toEqual(new Set(activeTools().map(tool => tool.name)));
   });
@@ -334,7 +341,7 @@ describe("자율성 다이얼 → Pi 실행 계획", () => {
   it("질문 승격 턴은 도메인을 좁히지 않는다 — 읽기는 넓어야 답한다", async () => {
     intentDecl.mode = "question";
     intentDecl.tools = ["place_npc"];
-    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const panel = renderWorkerPanel();
     await send(panel, "뭐가 있지?");
     expect(lastPlan()).toMatchObject({ readOnly: true });
     expect(lastPlan()?.initialToolNames).toBeUndefined();
@@ -342,7 +349,7 @@ describe("자율성 다이얼 → Pi 실행 계획", () => {
 
   it("읽기 전용 다이얼은 분류 호출 자체를 건너뛴다", async () => {
     // Break: 질문 레벨에서도 선언 LLM 을 부르면 발화당 지연·비용이 이중으로 든다.
-    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const panel = renderWorkerPanel();
     selectAutonomy(panel, "readonly");
     intentDecl.calls = 0;
     await send(panel, "뭐가 있지?");
@@ -355,7 +362,7 @@ describe("자율성 다이얼 → Pi 실행 계획", () => {
       surface.appendBubble("system", "Pi 에이전트를 중단했습니다. 적용된 변경은 없습니다.");
       return false;
     });
-    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const panel = renderWorkerPanel();
     await send(panel, "집 한 채 지어줘");
 
     expect(findByTestId(panel, "ai-error-open-settings")).toBeNull();
@@ -367,7 +374,7 @@ describe("자율성 다이얼 → Pi 실행 계획", () => {
 // input.value="" 를 지난 뒤 가드에 걸려 «입력만 비워진 채» 거부됐다 — 지시가 사라졌다.
 describe("의도 분류 구간의 턴 상태와 입력 보존", () => {
   it("분류 중에도 입력은 열리고, 이어서 보낸 지시는 앞 턴 뒤에 실행된다", async () => {
-    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const panel = renderWorkerPanel();
     const input = findByTestId(panel, "ai-input") as unknown as HTMLTextAreaElement;
     const sendButton = findByTestId(panel, "ai-send") as unknown as { disabled?: boolean; click: () => void };
     const abort = findByTestId(panel, "ai-abort") as unknown as { hidden?: boolean };
@@ -396,7 +403,7 @@ describe("의도 분류 구간의 턴 상태와 입력 보존", () => {
 
   it("실행이 거절돼도 컴포저는 다시 열린다", async () => {
     vi.mocked(runPiCommand).mockRejectedValueOnce(new Error("명령 초안을 만들지 못했어요"));
-    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const panel = renderWorkerPanel();
     await send(panel, "집 한 채 지어줘");
     const abort = findByTestId(panel, "ai-abort") as unknown as { hidden?: boolean };
     const sendButton = findByTestId(panel, "ai-send") as unknown as { disabled?: boolean };
@@ -408,7 +415,7 @@ describe("의도 분류 구간의 턴 상태와 입력 보존", () => {
 
   it("중단된 요청이 끝나지 않아도 멈추기를 다시 누르면 입력이 열린다", async () => {
     vi.mocked(runPiCommand).mockImplementationOnce(() => new Promise(() => {}));
-    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const panel = renderWorkerPanel();
     const input = findByTestId(panel, "ai-input") as unknown as HTMLTextAreaElement;
     const sendButton = findByTestId(panel, "ai-send") as unknown as { disabled?: boolean; click: () => void };
     input.value = "집 한 채 지어줘";
@@ -430,7 +437,7 @@ describe("의도 분류 구간의 턴 상태와 입력 보존", () => {
 
   it("다른 스레드가 도는 동안 지금 보는 빈 스레드의 입력은 열려 있다", async () => {
     vi.mocked(runPiCommand).mockImplementationOnce(() => new Promise(() => {}));
-    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const panel = renderWorkerPanel();
     const input = findByTestId(panel, "ai-input") as unknown as HTMLTextAreaElement;
     const sendButton = findByTestId(panel, "ai-send") as unknown as { disabled?: boolean; click: () => void };
     input.value = "집 한 채 지어줘";
@@ -446,7 +453,7 @@ describe("의도 분류 구간의 턴 상태와 입력 보존", () => {
   });
 
   it("분류가 실패해도 턴 슬롯은 풀린다 (패널이 영구히 잠기지 않는다)", async () => {
-    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const panel = renderWorkerPanel();
     intentDecl.wait = Promise.reject(new Error("분류 실패"));
     intentDecl.wait.catch(() => {});
     const input = findByTestId(panel, "ai-input") as unknown as HTMLTextAreaElement;
@@ -464,7 +471,7 @@ describe("의도 분류 구간의 턴 상태와 입력 보존", () => {
 // (docs/qa/saesol-three-hour-ai-authoring.md UI-022). 세션 경로 beginWorkPlanTurn 과 같은 수명이어야 한다.
 describe("Pi 턴의 종료 4축 수명", () => {
   it("다음 턴이 시작되면 지난 턴의 종료 4축은 사라진다", async () => {
-    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const panel = renderWorkerPanel();
     vi.mocked(runPiCommand).mockImplementationOnce(async (_command, surface) => {
       surface.setRunOutcome?.({ execution: "blocked", goal: "unassessed", delivery: "applied", imageAttached: false });
       return true;
@@ -530,7 +537,7 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
       surface.onRunAudit?.([{ kind: "user", text: command.task }, { kind: "status", text: "context-run-marker" }]);
       return true;
     });
-    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    const panel = renderWorkerPanel();
     await send(panel, "맵 이름을 숲길로 바꿔줘");
     const threadId = vi.mocked(runPiCommand).mock.calls[0]?.[1].threadId;
     expect(threadId).toBeTruthy();
@@ -558,6 +565,7 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     });
     const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
     await whenAiChatPanelSettled();
+    startThreadFor(mapId);
     typeAndSend(panel, "맵 이름을 숲길로 바꿔줘");
     await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1), SEND_WAIT);
     const sender = startThreadFor(mapId)!;
@@ -600,6 +608,7 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     vi.mocked(runPiCommand).mockImplementationOnce(async () => true);
     const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
     await whenAiChatPanelSettled();
+    startThreadFor(mapId);
     typeAndSend(panel, "맵 이름을 숲길로 바꿔줘");
     await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1), SEND_WAIT);
     const sender = startThreadFor(mapId)!;
@@ -635,6 +644,7 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     });
     const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
     await whenAiChatPanelSettled();
+    startThreadFor(mapA);
     typeAndSend(panel, "맵 이름을 숲길로 바꿔줘");
     await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1), SEND_WAIT);
     const foregroundId = vi.mocked(runPiCommand).mock.calls[0]?.[1].threadId;
@@ -672,6 +682,7 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     vi.mocked(runPiCommand).mockImplementationOnce(recordUser).mockImplementationOnce(recordUser);
     const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
     await whenAiChatPanelSettled();
+    startThreadFor(mapA);
     await send(panel, "보낸 대화의 앞 요청 — 등대를 세워줘");
     const senderId = vi.mocked(runPiCommand).mock.calls[0]?.[1].threadId;
     expect(senderId).toBeTruthy();
@@ -742,12 +753,13 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     });
     const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
     await whenAiChatPanelSettled();
+    startThreadFor(store.getCurrent().startMapId);
     typeAndSend(panel, "맵 이름을 숲길로 바꿔줘");
     await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1), SEND_WAIT);
     const held = heldSurface!;
     const senderId = held.threadId!;
     expect(senderId).toBeTruthy();
-    expect(findByTestId(phaserHost as unknown as FakeElement, "ai-canvas-progress")).not.toBeNull();
+    expect(findByTestId(phaserHost as unknown as FakeElement, "ai-canvas-progress")).toBeNull();
     expect((findByTestId(panel, "ai-abort") as unknown as { hidden?: boolean } | null)?.hidden).toBe(false);
     expect(findByTestId(panel, "ai-status")?.textContent).toBe("열심히 시공 중");
 
@@ -755,16 +767,16 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     // Break: 예전에는 새 대화가 돌던 턴을 중단했다(retireConversationTurn) — 시킨 일이 말없이 멈췄다.
     expect(held.signal?.aborted).toBe(false);
     expect(panel.dataset.aiConversationId).not.toBe(senderId);
-    // 공용 겉모양(캔버스 진행 배너·중단 단추·상태 글)은 보이는 스레드의 것만 비춘다.
+    // 공용 겉모양(중단 단추·상태 글)은 보이는 스레드의 것만 비춘다. 캔버스 진행 배너는 띄우지 않는다.
     expect(findByTestId(phaserHost as unknown as FakeElement, "ai-canvas-progress")).toBeNull();
     expect((findByTestId(panel, "ai-abort") as unknown as { hidden?: boolean } | null)?.hidden).toBe(true);
 
-    // 도는 중에 다시 보낸 스레드를 열면 「이전 대화」로 덮지 않고 실행 중 상태·중단 단추·캔버스 진행을 그대로 되살린다.
+    // 도는 중에 다시 보낸 스레드를 열면 「이전 대화」로 덮지 않고 실행 중 상태·중단 단추를 그대로 되살린다.
     await whenAiChatPanelSettled();
     await openConversation(panel, senderId);
     expect(findByTestId(panel, "ai-status")?.textContent).toBe("열심히 시공 중");
     expect((findByTestId(panel, "ai-abort") as unknown as { hidden?: boolean } | null)?.hidden).toBe(false);
-    expect(findByTestId(phaserHost as unknown as FakeElement, "ai-canvas-progress")).not.toBeNull();
+    expect(findByTestId(phaserHost as unknown as FakeElement, "ai-canvas-progress")).toBeNull();
 
     // 다시 새 대화로 옮긴 뒤 숨은 상태에서 끝낸다.
     findByTestId(panel, "ai-new-chat")!.click();
@@ -793,6 +805,7 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
       projectContextKey: conversationScopeKey(store.getProjectIdentity(), store.getCurrent()),
     };
     await saveConversation(previous);
+    startThreadFor(store.getCurrent().startMapId);
     typeAndSend(panel, "맵 이름을 숲길로 바꿔줘");
     await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1), SEND_WAIT);
     const held = vi.mocked(runPiCommand).mock.calls[0]![1];
@@ -820,6 +833,7 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     const release = holdFirstRun();
     const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
     await whenAiChatPanelSettled();
+    startThreadFor(store.getCurrent().startMapId);
     typeAndSend(panel, "맵 이름을 숲길로 바꿔줘");
     await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(1), SEND_WAIT);
     const senderId = vi.mocked(runPiCommand).mock.calls[0]![1].threadId!;
@@ -1335,7 +1349,7 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     });
     const panel = renderAiChatPanel({ clock: () => 70_000 }) as unknown as FakeElement;
     await whenAiChatPanelSettled();
-    const recoverBtn = findByTestId(panel, "ai-command-menu-recover-conversations");
+    const recoverBtn = findByTestId(panel, "ai-more-recover-conversations");
     expect(recoverBtn).not.toBeNull();
     recoverBtn!.click();
     await whenAiChatPanelSettled();
@@ -1402,5 +1416,90 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     gates[1]!();
     gates[2]!();
     await vi.waitFor(() => expect(mapRunQueue().running()).toHaveLength(0), SEND_WAIT);
+  });
+
+  it("starts in persistent Lead orchestrator mode, stays across map switches, delegates parallel workers non-blockingly, and auto-reports settlement", async () => {
+    const mapB = addSecondMap();
+    const project = store.getCurrent();
+    const mapA = project.startMapId;
+    project.maps[mapA]!.name = "광장";
+    project.maps[mapB]!.name = "숲길";
+    store.replace(project);
+    editorState.set({ currentMapId: mapA });
+
+    const workerReleases: Array<() => void> = [];
+    vi.mocked(runPiCommand)
+      .mockImplementationOnce(async (_cmd, surface, options) => {
+        expect(options?.leadOrchestrator).toBe(true);
+        expect(surface.background).toBe(true);
+        // 리드가 두 맵에 워커를 병렬 위임한다.
+        surface.onEvent?.({
+          type: "lead_action",
+          action: { kind: "delegate", workerId: "w_plaza", mapId: mapA, title: "광장 분수 시공", task: "광장 중앙에 분수를 놓아 줘" },
+        });
+        surface.onEvent?.({
+          type: "lead_action",
+          action: { kind: "delegate", workerId: "w_forest", mapId: mapB, title: "숲길 오두막 시공", task: "숲길 북쪽에 오두막을 지어 줘" },
+        });
+        surface.appendBubble("assistant", "광장과 숲길 워커를 동시에 배정했습니다.");
+        return true;
+      })
+      .mockImplementationOnce(async (_cmd, surface, options) => {
+        expect(options?.leadOrchestrator).toBeUndefined();
+        expect(surface.background).toBe(true);
+        expect(options?.independentMapIds).toContain(mapB);
+        await new Promise<void>((resolve) => { workerReleases.push(resolve); });
+        surface.onEvent?.({ type: "assistant", text: "광장 분수 배치를 마쳤습니다." });
+        return true;
+      })
+      .mockImplementationOnce(async (_cmd, surface, options) => {
+        expect(options?.leadOrchestrator).toBeUndefined();
+        expect(surface.background).toBe(true);
+        expect(options?.independentMapIds).toContain(mapA);
+        await new Promise<void>((resolve) => { workerReleases.push(resolve); });
+        surface.onEvent?.({ type: "assistant", text: "숲길 오두막 배치를 마쳤습니다." });
+        return true;
+      });
+
+    const panel = renderAiChatPanel({ clock: () => 37_000 }) as unknown as FakeElement;
+    await whenAiChatPanelSettled();
+
+    // 1) 초기 상태는 프로젝트 상주 리드이며, 맵을 전환해도 리드 세션이 유지되고 elsewhere 띠가 뜨지 않는다.
+    const leadId = panel.dataset.aiConversationId;
+    expect(findByTestId(panel, "ai-thread-head")?.textContent).toBe("리드 · 오케스트레이션");
+    expect(findByTestId(panel, "ai-input")?.getAttribute("placeholder")).toBe("리드에게 시키기 (현재: 광장)…");
+    editorState.set({ currentMapId: mapB });
+    expect(panel.dataset.aiConversationId).toBe(leadId);
+    expect(findByTestId(panel, "ai-thread-elsewhere")).toBeNull();
+    expect(findByTestId(panel, "ai-input")?.getAttribute("placeholder")).toBe("리드에게 시키기 (현재: 숲길)…");
+
+    // 2) 리드에게 지시하면 리드는 잠금 없이 두 워커를 비동기 위임하고, 화면은 리드에 머문다.
+    //    리드 턴은 하단 작업 스트림·인라인 작업 카드를 쌓지 않고 위임 워커 행과 말풍선만 깔끔하게 보여 준다.
+    await send(panel, "광장에 분수, 숲길에 오두막을 동시에 지어 줘");
+    await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(3), SEND_WAIT);
+    expect(panel.dataset.aiConversationId).toBe(leadId);
+    expect(panel.querySelectorAll('[data-testid="ai-lead-worker-card"]').length).toBe(2);
+    expect(panel.querySelectorAll('[data-testid="ai-run-stream"]').length).toBe(0);
+    expect(panel.querySelectorAll('[data-testid="ai-work-card"]').length).toBe(0);
+    expect(panel.querySelectorAll('[data-testid="ai-lead-thinking"]').length).toBe(0);
+    expect(mapRunQueue().running().length).toBe(2);
+
+    // 3) 워커 스레드 열람 시 「← 리드로 돌아가기」 띠가 나타나고, 클릭하면 리드로 복귀한다.
+    findByTestId(panel, "ai-lead-worker-open")?.click();
+    expect(panel.dataset.aiConversationId).not.toBe(leadId);
+    expect((findByTestId(panel, "ai-back-to-lead-bar") as unknown as { hidden?: boolean })?.hidden).toBe(false);
+    findByTestId(panel, "ai-back-to-lead")?.click();
+    expect(panel.dataset.aiConversationId).toBe(leadId);
+    expect((findByTestId(panel, "ai-back-to-lead-bar") as unknown as { hidden?: boolean })?.hidden).toBe(true);
+
+    // 4) 워커 완료 시 별도 중복 보고 카드를 쌓지 않고 기존 1줄 위임 카드가 제자리에서 완료 상태로 갱신된다.
+    for (const release of workerReleases) release();
+    await vi.waitFor(() => {
+      const cards = [...panel.querySelectorAll('[data-testid="ai-lead-worker-card"]')] as unknown as FakeElement[];
+      expect(cards.length).toBe(2);
+      expect(cards.every((card) => card.dataset.state === "done")).toBe(true);
+    }, SEND_WAIT);
+    expect(panel.querySelectorAll('[data-testid="ai-lead-worker-report"]').length).toBe(0);
+    expect(openLead()?.id).toBe(leadId);
   });
 });

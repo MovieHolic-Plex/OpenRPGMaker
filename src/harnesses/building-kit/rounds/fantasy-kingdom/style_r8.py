@@ -11,7 +11,7 @@ NOTES = {}
 
 # >>> cand_roof_gf_valley_A
 def cand_roof_gf_valley_A():
-    # 날개 지붕이 본채 지붕 속으로 올라가는 골 — 사면 띠(style-r5)의 결을 그대로 위로 잇고, ^ 접힘선은 가장 어두운 단 1px
+    # 날개 지붕 골(v4·v5·v6) — 사면 띠(roof.gf.slope A)의 기와 4행 주기를 y=31→0 무봉합으로 정확히 잇고 ^ 골선 1px 마감
     leg = dot.legend('fantasy-kingdom', a=('roof', 0), b=('roof', 1), c=('roof', 2), d=('roof', 3))
 
     def lit(x, y):
@@ -32,23 +32,40 @@ def cand_roof_gf_valley_A():
             return 'c'
         return 'b'
 
+    def slope_px(x, y, w, c):
+        if x == 0:
+            return 'a'
+        if x == 1:
+            return 'b'
+        if x >= w - 2:
+            return 'a'
+        if x == c:
+            return 'd'
+        if x == c + 1:
+            return 'c'
+        if x == c + 2:
+            return 'a'
+        return lit(x, y) if x < c else shade(x, y)
+
     def valley(x, y, w):
-        c = w // 2 - 1                                # 용마루 c, c+1
+        c = w // 2 - 1
+        if y == 31:
+            return slope_px(x, 31, w, c)
         if x in (c, c + 1):
             return 'd' if x == c else 'c'
         dist = c - x if x < c else x - (c + 1)
-        line = (dist * 31 + c // 2) // c              # 접힘선 높이 — 양 끝은 맨 아래 행
+        line = (dist * 31 + c // 2) // c
         if y < line:
             return '.'
         if y == line:
             return 'a'
-        if x < c:
-            return 'a' if x == 0 else 'b' if x == 1 else lit(x, y)
-        if x == c + 2:
-            return 'a'
-        if y == line + 1 and x < w - 2:
-            return 'c'                                # 그늘 사면도 골 밑 기와 끝 1px — 접힘선이 줄눈에 묻히지 않게
-        return 'a' if x >= w - 2 else shade(x, y)
+        base = slope_px(x, y, w, c)
+        if y == line + 1 and 2 <= x < w - 2:
+            if x < c and base == 'd':
+                return 'c'
+            if x > c + 2 and base == 'a':
+                return 'b'
+        return base
 
     def px(x, y):
         if x < 64:

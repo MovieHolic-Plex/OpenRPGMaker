@@ -59,7 +59,7 @@ function persistWindowMetrics(value: DialogueWindowMeasurer, key: string): void 
     if (dialogueMeasureKey(store.getCurrent()) !== key) return;
     const probe = structuredClone({ dialogueDesk: store.getCurrent().dialogueDesk });
     if (!writeDialogueWindow(probe, record)) return;
-    store.update((draft) => { writeDialogueWindow(draft, record); }, { scope: "project", label: "대화창 실측 기록", origin: "system" });
+    store.update((draft) => { writeDialogueWindow(draft, record); }, { scope: "system", label: "대화창 실측 기록", origin: "system" });
   } catch (error) {
     console.warn("[dialogue] 대화창 실측 기록 실패:", error);
   }

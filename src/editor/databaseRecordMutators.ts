@@ -66,6 +66,10 @@ export function updateSkillRecord(database: DatabaseRecords, id: string, patch: 
   if ("maxPp" in patch) record.maxPp = patch.maxPp;
   if ("gen1CriticalRate" in patch) record.gen1CriticalRate = patch.gen1CriticalRate;
   if ("actionSkill" in patch) record.actionSkill = patch.actionSkill;
+  if ("fieldSkill" in patch) {
+    if (patch.fieldSkill) record.fieldSkill = patch.fieldSkill;
+    else delete record.fieldSkill;
+  }
   if ("movePriority" in patch) record.movePriority = patch.movePriority;
   // 스킬 폼이 이미 쓰는 전투 규칙. 이 목록에 없으면 updateDatabaseRecord 가 입력을 버리고
   // 화면은 저장값으로 다시 그려 게이지 밀기·힘 모으기·소환·청마법·입력 커맨드·전투 기믹이 되돌아간다.
@@ -187,6 +191,10 @@ export function updateEnemyRecord(database: DatabaseRecords, id: string, patch: 
   if ("stateRates" in patch && patch.stateRates !== undefined) record.stateRates = patch.stateRates;
   if ("elementRates" in patch && patch.elementRates !== undefined) record.elementRates = patch.elementRates;
   if ("actionProfile" in patch) record.actionProfile = patch.actionProfile;
+  if ("fieldBoss" in patch) {
+    if (patch.fieldBoss) record.fieldBoss = patch.fieldBoss;
+    else delete record.fieldBoss;
+  }
   if ("factionId" in patch) record.factionId = patch.factionId;
   if ("reactions" in patch) record.reactions = patch.reactions;
   // 적 폼의 훔치기 표. 빼면 「훔칠 아이템 추가」가 저장되지 않고 행이 바로 사라진다.

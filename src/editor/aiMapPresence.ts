@@ -341,6 +341,9 @@ function render(): void {
   }
   const order: HTMLElement[] = [];
   placed.forEach(({ presence, region, covered }, index) => {
+    // 영역 없는 작업(is-cornered)은 왼쪽 위 원형 도크(.ai-status-map-dock)와 하단 라이브 바가 표시한다 —
+    // 중복 「생각 중」 구석 라벨 DOM 을 띄우지 않는다.
+    if (!region) return;
     const node = existing.get(presence.id);
     existing.delete(presence.id);
     if (!node) { order.push(buildRegion(presence, region, index, covered)); return; }
@@ -372,6 +375,8 @@ function render(): void {
   // 순서가 같으면 DOM 을 건드리지 않는다.
   const current = Array.from(root.children);
   if (current.length !== order.length || order.some((node, i) => node !== current[i])) root.replaceChildren(...order);
+  const hasCornered = order.some((node) => node.classList.contains("is-cornered"));
+  root.classList.toggle("has-cornered", hasCornered);
   watch();
 }
 

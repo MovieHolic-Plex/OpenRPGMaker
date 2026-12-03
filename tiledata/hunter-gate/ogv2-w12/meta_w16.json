@@ -1,0 +1,194 @@
+[
+  {
+    "id": "hg-dng-boss-throne-altar",
+    "name": "심연 군주 흑요석 왕좌 제단",
+    "type": "structure",
+    "w": 6,
+    "h": 6,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "boss",
+      "throne",
+      "altar",
+      "obsidian",
+      "rune"
+    ],
+    "description": "보스룸 심연 군주 흑요석 왕좌 제단(푸른 마법진 계단·룬 비석 4기·타오르는 청염 화로)"
+  },
+  {
+    "id": "hg-dng-ancient-statue-knight",
+    "name": "고대 신전 수호 기사 석상",
+    "type": "structure",
+    "w": 4,
+    "h": 5,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "statue",
+      "knight",
+      "guardian",
+      "temple"
+    ],
+    "description": "대검을 짚고 선 거대 신전 수호 석상(투구 안 발광 눈·균열된 대리석 갑주)"
+  },
+  {
+    "id": "hg-dng-mana-vein-blue",
+    "name": "고순도 청색 마정석 광맥",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "mine",
+      "mana-stone",
+      "crystal",
+      "blue",
+      "ore"
+    ],
+    "description": "암벽 위로 솟아오른 고순도 청색 마정석 거대 결정 광맥(glass/teal 다면체 반사광)"
+  },
+  {
+    "id": "hg-dng-mana-vein-crimson",
+    "name": "레드 게이트 혈마석 광맥",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "red-gate",
+      "mana-stone",
+      "crystal",
+      "crimson",
+      "ore"
+    ],
+    "description": "S급 레드 게이트 혈마석 적색 결정 광맥(red/aka/pink 다면체)"
+  },
+  {
+    "id": "hg-dng-mining-ore-cart",
+    "name": "마정석 채굴 광차와 곡괭이",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "mine",
+      "cart",
+      "mana-stone",
+      "pickaxe"
+    ],
+    "description": "채굴된 푸른 마정석이 수북이 담긴 강철 광차와 곡괭이"
+  },
+  {
+    "id": "hg-dng-rune-pillar-pair",
+    "name": "고대 발광 룬 회랑 석기둥 한 쌍",
+    "type": "structure",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "pillar",
+      "column",
+      "rune",
+      "corridor"
+    ],
+    "description": "발광 고대 룬 문자가 새겨진 던전 회랑 석기둥 한 쌍"
+  },
+  {
+    "id": "hg-dng-boss-chest-mythic",
+    "name": "보스 신화 룬 보물상자와 스킬룬 석판",
+    "type": "container",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "boss",
+      "chest",
+      "loot",
+      "skill-rune"
+    ],
+    "description": "보스 클리어 보상 황금·자수정 룬 보물상자와 스킬룬 석판"
+  },
+  {
+    "id": "hg-dng-return-waystone",
+    "name": "던전 귀환 포털 마법진 비석",
+    "type": "structure",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "portal",
+      "waystone",
+      "return",
+      "rune"
+    ],
+    "description": "던전 클리어 귀환 포털 마법진 비석"
+  },
+  {
+    "id": "hg-dng-iron-portcullis",
+    "name": "보스방 해골 아치 강철 창살 성문",
+    "type": "structure",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "boss",
+      "gate",
+      "portcullis",
+      "skull"
+    ],
+    "description": "보스방 입구 해골 부조 석조 아치와 강철 창살 성문"
+  },
+  {
+    "id": "hg-dng-blue-flame-brazier",
+    "name": "청염 흑철 삼각 화로",
+    "type": "prop",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "brazier",
+      "flame",
+      "mana",
+      "torch"
+    ],
+    "description": "푸른 마나 불꽃이 타오르는 흑철 삼각 화로"
+  },
+  {
+    "id": "hg-dng-fallen-hunter-gear",
+    "name": "선발대 파손 장비 흔적",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "gear",
+      "sword",
+      "shield",
+      "backpack"
+    ],
+    "description": "부러진 검·깨진 방패·배낭이 흩어진 선발대 흔적"
+  },
+  {
+    "id": "hg-dng-abyss-bridge-h",
+    "name": "심연 균열 고대 룬 석조 다리",
+    "type": "structure",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "bridge",
+      "abyss",
+      "rune",
+      "stone"
+    ],
+    "description": "심연 균열 위를 가로지르는 고대 룬 석조 다리"
+  }
+]

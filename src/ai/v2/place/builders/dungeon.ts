@@ -3,7 +3,8 @@
 // 기존 도구(upsert_enemy·upsert_troop·place_field_enemy·place_chest·remove_event)로 뒤에서 채운다:
 // 층마다 보이는 적 수, 가장 깊은 곳 상자, 보스 그림이 잡몹·수문장과 다르게.
 import { blankCurrentMap } from "../placeTarget";
-import { findGiantBossCharsetAsset } from "@/assets/giantBossCharsets";
+import { findGiantBossCharsetAsset, giantBossMatchesEnemy, giantBossPageGraphic, matchGiantBossCharset } from "@/assets/giantBossCharsets";
+import { fitGiantBossPlacement } from "@/project/giantBossPlacement";
 import { ensureBossRest, ensureHealingAccess } from "../../story/healingAccess";
 import { DUNGEON_TYPES, type DungeonType } from "@/editor/dungeonKit/types";
 import { isPassable } from "@/project/collision";
@@ -112,7 +113,7 @@ export function dungeonArgs(spec: PlaceSpec, keepType?: DungeonType): DungeonPla
   // 적·보스는 features 에서만 읽는다. 이름의 「마왕성」이나 설계의 boss 역할은 적 종을 지정하지 않는다.
   let rest = [...feats].join(" ");
   let boss: [string, string] | undefined;
-  for (const [re, id, name] of BOSS_WORDS) if (re.test(rest)) { boss ??= [id, name]; rest = rest.replace(new RegExp(re.source, "g"), " "); }
+  for (const [re, id, name] of BOSS_WORDS) if (re.test(rest)) { boss ??= [id, name]; rest = rest.replace(new RegExp(re.source, re.unicode ? "giu" : "gi"), " "); }
   const foes: string[] = [];
   for (const [re, id] of FOE_WORDS) if (re.test(rest)) { if (!foes.includes(id)) foes.push(id); rest = rest.replace(new RegExp(re.source, "g"), " "); }
   // 조수가 설계한 층(2026-10-29): 방·길·입구 쪽은 설계 그대로 도구에 넘긴다 — 함수는 조화(겹침·길·도달)만 하고 「고침:」으로 알린다.
@@ -170,103 +171,80 @@ const isBoss = (id: string): boolean => /_boss$|_guardian$/.test(id);
  * 큰 몸이 벽을 뚫고 보이거나 플레이어가 몸 위를 걸어 지나가지 않게 한다. 몸 여섯 칸이 모두 걸을 수 있는 바닥이고 다른 이벤트가 없으며
  * 발밑 줄을 막아도 전에 닿던 칸이 모두 닿는 자리여야 한다 — 지금 자리가 안 되면 같은 방(없으면 4칸 안)에서 가장 가까운 자리로 옮긴다.
  */
-export function enlargeBoss(run: BuildRun, mapId: string, d: Record<string, unknown> | undefined, eventRe: RegExp, scale: number, warnings: string[], allowMove = true): string | undefined {
+export function enlargeBoss(run: BuildRun, mapId: string, d: Record<string, unknown> | undefined, eventRe: RegExp, scale: number, warnings: string[], allowMove = true, bossHint?: string): string | undefined {
   const project = run.ctx.project;
   const map = project.maps[mapId];
   const ev = map?.events.find((e) => eventRe.test(e.id));
   if (!map || !ev || !(ev.pages ?? []).some((pg) => pg.graphic?.sprite)) return undefined;
-  const w = map.width;
   const front = (d?.entryStair as { front?: Pt } | null | undefined)?.front ?? (d?.entrance as Pt | undefined);
-  let start: Pt | undefined = project.startMapId === mapId && project.startPos ? { x: project.startPos.x, y: project.startPos.y } : front ? { x: front.x, y: front.y } : undefined;
-  let reach = start ? terrainReachability(project, map, start) : undefined;
-  // 장치(다리·레버·마법진)로만 이어지는 보스방은 입구에서 땅으로 안 닿는다 — 그때는 보스 자리가 속한 덩이 안에서 보스에서 가장 먼 칸을 기준으로 잰다.
-  if (!reach || !reach[ev.y * w + ev.x]) {
-    const local = terrainReachability(project, map, { x: ev.x, y: ev.y });
-    let far: Pt | undefined, best = -1;
-    for (let k = 0; k < local.length; k++) if (local[k]) { const x = k % w, y = Math.floor(k / w), dd = Math.abs(x - ev.x) + Math.abs(y - ev.y); if (dd > best) { best = dd; far = { x, y }; } }
-    start = far; reach = far ? local : undefined;
-  }
-  const occupied = new Set(map.events.filter((e) => e.id !== ev.id).map((e) => e.y * w + e.x));
-  const free = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < map.height && isPassable(project, map, x, y) && !occupied.has(y * w + x)
-    && (map.upperTiles?.[y * w + x] ?? -1) < 0;
-  const giantMeta = (ev.pages ?? []).map((pg) => findGiantBossCharsetAsset(pg.graphic?.sprite?.id)).find(Boolean);
-  const bodyW = giantMeta ? giantMeta.footprint.width : 3;
-  const bodyH = giantMeta ? giantMeta.footprint.height : 2;
-  const stillConnected = (bx: number, by: number, blockRows: number): boolean => {
-    if (!reach || !start) return true;
-    const blocked = new Set<number>();
-    for (let r = 0; r < blockRows; r++) {
-      const ry = by - r;
-      if (ry < 0 || ry >= map.height) return false;
-      for (const dx of [-1, 0, 1]) {
-        const rx = bx + dx;
-        if (rx < 0 || rx >= w) return false;
-        blocked.add(ry * w + rx);
-      }
-    }
-    if (blocked.has(start.y * w + start.x)) return false;
-    const seen = new Uint8Array(reach.length);
-    const q = [start]; seen[start.y * w + start.x] = 1;
-    for (let i = 0; i < q.length; i++) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
-      const x = q[i]!.x + dx, y = q[i]!.y + dy, k = y * w + x;
-      if (x < 0 || y < 0 || x >= w || y >= map.height || seen[k] || !reach[k] || blocked.has(k)) continue;
-      seen[k] = 1; q.push({ x, y });
-    }
-    // 보스 앞(발밑 줄 아래 한 칸)이나 막힌 충돌 행 옆에 설 수 있어야 싸움을 건다.
-    for (let k = 0; k < reach.length; k++) if (reach[k] && !blocked.has(k) && !seen[k]) return false;
-    const canStandFront = by + 1 < map.height && [bx - 1, bx, bx + 1].some((x) => x >= 0 && x < w && seen[(by + 1) * w + x] === 1);
-    const canStandSide = Array.from({ length: blockRows }, (_, r) => by - r).some(
-      (ry) => ry >= 0 && ((bx - 2 >= 0 && seen[ry * w + bx - 2] === 1) || (bx + 2 < w && seen[ry * w + bx + 2] === 1)),
-    );
-    return canStandFront || canStandSide;
-  };
-  const fits = (x: number, y: number, blockRows: number) =>
-    [-1, 0, 1].every((dx) => Array.from({ length: bodyH }, (_, r) => free(x + dx, y - r)).every(Boolean)) && stillConnected(x, y, blockRows);
+  const bossTroopId = JSON.stringify(ev).match(/troop_[a-z0-9_]+/)?.[0];
+  const bossTroop = project.database.troops.find((t) => t.id === bossTroopId);
+  const bossLeadId = bossTroop?.members?.[0]?.enemyId ?? bossTroop?.enemyIds?.[0];
+  const bossLead = project.database.enemies.find((e) => e.id === bossLeadId);
+  const bossTroopName = bossTroop?.name ?? "";
+  const genericEventName = /^(?:보스|던전\s*보스|수문장|중간\s*보스|필드\s*적|적|boss|guardian|enemy)$/iu;
+  const primaryBossLabel = (bossHint ?? "").trim()
+    || (ev.name && !genericEventName.test(ev.name.trim()) ? ev.name.trim() : "")
+    || bossTroopName.trim();
+  const rawMatchedGiant = matchGiantBossCharset(primaryBossLabel, { bossContext: Boolean(bossHint) });
+  const matchedGiant = rawMatchedGiant && (Boolean(bossHint) || !bossLead || giantBossMatchesEnemy(rawMatchedGiant.characterIndex, bossLead))
+    ? rawMatchedGiant
+    : undefined;
+  const giantMeta = (ev.pages ?? []).map((pg) => findGiantBossCharsetAsset(pg.graphic?.sprite?.id)).find(Boolean) ?? matchedGiant?.asset;
+  const targetFp = giantMeta ? giantMeta.footprint : { width: 3, height: 2 };
+  const targetRows = giantMeta ? giantMeta.passRows : 1;
   const room = roomsOf(d).find((r) => inRoom(r, ev));
-  const findSpot = (blockRows: number): Pt | undefined => {
-    if (fits(ev.x, ev.y, blockRows)) return { x: ev.x, y: ev.y };
-    if (!allowMove) return undefined;
-    const cands: (Pt & { dd: number })[] = [];
-    for (let y = bodyH - 1; y < map.height - 1; y++) for (let x = 1; x < w - 1; x++) {
-      const dd = Math.abs(x - ev.x) + Math.abs(y - ev.y);
-      if ((room ? inRoom(room, { x, y }) && inRoom(room, { x: x - 1, y: y - (bodyH - 1) }) && inRoom(room, { x: x + 1, y }) : dd <= 4) && fits(x, y, blockRows)) cands.push({ x, y, dd });
-    }
-    cands.sort((a, b) => a.dd - b.dd);
-    for (const c of cands.slice(0, 6)) {
-      const moved = run.call("move_event", { mapId, eventId: ev.id, x: c.x, y: c.y });
-      const now = run.ctx.project.maps[mapId]?.events.find((e) => e.id === ev.id);
-      if (moved.ok && now && now.x === c.x && now.y === c.y) return c;
-    }
-    return undefined;
+  const baseOpts = {
+    footprint: targetFp,
+    passRows: targetRows,
+    ignoreEventId: ev.id,
+    seedHint: front,
+    allowedBounds: room
+      ? { left: room.x, right: room.x + room.w - 1, top: room.y, bottom: room.y + room.h - 1 }
+      : undefined,
   };
-  let effPassRows = giantMeta ? giantMeta.passRows : 1;
-  let at = findSpot(effPassRows);
-  if (!at && giantMeta && effPassRows > 1) {
-    effPassRows = 1;
-    at = findSpot(1);
-  }
-  if (!at) {
-    if (giantMeta) {
-      const curEv = run.ctx.project.maps[mapId]?.events.find((e) => e.id === ev.id);
-      (curEv?.pages ?? []).forEach((page, pageIndex) => {
-        if (!page.footprint || (page.footprint.width === 1 && page.footprint.height === 1 && (page.passRows ?? 1) === 1)) return;
-        run.call("patch_event_page", { mapId, eventId: curEv!.id, pageIndex, set: { footprint: { width: 1, height: 1 }, passRows: 1 } });
-      });
+  let fit = fitGiantBossPlacement(project, map, { x: ev.x, y: ev.y }, {
+    ...baseOpts,
+    allowMove,
+    maxMoveDist: room ? Math.max(map.width, map.height) : 4,
+  });
+  if (fit.moved) {
+    const moved = run.call("move_event", { mapId, eventId: ev.id, x: fit.x, y: fit.y });
+    const now = run.ctx.project.maps[mapId]?.events.find((e) => e.id === ev.id);
+    if (!(moved.ok && now && now.x === fit.x && now.y === fit.y)) {
+      const anchor = now ? { x: now.x, y: now.y } : { x: ev.x, y: ev.y };
+      fit = fitGiantBossPlacement(run.ctx.project, run.ctx.project.maps[mapId]!, anchor, { ...baseOpts, allowMove: false });
     }
-    warnings.push(`보스(${ev.name ?? ev.id}): ${bodyW}×${bodyH} 몸이 들어갈 빈 바닥이 없어 1칸 크기 그대로 둔다`);
+  }
+  const fellBackToSingleTile = fit.footprint.width === 1 && fit.footprint.height === 1;
+  const cur = run.ctx.project.maps[mapId]!.events.find((e) => e.id === ev.id)!;
+  if (fellBackToSingleTile && !giantMeta) {
+    warnings.push(`보스(${ev.name ?? ev.id}): ${targetFp.width}×${targetFp.height} 몸이 들어갈 빈 바닥이 없어 1칸 크기 그대로 둔다`);
     return undefined;
   }
-  const cur = run.ctx.project.maps[mapId]!.events.find((e) => e.id === ev.id)!;
+  let intendedPages = 0;
+  let patchedPages = 0;
   (cur.pages ?? []).forEach((page, pageIndex) => {
     if (!page.graphic?.sprite) return;
-    const giantBoss = findGiantBossCharsetAsset(page.graphic.sprite.id);
-    const patchSet = giantBoss
-      ? { graphic: { ...page.graphic, scale: 1, scaleMode: "auto" }, footprint: giantBoss.footprint, passRows: effPassRows }
-      : { graphic: { ...page.graphic, scale, scaleMode: "auto" }, footprint: { width: 3, height: 2 }, passRows: 1 };
+    intendedPages += 1;
+    const nextGraphic = findGiantBossCharsetAsset(page.graphic.sprite.id)
+      ? { ...page.graphic, scale: 1, scaleMode: "auto" }
+      : matchedGiant
+        ? giantBossPageGraphic(matchedGiant.characterIndex, page.graphic.direction ?? "down", matchedGiant.asset.textureKey)
+        : { ...page.graphic, scale, scaleMode: "auto" };
+    const patchSet: Record<string, unknown> = { graphic: nextGraphic, footprint: fit.footprint, passRows: fit.passRows };
+    if (fit.cutsPassage) patchSet.overlapForbidden = false;
     const res = run.call("patch_event_page", { mapId, eventId: cur.id, pageIndex, set: patchSet });
-    if (!res.ok) warnings.push(`보스 크게 그리기 실패: ${String(res.summary).slice(0, 140)}`);
+    if (res.ok) patchedPages += 1;
+    else warnings.push(`보스 크게 그리기 실패: ${String(res.summary).slice(0, 140)}`);
   });
-  return `${cur.name ?? cur.id} ${giantMeta ? 1 : scale}배·몸 ${bodyW}×${bodyH} (${at.x},${at.y})`;
+  if (patchedPages === 0) return undefined;
+  if (fellBackToSingleTile) {
+    warnings.push(`보스(${ev.name ?? ev.id}): ${targetFp.width}×${targetFp.height} 몸이 들어갈 빈 바닥이 없어 1칸 충돌로 둔다`);
+    return undefined;
+  }
+  const partialNote = patchedPages < intendedPages ? ` (일부 ${patchedPages}/${intendedPages} 페이지만 반영)` : "";
+  return `${cur.name ?? cur.id} ${giantMeta ? 1 : scale}배·몸 ${fit.footprint.width}×${fit.footprint.height} (${fit.x},${fit.y})${partialNote}`;
 }
 
 /** 층마다 보이는 적 수·가장 깊은 곳 상자를 맞춘다(도구 손잡이가 없는 것만). */
@@ -557,7 +535,20 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   // 16px 파티 옆에서 확대한 그림으로 읽혔다(2026-10-25 심사 J23 jrpg-herb 동굴 수문장).
   {
     const lastIdx = floors.length - 1;
-    const big = enlargeBoss(run, floors[lastIdx]!, floorData[lastIdx], /_boss$/, 2.5, warnings);
+    const bEv = run.ctx.project.maps[floors[lastIdx]!]?.events.find((e) => /_boss$/.test(e.id));
+    const bTroopId = bEv ? JSON.stringify(bEv).match(/troop_[a-z0-9_]+/)?.[0] : undefined;
+    const bTroop = run.ctx.project.database.troops.find((t) => t.id === bTroopId);
+    const bLead = bTroop?.members?.[0]?.enemyId ?? bTroop?.enemyIds?.[0];
+    const bEnemy = run.ctx.project.database.enemies.find((e) => e.id === bLead);
+    const reqShort = plan.boss?.[0]?.replace(/^enemy_/, "");
+    const rawHint = plan.boss && bLead && (bLead === plan.boss[0] || bLead === `enemy_v2_boss_${reqShort}`)
+      ? plan.boss[1]
+      : (bEnemy?.name ?? bTroop?.name);
+    const hintGiant = matchGiantBossCharset(rawHint, { bossContext: true });
+    const hint = hintGiant && bEnemy && !giantBossMatchesEnemy(hintGiant.characterIndex, bEnemy)
+      ? undefined
+      : rawHint;
+    const big = enlargeBoss(run, floors[lastIdx]!, floorData[lastIdx], /_boss$/, 2.5, warnings, true, hint);
     if (big) warnings.push(`보스를 크게: ${big}`);
   }
   // 보스 그림 확인: 보스가 잡몹·수문장과 같은 그림이면 보고한다.

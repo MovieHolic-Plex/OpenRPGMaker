@@ -76,7 +76,7 @@ export async function prepareStoreItem(slug: string, options: { readonly assetId
 }
 
 /**
- * 이미 손에 든 팩(매니페스트 + blob)을 넣을 준비를 한다. 스토어 상품과 공방이 가져온 생성기 묶음(genPackImport.ts)이 같이 쓴다.
+ * 이미 손에 든 팩(매니페스트 + blob)을 넣을 준비를 한다.
  * 빈 문서(번들 타일셋 참조만 공유)로 먼저 넣어 본다 — 깨진 팩이면 실제 프로젝트도, 프로젝트 저장소(assets/)도 건드리지 않는다.
  */
 export async function prepareManifestItem(

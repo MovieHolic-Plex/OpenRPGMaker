@@ -38,19 +38,42 @@ import { store } from "@/project/store";
 import { shapeWorldmapOutsideRestoredPlacement } from "@/project/worldmapBrushStamp";
 import type { GameMap, MapId, SectionStructureKitDef, StructurePlacement, TilesetDef } from "@/project/types";
 
+type StructureKitIndex = {
+  readonly length: number;
+  readonly sections: readonly SectionStructureKitDef[];
+  readonly byId: ReadonlyMap<string, SectionStructureKitDef>;
+};
+const structureKitIndexCache = new WeakMap<readonly unknown[], StructureKitIndex>();
+
+function structureKitIndex(tileset: TilesetDef | undefined): StructureKitIndex | null {
+  const kits = tileset?.structureKits;
+  if (!kits || kits.length === 0) return null;
+  const cached = structureKitIndexCache.get(kits);
+  if (cached && cached.length === kits.length) return cached;
+  const sections: SectionStructureKitDef[] = [];
+  const byId = new Map<string, SectionStructureKitDef>();
+  for (const kit of kits) {
+    if (kit.kind !== "section") continue;
+    sections.push(kit);
+    if (!byId.has(kit.id)) byId.set(kit.id, kit);
+  }
+  const entry: StructureKitIndex = { length: kits.length, sections, byId };
+  structureKitIndexCache.set(kits, entry);
+  return entry;
+}
+
 /**
  * 이 타일셋에서 "구조물 킷"으로 인정되는 것 전부 — 등록 킷.
  * 데이터베이스 구조물 탭의 albumEntries 와 같은 규약이며, 세 번째 갈래인 **실내 오브젝트는 제외**한다.
  * 실내 오브젝트(bed_h 등)도 PaletteStamp.kitId 를 채우지만 구조물이 아니라 배치 기록 대상이 아니다.
  */
 export function structureKitsForTileset(tileset: TilesetDef | undefined): readonly SectionStructureKitDef[] {
-  if (!tileset) return [];
-  return (tileset.structureKits ?? []).filter((kit) => kit.kind === "section");
+  return structureKitIndex(tileset)?.sections ?? [];
 }
 
 /** kitId 화이트리스트 조회. 실내 오브젝트 id 나 삭제된 킷은 undefined. */
 export function findStructureKit(tileset: TilesetDef | undefined, kitId: string): SectionStructureKitDef | undefined {
-  return structureKitsForTileset(tileset).find((kit) => kit.id === kitId);
+  return structureKitIndex(tileset)?.byId.get(kitId);
 }
 
 export function structureKitForPlacement(

@@ -1,0 +1,109 @@
+[
+  {
+    "id": "fm-f18-fence-drystone-h",
+    "name": "돌담 목초지 울타리(가로)",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "structure",
+      "fence",
+      "wall",
+      "drystone",
+      "pasture",
+      "moss",
+      "horizontal"
+    ],
+    "description": "넓은 3/4 시점 납작 강돌 머릿돌(capstones) 상판과 정교하게 맞물려 쌓은 무모르타르 자연석 남측 입면, 폭신한 이끼 군락과 남향 접지 그림자를 갖춘 가로형 시골 목초지 돌담 울타리."
+  },
+  {
+    "id": "fm-f18-fence-drystone-v",
+    "name": "돌담 목초지 울타리(세로)",
+    "type": "structure",
+    "w": 1,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "structure",
+      "fence",
+      "wall",
+      "drystone",
+      "pasture",
+      "moss",
+      "vertical"
+    ],
+    "description": "연속으로 이어지는 3/4 상단 강돌 머릿돌과 결속 기둥돌, 음영진 동측 호박돌 측면과 동향 투영 그림자 및 이끼 패드를 갖춘 세로형 시골 목초지 돌담 울타리."
+  },
+  {
+    "id": "fm-f18-fence-rose-arch-gate",
+    "name": "장미 덩굴 나무 아치문",
+    "type": "structure",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "structure",
+      "fence",
+      "gate",
+      "arch",
+      "pergola",
+      "rose",
+      "garden"
+    ],
+    "description": "3/4 상단 서까래가 드러나는 순백 회칠 격자 퍼걸러 아치 위로 분홍·진홍 덩굴장미가 풍성하게 피어나고 중앙 보행 통로가 시원하게 열려 있는 정원 장미 덩굴 아치문."
+  },
+  {
+    "id": "fm-f18-fence-white-picket-h",
+    "name": "하얀 피켓 정원 울타리",
+    "type": "structure",
+    "w": 3,
+    "h": 1,
+    "tags": [
+      "farm-valley",
+      "structure",
+      "fence",
+      "picket",
+      "white",
+      "garden",
+      "horizontal"
+    ],
+    "description": "3/4 사각 기둥 캡 상판과 뾰족한 창끝 베벨을 살린 크림·순백 피켓 살대, 풀밭이 비치는 가로 레일 간격과 잔디선 접지 그림자를 갖춘 가로형 하얀 피켓 정원 울타리."
+  },
+  {
+    "id": "fm-f18-fence-white-picket-gate",
+    "name": "하얀 피켓 정원 대문",
+    "type": "structure",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "structure",
+      "fence",
+      "gate",
+      "picket",
+      "lantern",
+      "brass",
+      "garden"
+    ],
+    "description": "몰딩된 3/4 사각 캡이 얹힌 한 쌍의 하얀 문기둥과 우측 기둥 위의 따뜻한 불빛이 감도는 황동 코치 랜턴 피니얼, 황동 빗장 걸쇠가 채워진 아치형 양개 피켓 정원 대문."
+  },
+  {
+    "id": "fm-f18-str-stone-creek-bridge-h",
+    "name": "시골 돌무지 아치 다리(가로)",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "structure",
+      "bridge",
+      "stone-bridge",
+      "arch",
+      "cobblestone",
+      "creek",
+      "horizontal"
+    ],
+    "description": "상·하단 행(0·2행)의 이끼 낀 낮은 돌 난간과 볼라드 기둥, 보행 가능한 중앙 행(1행)의 판석 포도, 그리고 하부 개울물이 비치는 쐐기돌(keystone) 홍예 석조 아치를 갖춘 가로형 시골 돌무지 아치 다리."
+  }
+]

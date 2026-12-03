@@ -64,7 +64,9 @@ describe("event editor layout hierarchy", () => {
     const commandsLabel = commands?.querySelector<HTMLElement>("[data-testid='event-editor-column-label-commands']");
 
     expect(settingsLabel?.textContent).toContain("이 페이지 설정");
-    expect(commandsLabel?.textContent).toContain("이 페이지가 하는 일");
+    // 명령 열 머리는 «무엇을(명령 목록)» + 제목 «명령» + 설명으로 바뀌었다(#4869 초보 정리, #5185).
+    expect(commandsLabel?.querySelector(".event-editor-column-title")?.textContent).toBe("명령");
+    expect(commandsLabel?.textContent).toContain("무엇을(명령 목록)");
     expect(settings?.firstElementChild).toBe(settingsLabel);
     expect(commands?.firstElementChild).toBe(commandsLabel);
   });
@@ -110,7 +112,9 @@ describe("event editor layout hierarchy", () => {
     const looseChildren = [...(settingsMain?.children ?? [])] as HTMLElement[];
     expect(looseChildren.map((child) => child.className)).toEqual(["event-page-props"]);
     const railChildren = [...(looseChildren[0]?.children ?? [])] as HTMLElement[];
-    expect(railChildren.every((child) => child.classList.contains("event-editor-settings-accordion"))).toBe(true);
+    // 페이지 이름 줄만 레일 위에 따로 둔다(pageProps.ts «페이지 이름은 어느 그룹의 설정도 아니다», #5185) — 그 밖은 전부 레일 그룹이다.
+    const outsideRail = railChildren.filter((child) => !child.classList.contains("event-editor-settings-accordion"));
+    expect(outsideRail.map((child) => child.dataset.testid)).toEqual(["event-classic-name"]);
   });
 
   it("moves the quick tools out of the command list into the toolbar", () => {

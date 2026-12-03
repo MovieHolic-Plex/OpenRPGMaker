@@ -620,7 +620,7 @@ describe("aiV2LayFixNotRefuse", () => {
       const result = buildFromLayout(run, { type: "interior", name: "Warehouse", layout } as unknown as PlaceSpec, ES, ts.id, undefined, undefined, [v5]);
 
       expect(result.ok, result.summary).toBe(true);
-      expect(result.warnings).toContainEqual(expect.stringMatching(/^swapped piece "locked door" → "door oak"/u));
+      expect(result.warnings).toContainEqual(expect.stringMatching(/^swapped piece "locked door" → "door oak(?: single)?"/u));
       expect(run.ctx.project.maps[result.mapIds[0]!]!.locations?.filter((location) => location.tags?.includes("hand-layout-room"))).toHaveLength(2);
     });
 

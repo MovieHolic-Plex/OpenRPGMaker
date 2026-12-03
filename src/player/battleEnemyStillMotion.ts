@@ -39,6 +39,31 @@ function slide(dx: number, dy = 0, rotate = "0deg"): Keyframe {
   return { translate: `${Math.round(dx)}px ${Math.round(dy)}px`, rotate };
 }
 
+/**
+ * 필드 위 전투(onField)에서는 적이 항상 왼쪽에 서지 않고 북쪽·동쪽·서쪽 등 실제 맵 좌표에 선다.
+ * 적 노드에서 살아있는 아군 무게중심으로 향하는 2D 단위 벡터(ux, uy)를 구해 예비동작·돌진·피격 반동 방향을 실공간에 맞춘다.
+ */
+function resolveAttackUnitVector(node: HTMLElement): readonly [number, number] {
+  const scene = node.closest<HTMLElement>(".battle-scene");
+  if (scene?.dataset.battlePresentation !== "onField") return [1, 0];
+  const actors = [...scene.querySelectorAll<HTMLElement>(".battle-actor:not(.defeated)")];
+  if (actors.length === 0) return [0, 1];
+  const enemyRect = node.getBoundingClientRect();
+  if (enemyRect.width <= 0 && enemyRect.height <= 0) return [0, 1];
+  const ex = enemyRect.left + enemyRect.width * 0.5;
+  const ey = enemyRect.bottom;
+  let sx = 0, sy = 0;
+  for (const actor of actors) {
+    const r = actor.getBoundingClientRect();
+    sx += r.left + r.width * 0.5;
+    sy += r.bottom;
+  }
+  const dx = sx / actors.length - ex;
+  const dy = sy / actors.length - ey;
+  const len = Math.hypot(dx, dy);
+  return len > 1 ? [dx / len, dy / len] : [0, 1];
+}
+
 function run(node: HTMLElement, frames: Keyframe[], options: KeyframeAnimationOptions, additive = false): void {
   const image = imageOf(node);
   if (!image || typeof image.animate !== "function") return;
@@ -68,33 +93,37 @@ function idle(node: HTMLElement, opts: EnemyStillMotionOptions): void {
 }
 
 function windup(node: HTMLElement, beatMs: number, opts: EnemyStillMotionOptions): void {
-  run(node, [slide(0), slide(-2)], { duration: Math.max(120, Math.round(beatMs)), fill: "forwards" }, additive(opts));
+  const [ux, uy] = resolveAttackUnitVector(node);
+  run(node, [slide(0), slide(-2 * ux, -2 * uy)], { duration: Math.max(120, Math.round(beatMs)), fill: "forwards" }, additive(opts));
 }
 
 function lunge(node: HTMLElement, beatMs: number, reachPx: number, opts: EnemyStillMotionOptions): void {
   const reach = Math.max(2, Math.round(reachPx));
+  const [ux, uy] = resolveAttackUnitVector(node);
   run(node, [
     { ...slide(0), offset: 0 },
-    { ...slide(reach * 0.7), offset: 0.35 },
-    { ...slide(reach), offset: 0.55 },
-    { ...slide(reach), offset: 1 },
+    { ...slide(reach * 0.7 * ux, reach * 0.7 * uy), offset: 0.35 },
+    { ...slide(reach * ux, reach * uy), offset: 0.55 },
+    { ...slide(reach * ux, reach * uy), offset: 1 },
   ], { duration: Math.max(120, Math.round(beatMs)), fill: "forwards" }, additive(opts));
 }
 
 function recover(node: HTMLElement, beatMs: number, reachPx: number, opts: EnemyStillMotionOptions): void {
   const reach = Math.max(2, Math.round(reachPx));
+  const [ux, uy] = resolveAttackUnitVector(node);
   run(node, [
-    { ...slide(reach), offset: 0 },
-    { ...slide(reach * 0.2), offset: 0.6 },
+    { ...slide(reach * ux, reach * uy), offset: 0 },
+    { ...slide(reach * 0.2 * ux, reach * 0.2 * uy), offset: 0.6 },
     { ...slide(0), offset: 1 },
   ], { duration: Math.max(120, Math.round(beatMs)), fill: "forwards" }, additive(opts));
 }
 
 function hit(node: HTMLElement, opts: EnemyStillMotionOptions): void {
   const recoil = [-3, -1, 2, -1, 1, 0];
+  const [ux, uy] = resolveAttackUnitVector(node);
   const flash = fullMotion(opts);
-  run(node, recoil.map((dx, index) => ({
-    ...slide(dx),
+  run(node, recoil.map((step, index) => ({
+    ...slide(step * ux, step * uy),
     offset: index / (recoil.length - 1),
     ...(flash ? { filter: index === 0 ? "brightness(2.2) saturate(0.2)" : "none" } : {}),
   })), { duration: 340 }, additive(opts));

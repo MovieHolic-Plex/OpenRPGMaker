@@ -39,8 +39,10 @@ export function doorwayCells(composed: ComposedRooms): Set<string> {
   const keep = new Set<string>();
   for (const o of composed.openings) {
     if (o.open) continue;   // 칸막이를 통째로 걷은 쌍은 어디로든 지나간다 — 닿는지는 조립기 검사가 본다
-    if (o.kind === "h") for (const dy of [-2, -1, 1, 2, 3]) keep.add(`${o.x},${o.y + dy}`);
-    else for (const dx of [-2, -1, 1, 2]) keep.add(`${o.x + dx},${o.y}`);
+    if (o.kind === "h") {
+      const span = Math.max(1, o.span ?? 1);
+      for (let dx = 0; dx < span; dx++) for (const dy of [-2, -1, 1, 2, 3]) keep.add(`${o.x + dx},${o.y + dy}`);
+    } else for (const dx of [-2, -1, 1, 2]) keep.add(`${o.x + dx},${o.y}`);
   }
   for (let x = composed.exit.x; x < composed.exit.x + composed.exit.width; x++) for (const dy of [1, 2]) keep.add(`${x},${composed.exit.y - dy}`);
   return keep;
@@ -61,6 +63,9 @@ function flatCells(it: InteriorTemplateItem, S: HandInteriorSpec): string[] {
   const o = S.objects[it.id]; const w = o?.w ?? 1, h = Math.max(1, o?.h ?? 1);
   return Array.from({ length: w * h }, (_, i) => `${it.x + (i % w)},${it.y + Math.floor(i / w)}`);
 }
+
+/** 바닥 가구·문 앞 발깔개 등 — 바깥 출구가 없는 방에서는 발깔개를 깔지 않고, 출구 방에서는 실제 출구 칸 바로 앞에 맞춘다. */
+const isDoorMat = (it: InteriorTemplateItem): boolean => it.t === "o" && /^(?:door[ _-]?mat|doormat)$/iu.test(it.id);
 
 export function furnishRooms(base: HandInteriorInput, rooms: readonly LayoutRoom[], composed: ComposedRooms, tilesetId: string, tileset: TilesetDef, S: HandInteriorSpec, styleVariant: InteriorStyleVariant = "A", personal?: Readonly<Record<string, PersonalAsk>>): FurnishResult {
   const byId = new Map(roomTemplates(tilesetId).map((t) => [t.id, t]));
@@ -164,8 +169,21 @@ export function furnishRooms(base: HandInteriorInput, rooms: readonly LayoutRoom
     let placed = 0, dropped = 0;
     const missing: string[] = [];
     let taken = new Set<string>();
+    const roomOwnsExit = composed.exit.width > 0
+      && composed.exit.y === room.y1 + 1
+      && composed.exit.x >= room.x0
+      && composed.exit.x <= room.x1;
     /** 한 점을 넣어 본다 — 싼 검사(방 안·문 앞·겹침) 뒤 조립기 검사. 되면 반영하고 true. */
-    const tryPut = (it: InteriorTemplateItem): boolean => tryPutIn(it, taken, inside);
+    const tryPut = (it: InteriorTemplateItem): boolean => {
+      if (isDoorMat(it)) {
+        // beodeul_city 의 door mat(49619)은 짙은 테두리의 밝은 직사각 상자처럼 보여 남쪽 출구 앞을 막는 장애물로 읽힌다 — 출구 바닥을 비워 둔다.
+        // 2칸 폭 매트를 1칸 출구에 맞추면 한 칸이 출구 옆 벽 앞에 빗겨 앉으므로 폭 2 미만 출구도 건너뛴다.
+        if (tilesetId === "beodeul_city" || !roomOwnsExit || composed.exit.width < 2) return false;
+        const snapped: InteriorTemplateItem = { ...it, x: composed.exit.x, y: composed.exit.y - 1 };
+        return tryPutIn(snapped, taken, inside);
+      }
+      return tryPutIn(it, taken, inside);
+    };
     const clusterHasTravel = (c: { readonly members: readonly number[] }): number =>
       c.members.some((k) => isTravelItem(t.items[k])) ? 1 : 0;
     const clusters = templateClusters(t, S).sort((a, b) =>

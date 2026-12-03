@@ -129,6 +129,8 @@ export function createActivityView(options: { archive?: boolean; historical?: bo
   };
   let watchedDetails: HTMLDetailsElement | null = null;
   let pendingRenderFrame = 0;
+  let pendingRenderTimer: ReturnType<typeof setTimeout> | null = null;
+  let lastRenderedAt = 0;
   let gestureUnsub: (() => void) | null = null;
   const onWatchedDetailsToggle = (): void => {
     if (watchedDetails && watchedDetails.open) {
@@ -164,12 +166,25 @@ export function createActivityView(options: { archive?: boolean; historical?: bo
       return;
     }
     if (root.isConnected && typeof requestAnimationFrame === "function") {
-      if (!pendingRenderFrame) {
+      if (pendingRenderFrame || pendingRenderTimer !== null) return;
+      const now = typeof performance !== "undefined" ? performance.now() : Date.now();
+      const wait = lastRenderedAt > 0 ? 120 - (now - lastRenderedAt) : 0;
+      const queueFrame = (): void => {
+        if (pendingRenderFrame) return;
         pendingRenderFrame = requestAnimationFrame(() => {
           pendingRenderFrame = 0;
           if (root.isConnected && isMapGestureActive()) { scheduleRender(); return; }
+          lastRenderedAt = typeof performance !== "undefined" ? performance.now() : Date.now();
           render();
         });
+      };
+      if (wait > 16) {
+        pendingRenderTimer = setTimeout(() => {
+          pendingRenderTimer = null;
+          queueFrame();
+        }, wait);
+      } else {
+        queueFrame();
       }
       return;
     }
@@ -387,6 +402,11 @@ export function createActivityView(options: { archive?: boolean; historical?: bo
       }
       for (const node of Array.from(list.children)) if (!keep.has(node as HTMLElement)) node.remove();
       if (!rows.length) list.replaceChildren(el("p", { class: "ai-activity-meta", text: query || severity !== "all" ? "일치하는 기록이 없어요." : `${current.phase} · 다음 실행 신호를 기다리고 있어요.` }));
+      const hasRenderedError = rows.some((entry) => {
+        const shownStatus = level === "brief" && entry.kind === "tool" && entry.status === "error" ? "info" : entry.status;
+        return shownStatus === "error";
+      });
+      root.closest(".ai-work-inline")?.classList.toggle("has-activity-error", hasRenderedError);
     }
     const recent = candidates[candidates.length - 1];
     const warnings = [options.historical ? `이전 실행 기록 · 마지막 기록 상태: ${current.phase}` : "", current.dropped ? `보존 상한으로 이전 ${current.dropped}건이 제외됐어요.` : "", activityArchiveFailed(current.id) ? "기기에 기록을 저장하지 못했어요. 현재 화면에서 내려받을 수 있어요." : ""];

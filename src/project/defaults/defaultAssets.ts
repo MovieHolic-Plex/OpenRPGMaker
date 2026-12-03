@@ -4,6 +4,7 @@ import { WORLDMAP_AUTHORING_TEXTURE, WORLDMAP_AUTHORING_ID, createWorldmapAuthor
 import { BEODEUL_CITY_TEXTURE, createBeodeulCityTileset, ensureBeodeulCityReferences, ensureBeodeulCityTileset, beodeulCityBundledReferenceDocuments } from "./beodeulCity";
 import {ensureBeodeulFacilityKits} from './beodeulFacilities';
 import {BEODEUL_ORGANIC_TEXTURE,createBeodeulOrganicTileset,ensureBeodeulOrganicTileset,ensureBeodeulOrganic} from './beodeulOrganic';
+import { ensureBeodeulFantasy } from "./beodeulFantasy";
 import { ensureBeodeulPlaceableObjects, upgradeBeodeulCrateStackGrafts } from "./beodeulPlaceableObjects";
 import {BEODEUL_FORMS_TEXTURE,createBeodeulFormsTileset,ensureBeodeulFormsTileset,ensureBeodeulForms} from './beodeulForms';
 import {BEODEUL_REVIEWED_TEXTURE,createBeodeulReviewedTileset,ensureBeodeulReviewedTileset,ensureBeodeulReviewed} from './beodeulReviewed';
@@ -25,6 +26,9 @@ import { SKY_ISLAND_TEXTURE, createSkyIslandTileset, ensureSkyIslandReferences, 
 import { BEODEUL_WAVE_PLACES_TEXTURE, beodeulWavePlacesBundledReferenceDocuments, createBeodeulWavePlacesTileset, ensureBeodeulWavePlacesReferences, ensureBeodeulWavePlacesTileset } from "./beodeulWavePlaces";
 import { STEAMPUNK_CITY_TEXTURE, createSteampunkCityTileset, ensureSteampunkCityReferences, ensureSteampunkCityTileset, steampunkCityBundledReferenceDocuments } from "./steampunkCity";
 import { CYBERPUNK_CITY_TEXTURE, createCyberpunkCityTileset, ensureCyberpunkCityReferences, ensureCyberpunkCityTileset, cyberpunkCityBundledReferenceDocuments } from "./cyberpunkCity";
+import { FARM_VALLEY_TEXTURE, createFarmValleyTileset, ensureFarmValleyReferences, ensureFarmValleyTileset, farmValleyBundledReferenceDocuments } from "./farmValley";
+import { HUNTER_GATE_TEXTURE, createHunterGateTileset, ensureHunterGateReferences, ensureHunterGateTileset, hunterGateBundledReferenceDocuments } from "./hunterGate";
+import { OCCULT_ZOMBIE_TEXTURE, createOccultZombieTileset, ensureOccultZombieReferences, ensureOccultZombieTileset, occultZombieBundledReferenceDocuments } from "./occultZombie";
 import { MODERN_CAMPUS_TEXTURE, createModernCampusTileset, ensureModernCampusReferences, ensureModernCampusTileset, modernCampusBundledReferenceDocuments } from "./modernCampus";
 import { SF_STATION_TEXTURE, createSfStationTileset, ensureSfStationReferences, ensureSfStationTileset, sfStationBundledReferenceDocuments } from "./sfStation";
 import { WASTELAND_RUINS_TEXTURE, createWastelandRuinsTileset, ensureWastelandRuinsReferences, ensureWastelandRuinsTileset, wastelandRuinsBundledReferenceDocuments } from "./wastelandRuins";
@@ -236,6 +240,9 @@ const REFERENCE_DOCS_WITHOUT_DEFINITION: Readonly<Record<string, () => TilesetRe
   [MODERN_CAMPUS_TEXTURE]: modernCampusBundledReferenceDocuments,
   [STEAMPUNK_CITY_TEXTURE]: steampunkCityBundledReferenceDocuments,
   [CYBERPUNK_CITY_TEXTURE]: cyberpunkCityBundledReferenceDocuments,
+  [FARM_VALLEY_TEXTURE]: farmValleyBundledReferenceDocuments,
+  [HUNTER_GATE_TEXTURE]: hunterGateBundledReferenceDocuments,
+  [OCCULT_ZOMBIE_TEXTURE]: occultZombieBundledReferenceDocuments,
   [SNOW_NORTH_TEXTURE]: snowNorthBundledReferenceDocuments,
   [DESERT_EAST_TEXTURE]: desertEastBundledReferenceDocuments,
   [PREHISTORIC_TEXTURE]: prehistoricBundledReferenceDocuments,
@@ -319,6 +326,7 @@ export function ensureBundledTilesets(project: { tilesets: Record<string, Tilese
         changed = ensureBeodeulReviewed(project.tilesets[id]) || changed;
         changed = ensureBeodeulMassing(project.tilesets[id]) || changed;
         changed = ensureBeodeulOrganic(project.tilesets[id]) || changed;
+        changed = ensureBeodeulFantasy(project.tilesets[id]) || changed;
         changed = ensureBeodeulPlaceableObjects(project.tilesets[id]) || changed;
       }
       // 조선 · 바람의나라풍 (tiledata/joseon-village): 번들 칸 표와 참고문서를 옛 사본에도 맞춘다.
@@ -375,6 +383,18 @@ export function ensureBundledTilesets(project: { tilesets: Record<string, Tilese
       if (asset.textureKey === CYBERPUNK_CITY_TEXTURE) {
         changed = ensureCyberpunkCityTileset(project.tilesets[id], project) || changed;
         changed = ensureCyberpunkCityReferences(project.tilesets[id]) || changed;
+      }
+      if (asset.textureKey === FARM_VALLEY_TEXTURE) {
+        changed = ensureFarmValleyTileset(project.tilesets[id], project) || changed;
+        changed = ensureFarmValleyReferences(project.tilesets[id]) || changed;
+      }
+      if (asset.textureKey === HUNTER_GATE_TEXTURE) {
+        changed = ensureHunterGateTileset(project.tilesets[id], project) || changed;
+        changed = ensureHunterGateReferences(project.tilesets[id]) || changed;
+      }
+      if (asset.textureKey === OCCULT_ZOMBIE_TEXTURE) {
+        changed = ensureOccultZombieTileset(project.tilesets[id], project) || changed;
+        changed = ensureOccultZombieReferences(project.tilesets[id]) || changed;
       }
       // 현대 학교·캠퍼스 (modern_campus 굽기): 번들 칸 표·`mc-` 부품·참고문서(야외 mc-·실내 mci-)를 옛 사본에도 맞춘다(칸 번호는 덧붙이기 전용).
       if (asset.textureKey === MODERN_CAMPUS_TEXTURE) {
@@ -627,6 +647,9 @@ function bundledEasyRpgTilesetBase(asset: (typeof BUNDLED_EASYRPG_CHIPSET_ASSETS
   if (asset.textureKey === BEODEUL_WAVE_PLACES_TEXTURE) return createBeodeulWavePlacesTileset();
   if (asset.textureKey === STEAMPUNK_CITY_TEXTURE) return createSteampunkCityTileset();
   if (asset.textureKey === CYBERPUNK_CITY_TEXTURE) return createCyberpunkCityTileset();
+  if (asset.textureKey === FARM_VALLEY_TEXTURE) return createFarmValleyTileset();
+  if (asset.textureKey === HUNTER_GATE_TEXTURE) return createHunterGateTileset();
+  if (asset.textureKey === OCCULT_ZOMBIE_TEXTURE) return createOccultZombieTileset();
   if (asset.textureKey === MODERN_CAMPUS_TEXTURE) return createModernCampusTileset();
   if (asset.textureKey === SF_STATION_TEXTURE) return createSfStationTileset();
   if (asset.textureKey === WASTELAND_RUINS_TEXTURE) return createWastelandRuinsTileset();

@@ -1,0 +1,196 @@
+{
+  "item": {
+    "key": "abyss-eternal-flowerbed",
+    "ko": "대공동 심층 영원향 꽃밭",
+    "en": "Deep Chasm Eternal Flowerbed",
+    "indoor": false,
+    "timeOfDay": "day",
+    "light": "bright",
+    "placeWords": [
+      "deep chasm daylight shaft",
+      "mist",
+      "broken stone relics",
+      "pale luminous blossoms",
+      "muted flower turf"
+    ],
+    "paletteHex": [
+      "#27343e",
+      "#394852",
+      "#4f6065",
+      "#687b7a",
+      "#84938c",
+      "#a0a99b",
+      "#c0c2ae",
+      "#ded9bf",
+      "#f3eace",
+      "#354a3d",
+      "#49614c",
+      "#617857",
+      "#7c8e67",
+      "#9da779",
+      "#a9999f",
+      "#c0a9ad",
+      "#dbc2c3",
+      "#f4dde1"
+    ],
+    "note": "A misty shaft of golden daylight reaches the deep chasm, washing broken abstract stone relics and clusters of pale glowing blossoms across the background terrace. A distant light shaft and spare silhouettes should give the scene height. The bottom 45% is a level matte stage of muted flower-turf, reduced to a few very broad, close-value color patches. Keep identifiable blossoms, relics, fog streaks, and bright spots above the stage. Depict an empty environment with no people, creatures, monsters, lettering, or UI.",
+    "candidates": 2
+  },
+  "facts": {
+    "mapId": "map_abyss_eternal_flowerbed",
+    "mapName": "대공동 심층 영원향 꽃밭",
+    "tilesetName": "버들항 v7",
+    "indoor": false,
+    "timeOfDay": "day",
+    "timeCertain": true,
+    "light": "bright",
+    "evidence": [
+      "spec"
+    ],
+    "placeWords": [
+      "deep chasm daylight shaft",
+      "mist",
+      "broken stone relics",
+      "pale luminous blossoms",
+      "muted flower turf"
+    ],
+    "captureLuma": 0.52,
+    "palette": [
+      "#27343e",
+      "#394852",
+      "#4f6065",
+      "#687b7a",
+      "#84938c",
+      "#a0a99b",
+      "#c0c2ae",
+      "#ded9bf",
+      "#f3eace",
+      "#354a3d",
+      "#49614c",
+      "#617857",
+      "#7c8e67",
+      "#9da779",
+      "#a9999f",
+      "#c0a9ad",
+      "#dbc2c3",
+      "#f4dde1"
+    ],
+    "note": "A misty shaft of golden daylight reaches the deep chasm, washing broken abstract stone relics and clusters of pale glowing blossoms across the background terrace. A distant light shaft and spare silhouettes should give the scene height. The bottom 45% is a level matte stage of muted flower-turf, reduced to a few very broad, close-value color patches. Keep identifiable blossoms, relics, fog streaks, and bright spots above the stage. Depict an empty environment with no people, creatures, monsters, lettering, or UI."
+  },
+  "passedCount": 2,
+  "candidates": [
+    {
+      "letter": "A",
+      "promptSha256": "d0aaff81b4c9afcf75afe62127a28ae6a5f96cb004908bf7c36367b3b334c6af",
+      "rawSha256": "8812206dac3a70e6e5dc673ad7a925179f53c35bf9be81b0406be61cd9742771",
+      "nativePixelSha256": "19657fde611e2a3160b1353ee7ab263bb98575caa7452c3b2b53658db49a0b63",
+      "storedPixelSha256": "728fae9f399dd3b39a9fdc84d1561d836a4be050a0998e229879385bed7aa542",
+      "colors": 19,
+      "palette": [
+        "#394852",
+        "#4f6065",
+        "#687b7a",
+        "#84938c",
+        "#a0a99b",
+        "#c0c2ae",
+        "#ded9bf",
+        "#f3eace",
+        "#49614c",
+        "#617857",
+        "#7c8e67",
+        "#9da779",
+        "#a9999f",
+        "#c0a9ad",
+        "#dbc2c3",
+        "#f4dde1",
+        "#76646f",
+        "#b1b977",
+        "#d3cf8b"
+      ],
+      "extras": [
+        "#76646f",
+        "#b1b977",
+        "#d3cf8b"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "19",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.030 / 위 0.385",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.50 (캡처 0.52)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    },
+    {
+      "letter": "B",
+      "promptSha256": "a0ab4700367d142bf61709b1427e6c3a0fdc0b65dbc960b66b6279b519e6d923",
+      "rawSha256": "df4d44f3c8720d819f1f875400b61b62980c3625aec1101e9be3503704ed88b2",
+      "nativePixelSha256": "1942dae8f2820faf6aea06bfb1d600437b23e5015a93865b07eef15d75ba53e0",
+      "storedPixelSha256": "ee393bf2e751a2d211948175e9ff2fb33d8dc60072b32b148b3c42acf36c62d5",
+      "colors": 18,
+      "palette": [
+        "#394852",
+        "#4f6065",
+        "#687b7a",
+        "#84938c",
+        "#a0a99b",
+        "#c0c2ae",
+        "#ded9bf",
+        "#f3eace",
+        "#49614c",
+        "#617857",
+        "#7c8e67",
+        "#9da779",
+        "#a9999f",
+        "#c0a9ad",
+        "#dbc2c3",
+        "#bab67a",
+        "#baba7f",
+        "#e6c194"
+      ],
+      "extras": [
+        "#bab67a",
+        "#baba7f",
+        "#e6c194"
+      ],
+      "machine": {
+        "size": {
+          "ok": true,
+          "value": "320×180",
+          "rule": "정확히 320×180 (저장 2배)"
+        },
+        "colors": {
+          "ok": true,
+          "value": "18",
+          "rule": "색 8~32개"
+        },
+        "groundClear": {
+          "ok": true,
+          "value": "아래 0.023 / 위 0.286",
+          "rule": "아래 45% 무늬 밀도 ≤0.22, 위쪽×1.3+0.03 이하(번들 배경 8장 모두 통과)"
+        },
+        "lightMatch": {
+          "ok": true,
+          "value": "전체 밝기 0.48 (캡처 0.52)",
+          "rule": "밝은 장면: 캡처와 밝기 차 ≤0.25, 0.18 이상"
+        }
+      },
+      "allMachineOk": true
+    }
+  ]
+}

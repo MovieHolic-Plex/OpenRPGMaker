@@ -22,7 +22,7 @@ import { reconcileReviewedWorldForApply } from "@/project/world";
 import { commitChangeset, summarizeChanges } from "./changeset";
 import { warmRoundtripCheck } from "@/project/lint/projectLint";
 import { runTool } from "./toolRunner";
-import { ToolError, type ToolContext, type ToolResult } from "./types";
+import { ToolError, type ToolContext, type ToolLockRegion, type ToolResult } from "./types";
 import { assertHouseProtection, captureHouseProtection } from "./houseProtection";
 import type { EditActivityField, EditActivityOrigin } from "@/editor/editActivityLog";
 import type { ProjectChangeAnnotation } from "@/project/store";
@@ -63,19 +63,40 @@ function applyAnnotation(
   return { label, origin, ...(fields.length > 0 ? { fields } : {}), ...(reason ? { reason } : {}) };
 }
 
-const MAP_ONLY_WRITE_TOOLS = new Set([
+export const MAP_ONLY_WRITE_TOOLS = new Set([
   "paint_tiles",
   // MZ 4층 블록·그림자 — mapId 한 맵의 칸만 쓴다(맵 스냅샷이 2·4층·그림자까지 담는다).
   "stamp_layer_block",
   "paint_shadow",
   "sculpt_relief",
   "design_terrain", "lay_terrain_road", "place_terrain_ramp",
+  "repair_terrain", "polish_terrain",
+  "place_terrain_house", "resize_terrain_house_roof",
   "paint_road",
+  "lay_path",
+  "fill_region",
+  "fill_region_wfc",
+  "tile_erase",
+  "furnish_outdoor_area",
+  "lay_beodeul_grass",
+  "harmonize_beodeul_daylight",
   "build_house",
   "clear_region",
   "clear_map",
   "set_map_properties",
+  "set_encounter_table",
+  "set_lighting_volume",
+  "set_scene_mood",
   "place_npc",
+  "place_chest",
+  "place_storage_chest",
+  "place_savepoint",
+  "place_trap",
+  "place_battle_blocker",
+  "place_field_enemy",
+  "place_examine_hotspots",
+  "place_search_containers",
+  "place_interactive_props",
   "upsert_event",
   "patch_event_page",
   "add_event_page",
@@ -366,6 +387,8 @@ export interface ApplyProposedProjectOptions {
    * 맵을 바꾸거나 카메라를 옮기지 않는다 — 다른 맵에서 도는 백그라운드 실행이 사용자를 끌고 다니지 않게.
    */
   readonly focus?: "follow" | "visible-only";
+  /** 드래그 선택 영역 작업의 쓰기 범위. 이 영역 안의 기존 집이 소유권 메타데이터까지 정상 철거·교체된 경우 집 보호 예외를 적용한다. */
+  readonly lockRegion?: ToolLockRegion | null;
 }
 
 export type ApplyProposedProjectResult =
@@ -489,7 +512,13 @@ export async function applyProposedProject(
     // A detached preview may predate human edits or newly accepted houses.
     // Capture the live baseline at application, before any history or store writes.
     try {
-      assertHouseProtection(captureHouseProtection(before), appliedProject, []);
+      assertHouseProtection(
+        captureHouseProtection(before),
+        appliedProject,
+        [],
+        undefined,
+        options.lockRegion ? { allowedDemolishRegion: options.lockRegion } : undefined,
+      );
     } catch (error) {
       if (!(error instanceof ToolError)) throw error;
       const issue = error.mapId ? `[${error.mapId}] ${error.message}` : error.message;

@@ -88,8 +88,8 @@ let totalMaps = 0;
 
 // 1. Steampunk Outdoor: 3 styles x 4 seeds = 12 maps
 const spStyles = [
-  { style: "street", w: 50, h: 36, png: "sp-v2-street.png" },
-  { style: "industrial", w: 52, h: 40, png: "sp-v2-industrial.png" },
+  { style: "street", w: 50, h: 38, png: "sp-v2-street.png" },
+  { style: "industrial", w: 52, h: 44, png: "sp-v2-industrial.png" },
   { style: "dock", w: 50, h: 38, png: "sp-v2-dock.png" },
 ] as const;
 

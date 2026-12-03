@@ -1,0 +1,1306 @@
+{
+  "kitId": "wizarding-world-bgen-v1",
+  "title": "마법학교·마법상점가(wizarding_world) 조립형 중·대형(L·XL) 5동 시공 건축 키트 v1",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/building-gen/palettes/fable-city.json",
+  "partsDir": "parts",
+  "assembledDir": "assembled",
+  "parts": [
+    {
+      "id": "wz_roof_slate_l",
+      "name": "마법학교 청슬레이트 3/4 우진각지붕 좌측",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 22,
+      "file": "wz_roof_slate_l.png"
+    },
+    {
+      "id": "wz_roof_slate_r",
+      "name": "마법학교 청슬레이트 3/4 우진각지붕 우측",
+      "role": "roof_right",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 22,
+      "file": "wz_roof_slate_r.png"
+    },
+    {
+      "id": "wz_roof_slate_mA",
+      "name": "마법학교 청슬레이트 지붕 중앙 A",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "wz_roof_slate_mA.png"
+    },
+    {
+      "id": "wz_roof_slate_mB",
+      "name": "마법학교 청슬레이트 지붕 중앙 B",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "wz_roof_slate_mB.png"
+    },
+    {
+      "id": "wz_gable_castle_valley_4w",
+      "name": "마법학교 청슬레이트 박공 골(^) 4w",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 2,
+      "file": "wz_gable_castle_valley_4w.png"
+    },
+    {
+      "id": "wz_gable_potions_front_4w",
+      "name": "마법약 연구동 에메랄드 장미창 박공 4w",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2,
+      "file": "wz_gable_potions_front_4w.png"
+    },
+    {
+      "id": "wz_wall_castle2f_l",
+      "name": "마법성채 마름돌 외벽 l",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "file": "wz_wall_castle2f_l.png"
+    },
+    {
+      "id": "wz_wall_castle2f_mA",
+      "name": "마법성채 마름돌 외벽 mA",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "wz_wall_castle2f_mA.png"
+    },
+    {
+      "id": "wz_wall_castle2f_mB",
+      "name": "마법성채 마름돌 외벽 mB",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "wz_wall_castle2f_mB.png"
+    },
+    {
+      "id": "wz_wall_castle2f_r",
+      "name": "마법성채 마름돌 외벽 r",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "file": "wz_wall_castle2f_r.png"
+    },
+    {
+      "id": "wz_wall_castle1f_l",
+      "name": "마법성채 이끼 화강암 1층 외벽 l",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "wz_wall_castle1f_l.png"
+    },
+    {
+      "id": "wz_wall_castle1f_m",
+      "name": "마법성채 이끼 화강암 1층 외벽 m",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "wz_wall_castle1f_m.png"
+    },
+    {
+      "id": "wz_wall_castle1f_r",
+      "name": "마법성채 이끼 화강암 1층 외벽 r",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "wz_wall_castle1f_r.png"
+    },
+    {
+      "id": "wz_band_castle_l",
+      "name": "마법성채 코니스 띠 l",
+      "role": "band_left",
+      "w": 1,
+      "h": 1,
+      "file": "wz_band_castle_l.png"
+    },
+    {
+      "id": "wz_band_castle_m",
+      "name": "마법성채 코니스 띠 m",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "file": "wz_band_castle_m.png"
+    },
+    {
+      "id": "wz_band_castle_r",
+      "name": "마법성채 코니스 띠 r",
+      "role": "band_right",
+      "w": 1,
+      "h": 1,
+      "file": "wz_band_castle_r.png"
+    },
+    {
+      "id": "wz_buttress_gothic_4h",
+      "name": "마법성채 2단 단차 고딕 석조 부벽 4h",
+      "role": "porch_column",
+      "w": 1,
+      "h": 4,
+      "minShaftPx": 58,
+      "file": "wz_buttress_gothic_4h.png"
+    },
+    {
+      "id": "wz_buttress_gothic_5h",
+      "name": "마법성채 전고 2단 단차 고딕 석조 부벽 5h",
+      "role": "porch_column",
+      "w": 1,
+      "h": 5,
+      "minShaftPx": 72,
+      "file": "wz_buttress_gothic_5h.png"
+    },
+    {
+      "id": "wz_chimney_castle_stone",
+      "name": "마법성채 쌍둥이 화강암 연통 굴뚝",
+      "role": "chimney_topdown",
+      "w": 2,
+      "h": 2,
+      "file": "wz_chimney_castle_stone.png"
+    },
+    {
+      "id": "wz_win_candle_lancet_2w",
+      "name": "마법학교 공중촛불 스테인드글라스 쌍창",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "wz_win_candle_lancet_2w.png"
+    },
+    {
+      "id": "wz_win_potions_emerald_2w",
+      "name": "마법약 연구동 에메랄드 고딕 쌍창",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "wz_win_potions_emerald_2w.png"
+    },
+    {
+      "id": "wz_portal_great_hall",
+      "name": "마법학교 대연회장 불사조 고딕 대문",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "file": "wz_portal_great_hall.png"
+    },
+    {
+      "id": "wz_stair_castle_4w",
+      "name": "마법성채 횃불 소매돌 4단 석계단",
+      "role": "terrace_stair",
+      "w": 4,
+      "h": 1,
+      "grounded": true,
+      "file": "wz_stair_castle_4w.png"
+    },
+    {
+      "id": "wz_tower_astronomy_spire",
+      "name": "마법학교 황금혼천의·망원경 원추 청슬레이트 천문탑",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "radial_34",
+      "file": "wz_tower_astronomy_spire.png"
+    },
+    {
+      "id": "wz_tower_owlery_top",
+      "name": "마법학교 흰올빼미 횃대·원추 청슬레이트 우편탑",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "radial_34",
+      "file": "wz_tower_owlery_top.png"
+    },
+    {
+      "id": "wz_tower_cylinder_lancet_4w",
+      "name": "마법학교 3/4 원통형 색유리 탑신 4w",
+      "role": "tower_shaft",
+      "w": 4,
+      "h": 2,
+      "file": "wz_tower_cylinder_lancet_4w.png"
+    },
+    {
+      "id": "wz_tower_cylinder_base_4w",
+      "name": "마법학교 3/4 원통형 타원(◡) 이끼화강암 기단 4w",
+      "role": "tower_base",
+      "w": 4,
+      "h": 2,
+      "projection": "radial_34",
+      "minEllipseSagPx": 7,
+      "minEllipseRatio": 0.25,
+      "grounded": true,
+      "file": "wz_tower_cylinder_base_4w.png"
+    },
+    {
+      "id": "wz_roof_glass_l",
+      "name": "약초온실 청록연철 유리 3/4 지붕 좌측",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 22,
+      "file": "wz_roof_glass_l.png"
+    },
+    {
+      "id": "wz_roof_glass_r",
+      "name": "약초온실 청록연철 유리 3/4 지붕 우측",
+      "role": "roof_right",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 22,
+      "file": "wz_roof_glass_r.png"
+    },
+    {
+      "id": "wz_roof_glass_mA",
+      "name": "약초온실 유리 지붕 중앙 A",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "wz_roof_glass_mA.png"
+    },
+    {
+      "id": "wz_roof_glass_mB",
+      "name": "약초온실 유리 지붕 중앙 B",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "wz_roof_glass_mB.png"
+    },
+    {
+      "id": "wz_crown_glass_dome_4w",
+      "name": "약초온실 3/4 청록연철 보타니컬 유리돔",
+      "role": "crown",
+      "w": 4,
+      "h": 3,
+      "projection": "radial_34",
+      "file": "wz_crown_glass_dome_4w.png"
+    },
+    {
+      "id": "wz_gable_glass_valley_4w",
+      "name": "약초온실 유리 박공 골(^) 4w",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 2,
+      "file": "wz_gable_glass_valley_4w.png"
+    },
+    {
+      "id": "wz_gable_glass_slope_4w",
+      "name": "약초온실 유리 박공 사면 4w",
+      "role": "gable_slope",
+      "w": 4,
+      "h": 1,
+      "file": "wz_gable_glass_slope_4w.png"
+    },
+    {
+      "id": "wz_gable_glass_front_4w",
+      "name": "약초온실 연철장식 유리 박공 정면 4w",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2,
+      "file": "wz_gable_glass_front_4w.png"
+    },
+    {
+      "id": "wz_wall_glasshouse_m",
+      "name": "약초온실 이끼석축 유리벽 중앙",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "wz_wall_glasshouse_m.png"
+    },
+    {
+      "id": "wz_bay_glasshouse_wing_4w",
+      "name": "약초온실 맨드레이크 화분 진열 익랑 4w",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "wz_bay_glasshouse_wing_4w.png"
+    },
+    {
+      "id": "wz_portal_herbology_conservatory",
+      "name": "약초온실 중앙 팜하우스 유리 아치문",
+      "role": "portal",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "wz_portal_herbology_conservatory.png"
+    },
+    {
+      "id": "wz_prop_mandrake_bed_2w",
+      "name": "약초온실 중정 맨드레이크 석조 화단",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "grounded": true,
+      "file": "wz_prop_mandrake_bed_2w.png"
+    },
+    {
+      "id": "wz_piloti_glass_cloister_2w",
+      "name": "약초온실 남측 청록연철 개방 회랑 2w",
+      "role": "piloti_bay",
+      "w": 2,
+      "h": 2,
+      "grounded": true,
+      "file": "wz_piloti_glass_cloister_2w.png"
+    },
+    {
+      "id": "wz_gate_iron_conservatory_2w",
+      "name": "약초온실 황금잎 연철 박공 아치 정문",
+      "role": "arcade_bay",
+      "w": 2,
+      "h": 3,
+      "grounded": true,
+      "file": "wz_gate_iron_conservatory_2w.png"
+    },
+    {
+      "id": "wz_roof_tudor_l",
+      "name": "마법상점가 자주빛 기와 3/4 지붕 좌측",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 22,
+      "file": "wz_roof_tudor_l.png"
+    },
+    {
+      "id": "wz_roof_tudor_r",
+      "name": "마법상점가 자주빛 기와 3/4 지붕 우측",
+      "role": "roof_right",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 22,
+      "file": "wz_roof_tudor_r.png"
+    },
+    {
+      "id": "wz_roof_tudor_mA",
+      "name": "마법상점가 자주빛 기와 지붕 중앙 A",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "wz_roof_tudor_mA.png"
+    },
+    {
+      "id": "wz_roof_tudor_mB",
+      "name": "마법상점가 자주빛 기와 지붕 중앙 B",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "wz_roof_tudor_mB.png"
+    },
+    {
+      "id": "wz_chimney_crooked_brick",
+      "name": "마법상점가 삐뚤빼뚤 적벽돌 쌍굴뚝",
+      "role": "chimney_topdown",
+      "w": 2,
+      "h": 2,
+      "file": "wz_chimney_crooked_brick.png"
+    },
+    {
+      "id": "wz_gable_tudor_valley_4w",
+      "name": "마법상점가 자주빛 박공 골(^) 4w",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 2,
+      "file": "wz_gable_tudor_valley_4w.png"
+    },
+    {
+      "id": "wz_gable_tudor_front_4w",
+      "name": "마법상점가 튜더 반목조 별빛 박공 4w",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2,
+      "file": "wz_gable_tudor_front_4w.png"
+    },
+    {
+      "id": "wz_wall_tudor2f_l",
+      "name": "마법상점가 튜더 반목조 2층벽 l",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "file": "wz_wall_tudor2f_l.png"
+    },
+    {
+      "id": "wz_wall_tudor2f_mA",
+      "name": "마법상점가 튜더 반목조 2층벽 mA",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "wz_wall_tudor2f_mA.png"
+    },
+    {
+      "id": "wz_wall_tudor2f_mB",
+      "name": "마법상점가 튜더 반목조 2층벽 mB",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "wz_wall_tudor2f_mB.png"
+    },
+    {
+      "id": "wz_wall_tudor2f_r",
+      "name": "마법상점가 튜더 반목조 2층벽 r",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "file": "wz_wall_tudor2f_r.png"
+    },
+    {
+      "id": "wz_win_tudor_oriel_2w",
+      "name": "마법상점가 다이아몬드 납유리 돌출창",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "wz_win_tudor_oriel_2w.png"
+    },
+    {
+      "id": "wz_arcade_wand_shop_4w",
+      "name": "마법상점가 지팡이 쇼윈도 기둥 아케이드",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "wz_arcade_wand_shop_4w.png"
+    },
+    {
+      "id": "wz_arcade_spellbook_shop_4w",
+      "name": "마법상점가 마도서·가마솥 기둥 아케이드",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "wz_arcade_spellbook_shop_4w.png"
+    },
+    {
+      "id": "wz_portal_diagon_owl_arch",
+      "name": "마법상점가 흰올빼미 현판 튜더 대아치문",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "wz_portal_diagon_owl_arch.png"
+    },
+    {
+      "id": "wz_portal_dorm_clock_arch",
+      "name": "기숙사 성채 문장 고딕 대문",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "wz_portal_dorm_clock_arch.png"
+    },
+    {
+      "id": "wz_skybridge_wooden_covered",
+      "name": "기숙사·부엉이탑 2층 목조 지붕 구름다리",
+      "role": "skybridge",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "wz_skybridge_wooden_covered.png"
+    },
+    {
+      "id": "wz_tower_bridge_abutment_1w",
+      "name": "원통탑 구름다리 석조 결합부",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 3,
+      "grounded": true,
+      "file": "wz_tower_bridge_abutment_1w.png"
+    },
+    {
+      "id": "wz_portal_potions_hall",
+      "name": "마법약 연구동 에메랄드 가마솥 고딕문",
+      "role": "portal",
+      "w": 4,
+      "h": 2,
+      "file": "wz_portal_potions_hall.png"
+    },
+    {
+      "id": "wz_terrace_boathouse_watergate_4w",
+      "name": "호숫가 이끼화강암 보트하우스 고딕 수문축대",
+      "role": "wall_fence",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "wz_terrace_boathouse_watergate_4w.png"
+    },
+    {
+      "id": "wz_terrace_potions_grand_stair_6w",
+      "name": "호숫가 성벽단 에메랄드 횃불 광폭 대계단",
+      "role": "terrace_stair",
+      "w": 6,
+      "h": 2,
+      "grounded": true,
+      "file": "wz_terrace_potions_grand_stair_6w.png"
+    }
+  ],
+  "compounds": [
+    {
+      "id": "wz-bgen-astronomy-great-hall",
+      "name": "마법학교 대연회장·천문탑 성채",
+      "topology": "asymmetric_tower_l",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 12,
+      "door": {
+        "dx": 6,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 8,
+        "dy": 8,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "대연회장·천문탑",
+        "en": "GREAT HALL",
+        "ja": "大広間・天文塔",
+        "zh": "大礼堂·天文塔"
+      },
+      "description": "공중 촛불이 빛나는 고딕 스테인드글라스 대연회장 우측으로 황금 혼천의와 황동 망원경이 달린 6층 원추 청슬레이트 천문탑이 남향 돌출한 마법학교 본관 성채.",
+      "tags": [
+        "wizarding",
+        "academy",
+        "great-hall",
+        "astronomy-tower",
+        "castle"
+      ],
+      "stamps": [
+        {
+          "part": "wz_chimney_castle_stone",
+          "x": 1,
+          "y": 1
+        },
+        {
+          "part": "wz_chimney_castle_stone",
+          "x": 9,
+          "y": 1
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 13,
+          "left": "wz_roof_slate_l",
+          "mids": [
+            "wz_roof_slate_mA",
+            "wz_roof_slate_mB"
+          ],
+          "right": "wz_roof_slate_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 13,
+          "left": "wz_wall_castle2f_l",
+          "mids": [
+            "wz_wall_castle2f_mA",
+            "wz_wall_castle2f_mB"
+          ],
+          "right": "wz_wall_castle2f_mA"
+        },
+        {
+          "part": "wz_win_candle_lancet_2w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "wz_win_candle_lancet_2w",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "wz_win_candle_lancet_2w",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "wz_win_candle_lancet_2w",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 7,
+          "w": 13,
+          "left": "wz_band_castle_l",
+          "mids": [
+            "wz_band_castle_m"
+          ],
+          "right": "wz_band_castle_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 13,
+          "left": "wz_wall_castle1f_l",
+          "mids": [
+            "wz_wall_castle1f_m"
+          ],
+          "right": "wz_wall_castle1f_m"
+        },
+        {
+          "part": "wz_win_candle_lancet_2w",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "wz_win_candle_lancet_2w",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "wz_buttress_gothic_5h",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "wz_buttress_gothic_5h",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "wz_portal_great_hall",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "wz_stair_castle_4w",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "wz_tower_cylinder_base_4w",
+          "x": 12,
+          "y": 10
+        },
+        {
+          "part": "wz_tower_cylinder_lancet_4w",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "wz_tower_cylinder_lancet_4w",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "wz_tower_cylinder_lancet_4w",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "wz_tower_astronomy_spire",
+          "x": 12,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "wz-bgen-herbology-glass-cloister",
+      "name": "약초학 마법 유리온실 정원",
+      "topology": "cloister_quad",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 6,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 7,
+        "dy": 8,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "약초학 온실",
+        "en": "HERBOLOGY",
+        "ja": "薬草学温室",
+        "zh": "草药学温室"
+      },
+      "passableCells": [
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "description": "보타니컬 유리돔 본관과 동·서 맨드레이크 온실 익랑, 남측 청록 연철 박공 아치 정문이 석조 약초 화단 중정을 ㅁ자로 감싸는 마법 약초학 온실.",
+      "tags": [
+        "wizarding",
+        "academy",
+        "herbology",
+        "greenhouse",
+        "cloister"
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 14,
+          "left": "wz_roof_glass_l",
+          "mids": [
+            "wz_roof_glass_mA",
+            "wz_roof_glass_mB"
+          ],
+          "right": "wz_roof_glass_r"
+        },
+        {
+          "part": "wz_crown_glass_dome_4w",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 14,
+          "left": "wz_wall_glasshouse_m",
+          "mids": [
+            "wz_wall_glasshouse_m"
+          ],
+          "right": "wz_wall_glasshouse_m"
+        },
+        {
+          "part": "wz_portal_herbology_conservatory",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "macro": "gable_wing",
+          "x": 0,
+          "y": 2,
+          "valley": "wz_gable_glass_valley_4w",
+          "slope": "wz_gable_glass_slope_4w",
+          "slopeRows": 2,
+          "front": "wz_gable_glass_front_4w"
+        },
+        {
+          "part": "wz_bay_glasshouse_wing_4w",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "macro": "gable_wing",
+          "x": 10,
+          "y": 2,
+          "valley": "wz_gable_glass_valley_4w",
+          "slope": "wz_gable_glass_slope_4w",
+          "slopeRows": 2,
+          "front": "wz_gable_glass_front_4w"
+        },
+        {
+          "part": "wz_bay_glasshouse_wing_4w",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "wz_prop_mandrake_bed_2w",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "wz_prop_mandrake_bed_2w",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "wz_piloti_glass_cloister_2w",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "wz_piloti_glass_cloister_2w",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "wz_gate_iron_conservatory_2w",
+          "x": 6,
+          "y": 7
+        }
+      ]
+    },
+    {
+      "id": "wz-bgen-diagon-spellbook-arcade",
+      "name": "마법 상점가 지팡이·마도서 아케이드",
+      "topology": "arcade_hall",
+      "tier": "large",
+      "w": 14,
+      "h": 9,
+      "door": {
+        "dx": 6,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 8,
+        "dy": 7,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "마도서·지팡이 상가",
+        "en": "SPELL ARCADE",
+        "ja": "魔導書・杖街",
+        "zh": "魔杖魔法书廊"
+      },
+      "description": "삐뚤빼뚤 적벽돌 굴뚝과 매력적인 튜더 반목조 2층 아래로 좌측 지팡이 상점과 우측 마도서·가마솥 쇼윈도 기둥 아케이드가 열리고 흰올빼미 현판 중앙 박공문이 돌출한 마법 상점가.",
+      "tags": [
+        "wizarding",
+        "diagon",
+        "wand-shop",
+        "spellbook",
+        "arcade"
+      ],
+      "stamps": [
+        {
+          "part": "wz_chimney_crooked_brick",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "wz_chimney_crooked_brick",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 14,
+          "left": "wz_roof_tudor_l",
+          "mids": [
+            "wz_roof_tudor_mA",
+            "wz_roof_tudor_mB"
+          ],
+          "right": "wz_roof_tudor_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 14,
+          "left": "wz_wall_tudor2f_l",
+          "mids": [
+            "wz_wall_tudor2f_mA",
+            "wz_wall_tudor2f_mB"
+          ],
+          "right": "wz_wall_tudor2f_r"
+        },
+        {
+          "part": "wz_win_tudor_oriel_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "wz_win_tudor_oriel_2w",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "wz_wall_castle1f_l",
+          "mids": [
+            "wz_wall_castle1f_m"
+          ],
+          "right": "wz_wall_castle1f_r"
+        },
+        {
+          "part": "wz_arcade_wand_shop_4w",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "wz_arcade_spellbook_shop_4w",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "macro": "gable_wing",
+          "x": 5,
+          "y": 2,
+          "valley": "wz_gable_tudor_valley_4w",
+          "slopeRows": 0,
+          "front": "wz_gable_tudor_front_4w"
+        },
+        {
+          "part": "wz_portal_diagon_owl_arch",
+          "x": 5,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "wz-bgen-owlery-dorm-skybridge",
+      "name": "기숙사 탑·부엉이 우편탑 구름다리",
+      "topology": "skybridge_twin",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 2,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 7,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "기숙사·부엉이탑",
+        "en": "OWLERY BRIDGE",
+        "ja": "寮塔・梟郵便塔",
+        "zh": "宿舍·猫头鹰塔"
+      },
+      "passableCells": [
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "description": "좌측 기숙사 성채와 우측 원통형 흰올빼미 우편탑 사이를 1층 시계 중정 관통 통로와 2층 X트러스 목조 지붕 구름다리로 연결한 마법학교 쌍둥이 동.",
+      "tags": [
+        "wizarding",
+        "dormitory",
+        "owlery",
+        "skybridge",
+        "castle"
+      ],
+      "stamps": [
+        {
+          "part": "wz_chimney_castle_stone",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "wz_roof_slate_l",
+          "mids": [
+            "wz_roof_slate_mA",
+            "wz_roof_slate_mB"
+          ],
+          "right": "wz_roof_slate_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "wz_wall_castle2f_l",
+          "mids": [
+            "wz_wall_castle2f_mA",
+            "wz_wall_castle2f_mB"
+          ],
+          "right": "wz_wall_castle2f_r"
+        },
+        {
+          "part": "wz_win_candle_lancet_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "wz_win_candle_lancet_2w",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "wz_band_castle_l",
+          "mids": [
+            "wz_band_castle_m"
+          ],
+          "right": "wz_band_castle_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 6,
+          "left": "wz_wall_castle1f_l",
+          "mids": [
+            "wz_wall_castle1f_m"
+          ],
+          "right": "wz_wall_castle1f_m"
+        },
+        {
+          "part": "wz_portal_dorm_clock_arch",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "wz_skybridge_wooden_covered",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "wz_tower_bridge_abutment_1w",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "wz_tower_cylinder_base_4w",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "wz_tower_cylinder_lancet_4w",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "wz_tower_cylinder_lancet_4w",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "wz_tower_owlery_top",
+          "x": 10,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "wz-bgen-potions-boathouse-terrace",
+      "name": "호숫가 지하감옥·보트하우스 성벽단",
+      "topology": "terrace_acropolis",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 6,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 8,
+        "dy": 6,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "마법약·보트하우스",
+        "en": "POTIONS KEEP",
+        "ja": "魔法薬・艇庫壇",
+        "zh": "魔药地窖·船屋"
+      },
+      "description": "나룻배가 정박한 고딕 수문 아치와 이끼 낀 화강암 호숫가 성벽 축대·광폭 에메랄드 횃불 대계단 위에 에메랄드 장미창 마법약 연구동이 솟은 성벽단.",
+      "tags": [
+        "wizarding",
+        "potions",
+        "boathouse",
+        "dungeon",
+        "terrace"
+      ],
+      "stamps": [
+        {
+          "part": "wz_chimney_castle_stone",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "wz_chimney_castle_stone",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 14,
+          "left": "wz_roof_slate_l",
+          "mids": [
+            "wz_roof_slate_mA",
+            "wz_roof_slate_mB"
+          ],
+          "right": "wz_roof_slate_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 14,
+          "left": "wz_wall_castle2f_l",
+          "mids": [
+            "wz_wall_castle2f_mA",
+            "wz_wall_castle2f_mB"
+          ],
+          "right": "wz_wall_castle2f_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "wz_wall_castle1f_l",
+          "mids": [
+            "wz_wall_castle1f_m"
+          ],
+          "right": "wz_wall_castle1f_r"
+        },
+        {
+          "part": "wz_win_potions_emerald_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "wz_win_potions_emerald_2w",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "wz_win_potions_emerald_2w",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "wz_win_potions_emerald_2w",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "macro": "gable_wing",
+          "x": 5,
+          "y": 2,
+          "valley": "wz_gable_castle_valley_4w",
+          "slopeRows": 0,
+          "front": "wz_gable_potions_front_4w"
+        },
+        {
+          "part": "wz_portal_potions_hall",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "wz_terrace_boathouse_watergate_4w",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "wz_terrace_potions_grand_stair_6w",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "wz_terrace_boathouse_watergate_4w",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "wz_buttress_gothic_4h",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "wz_buttress_gothic_4h",
+          "x": 9,
+          "y": 4
+        }
+      ]
+    }
+  ]
+}

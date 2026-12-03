@@ -1,11 +1,22 @@
 #!/usr/bin/env python3
-"""Wave 1 Korean Regional Cities — Worker G: VQA Korean Side-View Parked Vehicles (5 sprites).
+"""Wave 1 Korean Regional Cities — Worker G: Unified 3/4 Top-Down Korean Parked Vehicles (5 sprites).
 
 Pure 1-pass pixel-sculpted generator locked to `fable-city.json` (`pv=0`, `av=0`,
-`pure_black=0`, `warmY <= 1.0%`, `yellow_bias <= 0.0`), matching the exact scale,
-`y=26..30` 2-step `asphalt` shadow baseline, wheel arches, multi-spoke alloy rims,
-interior headrests, diagonal sky reflections, and 3/4 foreshortened roof/hood top
-planes of `mc-prop-kr-intercity-bus-r` and `ogv2-urban-std-v2` passenger cars.
+`pure_black=0`, `warmY <= 1.0%`, `yellow_bias <= 0.0`), projecting horizontal vehicles
+from the exact same 3/4 overhead camera as `wh_vqa_vehicles_nose.py` and
+`wm_unified_buses_4dir.py`:
+  - Cars (`64x32`, `4x2`):
+      * `y=3..10` (`8px` tall): Broad 3/4 roof top plane (`kuro[0]` far contour, far & near
+        cant-rail trims, panoramic dark vision glass on `ev-silver-r`, executive tinted
+        sunroof on `sedan-silver-l`, two-tone roof rails + crossbars on `hatch-cobalt-r`).
+      * `y=4..15` / `y=10..15`: True orthographic 3/4 sloped front windshield & rear glass
+        parallelograms + `5px` 3/4 hood top plane & trunk deck top plane (lit 1 step brighter
+        than vertical side door panels).
+      * `y=16..25`: Sculpted vertical side doors, B/C pillars, beltline crease, lamps & arches.
+      * `y=22..30`: `8x8` multi-spoke alloy wheels (`y=22..29`) + 2-step `asphalt` shadow.
+  - SUV / MPV (`80x32`, `5x2`):
+      * `y=2..10` (`9px` tall): Commanding 3/4 roof top plane (raised silver roof rails +
+        twin-pane panoramic sunroof on `suv-white-r`; sleek 3-rib stamped roof on `van-silver-l`).
 
 Outputs (5 pieces -> `tiledata/modern-city/ogv2-kr-regional-w1/pieces/`):
   1. `mc-prop-kr-ev-silver-r.png`    (64x32, 4x2, min_colors=28, IONIQ 5 / EV6 crossover R)
@@ -30,7 +41,7 @@ from common import Canvas, PB, RGBA, SpriteReport, color_temp_stats, save_and_ve
 
 
 # ===========================================================================
-# Shared Primitives: 2-Step Asphalt Shadow, Multi-Spoke Wheels, Tinted Glass
+# Shared Primitives: 2-Step Asphalt Shadow, 8x8 Multi-Spoke Wheels, Glass
 # ===========================================================================
 
 def draw_ground_shadow(cv: Canvas, x0: int, x1: int) -> None:
@@ -53,7 +64,6 @@ def draw_alloy_wheel_8px(
 ) -> None:
     """Sculpted wheel arch + 8x8 tire (y=22..29) + 4x4 multi-spoke alloy rim."""
     if arch_mode == "suv_clad":
-        # Squared muscular dark-cladded SUV wheel arch (Palisade / Sorento)
         cv.hline(cx - 4, cx + 5, 19, PB.c("asphalt", 2))
         cv.hline(cx - 5, cx + 6, 20, PB.c("asphalt", 1))
         cv.hline(cx - 4, cx + 5, 21, PB.c("kuro", 0))
@@ -66,7 +76,6 @@ def draw_alloy_wheel_8px(
             cv.set(cx + 5, wy, PB.c("kuro", 0))
             cv.set(cx + 6, wy, PB.c("asphalt", 0))
     elif arch_mode == "ev_aero":
-        # Precision silver-ribbed geometric EV crossover arch (IONIQ 5)
         cv.hline(cx - 3, cx + 4, 20, PB.c("steel", 5))
         cv.set(cx - 4, 21, PB.c("steel", 4))
         cv.set(cx + 5, 21, PB.c("steel", 3))
@@ -76,8 +85,17 @@ def draw_alloy_wheel_8px(
             cv.set(cx - 4, wy, PB.c("kuro", 0))
             cv.set(cx + 5, wy, PB.c("kuro", 0))
             cv.set(cx + 6, wy, PB.c("kuro", 1) if wy >= 24 else PB.c("steel", 2))
+    elif arch_mode == "kei_clad":
+        cv.hline(cx - 3, cx + 4, 20, PB.c("asphalt", 2))
+        cv.set(cx - 4, 21, PB.c("asphalt", 1))
+        cv.set(cx + 5, 21, PB.c("asphalt", 0))
+        cv.hline(cx - 3, cx + 4, 21, PB.c("kuro", 0))
+        for wy in range(22, 26):
+            cv.set(cx - 5, wy, PB.c("asphalt", 1) if wy <= 23 else PB.c("kuro", 0))
+            cv.set(cx - 4, wy, PB.c("kuro", 0))
+            cv.set(cx + 5, wy, PB.c("kuro", 0))
+            cv.set(cx + 6, wy, PB.c("asphalt", 0))
     else:
-        # Clean flared metallic fender lip (Sedan / MPV)
         cv.hline(cx - 3, cx + 4, 20, PB.c("steel", 5))
         cv.set(cx - 4, 21, PB.c("kawara", 4))
         cv.set(cx + 5, 21, PB.c("kawara", 3))
@@ -86,7 +104,7 @@ def draw_alloy_wheel_8px(
             cv.set(cx - 4, wy, PB.c("kuro", 0))
             cv.set(cx + 5, wy, PB.c("kuro", 0))
 
-    # 8x8 rounded tire silhouette (widths 4, 6, 8, 8, 8, 8, 6, 4 across y=22..29)
+    # 8x8 rounded tire silhouette (y=22..29)
     spans = {
         22: (cx - 1, cx + 2),
         23: (cx - 2, cx + 3),
@@ -110,7 +128,6 @@ def draw_alloy_wheel_8px(
 
     # 4x4 sculpted alloy rim (x=cx-1..cx+2, y=24..27)
     if style == "ev_parametric":
-        # Geometric diamond-cut pixel aero rim
         rim = [
             (PB.c("white", 6), PB.c("steel", 5), PB.c("white", 5), PB.c("steel", 4)),
             (PB.c("steel", 5), PB.c("kuro", 1), PB.c("steel", 6), PB.c("kuro", 2)),
@@ -118,15 +135,20 @@ def draw_alloy_wheel_8px(
             (PB.c("steel", 4), PB.c("kuro", 2), PB.c("steel", 5), PB.c("steel", 3)),
         ]
     elif style == "suv_bold":
-        # Muscular 5-twin-spoke flagship SUV alloy rim
         rim = [
             (PB.c("white", 6), PB.c("steel", 5), PB.c("steel", 6), PB.c("steel", 4)),
             (PB.c("steel", 6), PB.c("kuro", 2), PB.c("white", 6), PB.c("steel", 3)),
             (PB.c("steel", 5), PB.c("steel", 6), PB.c("kuro", 1), PB.c("steel", 4)),
             (PB.c("steel", 3), PB.c("steel", 4), PB.c("steel", 5), PB.c("steel", 2)),
         ]
+    elif style == "kei_sport":
+        rim = [
+            (PB.c("white", 6), PB.c("steel", 4), PB.c("white", 5), PB.c("steel", 3)),
+            (PB.c("steel", 5), PB.c("kuro", 1), PB.c("steel", 6), PB.c("kuro", 2)),
+            (PB.c("kuro", 2), PB.c("steel", 6), PB.c("kuro", 1), PB.c("steel", 4)),
+            (PB.c("steel", 4), PB.c("steel", 3), PB.c("steel", 5), PB.c("steel", 2)),
+        ]
     else:
-        # Multi-spoke executive turbine alloy rim
         rim = [
             (PB.c("steel", 6), PB.c("white", 6), PB.c("steel", 5), PB.c("steel", 4)),
             (PB.c("white", 5), PB.c("kuro", 2), PB.c("steel", 6), PB.c("steel", 3)),
@@ -137,46 +159,6 @@ def draw_alloy_wheel_8px(
     for dy, row in enumerate(rim):
         for dx, col in enumerate(row):
             cv.set(cx - 1 + dx, 24 + dy, col)
-
-
-def draw_compact_wheel_7px(cv: Canvas, cx: int) -> None:
-    """Compact 8x7 urban kei-car wheel (y=23..29) + dark crossover arch + 4x3 sporty rim."""
-    # Dark crossover fender arch molding (Casper / Ray urban style)
-    cv.hline(cx - 3, cx + 4, 21, PB.c("asphalt", 1))
-    cv.hline(cx - 3, cx + 4, 22, PB.c("kuro", 0))
-    cv.set(cx - 4, 22, PB.c("asphalt", 0))
-    cv.set(cx + 5, 22, PB.c("asphalt", 0))
-    for wy in range(23, 26):
-        cv.set(cx - 4, wy, PB.c("kuro", 0))
-        cv.set(cx + 5, wy, PB.c("kuro", 0))
-
-    spans = {
-        23: (cx - 1, cx + 2),
-        24: (cx - 2, cx + 3),
-        25: (cx - 3, cx + 4),
-        26: (cx - 3, cx + 4),
-        27: (cx - 3, cx + 4),
-        28: (cx - 2, cx + 3),
-        29: (cx - 1, cx + 2),
-    }
-    for wy, (lx, rx) in spans.items():
-        for wx in range(lx, rx + 1):
-            if wy <= 24 and wx <= cx + 1:
-                cv.set(wx, wy, PB.c("kuro", 2))
-            elif wy >= 28 or wx == lx or wx == rx:
-                cv.set(wx, wy, PB.c("kuro", 0))
-            else:
-                cv.set(wx, wy, PB.c("kuro", 1))
-
-    # Crisp 4x3 4-spoke silver alloy kei hub (x=cx-1..cx+2, y=25..27)
-    rim = [
-        (PB.c("white", 6), PB.c("steel", 5), PB.c("white", 5), PB.c("steel", 4)),
-        (PB.c("steel", 5), PB.c("kuro", 1), PB.c("steel", 6), PB.c("kuro", 2)),
-        (PB.c("steel", 4), PB.c("steel", 5), PB.c("steel", 4), PB.c("steel", 3)),
-    ]
-    for dy, row in enumerate(rim):
-        for dx, col in enumerate(row):
-            cv.set(cx - 1 + dx, 25 + dy, col)
 
 
 def paint_cabin_window(
@@ -204,7 +186,6 @@ def paint_cabin_window(
             else:
                 col = PB.c("glass", 1 if wy == y0 + 1 else 0)
 
-            # Interior seat headrest silhouette inside cabin
             for hx in headrest_xs:
                 if hx <= wx <= hx + 1:
                     if wy == y1 - 2:
@@ -212,7 +193,6 @@ def paint_cabin_window(
                     elif wy == y1 - 1:
                         col = hbody
 
-            # Crisp diagonal sky reflection streaks across outer glass
             rel = (wx - gleam_x) + dy
             if rel in (0, 1):
                 col = PB.c("glass", 6 if (rel == 0 and wy <= y0 + 2) else 5)
@@ -232,176 +212,188 @@ def gen_ev_silver_r() -> Canvas:
     cv = Canvas(64, 32)
     draw_ground_shadow(cv, 3, 60)
 
-    # 1. 3/4 Fastback Liquid-Silver Roof + Panoramic Dark Glass Sunroof (y=4..9, x=9..43)
-    cv.set(14, 4, PB.c("kuro", 2))                  # Shark-fin GPS antenna
-    cv.hline(13, 15, 5, PB.c("kawara", 4))
-    cv.hline(12, 40, 5, PB.c("kawara", 2))          # Far roof contour
-    cv.hline(10, 41, 6, PB.c("coolwhite", 5))       # Sunlit metallic silver crown
-    cv.hline(10, 42, 7, PB.c("kawara", 6))
-    cv.hline(9, 43, 8, PB.c("steel", 5))
-    # Rear aerodynamic twin-slot roof spoiler wing + LED stop lamp (x=8..11, y=5..7)
-    cv.hline(9, 11, 5, PB.c("coolwhite", 5))
-    cv.hline(8, 10, 6, PB.c("kawara", 5))
-    cv.set(8, 6, PB.c("red", 5))
-    cv.set(8, 7, PB.c("kuro", 1))
+    # 1. 8px 3/4 Liquid-Silver Roof Top Plane + Seamless Panoramic Vision Glass Roof (y=3..10, x=9..41)
+    cv.hline(11, 39, 3, PB.c("kuro", 0))               # Far-north roof contour
+    cv.hline(10, 40, 4, PB.c("white", 6))              # Far liquid-silver cant-rail (sunlit NW)
+    cv.set(10, 4, PB.c("coolwhite", 4))
+    cv.set(40, 4, PB.c("coolwhite", 4))
+    for wy in range(5, 9):
+        cv.hline(9, 41, wy, PB.c("coolwhite", 5 if wy <= 6 else 4))
+        cv.set(9, wy, PB.c("kawara", 4))
+    cv.hline(9, 41, 9, PB.c("coolwhite", 5))           # Near liquid-silver cant-rail
+    cv.hline(10, 41, 10, PB.c("white", 6))             # Crisp near cant-rail specular lip
 
-    # Wide seamless dark panoramic glass roof inset on 3/4 plane (x=15..38, y=6..8)
-    cv.rect(15, 6, 38, 8, PB.c("kuro", 0))
-    cv.rect(16, 7, 37, 8, PB.c("glass", 0))
-    cv.hline(17, 36, 6, PB.c("glass", 1))
-    cv.hline(19, 24, 7, PB.c("glass", 4))
-    cv.hline(18, 22, 8, PB.c("glass", 3))
-    cv.hline(30, 34, 7, PB.c("glass", 3))
-    # Near cant-rail bright liquid-silver specular lip
-    cv.hline(9, 44, 9, PB.c("white", 6))
-    cv.set(8, 9, PB.c("kawara", 3))
+    # Rear aerodynamic twin-slot roof spoiler + high-mount red stop bar across 3/4 roof (x=8..11, y=4..9)
+    cv.vline(8, 5, 9, PB.c("kuro", 0))
+    cv.vline(9, 4, 9, PB.c("coolwhite", 5))
+    cv.vline(8, 6, 8, PB.c("red", 5))                  # High-mount LED brake strip
+    cv.set(10, 5, PB.c("kuro", 1))                     # Aero spoiler slot
+    cv.set(10, 8, PB.c("kuro", 1))
 
-    # 2. Sleek Fastback Raked C-Pillar, Blackout Greenhouse & Aero Windshield (y=10..15)
-    for wy in range(10, 16):
-        dy = wy - 10
-        lx = 8 - ((dy + 1) // 2)                    # Smooth fastback rake x=8 -> 5
-        rx = 44 + ((dy + 1) // 2)
-        cv.hline(lx + 1, rx, wy, PB.c("kawara", 6 if wy <= 12 else 5))
-        # Fastback rear glass peek along left slope
-        cv.set(lx, wy, PB.c("kawara", 1))
-        cv.set(lx + 1, wy, PB.c("glass", 2 if wy <= 12 else 1))
-        # Angled liquid-silver C-pillar blade
-        cv.hline(lx + 2, lx + 4, wy, PB.c("coolwhite", 4 if wy <= 12 else 3))
+    # Seamless dark panoramic vision/solar glass roof inset on 3/4 plane (x=13..39, y=5..8 — matches ev-silver-nose!)
+    cv.frame(13, 5, 39, 8, PB.c("ink", 0))
+    for wy in range(6, 8):
+        for wx in range(14, 39):
+            if wx == 26:
+                col = PB.c("kuro", 0)                  # Center solar roof division seam
+            else:
+                diag = (wx - 16) + (wy - 6) * 2
+                if diag in (3, 4, 14, 15):
+                    col = PB.c("glass", 4 if diag in (3, 14) else 3)
+                elif diag in (5, 16):
+                    col = PB.c("tile", 3)
+                else:
+                    col = PB.c("glass", 1 if wy == 6 else 0)
+            cv.set(wx, wy, col)
+    # Sleek silver shark-fin GPS antenna on rear vision roof (x=14..16, y=5..6)
+    cv.hline(14, 15, 5, PB.c("white", 6))
+    cv.hline(14, 16, 6, PB.c("steel", 4))
 
-    # Raked front 3/4 windshield on right (x=41..49, y=6..15)
-    for wy in range(6, 16):
-        dy = wy - 6
-        fx0 = 40 + (dy // 2)
-        fx1 = 43 + (dy * 2 // 3)
-        for wx in range(fx0, fx1 + 1):
-            rel = (wx - fx0) + (dy % 3)
-            cv.set(wx, wy, PB.c("glass", 6 if (wx == fx0 + 1 and wy <= 11) else (4 if rel == 2 else 2)))
-        cv.set(fx1 + 1, wy, PB.c("kuro", 0))
+    # 2. Orthographic 3/4 Raked Front Windshield (x=40..48, y=4..15) & Fastback Rear Glass (x=5..11, y=4..14)
+    for wy in range(4, 15):
+        dy = wy - 4
+        # Front 3/4 windshield parallelogram sloping from roof (40, 4..10) to cowl (47, 10..14)
+        wx0 = 40 if wy <= 9 else 41 + (wy - 10)
+        wx1 = min(47, 41 + (dy * 2) // 3)
+        cv.set(wx0, wy, PB.c("coolwhite", 5) if wy >= 10 else PB.c("ink", 0))  # Near A-pillar blade
+        for wx in range(wx0 + 1, wx1 + 1):
+            rel = (wx - 41) + (dy // 2)
+            if rel in (2, 3):
+                col = PB.c("glass", 6 if rel == 2 else 5)
+            elif rel == 4:
+                col = PB.c("glass", 4)
+            elif wx == wx1 and wy >= 10:
+                col = PB.c("ink", 0)                   # Wiper cowl seam
+            else:
+                col = PB.c("glass", 2 if wy <= 9 else 1)
+            cv.set(wx, wy, col)
+        cv.set(wx1 + 1, wy, PB.c("kuro", 0))           # Far A-pillar contour
 
-    # Flush blacked-out side window band (x=12..44, y=10..15)
-    cv.rect(12, 10, 44, 15, PB.c("kuro", 0))
-    # Rising EV6/IONIQ5 rear quarter glass kick-up
-    cv.set(12, 14, PB.c("kawara", 5))
-    cv.set(12, 15, PB.c("coolwhite", 4))
-    cv.set(13, 15, PB.c("kawara", 5))
-    cv.set(13, 12, PB.c("glass", 2))
-    cv.set(13, 13, PB.c("glass", 1))
-    cv.set(14, 12, PB.c("glass", 3))
-    cv.set(14, 13, PB.c("glass", 1))
-    cv.set(14, 14, PB.c("navy", 0))
+    # Fastback 3/4 sloped rear hatchback glass (x=5..10, y=5..13) + silver C-pillar blade
+    for wy in range(5, 14):
+        dy = wy - 5
+        lx = max(5, 8 - dy // 2)
+        rx = 9 if wy <= 9 else 10 + (wy - 10) // 2
+        cv.set(lx, wy, PB.c("kuro", 0))
+        for wx in range(lx + 1, rx + 1):
+            cv.set(wx, wy, PB.c("glass", 4 if (wx + wy) % 5 == 0 else (2 if wy <= 9 else 1)))
+        # Wide angled IONIQ 5 silver C-pillar blade
+        cv.hline(rx + 1, rx + 3, wy, PB.c("coolwhite", 5 if wy <= 10 else 4))
 
+    # Side blackout cabin greenhouse (x=13..44, y=11..15)
+    for wy in range(11, 15):
+        cv.hline(13, 41 + (wy - 11), wy, PB.c("kuro", 0))
     paint_cabin_window(
-        cv, 16, 11, 28, 14,
-        gleam_x=19,
-        headrest_xs=(20,),
+        cv, 15, 11, 27, 14,
+        gleam_x=18,
+        headrest_xs=(19,),
         headrest_top=PB.c("coolwhite", 4),
         headrest_body=PB.c("kawara", 3),
     )
     paint_cabin_window(
-        cv, 31, 11, 43, 14,
-        gleam_x=34,
+        cv, 30, 11, 41, 14,
+        gleam_x=33,
         headrest_xs=(34,),
         headrest_top=PB.c("coolwhite", 4),
         headrest_body=PB.c("kawara", 3),
     )
-    cv.hline(14, 44, 15, PB.c("steel", 5))
+    cv.hline(12, 45, 15, PB.c("steel", 6))
 
-    # 3. Sculpted Clamshell EV Hood (x=47..60, y=13..15) & Fastback Tail Deck (x=4..7, y=14..15)
-    cv.hline(49, 58, 13, PB.c("kawara", 2))
-    cv.hline(48, 59, 14, PB.c("coolwhite", 5))
-    cv.hline(50, 57, 14, PB.c("kawara", 6))         # Metallic silver hood top plane
-    cv.hline(47, 60, 15, PB.c("steel", 6))
-    cv.set(59, 13, PB.c("kawara", 1))
-    cv.set(60, 14, PB.c("kawara", 1))
+    # 3. 5px 3/4 Clamshell Silver Hood Top Plane (x=47..59, y=10..15) & Aero Tail Deck (x=4..9, y=12..15)
+    # Visibly lit from top-left (white[6]/coolwhite[5..4]) — 1 step brighter than vertical side panels!
+    cv.hline(48, 57, 10, PB.c("kuro", 0))              # Far-north hood contour
+    cv.hline(48, 58, 11, PB.c("white", 6))             # Sunlit far clamshell crease
+    cv.hline(48, 59, 12, PB.c("coolwhite", 5))         # Bright 3/4 hood top plane
+    cv.hline(47, 59, 13, PB.c("coolwhite", 5))
+    cv.hline(50, 57, 13, PB.c("coolwhite", 4))         # Subtle center aero dome shading
+    cv.hline(47, 59, 14, PB.c("steel", 6))
+    cv.hline(46, 59, 15, PB.c("white", 6))             # Near clamshell hood shutline ridge
+    cv.set(57, 13, PB.c("white", 6))                   # Minimalist flat EV nose emblem
+    cv.set(58, 11, PB.c("kawara", 2))
+    cv.set(59, 11, PB.c("kuro", 0))
+    cv.vline(60, 12, 15, PB.c("kuro", 0))
+    cv.set(59, 12, PB.c("glass", 6))                   # Far-right corner pixel headlamp peek!
 
-    cv.hline(4, 6, 14, PB.c("kawara", 5))
-    cv.hline(4, 7, 15, PB.c("steel", 6))
-    cv.set(3, 15, PB.c("kawara", 1))
+    # Rear aero tail deck shelf (x=4..11, y=13..15)
+    cv.hline(5, 9, 13, PB.c("kuro", 0))
+    cv.hline(4, 10, 14, PB.c("coolwhite", 5))
+    cv.hline(4, 11, 15, PB.c("white", 6))
+    cv.set(3, 15, PB.c("kuro", 0))
 
-    # Digital / aero slim side mirror at A-pillar (x=41..44, y=14..15)
-    cv.rect(41, 14, 44, 15, PB.c("kuro", 0))
-    cv.hline(42, 43, 14, PB.c("coolwhite", 5))
-    cv.set(44, 14, PB.c("glass", 6))                # Ice-cyan LED mirror repeater
-    cv.set(43, 16, PB.c("kawara", 3))
+    # Digital slim aero camera mirror at A-pillar base (x=42..45, y=14..15)
+    cv.rect(42, 14, 45, 15, PB.c("kuro", 0))
+    cv.hline(43, 44, 14, PB.c("white", 6))
+    cv.set(45, 14, PB.c("teal", 5))
 
-    # 4. Sculpted Liquid-Silver Flanks + Crisp 2:1 IONIQ 5 Diagonal Slash (y=16..25, x=3..60)
+    # 4. Vertical Sculpted Silver Flanks (1 step darker than hood/roof!) + 2:1 IONIQ Diagonal Slash (y=16..25)
     for wy in range(16, 26):
         for wx in range(3, 61):
             if wx in (3, 60):
-                col = PB.c("kawara", 1) if wy <= 23 else PB.c("kuro", 0)
+                col = PB.c("kuro", 0)
             elif wy == 16:
-                col = PB.c("white", 6) if 12 <= wx <= 56 else PB.c("coolwhite", 4)
-            elif wy == 17:
                 col = PB.c("steel", 6)
-            elif wy == 18:
+            elif wy == 17:
                 col = PB.c("kawara", 6)
-            elif wy == 19:
+            elif wy == 18:
                 col = PB.c("kawara", 5)
-            elif wy == 20:
+            elif wy == 19:
                 col = PB.c("steel", 4)
-            elif wy == 21:
+            elif wy == 20:
                 col = PB.c("kawara", 4)
-            elif wy == 22:
-                col = PB.c("kawara", 5) if 18 <= wx <= 45 else PB.c("kawara", 3)
-            elif wy == 23:
+            elif wy == 21:
                 col = PB.c("kawara", 3)
+            elif wy == 22:
+                col = PB.c("kawara", 4) if 19 <= wx <= 44 else PB.c("kawara", 3)
+            elif wy == 23:
+                col = PB.c("kawara", 2)
             elif wy == 24:
-                # IONIQ 5 grooved silver-rib lower aero garnish between axles
-                if 19 <= wx <= 44:
-                    col = PB.c("steel", 5 if wx % 2 == 0 else 3)
-                else:
-                    col = PB.c("asphalt", 2)
+                col = PB.c("steel", 5 if wx % 2 == 0 else 3) if 19 <= wx <= 44 else PB.c("asphalt", 2)
             else:
                 col = PB.c("kuro", 1) if 19 <= wx <= 44 else PB.c("asphalt", 0)
 
-            # Smooth 2:1 diagonal IONIQ 5 character crease across doors (x=22..37, y=17..22)
-            if 21 <= wx <= 40 and 17 <= wy <= 22:
+            # Crisp 2:1 diagonal IONIQ 5 character crease across doors (x=21..39, y=17..22)
+            if 21 <= wx <= 39 and 17 <= wy <= 22:
                 diag = (wx - 23) - (wy - 17) * 2
                 if diag in (0, 1):
                     col = PB.c("kawara", 2)
                 elif diag in (2, 3):
-                    col = PB.c("coolwhite", 5 if wy <= 19 else 4)
+                    col = PB.c("coolwhite", 4 if wy <= 19 else 3)
 
             cv.set(wx, wy, col)
 
-    # Door shutlines, EV charge port door (rear quarter), and flush pop-out handles
-    for sx in (18, 30, 45):
+    # Door shutlines, EV charge port & flush pop-out handles
+    for sx in (18, 30, 44):
         cv.vline(sx, 16, 23, PB.c("kawara", 2))
-    cv.frame(9, 17, 11, 19, PB.c("kawara", 3))
-    cv.set(10, 18, PB.c("teal", 4))                 # EV pixel charge status indicator
-    for hx in (21, 34):
-        cv.hline(hx, hx + 3, 17, PB.c("white", 6))
-        cv.hline(hx, hx + 3, 18, PB.c("kawara", 3))
+    cv.frame(9, 17, 11, 19, PB.c("kawara", 2))
+    cv.set(10, 18, PB.c("teal", 4))
+    for hx in (21, 33):
+        cv.hline(hx, hx + 2, 17, PB.c("white", 6))
+        cv.hline(hx, hx + 2, 18, PB.c("kawara", 2))
 
-    # 5. Parametric Pixel-LED Headlight Bar, Sky-Blue EV Plate & Crimson Pixel Taillight
-    cv.rect(3, 15, 7, 18, PB.c("kuro", 0))
-    for px_x in (3, 5, 7):
+    # 5. Parametric Pixel-LED Headlight Visor, Sky-Blue EV Plate & Crimson Pixel Taillight Bar
+    cv.rect(3, 16, 7, 18, PB.c("ink", 0))
+    for px_x in (4, 6):
         cv.set(px_x, 16, PB.c("red", 5))
         cv.set(px_x, 17, PB.c("red", 3))
-    for px_x in (4, 6):
-        cv.set(px_x, 16, PB.c("aka", 3))
-        cv.set(px_x, 17, PB.c("red", 1))
+    cv.set(5, 16, PB.c("aka", 3))
+    cv.set(7, 16, PB.c("red", 4))
     cv.rect(3, 23, 7, 25, PB.c("asphalt", 1))
     cv.hline(4, 6, 24, PB.c("steel", 5))
-    cv.set(4, 23, PB.c("red", 4))
 
-    # Front Parametric Pixel-LED twin rectangular headlamp bar (x=54..60, y=16..18)
-    cv.rect(54, 16, 60, 18, PB.c("kuro", 0))
-    cv.set(55, 17, PB.c("glass", 5))
-    cv.set(56, 16, PB.c("white", 6))
-    cv.set(56, 17, PB.c("glass", 6))
-    cv.set(58, 16, PB.c("white", 6))
-    cv.set(58, 17, PB.c("teal", 5))
+    cv.rect(54, 16, 60, 18, PB.c("ink", 0))
+    cv.set(55, 16, PB.c("white", 6))
+    cv.set(55, 17, PB.c("glass", 6))
+    cv.set(57, 16, PB.c("white", 6))
+    cv.set(57, 17, PB.c("teal", 5))
     cv.set(59, 16, PB.c("glass", 6))
     cv.set(59, 17, PB.c("white", 6))
-    cv.rect(56, 22, 60, 24, PB.c("kuro", 0))
-    cv.hline(57, 59, 23, PB.c("steel", 4))
-    # Signature Korean Sky-Blue EV Front License Plate Accent (`blue[4]`)!
-    cv.rect(58, 19, 60, 20, PB.c("blue", 4))
-    cv.set(59, 19, PB.c("blue", 5))
-    cv.set(60, 20, PB.c("blue", 3))
+    # Sky-blue Korean EV front license plate (`blue[4..5]`)
+    cv.rect(57, 19, 60, 20, PB.c("blue", 4))
+    cv.hline(58, 59, 19, PB.c("blue", 5))
+    cv.rect(55, 22, 60, 24, PB.c("kuro", 0))
+    cv.hline(56, 59, 23, PB.c("steel", 4))
 
-    # 6. Long-Wheelbase Aero-Spoke EV Wheels (rear cx=13, front cx=50)
+    # 6. 8x8 Aero-Spoke EV Wheels (rear cx=13, front cx=50)
     draw_alloy_wheel_8px(cv, 13, style="ev_parametric", arch_mode="ev_aero")
     draw_alloy_wheel_8px(cv, 50, style="ev_parametric", arch_mode="ev_aero")
     return cv
@@ -415,43 +407,66 @@ def gen_sedan_silver_l() -> Canvas:
     cv = Canvas(64, 32)
     draw_ground_shadow(cv, 3, 60)
 
-    # 1. Executive 3/4 Titanium-Silver / Cool-Grey Roof Plane (y=4..9, x=20..48) + Shark-Fin
-    cv.set(44, 4, PB.c("kuro", 2))
-    cv.hline(43, 45, 5, PB.c("kawara", 4))
-    cv.hline(22, 45, 5, PB.c("kawara", 1))          # Far roof contour
-    cv.hline(20, 46, 6, PB.c("coolwhite", 5))       # Sunlit titanium roof edge
-    cv.hline(19, 47, 7, PB.c("kawara", 6))          # Brushed titanium roof plane
-    cv.hline(18, 48, 8, PB.c("kawara", 5))
-    cv.set(19, 6, PB.c("kawara", 2))
-    cv.set(47, 6, PB.c("kawara", 2))
-    cv.set(18, 7, PB.c("kawara", 2))
-    cv.set(48, 7, PB.c("kawara", 2))
-    cv.set(17, 8, PB.c("kawara", 2))
-    cv.set(49, 8, PB.c("kawara", 2))
-    # Signature Sonata/K5 sweeping bright chrome upper window cant-rail trim
-    cv.hline(18, 49, 9, PB.c("white", 6))
-    cv.set(50, 9, PB.c("kawara", 2))
+    # 1. 8px Executive 3/4 Titanium-Silver Roof Top Plane + Tinted Sunroof + Shark-Fin (y=3..10, x=20..46)
+    cv.hline(22, 44, 3, PB.c("kuro", 0))               # Far-north roof contour
+    cv.hline(21, 45, 4, PB.c("white", 6))              # Far satin-chrome roof rail highlight
+    for wy in range(5, 9):
+        cv.hline(20, 46, wy, PB.c("coolwhite", 5 if wy <= 6 else 4))
+        if wy >= 7:
+            cv.hline(35, 45, wy, PB.c("kawara", 6))
+    cv.hline(19, 47, 9, PB.c("white", 6))              # Signature Sonata/Grandeur chrome cant-rail
+    cv.hline(19, 47, 10, PB.c("coolwhite", 5))
 
-    # 2. Sleek 3-Box Cabin Greenhouse, Smooth C-Pillar Slope & Chrome Beltline (y=10..15)
-    for wy in range(10, 16):
-        dy = wy - 10
-        lx = 17 - (dy // 2)
-        rx = 50 + ((dy + 1) // 2)                   # Smooth coupe-sedan C-pillar x=50 -> 53
-        cv.hline(lx, rx - 1, wy, PB.c("kawara", 5 if wy <= 12 else 4))
-        cv.set(rx - 1, wy, PB.c("glass", 2 if wy <= 12 else 1))  # Flush rear backlight peek
-        cv.set(rx, wy, PB.c("kawara", 1))
+    # Tinted Executive Glass Sunroof on front half of 3/4 roof plane (x=23..34, y=5..8)
+    cv.frame(23, 5, 34, 8, PB.c("ink", 0))
+    for wy in range(6, 8):
+        for wx in range(24, 34):
+            diag = (wx - 25) + (wy - 6)
+            if diag in (2, 3):
+                col = PB.c("glass", 4 if diag == 2 else 3)
+            else:
+                col = PB.c("glass", 1 if wy == 6 else 0)
+            cv.set(wx, wy, col)
 
-    # Front raked 3/4 windshield on LEFT (x=14..21, y=6..14)
-    for wy in range(6, 15):
-        dy = wy - 6
-        fx0 = 19 - (dy * 2 // 3)
-        fx1 = 21 - (dy // 2)
-        for wx in range(fx0, fx1 + 1):
-            cv.set(wx, wy, PB.c("glass", 6 if (wx == fx0 + 1 and wy <= 10) else (4 if wx == fx0 else 2)))
-        cv.set(fx0 - 1, wy, PB.c("kuro", 0))
+    # Rear-roof Shark-Fin GPS Antenna sitting ON the 3/4 roof plane (x=41..43, y=4..6)
+    cv.set(42, 4, PB.c("kuro", 2))
+    cv.hline(41, 42, 5, PB.c("white", 6))
+    cv.hline(41, 43, 6, PB.c("kawara", 3))
 
-    # Dark-tinted side windows + interior executive headrests + chrome surround
-    cv.rect(18, 10, 49, 15, PB.c("kuro", 0))
+    # 2. Orthographic 3/4 Front Windshield (left x=14..20, y=4..15) & Rear Backlight (right x=46..52, y=4..14)
+    for wy in range(4, 15):
+        dy = wy - 4
+        # Left front 3/4 windshield sloping down-left from roof (20, 4..10) to cowl (14, 10..14)
+        wx0 = max(14, 20 - (dy * 2) // 3)
+        wx1 = 20 if wy <= 9 else 19 - (wy - 10)
+        cv.set(wx0 - 1, wy, PB.c("kuro", 0))           # Far A-pillar contour
+        for wx in range(wx0, wx1):
+            rel = (wx - wx0) + (dy % 3)
+            if rel in (1, 2):
+                col = PB.c("glass", 6 if rel == 1 else 5)
+            elif wx == wx0 and wy >= 10:
+                col = PB.c("ink", 0)                   # Wiper cowl
+            else:
+                col = PB.c("glass", 2 if wy <= 9 else 1)
+            cv.set(wx, wy, col)
+        cv.set(wx1, wy, PB.c("coolwhite", 5) if wy >= 10 else PB.c("ink", 0))  # Near A-pillar
+
+        # Right rear 3/4 sloped sedan backlight glass (x=46..52, y=4..14) with defroster lines
+        rx0 = 46 if wy <= 9 else 47 + (wy - 10) // 2
+        rx1 = min(52, 46 + (dy * 2) // 3)
+        cv.set(rx0, wy, PB.c("coolwhite", 4) if wy >= 10 else PB.c("ink", 0))  # Near C-pillar
+        for wx in range(rx0 + 1, rx1 + 1):
+            if wy in (7, 10):
+                col = PB.c("tile", 3)                  # Rear defroster filament
+            elif (wx + wy) % 5 == 0:
+                col = PB.c("glass", 5)
+            else:
+                col = PB.c("glass", 2 if wy <= 9 else 1)
+            cv.set(wx, wy, col)
+        cv.set(rx1 + 1, wy, PB.c("kuro", 0))
+
+    # Side Cabin Windows + Executive Headrests + Hofmeister Chrome Trim (x=18..48, y=11..15)
+    cv.rect(18, 11, 48, 14, PB.c("kuro", 0))
     paint_cabin_window(
         cv, 20, 11, 32, 14,
         gleam_x=23,
@@ -466,91 +481,88 @@ def gen_sedan_silver_l() -> Canvas:
         headrest_top=PB.c("coolwhite", 3),
         headrest_body=PB.c("navy", 2),
     )
-    # Opera C-pillar quarter glass + Hofmeister chrome garnish at x=47..49
-    cv.set(47, 12, PB.c("glass", 2))
-    cv.set(47, 13, PB.c("glass", 1))
-    cv.set(48, 13, PB.c("steel", 6))
-    cv.vline(49, 10, 14, PB.c("steel", 6))
-    # Crisp full-length chrome window beltline trim
-    cv.hline(17, 50, 15, PB.c("steel", 6))
-    cv.hline(21, 47, 15, PB.c("white", 6))
+    cv.vline(48, 11, 14, PB.c("steel", 6))
+    cv.hline(16, 49, 15, PB.c("white", 6))
 
-    # 3. Distinct 3-Box Left Front Hood (x=4..17, y=13..15) & Right Trunk Decklid (x=52..60, y=13..15)
-    # Front Hood (box 1 — titanium silver)
-    cv.hline(6, 15, 13, PB.c("kawara", 1))
-    cv.hline(4, 16, 14, PB.c("coolwhite", 5))
-    cv.hline(7, 14, 14, PB.c("kawara", 6))          # Sculpted titanium hood center plane
-    cv.hline(4, 17, 15, PB.c("steel", 5))
-    cv.set(3, 15, PB.c("kawara", 1))
+    # 3. 5px 3/4 Left Front Hood Top Plane (x=4..15, y=10..15) & 5px Right Trunk Deck Top Plane (x=51..60, y=10..15)
+    # Front Hood Top Plane (visibly brighter than side doors!)
+    cv.hline(6, 14, 10, PB.c("kuro", 0))               # Far-north hood contour
+    cv.hline(5, 14, 11, PB.c("white", 6))              # Sunlit top-left hood leading edge
+    cv.hline(4, 15, 12, PB.c("coolwhite", 5))          # Bright titanium 3/4 hood top
+    cv.hline(4, 15, 13, PB.c("coolwhite", 4))
+    cv.hline(6, 13, 13, PB.c("kawara", 6))             # Sculpted center hood power-dome crease
+    cv.hline(4, 15, 14, PB.c("kawara", 6))
+    cv.hline(4, 16, 15, PB.c("white", 6))              # Near hood fender crown highlight
+    cv.vline(3, 12, 15, PB.c("kuro", 0))
+    cv.set(4, 11, PB.c("kuro", 0))
+    cv.set(5, 11, PB.c("glass", 6))                    # Far-left corner headlamp peek!
 
-    # Rear Trunk Decklid (box 3) with subtle integrated ducktail lip
-    cv.hline(53, 59, 13, PB.c("kawara", 1))
-    cv.set(59, 13, PB.c("coolwhite", 5))            # Ducktail spoiler tip highlight
-    cv.hline(52, 59, 14, PB.c("kawara", 6))
-    cv.hline(52, 59, 15, PB.c("steel", 5))
-    cv.set(60, 14, PB.c("kawara", 1))
-    cv.set(60, 15, PB.c("kawara", 1))
+    # Rear 3/4 Trunk Decklid Top Plane (x=51..60, y=11..15) + Ducktail Spoiler Lip
+    cv.hline(52, 58, 11, PB.c("kuro", 0))              # Far-north trunk contour
+    cv.hline(51, 59, 12, PB.c("coolwhite", 5))
+    cv.hline(50, 59, 13, PB.c("kawara", 6))
+    cv.hline(49, 59, 14, PB.c("coolwhite", 4))
+    cv.hline(49, 59, 15, PB.c("white", 6))              # Crisp ducktail & near quarter crease
+    cv.set(59, 12, PB.c("white", 6))                   # Ducktail tip highlight
+    cv.vline(60, 12, 15, PB.c("kuro", 0))
 
-    # Body-colored titanium aero side mirror on left front door (x=18..21, y=14..15)
-    cv.rect(18, 14, 21, 15, PB.c("kuro", 0))
-    cv.hline(19, 20, 14, PB.c("kawara", 6))
-    cv.set(18, 14, PB.c("glass", 6))
-    cv.set(20, 16, PB.c("kawara", 2))
+    # Body-colored aero side mirror on left front door (x=17..20, y=14..15)
+    cv.rect(17, 14, 20, 15, PB.c("kuro", 0))
+    cv.hline(18, 19, 14, PB.c("white", 6))
+    cv.set(17, 14, PB.c("glass", 6))
 
-    # 4. Titanium-Silver / Cool-Grey Executive Body Flanks (y=16..25, x=3..60)
+    # 4. Sculpted Cool-Grey / Titanium Vertical Side Doors (1 step darker than roof/hood, y=16..25)
     for wy in range(16, 26):
         for wx in range(3, 61):
             if wx in (3, 60):
-                col = PB.c("kawara", 1) if wy <= 23 else PB.c("kuro", 0)
+                col = PB.c("kuro", 0)
             elif wy == 16:
-                col = PB.c("coolwhite", 5) if 9 <= wx <= 54 else PB.c("kawara", 6)
-            elif wy == 17:
                 col = PB.c("kawara", 6)
-            elif wy == 18:
+            elif wy == 17:
                 col = PB.c("steel", 5)
+            elif wy == 18:
+                col = PB.c("kawara", 4)
             elif wy == 19:
-                col = PB.c("kawara", 4)
+                col = PB.c("kawara", 3)
             elif wy == 20:
-                col = PB.c("kawara", 2) if 7 <= wx <= 56 else PB.c("kawara", 3)
+                col = PB.c("kawara", 2)
             elif wy == 21:
-                col = PB.c("kawara", 6) if 8 <= wx <= 55 else PB.c("steel", 4)
+                col = PB.c("steel", 5) if 8 <= wx <= 55 else PB.c("steel", 4)
             elif wy == 22:
-                col = PB.c("kawara", 4)
+                col = PB.c("kawara", 3)
             elif wy == 23:
-                col = PB.c("steel", 6) if 20 <= wx <= 43 else PB.c("kawara", 3)
+                col = PB.c("steel", 5) if 20 <= wx <= 43 else PB.c("kawara", 2)
             elif wy == 24:
                 col = PB.c("kawara", 2)
             else:
                 col = PB.c("ibushi", 1)
             cv.set(wx, wy, col)
 
-    # Crisp door shutlines & chrome-topped pull handles
     for sx in (18, 33, 47):
-        cv.vline(sx, 16, 24, PB.c("kawara", 2))
+        cv.vline(sx, 16, 24, PB.c("kawara", 1))
     for hx in (27, 40):
         cv.hline(hx, hx + 2, 17, PB.c("white", 6))
         cv.set(hx + 1, 18, PB.c("kawara", 2))
 
-    # 5. Left Nose LED DRL + Parametric Grille & Right Ruby Wrap-Around Taillight
-    cv.hline(4, 9, 16, PB.c("white", 6))            # Swept LED DRL signature brow
+    # 5. Left Nose Swept LED DRL + Parametric Grille & Right Ruby Connected Taillight Bar
+    cv.hline(4, 9, 16, PB.c("white", 6))
     cv.hline(4, 8, 17, PB.c("glass", 6))
     cv.rect(4, 18, 7, 19, PB.c("glass", 4))
     cv.set(5, 18, PB.c("white", 6))
-    cv.rect(3, 19, 5, 23, PB.c("kuro", 0))
-    cv.set(4, 20, PB.c("steel", 3))
+    cv.rect(3, 19, 6, 23, PB.c("ink", 0))
+    cv.set(4, 20, PB.c("steel", 4))
     cv.set(5, 22, PB.c("steel", 4))
     cv.vline(3, 21, 22, PB.c("white", 6))
-    cv.set(3, 22, PB.c("blue", 3))
+    cv.set(3, 22, PB.c("blue", 4))
 
-    # Right Rear: Ruby wrap-around LED taillight bar + chrome exhaust tip (x=55..60)
     cv.rect(55, 16, 60, 18, PB.c("red", 2))
-    cv.hline(55, 60, 16, PB.c("red", 5))
-    cv.hline(56, 60, 17, PB.c("aka", 3))
+    cv.hline(55, 59, 16, PB.c("red", 5))
+    cv.hline(56, 59, 17, PB.c("aka", 3))
     cv.hline(55, 59, 18, PB.c("red", 4))
     cv.rect(56, 23, 60, 25, PB.c("kuro", 1))
     cv.hline(57, 59, 24, PB.c("steel", 6))
 
-    # 6. Multi-Spoke Executive Alloy Rims (front cx=14, rear cx=49)
+    # 6. 8x8 Multi-Spoke Executive Alloy Rims (front cx=14, rear cx=49)
     draw_alloy_wheel_8px(cv, 14, style="turbine", arch_mode="metallic")
     draw_alloy_wheel_8px(cv, 49, style="turbine", arch_mode="metallic")
     return cv
@@ -562,59 +574,57 @@ def gen_sedan_silver_l() -> Canvas:
 
 def gen_hatch_cobalt_r() -> Canvas:
     cv = Canvas(64, 32)
-    # Compact kei-car footprint x=5..57 (shorter length + taller upright cabin!)
-    draw_ground_shadow(cv, 5, 57)
+    draw_ground_shadow(cv, 5, 58)
 
-    # 1. Upright Box-Kei Two-Tone Coolwhite Roof Cap & Roof Rails (y=4..9, x=7..42)
-    cv.hline(11, 38, 4, PB.c("steel", 5))
-    for rx in (12, 25, 37):
-        cv.set(rx, 5, PB.c("kuro", 1))
-    cv.hline(9, 40, 5, PB.c("coolwhite", 2))
-    cv.hline(8, 41, 6, PB.c("white", 6))
-    cv.hline(7, 42, 7, PB.c("coolwhite", 4))
-    cv.hline(7, 42, 8, PB.c("coolwhite", 3))
-    cv.hline(11, 39, 8, PB.c("steel", 6))
-    for rx in (12, 25, 38):
+    # 1. 8px Upright Boxy Two-Tone Coolwhite 3/4 Roof Cap + Roof Rails & Crossbars (y=3..10, x=7..42)
+    cv.hline(9, 40, 3, PB.c("kuro", 0))                # Far-north roof contour
+    # Far raised roof rail (y=4, mount feet in kuro[1], anodized silver bar in steel[5])
+    cv.hline(8, 41, 4, PB.c("steel", 5))
+    for rx in (10, 24, 38):
+        cv.set(rx, 4, PB.c("kuro", 1))
+
+    # Broad Coolwhite 3/4 Roof Sheet (y=5..8)
+    for wy in range(5, 9):
+        cv.hline(7, 42, wy, PB.c("white", 6) if wy == 5 else PB.c("coolwhite", 5 if wy <= 7 else 4))
+        cv.set(7, wy, PB.c("coolwhite", 2))
+
+    # Two transverse brushed-aluminum luggage crossbars spanning across 3/4 roof (x=16..17 & x=31..32, y=5..8)
+    for cbx in (16, 31):
+        cv.vline(cbx, 5, 8, PB.c("white", 6))
+        cv.vline(cbx + 1, 5, 8, PB.c("steel", 5))
+        cv.vline(cbx + 2, 5, 8, PB.c("coolwhite", 2))   # Crossbar shadow on white roof
+
+    # Near raised roof rail (y=9) + crisp two-tone roof header (y=10)
+    cv.hline(8, 42, 9, PB.c("white", 6))
+    for rx in (10, 24, 38):
         cv.set(rx, 9, PB.c("kuro", 1))
-    cv.hline(7, 43, 9, PB.c("white", 6))
-    # Rear hatch roof spoiler lip + high-mount stop LED at x=6..7, y=6..8
-    cv.set(7, 6, PB.c("coolwhite", 2))
-    cv.set(6, 7, PB.c("red", 5))
-    cv.set(6, 8, PB.c("kuro", 0))
-    cv.set(6, 9, PB.c("blue", 3))
+    cv.hline(7, 42, 10, PB.c("coolwhite", 4))
 
-    # 2. Tall Upright Greenhouse, B-Pillar Blackout & Gently Raked Rear Hatch Window (y=10..15)
-    for wy in range(10, 16):
-        dy = wy - 10
-        lx = 6 if wy <= 12 else 5
-        rx = 43 + (dy // 2)
-        cv.hline(lx + 1, rx, wy, PB.c("blue", 4))
+    # Rear hatch roof spoiler + high-mount stop LED at x=6..7, y=5..9
+    cv.vline(6, 5, 9, PB.c("kuro", 0))
+    cv.vline(7, 6, 8, PB.c("red", 5))
+
+    # 2. Upright 3/4 Boxy Windshield (x=41..47, y=4..15) & Rear Hatch Glass (x=5..9, y=5..14)
+    for wy in range(4, 15):
+        dy = wy - 4
+        wx0 = 41 if wy <= 9 else 42 + (wy - 10) // 2
+        wx1 = min(46, 42 + dy // 2)
+        cv.set(wx0, wy, PB.c("blue", 4) if wy >= 10 else PB.c("kuro", 0))
+        for wx in range(wx0 + 1, wx1 + 1):
+            cv.set(wx, wy, PB.c("glass", 6 if (wx == wx0 + 1 and wy <= 10) else (4 if wx == wx1 else 2)))
+        cv.set(wx1 + 1, wy, PB.c("kuro", 0))
+
+    for wy in range(5, 15):
+        lx = 6 if wy <= 9 else 5
         cv.set(lx, wy, PB.c("kuro", 0))
+        cv.hline(lx + 1, 8, wy, PB.c("glass", 5 if wy in (7, 8) else (2 if wy <= 10 else 1)))
+        cv.set(9, wy, PB.c("blue", 4))
 
-    # Upright-raked front windshield on right (x=40..46, y=6..15)
-    for wy in range(6, 16):
-        dy = wy - 6
-        fx0 = 40 + (dy // 2)
-        fx1 = 42 + (dy // 2)
-        for wx in range(fx0, fx1 + 1):
-            cv.set(wx, wy, PB.c("glass", 6 if (wx == fx0 and wy <= 11) else 2))
-        cv.set(fx1 + 1, wy, PB.c("kuro", 0))
-
-    # Rear hatch wrap-around glass peek on left (x=6..8, y=10..14)
-    for wy in range(10, 15):
-        lx = 6 if wy <= 12 else 5
-        cv.set(lx, wy, PB.c("kuro", 0))
-        cv.hline(lx + 1, 8, wy, PB.c("glass", 2 if wy <= 11 else 1))
-    cv.set(7, 11, PB.c("glass", 5))
-
-    # Side glass with crisp B-pillar gloss blackout (x=11..41, y=10..15)
-    cv.rect(11, 10, 41, 15, PB.c("kuro", 0))
-    cv.vline(9, 10, 15, PB.c("blue", 4))
-    cv.vline(10, 10, 15, PB.c("blue", 3))
-    # Iconic Casper/Morning hidden C-pillar rear door handle at (10, 12..13)
+    # Boxy Side Cabin Windows with B-Pillar Blackout & Hidden C-Pillar Handle (x=10..42, y=11..15)
+    cv.rect(10, 11, 42, 14, PB.c("kuro", 0))
+    cv.vline(10, 11, 14, PB.c("blue", 3))
     cv.set(10, 12, PB.c("kuro", 0))
     cv.set(10, 13, PB.c("steel", 5))
-
     paint_cabin_window(
         cv, 12, 11, 23, 14,
         gleam_x=15,
@@ -622,9 +632,7 @@ def gen_hatch_cobalt_r() -> Canvas:
         headrest_top=PB.c("coolwhite", 4),
         headrest_body=PB.c("navy", 3),
     )
-    cv.vline(24, 10, 15, PB.c("kuro", 0))
-    cv.vline(25, 10, 15, PB.c("kuro", 1))
-    cv.vline(26, 10, 15, PB.c("kuro", 0))
+    cv.vline(25, 11, 14, PB.c("kuro", 1))
     paint_cabin_window(
         cv, 27, 11, 40, 14,
         gleam_x=30,
@@ -632,82 +640,80 @@ def gen_hatch_cobalt_r() -> Canvas:
         headrest_top=PB.c("coolwhite", 4),
         headrest_body=PB.c("navy", 3),
     )
-    cv.hline(11, 41, 15, PB.c("kuro", 1))
+    cv.hline(10, 42, 15, PB.c("kuro", 1))
 
-    # 3. Stubby High Kei Clamshell Hood on Right (x=45..56, y=13..15)
-    cv.hline(46, 54, 13, PB.c("navy", 1))
-    cv.hline(45, 55, 14, PB.c("blue", 5))
-    cv.hline(45, 56, 15, PB.c("blue", 4))
-    cv.set(56, 14, PB.c("navy", 0))
-    cv.set(57, 15, PB.c("navy", 0))
+    # 3. 5px 3/4 Cobalt Clamshell Kei Hood Top Plane (x=45..57, y=11..15 — occupies tile (3,0)!)
+    # Lit 1 step brighter (`blue[5]` + `tile[6]`/`coolwhite[5]` specular) than vertical cobalt doors (`blue[3..1]`)!
+    cv.hline(47, 55, 11, PB.c("kuro", 0))              # Far-north hood contour
+    cv.hline(46, 56, 12, PB.c("blue", 5))              # Sunlit far hood ridge
+    cv.hline(48, 53, 12, PB.c("tile", 6))              # Sky-sheen metallic highlight on top plane
+    cv.hline(46, 56, 13, PB.c("blue", 5))
+    cv.hline(46, 57, 14, PB.c("blue", 4))
+    # Casper-signature twin hood nostril vents on 3/4 hood nose (x=54..55, y=13..14)
+    cv.set(55, 13, PB.c("kuro", 1))
+    cv.set(55, 14, PB.c("kuro", 1))
+    cv.hline(45, 57, 15, PB.c("blue", 5))              # Near fender crown ridge
+    cv.set(56, 11, PB.c("kuro", 0))
+    cv.set(57, 12, PB.c("kuro", 0))
+    cv.vline(58, 13, 15, PB.c("kuro", 0))
+    cv.set(57, 13, PB.c("white", 6))                   # Far-right corner DRL peek
 
-    # Two-tone coolwhite side mirror at A-pillar (x=38..41, y=14..15)
-    cv.rect(38, 14, 41, 15, PB.c("kuro", 0))
-    cv.hline(39, 40, 14, PB.c("white", 6))
-    cv.set(41, 14, PB.c("glass", 6))
-    cv.set(40, 16, PB.c("navy", 2))
+    # Two-tone coolwhite side mirror at A-pillar (x=39..42, y=14..15)
+    cv.rect(39, 14, 42, 15, PB.c("kuro", 0))
+    cv.hline(40, 41, 14, PB.c("white", 6))
+    cv.set(42, 14, PB.c("glass", 6))
 
-    # 4. Rich Metallic Cobalt-Blue Body (`blue[1..5]` + `navy[0..4]`) (y=16..25, x=5..57)
+    # 4. Metallic Cobalt-Blue Vertical Body Flanks (1 step deeper than hood top, y=16..25, x=5..58)
     for wy in range(16, 26):
-        for wx in range(5, 58):
-            if wx in (5, 57):
-                col = PB.c("navy", 0) if wy <= 22 else PB.c("kuro", 0)
+        for wx in range(5, 59):
+            if wx in (5, 58):
+                col = PB.c("kuro", 0)
             elif wy == 16:
-                col = PB.c("blue", 5)
-            elif wy == 17:
                 col = PB.c("blue", 4)
-            elif wy == 18:
+            elif wy == 17:
                 col = PB.c("blue", 3)
-            elif wy == 19:
+            elif wy == 18:
                 col = PB.c("navy", 3)
+            elif wy == 19:
+                col = PB.c("blue", 2)
             elif wy == 20:
                 col = PB.c("navy", 1) if 19 <= wx <= 42 else PB.c("blue", 2)
             elif wy == 21:
-                col = PB.c("blue", 4) if 20 <= wx <= 41 else PB.c("blue", 2)
+                col = PB.c("blue", 3) if 20 <= wx <= 41 else PB.c("navy", 2)
             elif wy == 22:
                 col = PB.c("blue", 1)
             elif wy == 23:
                 col = PB.c("navy", 1)
             elif wy == 24:
-                if 20 <= wx <= 41:
-                    col = PB.c("steel", 4)
-                elif wx <= 9 or wx >= 53:
-                    col = PB.c("steel", 5)
-                else:
-                    col = PB.c("asphalt", 1)
+                col = PB.c("steel", 4) if 20 <= wx <= 41 else (PB.c("steel", 5) if (wx <= 9 or wx >= 53) else PB.c("asphalt", 1))
             else:
                 col = PB.c("asphalt", 0)
             cv.set(wx, wy, col)
 
-    # Door shutlines & front silver pull handle
     for sx in (11, 25, 42):
         cv.vline(sx, 16, 23, PB.c("navy", 0))
     cv.hline(28, 30, 17, PB.c("white", 6))
     cv.set(29, 18, PB.c("navy", 1))
 
-    # 5. Iconic Casper Round LED Ring Headlight + Parametric Hatch Taillights
+    # 5. Casper Round Halo LED Ring Headlight + Parametric Hatch Taillights
     cv.rect(5, 15, 7, 18, PB.c("red", 3))
     cv.vline(6, 15, 17, PB.c("red", 5))
     cv.set(7, 16, PB.c("aka", 3))
-    cv.set(5, 17, PB.c("red", 2))
     cv.set(6, 23, PB.c("red", 4))
 
-    # Right nose: thin upper LED DRL strip (y=16) + round circular LED headlight ring (y=18..21)
-    cv.hline(53, 56, 16, PB.c("white", 6))
-    cv.set(52, 16, PB.c("glass", 5))
-    cv.rect(52, 18, 57, 22, PB.c("kuro", 0))
-    cv.set(54, 18, PB.c("white", 6))
-    cv.set(53, 19, PB.c("glass", 6))
-    cv.set(54, 19, PB.c("kuro", 1))
-    cv.set(55, 19, PB.c("white", 6))
-    cv.set(54, 20, PB.c("glass", 5))
-    cv.set(52, 20, PB.c("steel", 3))
-    cv.rect(56, 21, 57, 22, PB.c("white", 6))
-    cv.set(56, 22, PB.c("blue", 4))
+    cv.hline(53, 57, 16, PB.c("white", 6))             # Upper brow LED DRL slit
+    cv.rect(53, 18, 58, 22, PB.c("ink", 0))
+    cv.set(55, 18, PB.c("white", 6))
+    cv.set(54, 19, PB.c("glass", 6))
+    cv.set(55, 19, PB.c("kuro", 1))
+    cv.set(56, 19, PB.c("white", 6))
+    cv.set(55, 20, PB.c("glass", 5))
+    cv.rect(56, 21, 58, 22, PB.c("white", 6))
+    cv.set(57, 22, PB.c("blue", 4))
 
-    # 6. Compact Kei-Car Alloy Wheels (rear cx=14, front cx=47)
-    draw_compact_wheel_7px(cv, 14)
-    draw_compact_wheel_7px(cv, 47)
+    # 6. 8x8 Dark-Cladded Crossover Alloy Wheels (rear cx=14, front cx=47, y=22..29)
+    draw_alloy_wheel_8px(cv, 14, style="kei_sport", arch_mode="kei_clad")
+    draw_alloy_wheel_8px(cv, 47, style="kei_sport", arch_mode="kei_clad")
     return cv
 
 
@@ -719,62 +725,67 @@ def gen_suv_white_r() -> Canvas:
     cv = Canvas(80, 32)
     draw_ground_shadow(cv, 3, 76)
 
-    # 1. Commanding 3/4 Pearl-Coolwhite Roof + Silver Roof Rails + Panoramic Sunroof (y=3..9)
-    cv.hline(10, 50, 3, PB.c("steel", 5))
-    for rx in (11, 29, 49):
-        cv.set(rx, 4, PB.c("kuro", 1))
+    # 1. 9px Commanding 3/4 Pearl-White SUV Roof + Silver Roof Rails + Twin Panoramic Sunroof (y=2..10, x=6..54)
+    cv.hline(8, 52, 2, PB.c("kuro", 0))                # Far-north SUV roof contour
+    # Far raised anodized silver roof rail (y=3)
+    cv.hline(9, 51, 3, PB.c("steel", 5))
+    for rx in (11, 30, 49):
+        cv.set(rx, 3, PB.c("kuro", 1))
+    cv.set(7, 3, PB.c("coolwhite", 4))
+    cv.set(52, 3, PB.c("coolwhite", 4))
 
-    cv.hline(8, 52, 4, PB.c("coolwhite", 1))
-    cv.hline(6, 53, 5, PB.c("white", 6))
-    cv.rect(6, 6, 54, 8, PB.c("coolwhite", 4))
-    # Rear tailgate aerodynamic roof spoiler + seamless dark underside into D-pillar (x=4..8, y=4..8)
-    cv.hline(5, 8, 4, PB.c("white", 6))
-    cv.hline(4, 7, 5, PB.c("coolwhite", 3))
-    cv.set(4, 5, PB.c("red", 5))
-    cv.set(5, 6, PB.c("kuro", 1))
-    cv.set(5, 7, PB.c("kuro", 0))
-    cv.set(5, 8, PB.c("kuro", 0))
+    # Broad Pearl-Coolwhite 3/4 Roof Sheet (y=4..8)
+    for wy in range(4, 9):
+        cv.hline(6, 54, wy, PB.c("white", 6) if wy == 4 else PB.c("coolwhite", 5 if wy <= 6 else 4))
 
-    # Wide dark twin-pane panoramic sunroof inset on 3/4 roof plane (x=18..46, y=5..7)
-    cv.rect(18, 5, 46, 7, PB.c("kuro", 0))
-    cv.rect(19, 6, 31, 7, PB.c("glass", 0))
-    cv.rect(33, 6, 45, 7, PB.c("glass", 0))
-    cv.vline(32, 5, 7, PB.c("kuro", 1))
-    cv.hline(21, 26, 6, PB.c("glass", 4))
-    cv.hline(20, 24, 7, PB.c("glass", 2))
-    cv.hline(36, 41, 6, PB.c("glass", 3))
+    # Rear tailgate aerodynamic roof spoiler + red stop LED bar (x=4..8, y=3..9)
+    cv.vline(4, 4, 8, PB.c("kuro", 0))
+    cv.vline(5, 3, 8, PB.c("white", 6))
+    cv.vline(4, 5, 7, PB.c("red", 5))
+    cv.vline(6, 5, 8, PB.c("coolwhite", 3))
 
-    # Near raised silver roof rail (y=8..9, x=10..51) + cant-rail highlight
-    cv.hline(10, 51, 8, PB.c("white", 6))
-    cv.hline(10, 51, 9, PB.c("steel", 5))
+    # Wide Twin-Pane Dark Panoramic Sunroof Inset on 3/4 Roof Plane (x=17..47, y=4..8 — matches suv-navy-nose!)
+    cv.frame(17, 4, 47, 8, PB.c("ink", 0))
+    cv.vline(32, 4, 8, PB.c("kuro", 1))                # Sunroof center cross-bar
+    for wx0, wx1, gx in ((18, 31, 21), (33, 46, 36)):
+        for wy in range(5, 8):
+            for wx in range(wx0, wx1 + 1):
+                rel = (wx - gx) + (wy - 5)
+                if rel in (1, 2):
+                    col = PB.c("glass", 4 if rel == 1 else 3)
+                else:
+                    col = PB.c("glass", 1 if wy == 5 else 0)
+                cv.set(wx, wy, col)
+    # Shark-fin roof antenna at rear of roof (x=11..13, y=5..6)
+    cv.hline(11, 12, 5, PB.c("white", 6))
+    cv.hline(11, 13, 6, PB.c("steel", 4))
+
+    # Near raised silver roof rail (y=9) + crisp pearl cant-rail (y=10)
+    cv.hline(9, 52, 9, PB.c("white", 6))
     for rx in (11, 30, 50):
         cv.set(rx, 9, PB.c("kuro", 1))
-    cv.hline(6, 9, 9, PB.c("white", 6))
-    cv.hline(52, 55, 9, PB.c("white", 6))
+    cv.hline(6, 8, 9, PB.c("coolwhite", 5))
+    cv.hline(53, 55, 9, PB.c("coolwhite", 5))
+    cv.hline(6, 55, 10, PB.c("white", 6))
 
-    # 2. 3-Row Side Glass + Signature Brushed-Chrome C-Pillar Fin + Windshield (y=10..15)
-    for wy in range(10, 16):
-        dy = wy - 10
-        rx = 55 + (dy // 2)
-        cv.hline(5, rx, wy, PB.c("coolwhite", 4))
-        cv.set(4, wy, PB.c("coolwhite", 1))
+    # 2. 3/4 Raked Front SUV Windshield (x=53..61, y=3..15) + 3-Row Side Glass + Chrome C-Pillar Fin
+    for wy in range(3, 15):
+        dy = wy - 3
+        wx0 = 53 if wy <= 9 else 54 + (wy - 10) // 2
+        wx1 = min(60, 54 + (dy * 3) // 5)
+        cv.set(wx0, wy, PB.c("white", 6) if wy >= 10 else PB.c("ink", 0))
+        for wx in range(wx0 + 1, wx1 + 1):
+            rel = (wx - 54) + (dy // 2)
+            cv.set(wx, wy, PB.c("glass", 6 if rel in (2, 3) else (4 if rel == 4 else (2 if wy <= 9 else 1))))
+        cv.set(wx1 + 1, wy, PB.c("kuro", 0))
 
-    # Raked 3/4 front SUV windshield on right (x=52..60, y=5..15)
-    for wy in range(5, 16):
-        dy = wy - 5
-        fx0 = 52 + (dy // 2)
-        fx1 = 54 + (dy * 3 // 5)
-        for wx in range(fx0, fx1 + 1):
-            cv.set(wx, wy, PB.c("glass", 6 if (wx == fx0 + 1 and wy <= 10) else (4 if wx == fx1 else 2)))
-        cv.set(fx1 + 1, wy, PB.c("kuro", 0))
+    # Wrap-around rear tailgate privacy glass on left (x=4..8, y=9..14)
+    cv.rect(4, 9, 8, 14, PB.c("glass", 1))
+    cv.vline(4, 9, 14, PB.c("kuro", 0))
+    cv.set(6, 10, PB.c("glass", 5))
 
-    # Wrap-around rear tailgate privacy glass on left (x=5..8, y=9..14)
-    cv.rect(5, 9, 8, 14, PB.c("glass", 1))
-    cv.vline(5, 9, 14, PB.c("kuro", 0))
-    cv.set(6, 10, PB.c("glass", 4))
-
-    # 3-row side glasshouse (x=9..55, y=10..15)
-    cv.rect(9, 10, 55, 15, PB.c("kuro", 0))
+    # 3-Row Side Glasshouse (x=9..55, y=11..15)
+    cv.rect(9, 11, 55, 14, PB.c("kuro", 0))
     paint_cabin_window(
         cv, 10, 11, 20, 14,
         gleam_x=13,
@@ -782,13 +793,11 @@ def gen_suv_white_r() -> Canvas:
         headrest_top=PB.c("coolwhite", 3),
         headrest_body=PB.c("kawara", 2),
     )
-    # Signature Palisade / Sorento diagonal chrome C-pillar fin garnish (x=21..24, y=10..15)
-    for wy in range(10, 16):
+    for wy in range(11, 16):
         shift = (15 - wy) // 3
         cv.set(21 + shift, wy, PB.c("white", 6))
         cv.set(22 + shift, wy, PB.c("steel", 6))
         cv.set(23 + shift, wy, PB.c("steel", 4))
-
     paint_cabin_window(
         cv, 26, 11, 39, 14,
         gleam_x=29,
@@ -803,66 +812,58 @@ def gen_suv_white_r() -> Canvas:
         headrest_top=PB.c("coolwhite", 4),
         headrest_body=PB.c("navy", 2),
     )
-    cv.hline(9, 55, 15, PB.c("steel", 6))
+    cv.hline(9, 56, 15, PB.c("steel", 6))
 
-    # 3. Commanding Muscular Clamshell SUV Hood on Right (x=59..75, y=12..15)
-    cv.hline(60, 73, 12, PB.c("coolwhite", 1))
-    cv.hline(60, 74, 13, PB.c("white", 6))
-    cv.hline(60, 75, 14, PB.c("coolwhite", 4))
-    cv.hline(63, 72, 14, PB.c("coolwhite", 3))      # Hood power-dome crease
-    cv.hline(59, 75, 15, PB.c("coolwhite", 5))
-    cv.set(74, 12, PB.c("coolwhite", 0))
-    cv.set(75, 13, PB.c("coolwhite", 0))
-    cv.set(76, 14, PB.c("coolwhite", 0))
-    cv.set(76, 15, PB.c("coolwhite", 0))
+    # 3. 5px Commanding Muscular 3/4 Clamshell SUV Hood Top Plane (x=59..75, y=10..15)
+    cv.hline(61, 73, 10, PB.c("kuro", 0))              # Far-north hood contour
+    cv.hline(60, 74, 11, PB.c("white", 6))             # Sunlit far hood power ridge
+    cv.hline(60, 75, 12, PB.c("white", 6))             # Bright 3/4 pearl hood top plane
+    cv.hline(60, 75, 13, PB.c("coolwhite", 5))
+    cv.hline(63, 72, 13, PB.c("coolwhite", 4))         # Sculpted center hood power-dome recess
+    cv.hline(59, 75, 14, PB.c("white", 6))             # Near sunlit clamshell hood lip
+    cv.hline(58, 74, 15, PB.c("coolwhite", 2))         # Crisp clamshell hood-to-fender shutline!
+    cv.set(75, 15, PB.c("white", 6))
+    cv.set(74, 10, PB.c("kuro", 0))
+    cv.set(75, 11, PB.c("kuro", 0))
+    cv.vline(76, 12, 15, PB.c("kuro", 0))
+    cv.set(75, 12, PB.c("glass", 6))                   # Far-right corner DRL peek
 
-    # Pearl-white aero side mirror with LED repeater (x=51..54, y=14..15)
-    cv.set(50, 14, PB.c("kuro", 1))
-    cv.rect(51, 14, 54, 15, PB.c("white", 6))
-    cv.set(54, 14, PB.c("glass", 6))
-    cv.hline(51, 53, 15, PB.c("coolwhite", 3))
-    cv.set(53, 16, PB.c("coolwhite", 2))
+    # Pearl-white aero side mirror with LED repeater (x=51..55, y=14..15)
+    cv.rect(51, 14, 55, 15, PB.c("kuro", 0))
+    cv.hline(52, 54, 14, PB.c("white", 6))
+    cv.set(55, 14, PB.c("glass", 6))
 
-    # 4. Pearl-Coolwhite SUV Body + Dark Lower Cladding & Silver Skid Plates (y=16..25)
+    # 4. Vertical Pearl-Coolwhite SUV Flanks (1 step shaded vs top planes) + Cladding (y=16..25)
     for wy in range(16, 26):
         for wx in range(3, 77):
             if wx in (3, 76):
-                col = PB.c("coolwhite", 0) if wy <= 22 else PB.c("asphalt", 0)
+                col = PB.c("kuro", 0)
             elif wy == 16:
-                col = PB.c("white", 6)
-            elif wy == 17:
-                col = PB.c("coolwhite", 5)
-            elif wy == 18:
                 col = PB.c("coolwhite", 4)
-            elif wy == 19:
+            elif wy == 17:
                 col = PB.c("coolwhite", 3)
+            elif wy == 18:
+                col = PB.c("coolwhite", 3)
+            elif wy == 19:
+                col = PB.c("coolwhite", 2)
             elif wy == 20:
-                col = PB.c("coolwhite", 2) if 10 <= wx <= 69 else PB.c("coolwhite", 3)
+                col = PB.c("steel", 5) if 10 <= wx <= 69 else PB.c("coolwhite", 2)
             elif wy == 21:
-                col = PB.c("coolwhite", 5) if 10 <= wx <= 69 else PB.c("coolwhite", 4)
+                col = PB.c("coolwhite", 4) if 10 <= wx <= 69 else PB.c("coolwhite", 3)
             elif wy == 22:
                 col = PB.c("coolwhite", 2)
             elif wy == 23:
                 col = PB.c("asphalt", 1)
             elif wy == 24:
-                if 26 <= wx <= 53:
-                    col = PB.c("steel", 5)
-                elif wx <= 9 or wx >= 70:
-                    col = PB.c("steel", 6)
-                else:
-                    col = PB.c("asphalt", 1)
+                col = PB.c("steel", 5) if 26 <= wx <= 53 else (PB.c("steel", 6) if (wx <= 9 or wx >= 70) else PB.c("asphalt", 1))
             else:
-                if wx <= 9 or wx >= 70:
-                    col = PB.c("steel", 4)
-                else:
-                    col = PB.c("asphalt", 0)
+                col = PB.c("steel", 4) if (wx <= 9 or wx >= 70) else PB.c("asphalt", 0)
             cv.set(wx, wy, col)
 
-    # Door shutlines & satin-chrome pull handles
     for sx in (24, 40, 56):
         cv.vline(sx, 16, 22, PB.c("coolwhite", 1))
     for hx in (28, 44):
-        cv.hline(hx, hx + 3, 17, PB.c("steel", 5))
+        cv.hline(hx, hx + 3, 17, PB.c("white", 6))
         cv.hline(hx, hx + 3, 18, PB.c("coolwhite", 2))
 
     # 5. Vertical Palisade LED DRLs + Dark-Chrome Grille (Right) & Vertical Tail Lamps (Left)
@@ -872,18 +873,17 @@ def gen_suv_white_r() -> Canvas:
     cv.set(6, 17, PB.c("aka", 3))
     cv.set(5, 18, PB.c("white", 6))
 
-    cv.rect(74, 15, 76, 21, PB.c("kuro", 0))
+    cv.rect(74, 15, 76, 21, PB.c("ink", 0))
     cv.vline(75, 15, 20, PB.c("steel", 5))
     cv.hline(70, 73, 15, PB.c("white", 6))
     cv.vline(72, 15, 21, PB.c("white", 6))
     cv.vline(71, 16, 20, PB.c("glass", 6))
     cv.set(73, 17, PB.c("glass", 5))
     cv.set(73, 19, PB.c("glass", 5))
-    cv.set(73, 18, PB.c("kuro", 1))
-    cv.rect(75, 21, 76, 22, PB.c("white", 6))
-    cv.set(75, 22, PB.c("blue", 3))
+    cv.rect(74, 21, 76, 22, PB.c("white", 6))
+    cv.set(74, 22, PB.c("blue", 4))
 
-    # 6. Muscular Dark-Cladded Flagship SUV Wheels (rear cx=17, front cx=62)
+    # 6. 8x8 Muscular Dark-Cladded SUV Wheels (rear cx=17, front cx=62)
     draw_alloy_wheel_8px(cv, 17, style="suv_bold", arch_mode="suv_clad")
     draw_alloy_wheel_8px(cv, 62, style="suv_bold", arch_mode="suv_clad")
     return cv
@@ -897,82 +897,72 @@ def gen_van_silver_l() -> Canvas:
     cv = Canvas(80, 32)
     draw_ground_shadow(cv, 3, 76)
 
-    # 1. High 3/4 Cool-Silver MPV Roof Plane (y=3..8, x=17..75)
-    cv.hline(21, 73, 3, PB.c("kawara", 1))          # Far cant-rail contour
-    cv.hline(19, 74, 4, PB.c("coolwhite", 5))       # Sunlit metallic roof edge
-    cv.hline(18, 75, 5, PB.c("kawara", 6))
-    cv.hline(17, 75, 6, PB.c("steel", 5))           # Stamped longitudinal van roof rib
-    cv.hline(16, 75, 7, PB.c("kawara", 6))
-    cv.hline(15, 75, 8, PB.c("white", 6))           # Near cant-rail specular lip
-    # Rear aerodynamic roof spoiler on right tailgate (x=73..76, y=4..6)
-    cv.hline(73, 76, 4, PB.c("coolwhite", 5))
-    cv.set(76, 5, PB.c("red", 5))
-    cv.set(76, 6, PB.c("kawara", 2))
-    cv.set(76, 7, PB.c("kawara", 2))
-    cv.set(76, 8, PB.c("kuro", 0))
+    # 1. 9px Sleek Ribbed Cool-Silver 3/4 MPV Roof Top Plane (y=2..10, x=16..75)
+    cv.hline(19, 73, 2, PB.c("kuro", 0))                # Far-north MPV roof contour
+    cv.hline(18, 74, 3, PB.c("white", 6))               # Sunlit far roof crown
+    for wy in range(4, 9):
+        cv.hline(16, 75, wy, PB.c("coolwhite", 5 if wy <= 5 else 4))
+    # Stamped longitudinal structural roof ribs across 3/4 top deck (y=5 & y=7, x=20..71)
+    cv.hline(20, 71, 5, PB.c("steel", 5))
+    cv.hline(20, 71, 6, PB.c("white", 6))
+    cv.hline(20, 71, 7, PB.c("kawara", 5))
+    for tx in (36, 54):
+        cv.vline(tx, 4, 8, PB.c("coolwhite", 3))        # Transverse roof panel seams
+    cv.hline(15, 75, 9, PB.c("kawara", 6))              # Near metallic roof rail
+    cv.hline(15, 75, 10, PB.c("white", 6))              # Crisp near cant-rail specular lip
 
-    # 2. Smooth 1px-Stepped Mono-Volume Nose & Panoramic Windshield Facing LEFT (x=3..20, y=4..16)
-    nose_curve = {
-        4: 18,
-        5: 17,
-        6: 16,
-        7: 15,
-        8: 14,
-        9: 13,
-        10: 12,
-        11: 11,
-        12: 10,
-        13: 8,
-        14: 6,
-        15: 5,
-        16: 4,
-    }
-    for wy, lx in nose_curve.items():
-        cv.set(lx - 1, wy, PB.c("kawara", 1))
-        if wy <= 13:
-            w_end = lx + 3
-            for wx in range(lx, w_end + 1):
-                if wx == lx + 1 and wy <= 11:
-                    cv.set(wx, wy, PB.c("glass", 6))
-                elif wx == lx + 2:
-                    cv.set(wx, wy, PB.c("glass", 5 if wy <= 10 else 3))
-                else:
-                    cv.set(wx, wy, PB.c("glass", 2 if wy <= 9 else 1))
-            cv.set(w_end + 1, wy, PB.c("kuro", 0))
-            if w_end + 2 <= 16:
-                cv.hline(w_end + 2, 16, wy, PB.c("kawara", 6 if wy <= 10 else 5))
-        else:
-            # Smooth mono-volume sloped silver hood top plane (y=14..16)
-            cv.hline(lx, 14, wy, PB.c("coolwhite", 5 if wy == 14 else 4))
-            if wy == 15:
-                cv.hline(lx + 1, 13, wy, PB.c("kawara", 6))
-            elif wy == 16:
-                cv.hline(lx + 1, 14, wy, PB.c("steel", 5))
+    # Rear aerodynamic tailgate spoiler + high-mount red LED stop strip (x=73..76, y=3..9)
+    cv.vline(76, 4, 9, PB.c("kuro", 0))
+    cv.vline(75, 3, 8, PB.c("white", 6))
+    cv.vline(76, 5, 7, PB.c("red", 5))
 
-    # 3. Huge Low-Beltline Panoramic Side Passenger Windows (y=9..16, x=14..74)
-    cv.rect(14, 9, 74, 16, PB.c("kuro", 0))
-    # Staria signature dipped front driver window (drops to y=15 at x=15..26)
+    # 2. 3/4 Mono-Volume Panoramic Windshield (x=8..18, y=3..14) & 5px Hood Nose (x=4..14, y=11..16)
+    for wy in range(3, 14):
+        dy = wy - 3
+        wx0 = max(8, 17 - (dy * 4) // 5)
+        wx1 = (18 - (9 - wy) // 3) if wy <= 9 else 15 - (wy - 10) // 2
+        cv.set(wx0 - 1, wy, PB.c("kuro", 0))
+        for wx in range(wx0, wx1 + 1):
+            rel = (wx - wx0) + (dy % 3)
+            if rel in (1, 2):
+                col = PB.c("glass", 6 if rel == 1 else 5)
+            elif wx == wx0 and wy >= 10:
+                col = PB.c("ink", 0)
+            else:
+                col = PB.c("glass", 2 if wy <= 8 else 1)
+            cv.set(wx, wy, col)
+        cv.set(wx1 + 1, wy, PB.c("coolwhite", 5) if wy >= 9 else PB.c("steel", 4))
+
+    # 5px 3/4 Mono-Volume Sloped Silver Hood Nose Plane (x=4..14, y=11..16)
+    cv.hline(6, 12, 11, PB.c("kuro", 0))
+    cv.hline(5, 13, 12, PB.c("white", 6))
+    cv.hline(4, 13, 13, PB.c("coolwhite", 5))
+    cv.hline(4, 14, 14, PB.c("coolwhite", 4))
+    cv.hline(5, 14, 15, PB.c("kawara", 3))              # Crisp clamshell nose shutline above DRL!
+    cv.set(4, 15, PB.c("white", 6))
+    cv.vline(3, 13, 16, PB.c("kuro", 0))
+    cv.set(4, 12, PB.c("kuro", 0))
+
+    # 3. Huge Low-Beltline Panoramic Side Passenger Windows (y=11..16, x=15..74)
+    cv.rect(15, 11, 74, 16, PB.c("kuro", 0))
     paint_cabin_window(
-        cv, 15, 10, 26, 15,
+        cv, 16, 11, 26, 15,
         gleam_x=18,
         headrest_xs=(22,),
         headrest_top=PB.c("coolwhite", 4),
         headrest_body=PB.c("blue", 2),
     )
-    # Huge middle sliding-door panoramic window (x=29..49, y=10..15) with flush vertical vent mullions
     paint_cabin_window(
-        cv, 29, 10, 49, 15,
+        cv, 29, 11, 49, 15,
         gleam_x=32,
         headrest_xs=(37, 45),
         headrest_top=PB.c("coolwhite", 4),
         headrest_body=PB.c("blue", 2),
     )
-    cv.vline(35, 10, 15, PB.c("kuro", 1))
-    cv.vline(43, 10, 15, PB.c("kuro", 1))
-
-    # Huge rear lounge panoramic window (x=52..72, y=10..15)
+    cv.vline(35, 11, 15, PB.c("kuro", 1))
+    cv.vline(43, 11, 15, PB.c("kuro", 1))
     paint_cabin_window(
-        cv, 52, 10, 72, 15,
+        cv, 52, 11, 72, 15,
         gleam_x=56,
         headrest_xs=(59, 67),
         headrest_top=PB.c("coolwhite", 3),
@@ -982,27 +972,26 @@ def gen_van_silver_l() -> Canvas:
 
     # Large MPV aero side mirror at left A-pillar (x=13..16, y=14..16)
     cv.rect(13, 14, 16, 16, PB.c("kuro", 0))
-    cv.hline(14, 15, 14, PB.c("kawara", 6))
+    cv.hline(14, 15, 14, PB.c("white", 6))
     cv.set(13, 15, PB.c("glass", 6))
-    cv.set(15, 17, PB.c("kawara", 3))
 
-    # 4. Cool-Silver / Slate Metallic Body & Sliding-Door Track Seam (y=17..25, x=3..76)
+    # 4. Cool-Silver Vertical MPV Flanks (1 step darker than 3/4 roof & hood, y=17..25, x=3..76)
     for wy in range(17, 26):
         for wx in range(3, 77):
             if wx in (3, 76):
-                col = PB.c("kawara", 1) if wy <= 23 else PB.c("kuro", 0)
+                col = PB.c("kuro", 0)
             elif wy == 17:
-                col = PB.c("coolwhite", 5) if wx >= 14 else PB.c("kawara", 6)
-            elif wy == 18:
                 col = PB.c("kawara", 6)
-            elif wy == 19:
+            elif wy == 18:
                 col = PB.c("steel", 5)
-            elif wy == 20:
+            elif wy == 19:
                 col = PB.c("kawara", 5)
+            elif wy == 20:
+                col = PB.c("kawara", 4)
             elif wy == 21:
-                col = PB.c("kawara", 3) if 12 <= wx <= 70 else PB.c("kawara", 4)
+                col = PB.c("kawara", 2) if 12 <= wx <= 70 else PB.c("kawara", 3)
             elif wy == 22:
-                col = PB.c("steel", 5) if 12 <= wx <= 70 else PB.c("kawara", 4)
+                col = PB.c("steel", 5) if 12 <= wx <= 70 else PB.c("kawara", 3)
             elif wy == 23:
                 col = PB.c("kawara", 3)
             elif wy == 24:
@@ -1011,31 +1000,26 @@ def gen_van_silver_l() -> Canvas:
                 col = PB.c("ibushi", 1)
             cv.set(wx, wy, col)
 
-    # Vertical front & sliding passenger door shutlines (x=14, 28, 50)
-    for sx in (14, 28, 50):
+    for sx in (15, 28, 50):
         cv.vline(sx, 17, 24, PB.c("kawara", 2))
-    # Signature Minivan Rear Sliding-Door Guide Track Seam (x=50..73, y=17..18)!
     cv.hline(50, 73, 17, PB.c("kuro", 1))
     cv.hline(50, 73, 18, PB.c("steel", 3))
-    # Twin adjacent front + sliding door handles (classic MPV cue at x=23..25 and x=30..32)
     for hx in (23, 30):
         cv.hline(hx, hx + 2, 18, PB.c("white", 6))
         cv.set(hx + 1, 19, PB.c("kawara", 2))
 
-    # 5. Left Horizontal Seamless LED Light Bar + Low Headlamp Pods & Right Vertical Pixel Tail Lamps
-    cv.hline(4, 10, 17, PB.c("white", 6))
-    cv.hline(4, 9, 18, PB.c("glass", 6))
-    cv.rect(3, 19, 8, 23, PB.c("kuro", 0))
-    cv.rect(5, 20, 7, 21, PB.c("glass", 5))
-    cv.set(6, 20, PB.c("white", 6))
+    # 5. Left Seamless Horizontal LED DRL Bar + Low Headlamp Pods & Right Vertical Pixel Tail Lamps
+    cv.hline(4, 12, 16, PB.c("white", 6))
+    cv.hline(4, 10, 17, PB.c("glass", 6))
+    cv.rect(3, 18, 8, 23, PB.c("ink", 0))
+    cv.rect(5, 19, 7, 21, PB.c("glass", 5))
+    cv.set(6, 19, PB.c("white", 6))
     cv.set(4, 20, PB.c("steel", 3))
-    cv.set(4, 22, PB.c("steel", 4))
-    cv.vline(3, 22, 23, PB.c("white", 6))
-    cv.set(3, 23, PB.c("blue", 3))
+    cv.vline(3, 21, 22, PB.c("white", 6))
+    cv.set(3, 22, PB.c("blue", 4))
 
-    # Right Rear: Tall vertical pixel-matrix Staria tail lamps spanning y=9..21 at x=74..76!
-    cv.rect(74, 9, 76, 21, PB.c("kuro", 0))
-    for ty in range(10, 21):
+    cv.rect(74, 10, 76, 21, PB.c("kuro", 0))
+    for ty in range(11, 21):
         if ty == 18:
             cv.set(75, ty, PB.c("white", 6))
             cv.set(76, ty, PB.c("glass", 5))
@@ -1048,7 +1032,7 @@ def gen_van_silver_l() -> Canvas:
     cv.rect(73, 23, 76, 25, PB.c("kuro", 1))
     cv.hline(74, 75, 24, PB.c("red", 4))
 
-    # 6. Multi-Spoke MPV Alloy Wheels (front cx=16, rear cx=61)
+    # 6. 8x8 Multi-Spoke MPV Alloy Wheels (front cx=16, rear cx=61)
     draw_alloy_wheel_8px(cv, 16, style="turbine", arch_mode="metallic")
     draw_alloy_wheel_8px(cv, 61, style="turbine", arch_mode="metallic")
     return cv
@@ -1083,7 +1067,14 @@ def verify_and_write(
         raise AssertionError(f"{filename} warmY={wy_pct:.2f}% exceeds strict <= {max_warm_y:.2f}%")
     if rep.pure_black_pixels != 0:
         raise AssertionError(f"{filename} pure_black_pixels={rep.pure_black_pixels}")
-    print(f"       min_colors>={min_colors} OK | sha256={rep.pixel_sha256}")
+    # Verify 100% 16x16 tile cell occupancy for dist-pack local index stability
+    tw, th = im.width // 16, im.height // 16
+    for ty in range(th):
+        for tx in range(tw):
+            cell = im.crop((tx * 16, ty * 16, (tx + 1) * 16, (ty + 1) * 16))
+            if cell.getbbox() is None:
+                raise AssertionError(f"{filename} empty 16x16 tile cell ({tx}, {ty})")
+    print(f"       min_colors>={min_colors} OK | cells={tw}x{th} full | sha256={rep.pixel_sha256}")
     return rep
 
 
@@ -1105,7 +1096,7 @@ def main() -> None:
             max_bias=0.0,
             max_warm_y=1.0,
         )
-    print("Summary: 5/5 Korean side-view parked vehicles PASSED all VQA & palette gates!")
+    print("Summary: 5/5 Unified 3/4 Korean parked vehicles PASSED all VQA, cell & palette gates!")
 
 
 if __name__ == "__main__":

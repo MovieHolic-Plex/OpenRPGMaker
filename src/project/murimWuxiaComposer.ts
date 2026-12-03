@@ -61,12 +61,12 @@ export const MURIM_DEFAULT_SIZE: Readonly<Record<MurimStyle, { w: number; h: num
 };
 
 export const MURIM_STYLE_KO: Readonly<Record<MurimStyle, string>> = {
-  sect_mountain: "명문정파 본산(산문 패루 + 청석 연무장 + 대웅전·장경각·정심원)",
-  jianghu_town: "강호 객잔 거리(객잔·주루·표국·병기점·노점 가도)",
-  bamboo_hermitage: "죽림·도화 은거지(논검정·다관·약방·비취 연못)",
-  martial_dojo: "무관·비무대(연무관·뇌대 비무대·목인장·십팔반병기)",
-  scholar_quarter: "강남 사합원 상점가(백벽 민가·비단방·전장·무지개다리 수로)",
-  demon_sanctum: "마교 혈마전 총단(절벽 협곡·혈마전·단약방·대장기)",
+  sect_mountain: "명문정파 본산(산문 패루 + 청석 연무장 + 대웅전·장경각·연단전·비무대)",
+  jianghu_town: "강호 객잔 거리(용문객잔·용문표국·취홍루·암시장·나루터·노점 가도)",
+  bamboo_hermitage: "죽림·도화 은거지(절벽 폭포·논검정·약초방·검총·비취 연못)",
+  martial_dojo: "무관·비무대(연무관·귀빈 단상·뇌대 비무대·목인장·십팔반병기)",
+  scholar_quarter: "강남 사합원 상점가(백벽 민가·취홍루·비단방·전장·운하 나루터)",
+  demon_sanctum: "마교 혈마전 총단(절벽 협곡·혈마전·흑요 혈단·만독솥·검총·출렁다리)",
 };
 
 const BLD_NAME: Readonly<Record<string, string>> = {
@@ -88,6 +88,19 @@ const BLD_NAME: Readonly<Record<string, string>> = {
   "mu-bld-scholar-home": "강남 사합원",
   "mu-bld-beggar-hut": "초가 오두막",
   "mu-bld-river-tavern": "취선루 주루",
+  "mu-ogv2-bld-sect-main-hall": "정파 대웅보전",
+  "mu-ogv2-bld-inn-keshe": "강호 이층 객잔",
+  "mu-ogv2-bld-pavilion-sword": "청기와 논검정",
+  "mu-ogv2-bld-scripture-tower": "팔각 장경각",
+  "mu-ogv2-bld-biaoju-gate": "무장 호송 표국",
+  "mu-ogv2-bld-elixir-hall": "청기와 단약방",
+  "mu-w12-grand-inn-2f": "용문객잔 대주루",
+  "mu-w12-escort-bureau": "용문표국 본채",
+  "mu-w12-courtesan-pavilion": "취홍루 화방 기루",
+  "mu-w12-black-market-den": "귀시 암시장 전당포",
+  "mu-w12-herb-drying-pavilion": "약왕곡 약초 공방",
+  "mu-w12-sutra-pagoda": "장경각 삼층 목탑",
+  "mu-w12-alchemy-furnace-hall": "단약방 팔괘 연단전",
 };
 
 function mulberry(seed: number): () => number {
@@ -123,11 +136,18 @@ export function murimPaletteFromTileset(tileset: Pick<TilesetDef, "tileGroups" |
   const kits = new Map<string, MurimKit>();
   for (const k of tileset.structureKits ?? []) {
     const ent = (k.parts ?? []).find((p) => p.kind === "entrance") as { dx?: number; w?: number } | undefined;
+    const rows = Array.from({ length: k.height }, (_, ry) => {
+      const src = k.rows[ry];
+      return {
+        tiles: Array.from({ length: k.width }, (__, rx) => src?.tiles?.[rx] ?? -1),
+        upperTiles: Array.from({ length: k.width }, (__, rx) => src?.upperTiles?.[rx] ?? -1),
+      };
+    });
     kits.set(k.id, {
       id: k.id,
       width: k.width,
       height: k.height,
-      rows: k.rows,
+      rows,
       ...(ent && typeof ent.dx === "number" ? { door: { dx: ent.dx, w: ent.w ?? 1 } } : {}),
     });
   }
@@ -137,12 +157,18 @@ export function murimPaletteFromTileset(tileset: Pick<TilesetDef, "tileGroups" |
   };
 }
 
+function rectsOverlap(a: Rect, b: Rect, pad = 0): boolean {
+  return a.x - pad < b.x + b.w && b.x < a.x + a.w + pad && a.y - pad < b.y + b.h && b.y < a.y + a.h + pad;
+}
+
 class Board {
   readonly lower: number[];
   readonly upper: number[];
   readonly use: Use[];
+  readonly occupied: boolean[];
   readonly reserved: boolean[];
   readonly tracker: ComposerPlacementTracker;
+  readonly boxes: Rect[] = [];
   readonly buildings: MurimBuilding[] = [];
   readonly props: { kit: string; x: number; y: number }[] = [];
   readonly notes: string[] = [];
@@ -164,6 +190,7 @@ class Board {
     this.lower = new Array(W * H).fill(0);
     this.upper = new Array(W * H).fill(-1);
     this.use = new Array(W * H).fill("grass");
+    this.occupied = new Array(W * H).fill(false);
     this.reserved = new Array(W * H).fill(false);
     for (let y = 0; y < H; y++) {
       for (let x = 0; x < W; x++) {
@@ -185,7 +212,7 @@ class Board {
       for (let x = r.x; x < r.x + r.w; x++) {
         if (!this.in(x, y)) continue;
         const i = y * this.W + x;
-        if (this.use[i] === "bld" || this.use[i] === "prop" || this.use[i] === "wall" || this.use[i] === "bridge") continue;
+        if (this.occupied[i] || this.use[i] === "bld" || this.use[i] === "prop" || this.use[i] === "wall" || this.use[i] === "bridge") continue;
         this.use[i] = kind;
         this.lower[i] = kind === "dirt" ? this.dirtAt(x, y) : kind === "stone" ? this.stoneAt(x, y) : kind === "water" ? this.waterAt(x, y) : kind === "cliff" ? this.cliffAt(x, y) : this.grassAt(x, y);
       }
@@ -217,57 +244,106 @@ class Board {
     }
   }
 
-  canPlace(r: Rect, margin: number, allow: readonly Use[]): boolean {
-    for (let y = r.y - margin; y < r.y + r.h + margin; y++) {
-      for (let x = r.x - margin; x < r.x + r.w + margin; x++) {
-        const inside = x >= r.x && y >= r.y && x < r.x + r.w && y < r.y + r.h;
-        if (!this.in(x, y)) { if (inside) return false; continue; }
+  hasBoxOverlap(r: Rect, pad = 0): boolean {
+    for (const b of this.boxes) {
+      if (rectsOverlap(r, b, pad)) return true;
+    }
+    return false;
+  }
+
+  canPlace(r: Rect, margin: number, allow: readonly Use[], allowReserved = false, allowTopEdge = false): boolean {
+    const minY = allowTopEdge ? 0 : 1;
+    if (r.x < 1 || r.y < minY || r.x + r.w > this.W - 1 || r.y + r.h > this.H - 1) return false;
+    if (this.hasBoxOverlap(r, margin)) return false;
+    for (let y = r.y; y < r.y + r.h; y++) {
+      for (let x = r.x; x < r.x + r.w; x++) {
         const i = y * this.W + x;
-        if (inside) {
-          if (!allow.includes(this.use[i]!) || this.reserved[i]) return false;
-        } else if (this.use[i] === "bld" || this.use[i] === "prop" || this.use[i] === "wall" || this.use[i] === "water" || this.use[i] === "cliff") {
-          return false;
+        if (this.occupied[i]) return false;
+        if (!allowReserved && this.reserved[i]) return false;
+        if (!allow.includes(this.use[i]!)) return false;
+      }
+    }
+    if (margin > 0) {
+      for (let y = r.y - margin; y < r.y + r.h + margin; y++) {
+        for (let x = r.x - margin; x < r.x + r.w + margin; x++) {
+          if (!this.in(x, y)) continue;
+          if (x >= r.x && x < r.x + r.w && y >= r.y && y < r.y + r.h) continue;
+          const u = this.use[y * this.W + x];
+          if (u === "water" || u === "cliff") return false;
         }
       }
     }
     return true;
   }
 
-  stampRaw(kitId: string, x: number, y: number, use: Use): MurimKit {
-    const kit = this.pal.kit(kitId);
-    if (!kit) throw new Error(`murim_wuxia 에 키트 ${fullId(kitId)} 가 없다`);
-    return this.tracker.track(kit.id, x, y, kit.width, kit.height, () => {
-      kit.rows.forEach((row, ry) => {
-        for (let cx = 0; cx < kit.width; cx++) {
-          const X = x + cx, Y = y + ry;
+  private stampBox(kit: MurimKit, x: number, y: number, use: Use, recordProp: boolean): void {
+    const r: Rect = { x, y, w: kit.width, h: kit.height };
+    this.tracker.track(kit.id, x, y, kit.width, kit.height, () => {
+      for (let ry = 0; ry < kit.height; ry++) {
+        const row = kit.rows[ry];
+        for (let rx = 0; rx < kit.width; rx++) {
+          const X = x + rx, Y = y + ry;
           if (!this.in(X, Y)) continue;
           const i = Y * this.W + X;
-          const lo = row.tiles[cx] ?? -1;
-          const up = row.upperTiles?.[cx] ?? -1;
-          if (lo < 0 && up < 0) continue;
-          if (lo >= 0) this.lower[i] = lo;
+          const lo = row?.tiles[rx] ?? -1;
+          const up = row?.upperTiles?.[rx] ?? -1;
+          if (lo >= 0) {
+            this.lower[i] = lo;
+            if (up < 0) this.upper[i] = -1;
+          }
           if (up >= 0) this.upper[i] = up;
+          this.occupied[i] = true;
           this.use[i] = use;
         }
-      });
-      return kit;
+      }
     });
+    this.boxes.push(r);
+    if (recordProp) this.props.push({ kit: kit.id, x, y });
+  }
+
+  /** 다리·산문 패루·선착장·폭포 등 특수 지형 결합 키트를 겹침 없이 찍는다. */
+  placeLandmarkFixture(kitId: string, x: number, y: number, use: Use, recordProp = true): boolean {
+    const kit = this.pal.kit(kitId);
+    if (!kit) return false;
+    const r: Rect = { x, y, w: kit.width, h: kit.height };
+    if (r.x < 0 || r.y < 0 || r.x + r.w > this.W || r.y + r.h > this.H) return false;
+    if (this.hasBoxOverlap(r, 0)) return false;
+    for (let cy = r.y; cy < r.y + r.h; cy++) {
+      for (let cx = r.x; cx < r.x + r.w; cx++) {
+        if (this.occupied[cy * this.W + cx]) return false;
+      }
+    }
+    this.stampBox(kit, x, y, use, recordProp);
+    return true;
   }
 
   placeBuilding(kitId: string, x: number, y: number, connectY: number, roadMat: "dirt" | "stone" = "stone"): boolean {
     const kit = this.pal.kit(kitId);
     if (!kit) return false;
     const r: Rect = { x, y, w: kit.width, h: kit.height };
-    if (y + kit.height + 2 >= this.H - 1 || x < 2 || x + kit.width > this.W - 2) return false;
+    if (y < 1 || y + kit.height + 2 > this.H - 1 || x < 2 || x + kit.width > this.W - 2) return false;
+    if (this.hasBoxOverlap(r, 0)) return false;
     for (let cy = r.y; cy < r.y + r.h; cy++) {
       for (let cx = r.x; cx < r.x + r.w; cx++) {
-        const u = this.use[cy * this.W + cx];
-        if (u === "bld" || u === "prop" || u === "wall" || u === "water" || u === "cliff" || u === "bridge") return false;
+        const i = cy * this.W + cx;
+        const u = this.use[i];
+        if (this.occupied[i] || this.reserved[i] || u === "bld" || u === "prop" || u === "wall" || u === "water" || u === "cliff" || u === "bridge") {
+          return false;
+        }
       }
     }
-    this.stampRaw(kitId, x, y, "bld");
     const doorDx = kit.door?.dx ?? Math.floor(kit.width / 2);
     const doorW = kit.door?.w ?? 1;
+    const apron: Rect = { x: x + doorDx - 1, y: y + kit.height, w: doorW + 2, h: 2 };
+    for (let cy = apron.y; cy < apron.y + apron.h; cy++) {
+      for (let cx = apron.x; cx < apron.x + apron.w; cx++) {
+        if (!this.in(cx, cy)) return false;
+        const i = cy * this.W + cx;
+        const u = this.use[i];
+        if (this.occupied[i] || u === "water" || u === "cliff") return false;
+      }
+    }
+    this.stampBox(kit, x, y, "bld", false);
     const doors: MurimCell[] = [];
     const access: MurimCell[] = [];
     for (let k = 0; k < doorW; k++) {
@@ -275,32 +351,50 @@ class Board {
       doors.push({ x: dx, y: y + kit.height - 1 });
       access.push({ x: dx, y: y + kit.height });
     }
-    // Clear and pave 2 rows south of door, then connect down/up to connectY
-    this.paint({ x: doors[0]!.x - 1, y: y + kit.height, w: doorW + 2, h: 2 }, roadMat);
-    this.reserve({ x: doors[0]!.x - 1, y: y + kit.height, w: doorW + 2, h: 2 });
-    this.roadLine(access[0]!.x, access[0]!.y, access[0]!.x, connectY, 2, roadMat);
+    this.paint(apron, roadMat);
+    this.reserve(apron);
+    if (connectY >= access[0]!.y) {
+      this.roadLine(access[0]!.x, access[0]!.y + 1, access[0]!.x, connectY, 2, roadMat);
+    } else {
+      const sideX = x - 2 >= 2 ? x - 1 : x + kit.width;
+      this.roadLine(access[0]!.x, access[0]!.y + 1, sideX, access[0]!.y + 1, 2, roadMat);
+      this.roadLine(sideX, access[0]!.y + 1, sideX, connectY, 2, roadMat);
+    }
     const full = fullId(kitId);
     this.buildings.push({ name: BLD_NAME[full] ?? full, kit: full, rect: r, doors, access });
     return true;
   }
 
-  placeProp(kitId: string, x: number, y: number, allow: readonly Use[] = ["grass", "stone", "dirt"], margin = 1): boolean {
+  placeProp(kitId: string, x: number, y: number, allow: readonly Use[] = ["grass", "stone", "dirt"], margin = 0, allowReserved = false): boolean {
     const kit = this.pal.kit(kitId);
     if (!kit) return false;
-    if (!this.canPlace({ x, y, w: kit.width, h: kit.height }, margin, allow)) return false;
-    this.stampRaw(kitId, x, y, "prop");
-    this.props.push({ kit: fullId(kitId), x, y });
+    if (!this.canPlace({ x, y, w: kit.width, h: kit.height }, margin, allow, allowReserved)) return false;
+    this.stampBox(kit, x, y, "prop", true);
     return true;
   }
 
-  scatterTrees(treeIds: readonly string[], count: number): void {
-    for (let i = 0; i < count * 8 && count > 0; i++) {
+  placePropNear(kitId: string, tx: number, ty: number, radius: number, allow: readonly Use[] = ["grass", "stone", "dirt"], margin = 0): boolean {
+    if (this.placeProp(kitId, tx, ty, allow, margin)) return true;
+    for (let r = 1; r <= radius; r++) {
+      for (let dy = -r; dy <= r; dy++) {
+        for (let dx = -r; dx <= r; dx++) {
+          if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+          if (this.placeProp(kitId, tx + dx, ty + dy, allow, margin)) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  scatterTrees(treeIds: readonly string[], count: number, margin = 0): void {
+    let placed = 0;
+    for (let i = 0; i < count * 24 && placed < count; i++) {
       const id = pick(this.rng, treeIds);
       const kit = this.pal.kit(id);
       if (!kit) continue;
-      const x = 1 + Math.floor(this.rng() * (this.W - kit.width - 2));
-      const y = 1 + Math.floor(this.rng() * (this.H - kit.height - 2));
-      if (this.placeProp(id, x, y, ["grass"], 1)) count--;
+      const x = 1 + Math.floor(this.rng() * Math.max(1, this.W - kit.width - 2));
+      const y = 1 + Math.floor(this.rng() * Math.max(1, this.H - kit.height - 2));
+      if (this.placeProp(id, x, y, ["grass"], margin)) placed++;
     }
   }
 }
@@ -312,124 +406,370 @@ export function composeMurimWuxia(spec: MurimSpec, pal: MurimPalette): MurimResu
   const b = new Board(W, H, pal, rng, seed);
   const cx = Math.floor(W / 2);
   const cy = Math.floor(H / 2);
-
-  // Cardinal 4-edge road arteries so build_places links N/S/E/W cleanly on every style
-  const mainMat: "dirt" | "stone" = style === "sect_mountain" || style === "martial_dojo" || style === "demon_sanctum" ? "stone" : "dirt";
-  b.roadLine(cx, H - 1, cx, 0, 3, mainMat);
-  b.roadLine(0, cy, W - 1, cy, 3, mainMat);
+  const flip = seed % 2 === 1 ? 0 : 1;
 
   if (style === "sect_mountain") {
-    // Northern cliff rim with open north gate gap, grand bluestone martial plaza, Shanmen pailou on south approach
+    // ── 명문정파 본산 (Orthodox Sect Mountain Sanctuary) ──
+    const terraceLeft = 9;
+    const terraceRight = W - 9;
+    const upperRoadY = 14;
+    const lowerRoadY = H - 11;
+
+    // Northern mountain cliff rim with central mountain pass & cascading waterfall pool
     b.paint({ x: 0, y: 0, w: cx - 3, h: 3 }, "cliff");
     b.paint({ x: cx + 4, y: 0, w: W - (cx + 4), h: 3 }, "cliff");
-    b.paint({ x: 10, y: 8, w: W - 20, h: H - 18 }, "stone");
-    b.placeBuilding("mu-bld-sect-main-hall", cx - 3, 4, 15, "stone");
-    b.placeBuilding("mu-bld-zhangmen-hall", 11, 6, 15, "stone");
-    b.placeBuilding("mu-bld-scripture-tower", W - 17, 5, 15, "stone");
-    b.placeBuilding("mu-bld-martial-dojo", 11, cy + 2, cy, "stone");
-    b.placeBuilding("mu-bld-elixir-hall", W - 17, cy + 2, cy, "stone");
-    // Shanmen Pailou centered over south avenue (walkable columns dx=2..3 align with cx-1..cx!)
-    const pailouY = H - 9;
-    b.stampRaw("mu-bld-shanmen-pailou", cx - 3, pailouY, "wall");
-    b.reserve({ x: cx - 1, y: pailouY, w: 2, h: 6 });
-    b.placeProp("mu-dojo-stone-lions", cx - 1, pailouY + 5, ["stone", "dirt", "grass"], 0);
-    b.placeProp("mu-prop-bronze-ding", cx - 1, 14, ["stone"], 1);
-    b.placeProp("mu-prop-sect-banners", 18, 13, ["stone"], 1);
-    b.placeProp("mu-prop-sect-banners", W - 21, 13, ["stone"], 1);
-    b.placeProp("mu-nat-stone-lantern", cx - 4, 16, ["stone"], 0);
-    b.placeProp("mu-nat-stone-lantern", cx + 4, 16, ["stone"], 0);
-    b.scatterTrees(["mu-nat-cliff-pine", "mu-nat-bamboo-grove"], 16);
+    const wfX = 3;
+    b.placeLandmarkFixture("mu-w12-cliff-waterfall-pool", wfX, 0, "prop", true);
+
+    // Grand bluestone terrace + cardinal & ceremonial bypass roads around Main Hall
+    b.paint({ x: terraceLeft, y: 8, w: terraceRight - terraceLeft, h: lowerRoadY - 6 }, "stone");
+    b.roadLine(cx, H - 1, cx, upperRoadY, 3, "stone");
+    b.roadLine(cx - 5, upperRoadY, cx - 5, 3, 1, "stone");
+    b.roadLine(cx + 5, upperRoadY, cx + 5, 3, 1, "stone");
+    b.roadLine(cx - 5, 3, cx + 5, 3, 1, "stone");
+    b.roadLine(cx, 2, cx, 0, 3, "stone");
+    b.roadLine(0, cy, W - 1, cy, 3, "stone");
+    b.roadLine(terraceLeft, upperRoadY, terraceRight, upperRoadY, 2, "stone");
+    b.roadLine(terraceLeft, lowerRoadY, terraceRight, lowerRoadY, 2, "stone");
+    b.roadLine(terraceLeft, upperRoadY, terraceLeft, lowerRoadY, 2, "stone");
+    b.roadLine(terraceRight, upperRoadY, terraceRight, lowerRoadY, 2, "stone");
+
+    // Upper Sanctuary Halls: Main Hall + Zhangmen Hall + 3-Tier Sutra Pagoda
+    const mainHallKit = pal.kit("mu-ogv2-bld-sect-main-hall") ? "mu-ogv2-bld-sect-main-hall" : "mu-bld-sect-main-hall";
+    b.placeBuilding(mainHallKit, cx - 3, 4, upperRoadY, "stone");
+    b.placeBuilding("mu-bld-zhangmen-hall", 11, 6, upperRoadY, "stone");
+    b.placeBuilding("mu-w12-sutra-pagoda", W - 17, 3, upperRoadY, "stone");
+
+    // Lower Sanctuary Wings: Martial Dojo & Octagonal Alchemy Furnace Hall
+    const westWingKit = flip ? "mu-w12-alchemy-furnace-hall" : "mu-bld-martial-dojo";
+    const eastWingKit = flip ? "mu-bld-martial-dojo" : "mu-w12-alchemy-furnace-hall";
+    b.placeBuilding(westWingKit, 11, cy + 2, lowerRoadY, "stone");
+    b.placeBuilding(eastWingKit, W - 17, cy + 2, lowerRoadY, "stone");
+
+    // Shanmen Pailou on Southern Approach with wide bluestone forecourt around pillars
+    const pailouY = H - 8;
+    b.paint({ x: cx - 6, y: pailouY - 1, w: 12, h: 7 }, "stone");
+    b.reserve({ x: cx - 5, y: pailouY, w: 2, h: 5 });
+    b.reserve({ x: cx + 3, y: pailouY, w: 2, h: 5 });
+    b.placeLandmarkFixture("mu-bld-shanmen-pailou", cx - 3, pailouY, "wall", true);
+    b.placePropNear("mu-dojo-stone-lions", cx - 7, pailouY + 2, 2, ["stone", "grass"], 0);
+    b.placePropNear("mu-dojo-stone-lions", cx + 4, pailouY + 2, 2, ["stone", "grass"], 0);
+
+    // Tournament Arena: VIP Spectator Stand facing Leitai Stage across central avenue
+    b.placePropNear("mu-w12-spectator-stand-n", cx + 3, cy - 5, 2, ["stone"], 0);
+    b.placePropNear("mu-prop-leitai-stage", cx + 4, cy + 2, 2, ["stone"], 0);
+
+    // Martial Training Apparatus & Ceremonial Props
+    b.placePropNear("mu-w12-plum-blossom-poles", cx - 8, cy - 5, 2, ["stone"], 0);
+    b.placePropNear("mu-w12-wooden-dummy-pair", cx - 12, cy - 4, 2, ["stone"], 0);
+    b.placePropNear("mu-w12-weapon-rack-outdoor", cx - 7, cy + 3, 2, ["stone"], 0);
+    b.placePropNear("mu-dojo-drum-rack", cx - 7, cy + 6, 2, ["stone"], 0);
+    b.placePropNear("mu-prop-bronze-ding", cx - 6, 11, 2, ["stone"], 0);
+    b.placePropNear("mu-prop-sect-banners", cx - 10, 15, 2, ["stone"], 0);
+    b.placePropNear("mu-prop-sect-banners", cx + 10, 15, 2, ["stone"], 0);
+    b.placePropNear("mu-nat-stone-lantern", cx - 3, 16, 2, ["stone"], 0);
+    b.placePropNear("mu-nat-stone-lantern", cx + 2, 16, 2, ["stone"], 0);
+
+    // Scenic West Overlook: Hexagonal Stone Chess Pavilion + Crimson Huashan Maple Trees
+    b.paint({ x: 2, y: 8, w: 6, h: 6 }, "stone");
+    b.roadLine(5, 13, terraceLeft, upperRoadY, 1, "stone");
+    b.placePropNear("mu-w12-stone-chess-pavilion", 3, 8, 2, ["stone", "grass"], 0);
+    b.placePropNear("mu-dojo-meditation-dais", 8, 5, 2, ["grass", "stone"], 0);
+    b.placePropNear("mu-nat-bixi-stele", W - 10, 6, 2, ["grass", "stone"], 0);
+    b.placePropNear("mu-nat-taihu-rock", cx + 5, 6, 2, ["grass", "stone"], 0);
+    b.placePropNear("mu-w12-red-maple-tree", 2, 15, 2, ["grass"], 0);
+    b.placePropNear("mu-w12-red-maple-tree", W - 7, 5, 2, ["grass"], 0);
+    b.placePropNear("mu-w12-red-maple-tree", 3, H - 10, 2, ["grass"], 0);
+    b.placePropNear("mu-w12-red-maple-tree", W - 7, H - 10, 2, ["grass"], 0);
+    b.scatterTrees(["mu-nat-cliff-pine", "mu-nat-bamboo-grove", "mu-w12-red-maple-tree"], 22, 0);
+
   } else if (style === "jianghu_town") {
-    // Bustling Jianghu crossroads inn, wine tower, escort agency, weapon shop, pawnshop, street stalls
-    const northRoadY = 12;
-    const southRoadY = H - 10;
-    b.roadLine(4, northRoadY, W - 5, northRoadY, 3, "dirt");
-    b.roadLine(4, southRoadY, W - 5, southRoadY, 3, "dirt");
-    b.placeBuilding("mu-bld-inn-keshe", 7, 3, northRoadY, "dirt");
-    b.placeBuilding("mu-bld-river-tavern", 16, 4, northRoadY, "dirt");
-    b.placeBuilding("mu-bld-biaoju-gate", cx + 3, 4, northRoadY, "dirt");
-    b.placeBuilding("mu-bld-weapon-shop", W - 13, 4, northRoadY, "dirt");
-    b.placeBuilding("mu-bld-qianzhuang", 7, cy - 7, cy, "dirt");
-    b.placeBuilding("mu-bld-medicine-hall", W - 13, cy - 7, cy, "dirt");
-    b.placeBuilding("mu-bld-teahouse", 8, cy + 3, southRoadY, "dirt");
-    b.placeBuilding("mu-bld-sword-forge", W - 15, cy + 3, southRoadY, "dirt");
-    b.placeProp("mu-prop-baozi-stall", cx - 6, northRoadY + 2, ["grass", "dirt"], 1);
-    b.placeProp("mu-prop-escort-cart", cx + 4, northRoadY + 2, ["grass", "dirt"], 1);
-    b.placeProp("mu-inn-wine-jars-counter", 16, northRoadY + 2, ["grass", "dirt"], 1);
-    b.placeProp("mu-prop-courtyard-well", cx - 5, southRoadY - 4, ["grass", "dirt"], 1);
-    b.scatterTrees(["mu-nat-peach-tree", "mu-nat-bamboo-grove", "mu-nat-cliff-pine"], 14);
-  } else if (style === "bamboo_hermitage") {
-    // Serene Bamboo & Peach-Blossom Hermitage with Jade Stream, East-West Arch Bridge, Lotus Pond, Sword Pavilion, Teahouse & Clinic
-    const streamX = 16;
-    b.paint({ x: streamX, y: 0, w: 4, h: H }, "water");
-    b.stampRaw("mu-prop-arch-bridge", streamX, cy - 1, "bridge");
-    b.reserve({ x: streamX - 1, y: cy - 1, w: 6, h: 3 });
-    b.placeProp("mu-terrain-lotus-water", W - 15, cy + 5, ["grass"], 1);
-    b.placeBuilding("mu-bld-pavilion-sword", cx + 2, 4, cy, "dirt");
-    b.placeBuilding("mu-bld-teahouse", 6, 5, cy, "dirt");
-    b.placeBuilding("mu-bld-medicine-hall", W - 13, 5, cy, "dirt");
-    b.placeBuilding("mu-bld-beggar-hut", 7, cy + 4, cy, "dirt");
-    b.placeProp("mu-ancient-sword-stele", cx + 8, 8, ["grass"], 1);
-    b.placeProp("mu-nat-taihu-rock", cx - 3, 8, ["grass"], 1);
-    b.placeProp("mu-dojo-meditation-dais", cx + 4, cy + 4, ["grass"], 1);
-    b.scatterTrees(["mu-nat-bamboo-grove", "mu-nat-peach-tree"], 22);
-  } else if (style === "martial_dojo") {
-    // Walled Martial Dojo & Leitai Tournament Arena
-    b.paint({ x: 8, y: 6, w: W - 16, h: H - 12 }, "stone");
-    for (let wx = 8; wx <= W - 11; wx += 3) {
-      if (Math.abs(wx - cx) > 3) b.stampRaw("mu-wall-courtyard-h", wx, H - 6, "wall");
+    // ── 강호 객잔 거리 · 나루터 저자 (Bustling Jianghu Crossroads & River Ferry Port) ──
+    const riverX = W - 8;
+    const dockX = riverX - 3;
+    const dockY = cy + 5;
+    const northRoadY = 11;
+    const southRoadY = H - 8;
+
+    // Jade River on Eastern Waterfront
+    b.paint({ x: riverX, y: 0, w: 4, h: H }, "water");
+
+    // Main Cardinal & Town Streets
+    b.roadLine(cx, H - 1, cx, 0, 3, "dirt");
+    b.roadLine(0, cy, riverX - 1, cy, 3, "dirt");
+    b.roadLine(riverX + 4, cy, W - 1, cy, 3, "dirt");
+    b.roadLine(3, northRoadY, riverX - 2, northRoadY, 3, "dirt");
+    b.roadLine(3, southRoadY, riverX - 4, southRoadY, 3, "dirt");
+    b.roadLine(3, northRoadY, 3, southRoadY, 2, "dirt");
+
+    // Vermilion Arch Bridge carrying Central Avenue over the full 4-tile Jade River
+    b.paint({ x: riverX, y: cy - 1, w: 4, h: 3 }, "water");
+    b.placeLandmarkFixture("mu-prop-arch-bridge", riverX, cy - 1, "bridge", true);
+    b.reserve({ x: riverX - 1, y: cy - 1, w: 6, h: 3 });
+
+    // Southeast Straight Stone Quay & Widened Ferry Basin with Wooden River Ferry Dock
+    b.roadLine(dockX - 1, cy + 3, dockX - 1, cy, 2, "dirt");
+    b.paint({ x: dockX - 2, y: cy + 3, w: 3, h: 9 }, "stone");
+    b.paint({ x: dockX + 1, y: cy + 3, w: 6, h: H - (cy + 5) }, "water");
+    b.paint({ x: dockX, y: dockY + 2, w: 1, h: 2 }, "water");
+    b.placeLandmarkFixture("mu-w12-river-ferry-dock", dockX, dockY, "prop", true);
+
+    // North Grand Street: Escort Bureau, 2F Flagship Inn, Courtesan Pavilion, Silk Shop
+    b.placeBuilding("mu-w12-escort-bureau", 4, 2, northRoadY, "dirt");
+    b.placeBuilding("mu-w12-grand-inn-2f", 14, 1, northRoadY, "dirt");
+    b.placeBuilding("mu-w12-courtesan-pavilion", cx + 3, 2, northRoadY, "dirt");
+    b.placeBuilding("mu-bld-silk-shop", riverX - 7, 4, northRoadY, "dirt");
+
+    // Central Merchant Row (facing Central Boulevard cy)
+    b.placeBuilding("mu-bld-qianzhuang", 5, cy - 7, cy, "dirt");
+    b.placeBuilding("mu-bld-weapon-shop", 12, cy - 7, cy, "dirt");
+    b.placeBuilding("mu-bld-medicine-hall", riverX - 7, cy - 7, cy, "dirt");
+
+    // South Back-Alley & Craft Row (facing southRoadY)
+    b.placeBuilding("mu-w12-black-market-den", 5, cy + 3, southRoadY, "dirt");
+    b.placeBuilding("mu-bld-sword-forge", 13, cy + 4, southRoadY, "dirt");
+    if (W >= 54) {
+      b.placeBuilding("mu-bld-teahouse", 20, cy + 4, southRoadY, "dirt");
     }
-    b.placeBuilding("mu-bld-martial-dojo", cx - 3, 4, 14, "stone");
-    b.placeBuilding("mu-bld-biaoju-gate", 10, 5, 14, "stone");
-    b.placeBuilding("mu-bld-sword-forge", W - 16, 5, 14, "stone");
-    b.placeBuilding("mu-bld-scholar-home", 10, cy + 2, cy, "stone");
-    b.placeBuilding("mu-bld-medicine-hall", W - 15, cy + 2, cy, "stone");
-    b.placeProp("mu-prop-leitai-stage", cx + 4, cy - 6, ["stone"], 1);
-    b.placeProp("mu-wooden-dummy-trio", 18, 13, ["stone"], 1);
-    b.placeProp("mu-plum-blossom-poles", W - 21, 13, ["stone"], 1);
-    b.placeProp("mu-dojo-sandbag-frame", 18, cy + 3, ["stone"], 1);
-    b.placeProp("mu-dojo-archery-targets", W - 21, cy + 4, ["stone"], 1);
-    b.placeProp("mu-eighteen-weapons-rack", cx - 6, 13, ["stone"], 1);
-    b.placeProp("mu-dojo-drum-rack", cx - 6, cy - 4, ["stone"], 1);
-    b.placeProp("mu-dojo-stone-locks", 23, cy + 4, ["stone"], 1);
-    b.scatterTrees(["mu-nat-cliff-pine", "mu-nat-bamboo-grove"], 12);
-  } else if (style === "scholar_quarter") {
-    // Jiangnan North-South Canal & White-Wall Courtyard Quarter crossed East-West by Vermilion Arch Bridge
-    const canalX = 18;
-    b.paint({ x: canalX, y: 0, w: 4, h: H }, "water");
-    b.stampRaw("mu-prop-arch-bridge", canalX, cy - 1, "bridge");
-    b.reserve({ x: canalX - 1, y: cy - 1, w: 6, h: 3 });
-    const northSt = 12;
-    b.roadLine(5, northSt, canalX - 2, northSt, 2, "stone");
-    b.roadLine(canalX + 5, northSt, W - 6, northSt, 2, "stone");
-    b.roadLine(9, northSt, 9, cy, 2, "stone");
-    b.placeBuilding("mu-bld-scholar-home", 6, 4, northSt, "stone");
-    b.placeBuilding("mu-bld-silk-shop", 12, 4, northSt, "stone");
-    b.placeBuilding("mu-bld-zhangmen-hall", cx + 2, 4, northSt, "stone");
-    b.placeBuilding("mu-bld-qianzhuang", W - 13, 4, northSt, "stone");
-    b.placeBuilding("mu-bld-river-tavern", 7, cy + 3, cy, "stone");
-    b.placeBuilding("mu-bld-teahouse", cx + 3, cy + 3, cy, "stone");
-    b.placeBuilding("mu-bld-scholar-home", W - 14, cy + 3, cy, "stone");
-    b.placeProp("mu-nat-taihu-rock", cx - 3, northSt + 2, ["grass", "stone"], 1);
-    b.placeProp("mu-prop-courtyard-well", cx + 9, northSt + 2, ["grass", "stone"], 1);
-    b.scatterTrees(["mu-nat-peach-tree", "mu-nat-bamboo-grove"], 14);
+    b.placeBuilding("mu-w12-herb-drying-pavilion", cx + 3, cy + 3, southRoadY, "dirt");
+
+    // Bustling Market Squares & Street Life Props
+    b.paint({ x: 18, y: northRoadY + 2, w: Math.max(4, cx - 20), h: Math.max(3, cy - northRoadY - 4) }, "stone");
+    b.paint({ x: cx + 3, y: northRoadY + 2, w: Math.max(6, riverX - cx - 11), h: Math.max(3, cy - northRoadY - 4) }, "stone");
+
+    b.placePropNear("mu-w12-horse-tethering-post", 18, northRoadY + 2, 3, ["stone", "dirt", "grass"], 0);
+    b.placePropNear("mu-w12-wine-jar-pyramid", 23, northRoadY + 2, 3, ["stone", "dirt", "grass"], 0);
+    b.placePropNear("mu-prop-baozi-stall", 18, cy - 5, 3, ["stone", "dirt", "grass"], 0);
+    b.placePropNear("mu-prop-escort-cart", 22, cy - 5, 4, ["stone", "dirt", "grass"], 0);
+    b.placePropNear("mu-prop-escort-cart", 6, southRoadY + 2, 3, ["dirt", "grass", "stone"], 0);
+    b.placePropNear("mu-w12-tea-stall-canopy", cx + 3, northRoadY + 2, 3, ["stone", "dirt", "grass"], 0);
+    b.placePropNear("mu-w12-diviner-stall", cx + 8, northRoadY + 2, 3, ["stone", "dirt", "grass"], 0);
+    b.placePropNear("mu-ogv2-inn-wine-jars-counter", cx + 3, cy - 4, 3, ["stone", "dirt", "grass"], 0);
+    b.placePropNear("mu-prop-baozi-stall", cx + 7, cy - 4, 2, ["stone", "dirt", "grass"], 0);
+    b.placePropNear("mu-prop-courtyard-well", cx - 6, southRoadY + 2, 3, ["grass", "dirt", "stone"], 0);
+    b.placePropNear("mu-w12-wine-jar-pyramid", dockX - 2, dockY + 4, 3, ["stone", "grass", "dirt"], 0);
+    b.placePropNear("mu-w12-tea-stall-canopy", cx + 3, southRoadY + 2, 2, ["grass", "dirt", "stone"], 0);
+    b.placePropNear("mu-nat-stone-lantern", cx - 3, northRoadY - 3, 2, ["grass", "dirt"], 0);
+    b.placePropNear("mu-nat-stone-lantern", cx + 2, northRoadY - 3, 2, ["grass", "dirt"], 0);
+    b.placePropNear("mu-terrain-lotus-water", riverX + 4, cy + 4, 2, ["grass"], 0);
+
+    // Riverbank Weeping Willows, Peach Blossoms & Bamboo Groves
+    b.placePropNear("mu-w12-weeping-willow", riverX + 4, 2, 2, ["grass"], 0);
+    b.placePropNear("mu-w12-weeping-willow", riverX + 4, cy - 7, 2, ["grass"], 0);
+    b.placePropNear("mu-w12-weeping-willow", riverX - 5, 2, 2, ["grass"], 0);
+    b.placePropNear("mu-w12-weeping-willow", dockX - 6, cy + 4, 2, ["grass"], 0);
+    b.placePropNear("mu-w12-weeping-willow", cx + 9, southRoadY + 2, 2, ["grass"], 0);
+    b.placePropNear("mu-nat-peach-tree", 11, southRoadY + 2, 2, ["grass"], 0);
+    b.placePropNear("mu-nat-peach-tree", 16, southRoadY + 2, 2, ["grass"], 0);
+    b.scatterTrees(["mu-w12-weeping-willow", "mu-nat-peach-tree", "mu-nat-bamboo-grove"], 18, 0);
+
+  } else if (style === "demon_sanctum") {
+    // ── 마교 혈마전 총단 (Unorthodox Blood Cult Fortress & Poison Gorge) ──
+    const chasmY = H - 9; // 5-row bamboo suspension bridge spans chasmY .. chasmY + 4
+    const upperRoadY = 13;
+    const lowerRoadY = chasmY - 2;
+
+    // Northern Crag Cliff Rim + Cascading Mountain Waterfall
+    b.paint({ x: 0, y: 0, w: cx - 3, h: 3 }, "cliff");
+    b.paint({ x: cx + 4, y: 0, w: W - (cx + 4), h: 3 }, "cliff");
+    b.placeLandmarkFixture("mu-w12-cliff-waterfall-pool", W - 9, 0, "prop", true);
+
+    // East-West Poison & Abyss Gorge across southern approach, spanned by Bamboo Suspension Bridge
+    b.paint({ x: 0, y: chasmY + 1, w: cx - 6, h: 3 }, "cliff");
+    b.paint({ x: cx + 7, y: chasmY + 1, w: W - (cx + 7), h: 3 }, "cliff");
+    b.paint({ x: cx - 6, y: chasmY + 1, w: 13, h: 3 }, "water");
+
+    // Fortress Bluestone Citadel Platform & Roads (with bypass around Demon Hall)
+    b.paint({ x: 9, y: 8, w: W - 18, h: lowerRoadY - 7 }, "stone");
+    b.roadLine(cx, H - 1, cx, chasmY + 4, 3, "stone");
+    b.roadLine(cx, chasmY, cx, upperRoadY, 3, "stone");
+    b.roadLine(cx - 5, upperRoadY, cx - 5, 3, 1, "stone");
+    b.roadLine(cx + 5, upperRoadY, cx + 5, 3, 1, "stone");
+    b.roadLine(cx - 5, 3, cx + 5, 3, 1, "stone");
+    b.roadLine(cx, 2, cx, 0, 3, "stone");
+    b.roadLine(0, cy, W - 1, cy, 3, "stone");
+    b.roadLine(9, upperRoadY, W - 9, upperRoadY, 2, "stone");
+    b.roadLine(9, lowerRoadY, W - 9, lowerRoadY, 2, "stone");
+    b.roadLine(9, upperRoadY, 9, lowerRoadY, 2, "stone");
+    b.roadLine(W - 9, upperRoadY, W - 9, lowerRoadY, 2, "stone");
+
+    // Restore 3-row gorge water under bridge handrails before stamping Bamboo Suspension Bridge
+    b.paint({ x: cx - 1, y: chasmY + 1, w: 3, h: 3 }, "water");
+    b.placeLandmarkFixture("mu-w12-bamboo-bridge-v", cx - 1, chasmY, "bridge", true);
+    b.reserve({ x: cx - 1, y: chasmY - 1, w: 3, h: 7 });
+
+    // Upper Crag Halls: Demon Hall + Bagua Poison/Elixir Hall + Shadow Den
+    b.placeBuilding("mu-bld-demon-hall", cx - 3, 4, upperRoadY, "stone");
+    b.placeBuilding("mu-w12-alchemy-furnace-hall", 11, 4, upperRoadY, "stone");
+    b.placeBuilding("mu-w12-black-market-den", W - 17, 4, upperRoadY, "stone");
+
+    // Lower Citadel Wings: Demon Blade Forge & Dark Armory (facing lowerRoadY)
+    b.placeBuilding("mu-bld-sword-forge", 11, cy + 2, lowerRoadY, "stone");
+    b.placeBuilding("mu-bld-weapon-shop", W - 16, cy + 2, lowerRoadY, "stone");
+
+    // Central Blood Ritual Terrace (flanked by open walkways around cx)
+    // Reserve side bypass corridors around the Blood Altar if placed near center, or flank cx cleanly:
+    b.placePropNear("mu-w12-demon-blood-altar", cx + 3, upperRoadY + 2, 2, ["stone"], 0);
+    b.placePropNear("mu-w12-poison-valley-cauldron", cx - 7, upperRoadY + 2, 2, ["stone"], 0);
+    b.placePropNear("mu-w12-sword-graveyard", cx - 7, cy + 3, 2, ["stone"], 0);
+    b.placePropNear("mu-ogv2-ancient-sword-stele", cx + 3, cy + 3, 2, ["stone"], 0);
+    b.placePropNear("mu-ogv2-alchemy-pill-furnace", 12, upperRoadY + 2, 2, ["stone"], 0);
+    b.placePropNear("mu-prop-bronze-ding", cx + 7, cy + 3, 2, ["stone"], 0);
+    b.placePropNear("mu-prop-sect-banners", cx - 6, 8, 2, ["stone"], 0);
+    b.placePropNear("mu-prop-sect-banners", cx + 4, 8, 2, ["stone"], 0);
+    b.placePropNear("mu-w12-weapon-rack-outdoor", cx + 10, upperRoadY + 3, 2, ["stone"], 0);
+
+    // Gorge Gate Guardian Steles, War Drums & Blood-Red Maple / Cliff Pine Framing
+    b.placePropNear("mu-dojo-drum-rack", cx - 10, cy + 4, 2, ["stone"], 0);
+    b.placePropNear("mu-nat-stone-lantern", cx - 3, upperRoadY + 3, 2, ["stone"], 0);
+    b.placePropNear("mu-nat-stone-lantern", cx + 2, upperRoadY + 3, 2, ["stone"], 0);
+    b.placePropNear("mu-nat-bixi-stele", cx - 4, chasmY + 5, 2, ["grass", "stone"], 0);
+    b.placePropNear("mu-nat-bixi-stele", cx + 3, chasmY + 5, 2, ["grass", "stone"], 0);
+    b.placePropNear("mu-nat-taihu-rock", cx - 8, chasmY - 2, 2, ["grass", "stone"], 0);
+    b.placePropNear("mu-nat-taihu-rock", cx + 7, chasmY - 2, 2, ["grass", "stone"], 0);
+    b.placePropNear("mu-nat-taihu-rock", 4, chasmY - 3, 2, ["grass"], 0);
+    b.placePropNear("mu-nat-taihu-rock", W - 6, chasmY - 3, 2, ["grass"], 0);
+    b.placePropNear("mu-w12-red-maple-tree", 3, 5, 2, ["grass"], 0);
+    b.placePropNear("mu-w12-red-maple-tree", 3, cy + 3, 2, ["grass"], 0);
+    b.placePropNear("mu-w12-red-maple-tree", W - 7, cy + 3, 2, ["grass"], 0);
+    b.placePropNear("mu-w12-red-maple-tree", 5, chasmY + 4, 2, ["grass"], 0);
+    b.placePropNear("mu-w12-red-maple-tree", W - 9, chasmY + 4, 2, ["grass"], 0);
+    b.scatterTrees(["mu-nat-cliff-pine", "mu-w12-red-maple-tree"], 20, 0);
+
+  } else if (style === "bamboo_hermitage") {
+    // ── 죽림·도화 은거지 (Serene Bamboo & Peach-Blossom Hermitage) ──
+    const streamX = 15;
+    const southPathY = H - 8;
+
+    // Northern Waterfall feeding Jade Stream + East-West Vermilion Arch Bridge
+    b.paint({ x: 0, y: 0, w: streamX + 5, h: 3 }, "cliff");
+    b.paint({ x: streamX, y: 3, w: 4, h: H - 3 }, "water");
+    b.placeLandmarkFixture("mu-w12-cliff-waterfall-pool", streamX, 0, "prop", true);
+
+    b.roadLine(cx, H - 1, cx, 0, 3, "dirt");
+    b.roadLine(0, cy, streamX - 1, cy, 3, "dirt");
+    b.roadLine(streamX + 4, cy, W - 1, cy, 3, "dirt");
+    b.roadLine(5, southPathY, streamX - 2, southPathY, 2, "dirt");
+    b.roadLine(streamX + 5, southPathY, W - 6, southPathY, 2, "dirt");
+    b.roadLine(5, cy, 5, southPathY, 2, "dirt");
+
+    b.paint({ x: streamX, y: cy - 1, w: 4, h: 3 }, "water");
+    b.placeLandmarkFixture("mu-prop-arch-bridge", streamX, cy - 1, "bridge", true);
+    b.reserve({ x: streamX - 1, y: cy - 1, w: 6, h: 3 });
+
+    // Hermitage Pavilions & Herb Workshop
+    const swordPavKit = pal.kit("mu-ogv2-bld-pavilion-sword") ? "mu-ogv2-bld-pavilion-sword" : "mu-bld-pavilion-sword";
+    b.placeBuilding("mu-bld-teahouse", 5, 5, cy, "dirt");
+    b.placeBuilding(swordPavKit, cx + 3, 4, cy, "dirt");
+    b.placeBuilding("mu-w12-herb-drying-pavilion", W - 12, 4, cy, "dirt");
+    b.placeBuilding("mu-bld-beggar-hut", 7, cy + 3, southPathY, "dirt");
+    b.placeBuilding("mu-bld-medicine-hall", cx + 4, cy + 3, southPathY, "dirt");
+
+    // Secluded Landmarks: Sword Graveyard, Stone Chess Pavilion, Lotus Pond, Meditation Dais
+    b.placePropNear("mu-w12-stone-chess-pavilion", cx - 6, 6, 2, ["grass", "dirt"], 0);
+    b.placePropNear("mu-w12-sword-graveyard", W - 12, cy + 3, 2, ["grass"], 0);
+    b.placePropNear("mu-terrain-lotus-water", W - 11, southPathY + 2, 2, ["grass"], 0);
+    b.placePropNear("mu-ogv2-ancient-sword-stele", cx + 9, 6, 2, ["grass"], 0);
+    b.placePropNear("mu-nat-taihu-rock", cx - 5, 12, 2, ["grass"], 0);
+    b.placePropNear("mu-dojo-meditation-dais", cx - 5, cy + 4, 2, ["grass"], 0);
+    b.placePropNear("mu-w12-tea-stall-canopy", 7, cy - 5, 2, ["grass", "dirt"], 0);
+    b.placePropNear("mu-w12-weeping-willow", streamX - 5, 11, 2, ["grass"], 0);
+    b.placePropNear("mu-w12-weeping-willow", streamX + 5, H - 7, 2, ["grass"], 0);
+    b.placePropNear("mu-w12-red-maple-tree", W - 6, 12, 2, ["grass"], 0);
+    b.scatterTrees(["mu-nat-bamboo-grove", "mu-nat-peach-tree", "mu-w12-weeping-willow"], 20, 1);
+
+  } else if (style === "martial_dojo") {
+    // ── 무관·비무대 (Walled Martial Dojo & Leitai Tournament Arena) ──
+    const upperRoadY = 13;
+    const lowerRoadY = H - 9;
+
+    b.paint({ x: 8, y: 6, w: W - 16, h: H - 12 }, "stone");
+    b.roadLine(cx, H - 1, cx, upperRoadY, 3, "stone");
+    b.roadLine(cx - 5, upperRoadY, cx - 5, 2, 1, "stone");
+    b.roadLine(cx + 4, upperRoadY, cx + 4, 2, 1, "stone");
+    b.roadLine(cx - 5, 2, cx + 4, 2, 1, "stone");
+    b.roadLine(cx, 2, cx, 0, 3, "stone");
+    b.roadLine(0, cy, W - 1, cy, 3, "stone");
+    b.roadLine(9, upperRoadY, W - 9, upperRoadY, 2, "stone");
+    b.roadLine(9, lowerRoadY, W - 9, lowerRoadY, 2, "stone");
+
+    // Southern Courtyard Wall with open central gate
+    for (let wx = 8; wx <= W - 11; wx += 3) {
+      if (wx + 3 <= cx - 2 || wx >= cx + 3) {
+        b.placeLandmarkFixture("mu-wall-courtyard-h", wx, H - 6, "wall", true);
+      }
+    }
+
+    // Grand Martial Halls & Escort Compound
+    b.placeBuilding("mu-bld-martial-dojo", cx - 3, 4, upperRoadY, "stone");
+    b.placeBuilding("mu-ogv2-bld-biaoju-gate", 10, 5, upperRoadY, "stone");
+    b.placeBuilding("mu-bld-sword-forge", W - 16, 5, upperRoadY, "stone");
+    b.placeBuilding("mu-bld-weapon-shop", 10, cy + 2, lowerRoadY, "stone");
+    b.placeBuilding("mu-bld-medicine-hall", W - 15, cy + 2, lowerRoadY, "stone");
+
+    // Tournament Arena + Comprehensive Martial Training Yard
+    b.placePropNear("mu-w12-spectator-stand-n", cx + 3, cy - 5, 2, ["stone"], 0);
+    b.placePropNear("mu-prop-leitai-stage", cx + 4, cy + 2, 2, ["stone"], 0);
+    b.placePropNear("mu-w12-plum-blossom-poles", 17, cy - 5, 2, ["stone"], 0);
+    b.placePropNear("mu-w12-wooden-dummy-pair", 11, cy - 4, 2, ["stone"], 0);
+    b.placePropNear("mu-ogv2-wooden-dummy-trio", 17, cy + 3, 2, ["stone"], 0);
+    b.placePropNear("mu-w12-weapon-rack-outdoor", W - 16, cy - 4, 2, ["stone"], 0);
+    b.placePropNear("mu-dojo-sandbag-frame", cx - 6, cy + 2, 2, ["stone"], 0);
+    b.placePropNear("mu-dojo-archery-targets", cx - 10, cy + 5, 2, ["stone"], 0);
+    b.placePropNear("mu-dojo-drum-rack", cx - 5, cy - 4, 2, ["stone"], 0);
+    b.placePropNear("mu-dojo-stone-locks", cx + 9, cy + 3, 2, ["stone"], 0);
+    b.placePropNear("mu-w12-horse-tethering-post", 10, H - 4, 2, ["grass", "stone"], 0);
+    b.scatterTrees(["mu-nat-cliff-pine", "mu-nat-bamboo-grove", "mu-w12-red-maple-tree"], 12, 1);
+
   } else {
-    // demon_sanctum: Unorthodox Blood/Demon Cult Fortress amidst crags
-    b.paint({ x: 0, y: 0, w: cx - 3, h: 4 }, "cliff");
-    b.paint({ x: cx + 4, y: 0, w: W - (cx + 4), h: 4 }, "cliff");
-    b.paint({ x: 9, y: 8, w: W - 18, h: H - 16 }, "stone");
-    b.placeBuilding("mu-bld-demon-hall", cx - 3, 4, 14, "stone");
-    b.placeBuilding("mu-bld-elixir-hall", 11, 6, 14, "stone");
-    b.placeBuilding("mu-bld-sword-forge", W - 17, 6, 14, "stone");
-    b.placeBuilding("mu-bld-scripture-tower", 11, cy + 1, cy, "stone");
-    b.placeBuilding("mu-bld-weapon-shop", W - 16, cy + 2, cy, "stone");
-    b.placeProp("mu-alchemy-pill-furnace", cx - 6, 13, ["stone"], 1);
-    b.placeProp("mu-prop-bronze-ding", cx + 4, 13, ["stone"], 1);
-    b.placeProp("mu-prop-sect-banners", 18, 14, ["stone"], 1);
-    b.placeProp("mu-prop-sect-banners", W - 21, 14, ["stone"], 1);
-    b.placeProp("mu-prop-sect-monolith", cx - 5, H - 9, ["grass", "stone"], 1);
-    b.placeProp("mu-nat-bixi-stele", cx + 4, H - 9, ["grass", "stone"], 1);
-    b.scatterTrees(["mu-nat-cliff-pine"], 14);
+    // ── scholar_quarter: 강남 사합원 상점가 (Jiangnan Canal & Courtesan/Scholar Quarter) ──
+    const canalX = 18;
+    const northSt = 12;
+    const southSt = H - 8;
+
+    b.paint({ x: canalX, y: 0, w: 4, h: H }, "water");
+
+    b.roadLine(cx, H - 1, cx, 0, 3, "stone");
+    b.roadLine(0, cy, canalX - 1, cy, 3, "stone");
+    b.roadLine(canalX + 4, cy, W - 1, cy, 3, "stone");
+    b.roadLine(4, northSt, canalX - 2, northSt, 2, "stone");
+    b.roadLine(canalX + 5, northSt, W - 5, northSt, 2, "stone");
+    b.roadLine(4, southSt, canalX - 3, southSt, 2, "stone");
+    b.roadLine(canalX + 6, southSt, W - 5, southSt, 2, "stone");
+    b.roadLine(4, northSt, 4, southSt, 2, "stone");
+    b.roadLine(W - 5, northSt, W - 5, southSt, 2, "stone");
+
+    b.paint({ x: canalX, y: cy - 1, w: 4, h: 3 }, "water");
+    b.placeLandmarkFixture("mu-prop-arch-bridge", canalX, cy - 1, "bridge", true);
+    b.reserve({ x: canalX - 1, y: cy - 1, w: 6, h: 3 });
+
+    // Canal Ferry Landing in the South Basin
+    const sDockX = canalX - 2;
+    const sDockY = southSt - 1;
+    b.paint({ x: sDockX - 2, y: southSt - 2, w: 3, h: 6 }, "stone");
+    b.paint({ x: sDockX + 1, y: southSt - 2, w: 6, h: 6 }, "water");
+    b.paint({ x: sDockX, y: sDockY + 2, w: 1, h: 2 }, "water");
+    b.placeLandmarkFixture("mu-w12-river-ferry-dock", sDockX, sDockY, "prop", true);
+
+    // Jiangnan White-Wall Residences, Silk Shop, Courtesan Pavilion & Qianzhuang
+    b.placeBuilding("mu-bld-scholar-home", 5, 4, northSt, "stone");
+    b.placeBuilding("mu-bld-silk-shop", 12, 4, northSt, "stone");
+    b.placeBuilding("mu-w12-courtesan-pavilion", cx + 3, 3, northSt, "stone");
+    b.placeBuilding("mu-bld-qianzhuang", W - 11, 4, northSt, "stone");
+
+    b.placeBuilding("mu-bld-river-tavern", 6, cy + 3, southSt, "stone");
+    b.placeBuilding("mu-bld-teahouse", cx + 3, cy + 3, southSt, "stone");
+    b.placeBuilding("mu-bld-scholar-home", W - 12, cy + 3, southSt, "stone");
+
+    // Canal Willows, Chess Pavilion, Tea Canopy & Taihu Rocks
+    b.placePropNear("mu-w12-stone-chess-pavilion", cx - 4, northSt + 2, 2, ["grass", "stone"], 0);
+    b.placePropNear("mu-w12-tea-stall-canopy", cx + 3, northSt + 2, 2, ["grass", "stone"], 0);
+    b.placePropNear("mu-w12-diviner-stall", cx + 9, northSt + 2, 2, ["grass", "stone"], 0);
+    b.placePropNear("mu-nat-taihu-rock", 7, northSt + 2, 2, ["grass", "stone"], 0);
+    b.placePropNear("mu-prop-courtyard-well", cx + 10, cy + 4, 2, ["grass", "stone"], 0);
+    b.placePropNear("mu-w12-weeping-willow", canalX - 5, 14, 2, ["grass"], 0);
+    b.placePropNear("mu-w12-weeping-willow", canalX + 5, H - 6, 2, ["grass"], 0);
+    b.scatterTrees(["mu-w12-weeping-willow", "mu-nat-peach-tree", "mu-nat-bamboo-grove"], 14, 1);
   }
 
   const start: MurimCell = { x: cx, y: H - 2 };

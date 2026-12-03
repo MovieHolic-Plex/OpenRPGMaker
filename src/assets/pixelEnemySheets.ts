@@ -145,6 +145,16 @@ export const PIXEL_ENEMY_SHEETS: readonly PixelEnemySheet[] = [
   { resourceId: "generated-enemy-valen", path: "assets/generated/pixel-enemies/valen.png", cell: 96, grid: "5x4", motion: "dash", idleFrameMs: 180 },
   { resourceId: "generated-enemy-valen-machine", path: "assets/generated/pixel-enemies/valen-machine.png", cell: 96, grid: "5x4", motion: "dash", idleFrameMs: 180 },
   { resourceId: "generated-enemy-ash-collector", path: "assets/generated/pixel-enemies/ash-collector.png", cell: 128, grid: "5x4", motion: "float", idleFrameMs: 180 },
+  // 조선·바람의 나라 전용 몬스터 9종 (2026-12-02 battle-gen gif20 + Claude Opus 검수 통과, 5×4 20칸)
+  { resourceId: "generated-enemy-baram-squirrel", path: "assets/generated/pixel-enemies/baram-squirrel.png", cell: 64, grid: "5x4", motion: "hop", idleFrameMs: 170 },
+  { resourceId: "generated-enemy-baram-fox", path: "assets/generated/pixel-enemies/baram-fox.png", cell: 96, grid: "5x4", motion: "dash", idleFrameMs: 170 },
+  { resourceId: "generated-enemy-baram-deer", path: "assets/generated/pixel-enemies/baram-deer.png", cell: 96, grid: "5x4", motion: "dash", idleFrameMs: 180 },
+  { resourceId: "generated-enemy-baram-boar", path: "assets/generated/pixel-enemies/baram-boar.png", cell: 96, grid: "5x4", motion: "dash", idleFrameMs: 170 },
+  { resourceId: "generated-enemy-baram-bear", path: "assets/generated/pixel-enemies/baram-bear.png", cell: 96, grid: "5x4", motion: "stomp", idleFrameMs: 190 },
+  { resourceId: "generated-enemy-baram-snake", path: "assets/generated/pixel-enemies/baram-snake.png", cell: 96, grid: "5x4", motion: "dash", idleFrameMs: 170 },
+  { resourceId: "generated-enemy-baram-dokkaebi", path: "assets/generated/pixel-enemies/baram-dokkaebi.png", cell: 96, grid: "5x4", motion: "stomp", idleFrameMs: 180 },
+  { resourceId: "generated-enemy-baram-ghost", path: "assets/generated/pixel-enemies/baram-ghost.png", cell: 96, grid: "5x4", motion: "float", idleFrameMs: 190 },
+  { resourceId: "generated-enemy-baram-bandit", path: "assets/generated/pixel-enemies/baram-bandit.png", cell: 96, grid: "5x4", motion: "stomp", idleFrameMs: 180 },
 ];
 
 /** 3×3 기본 시트(공방·파티원 9칸)의 칸 좌표. 확장 격자(4×4·5×4)는 `pixelEnemyFrame(sheet, cell)` 을 쓴다. */

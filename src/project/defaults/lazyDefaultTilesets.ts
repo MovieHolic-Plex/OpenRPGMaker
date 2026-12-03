@@ -19,6 +19,15 @@ const baked = BAKED_DIGESTS as unknown as Readonly<Record<string, BakedEntry>>;
 export type LazyDefaultTilesetBuilder<T = unknown> = () => T;
 
 const pendingByDict = new WeakMap<object, Map<string, LazyDefaultTilesetBuilder>>();
+const materializeListenerByDict = new WeakMap<object, (value: unknown) => void>();
+
+/**
+ * 사전에 남아 있는 지연 기본 타일셋이 뒤늦게 깨어날 때 새 항목을 받아 표지를 붙인다.
+ * `trustStoreOwnedEntries` 가 미접근 자리를 깨우지 않고도 정착 시점에 소유 표지를 보장하기 위한 훅.
+ */
+export function watchLazyDefaultTilesetMaterialization(dict: object, onMaterialize: (value: unknown) => void): void {
+  materializeListenerByDict.set(dict, onMaterialize);
+}
 
 /** 사전에 지연 번들 타일셋 자리를 등록한다. 처음 읽힐 때만 `build()` 를 불러 데이터 속성으로 정착시킨다. */
 type ReadThroughBuilder<T = unknown> = LazyDefaultTilesetBuilder<T> & { readonly fresh: LazyDefaultTilesetBuilder<T> };
@@ -51,6 +60,7 @@ export function registerLazyDefaultTileset<T>(
         enumerable: true,
         configurable: true,
       });
+      materializeListenerByDict.get(dict)?.(value);
       return value;
     },
     set(value: T) {

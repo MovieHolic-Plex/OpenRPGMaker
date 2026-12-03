@@ -1,4 +1,5 @@
 import { isMapGestureActive, subscribeMapGesture } from "@/editor/mapGestureState";
+import { isAiBackgroundActivityActive } from "@/project/projectCommitLog";
 
 /** Follow live output only while the reader stays at the end of this log. */
 export interface ConversationScroll {
@@ -40,6 +41,7 @@ export function conversationScroll(log: HTMLElement): ConversationScroll {
   const scroll = () => {
     if (disposed || !follow) return;
     if (log.hidden) return;
+    if (log.isConnected && typeof log.closest === "function" && log.closest(".is-collapsed")) return;
     if (log.isConnected && isMapGestureActive()) {
       if (!gestureUnsub) {
         gestureUnsub = subscribeMapGesture((on) => {
@@ -89,7 +91,8 @@ export function conversationScroll(log: HTMLElement): ConversationScroll {
     if (typeof requestAnimationFrame !== "function") { scroll(); return; }
     if (frame !== undefined || throttleTimer !== undefined) return;
     const now = typeof performance !== "undefined" ? performance.now() : Date.now();
-    const wait = 250 - (now - lastScrollAt);
+    const minGap = isAiBackgroundActivityActive() ? 450 : 250;
+    const wait = minGap - (now - lastScrollAt);
     if (wait > 16 && typeof window !== "undefined") {
       throttleTimer = window.setTimeout(() => {
         throttleTimer = undefined;

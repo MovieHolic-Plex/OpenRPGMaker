@@ -70,6 +70,7 @@ export function polishMapTerrain(
   map: GameMap,
   tileset: TilesetDef | undefined,
   rect?: TerrainPolishRect,
+  canWrite?: (x: number, y: number) => boolean,
 ): TerrainPolishResult {
   const area = clampRect(map, rect);
   const results: TerrainPolishGroupResult[] = [];
@@ -78,7 +79,7 @@ export function polishMapTerrain(
   for (const group of autotileGroupsForTileset(tileset)) {
     const cells = memberCellsInRect(map, group, area);
     if (cells.length === 0) continue;
-    const groupChanged = resolveAutotile(group, cells, map);
+    const groupChanged = resolveAutotile(group, cells, map, canWrite);
     changed += groupChanged;
     if (groupChanged > 0) {
       results.push({

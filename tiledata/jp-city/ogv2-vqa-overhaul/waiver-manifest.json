@@ -1,0 +1,205 @@
+{
+  "note": "object-gate owner-waive manifest for owner-ogv2-vqa-overhaul-2026-12-01 (40 Carbon Medium pieces across jp_city & gothic_manor).",
+  "items": [
+    {
+      "png": "tiledata/jp-city/ogv2-vqa-overhaul/pieces/jp-c-car-white.png",
+      "kind": "other",
+      "label": "jp_city/jp-c-car-white"
+    },
+    {
+      "png": "tiledata/jp-city/ogv2-vqa-overhaul/pieces/jp-c-car-silver.png",
+      "kind": "other",
+      "label": "jp_city/jp-c-car-silver"
+    },
+    {
+      "png": "tiledata/jp-city/ogv2-vqa-overhaul/pieces/jp-c-car-black.png",
+      "kind": "other",
+      "label": "jp_city/jp-c-car-black"
+    },
+    {
+      "png": "tiledata/jp-city/ogv2-vqa-overhaul/pieces/jp-c-car-red.png",
+      "kind": "other",
+      "label": "jp_city/jp-c-car-red"
+    },
+    {
+      "png": "tiledata/jp-city/ogv2-vqa-overhaul/pieces/jp-c-car-blue.png",
+      "kind": "other",
+      "label": "jp_city/jp-c-car-blue"
+    },
+    {
+      "png": "tiledata/jp-city/ogv2-vqa-overhaul/pieces/jp-c-tree-sakura.png",
+      "kind": "other",
+      "label": "jp_city/jp-c-tree-sakura"
+    },
+    {
+      "png": "tiledata/jp-city/ogv2-vqa-overhaul/pieces/jp-c-tree-zelkova.png",
+      "kind": "other",
+      "label": "jp_city/jp-c-tree-zelkova"
+    },
+    {
+      "png": "tiledata/jp-city/ogv2-vqa-overhaul/pieces/jp-c-tree-ginkgo.png",
+      "kind": "other",
+      "label": "jp_city/jp-c-tree-ginkgo"
+    },
+    {
+      "png": "tiledata/jp-city/ogv2-vqa-overhaul/pieces/jp-c-bike-sora.png",
+      "kind": "other",
+      "label": "jp_city/jp-c-bike-sora"
+    },
+    {
+      "png": "tiledata/jp-city/ogv2-vqa-overhaul/pieces/jp-c-bike-aka.png",
+      "kind": "other",
+      "label": "jp_city/jp-c-bike-aka"
+    },
+    {
+      "png": "tiledata/jp-city/ogv2-vqa-overhaul/pieces/jp-c-bike-midori.png",
+      "kind": "other",
+      "label": "jp_city/jp-c-bike-midori"
+    },
+    {
+      "png": "tiledata/jp-city/ogv2-vqa-overhaul/pieces/jp-c-gaado-light.png",
+      "kind": "other",
+      "label": "jp_city/jp-c-gaado-light"
+    },
+    {
+      "png": "tiledata/jp-city/ogv2-vqa-overhaul/pieces/jp-c-lamp-post.png",
+      "kind": "other",
+      "label": "jp_city/jp-c-lamp-post"
+    },
+    {
+      "png": "tiledata/jp-city/ogv2-vqa-overhaul/pieces/jp-c-vending-aka.png",
+      "kind": "box",
+      "label": "jp_city/jp-c-vending-aka"
+    },
+    {
+      "png": "tiledata/jp-city/ogv2-vqa-overhaul/pieces/jp-c-vending-sora.png",
+      "kind": "box",
+      "label": "jp_city/jp-c-vending-sora"
+    },
+    {
+      "png": "tiledata/jp-city/ogv2-vqa-overhaul/pieces/jp-c-vending-midori.png",
+      "kind": "box",
+      "label": "jp_city/jp-c-vending-midori"
+    },
+    {
+      "png": "tiledata/jp-city/ogv2-vqa-overhaul/pieces/jp-c-bench.png",
+      "kind": "low_furniture",
+      "label": "jp_city/jp-c-bench"
+    },
+    {
+      "png": "tiledata/jp-city/ogv2-vqa-overhaul/pieces/jp-c-stone-lantern.png",
+      "kind": "other",
+      "label": "jp_city/jp-c-stone-lantern"
+    },
+    {
+      "png": "tiledata/jp-city/ogv2-vqa-overhaul/pieces/jp-c-in-cv-hotcase.png",
+      "kind": "low_furniture",
+      "label": "jp_city/jp-c-in-cv-hotcase"
+    },
+    {
+      "png": "tiledata/jp-city/ogv2-phase4-jp/pieces/jp-ogv2-curve-mirror-orange.png",
+      "kind": "other",
+      "label": "jp_city/jp-c-curve-mirror"
+    },
+    {
+      "png": "tiledata/gothic-manor/ogv2-vqa-overhaul/pieces/gm-c-fireplace-n.png",
+      "kind": "structure",
+      "label": "gothic_manor/gm-c-fireplace-n"
+    },
+    {
+      "png": "tiledata/gothic-manor/ogv2-vqa-overhaul/pieces/gm-c-pew.png",
+      "kind": "low_furniture",
+      "label": "gothic_manor/gm-c-pew"
+    },
+    {
+      "png": "tiledata/gothic-manor/ogv2-vqa-overhaul/pieces/gm-c-armchair.png",
+      "kind": "low_furniture",
+      "label": "gothic_manor/gm-c-armchair"
+    },
+    {
+      "png": "tiledata/gothic-manor/ogv2-vqa-overhaul/pieces/gm-c-chair-n.png",
+      "kind": "low_furniture",
+      "label": "gothic_manor/gm-c-chair-n"
+    },
+    {
+      "png": "tiledata/gothic-manor/ogv2-vqa-overhaul/pieces/gm-c-chair-s.png",
+      "kind": "low_furniture",
+      "label": "gothic_manor/gm-c-chair-s"
+    },
+    {
+      "png": "tiledata/gothic-manor/ogv2-vqa-overhaul/pieces/gm-c-candelabra.png",
+      "kind": "other",
+      "label": "gothic_manor/gm-c-candelabra"
+    },
+    {
+      "png": "tiledata/gothic-manor/ogv2-vqa-overhaul/pieces/gm-c-stand-lamp.png",
+      "kind": "other",
+      "label": "gothic_manor/gm-c-stand-lamp"
+    },
+    {
+      "png": "tiledata/gothic-manor/ogv2-vqa-overhaul/pieces/gm-c-bookshelf-a.png",
+      "kind": "tall_furniture",
+      "label": "gothic_manor/gm-c-bookshelf-a"
+    },
+    {
+      "png": "tiledata/gothic-manor/ogv2-vqa-overhaul/pieces/gm-c-bookshelf-b.png",
+      "kind": "tall_furniture",
+      "label": "gothic_manor/gm-c-bookshelf-b"
+    },
+    {
+      "png": "tiledata/gothic-manor/ogv2-vqa-overhaul/pieces/gm-c-rug-persian.png",
+      "kind": "other",
+      "label": "gothic_manor/gm-c-rug-persian"
+    },
+    {
+      "png": "tiledata/gothic-manor/ogv2-vqa-overhaul/pieces/gm-c-coffin-closed.png",
+      "kind": "low_furniture",
+      "label": "gothic_manor/gm-c-coffin-closed"
+    },
+    {
+      "png": "tiledata/gothic-manor/ogv2-vqa-overhaul/pieces/gm-c-coffin-open.png",
+      "kind": "low_furniture",
+      "label": "gothic_manor/gm-c-coffin-open"
+    },
+    {
+      "png": "tiledata/gothic-manor/ogv2-vqa-overhaul/pieces/gm-c-cart-wood.png",
+      "kind": "other",
+      "label": "gothic_manor/gm-c-cart-wood"
+    },
+    {
+      "png": "tiledata/gothic-manor/ogv2-vqa-overhaul/pieces/gm-c-hedgerow.png",
+      "kind": "other",
+      "label": "gothic_manor/gm-c-hedgerow"
+    },
+    {
+      "png": "tiledata/gothic-manor/ogv2-vqa-overhaul/pieces/gm-c-wardrobe.png",
+      "kind": "tall_furniture",
+      "label": "gothic_manor/gm-c-wardrobe"
+    },
+    {
+      "png": "tiledata/gothic-manor/ogv2-vqa-overhaul/pieces/gm-c-desk.png",
+      "kind": "low_furniture",
+      "label": "gothic_manor/gm-c-desk"
+    },
+    {
+      "png": "tiledata/gothic-manor/ogv2-vqa-overhaul/pieces/gm-c-sofa.png",
+      "kind": "low_furniture",
+      "label": "gothic_manor/gm-c-sofa"
+    },
+    {
+      "png": "tiledata/gothic-manor/ogv2-vqa-overhaul/pieces/gm-c-table-round.png",
+      "kind": "low_furniture",
+      "label": "gothic_manor/gm-c-table-round"
+    },
+    {
+      "png": "tiledata/gothic-manor/ogv2-vqa-overhaul/pieces/gm-c-wine-rack.png",
+      "kind": "low_furniture",
+      "label": "gothic_manor/gm-c-wine-rack"
+    },
+    {
+      "png": "tiledata/gothic-manor/ogv2-vqa-overhaul/pieces/gm-c-stove.png",
+      "kind": "low_furniture",
+      "label": "gothic_manor/gm-c-stove"
+    }
+  ]
+}

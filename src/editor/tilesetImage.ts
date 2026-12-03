@@ -10,8 +10,8 @@ import {
 import { graftedTilesetImageUrl, setSkippedGraftSourceResolver, setUploadedGraftSourceUrlResolver } from "@/assets/tileGraftImageCache";
 import { isExportAssetMode, withInlineAsset } from "@/assets/inlineAssetStore";
 import { activeTileGraftSourceChipsets, setUploadedGraftGeometryResolver, tileGraftsTextureSuffix, uploadedGraftGeometryIn } from "@/assets/tileGrafts";
-import { sliceChipsetBandSources } from "@/assets/chipsetTextureBands";
-import { bakeTilesetTextureCanvas, tilesetTextureNeedsBake } from "@/assets/tileGraftTexture";
+import { chipsetBandRects, sliceChipsetBandSources } from "@/assets/chipsetTextureBands";
+import { bakeTilesetTextureCanvas, registerPatchableGraftTexture, tilesetTextureNeedsBake } from "@/assets/tileGraftTexture";
 import { normalizeRgbHexColor } from "@/assets/transparentColorKey";
 import { rawChipsetTextureKey } from "@/assets/chipsetTransparency";
 import { INTERIOR_TEXTURE_KEY } from "@/project/tilesetHarness/themePacks";
@@ -137,6 +137,8 @@ export function ensureTilesetTexture(scene: Phaser.Scene, tileset: TilesetDef): 
 
   // addCanvas 는 캔버스 전체를 getImageData 로 읽는다. 한 장으로 addImage 하면 2048 을 넘는 시트
   // (버들항 2048×7664, 이식 꼬리까지 더 김)가 GL 한도에 걸려 칸 전체가 빈다. 2048 이하 띠로 나눠 올린다.
+  const canvasWidth = canvas.width;
+  const canvasHeight = canvas.height;
   const sliced = sliceChipsetBandSources(canvas, tileset.tileSize);
   const bands = sliced && sliced.canvases.length > 1 ? sliced.canvases : null;
   if (bands) {
@@ -149,6 +151,10 @@ export function ensureTilesetTexture(scene: Phaser.Scene, tileset: TilesetDef): 
     : scene.textures.addImage(textureKey, canvas as unknown as HTMLImageElement);
   if (!texture) return baseKey;
   if (bands && sliced) (texture as { __oprnBandCols?: number }).__oprnBandCols = sliced.columns;
+  if (textureKey.includes("__grafts_")) {
+    const bandRects = bands ? chipsetBandRects(canvasWidth, canvasHeight, tileset.tileSize) : null;
+    registerPatchableGraftTexture(scene, textureKey, tileset, bandRects, sliced?.columns ?? 1);
+  }
 
   // 확장 타일셋(count > 480)은 확장분 프레임까지 등록한다(기본 480 은 불변).
   if (tileset.image.type === "uploaded") registerUploadedTilesetFrames(scene, tileset, textureKey);

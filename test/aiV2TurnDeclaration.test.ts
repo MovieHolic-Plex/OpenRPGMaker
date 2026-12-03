@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import { createBlankProject } from "@/project/defaults";
 import type { Project } from "@/project/types";
 import { classifyRequest, readRequest } from "@/ai/v2/request/intent";
-import { DEFAULT_TURN, clearTurnDeclaration, declareTurn, declaredTurn, parseTurnDeclaration } from "@/ai/v2/request/declaration";
+import { DEFAULT_TURN, TURN_WORLDS, clearTurnDeclaration, declareTurn, declaredTurn, parseTurnDeclaration } from "@/ai/v2/request/declaration";
+import { WORLDS } from "@/ai/v2/place/world";
+import { gameVariation, worldForRequest } from "@/ai/v2/request/world";
 import { audioOnly, buildsWholeGame, isWriteRequest, leanPromptFor } from "@/ai/v2/request/readers";
 import { MUSIC_TIER } from "@/ai/v2/request/toolGroups";
 import { turnDeclareTool } from "@/ai/v2/turn/declare";
@@ -107,5 +109,24 @@ describe("aiV2TurnDeclaration", () => {
     expect(events.some((e) => e.name === "v2.request.declared")).toBe(true);
     await tool.execute("c2", { scope: "continue" } as never);
     expect(restored).toBe(1);
+  });
+
+  it("declare_turn.world lets the LLM choose the world chipset or opt out with none (no hash override)", () => {
+    for (const w of WORLDS) expect((TURN_WORLDS as readonly string[]).includes(w.id)).toBe(true);
+    expect(parseTurnDeclaration({ scope: "wholeGame", world: "steampunk_city" }).turn).toEqual({ scope: "wholeGame", world: "steampunk_city" });
+    expect(parseTurnDeclaration({ scope: "wholeGame", world: "none" }).turn).toEqual({ scope: "wholeGame", world: "none" });
+    expect(parseTurnDeclaration({ scope: "wholeGame", world: "bogus" }).turn).toEqual({ scope: "wholeGame" });
+
+    const project = blank();
+    const tSteampunk = ask("멈춰 버린 시계탑의 하루\n모험 JRPG");
+    declareTurn(tSteampunk, { scope: "wholeGame", genre: "adventure", world: "steampunk_city" });
+    expect(worldForRequest(project, '["project","p1"]', tSteampunk)?.id).toBe("steampunk_city");
+
+    const tNone = ask("멈춰 버린 시계탑의 하루\n모험 JRPG");
+    declareTurn(tNone, { scope: "wholeGame", genre: "adventure", world: "none" });
+    expect(worldForRequest(project, '["project","p1"]', tNone)).toBeUndefined();
+    expect(gameVariation(project, '["project","p1"]', tNone).world).toBeUndefined();
+    clearTurnDeclaration(tSteampunk);
+    clearTurnDeclaration(tNone);
   });
 });

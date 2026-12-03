@@ -39,7 +39,7 @@ import { autoLayout, pathRuns, routePath, type LayoutPoint, type VillageLayout }
 import { layYardVillage, nearCells, yardParts, type YardWant } from "./beodeulYardLayout";
 import { appendStructurePlacement, captureStructureTiles } from "@/project/structurePlacements";
 import { CONSTRUCTION_TOOLS_V3 } from "./v3/constructionTools";
-import { SHARED_OBJECT_TOOLS } from "./sharedObjectTools";
+import { beodeulTreeShadowSource, resolveBeodeulTreeShadow, SHARED_OBJECT_TOOLS, withoutAutoShadow } from "./sharedObjectTools";
 import { ToolError, type ToolDefinition } from "./types";
 import { analyzeCityForm } from "./cityForm";
 import { beginConstructionTiles, logConstructionPlan, logConstructionTiles } from "./constructionLog";
@@ -4194,7 +4194,7 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
       for (let j = 0; j < k.h; j += 1) for (let i = 0; i < k.w; i += 1) { const c = inMap(s.x + i, s.y + j) ? idx(s.x + i, s.y + j) : -1; for (const L of [1, 2, 3, 4] as const) layers[L - 1]!.push(c < 0 ? -1 : layerTileAt(mm, L, c)); }
       undo.set(s, { w: k.w, h: k.h, layers });
     }
-    try { const put = () => withTreePick(treePicks.get(s), () => stampObjectTool.run(draft, { objectId: `kit:${TS_ID}/${s.kit}`, mapId, x: s.x, y: s.y })); if (roofsAsked) withoutHouseSet(put); else put(); stamped += 1; }
+    try { const put = () => withoutAutoShadow(() => withTreePick(treePicks.get(s), () => stampObjectTool.run(draft, { objectId: `kit:${TS_ID}/${s.kit}`, mapId, x: s.x, y: s.y }))); if (roofsAsked) withoutHouseSet(put); else put(); stamped += 1; }
     catch (e) {
       failedStamps.add(s);
       // 물 칠하기의 한 칸 틈 메우기가 물로 바꾼 뭍 칸(계획은 뭍)에 선 소품: 발이 물 위라 놓이지 않는다. 계획이 틀린 것이 아니라 칠하기가 물가를 편 것이라
@@ -4221,7 +4221,7 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
   for (const b of [bridge, millBridge]) {
     if (!b) continue; const bridge = b;
     const br = kitIndex.get(bridge.kit);
-    if (br) { try { stampObjectTool.run(draft, { objectId: `kit:${TS_ID}/${bridge.kit}`, mapId, x: bridge.x, y: bridge.y }); stamped += 1; } catch (e) { failed += 1; warnings.push(`다리: ${(e as Error).message.slice(0, 160)}`); } }
+    if (br) { try { withoutAutoShadow(() => stampObjectTool.run(draft, { objectId: `kit:${TS_ID}/${bridge.kit}`, mapId, x: bridge.x, y: bridge.y })); stamped += 1; } catch (e) { failed += 1; warnings.push(`다리: ${(e as Error).message.slice(0, 160)}`); } }
     if (br) logConstructionTiles(draft.maps[mapId]!, "stamp", "다리", { rect: { x: bridge.x, y: bridge.y, w: br.w, h: br.h }, major: true });
     // 돌다리 상판(가운데 두 줄)은 큰 마름돌 벽면 그림이라 길이 벽에 막힌 것처럼 보였다(2026-10-28 장부 120 「다리가 벽처럼 보임」).
     // 상판 두 줄과 양 끝 길 마감 칸을 그 줄의 큰길 포석으로 바꿔 길이 다리 위로 이어지게 한다 — 뒷난간·앞난간·아치 줄은 그대로.
@@ -4298,32 +4298,56 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
     // 물 위를 걷게 된다(openwiki/editor-ai-tools.md 「나무 밑 그림자」 같은 함정). 2층은 캐릭터 밑 묶음이라 상위여도 인물 아래에 그린다.
     // 길·광장 칸은 2층이 길 가장자리 그림이라 차 있어 그림자를 두지 않는다(4층은 상위면 인물 위에 그려지므로 쓰지 않는다).
     let shadowCells = 0;
+    const kitDefById = new Map((ts.structureKits ?? []).map((kit) => [kit.id, kit] as const));
+    const wantTreeShadow = new Map<number, number>();
     for (const st of stamps) {
       if (st.v === FIELD) continue;
+      const kitDef = kitDefById.get(st.kit);
+      const kitDim = kitIndex.get(st.kit);
+      const treeSh = resolveBeodeulTreeShadow(kitDef, kitDim?.w ?? kitDef?.width ?? 1, kitDim?.h ?? kitDef?.height ?? 1);
+      if (treeSh) {
+        treeSh.rows.forEach((row, j) => row.forEach((t, i) => {
+          if (t < 0) return; const x = st.x + treeSh.dx + i, y = st.y + treeSh.dy + j; if (!inMap(x, y)) return;
+          const c = idx(x, y); if (occ[c] === WATERC || occ[c] === KEEP || occ[c] === FOREST || want.has(c) || wantTreeShadow.has(c) || layerTileAt(m, 2, c) >= 0) return;
+          if (hasTerrain && (lv[c] !== LV(st.x, st.y + (kitDim?.h ?? 1) - 1) || rampCells.has(c))) return;
+          wantTreeShadow.set(c, t); shadowCells += 1; shadowOwner.set(c, st);
+        }));
+        continue;
+      }
       const sh = BEODEUL_NATURE.shadows[st.kit]; if (!sh) continue;
       sh.rows.forEach((row, j) => row.forEach((t, i) => {
         if (t < 0) return; const x = st.x + sh.dx + i, y = st.y + sh.dy + j; if (!inMap(x, y)) return;
-        const c = idx(x, y); if (occ[c] === WATERC || occ[c] === KEEP || occ[c] === FOREST || want.has(c) || layerTileAt(m, 2, c) >= 0) return;
-        if (hasTerrain && (lv[c] !== LV(st.x, st.y + (kitIndex.get(st.kit)?.h ?? 1) - 1) || rampCells.has(c))) return; // 단 너머·경사로에는 그림자를 두지 않는다
+        const c = idx(x, y); if (occ[c] === WATERC || occ[c] === KEEP || occ[c] === FOREST || want.has(c) || wantTreeShadow.has(c) || layerTileAt(m, 2, c) >= 0) return;
+        if (hasTerrain && (lv[c] !== LV(st.x, st.y + (kitDim?.h ?? 1) - 1) || rampCells.has(c))) return; // 단 너머·경사로에는 그림자를 두지 않는다
         want.set(c, t); shadowCells += 1; shadowOwner.set(c, st);
       }));
     }
-    if (want.size || canopyAt.size) {
-      const nat = natureTileset();
-      const tr = translateTiles(nat, ts, new Set([...want.values(), ...canopyAt.values()]));
-      const blocked = new Set(canopyAt.values());
-      for (const [from, to] of tr.map) {
-        ts.priority[to] = "upper";
-        ts.passability[to] = blocked.has(from) ? { up: false, down: false, left: false, right: false } : { up: true, down: true, left: true, right: true };
+    if (want.size || canopyAt.size || wantTreeShadow.size) {
+      if (want.size || canopyAt.size) {
+        const nat = natureTileset();
+        const tr = translateTiles(nat, ts, new Set([...want.values(), ...canopyAt.values()]));
+        const blocked = new Set(canopyAt.values());
+        for (const [from, to] of tr.map) {
+          ts.priority[to] = "upper";
+          ts.passability[to] = blocked.has(from) ? { up: false, down: false, left: false, right: false } : { up: true, down: true, left: true, right: true };
+        }
+        for (const [c, t] of want) setLayerTileAt(m, 2, c, tr.map.get(t)!);
+        // 남쪽도 숲인 수관 칸은 3층 — 2층은 높이 지형 동서 끝 1px 선보다 먼저 그려져 그 선이 숲을 갈랐다(writeBeodeulCanopy 와 같은 규칙)
+        for (const [c, t] of canopyAt) setLayerTileAt(m, c + W < W * H && canopyAt.has(c + W) ? 3 : 2, c, tr.map.get(t)!);
+        // 숲 구성을 고른 게임: 수관 위로 솟은 나무 머리(4층) — 수관 오토타일의 여섯 칸 주기를 자리 해시로 깬다
+        if (stand && canopyAt.size) raiseBeodeulCrowns(m, ts, new Set(canopyAt.keys()), seed);
       }
-      for (const [c, t] of want) setLayerTileAt(m, 2, c, tr.map.get(t)!);
-      // 남쪽도 숲인 수관 칸은 3층 — 2층은 높이 지형 동서 끝 1px 선보다 먼저 그려져 그 선이 숲을 갈랐다(writeBeodeulCanopy 와 같은 규칙)
-      for (const [c, t] of canopyAt) setLayerTileAt(m, c + W < W * H && canopyAt.has(c + W) ? 3 : 2, c, tr.map.get(t)!);
-      // 숲 구성을 고른 게임: 수관 위로 솟은 나무 머리(4층) — 수관 오토타일의 여섯 칸 주기를 자리 해시로 깬다
-      if (stand && canopyAt.size) raiseBeodeulCrowns(m, ts, new Set(canopyAt.keys()), seed);
+      if (wantTreeShadow.size) {
+        const trTree = translateTiles(beodeulTreeShadowSource(), ts, new Set(wantTreeShadow.values()));
+        for (const [, to] of trTree.map) {
+          ts.priority[to] = "upper";
+          ts.passability[to] = { up: true, down: true, left: true, right: true };
+        }
+        for (const [c, t] of wantTreeShadow) setLayerTileAt(m, 2, c, trTree.map.get(t)!);
+      }
       logConstructionTiles(m, "stamp", canopyAt.size ? "물가·숲 수관·그림자" : "물가·그림자", { major: false });
     }
-    natureStats = { overlay: want.size + canopyAt.size, shadowCells, forestCells: canopyAt.size };
+    natureStats = { overlay: want.size + wantTreeShadow.size + canopyAt.size, shadowCells, forestCells: canopyAt.size };
   }
 
   // 마감 점검: 도시 형태 자(check_city_form 과 같은 계산)가 짚는 막다른 토막을 바탕으로 되돌린다(문 앞 칸은 두고)
@@ -4909,7 +4933,7 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
         for (let tries = 0; tries < pictures && near.has(pick); tries += 1) pick = (pick + 1) % pictures;
         treePicks.set(st, pick);
       }
-      try { withTreePick(treePicks.get(st), () => stampObjectTool.run(draft, { objectId: `kit:${TS_ID}/${kit}`, mapId, x, y })); } catch { treePicks.delete(st); return null; }
+      try { withoutAutoShadow(() => withTreePick(treePicks.get(st), () => stampObjectTool.run(draft, { objectId: `kit:${TS_ID}/${kit}`, mapId, x, y }))); } catch { treePicks.delete(st); return null; }
       undo.set(st, { w: k.w, h: k.h, layers }); stamps.push(st); treeCount += 1;
       for (let j = 0; j < k.h; j += 1) for (let i = 0; i < k.w; i += 1) if (inMap(x + i, y + j) && occ[idx(x + i, y + j)] === FREE) occ[idx(x + i, y + j)] = PROP;
       return st;

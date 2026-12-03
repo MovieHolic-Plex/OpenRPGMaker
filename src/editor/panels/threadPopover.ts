@@ -3,7 +3,7 @@
 // 숫자 배지 클릭으로 여는 전용 팝오버(전체/진행 필터 · 검색 · ＋ 새 작업)에서 고른다.
 
 import { startAiThread, subscribeViewedAiThread, viewedAiThreadState } from "@/editor/aiAssistantBridge";
-import { aiThreadList, type ThreadRow } from "@/editor/aiThreadList";
+import { aiThreadList, type ThreadRow, type ThreadState } from "@/editor/aiThreadList";
 import { subscribeThreadSeen } from "@/editor/aiThreadSeen";
 import { clearMapDissolveVeil } from "@/editor/mapDissolveVeil";
 import { selectEditorMap } from "@/editor/mapSelection";
@@ -76,8 +76,20 @@ export function toggleThreadPopover(request: ThreadPopoverRequest): boolean {
   return true;
 }
 
-function isActiveThread(row: ThreadRow): boolean {
-  return row.state !== undefined || row.freshness !== undefined;
+const IN_PROGRESS_ORDER: Readonly<Record<ThreadState, number>> = {
+  working: 0,
+  "needs-answer": 1,
+  waiting: 2,
+};
+
+function isInProgressThread(row: ThreadRow): boolean {
+  return row.state !== undefined;
+}
+
+function compareInProgress(a: ThreadRow, b: ThreadRow): number {
+  const rankA = a.state ? IN_PROGRESS_ORDER[a.state] : 99;
+  const rankB = b.state ? IN_PROGRESS_ORDER[b.state] : 99;
+  return rankA - rankB || b.savedAt - a.savedAt || a.id.localeCompare(b.id);
 }
 
 function resolveScopeData(scope: ThreadPopoverScope): {
@@ -142,7 +154,7 @@ function renderActivePopover(): void {
   state.titleEl.textContent = title;
 
   const totalCount = threads.length + echoes.length;
-  const activeCount = threads.filter(isActiveThread).length;
+  const activeCount = threads.filter(isInProgressThread).length;
 
   state.filterAllBtn.textContent = `전체 ${totalCount}`;
   state.filterAllBtn.classList.toggle("is-active", state.filter === "all");
@@ -157,12 +169,16 @@ function renderActivePopover(): void {
 
   const query = state.query.trim();
   const matchesFilter = (row: ThreadRow): boolean => {
-    if (state.filter === "active" && !isActiveThread(row)) return false;
+    if (state.filter === "active" && !isInProgressThread(row)) return false;
     if (query && !threadTitleMatches(row.title, query)) return false;
     return true;
   };
 
   const filteredThreads = threads.filter(matchesFilter);
+  const inProgressThreads = filteredThreads.filter(isInProgressThread).sort(compareInProgress);
+  const completedThreads = state.filter === "active"
+    ? []
+    : filteredThreads.filter((row) => !isInProgressThread(row));
   const filteredEchoes = state.filter === "active"
     ? []
     : echoes.filter((row) => !query || threadTitleMatches(row.title, query));
@@ -175,7 +191,7 @@ function renderActivePopover(): void {
     : null;
 
   const nodes: HTMLElement[] = [];
-  for (const row of filteredThreads) {
+  const appendRow = (row: ThreadRow): void => {
     nodes.push(
       renderThreadRow(row, {
         selected: viewedId === row.id,
@@ -185,6 +201,30 @@ function renderActivePopover(): void {
         },
       }),
     );
+  };
+  if (state.filter === "active") {
+    for (const row of inProgressThreads) appendRow(row);
+  } else if (inProgressThreads.length > 0) {
+    nodes.push(
+      el("div", {
+        class: "ai-thread-popover-section-label is-in-progress",
+        text: `진행 중 (${inProgressThreads.length})`,
+        dataset: { testid: "ai-thread-popover-section-active" },
+      }),
+    );
+    for (const row of inProgressThreads) appendRow(row);
+    if (completedThreads.length > 0) {
+      nodes.push(
+        el("div", {
+          class: "ai-thread-popover-section-label is-completed",
+          text: `완료 (${completedThreads.length})`,
+          dataset: { testid: "ai-thread-popover-section-completed" },
+        }),
+      );
+      for (const row of completedThreads) appendRow(row);
+    }
+  } else {
+    for (const row of completedThreads) appendRow(row);
   }
   if (filteredEchoes.length > 0) {
     nodes.push(

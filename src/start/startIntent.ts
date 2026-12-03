@@ -33,6 +33,10 @@ export type StartScreenIntent = {
   readonly firstBuild?: boolean;
   /** 첫 화면 「참고 그림」(축소한 data URL, 최대 2장). 첫 조수 턴의 사용자 메시지에 그림으로 실린다. */
   readonly referenceImages?: readonly string[];
+  /** 첫 화면에서 올린 주인공 사진(data URL). 편집기 부팅 시 공방 char-gen(mode: "photo")로 도트 걷기 칩을 자동 생성한다. */
+  readonly heroPhoto?: string;
+  /** 주인공 사진에 붙일 이름·설명(주인공 슬롯 값). */
+  readonly heroPhotoName?: string;
 };
 
 type StorageLike = Pick<Storage, "getItem" | "setItem" | "removeItem">;
@@ -60,9 +64,16 @@ export function takeStartScreenIntent(storage: StorageLike, openedProjectDir: st
   if (now - value.createdAt > MAX_AGE_MS || value.createdAt > now + 60_000) return null;
   if (value.projectDir !== openedProjectDir) return null;
   // 그림은 부가물이다 — 틀린 항목만 버리고 인계 자체는 살린다.
-  const { referenceImages: rawImages, ...rest } = value as StartScreenIntent;
+  const { referenceImages: rawImages, heroPhoto: rawHeroPhoto, heroPhotoName: rawHeroPhotoName, ...rest } = value as StartScreenIntent;
   const referenceImages = parseUserImageDataUrls(rawImages);
-  return (referenceImages.length ? { ...rest, referenceImages } : rest) as StartScreenIntent;
+  const heroPhoto = typeof rawHeroPhoto === "string" ? parseUserImageDataUrls([rawHeroPhoto])[0] : undefined;
+  const heroPhotoName = heroPhoto && typeof rawHeroPhotoName === "string" ? rawHeroPhotoName.trim().slice(0, 60) || undefined : undefined;
+  return {
+    ...rest,
+    ...(referenceImages.length ? { referenceImages } : {}),
+    ...(heroPhoto ? { heroPhoto } : {}),
+    ...(heroPhotoName ? { heroPhotoName } : {}),
+  } as StartScreenIntent;
 }
 
 /**

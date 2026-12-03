@@ -33,9 +33,10 @@ export function validateCommonEvents(value: unknown): void {
   }
 }
 
-export function validateMaps(value: unknown): Record<string, unknown> {
+export function validateMaps(value: unknown, skipValidatedMapIds?: ReadonlySet<string>): Record<string, unknown> {
   const maps = requireRecord("maps", value);
   for (const [id, mapValue] of Object.entries(maps)) {
+    if (skipValidatedMapIds?.has(id)) continue;
     const map = requireRecord(`map ${id}`, mapValue);
     requireString(`map ${id}.id`, map.id);
     requireString(`map ${id}.name`, map.name);
@@ -60,6 +61,10 @@ export function validateMaps(value: unknown): Record<string, unknown> {
     if (map.mapRole !== undefined && !isMapRoleKind(map.mapRole)) {
       console.warn(`[맵 성격] map ${id}: mapRole ${JSON.stringify(map.mapRole)} 은 모르는 값이라 버리고 불러온다(town/dungeon/field/interior/world).`);
       delete map.mapRole;
+    }
+    if (map.fieldCommandPreset !== undefined && map.fieldCommandPreset !== "off" && map.fieldCommandPreset !== "classic" && map.fieldCommandPreset !== "tacticalMove" && map.fieldCommandPreset !== "terrainPhysics") {
+      console.warn(`[현장 전투] map ${id}: fieldCommandPreset ${JSON.stringify(map.fieldCommandPreset)} 은 모르는 값이라 버리고 불러온다.`);
+      delete map.fieldCommandPreset;
     }
     if (map.note !== undefined) {
       if (typeof map.note !== "string") {

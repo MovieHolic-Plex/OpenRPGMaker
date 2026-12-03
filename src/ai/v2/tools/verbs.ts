@@ -41,7 +41,7 @@ export function createV2Tools(env: PiAssistantV2Env, session: V2Session): PiTool
   const { buildWorld, makePlace, editPlace, reviewLayout, findPiecesVerb } = placeVerbs(c);
   const { addPeople, addBossEncounter, addEndingScene, addEvent, addScene, personItem, eventItem } = peopleVerbs(c);
   const { authorPuzzleChain, setObjectiveVerb, sealLockedRoomVerb } = puzzleVerbs(c);
-  const { generateArtVerb, drawObjectVerb } = artVerbs(c);
+  const { generateArtVerb } = artVerbs(c);
   const { placeObject, dressRoomVerb, moveObject } = objectVerbs(c);
   const { makeGame } = makeGameVerbs({ ...c, personItem, eventItem });
 
@@ -88,6 +88,9 @@ export function createV2Tools(env: PiAssistantV2Env, session: V2Session): PiTool
   // 지금 보는 맵이 그 빈 맵이었으면 새 장소로 바꾼다(다음 짓기가 빈 맵이 아니라 그 장소와 이어지게).
   // 자리표시 맵은 «이 요청이 시작될 때 게임이 시작하던 빈 맵» 뿐이다 — 시작이 다른 맵에 있던 프로젝트의 빈 맵(이름 붙인 둘째 맵)은 그 프로젝트의 것이다.
   const settleSeedStart = async (result: PiToolExecResult): Promise<PiToolExecResult> => {
+    // 드래그 영역 작업(lockRegion) 중에는 다른 맵(map_blank_start) 삭제·startMapId 변경이 regionWriteGuard 에 막혀
+    // 정상 도구 호출까지 되돌리므로, 빈 시작 맵 자동 정리를 건너뛴다.
+    if (env.ctx.lockRegion) return result;
     let settled: ReturnType<typeof retireSeedStart>;
     try { settled = retireSeedStart(c.run, seedWasStart); } catch { return result; }
     if (!settled.notes.length) return result;
@@ -127,7 +130,7 @@ export function createV2Tools(env: PiAssistantV2Env, session: V2Session): PiTool
   });
   // 동사는 이 턴의 선언과 상관없이 다 짓는다 — 선언(declare_turn)은 첫 호출에 오고 도구는 턴 시작에 한 번 지어진다.
   // 무엇을 처음부터 싣고 무엇을 필요할 때 싣는지는 노출 단계(toolExposure.ts)와 선언 뒤 싣기(turn/declare.ts)가 정한다(하네스 걷기 §10 1번).
-  const verbs = [writeBlueprint, readSpecs, buildWorld, buildBlueprintPathVerb, makePlace, ...(makeGameOn() ? [makeGame] : []), editPlace, reviewLayout, findPiecesVerb, moveObject, dressRoomVerb, addPeople, addEvent, addScene, addBossEncounter, addEndingScene, authorPuzzleChain, sealLockedRoomVerb, setObjectiveVerb, drawObjectVerb, generateArtVerb, placeObject, inspect, roomPartsVerb, createDungeonPartsVerb(env, () => session.places.values(), session.nonce), restoreEvent, ...(helpersOn() ? [askHelpers] : []), askUser]
+  const verbs = [writeBlueprint, readSpecs, buildWorld, buildBlueprintPathVerb, makePlace, ...(makeGameOn() ? [makeGame] : []), editPlace, reviewLayout, findPiecesVerb, moveObject, dressRoomVerb, addPeople, addEvent, addScene, addBossEncounter, addEndingScene, authorPuzzleChain, sealLockedRoomVerb, setObjectiveVerb, generateArtVerb, placeObject, inspect, roomPartsVerb, createDungeonPartsVerb(env, () => session.places.values(), session.nonce), restoreEvent, ...(helpersOn() ? [askHelpers] : []), askUser]
     .map((tool) => guard(flattenWrapperTool(tool)));
   // 게임 요소(퀘스트·아이템·전투·파티) 요청이면 v1 게임 도구를 덧붙인다 — 기록은 도구 묶음이 env.record 로 직접 남긴다.
   const t = String(task ?? "");

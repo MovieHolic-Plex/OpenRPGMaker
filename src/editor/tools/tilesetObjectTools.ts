@@ -26,6 +26,7 @@ import { ToolError, type ToolDefinition, type ToolExecResult } from "./types";
 import { requireMap } from "./mapHelpers";
 import { familyObjectBundlesFor } from "@/project/familyObjectBundles";
 import { eraAffinityRank, tilesetEraGroup } from "@/project/mapSettingIntent";
+import { BEODEUL_OBJECT_PACK_TAG } from "@/assets/beodeulPlaceableObjects";
 import { OBJECT_FILTER_PROPERTIES, collapseVariants, describeObjectFilter, matchesPlace, formatCounts, kitSurface, matchesObjectFilter, objectQueryRank, parseObjectFilter, topCounts, variantFoldCatalog } from "./objectSearch";
 
 const KIND_TAGS = new Set(["decal", "prop", "tall", "wallmount", "door", "overhead"]);
@@ -255,6 +256,9 @@ const listTilesetObjects: ToolDefinition = {
         return { kit, source, searchable, index, rank: objectQueryRank(searchable, query), placed: matchesPlace(searchable, filter.place) };
       })
       .filter(({ kit, searchable }) => {
+        if (query.normalize("NFKC").toLocaleLowerCase().trim() === BEODEUL_OBJECT_PACK_TAG.normalize("NFKC").toLocaleLowerCase()) {
+          return (kit.ai?.tags ?? []).includes(BEODEUL_OBJECT_PACK_TAG) && matchesObjectFilter(searchable, filter);
+        }
         const fields = [kit.id, kit.name ?? "", kit.ai?.description ?? "", ...(kit.ai?.tags ?? [])].map(value => value.toLocaleLowerCase());
         return words.every(word => fields.some(field => field.includes(word))) && matchesObjectFilter(searchable, filter);
       })
@@ -332,7 +336,7 @@ const listTilesetObjects: ToolDefinition = {
     const familyCount = ranked.filter(({ source }) => source === "family").length;
     return {
       summary: total === 0
-        ? `${map.name} 타일셋(${map.tilesetId})과 같은 화풍에 ${label ? `${label} 에 맞는 ` : ""}물체가 없습니다. 다른 칩셋 소품 킷은 list_spatial_designs({kind:"object", query}) 로 찾고 stamp_object 로 놓는다 — 거기에도 없을 때만 generate_missing_object.`
+        ? `${map.name} 타일셋(${map.tilesetId})과 같은 화풍에 ${label ? `${label} 에 맞는 ` : ""}물체가 없습니다. 다른 칩셋 소품 킷은 list_spatial_designs({kind:"object", query}) 로 찾고 stamp_object 로 놓는다 — 거기에도 없으면 store_search 나 ask_missing_tiles 로 스토어에서 찾는다.`
         : `${map.name} 타일셋의 물체 ${total}개${label ? `(${label})` : ""}${familyCount ? ` — 계열 묶음 ${familyCount}개 포함` : ""}${styleRows.length ? ` · 같은 화풍 타 시트 ${styleRows.length}개 포함` : ""}${folded ? ` · 변형 ${folded}개는 variantIds 로 접음` : ""}${filter.place !== undefined ? ` · 장소 맞음 ${placedCount}개가 앞` : ""}`
           + `${total > objects.length ? ` · ${offset + 1}~${offset + objects.length}번째` : ""}${tagCounts.length ? ` · 많은 태그: ${formatCounts(tagCounts)}` : ""}`,
       data: { tilesetId: map.tilesetId, total, objects, ...(offset + limit < total ? { nextOffset: offset + limit } : {}),

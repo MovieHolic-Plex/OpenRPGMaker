@@ -1,0 +1,150 @@
+{
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "cycle": 10,
+  "items": [
+    {
+      "id": "beodeul_liquid_molten_lava",
+      "verdict": "PASS",
+      "score": 9.1,
+      "sha256": "15202192fdedea8891d3598e2c6742d09be418b52eaf39f961da045d6204c32a",
+      "masterSha256s": {
+        "masters/beodeul_liquid_molten_lava-f0.png": "a495052df26b53d93b60e06f17bdd6ed81a65fa70726d0a5871fd2a076f81cd4",
+        "masters/beodeul_liquid_molten_lava-f1.png": "762e91bf6230243d89139170fc0e85c455af39a95b09600f8b82fceba48db8ac",
+        "masters/beodeul_liquid_molten_lava-f2.png": "96ddbc067407a92c9ebe14030e177683c71071e8a64060aa8c30f1ec2125126b",
+        "masters/beodeul_liquid_molten_lava-f3.png": "ac33a12bd54c4c9f010c092fee3f80ce3f274218a21bc259ce6fc8422e7f9ec9",
+        "masters/beodeul_liquid_molten_lava-f4.png": "0c47cf3104433552c9aaf5f8ac21222a21507091a5724dafca4af93a38be3692",
+        "masters/beodeul_liquid_molten_lava-f5.png": "e7c7513818f0fbc153c7eb5be976263cf54ce590cef9352d5e0c3a9af14d0364",
+        "masters/beodeul_liquid_molten_lava-f6.png": "d71f49a1bf58ec621ff37569c2b96090c30807d320255a7d34fe72c488a878a6",
+        "masters/beodeul_liquid_molten_lava-f7.png": "e3d7271890f2ed2b7d42b92de77b7352d148668ac52cfb67a6161701fb0c767a"
+      },
+      "cellsSha256": "2e22b10d27600304c8a3dc9790932df28ce65b09f8d44ec3fc0a80bda2a1f506",
+      "defects": [],
+      "reason": "Self-contained 3/4 scorched-basalt volcanic caldera bank renders cleanly on both [L: grass] and [R: stone] with curved tan north crown highlight, dark recessed overhang shadow collar, rounded outer corner bevels (zero green halo on stone), smooth L-channel inner corner, and rounded 1x1 pit. Foreshortened 16-bit golden-yellow magma upwelling domes and dark maroon cooling-crust crescents echo gold_dungeon_lava.png with natural variation across the 5x4 pool and zero 16px rubber-stamp or Perlin contour artifacts. Center m=255 and shore b00 tiles unify seamlessly with zero cutout box, and all 8 panels (f0..f7) of the bottom 4x3 Basin Temporal Strip are completely visible and synchronized.",
+      "fix_prescription": ""
+    },
+    {
+      "id": "beodeul_liquid_crimson_eclipse",
+      "verdict": "PASS",
+      "score": 8.9,
+      "sha256": "705bef9c2893e2073793ec98a88467eb2d25c13adacceed2b77f7f4bd1851ccb",
+      "masterSha256s": {
+        "masters/beodeul_liquid_crimson_eclipse-f0.png": "9a7a129fb8966afb1cbb4c56e4ba488103ffb64331eecefc143a4907fafbcffc",
+        "masters/beodeul_liquid_crimson_eclipse-f1.png": "403ea0495681d8fb0ea00dfcaa79cc8b8bc62883be2669817a1ef1675b65ca47",
+        "masters/beodeul_liquid_crimson_eclipse-f2.png": "36bc1a1588276182112dc9c800cba519b6d1675ce1a9618c93893f3ee92e92cf",
+        "masters/beodeul_liquid_crimson_eclipse-f3.png": "fc34f5717666ef385473fbf0b8e55a18fa51e46e7d36e56137c2f1c6e5aef045",
+        "masters/beodeul_liquid_crimson_eclipse-f4.png": "3589f53d3a4f41f950e767f03bc80db82ecc2e9567e7bd20c1d912f604420a92",
+        "masters/beodeul_liquid_crimson_eclipse-f5.png": "c5d2fa3bc02f93c50487323d6147de1f49f297a680a30ec4bf3c44b99bd3aa34",
+        "masters/beodeul_liquid_crimson_eclipse-f6.png": "400867c6115cf26b14cd3ba69e7731814ecd6a435a6c75e1b827254ef93eaf68",
+        "masters/beodeul_liquid_crimson_eclipse-f7.png": "dea88025ce4af7c5f35c0e37f072ba91b87084a1df00c2fddf24c905635bdcaa"
+      },
+      "cellsSha256": "c86ba750d2075ec4ad2b08fdaad1783bd11108ff7579ece09b8ee2b9a6a6310b",
+      "defects": [],
+      "reason": "Crisp 3/4 obsidian-plum ritual ashlar curb with stepped north wall courses, clean inner-corner pier + 1x1 pit, and steady dark wall-shadow collar renders cleanly on both [L: grass] and [R: stone] with zero grass halo on stone and zero collar strobing. Dark claret-crimson and violet-wine 16-bit wavelet crescents vary naturally across the 5x4 pool with zero Perlin blobs, zero 16px grid stutter, and seamless unification between center m=255 and shore b00 tiles. All 8 panels (f0..f7) in the bottom 4x3 Basin Temporal Strip are completely visible and wrap smoothly.",
+      "fix_prescription": ""
+    },
+    {
+      "id": "beodeul_liquid_moonlit_mirror",
+      "verdict": "PASS",
+      "score": 8.8,
+      "sha256": "bc9a16cd20c223d3ff9a3c7ee388f21d161f2f5d978ad6a72f6a14cf8203c7cd",
+      "masterSha256s": {
+        "masters/beodeul_liquid_moonlit_mirror-f0.png": "a172f0b64362813cc0222129cd7fbef56872253aa7998826d4fee1cd2534a83a",
+        "masters/beodeul_liquid_moonlit_mirror-f1.png": "d6dec0228c24aafb8310ae0754fd9e2a1b48d639ab917571d4cf6f4eb0d71dd6",
+        "masters/beodeul_liquid_moonlit_mirror-f2.png": "2aba930bb46c83ca47882cbc5632a292e47cc608396b619a1aed34d4e056bb44",
+        "masters/beodeul_liquid_moonlit_mirror-f3.png": "de195b2497731d1ee0e7057aad37f055b9b9f774adc61dea3afe3fceb5dfde41",
+        "masters/beodeul_liquid_moonlit_mirror-f4.png": "05c6fb02244c25dbd4cd264bec8bf13fae459e64de9b289c4a51e7f2ad21956e",
+        "masters/beodeul_liquid_moonlit_mirror-f5.png": "602bf9d443a1239dceb679be8147e3e0306d1308b011ee4110937209817b7c21",
+        "masters/beodeul_liquid_moonlit_mirror-f6.png": "ec438926566f33f8ed3ee3efe6b5c62c81749f3e4f516221f3b36e9348bf50fe",
+        "masters/beodeul_liquid_moonlit_mirror-f7.png": "3574399c58cee3e5db8eda5dfcf9d3632744d8a6b345813a1c68d01a6ed1d5a7"
+      },
+      "cellsSha256": "a95e4ff59565e7b6d632e9472484896d5c52400279a2fa7e74d79a7d16765998",
+      "defects": [],
+      "reason": "Self-contained pale moon-silver 3/4 ashlar masonry curb with deep indigo stepped north wall and recessed dark shadow collar sits cleanly on both [L: grass] and [R: stone] with zero green halo on stone. Midnight-indigo sanctuary water displays staggered slate-blue 16-bit moonlight arcs with asynchronous wavelet motion, zero unison O-ring repetition, and zero cutout seam between center m=255 and shore b00 tiles. All 8 panels (f0..f7) of the bottom 4x3 Basin Temporal Strip are completely visible and unclipped with smooth cyclic wrap.",
+      "fix_prescription": ""
+    },
+    {
+      "id": "beodeul_water_starlight_mana",
+      "verdict": "PASS",
+      "score": 9.1,
+      "sha256": "9f2b87bbf1e23db232571065ff6643c6bf8db83486a39b0a9e0252bfe0d4696c",
+      "masterSha256s": {
+        "masters/beodeul_water_starlight_mana-f0.png": "34d57844c0aeb2dd715f9cc8da1b0e3532802816e1861f8f8f3c13b321a94745",
+        "masters/beodeul_water_starlight_mana-f1.png": "4c7fbcc6bfabd63ba852fc16c9a7d5248db974c448f2519a18cdb9cb4fce03b1",
+        "masters/beodeul_water_starlight_mana-f2.png": "47baef935478cbcb1fb57705e44e1046c42b57b75d436cea7a119cc156657fc5",
+        "masters/beodeul_water_starlight_mana-f3.png": "f9c04d765e66b82519c56666b3e2ca8148efa5b1b99b3a5f830dd6bd8473795f",
+        "masters/beodeul_water_starlight_mana-f4.png": "1acb76004d92f461b752ac3074daece74a371719307ed7e1801bea5996fc1889",
+        "masters/beodeul_water_starlight_mana-f5.png": "1cf3d07d597631b01cfd6f7d9a3013dbb15761816128ed04f10fe0b7b62ecdd7",
+        "masters/beodeul_water_starlight_mana-f6.png": "6647a68f0c40a8454d3ad4a1e2edbf3dc4d9188a30c2d2193f0166e17232a6b7",
+        "masters/beodeul_water_starlight_mana-f7.png": "3a546abb4ba74ebe21b8d6883c043370eda15de8e2ad6af9d7b05f1c9154c2bf",
+        "masters/beodeul_water_starlight_mana-f8.png": "98f89f0f5d022edeb8b28486983972f602b527dff7f06fc32ff753b85db980b1",
+        "masters/beodeul_water_starlight_mana-f9.png": "0660cd1c2b0b04eddecfb7000db4d1c13a85ca78ebd88cbf363c2cc40a1051e5",
+        "masters/beodeul_water_starlight_mana-f10.png": "b03f382998ec2f63bc8c5c7d2544004d772e5897bb936ec76228401bf1eff97b",
+        "masters/beodeul_water_starlight_mana-f11.png": "90a1c2e58de2616a2ded28be2bfeb5c7b881162dcfbcf27ddf55e28722fcc9ae"
+      },
+      "cellsSha256": "652472a2cd5f0fc16437eacb9f9919706f65007ce23c1f52a2e855ce9d7fab6c",
+      "defects": [],
+      "reason": "Bright arcane silver-marble 3/4 ashlar curb with stepped dark north masonry and steady dark wall-shadow collar sits cleanly on both [L: grass] and [R: stone] with zero green halo on stone. Sapphire-cerulean 16-bit wavelets and sparse asynchronous 1px ice-cyan starlight twinkles distribute organically across the 5x4 pool with zero Perlin blobs, zero 16px rubber-stamping, and zero center m=255 vs shore b00 seam. All 8 panels (f0..f11 including the 8th wrap panel f11 on the right) of the bottom 4x3 Basin Temporal Strip are completely visible and synchronized.",
+      "fix_prescription": ""
+    },
+    {
+      "id": "beodeul_liquid_dungeon_canal",
+      "verdict": "PASS",
+      "score": 8.9,
+      "sha256": "18acf07c3ac97fc8a7f30cfb0652c8fd018f85981fdfc44c7a11039c49d1defb",
+      "masterSha256s": {
+        "masters/beodeul_liquid_dungeon_canal-f0.png": "940927431ca6c7efc3786f6a88c1d83eb368ceb43fc3d7664082ff5a30f8229a",
+        "masters/beodeul_liquid_dungeon_canal-f1.png": "feacbd372a823cbdff484ca656cb97e6d57b5ba658487d5c7be4a79e3147c9ec",
+        "masters/beodeul_liquid_dungeon_canal-f2.png": "6aa36cf1da31b4e8a14a0d54f0fdaf4c7b3bc0760e438c75b440e420500e1e12",
+        "masters/beodeul_liquid_dungeon_canal-f3.png": "6ed558fdc0accfbe64382480eb583a4d0216164f7cd15b2a2ee6fa7de047feba",
+        "masters/beodeul_liquid_dungeon_canal-f4.png": "ff6520971ca9bf00616f4071e2bd08f55411bcc0740975b708dbb89bf6395cf8",
+        "masters/beodeul_liquid_dungeon_canal-f5.png": "fd9020caa99cb674b2cd365c1aff305a4f2ed8062c6bd657093f611e81811d62",
+        "masters/beodeul_liquid_dungeon_canal-f6.png": "9e96cdaeffba486c2e2ed48224033e74a2f6df8b9b07d2ac8a72e9cd2b0700c0",
+        "masters/beodeul_liquid_dungeon_canal-f7.png": "0c1d86935e8cc9324f60ee4eaf9d0088105b1521d78a432f9b1336932e6c8ca3"
+      },
+      "cellsSha256": "947f953a1b7ac135cddbdc399b60dddaebc7b97da5f9c826b93b6b992cba456f",
+      "defects": [],
+      "reason": "Warm mossy cut-stone 3/4 dungeon ashlar curb with two stepped north courses and a rock-steady recessed wall-shadow collar matches gold_canal_water.png on both [L: grass] and [R: stone] with zero green halo on stone and zero collar strobing. Staggered 1px-wide teal-cyan laminar flow streaks advect continuously 1px/frame N->S across f0..f7 with envelope-modulated current pockets, seamless f6->f7->f0 wrap, zero dark vertical grid rails, and unified center m=255 vs shore b00 tiles. All 8 panels (f0..f7) in the bottom 4x3 Basin Temporal Strip are completely visible and synchronized.",
+      "fix_prescription": ""
+    },
+    {
+      "id": "beodeul_liquid_acid_slime",
+      "verdict": "PASS",
+      "score": 9.1,
+      "sha256": "72e8139316f06bd78708477c87b6012d2695103ab7d7a2080540c8f6ce1fadeb",
+      "masterSha256s": {
+        "masters/beodeul_liquid_acid_slime-f0.png": "dfca3bdeb82244cfc62b5840fa0c1c76e75bf9564baa6705a01868fbe3532f5e",
+        "masters/beodeul_liquid_acid_slime-f1.png": "dd5b3e968ee67f8922f592b6794a037d6488bbf56e9853ae7484b186298fa675",
+        "masters/beodeul_liquid_acid_slime-f2.png": "bf6ca85a085302934e42ab67d8cb107fd34958a4f620298fc031be75694ca6d6",
+        "masters/beodeul_liquid_acid_slime-f3.png": "09d84f12f7d390f0c72d8b920443f7bcc36eed8b51a526afac187cd7d3f50c1e",
+        "masters/beodeul_liquid_acid_slime-f4.png": "3ba6e88f8f4a6f50dbb3a99ba9476a4de53a436582e8aca74191e90e60a0be88",
+        "masters/beodeul_liquid_acid_slime-f5.png": "d67d564beeb3b34197f1cd0c71d00e31a69f94a70defbf3364f0f7380fbcd1b4",
+        "masters/beodeul_liquid_acid_slime-f6.png": "d57bcc8fdc2fc58a46fd0b2e06c1bf271be0dd53cee84195bf0d0b574cf0dd07",
+        "masters/beodeul_liquid_acid_slime-f7.png": "7a9a4b91ebb602fe403521ec27b8aab92ff9b35586bb7936db30ca7ffd20f824"
+      },
+      "cellsSha256": "d8493853cd38219eee7f70003ed17129d876f1a547bb6a99474e312e98580425",
+      "defects": [],
+      "reason": "Dark iron-slate alchemical 3/4 ashlar vat curb with stepped north wall courses, clean inner corner + 1x1 pit, and steady recessed wall-shadow collar sits cleanly on both [L: grass] and [R: stone] with zero grass halo on stone. Deep viscous emerald acid animates asynchronous chartreuse micro-bubbles and dark meniscus pockets with natural variation across the 5x4 pool, zero unison O-ring grid, zero Perlin blobs, and seamless center m=255 vs shore b00 unification. All 8 panels (f0..f7) of the bottom 4x3 Basin Temporal Strip are completely visible and wrap cleanly.",
+      "fix_prescription": ""
+    },
+    {
+      "id": "beodeul_liquid_poison_mire",
+      "verdict": "PASS",
+      "score": 9.0,
+      "sha256": "1eb48d33f3bae9e75eb9586b2a61f2ac29a1e0a6194a47151f4a727bd0a9f8a3",
+      "masterSha256s": {
+        "masters/beodeul_liquid_poison_mire-f0.png": "40960f558179a01c9802bda11f6b613faabfbaf6a4fb76c5a468ca98109cca5f",
+        "masters/beodeul_liquid_poison_mire-f1.png": "fc8a225b314f32efe11459f737c3842bd4a9b78a266edcb8689643c9cc3fa28d",
+        "masters/beodeul_liquid_poison_mire-f2.png": "32c76547835dd5bf5abda8c8ca0f1bda9283bdcea0121bdf161eac65bf1693ec",
+        "masters/beodeul_liquid_poison_mire-f3.png": "dcb1966955406a69e8894cc3859d33105f046a15255792a6bd017563312820d0",
+        "masters/beodeul_liquid_poison_mire-f4.png": "c259a82d944398659c0bce3538f7f4643bfa28737e810e7e0cbcef451569b0cf",
+        "masters/beodeul_liquid_poison_mire-f5.png": "4fbce498fba27af6ed6a97a62a915b1460aef924581ff9afdedda61d7a7c209f",
+        "masters/beodeul_liquid_poison_mire-f6.png": "1ec3336bc2d9080a3bbdf16ca073ac489ddeb473e7c23dae47fe70a025e48ddb",
+        "masters/beodeul_liquid_poison_mire-f7.png": "969a29c4a403fad97136db908029cae6c289fd839afe97fa9c4706c7fd5acacb"
+      },
+      "cellsSha256": "f43ad3e6bc8c5234e8373201d88ac19610067f2787c1131a4518cb7286a6cf52",
+      "defects": [],
+      "reason": "Sculpted 3/4 earthy peat-brown natural bog bank renders cleanly on both [L: grass] and [R: stone] with curved north crown highlight, recessed overhang shadow collar, rounded outer corner bevels (zero green halo on stone), smooth L-channel inner corner, and rounded 1x1 bog pit. Murky olive-peat bog mats, dark purple-brown sludge crevices, and restrained chartreuse marsh-gas glints vary naturally across the 5x4 pool with zero Perlin blobs, zero 16px stutter, and seamless center m=255 vs shore b00 unification. All 8 panels (f0..f7) of the bottom 4x3 Basin Temporal Strip are completely visible and synchronized.",
+      "fix_prescription": ""
+    }
+  ]
+}

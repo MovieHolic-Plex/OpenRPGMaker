@@ -1,0 +1,72 @@
+[
+  {
+    "id": "oz-f18-ter-cracked-sidewalk",
+    "name": "균열 난 격리구역 보도블록",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "occult-zombie",
+      "terrain",
+      "sidewalk",
+      "pavement",
+      "concrete",
+      "quarantine"
+    ],
+    "description": "미세 실금과 줄눈 사이 이끼·먼지 입자가 낀 격리구역 노후 콘크리트 보도블록 바닥 (64x64 심리스)"
+  },
+  {
+    "id": "oz-f18-ter-pine-needle-mountain",
+    "name": "당산 숲 솔잎·황토 오솔길",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "occult-zombie",
+      "terrain",
+      "mountain",
+      "forest",
+      "pine-needle",
+      "soil",
+      "dangsan"
+    ],
+    "description": "축축한 당산 숲 황토·부엽토 위로 적송 솔잎과 납작한 디딤 자갈이 흩뿌려진 산길 바닥 (64x64 심리스)"
+  },
+  {
+    "id": "oz-f18-ter-school-wood-floor",
+    "name": "봉쇄 고등학교 왁스 마룻바닥",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "occult-zombie",
+      "terrain",
+      "indoor",
+      "school",
+      "wood-floor",
+      "classroom"
+    ],
+    "description": "엇갈린 쪽마루 이음매와 은은한 왁스 광택·책걸상 쓸림 흔적을 살린 봉쇄 고등학교 마룻바닥 (64x64 심리스)"
+  },
+  {
+    "id": "oz-f18-ter-subway-concourse-tile",
+    "name": "지하철 대합실 회백 테라조 타일",
+    "type": "terrain",
+    "place": "ground",
+    "w": 4,
+    "h": 4,
+    "tags": [
+      "occult-zombie",
+      "terrain",
+      "indoor",
+      "subway",
+      "concourse",
+      "terrazzo",
+      "tile"
+    ],
+    "description": "정갈한 16/32px 줄눈 리듬과 미세 종석 골재 입자가 박힌 지하철 대합실 회백색 테라조 타일 바닥 (64x64 심리스)"
+  }
+]

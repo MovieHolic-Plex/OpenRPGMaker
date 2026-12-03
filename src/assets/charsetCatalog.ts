@@ -14,9 +14,11 @@ import { MODERN_CHARSET_ASSETS } from "@/assets/modernCharsets";
 import { SCARLOXY_PEOPLE_CHARSET_ASSETS } from "@/assets/scarloxyPeopleCharsets";
 import { UNDEAD_CHARSET_ASSETS } from "@/assets/undeadCharsets";
 import { WIZARDING_CHARSET_ASSETS } from "@/assets/wizardingCharsets";
+import { JOSEON_CHARSET_ASSETS } from "@/assets/joseonCharsets";
 import { FALLEN_MIRROR_CHARSET_ASSETS } from "@/assets/fallenMirrorCharsets";
 import { ACTOR_POSES_CHARSET_ASSETS } from "@/assets/actorPosesCharsets";
 import { GIANT_BOSS_CHARSET_ASSETS } from "@/assets/giantBossCharsets";
+import { GIANT_AIRSHIP_CHARSET_ASSETS } from "@/assets/giantAirshipCharsets";
 import type { UploadedAsset } from "@/project/types";
 import { uploadedAssetUrl } from "@/project/persistence/assetAccessors";
 
@@ -29,6 +31,7 @@ export const CHARSET_ASSETS: readonly EasyRpgCharsetAsset[] = [
   ...UNDEAD_CHARSET_ASSETS,
   ...HARNESS_MONSTER_CHARSET_ASSETS,
   ...WIZARDING_CHARSET_ASSETS,
+  ...JOSEON_CHARSET_ASSETS,
   ...HEROES_CHARSET_ASSETS,
   ...MODERN_CHARSET_ASSETS,
   ...SCARLOXY_PEOPLE_CHARSET_ASSETS,
@@ -71,7 +74,7 @@ export function projectCharsetAssets(project: {
   const uploadedCharsets = Object.values(project.assets.uploaded)
     .filter((asset) => asset.kind === "charset")
     .map(uploadedCharsetToPickerAsset);
-  return [...CHARSET_ASSETS, ...GIANT_BOSS_CHARSET_ASSETS, ...uploadedCharsets];
+  return [...CHARSET_ASSETS, ...GIANT_BOSS_CHARSET_ASSETS, ...GIANT_AIRSHIP_CHARSET_ASSETS, ...uploadedCharsets];
 }
 
 export function findCharsetAsset(idOrTextureKey: string): EasyRpgCharsetAsset | undefined {

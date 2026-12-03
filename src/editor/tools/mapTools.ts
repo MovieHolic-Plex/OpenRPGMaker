@@ -11,6 +11,11 @@ import { isMapRoleKind, MAP_ROLE_LABELS } from "@/project/mapRole";
 import { normalizeMapNote } from "@/project/mapSettingIntent";
 import { worldMapDefaultBgm } from "@/assets/worldmapBgmAssets";
 import { isCombinedTownCompatibleTileset } from "@/project/tilesetHarness";
+import { TILESET_LOOK_PARTS, tilesetLookOptions, tilesetLookTableFor } from "@/assets/tilesetLooks";
+import { tilesetStandTableFor } from "@/assets/tilesetStands";
+import { tilesetWaterTableFor } from "@/assets/tilesetWater";
+import { chooseTilesetLook } from "@/project/tilesetLook";
+import type { TilesetLook } from "@/project/types";
 import { defaultOutdoorTilesetId, defaultToolTilesetId } from "@/project/defaults/outdoorTileset";
 import { validateMapClimateInput } from "./combatAuthoringValidation";
 import { mapClimateSchema } from "./combatAuthoringSchemas";
@@ -120,7 +125,7 @@ import {
   withWidthCells,
 } from "./roadObstacles";
 import { BATTLE_BACKDROP_ID_HINT, unknownSceneryIdMessage } from "@/assets/battleSceneryCatalog";
-import { isToolCommitLintEnabled, ToolError, type JsonSchema, type ToolDefinition, type ToolExecResult } from "./types";
+import { activeToolLockRegion, isToolCommitLintEnabled, ToolError, type JsonSchema, type ToolDefinition, type ToolExecResult } from "./types";
 import { emptyMapNextStep } from "./mapEmptiness";
 import { THEME_SCENES, parseThemeScene, runThemedMap, themeSceneCatalogLines } from "./themeScenes";
 import { isSeason, isTimePhase, SEASONS, TIME_PHASES } from "@/project/gameTime";
@@ -616,6 +621,11 @@ const paintTiles: ToolDefinition = {
       }
     }
 
+    const lock = activeToolLockRegion(draft);
+    const lockActive = Boolean(lock && lock.mapId === map.id);
+    const inLockRegion = (x: number, y: number): boolean =>
+      !lockActive || (x >= lock!.x && y >= lock!.y && x < lock!.x + lock!.width && y < lock!.y + lock!.height);
+
     let targetCells: Point[] = [];
     if (mode === "rect") {
       if (!from || !to) throw new ToolError("rect 모드는 from/to가 필요합니다.");
@@ -634,15 +644,21 @@ const paintTiles: ToolDefinition = {
     } else if (mode === "fill") {
       if (!from) throw new ToolError("fill 모드는 from(시작점)이 필요합니다.");
       if (layerNo !== 1 && layerNo !== 2) throw new ToolError("fill 모드는 1층(lower)·2층만 지원합니다.");
-      targetCells = floodFillCells(map, from, tile, layerNo);
+      targetCells = floodFillCells(map, from, tile, layerNo, lockActive ? inLockRegion : undefined);
     } else {
       if (!cells || cells.length === 0) throw new ToolError("cells 모드는 cells 배열이 필요합니다.");
       targetCells = cells;
     }
+    if (lockActive) {
+      targetCells = targetCells.filter((cell) => inLockRegion(cell.x, cell.y));
+      if (targetCells.length === 0 && mode !== "fill") {
+        throw new ToolError(`paint_tiles 대상이 선택 잠금 영역 (${lock!.x},${lock!.y}) ${lock!.width}×${lock!.height} 밖입니다.`, { code: "out-of-lock-region", mapId: map.id });
+      }
+    }
 
     const paintResult = layerNo === 2 || layerNo === 4
       ? applyOverlayPaint(map, layerNo, tile, targetCells)
-      : applyClusterAwarePaint(map, tileset, layerNo === 1 ? "lower" : "upper", tile, targetCells);
+      : applyClusterAwarePaint(map, tileset, layerNo === 1 ? "lower" : "upper", tile, targetCells, inLockRegion);
     // 에디터 수동 페인트와 동일하게 지형 오토타일(흙길/모래 등)을 재성형한다 —
     // 편집 주변의 그룹 멤버 셀만 바뀌므로 비멤버 페인트에는 사실상 no-op.
     // 재성형은 칠한 층 배열에서 한다(2층 풀 장식은 2층 이웃 기준). 자동타일은 바닥 층(1·2층)의 것이다 —
@@ -654,14 +670,14 @@ const paintTiles: ToolDefinition = {
       const layers: (1 | 2)[] = layerNo === 2 ? [2] : map.lowerOverlayTiles ? [1, 2] : [1];
       for (const layer of layers) {
         const view = autotileLayerView(map, layer);
-        for (const group of autotileGroups) if (autotileGroupLayer(group) === "lower") shapeAutotileGroupAround(view, group, groundPoints);
+        for (const group of autotileGroups) if (autotileGroupLayer(group) === "lower") shapeAutotileGroupAround(view, group, groundPoints, inLockRegion);
       }
     }
     // 바닥 위에 겹치는 투명 오토타일(울타리·주차선, MV 팩)은 3층에서 이웃을 센다.
     const upperPoints = layerNo === 3 ? paintResult.touched.filter((cell) => !paintResult.lowerTouched.has(coordKey(cell.x, cell.y))) : [];
     if (upperPoints.length > 0) {
       for (const group of autotileGroups) {
-        if (autotileGroupLayer(group) === "upper") shapeAutotileGroupAround(autotileGroupLayerView(map, group), group, upperPoints);
+        if (autotileGroupLayer(group) === "upper") shapeAutotileGroupAround(autotileGroupLayerView(map, group), group, upperPoints, inLockRegion);
       }
     }
     compactMapLayers(map);
@@ -720,7 +736,8 @@ function applyClusterAwarePaint(
   tileset: Project["tilesets"][string] | undefined,
   layer: "lower" | "upper",
   tile: number,
-  cells: readonly Point[]
+  cells: readonly Point[],
+  inLockRegion?: (x: number, y: number) => boolean,
 ): { readonly autoTiles: number; readonly lowerTouched: ReadonlySet<string>; readonly skipped: number; readonly touched: readonly Point[] } {
   const planned = new Map<string, HardClusterTileEdit>();
   let autoTiles = 0;
@@ -733,7 +750,7 @@ function applyClusterAwarePaint(
     const expansion = tileset
       ? expandHardClusterPlacement({ map, origin: cell, originLayer: layer, tile, tileset })
       : { autoTiles: 0, edits: [{ layer, tile, x: cell.x, y: cell.y }], ok: true as const };
-    if (!expansion.ok || hasPaintConflict(planned, expansion.edits)) {
+    if (!expansion.ok || hasPaintConflict(planned, expansion.edits) || (inLockRegion && expansion.edits.some((edit) => !inLockRegion(edit.x, edit.y)))) {
       skipped += 1;
       continue;
     }
@@ -806,8 +823,32 @@ const paintRoad: ToolDefinition = {
     if (!picker && style !== "dirt" && style !== "sand") {
       throw new ToolError("paint_road에는 style(dirt/sand) 또는 presetId+paletteRole이 필요합니다.", { code: "invalid-args", mapId: map.id });
     }
+    const tilesetAutoGroup = !picker && tileset?.autotileGroups?.length
+      ? (() => {
+        const lowerGroups = tileset.autotileGroups.filter((g) => (g.layer ?? "lower") === "lower" && g.memberTileIds.length > 0);
+        const match = (re: RegExp) => lowerGroups.find((g) => re.test(`${g.id} ${g.name}`));
+        return style === "sand"
+          ? match(/sand|모래/iu) ?? match(/dirt|road|흙길|길/iu)
+          : match(/dirt|흙길/iu) ?? match(/road|길/iu) ?? match(/sand|모래/iu);
+      })()
+      : undefined;
+    const defaultBodyTile = picker
+      ? -1
+      : tilesetAutoGroup
+        ? (tilesetAutoGroup.variantMap["255"] ?? tilesetAutoGroup.variantMap["15"] ?? tilesetAutoGroup.memberTileIds[0]!)
+        : (tileset && isCombinedTownCompatibleTileset(tileset)
+          ? (style === "dirt" ? DIRT_ROAD_TILE.BODY : SAND_TILE.BODY)
+          : (() => {
+            const available = (tileset?.autotileGroups ?? []).filter((g) => (g.layer ?? "lower") === "lower").map((g) => g.id).slice(0, 12);
+            throw new ToolError(
+              `이 칩셋(${tileset?.id ?? map.tilesetId})에는 '${style}' 도로 오토타일이 없습니다`
+              + (available.length ? ` (사용 가능: ${available.join(", ")})` : "")
+              + " — presetId+paletteRole 또는 fill_region / lay_terrain_road 를 쓰세요.",
+              { code: "road-autotile-missing", mapId: map.id },
+            );
+          })());
     const painted: Point[] = [];
-    const body = picker ? () => picker.pick() : () => style === "dirt" ? DIRT_ROAD_TILE.BODY : SAND_TILE.BODY;
+    const body = picker ? () => picker.pick() : () => defaultBodyTile;
     const mask = roadObstacleMaskFor(draft, map);
     const candidate = naturalness === 0
       ? { path: straightRoadCandidate(points), widthCells: [] as readonly Point[] }
@@ -816,8 +857,15 @@ const paintRoad: ToolDefinition = {
     const gapFailure = roadGapFailure(routed);
     if (gapFailure) throw new ToolError(gapFailure, { code: "road-blocked", mapId: map.id });
     const repair = withWidthCells(routed, filterRoadWidthCells(mask, candidate.widthCells));
-    const pathCells = routed.cells.filter((cell) => inMapBounds(map, cell.x, cell.y)).length;
-    for (const cell of repair.cells) paintRoadCell(map, tileset, cell, body(), painted);
+    const lock = activeToolLockRegion(draft);
+    const lockActive = Boolean(lock && lock.mapId === map.id);
+    const inLockRegion = (x: number, y: number): boolean =>
+      !lockActive || (x >= lock!.x && y >= lock!.y && x < lock!.x + lock!.width && y < lock!.y + lock!.height);
+    const pathCells = routed.cells.filter((cell) => inMapBounds(map, cell.x, cell.y) && inLockRegion(cell.x, cell.y)).length;
+    for (const cell of repair.cells) {
+      if (!inLockRegion(cell.x, cell.y)) continue;
+      paintRoadCell(map, tileset, cell, body(), painted);
+    }
     if (painted.length === 0 && repair.blocked > 0) {
       throw new ToolError(
         `요청 경로 ${repair.blocked}칸이 전부 통행 불가라 도로를 한 칸도 깔지 못했습니다`
@@ -825,9 +873,12 @@ const paintRoad: ToolDefinition = {
         { code: "road-blocked", mapId: map.id }
       );
     }
+    if (painted.length === 0 && lockActive) {
+      throw new ToolError(`paint_road 경로가 선택 잠금 영역 (${lock!.x},${lock!.y}) ${lock!.width}×${lock!.height} 밖입니다.`, { code: "out-of-lock-region", mapId: map.id });
+    }
     if (!picker) {
-      const group = style === "dirt" ? DEFAULT_ROAD_AUTOTILE_GROUP : DEFAULT_SAND_AUTOTILE_GROUP;
-      shapeAutotileGroupAround(map, group, painted, (x, y) => mask(x, y) !== "structure");
+      const group = tilesetAutoGroup ?? (style === "dirt" ? DEFAULT_ROAD_AUTOTILE_GROUP : DEFAULT_SAND_AUTOTILE_GROUP);
+      shapeAutotileGroupAround(map, group, painted, (x, y) => inLockRegion(x, y) && mask(x, y) !== "structure");
     }
     const source = picker ? `${picker.presetId}/${picker.role}` : style;
     const warnings = roadRepairWarnings(repair);
@@ -2381,6 +2432,26 @@ const setMapProperties: ToolDefinition = {
       characterScale: { type: "number", description: "이 맵에서 걷는 캐릭터(주인공·동료·탈것·캐릭터 이벤트) 크기 배율 0.25~1. 월드맵처럼 땅을 멀리서 보는 지도에서 0.5~0.75 로 줄인다. 1 이면 기본 크기로 되돌린다. 사용자가 원할 때만 — 기본은 줄이지 않는다." },
       zoom: { type: "number", description: "이 맵의 기본 카메라 배율 0.25~6(1 = 프로젝트 기본으로 되돌림). 사용자가 요청했거나 좁은 방 검은 둘레를 메울 때만 설정한다. 도트 게임(≤540p)은 정수 배율(1·2)만 써야 하며 소수(1.5 등)는 플레이에서 강제 스냅된다 — 3배 이상 과확대·방마다 다른 배율 혼재 금지. 맵에 들어올 때마다 자동 적용되므로 auto 이벤트로 줌을 걸지 말 것." },
       loop: { type: "string", enum: ["none", ...MAP_LOOP_VALUES], description: "반복 맵. horizontal=좌우 끝이 이어짐, vertical=위아래, both=사방, none=끔. 플레이어가 가장자리를 넘으면 반대편 같은 줄에 선다(반대편 칸이 통행 가능해야 한다)." },
+      tilesetLook: {
+        type: "object",
+        description: "버들항 등 겉모습 지원 칩셋의 지형·수종·풀결·물빛·집·절벽 변주 설정(예: {surface:'mosswood', stand:'maplewood', grain:'flowery', water:'jade', houses:'timber', cliff:'crag'} 또는 {seed:'my-biome'}). 미지정 항목은 유지.",
+        properties: {
+          seed: { type: "string", description: "씨앗 문자열로 일관된 새 지형·숲·물빛 조합을 한 번에 고른다" },
+          surface: { type: "string" },
+          trees: { type: "string" },
+          woods: { type: "string" },
+          houses: { type: "string" },
+          plaza: { type: "string" },
+          stand: { type: "string" },
+          meadow: { type: "string" },
+          water: { type: "string" },
+          cliff: { type: "string" },
+          grain: { type: "string" },
+          dungeon: { type: "string" },
+        },
+        additionalProperties: false,
+      },
+      clearTilesetLook: { type: "boolean", description: "타일셋 겉모습 변주를 기본값으로 되돌린다." },
     },
     required: ["mapId"],
   },
@@ -2410,9 +2481,24 @@ const setMapProperties: ToolDefinition = {
     if (typeof args.tilesetId === "string") {
       const tileset = readTileset(draft.tilesets, args.tilesetId);
       if (!tileset) throw new ToolError(`존재하지 않는 타일셋 id: ${args.tilesetId}`, { code: "tileset-not-found", mapId: map.id });
+      const prevTilesetId = map.tilesetId;
+      const prevTileset = readTileset(draft.tilesets, prevTilesetId);
       map.tilesetId = tileset.id;
       map.tileSize = tileset.tileSize;
       changed.push(`타일셋=${tileset.id}`);
+      if (prevTilesetId !== tileset.id) {
+        const prevBlank = blankFillTileFor(prevTilesetId, prevTileset && isCombinedTownCompatibleTileset(prevTileset) ? TILE.GRASS : TILE.EMPTY);
+        const nextBlank = blankFillTileFor(tileset.id, isCombinedTownCompatibleTileset(tileset) ? TILE.GRASS : TILE.EMPTY);
+        if (
+          nextBlank >= 0
+          && nextBlank !== prevBlank
+          && map.lowerTiles.some((t) => t === prevBlank)
+          && map.lowerTiles.every((t) => t === prevBlank || t === TILE.EMPTY)
+        ) {
+          map.lowerTiles = map.lowerTiles.map((t) => (t === prevBlank ? nextBlank : t));
+          changed.push(`빈 바닥=${nextBlank}`);
+        }
+      }
     }
     if (typeof args.encounterRate === "number") {
       if (args.encounterRate < 0) throw new ToolError("encounterRate는 0 이상이어야 합니다.");
@@ -2641,6 +2727,52 @@ const setMapProperties: ToolDefinition = {
       if (!climate) throw new ToolError("climate.mode는 inherit, indoor, fixed 중 하나여야 합니다.", { code: "invalid-args" });
       map.climate = climate;
       changed.push(`기후=${climate.mode}`);
+    }
+    if (args.clearTilesetLook === true) {
+      const ts = draft.tilesets[map.tilesetId];
+      if (ts?.look) {
+        const nextTs = Object.isFrozen(ts) ? structuredClone(ts) : ts;
+        delete nextTs.look;
+        if (Object.isFrozen(draft.tilesets)) draft.tilesets = { ...draft.tilesets, [map.tilesetId]: nextTs };
+        else draft.tilesets[map.tilesetId] = nextTs;
+        changed.push("타일셋 겉모습=기본");
+      }
+    } else if (args.tilesetLook && typeof args.tilesetLook === "object" && !Array.isArray(args.tilesetLook)) {
+      const rawLook = args.tilesetLook as Record<string, unknown>;
+      const rawTs = draft.tilesets[map.tilesetId];
+      const table = rawTs ? tilesetLookTableFor(rawTs.id) : undefined;
+      if (!rawTs || !table || rawTs.image.type !== "bundled" || rawTs.image.id !== table.image) {
+        throw new ToolError(`타일셋 '${map.tilesetId}' 은 tilesetLook 변주를 지원하지 않습니다(버들항 등 지원 칩셋 전용).`, { code: "tileset-look-unsupported", mapId: map.id });
+      }
+      const nextTs = Object.isFrozen(rawTs) ? structuredClone(rawTs) : rawTs;
+      const baseLook: TilesetLook = typeof rawLook.seed === "string" && rawLook.seed.trim()
+        ? (chooseTilesetLook(table, rawLook.seed.trim()) ?? { textureKey: table.texture })
+        : { ...(nextTs.look ?? { textureKey: table.texture }), textureKey: table.texture };
+      for (const part of TILESET_LOOK_PARTS) {
+        const v = rawLook[part];
+        if (v === undefined) continue;
+        if (v === "" || v === "default" || v === "none") {
+          delete baseLook[part];
+          continue;
+        }
+        if (typeof v !== "string") {
+          throw new ToolError(`tilesetLook.${part} 는 문자열이어야 합니다.`, { code: "invalid-args", mapId: map.id });
+        }
+        const valid = tilesetLookOptions(table, part).filter(Boolean);
+        if (!valid.includes(v)) {
+          throw new ToolError(`tilesetLook.${part}='${v}' 는 없는 선택지입니다. 가능: ${valid.join(", ")}`, { code: "invalid-args", mapId: map.id });
+        }
+        baseLook[part] = v;
+      }
+      const stands = tilesetStandTableFor(table.tilesetId);
+      if (stands && (baseLook.stand || baseLook.meadow || baseLook.grain)) baseLook.standKey = stands.texture;
+      const waters = tilesetWaterTableFor(table.tilesetId);
+      if (waters && baseLook.water) baseLook.waterKey = waters.texture;
+      nextTs.look = baseLook;
+      if (Object.isFrozen(draft.tilesets)) draft.tilesets = { ...draft.tilesets, [map.tilesetId]: nextTs };
+      else draft.tilesets[map.tilesetId] = nextTs;
+      const summaryParts = TILESET_LOOK_PARTS.filter((p) => baseLook[p]).map((p) => `${p}=${baseLook[p]}`);
+      changed.push(`겉모습(${summaryParts.join(",") || "기본"})`);
     }
     if (args.clearSunlight === true) {
       delete map.sunlight; changed.push("태양 그림자 지움");

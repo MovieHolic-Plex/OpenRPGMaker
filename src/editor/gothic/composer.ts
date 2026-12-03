@@ -11,6 +11,7 @@
 // 층: 1층 = 땅·길·연못, 2층 = 밟는 덧그림(낙엽·이끼·안개·무덤 자리), 3층 = 건물·철책·소품, 4층 = 쓰지 않는다.
 // 실내(홀·서재·전시실…)는 이 파일이 아니라 wizarding 조립기(buildWizardingSpace)에 고딕 공간 사양을 넣어 짓는다(tools/gothicPlaceTools.ts).
 import { passabilityOf } from "@/project/collision";
+import { composeGothicManor, GOTHIC_MANOR_MIN_SIZE, gothicManorPaletteFromTileset, type GothicManorStyle } from "@/project/gothicManorComposer";
 import type { AutotileGroup, StructureKitDef, TilesetDef } from "@/project/types";
 
 export type GothicPlaceKind = "manor-grounds" | "graveyard" | "gallery-plaza";
@@ -19,10 +20,10 @@ export type GothicDensity = "sparse" | "normal" | "full";
 
 interface Size { readonly min: readonly [number, number]; readonly default: readonly [number, number]; readonly max: readonly [number, number] }
 export const GOTHIC_PLACE_INFO: Readonly<Record<GothicPlaceKind, { readonly ko: string; readonly desc: string; readonly size: Size }>> = {
-  "manor-grounds": { ko: "흉가 저택과 정원", size: { min: [34, 28], default: [42, 34], max: [64, 48] },
-    desc: "북쪽 대저택, 자갈 앞마당, 마차고·온실·우물·분수, 산울타리 진입로, 검은 연못과 마른 버들, 정자, 고사목, 철책과 정문" },
-  graveyard: { ko: "공동묘지와 예배당", size: { min: [30, 26], default: [38, 32], max: [60, 48] },
-    desc: "북쪽 예배당, 양옆 묘소·지하 납골당 입구, 줄지은 묘비와 무덤 자리, 묘지기 오두막·파헤친 무덤, 까마귀 고사목, 돌담과 정문" },
+  "manor-grounds": { ko: "흉가 저택과 정원", size: { min: [34, 28], default: [50, 40], max: [64, 48] },
+    desc: "북쪽 대저택(Wave 12 Carbon), 가고일 핏빛 분수 광장, 종탑·유리온실·영구마차, 가시 장미 울타리, 고사목, 주철 정문" },
+  graveyard: { ko: "공동묘지와 예배당", size: { min: [30, 26], default: [48, 38], max: [60, 48] },
+    desc: "핏빛 스테인드글라스 예배당(Wave 12 Carbon), 귀족 영묘·종탑·묘지기 오두막, 통곡의 천사상·파헤친 무덤·비석군, 주철 정문" },
   "gallery-plaza": { ko: "고딕 미술관 앞마당", size: { min: [28, 24], default: [36, 28], max: [60, 44] },
     desc: "북쪽 미술관, 판석 광장과 마른 분수, 안내판·벤치·등불 기둥, 산울타리, 영구 마차, 무너진 망루, 철책과 정문" },
 };
@@ -119,6 +120,70 @@ export function composeGothicPlace(input: GothicPlaceInput, tileset: TilesetDef)
     err("SIZE_OUT_OF_RANGE", `${info.ko} 크기 ${W}×${H} 는 범위 밖 — 최소 ${info.size.min.join("×")} · 기본 ${info.size.default.join("×")} · 최대 ${info.size.max.join("×")}`);
     return empty();
   }
+  const seed = Number.isInteger(input.seed) ? (input.seed as number) : 1;
+
+  // Wave 12 Carbon 전용 구성기(src/project/gothicManorComposer.ts) 연결 — manor-grounds / graveyard 기본·대형 맵을 구형 칩셋 대신 Carbon 지형·건물·소품으로 짓는다.
+  const dens = input.density ?? "normal";
+  const w12Style: GothicManorStyle | null =
+    input.place === "manor-grounds" ? "manor_estate" : input.place === "graveyard" ? "crimson_chapel_graveyard" : null;
+  if (w12Style && dens === "normal") {
+    const minW12 = GOTHIC_MANOR_MIN_SIZE[w12Style];
+    const pal = gothicManorPaletteFromTileset(tileset);
+    const requiredKit = w12Style === "manor_estate" ? "gm-w12-manor-main-wing" : "gm-w12-crimson-chapel";
+    if (W >= minW12.w && H >= minW12.h && pal.terrain4x4("dead-lawn", 0, 0) >= 0 && pal.kit(requiredKit)) {
+      const r = composeGothicManor(pal, { width: W, height: H, style: w12Style, seed });
+      const n = W * H;
+      const emptyLayer = new Array<number>(n).fill(-1);
+      const passAt = (i: number) => {
+        const p = passabilityOf(tileset, r.lower[i]!, -1, r.upper[i]!, -1);
+        return !!(p.up || p.down || p.left || p.right);
+      };
+      const seen = new Uint8Array(n);
+      const sIdx = r.start.y * W + r.start.x;
+      let walkableCount = 0;
+      if (passAt(sIdx)) {
+        const q = [sIdx];
+        seen[sIdx] = 1;
+        while (q.length) {
+          const i = q.pop()!;
+          walkableCount++;
+          const x = i % W, y = (i / W) | 0;
+          for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, y > 0 ? i - W : -1, y < H - 1 ? i + W : -1]) {
+            if (j >= 0 && !seen[j] && passAt(j)) { seen[j] = 1; q.push(j); }
+          }
+        }
+      }
+      const w12Entrances: GothicEntrance[] = [];
+      for (const bld of r.buildings) {
+        const len = Math.min(bld.doors.length, bld.access.length);
+        for (let k = 0; k < len; k++) {
+          const d = bld.doors[k]!, a = bld.access[k]!;
+          w12Entrances.push({ kit: bld.kit, name: bld.name, x: d.x, y: d.y, access: { x: a.x, y: a.y } });
+        }
+      }
+      const w12Placed: GothicPlaced[] = [
+        ...r.buildings.map((bld) => ({ kit: bld.kit, x: bld.rect.x, y: bld.rect.y, role: "building" as const })),
+        ...r.props.map((p) => ({ kit: p.kit, x: p.x, y: p.y, role: "prop" as const })),
+      ];
+      return {
+        place: input.place,
+        ko: info.ko,
+        width: W,
+        height: H,
+        lowerTiles: r.lower,
+        lowerOverlayTiles: emptyLayer,
+        upperTiles: r.upper,
+        upperOverlayTiles: emptyLayer.slice(),
+        placed: w12Placed,
+        entrances: w12Entrances,
+        exits: [{ x: r.start.x, y: H - 1 }],
+        spawn: { x: r.start.x, y: r.start.y },
+        walkableCount,
+        issues,
+      };
+    }
+  }
+
   const kits = new Map((tileset.structureKits ?? []).map((k) => [k.id, readKit(k)] as const));
   const autos = new Map((tileset.autotileGroups ?? []).map((a) => [a.id, a] as const));
   const floors = new Map<string, number>();
@@ -127,9 +192,7 @@ export function composeGothicPlace(input: GothicPlaceInput, tileset: TilesetDef)
   for (const id of need) if (!kits.has(id)) { err("TILESET_OUTDATED", `조각 ${id} 이 타일셋에 없다 — 프로젝트를 다시 열어 번들 gothic_manor 를 갱신한다`); return empty(); }
   for (const id of ["gm-path-dirt", "gm-cobble", "gm-flagstone", "gm-fence-iron", "gm-wall-stone"]) if (!autos.has(id)) { err("TILESET_OUTDATED", `오토타일 ${id} 이 타일셋에 없다`); return empty(); }
 
-  const seed = Number.isInteger(input.seed) ? (input.seed as number) : 1;
   const rnd = mulberry32(seed * 2654435761 ^ (W * 73856093) ^ (H * 19349663) ^ input.place.length * 83492791);
-  const dens = input.density ?? "normal";
   const densF = dens === "sparse" ? 0.55 : dens === "full" ? 1.45 : 1;
   const fog = input.fog !== false;
   const b = new Board(W, H);
@@ -323,10 +386,12 @@ export function composeGothicPlace(input: GothicPlaceInput, tileset: TilesetDef)
     rectPath(cx - 4, mainAccessY, 8, 2, "flag");                                 // 예배당 앞 판석
     rectPath(cx - 1, mainAccessY, 2, gy - mainAccessY, "dirt");                  // 가운데 길
     const yc = mainAccessY + 2;
-    rectPath(3, yc, W - 6, 1, "dirt");                                           // 가로 길
     const mk = kits.get("gm-bld-mausoleum");
-    if (mk) { const x = 3, y = Math.max(1, yc - mk.h - 2); const k = building("gm-bld-mausoleum", x, y, false, "dirt"); if (k) connect(k.access.map((a) => ({ x: x + a.dx, y: y + a.dy })), "dirt"); }
     const ck = kits.get("gm-bld-crypt");
+    const roadLeft = mk ? 3 + Math.floor(mk.w / 2) : 5;
+    const roadRight = ck ? W - 3 - Math.ceil(ck.w / 2) : W - 6;
+    rectPath(roadLeft, yc, Math.max(4, roadRight - roadLeft + 1), 1, "dirt");     // 가로 길 (양쪽 묘실 진입로까지만, 잔디 끊김 제거)
+    if (mk) { const x = 3, y = Math.max(1, yc - mk.h - 2); const k = building("gm-bld-mausoleum", x, y, false, "dirt"); if (k) connect(k.access.map((a) => ({ x: x + a.dx, y: y + a.dy })), "dirt"); }
     if (ck) { const x = W - 3 - ck.w, y = Math.max(1, yc - ck.h - 2); const k = building("gm-bld-crypt", x, y, false, "dirt"); if (k) connect(k.access.map((a) => ({ x: x + a.dx, y: y + a.dy })), "dirt"); }
     const bt = kits.get("gm-bld-belltower");
     if (bt && W >= 36) { const x = cx + 5, y = 1; const k = building("gm-bld-belltower", x, y, false, "dirt"); if (k) connect(k.access.map((a) => ({ x: x + a.dx, y: y + a.dy })), "dirt"); }
@@ -496,7 +561,7 @@ export function composeGothicPlace(input: GothicPlaceInput, tileset: TilesetDef)
     flank("gm-lantern-pillar", 2);
     scatter(["gm-dead-tree-crows", "gm-dead-tree", "gm-dead-tree-s", "gm-willow-dead"], 6, (x, y, k) => byFence(x, y, k) && offPath(x, y, k), { margin: 1 });
     scatter(["gm-lantern-pillar"], 3, (x, y, k) => besidePath(x, y, k) && y > mainAccessY + 2, { margin: 2 });
-    scatter(["gm-grave-open"], 1, (x, y, k) => y > H * 0.55 && offPath(x, y, k), { margin: 1 });
+    scatter(["gm-c-grave-open"], 1, (x, y, k) => y > H * 0.55 && offPath(x, y, k), { margin: 1 });
     scatter(["gm-shovel-mound", "gm-wheelbarrow", "gm-coffin"], 2, (x, y, k) => y > H * 0.6 && x < cx && offPath(x, y, k));
     scatter(["gm-bench"], 1, (x, y, k) => besidePath(x, y, k), { margin: 1 });
     scatter(["gm-bones", "gm-bramble", "gm-thornbush", "gm-mushrooms", "gm-stump", "gm-rocks-small"], 10, (x, y, k) => offPath(x, y, k));

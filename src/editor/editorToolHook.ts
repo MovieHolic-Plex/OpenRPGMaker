@@ -30,6 +30,7 @@ import type { RegionRect } from "@/editor/regionTask/clipToRegion";
 import { runRegionTask, type RegionTaskMode, type RegionTaskResult } from "@/editor/regionTask/runRegionTask";
 import { POLISH_INSTRUCTION } from "@/editor/regionTask/suggestedCommands";
 import { commitChangeset, getTool, runTool } from "@/editor/tools";
+import { toolUndoScope } from "@/editor/tools/applyChangesetToStore";
 import type { ToolResult } from "@/editor/tools";
 import { passableCellCount } from "@/editor/tools/mapHelpers";
 import {
@@ -122,28 +123,10 @@ type EditorToolHookWindow = Window & {
   __oprnProjectE2E?: ProjectE2EBridge;
 };
 
-const MAP_ONLY_WRITE_TOOLS = new Set([
-  "paint_tiles",
-  "stamp_layer_block",
-  "paint_shadow",
-  "sculpt_relief",
-  "design_terrain", "lay_terrain_road", "place_terrain_ramp",
-  "paint_road",
-  "build_house",
-  "clear_region",
-  "set_map_properties",
-  "place_npc",
-  "upsert_event",
-  "patch_event_page",
-  "add_event_page",
-  "move_event",
-  "remove_event",
-]);
-
 function recordToolSnapshot(name: string, args: Record<string, unknown>): void {
-  const mapId = typeof args.mapId === "string" ? args.mapId : null;
-  if (mapId && MAP_ONLY_WRITE_TOOLS.has(name)) {
-    recordProjectSnapshot(undefined, mapId, { kind: "map" });
+  const scope = toolUndoScope(name, args);
+  if (scope.kind === "map") {
+    recordProjectSnapshot(undefined, scope.mapId, { kind: "map" });
     return;
   }
   recordProjectSnapshot();

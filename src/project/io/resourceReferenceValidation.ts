@@ -28,10 +28,12 @@ import { FANTASY_PEOPLE_CHARSET_RESOURCE_IDS } from "@/assets/fantasyPeopleChars
 import { MODERN_CHARSET_RESOURCE_IDS } from "@/assets/modernCharsets";
 import { UNDEAD_CHARSET_RESOURCE_IDS } from "@/assets/undeadCharsets";
 import { GIANT_BOSS_CHARSET_RESOURCE_IDS } from "@/assets/giantBossCharsets";
+import { GIANT_AIRSHIP_CHARSET_RESOURCE_IDS } from "@/assets/giantAirshipCharsets";
 import { FALLEN_MIRROR_CHARSET_RESOURCE_IDS } from "@/assets/fallenMirrorCharsets";
 import { ACTOR_POSES_CHARSET_RESOURCE_IDS } from "@/assets/actorPosesCharsets";
 import { SCARLOXY_PEOPLE_CHARSET_RESOURCE_IDS } from "@/assets/scarloxyPeopleCharsets";
 import { WIZARDING_CHARSET_RESOURCE_IDS } from "@/assets/wizardingCharsets";
+import { JOSEON_CHARSET_RESOURCE_IDS } from "@/assets/joseonCharsets";
 import { GENERATED_EFFECT_RESOURCE_IDS } from "@/assets/generatedEffectSheets";
 import { GENERATED_ASSET_PLAN } from "@/assets/oprnGeneratedAssetPlan";
 import { SCARLOXY_RESOURCE_IDS } from "@/assets/scarloxyPack";
@@ -93,7 +95,9 @@ function staticBuiltinResourceIds(): ReadonlySet<string> {
   for (const id of OPRN_MONSTER_CHARSET_RESOURCE_IDS) ids.add(id);
   for (const id of UNDEAD_CHARSET_RESOURCE_IDS) ids.add(id);
   for (const id of GIANT_BOSS_CHARSET_RESOURCE_IDS) ids.add(id);
+  for (const id of GIANT_AIRSHIP_CHARSET_RESOURCE_IDS) ids.add(id);
   for (const id of WIZARDING_CHARSET_RESOURCE_IDS) ids.add(id);
+  for (const id of JOSEON_CHARSET_RESOURCE_IDS) ids.add(id);
   for (const id of HEROES_CHARSET_RESOURCE_IDS) ids.add(id);
   for (const id of FANTASY_PEOPLE_CHARSET_RESOURCE_IDS) ids.add(id);
   for (const id of MODERN_CHARSET_RESOURCE_IDS) ids.add(id);

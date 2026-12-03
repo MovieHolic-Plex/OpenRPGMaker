@@ -12,7 +12,7 @@ import { tileStackAt } from "@/project/mapOverlayTiles";
 import { tileBackingTile } from "@/editor/tileLayerPolicy";
 import type { GameMap, TilesetDef } from "@/project/types";
 
-export type TilesetCanvasImage = HTMLImageElement | HTMLCanvasElement;
+export type TilesetCanvasImage = HTMLImageElement | HTMLCanvasElement | ImageBitmap;
 
 
 export class MapTileDrawError extends Error {
@@ -67,6 +67,11 @@ export function drawMapTileCell(context: CanvasRenderingContext2D, image: Tilese
   const overlay = layerTileAt(map, layer === "lower" ? 2 : 4, index);
   if (overlay >= 0) drawRawTile(context, image, tileset, overlay, x, y, scale);
   if (layer === "lower") drawShadowQuarters(context, x, y, tileset.tileSize * scale, shadowAt(map, index));
+}
+
+/** 1층 기본 지면(받침·호수/지형 쿼터 오토타일 포함)만 그린다. 2층 오버레이·스택·그림자 비트는 제외한다(높이 지형 가장자리 연장 채움용). */
+export function drawMapLowerBaseCell(context: CanvasRenderingContext2D, image: TilesetCanvasImage, map: GameMap, tileset: TilesetDef, x: number, y: number, scale: number): void {
+  drawBaseTile(context, image, map, tileset, map.lowerTiles, y * map.width + x, scale);
 }
 
 /** 그림자 조각(칸의 ¼)마다 반투명 검정 사각형. bit0 왼위·bit1 오른위·bit2 왼아래·bit3 오른아래. size = 그려지는 칸 크기(px). */

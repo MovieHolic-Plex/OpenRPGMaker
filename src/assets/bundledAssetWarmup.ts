@@ -9,6 +9,7 @@ import {
   BUNDLED_EASYRPG_CHIPSET_ASSETS,
   collectPlayReferencedStrings,
   TEX_DIALOGUE_FRAME,
+  unusedGraftSourceTextureKeys,
 } from "@/assets/bundled";
 import { hasInlineAssets } from "@/assets/inlineAssetStore";
 import { imageWarmSupported, warmImageUrls } from "@/assets/imageWarmQueue";
@@ -36,15 +37,18 @@ function bundlePath(url: string): string {
 /** 현재 프로젝트에 참조된 번들 이미지 경로(상대 path) 목록. */
 export function listBundledPlayAssetPaths(project?: Project): readonly string[] {
   const referenced = project ? collectPlayReferencedStrings(project) : null;
+  const unusedGrafts = project && referenced ? unusedGraftSourceTextureKeys(project, referenced) : null;
   const used = referenced ? projectReferencedTextureKeys(referenced) : null;
   const paths = new Set<string>([ASSET_TILESET, DIALOGUE_FRAME_PATH, EMOTE_ASSET_PATH]);
 
   for (const asset of BUNDLED_EASYRPG_CHIPSET_ASSETS) {
     if (used && !used.has(asset.textureKey)) continue;
+    if (unusedGrafts?.has(asset.textureKey)) continue;
     paths.add(asset.path);
   }
   for (const asset of BUNDLED_REFERENCE_CHIPSET_ASSETS) {
     if (used && !used.has(asset.textureKey)) continue;
+    if (unusedGrafts?.has(asset.textureKey)) continue;
     // The engine loader requests these grafts together. Individual object sprites would otherwise
     // fill the low-concurrency speculative queue even when the map has no placed objects.
     if (beodeulPlaceableObjectForTexture(asset.textureKey)) continue;

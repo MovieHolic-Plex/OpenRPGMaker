@@ -8,7 +8,12 @@ import { sharedFaceFromEventGraphic, sharedFaceForCharset } from "@/project/shar
 import { appearancePrimaryPortrait, findAppearanceForCharset, getCharacterAppearance, resolveEventAppearanceGraphic } from "@/project/characterAppearances";
 import { EASYRPG_RTP_ASSETS, charsetFrameIndex, decodeCharsetFrameIndex } from "@/assets/easyrpgRtp";
 import { CHARSET_ASSETS } from "@/assets/charsetCatalog";
-import { GIANT_BOSS_CHARSET_ASSETS } from "@/assets/giantBossCharsets";
+import { GIANT_BOSS_CHARSET_ASSETS, findGiantBossCharsetAsset } from "@/assets/giantBossCharsets";
+import {
+  GIANT_AIRSHIP_CHARSET_ASSETS,
+  GIANT_AIRSHIP_MAX_CHARACTER_INDEX,
+  isGiantAirshipCharsetTextureKey,
+} from "@/assets/giantAirshipCharsets";
 import { resolveCc0IconAssetUrl } from "@/assets/cc0IconAssets";
 import { interactivePropFrameIndex, interactivePropFromSpriteId } from "@/project/interactiveProps";
 import { reconcileSharedFaceWithCharset as reconcileFaceWithCharset } from "@/project/sharedCharacterFaceResolver";
@@ -105,6 +110,7 @@ const KNOWN_CHARSET_TEXTURE_KEYS = [
     // 번들 차셋 전부(스칼록시·농장 동물 포함). 빠지면 대응표에 행이 있는 닭·소를 place_npc 가 해석하지 못해 거절했다(2026-09-28).
     ...CHARSET_ASSETS.map((asset) => asset.textureKey),
     ...GIANT_BOSS_CHARSET_ASSETS.map((asset) => asset.textureKey),
+    ...GIANT_AIRSHIP_CHARSET_ASSETS.map((asset) => asset.textureKey),
     ...searchResources("charset", "*").flatMap((result) => {
       const parsed = parseCharsetSearchId(result.id);
       return parsed ? [parsed.textureKey] : [];
@@ -181,7 +187,10 @@ function resolveCharsetGraphicSelection(textureKey: string, characterIndex: numb
   // 보물상자가 나무 문(object1#0)이 됐다(2026-09-27 전수 조사). 검색 결과의 칸을 함께 쓴다.
   const parsed = parseCharsetSearchId(textureKey) ?? searchedCharsetSelection(textureKey);
   const resolvedTextureKey = resolveCharsetTextureKey(textureKey);
-  const resolvedCharacterIndex = parsed && (characterIndex === undefined || characterIndex === 0) ? parsed.characterIndex : characterIndex ?? 0;
+  const rawIndex = parsed && (characterIndex === undefined || characterIndex === 0) ? parsed.characterIndex : characterIndex ?? 0;
+  const resolvedCharacterIndex = isGiantAirshipCharsetTextureKey(resolvedTextureKey)
+    ? Math.min(GIANT_AIRSHIP_MAX_CHARACTER_INDEX, Math.max(0, Math.trunc(rawIndex)))
+    : rawIndex;
   return { textureKey: resolvedTextureKey, characterIndex: resolvedCharacterIndex };
 }
 
@@ -817,11 +826,16 @@ export function compileSimplePage(
   const placed = faceCommand && !containsCommandKind(commands, "changeFace") ? placeSpeakerFace(commands, name, faceCommand) : commands;
   const priority = options.priority ?? "same";
   const pageName = typeof page.name === "string" && page.name.trim() ? page.name.trim() : name;
+  const giantBoss = !graphic.transparent ? findGiantBossCharsetAsset(graphic.sprite?.id) : undefined;
+  const compiledGraphic: EventPageGraphic = giantBoss
+    ? { ...graphic, scale: graphic.scale ?? 1, scaleMode: graphic.scaleMode ?? "auto" }
+    : graphic;
   return {
     id,
     name: pageName,
     conditions: normalizeConditions(page.conditions, `${path}.conditions`, options.warnings),
-    graphic,
+    graphic: compiledGraphic,
+    ...(giantBoss ? { footprint: giantBoss.footprint, passRows: giantBoss.passRows } : {}),
     trigger: { kind: "action" },
     priority,
     overlapForbidden: priority === "same",

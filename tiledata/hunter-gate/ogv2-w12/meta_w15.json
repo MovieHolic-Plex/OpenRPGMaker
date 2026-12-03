@@ -1,0 +1,198 @@
+[
+  {
+    "id": "hg-bld-hunter-assoc-hq",
+    "name": "대한헌터협회 본부 청사",
+    "type": "building",
+    "w": 9,
+    "h": 9,
+    "signSlot": {
+      "dx": 2,
+      "dy": 6,
+      "w": 5,
+      "h": 1
+    },
+    "tags": [
+      "hunter-gate",
+      "building",
+      "korean",
+      "guild",
+      "hq",
+      "helipad"
+    ],
+    "description": "옥상 착륙 패드와 푸른 통유리 커튼월, 날개 달린 헌터 성배·교차 대검 문장 픽토그램 파시아 간판과 로비를 갖춘 헌터협회 본부 청사."
+  },
+  {
+    "id": "hg-bld-top-guild-tower",
+    "name": "대형 S급 길드 사옥",
+    "type": "building",
+    "w": 8,
+    "h": 9,
+    "signSlot": {
+      "dx": 2,
+      "dy": 6,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "hunter-gate",
+      "building",
+      "korean",
+      "guild",
+      "tower",
+      "s-rank"
+    ],
+    "description": "흑요 스틸 외벽과 청색 마력 네온 라인, 왕관 황금 와이번·검장 메달리온 픽토그램 간판과 1층 아티팩트 갑옷 쇼윈도를 갖춘 S급 길드 사옥."
+  },
+  {
+    "id": "hg-bld-mana-crystal-exchange",
+    "name": "마정석 감정·환전 거래소",
+    "type": "building",
+    "w": 7,
+    "h": 7,
+    "signSlot": {
+      "dx": 1,
+      "dy": 4,
+      "w": 5,
+      "h": 1
+    },
+    "tags": [
+      "hunter-gate",
+      "building",
+      "korean",
+      "exchange",
+      "mana-crystal",
+      "shop"
+    ],
+    "description": "고전 화강석 기둥과 천창 돔, 시안 마정석 군집·황금 천칭 픽토그램 파시아 간판과 마정석 쇼윈도를 갖춘 감정·환전 거래소."
+  },
+  {
+    "id": "hg-bld-artifact-armory-shop",
+    "name": "각성자 전용 무구·포션 상점",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "signSlot": {
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "hunter-gate",
+      "building",
+      "korean",
+      "shop",
+      "armory",
+      "potion"
+    ],
+    "description": "발광 룬 대검·카이트 실드 문장 픽토그램 간판과 1층 쇼윈도에 마검·방패·회복 포션이 진열된 각성자 전용 아티팩트 상점."
+  },
+  {
+    "id": "hg-bld-awakening-clinic",
+    "name": "이능력 치료·마력 회복 센터",
+    "type": "building",
+    "w": 6,
+    "h": 7,
+    "signSlot": {
+      "dx": 1,
+      "dy": 4,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "hunter-gate",
+      "building",
+      "korean",
+      "clinic",
+      "hospital",
+      "healing"
+    ],
+    "description": "에메랄드·청록 의료 십자와 심전도(ECG) 파형 픽토그램 간판(적십자 무사용), 마력 회복 캡슐 포드와 슬라이딩 입구를 갖춘 치유 센터."
+  },
+  {
+    "id": "hg-bld-raid-outpost-bunker",
+    "name": "게이트 앞 현장 지휘 컨테이너 전초기지",
+    "type": "building",
+    "w": 6,
+    "h": 5,
+    "signSlot": {
+      "dx": 1,
+      "dy": 2,
+      "w": 4,
+      "h": 1
+    },
+    "tags": [
+      "hunter-gate",
+      "building",
+      "outpost",
+      "bunker",
+      "container",
+      "raid"
+    ],
+    "description": "옥상 위성 안테나와 센서 마스트, 전술 레이더 조준선·교차 소총 방패 픽토그램 간판과 방폭 격벽 철문을 갖춘 현장 지휘 전초기지."
+  },
+  {
+    "id": "hg-veh-guild-suv-black",
+    "name": "길드 방탄 리무진 SUV",
+    "type": "vehicle",
+    "w": 4,
+    "h": 2,
+    "urbanClass": "car-side",
+    "tags": [
+      "hunter-gate",
+      "vehicle",
+      "suv",
+      "guild",
+      "car-side"
+    ],
+    "description": "선루프가 있는 3/4 루프와 황금 길드 문장, 크롬 러닝보드와 방탄 그릴을 갖춘 검은색 길드 리무진 SUV."
+  },
+  {
+    "id": "hg-tree-plaza-ginkgo",
+    "name": "협회 광장 황금 은행나무 가로수",
+    "type": "organic",
+    "w": 3,
+    "h": 4,
+    "urbanClass": "tree-boulevard",
+    "tags": [
+      "hunter-gate",
+      "tree",
+      "ginkgo",
+      "plaza",
+      "tree-boulevard"
+    ],
+    "description": "화강석 광장 연석과 보호판 위에 다층 군집 수관으로 풍성하게 물든 황금 은행나무 가로수."
+  },
+  {
+    "id": "hg-prop-rank-board-kiosk",
+    "name": "게이트 위험도·헌터 랭킹 키오스크",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "prop",
+      "kiosk",
+      "led",
+      "ranking",
+      "gate-alert"
+    ],
+    "description": "실시간 적색 게이트 파동 레이더와 S급 헌터 랭킹 보드를 표시하는 대형 광장 LED 키오스크."
+  },
+  {
+    "id": "hg-prop-supply-crate-pallet",
+    "name": "협회 강화 합금 보급 상자 팔레트",
+    "type": "container",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "container",
+      "crate",
+      "pallet",
+      "supply",
+      "potion"
+    ],
+    "description": "강화 지게차 팔레트 위에 협회 황금 마크가 찍힌 마력 탄약 케이스와 발광 포션 보급함이 결속된 보급 팔레트."
+  }
+]

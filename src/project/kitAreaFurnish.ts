@@ -17,6 +17,8 @@ import { computeReachableCells, isAdjacentOrOn } from "@/project/lint/reachabili
 import type { AutotileGroup, GameMap, Project, TilesetDef } from "@/project/types";
 import { kitBaseTile } from "@/project/houseSetTiles";
 import { OPEN_GROUND, openGroundCells, openGroundProps } from "@/project/openGround";
+import { stampBeodeulGenericShadow, stampBeodeulObjectShadow } from "@/editor/tools/sharedObjectTools";
+import { activeToolLockRegion, type ToolLockRegion } from "@/editor/tools/types";
 
 export class FurnishError extends Error {
   constructor(message: string, readonly code: string) { super(message); }
@@ -294,6 +296,21 @@ function stampPiece(c: Ctx, piece: Piece, x0: number, y0: number, ground: string
   }
   if (!c.stillReachable()) { for (const [i, lo, up] of saved) { c.map.lowerTiles[i] = lo; c.map.upperTiles[i] = up; } return false; }
   for (const [i] of saved) c.used.add(i);
+  const activeLock = activeToolLockRegion(c.project);
+  const shadowLock: ToolLockRegion = activeLock && activeLock.mapId === c.map.id
+    ? activeLock
+    : { mapId: c.map.id, x: c.area.x, y: c.area.y, width: c.area.w, height: c.area.h };
+  const matchedKit = (c.g.tileset.structureKits ?? []).find((k) => k.id === piece.name || k.name === piece.name);
+  if (matchedKit) {
+    stampBeodeulObjectShadow(c.project, c.map, matchedKit, x0, y0, { width: piece.width, height: piece.height }, shadowLock);
+  } else if (!/꽃밭|flower|carpet|rug|decal|flat/iu.test(piece.name)) {
+    const kind = /tree|pine|palm|oak|birch|willow|maple|cypress|나무/iu.test(piece.name)
+      ? "tree"
+      : /bush|shrub|덤불|관목/iu.test(piece.name)
+        ? "bush"
+        : "prop";
+    stampBeodeulGenericShadow(c.project, c.map, x0, y0, piece.width, piece.height, kind, shadowLock);
+  }
   return true;
 }
 

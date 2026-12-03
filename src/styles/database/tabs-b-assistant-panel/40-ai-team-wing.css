@@ -704,7 +704,7 @@ html[data-ai-render="heavy"] .ai-team-wing {
 
 /* 방향 C(2026-11-30): 조수들이 지금 하는 일은 캔버스 아래 진행 줄(canvas-live-line) 한 곳이 말한다.
    아래 바가 있는 편집기에서는 날개·조수 카드 안 팀 줄을 그리지 않는다(DOM 과 상태는 그대로다). */
-body:has(.canvas-command-bar) .ai-team-wing,
-body:has(.canvas-command-bar) .ai-team-wing-inline {
+body.has-canvas-command-bar .ai-team-wing,
+body.has-canvas-command-bar .ai-team-wing-inline {
   display: none;
 }

@@ -20,6 +20,9 @@ import gothicSpec from "@/assets/gothicManorRoomSpec.json" with { type: "json" }
 import modernCitySpec from "@/assets/modernCityRoomSpec.json" with { type: "json" };
 import steampunkSpec from "@/assets/steampunkRoomSpec.json" with { type: "json" };
 import cyberpunkSpec from "@/assets/cyberpunkRoomSpec.json" with { type: "json" };
+import farmValleySpec from "@/assets/farmValleyRoomSpec.json" with { type: "json" };
+import hunterGateSpec from "@/assets/hunterGateRoomSpec.json" with { type: "json" };
+import occultZombieSpec from "@/assets/occultZombieRoomSpec.json" with { type: "json" };
 import beodeulSpec from "@/assets/beodeulInteriorSpec.json" with { type: "json" };
 import { passabilityOf } from "@/project/collision";
 import { stairArrivalFacing, stairContractForKit, stairContractForSpecObject, type StairContract } from "@/project/stairs/contract";
@@ -130,6 +133,12 @@ export const STEAMPUNK_INTERIOR_TILESET_ID = "steampunk_city";
 export const STEAMPUNK_INTERIOR_SPEC = steampunkSpec as unknown as HandInteriorSpec;
 export const CYBERPUNK_INTERIOR_TILESET_ID = "cyberpunk_city";
 export const CYBERPUNK_INTERIOR_SPEC = cyberpunkSpec as unknown as HandInteriorSpec;
+export const FARM_VALLEY_INTERIOR_TILESET_ID = "farm_valley";
+export const FARM_VALLEY_INTERIOR_SPEC = farmValleySpec as unknown as HandInteriorSpec;
+export const HUNTER_GATE_INTERIOR_TILESET_ID = "hunter_gate";
+export const HUNTER_GATE_INTERIOR_SPEC = hunterGateSpec as unknown as HandInteriorSpec;
+export const OCCULT_ZOMBIE_INTERIOR_TILESET_ID = "occult_zombie";
+export const OCCULT_ZOMBIE_INTERIOR_SPEC = occultZombieSpec as unknown as HandInteriorSpec;
 /** 버들항 집 안(beodeul_city 번들의 실내 토막) — scripts/content/beodeul-interiors/bake.py 가 굽는다. 벽면이 바깥 집 재질을 따른다(looks). 조립 규칙은 같다. */
 export const BEODEUL_INTERIOR_TILESET_ID = "beodeul_city";
 export const BEODEUL_INTERIOR_SPEC = beodeulSpec as unknown as HandInteriorSpec;
@@ -139,7 +148,8 @@ export const HAND_INTERIOR_SPECS: Readonly<Record<string, HandInteriorSpec>> = {
   [SENGOKU_INTERIOR_TILESET_ID]: SENGOKU_INTERIOR_SPEC, [MURIM_INTERIOR_TILESET_ID]: MURIM_INTERIOR_SPEC, [CAMPUS_INTERIOR_TILESET_ID]: CAMPUS_INTERIOR_SPEC,
   [GOTHIC_INTERIOR_TILESET_ID]: GOTHIC_INTERIOR_SPEC, [MODERN_CITY_INTERIOR_TILESET_ID]: MODERN_CITY_INTERIOR_SPEC,
   [STEAMPUNK_INTERIOR_TILESET_ID]: STEAMPUNK_INTERIOR_SPEC, [CYBERPUNK_INTERIOR_TILESET_ID]: CYBERPUNK_INTERIOR_SPEC,
-  [BEODEUL_INTERIOR_TILESET_ID]: BEODEUL_INTERIOR_SPEC,
+  [FARM_VALLEY_INTERIOR_TILESET_ID]: FARM_VALLEY_INTERIOR_SPEC, [HUNTER_GATE_INTERIOR_TILESET_ID]: HUNTER_GATE_INTERIOR_SPEC,
+  [OCCULT_ZOMBIE_INTERIOR_TILESET_ID]: OCCULT_ZOMBIE_INTERIOR_SPEC, [BEODEUL_INTERIOR_TILESET_ID]: BEODEUL_INTERIOR_SPEC,
 };
 
 /**
@@ -640,12 +650,20 @@ export function buildHandInteriorLayers(input: HandInteriorInput, tileset?: Tile
         else if (VEHICLE_DOORS.has(o.id)) for (const x of cols) if (A.isFloor(x, o.y + 2)) landings.push({ i: (o.y + 2) * W + x, label });
       }
     } else if (d.kind === "door") {
-      // 가로 칸막이(막힌 줄)의 1칸 틈: 좌우가 막혔고, 위(북쪽 방)와 아래 두 줄이 걸을 수 있는 바닥이며, 아래 두 줄 좌우는 벽면·막힘.
+      // 가로 칸막이(막힌 줄)의 w칸(1~2칸) 틈(레거시 1칸 틈에 2칸 문을 얹는 기존 맵도 허용): 바깥 좌우가 막혔고, 틈 전 열의 위(북쪽 방)와 아래 두 줄이 걸을 수 있는 바닥이며, 아래 두 줄 바깥 좌우는 벽면·막힘.
+      const dw = Math.max(1, d.w);
       const solid = (x: number, y: number) => !A.inn(x, y);
-      const sideOk = (y: number) => !A.isFloor(o.x - 1, y) && !A.isFloor(o.x + 1, y);
-      const ok = A.isFloor(o.x, o.y) && solid(o.x - 1, o.y) && solid(o.x + 1, o.y) && A.inn(o.x, o.y - 1)
-        && A.isFloor(o.x, o.y + 1) && A.isFloor(o.x, o.y + 2) && sideOk(o.y + 1) && sideOk(o.y + 2);
-      if (!ok) issues.push({ severity: "error", code: "door-not-in-gap", message: `${label} 문은 가로 칸막이('#' 줄)의 1칸 틈 칸에 단다 — 좌우가 '#', 틈 위가 북쪽 방, 틈 아래 두 줄(벽면 높이)이 바닥이어야 한다. 세로 칸막이 3줄 틈에는 옆문(sidedoor 종류)을 통로 칸에 단다`, x: o.x, y: o.y });
+      const fitsSpan = (span: number) => {
+        for (let dx = 0; dx < span; dx++) {
+          const cx = o.x + dx;
+          if (!(A.isFloor(cx, o.y) && A.inn(cx, o.y - 1) && A.isFloor(cx, o.y + 1) && A.isFloor(cx, o.y + 2))) return false;
+        }
+        return solid(o.x - 1, o.y) && solid(o.x + span, o.y)
+          && !A.isFloor(o.x - 1, o.y + 1) && !A.isFloor(o.x + span, o.y + 1)
+          && !A.isFloor(o.x - 1, o.y + 2) && !A.isFloor(o.x + span, o.y + 2);
+      };
+      const ok = fitsSpan(dw) || (dw > 1 && fitsSpan(1));
+      if (!ok) issues.push({ severity: "error", code: "door-not-in-gap", message: `${label} 문은 가로 칸막이('#' 줄)의 ${dw}칸 틈 칸에 단다 — 좌우가 '#', 틈 위가 북쪽 방, 틈 아래 두 줄(벽면 높이)이 바닥이어야 한다. 세로 칸막이 3줄 틈에는 옆문(sidedoor 종류)을 통로 칸에 단다`, x: o.x, y: o.y });
     } else if (d.kind === "sidedoor") {
       // 세로 칸막이('#' 열)의 3줄 틈 통로 칸: 좌우가 실내, 위 두 칸이 칸막이 끝 벽면(윗줄·아랫줄), 그 위가 막힌 칸.
       const ok = A.isFloor(o.x, o.y) && A.inn(o.x - 1, o.y) && A.inn(o.x + 1, o.y)

@@ -1,0 +1,2510 @@
+{
+  "kitId": "murim-wuxia-bgen-v1",
+  "title": "무림·강호(murim_wuxia) 조립형 중·대형(L·XL) 8종 시공 건축 키트 v1",
+  "summary": "무림 잠금 팔레트(pv=0·av=0·#000000=0) 30종 소형 조립 부품 + 8대 표준 토폴로지 전수 구현 L·XL 8동",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/building-gen/palettes/murim-wuxia.json",
+  "partsDir": "parts",
+  "assembledDir": "assembled",
+  "tags": [
+    "murim",
+    "wuxia",
+    "eastern",
+    "modular",
+    "3/4",
+    "building-gen"
+  ],
+  "parts": [
+    {
+      "id": "mu_roof_hip_l",
+      "name": "무림 청기와 팔작·우진각 지붕 좌측 (황금치미)",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 22,
+      "file": "mu_roof_hip_l.png"
+    },
+    {
+      "id": "mu_roof_hip_mA",
+      "name": "무림 청기와 지붕 중앙 A",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "mu_roof_hip_mA.png"
+    },
+    {
+      "id": "mu_roof_hip_mB",
+      "name": "무림 청기와 지붕 중앙 B (유약광)",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "mu_roof_hip_mB.png"
+    },
+    {
+      "id": "mu_roof_hip_r",
+      "name": "무림 청기와 팔작·우진각 지붕 우측 (황금치미)",
+      "role": "roof_right",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 22,
+      "file": "mu_roof_hip_r.png"
+    },
+    {
+      "id": "mu_gable_valley_4w",
+      "name": "무림 4칸 박공 골(^) 결합 지붕",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 2,
+      "file": "mu_gable_valley_4w.png"
+    },
+    {
+      "id": "mu_gable_slope_4w",
+      "name": "무림 4칸 박공 사선 청기와 사면",
+      "role": "gable_slope",
+      "w": 4,
+      "h": 1,
+      "file": "mu_gable_slope_4w.png"
+    },
+    {
+      "id": "mu_gable_front_4w",
+      "name": "무림 4칸 팔작 단청·원형창 박공 정면",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2,
+      "file": "mu_gable_front_4w.png"
+    },
+    {
+      "id": "mu_wall_plaster_l",
+      "name": "무림 강남 백회벽·주칠기둥 상층 좌측",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "file": "mu_wall_plaster_l.png"
+    },
+    {
+      "id": "mu_wall_plaster_mA",
+      "name": "무림 강남 백회벽 상층 중앙 A",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "mu_wall_plaster_mA.png"
+    },
+    {
+      "id": "mu_wall_plaster_mB",
+      "name": "무림 강남 백회벽 상층 중앙 B (청자창)",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "mu_wall_plaster_mB.png"
+    },
+    {
+      "id": "mu_wall_plaster_r",
+      "name": "무림 강남 백회벽·주칠기둥 상층 우측",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "file": "mu_wall_plaster_r.png"
+    },
+    {
+      "id": "mu_wall_plinth_l",
+      "name": "무림 청회석 하부벽·암색 주초석 1층 좌측",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "mu_wall_plinth_l.png"
+    },
+    {
+      "id": "mu_wall_plinth_m",
+      "name": "무림 청회석 하부벽·암색 주초석 1층 중앙",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "mu_wall_plinth_m.png"
+    },
+    {
+      "id": "mu_wall_plinth_r",
+      "name": "무림 청회석 하부벽·암색 주초석 1층 우측",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "mu_wall_plinth_r.png"
+    },
+    {
+      "id": "mu_band_eave_l",
+      "name": "무림 주칠난간·청기와 눈썹처마 띠 좌측",
+      "role": "band_left",
+      "w": 1,
+      "h": 1,
+      "file": "mu_band_eave_l.png"
+    },
+    {
+      "id": "mu_band_eave_m",
+      "name": "무림 주칠난간·청기와 눈썹처마 띠 중앙",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "file": "mu_band_eave_m.png"
+    },
+    {
+      "id": "mu_band_eave_r",
+      "name": "무림 주칠난간·청기와 눈썹처마 띠 우측",
+      "role": "band_right",
+      "w": 1,
+      "h": 1,
+      "file": "mu_band_eave_r.png"
+    },
+    {
+      "id": "mu_col_crimson_3h",
+      "name": "무림 주칠 원통 통기둥·단청두공·주초석 3h",
+      "role": "porch_column",
+      "w": 1,
+      "h": 3,
+      "minShaftPx": 42,
+      "file": "mu_col_crimson_3h.png"
+    },
+    {
+      "id": "mu_win_moon_lattice",
+      "name": "무림 화선지 등불 원형 월문 격자창",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "mu_win_moon_lattice.png"
+    },
+    {
+      "id": "mu_win_wooden_shutter",
+      "name": "무림 세로 목조 꽃살 격자창",
+      "role": "window",
+      "w": 1,
+      "h": 2,
+      "file": "mu_win_wooden_shutter.png"
+    },
+    {
+      "id": "mu_portal_orthodox_triple_gate",
+      "name": "무림 주칠 삼문·황금문정·홍등 대문 6x3",
+      "role": "grand_portal",
+      "w": 6,
+      "h": 3,
+      "grounded": true,
+      "file": "mu_portal_orthodox_triple_gate.png"
+    },
+    {
+      "id": "mu_portal_biaoju_canopy",
+      "name": "무림 표국·비무전 돌출 청기와 캐노피 대문 4x3",
+      "role": "canopy_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "mu_portal_biaoju_canopy.png"
+    },
+    {
+      "id": "mu_arcade_forge_bay",
+      "name": "무림 1층 개방 대장간 화로·모루·검가 아케이드",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "mu_arcade_forge_bay.png"
+    },
+    {
+      "id": "mu_arcade_inn_bay",
+      "name": "무림 1층 개방 주막·다원 시루·술독 아케이드",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "mu_arcade_inn_bay.png"
+    },
+    {
+      "id": "mu_piloti_cloister_walk",
+      "name": "무림 강남 다원·비무장 개방 주칠 열주 회랑 4x2",
+      "role": "piloti_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "mu_piloti_cloister_walk.png"
+    },
+    {
+      "id": "mu_skybridge_cloud_2f",
+      "name": "무림 2층 주칠 운교(구름다리)·홍등 회랑 4x3",
+      "role": "skybridge",
+      "w": 4,
+      "h": 3,
+      "file": "mu_skybridge_cloud_2f.png"
+    },
+    {
+      "id": "mu_terrace_brazier_wall",
+      "name": "무림 현무암 석축 난간·청동 화로 보루 2x2",
+      "role": "wall_fence",
+      "w": 2,
+      "h": 2,
+      "grounded": true,
+      "file": "mu_terrace_brazier_wall.png"
+    },
+    {
+      "id": "mu_terrace_grand_stair",
+      "name": "무림 돌월대·천마단 광폭 운룡 답도 대계단 6x2",
+      "role": "terrace_stair",
+      "w": 6,
+      "h": 2,
+      "grounded": true,
+      "file": "mu_terrace_grand_stair.png"
+    },
+    {
+      "id": "mu_tower_pagoda_top",
+      "name": "무림 3/4 사모지붕 황금범종 누각 상부 4x4",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 14,
+      "file": "mu_tower_pagoda_top.png"
+    },
+    {
+      "id": "mu_chimney_forge_2x2",
+      "name": "무림 화덕·주방 3/4 연통 쌍둥이 청석 굴뚝",
+      "role": "chimney_topdown",
+      "w": 2,
+      "h": 2,
+      "file": "mu_chimney_forge_2x2.png"
+    }
+  ],
+  "compounds": [
+    {
+      "id": "mu-bgen-orthodox-sect-palace",
+      "name": "정파 총본산 삼문·청기와 중층 대웅전 단지",
+      "topology": "courtyard_u",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 12,
+      "door": {
+        "dx": 7,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 7,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "태화정종 대웅전",
+        "en": "ORTHODOX SECT",
+        "ja": "正派総本山",
+        "zh": "正派总坛"
+      },
+      "tags": [
+        "murim",
+        "sect",
+        "palace",
+        "courtyard",
+        "orthodox"
+      ],
+      "description": "주칠 삼문과 황금 치미가 솟은 청기와 중층 대웅전 본전, 청동 화로가 놓인 돌월대 대계단과 좌우 익각이 ㄷ자 중정을 이루는 정파 총본산.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 16,
+          "left": "mu_roof_hip_l",
+          "mids": [
+            "mu_roof_hip_mA",
+            "mu_roof_hip_mB"
+          ],
+          "right": "mu_roof_hip_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 4,
+          "y": 0,
+          "w": 8,
+          "left": "mu_roof_hip_l",
+          "mids": [
+            "mu_roof_hip_mA",
+            "mu_roof_hip_mB"
+          ],
+          "right": "mu_roof_hip_r"
+        },
+        {
+          "part": "mu_wall_plaster_l",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_r",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "mu_win_moon_lattice",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "mu_win_wooden_shutter",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "mu_win_wooden_shutter",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "mu_band_eave_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 14,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_r",
+          "x": 15,
+          "y": 5
+        },
+        {
+          "part": "mu_wall_plinth_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 14,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_r",
+          "x": 15,
+          "y": 6
+        },
+        {
+          "part": "mu_portal_orthodox_triple_gate",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "mu_col_crimson_3h",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "mu_col_crimson_3h",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "mu_terrace_brazier_wall",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "mu_terrace_brazier_wall",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "mu_terrace_grand_stair",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "macro": "gable_wing",
+          "x": 0,
+          "y": 3,
+          "valley": "mu_gable_valley_4w",
+          "slope": "mu_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "mu_gable_front_4w"
+        },
+        {
+          "part": "mu_wall_plaster_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "mu_win_moon_lattice",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "mu_wall_plinth_l",
+          "x": 0,
+          "y": 10
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "mu_win_wooden_shutter",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "mu_win_wooden_shutter",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "macro": "gable_wing",
+          "x": 12,
+          "y": 3,
+          "valley": "mu_gable_valley_4w",
+          "slope": "mu_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "mu_gable_front_4w"
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 14,
+          "y": 8
+        },
+        {
+          "part": "mu_wall_plaster_r",
+          "x": 15,
+          "y": 8
+        },
+        {
+          "part": "mu_win_moon_lattice",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 12,
+          "y": 10
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 13,
+          "y": 10
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 14,
+          "y": 10
+        },
+        {
+          "part": "mu_wall_plinth_r",
+          "x": 15,
+          "y": 10
+        },
+        {
+          "part": "mu_win_wooden_shutter",
+          "x": 13,
+          "y": 10
+        },
+        {
+          "part": "mu_win_wooden_shutter",
+          "x": 14,
+          "y": 10
+        }
+      ]
+    },
+    {
+      "id": "mu-bgen-cloud-bridge-inn",
+      "name": "강호 운교(구름다리)·홍등 쌍둥이 대객잔",
+      "topology": "skybridge_twin",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 2,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 7,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "취운루 대객잔",
+        "en": "CLOUD INN",
+        "ja": "酔雲楼客桟",
+        "zh": "醉云楼客栈"
+      },
+      "passableCells": [
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "tags": [
+        "murim",
+        "inn",
+        "tavern",
+        "skybridge",
+        "lantern"
+      ],
+      "description": "1층 개방 시루·술독 주막과 관통 저잣거리 골목 위로 2층 주칠 구름다리 운교와 홍등 회랑이 쌍둥이 누각을 잇는 강호 대객잔.",
+      "stamps": [
+        {
+          "part": "mu_chimney_forge_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "mu_roof_hip_l",
+          "mids": [
+            "mu_roof_hip_mA",
+            "mu_roof_hip_mB"
+          ],
+          "right": "mu_roof_hip_r"
+        },
+        {
+          "part": "mu_wall_plaster_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_r",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "mu_win_moon_lattice",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "mu_win_wooden_shutter",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "mu_win_wooden_shutter",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "mu_band_eave_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "mu_arcade_inn_bay",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "mu_col_crimson_3h",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "mu_skybridge_cloud_2f",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "macro": "ridge_span",
+          "x": 10,
+          "y": 3,
+          "w": 4,
+          "left": "mu_roof_hip_l",
+          "mids": [
+            "mu_roof_hip_mA",
+            "mu_roof_hip_mB"
+          ],
+          "right": "mu_roof_hip_r"
+        },
+        {
+          "part": "mu_wall_plaster_l",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plaster_r",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "part": "mu_win_moon_lattice",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_l",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "mu_wall_plinth_r",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "mu_win_wooden_shutter",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "mu_win_wooden_shutter",
+          "x": 12,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "mu-bgen-bell-scripture-pavilion",
+      "name": "사층 황금범종루·장경각 비대칭 전각",
+      "topology": "asymmetric_tower_l",
+      "tier": "large",
+      "w": 13,
+      "h": 10,
+      "door": {
+        "dx": 4,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "장경각·범종루",
+        "en": "SUTRA PAVILION",
+        "ja": "蔵経閣・鐘楼",
+        "zh": "藏经阁钟楼"
+      },
+      "tags": [
+        "murim",
+        "temple",
+        "pagoda",
+        "bell-tower",
+        "scripture"
+      ],
+      "description": "경전을 봉안한 2층 장경각 본관 우측 앞으로 황금 범종이 매달린 4층 3/4 사모지붕 종루가 비대칭 돌출된 무림 사찰 전각.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "mu_roof_hip_l",
+          "mids": [
+            "mu_roof_hip_mA",
+            "mu_roof_hip_mB"
+          ],
+          "right": "mu_roof_hip_r"
+        },
+        {
+          "part": "mu_wall_plaster_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "mu_win_moon_lattice",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "mu_win_moon_lattice",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "mu_band_eave_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "mu_portal_orthodox_triple_gate",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "mu_col_crimson_3h",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "mu_wall_plinth_r",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "mu_win_wooden_shutter",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "mu_win_wooden_shutter",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "mu_band_eave_r",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "mu_wall_plaster_r",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "mu_win_moon_lattice",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "mu_band_eave_r",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "mu_tower_pagoda_top",
+          "x": 9,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "mu-bgen-sword-forge-arcade",
+      "name": "명검 대장간 화로·무기보 개방 아케이드",
+      "topology": "arcade_hall",
+      "tier": "large",
+      "w": 12,
+      "h": 9,
+      "door": {
+        "dx": 5,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "신검산장 대장간",
+        "en": "SWORD FORGE",
+        "ja": "名剣鍛冶場",
+        "zh": "神剑铁匠铺"
+      },
+      "tags": [
+        "murim",
+        "forge",
+        "smithy",
+        "weapons",
+        "arcade"
+      ],
+      "description": "쌍둥이 청석 연통 아래 1층 개방 화로·모루·명검 진열 아케이드와 남향 돌출 2층 검보각이 결합된 강호 무기보 대장간.",
+      "stamps": [
+        {
+          "part": "mu_chimney_forge_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "mu_chimney_forge_2x2",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "mu_roof_hip_l",
+          "mids": [
+            "mu_roof_hip_mA",
+            "mu_roof_hip_mB"
+          ],
+          "right": "mu_roof_hip_r"
+        },
+        {
+          "part": "mu_wall_plaster_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_r",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "mu_win_moon_lattice",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "mu_win_moon_lattice",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plinth_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_r",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "mu_arcade_forge_bay",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "mu_arcade_forge_bay",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "macro": "gable_wing",
+          "x": 4,
+          "y": 2,
+          "valley": "mu_gable_valley_4w",
+          "slope": "mu_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "mu_gable_front_4w"
+        },
+        {
+          "part": "mu_portal_biaoju_canopy",
+          "x": 4,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "mu-bgen-biaoju-carriage-compound",
+      "name": "천하표국 마차 하역 돌출캐노피 대문채",
+      "topology": "canopy_annex",
+      "tier": "large",
+      "w": 13,
+      "h": 9,
+      "door": {
+        "dx": 4,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "천하표국 총국",
+        "en": "BIAOJU ESCORT",
+        "ja": "天下鏢局",
+        "zh": "天下镖局"
+      },
+      "tags": [
+        "murim",
+        "biaoju",
+        "escort",
+        "canopy",
+        "carriage"
+      ],
+      "description": "주칠 통기둥이 받치는 2층 표국 본채 앞으로 마차 하역용 청기와 캐노피 대문이 돌출하고 우측에 호송 마차 정비고가 붙은 표국 본산.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 9,
+          "left": "mu_roof_hip_l",
+          "mids": [
+            "mu_roof_hip_mA",
+            "mu_roof_hip_mB"
+          ],
+          "right": "mu_roof_hip_r"
+        },
+        {
+          "part": "mu_wall_plaster_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_r",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "mu_win_moon_lattice",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "mu_win_moon_lattice",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "mu_band_eave_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "mu_band_eave_m",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "mu_wall_plinth_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "mu_win_wooden_shutter",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "mu_col_crimson_3h",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "mu_col_crimson_3h",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "mu_portal_biaoju_canopy",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "mu_chimney_forge_2x2",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "part": "mu_roof_hip_mA",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "mu_roof_hip_mB",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "mu_roof_hip_r",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_r",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "mu_arcade_forge_bay",
+          "x": 9,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "mu-bgen-bamboo-tea-cloister",
+      "name": "강남 죽림 다원 ㅁ자 열주 회랑 사합원",
+      "topology": "cloister_quad",
+      "tier": "large",
+      "w": 12,
+      "h": 10,
+      "door": {
+        "dx": 5,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "죽림다원 사합원",
+        "en": "BAMBOO TEAHOUSE",
+        "ja": "竹林茶苑",
+        "zh": "竹林茶苑"
+      },
+      "passableCells": [
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "tags": [
+        "murim",
+        "teahouse",
+        "cloister",
+        "bamboo",
+        "courtyard"
+      ],
+      "description": "북측 정자 다실과 동·서 객실 익랑, 남측 낙양각 주칠 회랑이 열린 사합원 중정을 ㅁ자로 감싸는 강남 죽림 다원.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "left": "mu_roof_hip_l",
+          "mids": [
+            "mu_roof_hip_mA",
+            "mu_roof_hip_mB"
+          ],
+          "right": "mu_roof_hip_r"
+        },
+        {
+          "part": "mu_wall_plinth_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plinth_r",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "mu_arcade_inn_bay",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "macro": "gable_wing",
+          "x": 0,
+          "y": 1,
+          "valley": "mu_gable_valley_4w",
+          "slope": "mu_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "mu_gable_front_4w"
+        },
+        {
+          "part": "mu_wall_plaster_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "mu_win_moon_lattice",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "mu_win_wooden_shutter",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "mu_win_wooden_shutter",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "mu_col_crimson_3h",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "macro": "gable_wing",
+          "x": 8,
+          "y": 1,
+          "valley": "mu_gable_valley_4w",
+          "slope": "mu_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "mu_gable_front_4w"
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plaster_r",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "mu_win_moon_lattice",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "mu_wall_plinth_r",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "mu_win_wooden_shutter",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "mu_win_wooden_shutter",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "mu_col_crimson_3h",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "mu_piloti_cloister_walk",
+          "x": 4,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "mu-bgen-demon-cult-terrace-altar",
+      "name": "마교 흑현무암 2단 화로보루·천마단 제단",
+      "topology": "terrace_acropolis",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 11,
+      "door": {
+        "dx": 7,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 7,
+        "dy": 4,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "천마신교 천마단",
+        "en": "DEMON ALTAR",
+        "ja": "天魔壇",
+        "zh": "天魔祭坛"
+      },
+      "tags": [
+        "murim",
+        "demon-cult",
+        "altar",
+        "terrace",
+        "basalt"
+      ],
+      "description": "타오르는 청동 화로 보루가 늘어선 2단 흑현무암 축대 옹벽과 광폭 운룡 답도 대계단 위에 주칠 삼문과 사모 첨탑 성전이 솟은 마교 천마단.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 1,
+          "w": 12,
+          "left": "mu_roof_hip_l",
+          "mids": [
+            "mu_roof_hip_mA",
+            "mu_roof_hip_mB"
+          ],
+          "right": "mu_roof_hip_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 5,
+          "y": 0,
+          "w": 6,
+          "left": "mu_roof_hip_l",
+          "mids": [
+            "mu_roof_hip_mA",
+            "mu_roof_hip_mB"
+          ],
+          "right": "mu_roof_hip_r"
+        },
+        {
+          "part": "mu_wall_plaster_l",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_r",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plinth_l",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "mu_wall_plinth_r",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "part": "mu_win_moon_lattice",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "mu_win_moon_lattice",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "mu_portal_orthodox_triple_gate",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "mu_col_crimson_3h",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "mu_col_crimson_3h",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "mu_terrace_brazier_wall",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "mu_terrace_brazier_wall",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "mu_terrace_brazier_wall",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "mu_terrace_brazier_wall",
+          "x": 13,
+          "y": 7
+        },
+        {
+          "part": "mu_terrace_grand_stair",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "mu_terrace_brazier_wall",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "mu_terrace_brazier_wall",
+          "x": 2,
+          "y": 9
+        },
+        {
+          "part": "mu_terrace_brazier_wall",
+          "x": 4,
+          "y": 9
+        },
+        {
+          "part": "mu_terrace_brazier_wall",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "mu_terrace_brazier_wall",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "part": "mu_terrace_brazier_wall",
+          "x": 14,
+          "y": 9
+        },
+        {
+          "part": "mu_terrace_grand_stair",
+          "x": 5,
+          "y": 9
+        }
+      ]
+    },
+    {
+      "id": "mu-bgen-martial-arena-portico",
+      "name": "무림맹 비무대회 돌출 팔작 대현관 정전",
+      "topology": "cruciform_portico",
+      "tier": "large",
+      "w": 12,
+      "h": 9,
+      "door": {
+        "dx": 5,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "무림맹 비무전",
+        "en": "MARTIAL ARENA",
+        "ja": "武林盟演武殿",
+        "zh": "武林盟比武殿"
+      },
+      "tags": [
+        "murim",
+        "alliance",
+        "arena",
+        "portico",
+        "martial"
+      ],
+      "description": "좌우 1층 개방 관람 열주 회랑 사이로 중앙 4칸 팔작 박공 대현관과 주칠 캐노피가 2칸 남향 돌출된 무림맹 비무대회 정전.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "left": "mu_roof_hip_l",
+          "mids": [
+            "mu_roof_hip_mA",
+            "mu_roof_hip_mB"
+          ],
+          "right": "mu_roof_hip_r"
+        },
+        {
+          "part": "mu_wall_plaster_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_r",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "mu_wall_plaster_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "mu_wall_plaster_mB",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "mu_win_moon_lattice",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "mu_win_moon_lattice",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "mu_piloti_cloister_walk",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "mu_piloti_cloister_walk",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "macro": "gable_wing",
+          "x": 4,
+          "y": 1,
+          "valley": "mu_gable_valley_4w",
+          "slope": "mu_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "mu_gable_front_4w"
+        },
+        {
+          "part": "mu_wall_plinth_l",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "mu_wall_plinth_r",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "mu_portal_biaoju_canopy",
+          "x": 4,
+          "y": 6
+        }
+      ]
+    }
+  ]
+}
