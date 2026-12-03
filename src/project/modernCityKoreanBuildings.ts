@@ -20,11 +20,11 @@ export function koreanBuildingCatalog(pal: MCPalette): KRCand[] {
     const tag = (head: string) => tags.find((t) => t.startsWith(head))?.slice(head.length);
     if (id.startsWith("mc-bgen-")) {
       const [bgenType, tier, program] = id === "mc-bgen-central-bank-arcade" ? ["kr-bank", "large", "bank"] as const
-        : id === "mc-bgen-metropolitan-city-hall" ? ["kr-guncheong", "xlarge", "office"] as const
+        : id === "mc-bgen-metropolitan-city-hall" ? ["kr-guncheong", "xlarge", "office-floor"] as const
         : id === "mc-bgen-terrace-culture-complex" ? ["kr-convention", "xlarge", "lobby"] as const
-        : id === "mc-bgen-grand-hotel-courtyard" ? ["kr-hotel", "xlarge", "hotel"] as const
-        : id === "mc-bgen-twin-skybridge-plaza" ? ["kr-tower", "xlarge", "office"] as const
-        : ["kr-dept", "xlarge", "dept"] as const;
+        : id === "mc-bgen-grand-hotel-courtyard" ? ["kr-hotel", "xlarge", "lobby"] as const
+        : id === "mc-bgen-twin-skybridge-plaza" ? ["kr-tower", "xlarge", "lobby"] as const
+        : ["kr-dept", "xlarge", "lobby"] as const;
       out.push({ id, type: bgenType, tier, w: kit.width, h: kit.height, name: kit.name ?? bgenType, program });
       continue;
     }

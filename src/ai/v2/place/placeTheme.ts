@@ -143,6 +143,24 @@ const THEMES: Readonly<Record<string, { readonly base: ThemeEntry; readonly indo
       "demon-sanctum": { ...NO_BACKDROP, wantedBackdrop: "blood cult fortress crag", foes: ["hound_hell", "wisp_blue", "bandit_mask", "centipede_fire"], bosses: ["wraith_dark", "knight_fallen", "spirit_fire"] },
     },
   },
+  farm_valley: {
+    base: { backdrop: B.plains, foes: ["boar_tusk", "wolf_grey", "bee_giant", "beetle_horn", "rat_giant"], bosses: ["bear_brown", "wolf_dire", "golem_clay"], wantedFoes: "crop pests, orchard hornets, wild boars" },
+    indoor: { wantedBackdrop: "farmhouse / barn / winery cellar interior", foes: ["rat_giant", "spider_cave", "bat_cave", "slime_green"] },
+  },
+  hunter_gate: {
+    base: { wantedBackdrop: "cordoned urban S-rank dimensional gate plaza", foes: ["hound_hell", "armor_living", "golem_crystal", "eye_floating", "wolf_dire"], bosses: ["knight_fallen", "golem_iron", "wraith_dark", "dragon_blue"], wantedFoes: "dimensional gate beasts, mana golems, raid monarchs" },
+    indoor: { wantedBackdrop: "hunter association / guild atrium interior", foes: ["armor_living", "sword_flying", "eye_floating", "wisp_blue"] },
+    kinds: {
+      "abyss-raid": { ...NO_BACKDROP, backdrop: B.cave, wantedBackdrop: "abyssal mana-crystal raid cavern" },
+    },
+  },
+  occult_zombie: {
+    base: { wantedBackdrop: "barricaded Korean quarantine street", foes: ["zombie_rot", "ghoul_grave", "ghost_pale", "hound_hell", "rat_giant"], bosses: ["wraith_dark", "totem_cursed", "knight_fallen", "ogre_club"], wantedFoes: "infected zombies, vengeful spirits, cursed jangseung" },
+    indoor: { wantedBackdrop: "abandoned Korean hospital / classroom / shaman shrine interior", foes: ["zombie_rot", "ghost_pale", "spider_cave", "wisp_blue"] },
+    kinds: {
+      "shaman-village": { ...NO_BACKDROP, backdrop: B.forest, wantedBackdrop: "mountain shaman shrine village under sacred dangsan tree", foes: ["ghost_pale", "wisp_blue", "totem_cursed", "zombie_rot", "snake_viper"] },
+    },
+  },
 };
 
 /**
