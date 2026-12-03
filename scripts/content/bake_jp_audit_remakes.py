@@ -89,26 +89,34 @@ ROOMSPEC_SYNC = [
     ('jp_city', 'src/assets/jpInteriorSpec.json', ('', 'jp-in-'), False),
 ]
 
-# Fable story props in modern_city pinned to exact tile indices 13831..13838 and
-# byte-exact pieces by test/projectDefaultsSuite7.test.ts (modernCityStoryObjects).
-PROTECTED_STORY_KITS = frozenset({
+# Protected legacy kits in modern_city:
+# - 5 Fable story props pinned to exact tile indices 13831..13838 and byte-exact pieces
+#   by test/projectDefaultsSuite7.test.ts (modernCityStoryObjects).
+# - 2 animated 34-frame crosswalk pedestrian signals whose red/green cycle strips must remain active.
+PROTECTED_LEGACY_KITS = frozenset({
     'mc-prop-storage-cabinet',
     'mc-prop-rubble',
     'mc-prop-note',
     'mc-prop-device',
     'mc-prop-ledger',
+    'mc-anim-ped-signal-ew',
+    'mc-anim-ped-signal-ns',
 })
 
 
 def load_bundles_with_kinds() -> dict[str, list[dict]]:
     rm = json.load(open(RETIRE_MAP_PATH, encoding='utf-8'))
+    total_want = int(rm.get('total_want', 0))
+    total_ok = int(rm.get('total_ok', 0))
+    if total_want <= 0 or total_ok != total_want:
+        raise SystemExit(f'Incomplete retire manifest: total_ok={total_ok} != total_want={total_want}')
     wm = json.load(open(WAIVER_MANIFEST_PATH, encoding='utf-8'))
     kind_by_key = {(it['chipset'], it['id']): it['kind'] for it in wm['items']}
     by_ts: dict[str, list[dict]] = {}
     for ts_name, items in rm['bundles'].items():
         out = []
         for it in items:
-            if it['old_id'] in PROTECTED_STORY_KITS:
+            if it['old_id'] in PROTECTED_LEGACY_KITS:
                 continue
             nid = it['new_id']
             kind = kind_by_key.get((ts_name, nid))
@@ -184,25 +192,45 @@ def passage_label(passable: bool, prio: str) -> tuple[str, str]:
     return 'passable', '바닥 그림(통행 가능·사람 밑)'
 
 
-def bake_tileset(ts_name: str, items: list[dict], all_pins: dict, dry: bool = False) -> dict:
+def validate_all_pieces(by_ts: dict[str, list[dict]]) -> dict[str, list[tuple[dict, Image.Image]]]:
+    """Validate every piece across all tilesets before any asset file is written."""
+    validated: dict[str, list[tuple[dict, Image.Image]]] = {}
+    for ts_name in ('sengoku_edo', 'modern_city', 'jp_city'):
+        pcs = []
+        for it in by_ts[ts_name]:
+            im = Image.open(os.path.join(ROOT, it['png'])).convert('RGBA')
+            assert im.size == (it['w'] * T, it['h'] * T), (it['id'], im.size, (it['w'] * T, it['h'] * T))
+            why = OG.refusal(im, kind=it['kind'], context='bundle')
+            if why is not None:
+                raise SystemExit(f"3/4 관문 출구 막힘 {ts_name}/{it['id']} (kind={it['kind']}): {why}")
+            pcs.append((it, im))
+        validated[ts_name] = pcs
+    return validated
+
+
+def save_pins(all_pins: dict) -> None:
+    sorted_pins = {ts: dict(sorted(cells.items(), key=lambda kv: kv[1])) for ts, cells in sorted(all_pins.items())}
+    with open(PINS_PATH, 'w', encoding='utf-8') as f:
+        json.dump(sorted_pins, f, ensure_ascii=False, indent=2)
+        f.write('\n')
+
+
+def bake_tileset(
+    ts_name: str,
+    items: list[dict],
+    pcs: list[tuple[dict, Image.Image]],
+    all_pins: dict,
+    dry: bool = False,
+) -> tuple[dict, dict[str, int]]:
     cfg = TILESET_CFG[ts_name]
     def_path = os.path.join(ROOT, cfg['def_json'])
     sheet_path = os.path.join(ROOT, cfg['sheet_json'])
     png_path = os.path.join(ROOT, cfg['png'])
     mc_pins_path = os.path.join(ROOT, cfg['pins_json']) if cfg.get('pins_json') else None
 
-    # 1. Strict object-gate check for every piece
-    pcs = []
-    for it in items:
-        im = Image.open(os.path.join(ROOT, it['png'])).convert('RGBA')
-        assert im.size == (it['w'] * T, it['h'] * T), (it['id'], im.size, (it['w'] * T, it['h'] * T))
-        why = OG.refusal(im, kind=it['kind'], context='bundle')
-        if why is not None:
-            raise SystemExit(f"3/4 관문 출구 막힘 {ts_name}/{it['id']} (kind={it['kind']}): {why}")
-        pcs.append((it, im))
-
     data = json.load(open(def_path, encoding='utf-8'))
     own = all_pins.setdefault(ts_name, {})
+    active_pins: dict[str, int] = {}
     mc_pins = json.load(open(mc_pins_path, encoding='utf-8')) if mc_pins_path and os.path.exists(mc_pins_path) else None
 
     count0, tpr = int(data['count']), int(data['tilesPerRow'])
@@ -242,7 +270,9 @@ def bake_tileset(ts_name: str, items: list[dict], all_pins: dict, dry: bool = Fa
                 if not arr[:, :, 3].any():
                     continue
                 layer_target, passable, prio = cell_policy_from_legacy(it, x, y, rep_kit, prev_pass, prev_prio)
-                tid = slot(f"{cfg['pin_prefix']}:{kid}:{x},{y}")
+                pkey = f"{cfg['pin_prefix']}:{kid}:{x},{y}"
+                tid = slot(pkey)
+                active_pins[pkey] = tid
                 mine[tid] = (cell, layer_target, passable, prio, f"{it['name']} ({x + 1},{y + 1})", kid, it)
                 if layer_target == 'lower':
                     lower_row[x] = tid
@@ -415,7 +445,8 @@ def bake_tileset(ts_name: str, items: list[dict], all_pins: dict, dry: bool = Fa
             mc_pins['count'] = max(mc_pins.get('count', 0), data['count'])
             with open(mc_pins_path, 'w', encoding='utf-8') as f:
                 f.write(json.dumps(mc_pins, ensure_ascii=False, separators=(',', ':')) + '\n')
-    return report
+        save_pins(all_pins)
+    return report, active_pins
 
 
 def sync_room_specs(by_ts: dict[str, list[dict]], all_pins: dict, dry: bool = False) -> dict[str, int]:
@@ -497,8 +528,9 @@ def update_retired_objects(by_ts: dict[str, list[dict]], dry: bool = False) -> i
                 )
                 added += 1
     if not dry:
+        total_items = sum(len(v) for v in by_ts.values())
         if '일본 RPG 3종 칩셋 전수 감사' not in ret.get('note', ''):
-            ret['note'] = ret.get('note', '').rstrip() + ' + 일본 RPG 3종 칩셋 전수 감사 544종 Carbon Medium 재작화 대체 은퇴(2026-12-03).'
+            ret['note'] = ret.get('note', '').rstrip() + f' + 일본 RPG 3종 칩셋 전수 감사 {total_items}종 Carbon Medium 재작화 대체 은퇴(2026-12-03).'
         with open(RETIRED_PATH, 'w', encoding='utf-8') as f:
             json.dump(ret, f, ensure_ascii=False, indent=2)
             f.write('\n')
@@ -508,20 +540,21 @@ def update_retired_objects(by_ts: dict[str, list[dict]], dry: bool = False) -> i
 def main():
     dry = '--dry' in sys.argv
     by_ts = load_bundles_with_kinds()
+    validated_pcs = validate_all_pieces(by_ts)
     all_pins = json.load(open(PINS_PATH, encoding='utf-8')) if os.path.exists(PINS_PATH) else {}
 
     reports = []
+    active_pins_by_ts: dict[str, dict[str, int]] = {}
     for ts_name in ('sengoku_edo', 'modern_city', 'jp_city'):
-        reports.append(bake_tileset(ts_name, by_ts[ts_name], all_pins, dry=dry))
+        rep, active_pins = bake_tileset(ts_name, by_ts[ts_name], validated_pcs[ts_name], all_pins, dry=dry)
+        reports.append(rep)
+        active_pins_by_ts[ts_name] = active_pins
 
-    roomspec_synced = sync_room_specs(by_ts, all_pins, dry=dry)
+    roomspec_synced = sync_room_specs(by_ts, active_pins_by_ts, dry=dry)
     retired_added = update_retired_objects(by_ts, dry=dry)
 
     if not dry:
-        sorted_pins = {ts: dict(sorted(cells.items(), key=lambda kv: kv[1])) for ts, cells in sorted(all_pins.items())}
-        with open(PINS_PATH, 'w', encoding='utf-8') as f:
-            json.dump(sorted_pins, f, ensure_ascii=False, indent=2)
-            f.write('\n')
+        save_pins(all_pins)
 
     summary = dict(
         dry=dry,

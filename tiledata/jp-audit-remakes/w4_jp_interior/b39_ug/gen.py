@@ -81,7 +81,7 @@ def gen_firstaid() -> Path:
     W0, W1, W2, W3, W4, W5, W6 = R["white"]
     CW0, CW1, CW2, CW3, CW4, CW5 = R["coolwhite"]
     S0, S1, S2, S3, S4, S5, S6 = R["steel"]
-    K1, K2, K3, K4 = R["kuro"][1], R["kuro"][2], R["kuro"][3], R["kuro"][4]
+    K0, K1, K2, K3, K4 = R["kuro"][0], R["kuro"][1], R["kuro"][2], R["kuro"][3], R["kuro"][4]
     G2, G3, G4, G5 = R["green"][2], R["green"][3], R["green"][4], R["green"][5]
     CR1, CR2 = R["cream"][1], R["cream"][2]
     M4 = R["moss"][4]

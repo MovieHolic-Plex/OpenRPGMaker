@@ -1,5 +1,5 @@
 {
-  "note": "Opus 5.5 품질 판정 C(70개, 2026-11-24) + 오너 캘리브레이션 핀셋 제거 v2(modern_city 201개 · jp_city 142개, 2026-11-28) + 전수 시각 검수 CUT 37 tilesets(403개, 2026-11-28). 기물 검색·DB 앨범·조수 물건 사전·kit 목록·공간 갤러리·테마 팩에서 빠진다. 정의와 아틀라스 칸은 남아 옛 저장본·견본·id 로 부른 찍기는 그대로 된다. 검수 시트: http://mdc2:18301/object-quality-purge-full.html + Hydrogen 전수 감사 P0 Carbon Medium 재작화 대체·중복 은퇴(2026-12-01). + 일본 RPG 3종 칩셋 전수 감사 544종 Carbon Medium 재작화 대체 은퇴(2026-12-03).",
+  "note": "Opus 5.5 품질 판정 C(70개, 2026-11-24) + 오너 캘리브레이션 핀셋 제거 v2(modern_city 201개 · jp_city 142개, 2026-11-28) + 전수 시각 검수 CUT 37 tilesets(403개, 2026-11-28). 기물 검색·DB 앨범·조수 물건 사전·kit 목록·공간 갤러리·테마 팩에서 빠진다. 정의와 아틀라스 칸은 남아 옛 저장본·견본·id 로 부른 찍기는 그대로 된다. 검수 시트: http://mdc2:18301/object-quality-purge-full.html + Hydrogen 전수 감사 P0 Carbon Medium 재작화 대체·중복 은퇴(2026-12-01). + 일본 RPG 3종 칩셋 전수 감사 539종 Carbon Medium 재작화 대체 은퇴(2026-12-03).",
   "objects": {
     "atlas_biome_interior": {
       "hand-interior:altar": {
@@ -7785,14 +7785,6 @@
       "mc-ogv2-in-r13-jumbo-park-box-truck-e": {
         "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
         "replacedBy": "building-gen"
-      },
-      "mc-anim-ped-signal-ew": {
-        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-anim-ped-signal-ew 로 대체 (2026-12-03)",
-        "replacedBy": "mc-ogv2-anim-ped-signal-ew"
-      },
-      "mc-anim-ped-signal-ns": {
-        "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-anim-ped-signal-ns 로 대체 (2026-12-03)",
-        "replacedBy": "mc-ogv2-anim-ped-signal-ns"
       },
       "mc-in-r10-home-cat-bed": {
         "reason": "일본 RPG 3종 칩셋 전수 감사 (BORDER) → Carbon Medium(object-gen-v2) 재작화 mc-ogv2-in-r10-home-cat-bed 로 대체 (2026-12-03)",
