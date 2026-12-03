@@ -1034,7 +1034,7 @@ const V2_SHORT_BUILDING_POOLS: Readonly<Record<string, readonly string[]>> = {
   "pump-house": ["sp-v4-steam-pumpworks", "sp-v2-bld-rotunda-pump-house", "sp-v2-house-35"],
 };
 
-function resolveV2BuildingOverride(raw: string, pal: SteampunkPalette, idx: number, seed: number): string | undefined {
+function resolveV2BuildingOverride(raw: string, pal: SteampunkPalette, idx: number, seed: number, maxHeight?: number): string | undefined {
   const trimmed = raw.trim();
   if (!trimmed) return undefined;
   if ((trimmed.startsWith("sp-bgen-") || trimmed.startsWith("sp-v2-") || trimmed.startsWith("sp-ogv2-") || trimmed.startsWith("sp-v4-")) && pal.kit(trimmed)) {
@@ -1044,8 +1044,10 @@ function resolveV2BuildingOverride(raw: string, pal: SteampunkPalette, idx: numb
   const pool = V2_SHORT_BUILDING_POOLS[short];
   if (pool) {
     const avail = pool.filter((id) => Boolean(pal.kit(id)));
-    if (avail.length > 0) {
-      return avail[Math.abs(seed * 5 + idx * 3) % avail.length];
+    const fit = maxHeight !== undefined ? avail.filter((id) => (pal.kit(id)?.height ?? 0) <= maxHeight) : avail;
+    const pickFrom = fit.length > 0 ? fit : avail;
+    if (pickFrom.length > 0) {
+      return pickFrom[Math.abs(seed * 5 + idx * 3) % pickFrom.length];
     }
   }
   const direct = trimmed.startsWith("sp-") ? trimmed : `sp-${trimmed}`;
@@ -1847,8 +1849,9 @@ function composeSteampunkV2Outdoor(
   const H = spec.height;
   const cx = Math.floor(W / 2);
   const cy = Math.floor(H / 2);
+  const streetUpperMaxH = spec.style === "street" ? (H >= 40 ? 10 : H >= 38 ? 7 : 6) : undefined;
   const wantQueue = (spec.buildings ?? [])
-    .map((raw, i) => resolveV2BuildingOverride(raw, pal, i, seed))
+    .map((raw, i) => resolveV2BuildingOverride(raw, pal, i, seed, streetUpperMaxH))
     .filter((id): id is string => Boolean(id));
 
   const pickOne = (ids: readonly string[], salt: number): string | undefined => {
@@ -1909,8 +1912,17 @@ function composeSteampunkV2Outdoor(
     b.zone("시립 증기 펌프장·압력탱크·하역 마당", "pumpworks-yard", { x: archPassX + 8, y: lowerMidY + 1, w: W - archPassX - 9, h: H - lowerMidY - 2 });
 
     // 1) Upper Tier Wall-to-Wall Diverse Civic & Shop Skyline
-    const stationId = wantQueue.shift() ?? (pal.kit("sp-v4-viaduct-station") ? "sp-v4-viaduct-station" : "sp-v2-house-32");
-    b.placeBuilding(stationId, 1, Math.max(0, upperRoadY - 7), upperRoadY - 1, "cobbleCinder", allowStreet, true, true);
+    const defaultStationId = pal.kit("sp-v4-viaduct-station") ? "sp-v4-viaduct-station" : "sp-v2-house-32";
+    const requestedStation = wantQueue[0];
+    const requestedStationY = requestedStation ? upperRoadY - 1 - (pal.kit(requestedStation)?.height ?? 6) : -1;
+    let stationPlaced = requestedStation && requestedStationY >= 0
+      ? b.placeBuilding(requestedStation, 1, requestedStationY, upperRoadY - 1, "cobbleCinder", allowStreet, true, true)
+      : undefined;
+    if (stationPlaced) {
+      wantQueue.shift();
+    } else {
+      stationPlaced = b.placeBuilding(defaultStationId, 1, Math.max(0, upperRoadY - 7), upperRoadY - 1, "cobbleCinder", allowStreet, true, true);
+    }
     const upperTownPools: readonly (readonly string[])[] = [
       ["sp-bgen-victorian-pub-hotel", "sp-bgen-crystal-exhibition-portico", "sp-v2-house-31", "sp-v2-house-23"],
       ["sp-bgen-steam-station-arcade", "sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-33"],

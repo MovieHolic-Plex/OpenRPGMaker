@@ -126,7 +126,7 @@ function frontage(b: Board, r: () => number, x0: number, x1: number, accessY: nu
   const green = b.pal.group("mc:green");
   for (let X = x0; X <= x1; X++) {
     let top = accessY - 1; while (top >= 0 && b.use[b.k(X, top)] === "bld") top--;
-    for (let Y = top; Y >= accessY - maxH && Y >= 0; Y--) { const i = b.k(X, Y); if (b.use[i] !== "ground" && b.use[i] !== "walk") break; if (Y < accessY - 1 && green.length) { b.lower[i] = lawnTile(b.pal, X, Y); b.use[i] = "park"; } }
+    for (let Y = top; Y >= accessY - maxH && Y >= 0; Y--) { const i = b.k(X, Y); if (b.keep[i] || (b.use[i] !== "ground" && b.use[i] !== "walk")) break; if (Y < accessY - 1 && green.length) { b.lower[i] = lawnTile(b.pal, X, Y); b.use[i] = "park"; } }
   }
   // 잎 덩이 큰 나무(있으면)는 한 열에 위아래 둘까지 — 건물 뒤 녹지가 빈 잔디 판으로 남지 않게(버들항처럼 나무 덩이로 채운다).
   const bigOk = !!b.pal.kit("mc-prop-keyaki-a");
