@@ -1,0 +1,1965 @@
+{
+  "note": "object-gate owner-waive manifest for owner-ogv2-fantasy280-2026-12-03 (280 Carbon Medium 1-Pass Fantasy Props across Tracks 1-4).",
+  "items": [
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-royal-lion-throne-dais.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-royal-lion-throne-dais",
+      "label": "atlas_biome_interior/f280/abi-ogv2-royal-lion-throne-dais"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-council-war-map-table.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-council-war-map-table",
+      "label": "atlas_biome_interior/f280/abi-ogv2-council-war-map-table"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-heraldic-sword-shield-crest.png",
+      "kind": "wall_mounted",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-heraldic-sword-shield-crest",
+      "label": "atlas_biome_interior/f280/abi-ogv2-heraldic-sword-shield-crest"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-velvet-royal-banner-gold.png",
+      "kind": "wall_mounted",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-velvet-royal-banner-gold",
+      "label": "atlas_biome_interior/f280/abi-ogv2-velvet-royal-banner-gold"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-azure-knight-banner-silver.png",
+      "kind": "wall_mounted",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-azure-knight-banner-silver",
+      "label": "atlas_biome_interior/f280/abi-ogv2-azure-knight-banner-silver"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-palace-feast-roast-table.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-palace-feast-roast-table",
+      "label": "atlas_biome_interior/f280/abi-ogv2-palace-feast-roast-table"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-royal-canopy-bed-crimson.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-royal-canopy-bed-crimson",
+      "label": "atlas_biome_interior/f280/abi-ogv2-royal-canopy-bed-crimson"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-carved-oak-throne-chair.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-carved-oak-throne-chair",
+      "label": "atlas_biome_interior/f280/abi-ogv2-carved-oak-throne-chair"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-gilded-treasure-coffer.png",
+      "kind": "container",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-gilded-treasure-coffer",
+      "label": "atlas_biome_interior/f280/abi-ogv2-gilded-treasure-coffer"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-marble-bust-pedestal-king.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-marble-bust-pedestal-king",
+      "label": "atlas_biome_interior/f280/abi-ogv2-marble-bust-pedestal-king"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-wrought-chandelier-brazier.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-wrought-chandelier-brazier",
+      "label": "atlas_biome_interior/f280/abi-ogv2-wrought-chandelier-brazier"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-royal-red-gold-runner.png",
+      "kind": "other",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-royal-red-gold-runner",
+      "label": "atlas_biome_interior/f280/abi-ogv2-royal-red-gold-runner"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-stained-lancet-sun-window.png",
+      "kind": "wall_mounted",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-stained-lancet-sun-window",
+      "label": "atlas_biome_interior/f280/abi-ogv2-stained-lancet-sun-window"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-nobles-wine-goblet-sideboard.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-nobles-wine-goblet-sideboard",
+      "label": "atlas_biome_interior/f280/abi-ogv2-nobles-wine-goblet-sideboard"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-court-scribe-lectern-desk.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-court-scribe-lectern-desk",
+      "label": "atlas_biome_interior/f280/abi-ogv2-court-scribe-lectern-desk"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-ceremonial-halberd-rack.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-ceremonial-halberd-rack",
+      "label": "atlas_biome_interior/f280/abi-ogv2-ceremonial-halberd-rack"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-palace-hearth-mantelpiece.png",
+      "kind": "structure",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-palace-hearth-mantelpiece",
+      "label": "atlas_biome_interior/f280/abi-ogv2-palace-hearth-mantelpiece"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-gilded-folding-screen.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-gilded-folding-screen",
+      "label": "atlas_biome_interior/f280/abi-ogv2-gilded-folding-screen"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-guild-quest-notice-board.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-guild-quest-notice-board",
+      "label": "atlas_biome_interior/f280/abi-ogv2-guild-quest-notice-board"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-guild-reception-counter.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-guild-reception-counter",
+      "label": "atlas_biome_interior/f280/abi-ogv2-guild-reception-counter"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-monster-trophy-wyvern-head.png",
+      "kind": "wall_mounted",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-monster-trophy-wyvern-head",
+      "label": "atlas_biome_interior/f280/abi-ogv2-monster-trophy-wyvern-head"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-adventurer-gear-locker-rack.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-adventurer-gear-locker-rack",
+      "label": "atlas_biome_interior/f280/abi-ogv2-adventurer-gear-locker-rack"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-tavern-oak-tap-bar.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-tavern-oak-tap-bar",
+      "label": "atlas_biome_interior/f280/abi-ogv2-tavern-oak-tap-bar"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-stacked-ale-keg-cradle.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-stacked-ale-keg-cradle",
+      "label": "atlas_biome_interior/f280/abi-ogv2-stacked-ale-keg-cradle"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-hearth-roast-spit-fire.png",
+      "kind": "structure",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-hearth-roast-spit-fire",
+      "label": "atlas_biome_interior/f280/abi-ogv2-hearth-roast-spit-fire"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-tavern-round-mug-table.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-tavern-round-mug-table",
+      "label": "atlas_biome_interior/f280/abi-ogv2-tavern-round-mug-table"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-bard-lute-stage-corner.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-bard-lute-stage-corner",
+      "label": "atlas_biome_interior/f280/abi-ogv2-bard-lute-stage-corner"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-inn-bunk-bed-oak.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-inn-bunk-bed-oak",
+      "label": "atlas_biome_interior/f280/abi-ogv2-inn-bunk-bed-oak"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-inn-washstand-pitcher.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-inn-washstand-pitcher",
+      "label": "atlas_biome_interior/f280/abi-ogv2-inn-washstand-pitcher"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-bounty-poster-pillar-rack.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-bounty-poster-pillar-rack",
+      "label": "atlas_biome_interior/f280/abi-ogv2-bounty-poster-pillar-rack"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-tavern-bottle-backbar.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-tavern-bottle-backbar",
+      "label": "atlas_biome_interior/f280/abi-ogv2-tavern-bottle-backbar"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-traveler-trunk-bedroll.png",
+      "kind": "container",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-traveler-trunk-bedroll",
+      "label": "atlas_biome_interior/f280/abi-ogv2-traveler-trunk-bedroll"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-fireplace-kettle-armchair.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-fireplace-kettle-armchair",
+      "label": "atlas_biome_interior/f280/abi-ogv2-fireplace-kettle-armchair"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-hanging-cured-ham-herbs.png",
+      "kind": "wall_mounted",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-hanging-cured-ham-herbs",
+      "label": "atlas_biome_interior/f280/abi-ogv2-hanging-cured-ham-herbs"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-dice-card-gambler-table.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-dice-card-gambler-table",
+      "label": "atlas_biome_interior/f280/abi-ogv2-dice-card-gambler-table"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-inn-room-tag-pigeonhole.png",
+      "kind": "wall_mounted",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-inn-room-tag-pigeonhole",
+      "label": "atlas_biome_interior/f280/abi-ogv2-inn-room-tag-pigeonhole"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-copper-alembic-distiller.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-copper-alembic-distiller",
+      "label": "atlas_biome_interior/f280/abi-ogv2-copper-alembic-distiller"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-bubbling-ruby-cauldron.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-bubbling-ruby-cauldron",
+      "label": "atlas_biome_interior/f280/abi-ogv2-bubbling-ruby-cauldron"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-apothecary-herb-drawer-wall.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-apothecary-herb-drawer-wall",
+      "label": "atlas_biome_interior/f280/abi-ogv2-apothecary-herb-drawer-wall"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-glowing-elixir-display-case.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-glowing-elixir-display-case",
+      "label": "atlas_biome_interior/f280/abi-ogv2-glowing-elixir-display-case"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-alchemist-mortar-scale-bench.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-alchemist-mortar-scale-bench",
+      "label": "atlas_biome_interior/f280/abi-ogv2-alchemist-mortar-scale-bench"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-herb-drying-ceiling-rack.png",
+      "kind": "wall_mounted",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-herb-drying-ceiling-rack",
+      "label": "atlas_biome_interior/f280/abi-ogv2-herb-drying-ceiling-rack"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-arcane-enchants-rune-table.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-arcane-enchants-rune-table",
+      "label": "atlas_biome_interior/f280/abi-ogv2-arcane-enchants-rune-table"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-brass-celestial-armillary.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-brass-celestial-armillary",
+      "label": "atlas_biome_interior/f280/abi-ogv2-brass-celestial-armillary"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-grimoire-pedestal-open.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-grimoire-pedestal-open",
+      "label": "atlas_biome_interior/f280/abi-ogv2-grimoire-pedestal-open"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-scroll-cubby-arch-shelf.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-scroll-cubby-arch-shelf",
+      "label": "atlas_biome_interior/f280/abi-ogv2-scroll-cubby-arch-shelf"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-crystal-scrying-orb-table.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-crystal-scrying-orb-table",
+      "label": "atlas_biome_interior/f280/abi-ogv2-crystal-scrying-orb-table"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-mana-battery-glass-tank.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-mana-battery-glass-tank",
+      "label": "atlas_biome_interior/f280/abi-ogv2-mana-battery-glass-tank"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-homunculus-specimen-shelf.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-homunculus-specimen-shelf",
+      "label": "atlas_biome_interior/f280/abi-ogv2-homunculus-specimen-shelf"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-star-chart-easel-board.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-star-chart-easel-board",
+      "label": "atlas_biome_interior/f280/abi-ogv2-star-chart-easel-board"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-wizard-arched-bookcase.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-wizard-arched-bookcase",
+      "label": "atlas_biome_interior/f280/abi-ogv2-wizard-arched-bookcase"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-rune-chalk-study-rug.png",
+      "kind": "other",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-rune-chalk-study-rug",
+      "label": "atlas_biome_interior/f280/abi-ogv2-rune-chalk-study-rug"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-gem-cutting-loupe-desk.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-gem-cutting-loupe-desk",
+      "label": "atlas_biome_interior/f280/abi-ogv2-gem-cutting-loupe-desk"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-alchemical-furnace-athanor.png",
+      "kind": "structure",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-alchemical-furnace-athanor",
+      "label": "atlas_biome_interior/f280/abi-ogv2-alchemical-furnace-athanor"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-smith-brick-forge-hood.png",
+      "kind": "structure",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-smith-brick-forge-hood",
+      "label": "atlas_biome_interior/f280/abi-ogv2-smith-brick-forge-hood"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-leather-giant-bellows.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-leather-giant-bellows",
+      "label": "atlas_biome_interior/f280/abi-ogv2-leather-giant-bellows"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-heavy-horn-anvil-stump.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-heavy-horn-anvil-stump",
+      "label": "atlas_biome_interior/f280/abi-ogv2-heavy-horn-anvil-stump"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-stone-quenching-trough.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-stone-quenching-trough",
+      "label": "atlas_biome_interior/f280/abi-ogv2-stone-quenching-trough"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-pedal-grindstone-wheel.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-pedal-grindstone-wheel",
+      "label": "atlas_biome_interior/f280/abi-ogv2-pedal-grindstone-wheel"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-forged-sword-wall-rack.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-forged-sword-wall-rack",
+      "label": "atlas_biome_interior/f280/abi-ogv2-forged-sword-wall-rack"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-paladin-plate-armor-stand.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-paladin-plate-armor-stand",
+      "label": "atlas_biome_interior/f280/abi-ogv2-paladin-plate-armor-stand"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-crimson-shield-spear-display.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-crimson-shield-spear-display",
+      "label": "atlas_biome_interior/f280/abi-ogv2-crimson-shield-spear-display"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-ingot-coal-crate-stack.png",
+      "kind": "container",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-ingot-coal-crate-stack",
+      "label": "atlas_biome_interior/f280/abi-ogv2-ingot-coal-crate-stack"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-weapon-shop-glass-counter.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-weapon-shop-glass-counter",
+      "label": "atlas_biome_interior/f280/abi-ogv2-weapon-shop-glass-counter"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-tailor-silk-bolt-shelf.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-tailor-silk-bolt-shelf",
+      "label": "atlas_biome_interior/f280/abi-ogv2-tailor-silk-bolt-shelf"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-mage-robe-mannequin-pair.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-mage-robe-mannequin-pair",
+      "label": "atlas_biome_interior/f280/abi-ogv2-mage-robe-mannequin-pair"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-oak-spinning-loom-frame.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-oak-spinning-loom-frame",
+      "label": "atlas_biome_interior/f280/abi-ogv2-oak-spinning-loom-frame"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-general-goods-barrel-trio.png",
+      "kind": "container",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-general-goods-barrel-trio",
+      "label": "atlas_biome_interior/f280/abi-ogv2-general-goods-barrel-trio"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-merchant-abacus-safe-desk.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-merchant-abacus-safe-desk",
+      "label": "atlas_biome_interior/f280/abi-ogv2-merchant-abacus-safe-desk"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-bakery-stone-dome-oven.png",
+      "kind": "structure",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-bakery-stone-dome-oven",
+      "label": "atlas_biome_interior/f280/abi-ogv2-bakery-stone-dome-oven"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-artisan-bread-pastry-rack.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-artisan-bread-pastry-rack",
+      "label": "atlas_biome_interior/f280/abi-ogv2-artisan-bread-pastry-rack"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-leatherworker-saddle-bench.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-leatherworker-saddle-bench",
+      "label": "atlas_biome_interior/f280/abi-ogv2-leatherworker-saddle-bench"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-cathedral-high-altar-gold.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-cathedral-high-altar-gold",
+      "label": "atlas_biome_interior/f280/abi-ogv2-cathedral-high-altar-gold"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-cathedral-pipe-organ-grand.png",
+      "kind": "structure",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-cathedral-pipe-organ-grand",
+      "label": "atlas_biome_interior/f280/abi-ogv2-cathedral-pipe-organ-grand"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-goddess-wings-marble-statue.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-goddess-wings-marble-statue",
+      "label": "atlas_biome_interior/f280/abi-ogv2-goddess-wings-marble-statue"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-carved-oak-church-pew.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-carved-oak-church-pew",
+      "label": "atlas_biome_interior/f280/abi-ogv2-carved-oak-church-pew"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-holy-water-marble-font.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-holy-water-marble-font",
+      "label": "atlas_biome_interior/f280/abi-ogv2-holy-water-marble-font"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-confessional-carved-booth.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-confessional-carved-booth",
+      "label": "atlas_biome_interior/f280/abi-ogv2-confessional-carved-booth"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-votive-candle-tier-stand.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-votive-candle-tier-stand",
+      "label": "atlas_biome_interior/f280/abi-ogv2-votive-candle-tier-stand"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-sacred-flame-gold-brazier.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-sacred-flame-gold-brazier",
+      "label": "atlas_biome_interior/f280/abi-ogv2-sacred-flame-gold-brazier"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-reliquary-glass-shrine.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-reliquary-glass-shrine",
+      "label": "atlas_biome_interior/f280/abi-ogv2-reliquary-glass-shrine"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-temple-sun-mosaic-medallion.png",
+      "kind": "other",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-temple-sun-mosaic-medallion",
+      "label": "atlas_biome_interior/f280/abi-ogv2-temple-sun-mosaic-medallion"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-monastery-scriptorium-desk.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-monastery-scriptorium-desk",
+      "label": "atlas_biome_interior/f280/abi-ogv2-monastery-scriptorium-desk"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-ancient-chronicle-globe-stand.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-ancient-chronicle-globe-stand",
+      "label": "atlas_biome_interior/f280/abi-ogv2-ancient-chronicle-globe-stand"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-sanctuary-bell-rope-frame.png",
+      "kind": "structure",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-sanctuary-bell-rope-frame",
+      "label": "atlas_biome_interior/f280/abi-ogv2-sanctuary-bell-rope-frame"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-healing-spring-lily-basin.png",
+      "kind": "structure",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-healing-spring-lily-basin",
+      "label": "atlas_biome_interior/f280/abi-ogv2-healing-spring-lily-basin"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-knight-tomb-effigy-white.png",
+      "kind": "low_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-knight-tomb-effigy-white",
+      "label": "atlas_biome_interior/f280/abi-ogv2-knight-tomb-effigy-white"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-stained-triptych-arch-window.png",
+      "kind": "wall_mounted",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-stained-triptych-arch-window",
+      "label": "atlas_biome_interior/f280/abi-ogv2-stained-triptych-arch-window"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-incense-censer-pillar-pair.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-incense-censer-pillar-pair",
+      "label": "atlas_biome_interior/f280/abi-ogv2-incense-censer-pillar-pair"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-bishop-gilded-lectern-eagle.png",
+      "kind": "tall_furniture",
+      "chipset": "atlas_biome_interior",
+      "id": "abi-ogv2-bishop-gilded-lectern-eagle",
+      "label": "atlas_biome_interior/f280/abi-ogv2-bishop-gilded-lectern-eagle"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-hero-griffin-fountain.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-hero-griffin-fountain",
+      "label": "beodeul_city/f280/bd-v8-out-hero-griffin-fountain"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-goddess-blessing-statue.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-goddess-blessing-statue",
+      "label": "beodeul_city/f280/bd-v8-out-goddess-blessing-statue"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-sundial-astrolabe-plinth.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-sundial-astrolabe-plinth",
+      "label": "beodeul_city/f280/bd-v8-out-sundial-astrolabe-plinth"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-town-clock-pillar-gold.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-town-clock-pillar-gold",
+      "label": "beodeul_city/f280/bd-v8-out-town-clock-pillar-gold"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-royal-proclamation-board.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-royal-proclamation-board",
+      "label": "beodeul_city/f280/bd-v8-out-royal-proclamation-board"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-stone-arch-well-canopy.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-stone-arch-well-canopy",
+      "label": "beodeul_city/f280/bd-v8-out-stone-arch-well-canopy"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-wrought-gaslight-double.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-wrought-gaslight-double",
+      "label": "beodeul_city/f280/bd-v8-out-wrought-gaslight-double"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-marble-lion-guardian-pair.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-marble-lion-guardian-pair",
+      "label": "beodeul_city/f280/bd-v8-out-marble-lion-guardian-pair"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-floral-stone-planter-long.png",
+      "kind": "organic",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-floral-stone-planter-long",
+      "label": "beodeul_city/f280/bd-v8-out-floral-stone-planter-long"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-plaza-curved-stone-bench.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-plaza-curved-stone-bench",
+      "label": "beodeul_city/f280/bd-v8-out-plaza-curved-stone-bench"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-guild-milestone-obelisk.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-guild-milestone-obelisk",
+      "label": "beodeul_city/f280/bd-v8-out-guild-milestone-obelisk"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-crossroad-wooden-signpost.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-crossroad-wooden-signpost",
+      "label": "beodeul_city/f280/bd-v8-out-crossroad-wooden-signpost"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-festival-bunting-arch.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-festival-bunting-arch",
+      "label": "beodeul_city/f280/bd-v8-out-festival-bunting-arch"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-town-bell-belfry-stand.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-town-bell-belfry-stand",
+      "label": "beodeul_city/f280/bd-v8-out-town-bell-belfry-stand"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-topiary-spiral-cypress.png",
+      "kind": "organic",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-topiary-spiral-cypress",
+      "label": "beodeul_city/f280/bd-v8-out-topiary-spiral-cypress"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-rose-trellis-pergola.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-rose-trellis-pergola",
+      "label": "beodeul_city/f280/bd-v8-out-rose-trellis-pergola"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-pigeon-fountain-drinking.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-pigeon-fountain-drinking",
+      "label": "beodeul_city/f280/bd-v8-out-pigeon-fountain-drinking"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-herald-stage-podium.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-herald-stage-podium",
+      "label": "beodeul_city/f280/bd-v8-out-herald-stage-podium"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-stall-weapons-red-awning.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-stall-weapons-red-awning",
+      "label": "beodeul_city/f280/bd-v8-out-stall-weapons-red-awning"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-stall-potions-violet-awning.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-stall-potions-violet-awning",
+      "label": "beodeul_city/f280/bd-v8-out-stall-potions-violet-awning"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-stall-armor-blue-awning.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-stall-armor-blue-awning",
+      "label": "beodeul_city/f280/bd-v8-out-stall-armor-blue-awning"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-stall-bakery-gold-awning.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-stall-bakery-gold-awning",
+      "label": "beodeul_city/f280/bd-v8-out-stall-bakery-gold-awning"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-stall-fruits-green-awning.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-stall-fruits-green-awning",
+      "label": "beodeul_city/f280/bd-v8-out-stall-fruits-green-awning"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-stall-curios-teal-awning.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-stall-curios-teal-awning",
+      "label": "beodeul_city/f280/bd-v8-out-stall-curios-teal-awning"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-covered-merchant-wagon.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-covered-merchant-wagon",
+      "label": "beodeul_city/f280/bd-v8-out-covered-merchant-wagon"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-armored-treasury-carriage.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-armored-treasury-carriage",
+      "label": "beodeul_city/f280/bd-v8-out-armored-treasury-carriage"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-hay-timber-oxcart.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-hay-timber-oxcart",
+      "label": "beodeul_city/f280/bd-v8-out-hay-timber-oxcart"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-stable-hitching-trough.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-stable-hitching-trough",
+      "label": "beodeul_city/f280/bd-v8-out-stable-hitching-trough"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-outdoor-smithy-anvil-shed.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-outdoor-smithy-anvil-shed",
+      "label": "beodeul_city/f280/bd-v8-out-outdoor-smithy-anvil-shed"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-alchemist-herb-cart.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-alchemist-herb-cart",
+      "label": "beodeul_city/f280/bd-v8-out-alchemist-herb-cart"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-wine-press-oak-vat.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-wine-press-oak-vat",
+      "label": "beodeul_city/f280/bd-v8-out-wine-press-oak-vat"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-fishmonger-ice-stall.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-fishmonger-ice-stall",
+      "label": "beodeul_city/f280/bd-v8-out-fishmonger-ice-stall"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-firewood-log-shelter.png",
+      "kind": "container",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-firewood-log-shelter",
+      "label": "beodeul_city/f280/bd-v8-out-firewood-log-shelter"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-grain-sack-pallet-crane.png",
+      "kind": "container",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-grain-sack-pallet-crane",
+      "label": "beodeul_city/f280/bd-v8-out-grain-sack-pallet-crane"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-flower-bouquet-wheelbarrow.png",
+      "kind": "organic",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-flower-bouquet-wheelbarrow",
+      "label": "beodeul_city/f280/bd-v8-out-flower-bouquet-wheelbarrow"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-outdoor-tavern-picnic-set.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-outdoor-tavern-picnic-set",
+      "label": "beodeul_city/f280/bd-v8-out-outdoor-tavern-picnic-set"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-castle-heavy-ballista.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-castle-heavy-ballista",
+      "label": "beodeul_city/f280/bd-v8-out-castle-heavy-ballista"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-counterweight-trebuchet.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-counterweight-trebuchet",
+      "label": "beodeul_city/f280/bd-v8-out-counterweight-trebuchet"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-guard-sentry-watchbox.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-guard-sentry-watchbox",
+      "label": "beodeul_city/f280/bd-v8-out-guard-sentry-watchbox"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-training-straw-dummy-pair.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-training-straw-dummy-pair",
+      "label": "beodeul_city/f280/bd-v8-out-training-straw-dummy-pair"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-archery-straw-target-stand.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-archery-straw-target-stand",
+      "label": "beodeul_city/f280/bd-v8-out-archery-straw-target-stand"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-wooden-spike-barricade.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-wooden-spike-barricade",
+      "label": "beodeul_city/f280/bd-v8-out-wooden-spike-barricade"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-portcullis-winch-frame.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-portcullis-winch-frame",
+      "label": "beodeul_city/f280/bd-v8-out-portcullis-winch-frame"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-signal-beacon-brazier.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-signal-beacon-brazier",
+      "label": "beodeul_city/f280/bd-v8-out-signal-beacon-brazier"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-cannon-iron-battery.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-cannon-iron-battery",
+      "label": "beodeul_city/f280/bd-v8-out-cannon-iron-battery"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-knight-tournament-lance-rack.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-knight-tournament-lance-rack",
+      "label": "beodeul_city/f280/bd-v8-out-knight-tournament-lance-rack"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-waypoint-azure-runestone.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-waypoint-azure-runestone",
+      "label": "beodeul_city/f280/bd-v8-out-waypoint-azure-runestone"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-wayside-traveler-shrine.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-wayside-traveler-shrine",
+      "label": "beodeul_city/f280/bd-v8-out-wayside-traveler-shrine"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-ancient-elven-moon-arch.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-ancient-elven-moon-arch",
+      "label": "beodeul_city/f280/bd-v8-out-ancient-elven-moon-arch"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-mossy-sword-memorial.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-mossy-sword-memorial",
+      "label": "beodeul_city/f280/bd-v8-out-mossy-sword-memorial"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-stone-bridge-lantern-pillar.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-stone-bridge-lantern-pillar",
+      "label": "beodeul_city/f280/bd-v8-out-stone-bridge-lantern-pillar"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-royal-coat-arms-stele.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-royal-coat-arms-stele",
+      "label": "beodeul_city/f280/bd-v8-out-royal-coat-arms-stele"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-quarry-stone-block-sled.png",
+      "kind": "container",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-quarry-stone-block-sled",
+      "label": "beodeul_city/f280/bd-v8-out-quarry-stone-block-sled"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-harbor-capstan-anchor.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-harbor-capstan-anchor",
+      "label": "beodeul_city/f280/bd-v8-out-harbor-capstan-anchor"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-adventurer-ridge-tent-tan.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-adventurer-ridge-tent-tan",
+      "label": "beodeul_city/f280/bd-v8-out-adventurer-ridge-tent-tan"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-commander-pavilion-tent.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-commander-pavilion-tent",
+      "label": "beodeul_city/f280/bd-v8-out-commander-pavilion-tent"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-campfire-tripod-stewpot.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-campfire-tripod-stewpot",
+      "label": "beodeul_city/f280/bd-v8-out-campfire-tripod-stewpot"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-camp-log-seat-bedroll.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-camp-log-seat-bedroll",
+      "label": "beodeul_city/f280/bd-v8-out-camp-log-seat-bedroll"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-field-map-folding-table.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-field-map-folding-table",
+      "label": "beodeul_city/f280/bd-v8-out-field-map-folding-table"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-hunter-pelt-drying-frame.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-hunter-pelt-drying-frame",
+      "label": "beodeul_city/f280/bd-v8-out-hunter-pelt-drying-frame"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-sacred-worldtree-sapling.png",
+      "kind": "organic",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-sacred-worldtree-sapling",
+      "label": "beodeul_city/f280/bd-v8-out-sacred-worldtree-sapling"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-fairy-glowing-mushroom-cluster.png",
+      "kind": "organic",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-fairy-glowing-mushroom-cluster",
+      "label": "beodeul_city/f280/bd-v8-out-fairy-glowing-mushroom-cluster"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-druid-standing-stone-ring.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-druid-standing-stone-ring",
+      "label": "beodeul_city/f280/bd-v8-out-druid-standing-stone-ring"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-forest-honey-beehive-pair.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-forest-honey-beehive-pair",
+      "label": "beodeul_city/f280/bd-v8-out-forest-honey-beehive-pair"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-watermill-wooden-wheel.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-watermill-wooden-wheel",
+      "label": "beodeul_city/f280/bd-v8-out-watermill-wooden-wheel"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-herb-garden-raised-bed.png",
+      "kind": "organic",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-herb-garden-raised-bed",
+      "label": "beodeul_city/f280/bd-v8-out-herb-garden-raised-bed"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-scarecrow-wizard-hat.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-scarecrow-wizard-hat",
+      "label": "beodeul_city/f280/bd-v8-out-scarecrow-wizard-hat"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-stone-cairn-trail-marker.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-stone-cairn-trail-marker",
+      "label": "beodeul_city/f280/bd-v8-out-stone-cairn-trail-marker"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-hot-spring-bamboo-spout.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-hot-spring-bamboo-spout",
+      "label": "beodeul_city/f280/bd-v8-out-hot-spring-bamboo-spout"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-griffin-roost-nest-crag.png",
+      "kind": "organic",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-out-griffin-roost-nest-crag",
+      "label": "beodeul_city/f280/bd-v8-out-griffin-roost-nest-crag"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-desert/pieces/de-ogv2-magic-carpet-merchant-stall.png",
+      "kind": "structure",
+      "chipset": "desert_east",
+      "id": "de-ogv2-magic-carpet-merchant-stall",
+      "label": "desert_east/f280/de-ogv2-magic-carpet-merchant-stall"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-desert/pieces/de-ogv2-brass-lamp-lantern-stall.png",
+      "kind": "structure",
+      "chipset": "desert_east",
+      "id": "de-ogv2-brass-lamp-lantern-stall",
+      "label": "desert_east/f280/de-ogv2-brass-lamp-lantern-stall"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-desert/pieces/de-ogv2-jeweled-hookah-cushion-lounge.png",
+      "kind": "low_furniture",
+      "chipset": "desert_east",
+      "id": "de-ogv2-jeweled-hookah-cushion-lounge",
+      "label": "desert_east/f280/de-ogv2-jeweled-hookah-cushion-lounge"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-desert/pieces/de-ogv2-turquoise-tile-dome-well.png",
+      "kind": "structure",
+      "chipset": "desert_east",
+      "id": "de-ogv2-turquoise-tile-dome-well",
+      "label": "desert_east/f280/de-ogv2-turquoise-tile-dome-well"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-desert/pieces/de-ogv2-caravan-royal-howdah-litter.png",
+      "kind": "structure",
+      "chipset": "desert_east",
+      "id": "de-ogv2-caravan-royal-howdah-litter",
+      "label": "desert_east/f280/de-ogv2-caravan-royal-howdah-litter"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-desert/pieces/de-ogv2-terracotta-olive-amphora-cluster.png",
+      "kind": "container",
+      "chipset": "desert_east",
+      "id": "de-ogv2-terracotta-olive-amphora-cluster",
+      "label": "desert_east/f280/de-ogv2-terracotta-olive-amphora-cluster"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-desert/pieces/de-ogv2-golden-anubis-guardian-statue.png",
+      "kind": "tall_furniture",
+      "chipset": "desert_east",
+      "id": "de-ogv2-golden-anubis-guardian-statue",
+      "label": "desert_east/f280/de-ogv2-golden-anubis-guardian-statue"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-desert/pieces/de-ogv2-lapis-scarab-obelisk-tall.png",
+      "kind": "structure",
+      "chipset": "desert_east",
+      "id": "de-ogv2-lapis-scarab-obelisk-tall",
+      "label": "desert_east/f280/de-ogv2-lapis-scarab-obelisk-tall"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-desert/pieces/de-ogv2-sandstone-sphinx-lion-idol.png",
+      "kind": "structure",
+      "chipset": "desert_east",
+      "id": "de-ogv2-sandstone-sphinx-lion-idol",
+      "label": "desert_east/f280/de-ogv2-sandstone-sphinx-lion-idol"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-desert/pieces/de-ogv2-bazaar-silk-canopy-arch.png",
+      "kind": "structure",
+      "chipset": "desert_east",
+      "id": "de-ogv2-bazaar-silk-canopy-arch",
+      "label": "desert_east/f280/de-ogv2-bazaar-silk-canopy-arch"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-desert/pieces/de-ogv2-oasis-peacock-mosaic-fountain.png",
+      "kind": "structure",
+      "chipset": "desert_east",
+      "id": "de-ogv2-oasis-peacock-mosaic-fountain",
+      "label": "desert_east/f280/de-ogv2-oasis-peacock-mosaic-fountain"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-desert/pieces/de-ogv2-desert-nomad-striped-tent.png",
+      "kind": "structure",
+      "chipset": "desert_east",
+      "id": "de-ogv2-desert-nomad-striped-tent",
+      "label": "desert_east/f280/de-ogv2-desert-nomad-striped-tent"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-desert/pieces/de-ogv2-frankincense-gold-burner.png",
+      "kind": "tall_furniture",
+      "chipset": "desert_east",
+      "id": "de-ogv2-frankincense-gold-burner",
+      "label": "desert_east/f280/de-ogv2-frankincense-gold-burner"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-desert/pieces/de-ogv2-date-harvest-wicker-crates.png",
+      "kind": "container",
+      "chipset": "desert_east",
+      "id": "de-ogv2-date-harvest-wicker-crates",
+      "label": "desert_east/f280/de-ogv2-date-harvest-wicker-crates"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-desert/pieces/de-ogv2-copper-smith-hammered-tray-rack.png",
+      "kind": "tall_furniture",
+      "chipset": "desert_east",
+      "id": "de-ogv2-copper-smith-hammered-tray-rack",
+      "label": "desert_east/f280/de-ogv2-copper-smith-hammered-tray-rack"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-desert/pieces/de-ogv2-sand-sail-wind-skiff.png",
+      "kind": "structure",
+      "chipset": "desert_east",
+      "id": "de-ogv2-sand-sail-wind-skiff",
+      "label": "desert_east/f280/de-ogv2-sand-sail-wind-skiff"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-desert/pieces/de-ogv2-palace-ivory-inlay-wardrobe.png",
+      "kind": "tall_furniture",
+      "chipset": "desert_east",
+      "id": "de-ogv2-palace-ivory-inlay-wardrobe",
+      "label": "desert_east/f280/de-ogv2-palace-ivory-inlay-wardrobe"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-desert/pieces/de-ogv2-canopic-alabaster-jar-chest.png",
+      "kind": "container",
+      "chipset": "desert_east",
+      "id": "de-ogv2-canopic-alabaster-jar-chest",
+      "label": "desert_east/f280/de-ogv2-canopic-alabaster-jar-chest"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-desert/pieces/de-ogv2-mirage-starlight-astrolabe.png",
+      "kind": "tall_furniture",
+      "chipset": "desert_east",
+      "id": "de-ogv2-mirage-starlight-astrolabe",
+      "label": "desert_east/f280/de-ogv2-mirage-starlight-astrolabe"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-desert/pieces/de-ogv2-oasis-palm-hammock-shade.png",
+      "kind": "low_furniture",
+      "chipset": "desert_east",
+      "id": "de-ogv2-oasis-palm-hammock-shade",
+      "label": "desert_east/f280/de-ogv2-oasis-palm-hammock-shade"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-wizarding/pieces/wz-ogv2-astronomy-brass-telescope.png",
+      "kind": "tall_furniture",
+      "chipset": "wizarding_world",
+      "id": "wz-ogv2-astronomy-brass-telescope",
+      "label": "wizarding_world/f280/wz-ogv2-astronomy-brass-telescope"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-wizarding/pieces/wz-ogv2-divination-crystal-tea-table.png",
+      "kind": "low_furniture",
+      "chipset": "wizarding_world",
+      "id": "wz-ogv2-divination-crystal-tea-table",
+      "label": "wizarding_world/f280/wz-ogv2-divination-crystal-tea-table"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-wizarding/pieces/wz-ogv2-broomstick-display-rack.png",
+      "kind": "tall_furniture",
+      "chipset": "wizarding_world",
+      "id": "wz-ogv2-broomstick-display-rack",
+      "label": "wizarding_world/f280/wz-ogv2-broomstick-display-rack"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-wizarding/pieces/wz-ogv2-talking-portrait-gallery-wall.png",
+      "kind": "wall_mounted",
+      "chipset": "wizarding_world",
+      "id": "wz-ogv2-talking-portrait-gallery-wall",
+      "label": "wizarding_world/f280/wz-ogv2-talking-portrait-gallery-wall"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-wizarding/pieces/wz-ogv2-transfiguration-cage-desk.png",
+      "kind": "low_furniture",
+      "chipset": "wizarding_world",
+      "id": "wz-ogv2-transfiguration-cage-desk",
+      "label": "wizarding_world/f280/wz-ogv2-transfiguration-cage-desk"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-wizarding/pieces/wz-ogv2-wizard-chess-marble-table.png",
+      "kind": "low_furniture",
+      "chipset": "wizarding_world",
+      "id": "wz-ogv2-wizard-chess-marble-table",
+      "label": "wizarding_world/f280/wz-ogv2-wizard-chess-marble-table"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-wizarding/pieces/wz-ogv2-monster-book-iron-lectern.png",
+      "kind": "tall_furniture",
+      "chipset": "wizarding_world",
+      "id": "wz-ogv2-monster-book-iron-lectern",
+      "label": "wizarding_world/f280/wz-ogv2-monster-book-iron-lectern"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-wizarding/pieces/wz-ogv2-house-banner-trio-tapestry.png",
+      "kind": "wall_mounted",
+      "chipset": "wizarding_world",
+      "id": "wz-ogv2-house-banner-trio-tapestry",
+      "label": "wizarding_world/f280/wz-ogv2-house-banner-trio-tapestry"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-wizarding/pieces/wz-ogv2-magic-sweets-jar-counter.png",
+      "kind": "low_furniture",
+      "chipset": "wizarding_world",
+      "id": "wz-ogv2-magic-sweets-jar-counter",
+      "label": "wizarding_world/f280/wz-ogv2-magic-sweets-jar-counter"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-wizarding/pieces/wz-ogv2-self-writing-quill-desk.png",
+      "kind": "low_furniture",
+      "chipset": "wizarding_world",
+      "id": "wz-ogv2-self-writing-quill-desk",
+      "label": "wizarding_world/f280/wz-ogv2-self-writing-quill-desk"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-wizarding/pieces/wz-ogv2-enchanted-armor-shield-niche.png",
+      "kind": "tall_furniture",
+      "chipset": "wizarding_world",
+      "id": "wz-ogv2-enchanted-armor-shield-niche",
+      "label": "wizarding_world/f280/wz-ogv2-enchanted-armor-shield-niche"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-wizarding/pieces/wz-ogv2-infirmary-curtain-recovery-bed.png",
+      "kind": "tall_furniture",
+      "chipset": "wizarding_world",
+      "id": "wz-ogv2-infirmary-curtain-recovery-bed",
+      "label": "wizarding_world/f280/wz-ogv2-infirmary-curtain-recovery-bed"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-wizarding/pieces/wz-ogv2-quidditch-golden-hoop-trio.png",
+      "kind": "structure",
+      "chipset": "wizarding_world",
+      "id": "wz-ogv2-quidditch-golden-hoop-trio",
+      "label": "wizarding_world/f280/wz-ogv2-quidditch-golden-hoop-trio"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-wizarding/pieces/wz-ogv2-courtyard-griffin-sundial.png",
+      "kind": "structure",
+      "chipset": "wizarding_world",
+      "id": "wz-ogv2-courtyard-griffin-sundial",
+      "label": "wizarding_world/f280/wz-ogv2-courtyard-griffin-sundial"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-wizarding/pieces/wz-ogv2-greenhouse-glass-planter-dome.png",
+      "kind": "structure",
+      "chipset": "wizarding_world",
+      "id": "wz-ogv2-greenhouse-glass-planter-dome",
+      "label": "wizarding_world/f280/wz-ogv2-greenhouse-glass-planter-dome"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-wizarding/pieces/wz-ogv2-floating-lantern-stone-arch.png",
+      "kind": "structure",
+      "chipset": "wizarding_world",
+      "id": "wz-ogv2-floating-lantern-stone-arch",
+      "label": "wizarding_world/f280/wz-ogv2-floating-lantern-stone-arch"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-wizarding/pieces/wz-ogv2-owl-mail-drop-pillar.png",
+      "kind": "tall_furniture",
+      "chipset": "wizarding_world",
+      "id": "wz-ogv2-owl-mail-drop-pillar",
+      "label": "wizarding_world/f280/wz-ogv2-owl-mail-drop-pillar"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-wizarding/pieces/wz-ogv2-magical-beast-feeding-pen.png",
+      "kind": "low_furniture",
+      "chipset": "wizarding_world",
+      "id": "wz-ogv2-magical-beast-feeding-pen",
+      "label": "wizarding_world/f280/wz-ogv2-magical-beast-feeding-pen"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-wizarding/pieces/wz-ogv2-broom-flight-starting-rack.png",
+      "kind": "low_furniture",
+      "chipset": "wizarding_world",
+      "id": "wz-ogv2-broom-flight-starting-rack",
+      "label": "wizarding_world/f280/wz-ogv2-broom-flight-starting-rack"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-wizarding/pieces/wz-ogv2-ancient-rune-fountain-basin.png",
+      "kind": "structure",
+      "chipset": "wizarding_world",
+      "id": "wz-ogv2-ancient-rune-fountain-basin",
+      "label": "wizarding_world/f280/wz-ogv2-ancient-rune-fountain-basin"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-pirate/pieces/pi-ogv2-gilded-mermaid-figurehead.png",
+      "kind": "tall_furniture",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-gilded-mermaid-figurehead",
+      "label": "pirate_isles/f280/pi-ogv2-gilded-mermaid-figurehead"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-pirate/pieces/pi-ogv2-shattered-galleon-prow-wreck.png",
+      "kind": "structure",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-shattered-galleon-prow-wreck",
+      "label": "pirate_isles/f280/pi-ogv2-shattered-galleon-prow-wreck"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-pirate/pieces/pi-ogv2-captain-brass-helm-binnacle.png",
+      "kind": "tall_furniture",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-captain-brass-helm-binnacle",
+      "label": "pirate_isles/f280/pi-ogv2-captain-brass-helm-binnacle"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-pirate/pieces/pi-ogv2-heavy-naval-cannon-carriage.png",
+      "kind": "low_furniture",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-heavy-naval-cannon-carriage",
+      "label": "pirate_isles/f280/pi-ogv2-heavy-naval-cannon-carriage"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-pirate/pieces/pi-ogv2-overflowing-doubloon-chest-pile.png",
+      "kind": "container",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-overflowing-doubloon-chest-pile",
+      "label": "pirate_isles/f280/pi-ogv2-overflowing-doubloon-chest-pile"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-pirate/pieces/pi-ogv2-rum-barrel-pyramid-tap.png",
+      "kind": "container",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-rum-barrel-pyramid-tap",
+      "label": "pirate_isles/f280/pi-ogv2-rum-barrel-pyramid-tap"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-pirate/pieces/pi-ogv2-shark-jaw-trophy-arch.png",
+      "kind": "structure",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-shark-jaw-trophy-arch",
+      "label": "pirate_isles/f280/pi-ogv2-shark-jaw-trophy-arch"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-pirate/pieces/pi-ogv2-barnacle-giant-anchor-chain.png",
+      "kind": "low_furniture",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-barnacle-giant-anchor-chain",
+      "label": "pirate_isles/f280/pi-ogv2-barnacle-giant-anchor-chain"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-pirate/pieces/pi-ogv2-smuggler-rowboat-supply-load.png",
+      "kind": "structure",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-smuggler-rowboat-supply-load",
+      "label": "pirate_isles/f280/pi-ogv2-smuggler-rowboat-supply-load"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-pirate/pieces/pi-ogv2-harbor-crane-cargo-net.png",
+      "kind": "structure",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-harbor-crane-cargo-net",
+      "label": "pirate_isles/f280/pi-ogv2-harbor-crane-cargo-net"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-pirate/pieces/pi-ogv2-pirate-jolly-roger-mast.png",
+      "kind": "structure",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-pirate-jolly-roger-mast",
+      "label": "pirate_isles/f280/pi-ogv2-pirate-jolly-roger-mast"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-pirate/pieces/pi-ogv2-cutlass-flintlock-armory-rack.png",
+      "kind": "tall_furniture",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-cutlass-flintlock-armory-rack",
+      "label": "pirate_isles/f280/pi-ogv2-cutlass-flintlock-armory-rack"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-pirate/pieces/pi-ogv2-tropical-macaw-perch-cage.png",
+      "kind": "tall_furniture",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-tropical-macaw-perch-cage",
+      "label": "pirate_isles/f280/pi-ogv2-tropical-macaw-perch-cage"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-pirate/pieces/pi-ogv2-kraken-tentacle-totem-stone.png",
+      "kind": "tall_furniture",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-kraken-tentacle-totem-stone",
+      "label": "pirate_isles/f280/pi-ogv2-kraken-tentacle-totem-stone"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-pirate/pieces/pi-ogv2-shipwright-tar-caulking-pot.png",
+      "kind": "low_furniture",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-shipwright-tar-caulking-pot",
+      "label": "pirate_isles/f280/pi-ogv2-shipwright-tar-caulking-pot"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-pirate/pieces/pi-ogv2-lobster-trap-buoy-stack.png",
+      "kind": "container",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-lobster-trap-buoy-stack",
+      "label": "pirate_isles/f280/pi-ogv2-lobster-trap-buoy-stack"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-pirate/pieces/pi-ogv2-captain-globe-sextant-table.png",
+      "kind": "low_furniture",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-captain-globe-sextant-table",
+      "label": "pirate_isles/f280/pi-ogv2-captain-globe-sextant-table"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-pirate/pieces/pi-ogv2-lighthouse-fresnel-beacon-brazier.png",
+      "kind": "structure",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-lighthouse-fresnel-beacon-brazier",
+      "label": "pirate_isles/f280/pi-ogv2-lighthouse-fresnel-beacon-brazier"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-pirate/pieces/pi-ogv2-driftwood-skull-lantern-post.png",
+      "kind": "tall_furniture",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-driftwood-skull-lantern-post",
+      "label": "pirate_isles/f280/pi-ogv2-driftwood-skull-lantern-post"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-pirate/pieces/pi-ogv2-beach-roast-boar-bonfire.png",
+      "kind": "low_furniture",
+      "chipset": "pirate_isles",
+      "id": "pi-ogv2-beach-roast-boar-bonfire",
+      "label": "pirate_isles/f280/pi-ogv2-beach-roast-boar-bonfire"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-gothic/pieces/gm-ogv2-pipe-organ-crimson-velvet.png",
+      "kind": "structure",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-pipe-organ-crimson-velvet",
+      "label": "gothic_manor/f280/gm-ogv2-pipe-organ-crimson-velvet"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-gothic/pieces/gm-ogv2-vampire-rose-coffin-open.png",
+      "kind": "low_furniture",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-vampire-rose-coffin-open",
+      "label": "gothic_manor/f280/gm-ogv2-vampire-rose-coffin-open"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-gothic/pieces/gm-ogv2-ancestor-cursed-portrait-pair.png",
+      "kind": "wall_mounted",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-ancestor-cursed-portrait-pair",
+      "label": "gothic_manor/f280/gm-ogv2-ancestor-cursed-portrait-pair"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-gothic/pieces/gm-ogv2-silver-candelabra-floor-tall.png",
+      "kind": "tall_furniture",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-silver-candelabra-floor-tall",
+      "label": "gothic_manor/f280/gm-ogv2-silver-candelabra-floor-tall"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-gothic/pieces/gm-ogv2-apothecary-poison-cabinet.png",
+      "kind": "tall_furniture",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-apothecary-poison-cabinet",
+      "label": "gothic_manor/f280/gm-ogv2-apothecary-poison-cabinet"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-gothic/pieces/gm-ogv2-spiderweb-spinning-wheel.png",
+      "kind": "low_furniture",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-spiderweb-spinning-wheel",
+      "label": "gothic_manor/f280/gm-ogv2-spiderweb-spinning-wheel"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-gothic/pieces/gm-ogv2-silver-vanity-cracked-mirror.png",
+      "kind": "tall_furniture",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-silver-vanity-cracked-mirror",
+      "label": "gothic_manor/f280/gm-ogv2-silver-vanity-cracked-mirror"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-gothic/pieces/gm-ogv2-crypt-ossuary-skull-niche.png",
+      "kind": "tall_furniture",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-crypt-ossuary-skull-niche",
+      "label": "gothic_manor/f280/gm-ogv2-crypt-ossuary-skull-niche"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-gothic/pieces/gm-ogv2-gothic-chess-raven-table.png",
+      "kind": "low_furniture",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-gothic-chess-raven-table",
+      "label": "gothic_manor/f280/gm-ogv2-gothic-chess-raven-table"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-gothic/pieces/gm-ogv2-crimson-brocade-throne-pair.png",
+      "kind": "low_furniture",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-crimson-brocade-throne-pair",
+      "label": "gothic_manor/f280/gm-ogv2-crimson-brocade-throne-pair"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-gothic/pieces/gm-ogv2-weeping-angel-grave-monument.png",
+      "kind": "tall_furniture",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-weeping-angel-grave-monument",
+      "label": "gothic_manor/f280/gm-ogv2-weeping-angel-grave-monument"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-gothic/pieces/gm-ogv2-black-hearse-carriage.png",
+      "kind": "structure",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-black-hearse-carriage",
+      "label": "gothic_manor/f280/gm-ogv2-black-hearse-carriage"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-gothic/pieces/gm-ogv2-wrought-iron-cemetery-arch.png",
+      "kind": "structure",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-wrought-iron-cemetery-arch",
+      "label": "gothic_manor/f280/gm-ogv2-wrought-iron-cemetery-arch"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-gothic/pieces/gm-ogv2-gargoyle-perched-plinth.png",
+      "kind": "tall_furniture",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-gargoyle-perched-plinth",
+      "label": "gothic_manor/f280/gm-ogv2-gargoyle-perched-plinth"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-gothic/pieces/gm-ogv2-blood-moon-sundial-fountain.png",
+      "kind": "structure",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-blood-moon-sundial-fountain",
+      "label": "gothic_manor/f280/gm-ogv2-blood-moon-sundial-fountain"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-gothic/pieces/gm-ogv2-raven-dead-willow-tree.png",
+      "kind": "organic",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-raven-dead-willow-tree",
+      "label": "gothic_manor/f280/gm-ogv2-raven-dead-willow-tree"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-gothic/pieces/gm-ogv2-celtic-cross-tombstone-trio.png",
+      "kind": "low_furniture",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-celtic-cross-tombstone-trio",
+      "label": "gothic_manor/f280/gm-ogv2-celtic-cross-tombstone-trio"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-gothic/pieces/gm-ogv2-iron-cage-hanging-gibbet.png",
+      "kind": "structure",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-iron-cage-hanging-gibbet",
+      "label": "gothic_manor/f280/gm-ogv2-iron-cage-hanging-gibbet"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-gothic/pieces/gm-ogv2-thorn-briar-rose-hedge.png",
+      "kind": "organic",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-thorn-briar-rose-hedge",
+      "label": "gothic_manor/f280/gm-ogv2-thorn-briar-rose-hedge"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track3-gothic/pieces/gm-ogv2-crypt-stairwell-stone-hood.png",
+      "kind": "structure",
+      "chipset": "gothic_manor",
+      "id": "gm-ogv2-crypt-stairwell-stone-hood",
+      "label": "gothic_manor/f280/gm-ogv2-crypt-stairwell-stone-hood"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-arcane-teleport-circle-cyan.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-arcane-teleport-circle-cyan",
+      "label": "beodeul_city/f280/bd-v8-dng-arcane-teleport-circle-cyan"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-crimson-summon-pentagram.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-crimson-summon-pentagram",
+      "label": "beodeul_city/f280/bd-v8-dng-crimson-summon-pentagram"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-sword-in-stone-excalibur.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-sword-in-stone-excalibur",
+      "label": "beodeul_city/f280/bd-v8-dng-sword-in-stone-excalibur"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-boss-chained-seal-monolith.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-boss-chained-seal-monolith",
+      "label": "beodeul_city/f280/bd-v8-dng-boss-chained-seal-monolith"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-dragon-treasure-gold-hoard.png",
+      "kind": "container",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-dragon-treasure-gold-hoard",
+      "label": "beodeul_city/f280/bd-v8-dng-dragon-treasure-gold-hoard"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-royal-vault-coin-chest-pile.png",
+      "kind": "container",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-royal-vault-coin-chest-pile",
+      "label": "beodeul_city/f280/bd-v8-dng-royal-vault-coin-chest-pile"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-mimic-toothed-chest-open.png",
+      "kind": "container",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-mimic-toothed-chest-open",
+      "label": "beodeul_city/f280/bd-v8-dng-mimic-toothed-chest-open"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-ornate-boss-key-chest.png",
+      "kind": "container",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-ornate-boss-key-chest",
+      "label": "beodeul_city/f280/bd-v8-dng-ornate-boss-key-chest"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-ancient-dragon-skull-fossil.png",
+      "kind": "organic",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-ancient-dragon-skull-fossil",
+      "label": "beodeul_city/f280/bd-v8-dng-ancient-dragon-skull-fossil"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-dragon-ribcage-spine-arch.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-dragon-ribcage-spine-arch",
+      "label": "beodeul_city/f280/bd-v8-dng-dragon-ribcage-spine-arch"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-mana-crystal-geode-blue.png",
+      "kind": "organic",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-mana-crystal-geode-blue",
+      "label": "beodeul_city/f280/bd-v8-dng-mana-crystal-geode-blue"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-blood-ruby-crystal-cluster.png",
+      "kind": "organic",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-blood-ruby-crystal-cluster",
+      "label": "beodeul_city/f280/bd-v8-dng-blood-ruby-crystal-cluster"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-emerald-leyline-pylon.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-emerald-leyline-pylon",
+      "label": "beodeul_city/f280/bd-v8-dng-emerald-leyline-pylon"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-save-goddess-crystal-fount.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-save-goddess-crystal-fount",
+      "label": "beodeul_city/f280/bd-v8-dng-save-goddess-crystal-fount"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-ancient-prophecy-stele.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-ancient-prophecy-stele",
+      "label": "beodeul_city/f280/bd-v8-dng-ancient-prophecy-stele"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-demon-horned-bone-throne.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-demon-horned-bone-throne",
+      "label": "beodeul_city/f280/bd-v8-dng-demon-horned-bone-throne"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-void-portal-obsidian-gate.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-void-portal-obsidian-gate",
+      "label": "beodeul_city/f280/bd-v8-dng-void-portal-obsidian-gate"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-sun-mirror-reflector-pillar.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-sun-mirror-reflector-pillar",
+      "label": "beodeul_city/f280/bd-v8-dng-sun-mirror-reflector-pillar"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-elemental-pedestal-quartet.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-elemental-pedestal-quartet",
+      "label": "beodeul_city/f280/bd-v8-dng-elemental-pedestal-quartet"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-fallen-colossus-stone-hand.png",
+      "kind": "organic",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-fallen-colossus-stone-hand",
+      "label": "beodeul_city/f280/bd-v8-dng-fallen-colossus-stone-hand"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-floor-pressure-plate-rune.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-floor-pressure-plate-rune",
+      "label": "beodeul_city/f280/bd-v8-dng-floor-pressure-plate-rune"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-retracted-floor-spike-trap.png",
+      "kind": "other",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-retracted-floor-spike-trap",
+      "label": "beodeul_city/f280/bd-v8-dng-retracted-floor-spike-trap"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-gear-lever-mechanism-box.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-gear-lever-mechanism-box",
+      "label": "beodeul_city/f280/bd-v8-dng-gear-lever-mechanism-box"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-gargoyle-flame-thrower-head.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-gargoyle-flame-thrower-head",
+      "label": "beodeul_city/f280/bd-v8-dng-gargoyle-flame-thrower-head"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-heavy-boss-skull-door.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-heavy-boss-skull-door",
+      "label": "beodeul_city/f280/bd-v8-dng-heavy-boss-skull-door"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-dwarven-mithril-gear-vault.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-dwarven-mithril-gear-vault",
+      "label": "beodeul_city/f280/bd-v8-dng-dwarven-mithril-gear-vault"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-minecart-gold-ore-full.png",
+      "kind": "container",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-minecart-gold-ore-full",
+      "label": "beodeul_city/f280/bd-v8-dng-minecart-gold-ore-full"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-minecart-explosive-barrels.png",
+      "kind": "container",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-minecart-explosive-barrels",
+      "label": "beodeul_city/f280/bd-v8-dng-minecart-explosive-barrels"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-chained-skeleton-pillar.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-chained-skeleton-pillar",
+      "label": "beodeul_city/f280/bd-v8-dng-chained-skeleton-pillar"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-iron-brazier-soul-blue.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-iron-brazier-soul-blue",
+      "label": "beodeul_city/f280/bd-v8-dng-iron-brazier-soul-blue"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-iron-brazier-hellfire-red.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-iron-brazier-hellfire-red",
+      "label": "beodeul_city/f280/bd-v8-dng-iron-brazier-hellfire-red"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-cracked-pillar-ruin-pair.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-cracked-pillar-ruin-pair",
+      "label": "beodeul_city/f280/bd-v8-dng-cracked-pillar-ruin-pair"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-frozen-crystal-hero-statue.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-frozen-crystal-hero-statue",
+      "label": "beodeul_city/f280/bd-v8-dng-frozen-crystal-hero-statue"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-sand-hourglass-switch-pillar.png",
+      "kind": "tall_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-sand-hourglass-switch-pillar",
+      "label": "beodeul_city/f280/bd-v8-dng-sand-hourglass-switch-pillar"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-poison-spore-pod-nest.png",
+      "kind": "organic",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-poison-spore-pod-nest",
+      "label": "beodeul_city/f280/bd-v8-dng-poison-spore-pod-nest"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-spider-cocoon-web-cluster.png",
+      "kind": "organic",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-spider-cocoon-web-cluster",
+      "label": "beodeul_city/f280/bd-v8-dng-spider-cocoon-web-cluster"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-stone-sarcophagus-king-gold.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-stone-sarcophagus-king-gold",
+      "label": "beodeul_city/f280/bd-v8-dng-stone-sarcophagus-king-gold"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-alchemy-abandoned-camp.png",
+      "kind": "low_furniture",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-alchemy-abandoned-camp",
+      "label": "beodeul_city/f280/bd-v8-dng-alchemy-abandoned-camp"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-obsidian-lava-anvil-forge.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-obsidian-lava-anvil-forge",
+      "label": "beodeul_city/f280/bd-v8-dng-obsidian-lava-anvil-forge"
+    },
+    {
+      "png": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-spiral-abyss-stair-well.png",
+      "kind": "structure",
+      "chipset": "beodeul_city",
+      "id": "bd-v8-dng-spiral-abyss-stair-well",
+      "label": "beodeul_city/f280/bd-v8-dng-spiral-abyss-stair-well"
+    }
+  ]
+}

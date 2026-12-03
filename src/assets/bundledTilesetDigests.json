@@ -1,7 +1,7 @@
 {
   "atlas_biome_interior": {
-    "digest": "b883bb02dd986916ea6136a9926463ab3355a8039ac5addbc060fa33cf612be4",
-    "count": 8823
+    "digest": "d41752ea1aeb25c7994f1716fd060685d364639cc7f391b882a7832a5f2abed3",
+    "count": 9304
   },
   "atlas_cartography": {
     "digest": "dd7dcdcaf2ca22403eefea37dfdb5d3d5743b15dfb4012cdeaa842e60af56d9d",
@@ -12,8 +12,8 @@
     "count": 336
   },
   "beodeul_city": {
-    "digest": "3dfdd927599fba1eaab00a492ef009db453136f9a95a8a96aa8ea03023a94ffc",
-    "count": 82304
+    "digest": "2af4dbae944754e7243a43ff6c6fcae2121ea1f1a523f98eaf597a54f476d530",
+    "count": 82944
   },
   "beodeul_door": {
     "digest": "d1e6862bfe6557d935e782e84774154eeccee78ea65fe822daacd4c34a532302",
@@ -60,8 +60,8 @@
     "count": 5599
   },
   "desert_east": {
-    "digest": "2e1941f0b69527ef7f8ac94618ccb49832bbb91f1f6fbc4c84c5a1e81b1fd365",
-    "count": 2605
+    "digest": "33a5eb835317ac2b47ed75fd33f65d46c6d4d0a9b320acf2de3f1206ffba024e",
+    "count": 2737
   },
   "emerald_monster_climate": {
     "digest": "c8ad3067e336155edf1903dddab7e0fb24e134d9f60e0abae596ba5b8db50cc4",
@@ -96,8 +96,8 @@
     "count": 3551
   },
   "gothic_manor": {
-    "digest": "a005c18a08df94ca737879dd7ef7834b177ec639ec3ac23920e345424abde15d",
-    "count": 3051
+    "digest": "2551ff0edb996458355dc4e5729968e16b56f6befbb26cfda227c5836ed9a43c",
+    "count": 3192
   },
   "hunter_gate": {
     "digest": "3de638630fe0239e7760175391b81657242dba88af744d525b1a884710f300d8",
@@ -160,8 +160,8 @@
     "count": 2100
   },
   "pirate_isles": {
-    "digest": "fdd87a73b339e0aecd16add0c88813d7494f045786b63d22d4f6bbc3cfefe3a8",
-    "count": 2335
+    "digest": "2730d60357adb66f45531b2db7acad501ab0c93ad0f873b2b93b8080531d093a",
+    "count": 2450
   },
   "prehistoric": {
     "digest": "913cc72214ee25d1d465488397d034e5528ca9287f98f4ef381b63a533949431",
@@ -204,8 +204,8 @@
     "count": 5112
   },
   "wizarding_world": {
-    "digest": "cf61652812efe2c939266cebcf026099c795d5f6a1decdec87596e82f6c6b489",
-    "count": 6203
+    "digest": "7e3e1a0ae40044661b6cee09d57842ad6343dbe86eff5a7ae4a29568e6f23acb",
+    "count": 6324
   },
   "worldmap_authoring": {
     "digest": "174bec34f6172160a1b3691a058554e201ea5a367b84a438f289f8c329eb6590",

@@ -1,0 +1,274 @@
+[
+  {
+    "id": "bd-v8-out-adventurer-ridge-tent-tan",
+    "name": "랜턴 걸린 황갈색 모험가 야영텐트",
+    "desc": "버팀줄과 나무 말뚝으로 팽팽히 친 황갈색 천막 입구에 황동 등불이 걸린 야영지",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "야영",
+      "텐트",
+      "천막",
+      "모험가",
+      "랜턴"
+    ]
+  },
+  {
+    "id": "bd-v8-out-commander-pavilion-tent",
+    "name": "금빛 깃봉 진홍 줄무늬 원정 지휘천막",
+    "desc": "금빛 깃발이 나부끼고 입구에 기사 방패를 세운 진홍과 미색 줄무늬 육각 지휘막사",
+    "w": 4,
+    "h": 3,
+    "foot_h": 2,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "지휘천막",
+      "막사",
+      "기사단",
+      "원정대",
+      "야영"
+    ]
+  },
+  {
+    "id": "bd-v8-out-campfire-tripod-stewpot",
+    "name": "모닥불 삼각대 무쇠 야영 스튜솥",
+    "desc": "돌로 두른 장작 모닥불 위 무쇠 삼각대에 걸려 보글보글 끓는 야영 스튜 가마솥",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "tags": [
+      "모닥불",
+      "삼각대",
+      "스튜솥",
+      "요리",
+      "야영"
+    ]
+  },
+  {
+    "id": "bd-v8-out-camp-log-seat-bedroll",
+    "name": "통나무 의자와 양털침낭 야영 쉼터",
+    "desc": "이끼 낀 참나무 통나무 걸상 옆에 초록 양털 침낭과 가죽 배낭, 수통을 둔 쉼터",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "tags": [
+      "통나무",
+      "침낭",
+      "배낭",
+      "야영",
+      "쉼터"
+    ]
+  },
+  {
+    "id": "bd-v8-out-field-map-folding-table",
+    "name": "양피지 지도와 망원경 야전 작전탁",
+    "desc": "단검으로 고정한 양피지 지형도와 황동 나침반, 망원경을 펼친 접이식 야전 탁자",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "tags": [
+      "작전탁",
+      "지도",
+      "망원경",
+      "나침반",
+      "야영"
+    ]
+  },
+  {
+    "id": "bd-v8-out-hunter-pelt-drying-frame",
+    "name": "짐승 모피 건조틀과 사냥활 거치대",
+    "desc": "자작나무 장대에 갈색 짐승 가죽을 끈으로 팽팽히 펴고 사냥활과 화살통을 기댄 틀",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "모피",
+      "건조틀",
+      "사냥꾼",
+      "사냥활",
+      "화살통"
+    ]
+  },
+  {
+    "id": "bd-v8-out-sacred-worldtree-sapling",
+    "name": "금빛 잎과 반딧불 성스러운 세계수 묘목",
+    "desc": "흰 나무껍질 줄기 위로 초록과 황금 잎사귀 다발이 겹치고 청록 정령빛이 감도는 묘목",
+    "w": 3,
+    "h": 4,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "organic",
+    "tags": [
+      "세계수",
+      "신목",
+      "묘목",
+      "반딧불",
+      "성소"
+    ]
+  },
+  {
+    "id": "bd-v8-out-fairy-glowing-mushroom-cluster",
+    "name": "청록 포자 빛나는 요정 거대버섯 군락",
+    "desc": "양치식물 사이로 청록과 분홍 점박이 거대 버섯들이 은은한 포자빛을 뿜는 숲 군락",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "organic",
+    "tags": [
+      "요정버섯",
+      "발광버섯",
+      "포자",
+      "숲",
+      "신비"
+    ]
+  },
+  {
+    "id": "bd-v8-out-druid-standing-stone-ring",
+    "name": "이끼 선돌 세 기둥 드루이드 환상열석",
+    "desc": "나선 대지 문양을 새긴 원형 바닥돌 둘레에 이끼 낀 거석 기둥 셋이 선 고대 열석",
+    "w": 3,
+    "h": 3,
+    "foot_h": 2,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "선돌",
+      "환상열석",
+      "드루이드",
+      "거석",
+      "고대유적"
+    ]
+  },
+  {
+    "id": "bd-v8-out-forest-honey-beehive-pair",
+    "name": "밀짚 돔 벌집 쌍과 야생화 꿀단지",
+    "desc": "나무 받침대 위 황금빛 밀짚 벌집 두 채와 토끼풀, 밀봉한 도자기 꿀단지가 놓인 양봉대",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "tags": [
+      "벌집",
+      "꿀단지",
+      "양봉",
+      "밀짚",
+      "목가"
+    ]
+  },
+  {
+    "id": "bd-v8-out-watermill-wooden-wheel",
+    "name": "물방울 튀는 참나무 수차 물레방아",
+    "desc": "돌 수로를 타고 흐르는 맑은 물줄기가 짙은 참나무 바퀴 날개에 하얀 물보라를 튀기는 수차",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "물레방아",
+      "수차",
+      "수로",
+      "참나무",
+      "시골"
+    ]
+  },
+  {
+    "id": "bd-v8-out-herb-garden-raised-bed",
+    "name": "돌담 틀 푸른 마법초와 약초 텃밭",
+    "desc": "낮은 돌담 틀의 기름진 흙이랑에 푸른 별약초와 붉은 열매풀, 모종삽이 놓인 약초밭",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "organic",
+    "tags": [
+      "약초밭",
+      "텃밭",
+      "마법초",
+      "돌담",
+      "원예"
+    ]
+  },
+  {
+    "id": "bd-v8-out-scarecrow-wizard-hat",
+    "name": "뾰족 마법모자 쓴 밀밭 허수아비",
+    "desc": "기운 남색 뾰족모자와 삼베 옷을 입고 팔 끝에 작은 새가 내려앉은 밀짚 허수아비",
+    "w": 1,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "허수아비",
+      "마법모자",
+      "밀밭",
+      "농장",
+      "목가"
+    ]
+  },
+  {
+    "id": "bd-v8-out-stone-cairn-trail-marker",
+    "name": "푸른 리본 묶은 산길 돌탑 이정표",
+    "desc": "이끼 낀 받침 위로 납작한 산돌을 차곡차곡 쌓고 푸른 천 리본을 매단 길잡이 돌탑",
+    "w": 1,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "돌탑",
+      "이정표",
+      "산길",
+      "리본",
+      "여정"
+    ]
+  },
+  {
+    "id": "bd-v8-out-hot-spring-bamboo-spout",
+    "name": "이끼 바위 김나는 온천 나무홈통",
+    "desc": "이끼 바위 틈 나무 홈통에서 김이 피어오르는 옥빛 온천수가 고이고 나무통을 둔 탕",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "tags": [
+      "온천",
+      "나무홈통",
+      "이끼바위",
+      "온천수",
+      "휴식"
+    ]
+  },
+  {
+    "id": "bd-v8-out-griffin-roost-nest-crag",
+    "name": "깃털과 알 놓인 그리핀 바위둥지",
+    "desc": "험준한 석회암 절벽 꼭대기에 나뭇가지로 엮어 황금 점박이 알과 흰 날개깃을 품은 둥지",
+    "w": 3,
+    "h": 3,
+    "foot_h": 2,
+    "mode": "prop",
+    "gate_kind": "organic",
+    "tags": [
+      "그리핀",
+      "바위둥지",
+      "절벽",
+      "깃털",
+      "알"
+    ]
+  }
+]

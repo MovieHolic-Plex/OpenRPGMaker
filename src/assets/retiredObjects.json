@@ -249,6 +249,18 @@
       "hand-interior:steam vent": {
         "reason": "Hydrogen 전수 감사 P0 (거의 비어 있는 어두운 칸에 흰 점 몇 개만 있는 증기구) → Carbon Medium(object-gen-v2) 재작화 hand-interior:ai-ogv2-steam-vent 로 대체 (2026-12-01)",
         "replacedBy": "hand-interior:ai-ogv2-steam-vent"
+      },
+      "hand-interior:telescope": {
+        "reason": "구형 5색 단순 소형 망원경 → Carbon Medium 천문 기물 증설로 은퇴 (2026-12-03)",
+        "replacedBy": "hand-interior:abi-ogv2-brass-celestial-armillary"
+      },
+      "hand-interior:round rug": {
+        "reason": "구형 4색 단조로운 원형 깔개 → Carbon Medium 연성진 원형 깔개로 대체 (2026-12-03)",
+        "replacedBy": "hand-interior:abi-ogv2-rune-chalk-study-rug"
+      },
+      "hand-interior:runner": {
+        "reason": "구형 5색 단색 긴 양탄자 → Carbon Medium 황금 테두리 궁전 양탄자로 대체 (2026-12-03)",
+        "replacedBy": "hand-interior:abi-ogv2-royal-red-gold-runner"
       }
     },
     "atlas_cartography": {
@@ -989,6 +1001,42 @@
       "bd-v7-mod-60-gilded-grand-opera-arcade": {
         "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
         "replacedBy": "building-gen"
+      },
+      "bd-prop-stall_cheese_meat": {
+        "reason": "구형 저밀도 시장 노점 → Carbon Medium 3/4 시장 노점 세트로 대체 (2026-12-03)",
+        "replacedBy": "bd-v8-out-stall-bakery-gold-awning"
+      },
+      "bd-prop-stall_jug_bottle": {
+        "reason": "구형 저밀도 병 노점 → Carbon Medium 발광 포션 노점으로 대체 (2026-12-03)",
+        "replacedBy": "bd-v8-out-stall-potions-violet-awning"
+      },
+      "bd-prop-stall_herb_flower": {
+        "reason": "구형 저밀도 약초 노점 → Carbon Medium 약초·골동품 노점으로 대체 (2026-12-03)",
+        "replacedBy": "bd-v8-out-stall-curios-teal-awning"
+      },
+      "bd-prop-stall_veg": {
+        "reason": "구형 저밀도 채소 노점 → Carbon Medium 청과물 노점으로 대체 (2026-12-03)",
+        "replacedBy": "bd-v8-out-stall-fruits-green-awning"
+      },
+      "bd-prop-lamp_double": {
+        "reason": "구형 평면 쌍등 가로등 → Carbon Medium 주철 호박유리 쌍등 가로등으로 대체 (2026-12-03)",
+        "replacedBy": "bd-v8-out-wrought-gaslight-double"
+      },
+      "bd-prop-parasol_table": {
+        "reason": "구형 평면 파라솔 탁자 → Carbon Medium 주막 야외 파라솔 세트로 대체 (2026-12-03)",
+        "replacedBy": "bd-v8-out-outdoor-tavern-picnic-set"
+      },
+      "bd-prop-table_mugs": {
+        "reason": "구형 저밀도 주막 탁자 → Carbon Medium 주막 야외 세트로 대체 (2026-12-03)",
+        "replacedBy": "bd-v8-out-outdoor-tavern-picnic-set"
+      },
+      "bd-prop-anchor_display": {
+        "reason": "구형 저밀도 닻 전시대 → Carbon Medium 부두 캡스턴·쇠닻으로 대체 (2026-12-03)",
+        "replacedBy": "bd-v8-out-harbor-capstan-anchor"
+      },
+      "bd-prop-flower_cart": {
+        "reason": "구형 저밀도 꽃 수레 → Carbon Medium 꽃장수 수레로 대체 (2026-12-03)",
+        "replacedBy": "bd-v8-out-flower-bouquet-wheelbarrow"
       }
     },
     "desert_east": {
@@ -1111,6 +1159,14 @@
       "de-ogv2-bld-qanat-waterhouse": {
         "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
         "replacedBy": "building-gen"
+      },
+      "de-tuft": {
+        "reason": "구형 5색 단조로운 풀 조각 → Carbon Medium 사막 오아시스 기물 증설로 은퇴 (2026-12-03)",
+        "replacedBy": "de-ogv2-date-harvest-wicker-crates"
+      },
+      "de-rubble": {
+        "reason": "구형 4색 잔돌 조각 → Carbon Medium 사막 기물 증설로 은퇴 (2026-12-03)",
+        "replacedBy": "de-ogv2-terracotta-olive-amphora-cluster"
       }
     },
     "emerald_monster_climate": {
@@ -1587,6 +1643,18 @@
       "gm-ogv2-wm-n-fireplace": {
         "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
         "replacedBy": "building-gen"
+      },
+      "gm-mushrooms": {
+        "reason": "구형 5색 단조로운 버섯 조각 → Carbon Medium 가시덩굴 핏빛 장미 울타리로 대체 (2026-12-03)",
+        "replacedBy": "gm-ogv2-thorn-briar-rose-hedge"
+      },
+      "gm-statue-gargoyle": {
+        "reason": "구형 소형 가고일상 → Carbon Medium 성채 가고일 석상으로 대체 (2026-12-03)",
+        "replacedBy": "gm-ogv2-gargoyle-perched-plinth"
+      },
+      "gm-coffin-open": {
+        "reason": "구형 저밀도 열린 관 → Carbon Medium 진홍 공단 뱀파이어 관으로 대체 (2026-12-03)",
+        "replacedBy": "gm-ogv2-vampire-rose-coffin-open"
       }
     },
     "joseon_baram": {
@@ -11449,6 +11517,14 @@
       "pi-f18-bld-lagoon-voodoo-stilt-hut": {
         "reason": "building-gen 다중 토폴로지 고품질 조립형 건축물 116종 도입에 따른 구형 건물 퇴역 (2026-12-03)",
         "replacedBy": "building-gen"
+      },
+      "pi-grass-tuft": {
+        "reason": "구형 4색 영문 라벨 풀 조각 → Carbon Medium 해적 군도 기물 증설로 은퇴 (2026-12-03)",
+        "replacedBy": "pi-ogv2-lobster-trap-buoy-stack"
+      },
+      "pi-rope-coil": {
+        "reason": "구형 5색 영문 라벨 밧줄 조각 → Carbon Medium 선박 수리 작업대로 대체 (2026-12-03)",
+        "replacedBy": "pi-ogv2-shipwright-tar-caulking-pot"
       }
     },
     "sky_island": {

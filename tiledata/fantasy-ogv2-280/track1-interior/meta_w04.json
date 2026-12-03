@@ -1,0 +1,426 @@
+[
+  {
+    "id": "abi-ogv2-smith-brick-forge-hood",
+    "name": "시뻘건 숯불 적벽돌 대장간 용광로",
+    "desc": "시뻘건 숯불과 달궈진 검신이 놓인 리벳 철제 후드 적벽돌 대장간 화덕",
+    "w": 3,
+    "total_h": 3,
+    "h": 1,
+    "up": 32,
+    "kind": "wall",
+    "gate_kind": "structure",
+    "category": "forge",
+    "category_ko": "대장간",
+    "use": [
+      "light"
+    ],
+    "tags": [
+      "대장간",
+      "용광로",
+      "화덕",
+      "적벽돌",
+      "숯불",
+      "제련"
+    ]
+  },
+  {
+    "id": "abi-ogv2-leather-giant-bellows",
+    "name": "황동 노즐 가죽 주름 대형 풀무",
+    "desc": "참나무 받침대 위에 올린 황동 징 장식 가죽 주름과 무쇠 노즐 대형 풀무",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "forge",
+    "category_ko": "대장간",
+    "use": [],
+    "tags": [
+      "대장간",
+      "풀무",
+      "가죽",
+      "황동",
+      "송풍기",
+      "공방"
+    ]
+  },
+  {
+    "id": "abi-ogv2-heavy-horn-anvil-stump",
+    "name": "참나무 그루터기 강철 뿔모루",
+    "desc": "굵은 참나무 그루터기에 단단히 고정된 강철 뿔모루와 망치 집게 세트",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "forge",
+    "category_ko": "대장간",
+    "use": [],
+    "tags": [
+      "대장간",
+      "모루",
+      "뿔모루",
+      "그루터기",
+      "망치",
+      "단조"
+    ]
+  },
+  {
+    "id": "abi-ogv2-stone-quenching-trough",
+    "name": "달군 검 잠긴 석조 담금질 냉각수조",
+    "desc": "차가운 물 위로 하얀 수증기가 피어오르고 달군 검이 걸친 화강암 담금질 수조",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "forge",
+    "category_ko": "대장간",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "대장간",
+      "수조",
+      "담금질",
+      "냉각수조",
+      "석조",
+      "검"
+    ]
+  },
+  {
+    "id": "abi-ogv2-pedal-grindstone-wheel",
+    "name": "발판 회전 숫돌 무기 연마기",
+    "desc": "목재 삼각틀에 둥근 사암 숫돌 바퀴와 발판 페달 물받이를 갖춘 연마기",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "forge",
+    "category_ko": "대장간",
+    "use": [],
+    "tags": [
+      "대장간",
+      "숫돌",
+      "연마기",
+      "회전숫돌",
+      "발판",
+      "공방"
+    ]
+  },
+  {
+    "id": "abi-ogv2-forged-sword-wall-rack",
+    "name": "대검과 전투도끼 무기점 벽선반",
+    "desc": "양손 대검과 은빛 세검 양날 전투도끼 전투망치를 나란히 거치한 참나무 벽선반",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "wall",
+    "gate_kind": "tall_furniture",
+    "category": "weapon",
+    "category_ko": "무기",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "무기점",
+      "벽선반",
+      "대검",
+      "전투도끼",
+      "전투망치",
+      "진열대"
+    ]
+  },
+  {
+    "id": "abi-ogv2-paladin-plate-armor-stand",
+    "name": "금테 은빛 성기사 판금갑옷 거치대",
+    "desc": "붉은 깃털 투구와 황금 십자 문양 은빛 흉갑을 세워 둔 성기사 판금갑옷 거치대",
+    "w": 1,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "weapon",
+    "category_ko": "무기",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "무기점",
+      "판금갑옷",
+      "성기사",
+      "투구",
+      "거치대",
+      "갑주"
+    ]
+  },
+  {
+    "id": "abi-ogv2-crimson-shield-spear-display",
+    "name": "문장 방패와 장창 무기고 진열대",
+    "desc": "사자와 태양 십자 문장 방패 세 점 뒤로 강철 장창을 꽂아 둔 무기고 진열대",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "wall",
+    "gate_kind": "tall_furniture",
+    "category": "weapon",
+    "category_ko": "무기",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "무기고",
+      "방패",
+      "장창",
+      "문장",
+      "진열대",
+      "무기점"
+    ]
+  },
+  {
+    "id": "abi-ogv2-ingot-coal-crate-stack",
+    "name": "미스릴과 구리 주괴 광석 보관함",
+    "desc": "푸른빛 미스릴 주괴와 구리 금괴 석탄 덩이가 가득 담긴 보강 목재 보관함",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "container",
+    "category": "forge",
+    "category_ko": "대장간",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "대장간",
+      "미스릴",
+      "주괴",
+      "광석",
+      "석탄",
+      "보관함"
+    ]
+  },
+  {
+    "id": "abi-ogv2-weapon-shop-glass-counter",
+    "name": "벨벳 명검 진열 무기상점 매대",
+    "desc": "붉은 벨벳 방석 위 보석 단검과 금장 칼집이 유리창 너머 보이는 무기점 매대",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "counter",
+    "category_ko": "카운터",
+    "use": [
+      "counter"
+    ],
+    "tags": [
+      "무기점",
+      "카운터",
+      "진열장",
+      "명검",
+      "벨벳",
+      "매대"
+    ]
+  },
+  {
+    "id": "abi-ogv2-tailor-silk-bolt-shelf",
+    "name": "비단과 벨벳 원단 재단사 선반장",
+    "desc": "진홍과 군청 비취색 비단 두루마리와 색실 실패가 칸마다 찬 재단사 선반장",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "wall",
+    "gate_kind": "tall_furniture",
+    "category": "shop",
+    "category_ko": "상점",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "재단사",
+      "포목점",
+      "비단",
+      "벨벳",
+      "원단",
+      "선반장"
+    ]
+  },
+  {
+    "id": "abi-ogv2-mage-robe-mannequin-pair",
+    "name": "금수놓이 마법로브와 망토 마네킹",
+    "desc": "별무늬 남색 마법로브와 흰 털깃 진홍 귀족 망토를 입힌 목제 마네킹 한 쌍",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "shop",
+    "category_ko": "상점",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "의상실",
+      "마네킹",
+      "마법로브",
+      "망토",
+      "재단사",
+      "상점"
+    ]
+  },
+  {
+    "id": "abi-ogv2-oak-spinning-loom-frame",
+    "name": "금실 무늬 천 짜는 참나무 베틀",
+    "desc": "팽팽한 흰 날실 위로 붉은 금실 비단과 북이 놓인 참나무 베틀과 직조 의자",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "shop",
+    "category_ko": "상점",
+    "use": [],
+    "tags": [
+      "베틀",
+      "직조기",
+      "비단",
+      "금실",
+      "참나무",
+      "포목점"
+    ]
+  },
+  {
+    "id": "abi-ogv2-general-goods-barrel-trio",
+    "name": "곡물 자루와 기름 단지 잡화 더미",
+    "desc": "황금 밀알이 보이는 삼베 곡물 자루와 유약 발린 기름 단지 밧줄 상자 더미",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "container",
+    "category": "storage",
+    "category_ko": "수납",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "잡화점",
+      "곡물자루",
+      "기름단지",
+      "밧줄",
+      "수납",
+      "화물"
+    ]
+  },
+  {
+    "id": "abi-ogv2-merchant-abacus-safe-desk",
+    "name": "나무 주판과 무쇠 금고 상인 계산대",
+    "desc": "나무 주판과 황동 양팔 저울 금화 더미 아래 리벳 무쇠 금고를 둔 상인 계산대",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "counter",
+    "category_ko": "카운터",
+    "use": [
+      "counter"
+    ],
+    "tags": [
+      "상점",
+      "계산대",
+      "주판",
+      "금고",
+      "저울",
+      "카운터"
+    ]
+  },
+  {
+    "id": "abi-ogv2-bakery-stone-dome-oven",
+    "name": "황금빛 화덕빵 굽는 아치형 돌가마",
+    "desc": "불꽃 타는 벽돌 아치 아궁이와 갓 구운 빵 나무 빵삽을 갖춘 회벽 돔 돌가마",
+    "w": 3,
+    "total_h": 3,
+    "h": 1,
+    "up": 32,
+    "kind": "wall",
+    "gate_kind": "structure",
+    "category": "kitchen",
+    "category_ko": "주방",
+    "use": [
+      "light"
+    ],
+    "tags": [
+      "빵집",
+      "돌가마",
+      "화덕",
+      "화덕빵",
+      "주방",
+      "베이커리"
+    ]
+  },
+  {
+    "id": "abi-ogv2-artisan-bread-pastry-rack",
+    "name": "바게트와 과일파이 삼단 빵 진열대",
+    "desc": "둥근 시골빵과 바게트 과일 타르트 크루아상을 가득 채운 삼단 등나무 빵 진열대",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "shop",
+    "category_ko": "상점",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "빵집",
+      "바게트",
+      "과일파이",
+      "진열대",
+      "타르트",
+      "상점"
+    ]
+  },
+  {
+    "id": "abi-ogv2-leatherworker-saddle-bench",
+    "name": "안장과 화살통 가죽공방 작업대",
+    "desc": "박음질된 말 안장과 깃털 화살통 무두질 가죽 반달칼을 올린 가죽공방 작업대",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "shop",
+    "category_ko": "상점",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "가죽공방",
+      "안장",
+      "화살통",
+      "작업대",
+      "가죽",
+      "상점"
+    ]
+  }
+]

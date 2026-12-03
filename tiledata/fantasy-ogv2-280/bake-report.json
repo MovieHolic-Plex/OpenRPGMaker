@@ -1,0 +1,74 @@
+{
+  "waiver": "owner-ogv2-fantasy280-2026-12-03",
+  "note": "3/4 관문 미통과 — 오너 면제",
+  "total_new_props": 280,
+  "retired_legacy_duplicates": 19,
+  "themes": {
+    "atlas_biome_interior": {
+      "count_before": 8823,
+      "count_after": 9304,
+      "kits_added": 90,
+      "cells_added": 481,
+      "sheet_size": [
+        768,
+        3104
+      ],
+      "room_spec_objects": 763
+    },
+    "beodeul_city": {
+      "count_before": 68014,
+      "count_after": 68673,
+      "kits_added": 110,
+      "cells_added": 659,
+      "sheet_size": [
+        2048,
+        8592
+      ],
+      "room_spec_objects": null
+    },
+    "desert_east": {
+      "count_before": 2605,
+      "count_after": 2737,
+      "kits_added": 20,
+      "cells_added": 132,
+      "sheet_size": [
+        768,
+        928
+      ],
+      "room_spec_objects": null
+    },
+    "wizarding_world": {
+      "count_before": 6203,
+      "count_after": 6324,
+      "kits_added": 20,
+      "cells_added": 121,
+      "sheet_size": [
+        768,
+        2112
+      ],
+      "room_spec_objects": 56
+    },
+    "pirate_isles": {
+      "count_before": 2335,
+      "count_after": 2450,
+      "kits_added": 20,
+      "cells_added": 115,
+      "sheet_size": [
+        768,
+        832
+      ],
+      "room_spec_objects": null
+    },
+    "gothic_manor": {
+      "count_before": 3051,
+      "count_after": 3192,
+      "kits_added": 20,
+      "cells_added": 141,
+      "sheet_size": [
+        768,
+        1072
+      ],
+      "room_spec_objects": 26
+    }
+  }
+}

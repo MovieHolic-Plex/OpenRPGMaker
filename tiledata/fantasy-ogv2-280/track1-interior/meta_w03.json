@@ -1,0 +1,416 @@
+[
+  {
+    "id": "abi-ogv2-copper-alembic-distiller",
+    "name": "나선 냉각관 구리 증류기 실험대",
+    "desc": "망치질한 구리 증류솥과 나선형 냉각관, 청록 플라스크를 갖춘 증류 실험대",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "alchemy",
+    "category_ko": "연금술",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "연금술",
+      "증류기",
+      "구리솥",
+      "실험대",
+      "플라스크"
+    ]
+  },
+  {
+    "id": "abi-ogv2-bubbling-ruby-cauldron",
+    "name": "루비빛 영약 끓는 무쇠 가마솥",
+    "desc": "달아오른 숯불 화덕 위에서 루비빛 영약 거품이 보글거리는 둥근 무쇠 가마솥",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "alchemy",
+    "category_ko": "연금술",
+    "use": [
+      "open"
+    ],
+    "tags": [
+      "연금술",
+      "가마솥",
+      "영약",
+      "무쇠솥",
+      "화덕"
+    ]
+  },
+  {
+    "id": "abi-ogv2-apothecary-herb-drawer-wall",
+    "name": "백자 약단지와 다칸 약재 서랍장",
+    "desc": "청화백자 약단지가 줄지어 놓인 상단 선반과 황동 손잡이 다칸 약재 서랍장",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "wall",
+    "gate_kind": "tall_furniture",
+    "category": "alchemy",
+    "category_ko": "연금술",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "약재장",
+      "서랍장",
+      "백자단지",
+      "연금술",
+      "약방"
+    ]
+  },
+  {
+    "id": "abi-ogv2-glowing-elixir-display-case",
+    "name": "적청금 비약병 발광 유리 진열장",
+    "desc": "붉고 푸른 황금빛 비약 유리병들이 은은하게 빛나는 마호가니 유리 진열장",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "wall",
+    "gate_kind": "tall_furniture",
+    "category": "alchemy",
+    "category_ko": "연금술",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "진열장",
+      "비약병",
+      "포션",
+      "연금술",
+      "유리장"
+    ]
+  },
+  {
+    "id": "abi-ogv2-alchemist-mortar-scale-bench",
+    "name": "옥 약절구와 황동 천칭 조제 작업대",
+    "desc": "푸른 옥 약절구와 양팔 황동 천칭, 시험관 꽂이가 놓인 약제 조제 작업대",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "alchemy",
+    "category_ko": "연금술",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "약절구",
+      "황동천칭",
+      "조제대",
+      "시험관",
+      "연금술"
+    ]
+  },
+  {
+    "id": "abi-ogv2-herb-drying-ceiling-rack",
+    "name": "라벤더와 발광버섯 약초 건조걸이",
+    "desc": "보랏빛 라벤더와 붉은 독초, 청록 발광버섯 다발을 매단 삼나무 건조걸이",
+    "w": 3,
+    "total_h": 2,
+    "h": 0,
+    "up": 32,
+    "kind": "hang",
+    "gate_kind": "wall_mounted",
+    "category": "alchemy",
+    "category_ko": "연금술",
+    "use": [],
+    "tags": [
+      "약초",
+      "건조걸이",
+      "발광버섯",
+      "라벤더",
+      "연금술"
+    ]
+  },
+  {
+    "id": "abi-ogv2-arcane-enchants-rune-table",
+    "name": "은빛 룬 각인판 마법부여 작업대",
+    "desc": "청록빛 마법진 석판과 떠오른 마력석, 은 끌이 놓인 마법부여 작업대",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "magic",
+    "category_ko": "마법",
+    "use": [
+      "read"
+    ],
+    "tags": [
+      "마법부여",
+      "룬석판",
+      "마력석",
+      "마법진",
+      "작업대"
+    ]
+  },
+  {
+    "id": "abi-ogv2-brass-celestial-armillary",
+    "name": "다중 황동 궤도 고리 대형 혼천의",
+    "desc": "조각된 석재 받침 위 황금 태양핵과 푸른 천구를 감싼 다중 황동 혼천의",
+    "w": 2,
+    "total_h": 3,
+    "h": 1,
+    "up": 32,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "magic",
+    "category_ko": "마법",
+    "use": [
+      "read"
+    ],
+    "tags": [
+      "혼천의",
+      "천구의",
+      "황동고리",
+      "마법기구",
+      "성좌"
+    ]
+  },
+  {
+    "id": "abi-ogv2-grimoire-pedestal-open",
+    "name": "보석 장정 고대 마도서 독서대",
+    "desc": "금장 경첩과 보석 장식 고대 마도서가 펼쳐진 어두운 참나무 독서대",
+    "w": 1,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "magic",
+    "category_ko": "마법",
+    "use": [
+      "read"
+    ],
+    "tags": [
+      "마도서",
+      "독서대",
+      "마법서",
+      "고서",
+      "마법"
+    ]
+  },
+  {
+    "id": "abi-ogv2-scroll-cubby-arch-shelf",
+    "name": "봉인 양피지 격자 두루마리 서가",
+    "desc": "적청금 리본으로 묶은 양피지 두루마리가 빼곡한 아치형 격자 서가",
+    "w": 3,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "wall",
+    "gate_kind": "tall_furniture",
+    "category": "library",
+    "category_ko": "서재",
+    "use": [
+      "read",
+      "search"
+    ],
+    "tags": [
+      "서가",
+      "두루마리",
+      "양피지",
+      "서재",
+      "보관장"
+    ]
+  },
+  {
+    "id": "abi-ogv2-crystal-scrying-orb-table",
+    "name": "성운 감도는 예언 수정구 벨벳 원탁",
+    "desc": "별무늬 남색 벨벳 식탁보 위 황동 발톱 받침에 놓인 예언 수정구 원탁",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "magic",
+    "category_ko": "마법",
+    "use": [
+      "read"
+    ],
+    "tags": [
+      "수정구",
+      "예언",
+      "점성술",
+      "벨벳원탁",
+      "마법"
+    ]
+  },
+  {
+    "id": "abi-ogv2-mana-battery-glass-tank",
+    "name": "청색 에테르 결정 황동 유리 수조",
+    "desc": "리벳 박힌 황동 덮개와 압력계 사이 푸른 마력 결정이 떠 있는 유리 수조",
+    "w": 2,
+    "total_h": 3,
+    "h": 1,
+    "up": 32,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "magic",
+    "category_ko": "마법",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "마력수조",
+      "에테르결정",
+      "마법공학",
+      "유리수조",
+      "마법"
+    ]
+  },
+  {
+    "id": "abi-ogv2-homunculus-specimen-shelf",
+    "name": "정령핵과 용비늘 유리 표본 선반장",
+    "desc": "빛나는 정령핵과 붉은 용비늘, 산호 표본 유리병을 진열한 이단 선반장",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "wall",
+    "gate_kind": "tall_furniture",
+    "category": "alchemy",
+    "category_ko": "연금술",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "표본장",
+      "정령핵",
+      "용비늘",
+      "유리종",
+      "연금술"
+    ]
+  },
+  {
+    "id": "abi-ogv2-star-chart-easel-board",
+    "name": "남색 별자리 성도 삼각 목재 이젤",
+    "desc": "황금 별자리 선이 그려진 남색 성도 액자와 황동 컴퍼스를 받친 목재 이젤",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "tall_furniture",
+    "category": "magic",
+    "category_ko": "마법",
+    "use": [
+      "read"
+    ],
+    "tags": [
+      "성도",
+      "별자리",
+      "이젤",
+      "점성술",
+      "마법"
+    ]
+  },
+  {
+    "id": "abi-ogv2-wizard-arched-bookcase",
+    "name": "사다리 달린 아치형 마법 대서가",
+    "desc": "다채로운 가죽 장정 마법서와 황동 이동식 사다리, 천구의가 있는 대서가",
+    "w": 3,
+    "total_h": 3,
+    "h": 1,
+    "up": 32,
+    "kind": "wall",
+    "gate_kind": "tall_furniture",
+    "category": "library",
+    "category_ko": "서재",
+    "use": [
+      "read",
+      "search"
+    ],
+    "tags": [
+      "대서가",
+      "마법서장",
+      "책장",
+      "사다리",
+      "서재"
+    ]
+  },
+  {
+    "id": "abi-ogv2-rune-chalk-study-rug",
+    "name": "금빛 기하학 연성진 원형 연구 깔개",
+    "desc": "짙은 남색과 청록 직물 위에 금빛 기하학 연성진을 수놓은 원형 연구 깔개",
+    "w": 3,
+    "total_h": 3,
+    "h": 3,
+    "up": 0,
+    "kind": "flat",
+    "gate_kind": "other",
+    "category": "rug",
+    "category_ko": "깔개",
+    "use": [
+      "walk"
+    ],
+    "tags": [
+      "깔개",
+      "양탄자",
+      "연성진",
+      "마법진",
+      "연구실"
+    ]
+  },
+  {
+    "id": "abi-ogv2-gem-cutting-loupe-desk",
+    "name": "루비와 사파이어 원석 보석세공대",
+    "desc": "황동 연마 휠과 확대경 암, 깎아낸 루비와 사파이어가 놓인 보석세공대",
+    "w": 2,
+    "total_h": 2,
+    "h": 1,
+    "up": 16,
+    "kind": "floor",
+    "gate_kind": "low_furniture",
+    "category": "alchemy",
+    "category_ko": "연금술",
+    "use": [
+      "search"
+    ],
+    "tags": [
+      "보석세공",
+      "원석",
+      "연마대",
+      "확대경",
+      "연금술"
+    ]
+  },
+  {
+    "id": "abi-ogv2-alchemical-furnace-athanor",
+    "name": "불꽃 관측창 벽돌 연금술 아타노르",
+    "desc": "주황빛 불꽃이 타오르는 아치형 화구와 구리 굴뚝을 갖춘 벽돌 연금술 화로",
+    "w": 2,
+    "total_h": 3,
+    "h": 1,
+    "up": 32,
+    "kind": "wall",
+    "gate_kind": "structure",
+    "category": "alchemy",
+    "category_ko": "연금술",
+    "use": [
+      "light"
+    ],
+    "tags": [
+      "아타노르",
+      "연금술화로",
+      "용광로",
+      "도가니",
+      "연금술"
+    ]
+  }
+]

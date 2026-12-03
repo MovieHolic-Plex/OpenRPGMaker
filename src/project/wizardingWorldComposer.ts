@@ -476,7 +476,8 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     b.placeProp("wz-v2-wall-cloister-v", W - 10, 14, ["grass", "stone"], 0);
     b.placeProp("wz-v4-nat-courtyard-hedge", cx - 8, 12, ["stone"], 0);
     b.placeProp("wz-v4-nat-courtyard-hedge", cx + 5, 12, ["stone"], 0);
-    b.placeProp("wz-v2-prop-courtyard-fountain", cx + 3, 15, ["stone"], 1);
+    b.placeProp(pal.kit("wz-ogv2-ancient-rune-fountain-basin") ? "wz-ogv2-ancient-rune-fountain-basin" : "wz-v2-prop-courtyard-fountain", cx + 3, 15, ["stone"], 1);
+    b.placeProp("wz-ogv2-courtyard-griffin-sundial", cx - 6, cy + 4, ["stone", "grass"], 1);
     b.placeProp("wz-v2-prop-magic-streetlamp", cx - 5, 15, ["stone"], 0);
     b.placeProp("wz-v2-prop-magic-streetlamp", cx + 4, cy + 3, ["stone"], 0);
     b.scatterTrees(["wz-v2-nat-forbidden-pine", "wz-v4-nat-highland-oak", "wz-v2-nat-whomping-willow"], 12);
