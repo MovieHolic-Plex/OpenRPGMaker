@@ -20780,6 +20780,9 @@
     "beodeul_wave_places",
     "steampunk_city",
     "cyberpunk_city",
+    "farm_valley",
+    "hunter_gate",
+    "occult_zombie",
     "modern_campus",
     "sf_station",
     "wasteland_ruins",
@@ -20815,7 +20818,7 @@
   "tags": {
    "div": 10,
    "optgroup": 3,
-   "option": 52,
+   "option": 55,
    "p": 3,
    "select": 1,
    "span": 4
