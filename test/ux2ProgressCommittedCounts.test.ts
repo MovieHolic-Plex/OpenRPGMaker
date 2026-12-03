@@ -13,7 +13,6 @@ vi.mock("@/editor/panels/ruleAuditPanel", () => ({ ruleAuditViolationCountCached
 vi.mock("@/editor/panels/tileToolbarMenus", () => ({ closeSidebarInspectionMenus: vi.fn(), openSidebarInspection: vi.fn() }));
 vi.mock("@/editor/panels/leftPropsPane", () => ({ createLeftPropsPane: () => ({ root: document.createElement("section"), show() {}, dispose() {} }) }));
 vi.mock("@/editor/panels/leftLinksPane", () => ({ createLeftLinksPane: () => ({ root: document.createElement("section"), show() {}, dispose() {} }) }));
-vi.mock("@/editor/panels/leftWorkshopPane", () => ({ createLeftWorkshopPane: () => ({ root: document.createElement("section"), show() {}, dispose() {} }) }));
 vi.mock("@/editor/panels/mapSidebarSection", () => ({ createMapSidebarSection: () => ({ root: document.createElement("section"), show() {}, setLead() {}, dispose() {} }) }));
 
 const event = (id: string): GameEvent => ({ id, x: 0, y: 0, trigger: { kind: "action" }, commands: [], pages: [] });

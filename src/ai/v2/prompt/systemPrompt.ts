@@ -11,7 +11,6 @@ import { STEAMPUNK_CARD } from "../place/builders/steampunk";
 import { CYBERPUNK_CARD } from "../place/builders/cyberpunk";
 import { PEOPLE_CARD } from "../place/people";
 import { EVENT_CARD } from "../story/events";
-import { DRAW_OBJECT_CARD } from "../place/drawObject";
 import { MONSTER_TOWN_CARD } from "../place/builders/monsterTown";
 import { SCENE_CARD } from "../story/scene";
 import { DRESS_CARD, TERRAIN_CARD } from "./mapEditCards";
@@ -99,7 +98,7 @@ function smallJobCards(intent: RequestIntent): string[] {
   return [...(intent.job.people ? [PEOPLE_CARD] : []), ...(events ? [EVENT_CARD] : []), PLACE_SPEC_INDEX];
 }
 
-const WORLD_CARDS: readonly string[] = [PEOPLE_CARD, EVENT_CARD, DRAW_OBJECT_CARD];
+const WORLD_CARDS: readonly string[] = [PEOPLE_CARD, EVENT_CARD];
 
 /**
  * 지식 카드 — 청사진 쓰는 법·세계·변주·요청 종류별 카드·조건 카드. 지시문(buildV2SystemPrompt)과 선언 뒤 카드(turn/declare.ts)가 같은 함수를 쓴다:

@@ -32,6 +32,7 @@ import { CAST_PORTRAIT_HARNESS } from "../cast-portrait/harness";
 import { BATTLE_BACKDROP_HARNESS } from "../battle-backdrop/harness";
 import { INTERACTIVE_PROPS_HARNESS } from "../interactive-props/harness";
 import { OBJECT_GEN_V2_HARNESS } from "../object-gen-v2/harness";
+import { BUILDING_GEN_HARNESS } from "../building-gen/harness";
 
 export const HARNESSES: readonly HarnessManifest[] = [
   MONSTER_COLLECT_SPECIES_HARNESS,
@@ -61,6 +62,7 @@ export const HARNESSES: readonly HarnessManifest[] = [
   BATTLE_BACKDROP_HARNESS,
   INTERACTIVE_PROPS_HARNESS,
   OBJECT_GEN_V2_HARNESS,
+  BUILDING_GEN_HARNESS,
 ];
 
 export function getHarness(id: string): HarnessManifest | undefined {

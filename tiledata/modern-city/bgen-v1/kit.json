@@ -1,0 +1,1353 @@
+{
+  "kitId": "modern-city-bgen-v1",
+  "title": "현대 도시(modern_city) 도심 랜드마크 조립형 중·대형(L·XL) 건축 키트 v1",
+  "summary": "Modular 3/4 metropolitan commercial & civic building kit (32 parts, 6 multi-topology L/XL landmarks)",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/building-gen/palettes/fable-city.json",
+  "tags": [
+    "modern-city",
+    "downtown",
+    "commercial",
+    "civic",
+    "modular",
+    "3/4",
+    "building-gen"
+  ],
+  "partsDir": "parts",
+  "assembledDir": "assembled",
+  "parts": [
+    {
+      "id": "mc_deck_nw",
+      "name": "루프탑 트래버틴 데크 북서",
+      "file": "mc_deck_nw.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "mc_deck_n",
+      "name": "루프탑 트래버틴 데크 북측",
+      "file": "mc_deck_n.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "mc_deck_ne",
+      "name": "루프탑 트래버틴 데크 북동",
+      "file": "mc_deck_ne.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "mc_deck_w",
+      "name": "루프탑 트래버틴 데크 서측",
+      "file": "mc_deck_w.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "mc_deck_c_a",
+      "name": "루프탑 트래버틴 상판 A",
+      "file": "mc_deck_c_a.png",
+      "role": "deck_fill",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "mc_deck_c_b",
+      "name": "루프탑 가든 조경 화단 상판 B",
+      "file": "mc_deck_c_b.png",
+      "role": "deck_fill",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "mc_deck_e",
+      "name": "루프탑 트래버틴 데크 동측",
+      "file": "mc_deck_e.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "mc_deck_sw",
+      "name": "루프탑 트래버틴 데크 남서",
+      "file": "mc_deck_sw.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "mc_deck_s",
+      "name": "루프탑 트래버틴 데크 남측 브라스 파라펫",
+      "file": "mc_deck_s.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "mc_deck_se",
+      "name": "루프탑 트래버틴 데크 남동",
+      "file": "mc_deck_se.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "mc_roof_civic_l",
+      "name": "시청·은행 청동슬레이트 우진각 좌측",
+      "file": "mc_roof_civic_l.png",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 24
+    },
+    {
+      "id": "mc_roof_civic_mA",
+      "name": "시청·은행 청동슬레이트 지붕 중앙 A",
+      "file": "mc_roof_civic_mA.png",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3
+    },
+    {
+      "id": "mc_roof_civic_mB",
+      "name": "백화점·청사 아트리움 채광 지붕 중앙 B",
+      "file": "mc_roof_civic_mB.png",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3
+    },
+    {
+      "id": "mc_roof_civic_r",
+      "name": "시청·은행 청동슬레이트 우진각 우측",
+      "file": "mc_roof_civic_r.png",
+      "role": "roof_right",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 24
+    },
+    {
+      "id": "mc_gable_valley_4w",
+      "name": "청동슬레이트 4칸 포티코 골연결",
+      "file": "mc_gable_valley_4w.png",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 2
+    },
+    {
+      "id": "mc_gable_pediment_4w",
+      "name": "신고전주의 라임스톤 4칸 박공 페디먼트",
+      "file": "mc_gable_pediment_4w.png",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2
+    },
+    {
+      "id": "mc_wall_curtain_mA",
+      "name": "도심 사파이어 커튼월 외벽 A",
+      "file": "mc_wall_curtain_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "mc_wall_curtain_mB",
+      "name": "도심 미디어·쇼윈도 커튼월 외벽 B",
+      "file": "mc_wall_curtain_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "mc_wall_stone_mA",
+      "name": "크림 트래버틴·브라스 아치 외벽 A",
+      "file": "mc_wall_stone_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "mc_wall_stone_mB",
+      "name": "크림 트래버틴 줄리엣 발코니 외벽 B",
+      "file": "mc_wall_stone_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "mc_wall_upper_r",
+      "name": "상층 우측 3/4 트래버틴 모서리 외벽",
+      "file": "mc_wall_upper_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "mc_wall_1f_mA",
+      "name": "1층 명품 쇼윈도·화강암 기단 외벽 A",
+      "file": "mc_wall_1f_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "mc_wall_1f_mB",
+      "name": "1층 화강암 석축·청동창 접지 외벽 B",
+      "file": "mc_wall_1f_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "mc_wall_1f_r",
+      "name": "1층 우측 3/4 화강암 접지 모서리 외벽",
+      "file": "mc_wall_1f_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "mc_portal_revolving_lobby",
+      "name": "백화점·호텔 6칸 골드 브라스 회전문 로비",
+      "file": "mc_portal_revolving_lobby.png",
+      "role": "canopy_portal",
+      "w": 6,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "mc_portal_civic_atrium",
+      "name": "시청·중앙은행·시네마 4칸 대포털",
+      "file": "mc_portal_civic_atrium.png",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "mc_porch_plaza_m",
+      "name": "크림 화강암·브라스 플라자 데크",
+      "file": "mc_porch_plaza_m.png",
+      "role": "porch_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "mc_col_granite_4h",
+      "name": "전경 무절단 화강암·브라스 통기둥 4칸",
+      "file": "mc_col_granite_4h.png",
+      "role": "porch_column",
+      "w": 1,
+      "h": 4,
+      "minShaftPx": 46
+    },
+    {
+      "id": "mc_stair_escalator_4w",
+      "name": "화강암·유리난간 광폭 오버바이트 대계단",
+      "file": "mc_stair_escalator_4w.png",
+      "role": "terrace_stair",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "mc_skybridge_media_2f",
+      "name": "2층 통유리 미디어 스카이브리지",
+      "file": "mc_skybridge_media_2f.png",
+      "role": "skybridge",
+      "w": 4,
+      "h": 3
+    },
+    {
+      "id": "mc_arcade_granite_4w",
+      "name": "1층 화강암 열주 아케이드 4칸",
+      "file": "mc_arcade_granite_4w.png",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "mc_crown_civic_cupola",
+      "name": "3/4 청동·라임스톤 시계 큐폴라 크라운",
+      "file": "mc_crown_civic_cupola.png",
+      "role": "crown",
+      "w": 4,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 12
+    }
+  ],
+  "compounds": [
+    {
+      "id": "mc-bgen-atrium-department-store",
+      "name": "도심 플래그십 백화점 본관",
+      "topology": "canopy_annex",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 12,
+      "door": {
+        "dx": 7,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 6,
+        "dy": 6,
+        "w": 4,
+        "h": 1
+      },
+      "labels": {
+        "ko": "중앙백화점",
+        "en": "DEPT. STORE",
+        "ja": "中央百貨店",
+        "zh": "中央百货"
+      },
+      "tags": [
+        "modern-city",
+        "department-store",
+        "commercial",
+        "atrium",
+        "rooftop-garden"
+      ],
+      "description": "2층고 골드 브라스 회전문 아트리움 로비와 무절단 화강암 드롭오프 캐노피 통기둥, 조경 화단 루프탑 가든 평옥상을 갖춘 도심 플래그십 백화점 본관",
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 16,
+          "h": 3,
+          "nw": "mc_deck_nw",
+          "n": [
+            "mc_deck_n"
+          ],
+          "ne": "mc_deck_ne",
+          "w_edge": [
+            "mc_deck_w"
+          ],
+          "center": [
+            "mc_deck_c_a",
+            "mc_deck_c_b"
+          ],
+          "e_edge": [
+            "mc_deck_e"
+          ],
+          "sw": "mc_deck_sw",
+          "s": [
+            "mc_deck_s"
+          ],
+          "se": "mc_deck_se"
+        },
+        {
+          "part": "mc_crown_civic_cupola",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 16,
+          "left": "mc_wall_stone_mA",
+          "mids": [
+            "mc_wall_curtain_mB",
+            "mc_wall_stone_mB",
+            "mc_wall_curtain_mA"
+          ],
+          "right": "mc_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "mc_wall_1f_mA",
+          "mids": [
+            "mc_wall_1f_mA"
+          ],
+          "right": "mc_wall_1f_mA"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 6,
+          "w": 5,
+          "left": "mc_wall_1f_mA",
+          "mids": [
+            "mc_wall_1f_mA"
+          ],
+          "right": "mc_wall_1f_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 4,
+          "w": 6,
+          "h": 2,
+          "nw": "mc_deck_nw",
+          "n": [
+            "mc_deck_n"
+          ],
+          "ne": "mc_deck_ne",
+          "w_edge": [
+            "mc_deck_w"
+          ],
+          "center": [
+            "mc_deck_c_a"
+          ],
+          "e_edge": [
+            "mc_deck_e"
+          ],
+          "sw": "mc_deck_sw",
+          "s": [
+            "mc_deck_s"
+          ],
+          "se": "mc_deck_se"
+        },
+        {
+          "part": "mc_portal_revolving_lobby",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "macro": "porch_span",
+          "x": 5,
+          "y": 9,
+          "w": 6,
+          "left": "mc_porch_plaza_m",
+          "mids": [
+            "mc_porch_plaza_m"
+          ],
+          "right": "mc_porch_plaza_m",
+          "stairPart": "mc_stair_escalator_4w",
+          "stairDx": 1,
+          "stairDy": 1
+        },
+        {
+          "part": "mc_col_granite_4h",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "mc_col_granite_4h",
+          "x": 10,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "mc-bgen-twin-skybridge-plaza",
+      "name": "역세권 트윈 미디어 타워",
+      "topology": "skybridge_twin",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 1,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 0,
+        "dy": 7,
+        "w": 4,
+        "h": 1
+      },
+      "labels": {
+        "ko": "미디어타워",
+        "en": "MEDIA PLAZA",
+        "ja": "メディア館",
+        "zh": "传媒双塔"
+      },
+      "passableCells": [
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "office",
+        "media-tower",
+        "skybridge",
+        "plaza"
+      ],
+      "description": "1층 보행 스트리트 광장을 관통시키고 상층 통유리 미디어 스카이브리지로 연결한 역세권 트윈 미디어 타워",
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 2,
+          "nw": "mc_deck_nw",
+          "n": [
+            "mc_deck_n"
+          ],
+          "ne": "mc_deck_ne",
+          "w_edge": [
+            "mc_deck_w"
+          ],
+          "center": [
+            "mc_deck_c_a"
+          ],
+          "e_edge": [
+            "mc_deck_e"
+          ],
+          "sw": "mc_deck_sw",
+          "s": [
+            "mc_deck_s"
+          ],
+          "se": "mc_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "left": "mc_wall_curtain_mA",
+          "mids": [
+            "mc_wall_curtain_mB",
+            "mc_wall_curtain_mA"
+          ],
+          "right": "mc_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "mc_wall_curtain_mB",
+          "mids": [
+            "mc_wall_curtain_mA",
+            "mc_wall_curtain_mB"
+          ],
+          "right": "mc_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "mc_wall_curtain_mA",
+          "mids": [
+            "mc_wall_curtain_mB",
+            "mc_wall_curtain_mA"
+          ],
+          "right": "mc_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "mc_wall_1f_mA",
+          "mids": [
+            "mc_wall_1f_mA"
+          ],
+          "right": "mc_wall_1f_r"
+        },
+        {
+          "part": "mc_portal_civic_atrium",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 1,
+          "w": 5,
+          "h": 3,
+          "nw": "mc_deck_nw",
+          "n": [
+            "mc_deck_n"
+          ],
+          "ne": "mc_deck_ne",
+          "w_edge": [
+            "mc_deck_w"
+          ],
+          "center": [
+            "mc_deck_c_a",
+            "mc_deck_c_b"
+          ],
+          "e_edge": [
+            "mc_deck_e"
+          ],
+          "sw": "mc_deck_sw",
+          "s": [
+            "mc_deck_s"
+          ],
+          "se": "mc_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 5,
+          "left": "mc_wall_curtain_mA",
+          "mids": [
+            "mc_wall_curtain_mB",
+            "mc_wall_curtain_mA"
+          ],
+          "right": "mc_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 5,
+          "left": "mc_wall_curtain_mB",
+          "mids": [
+            "mc_wall_curtain_mA",
+            "mc_wall_curtain_mB"
+          ],
+          "right": "mc_wall_upper_r"
+        },
+        {
+          "part": "mc_arcade_granite_4w",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "mc_wall_1f_r",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "mc_skybridge_media_2f",
+          "x": 5,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "mc-bgen-central-bank-arcade",
+      "name": "중앙은행·주상복합 석조 아케이드",
+      "topology": "arcade_hall",
+      "tier": "large",
+      "w": 12,
+      "h": 9,
+      "door": {
+        "dx": 5,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 5,
+        "w": 4,
+        "h": 1
+      },
+      "labels": {
+        "ko": "중앙은행",
+        "en": "CENTRAL BANK",
+        "ja": "中央銀行",
+        "zh": "中央银行"
+      },
+      "passableCells": [
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          8
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "bank",
+        "arcade",
+        "financial",
+        "granite"
+      ],
+      "description": "1층 화강암 3/4 열주 아케이드 회랑과 중앙 신고전주의 페디먼트 대포털, 상층 커튼월·청동 지붕을 결합한 중앙은행 본점",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "mc_roof_civic_l",
+          "mids": [
+            "mc_roof_civic_mA",
+            "mc_roof_civic_mB",
+            "mc_roof_civic_mA"
+          ],
+          "right": "mc_roof_civic_r"
+        },
+        {
+          "part": "mc_gable_valley_4w",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "mc_crown_civic_cupola",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "mc_gable_pediment_4w",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "mc_wall_stone_mA",
+          "mids": [
+            "mc_wall_curtain_mA",
+            "mc_wall_stone_mA"
+          ],
+          "right": "mc_wall_upper_r"
+        },
+        {
+          "part": "mc_arcade_granite_4w",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "mc_arcade_granite_4w",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "mc_portal_civic_atrium",
+          "x": 4,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "mc-bgen-metropolitan-city-hall",
+      "name": "광역시청 시민광장 청사",
+      "topology": "cruciform_portico",
+      "tier": "large",
+      "w": 13,
+      "h": 10,
+      "door": {
+        "dx": 5,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 4,
+        "w": 4,
+        "h": 1
+      },
+      "labels": {
+        "ko": "광역시청",
+        "en": "CITY HALL",
+        "ja": "広域市庁",
+        "zh": "广域市政厅"
+      },
+      "tags": [
+        "modern-city",
+        "city-hall",
+        "civic",
+        "portico",
+        "cupola"
+      ],
+      "description": "청동 시계 큐폴라와 중앙 돌출 신고전주의 포티코, 무절단 화강암 통기둥과 전면 광폭 대계단을 갖춘 광역시청 시민청사",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 13,
+          "left": "mc_roof_civic_l",
+          "mids": [
+            "mc_roof_civic_mA",
+            "mc_roof_civic_mB",
+            "mc_roof_civic_mA"
+          ],
+          "right": "mc_roof_civic_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 13,
+          "left": "mc_wall_curtain_mA",
+          "mids": [
+            "mc_wall_curtain_mA",
+            "mc_wall_stone_mA"
+          ],
+          "right": "mc_wall_upper_r"
+        },
+        {
+          "part": "mc_arcade_granite_4w",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 5,
+          "left": "mc_wall_1f_mB",
+          "mids": [
+            "mc_wall_1f_mB"
+          ],
+          "right": "mc_wall_1f_r"
+        },
+        {
+          "part": "mc_gable_valley_4w",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "mc_crown_civic_cupola",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "part": "mc_gable_pediment_4w",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "part": "mc_portal_civic_atrium",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "macro": "porch_span",
+          "x": 4,
+          "y": 7,
+          "w": 4,
+          "left": "mc_porch_plaza_m",
+          "mids": [
+            "mc_porch_plaza_m"
+          ],
+          "right": "mc_porch_plaza_m",
+          "stairPart": "mc_stair_escalator_4w",
+          "stairDx": 0,
+          "stairDy": 1
+        },
+        {
+          "part": "mc_col_granite_4h",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "mc_col_granite_4h",
+          "x": 7,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "mc-bgen-terrace-culture-complex",
+      "name": "도심 테라스 복합문화센터·시네마",
+      "topology": "terrace_acropolis",
+      "tier": "large",
+      "w": 13,
+      "h": 11,
+      "door": {
+        "dx": 5,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 4,
+        "w": 4,
+        "h": 1
+      },
+      "labels": {
+        "ko": "문화시네마",
+        "en": "ARTS CINEMA",
+        "ja": "文化シネマ",
+        "zh": "文化影城"
+      },
+      "tags": [
+        "modern-city",
+        "cinema",
+        "culture-center",
+        "terrace",
+        "escalator"
+      ],
+      "description": "계단식 루프탑 가든 테라스 데크와 전면 중앙 야외 에스컬레이터·대계단으로 오르는 도심 복합문화센터·아트시네마",
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 1,
+          "y": 0,
+          "w": 11,
+          "h": 3,
+          "nw": "mc_deck_nw",
+          "n": [
+            "mc_deck_n"
+          ],
+          "ne": "mc_deck_ne",
+          "w_edge": [
+            "mc_deck_w"
+          ],
+          "center": [
+            "mc_deck_c_a",
+            "mc_deck_c_b"
+          ],
+          "e_edge": [
+            "mc_deck_e"
+          ],
+          "sw": "mc_deck_sw",
+          "s": [
+            "mc_deck_s"
+          ],
+          "se": "mc_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 3,
+          "w": 11,
+          "left": "mc_wall_curtain_mB",
+          "mids": [
+            "mc_wall_curtain_mA",
+            "mc_wall_curtain_mB"
+          ],
+          "right": "mc_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 11,
+          "left": "mc_wall_1f_mA",
+          "mids": [
+            "mc_wall_1f_mA"
+          ],
+          "right": "mc_wall_1f_r"
+        },
+        {
+          "part": "mc_portal_civic_atrium",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "macro": "porch_span",
+          "x": 3,
+          "y": 7,
+          "w": 6,
+          "left": "mc_porch_plaza_m",
+          "mids": [
+            "mc_porch_plaza_m"
+          ],
+          "right": "mc_porch_plaza_m",
+          "stairPart": "mc_stair_escalator_4w",
+          "stairDx": 1,
+          "stairDy": 1
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "h": 3,
+          "nw": "mc_deck_nw",
+          "n": [
+            "mc_deck_n"
+          ],
+          "ne": "mc_deck_ne",
+          "w_edge": [
+            "mc_deck_w"
+          ],
+          "center": [
+            "mc_deck_c_a",
+            "mc_deck_c_b"
+          ],
+          "e_edge": [
+            "mc_deck_e"
+          ],
+          "sw": "mc_deck_sw",
+          "s": [
+            "mc_deck_s"
+          ],
+          "se": "mc_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "left": "mc_wall_1f_mA",
+          "mids": [
+            "mc_wall_1f_mA"
+          ],
+          "right": "mc_wall_1f_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 6,
+          "w": 4,
+          "h": 3,
+          "nw": "mc_deck_nw",
+          "n": [
+            "mc_deck_n"
+          ],
+          "ne": "mc_deck_ne",
+          "w_edge": [
+            "mc_deck_w"
+          ],
+          "center": [
+            "mc_deck_c_a",
+            "mc_deck_c_b"
+          ],
+          "e_edge": [
+            "mc_deck_e"
+          ],
+          "sw": "mc_deck_sw",
+          "s": [
+            "mc_deck_s"
+          ],
+          "se": "mc_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 9,
+          "w": 4,
+          "left": "mc_wall_1f_mA",
+          "mids": [
+            "mc_wall_1f_mA"
+          ],
+          "right": "mc_wall_1f_r"
+        }
+      ]
+    },
+    {
+      "id": "mc-bgen-grand-hotel-courtyard",
+      "name": "5성급 그랜드 호텔 중정 플라자",
+      "topology": "courtyard_u",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 6,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 3,
+        "w": 4,
+        "h": 1
+      },
+      "labels": {
+        "ko": "그랜드호텔",
+        "en": "GRAND HOTEL",
+        "ja": "グランド館",
+        "zh": "皇家大酒店"
+      },
+      "passableCells": [
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "tags": [
+        "modern-city",
+        "hotel",
+        "luxury",
+        "courtyard",
+        "plaza"
+      ],
+      "description": "ㄷ자 차량 회차로 중정과 발레파킹 플라자, 골드 브라스 회전문 아트리움과 루프탑 가든 줄리엣 발코니 스위트동을 갖춘 5성급 그랜드 호텔",
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 14,
+          "h": 2,
+          "nw": "mc_deck_nw",
+          "n": [
+            "mc_deck_n"
+          ],
+          "ne": "mc_deck_ne",
+          "w_edge": [
+            "mc_deck_w"
+          ],
+          "center": [
+            "mc_deck_c_a",
+            "mc_deck_c_b"
+          ],
+          "e_edge": [
+            "mc_deck_e"
+          ],
+          "sw": "mc_deck_sw",
+          "s": [
+            "mc_deck_s"
+          ],
+          "se": "mc_deck_se"
+        },
+        {
+          "part": "mc_crown_civic_cupola",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 14,
+          "left": "mc_wall_stone_mA",
+          "mids": [
+            "mc_wall_stone_mB",
+            "mc_wall_stone_mA"
+          ],
+          "right": "mc_wall_upper_r"
+        },
+        {
+          "part": "mc_portal_revolving_lobby",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "macro": "porch_span",
+          "x": 4,
+          "y": 6,
+          "w": 6,
+          "left": "mc_porch_plaza_m",
+          "mids": [
+            "mc_porch_plaza_m"
+          ],
+          "right": "mc_porch_plaza_m"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "h": 3,
+          "nw": "mc_deck_nw",
+          "n": [
+            "mc_deck_n"
+          ],
+          "ne": "mc_deck_ne",
+          "w_edge": [
+            "mc_deck_w"
+          ],
+          "center": [
+            "mc_deck_c_a",
+            "mc_deck_c_b"
+          ],
+          "e_edge": [
+            "mc_deck_e"
+          ],
+          "sw": "mc_deck_sw",
+          "s": [
+            "mc_deck_s"
+          ],
+          "se": "mc_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "mc_wall_stone_mB",
+          "mids": [
+            "mc_wall_stone_mA"
+          ],
+          "right": "mc_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "mc_wall_1f_mA",
+          "mids": [
+            "mc_wall_1f_mA"
+          ],
+          "right": "mc_wall_1f_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 10,
+          "y": 3,
+          "w": 4,
+          "h": 3,
+          "nw": "mc_deck_nw",
+          "n": [
+            "mc_deck_n"
+          ],
+          "ne": "mc_deck_ne",
+          "w_edge": [
+            "mc_deck_w"
+          ],
+          "center": [
+            "mc_deck_c_a",
+            "mc_deck_c_b"
+          ],
+          "e_edge": [
+            "mc_deck_e"
+          ],
+          "sw": "mc_deck_sw",
+          "s": [
+            "mc_deck_s"
+          ],
+          "se": "mc_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 6,
+          "w": 4,
+          "left": "mc_wall_stone_mA",
+          "mids": [
+            "mc_wall_stone_mB"
+          ],
+          "right": "mc_wall_upper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 4,
+          "left": "mc_wall_1f_mA",
+          "mids": [
+            "mc_wall_1f_mA"
+          ],
+          "right": "mc_wall_1f_r"
+        }
+      ]
+    }
+  ]
+}

@@ -82,10 +82,6 @@ This repository uses a project-local OpenWiki layer so coding agents can underst
   → 기존 `scripts/content/lib/joseon/` 도구를 한 입구로 묶은 것이다. 그림은 코드 도트만(생성 이미지·생성 캐릭터 금지, Actor1 사용), 바람의나라 스크린샷 커밋 금지, 판정은 해시에 묶이니 손으로 고치지 말 것.
 - **무림(중국 무협) 칩셋 murim_wuxia 의 바닥·벽·지붕·객잔 가구·도장 기물·산문 같은 조각 후보를 그리거나 사람에게 고르게 할 때** → `murim-chipset` · 시드 `harness-data/murim-chipset/seed.json`(묶음 style·frame·inn·dojo·outdoor, 잠긴 팔레트 `palette.json`) · `npm run harness -- murim-chipset validate|palette|list|draw|gate|sheet|pick|reject|status` · 문서 `openwiki/harnesses/murim-chipset.md`. 행 문자열 격자 코드 손 도트만(생성 이미지·사람 그리기 금지, 비교는 Actor1). 화풍은 **컨셉 줄**(A 밝은 문파 주 줄 · B 강남 무관)마다 따로 간다 — style-r1 뒤 판은 줄마다 후보(A1 A2 B1 B2)를 그 줄 style-r1 조각과 같은 색·결·윤곽으로 그린다. 관문 통과는 합격이 아니다. **감독·에이전트는 고르지 않는다** — 시트 `~/claude-viz/murim-<판>.html` 에서 사람이 고른 후보만 그림 해시에 묶어 (항목, 줄)마다 기록하고, 번들에는 굽지 않는다.
 
-- **지금 맵 칩셋에 없는 물건을 공방에서 그려 그 칩셋에 넣을 때(조수 「없는 타일」 카드의 「직접 그려 줘」, 손 도트 실내 밖 16px 맵)**
-  → `map-objects` · 문서 `openwiki/harnesses/map-objects.md` · 에디터 왼쪽 막대 「공방」 → 「맵 기물」.
-  → 팔레트는 그 칩셋에서 뽑아 정의에 넣고, 사람이 고른 것만 굽는다. 번들 칩셋의 공방 칸은 `ensureBundledTilesets` 가 떼었다 다시 붙인다.
-
 - **시대별 상호작용 오브젝트(상자·옷장·서랍·항아리·파괴·던전 기믹·현대·조선·SF·무림·스팀펑크 100종)의 멀티프레임 PNG 스트립을 제작·검사·굽기할 때**
   → `interactive-props` · 시드 `harness-data/interactive-props/seed.json` · `npm run harness -- interactive-props validate|list|gate|sheet|pick|build|status` · 문서 `openwiki/harnesses/interactive-props.md`.
   → 코드 화소 자르기(`openStatePixels`) 대신 4~5프레임 가로 PNG 스트립과 `src/assets/interactivePropsCatalog.json` 으로 `fx:prop:<id>` / `interaction.propId` 를 구동한다. 기계 관문 통과 + 해시에 묶인 승인(`pick`)만 `build` 로 굽는다.
@@ -121,10 +117,15 @@ This repository uses a project-local OpenWiki layer so coding agents can underst
   → `interview-scene-bank` · 시드 `harness-data/interview-scene-bank/seed.json` · 문서 `openwiki/harnesses/interview-scene-bank.md`
   → 1,457개 선택 조합을 계획하고, 원본 도트 규격과 해시에 묶인 실제 그림 검수를 모두 통과한 배경만 배포한다.
 
-- **16px 격자 3/4 오브젝트·실내 가구·상점/시설 기물·차량을 Carbon Medium(`gemini-4-carbon`, `medium`) 1-Pass 배치로 대량 제작·재작화하거나 `oprn-store-pack/1`로 묶을 때**
+- **16px 격자 3/4 오브젝트·실내 가구·상점/시설 기물·차량 및 `S`·`M`(`≤8×8`) 중소형 건물을 Carbon Medium(`gemini-4-carbon`, `medium`) 1-Pass 배치로 대량 제작·재작화하거나 `oprn-store-pack/1`로 묶을 때**
   → `object-gen-v2` (비공개 서브레포 `MovieHolic-Plex/object-gen-v2` ↔ 모노레포 사본 `harness/object-gen-v2/`, 동기화 `npm run object-gen-v2:sync -- status|export|import`, 버전 고정 `tiledata/gen-kits.lock.json`)
   → 시드 `harness-data/object-gen-v2/seed.json` · `npm run harness -- object-gen-v2 status|init-batch|verify|sheet|pack|test|sync` · 문서 `openwiki/harnesses/object-gen-v2.md` · 스킬 `assistant-skills/object-gen-v2/SKILL.md`
   → 권장 LLM은 `gemini-4-carbon` (`thought_level: medium`) 전용이며, 모든 출력은 잠금 팔레트(`fable-city.json` `pv=0`)·이진 알파(`av=0`)·순흑 금지(`#000000` 0px) 기계 검증(`verify`)과 4배율 시트(`sheet`)를 통과해야 한다. 번들 시트·스토어 출구에는 `object-gate` 규칙이 그대로 적용된다.
+
+- **다양한 스타일·월드의 중·대형(`M`·`L`·`XL`) 고품질 건물을 조립형 건축 부품 타일셋과 다중 시공 토폴로지(중정·구름다리·비대칭탑·돌출포치·축대계단·캐노피·아케이드·회랑)로 제작·검증·번들 굽기 및 구형 건물 퇴역을 수행할 때**
+  → `building-gen` (서브레포 사본 `harness/building-gen/`, 동기화 `npm run building-gen:sync -- status|export|import`)
+  → 시드 `harness-data/building-gen/seed.json` · `npm run harness -- building-gen status|topologies|init-kit|verify|assemble|sheet|pack|bake|ledger|test|sync` · 문서 `openwiki/harnesses/building-gen.md` · 스킬 `assistant-skills/building-gen/SKILL.md`
+  → 소형 부품 관문(`P1~P10`: 잠금 팔레트·무먹테 재질 명암·16px/사선 이음·박공 골 `^`·2층고 대형 포털·개방 통로·3/4 투영·접지 기단·윗구멍 굴뚝·통기둥 무결성) + 단지 조립 관문(`C1~C6`: 체급·비상자·문접근·토폴로지 다양성·기둥 상하단 직결·계단 오버바이트 연속성)을 통과한 뒤 Track 1(`oprn-store-pack/1`)과 Track 2(`bake`: 번들 칩셋 굽기 + 미참조 구형 건물 퇴역, `pin_diffs == 0`)로 배포한다(구형 에디터 '공방' 경로는 폐기됨). 번들·스토어 출구에는 `object-gate` 규칙이 그대로 적용된다.
 
 ## 코딩 에이전트의 에셋 스토어 제출 (hard rule, 2026-10-20)
 

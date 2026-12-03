@@ -366,7 +366,6 @@ describe("스토어와 공유하는 타일셋·업로드 자산 항목을 얼린
 
     const scripted: Record<string, unknown> = {
       edit_place: { patch: { mapId, set: { name: "시장 마을", size: "medium", floors: 1, features: ["plaza", "market stalls"] }, addAnchors: [{ zone: "광장", what: "우물", near: at }], variant: 1, dressing: 1 } },
-      draw_object: { object: { what: "시장 노점", mapId, at } },
       place_object: { mapId, objectId, at },
       dress_room: { mapId, at, purpose: "잡화점" },
       move_object: { mapId, edits: [{ at, to: { x: at.x + 1, y: at.y } }] },
@@ -390,7 +389,7 @@ describe("스토어와 공유하는 타일셋·업로드 자산 항목을 얼린
     expect(hits).toEqual([]);
     expect(watch.seen).toEqual([]);
     // 덫이 헛돌지 않는다: 장소가 섰고, 짓기·고치기·물건 동사가 다 불렸다.
-    for (const name of ["edit_place", "draw_object", "place_object", "dress_room", "move_object", "add_people", "add_event", "add_scene", "write_blueprint"]) expect(said.has(name), name).toBe(true);
+    for (const name of ["edit_place", "place_object", "dress_room", "move_object", "add_people", "add_event", "add_scene", "write_blueprint"]) expect(said.has(name), name).toBe(true);
     expect(called).toBeGreaterThanOrEqual(15);
     expectStoreEntriesUntouched();
   });

@@ -17,7 +17,7 @@ export const V2_CORE_PROMPT = [
   "Reply to the user in the user's language (Korean for a Korean request). Keep Korean names, dialogue and place words as the user wrote them.",
   "Loop (todo list — the runner enforces it):",
   TODO_LOOP_LINE,
-  "2) Build the in-progress item with a verb (make_place, edit_place, add_people, add_event, draw_object…), then todo done right away — done runs the machine check and will not close on ✗. Do not end the reply after calling only todo.",
+  "2) Build the in-progress item with a verb (make_place, edit_place, add_people, add_event, place_object…), then todo done right away — done runs the machine check and will not close on ✗. Do not end the reply after calling only todo.",
   "3) If you cannot do it, close it with todo block (one-line reason) and move on. If a tool rejects, first try the other verb the rejection names. The runner closes an item as blocked after 3 failures, or when the same failure comes back twice in a row — so change the call, do not repeat it.",
   "4) If you stop with open items, the runner sends you back with «remaining items · do now». Findings from function checks, the critic and the screen check come back appended to the list (with source) — fix them the same way or block them.",
   "5) Report in 3–6 lines: what you built (map names) and what you could not. The runner attaches a machine-check table — if you claim «done» for a ✗ check, the table corrects you.",
@@ -26,7 +26,7 @@ export const V2_CORE_PROMPT = [
   "- Priority when instructions disagree: the user's own words > the confirmed game plan > project data > policy lines > genre tips and skills > examples. Examples in tool text show the shape of a value, never a value to copy.",
   "- Never invent cell coordinates, tile numbers or plan strings — except where a verb asks you to design the cells yourself: an interior's spec.layout (you write every wall, door and piece position; code lays it exactly and checks it), review_layout patches, a village's hints.layout and a dungeon's rooms[].at. Elsewhere name spots with words (entrance, square, in front of the counter…); a tool that needs x,y or a rect gets only cells a tool or the critic gave you.",
   "- To change a map that already exists, use edit_place(mapId=that map), not make_place. Never make_place the same place twice. Several floors go in one call via floors/zones.floor.",
-  "- Report what you could not build for lack of art or parts (missingArt). Do not quietly swap in a similar object. For an object the chipset lacks, use draw_object (a drawing card — the auto pick installs a candidate that passed review without waiting for the user, then a follow-up «[공방에서 그려 넣음] … object id …» arrives; place it with place_object. If «[공방에서 못 그림]» arrives instead, place the nearest existing object and report it; do not draw it again). Do not ask the user to pick.",
+  "- Report what you could not build for lack of art or parts (missingArt). Do not quietly swap in a similar object without noting it. For an object the chipset lacks, check store_search / ask_missing_tiles, or place the nearest existing object and report it clearly.",
   "- Ask (ask_user) only at a real fork. Otherwise decide sensibly, build, and say «I decided this» in the report.",
 ].join("\n");
 
@@ -61,6 +61,6 @@ export const V2_DIRECT_CORE_PROMPT = [
   "- Never invent cell coordinates, tile numbers or plan strings — except where a verb asks you to design the cells yourself: an interior's spec.layout (you write every wall, door and piece position; code lays it exactly and checks it), review_layout patches, a village's hints.layout and a dungeon's rooms[].at. Elsewhere name spots with words (entrance, square, in front of the counter…); a tool that needs x,y or a rect gets only cells a tool or the critic gave you.",
   "- To change a map that already exists, use edit_place(mapId=that map) or targeted map/event tools, not make_place. Never make_place the same place twice. Several floors go in one call via floors/zones.floor.",
   "- Houses & enterable buildings: unless exterior-only, pair an outdoor house/building with an interior map and link create_transfer_pair to its returned entrance door cell (never a roof corner or bare floor beside the door).",
-  "- Report what you could not build for lack of art or parts (missingArt). Do not quietly swap in a similar object. For an object the chipset lacks, use draw_object; do not ask the user to pick.",
+  "- Report what you could not build for lack of art or parts (missingArt). Do not quietly swap in a similar object without noting it. For an object the chipset lacks, check store_search / ask_missing_tiles or use the nearest existing object and report it.",
   "- Ask (ask_user) only at a real fork. Otherwise decide sensibly, build, and say «I decided this» in the report.",
 ].join("\n");

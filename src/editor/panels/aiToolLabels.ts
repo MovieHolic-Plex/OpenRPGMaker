@@ -56,7 +56,6 @@ export const TOOL_LABELS: Readonly<Record<string, ToolLabelEntry>> = {
   create_map: build("새 맵", "map"),
   ask_tileset_change: inspect("타일 느낌 바꿀지 묻기", "grid"),
   ask_missing_tiles: inspect("없는 타일 묻기", "grid"),
-  generate_missing_object: inspect("없는 기물 그리기 요청", "box"),
   store_search: inspect("스토어 찾기"),
   store_find_music: inspect("스토어 음악 찾기"),
   store_find_sound: inspect("스토어 효과음 찾기"),
@@ -620,8 +619,7 @@ export const TOOL_LABELS: Readonly<Record<string, ToolLabelEntry>> = {
   set_objective: system("현재 목표 걸기", "flag"),
   seal_locked_room: build("잠긴 방 막기", "door"),
   generate_art: build("타이틀·엔딩 그림 그리기", "brush"),
-  draw_object: build("없는 물건 그리기", "brush"),
-  place_object: build("그린 물건 놓기", "box"),
+  place_object: build("물건 놓기", "box"),
   dress_room: build("방 채우기", "box"),
   move_object: build("가구 옮기기", "box"),
   // ── 팀 실행(팀장·일꼾) — 첫 MVP 가 팀으로 돈 뒤(2026-11-24) 작업 스트림에 이 이름들이 영문으로 떴다. ──
