@@ -371,6 +371,76 @@
       "piecesDir": "tiledata/occult-zombie/ogv2-f180/pieces",
       "packDir": "tiledata/occult-zombie/ogv2-f180/dist-pack",
       "count": 140
+    },
+    {
+      "id": "fantasy-280-t1-interior",
+      "spec": "tiledata/fantasy-ogv2-280/track1-interior/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-280/track1-interior/pieces",
+      "packDir": "tiledata/fantasy-ogv2-280/track1-interior/dist-pack",
+      "count": 90
+    },
+    {
+      "id": "fantasy-280-t2-beodeul-outdoor",
+      "spec": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces",
+      "packDir": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/dist-pack",
+      "count": 70
+    },
+    {
+      "id": "fantasy-280-t3-desert",
+      "spec": "tiledata/fantasy-ogv2-280/track3-desert/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-280/track3-desert/pieces",
+      "packDir": "tiledata/fantasy-ogv2-280/track3-desert/dist-pack",
+      "count": 20
+    },
+    {
+      "id": "fantasy-280-t3-wizarding",
+      "spec": "tiledata/fantasy-ogv2-280/track3-wizarding/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-280/track3-wizarding/pieces",
+      "packDir": "tiledata/fantasy-ogv2-280/track3-wizarding/dist-pack",
+      "count": 20
+    },
+    {
+      "id": "fantasy-280-t3-pirate",
+      "spec": "tiledata/fantasy-ogv2-280/track3-pirate/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-280/track3-pirate/pieces",
+      "packDir": "tiledata/fantasy-ogv2-280/track3-pirate/dist-pack",
+      "count": 20
+    },
+    {
+      "id": "fantasy-280-t3-gothic",
+      "spec": "tiledata/fantasy-ogv2-280/track3-gothic/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-280/track3-gothic/pieces",
+      "packDir": "tiledata/fantasy-ogv2-280/track3-gothic/dist-pack",
+      "count": 20
+    },
+    {
+      "id": "fantasy-280-t4-dungeon",
+      "spec": "tiledata/fantasy-ogv2-280/track4-dungeon/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces",
+      "packDir": "tiledata/fantasy-ogv2-280/track4-dungeon/dist-pack",
+      "count": 40
+    },
+    {
+      "id": "fantasy-340-t5-snow",
+      "spec": "tiledata/fantasy-ogv2-280/track5-snow/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-280/track5-snow/pieces",
+      "packDir": "tiledata/fantasy-ogv2-280/track5-snow/dist-pack",
+      "count": 20
+    },
+    {
+      "id": "fantasy-340-t6-sky",
+      "spec": "tiledata/fantasy-ogv2-280/track6-sky/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-280/track6-sky/pieces",
+      "packDir": "tiledata/fantasy-ogv2-280/track6-sky/dist-pack",
+      "count": 20
+    },
+    {
+      "id": "fantasy-340-t7-prehistoric",
+      "spec": "tiledata/fantasy-ogv2-280/track7-prehistoric/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces",
+      "packDir": "tiledata/fantasy-ogv2-280/track7-prehistoric/dist-pack",
+      "count": 20
     }
   ]
 }

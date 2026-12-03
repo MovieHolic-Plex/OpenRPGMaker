@@ -1,0 +1,675 @@
+{
+  "packId": "fantasy-280-t3-pirate",
+  "title": "해적 군도 난파선·갑판·항구·보물동굴 기물 20종",
+  "summary": "Carbon Medium 1-Pass 3/4 해적 군도 난파선·갑판·항구·보물동굴 기물 20종 (20종, pirate-isles.json)",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/pirate-isles.json",
+  "piecesDir": "pieces",
+  "items": [
+    {
+      "id": "pi-ogv2-gilded-mermaid-figurehead",
+      "name": "산호초 암초 황금 인어 범선 선수상",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "pirate_isles",
+        "object-gen-v2",
+        "해적",
+        "선수상",
+        "인어",
+        "산호초",
+        "조각상"
+      ],
+      "words": [
+        "산호초 암초 황금 인어 범선 선수상",
+        "pi-ogv2-gilded-mermaid-figurehead"
+      ],
+      "description": "산호 석회암 암초 받침 위에 청록 비늘 꼬리와 물보라를 두른 황금 인어 선수상",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-ogv2-shattered-galleon-prow-wreck",
+      "name": "부러진 돛대 해변 좌초 갤리온 뱃머리",
+      "type": "prop",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "pirate_isles",
+        "object-gen-v2",
+        "해적",
+        "난파선",
+        "갤리온",
+        "뱃머리",
+        "해변"
+      ],
+      "words": [
+        "부러진 돛대 해변 좌초 갤리온 뱃머리",
+        "pi-ogv2-shattered-galleon-prow-wreck"
+      ],
+      "description": "모래톱에 반쯤 파묻힌 채 찢어진 진홍 돛천과 해초가 엉킨 난파 갤리온 뱃머리",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-ogv2-captain-brass-helm-binnacle",
+      "name": "황동 나침반과 큰 조타륜 갑판 조타대",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "pirate_isles",
+        "object-gen-v2",
+        "해적",
+        "조타륜",
+        "나침반",
+        "갑판",
+        "항해기구"
+      ],
+      "words": [
+        "황동 나침반과 큰 조타륜 갑판 조타대",
+        "pi-ogv2-captain-brass-helm-binnacle"
+      ],
+      "description": "여덟 살 티크 조타륜과 반짝이는 황동 나침반 덮개 기둥을 갖춘 함선 조타대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-ogv2-heavy-naval-cannon-carriage",
+      "name": "붉은 포차 바퀴와 포탄 해적 함포",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "pirate_isles",
+        "object-gen-v2",
+        "해적",
+        "함포",
+        "대포",
+        "포탄",
+        "갑판"
+      ],
+      "words": [
+        "붉은 포차 바퀴와 포탄 해적 함포",
+        "pi-ogv2-heavy-naval-cannon-carriage"
+      ],
+      "description": "진홍색 계단형 목재 포차에 얹힌 주철 함포와 완충 밧줄, 포탄 더미",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-ogv2-overflowing-doubloon-chest-pile",
+      "name": "금화와 루비 왕관 쏟아진 해적 보물산",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "pirate_isles",
+        "object-gen-v2",
+        "해적",
+        "보물상자",
+        "금화",
+        "왕관",
+        "전리품"
+      ],
+      "words": [
+        "금화와 루비 왕관 쏟아진 해적 보물산",
+        "pi-ogv2-overflowing-doubloon-chest-pile"
+      ],
+      "description": "쏟아진 황금 금화 더미 위로 열린 철제 보물상자와 루비 목걸이, 황금 왕관",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-ogv2-rum-barrel-pyramid-tap",
+      "name": "해골 문양 럼주 오크통 피라미드",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "pirate_isles",
+        "object-gen-v2",
+        "해적",
+        "럼주",
+        "오크통",
+        "선술집",
+        "부두"
+      ],
+      "words": [
+        "해골 문양 럼주 오크통 피라미드",
+        "pi-ogv2-rum-barrel-pyramid-tap"
+      ],
+      "description": "받침목 위에 다섯 단으로 쌓은 해골 문양 럼주 오크통과 황동 꼭지, 주석 잔",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-ogv2-shark-jaw-trophy-arch",
+      "name": "거대 백상아리 턱뼈 해적소굴 아치문",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "pirate_isles",
+        "object-gen-v2",
+        "해적",
+        "상어턱뼈",
+        "아치문",
+        "소굴",
+        "입구"
+      ],
+      "words": [
+        "거대 백상아리 턱뼈 해적소굴 아치문",
+        "pi-ogv2-shark-jaw-trophy-arch"
+      ],
+      "description": "유목 기둥에 쇠사슬과 호박등으로 결박해 밑으로 지나가는 백상아리 턱뼈 아치문",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-ogv2-barnacle-giant-anchor-chain",
+      "name": "따개비와 해초 엉킨 거대 무쇠 닻",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "pirate_isles",
+        "object-gen-v2",
+        "해적",
+        "무쇠닻",
+        "쇠사슬",
+        "따개비",
+        "부두"
+      ],
+      "words": [
+        "따개비와 해초 엉킨 거대 무쇠 닻",
+        "pi-ogv2-barnacle-giant-anchor-chain"
+      ],
+      "description": "굵은 쇠사슬과 청록 해초, 하얀 따개비가 잔뜩 엉겨 붙은 대형 무쇠 닻",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-ogv2-smuggler-rowboat-supply-load",
+      "name": "노 한 쌍과 밀수품 실은 상륙 조각배",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "pirate_isles",
+        "object-gen-v2",
+        "해적",
+        "조각배",
+        "밀수품",
+        "나룻배",
+        "상륙정"
+      ],
+      "words": [
+        "노 한 쌍과 밀수품 실은 상륙 조각배",
+        "pi-ogv2-smuggler-rowboat-supply-load"
+      ],
+      "description": "방수포 화물상자와 럼주 작은 통과 노 한 쌍, 뱃머리 등불을 실은 상륙 조각배",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-ogv2-harbor-crane-cargo-net",
+      "name": "그물망 화물 들어올리는 부두 기중기",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "pirate_isles",
+        "object-gen-v2",
+        "해적",
+        "기중기",
+        "부두",
+        "화물망",
+        "항구"
+      ],
+      "words": [
+        "그물망 화물 들어올리는 부두 기중기",
+        "pi-ogv2-harbor-crane-cargo-net"
+      ],
+      "description": "쇠도르래와 밧줄 그물망으로 나무 화물상자를 매달아 올리는 목재 부두 기중기",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-ogv2-pirate-jolly-roger-mast",
+      "name": "해골 교차검 검은 깃발 까마귀 망루돛대",
+      "type": "prop",
+      "w": 2,
+      "h": 4,
+      "tags": [
+        "pirate_isles",
+        "object-gen-v2",
+        "해적",
+        "돛대",
+        "망루",
+        "해적기",
+        "감시탑"
+      ],
+      "words": [
+        "해골 교차검 검은 깃발 까마귀 망루돛대",
+        "pi-ogv2-pirate-jolly-roger-mast"
+      ],
+      "description": "밧줄 사다리와 원통 망루 위로 해골 교차검 검은 해적기가 휘날리는 감시 돛대",
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "pi-ogv2-cutlass-flintlock-armory-rack",
+      "name": "커틀러스 곡도와 화승총 선실 무기고대",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "pirate_isles",
+        "object-gen-v2",
+        "해적",
+        "무기고",
+        "커틀러스",
+        "화승총",
+        "선실"
+      ],
+      "words": [
+        "커틀러스 곡도와 화승총 선실 무기고대",
+        "pi-ogv2-cutlass-flintlock-armory-rack"
+      ],
+      "description": "황동 코등이 커틀러스 곡도와 화승총, 도선 도끼와 화약뿔을 거치한 선실 무기고대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-ogv2-tropical-macaw-perch-cage",
+      "name": "붉은 금강앵무 앉은 황동 고리 횃대",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "pirate_isles",
+        "object-gen-v2",
+        "해적",
+        "앵무새",
+        "횃대",
+        "금강앵무",
+        "선실"
+      ],
+      "words": [
+        "붉은 금강앵무 앉은 황동 고리 횃대",
+        "pi-ogv2-tropical-macaw-perch-cage"
+      ],
+      "description": "깎은 목재 기둥과 황동 고리 횃대 위에 진홍빛 날개 금강앵무가 앉은 선실 소품",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-ogv2-kraken-tentacle-totem-stone",
+      "name": "문어 촉수 조각과 야광산호 심해 석상",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "pirate_isles",
+        "object-gen-v2",
+        "해적",
+        "석상",
+        "촉수",
+        "야광산호",
+        "심해"
+      ],
+      "words": [
+        "문어 촉수 조각과 야광산호 심해 석상",
+        "pi-ogv2-kraken-tentacle-totem-stone"
+      ],
+      "description": "휘감긴 거대 문어 촉수와 청록 야광 보석 눈, 산호 왕관이 돋보이는 심해 석상",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-ogv2-shipwright-tar-caulking-pot",
+      "name": "역청 가마솥과 밧줄 선박 수리 작업대",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "pirate_isles",
+        "object-gen-v2",
+        "해적",
+        "조선소",
+        "역청솥",
+        "작업대",
+        "선박수리"
+      ],
+      "words": [
+        "역청 가마솥과 밧줄 선박 수리 작업대",
+        "pi-ogv2-shipwright-tar-caulking-pot"
+      ],
+      "description": "잉걸불 위 끓는 검은 역청 솥과 삼베 밧줄 타래, 나무망치와 대패를 둔 수리대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-ogv2-lobster-trap-buoy-stack",
+      "name": "대나무 가재 통발과 유리부표 어망더미",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "pirate_isles",
+        "object-gen-v2",
+        "해적",
+        "판타지통발",
+        "유리부표",
+        "어망",
+        "부두"
+      ],
+      "words": [
+        "대나무 가재 통발과 유리부표 어망더미",
+        "pi-ogv2-lobster-trap-buoy-stack"
+      ],
+      "description": "나무 살 가재 통발 두 단 옆에 청록과 주홍 유리 부표와 어망을 걸친 어구 더미",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-ogv2-captain-globe-sextant-table",
+      "name": "황동 육분의와 지구본 해적 작전탁",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "pirate_isles",
+        "object-gen-v2",
+        "해적",
+        "작전탁",
+        "지구본",
+        "육분의",
+        "선실"
+      ],
+      "words": [
+        "황동 육분의와 지구본 해적 작전탁",
+        "pi-ogv2-captain-globe-sextant-table"
+      ],
+      "description": "황동 지구본과 육분의, 망원경과 해골 촛대, 방위별 해도를 펼친 선실 작전탁",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "pi-ogv2-lighthouse-fresnel-beacon-brazier",
+      "name": "회전 반사경 해안 암초 등대 화로탑",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "pirate_isles",
+        "object-gen-v2",
+        "해적",
+        "등대",
+        "봉화대",
+        "암초",
+        "항로표지"
+      ],
+      "words": [
+        "회전 반사경 해안 암초 등대 화로탑",
+        "pi-ogv2-lighthouse-fresnel-beacon-brazier"
+      ],
+      "description": "붉은 띠 산호석 탑 위에 황동 회전 반사경 유리창과 주황 봉화를 밝힌 등대 화로탑",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-ogv2-driftwood-skull-lantern-post",
+      "name": "유목 기둥 해골 호박등 항로 표식주",
+      "type": "prop",
+      "w": 1,
+      "h": 3,
+      "tags": [
+        "pirate_isles",
+        "object-gen-v2",
+        "해적",
+        "유목기둥",
+        "호박등",
+        "해골장식",
+        "표식주"
+      ],
+      "words": [
+        "유목 기둥 해골 호박등 항로 표식주",
+        "pi-ogv2-driftwood-skull-lantern-post"
+      ],
+      "description": "밧줄 감은 구부러진 유목 기둥 꼭대기에 뿔 달린 해골과 호박등을 매단 표식주",
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "pi-ogv2-beach-roast-boar-bonfire",
+      "name": "유목 모닥불과 꼬치구이 해변 연회불",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "pirate_isles",
+        "object-gen-v2",
+        "해적",
+        "모닥불",
+        "꼬치구이",
+        "해변연회",
+        "야자열매"
+      ],
+      "words": [
+        "유목 모닥불과 꼬치구이 해변 연회불",
+        "pi-ogv2-beach-roast-boar-bonfire"
+      ],
+      "description": "유목 모닥불 위 갈래 나무 걸이에 노릇한 고기 꼬치를 굽고 야자 열매를 둔 연회불",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    }
+  ]
+}

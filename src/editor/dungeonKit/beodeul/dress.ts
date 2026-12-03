@@ -1217,9 +1217,9 @@ function dressTower(c: DressCtx, r: PlacedRoom, rs: () => number, s: Slot | null
 }
 
 function dressOtherworld(c: DressCtx, r: PlacedRoom, rs: () => number, s: Slot | null, slots: Slot[]): boolean {
-  const crystal = () => pickKit(c, rs() < 0.5 ? [TK("corrupt-crystal"), VC("fire-crystal")] : [TK("corrupt-crystal-big"), TK("corrupt-crystal"), VC("spike-wide")]);
-  const fire = pickKit(c, [TK("void-brazier"), VC("brazier")]);
-  const pillar = pickKit(c, [TK("bone-pillar"), VC("spike-tall")]);
+  const crystal = () => pickKit(c, rs() < 0.5 ? ["bd-v8-dng-blood-ruby-crystal-cluster", TK("corrupt-crystal"), VC("fire-crystal")] : ["bd-v8-dng-mana-crystal-geode-blue", TK("corrupt-crystal-big"), TK("corrupt-crystal"), VC("spike-wide")]);
+  const fire = pickKit(c, ["bd-v8-dng-iron-brazier-hellfire-red", TK("void-brazier"), VC("brazier")]);
+  const pillar = pickKit(c, ["bd-v8-dng-chained-skeleton-pillar", TK("bone-pillar"), VC("spike-tall")]);
   // 뼈는 가끔만 — 길가 곳곳의 흰 뼈가 「바닥이 지저분하다」로 읽혔다(2026-10-25 floor VQA r0·r1).
   const bits = () => c.weighted(rs, [[crystal(), 3], [VC("spike-small"), 2], [SW("bones"), 1], [pillar, 1]]);
   const e = c.edgeCells(r, rs);
@@ -1239,14 +1239,15 @@ function dressOtherworld(c: DressCtx, r: PlacedRoom, rs: () => number, s: Slot |
     }
     case "boss": {
       // 마왕의 옥좌(새 그림) — 없으면 교단 제단 + 깃발 + 보랏빛 화로. 둘레 뼈 기둥.
-      const throne = standNorth(c, r, pickKit(c, [TK("demon-throne"), SW("altar-cult")]), 1);
+      const throneKey = pickKit(c, ["bd-v8-dng-demon-horned-bone-throne", TK("demon-throne"), SW("altar-cult")]);
+      const throne = standNorth(c, r, throneKey, 1);
       if (throne) {
-        const w = c.kit(pickKit(c, [TK("demon-throne"), SW("altar-cult")])).width;
+        const w = c.kit(throneKey).width;
         stand(c, fire, throne[0] - 2, throne[1] + 1); stand(c, fire, throne[0] + w + 1, throne[1] + 1);
         c.seats[r.id] = { x: throne[0] + Math.floor(w / 2), y: throne[1] + 2 };
       }
-      // 열린 차원문(소용돌이 3장면) — 마왕이 건너온 문. 없으면 봉인된 문.
-      const portal = pickKit(c, [TK("portal-gate-open"), TK("portal-gate")]);
+      // 열린 차원문 — 마왕이 건너온 문. 없으면 봉인된 문.
+      const portal = pickKit(c, ["bd-v8-dng-void-portal-obsidian-gate", TK("portal-gate-open"), TK("portal-gate")]);
       if (c.hasKit(portal)) sprinkle(c, rs, r, 0.05, () => portal, { inset: 2, rad: 3, max: 1 });
       for (const [x, y] of [[r.x + 2, r.y + r.h - 3], [r.x + r.w - 3, r.y + r.h - 3]] as const) stand(c, pillar, x, y);
       vinesOnWalls(c, rs, slots, 4, VC("hanging-chain"));
@@ -1254,7 +1255,7 @@ function dressOtherworld(c: DressCtx, r: PlacedRoom, rs: () => number, s: Slot |
       return true;
     }
     case "vault": {
-      const sealed = pickKit(c, [TK("portal-gate")]);
+      const sealed = pickKit(c, ["bd-v8-dng-dragon-treasure-gold-hoard", TK("portal-gate")]);
       if (c.hasKit(sealed)) standNorth(c, r, sealed, 1);
       edgeBits(5);
       return true;
@@ -1264,10 +1265,10 @@ function dressOtherworld(c: DressCtx, r: PlacedRoom, rs: () => number, s: Slot |
 }
 
 function dressIce(c: DressCtx, r: PlacedRoom, rs: () => number, s: Slot | null, slots: Slot[]): boolean {
-  const crystal = pickKit(c, [TK("ice-crystal"), VC("fire-crystal")]);
+  const crystal = pickKit(c, ["bd-v8-dng-mana-crystal-geode-blue", TK("ice-crystal"), VC("fire-crystal")]);
   const rock = () => pickKit(c, rs() < 0.5 ? ["bd-pick-dungeon-gap-ice-rock", SF("rock")] : [SF("rock")]);
   const icicle = pickKit(c, [TK("icicles"), CV("vines-2")]);
-  const frozen = pickKit(c, [TK("frozen-warrior"), SF("snowman")]);
+  const frozen = pickKit(c, ["bd-v8-dng-frozen-crystal-hero-statue", TK("frozen-warrior"), SF("snowman")]);
   const drift = pickKit(c, rs() < 0.5 ? [TK("snow-drift-2"), TK("snow-drift"), SF("mound")] : [TK("snow-drift"), SF("mound")]);
   // 흙빛 동굴 석순(CV stalagmite-1)은 얼음굴에서 빼었다 — 「얼음 동굴에 갈색 석순」(2026-10-27 themes audit ice)
   const bits = () => c.weighted(rs, [[drift, 3], [rock(), 3], [crystal, 2], [SF("mound"), 1]]);

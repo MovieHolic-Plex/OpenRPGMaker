@@ -107,9 +107,9 @@ describe("beodeulAskedBuildings", () => {
       // 소품 이름을 거쳐 건물을 고르지 않는다(«dock» 이 부두 소품을 거쳐 바위 굴을 세웠다)
       expect(nearestBuildingKits(kits, "zeppelin dock")).toEqual({ kits: [], near: false });
       // 목록 한 줄: 큰 건물부터, 문 앞을 잡을 수 있는 것만
-      const menu = askedBuildingMenu(kits, 12);
+      const menu = askedBuildingMenu(kits, 16);
       expect(menu).toContain("bd-house-cathedral (");
-      expect(menu.split(" · ").length).toBeLessThanOrEqual(12 * 2);
+      expect(menu.split(" · ").length).toBeLessThanOrEqual(16 * 2);
     });
 
     it("빌더: hints.buildings · layout 의 kit · features 의 킷 낱말을 모으고, 가까운 건물도 없는 이름만 «모른다» 로 돌린다", () => {

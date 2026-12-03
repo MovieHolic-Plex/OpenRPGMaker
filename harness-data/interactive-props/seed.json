@@ -1,7 +1,7 @@
 {
   "version": 3,
-  "targetCount": 156,
-  "notes": "100% real-source high-quality repository PNGs as Frame 0 across 5-axis taxonomy (world/genres/category/zone+mount/roles) and 8 waves (156 props).",
+  "targetCount": 180,
+  "notes": "100% real-source high-quality repository PNGs as Frame 0 across 5-axis taxonomy (world/genres/category/zone+mount/roles) and 9 waves (180 props).",
   "eras": [
     "fantasy",
     "dungeon",
@@ -6033,6 +6033,954 @@
       "frames": 5,
       "frameWidth": 16,
       "frameHeight": 32
+    },
+    {
+      "id": "f9-boss-ornate-chest",
+      "name": "황금 보스 열쇠 상자 개폐",
+      "era": "dungeon",
+      "world": "dungeon",
+      "category": "container",
+      "zone": "indoor",
+      "mount": "floor",
+      "genres": [
+        "adventure",
+        "puzzle-escape"
+      ],
+      "roles": [
+        "loot",
+        "puzzle-clue"
+      ],
+      "motion": "hinge-lid",
+      "playback": "toggle",
+      "footprint": [
+        2,
+        2
+      ],
+      "anchorX": 0.5,
+      "anchorY": 0.94,
+      "frameMs": 110,
+      "se": "chest_heavy",
+      "tags": [
+        "보스상자",
+        "황금상자",
+        "열쇠상자",
+        "보물상자",
+        "던전"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-ornate-boss-key-chest.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 32,
+      "frameHeight": 36
+    },
+    {
+      "id": "f9-mimic-chomp-chest",
+      "name": "물어뜯는 미믹 상자 작동",
+      "era": "dungeon",
+      "world": "dungeon",
+      "category": "gimmick",
+      "zone": "indoor",
+      "mount": "floor",
+      "genres": [
+        "adventure",
+        "horror",
+        "puzzle-escape"
+      ],
+      "roles": [
+        "hazard-trap",
+        "loot"
+      ],
+      "motion": "hinge-lid",
+      "playback": "oneshot",
+      "footprint": [
+        2,
+        2
+      ],
+      "anchorX": 0.5,
+      "anchorY": 0.92,
+      "frameMs": 105,
+      "se": "monster_bite",
+      "tags": [
+        "미믹",
+        "보물상자함정",
+        "몬스터상자",
+        "이빨",
+        "던전"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-mimic-toothed-chest-open.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 32,
+      "frameHeight": 35
+    },
+    {
+      "id": "f9-mithril-gear-vault",
+      "name": "드워프 미스릴 톱니 금고문",
+      "era": "dungeon",
+      "world": "dungeon",
+      "category": "door-pass",
+      "zone": "indoor",
+      "mount": "doorway",
+      "genres": [
+        "adventure",
+        "puzzle-escape"
+      ],
+      "roles": [
+        "passage",
+        "loot",
+        "puzzle-clue"
+      ],
+      "motion": "swing-single",
+      "playback": "toggle",
+      "footprint": [
+        3,
+        3
+      ],
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "frameMs": 125,
+      "se": "vault_wheel",
+      "tags": [
+        "드워프",
+        "미스릴",
+        "금고문",
+        "톱니문",
+        "던전"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-dwarven-mithril-gear-vault.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 48,
+      "frameHeight": 48
+    },
+    {
+      "id": "f9-soul-blue-brazier",
+      "name": "푸른 영혼 불꽃 무쇠 화로",
+      "era": "dungeon",
+      "world": "dungeon",
+      "category": "light-fire",
+      "zone": "both",
+      "mount": "floor",
+      "genres": [
+        "adventure",
+        "horror",
+        "puzzle-escape"
+      ],
+      "roles": [
+        "ambient-light",
+        "puzzle-clue"
+      ],
+      "motion": "activate-loop",
+      "playback": "loopAfterOpen",
+      "loopFromFrame": 1,
+      "footprint": [
+        1,
+        2
+      ],
+      "anchorX": 0.5,
+      "anchorY": 0.94,
+      "frameMs": 110,
+      "se": "fire_ignite",
+      "tags": [
+        "푸른불꽃",
+        "영혼불",
+        "화로",
+        "던전",
+        "조명"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-iron-brazier-soul-blue.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 16,
+      "frameHeight": 34
+    },
+    {
+      "id": "f9-hellfire-red-brazier",
+      "name": "심연 홍련 불꽃 무쇠 화로",
+      "era": "dungeon",
+      "world": "dungeon",
+      "category": "light-fire",
+      "zone": "both",
+      "mount": "floor",
+      "genres": [
+        "adventure",
+        "horror"
+      ],
+      "roles": [
+        "ambient-light",
+        "hazard-trap"
+      ],
+      "motion": "activate-loop",
+      "playback": "loopAfterOpen",
+      "loopFromFrame": 1,
+      "footprint": [
+        1,
+        2
+      ],
+      "anchorX": 0.5,
+      "anchorY": 0.94,
+      "frameMs": 105,
+      "se": "fire_ignite",
+      "tags": [
+        "홍련",
+        "지옥불",
+        "화로",
+        "불꽃",
+        "던전"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-iron-brazier-hellfire-red.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 16,
+      "frameHeight": 34
+    },
+    {
+      "id": "f9-arcane-teleport-pad",
+      "name": "청록 비전 전이 마법진",
+      "era": "dungeon",
+      "world": "dungeon",
+      "category": "gimmick",
+      "zone": "both",
+      "mount": "floor",
+      "genres": [
+        "adventure",
+        "puzzle-escape"
+      ],
+      "roles": [
+        "passage",
+        "puzzle-clue",
+        "ambient-light"
+      ],
+      "motion": "activate-loop",
+      "playback": "loopAfterOpen",
+      "loopFromFrame": 1,
+      "footprint": [
+        3,
+        3
+      ],
+      "anchorX": 0.5,
+      "anchorY": 0.55,
+      "frameMs": 115,
+      "se": "magic_chime",
+      "tags": [
+        "마법진",
+        "텔레포트",
+        "전이진",
+        "비전",
+        "던전"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-arcane-teleport-circle-cyan.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 48,
+      "frameHeight": 48
+    },
+    {
+      "id": "f9-save-goddess-fount",
+      "name": "여신 세이브 수정 성수대",
+      "era": "dungeon",
+      "world": "dungeon",
+      "category": "water-env",
+      "zone": "both",
+      "mount": "floor",
+      "genres": [
+        "adventure",
+        "puzzle-escape"
+      ],
+      "roles": [
+        "ambient-light",
+        "puzzle-clue"
+      ],
+      "motion": "activate-loop",
+      "playback": "loopAfterOpen",
+      "loopFromFrame": 1,
+      "footprint": [
+        2,
+        3
+      ],
+      "anchorX": 0.5,
+      "anchorY": 0.94,
+      "frameMs": 120,
+      "se": "magic_chime",
+      "tags": [
+        "세이브포인트",
+        "여신상",
+        "성수대",
+        "수정",
+        "축복"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-save-goddess-crystal-fount.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 32,
+      "frameHeight": 48
+    },
+    {
+      "id": "f9-gear-lever-switch",
+      "name": "던전 태엽 기어 레버 장치",
+      "era": "dungeon",
+      "world": "dungeon",
+      "category": "machine",
+      "zone": "indoor",
+      "mount": "floor",
+      "genres": [
+        "adventure",
+        "puzzle-escape"
+      ],
+      "roles": [
+        "puzzle-clue"
+      ],
+      "motion": "toggle-switch",
+      "playback": "toggle",
+      "footprint": [
+        2,
+        2
+      ],
+      "anchorX": 0.5,
+      "anchorY": 0.92,
+      "frameMs": 105,
+      "se": "metal_latch",
+      "tags": [
+        "레버",
+        "기어",
+        "스위치",
+        "태엽장치",
+        "퍼즐"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-gear-lever-mechanism-box.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 32,
+      "frameHeight": 32
+    },
+    {
+      "id": "f9-floor-spike-trap",
+      "name": "바닥 철창 가시 함정 돌출",
+      "era": "dungeon",
+      "world": "dungeon",
+      "category": "gimmick",
+      "zone": "indoor",
+      "mount": "floor",
+      "genres": [
+        "adventure",
+        "horror",
+        "puzzle-escape"
+      ],
+      "roles": [
+        "hazard-trap"
+      ],
+      "motion": "toggle-switch",
+      "playback": "oneshot",
+      "footprint": [
+        2,
+        2
+      ],
+      "anchorX": 0.5,
+      "anchorY": 0.88,
+      "frameMs": 95,
+      "se": "metal_grate",
+      "tags": [
+        "가시함정",
+        "바닥함정",
+        "스파이크",
+        "트랩",
+        "던전"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-retracted-floor-spike-trap.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 32,
+      "frameHeight": 36
+    },
+    {
+      "id": "f9-poison-spore-burst",
+      "name": "맹독 포자 주머니 파열",
+      "era": "dungeon",
+      "world": "dungeon",
+      "category": "breakable",
+      "zone": "both",
+      "mount": "floor",
+      "genres": [
+        "adventure",
+        "life-survival"
+      ],
+      "roles": [
+        "hazard-trap",
+        "loot"
+      ],
+      "motion": "smash-break",
+      "playback": "break",
+      "footprint": [
+        2,
+        2
+      ],
+      "anchorX": 0.5,
+      "anchorY": 0.9,
+      "frameMs": 110,
+      "se": "pot_smash",
+      "tags": [
+        "독포자",
+        "포자주머니",
+        "독안개",
+        "파열",
+        "던전"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track4-dungeon/pieces/bd-v8-dng-poison-spore-pod-nest.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 36,
+      "frameHeight": 36
+    },
+    {
+      "id": "f9-alchemy-ruby-cauldron",
+      "name": "연금술 루비 비약 가마솥",
+      "era": "fantasy",
+      "world": "fantasy",
+      "category": "light-fire",
+      "zone": "indoor",
+      "mount": "floor",
+      "genres": [
+        "adventure",
+        "life-survival",
+        "puzzle-escape"
+      ],
+      "roles": [
+        "ambient-light",
+        "puzzle-clue"
+      ],
+      "motion": "activate-loop",
+      "playback": "loopAfterOpen",
+      "loopFromFrame": 1,
+      "footprint": [
+        2,
+        2
+      ],
+      "anchorX": 0.5,
+      "anchorY": 0.94,
+      "frameMs": 115,
+      "se": "water_splash",
+      "tags": [
+        "연금술",
+        "가마솥",
+        "루비포션",
+        "비약",
+        "마법공방"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-bubbling-ruby-cauldron.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 32,
+      "frameHeight": 36
+    },
+    {
+      "id": "f9-royal-hearth-fire",
+      "name": "왕실 대리석 벽난로 장작불",
+      "era": "fantasy",
+      "world": "fantasy",
+      "category": "light-fire",
+      "zone": "indoor",
+      "mount": "wall",
+      "genres": [
+        "adventure",
+        "romance-daily"
+      ],
+      "roles": [
+        "ambient-light"
+      ],
+      "motion": "activate-loop",
+      "playback": "loopAfterOpen",
+      "loopFromFrame": 1,
+      "footprint": [
+        3,
+        3
+      ],
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "frameMs": 115,
+      "se": "fire_ignite",
+      "tags": [
+        "왕실벽난로",
+        "대리석벽난로",
+        "장작불",
+        "궁전",
+        "실내"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-palace-hearth-mantelpiece.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 48,
+      "frameHeight": 48
+    },
+    {
+      "id": "f9-smith-blast-furnace",
+      "name": "대장간 벽돌 화덕 용광로",
+      "era": "fantasy",
+      "world": "fantasy",
+      "category": "light-fire",
+      "zone": "indoor",
+      "mount": "floor",
+      "genres": [
+        "adventure",
+        "life-survival"
+      ],
+      "roles": [
+        "ambient-light"
+      ],
+      "motion": "activate-loop",
+      "playback": "loopAfterOpen",
+      "loopFromFrame": 1,
+      "footprint": [
+        3,
+        3
+      ],
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "frameMs": 105,
+      "se": "fire_ignite",
+      "tags": [
+        "대장간",
+        "용광로",
+        "화덕",
+        "불티",
+        "단조"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-smith-brick-forge-hood.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 48,
+      "frameHeight": 48
+    },
+    {
+      "id": "f9-padlock-chest-duo",
+      "name": "왕국 자물쇠 보물상자 열기",
+      "era": "fantasy",
+      "world": "fantasy",
+      "category": "container",
+      "zone": "indoor",
+      "mount": "floor",
+      "genres": [
+        "adventure",
+        "puzzle-escape"
+      ],
+      "roles": [
+        "loot"
+      ],
+      "motion": "hinge-lid",
+      "playback": "toggle",
+      "footprint": [
+        2,
+        2
+      ],
+      "anchorX": 0.5,
+      "anchorY": 0.94,
+      "frameMs": 105,
+      "se": "chest_open",
+      "tags": [
+        "자물쇠상자",
+        "왕국보물상자",
+        "금화상자",
+        "보관함",
+        "판타지"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-gilded-treasure-coffer.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 32,
+      "frameHeight": 36
+    },
+    {
+      "id": "f9-cathedral-reliquary",
+      "name": "대성당 성유물 보관장 개폐",
+      "era": "fantasy",
+      "world": "fantasy",
+      "category": "container",
+      "zone": "indoor",
+      "mount": "floor",
+      "genres": [
+        "adventure",
+        "puzzle-escape"
+      ],
+      "roles": [
+        "loot",
+        "puzzle-clue"
+      ],
+      "motion": "swing-double",
+      "playback": "toggle",
+      "footprint": [
+        2,
+        2
+      ],
+      "anchorX": 0.5,
+      "anchorY": 0.94,
+      "frameMs": 115,
+      "se": "magic_chime",
+      "tags": [
+        "대성당",
+        "성유물",
+        "성배",
+        "보관장",
+        "양문"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-reliquary-glass-shrine.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 40,
+      "frameHeight": 34
+    },
+    {
+      "id": "f9-bakery-dome-oven",
+      "name": "아치형 빵집 돌가마 불길",
+      "era": "fantasy",
+      "world": "fantasy",
+      "category": "light-fire",
+      "zone": "indoor",
+      "mount": "floor",
+      "genres": [
+        "adventure",
+        "life-survival",
+        "romance-daily"
+      ],
+      "roles": [
+        "ambient-light"
+      ],
+      "motion": "activate-loop",
+      "playback": "loopAfterOpen",
+      "loopFromFrame": 1,
+      "footprint": [
+        3,
+        3
+      ],
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "frameMs": 115,
+      "se": "fire_ignite",
+      "tags": [
+        "빵가마",
+        "돌가마",
+        "화덕",
+        "베이커리",
+        "연기"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track1-interior/pieces/abi-ogv2-bakery-stone-dome-oven.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 48,
+      "frameHeight": 48
+    },
+    {
+      "id": "f9-desert-ivory-wardrobe",
+      "name": "오아시스 궁전 자개 상감 옷장",
+      "era": "fantasy",
+      "world": "desert",
+      "category": "container",
+      "zone": "indoor",
+      "mount": "floor",
+      "genres": [
+        "adventure",
+        "puzzle-escape"
+      ],
+      "roles": [
+        "loot",
+        "hide"
+      ],
+      "motion": "swing-double",
+      "playback": "toggle",
+      "footprint": [
+        2,
+        3
+      ],
+      "anchorX": 0.5,
+      "anchorY": 0.94,
+      "frameMs": 115,
+      "se": "wood_creak",
+      "tags": [
+        "사막",
+        "오아시스궁전",
+        "옷장",
+        "상감",
+        "은신"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track3-desert/pieces/de-ogv2-palace-ivory-inlay-wardrobe.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 44,
+      "frameHeight": 51
+    },
+    {
+      "id": "f9-desert-magic-lamp-pedestal",
+      "name": "사막 황동 요술 향로 램프",
+      "era": "fantasy",
+      "world": "desert",
+      "category": "light-fire",
+      "zone": "both",
+      "mount": "floor",
+      "genres": [
+        "adventure",
+        "puzzle-escape"
+      ],
+      "roles": [
+        "ambient-light",
+        "puzzle-clue"
+      ],
+      "motion": "activate-loop",
+      "playback": "loopAfterOpen",
+      "loopFromFrame": 1,
+      "footprint": [
+        1,
+        2
+      ],
+      "anchorX": 0.5,
+      "anchorY": 0.94,
+      "frameMs": 115,
+      "se": "magic_chime",
+      "tags": [
+        "사막",
+        "요술램프",
+        "황동향로",
+        "신비연기",
+        "오아시스"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track3-desert/pieces/de-ogv2-frankincense-gold-burner.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 20,
+      "frameHeight": 36
+    },
+    {
+      "id": "f9-pirate-sunken-chest",
+      "name": "난파선 인양 금화 보물상자",
+      "era": "fantasy",
+      "world": "pirate",
+      "category": "container",
+      "zone": "both",
+      "mount": "floor",
+      "genres": [
+        "adventure"
+      ],
+      "roles": [
+        "loot"
+      ],
+      "motion": "hinge-lid",
+      "playback": "toggle",
+      "footprint": [
+        3,
+        2
+      ],
+      "anchorX": 0.5,
+      "anchorY": 0.92,
+      "frameMs": 110,
+      "se": "chest_heavy",
+      "tags": [
+        "해적",
+        "난파선",
+        "보물상자",
+        "금화더미",
+        "더블룬"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track3-pirate/pieces/pi-ogv2-overflowing-doubloon-chest-pile.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 48,
+      "frameHeight": 36
+    },
+    {
+      "id": "f9-pirate-deck-cannon",
+      "name": "해적 청동 함포 포구 발사",
+      "era": "fantasy",
+      "world": "pirate",
+      "category": "machine",
+      "zone": "outdoor",
+      "mount": "floor",
+      "genres": [
+        "adventure"
+      ],
+      "roles": [
+        "hazard-trap",
+        "puzzle-clue"
+      ],
+      "motion": "toggle-switch",
+      "playback": "oneshot",
+      "footprint": [
+        2,
+        2
+      ],
+      "anchorX": 0.55,
+      "anchorY": 0.92,
+      "frameMs": 100,
+      "se": "cannon_boom",
+      "tags": [
+        "해적",
+        "함포",
+        "대포",
+        "포격",
+        "갑판"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track3-pirate/pieces/pi-ogv2-heavy-naval-cannon-carriage.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 40,
+      "frameHeight": 32
+    },
+    {
+      "id": "f9-gothic-vampire-coffin",
+      "name": "고딕 벨벳 뱀파이어 관 열기",
+      "era": "fantasy",
+      "world": "fantasy",
+      "category": "container",
+      "zone": "indoor",
+      "mount": "floor",
+      "genres": [
+        "horror",
+        "adventure",
+        "puzzle-escape"
+      ],
+      "roles": [
+        "loot",
+        "hide",
+        "puzzle-clue"
+      ],
+      "motion": "lid-aside",
+      "playback": "toggle",
+      "footprint": [
+        2,
+        3
+      ],
+      "anchorX": 0.45,
+      "anchorY": 0.94,
+      "frameMs": 120,
+      "se": "stone_scrape",
+      "tags": [
+        "고딕",
+        "뱀파이어",
+        "관",
+        "벨벳",
+        "은신"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track3-gothic/pieces/gm-ogv2-vampire-rose-coffin-open.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 38,
+      "frameHeight": 48
+    },
+    {
+      "id": "f9-gothic-cursed-clock",
+      "name": "고딕 저주 자정 촛대 시계탑",
+      "era": "fantasy",
+      "world": "fantasy",
+      "category": "machine",
+      "zone": "indoor",
+      "mount": "floor",
+      "genres": [
+        "horror",
+        "puzzle-escape",
+        "adventure"
+      ],
+      "roles": [
+        "puzzle-clue",
+        "ambient-light"
+      ],
+      "motion": "activate-loop",
+      "playback": "loopAfterOpen",
+      "loopFromFrame": 1,
+      "footprint": [
+        1,
+        3
+      ],
+      "anchorX": 0.5,
+      "anchorY": 0.95,
+      "frameMs": 120,
+      "se": "clock_chime",
+      "tags": [
+        "고딕",
+        "자정",
+        "추스윙",
+        "저주촛대",
+        "발광"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track3-gothic/pieces/gm-ogv2-silver-candelabra-floor-tall.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 22,
+      "frameHeight": 48
+    },
+    {
+      "id": "f9-camp-tripod-stewpot",
+      "name": "야영지 삼각대 스튜 모닥불",
+      "era": "fantasy",
+      "world": "fantasy",
+      "category": "light-fire",
+      "zone": "outdoor",
+      "mount": "floor",
+      "genres": [
+        "adventure",
+        "life-survival"
+      ],
+      "roles": [
+        "ambient-light"
+      ],
+      "motion": "activate-loop",
+      "playback": "loopAfterOpen",
+      "loopFromFrame": 1,
+      "footprint": [
+        2,
+        2
+      ],
+      "anchorX": 0.5,
+      "anchorY": 0.92,
+      "frameMs": 115,
+      "se": "fire_ignite",
+      "tags": [
+        "야영지",
+        "모닥불",
+        "삼각대솥",
+        "스튜",
+        "캠프"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-campfire-tripod-stewpot.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 32,
+      "frameHeight": 36
+    },
+    {
+      "id": "f9-plaza-griffin-fountain",
+      "name": "왕도 광장 그리핀 대분수",
+      "era": "fantasy",
+      "world": "fantasy",
+      "category": "water-env",
+      "zone": "outdoor",
+      "mount": "floor",
+      "genres": [
+        "adventure",
+        "romance-daily",
+        "life-survival"
+      ],
+      "roles": [
+        "ambient-light"
+      ],
+      "motion": "activate-loop",
+      "playback": "loopAfterOpen",
+      "loopFromFrame": 1,
+      "footprint": [
+        4,
+        4
+      ],
+      "anchorX": 0.5,
+      "anchorY": 0.92,
+      "frameMs": 120,
+      "se": "water_splash",
+      "tags": [
+        "왕도",
+        "광장",
+        "그리핀분수",
+        "분수대",
+        "수면파문"
+      ],
+      "sourcePng": "tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/pieces/bd-v8-out-hero-griffin-fountain.png",
+      "wave": "wave9-fantasy-kingdom",
+      "frames": 5,
+      "frameWidth": 64,
+      "frameHeight": 64
     }
   ]
 }

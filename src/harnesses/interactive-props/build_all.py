@@ -24,6 +24,7 @@ from build_wave5 import build_wave5
 from build_wave6 import build_wave6
 from build_wave7 import build_wave7
 from build_wave8 import build_wave8
+from build_wave9 import build_wave9
 import taxonomy as TAX
 
 
@@ -37,6 +38,7 @@ def main() -> int:
         ("wave6-doors-env", build_wave6()),
         ("wave7-push-doors", build_wave7()),
         ("wave8-horror", build_wave8()),
+        ("wave9-fantasy-kingdom", build_wave9()),
     ]
 
     seed_items = []
@@ -49,12 +51,12 @@ def main() -> int:
             rec = TAX.enrich_taxonomy({k: v for k, v in it.items() if k != "frames_img"})
             seed_items.append(rec)
 
-    assert len(seed_items) == 156, f"Expected 156 items, got {len(seed_items)}"
+    assert len(seed_items) == 180, f"Expected 180 items, got {len(seed_items)}"
 
     seed = {
         "version": 3,
         "targetCount": len(seed_items),
-        "notes": "100% real-source high-quality repository PNGs as Frame 0 across 5-axis taxonomy (world/genres/category/zone+mount/roles) and 8 waves (156 props).",
+        "notes": "100% real-source high-quality repository PNGs as Frame 0 across 5-axis taxonomy (world/genres/category/zone+mount/roles) and 9 waves (180 props).",
         "eras": ["fantasy", "dungeon", "modern", "joseon", "murim", "scifi", "steampunk"],
         "worlds": list(TAX.WORLDS),
         "genres": list(TAX.GENRES),

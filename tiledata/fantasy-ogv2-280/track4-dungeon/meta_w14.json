@@ -1,0 +1,451 @@
+[
+  {
+    "id": "bd-v8-dng-arcane-teleport-circle-cyan",
+    "name": "이중 룬 고리 고대 청색 전이 마법진",
+    "desc": "팔각 별과 발광 청색 고대 문양이 동심원으로 새겨진 바닥 전이 마법진.",
+    "w": 3,
+    "h": 3,
+    "foot_h": 0,
+    "mode": "decal",
+    "gate_kind": "other",
+    "dungeon_themes": [
+      "tower",
+      "temple",
+      "labyrinth"
+    ],
+    "tags": [
+      "마법진",
+      "전이",
+      "청색",
+      "룬",
+      "던전바닥"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-crimson-summon-pentagram",
+    "name": "심연 불꽃 문양 보스방 진홍 마법진",
+    "desc": "네 모서리 강철 화로와 육각 진홍 화염 고리가 타오르는 심연 소환 마법진.",
+    "w": 3,
+    "h": 3,
+    "foot_h": 0,
+    "mode": "decal",
+    "gate_kind": "other",
+    "dungeon_themes": [
+      "otherworld",
+      "catacomb",
+      "castle"
+    ],
+    "tags": [
+      "마법진",
+      "진홍",
+      "소환진",
+      "보스방",
+      "불꽃"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-sword-in-stone-excalibur",
+    "name": "이끼 바위 성소에 꽂힌 황금 성검 단상",
+    "desc": "이끼 낀 성소 갈라진 바위 한가운데 찬란한 황금 자루 성검이 꽂힌 단상.",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "dungeon_themes": [
+      "forest",
+      "temple",
+      "castle"
+    ],
+    "tags": [
+      "성검",
+      "바위단상",
+      "유물",
+      "이끼성소",
+      "전설검"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-boss-chained-seal-monolith",
+    "name": "마력 사슬 네 줄 결박된 마왕 구속비석",
+    "desc": "진홍 마력이 맥동하는 균열 흑요석 기둥을 굵은 쇠사슬 네 줄로 묶은 봉인 비석.",
+    "w": 3,
+    "h": 3,
+    "foot_h": 2,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "dungeon_themes": [
+      "otherworld",
+      "temple",
+      "catacomb"
+    ],
+    "tags": [
+      "구속비석",
+      "봉인비석",
+      "쇠사슬",
+      "보스봉인",
+      "흑요석"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-dragon-treasure-gold-hoard",
+    "name": "성배와 마법검 파묻힌 황금 보물산",
+    "desc": "왕관과 황금 성배 및 마법검이 루비·사파이어와 함께 파묻힌 금화 보물산.",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "container",
+    "dungeon_themes": [
+      "volcano",
+      "cave",
+      "castle",
+      "pyramid"
+    ],
+    "tags": [
+      "보물산",
+      "황금더미",
+      "금화",
+      "성배",
+      "드래곤보물"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-royal-vault-coin-chest-pile",
+    "name": "열린 미스릴 상자와 쏟아진 금화 더미",
+    "desc": "은청색 미스릴 테두리 보물상자가 활짝 열려 금화와 에메랄드가 쏟아진 더미.",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "container",
+    "dungeon_themes": [
+      "castle",
+      "tower",
+      "temple"
+    ],
+    "tags": [
+      "미스릴상자",
+      "보물상자",
+      "금화더미",
+      "왕실금고",
+      "보석"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-mimic-toothed-chest-open",
+    "name": "송곳니와 보랏빛 혀 드러낸 미믹 상자",
+    "desc": "벌어진 참나무 상자 아가리 사이로 날카로운 송곳니와 보랏빛 혀가 뻗어 나온 미믹.",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "container",
+    "dungeon_themes": [
+      "labyrinth",
+      "catacomb",
+      "castle",
+      "tower"
+    ],
+    "tags": [
+      "미믹",
+      "함정상자",
+      "송곳니",
+      "몬스터상자",
+      "미궁"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-ornate-boss-key-chest",
+    "name": "해골 황금 자물쇠 대형 보스 보물상자",
+    "desc": "붉은 루비 눈의 뿔 달린 황금 해골 자물쇠로 잠긴 진홍·강철 대형 보스 상자.",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "container",
+    "dungeon_themes": [
+      "castle",
+      "catacomb",
+      "pyramid",
+      "otherworld"
+    ],
+    "tags": [
+      "보스상자",
+      "황금자물쇠",
+      "해골장식",
+      "보물상자",
+      "유물함"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-ancient-dragon-skull-fossil",
+    "name": "거대 뿔과 송곳니 태고 고룡 두개골",
+    "desc": "휘어진 거대 뿔과 송곳니가 남고 안와 속 잔불이 일렁이는 태고 고룡 화석 두개골.",
+    "w": 4,
+    "h": 3,
+    "foot_h": 2,
+    "mode": "prop",
+    "gate_kind": "organic",
+    "dungeon_themes": [
+      "cave",
+      "volcano",
+      "otherworld",
+      "pyramid"
+    ],
+    "tags": [
+      "고룡두개골",
+      "용화석",
+      "거대뼈",
+      "태고유골",
+      "던전상징"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-dragon-ribcage-spine-arch",
+    "name": "거룡 갈비뼈가 이룬 유골 통로 관문",
+    "desc": "암반에 박힌 거대한 백골 갈비뼈와 척추 마디가 아치를 이룬 통과형 유골 관문.",
+    "w": 4,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "arch",
+    "gate_kind": "structure",
+    "dungeon_themes": [
+      "cave",
+      "volcano",
+      "otherworld",
+      "catacomb"
+    ],
+    "tags": [
+      "갈비뼈관문",
+      "유골아치",
+      "용뼈통로",
+      "보스입구",
+      "뼈아치"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-mana-crystal-geode-blue",
+    "name": "암벽 뚫고 솟은 육각 청색 마정석 광맥",
+    "desc": "어두운 정동 암반을 뚫고 투명한 사파이어빛 육각 결정 기둥이 솟아난 마정석 광맥.",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "organic",
+    "dungeon_themes": [
+      "cave",
+      "mine",
+      "ice",
+      "tower"
+    ],
+    "tags": [
+      "마정석",
+      "청색수정",
+      "광맥",
+      "정동결정",
+      "마력광석"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-blood-ruby-crystal-cluster",
+    "name": "화산암 위 자라난 화염 루비 결정군",
+    "desc": "용암 맥이 흐르는 현무암 위로 날카로운 진홍빛 화염 루비 각기둥이 돋아난 결정군.",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "organic",
+    "dungeon_themes": [
+      "volcano",
+      "mine",
+      "otherworld"
+    ],
+    "tags": [
+      "루비결정",
+      "화염광석",
+      "화산암",
+      "붉은수정",
+      "광물"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-emerald-leyline-pylon",
+    "name": "공중 부유 에메랄드 코어 지맥 공명탑",
+    "desc": "청동 테두리 쌍갈래 석조 기둥 사이에 팔면체 에메랄드 코어가 떠 있는 지맥 공명탑.",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "dungeon_themes": [
+      "forest",
+      "temple",
+      "tower",
+      "labyrinth"
+    ],
+    "tags": [
+      "지맥공명탑",
+      "에메랄드코어",
+      "부유수정",
+      "마력기둥",
+      "유적탑"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-save-goddess-crystal-fount",
+    "name": "황금 빛기둥 성배와 수정 기억의 성소",
+    "desc": "날개 돋친 백대리석 성배 기둥 위로 황금 고리와 청빛 수정이 빛나는 기억의 성소.",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "dungeon_themes": [
+      "temple",
+      "castle",
+      "tower",
+      "labyrinth"
+    ],
+    "tags": [
+      "기억의성소",
+      "회복성소",
+      "대리석성배",
+      "날개기둥",
+      "빛기둥"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-ancient-prophecy-stele",
+    "name": "푸른 발광 고대문자 반파된 예언 석판",
+    "desc": "모서리가 깨진 풍화 석판에 황금 태양 부조와 푸른 고대 점자 문양이 빛나는 예언비.",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "dungeon_themes": [
+      "temple",
+      "pyramid",
+      "labyrinth"
+    ],
+    "tags": [
+      "예언석판",
+      "고대비석",
+      "발광문양",
+      "태양부조",
+      "유적석판"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-demon-horned-bone-throne",
+    "name": "백골과 흑요석 뿔 마계 군주 대옥좌",
+    "desc": "진홍 융단 단상 위에 거대한 마족 뿔과 백골 해골 팔걸이로 장식한 흑요석 대옥좌.",
+    "w": 3,
+    "h": 3,
+    "foot_h": 2,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "dungeon_themes": [
+      "otherworld",
+      "catacomb",
+      "volcano"
+    ],
+    "tags": [
+      "마계옥좌",
+      "보스왕좌",
+      "흑요석뿔",
+      "백골장식",
+      "마왕성"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-void-portal-obsidian-gate",
+    "name": "차원 소용돌이 흑요석 고대 포탈 관문",
+    "desc": "청색 룬이 박힌 거대 흑요석 고리 아치 한가운데 남보랏빛 차원 소용돌이가 도는 관문.",
+    "w": 4,
+    "h": 4,
+    "foot_h": 1,
+    "mode": "arch",
+    "gate_kind": "structure",
+    "dungeon_themes": [
+      "otherworld",
+      "tower",
+      "temple"
+    ],
+    "tags": [
+      "차원관문",
+      "포탈아치",
+      "흑요석문",
+      "소용돌이",
+      "이계입구"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-sun-mirror-reflector-pillar",
+    "name": "회전식 황금 태양 반사경 퍼즐 기둥",
+    "desc": "손잡이 달린 황동 회전판 사암 기둥 위에 빛을 반사하는 황금 태양 거울을 얹은 장치.",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "dungeon_themes": [
+      "pyramid",
+      "temple",
+      "tower"
+    ],
+    "tags": [
+      "반사경기둥",
+      "빛퍼즐",
+      "태양거울",
+      "회전장치",
+      "유적기믹"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-elemental-pedestal-quartet",
+    "name": "사원소 보주 올리는 고대 공물 받침대",
+    "desc": "사각형 석조 상판 네 홈에 불·물·바람·빛 사원소 보주가 안치된 고대 공물 받침대.",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "dungeon_themes": [
+      "temple",
+      "tower",
+      "labyrinth"
+    ],
+    "tags": [
+      "사원소보주",
+      "공물받침대",
+      "퍼즐석대",
+      "원소구슬",
+      "신전유물"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-fallen-colossus-stone-hand",
+    "name": "이끼 유적 위로 솟은 고대 거신병 석조손",
+    "desc": "흙과 이끼 유적 위로 솟아오른 거대 석조 손바닥 안에 청빛 고대 코어가 떠 있는 유물.",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "organic",
+    "dungeon_themes": [
+      "temple",
+      "forest",
+      "labyrinth",
+      "cave"
+    ],
+    "tags": [
+      "거신병손",
+      "석조유물",
+      "고대골렘",
+      "이끼유적",
+      "마력코어"
+    ]
+  }
+]

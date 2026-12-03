@@ -1,0 +1,2437 @@
+{
+  "packId": "fantasy-280-t2-beodeul-outdoor",
+  "title": "버들항 왕도 광장·시장 노점·성곽 공성·야영 캠프 70종",
+  "summary": "Carbon Medium 1-Pass 3/4 버들항 왕도 광장·시장 노점·성곽 공성·야영 캠프 70종 (70종, fable-city.json)",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "items": [
+    {
+      "id": "bd-v8-out-hero-griffin-fountain",
+      "name": "왕도 황금 그리핀 이단 대분수대",
+      "type": "prop",
+      "w": 4,
+      "h": 4,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "분수대",
+        "그리핀",
+        "광장",
+        "기념물",
+        "왕도"
+      ],
+      "words": [
+        "왕도 황금 그리핀 이단 대분수대",
+        "bd-v8-out-hero-griffin-fountain"
+      ],
+      "description": "맑은 청록빛 물이 흐르는 팔각 석조 수조 위에 황금 그리핀상이 솟은 이단 대분수대",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-goddess-blessing-statue",
+      "name": "화관과 성배 수호여신 대리석 기념상",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "여신상",
+        "동상",
+        "대리석",
+        "광장",
+        "기념상"
+      ],
+      "words": [
+        "화관과 성배 수호여신 대리석 기념상",
+        "bd-v8-out-goddess-blessing-statue"
+      ],
+      "description": "꽃 공물이 놓인 석조 기단 위에서 황금 성배와 화관을 든 백대리석 수호여신상",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-sundial-astrolabe-plinth",
+      "name": "황동 해시계와 방위각 팔각 석조 기단",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "해시계",
+        "석조기단",
+        "황동",
+        "광장",
+        "천문"
+      ],
+      "words": [
+        "황동 해시계와 방위각 팔각 석조 기단",
+        "bd-v8-out-sundial-astrolabe-plinth"
+      ],
+      "description": "정교한 황동 해시계 원판과 삼각 그림자침을 얹은 팔각 조각 석조 기단",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-town-clock-pillar-gold",
+      "name": "왕도 광장 황금 사면 시계기둥",
+      "type": "prop",
+      "w": 2,
+      "h": 4,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "시계탑",
+        "시계기둥",
+        "광장",
+        "가로등",
+        "왕도"
+      ],
+      "words": [
+        "왕도 광장 황금 사면 시계기둥",
+        "bd-v8-out-town-clock-pillar-gold"
+      ],
+      "description": "호박빛 쌍등과 황금 테두리 원형 시계판을 갖춘 왕도 광장 주철 시계기둥",
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-royal-proclamation-board",
+      "name": "청기와 처마 왕실 칙령 공고판",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "공고판",
+        "칙령",
+        "왕실",
+        "광장",
+        "청기와"
+      ],
+      "words": [
+        "청기와 처마 왕실 칙령 공고판",
+        "bd-v8-out-royal-proclamation-board"
+      ],
+      "description": "푸른 기와 지붕과 왕실 문장 아래 밀랍 인장 칙령문을 붙인 참나무 공고판",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-stone-arch-well-canopy",
+      "name": "붉은 기와 도르래 마을 돌우물",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "돌우물",
+        "판타지우물",
+        "두레박",
+        "마을",
+        "기와"
+      ],
+      "words": [
+        "붉은 기와 도르래 마을 돌우물",
+        "bd-v8-out-stone-arch-well-canopy"
+      ],
+      "description": "붉은 기와 맞배지붕과 무쇠 도르래 두레박이 달린 둥근 자갈돌 마을 우물",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-wrought-gaslight-double",
+      "name": "호박빛 유리구 주철 쌍등 가로등",
+      "type": "prop",
+      "w": 1,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "가로등",
+        "쌍등",
+        "주철",
+        "등불",
+        "광장"
+      ],
+      "words": [
+        "호박빛 유리구 주철 쌍등 가로등",
+        "bd-v8-out-wrought-gaslight-double"
+      ],
+      "description": "덩굴무늬 주철 팔 양쪽에 따뜻한 호박빛 유리 등불 두 개를 매단 가로등",
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-marble-lion-guardian-pair",
+      "name": "왕국 방패 짚은 백석 수호사자상",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "사자상",
+        "수호상",
+        "백석",
+        "왕국",
+        "기념물"
+      ],
+      "words": [
+        "왕국 방패 짚은 백석 수호사자상",
+        "bd-v8-out-marble-lion-guardian-pair"
+      ],
+      "description": "다듬은 석조 기단 위에서 황금 왕국 방패에 앞발을 얹은 백석 수호사자상",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-floral-stone-planter-long",
+      "name": "붉은 제라늄과 백합 석조 긴화분",
+      "type": "prop",
+      "w": 3,
+      "h": 1,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "화분",
+        "제라늄",
+        "백합",
+        "꽃",
+        "광장"
+      ],
+      "words": [
+        "붉은 제라늄과 백합 석조 긴화분",
+        "bd-v8-out-floral-stone-planter-long"
+      ],
+      "description": "푸른 잎사귀와 진홍 제라늄, 순백 백합이 풍성하게 피어난 직사각 석조 화분",
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-plaza-curved-stone-bench",
+      "name": "담쟁이 넝쿨 주철 팔걸이 광장 돌벤치",
+      "type": "prop",
+      "w": 3,
+      "h": 1,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "판타지돌벤치",
+        "판타지벤치",
+        "휴식",
+        "담쟁이",
+        "광장"
+      ],
+      "words": [
+        "담쟁이 넝쿨 주철 팔걸이 광장 돌벤치",
+        "bd-v8-out-plaza-curved-stone-bench"
+      ],
+      "description": "주철 소용돌이 팔걸이와 사자발 다리에 담쟁이 넝쿨이 드리운 광장 돌벤치",
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-guild-milestone-obelisk",
+      "name": "황금 나침반 별 왕도 가도 이정석",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "이정석",
+        "오벨리스크",
+        "나침반",
+        "가도",
+        "왕도"
+      ],
+      "words": [
+        "황금 나침반 별 왕도 가도 이정석",
+        "bd-v8-out-guild-milestone-obelisk"
+      ],
+      "description": "이끼 낀 화강암 받침 위로 황금 나침반 별을 상감한 뾰족한 가도 이정석",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-crossroad-wooden-signpost",
+      "name": "검과 여관 그림패 사거리 참나무 이정표",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "판타지이정표",
+        "사거리",
+        "참나무",
+        "등불",
+        "길안내"
+      ],
+      "words": [
+        "검과 여관 그림패 사거리 참나무 이정표",
+        "bd-v8-out-crossroad-wooden-signpost"
+      ],
+      "description": "검과 맥주잔 그림패가 네 방향을 가리키고 등불이 매달린 참나무 사거리 이정표",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-festival-bunting-arch",
+      "name": "삼색 축제 깃발과 등불 마을 환영아치",
+      "type": "prop",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "환영아치",
+        "축제",
+        "깃발",
+        "등불",
+        "마을입구"
+      ],
+      "words": [
+        "삼색 축제 깃발과 등불 마을 환영아치",
+        "bd-v8-out-festival-bunting-arch"
+      ],
+      "description": "꽃넝쿨 기둥 사이에 삼색 깃발과 따뜻한 등불을 드리운 보행 가능 환영아치",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-town-bell-belfry-stand",
+      "name": "경보 청동종 매달린 석조기단 종루",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "종루",
+        "청동종",
+        "경보종",
+        "광장",
+        "마을"
+      ],
+      "words": [
+        "경보 청동종 매달린 석조기단 종루",
+        "bd-v8-out-town-bell-belfry-stand"
+      ],
+      "description": "석조 기단과 기와지붕 목조 틀 안에 밧줄 달린 청동 경보종을 매단 종루",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-topiary-spiral-cypress",
+      "name": "나선 조형 상록수 왕궁 정원 화분",
+      "type": "prop",
+      "w": 1,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "상록수",
+        "조형수",
+        "정원",
+        "화분",
+        "왕궁"
+      ],
+      "words": [
+        "나선 조형 상록수 왕궁 정원 화분",
+        "bd-v8-out-topiary-spiral-cypress"
+      ],
+      "description": "테라코타 석조 단지 위에 나선형 잎사귀 층으로 다듬어 심은 왕궁 상록수",
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-rose-trellis-pergola",
+      "name": "붉은 덩굴장미 아치 정원 퍼걸러",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "퍼걸러",
+        "덩굴장미",
+        "정원아치",
+        "장미",
+        "산책로"
+      ],
+      "words": [
+        "붉은 덩굴장미 아치 정원 퍼걸러",
+        "bd-v8-out-rose-trellis-pergola"
+      ],
+      "description": "하얀 격자 기둥과 지붕 위로 초록 덩굴과 진홍 장미가 만발한 정원 퍼걸러",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-pigeon-fountain-drinking",
+      "name": "사자머리 물줄기 광장 석조 식수대",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "식수대",
+        "비둘기",
+        "사자머리",
+        "광장",
+        "석조"
+      ],
+      "words": [
+        "사자머리 물줄기 광장 석조 식수대",
+        "bd-v8-out-pigeon-fountain-drinking"
+      ],
+      "description": "황동 사자머리 토수구에서 푸른 물이 흐르고 흰 비둘기가 앉은 석조 식수대",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-herald-stage-podium",
+      "name": "진홍 휘장과 나팔기 광장 포고 연단",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "연단",
+        "단상",
+        "포고",
+        "휘장",
+        "광장"
+      ],
+      "words": [
+        "진홍 휘장과 나팔기 광장 포고 연단",
+        "bd-v8-out-herald-stage-podium"
+      ],
+      "description": "진홍 금빛 휘장을 두른 단상 위에 독서대와 황동 나팔기를 세운 포고 연단",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-stall-weapons-red-awning",
+      "name": "적백 차양 강철검과 방패 무기 노점",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "무기노점",
+        "시장부스",
+        "적백차양",
+        "강철검",
+        "방패",
+        "버들항야외"
+      ],
+      "words": [
+        "적백 차양 강철검과 방패 무기 노점",
+        "bd-v8-out-stall-weapons-red-awning"
+      ],
+      "description": "적백 줄무늬 경사 차양 아래 장검과 도끼, 둥근 방패와 숫돌 물통을 진열한 무기 노점",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-stall-potions-violet-awning",
+      "name": "금별 남보라 차양 발광 포션 노점",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "포션노점",
+        "연금술상점",
+        "남보라차양",
+        "물약병",
+        "약초다발",
+        "황동솥"
+      ],
+      "words": [
+        "금별 남보라 차양 발광 포션 노점",
+        "bd-v8-out-stall-potions-violet-awning"
+      ],
+      "description": "금장 별무늬 남보라 차양 아래 붉고 푸른 발광 물약병과 말린 약초, 황동 솥을 둔 노점",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-stall-armor-blue-awning",
+      "name": "청백 차양 투구와 흉갑 방어구 노점",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "방어구노점",
+        "청백차양",
+        "강철흉갑",
+        "깃털투구",
+        "기사방패",
+        "장터"
+      ],
+      "words": [
+        "청백 차양 투구와 흉갑 방어구 노점",
+        "bd-v8-out-stall-armor-blue-awning"
+      ],
+      "description": "청백 줄무늬 차양 아래 거치대 강철 흉갑과 깃털 투구, 건틀릿과 문장 방패를 둔 방어구점",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-stall-bakery-gold-awning",
+      "name": "황금 차양 화덕빵과 꿀단지 빵집 노점",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "빵집노점",
+        "황금차양",
+        "화덕빵",
+        "프레첼",
+        "꿀단지",
+        "밀가루포대"
+      ],
+      "words": [
+        "황금 차양 화덕빵과 꿀단지 빵집 노점",
+        "bd-v8-out-stall-bakery-gold-awning"
+      ],
+      "description": "따스한 황금빛 차양 아래 노릇한 화덕빵과 프레첼, 베리 파이와 꿀단지를 쌓은 빵집 노점",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-stall-fruits-green-awning",
+      "name": "초록 차양 사과와 포도 청과물 노점",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "청과물노점",
+        "초록차양",
+        "사과상자",
+        "포도송이",
+        "멜론",
+        "호박"
+      ],
+      "words": [
+        "초록 차양 사과와 포도 청과물 노점",
+        "bd-v8-out-stall-fruits-green-awning"
+      ],
+      "description": "초록 줄무늬 차양 아래 경사 나무 상자마다 사과와 멜론, 포도 송이와 호박을 담은 청과 노점",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-stall-curios-teal-awning",
+      "name": "청록 차양 고대유물과 망원경 골동품 노점",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "골동품노점",
+        "만물상",
+        "청록차양",
+        "황동망원경",
+        "모래시계",
+        "고대유물"
+      ],
+      "words": [
+        "청록 차양 고대유물과 망원경 골동품 노점",
+        "bd-v8-out-stall-curios-teal-awning"
+      ],
+      "description": "금술 장식 청록 차양 아래 황동 망원경과 보석함, 모래시계와 황금 우상, 고지도를 둔 만물상",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-covered-merchant-wagon",
+      "name": "아치 천막지붕 대상 포장마차",
+      "type": "prop",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "포장마차",
+        "대상마차",
+        "천막마차",
+        "상단행렬",
+        "목재바퀴",
+        "수송수단"
+      ],
+      "words": [
+        "아치 천막지붕 대상 포장마차",
+        "bd-v8-out-covered-merchant-wagon"
+      ],
+      "description": "활대 아치형 미색 천막지붕과 바퀴살 목재 바퀴, 등불과 후미 화물통을 갖춘 대상 포장마차",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-armored-treasury-carriage",
+      "name": "왕실 금장 문장 철갑 수송마차",
+      "type": "prop",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "수송마차",
+        "왕실마차",
+        "철갑마차",
+        "금장문장",
+        "귀중품호송",
+        "마차"
+      ],
+      "words": [
+        "왕실 금장 문장 철갑 수송마차",
+        "bd-v8-out-armored-treasury-carriage"
+      ],
+      "description": "쇠창살 창문과 황금 문장 문짝, 지붕 짐칸 난간과 철테 바퀴를 두른 왕실 금고 수송마차",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-hay-timber-oxcart",
+      "name": "황금 짚단과 통나무 대형 짐수레",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "짐수레",
+        "우마차",
+        "황금짚단",
+        "통나무화물",
+        "농가소품",
+        "목재수레"
+      ],
+      "words": [
+        "황금 짚단과 통나무 대형 짐수레",
+        "bd-v8-out-hay-timber-oxcart"
+      ],
+      "description": "밧줄로 단단히 동여맨 황금빛 건초 더미와 제재한 삼나무 통나무를 높이 실은 두바퀴 짐수레",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-stable-hitching-trough",
+      "name": "맑은 물 여물통과 건초 마구간 매기대",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "마구간",
+        "여물통",
+        "말매기대",
+        "가죽안장",
+        "건초시렁",
+        "물구유"
+      ],
+      "words": [
+        "맑은 물 여물통과 건초 마구간 매기대",
+        "bd-v8-out-stable-hitching-trough"
+      ],
+      "description": "쇠고리 말 매기 기둥에 가죽 안장과 건초 시렁을 걸고 맑은 물 돌구유를 곁들인 마구간 설비",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-outdoor-smithy-anvil-shed",
+      "name": "모루와 화로 야외 대장간 수리대",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "야외대장간",
+        "강철모루",
+        "숯불화로",
+        "대장장이",
+        "망치걸이",
+        "수리대"
+      ],
+      "words": [
+        "모루와 화로 야외 대장간 수리대",
+        "bd-v8-out-outdoor-smithy-anvil-shed"
+      ],
+      "description": "박석 바닥 위에 이글거리는 숯불 화로와 그루터기 강철 모루, 망치 걸이와 담금질 물통을 둔 수리대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-alchemist-herb-cart",
+      "name": "약초 화분과 비약상자 연금 손수레",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "연금손수레",
+        "약초화분",
+        "비약상자",
+        "약절구간판",
+        "행상수레",
+        "연금술"
+      ],
+      "words": [
+        "약초 화분과 비약상자 연금 손수레",
+        "bd-v8-out-alchemist-herb-cart"
+      ],
+      "description": "약초 화분과 푸르고 붉은 발광 물약 상자를 싣고 황동 약절구 간판을 매단 바퀴살 손수레",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-wine-press-oak-vat",
+      "name": "나사 압착기 참나무 포도주 착즙기",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "포도주착즙기",
+        "나사압착기",
+        "참나무통",
+        "양조장",
+        "포도수확",
+        "공방기물"
+      ],
+      "words": [
+        "나사 압착기 참나무 포도주 착즙기",
+        "bd-v8-out-wine-press-oak-vat"
+      ],
+      "description": "굵은 가로보 나사 압착기로 으깬 보랏빛 포도 과즙을 나무 받침통에 따라 내는 참나무 착즙기",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-fishmonger-ice-stall",
+      "name": "얼음 궤짝 연어와 도미 항구 어물전",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "어물전",
+        "생선가게",
+        "얼음매대",
+        "연어와도미",
+        "바닷가재",
+        "항구장터"
+      ],
+      "words": [
+        "얼음 궤짝 연어와 도미 항구 어물전",
+        "bd-v8-out-fishmonger-ice-stall"
+      ],
+      "description": "잘게 부순 얼음 경사 매대 위에 은빛 생선과 연어, 붉은 도미와 바닷가재 바구니, 저울을 둔 어물전",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-firewood-log-shelter",
+      "name": "처마 지붕 참나무 장작더미와 도끼",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "장작더미",
+        "장작보관대",
+        "참나무장작",
+        "도끼그루터기",
+        "너와처마",
+        "마당소품"
+      ],
+      "words": [
+        "처마 지붕 참나무 장작더미와 도끼",
+        "bd-v8-out-firewood-log-shelter"
+      ],
+      "description": "너와 처마 지붕 아래 가지런히 쌓은 참나무 쪼갠 장작더미와 그루터기에 꽂힌 장작 패기 도끼",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-grain-sack-pallet-crane",
+      "name": "밀가루 마대자루 산과 도르래 하역대",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "하역대",
+        "밀가루자루",
+        "마대더미",
+        "도르래기중기",
+        "항구화물",
+        "창고마당"
+      ],
+      "words": [
+        "밀가루 마대자루 산과 도르래 하역대",
+        "bd-v8-out-grain-sack-pallet-crane"
+      ],
+      "description": "나무 파렛트 위 통통한 밀가루 마대자루 더미와 목재 화물상자, 갈고리 회전 기중기를 갖춘 하역대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-flower-bouquet-wheelbarrow",
+      "name": "해바라기와 수국 꽃장수 외바퀴수레",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "꽃수레",
+        "외바퀴수레",
+        "해바라기",
+        "수국꽃다발",
+        "물뿌리개",
+        "꽃장수"
+      ],
+      "words": [
+        "해바라기와 수국 꽃장수 외바퀴수레",
+        "bd-v8-out-flower-bouquet-wheelbarrow"
+      ],
+      "description": "노란 해바라기와 푸른 수국, 붉은 장미 꽃다발이 탐스럽게 넘치는 초록 칠 외바퀴수레와 물뿌리개",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-outdoor-tavern-picnic-set",
+      "name": "천막 파라솔과 맥주잔 주막 야외석",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "주막야외석",
+        "천막파라솔",
+        "맥주잔",
+        "야외탁자",
+        "치즈안주",
+        "광장주점"
+      ],
+      "words": [
+        "천막 파라솔과 맥주잔 주막 야외석",
+        "bd-v8-out-outdoor-tavern-picnic-set"
+      ],
+      "description": "팔각 미색 천막 파라솔 그늘 아래 거품 넘치는 맥주잔과 치즈 안주 접시를 차린 원목 야외 탁자",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-castle-heavy-ballista",
+      "name": "성벽 방어 강철활대 회전식 발리스타",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "성벽",
+        "방어",
+        "발리스타",
+        "노포",
+        "공성무기",
+        "초소"
+      ],
+      "words": [
+        "성벽 방어 강철활대 회전식 발리스타",
+        "bd-v8-out-castle-heavy-ballista"
+      ],
+      "description": "석조 회전판과 참나무 틀 위에 꼬임 밧줄 강철 활대와 대형 철촉 화살을 장전한 중형 노포",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-counterweight-trebuchet",
+      "name": "돌추 매단 참나무 공성 투석기",
+      "type": "prop",
+      "w": 3,
+      "h": 4,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "공성",
+        "투석기",
+        "성벽",
+        "전장",
+        "군사",
+        "목재기계"
+      ],
+      "words": [
+        "돌추 매단 참나무 공성 투석기",
+        "bd-v8-out-counterweight-trebuchet"
+      ],
+      "description": "참나무 삼각 골조에 무거운 철띠 석재 무게추 상자와 투석 밧줄 주머니를 단 대형 투석기",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-guard-sentry-watchbox",
+      "name": "왕국 방패와 할버드 병사 경비초소",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "경비초소",
+        "보초",
+        "성문",
+        "방패",
+        "할버드",
+        "병영"
+      ],
+      "words": [
+        "왕국 방패와 할버드 병사 경비초소",
+        "bd-v8-out-guard-sentry-watchbox"
+      ],
+      "description": "청백 줄무늬 뾰족지붕 초소 옆에 사자 문장 방패와 미늘창, 등불을 갖춘 성문 보초대",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-training-straw-dummy-pair",
+      "name": "투구와 방패 씌운 검술 훈련 허수아비",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "훈련장",
+        "허수아비",
+        "검술",
+        "병영",
+        "투구",
+        "방패"
+      ],
+      "words": [
+        "투구와 방패 씌운 검술 훈련 허수아비",
+        "bd-v8-out-training-straw-dummy-pair"
+      ],
+      "description": "찌그러진 강철 투구와 둥근 나무 방패를 걸친 짚단 몸통과 보조 기둥으로 이루어진 훈련대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-archery-straw-target-stand",
+      "name": "화살 꽂힌 동심원 삼각대 궁술 과녁",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "궁술",
+        "과녁",
+        "화살",
+        "훈련장",
+        "병영",
+        "사격"
+      ],
+      "words": [
+        "화살 꽂힌 동심원 삼각대 궁술 과녁",
+        "bd-v8-out-archery-straw-target-stand"
+      ],
+      "description": "삼각 목재 받침대 위 청홍황 동심원 짚단 과녁에 화살 세 발이 꽂히고 화살통이 놓인 사대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-wooden-spike-barricade",
+      "name": "사선 통나무 말뚝 방어 바리케이드",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "바리케이드",
+        "목책",
+        "방어선",
+        "말뚝",
+        "검문소",
+        "전장"
+      ],
+      "words": [
+        "사선 통나무 말뚝 방어 바리케이드",
+        "bd-v8-out-wooden-spike-barricade"
+      ],
+      "description": "모래주머니와 쇠사슬로 단단히 묶어 뾰족하게 깎은 통나무 말뚝을 엇갈려 세운 방어벽",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-portcullis-winch-frame",
+      "name": "쇠사슬 감는 성문 톱니 권양기",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "성문",
+        "권양기",
+        "쇠사슬",
+        "기계장치",
+        "성벽",
+        "도개교"
+      ],
+      "words": [
+        "쇠사슬 감는 성문 톱니 권양기",
+        "bd-v8-out-portcullis-winch-frame"
+      ],
+      "description": "참나무 기둥과 주철 톱니바퀴 손잡이 바퀴로 굵은 성문 쇠사슬을 감아 올리는 권양 장치",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-signal-beacon-brazier",
+      "name": "석조 기단 치솟는 불꽃 성벽 봉수대",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "봉수대",
+        "화톳불",
+        "성벽",
+        "신호",
+        "화로",
+        "초소"
+      ],
+      "words": [
+        "석조 기단 치솟는 불꽃 성벽 봉수대",
+        "bd-v8-out-signal-beacon-brazier"
+      ],
+      "description": "계단식 다듬돌 기단 위 무쇠 화로 바구니에서 송진 장작과 붉은 신호 불길이 타오르는 봉수대",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-cannon-iron-battery",
+      "name": "포탄 피라미드 청동 성벽 화포대",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "화포",
+        "대포",
+        "성벽",
+        "포탄",
+        "방어",
+        "요새"
+      ],
+      "words": [
+        "포탄 피라미드 청동 성벽 화포대",
+        "bd-v8-out-cannon-iron-battery"
+      ],
+      "description": "바퀴 달린 계단식 참나무 포가 위 청동 화포와 무쇠 포탄 더미, 장전봉을 갖춘 성벽 포대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-knight-tournament-lance-rack",
+      "name": "적청 줄무늬 마상시합 랜스 거치대",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "마상시합",
+        "기사",
+        "랜스",
+        "거치대",
+        "연병장",
+        "투구"
+      ],
+      "words": [
+        "적청 줄무늬 마상시합 랜스 거치대",
+        "bd-v8-out-knight-tournament-lance-rack"
+      ],
+      "description": "나선 줄무늬 마상창 네 자루와 깃발, 붉은 깃털 장식 투구와 방패를 세워 둔 시합장 거치대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-waypoint-azure-runestone",
+      "name": "푸른 마력 문양 고대 웨이포인트 비석",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "웨이포인트",
+        "비석",
+        "마력",
+        "고대유적",
+        "판타지이정표",
+        "순간이동"
+      ],
+      "words": [
+        "푸른 마력 문양 고대 웨이포인트 비석",
+        "bd-v8-out-waypoint-azure-runestone"
+      ],
+      "description": "이끼 낀 원형 돌단 위 청록빛 고대 전이 문양이 밝게 빛나는 길잡이 마력 선돌",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-wayside-traveler-shrine",
+      "name": "촛불과 들꽃 공물 길가 석조 소사당",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "소사당",
+        "길가",
+        "판타지이정표",
+        "촛불",
+        "들꽃",
+        "성소"
+      ],
+      "words": [
+        "촛불과 들꽃 공물 길가 석조 소사당",
+        "bd-v8-out-wayside-traveler-shrine"
+      ],
+      "description": "이끼 내려앉은 박공 돌지붕 감실 안에 황금 수호상과 촛불, 들꽃 공물을 모신 길가 사당",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-ancient-elven-moon-arch",
+      "name": "초승달 보석 고대 엘프 백석 유적아치",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "엘프",
+        "유적",
+        "아치문",
+        "초승달",
+        "백석",
+        "고대문"
+      ],
+      "words": [
+        "초승달 보석 고대 엘프 백석 유적아치",
+        "bd-v8-out-ancient-elven-moon-arch"
+      ],
+      "description": "푸른 덩굴이 감긴 은백색 대리석 기둥 위로 청록빛 초승달 보석이 박힌 고대 엘프 아치문",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-mossy-sword-memorial",
+      "name": "대검과 흰꽃 꽂힌 전사자 추모 돌무덤",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "돌무덤",
+        "추모비",
+        "대검",
+        "전사자",
+        "성지",
+        "백합"
+      ],
+      "words": [
+        "대검과 흰꽃 꽂힌 전사자 추모 돌무덤",
+        "bd-v8-out-mossy-sword-memorial"
+      ],
+      "description": "이끼 낀 강돌 무더기 정상에 낡은 대검과 붉은 망토를 걸치고 흰 백합을 바친 추모비",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-stone-bridge-lantern-pillar",
+      "name": "연꽃 조각 다리 어귀 석조 등불기둥",
+      "type": "prop",
+      "w": 1,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "석등",
+        "다리",
+        "등불기둥",
+        "연꽃조각",
+        "가로등",
+        "판타지이정표"
+      ],
+      "words": [
+        "연꽃 조각 다리 어귀 석조 등불기둥",
+        "bd-v8-out-stone-bridge-lantern-pillar"
+      ],
+      "description": "연꽃잎 받침과 지붕을 조각한 돌기둥 화사창 안에서 따뜻한 호박색 불빛이 새어 나오는 석등",
+      "block": [
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-royal-coat-arms-stele",
+      "name": "쌍사자 부조 금관 왕도 경계 석비",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "석비",
+        "경계비",
+        "왕도",
+        "쌍사자",
+        "금관",
+        "판타지이정표"
+      ],
+      "words": [
+        "쌍사자 부조 금관 왕도 경계 석비",
+        "bd-v8-out-royal-coat-arms-stele"
+      ],
+      "description": "삼각 박공 석회암 비신 중앙에 황금 왕관과 마주 선 쌍사자 문장을 양각한 왕도 경계비",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-quarry-stone-block-sled",
+      "name": "다듬은 성벽 석재 블록과 운반 썰매",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "석재",
+        "운반썰매",
+        "채석장",
+        "성벽공사",
+        "벽돌",
+        "석공"
+      ],
+      "words": [
+        "다듬은 성벽 석재 블록과 운반 썰매",
+        "bd-v8-out-quarry-stone-block-sled"
+      ],
+      "description": "튼튼한 통나무 썰매 위에 밧줄로 묶은 석회암 사각 벽돌과 석공 망치, 정을 실은 운반구",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-harbor-capstan-anchor",
+      "name": "마닐라 밧줄 감긴 부두 캡스턴과 쇠닻",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "부두",
+        "항구",
+        "캡스턴",
+        "쇠닻",
+        "밧줄",
+        "선박"
+      ],
+      "words": [
+        "마닐라 밧줄 감긴 부두 캡스턴과 쇠닻",
+        "bd-v8-out-harbor-capstan-anchor"
+      ],
+      "description": "손잡이 막대가 꽂힌 목재 부두 물레에 굵은 삼밧줄을 감고 무쇠 선박 닻을 곁들인 계류구",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-adventurer-ridge-tent-tan",
+      "name": "랜턴 걸린 황갈색 모험가 야영텐트",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "야영",
+        "텐트",
+        "천막",
+        "모험가",
+        "랜턴"
+      ],
+      "words": [
+        "랜턴 걸린 황갈색 모험가 야영텐트",
+        "bd-v8-out-adventurer-ridge-tent-tan"
+      ],
+      "description": "버팀줄과 나무 말뚝으로 팽팽히 친 황갈색 천막 입구에 황동 등불이 걸린 야영지",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-commander-pavilion-tent",
+      "name": "금빛 깃봉 진홍 줄무늬 원정 지휘천막",
+      "type": "prop",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "지휘천막",
+        "막사",
+        "기사단",
+        "원정대",
+        "야영"
+      ],
+      "words": [
+        "금빛 깃봉 진홍 줄무늬 원정 지휘천막",
+        "bd-v8-out-commander-pavilion-tent"
+      ],
+      "description": "금빛 깃발이 나부끼고 입구에 기사 방패를 세운 진홍과 미색 줄무늬 육각 지휘막사",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-campfire-tripod-stewpot",
+      "name": "모닥불 삼각대 무쇠 야영 스튜솥",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "모닥불",
+        "삼각대",
+        "스튜솥",
+        "요리",
+        "야영"
+      ],
+      "words": [
+        "모닥불 삼각대 무쇠 야영 스튜솥",
+        "bd-v8-out-campfire-tripod-stewpot"
+      ],
+      "description": "돌로 두른 장작 모닥불 위 무쇠 삼각대에 걸려 보글보글 끓는 야영 스튜 가마솥",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-camp-log-seat-bedroll",
+      "name": "통나무 의자와 양털침낭 야영 쉼터",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "통나무",
+        "침낭",
+        "배낭",
+        "야영",
+        "쉼터"
+      ],
+      "words": [
+        "통나무 의자와 양털침낭 야영 쉼터",
+        "bd-v8-out-camp-log-seat-bedroll"
+      ],
+      "description": "이끼 낀 참나무 통나무 걸상 옆에 초록 양털 침낭과 가죽 배낭, 수통을 둔 쉼터",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-field-map-folding-table",
+      "name": "양피지 지도와 망원경 야전 작전탁",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "작전탁",
+        "지도",
+        "망원경",
+        "나침반",
+        "야영"
+      ],
+      "words": [
+        "양피지 지도와 망원경 야전 작전탁",
+        "bd-v8-out-field-map-folding-table"
+      ],
+      "description": "단검으로 고정한 양피지 지형도와 황동 나침반, 망원경을 펼친 접이식 야전 탁자",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-hunter-pelt-drying-frame",
+      "name": "짐승 모피 건조틀과 사냥활 거치대",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "모피",
+        "건조틀",
+        "사냥꾼",
+        "사냥활",
+        "화살통"
+      ],
+      "words": [
+        "짐승 모피 건조틀과 사냥활 거치대",
+        "bd-v8-out-hunter-pelt-drying-frame"
+      ],
+      "description": "자작나무 장대에 갈색 짐승 가죽을 끈으로 팽팽히 펴고 사냥활과 화살통을 기댄 틀",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-sacred-worldtree-sapling",
+      "name": "금빛 잎과 반딧불 성스러운 세계수 묘목",
+      "type": "prop",
+      "w": 3,
+      "h": 4,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "세계수",
+        "신목",
+        "묘목",
+        "반딧불",
+        "성소"
+      ],
+      "words": [
+        "금빛 잎과 반딧불 성스러운 세계수 묘목",
+        "bd-v8-out-sacred-worldtree-sapling"
+      ],
+      "description": "흰 나무껍질 줄기 위로 초록과 황금 잎사귀 다발이 겹치고 청록 정령빛이 감도는 묘목",
+      "block": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-fairy-glowing-mushroom-cluster",
+      "name": "청록 포자 빛나는 요정 거대버섯 군락",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "요정버섯",
+        "발광버섯",
+        "포자",
+        "숲",
+        "신비"
+      ],
+      "words": [
+        "청록 포자 빛나는 요정 거대버섯 군락",
+        "bd-v8-out-fairy-glowing-mushroom-cluster"
+      ],
+      "description": "양치식물 사이로 청록과 분홍 점박이 거대 버섯들이 은은한 포자빛을 뿜는 숲 군락",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-druid-standing-stone-ring",
+      "name": "이끼 선돌 세 기둥 드루이드 환상열석",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "선돌",
+        "환상열석",
+        "드루이드",
+        "거석",
+        "고대유적"
+      ],
+      "words": [
+        "이끼 선돌 세 기둥 드루이드 환상열석",
+        "bd-v8-out-druid-standing-stone-ring"
+      ],
+      "description": "나선 대지 문양을 새긴 원형 바닥돌 둘레에 이끼 낀 거석 기둥 셋이 선 고대 열석",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-forest-honey-beehive-pair",
+      "name": "밀짚 돔 벌집 쌍과 야생화 꿀단지",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "벌집",
+        "꿀단지",
+        "양봉",
+        "밀짚",
+        "목가"
+      ],
+      "words": [
+        "밀짚 돔 벌집 쌍과 야생화 꿀단지",
+        "bd-v8-out-forest-honey-beehive-pair"
+      ],
+      "description": "나무 받침대 위 황금빛 밀짚 벌집 두 채와 토끼풀, 밀봉한 도자기 꿀단지가 놓인 양봉대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-watermill-wooden-wheel",
+      "name": "물방울 튀는 참나무 수차 물레방아",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "물레방아",
+        "수차",
+        "수로",
+        "참나무",
+        "시골"
+      ],
+      "words": [
+        "물방울 튀는 참나무 수차 물레방아",
+        "bd-v8-out-watermill-wooden-wheel"
+      ],
+      "description": "돌 수로를 타고 흐르는 맑은 물줄기가 짙은 참나무 바퀴 날개에 하얀 물보라를 튀기는 수차",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-herb-garden-raised-bed",
+      "name": "돌담 틀 푸른 마법초와 약초 텃밭",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "약초밭",
+        "텃밭",
+        "마법초",
+        "돌담",
+        "원예"
+      ],
+      "words": [
+        "돌담 틀 푸른 마법초와 약초 텃밭",
+        "bd-v8-out-herb-garden-raised-bed"
+      ],
+      "description": "낮은 돌담 틀의 기름진 흙이랑에 푸른 별약초와 붉은 열매풀, 모종삽이 놓인 약초밭",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-scarecrow-wizard-hat",
+      "name": "뾰족 마법모자 쓴 밀밭 허수아비",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "허수아비",
+        "마법모자",
+        "밀밭",
+        "농장",
+        "목가"
+      ],
+      "words": [
+        "뾰족 마법모자 쓴 밀밭 허수아비",
+        "bd-v8-out-scarecrow-wizard-hat"
+      ],
+      "description": "기운 남색 뾰족모자와 삼베 옷을 입고 팔 끝에 작은 새가 내려앉은 밀짚 허수아비",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-stone-cairn-trail-marker",
+      "name": "푸른 리본 묶은 산길 돌탑 이정표",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "돌탑",
+        "판타지이정표",
+        "산길",
+        "리본",
+        "여정"
+      ],
+      "words": [
+        "푸른 리본 묶은 산길 돌탑 이정표",
+        "bd-v8-out-stone-cairn-trail-marker"
+      ],
+      "description": "이끼 낀 받침 위로 납작한 산돌을 차곡차곡 쌓고 푸른 천 리본을 매단 길잡이 돌탑",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-hot-spring-bamboo-spout",
+      "name": "이끼 바위 김나는 온천 나무홈통",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "온천",
+        "나무홈통",
+        "이끼바위",
+        "온천수",
+        "휴식"
+      ],
+      "words": [
+        "이끼 바위 김나는 온천 나무홈통",
+        "bd-v8-out-hot-spring-bamboo-spout"
+      ],
+      "description": "이끼 바위 틈 나무 홈통에서 김이 피어오르는 옥빛 온천수가 고이고 나무통을 둔 탕",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "bd-v8-out-griffin-roost-nest-crag",
+      "name": "깃털과 알 놓인 그리핀 바위둥지",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "beodeul_city",
+        "object-gen-v2",
+        "그리핀",
+        "바위둥지",
+        "절벽",
+        "깃털",
+        "알"
+      ],
+      "words": [
+        "깃털과 알 놓인 그리핀 바위둥지",
+        "bd-v8-out-griffin-roost-nest-crag"
+      ],
+      "description": "험준한 석회암 절벽 꼭대기에 나뭇가지로 엮어 황금 점박이 알과 흰 날개깃을 품은 둥지",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    }
+  ]
+}

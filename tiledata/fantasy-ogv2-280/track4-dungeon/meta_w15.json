@@ -1,0 +1,450 @@
+[
+  {
+    "id": "bd-v8-dng-floor-pressure-plate-rune",
+    "name": "황동 톱니와 룬 문양 석조 압력발판",
+    "desc": "네 모서리 황동 톱니 볼트와 호박빛 기하 룬이 새겨진 함몰식 석조 바닥 스위치 발판",
+    "w": 2,
+    "h": 2,
+    "foot_h": 0,
+    "mode": "decal",
+    "gate_kind": "other",
+    "dungeon_themes": [
+      "labyrinth",
+      "temple",
+      "pyramid",
+      "castle"
+    ],
+    "tags": [
+      "압력발판",
+      "바닥스위치",
+      "룬발판",
+      "던전기믹",
+      "석조장치"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-retracted-floor-spike-trap",
+    "name": "강철 격자 위로 돋아난 창날 바닥함정",
+    "desc": "리벳 박힌 흑철 바닥 격자 아홉 구멍에서 예리한 강철 창날이 솟구친 관통 함정",
+    "w": 2,
+    "h": 2,
+    "foot_h": 0,
+    "mode": "decal",
+    "gate_kind": "other",
+    "dungeon_themes": [
+      "castle",
+      "catacomb",
+      "labyrinth",
+      "sewer"
+    ],
+    "tags": [
+      "가시함정",
+      "바닥함정",
+      "강철격자",
+      "창날트랩",
+      "지하미궁"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-gear-lever-mechanism-box",
+    "name": "황동 톱니바퀴와 붉은 손잡이 기관레버",
+    "desc": "석조 받침 위 주철 기어함 사이로 황동 톱니가 맞물린 붉은 구형 손잡이 작동기",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "dungeon_themes": [
+      "mine",
+      "castle",
+      "sewer",
+      "tower"
+    ],
+    "tags": [
+      "기관장치",
+      "톱니바퀴",
+      "작동손잡이",
+      "기계함",
+      "던전퍼즐"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-gargoyle-flame-thrower-head",
+    "name": "불씨 머금은 화염함정 석조 가고일주",
+    "desc": "벌어진 악마 조각상 아가리 속에서 주홍빛 화염 불씨가 이글거리는 화염 방사 석주",
+    "w": 1,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "dungeon_themes": [
+      "volcano",
+      "castle",
+      "pyramid",
+      "catacomb"
+    ],
+    "tags": [
+      "가고일상",
+      "화염함정",
+      "불꽃석주",
+      "방어기믹",
+      "악마부조"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-heavy-boss-skull-door",
+    "name": "황금 뿔해골 부조 사슬 보스방 대철문",
+    "desc": "두꺼운 석조 아치 아래 쇠사슬이 교차하고 황금 뿔해골 문고리가 달린 보스방 철문",
+    "w": 3,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "dungeon_themes": [
+      "castle",
+      "catacomb",
+      "otherworld",
+      "volcano"
+    ],
+    "tags": [
+      "보스방문",
+      "대철문",
+      "해골부조",
+      "사슬문",
+      "성채관문"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-dwarven-mithril-gear-vault",
+    "name": "원형 톱니 자물쇠 드워프 미스릴 금고문",
+    "desc": "청록 기하 문양이 빛나는 절석 문틀에 황동 동심원 톱니 바퀴를 맞춘 미스릴 금고문",
+    "w": 3,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "dungeon_themes": [
+      "mine",
+      "tower",
+      "castle"
+    ],
+    "tags": [
+      "금고문",
+      "미스릴문",
+      "드워프금고",
+      "톱니자물쇠",
+      "보물고"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-minecart-gold-ore-full",
+    "name": "금광석 원석 가득 실은 무쇠 광산수레",
+    "desc": "강철 바퀴 달린 리벳 무쇠 광차 안에 반짝이는 황금 광맥 원석과 수정이 수북한 수레",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "container",
+    "dungeon_themes": [
+      "mine",
+      "cave",
+      "volcano"
+    ],
+    "tags": [
+      "광산수레",
+      "금광석",
+      "무쇠광차",
+      "황금원석",
+      "갱도소품"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-minecart-explosive-barrels",
+    "name": "도화선 달린 붉은 화약통 갱도 폭파광차",
+    "desc": "붉게 칠한 화약 나무통 두 개와 발파기 및 불꽃 튀는 도화선을 실은 무쇠 폭파광차",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "container",
+    "dungeon_themes": [
+      "mine",
+      "cave"
+    ],
+    "tags": [
+      "폭파광차",
+      "화약수레",
+      "도화선",
+      "갱도폭약",
+      "광산기믹"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-chained-skeleton-pillar",
+    "name": "녹슨 쇠사슬 감긴 지하감옥 유골 석주",
+    "desc": "균열 간 지하 석주 둘레에 붉게 녹슨 쇠사슬이 감기고 기둥 밑에 백골이 기댄 기둥",
+    "w": 1,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "dungeon_themes": [
+      "catacomb",
+      "castle",
+      "sewer"
+    ],
+    "tags": [
+      "유골석주",
+      "지하묘지기둥",
+      "쇠사슬기둥",
+      "백골유해",
+      "감옥기둥"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-iron-brazier-soul-blue",
+    "name": "푸른 영혼불꽃 타오르는 지하묘지 화로",
+    "desc": "가시 돋친 연철 삼각 화로 바구니 위로 서늘한 청록빛 영혼 불꽃이 일렁이는 화로",
+    "w": 1,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "dungeon_themes": [
+      "catacomb",
+      "ice",
+      "tower",
+      "otherworld"
+    ],
+    "tags": [
+      "영혼화로",
+      "푸른불꽃",
+      "지하묘지조명",
+      "연철화로",
+      "마법불빛"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-iron-brazier-hellfire-red",
+    "name": "주홍 업화 타오르는 뿔장식 성채 화로",
+    "desc": "양옆에 뿔 장식이 달린 묵직한 무쇠 화로에서 맹렬한 주홍빛 업화가 솟구치는 화로",
+    "w": 1,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "dungeon_themes": [
+      "volcano",
+      "castle",
+      "otherworld"
+    ],
+    "tags": [
+      "성채화로",
+      "업화불꽃",
+      "뿔장식화로",
+      "화산조명",
+      "무쇠화로"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-cracked-pillar-ruin-pair",
+    "name": "상단 부러지고 넝쿨 감긴 신전 열주쌍",
+    "desc": "푸른 덩굴이 감긴 온전한 석회암 기둥과 허리가 꺾여 원통 석재가 굴러떨어진 열주쌍",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "dungeon_themes": [
+      "temple",
+      "labyrinth",
+      "forest",
+      "swamp"
+    ],
+    "tags": [
+      "신전열주",
+      "부러진기둥",
+      "폐허석주",
+      "덩굴기둥",
+      "고대유적"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-frozen-crystal-hero-statue",
+    "name": "투명한 빙하 얼음 속에 갇힌 고대전사상",
+    "desc": "각진 청백색 만년빙 수정 기둥 내부에 대검을 짚고 선 고대 무사의 형상이 비치는 얼음상",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "dungeon_themes": [
+      "ice",
+      "cave"
+    ],
+    "tags": [
+      "얼음석상",
+      "빙하수정",
+      "고대전사상",
+      "설원던전",
+      "결빙기둥"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-sand-hourglass-switch-pillar",
+    "name": "황금 모래 흐르는 시간제한 모래시계주",
+    "desc": "사암과 황동 기둥 틀 사이의 대형 유리관 속으로 황금빛 모래가 가늘게 흐르는 퍼즐 기둥",
+    "w": 1,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "dungeon_themes": [
+      "pyramid",
+      "tower",
+      "temple"
+    ],
+    "tags": [
+      "모래시계",
+      "시간제한기믹",
+      "사암기둥",
+      "황동퍼즐",
+      "고대신전"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-poison-spore-pod-nest",
+    "name": "보랏빛 독안개 포자주머니 미궁 식충둥지",
+    "desc": "가시 돋친 녹색 뿌리 덩굴에 감싸인 채 청록 독안개를 뿜어내는 자줏빛 포자주머니 군락",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "organic",
+    "dungeon_themes": [
+      "swamp",
+      "forest",
+      "cave",
+      "sewer"
+    ],
+    "tags": [
+      "독포자",
+      "식충둥지",
+      "독안개",
+      "늪지함정",
+      "기생식물"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-spider-cocoon-web-cluster",
+    "name": "거미줄 고치와 부러진 방패 동굴 군락",
+    "desc": "바위 사이에 얽힌 하얀 거미줄에 매달린 고치와 백골 및 찌그러진 철방패가 엉킨 군락",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "organic",
+    "dungeon_themes": [
+      "cave",
+      "forest",
+      "catacomb"
+    ],
+    "tags": [
+      "거미줄군락",
+      "거미고치",
+      "부러진방패",
+      "동굴위험물",
+      "생태흔적"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-stone-sarcophagus-king-gold",
+    "name": "황금 가면과 성검 부조 지하왕릉 석관",
+    "desc": "청금석 띠를 두른 사암 덮개 위에 황금 왕 가면과 성검 부조를 새긴 지하왕릉 석관",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "dungeon_themes": [
+      "pyramid",
+      "catacomb",
+      "temple"
+    ],
+    "tags": [
+      "왕릉석관",
+      "황금가면",
+      "사암관",
+      "고대무덤",
+      "지하묘지"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-alchemy-abandoned-camp",
+    "name": "부서진 약상자와 마도서 선행탐색대 흔적",
+    "desc": "해진 천막 위에 푸른 물약병 든 부서진 상자와 배낭 및 불 꺼진 등불과 마도서가 남은 흔적",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "dungeon_themes": [
+      "cave",
+      "mine",
+      "labyrinth",
+      "sewer"
+    ],
+    "tags": [
+      "탐색대흔적",
+      "마도서",
+      "연금약상자",
+      "야영잔해",
+      "모험배낭"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-obsidian-lava-anvil-forge",
+    "name": "마그마 열기 품은 화산 심층 흑요석 모루",
+    "desc": "용암 줄기가 흐르는 현무암 연단 위에서 화염 기하 문양이 빛나는 칠흑빛 흑요석 모루",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "dungeon_themes": [
+      "volcano",
+      "otherworld",
+      "mine"
+    ],
+    "tags": [
+      "흑요석모루",
+      "용암대장간",
+      "화산모루",
+      "마그마연단",
+      "고대단조대"
+    ]
+  },
+  {
+    "id": "bd-v8-dng-spiral-abyss-stair-well",
+    "name": "심층 계층으로 감겨 내려가는 나선 계단구",
+    "desc": "횃불 기둥이 선 원형 돌난간 안쪽으로 돌계단이 칠흑 같은 심연을 향해 감겨 내려가는 입구",
+    "w": 3,
+    "h": 3,
+    "foot_h": 2,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "dungeon_themes": [
+      "labyrinth",
+      "catacomb",
+      "tower",
+      "castle"
+    ],
+    "tags": [
+      "나선계단구",
+      "심연계단",
+      "지하통로",
+      "원형석난간",
+      "심층진입구"
+    ]
+  }
+]

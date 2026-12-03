@@ -28,7 +28,7 @@ export const PREHISTORIC_TILES_PER_ROW: number = sheet.tilesPerRow;
 export const PREHISTORIC_PREFIX = "ph-";
 const REFERENCES = references as unknown as TilesetReferenceCategory[];
 
-const isOwned = (id: string): boolean => id.startsWith(PREHISTORIC_PREFIX);
+const isOwned = (id: string): boolean => id.startsWith(PREHISTORIC_PREFIX) || id.startsWith("pr-");
 
 /** 새 사본이 들고 태어나는 참고문서 — 정의 JSON 없이 만든다(로드가 저장본에서 뺀 번들 참고문서를 되돌릴 때 쓴다, installReferenceOwners.ts). */
 export function prehistoricBundledReferenceDocuments(): TilesetReferenceCategory[] {
