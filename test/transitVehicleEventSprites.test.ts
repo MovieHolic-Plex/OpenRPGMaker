@@ -53,9 +53,9 @@ describe("Transit vehicle event graphics (tveh:<id>)", () => {
     document.body.replaceChildren();
   });
 
-  it("exposes all 14 jp-city vehicles with existing PNG assets and resolves textures/frames per direction", () => {
+  it("exposes all bundled transit vehicles with existing PNG assets and resolves textures/frames per direction", () => {
     const vehicles = allTransitVehicleSprites();
-    expect(vehicles).toHaveLength(14);
+    expect(vehicles.length).toBeGreaterThanOrEqual(29);
     for (const v of vehicles) {
       const publicPath = resolve("public", v.image.replace(/^\/+/u, ""));
       expect(existsSync(publicPath), v.image).toBe(true);

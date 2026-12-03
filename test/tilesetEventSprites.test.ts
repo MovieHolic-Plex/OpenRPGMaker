@@ -47,7 +47,7 @@ describe("Event graphics for interactive props (iprop:) and tileset objects (til
     };
     project.tilesets[tilesetId] = {
       ...project.tilesets[tilesetId]!,
-      structureKits: [...(project.tilesets[tilesetId]!.structureKits ?? []), boulderKit],
+      structureKits: [boulderKit, ...(project.tilesets[tilesetId]!.structureKits ?? [])],
     };
     project.maps[mapId]!.events = [{
       id: "obj_ev",
