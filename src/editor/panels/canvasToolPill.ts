@@ -104,10 +104,15 @@ export function zoomPercentLabel(zoom: EditorZoom): string {
   return `${Math.round(zoom * 100)}%`;
 }
 
-const pillRenderMemo = new WeakMap<HTMLElement, { readonly key: string; readonly first: Element | null }>();
+const pillRenderMemo = new WeakMap<HTMLElement, {
+  readonly key: string;
+  readonly first: Element | null;
+  readonly undo?: HTMLButtonElement;
+  readonly redo?: HTMLButtonElement;
+  historyKey?: string;
+}>();
 
-function pillKey(state: EditorState): string {
-  const history = getMapEditHistoryState();
+function pillStructureKey(state: EditorState): string {
   return [
     state.zoom,
     state.tool,
@@ -115,11 +120,42 @@ function pillKey(state: EditorState): string {
     state.layer,
     state.wfcBusy ? 1 : 0,
     isLocationDrawMode() ? 1 : 0,
-    history.canUndo ? 1 : 0,
-    history.canRedo ? 1 : 0,
-    pendingHistoryLabels().undo ?? "",
-    pendingHistoryLabels().redo ?? "",
   ].join("|");
+}
+
+function pillHistoryState(): {
+  readonly key: string;
+  readonly canUndo: boolean;
+  readonly canRedo: boolean;
+  readonly undoName: string;
+  readonly redoName: string;
+} {
+  const history = getMapEditHistoryState();
+  const labels = pendingHistoryLabels();
+  const undoName = history.canUndo && labels.undo ? `되돌리기: ${labels.undo}` : "되돌리기";
+  const redoName = history.canRedo && labels.redo ? `다시 실행: ${labels.redo}` : "다시 실행";
+  return {
+    key: `${history.canUndo ? 1 : 0}|${history.canRedo ? 1 : 0}|${undoName}|${redoName}`,
+    canUndo: history.canUndo,
+    canRedo: history.canRedo,
+    undoName,
+    redoName,
+  };
+}
+
+function syncUndoRedoButtons(
+  undo: HTMLButtonElement,
+  redo: HTMLButtonElement,
+  hist: ReturnType<typeof pillHistoryState>,
+): void {
+  if (undo.disabled !== !hist.canUndo) undo.disabled = !hist.canUndo;
+  if (undo.getAttribute("aria-label") !== hist.undoName) undo.setAttribute("aria-label", hist.undoName);
+  const undoTitle = `${hist.undoName} (Ctrl+Z / ⌘Z)`;
+  if (undo.title !== undoTitle) undo.title = undoTitle;
+  if (redo.disabled !== !hist.canRedo) redo.disabled = !hist.canRedo;
+  if (redo.getAttribute("aria-label") !== hist.redoName) redo.setAttribute("aria-label", hist.redoName);
+  const redoTitle = `${hist.redoName} (Ctrl+Shift+Z / ⌘⇧Z)`;
+  if (redo.title !== redoTitle) redo.title = redoTitle;
 }
 
 let historyListenerHost: HTMLElement | null = null;
@@ -142,9 +178,16 @@ function installHistoryRefresh(container: HTMLElement): void {
 export function renderCanvasToolPill(container: HTMLElement): void {
   installHistoryRefresh(container);
   const state = editorState.get();
-  const key = pillKey(state);
+  const key = pillStructureKey(state);
+  const hist = pillHistoryState();
   const memo = pillRenderMemo.get(container);
-  if (memo && memo.key === key && memo.first !== null && container.firstElementChild === memo.first && memo.first.isConnected) return;
+  if (memo && memo.key === key && memo.first !== null && container.firstElementChild === memo.first && memo.first.isConnected) {
+    if (memo.historyKey !== hist.key && memo.undo && memo.redo) {
+      syncUndoRedoButtons(memo.undo, memo.redo, hist);
+      memo.historyKey = hist.key;
+    }
+    return;
+  }
   clearChildren(container);
   container.classList.add("canvas-tool-pill");
   container.classList.toggle("is-wfc", state.tool === "wfc");
@@ -172,33 +215,27 @@ export function renderCanvasToolPill(container: HTMLElement): void {
     }
     container.append(el("span", { class: "canvas-tool-pill-divider", attrs: { "aria-hidden": "true" } }));
   }
-  const canUndo = getMapEditHistoryState().canUndo;
-  const pending = pendingHistoryLabels().undo;
-  const undoName = canUndo && pending ? `되돌리기: ${pending}` : "되돌리기";
   const undo = el("button", {
     class: "canvas-tool-pill-button",
     children: [pillIcon("undo")],
-    attrs: { type: "button", "aria-label": undoName, title: `${undoName} (Ctrl+Z / ⌘Z)` },
+    attrs: { type: "button", "aria-label": hist.undoName, title: `${hist.undoName} (Ctrl+Z / ⌘Z)` },
     dataset: { testid: "canvas-tool-undo" },
     on: { click: () => { runUndoWithFeedback(); } },
   }) as HTMLButtonElement;
-  undo.disabled = !canUndo;
-  const history = getMapEditHistoryState();
-  const pendingRedo = pendingHistoryLabels().redo;
-  const redoName = history.canRedo && pendingRedo ? `다시 실행: ${pendingRedo}` : "다시 실행";
+  undo.disabled = !hist.canUndo;
   const redo = el("button", {
     class: "canvas-tool-pill-button",
     children: [pillIcon("redo")],
-    attrs: { type: "button", "aria-label": redoName, title: `${redoName} (Ctrl+Shift+Z / ⌘⇧Z)` },
+    attrs: { type: "button", "aria-label": hist.redoName, title: `${hist.redoName} (Ctrl+Shift+Z / ⌘⇧Z)` },
     dataset: { testid: "canvas-tool-redo" },
     on: { click: () => { runRedoWithFeedback(); } },
   }) as HTMLButtonElement;
-  redo.disabled = !history.canRedo;
+  redo.disabled = !hist.canRedo;
   // 방향 C(2026-11-30): 알약은 아래 한 줄 바의 도구 칸이다 — 「조수에게 맡기기」(작은 일)는 바의 입력이 대신하고,
   // 작은 일 창은 ⌘K 「조수: 작은 일 맡기기」(openCanvasSmallTask)로 연다.
   container.append(undo, redo);
   installDelayedTooltips(container);
-  pillRenderMemo.set(container, { key, first: container.firstElementChild });
+  pillRenderMemo.set(container, { key, first: container.firstElementChild, undo, redo, historyKey: hist.key });
 }
 
 /**

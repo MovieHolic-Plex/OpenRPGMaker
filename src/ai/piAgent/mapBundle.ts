@@ -172,6 +172,8 @@ export function mapBundleSpill(base: Project, result: Project, mapIds: readonly 
   const spill: string[] = [];
   const keys = new Set([...Object.keys(base), ...Object.keys(result)]);
   for (const key of keys) {
+    // 조수 실행기 내부 장부(할 일·이어 하기·장소 기억·VQA 장부)는 사용자 게임 데이터 편집이 아니다 — 범위 밖 spill 로 보고하지 않는다.
+    if (key === "assistantTodo") continue;
     if (key === "maps") {
       spill.push(...mapBundleMapSpill(base, result, mapIds, independent));
       continue;

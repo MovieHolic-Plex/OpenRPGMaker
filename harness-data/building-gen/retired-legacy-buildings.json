@@ -1,7 +1,7 @@
 {
   "schema": "oprn-building-gen-retirement/1",
   "updatedAt": "2026-12-02",
-  "totalRetiredBuildings": 762,
+  "totalRetiredBuildings": 775,
   "totalAddedBuildingGenCompounds": 116,
   "byTileset": {
     "beodeul_city": {
@@ -238,13 +238,14 @@
       ]
     },
     "gothic_manor": {
-      "count": 5,
+      "count": 6,
       "ids": [
         "gm-bld-manor-ruin",
         "gm-bld-asylum",
         "gm-bld-orphanage",
         "gm-bld-gatehouse",
-        "gm-ogv2-bld-wrought-gatehouse"
+        "gm-ogv2-bld-wrought-gatehouse",
+        "gm-ogv2-wm-n-fireplace"
       ]
     },
     "hunter_gate": {
@@ -428,7 +429,7 @@
       ]
     },
     "modern_city": {
-      "count": 350,
+      "count": 351,
       "ids": [
         "mc-bld-tower10-A",
         "mc-bld-tower10-B",
@@ -779,7 +780,8 @@
         "mc-bld-kr-ferryterm",
         "mc-bld-kr-hillhouse-A",
         "mc-bld-kr-hillhouse-B",
-        "mc-bld-kr-drivingschool"
+        "mc-bld-kr-drivingschool",
+        "mc-ogv2-in-r13-jumbo-park-box-truck-e"
       ]
     },
     "modern_campus": {
@@ -822,7 +824,7 @@
       ]
     },
     "sf_station": {
-      "count": 30,
+      "count": 41,
       "ids": [
         "sf-hab-dome",
         "sf-airlock",
@@ -853,7 +855,18 @@
         "sf-ogv2-bld-cyber-noodle-bar",
         "sf-ogv2-bld-ripperdoc-clinic",
         "sf-ogv2-bld-comms-relay-dome",
-        "sf-ogv2-bld-terra-biodome"
+        "sf-ogv2-bld-terra-biodome",
+        "sf-ogv2-cargo-hangar",
+        "sf-ogv2-control-tower",
+        "sf-ogv2-hab-block",
+        "sf-ogv2-street-clinic",
+        "sf-ogv2-street-drone-garage",
+        "sf-ogv2-street-transit-station",
+        "sf-ogv2-hab-module-3",
+        "sf-ogv2-hab-module",
+        "sf-ogv2-lab-module",
+        "sf-ogv2-radome-tower",
+        "sf-ogv2-reactor-building"
       ]
     }
   }

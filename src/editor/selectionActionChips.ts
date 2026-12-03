@@ -1,9 +1,10 @@
-// 선택 영역 액션 바 — 드래그로 영역을 잡으면 입력창이 먼저 뜨고 초점이 간다.
-//   [✦ 이 영역에 시킬 일] [보내기]
-//   [1 NPC] [2 디렉팅] [3 조우] | [📍 구역 태그] [··· 더보기] [✕]
-// NPC·맵 디렉팅·몹 조우·구역 태그를 누르면 그 서랍만 펼친다.
+// 선택 영역 액션 바 — 드래그로 영역을 잡으면 무조건 프롬프트 입력창이 먼저 뜨고 초점이 간다.
+//               [✨ 👤 ⚔ | 📍]                 ← 글자 없는 미니 글리프 독 (타이핑 시작하면 자동 숨김)
+//   [⬜ W×H] [이 영역에 시킬 일] [↑] [···] [✕]  ← 프롬프트 우선 메인 바
+// 글리프 독에서 맵 디렉팅·NPC 추가·몹 조우·구역 태그를 1클릭으로 열 수 있고,
+// 오른쪽 「···」 메뉴에는 복사·붙여넣기·마을/던전/숲/항구·구조물 저장·지우기가 들어 있다.
 // 빈 입력에서 Ctrl+C / Ctrl+V / Del 은 선택 복사·붙여넣기·지우기로 통하고,
-// Esc 는 열린 서랍을 접은 뒤 선택을 해제한다.
+// Esc 는 열린 팝오버·서랍을 접은 뒤 선택을 해제한다.
 import { requestAiRegionHandoff } from "@/editor/aiRegionHandoff";
 import { saveSelectionAsStructureKit } from "@/editor/harnessSuggestion/structureKitActions";
 import type { TileSelection } from "@/editor/editorState";
@@ -257,15 +258,33 @@ function autosizePrompt(prompt: HTMLTextAreaElement): void {
 
 /**
  * 영역을 놓은 순간 입력창에 초점을 준다.
- * 구역 태그 편집처럼 입력창이 숨은 상태나, 도킹 퀵 액션 모드(안 D)에서 직접 지시가 아직 열리지 않은 상태에서는 건드리지 않는다.
+ * 도킹/플로팅 어느 쪽이든 프롬프트 입력이 먼저이므로 입력창이 열려 있으면 항상 초점을 준다.
+ * 브라우저가 직전 마우스 릴리스나 레이아웃 반영 타이밍으로 동기 focus 를 놓치면
+ * 다음 프레임에 한 번 더 보정한다(이미 다른 입력/모달로 옮겨 갔으면 뺏지 않는다).
  */
 export function focusSelectionActionPrompt(bar: HTMLElement): void {
-  if (bar.classList?.contains("is-docked") && !bar.classList.contains("is-direct-prompt-open")) return;
   const composer = bar.querySelector?.(".selection-action-drawer-composer") as HTMLElement | null | undefined;
   if (!composer || composer.hidden) return;
   const prompt = bar.querySelector?.(".selection-action-prompt") as HTMLTextAreaElement | null | undefined;
   if (!prompt || typeof prompt.focus !== "function") return;
   prompt.focus({ preventScroll: true });
+  if (
+    typeof document !== "undefined"
+    && document.activeElement !== prompt
+    && typeof requestAnimationFrame === "function"
+  ) {
+    requestAnimationFrame(() => {
+      if (!bar.isConnected || composer.hidden) return;
+      const active = document.activeElement;
+      const isCanvasOrBody =
+        !active
+        || active === document.body
+        || active === document.documentElement
+        || active.tagName === "CANVAS";
+      if (!isCanvasOrBody) return;
+      prompt.focus({ preventScroll: true });
+    });
+  }
 }
 
 function fallbackActions(): readonly SelectionQuickAction[] {
@@ -466,9 +485,23 @@ export function renderSelectionActionChips(
     if ((c >= 33 && c <= 126) || (c >= 0xac00 && c <= 0xd7a3) || (c >= 0x3131 && c <= 0x318e)) return true;
     return val.trim().length > 0;
   };
+  let glyphDockEl: HTMLElement | null = null;
+  const syncDockVisibility = (): void => {
+    const typing = hasNonWhitespace(prompt.value);
+    const overlay = drawerMode !== null || !morePopover.hidden;
+    bar.classList?.toggle?.("is-typing", typing);
+    bar.classList?.toggle?.("has-overlay", overlay);
+    if (!glyphDockEl) return;
+    const hidden = typing || overlay;
+    glyphDockEl.inert = hidden;
+    if (hidden) glyphDockEl.setAttribute("aria-hidden", "true");
+    else glyphDockEl.removeAttribute("aria-hidden");
+  };
+
   const syncSendState = (): void => {
     const activeArch = isArchetypeDrawer(drawerMode) ? activeArchetypeInfo(drawerMode) : null;
     const empty = !hasNonWhitespace(prompt.value);
+    syncDockVisibility();
     const canSubmitWithoutText = activeArch !== null;
     const isEmptyVisual = empty && !canSubmitWithoutText;
     send.classList?.toggle?.("is-empty", isEmptyVisual);
@@ -502,6 +535,7 @@ export function renderSelectionActionChips(
     morePopover.hidden = true;
     moreButton.setAttribute("aria-expanded", "false");
     moreButton.classList?.remove?.("is-active");
+    syncDockVisibility();
   };
 
   const makeMenuItem = (input: {
@@ -611,36 +645,23 @@ export function renderSelectionActionChips(
     clearArmTimer = setTimeout(disarmClear, 4000);
   });
 
-  morePopover.append(
-    copyButton,
-    ...(pasteButton ? [pasteButton] : []),
-    el("div", { class: "selection-action-more-sep", attrs: { "aria-hidden": "true" } }),
-    ...placeButtons,
-    structureButton,
-    el("div", { class: "selection-action-more-sep", attrs: { "aria-hidden": "true" } }),
-    clearButton,
-  );
-
-  // ── 보조 줄: [1] [2] [3] | [📍] [···] [✕] ──
+  // ── 미니 글리프 독 (바 위에 글자 없는 심볼 알약 트레이 — 타이핑 시작하면 자동 숨김) ──
   const quickButtonMap = new Map<SelectionQuickAction["kind"], HTMLButtonElement>();
   const quickButtons = actions.map((action) => {
     const testid = `selection-chip-quick-${action.kind}`;
     const btn = el("button", {
-      class: "selection-action-context-btn",
+      class: "selection-action-glyph-btn selection-action-context-btn",
       attrs: {
         type: "button",
-        title: `${action.title} (${action.reason})`,
+        title: `${action.label} — ${action.title} (${action.reason})`,
+        "aria-label": action.label,
       },
       dataset: {
         testid,
         quickKind: action.kind,
         rank: String(action.rank),
       },
-      children: [
-        el("span", { class: "selection-action-context-rank", text: String(action.rank) }),
-        quickActionIcon(action.kind),
-        el("span", { text: action.label }),
-      ],
+      children: [quickActionIcon(action.kind)],
       on: {
         click: () => {
           closeMorePopover();
@@ -652,21 +673,17 @@ export function renderSelectionActionChips(
     return btn;
   });
 
-  const zonePinLabel = el("span", {
-    class: "selection-action-zone-pin-text",
-    text: activeLocationId ? activeZoneLabel : "",
-  });
   const zoneTagButton = el("button", {
-    class: `selection-action-zone-pin${activeLocationId ? " is-saved" : ""}`,
+    class: `selection-action-glyph-btn selection-action-zone-pin${activeLocationId ? " is-saved" : ""}`,
     attrs: {
       type: "button",
       title: activeLocationId
         ? `저장된 구역 태그: 「${activeZoneLabel}」 — 눌러서 이름 수정`
         : `감지된 구역: ${activeZoneLabel} — 눌러서 구역 태그(map.locations)로 저장`,
-      "aria-label": "구역 태그 설정",
+      "aria-label": activeLocationId ? `구역 태그 · ${activeZoneLabel}` : "구역 태그",
     },
     dataset: { testid: "selection-chip-zone-tag", zoneSource: intent?.zone.source ?? "tiles" },
-    children: [makeSvgIcon("pin"), zonePinLabel],
+    children: [makeSvgIcon("pin")],
     on: {
       click: () => {
         closeMorePopover();
@@ -674,6 +691,28 @@ export function renderSelectionActionChips(
       },
     },
   }) as HTMLButtonElement;
+
+  const glyphDock = el("div", {
+    class: "selection-action-glyph-dock",
+    attrs: { role: "group", "aria-label": "빠른 작업" },
+    dataset: { testid: "selection-context-row" },
+    children: [
+      ...quickButtons,
+      el("span", { class: "selection-action-glyph-sep", attrs: { "aria-hidden": "true" } }),
+      zoneTagButton,
+    ],
+  });
+  glyphDockEl = glyphDock;
+
+  morePopover.append(
+    copyButton,
+    ...(pasteButton ? [pasteButton] : []),
+    el("div", { class: "selection-action-more-sep", attrs: { "aria-hidden": "true" } }),
+    ...placeButtons,
+    structureButton,
+    el("div", { class: "selection-action-more-sep", attrs: { "aria-hidden": "true" } }),
+    clearButton,
+  );
 
   const moreMenuItems = (): HTMLButtonElement[] =>
     Array.from(morePopover.querySelectorAll?.<HTMLButtonElement>(".selection-action-more-item:not(:disabled)") ?? []);
@@ -684,6 +723,7 @@ export function renderSelectionActionChips(
     morePopover.hidden = false;
     moreButton.setAttribute("aria-expanded", "true");
     moreButton.classList?.add?.("is-active");
+    syncDockVisibility();
     if (focusFirst) {
       moreMenuItems()[0]?.focus?.({ preventScroll: true });
     }
@@ -749,58 +789,7 @@ export function renderSelectionActionChips(
     onClick: dismiss,
   });
 
-  const openDirectPrompt = (): void => {
-    if (!morePopover.hidden) closeMorePopover();
-    // 직접 지시는 순수 자연어 입력 진입점이므로 열려 있던 아키타입·구역 태그 서랍 컨텍스트를 모두 비운다.
-    if (drawerMode !== null) setDrawerMode(null);
-    bar.classList.add("is-direct-prompt-open");
-    bar.classList.remove("is-actions-open");
-    sizeChip.setAttribute("aria-expanded", "false");
-    drawerComposer.hidden = false;
-    prompt.focus?.({ preventScroll: true });
-  };
-  const closeDirectPrompt = (): void => {
-    bar.classList.remove("is-direct-prompt-open");
-    if (isArchetypeDrawer(drawerMode)) {
-      setDrawerMode(null);
-    }
-    if (document.activeElement === prompt) prompt.blur();
-  };
-
-  // 안 D(퀵액션 + ⌘K 분리): 도킹된 하단 바에서는 텍스트 입력창 대신 영역 크기 + 원클릭 퀵 액션 + 「✦ 직접 지시」가 먼저 뜬다.
-  const dockedSizeBadge = el("span", {
-    class: "selection-action-docked-size",
-    attrs: { "aria-label": `선택 영역 ${Math.max(1, selection.width)}×${Math.max(1, selection.height)}` },
-    children: [
-      buildSvgIcon(ICON_REGION),
-      el("span", { text: `${Math.max(1, selection.width)}×${Math.max(1, selection.height)}` }),
-    ],
-  });
-  const directPromptButton = el("button", {
-    class: "selection-action-direct-prompt",
-    attrs: { type: "button", title: "이 영역에 직접 지시 입력 (Ctrl+Shift+K)" },
-    dataset: { testid: "selection-chip-direct-prompt" },
-    children: [makeAiSparkIcon(), el("span", { text: "직접 지시" })],
-    on: {
-      click: (event) => {
-        event.stopPropagation();
-        openDirectPrompt();
-      },
-    },
-  }) as HTMLButtonElement;
-
-  const primaryRow = el("div", {
-    class: "selection-action-compact-row",
-    dataset: { testid: "selection-context-row" },
-    children: [
-      dockedSizeBadge,
-      el("div", { class: "selection-action-context-actions", children: [...quickButtons] }),
-      el("span", { class: "selection-action-sep", attrs: { "aria-hidden": "true" } }),
-      el("div", { class: "selection-action-compact-utils", children: [zoneTagButton, moreButton, directPromptButton, dismissButton] }),
-    ],
-  });
-
-  // ── 펼침 서랍: NPC 12종 아키타입 팔레트 / 디렉팅 프리셋 + AI 입력 줄 / 구역 태그 편집 줄 ──
+  // ── 펼침 서랍: NPC 12종 아키타입 팔레트 / 디렉팅 프리셋 / 몹 조우 팔레트 / 구역 태그 편집 줄 ──
   const drawerGuardrail = el("div", { class: "selection-action-drawer-guardrail" });
   const npcPalette = el("div", {
     class: "selection-action-palette",
@@ -827,42 +816,25 @@ export function renderSelectionActionChips(
   });
   npcPalette.append(npcCatRow, npcGrid, npcSpecBar, npcSpecPreview);
 
-  // 아래 한 줄 바에 꽂혔을 때 입력창 앞에 붙는 「선택한 W×H」 조각.
-  // 누르면 빠른 동작·구역 태그·더 보기·선택 해제 줄이 바 위로 펼쳐진다 — 기능은 그대로다.
-  const sizeChip = el("button", {
+  // 아래 한 줄 바에 꽂혔을 때 입력창 앞에 붙는 W×H 크기 배지.
+  const sizeChip = el("span", {
     class: "selection-action-size-chip",
-    attrs: { type: "button", title: "이 영역으로 할 수 있는 일", "aria-expanded": "false" },
+    attrs: { "aria-label": `선택한 ${Math.max(1, selection.width)}×${Math.max(1, selection.height)}` },
     dataset: { testid: "selection-chip-size" },
     children: [
       buildSvgIcon(ICON_REGION),
-      el("span", { text: `선택한 ${Math.max(1, selection.width)}×${Math.max(1, selection.height)}` }),
+      el("span", { text: `${Math.max(1, selection.width)}×${Math.max(1, selection.height)}` }),
     ],
-  }) as HTMLButtonElement;
-  sizeChip.addEventListener("click", (event) => {
-    event.stopPropagation();
-    const open = !bar.classList.contains("is-actions-open");
-    bar.classList.toggle("is-actions-open", open);
-    sizeChip.setAttribute("aria-expanded", String(open));
   });
-  const backToQuickButton = el("button", {
-    class: "selection-action-back-quick",
-    text: "퀵 액션",
-    attrs: { type: "button", title: "원클릭 퀵 액션 바로 돌아가기 (Esc)" },
-    dataset: { testid: "selection-chip-back-quick" },
-    on: {
-      click: (event) => {
-        event.stopPropagation();
-        closeDirectPrompt();
-      },
-    },
-  }) as HTMLButtonElement;
   const drawerComposer = el("div", {
     class: "selection-action-drawer-composer",
     dataset: { testid: "selection-chip-composer" },
-    children: [makeAiSparkIcon(), sizeChip, prompt, send, backToQuickButton],
+    children: [makeAiSparkIcon(), sizeChip, prompt, send, moreButton, dismissButton],
   });
   bar.addEventListener("oprn:open-selection-direct-prompt", () => {
-    openDirectPrompt();
+    if (!morePopover.hidden) closeMorePopover();
+    if (drawerMode !== null) setDrawerMode(null);
+    prompt.focus?.({ preventScroll: true });
   });
 
   const tagInput = el("input", {
@@ -949,7 +921,7 @@ export function renderSelectionActionChips(
     activeZoneLabel = savedName;
     zoneTagButton.classList?.add?.("is-saved");
     zoneTagButton.dataset.zoneSource = "location";
-    zonePinLabel.textContent = savedName;
+    zoneTagButton.setAttribute("aria-label", `구역 태그 · ${savedName}`);
     zoneTagButton.setAttribute("title", `저장된 구역 태그: 「${savedName}」 — 눌러서 이름 수정`);
     prompt.setAttribute("placeholder", defaultPlaceholder());
     toast(`구역 태그 저장: 「${savedName}」`, "ok");
@@ -1097,7 +1069,18 @@ export function renderSelectionActionChips(
       });
     }
 
-    npcCatRow.append(tabsWrap, ...(instantBtn ? [instantBtn] : []));
+    const drawerCloseBtn = el("button", {
+      class: "selection-action-drawer-close",
+      attrs: { type: "button", title: "서랍 닫기 (Esc)", "aria-label": "서랍 닫기" },
+      dataset: { testid: "selection-drawer-close" },
+      children: [makeSvgIcon("close")],
+      on: { click: () => setDrawerMode(null) },
+    });
+    const catActions = el("div", {
+      class: "selection-action-cat-actions",
+      children: [...(instantBtn ? [instantBtn] : []), drawerCloseBtn],
+    });
+    npcCatRow.append(tabsWrap, catActions);
 
     type CardItem = { readonly id: string; readonly icon: string; readonly label: string; readonly summary: string };
     let visibleItems: readonly CardItem[];
@@ -1170,14 +1153,14 @@ export function renderSelectionActionChips(
   };
 
   function setDrawerMode(next: DrawerMode): void {
-    const prevMode = drawerMode;
     drawerMode = next === "ai" ? null : next;
     for (const [kind, btn] of quickButtonMap) {
       btn.classList?.toggle?.("is-active", drawerMode === kind);
     }
     zoneTagButton.classList?.toggle?.("is-open", drawerMode === "tag");
+    syncDockVisibility();
 
-    // 기본은 입력창이 열린 채. 서랍은 빠른 동작·구역 태그를 골랐을 때만 펼친다.
+    // 기본은 프롬프트 입력창이 항상 열린 채. 서랍은 「···」 메뉴에서 퀵 액션·구역 태그를 골랐을 때만 펼친다.
     if (!drawerMode) {
       drawer.hidden = true;
       drawerGuardrail.hidden = true;
@@ -1186,23 +1169,15 @@ export function renderSelectionActionChips(
       tagEditor.hidden = true;
       prompt.setAttribute("placeholder", defaultPlaceholder());
       syncSendState();
-      if (bar.classList.contains("is-docked") && isArchetypeDrawer(prevMode)) {
-        bar.classList.remove("is-direct-prompt-open");
-      } else if (!bar.classList.contains("is-docked") || bar.classList.contains("is-direct-prompt-open")) {
-        prompt.focus?.({ preventScroll: true });
-      }
+      prompt.focus?.({ preventScroll: true });
       return;
     }
 
     drawer.hidden = false;
     if (drawerMode === "tag") {
-      if (bar.classList.contains("is-docked")) {
-        bar.classList.remove("is-direct-prompt-open", "is-actions-open");
-        sizeChip.setAttribute("aria-expanded", "false");
-      }
       drawerGuardrail.hidden = true;
       npcPalette.hidden = true;
-      drawerComposer.hidden = true;
+      drawerComposer.hidden = false;
       tagEditor.hidden = false;
       tagInput.value = activeLocationId ? activeZoneLabel : (intent?.zone.suggestedZoneName ?? activeZoneLabel);
       tagInput.focus?.({ preventScroll: true });
@@ -1219,9 +1194,6 @@ export function renderSelectionActionChips(
     if (isArchetypeDrawer(drawerMode)) {
       npcPalette.hidden = false;
       renderArchetypePalette(drawerMode);
-      if (bar.classList.contains("is-docked")) {
-        bar.classList.add("is-direct-prompt-open");
-      }
     } else {
       npcPalette.hidden = true;
     }
@@ -1257,12 +1229,12 @@ export function renderSelectionActionChips(
         if (isArchetypeDrawer(drawerMode) && specPreviewOpen) syncArchetypeSpecPreview();
         return;
       }
-      if (isArchetypeDrawer(drawerMode)) {
-        setDrawerMode(null);
+      if (!morePopover.hidden) {
+        closeMorePopover();
         return;
       }
-      if (bar.classList.contains("is-docked") && bar.classList.contains("is-direct-prompt-open")) {
-        closeDirectPrompt();
+      if (drawerMode !== null) {
+        setDrawerMode(null);
         return;
       }
       dismiss();
@@ -1320,7 +1292,7 @@ export function renderSelectionActionChips(
     }
   });
 
-  bar.append(drawerComposer, drawer, primaryRow, morePopover, reason);
+  bar.append(drawerComposer, glyphDock, drawer, morePopover, reason);
   syncSendState();
 
   installDelayedTooltips(bar);

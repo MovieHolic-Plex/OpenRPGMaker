@@ -119,9 +119,9 @@
 
 /* 입력창만 보기: 대기 중에는 맵을 가리는 카드 본문을 접되, 하단 ⋯ 메뉴로 언제든
    다른 대기 화면을 고를 수 있게 한다. */
-/* 리소스 관리자 창도 .database-modal-backdrop 이라 첫 선택자가 이미 덮는다.
-   직계 자식(>)으로 한정해 깊은 DOM 변이가 body 전체의 :has() 무효화를 일으키지 않게 한다. */
-body:has(> .database-modal-backdrop:not(.is-parked)) .ai-chat-panel {
+/* 리소스 관리자 창도 .database-modal-backdrop 이라 editor.ts 의 직계 자식 관찰자가
+   body.has-open-database-modal 로 토글한다(body:has() 전체 서브트리 무효화 방지). */
+body.has-open-database-modal .ai-chat-panel {
   display: none;
 }
 /* 숨겨 둔(부팅 때 미리 지은) 자료집 창은 약 3,800개 요소다. visibility:hidden 이라도 레이아웃·스타일 대상이라,
@@ -131,6 +131,9 @@ body:has(> .database-modal-backdrop:not(.is-parked)) .ai-chat-panel {
   content-visibility: hidden;
 }
 /* 실시간으로 텍스트·목록이 자주 바뀌는 조수 상태 표면은 스타일 재계산 범위를 자기 자신 안으로 가둔다. */
+.ai-chat-log {
+  contain: layout style;
+}
 .ai-activity-view,
 .ai-canvas-activity,
 .ai-canvas-progress,

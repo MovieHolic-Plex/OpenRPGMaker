@@ -39,10 +39,6 @@
 .canvas-command-bar.is-slim.has-selection {
   max-width: calc(100% - 48px);
   padding: 5px 8px;
-  width: max-content;
-}
-
-.canvas-command-bar.is-slim.has-selection:has(.selection-action-chips.is-direct-prompt-open) {
   width: min(520px, calc(100% - 48px));
 }
 
@@ -215,8 +211,8 @@
   display: contents;
 }
 
-/* 꽂힌 선택 막대(안 D): 기본은 원클릭 퀵 액션 한 줄로 뜨고, 「✦ 직접 지시」·아키타입 서랍·Ctrl+Shift+K 를 열었을 때만
-   인라인 입력창(.is-direct-prompt-open)으로 전환된다. 서랍·더 보기 팝오버는 바 위로 뜬다. */
+/* 꽂힌 선택 막대: 드래그 직후부터 프롬프트 입력창이 바로 열리고,
+   바 위 미니 글리프 독(빈 입력일 때만 표시)에서 맵 디렉팅·NPC 추가·몹 조우·구역 태그를 1클릭으로 연다. */
 .canvas-command-bar .selection-action-chips.is-docked {
   animation: none;
   background: transparent;
@@ -233,110 +229,13 @@
   width: auto;
 }
 
-.selection-action-docked-size,
-.selection-action-direct-prompt,
-.selection-action-back-quick {
-  display: none;
-}
-
-.canvas-command-bar .selection-action-chips.is-docked:not(.is-direct-prompt-open) .selection-action-drawer-composer {
-  display: none;
-}
-
-.canvas-command-bar .selection-action-chips.is-docked:not(.is-direct-prompt-open) .selection-action-compact-row {
-  align-items: center;
-  display: flex;
-  flex: 1 1 auto;
-  flex-wrap: wrap;
-  gap: 6px;
-  justify-content: center;
-  padding: 0;
-  row-gap: 4px;
-}
-
-.canvas-command-bar .selection-action-chips.is-docked:not(.is-direct-prompt-open) .selection-action-docked-size {
-  align-items: center;
-  background: var(--accent-muted);
-  border-radius: 8px;
-  color: var(--accent);
-  display: inline-flex;
-  flex: none;
-  font: 600 12px/1 var(--font-ui);
-  gap: 5px;
-  height: 28px;
-  padding: 0 9px 0 7px;
-  white-space: nowrap;
-}
-
-.canvas-command-bar .selection-action-chips.is-docked:not(.is-direct-prompt-open) .selection-action-docked-size svg {
-  fill: none;
-  height: 13px;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 2;
-  width: 13px;
-}
-
-.canvas-command-bar .selection-action-chips.is-docked:not(.is-direct-prompt-open) .selection-action-direct-prompt {
-  align-items: center;
-  background: var(--accent);
-  border: 0;
-  border-radius: 9px;
-  color: var(--on-accent);
-  cursor: pointer;
-  display: inline-flex;
-  flex: none;
-  font: 600 12px/1 var(--font-ui);
-  gap: 5px;
-  height: 28px;
-  margin-left: 2px;
-  padding: 0 10px 0 8px;
-  transition: filter 120ms ease;
-  white-space: nowrap;
-}
-
-.canvas-command-bar .selection-action-chips.is-docked:not(.is-direct-prompt-open) .selection-action-direct-prompt:hover {
-  filter: brightness(1.06);
-}
-
-.canvas-command-bar .selection-action-chips.is-docked:not(.is-direct-prompt-open) .selection-action-direct-prompt:focus-visible,
-.canvas-command-bar .selection-action-chips.is-docked.is-direct-prompt-open .selection-action-back-quick:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
-}
-
-.canvas-command-bar .selection-action-chips.is-docked:not(.is-direct-prompt-open) .selection-action-direct-prompt svg {
-  height: 13px;
-  width: 13px;
-}
-
-.canvas-command-bar .selection-action-chips.is-docked.is-direct-prompt-open .selection-action-drawer-composer {
+.canvas-command-bar .selection-action-chips.is-docked .selection-action-drawer-composer {
   align-items: center;
   background: transparent;
   border: 0;
   flex: 1 1 auto;
-  gap: 8px;
-  padding: 0 0 0 4px;
-}
-
-.canvas-command-bar .selection-action-chips.is-docked.is-direct-prompt-open .selection-action-back-quick {
-  align-items: center;
-  background: var(--bg-hover);
-  border: 1px solid var(--border-default);
-  border-radius: 8px;
-  color: var(--text-2);
-  cursor: pointer;
-  display: inline-flex;
-  flex: none;
-  font: 600 11.5px/1 var(--font-ui);
-  height: 28px;
-  padding: 0 9px;
-  white-space: nowrap;
-}
-
-.canvas-command-bar .selection-action-chips.is-docked.is-direct-prompt-open .selection-action-back-quick:hover {
-  color: var(--text-1);
+  gap: 6px;
+  padding: 0 0 0 2px;
 }
 
 .canvas-command-bar .selection-action-chips.is-docked .selection-action-drawer-composer > .selection-action-spark {
@@ -366,12 +265,11 @@
   border: 0;
   border-radius: 8px;
   color: var(--accent);
-  cursor: pointer;
   display: inline-flex;
   flex: none;
-  font: 600 12.5px/1 var(--font-ui);
+  font: 600 12px/1 var(--font-ui);
   gap: 5px;
-  height: 26px;
+  height: 28px;
   padding: 0 9px 0 7px;
   white-space: nowrap;
 }
@@ -386,12 +284,6 @@
   width: 13px;
 }
 
-.selection-action-chips.is-docked .selection-action-size-chip[aria-expanded="true"] {
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.canvas-command-bar .selection-action-chips.is-docked.is-direct-prompt-open .selection-action-compact-row,
 .canvas-command-bar .selection-action-chips.is-docked .selection-action-drawer:not([hidden]),
 .canvas-command-bar .selection-action-chips.is-docked .selection-action-reason:not(:empty) {
   backdrop-filter: var(--glass-blur-panel);
@@ -402,21 +294,21 @@
   box-shadow: var(--shadow-pop);
   left: 0;
   margin: 0;
-  padding: 6px;
+  padding: 8px;
   position: absolute;
-}
-
-.canvas-command-bar .selection-action-chips.is-docked.is-direct-prompt-open:not(.is-actions-open) .selection-action-compact-row {
-  display: none;
 }
 
 .canvas-command-bar .selection-action-chips.is-docked .selection-action-drawer:not([hidden]) {
   right: 0;
 }
 
-.canvas-command-bar .selection-action-chips.is-docked.is-direct-prompt-open.is-actions-open .selection-action-drawer:not([hidden]),
-.canvas-command-bar .selection-action-chips.is-docked.is-direct-prompt-open.is-actions-open .selection-action-more-popover {
-  bottom: calc(100% + 64px);
+.canvas-command-bar .selection-action-chips.is-docked .selection-action-more-popover {
+  backdrop-filter: var(--glass-blur-panel);
+  background: var(--bg-glass);
+  border: 0.5px solid color-mix(in srgb, var(--text-1) 10%, transparent);
+  border-radius: 14px;
+  bottom: calc(100% + 10px);
+  right: 0;
 }
 
 /* 진행 줄(바 바로 위 한 줄 — 하단 바가 숨어 있으면 바닥에 바로 앉는다) */
@@ -433,8 +325,12 @@
   z-index: var(--z-canvas-chip);
 }
 
-.canvas-area:has(> .canvas-command-bar.is-slim:not(.has-selection):not(.is-quick-open)) > .canvas-live-line-host {
+.canvas-area > .canvas-live-line-host.is-command-bar-slim-idle {
   bottom: 18px;
+}
+
+.canvas-area > .canvas-live-line-host.is-command-bar-slim-selection {
+  bottom: 112px;
 }
 
 .canvas-live-line {
@@ -519,11 +415,14 @@
   border: 2px solid color-mix(in srgb, var(--accent) 22%, transparent);
   border-top-color: var(--accent);
   box-sizing: border-box;
+  contain: layout style;
   height: 14px;
   width: 14px;
+  will-change: transform;
 }
 
 @keyframes canvas-live-spin {
+  from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
 
@@ -576,6 +475,6 @@
 }
 
 /* 칠하는 레이어에서는 포털 배지를 숨긴다(이벤트 레이어에서만 보인다) — canvasPortalBadges.ts 의 data-edit-layer. */
-body:has(.canvas-command-bar) .canvas-portal-overlay:not([data-edit-layer="event"]) {
+body.has-canvas-command-bar .canvas-portal-overlay:not([data-edit-layer="event"]) {
   display: none;
 }

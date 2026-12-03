@@ -1,5 +1,6 @@
 // 지금 프로젝트 요약 블록 — 지시문 맨 끝에 싣는다.
 import { storeItemsInProject } from "@/assetStore/pack";
+import { isFieldCommandEnabled, resolveFieldCommandConfig } from "@/project/fieldCommandCombat";
 import { tilesetEraEnglishLabel, tilesetEraGroup } from "@/project/mapSettingIntent";
 import { isUntouchedMap } from "@/project/projectBlankness";
 import type { Project } from "@/project/types";
@@ -71,10 +72,12 @@ export function projectBrief(project: Project, currentMapId?: string): string {
       : undefined;
     if (era || m.note) hasIntentContext = true;
     const safeNote = m.note ? m.note.replace(/"/gu, "'") : undefined;
+    const fcActive = isFieldCommandEnabled(project, m) ? resolveFieldCommandConfig(project, m).preset : undefined;
     const details = [
       `chipset ${m.tilesetId}`,
       `${m.width}×${m.height}`,
       ...(era ? [`era: ${era}`] : []),
+      ...(fcActive ? [`fieldCommand: ${fcActive}`] : []),
       ...(safeNote ? [`intent: "${safeNote}"`] : []),
       ...(filled ? [] : ["empty map"]),
       ...(people ? [`people/objects ${people}`] : []),

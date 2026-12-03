@@ -92,7 +92,7 @@ export const FALLEN_TIERS: readonly ToolTier[] = [
   // 2026-10-25 장난감 가게 고치기 4턴: 「HUD 를 끄고 메뉴의 스킬·장비를 빼 줘」에 HUD·메뉴 도구가 실리지 않아 «도구가 없어 못 끈다»로 끝났다.
   { kit: "speech_bubbles", tools: ["set_project_settings"], card: "· Speech bubbles: set_project_settings{dialogue:{container:'balloon'|'box'}} — keep one consistent dialogue mode for the whole game (balloon = overhead speech bubbles with paging for all character lines; narration/signs stay box; emotion shapes via context:'thought'|'shout'|'whisper'|'radio')." },
   { kit: "hud_menu", tools: ["set_field_hud", "configure_field_menu", "set_vn_look"], card: "· HUD and menu: field HUD = set_field_hud{theme:<genre>} or {off:true} (hides HP hearts and numbers). ESC menu = configure_field_menu{preset:'story'} (story game without battles: items, gallery, endings, dialogue log, save) or a list of entries — do not leave unused skill, equipment or class entries. Removing things from the menu or HUD is a screen setting — do not touch actor/class skills, equipment or battle commands (upsert_actor, upsert_class)." },
-  { kit: "horror", tools: ["make_chase_scene", "configure_object_behavior", "make_horror_loop", "set_lighting_volume", "set_scene_mood", "set_game_over", "set_life_flower", "compile_puzzle", "make_gallery_room"], card: "· Horror: darkness and flashlight = set_lighting_volume{mapId, ambient:0.8~0.9, sources:[{at:{kind:'player'}, radius:3~4}]} (ambient is the amount of darkness — 0 = bright, 1 = blackout; 0.3 or less is barely dark) (the flashlight follows the player — at is always an object). Something that chases = make_chase_scene (patrols, chases on sight, returns when it loses you: pursuit{searchMs, onLost:'return'}, hidingSpots, killOnTouch, safeZone). Hiding in a wardrobe or under a bed = configure_object_behavior{mapId, eventId, pageId, kind:'hiding'} (or make_chase_scene's hidingSpots). Caught = set_game_over{presentation:'horror'}. Clue → safe → key → locked room = one author_puzzle_chain (the answer only in the clue). seal_locked_room closes wall gaps of a locked room. Jump scares are add_event beats (shake, flash, sound); never write «@player» or {name} in lines — use the hero's name. When an ally «joins», changeParty{action:'add'}." },
+  { kit: "horror", tools: ["make_chase_scene", "configure_object_behavior", "set_lighting_volume", "set_scene_mood", "set_game_over", "set_life_flower", "compile_puzzle"], card: "· Horror: darkness and flashlight = set_lighting_volume{mapId, ambient:0.8~0.9, sources:[{at:{kind:'player'}, radius:3~4}]} (ambient is the amount of darkness — 0 = bright, 1 = blackout; 0.3 or less is barely dark) (the flashlight follows the player — at is always an object). Something that chases = make_chase_scene (patrols, chases on sight, returns when it loses you: pursuit{searchMs, onLost:'return'}, hidingSpots, killOnTouch, safeZone). Hiding in a wardrobe or under a bed = configure_object_behavior{mapId, eventId, pageId, kind:'hiding'} (or make_chase_scene's hidingSpots). Caught = set_game_over{presentation:'horror'}. Clue → safe → key → locked room = one author_puzzle_chain (the answer only in the clue); examine spots = place_examine_hotspots; traps = place_trap. seal_locked_room closes wall gaps of a locked room. Jump scares are add_event beats (shake, flash, sound); never write «@player» or {name} in lines — use the hero's name. When an ally «joins», changeParty{action:'add'}." },
   { kit: "store_assets", tools: ["store_search", "store_install", "list_npc_graphics", "list_resources", "list_spatial_designs"], card: "· Asset store packs (characters, faces, tilesets, objects, battlers, pictures, animations): search with store_search{query, kind} and install with store_install{slug, userAsked:true} when the user asks to find or install from the store. For music use store_find_music; for sound effects use store_find_sound. Installed character packs immediately surface at the top of list_npc_graphics / list_resources(faceset) with paired portraits, and installed object kits surface in list_spatial_designs(kind:'object')." },
   { kit: "face_gen", tools: ["generate_character_appearance", "upsert_character_appearance", "upsert_actor", "read_assistant_skill"], card: "· Custom character bust & face generation (skill: read_assistant_skill{id:'face-gen'}): don't settle for an ill-fitting bundled face when the user describes a distinctive look, asks to draw/replace a portrait, or for key cast (protagonist, heroine, companions, bosses). Call generate_character_appearance{name, description, slot:'bust', portraitStyle?:'pixel-hd'|'smooth', expressions?:['neutral','happy','sad','angry','surprised'], actorIds?, charset?, replace?:true} in ONE step — defaults to 144px high-density pixel art ('pixel-hd') or 256px smooth illustration ('smooth') when requested, and links actors automatically." },
 ];
@@ -122,8 +122,19 @@ const V2_GAME_TOOLS: readonly string[] = [
 // 드래그 선택 영역 아키타입 및 지형 참고문서 도구를 풀에 함께 등록해 call_tool/전면 노출에서 바로 동작하게 한다.
 const V2_POOL_ONLY: readonly string[] = [
   "set_session_start", "duplicate_event", "script_cutscene", "place_battle_blocker", "lay_beodeul_grass", "build_region_place", "author_world_map", "fill_region_wfc",
-  "set_lighting_volume", "list_interactive_props", "place_interactive_props", "list_puzzle_presets", "author_map_puzzle",
+  "set_lighting_volume", "list_interactive_props", "place_interactive_props",
   "make_hunting_ground", "paint_road", "lay_path", "list_tileset_references", "read_tileset_reference", "build_hand_interior_room",
+  // 프롬프트·노출·관문에서 직접 참조하거나 v2 동사 대체가 없는 핵심 맵/타일/오브젝트/오디오/연출 도구
+  "show_map_region", "place_props", "paint_tiles", "set_tile_passability", "set_tile_rules", "stamp_layer_block", "paint_shadow",
+  "build_house", "preview_house", "build_wall", "build_roof", "place_window", "ask_tileset_change",
+  "build_jp_city_building", "list_jp_city_building_parts",
+  "copy_map_region", "move_region", "mirror_region", "shift_map", "clear_map",
+  "list_tileset_objects", "stamp_tileset_object", "generate_missing_object",
+  "generate_walk_chip", "generate_battle_backdrop", "tune_enemy",
+  "script_cutscene_staged", "generate_cutscene_art", "generate_title_art",
+  "preview_opening_animatic", "show_opening_image", "generate_opening_image",
+  "generate_original_bgm", "generate_original_se",
+  "list_retro_choreographies", "list_assistant_skills", "read_region_reference", "make_timed_escape", "get_monster_resource", "find_layout_regions",
 ];
 
 /**
@@ -133,7 +144,7 @@ const V2_POOL_ONLY: readonly string[] = [
 // 밭·작물·낚시 도구는 생활 시스템이 닫혀 있는 동안(LIFE_SIM_ENABLED=false) 빠진다(editor/tools/lifeSimClosure.ts).
 const V2_GENRE_TOOLS: readonly string[] = withoutClosedLifeToolNames([
   "place_trap", "lock_door", "place_storage_chest", "create_farm_plot", "define_crop", "upsert_fish_species", "configure_fishing", "set_deadline_ending",
-  "set_dialogue_system", "set_action_combat", "make_action_enemy", "configure_monster_system", "give_starter_monsters", "place_trainer", "manage_flag_slot",
+  "set_dialogue_system", "set_action_combat", "make_action_enemy", "author_field_command_scene", "set_field_command_combat", "upsert_field_skill", "configure_field_boss", "list_field_skill_catalog", "configure_monster_system", "give_starter_monsters", "place_trainer", "manage_flag_slot",
   // 이벤트 명령을 손으로 조립하던 장치 넷(셋째 묶음 Terra 기준선: 선물 36호출 · 고백 32 · 내밀기 27) — src/editor/tools/genreDeviceTools.ts.
   "set_npc_affection", "set_present_reactions", "set_time_limit", "add_hud_gauge",
 ]);
@@ -151,12 +162,19 @@ const V2_DATABASE_TOOLS: readonly string[] = withoutClosedLifeToolNames([
   "set_world_canon", "upsert_world_codex", "define_bestiary_entry", "list_bestiary", "upsert_schedule", "list_schedules", "upsert_character_profile", "delete_character_profile",
   "upsert_life_system", "upsert_life_skill", "upsert_item_upgrade", "upsert_tool_action", "delete_craft_recipe", "delete_fish_species", "upsert_farm_building_type",
   "upsert_home_decoration_type", "upsert_farm_animal_building", "configure_life_economy", "configure_museum", "configure_collections", "configure_seasonal_forage",
-  "get_game_over", "read_game_systems", "get_title_screen", "get_project_summary",
+  "get_game_over", "read_game_systems", "get_title_screen", "get_project_summary", "resize_terrain_house_roof",
   "upsert_skill", "upsert_class", "upsert_state", "upsert_item", "upsert_enemy", "upsert_equipment", "upsert_common_event", "set_project_settings",
 ]);
 
 // tile_erase: 끝맺음 검사(gameChecks.ts «다리·출입구·방 쓰임»)가 «tile_erase 로 걷는다» 고 이르는데 v2 도구 풀에 없어 부를 수 없었다 — 이름으로 부르면 실린다.
-const V2_TERRAIN_TOOLS: readonly string[] = ["list_spatial_designs", "stamp_object", "fill_region", "tile_erase", "lay_beodeul_grass", "harmonize_beodeul_daylight"];
+// 2026-12-02: 기존 엉망 지형 수정 능력 강화 + 1:1 평지 격자 언덕·절벽·돌계단·지형 도로·고지 집 도구 전부를 terrain 묶음과 풀에 편입한다.
+export const V2_TERRAIN_TOOLS: readonly string[] = [
+  "audit_terrain", "repair_terrain", "polish_terrain",
+  "inspect_terrain", "read_relief", "sculpt_relief", "check_relief",
+  "design_terrain", "lay_terrain_road", "place_terrain_ramp", "check_terrain_access",
+  "place_terrain_house", "resize_terrain_house_roof",
+  "list_spatial_designs", "stamp_object", "fill_region", "tile_erase", "lay_beodeul_grass", "harmonize_beodeul_daylight",
+];
 
 /** 휑한 야외를 소품으로 채우는 도구(kit dress). */
 export const V2_DRESS_TOOLS: readonly string[] = ["find_empty_ground", "furnish_outdoor_area", "list_spatial_designs", "stamp_object", "lay_beodeul_grass", "harmonize_beodeul_daylight"];
@@ -216,7 +234,7 @@ export const TOOL_KITS = {
   mobile_controls: "mobile/touch controls", street_walkers: "passers-by walking the streets", jp_city: "Japanese city street and its interiors",
   modern_city: "modern office/downtown street", rooftop: "rooftop or observation deck", speech_bubbles: "speech-bubble dialogue",
   hud_menu: "field HUD and menu", horror: "horror kit (chase, darkness, hiding, game over)", store_assets: "search or install asset store packs (characters, faces, tilesets, objects, battlers, pictures)", face_gen: "generate custom character busts/faces (144px pixel-hd default or 256px smooth, face-gen skill)", store_reviews: "read store reviews of the published game",
-  store_replies: "reply to store reviews", store_news: "post store news / patch notes", terrain: "paint water, bridges or small details on a built map",
+  store_replies: "reply to store reviews", store_news: "post store news / patch notes", terrain: "audit/repair messy or broken terrain (audit_terrain, repair_terrain, polish_terrain), sculpt 1:1 flat-grid hills/cliffs/plateaus/stairs/ramps (sculpt_relief, design_terrain, place_terrain_ramp, lay_terrain_road), paint water, bridges or small details on a built map",
   dress: "fill an empty outdoor area with props",
 } as const;
 export type ToolKit = keyof typeof TOOL_KITS;
@@ -265,12 +283,33 @@ export function storeCard(groups: ToolGroups): string {
 }
 
 /**
+ * 모델이 declare_turn 의 kits/audio 로 명시 선언한 묶음의 도구들(whole:true 자동 묶음 제외).
+ * scope:"edit"(smallJobTools)와 scope:"place"/"wholeGame"(exposeV2Tools isLazy)가 같은 기준을 써서
+ * 선언한 킷 도구가 V2_UP_FRONT / smallJobTools 누락으로 가려지지 않게 한다.
+ */
+export function declaredKitTools(groups: ToolGroups, audio?: Pick<AudioAsk, "music" | "sound">): string[] {
+  const fromFallen = groups.fallen
+    .map((i) => FALLEN_TIERS[i]!)
+    .filter((tier) => !tier.whole && tier !== MUSIC_TIER)
+    .flatMap((tier) => tier.tools);
+  const fromStore = groups.storeTiers.flatMap((i) => STORE_TIERS[i]!.tools);
+  return [...new Set([
+    ...fromFallen,
+    ...fromStore,
+    ...(audio?.music ? MUSIC_TIER.tools : []),
+    ...(audio?.sound ? SOUND_TIER.tools : []),
+    ...(groups.terrain ? V2_TERRAIN_TOOLS : []),
+    ...(groups.dress ? V2_DRESS_TOOLS : []),
+  ])];
+}
+
+/**
  * v2 가 어느 요청에서든 내놓는 v1 도구 전부(낱말 묶음의 합). 게임 요청은 이 중 기록에서 자주 쓴 것만 처음부터 싣고 나머지는
  * load_tools 로(또는 이름으로 바로 불러) 싣는다(toolExposure.ts) — 묶음 낱말을 못 맞춘 요청도 필요한 도구에 닿는다.
  */
 export function v2ToolPool(): string[] {
   return [...new Set([
-    ...V2_GAME_TOOLS, ...GAME_TOOL_GROUPS.flatMap((g) => g.tools), ...FALLEN_TIERS.flatMap((t) => t.tools), ...MUSIC_TIER.tools,
+    ...V2_GAME_TOOLS, ...GAME_TOOL_GROUPS.flatMap((g) => g.tools), ...FALLEN_TIERS.flatMap((t) => t.tools), ...MUSIC_TIER.tools, ...SOUND_TIER.tools,
     ...V2_TERRAIN_TOOLS, ...V2_DRESS_TOOLS, ...STORE_TIERS.flatMap((t) => t.tools), "list_spatial_designs", "stamp_object", ...V2_POOL_ONLY, ...V2_GENRE_TOOLS, ...V2_DATABASE_TOOLS,
   ])].filter((name) => getTool(name));
 }

@@ -3775,6 +3775,11 @@ const placeTrap: ToolDefinition = {
         code: "trap-impassable",
       });
       if (placement.adjusted) warnings.push(placementAdjustedWarning("트랩", cell, placement));
+      if (steppable && graphic.transparent) {
+        const idx = placement.y * map.width + placement.x;
+        const hasMark = (map.upperTiles?.[idx] ?? -1) >= 0 || (map.lowerOverlayTiles?.[idx] ?? -1) >= 0;
+        if (!hasMark) warnings.push(`트랩 (${placement.x},${placement.y})이 투명 그래픽으로 빈 바닥에 놓여 화면에서 보이지 않습니다 — graphic 을 지정하거나 바닥 표식 타일을 깔아 주세요.`);
+      }
       const event = trapEvent(id, placement.x, placement.y, trigger, graphic, typeof args.message === "string" ? args.message : undefined);
       assertEventShape(event);
       upsertEventIntoMap(map, event);
@@ -5103,8 +5108,12 @@ const moveEvent: ToolDefinition = {
  * 쓰고, 통행 칸이 하나도 없으면 종전대로 (0,0).
  */
 function checkpointSpot(project: Project, map: GameMap, id: string): Point {
+  const lock = activeToolLockRegion(project);
+  const lockRect = lock && lock.mapId === map.id ? lock : undefined;
+  const originX = lockRect ? lockRect.x : 0;
+  const originY = lockRect ? lockRect.y : 0;
   try {
-    const placement = resolveEventPlacement(project, map, 0, 0, {
+    const placement = resolveEventPlacement(project, map, originX, originY, {
       kind: "character",
       ignoreEventId: id,
       label: "진입 체크포인트",
@@ -5114,12 +5123,16 @@ function checkpointSpot(project: Project, map: GameMap, id: string): Point {
   } catch (cause) {
     if (!(cause instanceof ToolError)) throw cause;
   }
-  for (let y = 0; y < map.height; y += 1) {
-    for (let x = 0; x < map.width; x += 1) {
+  const y0 = lockRect ? lockRect.y : 0;
+  const y1 = lockRect ? Math.min(map.height, lockRect.y + lockRect.height) : map.height;
+  const x0 = lockRect ? lockRect.x : 0;
+  const x1 = lockRect ? Math.min(map.width, lockRect.x + lockRect.width) : map.width;
+  for (let y = y0; y < y1; y += 1) {
+    for (let x = x0; x < x1; x += 1) {
       if (isPassable(project, map, x, y)) return { x, y };
     }
   }
-  return { x: 0, y: 0 };
+  return { x: originX, y: originY };
 }
 
 const CUTSCENE_TRIGGER_TAG = "cutscene-trigger";

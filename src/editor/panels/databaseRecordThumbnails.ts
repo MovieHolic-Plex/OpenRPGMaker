@@ -1,5 +1,7 @@
 import { applyCharsetFrameCrop } from "@/assets/charsetFrameCrop";
 import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
+import { resolveEditorEnemyFieldChip } from "@/editor/panels/databaseEnemyFieldChipPreview";
+import { isFieldBattleMode } from "@/project/battleMethod";
 import { resolveActorAppearance } from "@/project/characterAppearances";
 import type { DatabaseCollection } from "@/editor/databaseActions";
 import type {
@@ -97,6 +99,23 @@ function actorThumbnail(record: ActorRecord, project: Project, size: number): HT
 }
 
 function enemyThumbnail(record: EnemyRecord, project: Project, size: number): HTMLElement {
+  if (isFieldBattleMode(project)) {
+    const resolved = resolveEditorEnemyFieldChip(project, record);
+    if (resolved.sheetUrl && resolved.kind !== "derived-foe") {
+      const slot = baseSlot("empty db-list-thumb-charset-fallback", `${record.name} 보행 칩셋`, size);
+      const frame = el("span", { class: "db-list-thumb-charset-frame", attrs: { "aria-hidden": "true" } });
+      const scale = Math.min(size / Math.max(1, resolved.cellWidth), size / Math.max(1, resolved.cellHeight));
+      applyCharsetFrameCrop(
+        frame,
+        resolved.sheetUrl,
+        { characterIndex: resolved.characterIndex, direction: "down", pattern: 1 },
+        scale,
+        { cellWidth: resolved.cellWidth, cellHeight: resolved.cellHeight },
+      );
+      slot.append(frame, loadProbe(resolved.sheetUrl, slot, `${record.name} 보행 칩셋`));
+      return slot;
+    }
+  }
   // 색조는 전투가 읽지 않으므로(2026-10-02) 미리보기도 원래 색으로 그린다.
   return imageThumbnail(record.monsterResourceId, project, `${record.name} 썸네일`, size);
 }
@@ -114,7 +133,7 @@ function classThumbnail(record: ClassRecord, project: Project, size: number): HT
 function troopThumbnail(record: TroopRecord, project: Project, size: number): HTMLElement {
   const firstMemberId = record.members?.[0]?.enemyId ?? record.enemyIds?.[0];
   const enemy = firstMemberId ? project.database.enemies.find((entry) => entry.id === firstMemberId) : undefined;
-  if (enemy?.monsterResourceId) return enemyThumbnail(enemy, project, size);
+  if (enemy && (enemy.monsterResourceId || isFieldBattleMode(project))) return enemyThumbnail(enemy, project, size);
   return imageThumbnail(record.previewBackgroundResourceId, project, `${record.name} 배경`, size);
 }
 

@@ -5,6 +5,7 @@ import { isAbsolute, join, resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dirname, "../../../..");
 const SUBREPO = join(ROOT, "harness/building-gen");
+const LEGACY_CLI = resolve(import.meta.dirname, "../cli.py");
 const SEED_PATH = join(ROOT, "harness-data/building-gen/seed.json");
 const LEDGER_PATH = join(ROOT, "harness-data/building-gen/ledger.json");
 
@@ -18,15 +19,22 @@ interface BuildingGenSeedKit {
 }
 
 interface BuildingGenSeed {
-  readonly harness: string;
-  readonly kits: readonly BuildingGenSeedKit[];
+  readonly kits?: readonly BuildingGenSeedKit[];
 }
 
-function runPy(args: string[]): number {
+function runSubrepoPy(args: string[]): number {
   const res = spawnSync("python3", ["-m", "building_gen.cli", ...args], {
     cwd: ROOT,
     stdio: "inherit",
     env: { ...process.env, PYTHONPATH: SUBREPO },
+  });
+  return res.status ?? 1;
+}
+
+function runLegacyPy(args: string[]): number {
+  const res = spawnSync("python3", [LEGACY_CLI, ...args], {
+    cwd: ROOT,
+    stdio: "inherit",
   });
   return res.status ?? 1;
 }
@@ -41,9 +49,10 @@ function runLedger(): number {
     return 1;
   }
   const seed = JSON.parse(readFileSync(SEED_PATH, "utf8")) as BuildingGenSeed;
+  const kits = seed.kits ?? [];
   const kitsOut = [];
 
-  for (const entry of seed.kits) {
+  for (const entry of kits) {
     const absKit = isAbsolute(entry.kitSpec) ? entry.kitSpec : join(ROOT, entry.kitSpec);
     if (!existsSync(absKit)) {
       console.error(`누락된 kit.json: ${absKit}`);
@@ -105,7 +114,7 @@ function runLedger(): number {
 
   const doc = {
     schema: "oprn-building-gen-ledger/1",
-    updatedAt: "2026-12-02",
+    updatedAt: "2026-12-03",
     kitCount: kitsOut.length,
     totalParts: kitsOut.reduce((acc, k) => acc + k.partsCount, 0),
     totalCompounds: kitsOut.reduce((acc, k) => acc + k.compoundsCount, 0),
@@ -118,35 +127,65 @@ function runLedger(): number {
   return 0;
 }
 
+const LEGACY_ONLY_VERBS = new Set([
+  "parts",
+  "combine",
+  "vqa",
+  "palette",
+  "validate",
+  "list",
+  "draw",
+  "dry",
+  "gate",
+  "finish",
+  "review",
+  "pick",
+  "reject",
+  "objgate",
+  "village",
+  "projection",
+]);
+
 export async function run(argv: string[]): Promise<number> {
   const [stage = "status", ...rest] = argv;
-  if (!existsSync(join(SUBREPO, "building_gen/cli.py"))) {
-    console.error(`서브레포 사본이 없다: ${SUBREPO}`);
-    return 1;
+
+  if (LEGACY_ONLY_VERBS.has(stage)) {
+    return runLegacyPy(argv);
   }
 
   if (stage === "status") {
+    if (rest.length > 0 && existsSync(LEGACY_CLI)) {
+      return runLegacyPy(argv);
+    }
     const palettes = readdirSync(join(SUBREPO, "palettes")).filter((f) => f.endsWith(".json"));
-    const refs = JSON.parse(readFileSync(join(SUBREPO, "references/index.json"), "utf8")) as {
-      references: Array<{ id: string; topology: string }>;
-    };
     const seed = existsSync(SEED_PATH)
       ? (JSON.parse(readFileSync(SEED_PATH, "utf8")) as BuildingGenSeed)
-      : { harness: "building-gen", kits: [] };
+      : { kits: [] };
+    const kits = seed.kits ?? [];
     console.log(`[building-gen] subrepo=${SUBREPO}`);
-    console.log(`  분업 원칙: S·M(<=8×8) 단품은 object-gen-v2 / L·XL(>=9×8) 복합 건물은 building-gen 조립형`);
     console.log(`  잠금 팔레트(${palettes.length}): ${palettes.join(", ")}`);
-    console.log(`  골드 레퍼런스(${refs.references.length}): ${refs.references.map((r) => `${r.id}[${r.topology}]`).join(", ")}`);
-    console.log(`  등록 조립 키트(${seed.kits.length}): ${seed.kits.map((k) => `${k.id}(${k.tilesetId})`).join(", ") || "(없음)"}`);
+    console.log(`  등록 다중월드 조립 키트(${kits.length}): ${kits.map((k) => `${k.id}(${k.tilesetId})`).join(", ") || "(없음)"}`);
+    if (existsSync(LEGACY_CLI)) {
+      return runLegacyPy(["status"]);
+    }
     return 0;
   }
 
-  if (stage === "topologies" || stage === "init-kit" || stage === "verify" || stage === "assemble" || stage === "sheet" || stage === "pack") {
-    return runPy([stage, ...rest]);
+  // Disambiguate shared verbs (`assemble`, `sheet`, `pack`) between kit.json path vs legacy building-kit theme
+  if (stage === "assemble" || stage === "sheet" || stage === "pack") {
+    const firstArg = rest[0] ?? "";
+    if (!firstArg.endsWith(".json") && existsSync(LEGACY_CLI)) {
+      return runLegacyPy(argv);
+    }
+    return runSubrepoPy([stage, ...rest]);
+  }
+
+  if (stage === "topologies" || stage === "init-kit" || stage === "verify") {
+    return runSubrepoPy([stage, ...rest]);
   }
 
   if (stage === "bake") {
-    const rc = runPy(["bake", "--root", ROOT, ...rest]);
+    const rc = runSubrepoPy(["bake", "--root", ROOT, ...rest]);
     if (rc !== 0) return rc;
     const rcLedger = runLedger();
     if (rcLedger !== 0) return rcLedger;
@@ -168,12 +207,20 @@ export async function run(argv: string[]): Promise<number> {
   }
 
   if (stage === "test") {
-    const res = spawnSync("python3", ["-m", "unittest", "discover", "-s", join(SUBREPO, "tests"), "-v"], {
+    const r1 = spawnSync("python3", ["-m", "unittest", "discover", "-s", join(SUBREPO, "tests"), "-v"], {
       cwd: SUBREPO,
       stdio: "inherit",
       env: { ...process.env, PYTHONPATH: SUBREPO },
     });
-    return res.status ?? 1;
+    if ((r1.status ?? 1) !== 0) return r1.status ?? 1;
+    if (existsSync(join(ROOT, "src/harnesses/building-gen/tests"))) {
+      const r2 = spawnSync("python3", ["-m", "unittest", "discover", "-s", join(ROOT, "src/harnesses/building-gen/tests"), "-v"], {
+        cwd: ROOT,
+        stdio: "inherit",
+      });
+      return r2.status ?? 1;
+    }
+    return 0;
   }
 
   if (stage === "sync") {
@@ -184,6 +231,6 @@ export async function run(argv: string[]): Promise<number> {
     return res.status ?? 1;
   }
 
-  console.error(`알 수 없는 단계: ${stage} (status|topologies|init-kit|verify|assemble|sheet|pack|bake|ledger|test|sync)`);
+  console.error(`알 수 없는 단계: ${stage} (status|topologies|init-kit|verify|assemble|sheet|pack|bake|ledger|parts|combine|vqa|test|sync)`);
   return 1;
 }

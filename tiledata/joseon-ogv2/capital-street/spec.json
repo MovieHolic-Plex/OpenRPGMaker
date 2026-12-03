@@ -1,0 +1,84 @@
+{
+  "packId": "joseon-ogv2-capital-street",
+  "title": "Joseon Capital Street, Side Hanok & Night-Market Objects (object-gen-v2 Carbon Medium)",
+  "summary": "6 authentic 3/4 Joseon/Baram capital street, side-facing hanok & night-market objects generated via object-gen-v2 Carbon Medium 1-pass.",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "tags": ["joseon", "baram", "capital", "hanok", "night-market", "object-gen-v2", "3/4"],
+  "items": [
+    {
+      "id": "js-ogv2-cap-side-giwa",
+      "name": "동·서향 측면 골목 기와집",
+      "type": "building",
+      "w": 4,
+      "h": 6,
+      "block": [
+        [0, 2], [1, 2], [2, 2], [3, 2],
+        [0, 3], [1, 3], [2, 3], [3, 3],
+        [0, 4], [1, 4], [2, 4], [3, 4],
+        [0, 5], [1, 5], [2, 5], [3, 5]
+      ],
+      "tags": ["조선", "한옥", "기와집", "측면", "골목"]
+    },
+    {
+      "id": "js-ogv2-cap-side-thatch",
+      "name": "동·서향 측면 골목 초가집",
+      "type": "building",
+      "w": 4,
+      "h": 5,
+      "block": [
+        [0, 2], [1, 2], [2, 2], [3, 2],
+        [0, 3], [1, 3], [2, 3], [3, 3],
+        [0, 4], [1, 4], [2, 4], [3, 4]
+      ],
+      "tags": ["조선", "초가집", "측면", "골목", "민가"]
+    },
+    {
+      "id": "js-ogv2-cap-apothecary",
+      "name": "도성 약재상 한의원 상가",
+      "type": "building",
+      "w": 5,
+      "h": 5,
+      "block": [
+        [0, 2], [1, 2], [2, 2], [3, 2], [4, 2],
+        [0, 3], [1, 3], [2, 3], [3, 3], [4, 3],
+        [0, 4], [1, 4], [2, 4], [3, 4], [4, 4]
+      ],
+      "tags": ["조선", "도성", "약재상", "한의원", "상가"]
+    },
+    {
+      "id": "js-ogv2-cap-palanquin",
+      "name": "양반 꽃가마",
+      "w": 3,
+      "h": 2,
+      "block": [
+        [0, 1], [1, 1], [2, 1]
+      ],
+      "tags": ["조선", "꽃가마", "가마", "양반", "탈것"]
+    },
+    {
+      "id": "js-ogv2-cap-lantern-arch",
+      "name": "저잣거리 청사초롱 축제 가로줄",
+      "w": 5,
+      "h": 3,
+      "block": [
+        [0, 2], [4, 2]
+      ],
+      "tags": ["조선", "저잣거리", "청사초롱", "야시장", "가로등"]
+    },
+    {
+      "id": "js-ogv2-cap-mask-stage",
+      "name": "장터 탈춤·광대 나무 무대",
+      "w": 5,
+      "h": 4,
+      "block": [
+        [0, 1], [1, 1], [2, 1], [3, 1], [4, 1],
+        [0, 2], [1, 2], [2, 2], [3, 2], [4, 2],
+        [0, 3], [1, 3], [2, 3], [3, 3], [4, 3]
+      ],
+      "tags": ["조선", "장터", "탈춤", "무대", "풍물"]
+    }
+  ]
+}

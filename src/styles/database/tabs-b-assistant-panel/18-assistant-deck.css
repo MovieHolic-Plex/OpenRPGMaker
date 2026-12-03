@@ -312,6 +312,12 @@ body.ai-studio-open .ai-team-sidebar { visibility: hidden; }
   animation: ai-deck-pulse 1.2s ease-in-out infinite;
   background: var(--accent);
   box-shadow: 0 0 0 4px var(--accent-muted);
+  will-change: transform, opacity;
+  contain: layout style;
+}
+
+.ai-right-dock:not(.is-collapsed) .ai-deck-rail-dot[data-ai-state="run"] {
+  animation: none;
 }
 
 .ai-deck-rail-dot[data-ai-state="attention"] {
@@ -331,11 +337,13 @@ body.ai-studio-open .ai-team-sidebar { visibility: hidden; }
 @keyframes ai-deck-pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 3px var(--accent-muted);
+    opacity: 1;
+    transform: scale(1);
   }
 
   50% {
-    box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 6%, transparent);
+    opacity: 0.45;
+    transform: scale(1.18);
   }
 }
 
@@ -749,17 +757,17 @@ html[data-ai-render="off"] {
    이 파일은 database 층이라 map/left-column.css 의 같은 속성보다 이긴다. 첫 칸은 이제 맵 섹션이다. */
 .left-column-body > section:first-child { flex: 1 1 0; max-height: none; min-height: 96px; overflow: auto; background: transparent; }
 .left-column-body > .map-sidebar-section { flex: 1 1 0; max-height: none; min-height: 96px; overflow: auto; }
-.left-column-body:has(> .left-column-split[data-share="fixed"]) > .map-sidebar-section { flex: 1 1 auto; max-height: none; }
-.left-column-body:has(.palette-work-pane.is-event):not(:has(> .left-column-split[data-share="fixed"])) > .map-sidebar-section { flex: 0 1 auto; max-height: 36%; }
+.left-column-body.has-fixed-split > .map-sidebar-section { flex: 1 1 auto; max-height: none; }
+.left-column-body.has-event-pane:not(.has-fixed-split) > .map-sidebar-section { flex: 0 1 auto; max-height: 36%; }
 .left-column-body > .ai-chat-sidebar-tools,
 .ai-chat-sidebar.left-column .left-panel.ai-chat-sidebar-tools {
   flex: 0 0 22%; min-height: 148px; max-height: none; justify-content: flex-start;
 }
-.left-column-body:has(> .left-column-split[data-share="fixed"]) > .ai-chat-sidebar-tools,
-.left-column-body:has(> .left-column-split[data-share="fixed"]) > .left-panel.ai-chat-sidebar-tools {
+.left-column-body.has-fixed-split > .ai-chat-sidebar-tools,
+.left-column-body.has-fixed-split > .left-panel.ai-chat-sidebar-tools {
   flex: 0 0 var(--left-palette-share, 46%); min-height: 120px; max-height: none;
 }
-.left-column-body:has(.palette-work-pane.is-event) > .ai-chat-sidebar-tools { flex: 1 1 auto; min-height: 0; max-height: none; }
+.left-column-body.has-event-pane > .ai-chat-sidebar-tools { flex: 1 1 auto; min-height: 0; max-height: none; }
 .left-column-body > .left-column-split {
   flex: 0 0 12px; height: 12px; cursor: row-resize; position: relative; background: transparent; touch-action: none;
 }
@@ -973,7 +981,7 @@ html[data-ai-render="off"] {
 
 /* 좌우 패널은 화면 폭과 무관하게 좋다(768px 화면에서도 패널은 279px). 칩은 패널 폭에 맞춰 모델 이름만 온전히 두고 한도 값이 말줄임되며 도구 버튼을 덮지 않는다. */
 .ai-chat-panel.is-left-sidebar:not(.is-studio) .ai-quota-chip-label { overflow: hidden; }
-.ai-chat-panel.is-left-sidebar:not(.is-studio) .ai-quota-chip-name[data-part="provider"]:has(+ .ai-quota-chip-name[data-part="model"]:not(:empty)) { display: none; }
+.ai-chat-panel.is-left-sidebar:not(.is-studio) .ai-quota-chip-name[data-part="provider"].has-model-name { display: none; }
 .ai-chat-panel.is-left-sidebar:not(.is-studio) .ai-quota-chip-name[data-part="model"]:not(:empty) { flex: none; }
 .ai-chat-panel.is-left-sidebar:not(.is-studio) .ai-quota-chip-name[data-part="model"]:not(:empty)::before { content: none; }
 .ai-chat-panel.is-left-sidebar:not(.is-studio) .ai-quota-chip-value { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -1011,13 +1019,13 @@ html[data-ai-render="off"] {
   margin: 0 4px;
 }
 
-.ai-quota-chip-name[data-part="provider"]:has(+ .ai-quota-chip-name[data-part="model"]:not(:empty)) {
+.ai-quota-chip-name[data-part="provider"].has-model-name {
   flex: none;
 }
 
 /* 좁은 화면(600px 이하): 제공자를 숨기고 모델 이름만 온전히 둔다. 줄어드는 쪽은 한도 값이다. */
 @media (max-width: 600px) {
-  .ai-quota-chip-name[data-part="provider"]:has(+ .ai-quota-chip-name[data-part="model"]:not(:empty)) {
+  .ai-quota-chip-name[data-part="provider"].has-model-name {
     display: none;
   }
 

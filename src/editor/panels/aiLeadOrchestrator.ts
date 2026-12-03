@@ -117,6 +117,8 @@ export interface AiLeadOrchestrator {
   attachTicket(workerId: string, ticketId: number): void;
   /** 워커 스레드 id 로 추적 중인 워커 id 를 찾는다. */
   workerIdForThread(threadId: string): string | null;
+  /** 대기열 표(ticketId)가 현재 리드가 위임해 추적 중인 워커인지 확인한다(받은함 중복 알림 억제용). */
+  ownsTicket(ticketId: number): boolean;
   /** 리드가 `cancel_worker` 를 부르거나 사용자가 카드에서 중단을 눌렀을 때. */
   cancelWorker(workerId: string): boolean;
   /** 워커가 사용자에게 되묻기 응답을 기다리는 중임을 표시한다(최종 정산 전이므로 settledReported 는 올리지 않는다). */
@@ -177,8 +179,13 @@ export function createAiLeadOrchestrator(
     const detail = entry.status === "failed" && entry.error
       ? entry.error
       : entry.summary || entry.action || (entry.status === "waiting" ? "차례를 기다리는 중" : "");
+    // 포어그라운드 리드 대화를 가리지 않도록 평소엔 1줄 인라인 칩만 유지하고,
+    // 실패·검토 필요 때만 1줄 상세 안내를 펼쳐 보여 준다.
+    const showDetail = Boolean(detail) && (entry.status === "failed" || entry.status === "review");
     if (actionLine.textContent !== detail) actionLine.textContent = detail;
-    actionLine.hidden = !detail;
+    actionLine.hidden = !showDetail;
+    const tooltip = detail ? `${entry.title} — ${detail}` : entry.title;
+    if (root.title !== tooltip) root.title = tooltip;
     cancelBtn.hidden = !isActiveStatus(entry.status);
   };
 
@@ -253,6 +260,7 @@ export function createAiLeadOrchestrator(
 
   const buildDelegationCard = (entry: TrackedWorker): NonNullable<TrackedWorker["card"]> => {
     const mapLabel = mapNameOf(entry.mapId) ?? "게임 전체";
+    const regionTag = formatRegionTag(entry.region);
     const stateBadge = el("span", {
       class: "ai-status-lead-badge",
       text: STATUS_LABEL[entry.status],
@@ -260,36 +268,36 @@ export function createAiLeadOrchestrator(
     });
     const actionLine = el("p", {
       class: "ai-status-lead-detail",
-      text: "작업 대기열에 등록됨",
+      text: "",
     });
+    actionLine.hidden = true;
     const openBtn = el("button", {
-      class: "ai-status-btn",
-      text: "워커 열기",
-      attrs: { type: "button" },
+      class: "ai-status-btn is-compact is-lead-ghost",
+      text: "열기",
+      attrs: { type: "button", title: "워커 스레드 열기" },
       dataset: { testid: "ai-lead-worker-open" },
       on: { click: () => callbacks.openWorkerThread(entry.threadId) },
     });
     const cancelBtn = el("button", {
-      class: "ai-status-btn is-stop",
+      class: "ai-status-btn is-compact is-stop is-lead-ghost",
       text: "중단",
-      attrs: { type: "button" },
+      attrs: { type: "button", title: "워커 작업 중단" },
       dataset: { testid: "ai-lead-worker-cancel" },
       on: { click: () => { cancelWorker(entry.workerId); } },
     }) as HTMLButtonElement;
-    const actions: HTMLElement[] = [openBtn];
-    if (entry.mapId) {
-      const targetMapId = entry.mapId;
-      actions.push(el("button", {
-        class: "ai-status-btn",
-        text: "맵 보기",
-        attrs: { type: "button" },
-        dataset: { testid: "ai-lead-worker-locate" },
-        on: { click: () => callbacks.locateMap(targetMapId, entry.region) },
-      }));
-    }
-    actions.push(cancelBtn);
+    // 영역 좌표는 툴팁에만 두고 보이는 행에는 맵 이름만 조용히 붙여 제목 가독성을 지킨다.
+    const scopeEl = entry.mapId
+      ? el("button", {
+          class: "ai-status-lead-scope is-clickable",
+          text: mapLabel,
+          attrs: { type: "button", title: `${mapLabel}${regionTag} 맵으로 이동` },
+          dataset: { testid: "ai-lead-worker-locate" },
+          on: { click: () => { if (entry.mapId) callbacks.locateMap(entry.mapId, entry.region); } },
+        })
+      : el("span", { class: "ai-status-lead-scope", text: mapLabel });
     const root = el("div", {
-      class: "ai-status-lead-card",
+      class: "ai-status-lead-card is-inline",
+      attrs: { title: `${entry.title} · ${mapLabel}${regionTag}` },
       dataset: {
         testid: "ai-lead-worker-card",
         workerId: entry.workerId,
@@ -300,13 +308,14 @@ export function createAiLeadOrchestrator(
         el("div", {
           class: "ai-status-lead-head",
           children: [
+            el("span", { class: "ai-status-lead-dot", attrs: { "aria-hidden": "true" } }),
             el("strong", { class: "ai-status-lead-title", text: entry.title }),
-            el("span", { class: "ai-status-lead-scope", text: `${mapLabel}${formatRegionTag(entry.region)}` }),
+            scopeEl,
             stateBadge,
+            el("span", { class: "ai-status-lead-actions", children: [openBtn, cancelBtn] }),
           ],
         }),
         actionLine,
-        el("div", { class: "ai-status-lead-actions", children: actions }),
       ],
     });
     return { root, stateBadge, actionLine, cancelBtn };
@@ -384,7 +393,14 @@ export function createAiLeadOrchestrator(
       entry.card = buildDelegationCard(entry);
       workers.set(entry.workerId, entry);
       byThreadId.set(threadId, entry.workerId);
-      leadLog.append(entry.card.root);
+      const thinking = typeof leadLog.querySelector === "function"
+        ? leadLog.querySelector('[data-testid="ai-lead-thinking"]')
+        : null;
+      if (thinking && thinking.parentNode === leadLog && typeof leadLog.insertBefore === "function") {
+        leadLog.insertBefore(entry.card.root, thinking);
+      } else {
+        leadLog.append(entry.card.root);
+      }
       callbacks.onFollowLog?.(leadLog);
       notify();
     },
@@ -417,6 +433,13 @@ export function createAiLeadOrchestrator(
       return byThreadId.get(threadId) ?? null;
     },
 
+    ownsTicket(ticketId): boolean {
+      for (const entry of workers.values()) {
+        if (entry.ticketId === ticketId) return true;
+      }
+      return false;
+    },
+
     cancelWorker,
 
     reportWorkerSettled(threadId, outcome, leadLog): { readonly workerId: string; readonly auditText: string } | null {
@@ -430,6 +453,12 @@ export function createAiLeadOrchestrator(
       entry.endedAt = clock();
       if (outcome.summary) entry.summary = outcome.summary;
       if (outcome.error) entry.error = outcome.error;
+      // 별도 보고 카드를 또 쌓아 리드 대화를 밀어내지 않고, 기존 1줄 위임 칩을 제자리에서 완료 상태로 갱신한다.
+      if (!entry.card) {
+        entry.card = buildDelegationCard(entry);
+        leadLog.append(entry.card.root);
+        callbacks.onFollowLog?.(leadLog);
+      }
       syncCard(entry);
 
       const mapLabel = mapNameOf(entry.mapId) ?? "게임 전체";
@@ -441,60 +470,6 @@ export function createAiLeadOrchestrator(
         summary: entry.summary,
         error: entry.error,
       });
-
-      const reportActions: HTMLElement[] = [
-        el("button", {
-          class: "ai-status-btn",
-          text: "워커 열기",
-          attrs: { type: "button" },
-          dataset: { testid: "ai-lead-report-open" },
-          on: { click: () => callbacks.openWorkerThread(entry.threadId) },
-        }),
-      ];
-      if (entry.mapId) {
-        const targetMapId = entry.mapId;
-        reportActions.push(el("button", {
-          class: "ai-status-btn",
-          text: "맵 보기",
-          attrs: { type: "button" },
-          dataset: { testid: "ai-lead-report-locate" },
-          on: { click: () => callbacks.locateMap(targetMapId, entry.region) },
-        }));
-      }
-      const reportBody = entry.status === "failed"
-        ? (entry.error || "워커가 작업을 마치지 못했습니다.")
-        : entry.status === "review"
-          ? (entry.summary || "워커 초안이 검토를 기다리고 있습니다.")
-          : entry.status === "cancelled"
-            ? "워커 작업이 중단되었습니다."
-            : (entry.summary || "워커 작업을 반영했습니다.");
-
-      const reportBadge = el("span", { class: "ai-status-lead-badge", text: STATUS_LABEL[entry.status] });
-      const reportDetail = el("p", { class: "ai-status-lead-detail", text: reportBody });
-      const reportNode = el("div", {
-        class: "ai-status-lead-card is-report",
-        dataset: {
-          testid: "ai-lead-worker-report",
-          workerId: entry.workerId,
-          threadId: entry.threadId,
-          state: entry.status,
-        },
-        children: [
-          el("div", {
-            class: "ai-status-lead-head",
-            children: [
-              el("strong", { class: "ai-status-lead-title", text: `워커 보고 · ${entry.title}` }),
-              el("span", { class: "ai-status-lead-scope", text: `${mapLabel}${formatRegionTag(entry.region)}` }),
-              reportBadge,
-            ],
-          }),
-          reportDetail,
-          el("div", { class: "ai-status-lead-actions", children: reportActions }),
-        ],
-      });
-      entry.reportCard = { root: reportNode, stateBadge: reportBadge, detail: reportDetail };
-      leadLog.append(reportNode);
-      callbacks.onFollowLog?.(leadLog);
       notify();
       return { workerId: entry.workerId, auditText };
     },

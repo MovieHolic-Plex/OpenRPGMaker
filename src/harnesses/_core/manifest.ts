@@ -31,6 +31,8 @@ export type HarnessEntrypoints = {
 export type HarnessManifest = {
   /** 폴더 이름과 같은 kebab-case id */
   id: string;
+  /** 하위 호환용 레거시 별칭 id 목록 (예: building-kit → building-gen) */
+  aliases?: string[];
   title: string;
   summary: string;
   scope: HarnessScope;
@@ -55,6 +57,10 @@ const ID_PATTERN = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 
 export function defineHarness(manifest: HarnessManifest): HarnessManifest {
   if (!ID_PATTERN.test(manifest.id)) throw new Error(`하네스 id 는 kebab-case 여야 한다: ${manifest.id}`);
+  for (const alias of manifest.aliases ?? []) {
+    if (!ID_PATTERN.test(alias)) throw new Error(`하네스 별칭 id 는 kebab-case 여야 한다: ${alias}`);
+    if (alias === manifest.id) throw new Error(`하네스 별칭이 id 와 같다: ${alias}`);
+  }
   if (manifest.stages.length === 0) throw new Error(`하네스 ${manifest.id} 에 단계가 없다`);
   const stageIds = new Set<string>();
   for (const stage of manifest.stages) {

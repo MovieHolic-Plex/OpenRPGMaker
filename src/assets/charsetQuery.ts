@@ -737,6 +737,13 @@ export function isGenericNpcGraphicQuery(query: string): boolean {
     || n === "사람" || n === "주민" || n === "마을 사람";
 }
 
+/** 일반 몬스터 별칭 — 1등 고정이면 전부 monster1#0(슬라임)으로 몰린다. */
+export function isGenericMonsterGraphicQuery(query: string): boolean {
+  const n = normalizeQuery(query);
+  return n === "monster" || n === "enemy" || n === "몬스터" || n === "적"
+    || n === "괴물" || n === "마물";
+}
+
 /**
  * 맵 내 중복을 피하고, 일반 query(+seed)면 top-K에서 안정 샘플한다.
  * 구체 역할(상인/기사…)은 1등 유지 + avoid만 적용.
@@ -760,7 +767,7 @@ export function pickNpcGraphic(query: string, options: NpcGraphicPickOptions = {
     else if (exact.length > 0) matches = exact;
   }
 
-  const generic = isGenericNpcGraphicQuery(query);
+  const generic = isGenericNpcGraphicQuery(query) || isGenericMonsterGraphicQuery(query);
   if (!generic || !options.seed) return matches[0]!.entry;
 
   const pool = matches.slice(0, Math.min(topK, matches.length));

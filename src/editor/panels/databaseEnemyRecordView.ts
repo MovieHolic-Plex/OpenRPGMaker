@@ -32,6 +32,9 @@ import {
 import { store } from "@/project/store";
 import { ACTOR_RATE_GRADES, stateRatePercentage } from "@/project/actorModel";
 import { DEFAULT_ATTACK_COOLDOWN_MS, DEFAULT_PROJECTILE_SPEED_TILES_PER_SEC } from "@/project/actionCombat";
+import { resolveEditorEnemyFieldChip } from "@/editor/panels/databaseEnemyFieldChipPreview";
+import { fieldBossFields } from "@/editor/panels/databaseFieldBossForm";
+import { BATTLE_METHOD_LABELS, battleMethodOf, isActionBattleMode, isFieldBattleMode, isFieldCommandMode } from "@/project/battleMethod";
 import type { ActorRateGrade, EnemyRecord } from "@/project/types";
 import { el } from "@/util/dom";
 import { genId } from "@/util/id";
@@ -100,6 +103,10 @@ function criticalHint(record: EnemyRecord): string {
 export function renderEnemyRecordForm(form: HTMLElement, record: EnemyRecord, rerender: () => void = () => undefined, onRename?: (name: string) => void): void {
   // 전체 다시 그리기 — 다른 탭(직업·스킬)을 고친 뒤일 수 있으니 강도 추정을 새로 한다.
   clearEnemyDifficultyCache();
+  const project = store.getCurrent();
+  const fieldSpace = isFieldBattleMode(project);
+  const fieldMode = isFieldCommandMode(project);
+  const actionMode = isActionBattleMode(project);
   const hero = enemyHero(record);
   let skillField = actionSkillField(record, rerender);
   const refreshSkillField = (): void => {
@@ -108,22 +115,66 @@ export function renderEnemyRecordForm(form: HTMLElement, record: EnemyRecord, re
     skillField = next;
   };
   const actions = enemyCard("공격 패턴", "actions", [skillField, attackPatternTable(record, rerender, refreshSkillField)]);
+  const speciesCard = enemyCard("포획·성장 종족", "species", speciesFields(record, rerender), {
+    hint: "포획·성장 정보를 연결합니다. 능력치·외형은 자동 상속되지 않습니다.",
+  });
+  speciesCard.hidden = fieldSpace;
+  if (fieldSpace) speciesCard.style.display = "none";
+
+  const actionCombatCard = enemyCard(
+    actionMode ? "실시간 액션 전투 AI · 타격 판정" : "액션 전투",
+    "action-combat",
+    actionCombatFields(record),
+    { hint: "필드에서 직접 추격·접촉·사격하는 실시간 액션 전투용 설정입니다." },
+  );
+  if (fieldMode || (!actionMode && !record.actionProfile)) {
+    actionCombatCard.hidden = fieldMode;
+    if (fieldMode) actionCombatCard.style.display = "none";
+  }
+
+  // test/databasePanelGridClasses.test.ts 가 .db-advanced-panel 개수와 고유 db-enemy-panel-* 집합을
+  // 고정하므로 현장 커맨드 전용 카드는 sectionCard 로 분리한다.
+  const fieldBossCard = sectionCard({
+    title: fieldMode ? "현장 커맨드 전술 · 거대보스" : "현장 커맨드 거대보스",
+    hint: "현장 커맨드 전투의 다부위 파괴 · 차징 속성 락 · 폭뢰석 기믹을 설정합니다",
+    testid: "db-enemy-card-field-boss",
+    collapsible: !fieldMode,
+    collapsed: !fieldMode && !record.fieldBoss,
+    children: fieldBossFields(record, rerender),
+  });
+  if (!fieldMode && !record.fieldBoss) {
+    fieldBossCard.hidden = true;
+    fieldBossCard.style.display = "none";
+  }
+
   const studio = renderEnemyStudio(record, [
     { id: "basic", label: "기본", cards: [
       enemyCard("기본 정보", "name", identityFields(record, hero.setTitle, rerender)),
       enemyCard("능력치", "stats", [el("div", { class: "db-enemy-stat-grid", children: statFields(record) })], { hint: "전투에 그대로 쓰는 고정값입니다. 종족 성장값과 별개입니다." }),
-      enemyCard("포획·성장 종족", "species", speciesFields(record, rerender), { hint: "포획·성장 정보를 연결합니다. 능력치·외형은 자동 상속되지 않습니다." }),
+      speciesCard,
     ] },
     { id: "appearance", label: "외형", cards: [
-      enemyCard("그래픽", "graphic", graphicFields(record, rerender), { hint: "100%는 기본 크기입니다. 큰 값은 전투 화면 안에 맞춰 표시됩니다. 실제 크기는 시험 전투에서 확인하세요. 맵 외형은 바뀌지 않습니다." }),
+      enemyCard(
+        fieldSpace ? "공용 4방향 필드 보행 칩셋" : "그래픽",
+        "graphic",
+        graphicFields(record, rerender),
+        {
+          hint: fieldSpace
+            ? "맵 현장 전투(현장 커맨드 · 실시간 액션)는 무대 배틀러 대신 이 공용 4방향 보행 칩셋으로 맵을 걸어 다닙니다."
+            : "100%는 기본 크기입니다. 큰 값은 전투 화면 안에 맞춰 표시됩니다. 실제 크기는 시험 전투에서 확인하세요. 맵 외형은 바뀌지 않습니다.",
+        },
+      ),
     ] },
     { id: "combat", label: "전투", cards: [
+      ...(fieldMode ? [fieldBossCard] : []),
+      ...(actionMode ? [actionCombatCard] : []),
       // 약점·저항은 기본과 다른 것만 칩으로 — 전체 등급 표(상태/속성 유효도 카드)는 그 안에 접혀 있다.
       enemyResistCard(record, enemyCard("상태 유효도", "state", rateRows(record, "state")), enemyCard("속성 유효도", "element", rateRows(record, "element"))),
       enemyCard("치명타 확률", "critical", [el("div", { class: "db-enemy-critical-row", children: criticalFields(record, rerender) })], { hint: criticalHint(record) }),
       enemyCard("명중", "options", optionFields(record)),
       enemyCard("최후의 일격", "last-stand", lastStandFields(record), { hint: "아군 공격에 쓰러질 때 한 번, 고른 스킬을 쓰고 쓰러집니다." }),
-      enemyCard("액션 전투", "action-combat", actionCombatFields(record), { hint: "필드에서 직접 싸우는 액션 전투용" }),
+      ...(actionMode ? [] : [actionCombatCard]),
+      ...(fieldMode ? [] : [fieldBossCard]),
     ] },
     { id: "rewards", label: "보상", cards: [
       enemyCard("보상", "rewards", [el("div", { class: "db-enemy-reward-grid", children: rewardFields(record) })]),
@@ -149,24 +200,37 @@ export function renderEnemyRecordForm(form: HTMLElement, record: EnemyRecord, re
  * 항상 보인다 — 예전에는 좌측 목록 말고는 단서가 없었고 상세 창 상단 절반이 빈 칸이었다.
  */
 function enemyHero(record: EnemyRecord): { readonly node: HTMLElement; readonly setTitle: (name: string) => void } {
+  const project = store.getCurrent();
+  const method = battleMethodOf(project);
+  const fieldSpace = isFieldBattleMode(project);
   const live = currentEnemy(record);
-  const species = monsterSpeciesForEnemy(store.getCurrent(), live);
-  const factionTable = resolveFactionTable(store.getCurrent().factions);
+  const species = monsterSpeciesForEnemy(project, live);
+  const factionTable = resolveFactionTable(project.factions);
+  const fieldChip = fieldSpace ? resolveEditorEnemyFieldChip(project, live) : null;
   // 배지는 「라벨 + 값」 두 조각이다. 값(종족 이름·진영 이름)은 저작 데이터라 번역하지 않는다(translate=no).
   // 예전처럼 「종족 슬라임」 한 문자열로 이으면 번역기가 데이터의 한국어 때문에 라벨까지 원문으로 남겼다
   // (J-p8-language-15). 개수는 「행동 · 3」 처럼 값으로 써서 영어 복수형(「1 actions」) 문제를 피한다.
   const tags: (string | Node)[] = [
     `Lv ${live.level ?? 1}`,
-    species
-      ? labelledTag("종족", species.name, live.speciesId ? undefined : "같은 ID 호환 연결")
-      : live.speciesId ? labelledTag("종족", live.speciesId, "존재하지 않음") : "종족 미설정",
+    ...(fieldChip
+      ? [
+        labelledTag("필드 칩", fieldChip.chipLabel),
+        ...(method === "fieldCommand" && live.fieldBoss ? [labelledTag("거대보스", `${live.fieldBoss.widthTiles}×${live.fieldBoss.heightTiles}칸`)] : []),
+      ]
+      : [
+        species
+          ? labelledTag("종족", species.name, live.speciesId ? undefined : "같은 ID 호환 연결")
+          : live.speciesId ? labelledTag("종족", live.speciesId, "존재하지 않음") : "종족 미설정",
+      ]),
     labelledTag("행동", String(live.actions.length)),
     enemyFactionHeroTag(factionTable, live.factionId),
   ];
   const node = detailHero({
-    eyebrow: "전투 몬스터",
+    eyebrow: fieldSpace ? `전투 몬스터 · ${BATTLE_METHOD_LABELS[method]}` : "전투 몬스터",
     title: live.name || "(이름 없음)",
-    subtitle: "출현 전투의 고정 능력치·행동·보상을 설정합니다.",
+    subtitle: fieldSpace
+      ? "맵 현장 전투 공용 4방향 보행 칩셋·능력치·전투 규칙을 설정합니다."
+      : "출현 전투의 고정 능력치·행동·보상을 설정합니다.",
     tags,
     testid: "db-enemy-hero",
   });
@@ -714,15 +778,40 @@ function enemyStatField(
 }
 
 function graphicFields(record: EnemyRecord, rerender: () => void): HTMLElement[] {
-  // 스프라이트 미리보기는 히어로가 갖는다 — 같은 그림을 두 번 그리면
-  // updateGraphicPreviewState 가 어느 쪽을 갱신할지 모호해진다.
-  return [
-    ...(record.monsterResourceId ? [monsterResourceSummary(store.getCurrent(), record.monsterResourceId)] : []),
+  const project = store.getCurrent();
+  const fieldSpace = isFieldBattleMode(project);
+  const walkChipPicker = resourceControl(
+    fieldSpace ? "공용 4방향 필드 보행 칩셋" : "걷기 칩 (서 있는 적)",
+    "db-field-enemy-walk-chip",
+    record.walkChip?.characterResourceId ?? "",
+    (characterResourceId) => {
+      const id = characterResourceId.trim();
+      updateDatabaseRecord("enemies", record.id, {
+        walkChip: id ? { characterResourceId: id, characterIndex: currentEnemy(record).walkChip?.characterIndex ?? 0 } : undefined,
+      });
+    },
+    () =>
+      openDatabaseResourcePickerDialog({
+        kind: "charset",
+        title: "걷기 칩 (전투에 서는 적)",
+        currentId: record.walkChip?.characterResourceId,
+        currentCharacterIndex: record.walkChip?.characterIndex ?? 0,
+        testidPrefix: "db-enemy-walk-chip-dialog",
+        onConfirm: (result) => {
+          updateDatabaseRecord("enemies", record.id, {
+            walkChip: result.resourceId ? { characterResourceId: result.resourceId, characterIndex: result.characterIndex ?? 0 } : undefined,
+          });
+          rerender();
+        },
+      })
+  );
+
+  const sideViewGraphicControls: HTMLElement[] = [
+    ...(record.monsterResourceId ? [monsterResourceSummary(project, record.monsterResourceId)] : []),
     sliderStepperField("전투 표시 크기 (%)", "db-field-enemy-battle-scale", record.battleScalePercent ?? 100, (battleScalePercent) =>
       updateDatabaseRecord("enemies", record.id, { battleScalePercent }),
       { min: 10, max: 300, step: 1, unit: "%" }
     ),
-    // 도트 측면 전투에서 아군에게 달려드는 속도(EnemyRecord.lungeSpeedPercent). 전역 세기는 「전투 화면 › 전투 연출」.
     sliderStepperField("달려드는 속도 (%)", "db-field-enemy-lunge-speed", record.lungeSpeedPercent ?? 100, (lungeSpeedPercent) =>
       updateDatabaseRecord("enemies", record.id, { lungeSpeedPercent: lungeSpeedPercent === 100 ? undefined : lungeSpeedPercent }),
       { min: 25, max: 300, step: 5, unit: "%" }
@@ -733,40 +822,6 @@ function graphicFields(record: EnemyRecord, rerender: () => void): HTMLElement[]
       record.collapseEffect ?? "dissolve",
       ENEMY_COLLAPSE_EFFECTS.map((id) => ({ id, name: ENEMY_COLLAPSE_LABELS[id] })),
       (value) => updateDatabaseRecord("enemies", record.id, { collapseEffect: normalizeEnemyCollapseEffect(value) })
-    ),
-    resourceControl(
-      "걷기 칩 (서 있는 적)",
-      "db-field-enemy-walk-chip",
-      record.walkChip?.characterResourceId ?? "",
-      (characterResourceId) => {
-        const id = characterResourceId.trim();
-        updateDatabaseRecord("enemies", record.id, {
-          walkChip: id ? { characterResourceId: id, characterIndex: currentEnemy(record).walkChip?.characterIndex ?? 0 } : undefined,
-        });
-      },
-      () =>
-        openDatabaseResourcePickerDialog({
-          kind: "charset",
-          title: "걷기 칩 (전투에 서는 적)",
-          currentId: record.walkChip?.characterResourceId,
-          currentCharacterIndex: record.walkChip?.characterIndex ?? 0,
-          testidPrefix: "db-enemy-walk-chip-dialog",
-          onConfirm: (result) => {
-            updateDatabaseRecord("enemies", record.id, {
-              walkChip: result.resourceId ? { characterResourceId: result.resourceId, characterIndex: result.characterIndex ?? 0 } : undefined,
-            });
-            rerender();
-          },
-        })
-    ),
-    toggleSwitch("HP 숨김 (보스) — 전투에서 HP 막대·숫자를 보이지 않는다", "db-field-enemy-hide-hp", record.hideHp === true, (hideHp) =>
-      updateDatabaseRecord("enemies", record.id, { hideHp: hideHp ? true : undefined })
-    ),
-    ...damageTypeRatesFields(
-      "db-field-enemy-damage-type",
-      () => store.getCurrent().database.enemies.find((entry) => entry.id === record.id)?.damageTypeRates,
-      (damageTypeRates) => updateDatabaseRecord("enemies", record.id, { damageTypeRates }),
-      rerender,
     ),
     el("div", {
       class: "db-enemy-graphic-actions",
@@ -780,8 +835,45 @@ function graphicFields(record: EnemyRecord, rerender: () => void): HTMLElement[]
         }),
       ],
     }),
-    // 투명·비행·색조 칸과 리소스 ID 직접 입력은 2026-10-02 지웠다 — 전투·필드가 읽지 않는 칸이었고(도트 시트는 색조를 못 받는다),
-    // ID 는 위 「설정」 대화상자로 고른다. 저장된 값은 그대로 둔다.
+  ];
+
+  const commonTail: HTMLElement[] = [
+    toggleSwitch("HP 숨김 (보스) — 전투에서 HP 막대·숫자를 보이지 않는다", "db-field-enemy-hide-hp", record.hideHp === true, (hideHp) =>
+      updateDatabaseRecord("enemies", record.id, { hideHp: hideHp ? true : undefined })
+    ),
+    ...damageTypeRatesFields(
+      "db-field-enemy-damage-type",
+      () => store.getCurrent().database.enemies.find((entry) => entry.id === record.id)?.damageTypeRates,
+      (damageTypeRates) => updateDatabaseRecord("enemies", record.id, { damageTypeRates }),
+      rerender,
+    ),
+  ];
+
+  if (fieldSpace) {
+    const resolved = resolveEditorEnemyFieldChip(project, record);
+    return [
+      el("p", {
+        class: "db-ws-usage",
+        dataset: { testid: "db-enemy-field-chip-summary" },
+        text: `현재 적용 칩셋: ${resolved.chipLabel} (${resolved.sourceBadge} · 현장 커맨드 & 실시간 액션 공용)`,
+      }),
+      walkChipPicker,
+      ...commonTail,
+      el("details", {
+        class: "db-enemy-faction-details",
+        children: [
+          el("summary", { text: "무대 전환 전투 호환 배틀러 (맵 현장 전투 미사용)" }),
+          ...sideViewGraphicControls,
+        ],
+      }),
+    ];
+  }
+
+  return [
+    ...sideViewGraphicControls.slice(0, -1),
+    walkChipPicker,
+    ...commonTail,
+    sideViewGraphicControls[sideViewGraphicControls.length - 1]!,
   ];
 }
 

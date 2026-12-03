@@ -21,6 +21,24 @@ import { terrainMaterialTile, terrainRoadTile } from "./terrainMaterials";
 
 export const MAX_FLAT_HILL_TIER = 3;
 
+export interface FlatClipRegion {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+function inClipRegion(x: number, y: number, clip?: FlatClipRegion): boolean {
+  if (!clip) return true;
+  return x >= clip.x && x < clip.x + clip.width && y >= clip.y && y < clip.y + clip.height;
+}
+
+function cellClipProtected(map: Pick<GameMap, "width" | "terrainDesign">, index: number, clip?: FlatClipRegion): boolean {
+  if (terrainLocked(map.terrainDesign, index)) return true;
+  if (!clip) return false;
+  return !inClipRegion(index % map.width, Math.floor(index / map.width), clip);
+}
+
 export interface FlatCliffSpec {
   readonly groundTile: number;
   readonly plateauTile: number;
@@ -51,7 +69,14 @@ export interface FlatCliffSpec {
 const specCache = new WeakMap<TilesetDef, { outdoor?: FlatCliffSpec | null; dungeon?: FlatCliffSpec | null }>();
 
 function buildSets(base: Omit<FlatCliffSpec, "hillSignatureSet" | "borderAndStairSet" | "stairSet" | "southUpperSet" | "southLowerSet" | "rimSet">): FlatCliffSpec {
-  const rimSet = new Set<number>([base.rimNW, ...base.rimN, base.rimNE, base.rimW, base.rimE]);
+  // solidOverlayTile(2층 막힘 오버레이)로 능선 경계를 구분할 때 테두리 타일이 고원 바닥(plateauTile)과 같으면
+  // rimSet에서 고원 바닥 타일을 빼야 내부 평지 전체가 절벽 고리로 오인되지 않는다.
+  const rimCandidates = [base.rimNW, ...base.rimN, base.rimNE, base.rimW, base.rimE];
+  const rimSet = new Set<number>(
+    base.solidOverlayTile >= 0
+      ? rimCandidates.filter((t) => t !== base.plateauTile)
+      : rimCandidates,
+  );
   const southUpperSet = new Set<number>(base.southUpper);
   const southLowerSet = new Set<number>([...base.southLower, ...base.southSingle]);
   const stairSet = new Set<number>([
@@ -59,7 +84,7 @@ function buildSets(base: Omit<FlatCliffSpec, "hillSignatureSet" | "borderAndStai
     base.stairBottom.single, base.stairBottom.left, base.stairBottom.mid, base.stairBottom.right,
   ]);
   const borderAndStairSet = new Set<number>([...rimSet, ...southUpperSet, ...southLowerSet, ...stairSet]);
-  const hillSignatureSet = new Set<number>([base.plateauTile, base.rimStepTile, ...borderAndStairSet]);
+  const hillSignatureSet = new Set<number>([base.plateauTile, ...(base.plateauTile === 7528 ? [4618] : []), base.rimStepTile, ...borderAndStairSet]);
   return {
     ...base,
     hillSignatureSet,
@@ -83,8 +108,182 @@ function isOpenPass(tileset: TilesetDef, tile: number): boolean {
   return Boolean(p && p.up && p.down && p.left && p.right);
 }
 
-export function resolveFlatCliffSpec(tileset: TilesetDef | undefined, mode: "outdoor" | "dungeon" = "outdoor"): FlatCliffSpec | null {
+export type FlatCliffStyle = "earth" | "snowfield" | "desert-oasis" | "mining-valley";
+
+export interface FlatHillStyleOptions {
+  readonly cliffStyle?: FlatCliffStyle;
+  readonly groundStyle?: string;
+}
+
+const FLAT_GROUND_STYLE_ALIASES: Readonly<Record<string, string>> = {
+  clover: "beodeul_grass_clover",
+  tall: "beodeul_grass_tall",
+  moss: "beodeul_grass_moss",
+  dry: "beodeul_grass_dry",
+  heath: "beodeul_grass_heath",
+  moonflower: "beodeul_grass_blue_moonflower",
+  flowers: "beodeul_grass_white_flower",
+  ochre: "beodeul_ground_red_ochre",
+  mud: "beodeul_ground_wet_mud",
+  sand: "beodeul_ground_beach_sand",
+  gravel: "beodeul_ground_river_gravel",
+  humus: "beodeul_ground_forest_humus",
+  limestone: "beodeul_ground_limestone",
+  marble: "beodeul_ground_elven_marble",
+  scorched: "beodeul_ground_scorched_battle",
+  snow: "beodeul_ground_northern_snow",
+  miasma: "beodeul_ground_corrupt_miasma",
+};
+
+function resolveGroundStyleTile(tileset: TilesetDef, groundStyle: string | undefined): number | undefined {
+  if (!groundStyle || groundStyle === "grass" || groundStyle === "default") return undefined;
+  const key = groundStyle.trim().toLowerCase();
+  const targetId = FLAT_GROUND_STYLE_ALIASES[key] ?? groundStyle.trim();
+  const group = (tileset.autotileGroups ?? []).find((g) => g.id === targetId || g.id.toLowerCase() === targetId.toLowerCase());
+  if (!group) return undefined;
+  const tile = group.variantMap?.["255"] ?? group.variantMap?.["15"] ?? group.memberTileIds[0];
+  return typeof tile === "number" && tile >= 0 ? tile : undefined;
+}
+
+function isBeodeulCitySheet(tileset: TilesetDef | undefined): boolean {
+  if (!tileset) return false;
+  return tileset.id === "beodeul_city" || (tileset.image?.type === "bundled" && tileset.image.id === "tex_beodeul_city");
+}
+
+function buildKitCliffSpec(
+  tileset: TilesetDef,
+  cliffKit: NonNullable<TilesetDef["structureKits"]>[number],
+  groundTile: number,
+  plateauCandidate: number,
+  rimOverride?: {
+    rimNW: number;
+    rimN: readonly number[];
+    rimNE: number;
+    rimW: number;
+    rimE: number;
+    solidOverlayTile: number;
+  },
+): FlatCliffSpec {
+  const r0 = cliffKit.rows[0]!.tiles;
+  const r1 = cliffKit.rows[1]!.tiles;
+  const r2 = cliffKit.rows[2]!.tiles;
+  const isBeodeul = isBeodeulCitySheet(tileset);
+  const stairSingle = isBeodeul ? 5256 : (terrainRoadTile(tileset) ?? plateauCandidate);
+  const stairTop = isBeodeul
+    ? { single: 5256, left: 1858, mid: 1860, right: 1862 }
+    : { single: stairSingle, left: stairSingle, mid: stairSingle, right: stairSingle };
+  const stairBottom = isBeodeul
+    ? { single: 5256, left: 2019, mid: 2021, right: 2022 }
+    : { single: stairSingle, left: stairSingle, mid: stairSingle, right: stairSingle };
+  const bridgeDeck = isBeodeul
+    ? [24121, 24122, 24123]
+    : [terrainRoadTile(tileset) ?? plateauCandidate];
+  const plateauTile = plateauCandidate === groundTile && isOpenPass(tileset, plateauCandidate + 1) ? plateauCandidate + 1 : plateauCandidate;
+  // 3/4 탑뷰 절벽: 남쪽 면(southUpper/southLower)에만 수직 암벽/사암 절벽 타일을 쓰고,
+  // 북·서·동 테두리는 얇은 고원 능선 테두리(rimOverride)를 써서 직각 감옥 벽처럼 보이지 않게 한다.
+  const southUpper = [r0[0] ?? r1[1]!, r0[1] ?? r1[1]!, r0[2] ?? r1[1]!];
+  const southLower = [r2[0] ?? r1[1]!, r2[1] ?? r1[1]!, r2[2] ?? r1[1]!];
+  return buildSets({
+    groundTile,
+    plateauTile,
+    rimNW: rimOverride?.rimNW ?? r0[0] ?? r1[1]!,
+    rimN: rimOverride?.rimN ?? [r0[1] ?? r1[1]!],
+    rimNE: rimOverride?.rimNE ?? r0[2] ?? r1[1]!,
+    rimW: rimOverride?.rimW ?? r1[0] ?? r1[1]!,
+    rimE: rimOverride?.rimE ?? r1[2] ?? r1[1]!,
+    solidOverlayTile: rimOverride?.solidOverlayTile ?? -1,
+    southUpper,
+    southLower,
+    southSingle: southLower,
+    stairTop,
+    stairBottom,
+    rimStepTile: terrainRoadTile(tileset) ?? stairSingle,
+    bridgeDeck,
+    hasDedicatedCliffSpec: true,
+  });
+}
+
+export function resolveFlatCliffSpec(
+  tileset: TilesetDef | undefined,
+  mode: "outdoor" | "dungeon" = "outdoor",
+  style?: FlatHillStyleOptions,
+): FlatCliffSpec | null {
   if (!tileset) return null;
+  const cliffStyle = style?.cliffStyle;
+  const customGroundTile = resolveGroundStyleTile(tileset, style?.groundStyle);
+  const hasCustomStyle = Boolean((cliffStyle && cliffStyle !== "earth") || customGroundTile !== undefined);
+
+  // 명시적 테마 절벽(snowfield / desert-oasis / mining-valley) 또는 groundStyle 변형
+  if (hasCustomStyle && isBeodeulCitySheet(tileset)) {
+    if (cliffStyle && cliffStyle !== "earth") {
+      const kitId = `bd-pick-${cliffStyle}-ground-cliff`;
+      const kit = tileset.structureKits?.find((k) => k.id === kitId && k.width === 3 && k.height === 3 && k.rows?.length === 3);
+      if (kit) {
+        if (cliffStyle === "snowfield") {
+          const platKit = tileset.structureKits?.find((k) => k.id === "bd-pick-snowfield-ground-plat" && k.rows?.length === 3);
+          const pr0 = platKit?.rows[0]?.tiles;
+          const pr1 = platKit?.rows[1]?.tiles;
+          const snowGround = resolveGroundStyleTile(tileset, "snow") ?? 737;
+          const snowPlat = customGroundTile ?? pr1?.[1] ?? snowGround;
+          return buildKitCliffSpec(tileset, kit, customGroundTile ?? snowGround, snowPlat, {
+            rimNW: pr0?.[0] ?? snowPlat,
+            rimN: [pr0?.[1] ?? snowPlat],
+            rimNE: pr0?.[2] ?? snowPlat,
+            rimW: pr1?.[0] ?? snowPlat,
+            rimE: pr1?.[2] ?? snowPlat,
+            solidOverlayTile: 557,
+          });
+        }
+        if (cliffStyle === "desert-oasis") {
+          const sandGround = resolveGroundStyleTile(tileset, "sand") ?? 737;
+          const desertPlat = customGroundTile ?? resolveGroundStyleTile(tileset, "ochre") ?? sandGround;
+          return buildKitCliffSpec(tileset, kit, customGroundTile ?? sandGround, desertPlat, {
+            rimNW: desertPlat,
+            rimN: [desertPlat],
+            rimNE: desertPlat,
+            rimW: desertPlat,
+            rimE: desertPlat,
+            solidOverlayTile: 557,
+          });
+        }
+        // mining-valley: 풀 계열 고원(기본·moss·clover 등)은 버들항 능선 풀 테두리(572..4857)를,
+        // 자갈·석회암·흙·모래 등 비-풀 groundStyle 고원은 같은 바닥 타일을 테두리로 써서 이질적인 초록 띠를 방지한다.
+        const isGrassGroundStyle = !style?.groundStyle || /^(grass|default|clover|tall|moss|dry|heath|moonflower|flowers|beodeul_grass_)/i.test(style.groundStyle.trim());
+        const miningPlat = customGroundTile ?? 7528;
+        return buildKitCliffSpec(
+          tileset,
+          kit,
+          737,
+          miningPlat,
+          isGrassGroundStyle
+            ? { rimNW: 572, rimN: [573, 574], rimNE: 585, rimW: 1332, rimE: 4857, solidOverlayTile: 557 }
+            : { rimNW: miningPlat, rimN: [miningPlat], rimNE: miningPlat, rimW: miningPlat, rimE: miningPlat, solidOverlayTile: 557 },
+        );
+      }
+    }
+    if (mode === "outdoor" && tileset.count >= 25300 && customGroundTile !== undefined) {
+      const isGrassGroundStyle = !style?.groundStyle || /^(grass|default|clover|tall|moss|dry|heath|moonflower|flowers|beodeul_grass_)/i.test(style.groundStyle.trim());
+      return buildSets({
+        groundTile: 737,
+        plateauTile: customGroundTile,
+        rimNW: isGrassGroundStyle ? 572 : customGroundTile,
+        rimN: isGrassGroundStyle ? [573, 574] : [customGroundTile],
+        rimNE: isGrassGroundStyle ? 585 : customGroundTile,
+        rimW: isGrassGroundStyle ? 1332 : customGroundTile,
+        rimE: isGrassGroundStyle ? 4857 : customGroundTile,
+        solidOverlayTile: 557,
+        southUpper: [4631, 4632, 4633, 4634],
+        southLower: [5018, 5019, 5020, 5021, 5022],
+        southSingle: [5130, 5131, 5132, 5133, 5134],
+        stairTop: { single: 5256, left: 1858, mid: 1860, right: 1862 },
+        stairBottom: { single: 5256, left: 2019, mid: 2021, right: 2022 },
+        rimStepTile: 5125,
+        bridgeDeck: [24121, 24122, 24123],
+        hasDedicatedCliffSpec: true,
+      });
+    }
+  }
+
   let cached = specCache.get(tileset);
   if (!cached) {
     cached = {};
@@ -93,10 +292,10 @@ export function resolveFlatCliffSpec(tileset: TilesetDef | undefined, mode: "out
   if (cached[mode] !== undefined) return cached[mode] ?? null;
 
   // 1. 버들항 야외 정밀 세트 (검증 완료된 원본 풀밭 테두리 + 2단 흙절벽 + 돌계단 + 나무 널다리)
-  if (mode === "outdoor" && tileset.id === "beodeul_city" && tileset.count >= 25300) {
+  if (mode === "outdoor" && isBeodeulCitySheet(tileset) && tileset.count >= 25300) {
     const spec = buildSets({
       groundTile: 737,
-      plateauTile: 4618,
+      plateauTile: 7528,
       rimNW: 572,
       rimN: [573, 574],
       rimNE: 585,
@@ -646,6 +845,7 @@ function applyHillLevelsToDraft(
   nextLevels: Uint8Array,
   protectedStairMask: Uint8Array,
   forceGroundCells: ReadonlySet<number>,
+  clipRegion?: FlatClipRegion,
 ): Set<number> {
   const w = draft.width;
   const h = draft.height;
@@ -671,7 +871,7 @@ function applyHillLevelsToDraft(
   for (let y = 0; y < h; y += 1) {
     for (let x = 0; x < w; x += 1) {
       const i = y * w + x;
-      if (terrainLocked(draft.terrainDesign, i)) continue;
+      if (cellClipProtected(draft, i, clipRegion)) continue;
       const curLvl = nextLevels[i]!;
 
       if (curLvl >= 1) {
@@ -738,6 +938,8 @@ function applyHillLevelsToDraft(
         const botIdx = y * w + x;
         const topIdx = (y - 1) * w + x;
         const isTierSouthWallPair =
+          !cellClipProtected(draft, botIdx, clipRegion) &&
+          !cellClipProtected(draft, topIdx, clipRegion) &&
           nextLevels[botIdx] === tier &&
           lvlAt(x, y + 1) < tier &&
           nextLevels[topIdx] === tier &&
@@ -749,6 +951,8 @@ function applyHillLevelsToDraft(
         let xEnd = x;
         while (
           xEnd + 1 < w &&
+          !cellClipProtected(draft, y * w + (xEnd + 1), clipRegion) &&
+          !cellClipProtected(draft, (y - 1) * w + (xEnd + 1), clipRegion) &&
           nextLevels[y * w + (xEnd + 1)] === tier &&
           lvlAt(xEnd + 1, y + 1) < tier &&
           nextLevels[(y - 1) * w + (xEnd + 1)] === tier &&
@@ -764,6 +968,7 @@ function applyHillLevelsToDraft(
 
   const prevTiles: { index: number; prev: number; next: number }[] = [];
   for (let i = 0; i < w * h; i += 1) {
+    if (cellClipProtected(draft, i, clipRegion)) continue;
     const cur1 = layerTileAt(draft, 1, i);
     const cur2 = layerTileAt(draft, 2, i);
     if (cur1 !== nextL1[i] || cur2 !== nextL2[i]) {
@@ -779,7 +984,7 @@ function applyHillLevelsToDraft(
     const depth = draft.terrainDesign.waterDepth.slice();
     let depthChanged = false;
     for (let i = 0; i < w * h; i += 1) {
-      if (!terrainLocked(draft.terrainDesign, i) && (nextLevels[i]! >= 1 || forceGroundCells.has(i)) && depth[i]! > 0) {
+      if (!cellClipProtected(draft, i, clipRegion) && (nextLevels[i]! >= 1 || forceGroundCells.has(i)) && depth[i]! > 0) {
         depth[i] = 0;
         depthChanged = true;
         changed.add(i);
@@ -794,7 +999,7 @@ function applyHillLevelsToDraft(
   }
 
   if (prevTiles.length) {
-    const canWrite = (x: number, y: number): boolean => !terrainLocked(draft.terrainDesign, y * w + x);
+    const canWrite = (x: number, y: number): boolean => !cellClipProtected(draft, y * w + x, clipRegion);
     const points = prevTiles.map((e) => ({ x: e.index % w, y: Math.floor(e.index / w) }));
     for (const group of autotileGroupsForTileset(tileset)) {
       if ((group.layer ?? "lower") !== "lower") continue;
@@ -1058,7 +1263,7 @@ function roadFootprint(map: Pick<GameMap, "width" | "height">, points: readonly 
   return [...cells.values()];
 }
 
-function buildWaterTileSet(tileset: TilesetDef): Set<number> {
+export function buildWaterTileSet(tileset: TilesetDef): Set<number> {
   const set = new Set<number>();
   const baseWater = terrainMaterialTile(tileset, "water");
   if (baseWater !== undefined && baseWater >= 0) set.add(baseWater);
@@ -1276,8 +1481,11 @@ export function detectFlatTerrainMode(map: Pick<GameMap, "name" | "width" | "hei
   if (!tileset) return "outdoor";
   if (/dungeon|cave|동굴|던전/i.test(`${tileset.id} ${tileset.name}`) && !/beodeul_city/i.test(tileset.id)) return "dungeon";
   if (!map) return "outdoor";
+  const dSpec = resolveFlatCliffSpec(tileset, "dungeon");
+  const oSpec = resolveFlatCliffSpec(tileset, "outdoor");
   let dungeonCount = 0;
   let outdoorCount = 0;
+  let outdoorGrass = 0;
   const step = Math.max(1, Math.floor((map.width * map.height) / 180));
   for (let i = 0; i < map.lowerTiles.length; i += step) {
     const tile = map.lowerTiles[i] ?? -1;
@@ -1286,9 +1494,26 @@ export function detectFlatTerrainMode(map: Pick<GameMap, "name" | "width" | "hei
     const text = `${meta?.label ?? ""} ${(meta?.tags ?? []).join(" ")}`;
     if (/던전|동굴|용암|얼음굴|바위 채움|dungeon|cave/i.test(text)) dungeonCount += 1;
     else outdoorCount += 1;
+    if (oSpec && tile === oSpec.groundTile) outdoorGrass += 1;
+  }
+  let dungeonExclusiveHill = 0;
+  let outdoorExclusiveHill = 0;
+  if (dSpec && dSpec.hasDedicatedCliffSpec && oSpec && dSpec.groundTile !== oSpec.groundTile) {
+    for (let i = 0; i < map.lowerTiles.length; i += 1) {
+      const tile = map.lowerTiles[i] ?? -1;
+      if (tile < 0) continue;
+      const inD = dSpec.hillSignatureSet.has(tile);
+      const inO = oSpec.hillSignatureSet.has(tile);
+      if (inD && !inO) dungeonExclusiveHill += 1;
+      else if (inO && !inD) outdoorExclusiveHill += 1;
+    }
+    if (dungeonExclusiveHill > 0 && dungeonExclusiveHill > outdoorExclusiveHill) return "dungeon";
+    if (outdoorExclusiveHill > 0 && outdoorExclusiveHill >= dungeonExclusiveHill) return "outdoor";
   }
   if (dungeonCount >= 6 && dungeonCount > outdoorCount) return "dungeon";
-  if (map.lowerTiles.every((t) => t < 0) && /던전|동굴|지하|미궁|유적|dungeon|cave/i.test(map.name)) return "dungeon";
+  if (/던전|동굴|지하|미궁|유적|폐광|광산|dungeon|cave|mine/i.test(map.name)) {
+    if (map.lowerTiles.every((t) => t < 0) || (outdoorGrass === 0 && outdoorExclusiveHill === 0)) return "dungeon";
+  }
   return "outdoor";
 }
 
@@ -1304,21 +1529,46 @@ export function flatHillStats(
   map: GameMap,
   tileset: TilesetDef | undefined,
   contextMode?: "outdoor" | "dungeon",
+  style?: FlatHillStyleOptions,
 ): FlatHillStats | null {
   const mode = contextMode ?? detectFlatTerrainMode(map, tileset);
-  const spec = resolveFlatCliffSpec(tileset, mode);
-  if (!spec || !spec.hasDedicatedCliffSpec) return null;
-  const levels = inferFlatHillLevels(map, spec);
-  let maxTier = 0;
-  let highCells = 0;
-  let stairCells = 0;
-  for (let i = 0; i < levels.length; i += 1) {
-    const lv = levels[i]!;
-    if (lv > maxTier) maxTier = lv;
-    if (lv > 0) highCells += 1;
-    if (spec.stairSet.has(layerTileAt(map, 1, i))) stairCells += 1;
+  const primarySpec = resolveFlatCliffSpec(tileset, mode, style);
+  if (!primarySpec || !primarySpec.hasDedicatedCliffSpec) return null;
+
+  const evalSpec = (spec: FlatCliffSpec): FlatHillStats & { southHits: number } => {
+    const levels = inferFlatHillLevels(map, spec);
+    let maxTier = 0;
+    let highCells = 0;
+    let stairCells = 0;
+    let southHits = 0;
+    for (let i = 0; i < levels.length; i += 1) {
+      const lv = levels[i]!;
+      if (lv > maxTier) maxTier = lv;
+      if (lv > 0) highCells += 1;
+      const l1 = layerTileAt(map, 1, i);
+      if (spec.stairSet.has(l1)) stairCells += 1;
+      if (spec.southLowerSet.has(l1) || spec.southUpperSet.has(l1)) southHits += 1;
+    }
+    return { spec, levels, maxTier, highCells, stairCells, southHits };
+  };
+
+  let best = evalSpec(primarySpec);
+  if (mode === "outdoor" && !style?.cliffStyle && isBeodeulCitySheet(tileset)) {
+    for (const altStyle of ["snowfield", "desert-oasis", "mining-valley"] as const) {
+      const altSpec = resolveFlatCliffSpec(tileset, mode, { cliffStyle: altStyle });
+      if (!altSpec) continue;
+      const alt = evalSpec(altSpec);
+      if (alt.southHits > best.southHits || (alt.southHits === best.southHits && alt.highCells > best.highCells)) {
+        best = alt;
+      }
+    }
   }
-  return { spec, levels, maxTier, highCells, stairCells };
+  return { spec: best.spec, levels: best.levels, maxTier: best.maxTier, highCells: best.highCells, stairCells: best.stairCells };
+}
+
+export function activeFlatCliffSpec(map: GameMap, tileset: TilesetDef, mode: "outdoor" | "dungeon", style?: FlatHillStyleOptions): FlatCliffSpec | null {
+  if (style?.cliffStyle || style?.groundStyle) return resolveFlatCliffSpec(tileset, mode, style);
+  return flatHillStats(map, tileset, mode)?.spec ?? resolveFlatCliffSpec(tileset, mode);
 }
 
 /**
@@ -1329,10 +1579,23 @@ export function applyFlatHillGridToDraft(
   draft: GameMap,
   tileset: TilesetDef,
   targetGrid: readonly (readonly number[])[],
-  options?: { contextMode?: "outdoor" | "dungeon"; reset?: boolean; clearLegacyCells?: Iterable<number> },
+  options?: {
+    contextMode?: "outdoor" | "dungeon";
+    reset?: boolean;
+    clearLegacyCells?: Iterable<number>;
+    /** 정규화 결과가 0단인 칸 중 고아 절벽·테두리 잔재를 바닥 타일로 강제 복구할 셀 인덱스 목록. */
+    forceGroundCells?: Iterable<number>;
+    clipRegion?: FlatClipRegion;
+    cliffStyle?: FlatCliffStyle;
+    groundStyle?: string;
+  },
 ): { ok: boolean; changed: number; levels: Uint8Array; maxTier: number; stairCells: number; reason: string } {
   const mode = options?.contextMode ?? detectFlatTerrainMode(draft, tileset);
-  const spec = resolveFlatCliffSpec(tileset, mode);
+  const clipRegion = options?.clipRegion;
+  const style: FlatHillStyleOptions | undefined = options?.cliffStyle || options?.groundStyle
+    ? { ...(options.cliffStyle ? { cliffStyle: options.cliffStyle } : {}), ...(options.groundStyle ? { groundStyle: options.groundStyle } : {}) }
+    : undefined;
+  const spec = activeFlatCliffSpec(draft, tileset, mode, style);
   const w = draft.width;
   const h = draft.height;
   const total = w * h;
@@ -1360,7 +1623,9 @@ export function applyFlatHillGridToDraft(
     const row = targetGrid[y];
     for (let x = 0; x < w; x += 1) {
       const i = y * w + x;
-      const locked = terrainLocked(draft.terrainDesign, i);
+      const inClip = inClipRegion(x, y, clipRegion);
+      const locked = terrainLocked(draft.terrainDesign, i) || !inClip;
+      if (!inClip) forbidExpand.add(i);
       const prev = prevLevels[i]!;
       const raw = row?.[x] ?? 0;
       const desired = locked ? prev : Math.max(0, Math.min(MAX_FLAT_HILL_TIER, Math.round(raw)));
@@ -1390,6 +1655,21 @@ export function applyFlatHillGridToDraft(
       }
     }
   }
+  if (clipRegion) {
+    maxTier = 0;
+    for (let i = 0; i < total; i += 1) {
+      if (!inClipRegion(i % w, Math.floor(i / w), clipRegion)) nextLevels[i] = prevLevels[i]!;
+      if (nextLevels[i]! > maxTier) maxTier = nextLevels[i]!;
+    }
+  }
+
+  if (options?.forceGroundCells) {
+    for (const i of options.forceGroundCells) {
+      if (i >= 0 && i < total && !terrainLocked(draft.terrainDesign, i) && nextLevels[i] === 0) {
+        forceGround.add(i);
+      }
+    }
+  }
 
   const protectedStairMask = new Uint8Array(total);
   if (!reset) {
@@ -1400,27 +1680,69 @@ export function applyFlatHillGridToDraft(
     }
   }
 
-  const changed = applyHillLevelsToDraft(beforeSnapshot, draft, tileset, spec, prevLevels, nextLevels, protectedStairMask, forceGround);
+  const changed = applyHillLevelsToDraft(beforeSnapshot, draft, tileset, spec, prevLevels, nextLevels, protectedStairMask, forceGround, clipRegion);
+
+  // 설원(snowfield)·사막(desert-oasis) 절벽은 여름 초록 잔디(737) 위에 갑자기 솟지 않도록
+  // 절벽 발치 2칸 둘레에 자연 오토타일 눈밭/모래 앞치마를 깐다(클립 영역·잠금·구조물 엄격 준수).
+  if ((options?.cliffStyle === "snowfield" || options?.cliffStyle === "desert-oasis") && isBeodeulCitySheet(tileset)) {
+    const apronGroupId = options.cliffStyle === "snowfield" ? "beodeul_ground_northern_snow" : "beodeul_ground_beach_sand";
+    const apronGroup = (tileset.autotileGroups ?? []).find((g) => g.id === apronGroupId);
+    const apronBody = apronGroup ? (apronGroup.variantMap?.["255"] ?? apronGroup.variantMap?.["15"] ?? apronGroup.memberTileIds[0]) : undefined;
+    if (apronGroup && typeof apronBody === "number" && apronBody >= 0) {
+      const apronPts: { x: number; y: number }[] = [];
+      const apronSet = new Set<number>();
+      for (let y = 0; y < h; y += 1) {
+        for (let x = 0; x < w; x += 1) {
+          const i = y * w + x;
+          if (nextLevels[i]! !== 0 || cellClipProtected(draft, i, clipRegion)) continue;
+          if (layerTileAt(draft, 1, i) !== 737) continue;
+          let nearHill = false;
+          for (let dy = -2; dy <= 2 && !nearHill; dy += 1) {
+            for (let dx = -2; dx <= 2; dx += 1) {
+              if (Math.abs(dx) + Math.abs(dy) > 3) continue;
+              const nx = x + dx, ny = y + dy;
+              if (nx >= 0 && ny >= 0 && nx < w && ny < h && nextLevels[ny * w + nx]! > 0) {
+                nearHill = true;
+                break;
+              }
+            }
+          }
+          if (nearHill) {
+            setLayerTileAt(draft, 1, i, apronBody);
+            changed.add(i);
+            apronSet.add(i);
+            apronPts.push({ x, y });
+          }
+        }
+      }
+      if (apronPts.length) {
+        shapeAutotileGroupAround(draft, apronGroup, apronPts, (cx, cy) => {
+          const idx = cy * w + cx;
+          return !cellClipProtected(draft, idx, clipRegion) && apronSet.has(idx);
+        });
+      }
+    }
+  }
 
   // 구 렌더링 들어올림(map.relief) 잔재 정리:
-  // - reset: 잠기지 않은 모든 칸의 구 relief 를 제거한다(잠긴 구 relief 칸은 보존).
+  // - reset: 잠기지 않은 모든 칸의 구 relief 를 제거한다(잠긴 구 relief 칸·클립 영역 밖은 보존).
   // - 부분 편집(!reset): 실제로 타일·단이 바뀐 칸, 명시적 낮춤(forceGround), 그리고 호출자가 지정한 변환 영역(clearLegacyCells)만 제거한다.
   if (draft.relief) {
     if (reset) {
       const unlocked: number[] = [];
       for (let i = 0; i < total; i += 1) {
-        if (!terrainLocked(draft.terrainDesign, i)) unlocked.push(i);
+        if (!cellClipProtected(draft, i, clipRegion)) unlocked.push(i);
       }
       clearLegacyReliefCells(draft, unlocked);
     } else {
       const clearSet = new Set<number>(changed);
       for (let i = 0; i < total; i += 1) {
-        if (terrainLocked(draft.terrainDesign, i)) continue;
+        if (cellClipProtected(draft, i, clipRegion)) continue;
         if (nextLevels[i] !== prevLevels[i] || forceGround.has(i)) clearSet.add(i);
       }
       if (options?.clearLegacyCells) {
         for (const i of options.clearLegacyCells) {
-          if (i >= 0 && i < total && !terrainLocked(draft.terrainDesign, i)) clearSet.add(i);
+          if (i >= 0 && i < total && !cellClipProtected(draft, i, clipRegion)) clearSet.add(i);
         }
       }
       clearLegacyReliefCells(draft, clearSet);
@@ -1446,9 +1768,10 @@ export function applyFlatWaterToDraft(
   draft: GameMap,
   tileset: TilesetDef,
   cells: readonly number[],
-  options?: { soften?: boolean; contextMode?: "outdoor" | "dungeon"; maxDepth?: number; shallowWidth?: number },
+  options?: { soften?: boolean; contextMode?: "outdoor" | "dungeon"; maxDepth?: number; shallowWidth?: number; clipRegion?: FlatClipRegion },
 ): { ok: boolean; changed: number; reason: string } {
   const mode = options?.contextMode ?? detectFlatTerrainMode(draft, tileset);
+  const clipRegion = options?.clipRegion;
   const lakeshore = autotileGroupsForTileset(tileset).find((g) => g.id === "beodeul_lakeshore_grass");
   const waterTile = lakeshore ? lakeshore.variantMap["255"] : terrainMaterialTile(tileset, "water");
   if (waterTile === undefined || waterTile < 0) {
@@ -1456,7 +1779,7 @@ export function applyFlatWaterToDraft(
   }
 
   const points = (options?.soften ? softenShore(draft, cells) : [...cells]).filter(
-    (i) => i >= 0 && i < draft.width * draft.height && !terrainLocked(draft.terrainDesign, i),
+    (i) => i >= 0 && i < draft.width * draft.height && !cellClipProtected(draft, i, clipRegion),
   );
   if (!points.length) {
     return { ok: false, changed: 0, reason: "잠금을 피해 물 영역을 지정하세요" };
@@ -1468,7 +1791,7 @@ export function applyFlatWaterToDraft(
     upperTiles: draft.upperTiles.slice(),
     ...cloneExtraLayers(draft),
   };
-  const rawSpec = resolveFlatCliffSpec(tileset, mode);
+  const rawSpec = activeFlatCliffSpec(beforeSnapshot, tileset, mode);
   const spec = rawSpec?.hasDedicatedCliffSpec ? rawSpec : null;
   const prevLevels = spec ? inferFlatHillLevels(beforeSnapshot, spec) : null;
   let nextLevels: Uint8Array | null = null;
@@ -1488,6 +1811,11 @@ export function applyFlatWaterToDraft(
     for (let k = 1; k <= MAX_FLAT_HILL_TIER; k += 1) {
       const m = masks[k]!;
       for (let i = 0; i < nextLevels.length; i += 1) if (m[i]) nextLevels[i] = k;
+    }
+    if (clipRegion) {
+      for (let i = 0; i < nextLevels.length; i += 1) {
+        if (!inClipRegion(i % draft.width, Math.floor(i / draft.width), clipRegion)) nextLevels[i] = prevLevels[i]!;
+      }
     }
     for (let i = 0; i < prevLevels.length; i += 1) {
       if (!pointSet.has(i) && spec.stairSet.has(layerTileAt(beforeSnapshot, 1, i))) {
@@ -1546,7 +1874,7 @@ export function applyFlatWaterToDraft(
   const waterGroup = lakeshore ?? groups.find((g) => g.memberTileIds.includes(waterTile));
 
   if (spec && prevLevels && nextLevels) {
-    applyHillLevelsToDraft(beforeSnapshot, draft, tileset, spec, prevLevels, nextLevels, protectedStairMask, new Set());
+    applyHillLevelsToDraft(beforeSnapshot, draft, tileset, spec, prevLevels, nextLevels, protectedStairMask, new Set(), clipRegion);
   }
   const prevTiles = points.map((i) => layerTileAt(draft, 1, i));
   const xy = points.map((i) => ({ x: i % draft.width, y: Math.floor(i / draft.width) }));
@@ -1560,7 +1888,7 @@ export function applyFlatWaterToDraft(
   if (norm) draft.terrainDesign = norm;
   else delete draft.terrainDesign;
 
-  const canWrite = (x: number, y: number): boolean => !terrainLocked(draft.terrainDesign, y * draft.width + x);
+  const canWrite = (x: number, y: number): boolean => !cellClipProtected(draft, y * draft.width + x, clipRegion);
   for (const group of groups) {
     if (group !== waterGroup && prevTiles.some((v) => autotileEditTriggersGroup(group, v, waterTile))) {
       shapeAutotileGroupAround(draft, group, xy, canWrite);
@@ -1581,12 +1909,13 @@ export function applyFlatRoadToDraft(
   width: number,
   symmetry: import("./editorState").EditorState["terrainSymmetry"] = "none",
   contextMode?: "outdoor" | "dungeon",
+  clipRegion?: FlatClipRegion,
 ): { ok: boolean; stairs: number; bridges: number; cells: number; touched: number[]; reason: string } {
   if (rawPoints.length < 2) {
     return { ok: false, stairs: 0, bridges: 0, cells: 0, touched: [], reason: "도로 점은 두 개 이상 필요합니다" };
   }
   const mode = contextMode ?? detectFlatTerrainMode(draft, tileset);
-  const spec = resolveFlatCliffSpec(tileset, mode);
+  const spec = activeFlatCliffSpec(draft, tileset, mode);
   const cliffSpec = spec?.hasDedicatedCliffSpec ? spec : null;
   const roadTile = terrainRoadTile(tileset) ?? terrainMaterialTile(tileset, "dirt") ?? spec?.rimStepTile ?? 0;
   const waterSet = buildWaterTileSet(tileset);
@@ -1603,7 +1932,7 @@ export function applyFlatRoadToDraft(
     }
     for (const pt of roadFootprint(draft, line, width)) {
       const idx = pt.y * draft.width + pt.x;
-      if (!terrainLocked(draft.terrainDesign, idx)) footprintIndices.add(idx);
+      if (!cellClipProtected(draft, idx, clipRegion)) footprintIndices.add(idx);
     }
   }
   if (!footprintIndices.size) {
@@ -1627,7 +1956,7 @@ export function applyFlatRoadToDraft(
     }
   }
   const cellRoadEditable = (idx: number): boolean => {
-    if (terrainLocked(draft.terrainDesign, idx)) return false;
+    if (cellClipProtected(draft, idx, clipRegion)) return false;
     if (layerTileAt(draft, 3, idx) >= 0 || layerTileAt(draft, 4, idx) >= 0) return false;
     if (eventCells.has(idx) || structureCells.has(idx)) return false;
     return true;
@@ -1801,7 +2130,7 @@ export function applyFlatRoadToDraft(
   }
 
   if (prevRoadEdits.length > 0) {
-    const canWrite = (x: number, y: number): boolean => !terrainLocked(draft.terrainDesign, y * draft.width + x);
+    const canWrite = (x: number, y: number): boolean => !cellClipProtected(draft, y * draft.width + x, clipRegion);
     const roadPts = prevRoadEdits.map((e) => ({ x: e.index % draft.width, y: Math.floor(e.index / draft.width) }));
     for (const group of autotileGroupsForTileset(tileset)) {
       if ((group.layer ?? "lower") !== "lower") continue;
@@ -1847,9 +2176,10 @@ export function planFlatStairOnDraft(
   at: TerrainPoint,
   width = 2,
   contextMode?: "outdoor" | "dungeon",
+  clipRegion?: FlatClipRegion,
 ): FlatStairPlan {
   const mode = contextMode ?? detectFlatTerrainMode(map, tileset);
-  const spec = resolveFlatCliffSpec(tileset, mode);
+  const spec = activeFlatCliffSpec(map, tileset, mode);
   if (!spec || !spec.hasDedicatedCliffSpec) return { ok: false, reason: "이 칩셋에는 1:1 절벽 돌계단 규격이 없습니다", cells: [] };
   const w = map.width;
   const h = map.height;
@@ -1907,6 +2237,7 @@ export function planFlatStairOnDraft(
   for (const cand of southCandidates) {
     const validCol = (col: number): boolean => {
       if (col < 0 || col >= w) return false;
+      if (!inClipRegion(col, cand.yTop, clipRegion) || !inClipRegion(col, cand.yBot, clipRegion)) return false;
       const topIdx = cand.yTop * w + col;
       const botIdx = cand.yBot * w + col;
       if (levels[topIdx] !== cand.tier || levels[botIdx] !== cand.tier) return false;
@@ -1979,7 +2310,7 @@ export function planFlatStairOnDraft(
       if (x <= 0 || y <= 0 || x >= w - 1 || y >= h - 1) continue;
       const i = y * w + x;
       const tier = levels[i]!;
-      if (tier < 1 || !cellFree(x, y)) continue;
+      if (tier < 1 || !cellFree(x, y) || !inClipRegion(x, y, clipRegion)) continue;
       const l1 = layerTileAt(map, 1, i);
       const l2 = layerTileAt(map, 2, i);
       if (!spec.rimSet.has(l1) && !(spec.solidOverlayTile >= 0 && l2 === spec.solidOverlayTile)) continue;

@@ -42,10 +42,10 @@ npm run harness -- <id> <단계> [옵션]    # src/harnesses/<id>/node/cli.ts �
 
 ## 하네스 목록
 
-등록된 **28개** 하네스의 정본 목록과 범위·시드·단계는 생성 파일 `src/harnesses/INDEX.md`(`npm run harness -- list`)를 따른다.
+등록된 **27개** 하네스의 정본 목록과 범위·시드·단계는 생성 파일 `src/harnesses/INDEX.md`(`npm run harness -- list`)를 따른다.
 
 - [assistant-capability](assistant-capability.md) · [battle-backdrop](battle-backdrop.md) · [battle-trainer-sprites](battle-trainer-sprites.md) · [beodeul-architecture](beodeul-architecture.md) · [beodeul-building-review](beodeul-building-review.md)
-- [building-gen](building-gen.md) · [building-kit](building-kit.md) · [cast-portrait](cast-portrait.md) · [charset-actor](charset-actor.md) · [dungeon-chipset](dungeon-chipset.md) · [game-concepts](game-concepts.md)
+- [building-gen](building-gen.md) (별칭 [building-kit](building-kit.md)) · [cast-portrait](cast-portrait.md) · [charset-actor](charset-actor.md) · [dungeon-chipset](dungeon-chipset.md) · [game-concepts](game-concepts.md)
 - [interactive-props](interactive-props.md) · [interior-props](interior-props.md) · [interview-scene-bank](interview-scene-bank.md) · [joseon-baram](joseon-baram.md) · [jp-city](jp-city.md)
 - [map-objects](map-objects.md) · [modern-chipset](modern-chipset.md) · [monster-collect-species](monster-collect-species.md) · [murim-chipset](murim-chipset.md) · [object-gate](object-gate.md)
 - [object-gen-v2](object-gen-v2.md) · [pokemon-character-casting](pokemon-character-casting.md) · [pokemon-character-motion](pokemon-character-motion.md) · [romance-scene](romance-scene.md) · [space-craft](space-craft.md)

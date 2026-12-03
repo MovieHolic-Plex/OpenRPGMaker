@@ -39,6 +39,9 @@ export type LauncherBriefDeps = Omit<LauncherMakeDeps, "made"> & {
   readonly firstBuildText?: string;
   /** 첫 사용자 프롬프트 홈의 참고 그림 — 첫 조수 턴에 그림으로 실린다(src/editor/aiBootIntent.ts). */
   readonly referenceImages?: readonly string[];
+  /** 첫 화면에서 올린 주인공 사진 — 편집기 부팅 시 char-gen(mode: "photo")로 도트 걷기 칩을 자동 생성한다. */
+  readonly heroPhoto?: string;
+  readonly heroPhotoName?: string;
 };
 
 export function launcherBriefHandler(bridge: OprnBridgeStart, deps: LauncherBriefDeps): (brief: GameDesignBrief, title: string) => Promise<boolean> {
@@ -57,6 +60,8 @@ export function launcherBriefHandler(bridge: OprnBridgeStart, deps: LauncherBrie
       projectDir: created.projectDir, title, choiceId: base.presetId, intent: firstBuildText, startMode: "ai", screenSize: "wide", gameDesignBrief: brief,
       ...(firstBuildText ? { firstBuild: true } : {}),
       ...(deps.referenceImages?.length ? { referenceImages: deps.referenceImages } : {}),
+      ...(deps.heroPhoto ? { heroPhoto: deps.heroPhoto } : {}),
+      ...(deps.heroPhotoName ? { heroPhotoName: deps.heroPhotoName } : {}),
     });
     deps.goEditor();
     return true;

@@ -27,12 +27,11 @@ import { DUNGEON_CHIPSET_HARNESS } from "../dungeon-chipset/harness";
 import { OBJECT_GATE_HARNESS } from "../object-gate/harness";
 import { INTERVIEW_SCENE_BANK_HARNESS } from "../interview-scene-bank/harness";
 import { BATTLE_TRAINER_SPRITES_HARNESS } from "../battle-trainer-sprites/harness";
-import { BUILDING_KIT_HARNESS } from "../building-kit/harness";
+import { BUILDING_GEN_HARNESS } from "../building-gen/harness";
 import { CAST_PORTRAIT_HARNESS } from "../cast-portrait/harness";
 import { BATTLE_BACKDROP_HARNESS } from "../battle-backdrop/harness";
 import { INTERACTIVE_PROPS_HARNESS } from "../interactive-props/harness";
 import { OBJECT_GEN_V2_HARNESS } from "../object-gen-v2/harness";
-import { BUILDING_GEN_HARNESS } from "../building-gen/harness";
 
 export const HARNESSES: readonly HarnessManifest[] = [
   MONSTER_COLLECT_SPECIES_HARNESS,
@@ -57,16 +56,15 @@ export const HARNESSES: readonly HarnessManifest[] = [
   OBJECT_GATE_HARNESS,
   INTERVIEW_SCENE_BANK_HARNESS,
   BATTLE_TRAINER_SPRITES_HARNESS,
-  BUILDING_KIT_HARNESS,
+  BUILDING_GEN_HARNESS,
   CAST_PORTRAIT_HARNESS,
   BATTLE_BACKDROP_HARNESS,
   INTERACTIVE_PROPS_HARNESS,
   OBJECT_GEN_V2_HARNESS,
-  BUILDING_GEN_HARNESS,
 ];
 
 export function getHarness(id: string): HarnessManifest | undefined {
-  return HARNESSES.find((harness) => harness.id === id);
+  return HARNESSES.find((harness) => harness.id === id || (harness.aliases?.includes(id) ?? false));
 }
 
 export function harnessesForGenre(genre: GenrePackId | null | undefined): HarnessManifest[] {

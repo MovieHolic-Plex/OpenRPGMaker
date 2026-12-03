@@ -17,6 +17,7 @@ import { tilesetLookTableFor } from "@/assets/tilesetLooks";
 import { standOverlaySource, tilesetStand, tilesetStandTableFor } from "@/assets/tilesetStands";
 import { activeTilesetLook } from "@/project/kitLook";
 import { kitTilesFlat, standKitPictures, standVariantKit } from "@/project/standKit";
+import { activeToolLockRegion } from "./types";
 
 export const BEODEUL_FOREST_TYPES = ["broadleaf", "conifer", "mixed"] as const;
 export type BeodeulForestType = (typeof BEODEUL_FOREST_TYPES)[number];
@@ -523,24 +524,19 @@ export interface BeodeulCanopyPlan {
 }
 
 /**
- * 숲 칸마다 이웃 비트·P×P 위상으로 수관 칸을, 숲 남쪽 바로 아래 칸(shadeOk 가 허락한 칸)에는 물결치는 숲 그늘을 고른다.
+ * 숲 칸마다 이웃 비트·P×P 위상으로 수관 칸을 고른다.
+ * 남쪽 숲 그늘(forestShade)은 반투명 Bayer 점묘·낙엽 점 노이즈와 타일 경계 절단선 문제로 배치하지 않는다(2026-12-02, 나무 자체 접지 그림자만 유지).
  * 칸 번호는 beodeul_nature 원본 번호 — 대상 칩셋으로는 writeBeodeulCanopy 가 옮긴다.
  */
 export function planBeodeulCanopy(W: number, H: number, style: BeodeulCanopyStyle, forest: ReadonlySet<number>,
-  shadeOk: (c: number) => boolean = () => true, joins: (a: number, b: number) => boolean = () => true): BeodeulCanopyPlan {
-  const phases = BEODEUL_NATURE.forestCanopy[style], P = BEODEUL_NATURE.forestPeriod[style], shades = BEODEUL_NATURE.forestShade[style];
+  _shadeOk: (c: number) => boolean = () => true, joins: (a: number, b: number) => boolean = () => true): BeodeulCanopyPlan {
+  const phases = BEODEUL_NATURE.forestCanopy[style], P = BEODEUL_NATURE.forestPeriod[style];
   const isF = (n: number) => forest.has(n);
   const canopy = new Map<number, number>(), shade = new Map<number, number>();
   for (const c of forest) {
     const x = c % W, y = (c - x) / W;
     const t = phases[(x % P) + P * (y % P)]![beodeulCanopyMask(W, H, c, (n) => isF(n) && joins(c, n))]!;
     if (t >= 0) canopy.set(c, t);
-    const s = c + W;
-    if (y + 1 < H && !isF(s) && shadeOk(s)) {
-      const nw = x > 0 && isF(c - 1), ne = x + 1 < W && isF(c + 1);
-      const sh = shades[(x % P) * 4 + (nw ? 2 : 0) + (ne ? 1 : 0)]!;
-      if (sh >= 0) shade.set(s, sh);
-    }
   }
   return { canopy, shade };
 }
@@ -724,9 +720,16 @@ export function plantBeodeulCanopyArea(project: Project, map: GameMap, target: T
     if (ex * ex + ey * ey > lim) continue;
     forest.add(c);
   }
-  const inArea = (c: number) => { const x = c % W, y = (c - x) / W; return x >= area.x && y >= area.y && x < area.x + area.w && y < area.y + area.h && groundOk(c); };
+  const lock = activeToolLockRegion(project);
+  const lockActive = Boolean(lock && lock.mapId === map.id);
+  const inLockCell = (c: number) => {
+    if (!lockActive || !lock) return true;
+    const x = c % W, y = (c - x) / W;
+    return x >= lock.x && y >= lock.y && x < lock.x + lock.width && y < lock.y + lock.height;
+  };
+  const inArea = (c: number) => { const x = c % W, y = (c - x) / W; return x >= area.x && y >= area.y && x < area.x + area.w && y < area.y + area.h && inLockCell(c) && groundOk(c); };
   shapeBeodeulCanopyMask(W, H, forest, { canFill: inArea, minComponent: 9, minExtent: 3, fillCorners: false });
-  const plan = planBeodeulCanopy(W, H, style, forest, (s) => !forest.has(s) && groundOk(s));
+  const plan = planBeodeulCanopy(W, H, style, forest, (s) => !forest.has(s) && inLockCell(s) && groundOk(s));
   writeBeodeulCanopy(project, map, target, plan);
   if (style === "leaf") raiseBeodeulCrowns(map, target, new Set(plan.canopy.keys()), seed);
   return { forestCells: plan.canopy.size, shadeCells: plan.shade.size };

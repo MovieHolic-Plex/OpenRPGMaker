@@ -1,6 +1,72 @@
 {
+  "id": "building-gen",
   "harness": "building-gen",
-  "note": "조립형 3/4 중·대형(M·L·XL) 건축 부품 타일셋 & 다중 시공 토폴로지 정본 시드 (18개 월드 · 19개 키트 · 116동).",
+  "aliases": [
+    "building-kit"
+  ],
+  "version": 2,
+  "family": "oprn-atlas",
+  "tileSize": 16,
+  "summary": "Unified 3/4 modular architectural generator (18 worlds · 20 kits · 116 high-craft compounds via harness/building-gen + legacy building-kit Archetype x Kit combinator).",
+  "concepts": {
+    "Kit": "Locked world palette + reusable 16px modular parts (roof, gable_valley ^, wall, band, 4x3+ grand portals, unbroken porch_column, skybridge, terrace_stair).",
+    "Topology": "8 non-boxy compound layouts (courtyard_u, skybridge_twin, asymmetric_tower_l, cruciform_portico, terrace_acropolis, canopy_annex, arcade_hall, cloister_quad).",
+    "Pack": "Deduplicated oprn-store-pack/1 bundle (Track 1) & pin-safe bundled chipset bake + legacy retirement (Track 2)."
+  },
+  "themes": {
+    "fantasy-kingdom": {
+      "seed": "harness-data/building-kit/fantasy-kingdom/seed.json",
+      "palette": "harness-data/building-kit/fantasy-kingdom/palette.json",
+      "backdrop": "grass",
+      "groups": [
+        "COLOSSAL",
+        "CATHEDRAL_ARCANE",
+        "BRICK_TUDOR",
+        "GARRISON"
+      ]
+    },
+    "beodeul-noble": {
+      "seed": "harness-data/building-kit/beodeul-noble/seed.json",
+      "palette": "harness-data/building-kit/beodeul-noble/palette.json",
+      "backdrop": "grass",
+      "groups": [
+        "NOBLE",
+        "RUIN"
+      ]
+    },
+    "desert-oasis": {
+      "seed": "harness-data/building-kit/desert-oasis/seed.json",
+      "palette": "harness-data/building-kit/desert-oasis/palette.json",
+      "backdrop": "sand",
+      "groups": [
+        "DESERT"
+      ]
+    },
+    "northern-snow": {
+      "seed": "harness-data/building-kit/northern-snow/seed.json",
+      "palette": "harness-data/building-kit/northern-snow/palette.json",
+      "backdrop": "snow",
+      "groups": [
+        "SNOW"
+      ]
+    }
+  },
+  "invariants": {
+    "binaryAlpha": true,
+    "forbidPureBlack": true,
+    "paletteLocked": true,
+    "unbrokenPorchColumns": true,
+    "stairOverbiteContinuity": true
+  },
+  "baseline": {
+    "curatedSpecs": 64,
+    "groups": 8,
+    "defaultCombinatorTarget": 240,
+    "multiWorldKits": 20,
+    "multiWorldCompounds": 116
+  },
+  "skill": "assistant-skills/building-gen/SKILL.md",
+  "doc": "openwiki/harnesses/building-gen.md",
   "kits": [
     {
       "id": "beodeul-city-bgen-v1",

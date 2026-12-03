@@ -386,6 +386,217 @@ class ObjectGenV2CliTest(unittest.TestCase):
                 1,
             )
 
+            # Temporal sequence gate: phase-locked orbital 4-frame liquid passes, counter-drifting center fails
+            import contextlib
+            import io
+
+            seq_dir = t / "liq-seq"
+            seq_dir.mkdir()
+            orbit = (0, 1, 2, 1)
+            for f, ox_shift in enumerate(orbit):
+                fim = Image.new("RGBA", (64, 64), (0x16, 0x2A, 0x4A, 255))
+                for ty in range(4):
+                    for tx in range(4):
+                        sx, sy = tx * 16, ty * 16
+                        for ly in range(0, 16, 2):
+                            for k in range(5):
+                                fim.putpixel((sx + ((ly * 3 + ox_shift + k) % 16), sy + ly), (0x22, 0x48, 0x68, 255))
+                        if (tx, ty) != (0, 0):
+                            fim.putpixel((sx + 5 + ox_shift + (tx % 2), sy + 6 + (ty % 3)), (0x2C, 0x38, 0x58, 255))
+                fim.save(seq_dir / f"canal-f{f}.png")
+            self.assertEqual(main(["verify-terrain", str(seq_dir), "--liquid", "--palette", str(PALETTE)]), 0)
+
+            # Synchronized +2px/frame highlight on local row 2 (with horizontally uniform rows 3..12) must pass optical-flow parity
+            row2_dir = t / "liq-row2-sync"
+            row2_dir.mkdir()
+            for f in range(8):
+                fim = Image.new("RGBA", (64, 64), (0x16, 0x2A, 0x4A, 255))
+                for ty in range(4):
+                    for tx in range(4):
+                        sx, sy = tx * 16, ty * 16
+                        for ly in (5, 9):
+                            for lx in range(16):
+                                fim.putpixel((sx + lx, sy + ly), (0x2C, 0x38, 0x58, 255))
+                        for k in range(5):
+                            fim.putpixel((sx + ((f * 2 + k) % 16), sy + 2), (0x22, 0x48, 0x68, 255))
+                        if (tx, ty) != (0, 0):
+                            fim.putpixel((sx + 4 + (tx % 3), sy + 6 + (ty % 3)), (0x2C, 0x38, 0x58, 255))
+                fim.save(row2_dir / f"sync-f{f}.png")
+            self.assertEqual(main(["verify-terrain", str(row2_dir), "--liquid", "--palette", str(PALETTE)]), 0)
+
+            # Counter-shifted copy using identical highlight palette color (b00_peak_l_gap == 0) must fail optical_flow_desync
+            counter_dir = t / "liq-counter"
+            counter_dir.mkdir()
+            for f in range(8):
+                fim = Image.new("RGBA", (64, 64), (0x16, 0x2A, 0x4A, 255))
+                for ty in range(4):
+                    for tx in range(4):
+                        sx, sy = tx * 16, ty * 16
+                        shift = (f * 2) if (tx, ty) == (0, 0) else (-f * 2)
+                        for ly in (2, 6, 10, 14):
+                            for k in range(5):
+                                fim.putpixel((sx + ((ly * 3 + shift + k) % 16), sy + ly), (0x22, 0x48, 0x68, 255))
+                        if (tx, ty) != (0, 0):
+                            fim.putpixel((sx + ((tx + ty - f * 2) % 10) + 3, sy + 8), (0x2C, 0x38, 0x58, 255))
+                fim.save(counter_dir / f"counter-f{f}.png")
+            out_buf = io.StringIO()
+            with contextlib.redirect_stdout(out_buf):
+                rc_counter = main(["verify-terrain", str(counter_dir), "--liquid", "--palette", str(PALETTE)])
+            self.assertEqual(rc_counter, 1)
+            self.assertIn("optical_flow_desync", out_buf.getvalue())
+            self.assertNotIn("b00_peak_l_gap", out_buf.getvalue())
+
+            # Incomplete liquid sequences must fail: manifest missing f1..f3, numbered singleton, and numbered frame gap
+            partial_dir = t / "liq-partial"
+            (partial_dir / "masters").mkdir(parents=True)
+            partial_f0 = partial_dir / "masters" / "canal-f0.png"
+            Image.open(seq_dir / "canal-f0.png").save(partial_f0)
+            partial_manifest = partial_dir / "manifest.json"
+            partial_manifest.write_text(
+                json.dumps(
+                    {
+                        "terrains": [
+                            {
+                                "id": "canal",
+                                "frames": 4,
+                                "liquid": True,
+                                "qaCard": "../qa-card.png",
+                                "masters": [f"masters/canal-f{i}.png" for i in range(4)],
+                            }
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                main(
+                    [
+                        "verify-terrain",
+                        str(partial_dir / "masters"),
+                        "--manifest",
+                        str(partial_manifest),
+                        "--palette",
+                        str(PALETTE),
+                    ]
+                ),
+                1,
+            )
+            self.assertEqual(
+                main(["verify-terrain", str(partial_dir / "masters"), "--liquid", "--palette", str(PALETTE)]),
+                1,
+            )
+            gap_dir = t / "liq-gap"
+            gap_dir.mkdir()
+            Image.open(seq_dir / "canal-f0.png").save(gap_dir / "canal-f0.png")
+            Image.open(seq_dir / "canal-f2.png").save(gap_dir / "canal-f2.png")
+            self.assertEqual(main(["verify-terrain", str(gap_dir), "--liquid", "--palette", str(PALETTE)]), 1)
+
+            # Separate non-liquid manifest entries for numbered frames must still undergo temporal check when --liquid is forced
+            static_pair_dir = t / "liq-static-manifest"
+            static_pair_dir.mkdir()
+            Image.open(seq_dir / "canal-f0.png").save(static_pair_dir / "canal-f0.png")
+            Image.open(seq_dir / "canal-f0.png").save(static_pair_dir / "canal-f1.png")  # identical frozen frames -> must fail!
+            static_pair_manifest = static_pair_dir / "manifest.json"
+            static_pair_manifest.write_text(
+                json.dumps(
+                    {
+                        "terrains": [
+                            {"id": "c0", "masters": ["canal-f0.png"]},
+                            {"id": "c1", "masters": ["canal-f1.png"]},
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                main(
+                    [
+                        "verify-terrain",
+                        str(static_pair_dir),
+                        "--liquid",
+                        "--manifest",
+                        str(static_pair_manifest),
+                        "--palette",
+                        str(PALETTE),
+                    ]
+                ),
+                1,
+            )
+
+            # Forced sequence sharing base_id with a manifest liquid entry must NOT overwrite the manifest sequence
+            collide_dir = t / "liq-collide-key"
+            collide_dir.mkdir()
+            for fi in range(4):
+                Image.open(seq_dir / f"canal-f{fi}.png").save(collide_dir / f"canal-f{fi}.png")  # valid 4f forced group
+            Image.open(seq_dir / "canal-f0.png").save(collide_dir / "pool-f0.png")
+            Image.open(seq_dir / "canal-f0.png").save(collide_dir / "pool-f1.png")  # frozen 2f manifest group named 'canal'
+            collide_manifest = collide_dir / "manifest.json"
+            collide_manifest.write_text(
+                json.dumps(
+                    {
+                        "terrains": [
+                            {"id": "canal", "frames": 2, "liquid": True, "masters": ["pool-f0.png", "pool-f1.png"]},
+                            {"id": "s0", "masters": ["canal-f0.png"]},
+                            {"id": "s1", "masters": ["canal-f1.png"]},
+                            {"id": "s2", "masters": ["canal-f2.png"]},
+                            {"id": "s3", "masters": ["canal-f3.png"]},
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            self.assertEqual(
+                main(
+                    [
+                        "verify-terrain",
+                        str(collide_dir),
+                        "--liquid",
+                        "--manifest",
+                        str(collide_manifest),
+                        "--palette",
+                        str(PALETTE),
+                    ]
+                ),
+                1,
+            )
+
+            # Calm shoreline foam must step continuously (<=1px per 8px repeat) across the f7->f0 wrap
+            foam_frames = [
+                synthesize_basin_47(
+                    good,
+                    rim,
+                    frame_idx=fi,
+                    n_frames=8,
+                    seed=0,
+                    foam_Animated=True,
+                    style="ashlar",
+                    flow_mode="calm",
+                )
+                for fi in range(8)
+            ]
+            # m=110 (E|S|W|SE|SW -> exposed north wall, no W/E curbs, n_lim=5 -> shoreline foam on y=6, x=0..7)
+            row_f7 = [foam_frames[7][0][110].getpixel((x, 6)) for x in range(8)]
+            row_f0 = [foam_frames[0][0][110].getpixel((x, 6)) for x in range(8)]
+            wrap_changes = sum(1 for a, b in zip(row_f7, row_f0) if a != b)
+            self.assertEqual(wrap_changes, 1)
+
+            # Animated QA card fits all 8 panels (>=1152px) and samples distinct in-range frames for 9 and 10 frames
+            anim_card_8 = render_dual_context_qa_card("liq-8", "8f", foam_frames, bg, bg)
+            self.assertGreaterEqual(anim_card_8.width, 1152)
+            for test_nf in (9, 10, 12):
+                sentinel_seq = []
+                for fi in range(test_nf):
+                    c_map = {m: Image.new("RGBA", (16, 16), (fi * 15, 40, 80, 255)) for m in CANON_47}
+                    b_list = [Image.new("RGBA", (16, 16), (fi * 15, 90, 120, 255)) for _ in range(16)]
+                    sentinel_seq.append((c_map, b_list))
+                c_nf = render_dual_context_qa_card(f"liq-{test_nf}", f"{test_nf}f", sentinel_seq, bg, bg)
+                self.assertGreaterEqual(c_nf.width, 1152)
+                # Sample center m=255 pixel of each of the 8 rendered mini basins and verify all 8 source frames are distinct
+                seen_r = [c_nf.getpixel((8 + k * 144 + 48, c_nf.height - 10 - 48))[0] for k in range(8)]
+                self.assertEqual(len(set(seen_r)), 8)
+                self.assertEqual(seen_r, sorted(seen_r))
+                self.assertEqual(seen_r[-1], (test_nf - 1) * 15)
+
             # Stale SHA must fail
             vqa_p.write_text(
                 json.dumps(

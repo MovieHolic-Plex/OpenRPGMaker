@@ -166,7 +166,13 @@ export function installSessionHooks(c: VerbContext) {
         const spec0 = dressed(guess);
         let builder = builderFor(spec0);
         if (!builder) { notes.push(`「${name}」(${spec0.type}) — 짓는 빌더가 없다`); continue; }
-        // 자동으로 짓는 실내도 방은 모델이 설계한다(견본 거실 9×10 이 vm6·7·8 flash 방탈출 시작 방이 됐다) — 같은 모델에게 따로 받는다. 세계 구성기 방은 구성기가 짠다.
+        // 자동 견본 복사 배제(2026-12-02): 손 도트 실내는 턴 끝에서 자동 견본으로 짓지 않는다 — LLM 이 make_place(spec.layout) 로 직접 설계한다.
+        if (builder.id === "interior" && !spec0.layout) {
+          notes.push(`「${name}」은 자동 견본 복사가 비활성화되어 자동으로 짓지 않았다 — find_pieces 로 기물을 확인한 뒤 make_place({type:"interior", name:"${name}", layout:...}) 로 직접 설계한다.`);
+          untyped.push(name);
+          continue;
+        }
+        // 세계 구성기 방은 구성기가 짠다.
         const designedAuto = composed ? { spec: spec0, notes: [] as string[] } : await designMissingRooms(env, spec0, `청사진 장소 「${name}」 자동 짓기`);
         let spec = designedAuto.spec;
         notes.push(...designedAuto.notes);

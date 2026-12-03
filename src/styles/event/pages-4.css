@@ -518,7 +518,7 @@
   column-gap: 6px;
   row-gap: 2px;
   width: max-content;
-  max-width: 280px;
+  max-width: 220px;
   height: auto;
   padding: 4px 8px;
   text-align: start;
@@ -565,8 +565,10 @@
 .event-editor .evt-page-segment-title {
   grid-column: 2;
   grid-row: 1;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* 탭 제자리 이름 바꾸기(더블클릭·F2). 제목 글자 자리를 그대로 차지해 탭이 튀지 않게 한다. */

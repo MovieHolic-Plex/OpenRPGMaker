@@ -306,6 +306,7 @@ export function tryPlaceSpecialCompound(
     };
     protectDriveway(sx0 + 1, Math.min(x1 - 1, sx0 + 3));
     if (type === "kr-firestation" || type === "kr-gas") protectDriveway(bx, bx + cand.w - 1);
+    if (type === "kr-drivingschool") protectDriveway(sx0, x1);
 
     // 2. 고속·시외버스터미널 + 뒤편 승강장 홈(남향 정면·북향 후면 3×5 대기버스) & 옆 박차장(동·서향 6×3 3/4 버스)
     if (type === "kr-terminal") {
@@ -381,40 +382,113 @@ export function tryPlaceSpecialCompound(
       return { placed, endX: x1, ownsBackyard: true };
     }
 
-    // 3. 자동차운전전문학원 + 차선당 2칸(32px) 보장 장내기능(6×5 T자 직각주차 · 6×4 굴절/S자) 코스
+    // 3. 자동차운전전문학원 + 차선당 2칸(32px) 보장 닫힌 순환 장내기능(출발선 → S자 곡선 → 회차 → T자 직각주차) 코스
     if (type === "kr-drivingschool") {
       const sideW = x1 - sx0 + 1;
-      if (sideW >= 12 && Hs >= 6) {
-        // 동쪽 넓은 코스장(12칸 이상): 6×5 직각주차 + 6×4 S자 코스를 나란히 이어 시공
-        putGroundKit(b, "mc-prop-kr-course-tpark", sx0, y0, "yard");
-        putVeh(b, "mc-prop-kr-edu-car-nose", sx0 + 2, y0 + 2, ["yard"]);
-        putGroundKit(b, "mc-prop-kr-course-scurve", sx0 + 6, y0 + 1, "yard");
-        putVeh(b, "mc-prop-kr-edu-car-r", sx0 + 7, y0 + 2, ["yard"]);
-        if (y1 - 2 >= y0 + 6) {
-          putVeh(b, "mc-prop-kr-edu-car-r", sx0 + 1, y1 - 2, ["yard"]);
+      const hasLoopKits = Boolean(
+        b.pal.kit("mc-prop-kr-course-corner-nw") &&
+        b.pal.kit("mc-prop-kr-course-corner-ne") &&
+        b.pal.kit("mc-prop-kr-course-corner-sw") &&
+        b.pal.kit("mc-prop-kr-course-corner-se") &&
+        b.pal.kit("mc-prop-kr-course-straight-h") &&
+        b.pal.kit("mc-prop-kr-course-straight-v") &&
+        b.pal.kit("mc-prop-kr-course-start-v"),
+      );
+
+      if (hasLoopKits && sideW >= 12 && Hs >= 9) {
+        // Regime 1 (표준 12칸 이상 × 9칸 이상): 출발·정지선 + 6×5 T자 직각주차 + 6×4 S자 곡선 + 4코너 완전 순환 서킷
+        const cx0 = sx0;
+        const cyBot = Hs >= 10 ? y1 - 1 : y1;
+        const scY = cyBot - 3;
+        putGroundKit(b, "mc-prop-kr-course-corner-nw", cx0, y0, "yard");
+        putGroundKit(b, "mc-prop-kr-course-tpark", cx0 + 3, y0, "yard");
+        putGroundKit(b, "mc-prop-kr-course-corner-ne", cx0 + 9, y0, "yard");
+        putGroundKit(b, "mc-prop-kr-course-start-v", cx0, y0 + 3, "yard");
+        for (let vy = y0 + 5; vy < scY; vy++) {
+          putGroundKit(b, "mc-prop-kr-course-straight-v", cx0, vy, "yard");
         }
-      } else if (sideW >= 6 && Hs >= 6) {
-        if (rearH >= 4) {
-          putGroundKit(b, "mc-prop-kr-course-scurve", x0, y0, "yard");
+        for (let vy = y0 + 3; vy <= scY; vy++) {
+          putGroundKit(b, "mc-prop-kr-course-straight-v", cx0 + 9, vy, "yard");
+        }
+        putGroundKit(b, "mc-prop-kr-course-corner-sw", cx0, scY, "yard");
+        putGroundKit(b, "mc-prop-kr-course-scurve", cx0 + 3, scY, "yard");
+        putGroundKit(b, "mc-prop-kr-course-corner-se", cx0 + 9, scY + 1, "yard");
+
+        putVeh(b, "mc-prop-kr-edu-car-nose", cx0 + 5, y0 + 2, ["yard"]);
+        putVeh(b, "mc-prop-kr-edu-car-r", cx0 + 4, scY + 1, ["yard"]);
+        if (rearH >= 3) {
           putVeh(b, "mc-prop-kr-edu-car-r", x0 + 1, y0 + 1, ["yard"]);
         }
+
+        putOn(b, "mc-prop-barrier-a", sx0, y1, ["yard"]);
+        putOn(b, "mc-prop-cone-a", sx0 + 2, y1, ["yard"]);
+        if (cyBot < y1) {
+          for (let fx = sx0 + 3; fx + 1 <= x1 - 1; fx += 2) {
+            putOn(b, "mc-prop-fence-a", fx, y1, ["yard"]);
+          }
+          putOn(b, "mc-prop-cone-b", x1, y1, ["yard"]);
+        } else {
+          for (let fx = cx0 + 12; fx + 1 <= x1; fx += 2) {
+            putOn(b, "mc-prop-fence-a", fx, y1, ["yard"]);
+          }
+        }
+      } else if (hasLoopKits && sideW >= 12 && Hs >= 8) {
+        // Regime 2 (12칸 × 8칸 저고도 띠): 출발선 + 6×5 T자 직각주차 + 직선 복귀로 완전 순환 서킷
+        const cx0 = sx0;
+        putGroundKit(b, "mc-prop-kr-course-corner-nw", cx0, y0, "yard");
+        putGroundKit(b, "mc-prop-kr-course-tpark", cx0 + 3, y0, "yard");
+        putGroundKit(b, "mc-prop-kr-course-corner-ne", cx0 + 9, y0, "yard");
+        putGroundKit(b, "mc-prop-kr-course-start-v", cx0, y0 + 3, "yard");
+        putGroundKit(b, "mc-prop-kr-course-straight-v", cx0 + 9, y0 + 3, "yard");
+        putGroundKit(b, "mc-prop-kr-course-straight-v", cx0 + 9, y0 + 4, "yard");
+        putGroundKit(b, "mc-prop-kr-course-corner-sw", cx0, y0 + 5, "yard");
+        for (let hx = cx0 + 3; hx <= cx0 + 8; hx++) {
+          putGroundKit(b, "mc-prop-kr-course-straight-h", hx, y0 + 5, "yard");
+        }
+        putGroundKit(b, "mc-prop-kr-course-corner-se", cx0 + 9, y0 + 5, "yard");
+
+        putVeh(b, "mc-prop-kr-edu-car-nose", cx0 + 5, y0 + 2, ["yard"]);
+        putVeh(b, "mc-prop-kr-edu-car-r", cx0 + 4, y0 + 6, ["yard"]);
+        if (rearH >= 2) putOn(b, "mc-prop-cone-a", x0 + 1, y0, ["yard"]);
+      } else if (hasLoopKits && sideW >= 8 && Hs >= 8) {
+        // Regime 3 (협소 가로폭 8~11칸): 4코너 + 출발 정지선 + 직선 구간 닫힌 트랙 순환 서킷
+        const cyBot = Hs >= 9 ? y1 - 1 : y1;
+        putGroundKit(b, "mc-prop-kr-course-corner-nw", sx0, y0, "yard");
+        for (let hx = sx0 + 3; hx <= x1 - 3; hx++) {
+          putGroundKit(b, "mc-prop-kr-course-straight-h", hx, y0, "yard");
+        }
+        putGroundKit(b, "mc-prop-kr-course-corner-ne", x1 - 2, y0, "yard");
+        putGroundKit(b, "mc-prop-kr-course-start-v", sx0, y0 + 3, "yard");
+        for (let vy = y0 + 5; vy <= cyBot - 3; vy++) {
+          putGroundKit(b, "mc-prop-kr-course-straight-v", sx0, vy, "yard");
+        }
+        for (let vy = y0 + 3; vy <= cyBot - 3; vy++) {
+          putGroundKit(b, "mc-prop-kr-course-straight-v", x1 - 2, vy, "yard");
+        }
+        putGroundKit(b, "mc-prop-kr-course-corner-sw", sx0, cyBot - 2, "yard");
+        for (let hx = sx0 + 3; hx <= x1 - 3; hx++) {
+          putGroundKit(b, "mc-prop-kr-course-straight-h", hx, cyBot - 2, "yard");
+        }
+        putGroundKit(b, "mc-prop-kr-course-corner-se", x1 - 2, cyBot - 2, "yard");
+
+        putVeh(b, "mc-prop-kr-edu-car-r", sx0 + 2, cyBot - 1, ["yard"]);
+        if (rearH >= 3) putVeh(b, "mc-prop-kr-edu-car-r", x0 + 1, y0 + 1, ["yard"]);
+        if (cyBot < y1) {
+          putOn(b, "mc-prop-barrier-a", sx0, y1, ["yard"]);
+          for (let fx = sx0 + 3; fx + 1 <= x1 - 1; fx += 2) {
+            putOn(b, "mc-prop-fence-a", fx, y1, ["yard"]);
+          }
+          putOn(b, "mc-prop-cone-a", x1, y1, ["yard"]);
+        }
+      } else if (sideW >= 6 && Hs >= 6) {
         const tx = sx0 + Math.max(0, Math.floor((sideW - 6) / 2));
         putGroundKit(b, "mc-prop-kr-course-tpark", tx, y0, "yard");
         putVeh(b, "mc-prop-kr-edu-car-nose", tx + 2, y0 + 2, ["yard"]);
-        if (Hs >= 10) {
-          putGroundKit(b, "mc-prop-kr-course-scurve", tx, y0 + 5, "yard");
-          putVeh(b, "mc-prop-kr-edu-car-r", tx + 1, y0 + 6, ["yard"]);
-        } else if (y1 - 2 >= y0 + 6) {
+        if (y1 - 2 >= y0 + 6) {
           putVeh(b, "mc-prop-kr-edu-car-r", tx + 1, y1 - 2, ["yard"]);
         }
+        putOn(b, "mc-prop-barrier-a", sx0, y1, ["yard"]);
       }
-      // 가로변 안전 펜스·진출입 차단기·라바콘 코스 유도
-      putOn(b, "mc-prop-barrier-a", sx0, y1, ["yard"]);
-      for (let cx = sx0 + 3; cx + 1 <= x1 - 1; cx += 2) {
-        putOn(b, "mc-prop-fence-a", cx, y1, ["yard"]);
-      }
-      putOn(b, "mc-prop-cone-a", sx0 + 1, y1 - 1, ["yard"]);
-      putOn(b, "mc-prop-cone-b", x1, y0 + 3, ["yard"]);
       lockCompoundApron();
       b.notes.push(`driving academy compound (${x0},${y0})..(${x1},${y1})`);
       return { placed, endX: x1, ownsBackyard: true };

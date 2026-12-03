@@ -6,7 +6,8 @@ import { saveSelectionAsStructureKit } from "@/editor/harnessSuggestion/structur
 import { renderSelectionActionChips } from "@/editor/selectionActionChips";
 import type { TileSelection } from "@/editor/editorState";
 import { store } from "@/project/store";
-import { TILE } from "@/project/defaults";
+import { createBlankProject, TILE } from "@/project/defaults";
+import { startOnRetiredCombinedTown } from "./support/retiredEasyRpgTilesets";
 import type { GameMap, StructureKitDef } from "@/project/types";
 import { findByTestId, installFakeDom, type FakeElement } from "./fakeDom";
 
@@ -79,6 +80,8 @@ describe("structureKitFromMapRegion — 맵 구획을 section 킷으로 추출(�
 describe("saveSelectionAsStructureKit — 현재 맵 타일셋에만 등록", () => {
   let restoreKits: () => void;
   beforeEach(() => {
+    // 새 프로젝트 시작 맵은 버들항이고 합본 마을·실내 칩셋이 없다(#5185) — 시험이 겨냥한 옛 저장본처럼 갖춘다.
+    store.replace(startOnRetiredCombinedTown(createBlankProject()));
     const before = new Map<string, StructureKitDef[] | undefined>(
       Object.values(store.getCurrent().tilesets).map((tileset) => [
         tileset.id,

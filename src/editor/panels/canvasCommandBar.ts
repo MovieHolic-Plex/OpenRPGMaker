@@ -1,8 +1,8 @@
 // editor/panels/canvasCommandBar.ts
-// 안 D(퀵액션 + ⌘K 분리, 2026-12-01):
 // 평상시에는 우하단 조수 패널이 유일한 상시 입력창이며, 슬림 하단 바(.is-slim)는 숨어 있어 중복 입력창이 뜨지 않는다.
 // 아래 두 순간에만 하단 중앙에 나타난다:
-//  1) 영역을 드래그했을 때(.has-selection) — selection-action-chips 가 꽂혀 원클릭 퀵 액션 바로 뜬다.
+//  1) 영역을 드래그했을 때(.has-selection) — selection-action-chips 가 꽂혀 프롬프트 입력이 먼저 뜨고,
+//     바 위 미니 글리프 독(빈 입력일 때만 표시)에서 맵 디렉팅·NPC 추가·몹 조우·구역 태그를 1클릭으로 연다.
 //  2) 빠른 지시(Ctrl/Cmd+Shift+K 또는 ⌘K 「조수: 빠른 지시 바 열기」)를 열었을 때(.is-quick-open) —
 //     한 줄 입력 스포트라이트로 떴다가 Enter(전송)·Esc·바깥 클릭 시 다시 사라진다.
 // 진행 중인 일은 바 바로 위 한 줄(canvasLiveLine.ts)이 말한다.
@@ -21,10 +21,20 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 export const OPEN_CANVAS_QUICK_PROMPT_EVENT = "oprn:open-canvas-quick-prompt";
 
 let selectionSlot: HTMLElement | null = null;
+let syncSelectionSlot: (() => void) | null = null;
 
 /** 영역 선택 막대가 들어갈 자리. 바가 없으면(AI 스튜디오·테스트 DOM) null — 그때 막대는 예전처럼 영역 옆에 뜬다. */
 export function commandBarSelectionSlot(): HTMLElement | null {
   return selectionSlot?.isConnected ? selectionSlot : null;
+}
+
+/**
+ * 슬롯 도킹/해제 직후 `.has-selection` 을 동기 반영한다.
+ * MutationObserver 마이크로태스크만 기다리면 `.is-slim` 이 `display:none` 인 채로
+ * 직후 `focusSelectionActionPrompt` 의 `.focus()` 가 브라우저에서 무시된다.
+ */
+export function syncCommandBarSelection(): void {
+  syncSelectionSlot?.();
 }
 
 /** 하단 퀵 지시 스포트라이트를 연다(영역 선택 중이면 그 영역의 직접 지시 입력을 펼친다). */
@@ -130,9 +140,16 @@ export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElemen
     input.style.height = `${Math.min(96, Math.max(22, input.scrollHeight))}px`;
   };
   const isSlim = !tools;
+  const syncLiveHostClasses = (): void => {
+    const hasSelection = root.classList.contains("has-selection");
+    const isQuickOpen = root.classList.contains("is-quick-open");
+    live.classList.toggle("is-command-bar-slim-idle", isSlim && !hasSelection && !isQuickOpen);
+    live.classList.toggle("is-command-bar-slim-selection", isSlim && hasSelection);
+  };
   const setQuickOpen = (open: boolean): void => {
     if (!isSlim) return;
     root.classList.toggle("is-quick-open", open);
+    syncLiveHostClasses();
     if (open) {
       input.focus({ preventScroll: true });
     } else if (document.activeElement === input) {
@@ -188,6 +205,7 @@ export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElemen
     if (docked && root.classList.contains("is-quick-open")) {
       root.classList.remove("is-quick-open");
     }
+    syncLiveHostClasses();
   };
   const onOpenQuickPrompt = (): void => {
     const dockedChips = slot.firstElementChild as HTMLElement | null;
@@ -233,7 +251,11 @@ export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElemen
   syncSend();
   syncSelection();
   canvasArea.append(live, root);
+  if (typeof document !== "undefined" && document.body) {
+    document.body.classList.add("has-canvas-command-bar");
+  }
   selectionSlot = slot;
+  syncSelectionSlot = syncSelection;
   return {
     root,
     dispose: () => {
@@ -247,9 +269,15 @@ export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElemen
         document.removeEventListener("keydown", onQuickHotkey);
         document.removeEventListener("pointerdown", onOutsidePointerDown, true);
       }
-      if (selectionSlot === slot) selectionSlot = null;
+      if (selectionSlot === slot) {
+        selectionSlot = null;
+        syncSelectionSlot = null;
+      }
       root.remove();
       live.remove();
+      if (typeof document !== "undefined" && document.body && !document.querySelector(".canvas-command-bar")) {
+        document.body.classList.remove("has-canvas-command-bar");
+      }
     },
   };
 }

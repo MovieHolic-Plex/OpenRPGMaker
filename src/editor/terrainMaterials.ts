@@ -1,4 +1,5 @@
 import { autotileGroupsForTileset } from "@/project/defaults/autotileGroups";
+import { standGroundCoverTile } from "@/assets/tilesetStands";
 import { layerTileAt } from "@/project/mapLayers";
 import type { TilesetDef, GameMap } from "@/project/types";
 import { reliefTopGrassTile } from "./reliefActions";
@@ -23,7 +24,8 @@ export function terrainMaterialTile(tileset:TilesetDef|undefined, material:Terra
 
 export function terrainIsReserved(map:GameMap,tileset:TilesetDef,index:number):boolean {
   if (terrainLocked(map.terrainDesign, index) || (map.terrainDesign?.waterDepth?.[index] ?? 0) > 0) return true;
-  if ((map.relief?.ramps?.[index]??0)>0 || layerTileAt(map,2,index)>=0 || layerTileAt(map,3,index)>=0 || layerTileAt(map,4,index)>=0) return true;
+  const l2 = layerTileAt(map, 2, index);
+  if ((map.relief?.ramps?.[index]??0)>0 || (l2 >= 0 && !standGroundCoverTile(tileset)(l2)) || layerTileAt(map,3,index)>=0 || layerTileAt(map,4,index)>=0) return true;
   if ((topTileInStack(map,"upper",index)??-1)>=0) return true;
   const tile=layerTileAt(map,1,index), meta=tileset.tileMeta?.[tile];
   if (tileset.id === "modern_city" && /^보도 포석/.test(meta?.label ?? "")) return false;

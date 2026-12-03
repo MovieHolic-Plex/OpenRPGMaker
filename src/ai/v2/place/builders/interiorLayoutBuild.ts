@@ -83,6 +83,7 @@ export function buildFromLayout(run: BuildRun, spec: PlaceSpec, S: HandInteriorS
   const input = check.input;
   const args: Record<string, unknown> = { tileset: tilesetId, mapId, name: spec.name, replace: mapId ? true : undefined,
     plan: input.plan, floor: input.floor, wall: exteriorWall(S, outside, input.wall), zones: outside ? input.zones?.map((z) => (z.wall ? { ...z, wall: exteriorWall(S, outside, z.wall) } : z)) : input.zones, objects: input.objects, lines: input.lines, daises: input.daises, start: input.start, passages: input.passages,
+    noAutoDoormat: true,
     ...(ceiling ? { ceiling } : {}) };
   const clean = (a: Record<string, unknown>) => Object.fromEntries(Object.entries(a).filter(([, v]) => v !== undefined));
   let r = run.call("build_hand_interior_room", clean(args));
@@ -161,11 +162,14 @@ export function buildFromLayout(run: BuildRun, spec: PlaceSpec, S: HandInteriorS
   const leftOutCount = new Map<string, number>();
   for (const d of dropped) { const id = /^"([^"]*)"/u.exec(d)?.[1] ?? d; leftOutCount.set(id, (leftOutCount.get(id) ?? 0) + 1); }
   const leftOut = [...leftOutCount].map(([id, n]) => `"${id}"${n > 1 ? ` ×${n}` : ""}`).join(", ");
-  const barePct = leftOut ? check.space?.emptyPct ?? measureInteriorBareFloor(run.ctx.project, map)?.pct : undefined;
+  const barePct = check.space?.emptyPct ?? measureInteriorBareFloor(run.ctx.project, map)?.pct;
+  const sparseNote = typeof barePct === "number" && barePct >= 30
+    ? ` Bare floor is ${barePct}% — consider review_layout or edit_place({patch:{mapId:"${builtId}", layoutPatch:{add_objects/add_wall_items}}}) to fill bare zones with props from find_pieces.`
+    : "";
   const warnings = [...swaps.map(swapLine), ...droppedWhy.map((e) => `left out — ${e}`), ...soft.map((w) => `open — fix it in review_layout: ${w}`), ...check.warnings, ...(dropped.length ? [`left out (laid without them): ${dropped.join(", ")} — add them back with edit_place patch.layoutPatch.add_objects on free floor cells`] : []), ...((data.warnings as string[] | undefined) ?? []).filter((w) => !/[\uac00-\ud7a3]/.test(w)).slice(0, 4)];
   return {
     ok: true, mapIds: [builtId], ...(entrance ? { entrance: { mapId: builtId, ...entrance } } : {}),
-    summary: `${spec.name}: ${leftOut ? `laid ${sentPieces - dropped.length} of your ${sentPieces} pieces — left out (each with its reason in warnings): ${leftOut}; bare floor ${barePct ?? "?"}%. The rest is laid as written — ` : swaps.length ? `laid your layout with ${swaps.length} id${swaps.length === 1 ? "" : "s"} swapped for this chipset's nearest (listed in warnings) — ` : fixes ? `laid your layout with ${fixes} fix${fixes === 1 ? "" : "es"} (each «fixed —» / «left out —» line in warnings) — ` : "laid your layout exactly — "}${regions.length} region${regions.length === 1 ? "" : "s"} (${regions.map((q) => q.id).join(", ")}), ${decl.objects.length} pieces, landmark ${decl.landmark?.id ?? "none"}, map ${map.width}×${map.height} (${builtId}). Reachable floor ${String(data.reachable ?? "?")} cells.`,
+    summary: `${spec.name}: ${leftOut ? `laid ${sentPieces - dropped.length} of your ${sentPieces} pieces — left out (each with its reason in warnings): ${leftOut}; bare floor ${barePct ?? "?"}%. The rest is laid as written — ` : swaps.length ? `laid your layout with ${swaps.length} id${swaps.length === 1 ? "" : "s"} swapped for this chipset's nearest (listed in warnings) — ` : fixes ? `laid your layout with ${fixes} fix${fixes === 1 ? "" : "es"} (each «fixed —» / «left out —» line in warnings) — ` : "laid your layout exactly — "}${regions.length} region${regions.length === 1 ? "" : "s"} (${regions.map((q) => q.id).join(", ")}), ${decl.objects.length} pieces, landmark ${decl.landmark?.id ?? "none"}, map ${map.width}×${map.height} (${builtId}), bare floor ${barePct ?? "?"}%. Reachable floor ${String(data.reachable ?? "?")} cells.${sparseNote}`,
     warnings, missingArt: [], calls: run.calls,
     state: { tilesetId, mapId: builtId, args: clean({ ...args, mapId: builtId, replace: true }), placed: [] },
   };

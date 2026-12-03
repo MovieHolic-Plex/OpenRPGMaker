@@ -230,6 +230,17 @@ async function finishEditorBoot(startedAt: number): Promise<void> {
       // 시작 화면을 거친 사용자는 첫 방문 브리핑을 이미 본 셈이다 — 다음 부팅에도 띄우지 않는다.
       setEditorWelcomeDismissed(true);
       if (startHandoff.intent.referenceImages?.length) setPendingAiBootReferenceImages(startHandoff.intent.referenceImages);
+      if (startHandoff.intent.heroPhoto) {
+        const label = startHandoff.intent.heroPhotoName?.trim() || "주인공";
+        if (!store.getCurrent().database.actors[0]?.appearanceId) {
+          store.update((draft) => {
+            const id = `appearance_${Date.now().toString(36)}`;
+            (draft.database.characterAppearances ??= []).push({ id, name: label, description: `${label} (사진 기반 주인공)` });
+            const hero = draft.database.actors[0];
+            if (hero) hero.appearanceId = id;
+          }, { scope: "project", label: "사진 기반 주인공 외형 등록", origin: "system" });
+        }
+      }
       if (startHandoff.intent.gameDesignBrief) {
         // 프리셋 장르는 셸이 뜬 뒤 인터뷰로 간다(아래). 코치마크가 인터뷰 위에 뜨지 않게 지금 표시한다.
         markWelcomeIntentAppliedThisBoot();

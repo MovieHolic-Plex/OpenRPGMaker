@@ -7,7 +7,6 @@ import { retainActivityTrace } from "@/ai/activityTraceArchive";
 import { buildFlowEvent, CLIENT_FLOW_EVENT_PREFIX } from "@/ai/v2/turn/flowLog";
 import { createPiPublication } from "./aiPiPublication";
 import { createAssistantViewNavigation } from "@/editor/assistantViewNavigation";
-import { createAiFollowCamera, followsByDefault } from "@/editor/aiFollowCamera";
 import { defaultYieldToUi, isUiInBackground } from "@/ai/yieldToUi";
 import { prepareProjectInterviewBootAssets } from "../projectInterviewBootPreparation";
 import { isLiveApplyMode, normalizePiApplyMode } from "@/ai/piAgent/applyMode";
@@ -108,6 +107,50 @@ function unreachableWorkIssues(base: Project, after: Project): string[] {
   if (orphans.length === 0) return [];
   const names = orphans.slice(0, 3).map((map) => `'${map.name}'`).join(", ");
   return [`시작 맵에서 문으로 갈 수 없는 맵 ${orphans.length}개: ${names}${orphans.length > 3 ? " 외" : ""} — 이어 주지 않으면 거기 만든 것이 플레이에 나오지 않아요.`];
+}
+
+/**
+ * 리드 오케스트레이터(읽기 전용)는 현재 맵이 참조하지 않는 미사용 타일셋(약 50개·70MB)을
+ * 읽지 않는다. 참조 중인 타일셋만 추려 보내면 첫 전송 시 50여 개 타일셋 직렬화·해시·GC 를
+ * 건너뛰어 전송 지연과 힙 급증을 크게 줄인다(실제 시공 워커는 전체 base 를 받는다).
+ */
+function projectForLeadOrchestrator(base: Project): Project {
+  const dict = base.tilesets as unknown as Record<string, unknown>;
+  const keys = Object.keys(dict);
+  if (keys.length <= 2) return base;
+  const referenced = new Set<string>();
+  for (const map of Object.values(base.maps)) {
+    if (map?.tilesetId) referenced.add(map.tilesetId);
+  }
+  const trimmed: Record<string, unknown> = {};
+  let skipped = false;
+  for (const id of keys) {
+    if (!referenced.has(id)) {
+      skipped = true;
+      continue;
+    }
+    trimmed[id] = dict[id];
+  }
+  return skipped ? { ...base, tilesets: trimmed as unknown as Project["tilesets"] } : base;
+}
+
+/**
+ * 리드 요청에서 생략했던 미참조 타일셋만 원본 `base` 에서 되붙여 읽기 전용 변경 검사가
+ * 거짓 변경으로 실패하지 않게 한다. 실제로 전송한 타일셋에 변화가 있었다면 그대로 보존해 검사한다.
+ */
+function restoreLeadOmittedTilesets(base: Project, sent: Project, doneProject: Project): Project {
+  if (sent === base) return doneProject;
+  const sentTilesets = sent.tilesets as unknown as Record<string, unknown>;
+  const baseTilesets = base.tilesets as unknown as Record<string, unknown>;
+  const doneTilesets = doneProject.tilesets as unknown as Record<string, unknown>;
+  let restored: Record<string, unknown> | null = null;
+  for (const id of Object.keys(baseTilesets)) {
+    if (Object.prototype.hasOwnProperty.call(sentTilesets, id)) continue;
+    if (Object.prototype.hasOwnProperty.call(doneTilesets, id)) continue;
+    restored ??= { ...doneTilesets };
+    restored[id] = baseTilesets[id];
+  }
+  return restored ? { ...doneProject, tilesets: restored as unknown as Project["tilesets"] } : doneProject;
 }
 
 export const PI_COMMAND_PREFIX = "/pi";
@@ -413,10 +456,8 @@ async function runOwnedPiCommand(
   projectKey: string,
 ): Promise<boolean> {
   const humanEdits = createAssistantHumanEdits();
-  const follow = createAiFollowCamera({ baseProject: store.getCurrent(), following: followsByDefault(command.mode), ...(surface.background ? { background: true } : {}) });
-  const followed: PiCommandSurface = { ...surface, onEvent: (event) => { follow.observe(event); surface.onEvent?.(event); } };
-  try { return await runPiCommandProtected(command, followed, options, humanEdits, projectKey); }
-  finally { follow.dispose(); humanEdits.dispose(); }
+  try { return await runPiCommandProtected(command, surface, options, humanEdits, projectKey); }
+  finally { humanEdits.dispose(); }
 }
 
 async function runPiCommandProtected(command: ParsedPiCommand, surface: PiCommandSurface, options: PiRunOptions, humanEdits: AssistantHumanEdits, projectKey: string): Promise<boolean> {
@@ -455,14 +496,17 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   // 그 항목들은 제자리에서 고치지 않는 공유 항목이라 하나씩 양보하며 미리 요약해 믿어 둔다 — 그러면 아래 동기 요약은 맵·DB 만 센다.
   // 왜(2026-11-30 실측, 91MB 프로젝트): 첫 전송 직후 이 요약 하나가 메인 스레드를 약 1.5s 세웠다(조수에게 지시하면 에디터가 멈춤).
   // 중단돼도 끝까지 미리 한다(양보하며) — 여기서 멈추면 아래 동기 요약이 남은 항목을 한 덩어리로 다시 센다. 중단 결과는 아래 실행 경로가 낸다.
+  const readOnly = options.readOnly === true || options.planOnly === true;
   const primedIdentity = store.getProjectIdentity().id;
-  // 미리 하는 사이 항목이 늘었으면(큰 업로드 등) 새 문서로 한 번 더 — 믿은 항목은 그대로 지나 싸다. 몇 번이면 충분하다.
-  for (let round = 0; round < 3; round += 1) {
-    const primed = store.getCurrent();
-    // 구운 번들 요약을 먼저 심어 미수정 번들 타일셋 49개의 노드 62만 개 NodeMemo(~260MB) 할당과 장시간 GC 를 피한다.
-    await seedBundledTilesetDigestsSliced(primed.tilesets as unknown as Readonly<Record<string, unknown>>, yieldToTask);
-    await primeSharedEntryDigests(primed, yieldToTask);
-    if (store.getCurrent() === primed) break;
+  if (!readOnly) {
+    // 미리 하는 사이 항목이 늘었으면(큰 업로드 등) 새 문서로 한 번 더 — 믿은 항목은 그대로 지나 싸다. 몇 번이면 충분하다.
+    for (let round = 0; round < 3; round += 1) {
+      const primed = store.getCurrent();
+      // 구운 번들 요약을 먼저 심어 미수정 번들 타일셋 49개의 노드 62만 개 NodeMemo(~260MB) 할당과 장시간 GC 를 피한다.
+      await seedBundledTilesetDigestsSliced(primed.tilesets as unknown as Readonly<Record<string, unknown>>, yieldToTask);
+      await primeSharedEntryDigests(primed, yieldToTask);
+      if (store.getCurrent() === primed) break;
+    }
   }
   // 미리 하기는 큰 프로젝트에서 수 초 양보한다 — 그 사이 다른 프로젝트를 열었으면 이 실행의 기준을 새 프로젝트로 잡지 않는다.
   // 런타임 정체성 id 로 본다(실행 키는 저장소 준비 전후로 모양이 바뀐다 — 같은 프로젝트를 «바뀜» 으로 보면 안 된다).
@@ -471,7 +515,16 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
     return false;
   }
   const base = store.getCurrent();
-  const { base: proposalBase, baseline } = captureApplyAuthority(base);
+  if (command.scopedByUser && command.mapIds.length > 0) {
+    const missingMapId = command.mapIds.find((id) => !base.maps[id]);
+    if (missingMapId) {
+      const reason = `대상 맵('${missingMapId}')을 찾을 수 없어 작업을 시작할 수 없습니다.`;
+      surface.setStatus("작업 실패");
+      surface.appendBubble("system", reason);
+      return false;
+    }
+  }
+  const initialAuthority = readOnly ? undefined : captureApplyAuthority(base);
   const config = loadAiConfig();
   const applyMode = normalizePiApplyMode(config.piApply);
   const lockRegion = command.mode !== "team" && command.region ? command.region : null;
@@ -480,6 +533,7 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
     humanEdits,
     lockRegion,
     turnStartMapIds,
+    ...(initialAuthority ? { initialAuthority } : { lazyAuthority: true }),
     beforeApply: (before, next) => ghost.present(before, next, surface.signal),
     afterApply: project => ghost.accept(project),
   });
@@ -519,7 +573,6 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   const effective = options.planOnly || (command.mode === "team" && !options.readOnly)
     ? { provider: brain.providerId!, model: brain.model } : deep;
   const provider = effective.provider;
-  const readOnly = options.readOnly === true || options.planOnly === true;
   // 조회 턴에 팀을 켜면 시공 팀원이 아무것도 못 하는 채로 예산만 태운다 — 읽기 전용은 언제나 단독이다.
   const team = command.mode === "team" && !readOnly;
   // 팀을 요청했는데 단독으로 내린 경우는 말한다 — 보드 배지 한 글자만 바뀌어서 「팀이 고장났다」로 읽혔다.
@@ -682,7 +735,8 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   const board = createTeamBoard(boardState, { externalReview: Boolean(surface.appendReviewPrompt) });
   const background = surface.background === true;
   if (!background) setTeamReviewActions(null);
-  surface.appendCard(board.root);
+  // 리드 오케스트레이터 턴은 읽기·위임 전용이므로 대화창에 팀 보드·활동 카드를 겹쳐 쌓지 않는다.
+  if (!options.leadOrchestrator) surface.appendCard(board.root);
   const sync = (): void => {
     if (boardState.trace) {
       const nextTrace = activityPhase(boardState.trace, boardState.phase, Date.now(), teamBoardFailureReason(boardState));
@@ -760,11 +814,17 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
   });
   /** 성공한 도구 이름(쓰기 도구만 골라 끊긴 실행의 보고에 쓴다, G43). */
   const succeededTools: string[] = [];
+  /** v2 직행 쓰기 턴이 실질 도구 호출·프로젝트 변경 없이 종료됐다(완료로 오인하지 않는다). */
+  let directNoActionReason: string | null = null;
   let userImagesDroppedShown = false;
   const showConstructionEvent = (event: PiAgentEvent): void => {
     surface.onEvent?.(event);
     let nested = event;
     while (nested.type === "agent_event") nested = nested.event;
+    if (nested.type === "execution_status" && nested.name === "v2.todo.final" && nested.ok === false
+      && (nested.data as { directNoAction?: unknown } | undefined)?.directNoAction === true) {
+      directNoActionReason = "요청한 작업을 실행하지 않고 종료했습니다(실행된 도구·변경 없음).";
+    }
     if (nested.type === "execution_status" && nested.name === USER_IMAGES_DROPPED_STATUS && !userImagesDroppedShown) {
       userImagesDroppedShown = true;
       surface.appendBubble("system", nested.summary);
@@ -880,7 +940,7 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
     if (turns > 0 || tokens > 0) surface.onSpend?.({ turns, tokens, ...(costUsd !== undefined ? { costUsd } : {}), ...(billing ? { billing } : {}) });
     // 로컬 CLI 엔진은 차례마다 쓴 양을 한 줄로 남긴다(D8) — 구독이면 청구가 아니라 한도 사용이다.
     const line = formatLocalCliCost({ ...(billing ? { billing } : {}), ...(costUsd !== undefined ? { costUsd } : {}), usage: { input: tokens, output: 0, cacheRead: 0, cacheWrite: 0 } });
-    if (line) surface.appendProcess?.(`이번 차례 · ${line}`);
+    if (line && !options.leadOrchestrator) surface.appendProcess?.(`이번 차례 · ${line}`);
   };
   const regionPart = lockRegion ? { region: lockRegion } : {};
   const userImagesPart = options.userImages?.length ? { userImages: options.userImages } : {};
@@ -943,11 +1003,12 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
         executionTask = withUltrabrainPlan(modelTask, plan);
       }
     }
+    const execProject = options.leadOrchestrator ? projectForLeadOrchestrator(base) : base;
     results = await stage("exec", () => settleMapRuns(groups.map((mapIds, index) => runPiAgentViaCompanion(
       { ...buildPiRunRequest({
         team, planOnly: options.planOnly, readOnly, applyMode,
         brain, deep, writer: modelForRole(config, "writer"),
-        modelTask, executionTask, mapIds, ...regionPart, ...here, project: base, projectKey,
+        modelTask, executionTask, mapIds, ...regionPart, ...here, project: execProject, projectKey,
         scopedByUser: command.scopedByUser === true, mapBundleMerge: mergedFromBundles,
         ...(options.maxTurns === undefined ? {} : { maxTurns: options.maxTurns }),
         ...(options.toolDomains ? { toolDomains: options.toolDomains } : {}),
@@ -957,7 +1018,7 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
         ...(options.thinkingLevel ? { callerThinkingLevel: options.thinkingLevel } : {}),
         ...(options.polish ? { polish: options.polish } : {}),
         sessionKey,
-      }), ...userImagesPart, ...sessionPart, ...(options.leadOrchestrator ? { leadOrchestrator: true, ...(options.leadWorkers ? { leadWorkers: options.leadWorkers } : {}), ...(options.leadSelection ? { leadSelection: options.leadSelection } : {}) } : {}), ...(options.independentMapIds?.length ? { independentMapIds: options.independentMapIds } : {}), ...(options.resume && groups.length === 1 ? { resume: options.resume } : {}), ...(config.dialoguePolishAfterBuild === false ? { dialoguePolish: false } : {}), ...(options.assistantVersion ? { assistantVersion: options.assistantVersion } : {}), ...(options.timeoutMs ? { timeoutMs: options.timeoutMs } : {}) },
+      }), ...userImagesPart, ...sessionPart, ...(options.leadOrchestrator ? { leadOrchestrator: true, ...(options.leadWorkers ? { leadWorkers: options.leadWorkers } : {}), ...(options.leadSelection ? { leadSelection: options.leadSelection } : {}) } : {}), ...(options.independentMapIds?.length ? { independentMapIds: options.independentMapIds } : {}), ...(!readOnly && options.resume && groups.length === 1 ? { resume: options.resume } : {}), ...(config.dialoguePolishAfterBuild === false ? { dialoguePolish: false } : {}), ...(options.assistantVersion ? { assistantVersion: options.assistantVersion } : {}), ...(options.timeoutMs ? { timeoutMs: options.timeoutMs } : {}) },
       { signal: surface.signal, returnIncompleteResult: command.goalMode === true, onEvent: wrap(mapIds, index),
         onCheckpoint: readOnly || applyMode === "review" ? undefined : async checkpoint => stage("checkpoint", async () => {
           // 이 체크포인트를 낳은 도구의 실제 시공 단계 — 적용 직후 맵 위에서 그 순서대로 다시 튼다(agentConstructionReveal).
@@ -990,6 +1051,12 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
         }),
       },
     ))));
+    if (options.leadOrchestrator && execProject !== base) {
+      results = results.map((done) => ({
+        ...done,
+        project: restoreLeadOmittedTilesets(base, execProject, done.project),
+      }));
+    }
     spendStats.push(...results.map((done) => done.stats));
     reportSpend();
   } catch (error) {
@@ -1141,9 +1208,10 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
     }
   }
   let changed = summarizeChanges(base, merged.project);
-  let changedKeys = changedProjectKeys(base, merged.project);
+  // assistantTodo 는 조수 실행기 내부 장부다 — 이것만 바뀐 무-편집 턴을 실제 프로젝트 변경 적용으로 오인하지 않는다.
+  let changedKeys = changedProjectKeys(base, merged.project).filter((key) => key !== "assistantTodo");
   changedCount = changedKeys.length;
-  unpublishedChanges = changedProjectKeys(publication.project, merged.project).length > 0;
+  unpublishedChanges = changedProjectKeys(publication.project, merged.project).filter((key) => key !== "assistantTodo").length > 0;
   // 에이전트가 한 일이 **전부** 범위 밖이라 버려진 턴. 이건 「바뀐 것이 없다」가 아니라 실패다.
   //
   // 2026-09-17 실측: 「회복약 아이템 하나 만들어줘」에 대해 ① 계획이 "DB 변경은 병합 때 빠질 수
@@ -1165,11 +1233,19 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
     const spillList = spilledKeys.map((key) => `\`${key}\``).join(", ");
     const spillReason = `요청한 변경이 이번 실행의 범위(${scopeText}) 밖이라 적용되지 않았습니다 — 버린 것: ${spillList}.`
       + " 에이전트의 답과 달리 프로젝트는 그대로입니다.";
+    const noActionFailed = Boolean(directNoActionReason) && !readOnly && !options.planOnly && !undoneSteps && !droppedEverything;
     // 「적용됨」은 커밋된 실행에만 쓴다 — 계획 턴과 답(질문) 턴은 바뀌지 않는 것이 정상이고,
     // "바뀐 것이 없다" 로 끝내면 성공한 질문이 실패로 읽힌다(2026-09-12 실측).
     ghost.dispose();
-    boardState = droppedEverything || streamErrors.length > 0
-      ? markTeamBoardFailed(boardState, droppedEverything ? spillReason : boardFailureReason(provider, streamErrors[0]!))
+    boardState = droppedEverything || streamErrors.length > 0 || noActionFailed
+      ? markTeamBoardFailed(
+        boardState,
+        droppedEverything
+          ? spillReason
+          : streamErrors.length > 0
+            ? boardFailureReason(provider, streamErrors[0]!)
+            : directNoActionReason!,
+      )
       : markTeamBoardDone(
         boardState,
         undoneSteps ? "직전 변경을 되돌렸습니다." : options.planOnly ? "계획만 세웠습니다." : answer ? "답변했습니다 — 프로젝트는 그대로입니다." : "바뀐 것이 없습니다.",
@@ -1177,7 +1253,11 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
     const failed = boardState.phase === "실패";
     const failureReason = failed ? teamBoardFailureReason(boardState) || "작업을 끝내지 못했어요." : undefined;
     const caption = failed
-      ? droppedEverything ? spillReason : "작업을 끝내지 못했어요. 프로젝트는 바꾸지 않았어요."
+      ? droppedEverything
+        ? spillReason
+        : noActionFailed
+          ? "요청한 작업을 실행하지 못했어요. 프로젝트는 바꾸지 않았어요."
+          : "작업을 끝내지 못했어요. 프로젝트는 바꾸지 않았어요."
       : undoneSteps ? "직전 변경을 되돌렸어요."
       : options.planOnly
         ? "계획만 세웠습니다. 실행하려면 같은 지시를 다시 보내세요."
@@ -1450,8 +1530,8 @@ async function runPiCommandProtected(command: ParsedPiCommand, surface: PiComman
     // 사람이 삭제 확인 모달을 보는 시간도 이제 들어가지 않는다 — 알아야 하는 값은 적용 자체의 벽시계다.
     const appliedResult = alreadyPublished ? { ok: true as const } : await stage("apply", () => applyProposedProject(merged.project, {
     humanEdits,
-    base: publication.count ? publication.authority : proposalBase,
-    baseline: publication.count ? publication.baseline : baseline,
+    base: publication.authority,
+    baseline: publication.baseline,
     source: "agent",
     agentName: `pi${team ? "-team" : ""}:${provider}/${config.model}`,
     summary: `Pi ${team ? "팀" : "에이전트"}: ${command.task.slice(0, 80)}`,

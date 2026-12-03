@@ -33,7 +33,8 @@ export function applyModernSetupDefaults(project: Project, task: string, freshSt
   // 연애 기본값이 장르 잠금을 켜며 기본 주인공을 현대 기본 칩(남성)으로 바꾸기 전에 손대지 않은 주인공인지 확인한다.
   const pristineHero = isPristineHero(hero);
   if (gameStart(turn, freshStart) && turn?.genre === "romance" && !project.system.genreLock) {
-    applied.push(...applyRomanceDefaults(project, { force: true }).map((name) => `연애 기본값 ${name}`));
+    // 고정 주인공 이름(한결)·타이틀 부제 자동 주입 배제(2026-12-02) — 기계적 시스템 기본값만 깐다.
+    applied.push(...applyRomanceDefaults(project, { force: true, skipCannedCopy: true }).map((name) => `연애 기본값 ${name}`));
   }
   // 주인공 모습을 선언했으면(여자 주인공 등) 그 모습으로 — 연애 잠금·현대 기본 칩(남성)보다 먼저.
   const declaredLook = turn?.hero && pristineHero ? redressStoryHero(project, turn, { allowOverride: true }) : undefined;

@@ -27,12 +27,11 @@
 | `object-gate` | 공용 오브젝트 게이트 (3/4 시점 + 버들항 화풍) | 장르 무관 | `harness-data/object-gate/seed.json` | `openwiki/harnesses/object-gate.md` |
 | `interview-scene-bank` | 인터뷰 선택 배경 | 장르 무관 | `harness-data/interview-scene-bank/seed.json` | `openwiki/harnesses/interview-scene-bank.md` |
 | `battle-trainer-sprites` | 전투 트레이너 스프라이트 (생성형 → 도트화) | 장르 무관 | `harness-data/battle-trainer-sprites/seed.json` | `openwiki/harnesses/battle-trainer-sprites.md` |
-| `building-kit` | 테마 건물 부품 조립 (버들항 계열 oprn-atlas) | 장르 무관 | `harness-data/building-kit/fantasy-kingdom/seed.json` | `openwiki/harnesses/building-kit.md` |
+| `building-gen` (별칭: `building-kit`) | 통합 조립형 3/4 건축 부품·다중 시공·번들 굽기 하네스 (building-gen / 별칭 building-kit) | 장르 무관 | `harness-data/building-gen/seed.json` | `openwiki/harnesses/building-gen.md` |
 | `cast-portrait` | 캐스트 대사 흉상 (기존 캐스트와 같은 규격) | 장르 무관 | `harness-data/cast-portrait/seed.json` | `openwiki/harnesses/cast-portrait.md` |
 | `battle-backdrop` | 측면 전투 배경 (맵 캡처 → 생성형 → 도트화) | 장르 무관 | `harness-data/battle-backdrop/seed.json` | `openwiki/harnesses/battle-backdrop.md` |
 | `interactive-props` | 상호작용 오브젝트 멀티프레임 PNG (100종) | 장르 무관 | `harness-data/interactive-props/seed.json` | `openwiki/harnesses/interactive-props.md` |
 | `object-gen-v2` | Carbon Medium 1-Pass 3/4 오브젝트 대량 제작 (서브레포) | 장르 무관 | `harness-data/object-gen-v2/seed.json` | `openwiki/harnesses/object-gen-v2.md` |
-| `building-gen` | 조립형 3/4 중·대형(L·XL) 건축 부품 타일셋 & 다중 시공 하네스 (서브레포) | 장르 무관 | `harness-data/building-gen/seed.json` | `openwiki/harnesses/building-gen.md` |
 
 ## monster-collect-species — 몬스터 수집 종 스프라이트
 
@@ -508,35 +507,30 @@ GPT 6.1 sol high가 정지·걷기 12프레임을 전부 직접 저작하고 사
 
 **들어오는 길:** CLI 있음 · 에디터 화면 아직 없음 · 조수 도구 아직 없음
 
-## building-kit — 테마 건물 부품 조립 (버들항 계열 oprn-atlas)
+## building-gen — 통합 조립형 3/4 건축 부품·다중 시공·번들 굽기 하네스 (building-gen / 별칭 building-kit) · 별칭: `building-kit`
 
-버들항(beodeul_city)과 같은 계열 oprn-atlas 의 16px 3/4 탑뷰 건물을 테마 넷(중세 판타지 왕국·사막 오아시스·설원 북방·버들항 귀족 구역)에 부품 조립으로 만든다. 테마마다 잠긴 팔레트(공유 램프는 버들항 실화소에서 뽑고, 테마 램프는 버들항 출처 또는 밝기 범위 안의 손 램프) → 줄(line) 셋의 화풍 판 style-r1(부품 최소 세트 + 조립 건물 둘) → 기계 관문(P 팔레트·Z 크기·Q 불투명·F 윗면 띠·S 반복 이음·J 세트 이음·Y 줄 재료·G 바닥 닿음 + 조립 A1~A11, WARN OUTLINE·CONTRAST·T·L·N) → 독립 Opus 검수(숨긴 함정 통과 시 회차 무효, 유효 3회 다수결) → 사람이 시트에서 (항목, 줄)마다 pick/reject(그림 해시에 묶임) → 사람이 고른 부품으로 조립한 건물만 object-gate 3/4 영수증(kind structure) → village 로 그 줄의 건물을 길·마당·광장이 있는 마을에 놓는다. 관문 통과는 합격이 아니다. 번들 굽기·타일셋 배선·참고문서는 사람이 고른 뒤의 별도 작업이다.
+18개 월드 잠금 팔레트 소형 건축 부품(P1~P10: 무먹테·16px/사선 이음·박공 골 ^·2층고 대형 포털·개방 통로·3/4 투영·접지 기단·윗구멍 굴뚝·통기둥)과 8대 시공 토폴로지(중정·스카이브리지·비대칭탑·돌출포치·테라스·캐노피·아케이드·회랑, C1~C6 계단 오버바이트 연속성) 조립 엔진(harness/building-gen/) 및 기존 building-kit Archetype×Kit 조합기(parts·combine·vqa)를 단일 진입점으로 통합하고, Track 1(oprn-store-pack/1)과 Track 2(번들 칩셋 시트 굽기 + 미참조 구형 건물 퇴역)를 구동한다.
 
 **이럴 때 쓴다:**
-- 버들항 계열 테마 건물(중세 판타지 왕국·사막 오아시스·설원 북방·버들항 귀족 구역)의 지붕·벽 칸·창·문·기단·층 띠·굴뚝·탑·현관 부품 후보를 새로 그리거나 다시 낼 때
-- 같은 테마 건물을 부품 교체로 크기·용도 변형(작은 집·긴 집·여관·대장장이·길드·교회·성문탑)으로 늘릴 때
-- 테마 건물 후보를 사람이 시트에서 줄마다 고르게 하거나, 고른 부품으로 조립한 건물이 지금 그림과 맞는지 확인할 때
-- 새 건물 그림을 번들·공용 DB·스토어에 넣기 전 3/4 관문(object-gate kind structure) 영수증을 확인할 때 — 부품은 조립 건물 영수증으로 덮인다
-- 기존 버들항 건물 원본의 국소 보정에는 쓰지 않는다 — beodeul-architecture / beodeul-building-review
-- 테마 건물을 마을 단위로 놓아 접지·길·문 방향·건물끼리 어울림을 볼 때
+- 다양한 스타일·월드의 중·대형(M·L·XL) 고품질 건물을 조립형 건축 부품 타일셋과 다중 시공 토폴로지로 제작·검증·번들 굽기(`bake`) 및 구형 건물 퇴역을 수행할 때
+- 버들항 계열 4대 바이옴 부품(`parts`) 및 Archetype×Kit 자동 조합(`combine`·`vqa`, 레거시 별칭 `building-kit`)을 실행할 때
+- 조립 부품과 다중 토폴로지 복합 건물을 16×16 타일 해시 중복 제거 방식으로 `oprn-store-pack/1` 번들(`pack`) 또는 검수 시트(`sheet`)로 컴파일할 때
 
-**단계** (`npm run harness -- building-kit <단계>`):
-- `palette` — 팔레트 뽑기: 테마 팔레트를 다시 뽑는다 — 공유 램프(잔디·포석·기단 돌·나무·쇠)는 버들항 실제 화소에서, 테마 램프는 seed 출처(버들항 칸·조각) 또는 손 램프(단마다 버들항 같은 단 밝기 ±0.04 안). --check 는 비교만.
-- `validate` — 시드 점검: 테마 넷 seed(규칙·줄·부품 세트 pieces/joins·조립 레시피·판 모듈 후보 키·팔레트 최신·Actor1·기준 그림)를 점검한다. 판 모듈이 아직 없으면 「그리기 전」으로 보고한다.
-- `list` — 항목 목록: 테마·줄별 부품 세트와 조립 레시피. 줄마다 ★ = 사람이 고른 것(현재 그림과 해시가 맞을 때), - = 그 줄에서 뺀 항목.
-- `draw` — 후보 그리기: 판 모듈 후보를 그려 qa-runs/harnesses/building-kit/<테마>/<판>/ 에 1배·4배·부품 PNG 와 manifest.json(해시)을 쓴다. --agent 는 (줄, 후보)마다 새 그리기 프로세스(기본 claude-opus-5-5 · effort high, BUILDING_KIT_DRAWER_MODEL/EFFORT 로만 바꾼다)를 띄운다. requireGableFront 판은 샌드박스 refs/ 에 회색 투영 안내도가 들어간다.
-- `dry` — 후보 한 장 미리보기: 후보 하나를 그려 관문과 조립 결과를 그대로 보여 준다 — 그리기 에이전트가 스스로 고칠 때 쓰는 입구.
-- `gate` — 기계 관문: 부품마다 P 팔레트·Z 크기·Q 불투명·F 윗면 띠·S 반복 이음·J 세트 이음·G 바닥 닿음(Y 줄 재료), 같은 항목 후보끼리 R, WARN OUTLINE·CONTRAST·T·L·N. FAIL 이 있으면 검수·시트로 가지 않는다.
-- `assemble` — 조립: 조립 레시피대로 부품을 붙여 building.png·kit.json(칸 격자 lower/upper·walkGrid·door)을 만들고 조립 관문 A1~A15(문 하나·지붕/벽 틈 없음·지붕이 벽을 덮음·기단이 바닥에 닿음·맞닿은 조각 이음·지붕 비율 밴드·용마루 하한·같은 땅 행·탑 지붕 폭/재료·박공 정면 용마루 세로선과 왼쪽 밝은 사면·골이 뒤 지붕에 닿음·굴뚝이 지붕 위·requireGableFront 판은 박공 정면 질량 필수)을 건다. 질량 종류 ridge_side·gable_front·lean_to.
-- `finish` — 마감(손 디테일): 조립 관문을 모두 통과한 건물마다(--line, --building) 새 Opus 5.5 high 프로세스(BUILDING_KIT_FINISH_MODEL/EFFORT, 시간 BUILDING_KIT_FINISH_TIMEOUT 기본 5400s)가 팔레트 글자 격자 pixels.txt 를 finish_draw.py 의 명시 좌표·행 문자열로 고쳐 기와 낱장 변화·처마 밝은 선·회벽 점묘·막돌·창턱/꽃상자/유리 반짝임·아치 문/징·소품을 더한다. check.py (a) 윤곽 그대로 (b) 문 재질 (c) 팔레트만 (d) 처마 선 ±1px (e) 코드 AST(난수·식 채우기 금지) (f) 12% 이상 변화 (g) 16px 자기상관 감소. 하네스가 깨끗한 입력으로 finish_draw.py·check.py 를 다시 돌려 finished/<후보>.<건물>.png|.json 에 쓴다. 통과는 합격이 아니다 — review/sheet/village/pick --finished 로 마감 그림 해시에 묶인 같은 길을 간다.
-- `review` — 독립 검수: 관문을 통과한 조립 건물만. 버들항 기준 건물 + 섞인 후보 + 숨긴 함정(지붕/벽 틈·문 둘·평면 채우기·잡음·얇은 지붕 입면·색만 바꾼 원본, requireGableFront 판은 후보 자기 부품으로 만든 평평한 정면 입면 flat_elevation) 보드를 새 Opus 판정자에게 보인다. --finished 는 마감 그림(함정도 마감 그림에서 만든다)과 review-finished/ 영수증. 함정을 하나라도 통과시키면 그 회차 무효, 유효 3회 다수결, 영수증은 그림 해시+판정 원문 해시에 묶인다.
-- `sheet` — 고르기 시트: 검수 PASS 후보만 버들항 기준 건물·Actor1·1배/3배·조립 건물·거리 장면과 함께 ~/claude-viz/bk-<테마>-<판>.html 자체완결 시트로 쓴다(--show-failed 는 실패 사유와 함께 회색). --finished 는 마감 건물(바탕·마감 비교, 마감 해시)을 bk-<테마>-<판>-finished.html 에.
-- `pick` — 고르기(사람): 사람이 시트에서 고른 후보를 시트 때 해시(--sha 앞 8자리)와 현재 그림 해시로 대조해 ledger.json 에 (항목, 줄)마다 기록하고 picked/<줄>/<항목>.png 로 복사한다. 에이전트 대리 선택 경로는 없다. --finished 는 <건물> <후보> 로 마감 시트에 보인 마감 해시를 picked/<줄>/finished/<건물>.png 와 finishedPicks 에 기록한다.
-- `reject` — 버리기(사람): 사람이 버린 후보와 이유를 그림 해시와 함께 기록한다(다음 판의 「하지 말 것」).
-- `objgate` — 3/4 관문 영수증: 사람이 고른 부품으로 조립한 건물마다 object-gate require_pass(kind structure, context bundle)를 받는다. 부품은 조립 건물 영수증으로 덮인다. 영수증이 없으면 「3/4 관문 미통과」.
-- `village` — 마을 놓기: 그 줄의 조립 건물(검수 PASS 영수증이 지금 그림 해시와 맞는 것만, --all 은 전부)을 테마 팔레트 색만으로 그린 잔디(북방은 눈) 바닥·구불구불한 길·광장·우물·나무 위에 놓는다. 문은 길을 향하고 마당 1~2칸을 거쳐 길까지 걸어갈 수 있다(BFS 확인). 건물끼리 겹치지 않고 같은 --seed 면 같은 마을이 나온다. PNG 1배·2배와 ~/claude-viz/bk-village-<테마>-<판>-<줄>.html. --finished 는 마감 검수 PASS 마감 건물로 놓는다.
-- `projection` — 투영 안내도: 박공 정면 투영(앞 박공 → 북쪽으로 물러나는 세로 용마루 → 왼쪽 밝은·오른쪽 어두운 사면 → 뒤 꼭대기 ^, 그리고 ㄱ자 본채+날개+골+굴뚝)을 16px 칸 위 무채색 도형으로 그려 projection-*-1x/4x.png 로 쓴다. 사용자 참고 그림은 쓰지 않는다.
-- `status` — 현황: 테마별 판·관문·검수·시트·고른 것(현재 해시와 맞는지)·3/4 영수증 유무를 보여 준다.
+**단계** (`npm run harness -- building-gen <단계>`):
+- `status` — 통합 현황: 서브레포(harness/building-gen) 13종 팔레트·20개 키트(116동) 및 Archetype×Kit 조합기 현황을 함께 출력한다.
+- `topologies` — 시공 토폴로지·역할 목록: 8종 표준 시공 토폴로지와 모듈 부품 역할 규격을 출력한다.
+- `init-kit` — 키트 초기화: 새 조립 건축 키트 폴더(<dir>/kit.json, parts/, assembled/)를 생성한다.
+- `verify` — 부품·단지 기계 관문: 소형 부품 관문(P1~P10)과 단지 조립 관문(C1~C6: 체급·비상자·문접근·토폴로지·통기둥·계단 연속성)을 검사한다.
+- `assemble` — 다중 토폴로지 조립: kit.json 레시피대로 공유 부품을 16px 격자에 스탬핑해 복합 건물 PNG 와 보행 행렬을 생성한다.
+- `sheet` — 이중 검수판: 3× 부품 도감(parts-qa.png)과 2× 인월드 접지·인물 스케일 검수판(compounds-qa.png)을 생성한다.
+- `pack` — 중복 제거 스토어 팩 컴파일: Track 1: 동일 (16×16 화소, 통행성, 레이어) 칸을 단일 타일 ID 로 합쳐 oprn-store-pack/1 번들을 컴파일한다.
+- `bake` — 번들 시트 굽기 & 구형 퇴역: Track 1 + Track 2: 등록된 모든 조립 키트를 번들 칩셋·간판·다이제스트에 굽고(pin_diffs=0) 미참조 구형 건물을 공격적으로 퇴역시킨다.
+- `ledger` — 이력 원장 갱신: seed.json 등록 키트의 부품·조립 건물 해시 및 타일 절감률을 harness-data/building-gen/ledger.json 에 기록한다.
+- `parts` — 레거시 부품 저작·점검 (building-kit): 4대 바이옴 부품 카탈로그 조회·팔레트·시드·후보 그리기·관문을 실행한다.
+- `combine` — Archetype×Kit 조합기: 8대 건축 그룹 카탈로그·200+ 자동 레시피 생성·빌드·검증을 실행한다.
+- `vqa` — 시각 검수·선택·3/4 관문: Archetype×Kit 시트·마감·독립 Opus 검수·사람 선택·3/4 관문을 실행한다.
+- `test` — 자체 시험: harness/building-gen/tests 와 src/harnesses/building-gen/tests 파이썬 단위 시험을 모두 실행한다.
+- `sync` — 서브레포 동기화: harness/building-gen/ 와 개별 저장소 MovieHolic-Plex/building-gen 동기화 상태(status|export|import)를 확인한다.
 
 **들어오는 길:** CLI 있음 · 에디터 화면 아직 없음 · 조수 도구 아직 없음
 
@@ -622,35 +616,11 @@ GPT 6.1 sol high가 정지·걷기 12프레임을 전부 직접 저작하고 사
 - `status` — 현황: 서브레포(harness/object-gen-v2) 팔레트·앵커 레퍼런스·배치 목록·원격 동기화 상태를 출력한다.
 - `init-batch` — 배치 초기화: 새 배치 폴더(<dir>/pieces, spec.json)를 기본 잠금 팔레트(fable-city.json)와 함께 생성한다.
 - `verify` — 기계 관문: 1배율 PNG 들의 16px 배수 크기, 잠금 팔레트 위반(pv=0), 이진 알파(av=0), 순흑(#000000) 유무를 검사한다.
-- `verify-terrain` — 지형·액체 이음매 및 적대적 VQA 관문: 기본으로 64×64 공유 이음매(정확한 테두리 일치·래핑 경사도·b00 1:1 스케일)와 지면 저대비 OKLab 상한(--liquid 액체 모드에서는 두 저대비 상한 제외)을 검사하고, --require-vqa 지정 시 선택된 마스터·셀에 해시 결박된 Carbon 4 Medium 적대적 VQA 영수증을 검증한다.
+- `verify-terrain` — 지형·액체 이음매 및 적대적 VQA 관문: 기본으로 64×64 공유 이음매(정확한 테두리 일치·래핑 경사도·b00 1:1 스케일)와 지면 저대비 OKLab 상한을 검사하고, 인식된 멀티프레임 액체 시퀀스에 --liquid 또는 액체로 표시된 --manifest 항목(liquid: true 또는 frames > 1)이 함께 주어지면 완전한 프레임 목록 검증 뒤 루프 닫힘·호안(b00) 대 중심(b01..b15) 광류 동기화(flowD<=1) 시간축 관문을 실행하며(--liquid 시 두 지면 저대비 상한 제외), --require-vqa 지정 시 선택된 마스터·셀에 해시 결박된 Carbon 4 Medium 적대적 VQA 영수증을 검증한다.
 - `sheet` — 4배율 검수판: 4× 최근접 확대 라벨 검수 시트(qa-sheet-*.png)와 전/후 비교 HTML 갤러리를 생성한다.
 - `pack` — 스토어 팩 컴파일: 검증 통과한 조각과 spec.json 을 표준 oprn-store-pack/1 폴더(manifest.json + blobs/)로 컴파일한다.
 - `ledger` — 이력 원장 갱신: seed.json 에 등록된 모든 배치의 스프라이트 화소 해시·파일 해시·생성 스크립트·사양 설명(프롬프트)·팩 블롭 해시를 harness-data/object-gen-v2/ledger.json 에 기록한다.
 - `test` — 자체 시험: 서브레포(harness/object-gen-v2/tests) 파이썬 파이프라인 단위 시험을 실행한다.
 - `sync` — 서브레포 동기화: harness/object-gen-v2/ 와 개별 저장소 MovieHolic-Plex/object-gen-v2 의 바이트 동기화(status|export|import)를 실행한다.
-
-**들어오는 길:** CLI 있음 · 에디터 화면 아직 없음 · 조수 도구 아직 없음
-
-## building-gen — 조립형 3/4 중·대형(L·XL) 건축 부품 타일셋 & 다중 시공 하네스 (서브레포)
-
-모노레포 사본 harness/building-gen/ (동기화 npm run building-gen:sync)을 통해 16px 격자 소형 건축 부품(가로 지붕·박공 정면·골 ^ 이음·다층 벽·2층고 대형 문·구름다리·필로티·축대 계단·옥상 크라운)을 검증(P1~P6)하고, 8종 이질 시공 토폴로지(중정·스카이브리지·비대칭탑·돌출포치·테라스·캐노피 등, C1~C4)로 L·XL 복합 건물을 조립하며, 16×16 타일 해시 중복 제거 방식으로 oprn-store-pack/1 번들을 컴파일한다.
-
-**이럴 때 쓴다:**
-- 9×8 이상의 중·대형(L·XL) 건물·궁궐·성채·종합병원·학교·길드 본부를 평면 통짜 그림 없이 조립 가능한 부품 타일셋 기반으로 제작·시공할 때
-- 장르별 잠금 팔레트(pv=0)·무먹테 재질 명암(P2)·지붕 골(^) 물리 결합(P4)·2층고 대형 포털(P5)·구름다리/필로티 통로(P6) 기계 관문을 검증할 때
-- 조립 부품과 다중 토폴로지 L·XL 복합 건물을 타일 중복 없이 oprn-store-pack/1 로 패킹하거나 검수 시트(sheet)를 뽑을 때
-
-**단계** (`npm run harness -- building-gen <단계>`):
-- `status` — 현황: 서브레포(harness/building-gen) 팔레트·레퍼런스·등록된 조립 키트 및 토폴로지 현황을 출력한다.
-- `topologies` — 시공 토폴로지·역할 목록: 8종 표준 L·XL 시공 토폴로지와 24종 모듈 부품 역할 규격을 출력한다.
-- `init-kit` — 키트 초기화: 새 조립 건축 키트 폴더(<dir>/kit.json, parts/, assembled/)를 생성한다.
-- `verify` — 부품·단지 기계 관문: 소형 부품 관문(P1~P6: 팔레트·무먹테·이음매·골·대형문·통로)과 단지 관문(C1~C4: 체급·비상자·문접근·토폴로지 다양성)을 검사한다.
-- `assemble` — 다중 토폴로지 조립: kit.json 레시피대로 공유 부품을 16px 격자에 스탬핑해 L·XL 복합 건물 PNG 와 보행 행렬을 생성한다.
-- `sheet` — 이중 검수판: 3× 부품 도감(parts-qa.png)과 2× 인월드 접지·인물 스케일 검수판(compounds-qa.png)을 생성한다.
-- `pack` — 중복 제거 스토어 팩 컴파일: 동일 (16×16 화소, 통행성, 레이어) 칸을 단일 타일 ID 로 합쳐 oprn-store-pack/1 번들을 컴파일한다.
-- `bake` — 번들 시트 굽기 & 구형 퇴역: 등록된 모든 조립 키트를 번들 칩셋(Track 2)·스토어 팩(Track 1)·다국어 간판에 굽고 미참조 구형 건물을 공격적으로 퇴역시킨다.
-- `ledger` — 이력 원장 갱신: seed.json 등록 키트의 부품·조립 건물 해시 및 타일 절감률을 harness-data/building-gen/ledger.json 에 기록한다.
-- `test` — 자체 시험: harness/building-gen/tests 파이썬 단위 시험을 실행한다.
-- `sync` — 서브레포 동기화: harness/building-gen/ 와 개별 저장소 MovieHolic-Plex/building-gen 동기화 상태(status|export|import)를 확인한다.
 
 **들어오는 길:** CLI 있음 · 에디터 화면 아직 없음 · 조수 도구 아직 없음

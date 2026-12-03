@@ -77,6 +77,10 @@ export const TOOL_LABELS: Readonly<Record<string, ToolLabelEntry>> = {
   author_beodeul_dungeon: build("던전 짓기", "map"),
   lay_dungeon_layout: build("던전 배치 깔기", "map"),
   lay_village_layout: build("마을 배치 깔기", "map"),
+  lay_village_canvas: build("마을 도화지 깔기", "map"),
+  audit_terrain: inspect("지형 결함 검사", "shield"),
+  repair_terrain: build("지형 자동 복구", "map"),
+  polish_terrain: build("오토타일 다듬기", "grid"),
   build_from_plan: build("도면대로 짓기", "map"),
   assign_store_icons: build("아이콘 한꺼번에 붙이기", "box"),
   build_world: world("세계 짓기", "map"),
@@ -640,6 +644,11 @@ export const TOOL_LABELS: Readonly<Record<string, ToolLabelEntry>> = {
   read_team_messages: inspect("팀 메시지 읽기", "link"),
   wait_team_messages: inspect("팀 메시지 기다리기", "clock"),
   acknowledge_team_message: system("팀 메시지 반영 확인", "check"),
+  // ── 리드 오케스트레이터 ──
+  delegate_worker: system("워커에게 맡기기", "list"),
+  list_workers: inspect("워커 현황 보기", "list"),
+  inspect_worker: inspect("워커 상세 확인", "eye"),
+  cancel_worker: system("워커 중단하기", "gear"),
   // ── 플러그인(Phase 1~4) ──
   list_plugins: inspect("플러그인 목록 보기", "list"),
   upsert_plugin: system("플러그인 설치·수정", "spark"),
@@ -647,6 +656,11 @@ export const TOOL_LABELS: Readonly<Record<string, ToolLabelEntry>> = {
   remove_plugin: system("플러그인 제거", "gear"),
   dry_run_plugin: inspect("플러그인 검사·드라이런", "eye"),
   run_plugin_editor_action: system("플러그인 에디터 액션 실행", "spark"),
+  list_field_skill_catalog: inspect("현장 전술 카탈로그 보기"),
+  set_field_command_combat: system("현장 커맨드 전투 설정", "shield"),
+  upsert_field_skill: build("현장 전술 스킬 설정", "spark"),
+  configure_field_boss: people("거대 현장 보스 설정", "shield"),
+  author_field_command_scene: build("현장 커맨드 전투 장면 짓기", "shield"),
 };
 
 const READ_PREFIXES = ["get_", "show_", "find_", "list_", "query_", "check_", "lint_", "evaluate_", "explain_", "analyze_", "look_"] as const;

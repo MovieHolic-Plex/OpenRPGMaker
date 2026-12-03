@@ -6,6 +6,258 @@
 
 <!-- releases -->
 
+## 0.517.1 — 2026-12-02
+
+### 주요 변경
+
+- **ai** — prevent worker wait-refusal, assistantTodo spill crash, and no-op false pass (#5741) (`dcb392c`)
+
+### 수정
+
+- **ai** — prevent worker wait-refusal, assistantTodo spill crash, and no-op false pass (#5741) (`dcb392c`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **editor** — remove redundant game-wide row from map tree (#5740) (`5c34a80`)
+
+</details>
+
+## 0.517.0 — 2026-12-02
+
+### 주요 변경
+
+- **battle** — 심리스 현장 커맨드 전투, 100% 4방향 적·3×3 보스 칩셋, 『폭풍의 수문 요새』 데모 및 시작 화면 전투 선택기 (#5736) (`5420280`)
+
+### 기능
+
+- **battle** — 심리스 현장 커맨드 전투, 100% 4방향 적·3×3 보스 칩셋, 『폭풍의 수문 요새』 데모 및 시작 화면 전투 선택기 (#5736) (`5420280`)
+
+## 0.516.1 — 2026-12-02
+
+### 주요 변경
+
+- **editor** — eliminate tile/object click and heavy placement lag (#5738) (`6425b54`)
+
+### 성능
+
+- **editor** — eliminate tile/object click and heavy placement lag (#5738) (`6425b54`)
+
+## 0.516.0 — 2026-12-02
+
+### 주요 변경
+
+- **ai-v2** — add map screenshot VQA with overlap tiling and exclude auto-template crutches (#5735) (`a30be1f`)
+
+### 기능
+
+- **ai-v2** — add map screenshot VQA with overlap tiling and exclude auto-template crutches (#5735) (`a30be1f`)
+
+## 0.515.0 — 2026-12-02
+
+### 주요 변경
+
+- **ai-v2** — inject compact asset catalogs and direct ID selection across all domains (#5731) (`d77645f`)
+- **joseon,monsters** — add flat village canvas builder, OGv2 chipset, Joseon/Baram charsets & 9 5x4 battle sheets (#5730) (`66629c1`)
+
+### 기능
+
+- **ai-v2** — inject compact asset catalogs and direct ID selection across all domains (#5731) (`d77645f`)
+- **joseon,monsters** — add flat village canvas builder, OGv2 chipset, Joseon/Baram charsets & 9 5x4 battle sheets (#5730) (`66629c1`)
+
+## 0.514.0 — 2026-12-02
+
+### 주요 변경
+
+- **ai-terrain** — add deterministic terrain audit/repair engine and v2 assistant integration (#5729) (`467ab12`)
+
+### 기능
+
+- **ai-terrain** — add deterministic terrain audit/repair engine and v2 assistant integration (#5729) (`467ab12`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-ui** — simplify Lead Orchestration surface and remove redundant stream/work cards (#5732) (`bed9646`)
+
+</details>
+
+## 0.513.0 — 2026-12-02
+
+### 주요 변경
+
+- **ai,terrain** — de-hardcode v2 assistant, add ground shadows & multi-biome flat-grid hills (#5728) (`53d0526`)
+
+### 기능
+
+- **ai,terrain** — de-hardcode v2 assistant, add ground shadows & multi-biome flat-grid hills (#5728) (`53d0526`)
+
+## 0.512.0 — 2026-12-02
+
+### 주요 변경
+
+- **player** — add subtle 1-2px pixel micro-details per liquid surface kind (#5727) (`35f40dc`)
+
+### 기능
+
+- **player** — add subtle 1-2px pixel micro-details per liquid surface kind (#5727) (`35f40dc`)
+
+## 0.511.1 — 2026-12-02
+
+### 주요 변경
+
+- **beodeul,object-gen-v2** — synchronize 14 animated liquids & add temporal sequence VQA gate (#5723) (`f683958`)
+
+### 수정
+
+- **beodeul,object-gen-v2** — synchronize 14 animated liquids & add temporal sequence VQA gate (#5723) (`f683958`)
+
+## 0.511.0 — 2026-12-02
+
+### 주요 변경
+
+- **building-gen** — unify building harness, skill references, Archetype×Kit combinator, and pack compiler (building-kit alias) (#5724) (`36a078d`)
+- **ai,editor** — pass 4+ lag reduction (:has() recalcs, off-thread SHA-256, relief paging, DOM throttling) (#5719) (`d23f8cb`)
+
+### 기능
+
+- **building-gen** — unify building harness, skill references, Archetype×Kit combinator, and pack compiler (building-kit alias) (#5724) (`36a078d`)
+
+### 성능
+
+- **ai,editor** — pass 4+ lag reduction (:has() recalcs, off-thread SHA-256, relief paging, DOM throttling) (#5719) (`d23f8cb`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-ui** — remove redundant canvas overlays, restore map numeric AI badge, and streamline foreground Lead inline rows (#5722) (`c9ee5ac`)
+
+</details>
+
+## 0.510.1 — 2026-12-02
+
+### 주요 변경
+
+- **editor** — 드래그 선택 직후 프롬프트 즉시 포커스 및 캔버스 배율·경계 동기화 (#5720) (`c9d214a`)
+- **event-editor** — 전면 적대적 UI VQA 잘림·겹침·반응형·도구 팝오버·조건 모달 결함 수정 (#5718) (`5e1d182`)
+
+### 수정
+
+- **editor** — 드래그 선택 직후 프롬프트 즉시 포커스 및 캔버스 배율·경계 동기화 (#5720) (`c9d214a`)
+- **event-editor** — 전면 적대적 UI VQA 잘림·겹침·반응형·도구 팝오버·조건 모달 결함 수정 (#5718) (`5e1d182`)
+
+## 0.510.0 — 2026-12-02
+
+### 주요 변경
+
+- **assets,object-gen-v2** — full-catalog P0 audit overhaul — 380 Carbon Medium remakes across 23 tilesets & 422 legacy P0s retired (#5715) (`79ea0e2`)
+- **ai,editor** — cut AI assistant send latency, stream/team input stalls, and pan P95 (#5714) (`70139cd`)
+
+### 기능
+
+- **assets,object-gen-v2** — full-catalog P0 audit overhaul — 380 Carbon Medium remakes across 23 tilesets & 422 legacy P0s retired (#5715) (`79ea0e2`)
+
+### 성능
+
+- **ai,editor** — cut AI assistant send latency, stream/team input stalls, and pan P95 (#5714) (`70139cd`)
+
+## 0.509.0 — 2026-12-02
+
+### 주요 변경
+
+- **building-kit** — expand 71 architectural kit parts & 64-building assembler (64/64 Opus VQA) (#5717) (`4f32a1b`)
+- **beodeul** — strengthen solid 2-tone tree & bush shadows to match house/campfire lighting (#5716) (`2763b10`)
+
+### 기능
+
+- **building-kit** — expand 71 architectural kit parts & 64-building assembler (64/64 Opus VQA) (#5717) (`4f32a1b`)
+- **beodeul** — strengthen solid 2-tone tree & bush shadows to match house/campfire lighting (#5716) (`2763b10`)
+
+## 0.508.1 — 2026-12-02
+
+### 주요 변경
+
+- **forest** — 버들항 숲 남쪽 forestShade 점묘 얼룩·낙엽 잡티 제거 (#5713) (`88e740b`)
+
+### 수정
+
+- **forest** — 버들항 숲 남쪽 forestShade 점묘 얼룩·낙엽 잡티 제거 (#5713) (`88e740b`)
+
+## 0.508.0 — 2026-12-02
+
+### 주요 변경
+
+- **editor** — 드래그 선택 바 프롬프트 우선 + 미니 글리프 독(타이핑 시 자동 숨김) (#5712) (`37880fa`)
+
+### 기능
+
+- **editor** — 드래그 선택 바 프롬프트 우선 + 미니 글리프 독(타이핑 시 자동 숨김) (#5712) (`37880fa`)
+
+## 0.507.0 — 2026-12-02
+
+### 주요 변경
+
+- **start** — playable 16-bit tile-grounded first-run blades & combat impact overhaul (#5710) (`758a0f0`)
+- **test** — databaseSkillItemForms 가 지금 번들 전투 효과 그림을 쓴다 — 기준선에서 뺌 (#5185) (#5711) (`5b954bd`)
+
+### 기능
+
+- **start** — playable 16-bit tile-grounded first-run blades & combat impact overhaul (#5710) (`758a0f0`)
+
+### 수정
+
+- **test** — databaseSkillItemForms 가 지금 번들 전투 효과 그림을 쓴다 — 기준선에서 뺌 (#5185) (#5711) (`5b954bd`)
+
+## 0.506.0 — 2026-12-02
+
+### 주요 변경
+
+- **editor** — 현대 기물 편집기 도입 및 기물·이벤트 우클릭 메뉴 전면 개편 (#5705) (`61e70aa`)
+- **test** — structureKitFromSelection 저장 시험이 합본 마을 시작 프로젝트를 쓴다 — 기준선에서 뺌 (#5185) (#5709) (`ed0e612`)
+- **test** — eventActions 상점 시험이 교체할 첫 명령을 깐다 — 기준선에서 뺌 (#5185) (#5708) (`f9c4728`)
+
+### 기능
+
+- **editor** — 현대 기물 편집기 도입 및 기물·이벤트 우클릭 메뉴 전면 개편 (#5705) (`61e70aa`)
+
+### 수정
+
+- **test** — structureKitFromSelection 저장 시험이 합본 마을 시작 프로젝트를 쓴다 — 기준선에서 뺌 (#5185) (#5709) (`ed0e612`)
+- **test** — eventActions 상점 시험이 교체할 첫 명령을 깐다 — 기준선에서 뺌 (#5185) (#5708) (`f9c4728`)
+
+## 0.505.0 — 2026-12-01
+
+### 주요 변경
+
+- **doors,interior** — overhaul 85 doors, add 15 compact 1w + 50 special doors & hybrid door motion (#5706) (`44d9335`)
+
+### 기능
+
+- **doors,interior** — overhaul 85 doors, add 15 compact 1w + 50 special doors & hybrid door motion (#5706) (`44d9335`)
+
+## 0.504.0 — 2026-12-01
+
+### 주요 변경
+
+- **modern-city** — connect Korean driving academy floor tiles into a closed-loop circuit (#5703) (`2566783`)
+- **ai,editor,project** — prevent slime-only monster fallback and match field biomes (#5704) (`3874558`)
+- **test** — eventEditorLayoutHierarchy 를 지금 명령 열 머리·이름 줄 배치에 맞춘다 — 기준선에서 뺌 (#5185) (#5702) (`60d2433`)
+
+### 기능
+
+- **modern-city** — connect Korean driving academy floor tiles into a closed-loop circuit (#5703) (`2566783`)
+
+### 수정
+
+- **ai,editor,project** — prevent slime-only monster fallback and match field biomes (#5704) (`3874558`)
+- **test** — eventEditorLayoutHierarchy 를 지금 명령 열 머리·이름 줄 배치에 맞춘다 — 기준선에서 뺌 (#5185) (#5702) (`60d2433`)
+
 ## 0.503.0 — 2026-12-01
 
 ### 주요 변경

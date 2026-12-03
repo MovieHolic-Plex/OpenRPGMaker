@@ -19,7 +19,7 @@
 }
 
 /* ?쒖옉 ?붾㈃: ?곷떒 怨좎젙 + ?ㅽ겕濡?(?몃줈 以묒븰 湲덉?). */
-.ai-chat-log:has(.ai-start-screen) {
+.ai-chat-log:has(> .ai-start-screen) {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;

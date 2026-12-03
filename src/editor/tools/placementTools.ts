@@ -18,7 +18,10 @@ import { paletteTilePickerForTool, type PaletteTilePicker } from "./paletteToolA
 import { placementSoftPenalty } from "./placementScoring";
 import { resolvePlacementStructure, type StructureCellEdit } from "./placementStructure";
 import { mulberry32 } from "@/util/rng";
-import { ToolError, type JsonSchema, type ToolDefinition, type ToolExecResult } from "./types";
+import { ToolError, activeToolLockRegion, type JsonSchema, type ToolDefinition, type ToolExecResult, type ToolLockRegion } from "./types";
+import { stampBeodeulGenericShadow } from "./sharedObjectTools";
+import { blankFillTileFor } from "@/project/defaults/defaultMaps";
+import { isCombinedTownCompatibleTileset } from "@/project/tilesetHarness";
 import { presentItemBranchLists } from "@/project/eventCommands/presentItemBranches";
 
 type Area = { readonly x: number; readonly y: number; readonly w: number; readonly h: number };
@@ -307,8 +310,22 @@ export function runScatterObjectOnce(draft: Project, rawArgs: Record<string, unk
     }
     const touched = placed.flatMap((rect, index) => {
       if (picker) return paintPaletteTile(map, tileset, picker, { x: rect.x, y: rect.y });
-      return paint(map, footprints[index] ?? footprint, { x: rect.x, y: rect.y });
+      return paint(map, tileset, footprints[index] ?? footprint, { x: rect.x, y: rect.y });
     });
+    if (placed.length > 0 && !/꽃|flower|grass|잔디|길|road|floor|carpet|rug|decal/iu.test(`${group.id} ${group.name}`)) {
+      const activeLock = activeToolLockRegion(draft);
+      const shadowLock: ToolLockRegion = activeLock && activeLock.mapId === map.id
+        ? activeLock
+        : { mapId: map.id, x: args.area.x, y: args.area.y, width: args.area.w, height: args.area.h };
+      const kind = /tree|pine|oak|birch|willow|maple|cypress|나무|침엽|활엽/iu.test(`${group.id} ${group.name}`)
+        ? "tree"
+        : /bush|shrub|덤불|관목|수풀/iu.test(`${group.id} ${group.name}`)
+          ? "bush"
+          : "prop";
+      for (const rect of placed) {
+        stampBeodeulGenericShadow(draft, map, rect.x, rect.y, rect.w, rect.h, kind, shadowLock);
+      }
+    }
     const structureTouched = args.applyStructure && ((group.junctions?.length ?? 0) > 0 || (group.overlays?.length ?? 0) > 0)
       ? applyStructureEdits(map, resolvePlacementStructure({ map, tileset, group, placed }))
       : [];
@@ -708,7 +725,9 @@ function backingLower(tileset: TilesetDef, upperTile: number): number {
 }
 
 function defaultGrassTile(tileset: TilesetDef): number {
-  if (TILE.GRASS >= 0 && TILE.GRASS < tileset.count) return TILE.GRASS;
+  if (isCombinedTownCompatibleTileset(tileset) && TILE.GRASS >= 0 && TILE.GRASS < tileset.count) return TILE.GRASS;
+  const blank = blankFillTileFor(tileset.id);
+  if (blank >= 0 && blank < tileset.count) return blank;
   const firstLower = tileset.priority.findIndex((layer) => layer === "lower");
   return firstLower >= 0 ? firstLower : TILE.EMPTY;
 }
@@ -1466,7 +1485,7 @@ function hash(input: string): number {
   return value >>> 0;
 }
 
-function paint(map: GameMap, footprint: Footprint, origin: Point): readonly Point[] {
+function paint(map: GameMap, tileset: TilesetDef, footprint: Footprint, origin: Point): readonly Point[] {
   const touched: Point[] = [];
   for (let y = 0; y < footprint.h; y += 1) {
     for (let x = 0; x < footprint.w; x += 1) {
@@ -1482,13 +1501,13 @@ function paint(map: GameMap, footprint: Footprint, origin: Point): readonly Poin
       else if (lower !== TILE.EMPTY) setLower(map, origin.x + x, origin.y + y, lower);
       if (upper !== TILE.EMPTY) {
         map.upperTiles[target] = upper;
-        // 빈 하층 위 수관이면 잔디 받침(투명 수관 아래 검정 방지). 밑동 위면 유지.
+        // 빈 하층 위 수관이면 타일셋 기본 바닥 받침(투명 수관 아래 검정 방지). 밑동 위면 유지.
         const haveLower = map.lowerTiles[target];
         if (
           isTreeCanopyTileId(upper)
           && (haveLower === TILE.EMPTY || haveLower < 0)
         ) {
-          map.lowerTiles[target] = TILE.GRASS;
+          map.lowerTiles[target] = defaultGrassTile(tileset);
         }
       }
       touched.push({ x: origin.x + x, y: origin.y + y });

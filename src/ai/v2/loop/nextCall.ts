@@ -117,7 +117,17 @@ export function nextAfterFailure(tool: string, args: unknown, failure: string, p
   }
   if (tool === "upsert_troop" && /최소 1마리/u.test(body)) {
     const troop = isObj(a.troop) ? a.troop : a;
-    const enemies = ((project.database?.enemies ?? []) as { id: string; name?: string }[]).slice(0, 4).map((e) => e.id);
+    const allEnemies = (project.database?.enemies ?? []) as { id: string; name?: string; monsterResourceId?: string }[];
+    const nonSlime = allEnemies.filter((e) => !/(?:slime|ooze|슬라임|점액)/iu.test(`${e.id} ${e.name ?? ""}`));
+    const seenArt = new Set<string>();
+    const enemies: string[] = [];
+    for (const e of [...nonSlime, ...allEnemies]) {
+      const art = e.monsterResourceId || e.id;
+      if (seenArt.has(art)) continue;
+      seenArt.add(art);
+      enemies.push(e.id);
+      if (enemies.length >= 4) break;
+    }
     return { verb: tool, args: { troop: { id: troop.id ?? "<troop id>", name: troop.name ?? "<name>", enemyIds: [enemies[0] ?? "<enemy id>"] } }, why: `put at least one enemy id in enemyIds (omit members instead of sending it empty) — enemy candidates: ${enemies.join(", ")}` };
   }
   if (/이벤트를 찾을 수 없습니다|존재하지 않는 이벤트/u.test(body)) {

@@ -1,0 +1,143 @@
+{
+  "schema": "oprn-store-pack/1",
+  "title": "조선 4대 직업 남녀 8종",
+  "summary": "8 24x32 walking character chip(s) (3 frames x 4 directions), authored with char-gen-v2 (gemini-4-carbon)",
+  "description": "Generated and 2-stage QA-locked with char-gen-v2 0.2.0 (gemini-4-carbon).",
+  "tags": [
+    "joseon",
+    "hanbok",
+    "classes",
+    "korean",
+    "rpg"
+  ],
+  "kind": "character",
+  "license": "CC-BY-4.0",
+  "aiGenerated": true,
+  "credits": "char-gen-v2 (gemini-4-carbon); base proportions adapted from EasyRPG Project in compliance with CC-BY-4.0",
+  "content": {
+    "assets": {
+      "chargenv2_914af0ddbffad1d0": {
+        "id": "chargenv2_914af0ddbffad1d0",
+        "name": "조선 4대 직업 남녀 8종",
+        "kind": "charset",
+        "blob": "914af0ddbffad1d0e07e1af316600a0d9fe10abe2b7ba775faa4b173b317d356",
+        "mime": "image/png",
+        "meta": {
+          "width": 288,
+          "height": 256
+        },
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        }
+      }
+    },
+    "tilesets": {},
+    "characters": [
+      {
+        "asset": "chargenv2_914af0ddbffad1d0",
+        "characterIndex": 0,
+        "label": "조선 전사 (남)",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "상투에 붉은 머리띠를 동여맨 늠름한 고구려·조선 전사(남). 짙은 적갈·청동빛 찰갑(비늘갑옷)과 붉은 전포 허리띠, 짙은 갈색 각반과 목화를 신고 등·허리에 환도 칼집을 찬 2등신 RM2000 캐릭터"
+      },
+      {
+        "asset": "chargenv2_914af0ddbffad1d0",
+        "characterIndex": 1,
+        "label": "조선 전사 (여)",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "붉은 댕기로 깔끔하게 묶은 흑발의 조선 여전사. 남청색·황동 경갑 조끼 아래 붉은 저고리 소매, 짙은 남색 무복 바지와 가죽 각반을 착용한 2등신 RM2000 캐릭터"
+      },
+      {
+        "asset": "chargenv2_914af0ddbffad1d0",
+        "characterIndex": 2,
+        "label": "조선 도적 (남)",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "짙은 남색 두건과 눈 아래 붉은·먹색 복면 스카프(눈동자와 미간은 선명히 노출)를 두른 조선 도적(남). 흑청색 좁은 소매 쾌자와 붉은 허리끈, 가벼운 짚신·각반 차림의 2등신 RM2000 캐릭터"
+      },
+      {
+        "asset": "chargenv2_914af0ddbffad1d0",
+        "characterIndex": 3,
+        "label": "조선 도적 (여)",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "높이 묶은 흑발 포니테일과 붉은 머리끈을 한 조선 여도적. 자색·먹청색 좁은 소매 자객 무복과 은빛 비수 허리띠, 어두운 각반을 신은 민첩한 2등신 RM2000 캐릭터"
+      },
+      {
+        "asset": "chargenv2_914af0ddbffad1d0",
+        "characterIndex": 4,
+        "label": "조선 주술사 (남)",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "짙은 자색·남색 유건(도관)을 쓴 조선 주술사(남). 감청색과 자색이 어우러진 겹도포에 금빛 허리띠와 노란 부적 장식을 드리운 신비로운 2등신 RM2000 캐릭터"
+      },
+      {
+        "asset": "chargenv2_914af0ddbffad1d0",
+        "characterIndex": 5,
+        "label": "조선 주술사 (여)",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "금빛 비녀를 꽂은 단정한 흑발 쪽머리의 조선 여주술사. 청록색 저고리에 짙은 자색 긴 치마, 금사 허리띠와 노란 부적 주머니를 찬 2등신 RM2000 캐릭터"
+      },
+      {
+        "asset": "chargenv2_914af0ddbffad1d0",
+        "characterIndex": 6,
+        "label": "조선 도사 (남)",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "은백색 머리를 상투로 묶고 옥빛 머리핀을 꽂은 조선 도사(남). 연옥색·미색 도포 위에 짙은 남색 배자(조끼)를 덧입어 명도 대비를 살리고 붉은 목염주를 건 2등신 RM2000 캐릭터"
+      },
+      {
+        "asset": "chargenv2_914af0ddbffad1d0",
+        "characterIndex": 7,
+        "label": "조선 도사 (여)",
+        "generation": {
+          "method": "mixed",
+          "engine": "char-gen-v2 0.2.0",
+          "model": "gemini-4-carbon"
+        },
+        "appearance": "옥비녀를 꽂은 긴 흑발 반묶음의 조선 여도사. 연옥색 저고리 위에 짙은 남색 배자와 긴 청록 치마, 갈색 염주 띠를 두른 온화한 2등신 RM2000 캐릭터"
+      }
+    ]
+  },
+  "previews": [
+    "1c2e3d40b4c281863d66faabbe2779efcec9811a96e434e40370358f020eb782"
+  ],
+  "blobs": [
+    {
+      "sha256": "914af0ddbffad1d0e07e1af316600a0d9fe10abe2b7ba775faa4b173b317d356",
+      "mime": "image/png",
+      "bytes": 31596
+    },
+    {
+      "sha256": "1c2e3d40b4c281863d66faabbe2779efcec9811a96e434e40370358f020eb782",
+      "mime": "image/png",
+      "bytes": 8386
+    }
+  ]
+}

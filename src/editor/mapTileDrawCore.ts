@@ -12,7 +12,7 @@ import { tileStackAt } from "@/project/mapOverlayTiles";
 import { tileBackingTile } from "@/editor/tileLayerPolicy";
 import type { GameMap, TilesetDef } from "@/project/types";
 
-export type TilesetCanvasImage = HTMLImageElement | HTMLCanvasElement;
+export type TilesetCanvasImage = HTMLImageElement | HTMLCanvasElement | ImageBitmap;
 
 
 export class MapTileDrawError extends Error {

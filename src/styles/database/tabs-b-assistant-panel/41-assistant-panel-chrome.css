@@ -40,11 +40,13 @@
   white-space: nowrap;
 }
 
-.ai-chat-float-host.has-agent-mode .ai-deck-rail-name {
+.ai-chat-float-host.has-agent-mode .ai-deck-rail-name,
+.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-deck-rail-name {
   display: none;
 }
 
-.ai-chat-float-host.has-agent-mode .ai-chat-thread-head {
+.ai-chat-float-host.has-agent-mode .ai-chat-thread-head,
+.ai-right-dock .ai-chat-panel.is-workspace.is-left-sidebar:not(.is-studio) .ai-chat-thread-head {
   font-size: 13px;
   font-weight: 600;
   color: var(--text-1);

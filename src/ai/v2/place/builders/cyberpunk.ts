@@ -7,7 +7,6 @@ import { askedPlaceTarget } from "../placeTarget";
 import { isPassable } from "@/project/collision";
 import type { GameMap, Project } from "@/project/types";
 import type { BuildRun, PlaceBuildResult, PlaceBuilder, PlaceRecord, PlaceSpec, ZoneSpec } from "../../shared/types";
-import { hasLayout } from "./interiorLayoutBuild";
 import { stableHash } from "./joseon";
 import { placeStyleOf, presetLine, presetOf, unknownPreset, type PlacePreset } from "../placeStyles";
 
@@ -273,17 +272,16 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
 
 export const CYBERPUNK_BUILDER: PlaceBuilder = {
   id: "cyberpunk",
+  // 자동 견본 복사 배제(2026-12-02): 실내(type:"interior"·"house")는 interiorBuilder 로 보내 LLM 이 spec.layout 으로 직접 설계한다.
   accepts: (spec) =>
     placeStyleOf(spec) === "cyberpunk"
-    && (spec.type === "interior" || spec.type === "village" || spec.type === "street" || spec.type === "house")
-    && !((spec.type === "interior" || spec.type === "house") && hasLayout(spec)),
+    && (spec.type === "village" || spec.type === "street"),
   build,
 };
 
 export const CYBERPUNK_PLACE_PROMPT =
   "[Cyberpunk city style:cyberpunk] Put style:\"cyberpunk\" for cyberpunk megacity, ripperdoc clinic, netrunner bunker, megacorp HQ, neon nightclub, Kowloon slum or cyber ramen-bar places (the code does not read names for this). "
-  + "Custom multi-zone rooms: pass spec.layout with cyberpunk_city walls (cp-v1-iwall-clinic-sterile, cp-v1-iwall-neon-club, cp-v1-iwall-hacker-bunker, cp-v1-iwall-megacorp-sleek, cp-v1-iwall-kowloon-grime, cp-v1-iwall-server-vault) and floors (cp-v1-flr-*). "
-  + `Preset rooms (no spec.layout; spec.preset = first room, zones[].kind = each further room): ${presetLine(CYBERPUNK_ROOM_PRESETS)} (default neon-club). `
+  + "★ Interiors (type:\"interior\"): automatic room-template copying is disabled — ALWAYS call find_pieces({style:\"cyberpunk\", tags:[…]}) to inspect cyberpunk_city floors, walls and object ids, then pass spec.layout to make_place and refine with review_layout. "
   + `Outdoor (type:village or street, spec.preset): ${presetLine(CYBERPUNK_OUTDOOR_PRESETS)} (default neon-avenue).`;
 
 export const CYBERPUNK_CARD = CYBERPUNK_PLACE_PROMPT;

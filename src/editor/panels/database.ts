@@ -28,12 +28,14 @@ import {
 } from "@/editor/panels/databaseSkillAnimationStage";
 import { renderSystemTab, requestSystemSection } from "@/editor/panels/databaseSystemView";
 import {
+  combatModeFoldedTabs,
   genreFoldedTabs,
   matchSearchDestinations,
   recentDatabaseTabs,
   recordRecentDatabaseTab,
   type DatabaseSearchDestination,
 } from "@/editor/panels/databaseWayfinding";
+import { battleMethodOf } from "@/project/battleMethod";
 import {
   disposeDatabaseCinematicsIn,
   renderDatabaseCinematicTab,
@@ -459,10 +461,19 @@ function isEmptyListTab(id: DatabaseTab): boolean {
   return !NEVER_FOLDED_TABS[id] && databaseTabCount(id) === 0;
 }
 
+function activeProfileFoldedTabs(): readonly DatabaseTab[] {
+  const project = store.getCurrent();
+  const byGenre = genreFoldedTabs(project.gameDesignBrief?.interview?.genre);
+  const byCombat = combatModeFoldedTabs(battleMethodOf(project));
+  if (byCombat.length === 0) return byGenre;
+  if (byGenre.length === 0) return byCombat;
+  return [...new Set([...byGenre, ...byCombat])];
+}
+
 function foldedEmptyTabs(group: DatabaseTabGroup): DatabaseTab[] {
   if (revealedEmptyGroupSlugs().has(group.slug)) return [];
   const active = primaryTab(activeTab);
-  const profileFolded = genreFoldedTabs(store.getCurrent().gameDesignBrief?.interview?.genre);
+  const profileFolded = activeProfileFoldedTabs();
   return group.tabs.filter((id) => id !== active && !lifeTabClosed(id) && (isEmptyListTab(id) || profileFolded.includes(id)));
 }
 
@@ -472,7 +483,7 @@ function foldedEmptyTabs(group: DatabaseTabGroup): DatabaseTab[] {
 function applyEmptyTabFold(header: HTMLElement): void {
   let group: DatabaseTabGroup | undefined;
   let folded = new Set<DatabaseTab>();
-  const profileFolded = genreFoldedTabs(store.getCurrent().gameDesignBrief?.interview?.genre);
+  const profileFolded = activeProfileFoldedTabs();
   for (const child of railChildren(header)) {
     const classes = child.classList;
     if (!classes) continue;
@@ -755,6 +766,8 @@ export function renderDatabasePanel(container: HTMLElement): void {
 
 // 이미 마운트된 패널을 부분 갱신한다(본문만 다시 그림). undo/redo 재렌더 경로용.
 export function refreshDatabasePanel(container: HTMLElement): void {
+  const header = container.querySelector(".db-tabs");
+  if (header instanceof HTMLElement) applyEmptyTabFold(header);
   const body = container.querySelector(".db-body");
   if (body instanceof HTMLElement) {
     renderActiveTab(body, container, { forceFresh: true });
@@ -762,6 +775,13 @@ export function refreshDatabasePanel(container: HTMLElement): void {
     return;
   }
   renderDatabasePanel(container);
+}
+
+/** 본문 안의 컨트롤(예: 전투 화면 탭의 전투 방식 전환)에서 좌측 탭 레일 접힘만 즉시 갱신한다. */
+export function refreshDatabaseRailFold(fromNode: HTMLElement): void {
+  const root = fromNode.closest(".database-modal-body") ?? fromNode.parentElement?.parentElement ?? null;
+  const header = root?.querySelector(".db-tabs");
+  if (header instanceof HTMLElement) applyEmptyTabFold(header);
 }
 
 // 사이드바 탭의 레코드 카운트 — 컬렉션이 아닌 탭(개요/시스템/용어 등)은 null.

@@ -519,12 +519,20 @@ export function buildHandInteriorLayers(input: HandInteriorInput, tileset?: Tile
         else if (VEHICLE_DOORS.has(o.id)) for (const x of cols) if (A.isFloor(x, o.y + 2)) landings.push({ i: (o.y + 2) * W + x, label });
       }
     } else if (d.kind === "door") {
-      // 가로 칸막이(막힌 줄)의 1칸 틈: 좌우가 막혔고, 위(북쪽 방)와 아래 두 줄이 걸을 수 있는 바닥이며, 아래 두 줄 좌우는 벽면·막힘.
+      // 가로 칸막이(막힌 줄)의 w칸(1~2칸) 틈(레거시 1칸 틈에 2칸 문을 얹는 기존 맵도 허용): 바깥 좌우가 막혔고, 틈 전 열의 위(북쪽 방)와 아래 두 줄이 걸을 수 있는 바닥이며, 아래 두 줄 바깥 좌우는 벽면·막힘.
+      const dw = Math.max(1, d.w);
       const solid = (x: number, y: number) => !A.inn(x, y);
-      const sideOk = (y: number) => !A.isFloor(o.x - 1, y) && !A.isFloor(o.x + 1, y);
-      const ok = A.isFloor(o.x, o.y) && solid(o.x - 1, o.y) && solid(o.x + 1, o.y) && A.inn(o.x, o.y - 1)
-        && A.isFloor(o.x, o.y + 1) && A.isFloor(o.x, o.y + 2) && sideOk(o.y + 1) && sideOk(o.y + 2);
-      if (!ok) issues.push({ severity: "error", code: "door-not-in-gap", message: `${label} 문은 가로 칸막이('#' 줄)의 1칸 틈 칸에 단다 — 좌우가 '#', 틈 위가 북쪽 방, 틈 아래 두 줄(벽면 높이)이 바닥이어야 한다. 세로 칸막이 3줄 틈에는 옆문(sidedoor 종류)을 통로 칸에 단다`, x: o.x, y: o.y });
+      const fitsSpan = (span: number) => {
+        for (let dx = 0; dx < span; dx++) {
+          const cx = o.x + dx;
+          if (!(A.isFloor(cx, o.y) && A.inn(cx, o.y - 1) && A.isFloor(cx, o.y + 1) && A.isFloor(cx, o.y + 2))) return false;
+        }
+        return solid(o.x - 1, o.y) && solid(o.x + span, o.y)
+          && !A.isFloor(o.x - 1, o.y + 1) && !A.isFloor(o.x + span, o.y + 1)
+          && !A.isFloor(o.x - 1, o.y + 2) && !A.isFloor(o.x + span, o.y + 2);
+      };
+      const ok = fitsSpan(dw) || (dw > 1 && fitsSpan(1));
+      if (!ok) issues.push({ severity: "error", code: "door-not-in-gap", message: `${label} 문은 가로 칸막이('#' 줄)의 ${dw}칸 틈 칸에 단다 — 좌우가 '#', 틈 위가 북쪽 방, 틈 아래 두 줄(벽면 높이)이 바닥이어야 한다. 세로 칸막이 3줄 틈에는 옆문(sidedoor 종류)을 통로 칸에 단다`, x: o.x, y: o.y });
     } else if (d.kind === "sidedoor") {
       // 세로 칸막이('#' 열)의 3줄 틈 통로 칸: 좌우가 실내, 위 두 칸이 칸막이 끝 벽면(윗줄·아랫줄), 그 위가 막힌 칸.
       const ok = A.isFloor(o.x, o.y) && A.inn(o.x - 1, o.y) && A.inn(o.x + 1, o.y)
