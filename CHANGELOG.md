@@ -6,6 +6,23 @@
 
 <!-- releases -->
 
+## 0.518.0 — 2026-12-03
+
+### 주요 변경
+
+- **building-gen,editor,tilesets** — deploy 116 multi-style modular buildings, retire 775 legacy buildings, remove editor workshop & add 4-locale signboard engine (#5696) (`1830af4`)
+- **release** — trigger auto-release on perf/revert/breaking and shipped app path changes (#5725) (`e987367`)
+- **release** — auto-retry desktop-release once on runner communication loss (#5721) (`4236420`)
+
+### 기능
+
+- **building-gen,editor,tilesets** — deploy 116 multi-style modular buildings, retire 775 legacy buildings, remove editor workshop & add 4-locale signboard engine (#5696) (`1830af4`)
+
+### 수정
+
+- **release** — trigger auto-release on perf/revert/breaking and shipped app path changes (#5725) (`e987367`)
+- **release** — auto-retry desktop-release once on runner communication loss (#5721) (`4236420`)
+
 ## 0.517.2 — 2026-12-03
 
 ### 주요 변경
