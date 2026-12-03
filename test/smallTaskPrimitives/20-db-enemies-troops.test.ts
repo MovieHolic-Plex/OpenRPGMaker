@@ -68,7 +68,7 @@ function unusedTerrain(project: Project): Project {
     tilesets: Object.fromEntries(Object.entries(project.tilesets).map(([id, tileset]) => [id, {
       ...tileset,
       terrain: tileset.terrain.map(tag => tag >= 5 ? 0 : tag),
-      tileMeta: tileset.tileMeta?.map(meta => (meta.terrainTag ?? 0) >= 5 ? { ...meta, terrainTag: 0 } : meta),
+      tileMeta: tileset.tileMeta?.map(meta => meta && (meta.terrainTag ?? 0) >= 5 ? { ...meta, terrainTag: 0 } : meta),
     }])),
   };
 }

@@ -1,4 +1,4 @@
-export const RNG_STREAMS = ["encounter", "battle", "movement", "fishing", "misc"] as const;
+export const RNG_STREAMS = ["encounter", "battle", "movement", "fishing", "misc", "chance"] as const;
 
 export type RngStreamName = (typeof RNG_STREAMS)[number];
 
@@ -36,6 +36,7 @@ export function createRngState(seed = randomSessionSeed()): RngState {
       movement: createStreamState(normalizedSeed, "movement"),
       fishing: createStreamState(normalizedSeed, "fishing"),
       misc: createStreamState(normalizedSeed, "misc"),
+      chance: createStreamState(normalizedSeed, "chance"),
     },
   };
 }
@@ -70,6 +71,7 @@ export function cloneRngState(state: RngState): RngState {
       movement: { ...state.streams.movement },
       fishing: { ...state.streams.fishing },
       misc: { ...state.streams.misc },
+      chance: { ...state.streams.chance },
     },
   };
 }

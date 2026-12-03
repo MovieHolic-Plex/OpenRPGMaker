@@ -54,6 +54,15 @@ import {
 import { markUserTileRuntimeMetadata } from "@/editor/runtimeTileMetadata";
 import { tileLayerHome } from "@/editor/tileLayerClassification";
 import { stampRectHouseKit } from "@/editor/houseKit";
+import {
+  BEODEUL_HOUSE_STYLES,
+  beodeulHouseMinWidth,
+  beodeulHouseStyles,
+  isBeodeulHouseStyle,
+  quickBeodeulHouse,
+  type BeodeulHouseStyle,
+} from "@/editor/beodeulQuickHouse";
+import { appendAssembledStructurePlacement, captureStructureTiles } from "@/project/structurePlacements";
 import { resizedTileStacks } from "@/project/mapOverlayTiles";
 import { EXTRA_LAYER_KEYS, compactMapLayers, cropExtraLayers, layerTileAt, setLayerTileAt, setShadowAt, shadowAt, type TileLayerNo } from "@/project/mapLayers";
 import { extendMapLower, refitExtendedMapEdges } from "@/project/mapGroundFill";
@@ -1060,7 +1069,66 @@ function paletteLayerForTile(tileset: TilesetDef, tile: number, role: PaletteSlo
   return "lower";
 }
 
-function stampBuildHouse(map: GameMap, { origin, width, height, material }: HouseBuildArgs): Point {
+function beodeulStyleForMaterial(material: SmallHouseMaterial): BeodeulHouseStyle {
+  if (material === "stone") return "beodeul-manor-b";
+  if (material === "wood") return "beodeul-log-green";
+  return "beodeul-manor-a";
+}
+
+interface StampedBuildHouse {
+  readonly door: Point;
+  readonly rect: { readonly x: number; readonly y: number; readonly w: number; readonly h: number };
+  readonly kitId: string;
+  readonly label: string;
+}
+
+function resolveBeodeulBuildHouseKit(tileset: TilesetDef | undefined, house: HouseBuildArgs, requestedStyle?: string) {
+  if (!tileset || tileset.id !== "beodeul_city") return undefined;
+  const styles = beodeulHouseStyles(tileset);
+  if (styles.length === 0) return undefined;
+  const preferred = requestedStyle && isBeodeulHouseStyle(requestedStyle) ? requestedStyle : beodeulStyleForMaterial(house.material);
+  const style = styles.includes(preferred) ? preferred : styles[0]!;
+  const width = Math.min(24, Math.max(beodeulHouseMinWidth(style), house.width));
+  const stories = house.height >= 9 ? 2 : 1;
+  return quickBeodeulHouse(tileset, { style, width, height: house.height, stories });
+}
+
+function stampBuildHouse(map: GameMap, house: HouseBuildArgs, tileset?: TilesetDef, requestedStyle?: string): StampedBuildHouse {
+  const { origin, width, height, material } = house;
+  const beodeulKit = resolveBeodeulBuildHouseKit(tileset, house, requestedStyle);
+  if (beodeulKit) {
+    const fittedW = beodeulKit.width;
+    const fittedH = beodeulKit.height;
+    if (origin.x < 0 || origin.y < 0 || origin.x + fittedW > map.width || origin.y + fittedH > map.height) {
+      throw new ToolError(
+        `버들항 조립 집(${fittedW}×${fittedH})이 맵 범위(${map.width}×${map.height})를 벗어납니다.`,
+        { code: "house-out-of-bounds", mapId: map.id },
+      );
+    }
+    for (let dy = 0; dy < fittedH; dy += 1) {
+      const row = beodeulKit.rows[dy]!;
+      for (let dx = 0; dx < fittedW; dx += 1) {
+        const index = (origin.y + dy) * map.width + (origin.x + dx);
+        const lower = row.tiles[dx] ?? TILE.EMPTY;
+        const upper = row.upperTiles?.[dx] ?? TILE.EMPTY;
+        if (lower !== TILE.EMPTY) map.lowerTiles[index] = lower;
+        if (upper !== TILE.EMPTY) map.upperTiles[index] = upper;
+      }
+    }
+    const doorPart = beodeulKit.parts?.find((part) => part.kind === "entrance");
+    const door: Point = doorPart
+      ? { x: origin.x + doorPart.dx, y: origin.y + doorPart.dy + doorPart.h - 1 }
+      : { x: origin.x + Math.floor(fittedW / 2), y: origin.y + fittedH - 1 };
+    const baseName = requestedStyle && isBeodeulHouseStyle(requestedStyle)
+      ? BEODEUL_HOUSE_STYLES[requestedStyle]
+      : material === "stone" ? "버들항 석조 저택" : material === "wood" ? "버들항 통나무 집" : "버들항 반목조 집";
+    return {
+      door,
+      rect: { x: origin.x, y: origin.y, w: fittedW, h: fittedH },
+      kitId: beodeulKit.id,
+      label: `${baseName} (${fittedW}×${fittedH})`,
+    };
+  }
   const result = stampRectHouseKit(map, {
     x: origin.x,
     y: origin.y,
@@ -1073,7 +1141,14 @@ function stampBuildHouse(map: GameMap, { origin, width, height, material }: Hous
   const door = result.doorAt;
   map.lowerTiles[(door.y - 1) * map.width + door.x] = HOUSE_DOOR_TOP;
   map.lowerTiles[door.y * map.width + door.x] = HOUSE_DOOR_BOTTOM;
-  return door;
+  const houseKitId = kitIdForSmallHouseMaterial(material);
+  const materialKo = material === "stone" ? "석조" : material === "wood" ? "목조" : "회벽";
+  return {
+    door,
+    rect: { x: origin.x, y: origin.y, w: width, h: height },
+    kitId: `assembled:house:${houseKitId}`,
+    label: `${materialKo} 조립 집 (${width}×${height})`,
+  };
 }
 
 function houseGrid(map: GameMap, origin: Point, width: number, height: number): { readonly lower: number[][]; readonly upper: number[][] } {
@@ -1112,12 +1187,14 @@ const previewHouse: ToolDefinition = {
   run(project, args): ToolExecResult {
     const map = requireMap(project, args.mapId as string);
     const house = houseBuildArgs(map, args);
+    const tileset = readTileset(project.tilesets, map.tilesetId);
     const previewMap = structuredClone(map);
-    const door = stampBuildHouse(previewMap, house);
-    const grid = houseGrid(previewMap, house.origin, house.width, house.height);
+    const requestedStyle = typeof args.style === "string" ? args.style : undefined;
+    const stamped = stampBuildHouse(previewMap, house, tileset, requestedStyle);
+    const grid = houseGrid(previewMap, { x: stamped.rect.x, y: stamped.rect.y }, stamped.rect.w, stamped.rect.h);
     return {
-      summary: `${map.name}에 ${house.width}×${house.height} ${house.material} 집 미리보기(${house.origin.x},${house.origin.y}) — 문 (${door.x},${door.y})`,
-      data: { tilesetId: map.tilesetId, x: house.origin.x, y: house.origin.y, w: house.width, h: house.height, lower: grid.lower, upper: grid.upper, door },
+      summary: `${map.name}에 ${stamped.rect.w}×${stamped.rect.h} ${house.material} 집 미리보기(${stamped.rect.x},${stamped.rect.y}) — 문 (${stamped.door.x},${stamped.door.y})`,
+      data: { tilesetId: map.tilesetId, x: stamped.rect.x, y: stamped.rect.y, w: stamped.rect.w, h: stamped.rect.h, lower: grid.lower, upper: grid.upper, door: stamped.door },
     };
   },
 };
@@ -1125,7 +1202,7 @@ const previewHouse: ToolDefinition = {
 const buildHouse: ToolDefinition = {
   name: "build_house",
   description:
-    `요청한 크기의 직사각형 집을 짓는다(지붕 4행 + 벽 + 문 + 창문 자동 구성). width 5~30, height 6~24, material: plaster(회벽)/wood(목재)/stone(석재). 프리셋이 있으면 개별 타일 id 대신 presetId+paletteRole을 우선 사용하라. '10x10 집'처럼 크기가 지정된 집은 벽 타일을 직접 칠하지 말고 이 툴을 써라. 반환 data에 문 좌표 포함. ${NATURALNESS_GUIDANCE}`,
+    `요청한 크기의 조립식 건물을 짓는다(지붕 + 벽 + 문 + 창문 + 탑/포치/다락창/굴뚝/간판 자동 구성). width 5~30, height 6~24, material: plaster(회벽)/wood(목재)/stone(석재). 버들항 맵에서는 style 로 15종(beodeul-manor-tower 원탑 저택, beodeul-manor-porch 포치 관저, beodeul-manor-dormer 다락창 여관, beodeul-manor-ivy 담쟁이 고저택, beodeul-plank-tavern 판자 선술집, beodeul-plank-hall 판자 상점, beodeul-cabin-gable 박공 산장, beodeul-cabin-shop 간판 통나무 상점, beodeul-longhouse 롱하우스 등)을 직접 지정할 수 있다. 반환 data에 문 좌표 포함. ${NATURALNESS_GUIDANCE}`,
   mode: "write",
   parameters: {
     type: "object",
@@ -1135,6 +1212,7 @@ const buildHouse: ToolDefinition = {
       width: { type: "integer", description: `가로 칸 수(${HOUSE_MIN_WIDTH}~${HOUSE_MAX_WIDTH})` },
       height: { type: "integer", description: `세로 칸 수(${HOUSE_MIN_HEIGHT}~${HOUSE_MAX_HEIGHT}, 지붕 4행 포함)` },
       material: { type: "string", enum: HOUSE_MATERIALS as unknown as string[] },
+      style: { type: "string", enum: Object.keys(BEODEUL_HOUSE_STYLES), description: "버들항 조립식 건물 스타일(선택, 15종)" },
       presetId: { type: "string", description: "팔레트 프리셋 id. 지정 시 paletteRole과 함께 slot tileIds에서 선택" },
       paletteRole: { type: "string", description: "팔레트 role. presetId와 함께 지정" },
       naturalness: { type: "number", description: "0~1 자연도. origin을 최대 2칸 지터(기본 0.5)" },
@@ -1147,28 +1225,42 @@ const buildHouse: ToolDefinition = {
     const baseHouse = houseBuildArgs(map, args);
     const naturalness = naturalnessArg(args);
     const tileset = readTileset(draft.tilesets, map.tilesetId);
-    const picker = tileset ? paletteTilePickerForTool(tileset, args, houseSeedSignature(map, baseHouse, naturalness)) : null;
+    const requestedStyle = typeof args.style === "string" ? args.style : undefined;
+    const beodeulPreviewKit = resolveBeodeulBuildHouseKit(tileset, baseHouse, requestedStyle);
+    const targetW = beodeulPreviewKit ? beodeulPreviewKit.width : baseHouse.width;
+    const targetH = beodeulPreviewKit ? beodeulPreviewKit.height : baseHouse.height;
+    const picker = tileset && !beodeulPreviewKit
+      ? paletteTilePickerForTool(tileset, args, houseSeedSignature(map, baseHouse, naturalness))
+      : null;
     const origin = jitterPlacement(
       baseHouse.origin,
       jitterMaxOffset(naturalness),
       rngForTool(args, houseSeedSignature(map, baseHouse, naturalness)),
-      (candidate) => houseFits(map, candidate, baseHouse.width, baseHouse.height)
+      (candidate) => houseFits(map, candidate, targetW, targetH)
     );
     const house = { ...baseHouse, origin };
-    const bbox = { ...origin, w: house.width, h: house.height };
+    const bbox = { ...origin, w: targetW, h: targetH };
     assertHousePlacement(map, bbox);
     const before = snapshotTiles(map);
-    const door = stampBuildHouse(map, house);
+    const beforeRect = captureStructureTiles(map, bbox);
+    const stamped = stampBuildHouse(map, house, tileset, requestedStyle);
     const paletteTiles = picker && tileset
-      ? applyPaletteToChangedCells(map, tileset, before, { x: house.origin.x, y: house.origin.y, width: house.width, height: house.height }, picker)
+      ? applyPaletteToChangedCells(map, tileset, before, { x: stamped.rect.x, y: stamped.rect.y, width: stamped.rect.w, height: stamped.rect.h }, picker)
       : 0;
+    const placement = appendAssembledStructurePlacement(map, {
+      kitId: stamped.kitId,
+      label: stamped.label,
+      rect: stamped.rect,
+      before: beforeRect,
+      source: "ai",
+    });
     registerCompletedHouse(draft, map, {
-      ...bbox, label: `${house.material} 집`, kitId: kitIdForSmallHouseMaterial(house.material),
-      doorAt: door, front: { x: door.x, y: door.y + 1 },
+      ...stamped.rect, label: `${house.material} 집`, kitId: stamped.kitId,
+      doorAt: stamped.door, front: { x: stamped.door.x, y: stamped.door.y + 1 },
     });
     return {
-      summary: `${map.name}에 ${house.width}×${house.height} ${house.material} 집 건설(${house.origin.x},${house.origin.y}) — 문 (${door.x},${door.y}) — 자연도 ${naturalnessLabel(naturalness)}${picker ? ` — 프리셋 ${picker.presetId}/${picker.role} ${paletteTiles}칸` : ""}`,
-      data: { door, origin: house.origin, width: house.width, height: house.height, material: house.material, paletteTiles },
+      summary: `${map.name}에 ${stamped.rect.w}×${stamped.rect.h} ${house.material} 집 건설(${stamped.rect.x},${stamped.rect.y}) — 문 (${stamped.door.x},${stamped.door.y}) — 자연도 ${naturalnessLabel(naturalness)}${picker ? ` — 프리셋 ${picker.presetId}/${picker.role} ${paletteTiles}칸` : ""}`,
+      data: { door: stamped.door, origin: { x: stamped.rect.x, y: stamped.rect.y }, width: stamped.rect.w, height: stamped.rect.h, material: house.material, paletteTiles, ...(placement ? { placementId: placement.id } : {}) },
     };
   },
 };

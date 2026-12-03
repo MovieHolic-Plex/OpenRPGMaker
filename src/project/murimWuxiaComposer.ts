@@ -1,7 +1,8 @@
 // project/murimWuxiaComposer.ts
 // 무림 강호 · 중원 협객 (murim_wuxia) 야외 구성기 — 용도(style)·씨앗·맵 크기만 주면 매번 다른 강호 무대를 결정론으로 짠다.
 // 모든 건물은 남향이며 문 칸(doors)은 막힘, 바로 아래 접근칸(access)은 길망(start 및 맵 남·북·동·서 길 끝)과 연결된다.
-import type { TilesetDef } from "./types";
+import { createComposerPlacementTracker, type ComposerPlacementTracker } from "./composerPlacements";
+import type { StructurePlacement, TilesetDef } from "./types";
 
 export type MurimStyle = "sect_mountain" | "jianghu_town" | "bamboo_hermitage" | "martial_dojo" | "scholar_quarter" | "demon_sanctum";
 export const MURIM_STYLES: readonly MurimStyle[] = ["sect_mountain", "jianghu_town", "bamboo_hermitage", "martial_dojo", "scholar_quarter", "demon_sanctum"];
@@ -38,6 +39,7 @@ export interface MurimResult {
   readonly start: MurimCell;
   readonly props: { kit: string; x: number; y: number }[];
   readonly notes: string[];
+  readonly placements?: StructurePlacement[];
 }
 
 export const MURIM_MIN_SIZE: Readonly<Record<MurimStyle, { w: number; h: number }>> = {
@@ -173,6 +175,7 @@ class Board {
   readonly use: Use[];
   readonly occupied: boolean[];
   readonly reserved: boolean[];
+  readonly tracker: ComposerPlacementTracker;
   readonly boxes: Rect[] = [];
   readonly buildings: MurimBuilding[] = [];
   readonly props: { kit: string; x: number; y: number }[] = [];
@@ -202,6 +205,7 @@ class Board {
         this.lower[y * W + x] = this.grassAt(x, y);
       }
     }
+    this.tracker = createComposerPlacementTracker(W, H, { lower: this.lower, upper: this.upper });
   }
 
   in(x: number, y: number): boolean { return x >= 0 && y >= 0 && x < this.W && y < this.H; }
@@ -282,23 +286,25 @@ class Board {
 
   private stampBox(kit: MurimKit, x: number, y: number, use: Use, recordProp: boolean): void {
     const r: Rect = { x, y, w: kit.width, h: kit.height };
-    for (let ry = 0; ry < kit.height; ry++) {
-      const row = kit.rows[ry];
-      for (let rx = 0; rx < kit.width; rx++) {
-        const X = x + rx, Y = y + ry;
-        if (!this.in(X, Y)) continue;
-        const i = Y * this.W + X;
-        const lo = row?.tiles[rx] ?? -1;
-        const up = row?.upperTiles?.[rx] ?? -1;
-        if (lo >= 0) {
-          this.lower[i] = lo;
-          if (up < 0) this.upper[i] = -1;
+    this.tracker.track(kit.id, x, y, kit.width, kit.height, () => {
+      for (let ry = 0; ry < kit.height; ry++) {
+        const row = kit.rows[ry];
+        for (let rx = 0; rx < kit.width; rx++) {
+          const X = x + rx, Y = y + ry;
+          if (!this.in(X, Y)) continue;
+          const i = Y * this.W + X;
+          const lo = row?.tiles[rx] ?? -1;
+          const up = row?.upperTiles?.[rx] ?? -1;
+          if (lo >= 0) {
+            this.lower[i] = lo;
+            if (up < 0) this.upper[i] = -1;
+          }
+          if (up >= 0) this.upper[i] = up;
+          this.occupied[i] = true;
+          this.use[i] = use;
         }
-        if (up >= 0) this.upper[i] = up;
-        this.occupied[i] = true;
-        this.use[i] = use;
       }
-    }
+    });
     this.boxes.push(r);
     if (recordProp) this.props.push({ kit: kit.id, x, y });
   }
@@ -812,5 +818,5 @@ export function composeMurimWuxia(spec: MurimSpec, pal: MurimPalette): MurimResu
   }
 
   const start: MurimCell = { x: cx, y: H - 2 };
-  return { lower: b.lower, upper: b.upper, buildings: b.buildings, start, props: b.props, notes: b.notes };
+  return { lower: b.lower, upper: b.upper, buildings: b.buildings, start, props: b.props, notes: b.notes, placements: b.tracker.placements };
 }

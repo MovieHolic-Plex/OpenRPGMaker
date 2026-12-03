@@ -2139,21 +2139,52 @@ export class EditScene extends PhaserRuntime.Scene {
       );
       return { left: geometry.canvasLeft + r.x, top: geometry.canvasTop + r.y, width: r.width, height: r.height };
     };
+    const canvasRect = { left: geometry.canvasLeft, top: geometry.canvasTop, width: geometry.canvasWidth, height: geometry.canvasHeight };
     this.structureObjectBar.sync(
       host,
       {
         placementId: placement.id,
-        label: kit?.name ?? placement.kitId,
-        hasKit: kit !== undefined,
+        label: placement.label ?? kit?.name ?? placement.kitId,
+        hasKit: kit !== undefined || placement.tiles !== undefined,
         groundCells: composition.lower.length,
         upperCells: composition.upper.length,
         canFront: structureReorderPlan(placements, placement.id, "front") !== null,
         canBack: structureReorderPlan(placements, placement.id, "back") !== null,
       },
       { left: geometry.canvasLeft + rect.x, top: geometry.canvasTop + rect.y, width: rect.width, height: rect.height },
-      { left: geometry.canvasLeft, top: geometry.canvasTop, width: geometry.canvasWidth, height: geometry.canvasHeight },
+      canvasRect,
       placements.filter((entry) => entry.id !== placement.id).map(toScreen),
+      this.floatingCanvasHudRects(canvasRect),
     );
+  }
+
+  /** 기물 동작 바가 절대 덮어선 안 되는 캔버스 위 플로팅 HUD(줌 컨트롤·AI 입력창·미니맵)의 화면 사각형. */
+  private floatingCanvasHudRects(
+    canvas: { readonly left: number; readonly top: number; readonly width: number; readonly height: number },
+  ): readonly { readonly left: number; readonly top: number; readonly width: number; readonly height: number }[] {
+    if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") return [];
+    const selectors = '.canvas-zoom-pill, .canvas-command-bar, [data-testid="canvas-command-bar"], [data-testid="ai-command-bar"], [data-testid="ai-chat-body"], .floating-minimap, [data-testid="floating-minimap"]';
+    const margin = 6;
+    const out: { left: number; top: number; width: number; height: number }[] = [];
+    for (const node of document.querySelectorAll<HTMLElement>(selectors)) {
+      if (typeof node.getBoundingClientRect !== "function") continue;
+      const style = typeof window !== "undefined" && typeof window.getComputedStyle === "function"
+        ? window.getComputedStyle(node)
+        : null;
+      if (style && (style.display === "none" || style.visibility === "hidden" || style.opacity === "0")) continue;
+      if (style && parseFloat(style.maxHeight) === 0) continue;
+      const r = node.getBoundingClientRect();
+      if (!(r.width > 0) || !(r.height > 0)) continue;
+      if (r.right <= canvas.left || r.left >= canvas.left + canvas.width) continue;
+      if (r.bottom <= canvas.top || r.top >= canvas.top + canvas.height) continue;
+      out.push({
+        left: r.left - margin,
+        top: r.top - margin,
+        width: r.width + margin * 2,
+        height: r.height + margin * 2,
+      });
+    }
+    return out;
   }
 
   private runStructureObjectAction(action: StructureObjectAction, placementId: string): void {

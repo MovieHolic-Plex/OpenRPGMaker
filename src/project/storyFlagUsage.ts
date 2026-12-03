@@ -273,6 +273,12 @@ function scanCommand(
       scanCommands(command.then, add, owner, `${commandPath}.then`);
       if (command.else) scanCommands(command.else, add, owner, `${commandPath}.else`);
       break;
+    case "chance":
+      if (command.resultVariableId) add("write", "variable", command.resultVariableId, { ...owner, commandPath, detail: "chance result" });
+      for (const [index, branch] of command.branches.entries()) {
+        scanCommands(branch.then, add, owner, `${commandPath}.branches[${index}].then`);
+      }
+      break;
     case "choices":
       if (!Array.isArray(command.options)) break;
       for (const [optionIndex, option] of command.options.entries()) {

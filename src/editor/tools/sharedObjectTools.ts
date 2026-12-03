@@ -10,6 +10,7 @@ import { regionReferenceScene, preloadRegionReferenceScene, type RegionReference
 import { installStampAssets, stampPattern, translateTiles, type StampPattern } from "@/project/objectStamp";
 import { readTileset } from "@/project/lazyTilesetRead";
 import { formatNonEntrancePartsNote, resolveKitParts } from "@/project/kitSemantics";
+import { appendStructurePlacement, captureStructureTiles, structureRectFitsMap } from "@/project/structurePlacements";
 import type { GameMap, Project, StructureKitDef, TilesetDef } from "@/project/types";
 import { BEODEUL_NATURE, createBeodeulNatureTileset } from "@/project/defaults/beodeulNature";
 import beodeulTreeShadowsCatalog from "@/assets/beodeulTreeShadows.json" with { type: "json" };
@@ -595,9 +596,13 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
       if (siteCleared) siteNotes.push(...siteCleared.notes);
       const stampBounds = { x: Number(args.x), y: Number(args.y), w: pattern.width, h: pattern.height };
       const pocketBefore = pattern.upper.some((t) => t >= 0) ? nearbyApproaches(project, map, stampBounds) : undefined;
+      const placementBefore = kitDef && kitDef.kind === "section" && structureRectFitsMap(stampBounds, map)
+        ? captureStructureTiles(map, stampBounds)
+        : undefined;
       let result;
       try { result = stampPattern(project, map, resolved.source, pattern, Number(args.x), Number(args.y)); }
       catch (error) { return fail(error instanceof Error ? error.message : String(error)); }
+      let recordedKitId: string | undefined = kitDef && resolved.source.id === map.tilesetId ? kitDef.id : undefined;
       if (layers !== "lower" && suppressAutoShadowDepth === 0 && pattern.upper.some((t) => t >= 0)) {
         stampBeodeulObjectShadow(project, map, kitDef, Number(args.x), Number(args.y), pattern, lock);
       }
@@ -608,6 +613,7 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
         const targetTs = project.tilesets[map.tilesetId];
         if (targetTs) {
           const graftedId = `grafted:${resolved.source.id}:${kitDef.id}`;
+          recordedKitId = graftedId;
           const tileMap = result.tileMap;
           const remap = (t: number) => (t < 0 ? -1 : (tileMap.get(t) ?? -1));
           const existingIdx = (targetTs.structureKits ?? []).findIndex((k) => k.id === graftedId);
@@ -653,6 +659,12 @@ export const SHARED_OBJECT_TOOLS: readonly ToolDefinition[] = [
       }
       const sitePaved = site && siteCleared ? paveBuildingWays(project, map, site, siteCleared.opened) : undefined;
       if (sitePaved?.note) siteNotes.push(sitePaved.note);
+      if (placementBefore && recordedKitId) {
+        const targetTs = readTileset(project.tilesets, map.tilesetId);
+        if (targetTs?.structureKits?.some((k) => k.id === recordedKitId && k.kind === "section")) {
+          appendStructurePlacement(map, { kitId: recordedKitId, rect: stampBounds, before: placementBefore, source: "ai" });
+        }
+      }
       let startNote: string | null = null;
       if (project.startMapId === map.id && project.startPos && !isPassable(project, map, project.startPos.x, project.startPos.y)) {
         const s = project.startPos;

@@ -86,12 +86,13 @@ export function structurePlacementMenuItems(
   const project = store.getCurrent();
   const map = project.maps[request.mapId];
   const kit = kitFor(request.mapId, placement);
-  const orphan = kit === undefined;
-  const kitLabel = kit?.name ?? placement.kitId;
+  const assembled = placement.tiles !== undefined;
+  const orphan = kit === undefined && !assembled;
+  const kitLabel = placement.label ?? kit?.name ?? placement.kitId;
   const placements = map ? structurePlacementsOf(map) : [];
   const canFront = !orphan && structureReorderPlan(placements, placement.id, "front") !== null;
   const canBack = !orphan && structureReorderPlan(placements, placement.id, "back") !== null;
-  const needsRestamp = Boolean(map && kit && structurePlacementNeedsRestamp(map, placement, kit));
+  const needsRestamp = !assembled && Boolean(map && kit && structurePlacementNeedsRestamp(map, placement, kit));
   const eventAnchor = map
     ? resolvePlacementEventAnchor(map, placement, kit, { x: request.x, y: request.y })
     : null;
@@ -148,10 +149,10 @@ export function structurePlacementMenuItems(
   // 2) 현대 기물 편집 · AI 변형 · 상호작용 이벤트
   items.push({
     action: () => void openObjectEditor(request.mapId, placement, { x: request.x, y: request.y }),
-    disabled: orphan,
+    disabled: orphan || assembled,
     icon: "database",
     id: "structure-edit-kit",
-    label: orphan ? `기물 편집 (삭제됨: ${kitLabel})` : `기물 편집 — ${kitLabel}`,
+    label: assembled ? `조립 기물 — ${kitLabel}` : orphan ? `기물 편집 (삭제됨: ${kitLabel})` : `기물 편집 — ${kitLabel}`,
     separatorBefore: true,
     testId: "structure-placement-edit-kit",
   });

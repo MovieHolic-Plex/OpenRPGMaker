@@ -11,6 +11,13 @@
 //   - 빈 풀이 크게 남으면(7×6 이 통째로 빔) 쓰임을 준다: 나무 덩이·쉼터(벤치+꽃)·수정 바위. 「텅 빈 섬」 방지.
 // 순수 함수다(프로젝트를 모른다). 칸 번호는 호출자가 준 사전(palette)에서 얻는다 — 도구(skyIslandTools.ts)는 번들 정의에서, QA 스크립트는 구운 JSON 에서.
 
+import {
+  createDeferredPlacementRecorder,
+  type DeferredPlacementRecorder,
+  type RecordedStampCell,
+} from "./composerPlacements";
+import type { StructurePlacement } from "./types";
+
 export type SkyIslandStyle = "village" | "shrine" | "dock" | "archipelago";
 export type SkyRoomStyle = "cottage" | "shrine" | "cabin" | "observatory";
 export type SkyComposeStyle = SkyIslandStyle | `room-${SkyRoomStyle}`;
@@ -55,6 +62,7 @@ export interface SkyResult {
   readonly props: { kit: string; x: number; y: number }[];
   readonly zones: { name: string; use: string; rect: { x: number; y: number; w: number; h: number } }[];
   readonly notes: string[];
+  readonly placements?: StructurePlacement[];
 }
 
 /** 최소 크기. */
@@ -98,6 +106,8 @@ class Board {
   readonly use: Use[];
   readonly reserved: boolean[];
   readonly isle: number[];
+  readonly recorder: DeferredPlacementRecorder;
+  readonly preStampLower = new Map<number, number>();
   readonly buildings: SkyBuilding[] = [];
   readonly bridges: SkyBridge[] = [];
   readonly props: { kit: string; x: number; y: number }[] = [];
@@ -111,6 +121,7 @@ class Board {
     this.use = new Array(W * H).fill(use);
     this.reserved = new Array(W * H).fill(false);
     this.isle = new Array(W * H).fill(-1);
+    this.recorder = createDeferredPlacementRecorder(W, H);
   }
   in(x: number, y: number): boolean { return x >= 0 && y >= 0 && x < this.W && y < this.H; }
   k(x: number, y: number): number { return y * this.W + x; }
@@ -246,17 +257,23 @@ class Board {
     return true;
   }
   stamp(kit: SkyKit, x: number, y: number, use: Use): void {
+    const cells: RecordedStampCell[] = [];
     kit.rows.forEach((row, r) => {
       for (let c = 0; c < kit.width; c++) {
         const X = x + c, Y = y + r;
         if (!this.in(X, Y)) continue;
         const k = this.k(X, Y), lo = row.tiles[c] ?? -1, up = row.upperTiles?.[c] ?? -1;
         if (lo < 0 && up < 0) continue;
-        if (lo >= 0) this.lower[k] = lo;
+        if (lo >= 0) {
+          if (!this.preStampLower.has(k)) this.preStampLower.set(k, this.lower[k]!);
+          this.lower[k] = lo;
+        }
         if (up >= 0) this.upper[k] = up;
+        cells.push({ idx: k, lo, up });
         this.use[k] = use;
       }
     });
+    this.recorder.record(kit.id, x, y, kit.width, kit.height, cells);
   }
   prop(id: string, x: number, y: number, margin = 1, ground: readonly Use[] = ["grass"], body?: readonly Use[]): boolean {
     const kit = this.pal.kit(id);
@@ -1034,7 +1051,8 @@ export function composeSkyIsland(spec: SkySpec, pal: SkyPalette): SkyResult {
   for (let y = 0; y < b.H; y++) for (let x = 0; x < b.W; x++) if (b.walk(x, y) && !seen.has(b.k(x, y))) pocket++;
   if (pocket && room) throw new Error(`방 바닥 ${pocket}칸이 출구에서 닿지 않는다 — 가구 배치를 바꾼다`);
   if (pocket) b.notes.push(`닿지 않는 걷는 칸 ${pocket}`);
-  return { lower: b.lower, upper: b.upper, buildings: b.buildings, bridges: b.bridges, start, exits, props: b.props, zones: b.zones.map((z) => ({ ...z, rect: { ...z.rect } })), notes: b.notes };
+  const baseLower = b.lower.map((t, i) => b.preStampLower.get(i) ?? t);
+  return { lower: b.lower, upper: b.upper, buildings: b.buildings, bridges: b.bridges, start, exits, props: b.props, zones: b.zones.map((z) => ({ ...z, rect: { ...z.rect } })), notes: b.notes, placements: b.recorder.build(baseLower) };
 }
 
 /** 번들 정의(TilesetDef 모양)에서 사전을 만든다: 한 칸 조각은 그룹 `si:si-<조각 id>`, 키트는 structureKits(출입구 부품). */

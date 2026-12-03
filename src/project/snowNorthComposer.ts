@@ -12,6 +12,12 @@
 //   - 문 칸은 막힘, 바로 아래 접근칸과 그 아래 한 칸은 비우고 다진 눈길로 잇는다. 소품을 놓을 때마다 시작 칸 BFS 로 «이미 닿던 칸이 끊기지 않는지» 보고, 끊으면 되돌린다.
 // 순수 함수다(프로젝트를 모른다). 칸 번호·통행은 호출자가 준 사전(palette)에서 얻는다 — 도구(snowNorthTools.ts)는 번들 정의에서, QA 스크립트는 구운 JSON 에서.
 import { exitRoadThroughWild, type ExitSide } from "./composerExitRoads";
+import {
+  createDeferredPlacementRecorder,
+  type DeferredPlacementRecorder,
+  type RecordedStampCell,
+} from "./composerPlacements";
+import type { StructurePlacement } from "./types";
 
 export type SnowNorthOutdoorStyle = "village" | "lake" | "cave" | "market";
 export type SnowNorthRoomStyle = "cabin" | "longhall" | "tavern" | "sauna" | "ice-cave";
@@ -61,6 +67,7 @@ export interface SnowNorthResult {
   readonly props: { kit: string; x: number; y: number }[];
   readonly zones: { name: string; use: string; rect: { x: number; y: number; w: number; h: number } }[];
   readonly notes: string[];
+  readonly placements?: StructurePlacement[];
 }
 
 export const SNOW_NORTH_MIN_SIZE: Readonly<Record<SnowNorthStyle, { w: number; h: number }>> = {
@@ -126,6 +133,7 @@ class Board {
   readonly ground: string[];
   readonly use: Use[];
   readonly reserved: boolean[];
+  readonly recorder: DeferredPlacementRecorder;
   readonly buildings: SnowNorthBuilding[] = [];
   readonly props: { kit: string; x: number; y: number }[] = [];
   readonly zones: SnowNorthResult["zones"] = [];
@@ -139,6 +147,7 @@ class Board {
     this.ground = new Array(n).fill(ground);
     this.use = new Array(n).fill(use);
     this.reserved = new Array(n).fill(false);
+    this.recorder = createDeferredPlacementRecorder(W, H);
   }
   in(x: number, y: number): boolean { return x >= 0 && y >= 0 && x < this.W && y < this.H; }
   k(x: number, y: number): number { return y * this.W + x; }
@@ -210,6 +219,7 @@ class Board {
   stamp(kitId: string, x: number, y: number, use: Use): SnowNorthKit {
     const kit = this.pal.kit(kitId);
     if (!kit) throw new Error(`설원 칩셋에 키트 ${kitId} 가 없다`);
+    const cells: RecordedStampCell[] = [];
     kit.rows.forEach((row, r) => {
       for (let c = 0; c < kit.width; c++) {
         const X = x + c, Y = y + r;
@@ -218,10 +228,12 @@ class Board {
         if (lo < 0 && up < 0) continue;
         if (lo >= 0) this.lowerFix[k] = lo;
         if (up >= 0) this.upper[k] = up;
+        cells.push({ idx: k, lo, up });
         // ★ 칸(뒤로 지나가는 윗줄)은 땅 용도를 그대로 둔다 — 막힌 칸만 소품 용도
         if (use !== "prop" || lo >= 0 || !this.pal.walk(this.lowerAt(k), up)) this.use[k] = use;
       }
     });
+    this.recorder.record(kit.id, x, y, kit.width, kit.height, cells);
     return kit;
   }
   private reach(): Set<number> {
@@ -251,12 +263,14 @@ class Board {
       if (!this.in(xx, yy)) continue;
       const k = this.k(xx, yy); saved.push([k, this.lowerFix[k]!, this.upper[k]!, this.use[k]!]);
     }
+    const plLen = this.recorder.stamps.length;
     this.stamp(kitId, x, y, "prop");
     if (before) {
       const after = this.reach();
       for (const k of before) {
         if (!after.has(k) && this.walk(k % this.W, Math.floor(k / this.W))) {
           for (const [kk, lo, up, u] of saved) { this.lowerFix[kk] = lo; this.upper[kk] = up; this.use[kk] = u; }
+          this.recorder.truncate(plLen);
           return false;
         }
       }
@@ -343,6 +357,8 @@ class Board {
         const k = this.k(x, y);
         this.lowerFix[k] = -1; this.upper[k] = -1; if (this.use[k] === "prop") this.use[k] = "wild";
       }
+      const dropped = this.props[i];
+      if (dropped) this.recorder.removeAt(dropped.x, dropped.y, dropped.kit);
       this.props.splice(i, 1);
     }
     for (const c of road.cells) { const k = this.k(c.x, c.y); this.ground[k] = "pack"; this.use[k] = "path"; }
@@ -427,7 +443,7 @@ class Board {
   }
 
   // ── 마무리: 땅 → 칸 ──
-  resolve(): number[] {
+  resolve(ignoreLowerFix = false): number[] {
     const out = new Array<number>(this.W * this.H);
     const same = (g: string, x: number, y: number): boolean => {
       if (!this.in(x, y)) return true;                         // 맵 밖은 이어진 이웃(맵 가장자리에 둑을 만들지 않는다)
@@ -438,7 +454,7 @@ class Board {
     const snow = this.pal.tile("snow");
     for (let y = 0; y < this.H; y++) for (let x = 0; x < this.W; x++) {
       const k = this.k(x, y);
-      if (this.lowerFix[k]! >= 0) { out[k] = this.lowerFix[k]!; continue; }
+      if (!ignoreLowerFix && this.lowerFix[k]! >= 0) { out[k] = this.lowerFix[k]!; continue; }
       const g = this.ground[k]!;
       if (AUTOTILE_GROUND.has(g)) {
         let m = 0;
@@ -1129,11 +1145,12 @@ export function composeSnowNorth(spec: SnowNorthSpec, pal: SnowNorthPalette): Sn
   else start = composeRoom(b, rng, spec.style as SnowNorthRoomStyle);
   if (!indoor) for (const side of spec.exits ?? []) b.exitRoad(side);
   if (!indoor) b.smooth();
-  const lower = b.resolve();
+  const baseLower = b.resolve(true);
+  const lower = b.resolve(false);
   const exits: SnowNorthCell[] = [];
   if (indoor) { for (let x = 0; x < b.W; x++) if (b.walk(x, b.H - 1)) exits.push({ x, y: b.H - 1 }); }
   else exits.push(start);
-  return { lower, upper: b.upper, buildings: b.buildings, start, exits, props: b.props, zones: b.zones, notes: b.notes };
+  return { lower, upper: b.upper, buildings: b.buildings, start, exits, props: b.props, zones: b.zones, notes: b.notes, placements: b.recorder.build(baseLower) };
 }
 
 /** 번들 정의(TilesetDef 모양)에서 사전을 만든다: 한 칸 바닥은 그룹 `sn:sn-<조각>`, 오토타일은 autotileGroups `sn-at-<그룹>`, 키트는 structureKits. */

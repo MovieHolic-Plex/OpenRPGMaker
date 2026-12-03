@@ -1785,8 +1785,13 @@ describe("runtimeSupport", () => {
 
         // 배지 정직성(2026-08-20): 정적 runtimeSupport 는 보수 판정. 모던 커맨드 중
         // Advanced Dialogue inherits the completed native text contract, not its persisted alias.
+        // Weighted Branch is now the retired alias of native chance, with the same existing-kind path.
         // map 컨텍스트 full 여부는 M2_MAP_COMMON_FULL_IDS 멤버십이 정본이다.
         // 2026-08-26 IA 수리: 모던 명령도 성격대로 탭을 받는다. 시스템·도구만 탭 4 에 남는다.
+        const nativeModernAliases: Readonly<Record<string, "text" | "chance">> = {
+          "Advanced Dialogue": "text",
+          "Weighted Branch": "chance",
+        };
         const modernPageByTitle: Readonly<Record<string, number>> = {
           "Camera Control": 3,
           "Screen Effect": 3,
@@ -1810,13 +1815,14 @@ describe("runtimeSupport", () => {
         const mapFullModernTitles = new Set(["Camera Control", "Screen Effect", "Spawn Event", "Remove Event", "Pathfind Move", "Wait Until", "Sound Layer"]);
         for (const title of modernTitles) {
           const entry = requireEntry(title);
-          expect(entry.runtimeSupport).toBe(title === "Advanced Dialogue" ? "runtime-full" : "runtime-partial");
+          const nativeKind = nativeModernAliases[title];
+          expect(entry.runtimeSupport).toBe(nativeKind ? "runtime-full" : "runtime-partial");
           expect(m2CatalogEntryRuntimeSupport(entry, "map")).toBe(
-            title === "Advanced Dialogue" || mapFullModernTitles.has(title) ? "runtime-full" : "runtime-partial"
+            nativeKind || mapFullModernTitles.has(title) ? "runtime-full" : "runtime-partial"
           );
-          if (title === "Advanced Dialogue") {
+          if (nativeKind) {
             expect(entry.bodyStrategy).toBe("existing");
-            expect(entry.existingKind).toBe("text");
+            expect(entry.existingKind).toBe(nativeKind);
             expect(createDefaultM2Fields(entry)).toEqual({});
             expect(m2CommandRuntimeSupport(entry.id, "troop")).toBe("runtime-partial");
           } else {
@@ -1824,8 +1830,8 @@ describe("runtimeSupport", () => {
             expect(createDefaultM2Fields(entry)).not.toEqual({});
           }
           expect(entry.pickerPage).toBe(modernPageByTitle[title]);
-          // Advanced Dialogue 는 「문장 표시」로 통합된 은퇴 행이다 — 새로 저작하는 경로가 없어야 한다.
-          expect(isM2CatalogEntrySelectableInMap(entry)).toBe(title !== "Advanced Dialogue");
+          // Advanced Dialogue / Weighted Branch 는 네이티브 명령으로 통합된 은퇴 행이다 — 새로 저작하는 경로가 없어야 한다.
+          expect(isM2CatalogEntrySelectableInMap(entry)).toBe(!nativeKind);
           expect(entry.label).not.toBe(title);
         }
       });

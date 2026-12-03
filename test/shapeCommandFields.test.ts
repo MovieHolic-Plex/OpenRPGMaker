@@ -252,6 +252,7 @@ describe("commandKindCoverage", () => {
     planSchedule: { kind: "planSchedule", scheduleId: "sched1" },
     runSchedule: { kind: "runSchedule", scheduleId: "sched1" },
     fork: { kind: "fork", condition: { kind: "switch", switchId: "sw1", value: true }, then: [], else: [] },
+    chance: { kind: "chance", branches: [{ label: "결과 1", weight: 1, then: [] }, { label: "결과 2", weight: 1, then: [] }] },
     wait: { kind: "wait", ms: 100 },
     inputWait: { kind: "inputWait" },
     inputNumber: { kind: "inputNumber", variableId: "var1", digits: 1 },

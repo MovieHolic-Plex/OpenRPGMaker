@@ -335,7 +335,9 @@ describe("aiV2HouseDoorCard", () => {
         const r = await runToolAsync(t.ctx, "stamp_object", { mapId: t.start, objectId: `kit:beodeul_city/${kit}`, x, y: 1, onOverlap: "replace" });
         expect(r.ok, r.summary).toBe(true);
       }
-      expect(t.ctx.project.maps[t.start]!.structurePlacements ?? []).toEqual([]);   // 손 찍기는 놓기 기록을 남기지 않는다 — 맵의 칸으로 읽는다
+      expect((t.ctx.project.maps[t.start]!.structurePlacements ?? []).map((p) => p.kitId)).toEqual(["bd-house-cathedral", "bd-block-church-14x17"]);
+      // 놓기 기록이 없는 옛 맵·수동 타일에서도 맵 칸만으로 문·킷·단을 읽을 수 있어야 한다.
+      t.ctx.project.maps[t.start]!.structurePlacements = [];
       const doors = doorHouses(t.ctx.project, t.ctx.project.maps[t.start]);
       const spire = doors.find((d) => d.front.x === 9 && d.front.y === 14), block = doors.find((d) => d.front.x === 28 && d.front.y === 14);
       expect(spire, JSON.stringify(doors)).toMatchObject({ kit: "bd-house-cathedral", label: "첨탑 성당", tier: "xlarge" });

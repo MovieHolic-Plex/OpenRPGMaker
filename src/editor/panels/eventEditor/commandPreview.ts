@@ -48,6 +48,7 @@ import { isRecognizedTintValue, isVisibleTint, parseTintColor, rgbaToCss } from 
 import { formatVariableFormula } from "./commandBodyVariable";
 import { previewAudio } from "./previewAudio";
 import { previewForkFlow } from "./previewForkFlow";
+import { previewChanceFlow } from "./previewChanceFlow";
 import { previewMoveRoute } from "./previewMoveRoute";
 import { previewPicture } from "./previewPicture";
 import {
@@ -125,6 +126,7 @@ export function renderCommandPreview(cmd: Command, context?: CommandPreviewConte
 }
 
 function commandPreviewCaption(cmd: Command): string {
+  if (cmd.kind === "chance") return "미리보기";
   if (cmd.kind === "m2Command") {
     return m2CommandById(cmd.commandId)?.label ?? cmd.commandId;
   }
@@ -168,6 +170,7 @@ const visualPreviewHandlers: VisualPreviewHandlers = {
   moveEvent: previewMoveRoute,
   setEventGraphicPattern: patternStage,
   fork: (cmd, ctx) => previewForkFlow(cmd, ctx),
+  chance: (cmd, ctx) => previewChanceFlow(cmd, ctx),
   showPicture: previewPicture,
   playAudio: previewAudio,
   stopAudio: previewAudio,

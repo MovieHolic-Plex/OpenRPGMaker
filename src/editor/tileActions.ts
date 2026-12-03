@@ -874,6 +874,9 @@ function collectTransferTargets(commands: readonly Command[], mapId: string, blo
         collectTransferTargets(command.then, mapId, blocked);
         collectTransferTargets(command.else ?? [], mapId, blocked);
         break;
+      case "chance":
+        for (const branch of command.branches) collectTransferTargets(branch.then, mapId, blocked);
+        break;
       case "loop":
         collectTransferTargets(command.body, mapId, blocked);
         break;

@@ -4265,7 +4265,16 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
       if (villageKind && !s.record && [...Array(k.w * k.h).keys()].some((n) => { const x = s.x + (n % k.w), y = s.y + Math.floor(n / k.w); if (!inMap(x, y)) return false; const c = idx(x, y); return occ[c] !== WATERC && occ[c] !== KEEP && canalMembers.has(draft.maps[mapId]!.lowerTiles[c]!); })) { flooded += 1; continue; }
       failed += 1; if (failed <= 3) warnings.push(`찍기 실패 ${s.kit}@(${s.x},${s.y}): ${(e as Error).message.slice(0, 200)}`); continue; }
     if (reviewedPrefix(s.kit)) reviewedStamps.push(s);
-    if (before) appendStructurePlacement(draft.maps[mapId]!, { kitId: s.kit, rect, before });
+    if (before) {
+      const existing = draft.maps[mapId]!.structurePlacements;
+      const last = existing?.[existing.length - 1];
+      const alreadyRecorded = !!last && last.kitId === s.kit && last.x === rect.x && last.y === rect.y;
+      if (alreadyRecorded) {
+        delete last.source;
+      } else {
+        appendStructurePlacement(draft.maps[mapId]!, { kitId: s.kit, rect, before });
+      }
+    }
     // 물레방아 맨 아래 줄은 운하 돌 둑에 맞춘 물보라 기둥(반투명 파란 막대)이라 들판 물에서는 떠 보인다 — 바퀴가 물에 잠긴 모습으로 둔다
     if (s.kit === "bd-pick-riverside-mill-waterwheel" && naturalWater) for (let i = 0; i < k.w; i += 1) if (inMap(s.x + i, s.y + k.h - 1)) draft.maps[mapId]!.upperTiles[idx(s.x + i, s.y + k.h - 1)] = -1;
     const kind = stampKind(s); const n = (kindSeen.get(kind) ?? 0) + 1; kindSeen.set(kind, n);

@@ -1,7 +1,12 @@
 // 사이버펑크 네온 시티 (cyberpunk_city v1) 고밀도 3단 어반 캐니언 & 스트리트 클러터 작곡기 —
 // 205종 번들 키트(야외 기물·차량·오버헤드 전선·노면 하드웨어 데칼 105종 + 42채 모듈 빌딩) 기반
 // 상점 전면 0칸 밀착 비네트 + 포장마차 좌석 클러스터 + 공중 처진 전선·네온 배너 + 교차로 맨홀·배수구·횡단보도 배치.
-import type { AutotileGroup, StructureKitDef, TilesetDef } from "./types";
+import {
+  createDeferredPlacementRecorder,
+  type DeferredPlacementRecorder,
+  type RecordedStampCell,
+} from "./composerPlacements";
+import type { AutotileGroup, StructureKitDef, StructurePlacement, TilesetDef } from "./types";
 
 export const CYBERPUNK_OUTDOOR_STYLES = [
   "neon_avenue",
@@ -61,6 +66,7 @@ export interface CyberpunkResult {
   readonly buildings: CyberpunkPlacedBuilding[];
   readonly start: CyberpunkCell;
   readonly props: { readonly kit: string; readonly x: number; readonly y: number }[];
+  readonly placements?: StructurePlacement[];
 }
 
 export interface CyberpunkAutotilePalette {
@@ -205,6 +211,7 @@ class Board {
   readonly fixedLower: boolean[];
   readonly use: Use[];
   readonly reserved: boolean[];
+  readonly recorder: DeferredPlacementRecorder;
   readonly buildings: CyberpunkPlacedBuilding[] = [];
   readonly usedBuildingCounts = new Map<string, number>();
   readonly props: { kit: string; x: number; y: number }[] = [];
@@ -232,6 +239,7 @@ class Board {
     this.upper = new Array<number>(w * h).fill(-1);
     this.groundMat = new Array<GroundMat>(w * h).fill(baseMat);
     this.fixedLower = new Array<boolean>(w * h).fill(false);
+    this.recorder = createDeferredPlacementRecorder(w, h);
     this.use = new Array<Use>(w * h).fill(baseMat);
     this.reserved = new Array<boolean>(w * h).fill(false);
   }
@@ -349,6 +357,7 @@ class Board {
   stampRaw(kitId: string, x: number, y: number, mark: Use): StructureKitDef | undefined {
     const kit = this.pal.kit(kitId);
     if (!kit) return undefined;
+    const cells: RecordedStampCell[] = [];
     for (let dy = 0; dy < kit.height; dy++) {
       const row = kit.rows[dy];
       if (!row) continue;
@@ -363,9 +372,13 @@ class Board {
           this.fixedLower[idx] = true;
         }
         if (up >= 0) this.upper[idx] = up;
-        if (lo >= 0 || up >= 0) this.use[idx] = mark;
+        if (lo >= 0 || up >= 0) {
+          this.use[idx] = mark;
+          cells.push({ idx, lo, up });
+        }
       }
     }
+    this.recorder.record(kit.id, x, y, kit.width, kit.height, cells);
     return kit;
   }
 
@@ -546,16 +559,20 @@ class Board {
         }
       }
     }
+    const cells: RecordedStampCell[] = [];
     for (let dy = 0; dy < kit.height; dy++) {
       const row = kit.rows[dy];
       if (!row) continue;
       for (let dx = 0; dx < kit.width; dx++) {
         const up = row.upperTiles?.[dx] ?? -1;
         if (up >= 0) {
-          this.upper[(y + dy) * this.W + (x + dx)] = up;
+          const idx = (y + dy) * this.W + (x + dx);
+          this.upper[idx] = up;
+          cells.push({ idx, lo: -1, up });
         }
       }
     }
+    this.recorder.record(kit.id, x, y, kit.width, kit.height, cells);
     this.props.push({ kit: kit.id, x, y });
     return true;
   }
@@ -581,16 +598,20 @@ class Board {
         }
       }
     }
+    const cells: RecordedStampCell[] = [];
     for (let dy = 0; dy < kit.height; dy++) {
       const row = kit.rows[dy];
       if (!row) continue;
       for (let dx = 0; dx < kit.width; dx++) {
         const up = row.upperTiles?.[dx] ?? -1;
         if (up >= 0) {
-          this.upper[(y + dy) * this.W + (x + dx)] = up;
+          const idx = (y + dy) * this.W + (x + dx);
+          this.upper[idx] = up;
+          cells.push({ idx, lo: -1, up });
         }
       }
     }
+    this.recorder.record(kit.id, x, y, kit.width, kit.height, cells);
     this.props.push({ kit: kit.id, x, y });
     return true;
   }
@@ -610,6 +631,7 @@ class Board {
         if (isPillarFoot && this.reserved[idx]) return false;
       }
     }
+    const cells: RecordedStampCell[] = [];
     for (let dy = 0; dy < kit.height; dy++) {
       const row = kit.rows[dy];
       if (!row) continue;
@@ -622,12 +644,14 @@ class Board {
           this.fixedLower[idx] = true;
         }
         if (up >= 0) this.upper[idx] = up;
+        if (lo >= 0 || up >= 0) cells.push({ idx, lo, up });
         if (dy === kit.height - 1 && (dx === 0 || dx === kit.width - 1)) {
           this.use[idx] = "prop";
           this.reserved[idx] = true;
         }
       }
     }
+    this.recorder.record(kit.id, x, y, kit.width, kit.height, cells);
     this.props.push({ kit: kit.id, x, y });
     return true;
   }
@@ -938,20 +962,20 @@ class Board {
     }
   }
 
-  finalizeGround(): void {
+  computeGroundLower(): number[] {
+    const out = new Array<number>(this.W * this.H);
     for (let y = 0; y < this.H; y++) {
       for (let x = 0; x < this.W; x++) {
         const idx = y * this.W + x;
-        if (this.fixedLower[idx]) continue;
         const mat = this.groundMat[idx]!;
         if (mat === "tarmac" || mat === "pavement") {
-          this.lower[idx] = this.baseGroundTile(mat, x, y);
+          out[idx] = this.baseGroundTile(mat, x, y);
           continue;
         }
         const atId = AT_ID_OF[mat];
         const at = this.pal.autotiles?.[atId];
         if (!at) {
-          this.lower[idx] = this.fallbackTile(mat, x, y);
+          out[idx] = this.fallbackTile(mat, x, y);
           continue;
         }
         const sameAt = (nx: number, ny: number): boolean => {
@@ -969,12 +993,21 @@ class Board {
         if (sameAt(x - 1, y - 1)) mask |= 128;
         const cm = canonMask8(mask);
         if (cm === 255 && at.bodies16 && at.bodies16.length === 16) {
-          this.lower[idx] = at.bodies16[(y % 4) * 4 + (x % 4)]!;
+          out[idx] = at.bodies16[(y % 4) * 4 + (x % 4)]!;
         } else {
-          this.lower[idx] = at.variantMap[String(cm)] ?? at.variantMap["255"] ?? this.fallbackTile(mat, x, y);
+          out[idx] = at.variantMap[String(cm)] ?? at.variantMap["255"] ?? this.fallbackTile(mat, x, y);
         }
       }
     }
+    return out;
+  }
+
+  finalizeGround(): number[] {
+    const ground = this.computeGroundLower();
+    for (let i = 0; i < ground.length; i++) {
+      if (!this.fixedLower[i]) this.lower[i] = ground[i]!;
+    }
+    return ground;
   }
 }
 
@@ -1670,8 +1703,8 @@ export function composeCyberpunkCity(spec: CyberpunkSpec, pal: CyberpunkPalette)
     b.decorateStreetHardwareAndReflections(6, 12, ["plaza", "pavement"]);
   }
 
-  b.finalizeGround();
+  const baseLower = b.finalizeGround();
 
   const start: CyberpunkCell = { x: cx, y: H - 2 };
-  return { lower: b.lower, upper: b.upper, buildings: b.buildings, start, props: b.props };
+  return { lower: b.lower, upper: b.upper, buildings: b.buildings, start, props: b.props, placements: b.recorder.build(baseLower) };
 }

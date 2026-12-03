@@ -141,7 +141,7 @@ import {
   DEFAULT_BATTLE_FIELD_BACKGROUND_ID,
   normalizeBattleFieldBackgroundId,
 } from "@/project/databaseEnemyTroopRecordModel";
-import { mulberry32, type Rng } from "@/util/rng";
+import { cloneRngState, createRngState, mulberry32, type Rng, type RngState } from "@/util/rng";
 import { drawDamageTargetIndex } from "@/battle/enemyTargetDraw";
 import { battleActorSkillFailure, battleSkillMpCostFor, battleSkillPartyGaugeCost, battleSkillUseFailure, battlerSkillIdsWithGrants, comboActorIdsOf, comboLockedBy, consumeBattleSkillResource, type BattleComboParticipant } from "@/battle/battleSkillUse";
 import { applyBattleHitGauges, clampPartyGauge, initialPartyGauge, seedBattleGauges } from "@/battle/battleGauges";
@@ -703,6 +703,18 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
     techLearned?: { actorId: string; actorName: string; skillIds: SkillId[]; viaAp?: SkillId[] }[];
   } = { exp: 0, gold: 0, items: [], levelUps: [], monsterLevelUps: [] };
   // Mutable battle authority is detached from the live session seed.
+  
+function battleEventChanceState(sessionState: object, troopId: string): RngState {
+  const current = (sessionState as { rng?: RngState }).rng;
+  if (current) return cloneRngState(current);
+  let seed = 0x811c9dc5;
+  for (let i = 0; i < troopId.length; i += 1) {
+    seed ^= troopId.charCodeAt(i);
+    seed = Math.imul(seed, 0x01000193);
+  }
+  return createRngState(seed >>> 0 || 1);
+}
+
   const battleEventState: BattleEventRuntimeState = {
     messageWindowSettings: sessionState.messageWindowSettings ? { ...sessionState.messageWindowSettings } : undefined,
     switches: { ...sessionState.switches },
@@ -766,6 +778,7 @@ export function createBattleRuntime(options: BattleRuntimeOptions): BattleRuntim
     npcActivities: "npcActivities" in sessionState ? { ...(sessionState.npcActivities ?? {}) } : undefined,
     friendship: "friendship" in sessionState ? { ...(sessionState.friendship ?? {}) } : undefined,
     relationships: "relationships" in sessionState ? { ...(sessionState.relationships ?? {}) } : undefined,
+    rng: battleEventChanceState(sessionState, troopRecord.id),
   };
   function maybeNotifyGaugeTurnStart(): void {
     if (battleFlow === "strict" || result || phase === "resolved") return;

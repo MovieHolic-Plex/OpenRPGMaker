@@ -1099,8 +1099,10 @@ export const BUILD_HAND_INTERIOR_ROOM_TOOL: ToolDefinition = {
       ...(existing ?? {}),
       id: mapId, name, width: built.width, height: built.height, tilesetId, tileSize: tileset.tileSize,
       lowerTiles: built.lowerTiles, upperTiles: built.upperTiles, lowerOverlayTiles: built.lowerOverlayTiles, upperOverlayTiles: built.upperOverlayTiles,
+      ...(built.structurePlacements?.length ? { structurePlacements: built.structurePlacements } : {}),
       events, climate: { mode: "indoor" },
     } as GameMap;
+    if (!built.structurePlacements?.length) delete (map as Partial<GameMap>).structurePlacements;
     delete (map as Partial<GameMap>).lowerTileStacks; delete (map as Partial<GameMap>).upperTileStacks; delete (map as Partial<GameMap>).shadowBits; delete (map as Partial<GameMap>).relief; delete (map as Partial<GameMap>).doors;
     // layout(program·rooms)으로 짠 방은 방마다 제작자 예제 가구 한 벌을 심은 배치다 — 방 이름표(composed-layout)를 달아 배치 품질 권고(빈 바닥 → 줄여라)가
     // 이 배치를 손으로 다시 짜게 하지 않는다. 2026-10-14 gemini-4-argon 실조수: 「학교 복도와 신발장」을 school-1f 로 잘 지은 뒤 권고를 받고

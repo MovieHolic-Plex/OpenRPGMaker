@@ -44,6 +44,7 @@ import {
 import { editorState } from "@/editor/editorState";
 import { hasCharacterId } from "@/project/socialKey";
 import type { CommandEditContext } from "./types";
+import { chanceBody } from "./commandBodyChance";
 import { appearanceBindingControl } from "../appearanceBindingControl";
 import { resolveAppearancePortrait } from "@/project/characterAppearances";
 import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
@@ -102,6 +103,7 @@ const coreCommandBodyHandlers: CoreCommandBodyHandlers = {
   setFlag: setFlagBody,
   setSelfSwitch: setSelfSwitchBody,
   fork: forkBody,
+  chance: chanceBody,
   setSwitch: setSwitchBody,
   setVariable: setVariableBody,
   changeFriendship: changeFriendshipBody,

@@ -51,6 +51,9 @@ const FOREIGN_KIND_HINT: Readonly<Record<string, string>> = {
   fadein: `m2Command {commandId:"m2-202-screen-effect", fields:{effect:"fadeIn", durationMs}}`, fadeinscreen: `m2Command {commandId:"m2-202-screen-effect", fields:{effect:"fadeIn", durationMs}}`,
   setmoveroute: `moveEvent {eventId, route:{moves:[{kind:"move"|"turn", dir}], wait}}`, moveroute: `moveEvent {eventId, route:{moves:[…], wait}}`,
   recoverall: `recoverAll {}`,
+  weightedbranch: `chance {branches:[{label?, weight, then:[…]}], resultVariableId?}`,
+  randombranch: `chance {branches:[{label?, weight, then:[…]}], resultVariableId?}`,
+  probability: `chance {branches:[{label?, weight, then:[…]}], resultVariableId?}`,
 };
 /** 알 수 없는 kind 에 붙일 「이걸 뜻했나」 목록 — 다른 엔진 이름의 정본 모양, 그다음 글자가 가까운 kind 셋. */
 function unknownKindHint(kind: string): string {
@@ -148,6 +151,24 @@ function validateCommandShape(label: string, value: unknown): void {
       validateCommandArray(`${label}.then`, command.then);
       if (command.else !== undefined) validateCommandArray(`${label}.else`, command.else);
       return;
+    case "chance": {
+      if (!Array.isArray(command.branches)) {
+        throw new Error(`${label}.branches must be an array`);
+      }
+      for (const [index, branch] of command.branches.entries()) {
+        const row = `${label}.branches[${index}]`;
+        if (!branch || typeof branch !== "object") throw new Error(`${row} must be an object`);
+        if (branch.label !== undefined) requireString(`${row}.label`, branch.label);
+        requireNumber(`${row}.weight`, branch.weight);
+        if (!(branch.weight >= 0)) throw new Error(`${row}.weight must be >= 0`);
+        validateCommandArray(`${row}.then`, branch.then);
+      }
+      if (command.resultVariableId !== undefined) requireString(`${label}.resultVariableId`, command.resultVariableId);
+      if (command.resultIndexBase !== undefined && command.resultIndexBase !== 0 && command.resultIndexBase !== 1) {
+        throw new Error(`${label}.resultIndexBase must be 0 or 1`);
+      }
+      return;
+    }
     case "loop":
       validateCommandArray(`${label}.body`, command.body);
       return;

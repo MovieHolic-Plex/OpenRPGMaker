@@ -11,6 +11,9 @@
 
 import { plainFacadePatch } from "./campusDoors";
 
+import { createComposerPlacementTracker, type ComposerPlacementTracker } from "./composerPlacements";
+import type { StructurePlacement } from "./types";
+
 export type CampusStyle = "school" | "university";
 
 export interface CampusKit {
@@ -59,6 +62,7 @@ export interface CampusResult {
   readonly gate: CampusCell[];
   readonly props: { kit: string; x: number; y: number }[];
   readonly notes: string[];
+  readonly placements?: StructurePlacement[];
 }
 
 /** 최소 크기. school 슬롯: [본관, 왼쪽 동, 오른쪽 동] · university 슬롯: [북쪽 가운데, 북쪽 왼쪽, 북쪽 오른쪽, 남쪽 왼쪽, 남쪽 오른쪽]. */
@@ -104,6 +108,7 @@ class Board {
   readonly upper: number[];
   readonly use: Use[];
   readonly reserved: boolean[];
+  readonly tracker: ComposerPlacementTracker;
   readonly buildings: CampusBuilding[] = [];
   readonly props: { kit: string; x: number; y: number }[] = [];
   readonly notes: string[] = [];
@@ -115,6 +120,7 @@ class Board {
     this.upper = new Array(W * H).fill(-1);
     this.use = new Array(W * H).fill("lawn");
     this.reserved = new Array(W * H).fill(false);
+    this.tracker = createComposerPlacementTracker(W, H, { lower: this.lower, upper: this.upper });
   }
   in(x: number, y: number): boolean { return x >= 0 && y >= 0 && x < this.W && y < this.H; }
   t(piece: string): number {
@@ -147,18 +153,20 @@ class Board {
   stamp(kitId: string, x: number, y: number, use: Use): CampusKit {
     const kit = this.pal.kit(kitId);
     if (!kit) throw new Error(`캠퍼스 칩셋에 키트 ${kitId} 가 없다`);
-    kit.rows.forEach((row, r) => {
-      for (let c = 0; c < kit.width; c++) {
-        const X = x + c, Y = y + r;
-        if (!this.in(X, Y)) continue;
-        const k = Y * this.W + X, lo = row.tiles[c] ?? -1, up = row.upperTiles?.[c] ?? -1;
-        if (lo < 0 && up < 0) continue;
-        if (lo >= 0) this.lower[k] = lo;
-        if (up >= 0) this.upper[k] = up;
-        this.use[k] = use;
-      }
+    return this.tracker.track(kit.id, x, y, kit.width, kit.height, () => {
+      kit.rows.forEach((row, r) => {
+        for (let c = 0; c < kit.width; c++) {
+          const X = x + c, Y = y + r;
+          if (!this.in(X, Y)) continue;
+          const k = Y * this.W + X, lo = row.tiles[c] ?? -1, up = row.upperTiles?.[c] ?? -1;
+          if (lo < 0 && up < 0) continue;
+          if (lo >= 0) this.lower[k] = lo;
+          if (up >= 0) this.upper[k] = up;
+          this.use[k] = use;
+        }
+      });
+      return kit;
     });
-    return kit;
   }
   /** 소품 하나: 발자국(+여백)이 비었을 때만. */
   prop(kitId: string, x: number, y: number, margin = 1, allow: readonly Use[] = ["lawn"]): boolean {
@@ -183,6 +191,7 @@ class Board {
         this.lower[k] = p.lower >= 0 ? p.lower : this.lower[k]!;
         this.upper[k] = p.upper;
       }
+      this.tracker.refreshLast();
     }
     const d = kit.door ?? { dx: Math.floor(kit.width / 2) - 1, dy: kit.height - 1, w: 2 };
     const doorDy = d.dy ?? kit.height - 1;
@@ -537,7 +546,7 @@ export function composeCampus(spec: CampusSpec, pal: CampusPalette): CampusResul
   const r = spec.style === "school" ? composeSchool(b, rng, want) : composeUniversity(b, rng, want);
   b.curbs();
   b.groundVariety(seed);
-  return { lower: b.lower, upper: b.upper, buildings: b.buildings, start: r.start, gate: r.gate, props: b.props, notes: b.notes };
+  return { lower: b.lower, upper: b.upper, buildings: b.buildings, start: r.start, gate: r.gate, props: b.props, notes: b.notes, placements: b.tracker.placements };
 }
 
 /** 번들 정의(TilesetDef 모양)에서 사전을 만든다: 한 칸 바닥은 그룹 `mc:<조각 id>`, 키트는 structureKits(출입구 부품). */
