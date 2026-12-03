@@ -71,6 +71,8 @@ export interface ReliefGroundSurface {
   readonly cells: Int32Array;
   readonly signature: number;
   sample(px: number, py: number, out: Uint8ClampedArray, offset: number): boolean;
+  /** 1층 기본 지면만 샘플링(2층 그림자·데칼 제외). 맵 북/남쪽 끝 연장 채움에서 그림자·장식이 복제되지 않게 쓴다. */
+  sampleBase?(px: number, py: number, out: Uint8ClampedArray, offset: number): boolean;
 }
 
 /** {@link ReliefRenderOptions.window}. 원점·크기는 맵 칸 단위, pad·PW·SH 는 전체 그림의 값. */
@@ -963,14 +965,16 @@ export function renderRelief(h: HeightGrid, opt: ReliefRenderOptions = {}): Reli
     }
   }
   // 깎아지른 양식의 맵 남쪽 끝 아래(2026-11-16): 땅이 맵 밖 남쪽으로 이어진다고 보고(위 hs), 마지막 줄이 들린 만큼 비는 화면 아래 띠를
-  // 마지막 줄 바닥으로 채운다 — 0번 줄 위 여백과 같은 거울 되풀이(mpy = 마지막 칸 아래 절반). 빈 곳(0 단)은 그대로 비운다.
-  if (S?.sheer && (!win || oy + PH >= win.SH - win.pad)) for (let px = 0; px < PW; px++) {
+  // 마지막 줄 1층 바닥으로 이어 채운다(거울 반전 대신 정방향 16px 타일링 + sampleBase 로 2층 그림자·데칼 복제 차단). 빈 곳(0 단)은 그대로 비운다.
+  const southEdge = !!S?.sheer && (!win || oy + PH >= win.SH - win.pad);
+  const southFill = take("southFill", u8, southEdge ? N : 0, 0, true);
+  if (southEdge) for (let px = 0; px < PW; px++) {
     const m = (PH - 1) * PW + px, c = hf[m]!, lc = Math.round(c); if (!lc) continue;
     const sy0 = PH - 1 + pad - Math.round(c * U);
     for (let sy = sy0 + 1; sy < SH; sy++) {
       const i = sy * PW + px; if (kind[i] >= 0) continue;
-      const k = sy - sy0 - 1, my = PH - T / 2 + (k % T < T / 2 ? T / 2 - 1 - k % (T / 2) : k % (T / 2));
-      out[i] = shift(TOP[(my % T) * T + px % T], LV[lc]); kind[i] = 0; lev[i] = lc; src[i] = (PH / T - 1) * W + (px >> 4); fl[i] = c; mpy[i] = my;
+      const k = sy - sy0 - 1, my = PH - T + (k % T);
+      out[i] = shift(TOP[(my % T) * T + px % T], LV[lc]); kind[i] = 0; lev[i] = lc; src[i] = (PH / T - 1) * W + (px >> 4); fl[i] = c; mpy[i] = my; southFill[i] = 1;
     }
   }
   // 벽 조각
@@ -1091,8 +1095,8 @@ export function renderRelief(h: HeightGrid, opt: ReliefRenderOptions = {}): Reli
       }
     }
     if (out[i] < 0 || out[i] >= 6 || out[i] === OUT_G) continue;
-    // 북쪽 여백 채움 화소는 0번 줄 py=0 에 선 것으로 본다(mpy 는 바닥 무늬 되풀이용이라 그늘 판정에 쓰면 아래 줄을 읽는다)
-    const py = padFill[i] ? 0 : mpy[i], mp = py * PW + sx;
+    // 북/남쪽 여백 채움 화소는 끝 줄(0 / PH-1)에 선 것으로 본다(mpy 는 바닥 무늬 되풀이용이라 그늘 판정에 쓰면 안쪽 줄을 읽는다)
+    const py = padFill[i] ? 0 : southFill[i] ? PH - 1 : mpy[i], mp = py * PW + sx;
     let s = 0;
     for (let k = 1; k <= 10 && sy - k >= 0; k++) {                   // 북쪽 벽 발치
       const jj = i - k * PW; if (kind[jj] !== 1 || (S && ssl[jj])) break;
@@ -1336,9 +1340,10 @@ export function renderRelief(h: HeightGrid, opt: ReliefRenderOptions = {}): Reli
     const o = i * 4;
     // 지도 끝의 둑도 주인 윗단의 재질을 쓴다. 빈 여백(src=-1)에 그린 둑은 띠 분리 때 버려졌었다.
     const py = mpy[i] < 0 ? Math.floor(src[i] / W) * T : mpy[i];
-    let sampled = opt.ground.sample(i % PW + ox, py + oy, rgba, o);
+    const sample = (padFill[i] || southFill[i]) && opt.ground.sampleBase ? opt.ground.sampleBase : opt.ground.sample;
+    let sampled = sample(i % PW + ox, py + oy, rgba, o);
     // 깎아지른 양식: 둥근 윤곽이 윗면을 빈 곳 칸(바닥 타일 없음) 위로 조금 넓힌다 — 그 화소는 이웃 땅 칸의 바닥을 읽는다(하늘 구멍 방지)
-    if (!sampled && S?.sheer && kind[i] === 0 && lev[i]! > 0) for (const [dx, dy] of [[0, -16], [-16, 0], [16, 0], [0, 16], [-16, -16], [16, -16]] as const) if ((sampled = opt.ground.sample(i % PW + ox + dx, py + oy + dy, rgba, o))) break;
+    if (!sampled && S?.sheer && kind[i] === 0 && lev[i]! > 0) for (const [dx, dy] of [[0, -16], [-16, 0], [16, 0], [0, 16], [-16, -16], [16, -16]] as const) if ((sampled = sample(i % PW + ox + dx, py + oy + dy, rgba, o))) break;
     if (sampled) {
       // 무늬는 실제 하층 타일, 외곽선·안쪽 밝은 턱은 지형의 명암을 쓴다.
       // kind=0을 무조건 덮으면 북·동·서 절벽 경계가 같은 잔디색에 묻힌다.

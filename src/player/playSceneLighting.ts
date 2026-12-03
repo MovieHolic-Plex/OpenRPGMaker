@@ -23,7 +23,7 @@ import { passageMarkForTile } from "@/project/tilesetPassage";
 import { isWaterTagged } from "@/project/vehicles";
 import { resolvePostFx } from "@/project/postFx";
 import { runtimeEventViewById } from "@/project/runtimeEventState"
-import { reliefTopOverhangPx } from "@/player/playSceneRelief";
+import { reliefBottomInsetPx, reliefTopOverhangPx } from "@/player/playSceneRelief";
 import { transitLightSources } from "@/player/playSceneTransit";
 import { normalizeVisualTopOverhangPx } from "@/project/mapVisualBounds";
 
@@ -226,7 +226,8 @@ function mapWorldBounds(scene: PlaySceneContext): { x: number; y: number; width:
   if (!map) return undefined;
   const tile = mapTileSize(map);
   const overhang = Math.max(reliefTopOverhangPx(map, tile), normalizeVisualTopOverhangPx(map.visualTopOverhangPx) ?? 0);
-  return { x: 0, y: -overhang, width: map.width * tile, height: map.height * tile + overhang };
+  const bottomInset = reliefBottomInsetPx(map, tile);
+  return { x: 0, y: -overhang, width: map.width * tile, height: Math.max(tile, map.height * tile + overhang - bottomInset) };
 }
 
 function advanceFixedClock(scene: PlaySceneContext, deltaMs: number): number {
