@@ -16,6 +16,7 @@ import {
 } from "@/assets/giantAirshipCharsets";
 import { resolveCc0IconAssetUrl } from "@/assets/cc0IconAssets";
 import { interactivePropFrameIndex, interactivePropFromSpriteId } from "@/project/interactiveProps";
+import { resolveNonCharsetObjectGraphic } from "./eventCompileObjectGraphic";
 import { reconcileSharedFaceWithCharset as reconcileFaceWithCharset } from "@/project/sharedCharacterFaceResolver";
 import { npcGraphicCatalogIsFiltered, npcGraphicExampleLabels, npcGraphicMissNote, pickNpcGraphic, queryNpcGraphics, type NpcGraphicPickOptions } from "@/assets/charsetQuery";
 import { HARNESS_CHARACTER_PREFIX } from '@/project/sharedCharacters';
@@ -346,6 +347,8 @@ export function resolveGraphic(spec0: GraphicSpec | undefined, pick?: GraphicQue
         pattern: interactivePropFrameIndex(interactiveProp, typeof loose.pattern === "number" || typeof loose.pattern === "string" ? loose.pattern : undefined),
       };
     }
+    const objectGraphic = resolveNonCharsetObjectGraphic(trimmedKey, loose, activeProject);
+    if (objectGraphic) return objectGraphic;
   }
   if (textureKey === undefined) {
     throw new ToolError(

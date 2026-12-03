@@ -8,6 +8,14 @@ import {
   interactivePropStripUrl,
   type InteractivePropEntry,
 } from "@/project/interactiveProps";
+import {
+  transitVehicleFromSpriteId,
+  transitVehicleImageUrl,
+  transitVehicleSpriteId,
+} from "@/project/transitVehicleSprites";
+import { tilesetEventSourceTileset } from "@/project/tilesetEventSprites";
+import { registerProjectTilesetKitTextures } from "@/assets/tilesetKitTextures";
+import type { TransitVehicleDef } from "@/project/mapTransit";
 import { uploadedAssetUrl } from "@/project/persistence/assetAccessors";
 import { isFreshBundledTileset } from "@/project/bundledTilesetLazy";
 import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
@@ -414,6 +422,11 @@ export function loadBundledAssets(scene: { readonly load: Pick<Phaser.Loader.Loa
       scene.load.image(id, withInlineAsset(interactivePropStripUrl(prop, project)));
       continue;
     }
+    const vehicle = transitVehicleFromSpriteId(id);
+    if (vehicle) {
+      scene.load.image(id, withInlineAsset(transitVehicleImageUrl(vehicle)));
+      continue;
+    }
     const iconUrl = resolveCc0IconAssetUrl(id);
     const url = iconUrl ?? generatedMonsterSpriteUrl(id);
     if (url) scene.load.image(id, iconUrl ? withInlineAsset(url) : url);
@@ -488,6 +501,8 @@ export function registerBundledFrames(scene: Phaser.Scene, project?: Project): v
   registerUploadedEventSpriteFrames(scene, project);
   registerFarmingCropFrames(scene, usedTextures);
   registerInteractivePropFrames(scene, usedTextures, project);
+  registerTransitVehicleFrames(scene, usedTextures);
+  registerProjectTilesetKitTextures(scene, project);
   registerEmoteFrames(scene);
 }
 
@@ -614,6 +629,119 @@ export function ensureInteractivePropTexture(
     return false;
   }
   queueInteractivePropImage(scene, inFlight, key, prop, project);
+  scene.load.start();
+  return false;
+}
+
+/** 4방향 차량(`tveh:<id>`) 텍스처에 `right`/`left`/`up`/`down` 등 시트 프레임을 등록한다. */
+export function registerTransitVehicleTextureFrames(
+  scene: Phaser.Scene,
+  textureKey: string,
+  vehicle: TransitVehicleDef,
+): void {
+  if (!scene.textures.exists(textureKey)) return;
+  const texture = scene.textures.get(textureKey);
+  for (const [name, rect] of Object.entries(vehicle.frames)) {
+    if (rect && !texture.has(name)) {
+      texture.add(name, 0, rect.x, rect.y, rect.w, rect.h);
+    }
+  }
+}
+
+function registerTransitVehicleFrames(
+  scene: Phaser.Scene,
+  usedTextures: ReadonlySet<string> | null,
+): void {
+  for (const id of usedTextures ?? []) {
+    const vehicle = transitVehicleFromSpriteId(id);
+    if (!vehicle) continue;
+    registerTransitVehicleTextureFrames(scene, id, vehicle);
+  }
+}
+
+const deferredTransitVehicleLoads = new WeakMap<Phaser.Scene, Map<string, TransitVehicleDef>>();
+
+function queueTransitVehicleImage(
+  scene: Phaser.Scene,
+  inFlight: Set<string>,
+  key: string,
+  vehicle: TransitVehicleDef,
+): void {
+  inFlight.add(key);
+  const finish = (): void => {
+    inFlight.delete(key);
+    scene.load.off(`filecomplete-image-${key}`, onComplete);
+    scene.load.off("loaderror", onError);
+  };
+  const onComplete = (): void => {
+    finish();
+    registerTransitVehicleTextureFrames(scene, key, vehicle);
+    flushBundledLoadCallbacks(scene, key);
+  };
+  const onError = (file: { readonly key?: string }): void => {
+    if (file.key !== key) return;
+    finish();
+    clearBundledLoadCallbacks(scene, key);
+  };
+  scene.load.once(`filecomplete-image-${key}`, onComplete);
+  scene.load.on("loaderror", onError);
+  scene.load.image(key, withInlineAsset(transitVehicleImageUrl(vehicle)));
+}
+
+/** 동적 배치·편집 직후 단일 4방향 차량 텍스처를 씬에 싣고 프레임을 등록한다. */
+export function ensureTransitVehicleTexture(
+  scene: Phaser.Scene,
+  vehicle: TransitVehicleDef,
+  onRegistered?: () => void,
+): boolean {
+  const key = transitVehicleSpriteId(vehicle.id);
+  if (scene.textures.exists(key)) {
+    registerTransitVehicleTextureFrames(scene, key, vehicle);
+    return true;
+  }
+  const inFlight = bundledLoadsInFlight.get(scene) ?? new Set<string>();
+  bundledLoadsInFlight.set(scene, inFlight);
+  if (onRegistered) registerBundledLoadCallback(scene, key, onRegistered);
+  if (inFlight.has(key)) return false;
+  if (isLoaderBusy(scene)) {
+    inFlight.add(key);
+    let batch = deferredTransitVehicleLoads.get(scene);
+    const shouldArm = !batch;
+    if (!batch) {
+      batch = new Map();
+      deferredTransitVehicleLoads.set(scene, batch);
+    }
+    batch.set(key, vehicle);
+    if (shouldArm) {
+      scene.load.once("complete", () => {
+        const pending = deferredTransitVehicleLoads.get(scene);
+        deferredTransitVehicleLoads.delete(scene);
+        if (!pending || pending.size === 0) return;
+        for (const k of pending.keys()) inFlight.delete(k);
+        if (!isSceneActiveForLoad(scene)) {
+          for (const k of pending.keys()) clearBundledLoadCallbacks(scene, k);
+          return;
+        }
+        let queued = 0;
+        for (const [k, def] of pending) {
+          if (scene.textures.exists(k)) {
+            registerTransitVehicleTextureFrames(scene, k, def);
+            flushBundledLoadCallbacks(scene, k);
+            continue;
+          }
+          if (isLoaderBusy(scene)) {
+            ensureTransitVehicleTexture(scene, def);
+            continue;
+          }
+          queueTransitVehicleImage(scene, inFlight, k, def);
+          queued += 1;
+        }
+        if (queued > 0) scene.load.start();
+      });
+    }
+    return false;
+  }
+  queueTransitVehicleImage(scene, inFlight, key, vehicle);
   scene.load.start();
   return false;
 }
@@ -975,6 +1103,7 @@ export function ensureBundledProjectTextures(
   const cropAssets: { readonly id: string; readonly path: string }[] = [];
   const objectAssets: { readonly id: string; readonly path: string }[] = [];
   const propEntries = new Map<string, InteractivePropEntry>();
+  const vehicleEntries = new Map<string, TransitVehicleDef>();
   const alreadyInFlightKeys: string[] = [];
 
   if (onlyKeys) {
@@ -1054,17 +1183,40 @@ export function ensureBundledProjectTextures(
     objectAssets.push(asset);
   }
   for (const id of used) {
+    if (!isGeneratedMonsterSprite(id) || project.assets.sprites[id] || project.assets.uploaded[id]
+      || scene.textures.exists(id)) continue;
+    if (inFlight.has(id)) {
+      alreadyInFlightKeys.push(id);
+      continue;
+    }
+    const url = generatedMonsterSpriteUrl(id);
+    if (url) objectAssets.push({ id, path: url });
+  }
+  for (const id of used) {
     const prop = interactivePropFromSpriteId(id, project);
-    if (!prop) continue;
+    if (prop) {
+      if (scene.textures.exists(id)) {
+        registerInteractivePropTextureFrames(scene, id, prop);
+        continue;
+      }
+      if (inFlight.has(id)) {
+        alreadyInFlightKeys.push(id);
+        continue;
+      }
+      propEntries.set(id, prop);
+      continue;
+    }
+    const vehicle = transitVehicleFromSpriteId(id);
+    if (!vehicle) continue;
     if (scene.textures.exists(id)) {
-      registerInteractivePropTextureFrames(scene, id, prop);
+      registerTransitVehicleTextureFrames(scene, id, vehicle);
       continue;
     }
     if (inFlight.has(id)) {
       alreadyInFlightKeys.push(id);
       continue;
     }
-    propEntries.set(id, prop);
+    vehicleEntries.set(id, vehicle);
   }
   if (syncRegisteredKeys.size > 0) {
     patchOrInvalidateBakedChipsetTextures(scene, project, syncRegisteredKeys);
@@ -1074,7 +1226,7 @@ export function ensureBundledProjectTextures(
   if (onRegistered && alreadyInFlightKeys.length > 0) {
     for (const key of alreadyInFlightKeys) registerBundledLoadCallback(scene, key, onRegistered);
   }
-  if (chipsets.length === 0 && charsetAssets.length === 0 && cropAssets.length === 0 && objectAssets.length === 0 && propEntries.size === 0) return;
+  if (chipsets.length === 0 && charsetAssets.length === 0 && cropAssets.length === 0 && objectAssets.length === 0 && propEntries.size === 0 && vehicleEntries.size === 0) return;
 
   if (isLoaderBusy(scene)) {
     let deferred = bundledLoadsDeferred.get(scene);
@@ -1138,6 +1290,9 @@ export function ensureBundledProjectTextures(
   }
   for (const [id, prop] of propEntries) {
     queue(id, interactivePropStripUrl(prop, project));
+  }
+  for (const [id, vehicle] of vehicleEntries) {
+    queue(id, transitVehicleImageUrl(vehicle));
   }
   scene.load.once("complete", () => {
     const counts = bundledLoadRetryCounts.get(scene);
@@ -1208,11 +1363,22 @@ export function ensureBundledProjectTextures(
         clearBundledLoadCallbacks(scene, id);
       }
     }
+    for (const [id, vehicle] of vehicleEntries) {
+      inFlight.delete(id);
+      if (scene.textures.exists(id)) {
+        counts?.delete(id);
+        registerTransitVehicleTextureFrames(scene, id, vehicle);
+        flushBundledLoadCallbacks(scene, id);
+      } else {
+        clearBundledLoadCallbacks(scene, id);
+      }
+    }
     for (const { asset, loadKey } of failedChipsets) {
       if (!scheduleBundledTextureRetry(scene, project, loadKey, asset.path, onRegistered)) {
         clearBundledLoadCallbacks(scene, loadKey);
       }
     }
+    registerProjectTilesetKitTextures(scene, project);
     onRegistered?.();
   });
   scene.load.start();
@@ -1390,10 +1556,14 @@ function projectBundledTextureKeys(project: Project): Set<string> {
     if (objectIds.has(asset.id)) keys.add(asset.id);
   }
   for (const id of objectIds) {
-    if (interactivePropFromSpriteId(id, project)) keys.add(id);
+    if (interactivePropFromSpriteId(id, project) || transitVehicleFromSpriteId(id)) keys.add(id);
+    const ts = tilesetEventSourceTileset(project, id);
+    if (ts?.image.type === "bundled") keys.add(ts.image.id);
   }
   for (const id of strings) {
-    if (interactivePropFromSpriteId(id, project)) keys.add(id);
+    if (interactivePropFromSpriteId(id, project) || transitVehicleFromSpriteId(id)) keys.add(id);
+    const ts = tilesetEventSourceTileset(project, id);
+    if (ts?.image.type === "bundled") keys.add(ts.image.id);
   }
   // Rock/gem charset + tree chipset frames are hardcoded by the placeable overlay renderer,
   // so they are not always present as project strings even when rocks/trees exist in session.

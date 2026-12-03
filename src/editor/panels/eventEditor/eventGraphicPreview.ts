@@ -14,6 +14,7 @@ import type { AutonomousMovement, CharacterFootprint, EventPageGraphic } from "@
 import { resolveEventAppearanceGraphic } from "@/project/characterAppearances";
 import { store } from "@/project/store";
 import { eventGraphicPreviewResource } from "./eventGraphicPreviewResource";
+import { renderKitMosaicElement } from "./npcGraphicObjectTabs";
 
 const PREVIEW_SCALE = 2;
 /** Compact icons for event list / world cards (~16.5×22). */
@@ -69,6 +70,22 @@ function renderEventGraphicElement(
     return preview;
   }
 
+  if (resource.kind === "tileKit") {
+    const kitPixelW = resource.width * resource.tileSize;
+    const kitPixelH = resource.height * resource.tileSize;
+    const previewScale = fitSpriteToCell ? scale * Math.min(CELL_PX / kitPixelW, CELL_PY / kitPixelH) : scale;
+    const maxW = Math.max(8, Math.round(kitPixelW * previewScale));
+    const maxH = Math.max(8, Math.round(kitPixelH * previewScale));
+    preview.dataset.graphicKind = "tileKit";
+    preview.style.width = `${maxW}px`;
+    preview.style.height = `${maxH}px`;
+    preview.style.display = "flex";
+    preview.style.alignItems = "center";
+    preview.style.justifyContent = "center";
+    preview.append(renderKitMosaicElement(resource.tileset, resource.kit, resource.path, maxW, maxH, false));
+    return preview;
+  }
+
   if (resource.kind === "sprite") {
     const { frame, sheet } = resource;
     const previewScale = fitSpriteToCell ? scale * Math.min(CELL_PX / frame.width, CELL_PY / frame.height) : scale;
@@ -81,8 +98,13 @@ function renderEventGraphicElement(
     preview.style.width = `${frame.width * previewScale}px`;
     preview.style.height = `${frame.height * previewScale}px`;
     preview.style.backgroundImage = `url("${resource.path}")`;
-    preview.style.backgroundSize = `${sheet.width * previewScale}px ${sheet.height * previewScale}px`;
-    preview.style.backgroundPosition = `-${frame.x * previewScale}px -${frame.y * previewScale}px`;
+    if (resource.wholeImage) {
+      preview.style.backgroundSize = "contain";
+      preview.style.backgroundPosition = "center";
+    } else {
+      preview.style.backgroundSize = `${sheet.width * previewScale}px ${sheet.height * previewScale}px`;
+      preview.style.backgroundPosition = `-${frame.x * previewScale}px -${frame.y * previewScale}px`;
+    }
     return preview;
   }
 
@@ -203,7 +225,11 @@ export function renderFootprintPreview(input: {
   const tileSize = input.tileSize ?? TILE_PX;
   const resource = eventGraphicPreviewResource(store.getCurrent(), input.graphic);
   const baseScale = eventGraphicRenderScale(input.graphic, tileSize);
-  const scale = resource?.kind === "sprite" && resource.propTileScale ? baseScale * (tileSize / TILE_PX) : baseScale;
+  const scale = resource?.kind === "sprite" && resource.propTileScale
+    ? baseScale * (tileSize / (resource.tileUnitPx ?? TILE_PX))
+    : resource?.kind === "tileKit"
+      ? baseScale * (tileSize / resource.tileSize)
+      : baseScale;
   const layout = footprintPreviewLayout({ footprint: input.footprint, scale, clampScale: false, tileSize: input.tileSize,
     ...(resource?.kind === "sprite"
       ? {
@@ -211,12 +237,19 @@ export function renderFootprintPreview(input: {
         spriteHeight: resource.frame.height,
         ...(resource.propTileScale ? { centerOnFootprint: true, origin: resource.origin } : {}),
       }
-      : resource?.kind === "charset" && (resource.asset.cellWidth || resource.asset.cellHeight)
+      : resource?.kind === "tileKit"
         ? {
-          spriteWidth: resource.asset.cellWidth ?? CELL_PX,
-          spriteHeight: resource.asset.cellHeight ?? CELL_PY,
+          spriteWidth: resource.width * resource.tileSize,
+          spriteHeight: resource.height * resource.tileSize,
+          centerOnFootprint: true,
+          origin: resource.origin,
         }
-        : {}),
+        : resource?.kind === "charset" && (resource.asset.cellWidth || resource.asset.cellHeight)
+          ? {
+            spriteWidth: resource.asset.cellWidth ?? CELL_PX,
+            spriteHeight: resource.asset.cellHeight ?? CELL_PY,
+          }
+          : {}),
   });
   const { zoom } = layout;
   const host = document.createElement("div");

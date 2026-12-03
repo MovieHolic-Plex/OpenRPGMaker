@@ -431,7 +431,12 @@
 }
 
 /* P1: 그래픽 선택 다이얼로그 리치화 (높음-4) */
-/* 좌측 리소스 리스트 — 24x32 대표 스프라이트 썸네일 */
+/* 다이얼로그 폭 확장 — 시각 카드 그리드 + 우측 인스펙터가 여유롭게 배치된다 (.narrow 테마 변수는 유지) */
+.event-subdialog-backdrop[data-testid="event-graphic-dialog"] .event-subdialog-window.narrow {
+  width: min(880px, calc(100vw - 36px));
+}
+
+/* 좌측 리소스 리스트 — 24x32 대표 스프라이트 썸네일 (캐릭터 탭) */
 .npc-graphic-picker .event-graphic-resource-list {
   grid-auto-rows: minmax(36px, auto);
 }
@@ -447,6 +452,476 @@
   border: 1px solid var(--event-rm-mid);
   box-shadow: inset 0 0 0 1px var(--shadow-pop);
   image-rendering: pixelated;
+}
+
+.npc-graphic-picker .event-graphic-picker-frame[hidden],
+.npc-graphic-picker .npc-object-tab-panel[hidden],
+.npc-graphic-picker .npc-object-search[hidden],
+.npc-graphic-picker .npc-visual-card[hidden],
+.npc-graphic-picker .npc-vehicle-dir-btn[hidden] {
+  display: none;
+}
+
+/* Level 1: 상단 메인 모드 언더라인 탭 바 */
+.npc-graphic-picker .npc-graphic-mode-tabs {
+  align-items: center;
+  border-bottom: 1px solid color-mix(in srgb, var(--border, var(--border-subtle)) 85%, transparent);
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+  margin-bottom: 10px;
+  overflow-x: auto;
+  padding-bottom: 0;
+}
+
+.npc-graphic-picker .npc-graphic-mode-tab {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 6px 6px 0 0;
+  box-shadow: none;
+  color: var(--text-muted, var(--text-2));
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 6px;
+  line-height: 18px;
+  margin-bottom: -1px;
+  padding: 8px 13px 9px;
+  transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease;
+  white-space: nowrap;
+}
+
+.npc-graphic-picker .npc-graphic-mode-tab:hover {
+  background: color-mix(in srgb, var(--text, var(--text-1)) 5%, transparent);
+  color: var(--text, var(--text-1));
+}
+
+.npc-graphic-picker .npc-graphic-mode-tab.active {
+  background: transparent;
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.npc-graphic-picker .npc-tab-count {
+  background: color-mix(in srgb, var(--text, var(--text-1)) 8%, transparent);
+  border-radius: 999px;
+  color: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0.85;
+  padding: 2px 6px;
+}
+
+.npc-graphic-picker .npc-graphic-mode-tab.active .npc-tab-count {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  opacity: 1;
+}
+
+/* 시각 에셋 패널 공통 컨테이너 & 상단 툴바 */
+.npc-graphic-picker .npc-object-tab-panel:not([hidden]) {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.npc-graphic-picker .npc-object-toolbar {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.npc-graphic-picker .npc-picker-topbar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Level 2: 서브 모드 세그먼트 컨트롤 */
+.npc-graphic-picker .npc-sub-segmented {
+  background: color-mix(in srgb, var(--text, var(--text-1)) 7%, transparent);
+  border-radius: 8px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  padding: 3px;
+}
+
+.npc-graphic-picker .npc-sub-seg-btn {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  box-shadow: none;
+  color: var(--text-muted, var(--text-2));
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 600;
+  gap: 5px;
+  line-height: 16px;
+  padding: 5px 10px;
+  transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+  white-space: nowrap;
+}
+
+.npc-graphic-picker .npc-sub-seg-btn:hover {
+  color: var(--text, var(--text-1));
+}
+
+.npc-graphic-picker .npc-sub-seg-btn.active {
+  background: var(--event-popup-field, var(--bg-raised));
+  box-shadow: 0 1px 2px var(--shadow-pop);
+  color: var(--text, var(--text-1));
+  font-weight: 700;
+}
+
+.npc-graphic-picker .npc-object-search {
+  flex: 1 1 180px;
+  font-size: 12.5px;
+  height: 32px;
+  min-width: 140px;
+  padding: 0 10px;
+}
+
+.npc-graphic-picker .npc-tileset-select {
+  flex: 0 1 200px;
+  font-size: 12.5px;
+  height: 32px;
+  min-width: 130px;
+}
+
+/* Level 3: 카테고리 마이크로 필터 칩 */
+.npc-graphic-picker .npc-object-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.npc-graphic-picker .npc-object-chip {
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--border, var(--border-subtle)) 88%, transparent);
+  border-radius: 999px;
+  box-shadow: none;
+  color: var(--text-muted, var(--text-2));
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 500;
+  height: 24px;
+  line-height: 1;
+  padding: 0 10px;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.npc-graphic-picker .npc-object-chip:hover {
+  background: color-mix(in srgb, var(--text, var(--text-1)) 5%, transparent);
+  color: var(--text, var(--text-1));
+}
+
+.npc-graphic-picker .npc-object-chip.active {
+  background: color-mix(in srgb, var(--accent) 14%, var(--event-popup-field, var(--bg-raised)));
+  border-color: color-mix(in srgb, var(--accent) 52%, transparent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* 시각 피커 2열 본문: 좌측 카드 그리드 브라우저 | 우측 인스펙터 */
+.npc-graphic-picker .npc-visual-picker-frame {
+  align-items: start;
+  background: transparent;
+  border: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr) 264px;
+  padding: 0;
+}
+
+.npc-graphic-picker .npc-tileset-catalog-pane {
+  align-content: start;
+  background: var(--event-popup-field, var(--bg-raised));
+  border: 1px solid color-mix(in srgb, var(--border, var(--border-subtle)) 85%, transparent);
+  border-radius: 8px;
+  display: grid;
+  gap: 8px;
+  height: 368px;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+/* 시각 썸네일 카드 그리드 (오브젝트·프리팹·아이템·작물·차량) */
+.npc-graphic-picker .npc-visual-grid {
+  align-content: start;
+  background: transparent;
+  border: 0;
+  display: grid;
+  gap: 7px;
+  grid-auto-rows: auto;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+}
+
+.npc-graphic-picker .npc-visual-grid.npc-visual-grid--wide {
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+}
+
+.npc-graphic-picker .npc-visual-grid .npc-visual-card {
+  align-items: stretch;
+  background: var(--event-popup-surface-2, var(--bg-panel));
+  border: 1px solid color-mix(in srgb, var(--border, var(--border-subtle)) 78%, transparent);
+  border-radius: 7px;
+  color: var(--text, var(--text-1));
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  grid-template-columns: none;
+  min-height: 0;
+  overflow: hidden;
+  padding: 6px;
+  position: relative;
+  text-align: center;
+  transition: border-color 120ms ease, background-color 120ms ease, box-shadow 120ms ease, transform 100ms ease;
+  white-space: normal;
+}
+
+.npc-graphic-picker .npc-visual-grid .npc-visual-card:hover {
+  background: color-mix(in srgb, var(--accent-soft, var(--accent-muted)) 42%, var(--event-popup-field, var(--bg-raised)));
+  border-color: color-mix(in srgb, var(--accent) 48%, transparent);
+  color: var(--text, var(--text-1));
+}
+
+.npc-graphic-picker .npc-visual-grid .npc-visual-card.active {
+  background: color-mix(in srgb, var(--accent-soft, var(--accent-muted)) 65%, var(--event-popup-field, var(--bg-raised)));
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+  color: var(--accent);
+}
+
+.npc-graphic-picker .npc-card-thumb {
+  align-items: center;
+  background-color: color-mix(in srgb, var(--text, var(--text-1)) 3%, var(--event-popup-field, var(--bg-raised)));
+  background-image:
+    linear-gradient(45deg, color-mix(in srgb, var(--text, var(--text-1)) 5.5%, transparent) 25%, transparent 25%),
+    linear-gradient(-45deg, color-mix(in srgb, var(--text, var(--text-1)) 5.5%, transparent) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, color-mix(in srgb, var(--text, var(--text-1)) 5.5%, transparent) 75%),
+    linear-gradient(-45deg, transparent 75%, color-mix(in srgb, var(--text, var(--text-1)) 5.5%, transparent) 75%);
+  background-position: 0 0, 0 6px, 6px -6px, -6px 0;
+  background-size: 12px 12px;
+  border-radius: 5px;
+  display: flex;
+  height: 60px;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.npc-graphic-picker .npc-visual-grid--wide .npc-card-thumb {
+  height: 54px;
+}
+
+.npc-graphic-picker .npc-card-sprite {
+  display: block;
+  flex: 0 0 auto;
+  image-rendering: pixelated;
+}
+
+.npc-graphic-picker .npc-card-badge {
+  background: color-mix(in srgb, var(--event-popup-surface, var(--bg-raised)) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border, var(--border-subtle)) 75%, transparent);
+  border-radius: 4px;
+  bottom: 3px;
+  color: var(--text-muted, var(--text-2));
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 1px 4px;
+  pointer-events: none;
+  position: absolute;
+  right: 3px;
+}
+
+.npc-graphic-picker .npc-card-label {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+}
+
+/* 1×1 타일셋 격자 */
+.npc-graphic-picker .npc-tileset-tile-grid {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: repeat(auto-fill, 32px);
+}
+
+.npc-graphic-picker .npc-tileset-tile-cell {
+  background-color: color-mix(in srgb, var(--text, var(--text-1)) 4%, var(--event-popup-field, var(--bg-raised)));
+  border: 1px solid color-mix(in srgb, var(--border, var(--border-subtle)) 80%, transparent);
+  border-radius: 4px;
+  cursor: pointer;
+  height: 32px;
+  padding: 0;
+  transition: border-color 100ms ease, transform 100ms ease;
+  width: 32px;
+}
+
+.npc-graphic-picker .npc-tileset-tile-cell:hover {
+  border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+  transform: scale(1.06);
+  z-index: 1;
+}
+
+.npc-graphic-picker .npc-tileset-tile-cell.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 32%, transparent);
+  z-index: 2;
+}
+
+.npc-graphic-picker .npc-tileset-more-btn {
+  background: var(--event-popup-surface-2, var(--bg-panel));
+  border: 1px solid color-mix(in srgb, var(--border, var(--border-subtle)) 88%, transparent);
+  border-radius: 6px;
+  color: var(--text, var(--text-1));
+  font-size: 12px;
+  font-weight: 600;
+  justify-self: stretch;
+  padding: 7px 12px;
+  text-align: center;
+}
+
+.npc-graphic-picker .npc-tileset-more-btn:hover {
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  color: var(--accent);
+}
+
+/* 우측 인스펙터 카드 */
+.npc-graphic-picker .npc-vehicle-right-pane {
+  align-content: start;
+  background: var(--event-popup-surface-2, var(--bg-panel));
+  border: 1px solid color-mix(in srgb, var(--border, var(--border-subtle)) 85%, transparent);
+  border-radius: 8px;
+  display: grid;
+  gap: 10px;
+  min-height: 368px;
+  min-width: 0;
+  padding: 12px;
+}
+
+.npc-graphic-picker .npc-inspector-header {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.npc-graphic-picker .npc-vehicle-title {
+  color: var(--text, var(--text-1));
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 19px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.npc-graphic-picker .npc-vehicle-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.npc-graphic-picker .npc-meta-pill {
+  background: color-mix(in srgb, var(--text, var(--text-1)) 7%, transparent);
+  border-radius: 5px;
+  color: var(--text-muted, var(--text-2));
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  padding: 2px 7px;
+}
+
+.npc-graphic-picker .npc-vehicle-preview-stage {
+  align-items: center;
+  background-color: color-mix(in srgb, var(--text, var(--text-1)) 3%, var(--event-popup-field, var(--bg-raised)));
+  background-image:
+    linear-gradient(45deg, color-mix(in srgb, var(--text, var(--text-1)) 6%, transparent) 25%, transparent 25%),
+    linear-gradient(-45deg, color-mix(in srgb, var(--text, var(--text-1)) 6%, transparent) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, color-mix(in srgb, var(--text, var(--text-1)) 6%, transparent) 75%),
+    linear-gradient(-45deg, transparent 75%, color-mix(in srgb, var(--text, var(--text-1)) 6%, transparent) 75%);
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  background-size: 16px 16px;
+  border: 1px solid color-mix(in srgb, var(--border, var(--border-subtle)) 82%, transparent);
+  border-radius: 7px;
+  display: flex;
+  height: 156px;
+  justify-content: center;
+  overflow: hidden;
+  padding: 10px;
+}
+
+.npc-graphic-picker .npc-vehicle-dir-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.npc-graphic-picker .npc-vehicle-dir-btn {
+  background: var(--event-popup-field, var(--bg-raised));
+  border: 1px solid color-mix(in srgb, var(--border, var(--border-subtle)) 88%, transparent);
+  border-radius: 6px;
+  color: var(--text, var(--text-1));
+  cursor: pointer;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 16px;
+  padding: 4px 9px;
+}
+
+.npc-graphic-picker .npc-vehicle-dir-btn:hover {
+  border-color: color-mix(in srgb, var(--accent) 52%, transparent);
+  color: var(--accent);
+}
+
+.npc-graphic-picker .npc-vehicle-dir-btn.active {
+  background: color-mix(in srgb, var(--accent) 14%, var(--event-popup-field, var(--bg-raised)));
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.npc-graphic-picker .npc-inspector-id {
+  color: var(--text-muted, var(--text-2));
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 14px;
+  margin: 0;
+  opacity: 0.7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.npc-graphic-picker .npc-inspector-hint {
+  color: var(--text-muted, var(--text-2));
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 16px;
+  margin: 0;
 }
 
 /* 우측 프레임 프로브 + 걷기 프리뷰 스택 (54px 컬럼) */
