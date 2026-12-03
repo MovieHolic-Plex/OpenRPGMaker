@@ -254,7 +254,7 @@ export function kitHandObjects(tileset: TilesetDef | undefined): Record<string, 
     return !!p && !p.up && !p.down && !p.left && !p.right;
   };
   for (const kit of tileset.structureKits ?? []) {
-    if (kit.kind !== "section" || kit.learnedFrom === "workshop" || !kit.rows?.length) continue;
+    if (kit.kind !== "section" || kit.learnedFrom === "workshop" || !kit.rows?.length || kit.ai?.supersededBy) continue;
     const role = kit.ai?.role ?? "";
     if (NOT_FURNITURE.has(role)) continue;
     const H = kit.rows.length, W = kit.width;
@@ -289,6 +289,51 @@ export function kitHandObjects(tileset: TilesetDef | undefined): Record<string, 
       const o = out[kit.id]!;
       out[kit.id] = { ...o, stairs: stair.leads, use: o.use.includes("travel") ? o.use : [...o.use, "travel"], desc: `${o.desc} — ${stair.note}`.slice(0, 400) };
     }
+  }
+  return out;
+}
+
+const NON_INDOOR_ID_TOKEN = /(?:^|[-:])(?:bgen|bld|house|wall|iwall|floor|ter|at|sf|tree|pine|birch|palm|bush|veh|car|truck|bus|van|sedan|taxi|lorry|barge|boat|ship|bridge|road|rail|fence|gate|turret|arch|viaduct|perim|lake|courtyard|grounds|hogsmeade|outdoor|street|alley|dock|harbor|stall)(?:[-:]|$)/iu;
+const OUTDOOR_ONLY_TAG = /^(?:outdoor|야외|거리|호수|정원|마당|부두)$/iu;
+const OUTDOOR_ONLY_PLACE = /차량|자동차|트럭|버스|가로수|가로등|신호등|전봇대|야외 전용|야외 배치|도로 위|인도 위|물 위|가게 정면|외벽/u;
+const INDOOR_TAG = /^(?:indoor|interior|실내|가구|furniture)$/iu;
+
+/**
+ * 역할표(base.objects)와 합칠 실내 조립 부품(structureKits):
+ * - base.objects 가 비어 있는 칩셋(마법 학교·고딕 저택·사용자 정의 역할표)은 기존 kitHandObjects 전체를 그대로 쓴다.
+ * - base.objects 가 이미 있는 하이브리드 칩셋은 ① 은퇴 키트(supersededBy)·출입구 건물·야외 기물을 제외하고,
+ *   ② base.objects 에 이미 같은 타일 번호로 등록된 별칭 중복을 건너뛴 뒤,
+ *   ③ 새로 추가된 실내 가구·기물(-in- / 실내·가구 태그 / 실내 전용 칩셋)만 병합한다.
+ */
+export function indoorKitHandObjects(
+  tileset: TilesetDef | undefined,
+  existingObjects: Readonly<Record<string, { readonly cells: readonly (readonly number[])[] }>>,
+): Record<string, KitHandObject> {
+  const all = kitHandObjects(tileset);
+  if (!tileset || Object.keys(existingObjects).length === 0) return all;
+  const coveredTiles = new Set<number>();
+  for (const obj of Object.values(existingObjects)) {
+    for (const c of obj.cells ?? []) {
+      const t = c[2];
+      if (typeof t === "number" && t >= 0) coveredTiles.add(t);
+    }
+  }
+  const byId = new Map((tileset.structureKits ?? []).map((k) => [k.id, k] as const));
+  const out: Record<string, KitHandObject> = {};
+  for (const [id, item] of Object.entries(all)) {
+    if (existingObjects[id]) continue;
+    const kit = byId.get(id);
+    if (!kit || kit.ai?.supersededBy) continue;
+    if ((kit.parts ?? []).some((p) => p.kind === "entrance")) continue;
+    if (item.cells.every((c) => coveredTiles.has(c[2]))) continue;
+    if (NON_INDOOR_ID_TOKEN.test(id)) continue;
+    const tags = kit.ai?.tags ?? [];
+    const place = `${kit.ai?.placementRules ?? ""} ${kit.ai?.description ?? ""}`;
+    if (tags.some((t) => OUTDOOR_ONLY_TAG.test(t)) || OUTDOOR_ONLY_PLACE.test(place)) continue;
+    const isPureIndoorTileset = tileset.id === "atlas_biome_interior";
+    const isIndoorKit = isPureIndoorTileset || id.includes("-in-") || id.includes(":in:") || tags.some((t) => INDOOR_TAG.test(t));
+    if (!isIndoorKit) continue;
+    out[id] = item;
   }
   return out;
 }

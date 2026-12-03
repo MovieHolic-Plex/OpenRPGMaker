@@ -60,7 +60,18 @@ export function mulberry(seed: number): () => number {
 }
 export function pick<T>(r: () => number, xs: readonly T[]): T { return xs[Math.floor(r() * xs.length)]!; }
 export function shuffle<T>(r: () => number, xs: T[]): T[] { for (let i = xs.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [xs[i], xs[j]] = [xs[j]!, xs[i]!]; } return xs; }
-export function mcBuildingType(kitId: string): string { return kitId.replace(/^mc-bld-/, "").replace(/-roof$/, "").replace(/-[A-C]$/, ""); }
+const BGEN_MC_TYPES: Readonly<Record<string, string>> = {
+  "mc-bgen-atrium-department-store": "dept",
+  "mc-bgen-central-bank-arcade": "bank",
+  "mc-bgen-metropolitan-city-hall": "office-wide",
+  "mc-bgen-terrace-culture-complex": "mid6",
+  "mc-bgen-grand-hotel-courtyard": "hotel",
+  "mc-bgen-station-concourse-mall": "dept",
+};
+
+export function mcBuildingType(kitId: string): string {
+  return BGEN_MC_TYPES[kitId] ?? kitId.replace(/^mc-bld-/, "").replace(/-roof$/, "").replace(/-[A-C]$/, "");
+}
 
 export type Use = "ground" | "road" | "walk" | "front" | "bld" | "prop" | "park" | "veh" | "yard";
 
@@ -125,7 +136,13 @@ export class Board {
       for (let c = 0; c < kit.width; c++) {
         const X = x + c, Y = y + r; if (!this.in(X, Y)) continue;
         const i = this.k(X, Y), lo = row.tiles[c] ?? -1, up = row.upperTiles?.[c] ?? -1;
-        if (lo >= 0) this.lower[i] = lo;
+        if (lo >= 0) {
+          this.lower[i] = lo;
+          if (up < 0) {
+            if (this.cellKind(kit, c, r) === "S") this.use[i] = use;
+            else if (use === "bld") { this.use[i] = "walk"; this.keep[i] = true; }
+          }
+        }
         if (up >= 0) { if (this.upper[i] >= 0) this.upper2[i] = up; else this.upper[i] = up; this.use[i] = use; }
       }
     });
@@ -135,8 +152,9 @@ export class Board {
   cellKind(kit: MCKit, c: number, r: number): string {
     const up = kit.rows[r]?.upperTiles?.[c] ?? -1, lo = kit.rows[r]?.tiles[c] ?? -1;
     if (up < 0 && lo < 0) return " ";
+    if (kit.cells?.[r]?.[c]) return kit.cells[r]![c]!;
     if (up < 0) return ".";
-    return kit.cells?.[r]?.[c] ?? (r === kit.height - 1 ? "S" : "*");
+    return r === kit.height - 1 ? "S" : "*";
   }
   /**
    * 건물 앞·담 앞에 서는 기물: 막힌 칸은 빈 땅(allow) 위에만, 솟은 칸(*)은 건물·다른 기물 위로 겹쳐도 된다(넷째 층에 그린다).

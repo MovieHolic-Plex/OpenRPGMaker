@@ -21,7 +21,7 @@ export interface SkyKit {
   readonly height: number;
   readonly rows: readonly { readonly tiles: readonly number[]; readonly upperTiles?: readonly number[] }[];
   /** 출입구 부품(가로 문 칸) — 없으면 문 없는 소품. */
-  readonly door?: { readonly dx: number; readonly w: number };
+  readonly door?: { readonly dx: number; readonly dy?: number; readonly w: number };
 }
 
 export interface SkyPalette {
@@ -66,6 +66,9 @@ export const SKY_MIN_SIZE: Readonly<Record<SkyComposeStyle, { w: number; h: numb
 const BUILDING_NAME: Readonly<Record<string, string>> = {
   "si-cottage-red": "빨간 지붕 오두막", "si-cottage-blue": "푸른 지붕 집", "si-tower-house": "돌탑 집", "si-windmill": "풍차",
   "si-lighthouse": "하늘 등대", "si-shrine": "하늘 신전", "si-observatory": "천문대", "si-dockhouse": "부두 관리소",
+  "si-bgen-aether-astrolabe-sanctuary": "천공 에테르 대신전", "si-bgen-cloudbridge-twin-spires": "구름다리 비공 학술원",
+  "si-bgen-skyship-mooring-terrace": "비공정 계류 부두 청사", "si-bgen-windchime-cloister-abbey": "바람종 수도원 성소",
+  "si-bgen-crystal-observatory-keep": "천공 마력석 천문대",
 };
 
 function mulberry(seed: number): () => number {
@@ -269,28 +272,34 @@ class Board {
     this.props.push({ kit: id, x, y });
     return true;
   }
-  /** 건물: 문 칸 아래 접근칸 + 그 아래 한 칸을 비우고(예약), 접근칸을 길로 깐다. */
+  /** 건물: 문 칸 아래 접근칸 + 남단 입구 밖 두 칸을 비우고(예약), 입구 앞을 길로 깐다. */
   building(id: string, x: number, y: number, margin = 1): SkyBuilding | null {
     const kit = this.pal.kit(id);
     if (!kit) { this.notes.push(`${id} 키트가 없어 뺐다`); return null; }
     if (!this.canPlace(kit, x, y, margin, ["grass"], ["grass", "edge", "sky", "under"])) return null;
     const d = kit.door;
+    const doorDy = d?.dy ?? kit.height - 1;
     if (d) for (let i = 0; i < d.w; i++) { const ax = x + d.dx + i, ay = y + kit.height; if (!this.inner(ax, ay) && this.u(ax, ay) !== "path") return null; }
     this.stamp(kit, x, y, "bld");
-    const doors = d ? Array.from({ length: d.w }, (_, i) => ({ x: x + d.dx + i, y: y + kit.height - 1 })) : [];
+    const doors = d ? Array.from({ length: d.w }, (_, i) => ({ x: x + d.dx + i, y: y + doorDy })) : [];
     const access = doors.map((c) => ({ x: c.x, y: c.y + 1 }));
-    for (const a of access) { this.path(a.x, a.y); this.reserve({ x: a.x, y: a.y, w: 1, h: 2 }); this.targets.push(a); }
+    for (const a of access) {
+      const mouthY = y + kit.height;
+      this.path(a.x, mouthY);
+      this.reserve({ x: a.x, y: a.y, w: 1, h: mouthY + 2 - a.y });
+      this.targets.push(a);
+    }
     // 벽에 붙은 소품 금지(QA D32): 서·동·남 둘레 한 칸을 예약한다(북쪽 = 지붕 뒤는 나무가 설 수 있다).
     this.reserve({ x: x - 1, y, w: 1, h: kit.height + 1 }); this.reserve({ x: x + kit.width, y, w: 1, h: kit.height + 1 }); this.reserve({ x: x - 1, y: y + kit.height, w: kit.width + 2, h: 1 });
     const b = { name: BUILDING_NAME[id] ?? id, kit: id, rect: { x, y, w: kit.width, h: kit.height }, doors, access };
     this.buildings.push(b);
     return b;
   }
-  /** 문 접근칸에서 아래로 내려가 길망(path·plaza·bridge)에 닿을 때까지 길을 낸다. 막히면 옆 길로 꺾는다. */
+  /** 문 접근칸(또는 중정 남단 입구)에서 아래로 내려가 길망(path·plaza·bridge)에 닿을 때까지 길을 낸다. 막히면 옆 길로 꺾는다. */
   connect(b: SkyBuilding): void {
     const isNet = (x: number, y: number) => { const u = this.u(x, y); return u === "path" || u === "plaza" || u === "deck"; };
     for (const a of b.access) {
-      let y = a.y + 1;
+      let y = Math.max(a.y, b.rect.y + b.rect.h) + 1;
       if (isNet(a.x, y)) continue;
       for (let guard = 0; guard < this.H; guard++, y++) {
         const u = this.u(a.x, y);
@@ -595,9 +604,17 @@ function composeVillage(b: Board, rng: () => number): SkyCell {
   // 길 북쪽 집 줄 — 발 줄을 0~1칸 엇갈린다(QA D2: 한 줄 열병식 금지). 풍차는 밭 쪽 끝.
   const pool = ["si-cottage-red", "si-cottage-blue", "si-tower-house"];
   for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [pool[i], pool[j]] = [pool[j]!, pool[i]!]; }
-  const order = flip ? ["si-windmill", pool[0]!, pool[1]!, pool[2]!] : [pool[0]!, pool[1]!, pool[2]!, "si-windmill"];
+  const heroId = pick(rng, ["si-bgen-windchime-cloister-abbey", "si-bgen-crystal-observatory-keep"]);
   let x = px0 + 1 + ri(rng, 0, 1);
   const placed: SkyBuilding[] = [];
+  if (aw >= 26 && b.pal.kit(heroId)) {
+    const hk = b.kitOf(heroId);
+    for (let dx = 0; dx < 5; dx++) {
+      const bb = b.building(heroId, x + dx, pr - 1 - hk.height, 1);
+      if (bb) { placed.push(bb); x = x + dx + hk.width + 2; break; }
+    }
+  }
+  const order = flip ? ["si-windmill", pool[0]!, pool[1]!, pool[2]!] : [pool[0]!, pool[1]!, pool[2]!, "si-windmill"];
   for (const id of order) {
     const kit = b.pal.kit(id); if (!kit) continue;
     let done = false;
@@ -685,10 +702,12 @@ function composeShrine(b: Board, rng: () => number): SkyCell {
   if (gy + gh + 4 >= H) throw new Error("신전 맵이 낮다 — 높이를 늘린다");
   b.island([{ x: gx, y: gy, w: gw, h: gh }], "gs");
   // 신전(북쪽 가운데) → 앞 광장(테두리 포석) → 참배길
+  const bgenShrine = sw >= 20 ? b.pal.kit("si-bgen-aether-astrolabe-sanctuary") : undefined;
   const shrineKit = b.kitOf("si-shrine");
-  const shrine = b.building("si-shrine", cx - Math.floor(shrineKit.width / 2), sy + 1, 1);
+  const shrine = (bgenShrine ? b.building("si-bgen-aether-astrolabe-sanctuary", cx - Math.floor(bgenShrine.width / 2), 0, 1) : null)
+    ?? b.building("si-shrine", cx - Math.floor(shrineKit.width / 2), sy + 1, 1);
   if (!shrine) throw new Error("신전 자리가 없다");
-  const a = shrine.access[0]!;
+  const a = { x: shrine.access[0]!.x, y: Math.max(shrine.access[0]!.y, shrine.rect.y + shrine.rect.h) };
   const pw = 9, ph = 4;
   // 문 앞 접근칸 아래 한 칸은 예약(소품 금지)이지만 포석은 깔아도 된다 — 잠깐 풀었다가 다시 예약한다.
   const below = b.k(a.x, a.y + 1); b.reserved[below] = false;
@@ -757,8 +776,11 @@ function composeDock(b: Board, rng: () => number): SkyCell {
   const lh = b.kitOf("si-lighthouse"), dh = b.kitOf("si-dockhouse");
   const lhx = east ? ax + aw - lh.width - 1 : ax + 1;
   const light = b.building("si-lighthouse", lhx, pr - 1 - lh.height, 1);
+  const bgenDock = b.pal.kit("si-bgen-skyship-mooring-terrace");
+  const bgenDockX = bgenDock ? (east ? lhx - 2 - bgenDock.width : lhx + lh.width + 2) : -1;
   const dhx = east ? lhx - 3 - dh.width : lhx + lh.width + 3;
-  const dock = b.building("si-dockhouse", dhx, pr - 1 - dh.height, 1);
+  const dock = (bgenDock ? b.building("si-bgen-skyship-mooring-terrace", bgenDockX, pr - 1 - bgenDock.height, 1) : null)
+    ?? b.building("si-dockhouse", dhx, pr - 1 - dh.height, 1);
   for (const bb of [dock, light]) if (bb) b.connect(bb);
   if (!light || !dock) b.notes.push("등대·관리소 자리가 모자라다");
   // 잔교: 섬 끝 세 칸, 풀 가장자리 줄부터(길과 같은 높이로 이어진다 — QA D11)
@@ -1025,10 +1047,16 @@ export function skyPaletteFromTileset(def: {
   const groups = new Map((def.tileGroups ?? []).map((g) => [g.id, g.tileIds] as const));
   const kits = new Map<string, SkyKit>();
   for (const raw of def.structureKits ?? []) {
-    const k = raw as { id: string; width: number; height: number; rows: SkyKit["rows"]; parts?: { kind: string; dx: number; w: number }[] };
+    const k = raw as { id: string; width: number; height: number; rows: SkyKit["rows"]; parts?: { kind: string; dx: number; dy?: number; w: number }[] };
     if (!k?.id || !Array.isArray(k.rows)) continue;
     const part = k.parts?.find((p) => p.kind === "entrance");
-    kits.set(k.id, { id: k.id, width: k.width, height: k.height, rows: k.rows, door: part ? { dx: part.dx, w: part.w } : undefined });
+    kits.set(k.id, {
+      id: k.id,
+      width: k.width,
+      height: k.height,
+      rows: k.rows,
+      door: part ? { dx: part.dx, ...(typeof part.dy === "number" ? { dy: part.dy } : {}), w: part.w } : undefined,
+    });
   }
   // 한 칸 소품(꽃·방석·밧줄 뭉치…)은 키트가 아니라 그룹이다 — 1×1 키트로 감싼다(층은 칸 정의의 defaultLayer).
   const single = (id: string): SkyKit | undefined => {

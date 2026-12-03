@@ -18,6 +18,16 @@ export function koreanBuildingCatalog(pal: MCPalette): KRCand[] {
     const country = tags.find((t) => t.startsWith("country:"));
     if (country && country !== "country:kr") continue;
     const tag = (head: string) => tags.find((t) => t.startsWith(head))?.slice(head.length);
+    if (id.startsWith("mc-bgen-")) {
+      const [bgenType, tier, program] = id === "mc-bgen-central-bank-arcade" ? ["kr-bank", "large", "bank"] as const
+        : id === "mc-bgen-metropolitan-city-hall" ? ["kr-guncheong", "xlarge", "office"] as const
+        : id === "mc-bgen-terrace-culture-complex" ? ["kr-convention", "xlarge", "lobby"] as const
+        : id === "mc-bgen-grand-hotel-courtyard" ? ["kr-hotel", "xlarge", "hotel"] as const
+        : id === "mc-bgen-twin-skybridge-plaza" ? ["kr-tower", "xlarge", "office"] as const
+        : ["kr-dept", "xlarge", "dept"] as const;
+      out.push({ id, type: bgenType, tier, w: kit.width, h: kit.height, name: kit.name ?? bgenType, program });
+      continue;
+    }
     if (id.startsWith("mc-bld-kr-")) {
       const program = tag("program:");
       const rawType = id.slice(10).replace(/-[A-Za-z]$/, "");
@@ -47,15 +57,23 @@ export function fillBuildingRow(b: Board, r: () => number, cat: readonly KRCand[
     if (c.program) {
       const acc = (kit.access?.length ? kit.access : [{ dx: Math.floor(kit.width / 2), dy: kit.height }]).filter((a, i, all) => all.findIndex((o) => o.dx === a.dx) === i);
       const access = acc.map((a) => ({ x: x + a.dx, y: y + a.dy }));
-      for (const a of access) for (const dx of [-1, 0, 1]) for (const dy of [0, 1]) if (b.in(a.x + dx, a.y + dy)) b.keep[b.k(a.x + dx, a.y + dy)] = true;
+      for (const a of access) for (const dx of [-1, 0, 1]) for (let py = a.y; py <= y + c.h + 1; py++) if (b.in(a.x + dx, py)) b.keep[b.k(a.x + dx, py)] = true;
       b.buildings.push({ name: c.name, kind: c.type, kit: c.id, rect: { x, y, w: c.w, h: c.h }, doors: access.map((a) => ({ x: a.x, y: a.y - 1 })), access, program: c.program });
     }
     if (isBig(c)) st.big = c.id;
     placed.push({ x, y, w: c.w, h: c.h, type: c.type, kit: c.id });
     x += c.w + (mix.space ?? 0); prev = c; st.last = { h: c.h, type: c.type };
   };
-  // 제자리 건물(초대형·랜드마크·그 지구의 얼굴): 줄 맨 앞에 하나. 초대형·랜드마크는 맵에 하나뿐이다.
-  if (anchor) for (const type of anchor) { const c = cat.filter((k) => k.type === type && usable(k, x)); if (c.length) { put(c[Math.floor(r() * c.length)]!); break; } }
+  // 제자리 건물(초대형·랜드마크·그 지구의 얼굴): 줄 맨 앞에 하나(building-gen 대형 건물이 있으면 우선 선택). 초대형·랜드마크는 맵에 하나뿐이다.
+  if (anchor) for (const type of anchor) {
+    const c = cat.filter((k) => k.type === type && usable(k, x));
+    if (c.length) {
+      const bgen = c.filter((k) => k.id.startsWith("mc-bgen-"));
+      const pool = bgen.length ? bgen : c;
+      put(pool[Math.floor(r() * pool.length)]!);
+      break;
+    }
+  }
   for (let guard = 0; guard < 40 && x <= x1 - 2 && placed.length < maxCount; guard++) {
     let chosen: KRCand | undefined;
     // 손님이 바란 가게 — 한국 키트 먼저, 없으면 공용 키트.

@@ -20,7 +20,7 @@ type Cell = { readonly x: number; readonly y: number };
 const ALL_STYLES: readonly string[] = [...STEAMPUNK_OUTDOOR_STYLES, ...STEAMPUNK_ROOM_STYLES];
 /** newMap 기본 크기(최소 크기보다 조금 넉넉하게). */
 const DEFAULT_SIZE: Readonly<Record<SteampunkStyle, { w: number; h: number }>> = {
-  street: { w: 48, h: 34 }, industrial: { w: 52, h: 40 }, dock: { w: 48, h: 34 },
+  street: { w: 52, h: 40 }, industrial: { w: 54, h: 46 }, dock: { w: 50, h: 38 },
   "boiler-room": { w: 15, h: 11 }, "engine-room": { w: 17, h: 12 }, workshop: { w: 16, h: 11 }, lab: { w: 15, h: 11 }, inn: { w: 18, h: 13 }, tavern: { w: 18, h: 13 },
 };
 const STYLE_KO: Readonly<Record<SteampunkStyle, string>> = {

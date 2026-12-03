@@ -82,7 +82,7 @@ function frontage(b: Board, r: () => number, x0: number, x1: number, accessY: nu
         b.stamp(id, x, y, "bld");
         const acc = (kit.access?.length ? kit.access : [{ dx: Math.floor(kit.width / 2), dy: kit.height }]).filter((a, i, all) => all.findIndex((o) => o.dx === a.dx) === i);
         const access = acc.map((a) => ({ x: x + a.dx, y: y + a.dy }));
-        for (const a of access) for (const dx of [-1, 0, 1]) for (const dy of [0, 1]) if (b.in(a.x + dx, a.y + dy)) b.keep[b.k(a.x + dx, a.y + dy)] = true;
+        for (const a of access) for (const dx of [-1, 0, 1]) for (let py = a.y; py <= y + kit.height + 1; py++) if (b.in(a.x + dx, py)) b.keep[b.k(a.x + dx, py)] = true;
         const info = MC_BUILDING_TYPES[pendingLandmark.type]!;
         b.buildings.unshift({ name: info.ko, kind: pendingLandmark.type, kit: id, rect: { x, y, w: kit.width, h: kit.height }, doors: access.map((a) => ({ x: a.x, y: a.y - 1 })), access, ...(info.program ? { program: info.program } : {}) });
         counts.set(pendingLandmark.type, (counts.get(pendingLandmark.type) ?? 0) + 1); prev = pendingLandmark.type;
@@ -520,13 +520,20 @@ export function modernCityPaletteFromTileset(def: {
   const groups = new Map((def.tileGroups ?? []).map((g) => [g.id, g.tileIds] as const));
   const kits = new Map<string, MCKit>();
   for (const raw of def.structureKits ?? []) {
-    const k = raw as { id: string; name?: string; width: number; height: number; rows: MCKit["rows"]; ai?: { access?: { dx: number; dy: number }[]; tags?: string[]; roofFace?: MCKit["roof"] } };
+    const k = raw as { id: string; name?: string; width: number; height: number; rows: MCKit["rows"]; parts?: { kind?: string; dx?: number; dy?: number; w?: number }[]; ai?: { access?: { dx: number; dy: number }[]; tags?: string[]; roofFace?: MCKit["roof"] } };
     if (!k?.id || !Array.isArray(k.rows)) continue;
+    const ent = (k.parts ?? []).find((p) => p.kind === "entrance" && typeof p.dx === "number" && typeof p.dy === "number");
+    const derivedAccess = !k.ai?.access && ent ? Array.from({ length: ent.w ?? 1 }, (_, i) => ({ dx: ent.dx! + i, dy: ent.dy! + 1 })) : undefined;
     const cells = def.passability && def.priority
-      ? k.rows.map((row) => Array.from({ length: k.width }, (_, c) => { const t = row.upperTiles?.[c] ?? -1; return t < 0 ? ((row.tiles[c] ?? -1) >= 0 ? "." : " ") : def.passability![t]?.up === false ? "S" : def.priority![t] === "upper" ? "*" : "."; }).join(""))
+      ? k.rows.map((row) => Array.from({ length: k.width }, (_, c) => {
+          const t = row.upperTiles?.[c] ?? -1, lo = row.tiles?.[c] ?? -1;
+          return t < 0
+            ? (lo < 0 ? " " : def.passability![lo]?.up === false ? "S" : ".")
+            : def.passability![t]?.up === false ? "S" : def.priority![t] === "upper" ? "*" : ".";
+        }).join(""))
       : undefined;
-    kits.set(k.id, { id: k.id, width: k.width, height: k.height, rows: k.rows, ...(k.ai?.access ? { access: k.ai.access } : {}), ...(k.name ? { name: k.name } : {}), ...(k.ai?.tags ? { tags: k.ai.tags } : {}), ...(cells ? { cells } : {}), ...(k.ai?.roofFace ? { roof: k.ai.roofFace } : {}) });
+    kits.set(k.id, { id: k.id, width: k.width, height: k.height, rows: k.rows, ...(k.ai?.access ? { access: k.ai.access } : derivedAccess ? { access: derivedAccess } : {}), ...(k.name ? { name: k.name } : {}), ...(k.ai?.tags ? { tags: k.ai.tags } : {}), ...(cells ? { cells } : {}), ...(k.ai?.roofFace ? { roof: k.ai.roofFace } : {}) });
   }
-  const bld = [...kits.keys()].filter((id) => id.startsWith("mc-bld-"));
+  const bld = [...kits.keys()].filter((id) => id.startsWith("mc-bgen-") || id.startsWith("mc-bld-"));
   return { group: (id) => groups.get(id) ?? [], kit: (id) => kits.get(id), buildingKits: () => bld, kitIds: () => [...kits.keys()] };
 }

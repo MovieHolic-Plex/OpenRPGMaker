@@ -477,6 +477,14 @@ function smooth(b: Board, codes: string, into: string, passes = 2): void {
 interface Plot { id: string; x: number; y: number; w: number; h: number; door: Pt | null; access: Pt | null; name: string; tag: string }
 
 const NAME_KO: Readonly<Record<string, string>> = {
+  "bgen-colonial-governor-bastion": "총독부 산호석 해안 요새",
+  "bgen-buccaneer-tavern-arcade": "해적 선술집·럼주 창고",
+  "bgen-shipyard-rigging-skybridge": "조선소 쌍둥이 독",
+  "bgen-admirals-lighthouse-keep": "등대 해군 관측소",
+  "bgen-smuggler-trade-courtyard": "자유항 밀수상 상관",
+  "ogv2-bld-smuggler-tavern": "밀수꾼 선체 주점",
+  "ogv2-bld-governor-fort": "총독 해안요새",
+  "ogv2-bld-shipwright-slipway": "열대 선박 조선소",
   tavern: "해적 술집", warehouse: "부두 창고", "harbor-office": "항만 사무소", boathouse: "배 창고", "fish-shack": "어부 오두막", smokehouse: "생선 훈제막",
   "captain-house": "선장의 집", "house-plaster": "회벽 집", cabin: "통나무 오두막", "hut-thatch": "짚 오두막", "hut-round": "둥근 오두막", "hut-palm": "야자잎 오두막",
   longhouse: "마을 긴 집", "stilt-hut": "수상 가옥", lighthouse: "등대", chapel: "바닷가 예배당", "fort-gate": "요새 문루", "fort-barracks": "요새 병영",
@@ -618,15 +626,21 @@ function composeHarbor(b: Board): { areas: PirateArea[]; spawn: Pt } {
   b.rect(plazaRect.x, plazaRect.y, plazaRect.w, plazaRect.h, "c");
   const plots: Plot[] = [];
   // 북쪽 줄: 술집은 꼭 하나(광장 맞은편 근처) + 선장의 집·회벽 집·통나무집·예배당
-  const tavernX = Math.max(1, Math.min(Wd - 7, plazaX + Math.floor(plazaW / 2) - 3 + b.int(-2, 2)));
-  const tv = plotOf(b, "tavern", tavernX, northFoot - 5);
-  const northIds = ["captain-house", "house-plaster", "cabin", "chapel", "house-plaster", "hut-thatch", "fish-shack"];
+  const tavernId = northFoot >= 9 && b.has("bgen-buccaneer-tavern-arcade") && Wd >= 50
+    ? "bgen-buccaneer-tavern-arcade"
+    : b.has("ogv2-bld-smuggler-tavern")
+      ? "ogv2-bld-smuggler-tavern"
+      : "tavern";
+  const tvSz = b.kitSize(tavernId) ?? { w: 6, h: 6 };
+  const tavernX = Math.max(1, Math.min(Wd - tvSz.w - 1, plazaX + Math.floor(plazaW / 2) - Math.floor(tvSz.w / 2) + b.int(-2, 2)));
+  const tv = plotOf(b, tavernId, tavernX, Math.max(1, northFoot - tvSz.h + 1));
+  const northIds = ["ogv2-bld-shipwright-slipway", "captain-house", "house-plaster", "cabin", "chapel", "hut-thatch", "fish-shack"].filter((id) => b.has(id));
   if (tv) { b.rect(tv.x, tv.y, tv.w, tv.h, "g"); plots.push(tv); }
   // 북쪽으로 나가는 맵이면 술집 옆에 골목 한 줄을 비워 큰길에서 북쪽 가장자리까지 모랫길을 낸다.
-  const northLane = !b.exitSides.includes("north") ? -1 : tavernX >= 7 ? tavernX - 4 : Math.min(Wd - 4, tavernX + 8);
+  const northLane = !b.exitSides.includes("north") ? -1 : tavernX >= 7 ? tavernX - 4 : Math.min(Wd - 4, tavernX + tvSz.w + 2);
   const laneSkip = (x: number, w: number) => northLane >= 0 && x + w > northLane - 1 && x < northLane + 3;
   buildingRow(b, northIds, 1 + b.int(0, 2), tavernX - 1, northFoot, northTop - 1, "g", plots, 1, 3, laneSkip, 1);
-  buildingRow(b, northIds.slice().reverse(), tavernX + 7, Wd - 1, northFoot, northTop - 1, "g", plots, 1, 3, laneSkip, 1);
+  buildingRow(b, northIds.slice().reverse(), tavernX + tvSz.w + 1, Wd - 1, northFoot, northTop - 1, "g", plots, 1, 3, laneSkip, 1);
   if (northLane >= 0) for (let y = 0; y < street; y++) { b.set(northLane, y, "v"); b.set(northLane + 1, y, "v"); }
   // 남쪽 줄(방파제 앞, 문이 방파제로): 창고·항만 사무소·배 창고·생선 훈제막 — 광장 칸은 비운다
   const southIds = ["warehouse", "harbor-office", "warehouse", "fish-shack", "smokehouse", "boathouse"];
@@ -634,7 +648,8 @@ function composeHarbor(b: Board): { areas: PirateArea[]; spawn: Pt } {
   // 문 앞 가지길(접근칸 → 큰길·방파제)
   for (const p of plots) {
     if (!p.access) continue;
-    if (p.access.y < street) for (let y = p.access.y; y < street; y++) b.set(p.access.x, y, "v");
+    const roadStartY = Math.max(p.access.y, p.y + p.h);
+    if (roadStartY < street) for (let y = roadStartY; y < street; y++) b.set(p.access.x, y, "v");
     else if (p.access.y >= quayTop) { /* 방파제 위 */ }
   }
   // 큰길 ↔ 방파제 골목(남쪽 건물 사이 빈 틈 중 두 곳) + 광장
@@ -958,8 +973,13 @@ function composeFort(b: Board): { areas: PirateArea[]; spawn: Pt } {
   for (let x = cx0; x < cx0 + cw; x++) { b.near[b.idx(x, cy0)] = true; b.near[b.idx(x, cy0 + ch - 1)] = true; }
   for (let y = cy0; y < cy0 + ch; y++) { b.near[b.idx(cx0, y)] = true; b.near[b.idx(cx0 + cw - 1, y)] = true; }
   // 병영(북쪽, 앞면에서 한 줄 띄움) — 옆에 보급 마당(상자·자루·통)
-  const bar = plotOf(b, "fort-barracks", cx0 + 2, cy0 + 1);
-  if (bar && b.stamp("fort-barracks", bar.x, bar.y)) {
+  const barId = cw >= 20 && ch >= 14 && b.has("bgen-colonial-governor-bastion")
+    ? "bgen-colonial-governor-bastion"
+    : b.has("ogv2-bld-governor-fort") && cw >= 11 && ch >= 10
+      ? "ogv2-bld-governor-fort"
+      : "fort-barracks";
+  const bar = plotOf(b, barId, cx0 + 2, cy0 + 1);
+  if (bar && b.stamp(bar.id, bar.x, bar.y)) {
     b.markNear(bar.x, bar.y, bar.w, bar.h);
     if (bar.access) { must.push(bar.access); b.markClear(bar.access.x - 1, bar.access.y, 3, 2); }
     areas.push({ name: bar.name, x: bar.x, y: bar.y, w: bar.w, h: bar.h, tag: "fort-barracks", ...(bar.door ? { door: bar.door } : {}), ...(bar.access ? { access: bar.access } : {}) });

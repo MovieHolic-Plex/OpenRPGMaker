@@ -23,7 +23,7 @@ export interface DesertKit {
   readonly width: number;
   readonly height: number;
   readonly rows: readonly { readonly tiles: readonly number[]; readonly upperTiles?: readonly number[] }[];
-  readonly door?: { readonly dx: number; readonly w: number };
+  readonly door?: { readonly dx: number; readonly dy?: number; readonly w: number };
 }
 
 export interface DesertPalette {
@@ -140,6 +140,8 @@ const BUILDING_NAME: Readonly<Record<string, string>> = {
   "de-house-adobe-3": "흙집", "de-house-adobe-4": "흙집", "de-house-adobe-5": "큰 흙집", "de-house-stone-4": "사암 집", "de-house-plaster-4": "흰 집",
   "de-house-dome-4": "돔 집", "de-house-dome-white": "흰 돔 집", "de-house-2f": "2층 집", "de-house-shop": "가게", "de-house-windtower": "바람탑 집",
   "de-house-wide-5": "넓은 흙집", "de-house-hut-2": "흙움막", "de-domed-hall": "회당", "de-palace": "궁전", "de-tent-bedouin": "유목 천막", "de-tent-pavilion": "정자 천막", "de-pyramid-door": "피라미드 입구", "de-ziggurat": "지구라트",
+  "de-bgen-sultan-golden-dome-palace": "술탄 황금돔 궁전", "de-bgen-grand-caravanserai-inn": "대상숙 카라반사라이", "de-bgen-bazaar-silk-arcade": "실크 바자르 아케이드",
+  "de-bgen-minaret-friday-mosque": "미나렛 대사원", "de-bgen-sandstone-citadel-gate": "사암 성채 관문", "de-bgen-windcatcher- courtyard-riad": "바드기르 중정 저택",
 };
 
 /** 트인 모래에 흩어 둔 것(wildDesert·scatter) — 나가는 길이 지나면 걷어도 되는 소품. */
@@ -271,9 +273,10 @@ class Board {
   building(kitId: string, x: number, y: number, need?: RoleNeed): DesertBuilding {
     const kit = this.stamp(kitId, x, y, "bld");
     const d = kit.door;
-    const doors = d ? Array.from({ length: d.w }, (_, i) => ({ x: x + d.dx + i, y: y + kit.height - 1 })) : [];
+    const doorDy = d?.dy ?? kit.height - 1;
+    const doors = d ? Array.from({ length: d.w }, (_, i) => ({ x: x + d.dx + i, y: y + doorDy })) : [];
     const access = doors.map((c) => ({ x: c.x, y: c.y + 1 }));
-    for (const a of access) this.reserve({ x: a.x, y: a.y, w: 1, h: 2 });
+    for (const a of access) this.reserve({ x: a.x, y: a.y, w: 1, h: Math.max(2, y + kit.height - a.y + 2) });
     const name = need ? need.label ?? DESERT_SETTLEMENT.roles[need.role]?.ko ?? need.role : BUILDING_NAME[kitId] ?? kitId.replace(/^de-/, "");
     const b = { name, kit: kitId, rect: { x, y, w: kit.width, h: kit.height }, doors, access, ...(need ? { need } : {}) };
     this.buildings.push(b);
@@ -302,7 +305,7 @@ class Board {
     if (!b.access.length) return;
     const isNet = (x: number, y: number) => this.u(x, y) === "road" || this.u(x, y) === "plaza";
     const a0 = b.access[0]!, w = b.access.length;
-    let y = a0.y;
+    let y = Math.max(a0.y, b.rect.y + b.rect.h);
     for (let guard = 0; guard < this.H; guard++) {
       if (b.access.some((a) => isNet(a.x, y))) return;
       this.ground({ x: a0.x, y, w, h: 1 }, mat, "road");
@@ -982,12 +985,15 @@ function composePalace(b: Board, rng: () => number): DesertCell {
   const ring = { x: Math.floor((W - rw) / 2), y: 2, w: rw, h: rh };
   const { inner, gate } = wallRing(b, ring, "de-wall-gate", rng);
   b.zone("궁정 마당", "축선 포석 길·정원·분수", inner);
-  const pk = b.kitSize("de-palace");
+  const palaceKit = !b.budget && b.pal.kit("de-bgen-sultan-golden-dome-palace") && inner.w >= 20 && inner.h >= 19
+    ? "de-bgen-sultan-golden-dome-palace"
+    : "de-palace";
+  const pk = b.kitSize(palaceKit);
   const pxx = inner.x + Math.floor((inner.w - pk.w) / 2), pyy = inner.y;
   // 궁전 앞 단(포석, 궁전 폭 + 2) 3줄
   const ay = pyy + pk.h;
   b.ground({ x: inner.x, y: ay, w: inner.w, h: 3 }, "f", "plaza");   // 앞 단은 마당 폭 끝까지(적대 검수: 단이 허공에 끊겼다)
-  const pal = b.building("de-palace", pxx, pyy, b.budget?.claim(["throne"]));
+  const pal = b.building(palaceKit, pxx, pyy, b.budget?.claim(["throne"]));
   const dx0 = pal.access[0]!.x;
   // 축선 길: 궁전 문 → 성문(폭 = 성문 통로 폭)
   const g0 = gate[0]!;
@@ -1272,9 +1278,9 @@ export function desertPaletteFromTileset(def: {
   readonly structureKits?: readonly unknown[];
 }, pieces: DesertPieces, key: string | undefined = activeKitLook()): DesertPalette {
   const kits = new Map<string, DesertKit>();
-  const toKit = (k: { id: string; width: number; height: number; rows: DesertKit["rows"]; parts?: { kind: string; dx: number; w: number }[] }): DesertKit => {
+  const toKit = (k: { id: string; width: number; height: number; rows: DesertKit["rows"]; parts?: { kind: string; dx: number; dy?: number; w: number }[] }): DesertKit => {
     const part = k.parts?.find((p) => p.kind === "entrance");
-    return { id: k.id, width: k.width, height: k.height, rows: k.rows, door: part ? { dx: part.dx, w: part.w } : undefined };
+    return { id: k.id, width: k.width, height: k.height, rows: k.rows, door: part ? { dx: part.dx, dy: part.dy, w: part.w } : undefined };
   };
   const tileset = { structureKits: (def.structureKits ?? []) as StructureKitDef[] };
   for (const raw of tileset.structureKits) {

@@ -305,16 +305,20 @@ class Board {
     const dxs = ent
       ? Array.from({ length: ent.w ?? 1 }, (_, k) => ent.dx + k)
       : [Math.floor(kit.width / 2)];
-    const doors = dxs.map((dx) => ({ x: x + dx, y: y + kit.height - 1 }));
-    const access = dxs.map((dx) => ({ x: x + dx, y: y + kit.height }));
-    for (const a of access) {
+    const doorDy = ent?.dy ?? kit.height - 1;
+    const doors = dxs.map((dx) => ({ x: x + dx, y: y + doorDy }));
+    const access = dxs.map((dx) => ({ x: x + dx, y: y + doorDy + 1 }));
+    const outerAccess = dxs.map((dx) => ({ x: x + dx, y: y + kit.height }));
+    for (const a of outerAccess) {
       if (!this.inBounds(a.x, a.y + 1)) return undefined;
     }
     this.stampRaw(kitId, x, y, "building");
-    for (const a of access) {
+    for (let i = 0; i < outerAccess.length; i++) {
+      const a = outerAccess[i]!;
+      const innerA = access[i]!;
       this.paintCell(a.x, a.y, roadMat);
       this.paintCell(a.x, a.y + 1, roadMat);
-      this.reserve({ x: a.x, y: a.y, w: 1, h: 2 });
+      this.reserve({ x: a.x, y: innerA.y, w: 1, h: a.y - innerA.y + 2 });
       if (roadY !== undefined) {
         const yMin = Math.min(a.y, roadY), yMax = Math.max(a.y, roadY);
         this.paint({ x: a.x, y: yMin, w: 2, h: yMax - yMin + 1 }, roadMat);
@@ -324,6 +328,22 @@ class Board {
     const placed: WizardingPlacedBuilding = { kit: kit.id, name: kit.name ?? kit.id, rect: r, doors, access };
     this.buildings.push(placed);
     return placed;
+  }
+
+  placeBuildingChoice(
+    kitIds: readonly string[],
+    x: number,
+    y: number,
+    roadY?: number,
+    roadMat: GroundMat = "stone",
+  ): WizardingPlacedBuilding | undefined {
+    for (const id of kitIds) {
+      for (const [sx, sy] of [[0, 0], [0, -1], [-1, 0], [1, 0], [-2, -1]] as const) {
+        const p = this.placeBuilding(id, x + sx, y + sy, roadY, roadMat);
+        if (p) return p;
+      }
+    }
+    return undefined;
   }
 
   placeProp(
@@ -410,12 +430,15 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
   b.roadLine(0, cy, W - 1, cy, 3, mainMat);
 
   if (style === "castle_courtyard") {
-    // Grand Hogwarts Gothic Courtyard with rounded limestone terrace, Great Hall, Clocktower, Astronomy Turret & Fountain
+    // Grand Hogwarts Gothic Courtyard with rounded limestone terrace, Great Hall, Owlery Skybridge & Herbology Cloister
     b.paintRounded({ x: 9, y: 8, w: W - 18, h: H - 17 }, "stone", 3);
-    b.placeBuilding("wz-v2-bld-great-hall", cx - 4, 2, 13, "stone");
-    b.placeBuilding("wz-v2-bld-clocktower", 10, 4, 15, "stone");
-    b.placeBuilding("wz-v2-bld-astronomy-tower", W - 15, 4, 15, "stone");
-    b.placeBuilding("wz-v2-bld-greenhouse", 10, cy + 3, cy, "stone");
+    const placedHall = b.placeBuildingChoice(["wz-bgen-astronomy-great-hall"], cx - 8, 1, 14, "stone");
+    if (!placedHall) {
+      b.placeBuilding("wz-v2-bld-great-hall", cx - 4, 2, 13, "stone");
+      b.placeBuilding("wz-v2-bld-clocktower", 10, 4, 15, "stone");
+      b.placeBuilding("wz-v2-bld-astronomy-tower", W - 15, 4, 15, "stone");
+    }
+    b.placeBuildingChoice(["wz-bgen-owlery-dorm-skybridge", "wz-v2-bld-greenhouse"], 8, cy + 2, cy, "stone");
     b.placeBuilding("wz-ogv2-bld-owl-post-tower", W - 15, cy + 3, cy, "stone");
     const gateY = H - 8;
     b.stampRaw("wz-v2-gate-boar-arch", cx - 3, gateY, "wall");
@@ -495,9 +518,9 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     b.stampRaw("wz-v2-prop-viaduct-bridge", lakeX, cy - 1, "bridge");
     b.reserve({ x: lakeX - 1, y: cy - 1, w: 6, h: 3 });
     b.paintRounded({ x: cx - 1, y: 8, w: W - cx - 4, h: 10 }, "stone", 3);
-    b.placeBuilding("wz-v2-bld-boathouse", cx + 2, 4, 13, "stone");
+    b.placeBuildingChoice(["wz-bgen-potions-boathouse-terrace", "wz-v2-bld-boathouse"], cx + 2, 3, 14, "stone");
     b.placeBuilding("wz-v2-bld-astronomy-tower", W - 12, 4, 15, "stone");
-    b.placeBuilding("wz-v2-bld-great-hall", cx + 2, cy + 2, cy, "stone");
+    b.placeBuildingChoice(["wz-bgen-diagon-spellbook-arcade", "wz-v2-bld-great-hall"], cx + 2, cy + 2, cy, "stone");
     b.placeBuilding("wz-v2-bld-hagrid-hut", 3, 5, cy, "stone");
     b.placeProp("wz-v2-prop-magic-boat", lakeX, 7, ["water"], 0);
     b.placeProp("wz-v2-prop-magic-boat", lakeX + 1, cy + 6, ["water"], 0);
@@ -528,10 +551,10 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     // greenhouse_grounds: Herbology Conservatory Complex with stone walks, topiary hedges & recessed loam garden beds
     b.paintRounded({ x: 8, y: 8, w: W - 16, h: H - 16 }, "stone", 3);
     b.paintRounded({ x: cx + 2, y: cy + 2, w: 10, h: 7 }, "dirt", 2);
-    b.placeBuilding("wz-v2-bld-greenhouse", 9, 4, 13, "stone");
-    b.placeBuilding("wz-v2-bld-greenhouse", cx + 2, 4, 13, "stone");
+    b.placeBuildingChoice(["wz-bgen-herbology-glass-cloister", "wz-v2-bld-greenhouse"], 8, 2, 13, "stone");
+    b.placeBuilding("wz-v2-bld-greenhouse", cx + 3, 4, 13, "stone");
     b.placeBuilding("wz-ogv2-bld-apothecary-magic", W - 14, 4, 14, "stone");
-    b.placeBuilding("wz-v2-bld-clocktower", 10, cy + 2, cy, "stone");
+    b.placeBuildingChoice(["wz-bgen-diagon-spellbook-arcade", "wz-v2-bld-clocktower"], 9, cy + 2, cy, "stone");
     b.placeBuilding("wz-v2-bld-tome-scroll-shop", W - 15, cy + 3, cy, "stone");
     b.placeProp("wz-v4-nat-courtyard-hedge", 10, 12, ["stone"], 0);
     b.placeProp("wz-v4-nat-courtyard-hedge", cx + 3, 12, ["stone"], 0);

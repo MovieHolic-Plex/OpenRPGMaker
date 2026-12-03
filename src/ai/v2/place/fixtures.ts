@@ -11,7 +11,7 @@ import { behindBuildingStrip, isEntranceArt, passageTiles } from "./entrances";
 import { laneCells } from "./placementRules";
 
 type Cell = { x: number; y: number };
-type Kit = { id: string; name?: string; width?: number; height?: number; rows?: { tiles?: number[]; upperTiles?: number[] }[]; parts?: { kind?: string }[]; ai?: { tags?: string[]; role?: string } };
+type Kit = { id: string; name?: string; width?: number; height?: number; rows?: { tiles?: number[]; upperTiles?: number[] }[]; parts?: { kind?: string }[]; ai?: { tags?: string[]; role?: string; supersededBy?: string } };
 type Meta = { label?: string; role?: string; passage?: string; tags?: string[] } | undefined;
 
 /** 한 점으로 읽히는 그림의 칸 수 상한 — 건물 한 채·성벽은 넘는다. */
@@ -49,7 +49,7 @@ function kitIndex(tileset: TilesetDef | undefined): KitIndex {
   if (hit) return hit;
   const tagCount = new Map<string, number>();
   for (const kit of kits) for (const tag of new Set(kit.ai?.tags ?? [])) tagCount.set(tag, (tagCount.get(tag) ?? 0) + 1);
-  const props = kits.filter((kit) => !(kit.parts ?? []).some((p) => p.kind === "entrance") && !NOT_A_THING.has(kit.ai?.role ?? "")
+  const props = kits.filter((kit) => !kit.ai?.supersededBy && !(kit.parts ?? []).some((p) => p.kind === "entrance") && !NOT_A_THING.has(kit.ai?.role ?? "")
     && (kit.width ?? 1) * (kit.height ?? 1) <= MAX_CELLS && kitTiles(kit).length > 0 && kitTiles(kit).every((t) => !NOT_A_THING.has(meta[t]?.role ?? "")));
   const byTile = new Map<number, Kit>();
   for (const kit of props) for (const t of kitTiles(kit)) if (!byTile.has(t)) byTile.set(t, kit);

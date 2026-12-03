@@ -274,21 +274,36 @@ export function villageMapSize(spec: PlaceSpec, args: Record<string, unknown>, p
   const flat = args.walls === true || args.landform === "flat" || args.terrain === "flat";
   if (w !== undefined && h !== undefined) return [w, h];
   const theme = args.theme as string | undefined;
+  let outW: number;
+  let outH: number;
   if (spec.salt !== undefined && (theme === undefined || theme === "river" || theme === "coast") && w === undefined && h === undefined) {
     const [a, b] = ([[42, 34], [50, 32], [38, 40]] as const)[Math.floor(spec.salt / 9) % 3]!;
-    const height = b + (flat ? 0 : 8);
-    if (!flat && project && !spec.hints?.layout && !spec.villageLayout) {
-      const kits = beodeulKits(project);
-      const footprints = askedBuildingWords(spec.hints?.buildings).flatMap(word => askedBuildingKits(kits, word).slice(0, 1));
-      // Coast and river terrains share their height between water, banks and terraces.
-      return [Math.max(a, ...footprints.map(k => 4 * k.width)), Math.max(height, ...footprints.map(k => 4 * k.height))];
-    }
-    return [a, height];
+    outW = a;
+    outH = b + (flat ? 0 : 8);
+  } else {
+    const hc = num(args.houseCount);
+    const base: [number, number] = hc === undefined ? ({ river: [56, 44], coast: [56, 40], desert: [58, 44], snow: [56, 44], swamp: [56, 44] } as Record<string, [number, number]>)[theme ?? "river"] ?? [56, 44]
+      : hc <= 3 ? [40, 32] : hc === 4 ? [42, 34] : [44, 36];
+    outW = w ?? base[0];
+    outH = h ?? base[1] + (flat ? 0 : 8);
   }
-  const hc = num(args.houseCount);
-  const base: [number, number] = hc === undefined ? ({ river: [56, 44], coast: [56, 40], desert: [58, 44], snow: [56, 44], swamp: [56, 44] } as Record<string, [number, number]>)[theme ?? "river"] ?? [56, 44]
-    : hc <= 3 ? [40, 32] : hc === 4 ? [42, 34] : [44, 36];
-  return [w ?? base[0], h ?? base[1] + (flat ? 0 : 8)];
+  if (project && !spec.hints?.layout && !spec.villageLayout && w === undefined && h === undefined) {
+    const kits = beodeulKits(project);
+    const askedFp = askedVillageBuildings(project, spec).buildings.flatMap((word) => askedBuildingKits(kits, word).slice(0, 1));
+    const needs = (Array.isArray(args.buildingNeeds) ? args.buildingNeeds : []) as BuildingNeed[];
+    const needFp = needs.flatMap((need) => kits.filter((k) => !k.ai?.supersededBy && kitServesBuilding(k, need)).slice(0, 1));
+    const footprints = [...askedFp, ...needFp];
+    if (footprints.length) {
+      if (!flat && (theme === undefined || theme === "river" || theme === "coast")) {
+        outW = Math.max(outW, ...footprints.map((k) => 4 * k.width));
+        outH = Math.max(outH, ...footprints.map((k) => 4 * k.height));
+      } else if (footprints.some((k) => k.width >= 11 || k.height >= 10)) {
+        outW = Math.max(outW, ...footprints.map((k) => 3 * k.width + 16));
+        outH = Math.max(outH, ...footprints.map((k) => 3 * k.height + 16));
+      }
+    }
+  }
+  return [outW, outH];
 }
 
 /** 지을 맵 고르기: 명세 mapId → (이전 기록) → 현재 맵이 빈 버들항 맵이면 그 맵 → 새 맵. */
@@ -331,7 +346,13 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
       : (["broadleaf", "conifer", "mixed"] as const)[Math.floor(spec.salt / 3) % 3];
     // 맵 크기가 블록 격자를 정한다 — 같은 형태라도 가로·세로가 다르면 집·광장·밭 자리가 달라진다.
     // 지형 먼저(평지·성벽이 아닌 마을)는 낮은 단·마을 단·높은 단이 세로로 쌓이므로 8줄 더
-    if (args.width === undefined && args.height === undefined) { const [w, h] = ([[42, 34], [50, 32], [38, 40]] as const)[Math.floor(spec.salt / 9) % 3]!; args.width = w; args.height = h + (args.walls === true || args.landform === "flat" || args.terrain === "flat" ? 0 : 8); }
+    if (args.width === undefined && args.height === undefined) {
+      const [w, h] = villageMapSize(spec, args, run.ctx.project);
+      args.width = w; args.height = h;
+    }
+  } else if (args.width === undefined && args.height === undefined && (wanted.buildings.length > 0 || (Array.isArray(args.buildingNeeds) && args.buildingNeeds.length > 0))) {
+    const [w, h] = villageMapSize(spec, args, run.ctx.project);
+    args.width = w; args.height = h;
   }
   const prev = previous?.result.state as VillageState | undefined;
   const mapId = targetMapId(run, spec, previous);
@@ -369,11 +390,16 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
       // 한 킷은 한 주문만 채운다(여관과 회관을 한 건물이 겸하지 않는다).
       let stood = 0;
       for (const need of needs) { const at = left.findIndex((k) => kitServesBuilding(k, need)); if (at >= 0) { left.splice(at, 1); stood++; } }
+      const askedBuilt = Array.isArray((data as { asked?: unknown[] } | undefined)?.asked)
+        ? ((data as { asked: { kit?: string; door?: unknown }[] }).asked).filter((a) => !!a.kit && !!a.door).length
+        : 0;
+      stood += askedBuilt;
+      const totalWanted = needs.length + wanted.buildings.length;
       const houseDelta = wantHouses === undefined ? 0 : Math.abs(houses! - wantHouses);
       const twin = closestTwin(trial.ctx.project, tm, (id) => before.has(id) && id !== tm.id);
       const cand = { seed, stood, houseDelta, ...(twin ? { twin } : {}) };
       if (!best || (gated(best) && !gated(cand)) || (gated(best) === gated(cand) && (stood > best.stood || (stood === best.stood && houseDelta < best.houseDelta)))) best = cand;
-      if (!gated(cand) && stood === needs.length && (wantHouses === undefined || houses! >= wantHouses)) break;
+      if (!gated(cand) && stood >= totalWanted && (wantHouses === undefined || houses! >= wantHouses)) break;
     }
     };
     trySeeds();

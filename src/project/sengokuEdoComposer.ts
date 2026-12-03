@@ -16,7 +16,7 @@ export interface SengokuKit {
   readonly width: number;
   readonly height: number;
   readonly rows: readonly { readonly tiles: readonly number[]; readonly upperTiles?: readonly number[] }[];
-  readonly door?: { readonly dx: number; readonly w: number };
+  readonly door?: { readonly dx: number; readonly dy?: number; readonly w: number };
 }
 export interface SengokuPalette {
   /** 한 칸 바닥 조각 이름(grass·road·water-n …) → 칸 번호. 없으면 -1. */
@@ -50,6 +50,9 @@ const NAME: Readonly<Record<string, string>> = {
   "se-machiya-a": "마치야", "se-machiya-b": "마치야", "se-machiya-c": "마치야", "se-shop-rice": "쌀가게", "se-shop-sake": "술도가", "se-shop-cloth": "포목점",
   "se-chaya": "찻집", "se-chaya-thatch": "초가 찻집", "se-ryokan": "여관", "se-onsen": "온천", "se-smithy": "대장간", "se-dojo": "도장", "se-samurai-house": "무가 저택",
   "se-castle-keep": "천수각", "se-shrine": "신사 본전", "se-temple-hall": "절 본당", "se-minka": "농가", "se-minka-small": "작은 농가", "se-kura": "곳간", "se-chashitsu": "다실",
+  "se-bgen-tenshukaku-castle-keep": "삼중 천수각 성채", "se-bgen-daimyo-goten-courtyard": "다이묘 어전 저택",
+  "se-bgen-machiya-noren-arcade": "마치야 노렌 상점가", "se-bgen-kabuki-ryokan-skybridge": "가부키 온천 료칸",
+  "se-bgen-shrine-romon-terrace": "주칠 신사 누문·본전", "se-bgen-samurai-dojo-cloister": "번교 검술 도장 회랑관",
 };
 
 function mulberry(seed: number): () => number {
@@ -159,26 +162,31 @@ class Board {
     this.stamp(id, x, y, use); this.props.push({ kit: k(id), x, y });
     return true;
   }
-  /** 건물: 발자국 전체를 예약하고, 문 바로 아래 접근칸과 그 아래 한 칸을 비운다. */
+  /** 건물: 발자국 전체를 예약하고, 문 바로 아래 접근칸과 건물 남단 입구 밖 두 칸을 비운다. */
   building(id: string, x: number, y: number): SengokuBuilding {
     const kit = this.stamp(id, x, y, "bld");
     this.reserve({ x, y, w: kit.width, h: kit.height });
     for (let yy = y; yy < y + kit.height; yy++) for (let xx = x; xx < x + kit.width; xx++) if (this.in(xx, yy)) { const i = yy * this.W + xx; if (this.use[i] === "grass") this.use[i] = "bld"; }
     const d = kit.door;
-    const doors = d ? Array.from({ length: d.w }, (_, i) => ({ x: x + d.dx + i, y: y + kit.height - 1 })) : [];
+    const doorDy = d?.dy ?? kit.height - 1;
+    const doors = d ? Array.from({ length: d.w }, (_, i) => ({ x: x + d.dx + i, y: y + doorDy })) : [];
     const access = doors.map((c) => ({ x: c.x, y: c.y + 1 }));
-    for (const a of access) this.reserve({ x: a.x, y: a.y, w: 1, h: 2 });
+    for (const a of access) {
+      const endY = Math.max(a.y + 1, y + kit.height + 1);
+      this.reserve({ x: a.x, y: a.y, w: 1, h: endY - a.y + 1 });
+    }
     const b = { name: NAME[k(id)] ?? k(id), kit: k(id), rect: { x, y, w: kit.width, h: kit.height }, doors, access };
     if (doors.length) this.buildings.push(b);
     return b;
   }
-  /** 접근칸에서 걷는 길망(road·stone·yard·bridge)까지 아래로 → 옆으로 곧은 길. */
+  /** 접근칸(또는 중정 남단 입구)에서 걷는 길망(road·stone·yard·bridge)까지 아래로 → 옆으로 곧은 길. */
   connect(b: SengokuBuilding, piece: string, use: Use): void {
     if (!b.access.length) return;
     const isNet = (x: number, y: number) => { const u = this.u(x, y); return u !== null && WALKWAY.includes(u); };
     const a0 = b.access[0]!, w = b.access.length;
-    if (b.access.every((a) => isNet(a.x, a.y))) return;
-    let y = a0.y;
+    const mouthY = Math.max(a0.y, b.rect.y + b.rect.h);
+    if (b.access.every((a) => isNet(a.x, mouthY))) return;
+    let y = mouthY;
     for (let guard = 0; guard < this.H; guard++) {
       this.fill(piece, { x: a0.x, y, w, h: 1 }, use);
       if (b.access.some((a) => isNet(a.x, y + 1))) return;
@@ -313,9 +321,11 @@ function lanternsAlong(b: Board, x0: number, x1: number, y: number, every: numbe
 
 /** 성 덩이: 천수각 + 앞마당 + 성벽(돌 기단·흰 벽) + 망루 + 성문 + 해자(서·동·남) + 다리. 돌려주는 값: 다리 아래 첫 줄 y, 다리 칸 x. */
 function castleBlock(b: Board, cx: number, y0: number): { below: number; bridgeX: number; x0: number; x1: number } {
-  const ks = b.size("castle-keep"), gs = b.size("castle-gate");
-  const kx = cx - 4, ky = y0 + ks.h - 1;                       // 천수각 밑변
-  const wb = ky + 7;                                           // 성벽 밑변
+  const keepId = b.has("bgen-tenshukaku-castle-keep") ? "bgen-tenshukaku-castle-keep" : "castle-keep";
+  const ks = b.size(keepId), gs = b.size("castle-gate");
+  const kx = keepId.startsWith("bgen-") ? cx - Math.floor(ks.w / 2) : cx - 4;
+  const ky = y0 + ks.h - 1;                                    // 천수각 밑변
+  const wb = ky + (ks.h >= 12 ? 5 : 7);                        // 성벽 밑변
   const x0 = cx - 12, x1 = cx + 13;                            // 성벽 서·동 끝 칸
   // 해자(서·동 3칸, 남 5칸)
   // 서·동 해자와 성벽은 맵 북쪽 끝(0줄)까지 — 성이 맵 밖으로 이어지는 것으로 보고, 북쪽 틈으로 다리를 건너지 않고 성 안에 들어가지 못하게 한다.
@@ -323,10 +333,12 @@ function castleBlock(b: Board, cx: number, y0: number): { below: number; bridgeX
   b.water({ x: x1 + 1, y: 0, w: 3, h: wb + 6 });
   b.water({ x: x0 - 3, y: wb + 1, w: x1 - x0 + 7, h: 5 });
   // 성 안: 풀밭 + 돌길(천수각 문 → 성문)
-  const keep = b.building("castle-keep", kx, y0);
+  const keep = b.building(keepId, kx, y0);
   const gx = cx - 2;                                           // 성문 통로 = gx+2, gx+3 = cx, cx+1
-  b.fill("cobble", { x: cx, y: ky + 1, w: 2, h: wb - ky - 4 }, "stone");
-  b.fill("cobble", { x: cx - 3, y: ky + 1, w: 8, h: 2 }, "stone");
+  const kax = keep.access[0]?.x ?? cx;
+  b.fill("cobble", { x: cx, y: ky + 1, w: 2, h: Math.max(1, wb - ky - 3) }, "stone");
+  const barX0 = Math.min(cx - 3, kax), barX1 = Math.max(cx + 4, kax + 1);
+  b.fill("cobble", { x: barX0, y: ky + 1, w: barX1 - barX0 + 1, h: 2 }, "stone");
   // 성벽 남쪽 줄(망루 · 담 · 성문 · 담 · 망루)
   const ts = b.has("castle-turret") ? b.size("castle-turret") : null;
   if (ts) { b.building("castle-turret", x0, wb - ts.h + 1); b.building("castle-turret", x1 - ts.w + 1, wb - ts.h + 1); }
@@ -392,7 +404,17 @@ function composeInnStreet(b: Board): SengokuCell {
   b.fill("road", { x: 0, y: road, w: W, h: 4 }, "road");
   const laneX = Math.floor(W * (0.55 + rng() * 0.2));          // 남쪽 샛길(2칸)
   const kinds = ["ryokan", "ryokan", "chaya", "chaya-thatch", "machiya-a", "machiya-c", "shop-sake", "shop-rice", "onsen"];
-  const houses = houseRow(b, 1, W - 2, base, kinds, [], 6);
+  const houses: SengokuBuilding[] = [];
+  let rowStartX = 1;
+  const heroInn = pick(rng, ["bgen-kabuki-ryokan-skybridge", "bgen-machiya-noren-arcade"]);
+  if (b.has(heroInn)) {
+    const hs = b.size(heroInn);
+    if (hs.h <= base + 1 && 1 + hs.w < W - 12 && b.free({ x: 1, y: base - hs.h + 1, w: hs.w, h: hs.h }, 0, ["grass", "yard"])) {
+      houses.push(b.building(heroInn, 1, base - hs.h + 1));
+      rowStartX = 1 + hs.w + 1;
+    }
+  }
+  houses.push(...houseRow(b, rowStartX, W - 2, base, kinds, [], 6));
   shopFronts(b, houses, road);
   lanternsAlong(b, 4, W - 4, road + 1, 7, ["road"]);
   // 집 뒤(북쪽) 띠: 대숲·곳간
@@ -460,9 +482,9 @@ function compound(b: Board, x0: number, x1: number, top: number, wallY: number, 
   for (let y = wallY - gs.h + 1; y <= wallY; y++) for (const x of [gx + 1, gx + 2]) { const i = y * b.W + x; b.use[i] = "stone"; b.lower[i] = b.t("cobble"); }
   // 앞담(대문 자리 빼고)
   for (let x = x0; x <= x1; x++) { if (x >= gx && x < gx + gs.w) continue; b.stamp("wall-plaster", x, wallY - 1, "wall"); b.reserve({ x, y: wallY - 1, w: 1, h: 2 }); }
-  // 대문 → 저택 문: 돌길(2칸)
+  // 대문 → 저택 문(또는 중정 입구): 돌길(2칸)
   const ax = house.access[0]!.x;
-  const py0 = house.access[0]!.y, py1 = wallY - gs.h;
+  const py0 = Math.max(house.access[0]!.y, hy + hs.h), py1 = wallY - gs.h;
   b.fill("cobble", { x: gx + 1, y: Math.min(py0, py1), w: 2, h: Math.abs(py1 - py0) + 1 }, "stone");
   const xa = Math.min(ax, gx + 1), xb = Math.max(ax + house.access.length - 1, gx + 2);
   b.fill("cobble", { x: xa, y: py0, w: xb - xa + 1, h: 1 }, "stone");
@@ -539,7 +561,10 @@ function composeSamurai(b: Board): SengokuCell {
   for (let i = 0; i < n; i++) {
     const x0 = i * cw + (i === 0 ? 0 : 1), x1 = i === n - 1 ? W - 1 : (i + 1) * cw - 1;
     if (i < n - 1) for (let y = 3; y <= wallY - 2; y++) { b.stamp("wall-plaster-v", x1 + 1, y, "wall"); b.reserve({ x: x1 + 1, y, w: 1, h: 1 }); }
-    const main = i === 1 && b.has("dojo") ? "dojo" : "samurai-house";
+    const spanW = (x1 - (i === n - 1 ? 1 : 0)) - (x0 + (i === 0 ? 1 : 0));
+    const main = i === 1
+      ? (spanW >= 15 && b.has("bgen-samurai-dojo-cloister") ? "bgen-samurai-dojo-cloister" : b.has("dojo") ? "dojo" : "samurai-house")
+      : (i === 0 && spanW >= 17 && b.has("bgen-daimyo-goten-courtyard") ? "bgen-daimyo-goten-courtyard" : "samurai-house");
     compound(b, x0 + (i === 0 ? 1 : 0), x1 - (i === n - 1 ? 1 : 0), 3, wallY, i !== 1 || n === 2, main);
   }
   // 바깥 길: 담 밑 도랑 대신 소나무 그림자 — 길등 드문드문
@@ -576,9 +601,11 @@ function composeTemple(b: Board): SengokuCell {
   b.fill("road", { x: 0, y: roadY, w: W, h: 3 }, "road");
   const split = Math.floor(W * 0.42);
   // ── 신사(서쪽) ──
-  const ss = b.size("shrine");
-  const sx = Math.floor(split / 2) - 3, sy = 4;
-  const shrine = b.building("shrine", sx, sy);
+  const shrineId = split >= 18 && b.has("bgen-shrine-romon-terrace") ? "bgen-shrine-romon-terrace" : "shrine";
+  const ss = b.size(shrineId);
+  const sx = shrineId.startsWith("bgen-") ? Math.max(1, Math.floor((split - ss.w) / 2)) : Math.floor(split / 2) - 3;
+  const sy = shrineId.startsWith("bgen-") ? 2 : 4;
+  const shrine = b.building(shrineId, sx, sy);
   const ax = shrine.access[0]!.x;                              // 참배길 2칸 = ax, ax+1
   const ts = b.size("torii");
   const tY = roadY - ts.h;
@@ -721,10 +748,16 @@ export function sengokuPaletteFromTileset(def: {
   const groups = new Map((def.tileGroups ?? []).map((g) => [g.id, g.tileIds] as const));
   const kits = new Map<string, SengokuKit>();
   for (const raw of def.structureKits ?? []) {
-    const q = raw as { id: string; width: number; height: number; rows: SengokuKit["rows"]; parts?: { kind: string; dx: number; w: number }[] };
+    const q = raw as { id: string; width: number; height: number; rows: SengokuKit["rows"]; parts?: { kind: string; dx: number; dy?: number; w: number }[] };
     if (!q?.id || !Array.isArray(q.rows)) continue;
     const part = q.parts?.find((p) => p.kind === "entrance");
-    kits.set(q.id, { id: q.id, width: q.width, height: q.height, rows: q.rows, door: part ? { dx: part.dx, w: part.w } : undefined });
+    kits.set(q.id, {
+      id: q.id,
+      width: q.width,
+      height: q.height,
+      rows: q.rows,
+      door: part ? { dx: part.dx, ...(typeof part.dy === "number" ? { dy: part.dy } : {}), w: part.w } : undefined,
+    });
   }
   return {
     tile: (piece) => groups.get(`se:se-${piece.replace(/^se-/, "")}`)?.[0] ?? -1,
