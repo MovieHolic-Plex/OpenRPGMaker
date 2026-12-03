@@ -248,7 +248,9 @@ function stageCase(run: BuildRun): string[] {
   const namedAny = pickCulprit(run.ctx.project, culpritTexts, new Set());
   const standing = namedAny ? Object.values(run.ctx.project.maps).flatMap((m) => (m.events ?? []).filter((e) => nameOf(e) === namedAny.name && visiblePerson(e)).map((e) => ({ mapId: m.id, ev: e })))[0] : undefined;
   const fromText = (standing ? namedAny : undefined) ?? pickCulprit(run.ctx.project, culpritTexts, taken);
-  const culprit = fromText ?? POOL.filter((p) => !taken.has(p.name))[seed % POOL.length]!;
+  const availablePool = POOL.filter((p) => !taken.has(p.name));
+  const culprit = fromText ?? (availablePool.length ? availablePool[seed % availablePool.length] : undefined);
+  if (!culprit) return notes;
   const innocents = POOL.filter((p) => p.name !== culprit.name && p.role !== culprit.role && !taken.has(p.name));
   if (innocents.length < 2) return notes;
   const a = innocents[seed % innocents.length]!;

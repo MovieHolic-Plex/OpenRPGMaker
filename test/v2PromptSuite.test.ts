@@ -326,12 +326,11 @@ describe("variationPrompt", () => {
       expect(at).toBeLessThan(free.findIndex((line) => line.startsWith("사용자 지시:")));
       const jrpg = createNewProjectSeed("adventure-jrpg");
       const preset = buildWelcomeGenrePresetPrompt(WELCOME_GENRE_PRESETS.find((p) => p.id === "adventure-jrpg")!);
-      const presetWords = worldRequestWords(preset);
       try {
-        declareTurn(presetWords, { scope: "wholeGame", genre: "adventure" });
+        declareTurn(preset, { scope: "wholeGame", genre: "adventure" });
         expect(orchestrate(jrpg, preset, keyOf(1)).filter((line) => line.includes(VARIATION_MARK)).length).toBe(1);
       } finally {
-        clearTurnDeclaration(presetWords);
+        clearTurnDeclaration(preset);
       }
     });
 

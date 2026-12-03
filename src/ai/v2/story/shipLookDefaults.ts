@@ -244,7 +244,7 @@ const DEFAULT_QUERIES = ["청년", "젊은 여성", "청년 남성", "파란 머
 export interface ChipPick { readonly resourceId: string; readonly index: number; readonly label: string; readonly face?: string; readonly appearanceId?: string }
 
 export function pickChip(
-  _text: string,
+  text: string,
   avoid: ReadonlySet<string>,
   overrides: Project["charsetLabels"],
   project?: Pick<Project, "assets" | "database">,
@@ -253,41 +253,59 @@ export function pickChip(
     overrides?.some((o) => o.spriteType === "uploaded")
     || Object.values(project?.assets?.uploaded ?? {}).some((a) => a.kind === "charset"),
   );
-  const uploadedPicks: (ChipPick | undefined)[] = [undefined, undefined];
-  const bundledPicks: (ChipPick | undefined)[] = [undefined, undefined];
-  for (const query of DEFAULT_QUERIES) {
-    for (const match of queryNpcGraphics(query, 20, overrides)) {
-      const entry = match.entry;
-      if (/^tex_oprn_charset_actor_poses/i.test(entry.textureKey)) continue;
-      if (/^tex_(?:oprn_charset_modern|oprn_charset_scarloxy_people|scarloxy_charset_people|oprn_charset_wizarding)/i.test(entry.textureKey)) continue;
-      const asset = findCharsetAsset(entry.textureKey);
-      const isUploaded = !asset && (entry.spriteType === "uploaded" || project?.assets?.uploaded?.[entry.textureKey]?.kind === "charset");
-      if (!asset && !isUploaded) continue;
-      const resourceId = asset ? asset.id : entry.textureKey;
-      const key = `${resourceId}#${entry.characterIndex}`;
-      if (avoid.has(key)) continue;
-      const appearance = findAppearanceForCharset(project, resourceId, entry.characterIndex);
-      const face = appearancePrimaryPortrait(appearance, "face")?.resourceId
-        ?? sharedFaceForCharset(entry.textureKey, entry.characterIndex)?.resourceId;
-      if (!face && !isUploaded) continue;
-      const slot = bustOfChip(resourceId, entry.characterIndex, project) ? 0 : 1;
-      const pick: ChipPick = {
-        resourceId,
-        index: entry.characterIndex,
-        label: entry.label,
-        ...(face ? { face } : {}),
-        ...(appearance ? { appearanceId: appearance.id } : {}),
-      };
-      if (isUploaded) {
-        uploadedPicks[slot] ??= pick;
-        if (slot === 0) return uploadedPicks[0];
-      } else {
-        bundledPicks[slot] ??= pick;
-        if (!hasUploaded && slot === 0) return bundledPicks[0];
+  const trimmed = (text ?? "").trim();
+  const textTokens = trimmed
+    ? [trimmed, ...trimmed.split(" ").map((w) => w.trim()).filter((w) => w.length >= 2 && w !== trimmed)]
+    : [];
+  const tryQueries = (queries: readonly string[], allowUploadedFallback: boolean): ChipPick | undefined => {
+    for (const query of queries) {
+      const matches = queryNpcGraphics(query, 20, overrides);
+      const bestScore = matches[0]?.score ?? 0;
+      const uploadedPicks: (ChipPick | undefined)[] = [undefined, undefined];
+      const bundledPicks: (ChipPick | undefined)[] = [undefined, undefined];
+      for (const match of matches) {
+        const entry = match.entry;
+        if (/^tex_oprn_charset_actor_poses/i.test(entry.textureKey)) continue;
+        if (/^tex_(?:oprn_charset_modern|oprn_charset_scarloxy_people|scarloxy_charset_people|oprn_charset_wizarding)/i.test(entry.textureKey)) continue;
+        const asset = findCharsetAsset(entry.textureKey);
+        const isUploaded = !asset && (entry.spriteType === "uploaded" || project?.assets?.uploaded?.[entry.textureKey]?.kind === "charset");
+        if (!asset && !isUploaded) continue;
+        if (!allowUploadedFallback && match.score <= 0) continue;
+        // When matching explicit role text, do not let a lower-scoring uploaded pack override a better-matching bundled role.
+        if (!allowUploadedFallback && isUploaded && match.score < bestScore) continue;
+        const resourceId = asset ? asset.id : entry.textureKey;
+        const key = `${resourceId}#${entry.characterIndex}`;
+        if (avoid.has(key)) continue;
+        const appearance = findAppearanceForCharset(project, resourceId, entry.characterIndex);
+        const face = appearancePrimaryPortrait(appearance, "face")?.resourceId
+          ?? sharedFaceForCharset(entry.textureKey, entry.characterIndex)?.resourceId;
+        if (!face && !isUploaded) continue;
+        const slot = bustOfChip(resourceId, entry.characterIndex, project) ? 0 : 1;
+        const pick: ChipPick = {
+          resourceId,
+          index: entry.characterIndex,
+          label: entry.label,
+          ...(face ? { face } : {}),
+          ...(appearance ? { appearanceId: appearance.id } : {}),
+        };
+        if (isUploaded) {
+          uploadedPicks[slot] ??= pick;
+          if (slot === 0) return uploadedPicks[0];
+        } else {
+          bundledPicks[slot] ??= pick;
+          if (!hasUploaded && slot === 0) return bundledPicks[0];
+        }
       }
+      const winner = uploadedPicks[0] ?? uploadedPicks[1] ?? bundledPicks[0] ?? bundledPicks[1];
+      if (winner) return winner;
     }
+    return undefined;
+  };
+  if (textTokens.length) {
+    const direct = tryQueries(textTokens, false);
+    if (direct) return direct;
   }
-  return uploadedPicks[0] ?? uploadedPicks[1] ?? bundledPicks[0] ?? bundledPicks[1];
+  return tryQueries(DEFAULT_QUERIES, true);
 }
 
 /**
