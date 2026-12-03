@@ -308,7 +308,7 @@ describe("beodeulAskedBuildings", () => {
       };
       const kitOf = (id: string): StructureKitDef => kitsOf(base.project).find((k) => k.id === id)!;
       const cases: { id: string; at: { x: number; y: number }; why: RegExp }[] = [];
-      const house = (base.map.structurePlacements ?? [])[0]!;
+      const house = (base.map.structurePlacements ?? []).find((p) => p.source !== "ai") ?? (base.map.structurePlacements ?? [])[0]!;
       cases.push({ id: "bd-house-mk-market-hall", at: { x: house.x, y: house.y }, why: /it covers a completed house/ });
       cases.push({ id: "bd-house-inn", at: window(kitOf("bd-house-inn"), (cells) => cells.filter(wet).length), why: /a building does not stand on water|it covers a completed house|it cuts the road/ });
       cases.push({ id: "bd-house-mk-chapel", why: /not on one height level|it covers a completed house/,

@@ -4207,7 +4207,11 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
       const existing = draft.maps[mapId]!.structurePlacements;
       const last = existing?.[existing.length - 1];
       const alreadyRecorded = !!last && last.kitId === s.kit && last.x === rect.x && last.y === rect.y;
-      if (!alreadyRecorded) appendStructurePlacement(draft.maps[mapId]!, { kitId: s.kit, rect, before, source: "ai" });
+      if (alreadyRecorded) {
+        delete last.source;
+      } else {
+        appendStructurePlacement(draft.maps[mapId]!, { kitId: s.kit, rect, before });
+      }
     }
     // 물레방아 맨 아래 줄은 운하 돌 둑에 맞춘 물보라 기둥(반투명 파란 막대)이라 들판 물에서는 떠 보인다 — 바퀴가 물에 잠긴 모습으로 둔다
     if (s.kit === "bd-pick-riverside-mill-waterwheel" && naturalWater) for (let i = 0; i < k.w; i += 1) if (inMap(s.x + i, s.y + k.h - 1)) draft.maps[mapId]!.upperTiles[idx(s.x + i, s.y + k.h - 1)] = -1;

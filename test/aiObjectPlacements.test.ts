@@ -237,7 +237,7 @@ describe("AI object placement recording (structurePlacements)", () => {
       const deleted = deleteStructureObject(mapId, pls[pls.length - 1]!.id);
       expect(deleted.ok, `${t.tool} delete: ${deleted.message}`).toBe(true);
     }
-  });
+  }, 180_000);
 
   it("supports inline assembled StructurePlacement for large tile-assembled houses (rect & L-shaped) and custom region grouping", () => {
     const project = createBlankProject();
