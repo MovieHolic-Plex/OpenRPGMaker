@@ -43,17 +43,41 @@ export function normalizePortraitLayout(value: unknown): PortraitLayoutMode | un
   return value === "ds" || value === "fullbleed" ? value : undefined;
 }
 
-/** 이 프로젝트를 플레이할 때 쓸 배율 정책. 저작값 > 몬스터 수집/양쪽 전신(정수 고정) > 해상도 저장 여부(반응형 기본). */
+/**
+ * 반응형 정수 도트(`adaptive`) 기본 대상 논리 해상도 상한(playSurfaceScale.ts 의 ADAPTIVE_MAX_LOGICAL_* 와 일치).
+ * 640×400 초과 고해상도(1024×768·1280×720·1920×1080 등)나 `cameraZoom > 1` 프로젝트는
+ * 논리 캔버스 안에 이미 도트 배율이 반영돼 있으므로, `adaptive` 기본값으로 떨어져
+ * 1281px·1440×900·1080p 에서 정수 올림(z=2)으로 캔버스가 반토막 나고 이중 확대되지 않도록 `fit` 을 기본으로 둔다.
+ */
+export const ADAPTIVE_DEFAULT_MAX_WIDTH = 640;
+export const ADAPTIVE_DEFAULT_MAX_HEIGHT = 400;
+
+export function isAdaptiveDefaultEligible(
+  system: Pick<Project["system"], "playResolution"> & {
+    readonly cameraZoom?: Project["system"]["cameraZoom"];
+  },
+): boolean {
+  const resolution = system.playResolution;
+  if (!resolution) return false;
+  if (typeof system.cameraZoom === "number" && Number.isFinite(system.cameraZoom) && system.cameraZoom > 1) {
+    return false;
+  }
+  return resolution.width <= ADAPTIVE_DEFAULT_MAX_WIDTH && resolution.height <= ADAPTIVE_DEFAULT_MAX_HEIGHT;
+}
+
+/** 이 프로젝트를 플레이할 때 쓸 배율 정책. 저작값 > 몬스터 수집/양쪽 전신(정수 고정) > 저해상도(≤640×400, 1× 줌) 반응형 기본 > 고해상도·옛 프로젝트 fit. */
 export function resolvePlaySurfaceScaleMode(
   project: Pick<Project, "meta"> & {
-    readonly system: Pick<Project["system"], "playSurfaceScale" | "playResolution" | "dialogueStyle">;
+    readonly system: Pick<Project["system"], "playSurfaceScale" | "playResolution" | "dialogueStyle"> & {
+      readonly cameraZoom?: Project["system"]["cameraZoom"];
+    };
   },
 ): PlaySurfaceScaleMode {
   if (isEmeraldMonsterStyle(project)) return "integer";
   const authored = normalizePlaySurfaceScale(project.system.playSurfaceScale);
   if (authored) return authored;
   if (project.system.dialogueStyle === "dual-fullbody-veil") return "integer";
-  return project.system.playResolution ? "adaptive" : "fit";
+  return isAdaptiveDefaultEligible(project.system) ? "adaptive" : "fit";
 }
 
 /** 모바일 세로 배치 정책. 생략 = `ds`(상단 55% 세로 카메라 + 하단 전용 덱). */

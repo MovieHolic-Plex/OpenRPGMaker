@@ -38,8 +38,58 @@ describe("adaptive viewport & portrait layout modes", () => {
       system: {},
     })).toBe("fit");
 
+    // 고해상도(> 640×400) 또는 cameraZoom > 1 프로젝트는 adaptive 기본값으로 떨어져
+    // 1440×900/1080p 에서 캔버스가 반토막 + 이중 확대되지 않도록 fit 을 기본으로 쓴다.
+    expect(resolvePlaySurfaceScaleMode({
+      meta: { title: "HD 720p" } as never,
+      system: { playResolution: { width: 1280, height: 720 }, cameraZoom: 3 },
+    })).toBe("fit");
+
+    expect(resolvePlaySurfaceScaleMode({
+      meta: { title: "HD 1080p" } as never,
+      system: { playResolution: { width: 1920, height: 1080 } },
+    })).toBe("fit");
+
+    expect(resolvePlaySurfaceScaleMode({
+      meta: { title: "Zoomed 480p" } as never,
+      system: { playResolution: { width: 480, height: 270 }, cameraZoom: 2 },
+    })).toBe("fit");
+
+    // 명시적으로 저작한 playSurfaceScale 값은 고해상도에서도 그대로 존중한다.
+    expect(resolvePlaySurfaceScaleMode({
+      meta: { title: "Explicit Integer HD" } as never,
+      system: { playResolution: { width: 1280, height: 720 }, playSurfaceScale: "integer" },
+    })).toBe("integer");
+
     expect(resolvePortraitLayout({ system: {} })).toBe("ds");
     expect(resolvePortraitLayout({ system: { portraitLayout: "fullbleed" } })).toBe("fullbleed");
+  });
+
+  it("preserves logical dimensions for high-res (>640x400) canvases even if adaptive is explicitly selected", () => {
+    // 1281px (+1px) 에서 z=2 로 튀어 641×360 으로 반토막 나던 6× 과대 확대 회귀 방지
+    const cliff = calculateAdaptiveViewport(1281, 720, 1280, 720);
+    expect(cliff.logicalWidth).toBe(1280);
+    expect(cliff.logicalHeight).toBe(720);
+    expect(cliff.scale).toBeCloseTo(1, 5);
+
+    const laptop = calculateAdaptiveViewport(1440, 900, 1280, 720);
+    expect(laptop.logicalWidth).toBe(1280);
+    expect(laptop.logicalHeight).toBe(720);
+    expect(laptop.scale).toBeCloseTo(1.125, 5);
+    expect(laptop.stageWidth).toBeCloseTo(1440, 5);
+    expect(laptop.stageHeight).toBeCloseTo(810, 5);
+
+    const fhd = calculateAdaptiveViewport(1920, 1080, 1280, 720);
+    expect(fhd.logicalWidth).toBe(1280);
+    expect(fhd.logicalHeight).toBe(720);
+    expect(fhd.scale).toBeCloseTo(1.5, 5);
+    expect(fhd.stageWidth).toBeCloseTo(1920, 5);
+    expect(fhd.stageHeight).toBeCloseTo(1080, 5);
+
+    const qhd = calculateAdaptiveViewport(2560, 1440, 1280, 720);
+    expect(qhd.logicalWidth).toBe(1280);
+    expect(qhd.logicalHeight).toBe(720);
+    expect(qhd.scale).toBeCloseTo(2, 5);
   });
 
   it("fills desktop & laptop viewports with crisp integer scaling and zero letterboxing", () => {
