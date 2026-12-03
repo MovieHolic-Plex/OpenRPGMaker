@@ -11,6 +11,7 @@ function stubContext(canvas: HTMLCanvasElement): CanvasRenderingContext2D {
       // Phaser CanvasFeatures 는 null 이면 기능 미지원으로 넘긴다. undefined 면 .data 에서 죽는다.
       if (prop === "getImageData") return () => null;
       if (prop === "measureText") return () => ({ width: 0 });
+      if (prop === "createLinearGradient" || prop === "createRadialGradient") return () => ({ addColorStop: noop });
       return typeof prop === "string" ? noop : undefined;
     },
     set() {

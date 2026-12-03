@@ -1,0 +1,20 @@
+{
+  "note": "object-gate owner-waive manifest for owner-beodeul-limestone-2026-12-03 (Beodeul Option A neutral limestone ground + primary half-timber plaster walls, preserving alternate wall materials).",
+  "items": [
+    {
+      "png": "tiledata/beodeul-city/neutral-limestone-2026-12/pieces/ground-limestone.png",
+      "kind": "terrain",
+      "label": "beodeul_city/neutral_limestone_2026_12/ground-limestone"
+    },
+    {
+      "png": "tiledata/beodeul-city/neutral-limestone-2026-12/pieces/modular-halftimber-plaster.png",
+      "kind": "structure",
+      "label": "beodeul_city/neutral_limestone_2026_12/modular-halftimber-plaster"
+    },
+    {
+      "png": "tiledata/beodeul-city/neutral-limestone-2026-12/pieces/classic-house-plaster.png",
+      "kind": "structure",
+      "label": "beodeul_city/neutral_limestone_2026_12/classic-house-plaster"
+    }
+  ]
+}

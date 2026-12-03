@@ -1,0 +1,30 @@
+{
+  "batchId": "owner-beodeul-limestone-2026-12-03",
+  "bakedTiles": 812,
+  "groups": {
+    "ground-limestone": {
+      "changedTiles": 418,
+      "changedPixels": 68938
+    },
+    "modular-halftimber-plaster": {
+      "changedTiles": 12,
+      "changedPixels": 1761
+    },
+    "classic-house-plaster": {
+      "changedTiles": 382,
+      "changedPixels": 25691
+    }
+  },
+  "alternateWallsPreserved": [
+    "log-cabin",
+    "cream-limestone",
+    "red-shop-brick",
+    "gothic-blackstone",
+    "fortress-rubble",
+    "golden-relief",
+    "sanctuary-marble",
+    "imperial-bicolor",
+    "glass-atelier"
+  ],
+  "gateStatus": "3/4 관문 미통과 — 오너 면제 (bundle·shared)"
+}

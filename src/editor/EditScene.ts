@@ -116,7 +116,7 @@ import {
   type EditSceneTileIndex,
   syncSelectionOverlay,
 } from "@/editor/editSceneRender";
-import { applyEditTileLayerPresentation, LAYER_DIM_TINT, repaintEditGrid } from "@/editor/editSceneViewChrome";
+import { applyEditTileLayerPresentation, repaintEditGrid } from "@/editor/editSceneViewChrome";
 import { markEditRenderActive, requestEditRenderFrame } from "@/editor/editRenderGate";
 import { createChipsetTileObject, createRawChipsetTileObject } from "@/editor/chipsetTileRender";
 import { pasteGhostLiftSteps, pasteGhostPieces, pasteStampLiftField } from "@/editor/pastePreviewGhost";
@@ -3297,7 +3297,7 @@ export class EditScene extends PhaserRuntime.Scene {
     const state = editorState.get();
     const active = isObjectEditMode(state) ? "objects" : state.layer;
     const ground = this.reliefGroundShown;
-    strips.setGroundAppearance(ground ? active === "upper" ? .58 : active === "event" ? .62 : 1 : 1, ground && active === "upper" ? LAYER_DIM_TINT : null);
+    strips.setGroundAppearance(ground ? active === "upper" ? .58 : active === "event" ? .62 : 1 : 1, null);
   }
 
   private renderReliefLayer(forceFull = false): void {

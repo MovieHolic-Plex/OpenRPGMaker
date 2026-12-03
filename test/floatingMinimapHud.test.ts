@@ -2,6 +2,7 @@
 import "./happyDomCanvas";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { applyCinematicCombo, resetMapMood } from "@/editor/actions";
+import { EDITOR_MOOD_PREVIEW_KEY, isEditorMoodPreviewEnabled, mountEditorMoodPreview, setEditorMoodPreviewEnabled } from "@/editor/editorMoodPreview";
 import { editorState } from "@/editor/editorState";
 import { classifyMinimapEvent, FLOATING_MAP_SWITCHER_OPEN_EVENT, FLOATING_MINIMAP_TOGGLE_EVENT, FLOATING_MOOD_POPOVER_OPEN_EVENT, isFloatingMinimapShown, mountFloatingMinimapHud } from "@/editor/panels/floatingMinimapHud";
 import { createBlankProject } from "@/project/defaults";
@@ -151,5 +152,45 @@ describe("cinematic combos keep authored lighting and climate", () => {
     expect(map.climate).toEqual({ mode: "indoor" });
     expect(map.postFx).toBeUndefined();
     expect(map.terrainDesign?.gameplay?.visionBlocking ?? false).toBe(false);
+  });
+});
+
+describe("editor mood preview defaults off so chipset colors stay unshifted", () => {
+  afterEach(() => {
+    localStorage.removeItem(EDITOR_MOOD_PREVIEW_KEY);
+  });
+
+  it("keeps preview off by default even on maps with hd2d-warm postFx, and applies only when explicitly toggled on", () => {
+    localStorage.removeItem(EDITOR_MOOD_PREVIEW_KEY);
+    expect(isEditorMoodPreviewEnabled()).toBe(false);
+
+    const mapId = seed();
+    store.update((p) => {
+      p.maps[mapId]!.postFx = { preset: "hd2d-warm" };
+    }, { scope: "map", mapId });
+
+    const area = document.createElement("div");
+    const phaser = document.createElement("div");
+    area.append(phaser);
+    document.body.append(area);
+    const dispose = mountEditorMoodPreview(area, phaser);
+    try {
+      const layer = area.querySelector<HTMLElement>("[data-testid='editor-mood-preview-layer']")!;
+      expect(phaser.style.filter).toBe("");
+      expect(layer.hidden).toBe(true);
+
+      setEditorMoodPreviewEnabled(true);
+      expect(isEditorMoodPreviewEnabled()).toBe(true);
+      expect(phaser.style.filter).toContain("saturate(");
+      expect(layer.hidden).toBe(false);
+
+      setEditorMoodPreviewEnabled(false);
+      expect(isEditorMoodPreviewEnabled()).toBe(false);
+      expect(phaser.style.filter).toBe("");
+      expect(layer.hidden).toBe(true);
+    } finally {
+      dispose();
+      area.remove();
+    }
   });
 });

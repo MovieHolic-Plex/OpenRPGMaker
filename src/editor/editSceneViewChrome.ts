@@ -8,9 +8,9 @@ import { mapTileSize } from "@/project/tileGeometry";
 import { store } from "@/project/store";
 import type { GameMap } from "@/project/types";
 
-// 비활성 레이어 딤 틴트. 이전 회록(0xc8d9bf)은 B 채널을 25% 깎아 흰·은회색 현대 건물이
-// 누런 연두빛으로 변색되므로 중립 쿨그레이로 낮춘다.
-export const LAYER_DIM_TINT = 0xd4d8e0;
+// 비활성 레이어 딤 틴트. 칩셋 원색을 왜곡하지 않도록 무보정(0xffffff)으로 두고,
+// 타일에 색 틴트를 곱하지 않는다(상위 레이어 편집 시 하층 알파 0.58로만 구분).
+export const LAYER_DIM_TINT = 0xffffff;
 const CHECKER_DARK = 0x15171c;
 const CHECKER_LIGHT = 0x1a1d23;
 const DEFAULT_GRID_COLOR = 0xffffff;
@@ -42,12 +42,10 @@ export function applyEditTileLayerPresentation(tileIndex: EditSceneTileIndex, ac
       if (lower) {
         const alpha = neutral ? 1 : activeLayer === "upper" ? 0.58 : activeLayer === "event" ? 0.62 : 1;
         setAlphaIfPossible(object, alpha);
-        if (!neutral && activeLayer === "upper") tintIfPossible(object, LAYER_DIM_TINT);
-        else clearTintIfPossible(object);
+        clearTintIfPossible(object);
       } else {
         setAlphaIfPossible(object, 1);
-        if (!neutral && activeLayer === "lower") tintIfPossible(object, LAYER_DIM_TINT);
-        else clearTintIfPossible(object);
+        clearTintIfPossible(object);
       }
     }
   }
@@ -104,11 +102,6 @@ function isEmptyChecker(object: object): boolean {
 function setAlphaIfPossible(object: object, alpha: number): void {
   if (!isAlphaObject(object)) return;
   object.setAlpha(alpha);
-}
-
-function tintIfPossible(object: object, tint: number): void {
-  if (!isTintObject(object)) return;
-  object.setTint(tint);
 }
 
 function clearTintIfPossible(object: object): void {
