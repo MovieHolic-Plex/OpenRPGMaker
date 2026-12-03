@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createBlankProject } from "@/project/defaults";
-import { isPassable } from "@/project/collision";
+import { canMove, isPassable, isPassableLanding, ledgeDirectionAt } from "@/project/collision";
 import { runTool } from "@/editor/tools/toolRunner";
 import { askedBuildingKits, askedBuildingMenu } from "@/editor/tools/beodeulAskedBuildings";
 import { bgenBuildingSemantics, kitServesBuilding, kitTier } from "@/project/kitTier";
@@ -27,15 +27,29 @@ function bfsReach(project: Project, map: GameMap, start: { x: number; y: number 
   const seen = new Set<number>();
   if (start.x < 0 || start.y < 0 || start.x >= map.width || start.y >= map.height) return seen;
   if (!isPassable(project, map, start.x, start.y)) return seen;
+  const ts = project.tilesets[map.tilesetId];
   const q = [start];
   seen.add(start.y * map.width + start.x);
   while (q.length) {
     const c = q.pop()!;
-    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+    for (const [dx, dy, dir] of [[1, 0, "right"], [-1, 0, "left"], [0, 1, "down"], [0, -1, "up"]] as const) {
       const nx = c.x + dx, ny = c.y + dy;
       if (nx < 0 || ny < 0 || nx >= map.width || ny >= map.height) continue;
+      const ledge = ts ? ledgeDirectionAt(ts, map, nx, ny) : null;
+      if (ledge !== null) {
+        if (ledge !== dir || !canMove(project, map, c.x, c.y, nx, ny)) continue;
+        const jx = c.x + dx * 2, jy = c.y + dy * 2;
+        if (jx < 0 || jy < 0 || jx >= map.width || jy >= map.height || !isPassable(project, map, jx, jy)) continue;
+        const jk = jy * map.width + jx;
+        if (!seen.has(jk)) {
+          seen.add(jk);
+          q.push({ x: jx, y: jy });
+        }
+        continue;
+      }
+      if (!canMove(project, map, c.x, c.y, nx, ny)) continue;
       const k = ny * map.width + nx;
-      if (!seen.has(k) && isPassable(project, map, nx, ny)) {
+      if (!seen.has(k)) {
         seen.add(k);
         q.push({ x: nx, y: ny });
       }
@@ -174,13 +188,16 @@ describe("assistant wiring for building-gen (bgen) & object-gen-v2 (ogv2) kits",
       }
     }
 
-    // pirate_isles:fort places bgen-colonial-governor-bastion inside the courtyard
+    // pirate_isles:fort places bgen-colonial-governor-bastion inside the courtyard with walkable spawn
     {
       const piWorld = WORLDS.find((w) => w.id === "pirate_isles")!;
       const fortKind = piWorld.kinds.find((k) => k.id === "fort")!;
       const run = makeRun(freshProject());
       const res = WORLD_PLACE_BUILDER.build(run, worldPlaceSpec(piWorld, fortKind, "해적 요새"));
       const map = run.ctx.project.maps[res.mapIds[0]!]!;
+      const fortState = (res.state ?? {}) as { start?: { x: number; y: number } };
+      expect(fortState.start).toBeDefined();
+      expect(isPassableLanding(run.ctx.project, map, fortState.start!.x, fortState.start!.y)).toBe(true);
       expect(countPlacedBgenOrOgv2Buildings(run.ctx.project, map)).toContain("pi-bgen-colonial-governor-bastion");
     }
 
