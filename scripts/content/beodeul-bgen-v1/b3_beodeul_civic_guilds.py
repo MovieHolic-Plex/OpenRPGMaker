@@ -1482,8 +1482,8 @@ def build_library_rotunda_parts() -> list[tuple[dict[str, Any], Image.Image]]:
     for y in range(4, 20):
         for x in range(64):
             B2.put(px_pl, 64, 48, x, y, B2.ashlar_wall_pixel(x, y, shade=0, seed=223))
-    B2._carve_vaulted_cloister_arch(px_pl, 64, 48, acx=16.0, y_top_wall=6, y_spring=18, rx_open=13.0, ry_open=8.0, pier_h=29)
-    B2._carve_vaulted_cloister_arch(px_pl, 64, 48, acx=48.0, y_top_wall=6, y_spring=18, rx_open=13.0, ry_open=8.0, pier_h=29)
+    B2._carve_vaulted_cloister_arch(px_pl, 64, 48, acx=15.5, y_top_wall=6, y_spring=18, rx_open=14.0, ry_open=8.0, pier_h=29)
+    B2._carve_vaulted_cloister_arch(px_pl, 64, 48, acx=47.5, y_top_wall=6, y_spring=18, rx_open=14.0, ry_open=8.0, pier_h=29)
 
     # Fill transparent arch interior with deeply recessed 3/4 shadowed stone reading-gallery wall + paved flagstone walk!
     for y in range(10, 48):

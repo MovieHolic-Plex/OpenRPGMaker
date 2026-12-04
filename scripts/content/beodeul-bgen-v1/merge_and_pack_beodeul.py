@@ -20,14 +20,10 @@ def main() -> None:
 
     m1 = json.loads((BDIR / "meta_b1.json").read_text(encoding="utf-8"))
     m2 = json.loads((BDIR / "meta_b2.json").read_text(encoding="utf-8"))
-    m3_path = BDIR / "meta_b3.json"
-    m3 = json.loads(m3_path.read_text(encoding="utf-8")) if m3_path.is_file() else {"parts": [], "compounds": []}
-    m4_path = BDIR / "meta_b4.json"
-    m4 = json.loads(m4_path.read_text(encoding="utf-8")) if m4_path.is_file() else {"parts": [], "compounds": []}
-    m5_path = BDIR / "meta_b5.json"
-    m5 = json.loads(m5_path.read_text(encoding="utf-8")) if m5_path.is_file() else {"parts": [], "compounds": []}
-    m6_path = BDIR / "meta_b6.json"
-    m6 = json.loads(m6_path.read_text(encoding="utf-8")) if m6_path.is_file() else {"parts": [], "compounds": []}
+    m3 = json.loads((BDIR / "meta_b3.json").read_text(encoding="utf-8"))
+    m4 = json.loads((BDIR / "meta_b4.json").read_text(encoding="utf-8"))
+    m5 = json.loads((BDIR / "meta_b5.json").read_text(encoding="utf-8"))
+    m6 = json.loads((BDIR / "meta_b6.json").read_text(encoding="utf-8"))
 
     parts = list(m1["parts"]) + list(m2["parts"]) + list(m3["parts"]) + list(m4["parts"]) + list(m5["parts"]) + list(m6["parts"])
     compounds = list(m1["compounds"]) + list(m2["compounds"]) + list(m3["compounds"]) + list(m4["compounds"]) + list(m5["compounds"]) + list(m6["compounds"])

@@ -1822,16 +1822,16 @@ def build_sl_arch_cloister_gate() -> Image.Image:
 
     _draw_heraldic_shield(px, w, h, 15, 16)
 
-    # Full `25px`-wide (`x=5..29`) x `36px`-tall clear gate archway (`0px` vertical slits, `Actor1 24x32` walks straight in!)
-    _carve_vaulted_cloister_arch(px, w, h, acx=16.0, y_top_wall=24, y_spring=33, rx_open=13.5, ry_open=8.0, pier_h=30)
+    # Full `24px`-wide at base (`x=4..27`) / `25px` along shaft (`x=4..28`) x `33px+` clear gate archway (`Actor1 24x32` walks straight in!)
+    _carve_vaulted_cloister_arch(px, w, h, acx=15.5, y_top_wall=24, y_spring=33, rx_open=14.0, ry_open=8.0, pier_h=30)
     _paint_cloister_half_pier_left_edge(px, w, h, y_spring=33, pier_h=30)
     _paint_cloister_half_pier_right_edge(px, w, h, y_spring=33, pier_h=30)
 
     # High gilded wrought-iron transom scroll tucked above `y=29` (`35px` full clear height below!)
     for y in range(26, 29):
-        for x in range(6, 27):
+        for x in range(4, 28):
             if px[x, y][3] == 0:
-                dist = math.hypot(x - 16.0, (33 - y) * 1.4)
+                dist = math.hypot(x - 15.5, (33 - y) * 1.4)
                 if abs(dist - 9.0) < 0.85 or (y == 28 and x % 4 == 0):
                     px[x, y] = GD[0] if (y <= 27 and x in (14, 15, 16, 17)) else GY[7]
     return im
@@ -2922,6 +2922,7 @@ def build_compounds_specs() -> list[dict[str, Any]]:
 
     quad_passable = (
         [[qx, qy] for qy in range(8, 11) for qx in range(4, 14) if not (qy == 8 and qx in (7, 10))]
+        + [[8, 11], [9, 11]]
         + [[8, 12], [9, 12], [8, 13], [9, 13]]
     )
 

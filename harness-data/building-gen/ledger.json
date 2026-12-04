@@ -14,8 +14,8 @@
       "summary": "버들항 실화소 100색 잠금 · 289종 조립 부품(테라코타·반목조 + 청석·백회석 + 성당·비전탑·대길드·수도원 + 화강암·현무암·황토사암·적벽돌 4대 성곽 + 베네치아·한자플랑드르·네오바로크·안달루시아·비잔틴·노르딕 6대 유럽 양식) + 8종 표준 토폴로지 전수 구현 L·XL 26동",
       "partsCount": 289,
       "compoundsCount": 26,
-      "dedupedTileCount": 3043,
-      "sheetBlob": "371a30aca37b01086fead6859b510c95ca00095b19865edb2e9a4e4edcaff461",
+      "dedupedTileCount": 3044,
+      "sheetBlob": "ccd888f08de7acd812689ed9dbc542cd036d052b2dba83a27abe86e4560cf8fd",
       "parts": [
         {
           "id": "tc_roof_hip_l",
@@ -414,7 +414,7 @@
           "role": "arcade_bay",
           "w": 2,
           "h": 4,
-          "fileSha256": "04b38f80aafe24f5c4cefcba173fa0de8bb46d3c4cafc0f83cbd5b2bca9bb0a6"
+          "fileSha256": "2277ffcd30419080a67e4a382df1c6d15b4d63e938212b02d079b1ffa9193309"
         },
         {
           "id": "sl_portal_stair_4w",
@@ -680,7 +680,7 @@
           "role": "arcade_bay",
           "w": 4,
           "h": 3,
-          "fileSha256": "85d779d42522acc5a724b69ae2dd9e035a779dc5c0065b65bcb47de1e2e0fc58"
+          "fileSha256": "443acb6f043e0ea4f66ed29a526e089a7f258b9ecdc4c0e4e38881e3373b4c90"
         },
         {
           "id": "rs_tower_sun_belfry_top",
@@ -2112,7 +2112,7 @@
           "tier": "xlarge",
           "w": 18,
           "h": 15,
-          "fileSha256": "e5cb5450bf39e7662c671d57d5f84ab85fcb3914218e863698b3f99e236886c4"
+          "fileSha256": "5be84752e8c62f6dbcb34c4820f9a480dd605c9049679a03191ace74645a4da4"
         },
         {
           "id": "bd-bgen-clocktower-city-hall",
@@ -2148,7 +2148,7 @@
           "tier": "xlarge",
           "w": 16,
           "h": 12,
-          "fileSha256": "0bfb87b3e7c89fc9db34c0f8ae16477f154ad1b9ba8a884a5770e4e8142d5404"
+          "fileSha256": "84e58e558383dc3cf97d471af7d826af9e80231eb5f93d28f2a03f918babb921"
         },
         {
           "id": "bd-bgen-royal-sunlight-cathedral",

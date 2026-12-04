@@ -1879,7 +1879,7 @@ def make_monumental_and_special_parts(pal: LoadedPalette) -> list[tuple[dict[str
 
     # =========================================================================
     # 25. tc_skybridge_arch_2f (4x7 = 64x112, role skybridge, grounded=True)
-    #     24px Human-Scale 2F Timber Corridor (y=5..6) + 3D Barrel-Vault Arch (44px clear) +
+    #     24px Human-Scale 2F Timber Corridor (y=5..6) + 3D Barrel-Vault Arch (35px clear archway x=16..50) +
     #     Stepped Quay Piers matching Left Wing (y=10) & Right Warehouse (y=11) with 0px cliff!
     # =========================================================================
     cv_sb = Canvas(4, 7, pal)
@@ -2390,7 +2390,7 @@ def build_compound_specs() -> list[dict[str, Any]]:
                 [9, 8], [10, 8],
                 [9, 9], [10, 9],
                 [9, 10], [10, 10],
-                [8, 11], [9, 11], [10, 11], [11, 11],
+                [8, 11], [9, 11], [10, 11],
             ],
             "stamps": [
                 # Left 3F Customs House (x=0..7, y=0..10)
