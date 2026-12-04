@@ -1,0 +1,16 @@
+{
+  "id": "modern_campus",
+  "count_before": 3424,
+  "count_after": 3424,
+  "added_cells": 0,
+  "sheet": [
+    768,
+    1152
+  ],
+  "autotiles": [
+    "mcmp-at-brick-on-grass",
+    "mcmp-at-pave-on-grass",
+    "mcmp-at-dirt-on-grass"
+  ],
+  "total_autotiles": 3
+}
