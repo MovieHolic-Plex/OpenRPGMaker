@@ -228,7 +228,11 @@ describe("variationPrompt", () => {
   const marks = (text: string) => text.split("\n").filter((line) => line.includes(VARIATION_MARK)).length;
   const story = NEW_PROJECT_CHOICES.find((c) => c.id === "story-cutscene")!;
   const POSTER = buildWelcomeFreeTextPrompt("회상 스토리", { label: story.label, tone: story.tone });
-  const FREE = buildWelcomeFreeTextPrompt("회상 형 게임 만들어 줘");
+  const FREE = (() => {
+    const raw = buildWelcomeFreeTextPrompt("회상 형 게임 만들어 줘");
+    declareTurn(raw, { scope: "wholeGame", genre: "recall" });
+    return raw;
+  })();
   const monsterChoice = NEW_PROJECT_CHOICES.find((c) => c.id === "monster-collect")!;
   const MONSTER = buildWelcomeFreeTextPrompt("몬스터를 잡아 모으는 게임 만들어 줘", { label: monsterChoice.label, tone: monsterChoice.tone });
   describe("v2 system prompt", () => {
@@ -272,19 +276,29 @@ describe("variationPrompt", () => {
 
     it("a mystery or a touching story is not 'no world and no place' for every key", () => {
       const project = createBlankProject();
-      for (const text of ["추리 게임 만들어 줘", "감동적인 이야기 게임 만들어 줘"]) {
+      for (const [text, genre] of [["추리 게임 만들어 줘", "mystery"], ["감동적인 이야기 게임 만들어 줘", "warm"]] as const) {
         const task = buildWelcomeFreeTextPrompt(text);
-        const bare = Array.from({ length: 40 }, (_, i) => gameVariation(project, keyOf(i), task)).filter((r) => !r.world && !r.variation?.places.length);
-        expect(bare.length, text).toBe(0);
+        try {
+          declareTurn(task, { scope: "wholeGame", genre });
+          const bare = Array.from({ length: 40 }, (_, i) => gameVariation(project, keyOf(i), task)).filter((r) => !r.world && !r.variation?.places.length);
+          expect(bare.length, text).toBe(0);
+        } finally {
+          clearTurnDeclaration(task);
+        }
       }
     });
 
-    it("the world the user names or the key pool picks wins: the card then draws no places", () => {
+    it("the world declared by the turn wins: the card then draws no places", () => {
       const project = createBlankProject();
       const named = buildWelcomeFreeTextPrompt("사막 오아시스가 나오는 판타지 RPG 게임 만들어 줘");
-      const { variation, world } = gameVariation(project, keyOf(1), named);
-      expect(world).toBeUndefined();
-      expect(variation?.places ?? []).toEqual([]);
+      try {
+        declareTurn(named, { scope: "wholeGame", genre: "adventure", world: "desert_east" });
+        const { variation, world } = gameVariation(project, keyOf(1), named);
+        expect(world).toBeUndefined();
+        expect(variation?.places ?? []).toEqual([]);
+      } finally {
+        clearTurnDeclaration(named);
+      }
     });
   });
   describe("v1 single system prompt", () => {

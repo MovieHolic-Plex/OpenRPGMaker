@@ -279,15 +279,16 @@ export function deriveAiActivityDiagnostics(
       continue;
     }
     if (entry.kind !== "status") continue;
-    if (/planner:(?:parse-fail|error)|폴백 계획/u.test(entry.text)) {
+    if (entry.text.includes("planner:parse-fail") || entry.text.includes("planner:error") || entry.text.includes("폴백 계획")) {
       kinds.add("planner-fallback");
       messages.push(clipText(entry.text, 500));
     }
-    if (/의도 확인\(/u.test(entry.text)) {
+    if (entry.text.includes("의도 확인(")) {
       kinds.add("intent-clarification");
       messages.push(clipText(entry.text, 500));
     }
-    if (/^(?:WorkPlan|완료 게이트).*?(?:실패|거부)/iu.test(entry.text)) {
+    const lowerText = entry.text.toLowerCase();
+    if ((lowerText.startsWith("workplan") || entry.text.startsWith("완료 게이트")) && (entry.text.includes("실패") || entry.text.includes("거부"))) {
       kinds.add("work-plan");
       messages.push(clipText(entry.text, 500));
     }

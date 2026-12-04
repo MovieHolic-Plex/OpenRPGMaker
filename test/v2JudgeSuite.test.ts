@@ -161,7 +161,7 @@ describe("mvpFirstStart", () => {
     const space = startScreenPrompt({ choiceId: "adventure-jrpg", intent: "우주 정거장에서 시작하는 모험 게임을 만들어 줘." })!;
     it("keeps the fantasy adventure off the space station and still honours a space request", async () => {
       declareTurn(jrpg, { scope: "wholeGame" });
-      declareTurn(space, { scope: "wholeGame" });
+      declareTurn(space, { scope: "wholeGame", world: "sf_station" });
       const project = await createProjectStartSeed("adventure-jrpg", "새 프로젝트", "ai", "wide");
       expect(project.tilesets.sf_station).toBeDefined();
       expect(worldRequestWords(jrpg)).not.toMatch(/SF|veil/u);

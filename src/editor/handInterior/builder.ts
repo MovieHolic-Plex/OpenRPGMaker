@@ -845,7 +845,7 @@ export function buildHandInteriorLayers(input: HandInteriorInput, tileset?: Tile
     for (const [label, cells] of byLabel) {
       const own = new Set(cells);
       const ok = cells.some((i) => near(i, (j) => !own.has(j) && (seen.has(j) || seatOk.has(j))));
-      if (!ok) issues.push({ severity: "warning", code: "unreachable-piece", message: `${label} 옆에 닿는 칸이 없다 — 쓸 수 없는 가구` });
+      if (!ok) issues.push({ severity: "warning", code: "unreachable-piece", message: `${label} 옆에 닿는 칸이 없다 — 쓸 수 없는 가구`, x: cells[0]! % W, y: Math.floor(cells[0]! / W) });
     }
   }
   const passageCells = new Set<number>();

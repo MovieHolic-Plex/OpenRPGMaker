@@ -281,7 +281,8 @@ export const CYBERPUNK_BUILDER: PlaceBuilder = {
 
 export const CYBERPUNK_PLACE_PROMPT =
   "[Cyberpunk city style:cyberpunk] Put style:\"cyberpunk\" for cyberpunk megacity, ripperdoc clinic, netrunner bunker, megacorp HQ, neon nightclub, Kowloon slum or cyber ramen-bar places (the code does not read names for this). "
+  + "★ Outdoor (type:\"village\"|\"street\"): DO NOT default to a static preset — omit spec.preset and author a DENSE, WALL-TO-WALL cyberpunk district in spec.villageCanvas (10–18 packed 2-row/3-row/arcade/megacorp/Kowloon buildings shoulder-to-shoulder along crisp orthogonal sidewalk rects, tight 2–4 tile neon back-alleys and 4–6 tile wet-tarmac avenues, overhead neon cables & holo-ribbons spanning streets, wet-road neon reflections & mirror puddles, neon standees, red chochin lanterns, streetlamps, vending/gachapon/arcade banks, yatai stalls + tables, and cyber vehicles). "
   + "★ Interiors (type:\"interior\"): automatic room-template copying is disabled — ALWAYS call find_pieces({style:\"cyberpunk\", tags:[…]}) to inspect cyberpunk_city floors, walls and object ids, then pass spec.layout to make_place and refine with review_layout. "
-  + `Outdoor (type:village or street, spec.preset): ${presetLine(CYBERPUNK_OUTDOOR_PRESETS)} (default neon-avenue).`;
+  + `Built-in static presets (use ONLY if explicitly requested): ${presetLine(CYBERPUNK_OUTDOOR_PRESETS)}.`;
 
 export const CYBERPUNK_CARD = CYBERPUNK_PLACE_PROMPT;

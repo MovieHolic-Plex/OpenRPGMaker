@@ -11,16 +11,6 @@ import type { Project } from "@/project/types";
 
 export const INTERIOR_PLUS_TILESET_ID = "atlas_biome_interior";
 
-const MUSEUM_RE = /박물관|미술관|전시실|전시관|화랑|갤러리|유물\s*(?:실|전시)|조각\s*(?:실|전시)|자연사|museum|gallery|exhibit/iu;
-/** 배 «안» — 배 이름 + 안/속/내부, 또는 배에만 있는 방 낱말. 「배」 한 글자만으로는 잡지 않는다(배 = 과일·배수 등). */
-const SHIP_RE = /(?:배|선박|범선|해적선|함선|군함|상선|유령선|갤리선)\s*(?:의\s*)?(?:안|속|내부|선실|방)|선장실|조타실|함교|선실|선원\s*(?:숙소|방|침실)|배\s*주방|선상\s*주방|갤리\s*주방|화물칸|선창(?!가)|포\s*갑판|대포\s*갑판|아래\s*갑판|갑판\s*아래|배\s*감방|영창|captain'?s?\s*cabin|ship'?s?\s*(?:galley|hold|cabin|interior)|cargo\s*hold|gun\s*deck|\bbrig\b/iu;
-const ARENA_RE = /투기장|콜로세움|검투사|원형\s*경기장|결투장|격투장|관중석|arena|colosseum|gladiator/iu;
-/** 호러·고딕 — 이 낱말이 같이 있으면 박물관·배 요청이라도 이 정책이 잡지 않는다(고딕 저택·유령선 계열로). */
-const DARK_RE = /고딕|호러|공포|흉가|폐성|저택|묘지|유령|귀신|괴담|저주받은|haunted|gothic|horror|ghost/iu;
-/** 바깥 장소 — 실내 낱말 없이 이것만 있으면 바깥(해적 군도·버들항 등)으로 둔다. */
-const OUTDOOR_ONLY_RE = /항구|부두|선착장|해변|섬\b|마을|거리|광장|정원|앞마당|harbor|port|beach|island|village|street/iu;
-const INDOOR_HINT_RE = /안|속|내부|실내|방|실\b|홀|전시실|선실|칸|interior|inside|room|hall/iu;
-
 export type InteriorPlusTheme = "museum" | "ship" | "arena";
 
 export interface InteriorPlusTarget {
@@ -30,22 +20,17 @@ export interface InteriorPlusTarget {
   readonly lived?: boolean;
 }
 
-/** 문장이 말한 interior-plus 테마들(없으면 빈 배열). 호러·고딕 낱말이 있으면 박물관·배는 뺀다. */
+const THEME_IDS: readonly InteriorPlusTheme[] = ["museum", "ship", "arena"];
+
+/** 명시적 테마 식별자(museum|ship|arena) 일치만 읽는다 — 자연어 키워드 정규식 제거. */
 export function interiorPlusThemes(text: string | undefined): InteriorPlusTheme[] {
-  if (!text) return [];
-  const dark = DARK_RE.test(text);
-  const out: InteriorPlusTheme[] = [];
-  if (MUSEUM_RE.test(text) && !dark) out.push("museum");
-  if (SHIP_RE.test(text) && !dark) out.push("ship");
-  if (ARENA_RE.test(text)) out.push("arena");
-  // 바깥 낱말만 있고 실내 힌트가 없으면(«해적 항구에 박물관 건물», «투기장 있는 마을») 바깥 시공이 먼저다.
-  if (out.length && OUTDOOR_ONLY_RE.test(text) && !INDOOR_HINT_RE.test(text.replace(MUSEUM_RE, "").replace(ARENA_RE, ""))) return [];
-  return out;
+  const low = (text ?? "").trim().toLowerCase();
+  if (!low) return [];
+  return THEME_IDS.filter((id) => low === id || low.includes(`program:"${id}"`) || low.includes(`program:${id}`));
 }
 
 /**
- * 이 요청이 박물관·배 안·투기장 실내 시공인가. 새 맵 생성(create)만 잡는다 — 대상 맵이 다른 테마 칩셋(해적 군도·고딕 등)이면 잡지 않는다.
- * 대상 맵이 손 도트 실내(atlas_biome_interior)이고 낱말이 맞으면 그 맵을 짓는 수정(modify)도 잡는다.
+ * 이 요청이 박물관·배 안·투기장 실내 시공인가.
  */
 export function interiorPlusTargetFor(
   project: Pick<Project, "tilesets" | "maps">,
@@ -61,8 +46,7 @@ export function interiorPlusTargetFor(
   const map = mapId ? project.maps[mapId] : undefined;
   if (map && map.tilesetId === INTERIOR_PLUS_TILESET_ID) return { themes, mapId: map.id, lived };
   if (intent.mode !== "create") return null;
-  // 보고 있는 맵이 해적 군도면 그 칩셋의 배 안을 지킨다(배 테마만 빠진다).
-  const onPirate = !!map && /pirate/u.test(map.tilesetId);
+  const onPirate = !!map && map.tilesetId.toLowerCase().includes("pirate");
   const keep = onPirate ? themes.filter((t) => t !== "ship") : themes;
   return keep.length ? { themes: keep } : null;
 }

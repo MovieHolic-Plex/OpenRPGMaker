@@ -50,7 +50,8 @@ export function selfSwitchChecks({ before, after, changed }: GameCheck): Finding
   if (newDeclared.length) {
     const everywhere = JSON.stringify({ maps: Object.values(after.maps).map((m) => m.events), common: after.commonEvents, endings: after.endings, quests: after.quests });
     // 던전 도구가 적마다 만드는 「처치」 스위치(sw_ev_<맵>_<적>_clear)는 다시 짓기로 그 적이 사라져도 남는다 — 엔진 장부라 사용자 깃발로 세지 않는다.
-    const idle = newDeclared.filter((id) => !/^sw_ev_.+_clear$/u.test(id) && !everywhere.includes(`"${id}"`) && !everywhere.includes(`[${id}]`));
+    const isDungeonClearSwitch = (id: string): boolean => id.startsWith("sw_ev_") && id.endsWith("_clear") && id.length > "sw_ev__clear".length;
+    const idle = newDeclared.filter((id) => !isDungeonClearSwitch(id) && !everywhere.includes(`"${id}"`) && !everywhere.includes(`[${id}]`));
     if (idle.length) problems.push(tagged("game", "깃발", `선언만 하고 어디서도 쓰지 않는 깃발: ${idle.slice(0, 6).join(", ")} — 쓰거나 지운다.`, { variant: "unused" }));
   }
   return problems;

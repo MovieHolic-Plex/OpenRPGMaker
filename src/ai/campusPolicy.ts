@@ -1,10 +1,5 @@
-// 현대 학교·캠퍼스(modern_campus) 조수 연결 — 학원·학교·동아리·교실 요청이 «칩셋이 프로젝트에 있을 때만» 이 칩셋으로 가게 한다.
-// jpCityPolicy.ts 와 같은 모양(대상 판정 + 포인터 줄 + 상세 줄 + 노트)이다. 차이:
-//  - modern_campus 는 번들에 구워졌다(2026-10-14, 야외·실내 조각 한 시트, defaultAssets 의 ensureBundledTilesets 가 모든 프로젝트에 붙인다). 그래도 길은 `프로젝트에 칩셋이 있을 때만` 열린다.
-//    칩셋이 없으면 포인터 줄도 안 붙고(없는 칩셋을 «있다»고 말하지 않는다) 대상도 null 이다 — 활성화 절차는 openwiki/modern-campus.md 「활성화」.
-//  - 일본 학교(일본풍 학교·소학교)는 jp_city 가 이긴다. 사용자가 칩셋을 이름으로 부르면(modern_campus·oprn-campus) 낱말 없이도 간다.
-// 주의: 이 파일의 노트·문장은 모델 지시문(task)에 실린다 — requestsModernMap 의 PAW 전용 게이트를 켜는 낱말(현대·모던·modern 한글/영문)을 쓰지 않는다.
-//       (칩셋 id `modern_campus` 자체는 식별자라 낱말 판정 대상이 아니다 — 문장 속에서는 「캠퍼스 칩셋」이라고만 쓴다.)
+// 현대 학교·캠퍼스(modern_campus) 조수 연결 — 자연어 키워드 정규식 추측을 제거하고,
+// 대상 맵 타일셋·명시적 칩셋 ID·구조화 선언만 사용한다.
 
 import type { IntentDeclaration } from "@/ai/intentDeclaration";
 import type { Project, TilesetDef } from "@/project/types";
@@ -16,23 +11,17 @@ export function isCampusTilesetDef(tileset: Pick<TilesetDef, "image"> | undefine
   return tileset?.image.type === "bundled" && tileset.image.id === CAMPUS_TEXTURE;
 }
 
-/** 사용자가 칩셋을 직접 가리킨 식별자·이름. */
-const NAMES_CAMPUS_RE = /modern[_-]?campus|oprn-campus|캠퍼스\s*(?:칩셋|타일셋)/iu;
-/** 학교 풍경 낱말 — 학교·학원·캠퍼스·교실·동아리·교정(운동장·교문·기숙사·급식실·강의실·도서관 포함). 일본풍 학교는 아래 JP_SCHOOL_RE 가 먼저 뺀다. */
-const CAMPUS_RE = /학교|학원|캠퍼스|교실|동아리|교정|교문|운동장|기숙사|급식실|강의실|교무실|보건실|대학(?:교)?|고등학교|중학교|\b(?:campus|school|classroom|dormitory|dorm|high\s*school|college|university)\b/iu;
-/** 일본 학교 — jp_city 의 소학교·학교 키트가 맡는다(jpCityPolicy JP_STREET_RE 와 겹치는 «일본풍 학교»). */
-/** + 신발장·昇降口·下駄箱·上履き(우와바키) — 일본 학교에만 있는 현관(2026-10-14, jpCityPolicy.jpFacilityOf 와 같은 표지). */
-const JP_SCHOOL_RE = /일본(?:풍|식)?\s*(?:초등|소|중|고등)?학교|일본\s*학원|소학교|jp[_-]city|oprn-jp|japan(?:ese)?\s+school|일본[^.。!?]{0,12}(?:교실|복도|교무실|보건실)|신발장|昇降口|下駄箱|上履き|우와바키|日本/iu;
-/** 판타지 학교(마법 학교)는 wizarding_world 가 맡는다. */
-const WIZARD_SCHOOL_RE = /마법\s*(?:학교|학원)|wizarding|마법사\s*학교|호그|witch\s+school/iu;
+const CAMPUS_ID_TOKENS = ["modern_campus", "modern-campus", "oprn-campus"] as const;
 
 export function namesCampusTileset(text: string | undefined): boolean {
-  return !!text && NAMES_CAMPUS_RE.test(text);
+  if (!text) return false;
+  const low = text.toLowerCase();
+  return CAMPUS_ID_TOKENS.some((t) => low.includes(t));
 }
 
-/** 학교·캠퍼스 풍경을 말한 문장인가(일본풍·마법 학교 제외). */
-export function describesCampus(text: string | undefined): boolean {
-  return !!text && CAMPUS_RE.test(text) && !JP_SCHOOL_RE.test(text) && !WIZARD_SCHOOL_RE.test(text);
+/** 자연어 키워드 정규식 판정을 제거했다 — 칩셋 선택은 대상 맵 타일셋·명시적 칩셋 ID·LLM 도구 선택으로 한다. */
+export function describesCampus(_text: string | undefined): boolean {
+  return false;
 }
 
 /** 프로젝트가 modern_campus 번들 칩셋을 갖고 있는가. */
@@ -50,17 +39,10 @@ export interface CampusTarget {
   readonly indoor?: boolean;
 }
 
-/** 학교 실내 낱말 — 의도 선언이 실내이거나, 문장이 실내만 말하고(아래 OUTDOOR 없음) 공간이 불분명할 때 실내 길로 보낸다. */
-const CAMPUS_INDOOR_RE = /교실|복도|기숙사\s*방|호실|강의실|교무실|보건실|급식실|화장실|동아리\s*방|도서실|열람실|실내|classroom|hallway|corridor|dorm\s*room/iu;
-const CAMPUS_OUTDOOR_RE = /캠퍼스|교정|운동장|교문|정문|쿼드|마당|건물\s*(?:여러|들)|campus|schoolyard|quad/iu;
-
 /**
  * 이 요청이 캠퍼스 칩셋 작업인가.
  *  - 대상 맵이 이미 modern_campus 이면 그 맵(생성·수정만).
- *  - 아니면 «야외 시공 생성» 요청이 칩셋 이름을 부르거나 학교·학원·캠퍼스·교실·동아리·교정을 말했을 때 새 맵 — **프로젝트에 칩셋이 있을 때만**.
- *  - 칩셋이 없으면 (사용자가 이름으로 불러도) null — 없는 칩셋으로 create_map 을 부르게 하지 않는다.
- * 실내(교실·기숙사 방 등 build_hand_interior_room 경로)·NPC·질문은 낱말 하나로 끌려오지 않게 의도 선언을 같이 본다 — 실내는 CAMPUS_INTERIOR_LINE 이 맡는다.
- * 호출자는 jp_city 가 이미 잡았으면(jpCity 대상) 부르지 않는다.
+ *  - 아니면 생성 요청이 명시적 칩셋 ID(modern_campus)를 부른 경우 — 프로젝트에 칩셋이 있을 때만.
  */
 export function campusTargetFor(
   project: Pick<Project, "tilesets" | "maps">,
@@ -75,9 +57,8 @@ export function campusTargetFor(
   if (map && isCampusTilesetDef(project.tilesets[map.tilesetId])) return { mapId: map.id, lived };
   if (intent.mode !== "create") return null;
   const text = requestText ?? "";
-  if (!NAMES_CAMPUS_RE.test(text) && !describesCampus(text)) return null;
-  // 실내 — 실측(2026-10-14 gemini-3.8-flash): 「기숙사 방」이 이 길을 못 타 판타지 손 도트 실내(atlas_biome_interior)로 깔렸다.
-  if (intent.space === "interior" || ((intent.space === "unclear" || intent.space === "both") && CAMPUS_INDOOR_RE.test(text) && !CAMPUS_OUTDOOR_RE.test(text))) return { indoor: true };
+  if (!namesCampusTileset(text)) return null;
+  if (intent.space === "interior") return { indoor: true };
   if (intent.space !== "outdoor" && intent.space !== "both" && intent.space !== "unclear") return null;
   return {};
 }
@@ -102,7 +83,7 @@ export const CAMPUS_ROOM_KINDS: readonly string[] = [
 /** 방 구성(build_hand_interior_room layout.program) — 예제 평면 5장(interiorRoomTemplates.json modern_campus). */
 export const CAMPUS_PROGRAMS: readonly string[] = ["school-class-wing", "school-special-wing", "school-cafeteria-club-wing", "dorm-1f", "dorm-2f"];
 
-/** 시스템 프롬프트 한 줄 — 칩셋이 **프로젝트에 있을 때만** 붙는다(campusPromptLines). */
+/** 시스템 프롬프트 한 줄 — 칩셋이 프로젝트에 있을 때만 붙는다(campusPromptLines). */
 export const CAMPUS_POINTER_LINE =
   "학교·학원·캠퍼스·교실·동아리·교정(운동장·교문·기숙사·급식실·강의실) 풍경은 번들 칩셋 modern_campus 로 짓는다(일본풍 학교는 jp_city, 마법 학교는 wizarding_world): "
   + "새 맵 create_map tilesetId:\"modern_campus\" 로 바로 만든다. "
@@ -122,7 +103,7 @@ export const CAMPUS_INTERIOR_LINE =
   "캠퍼스 칩셋(modern_campus)의 학교·기숙사 실내는 방 종류 " + CAMPUS_ROOM_KINDS.join("·") + " 중에서 고른다: 교실 책상은 2인 한 쌍 3열 격자(열 사이 1칸), 복도는 폭 4줄(통로 2줄 유지), 급식실 탁자는 줄 사이 2칸, 기숙사는 침대·책상·옷장 한 벌과 방 앞 복도. "
   + "계단은 복도 북쪽 벽 앞 2칸(위)·2×2 바닥(아래)이고 이동 칸은 계단 그림 칸·계단통 아래 줄이다.";
 
-/** 시스템 프롬프트에 붙일 줄들 — 칩셋이 프로젝트에 없으면 아무것도 붙지 않는다(없는 칩셋을 있다고 말하지 않는다). */
+/** 시스템 프롬프트에 붙일 줄들 — 칩셋이 프로젝트에 없으면 아무것도 붙지 않는다. */
 export function campusPromptLines(project: Pick<Project, "tilesets" | "maps">, mapIds: readonly string[]): string[] {
   if (!hasCampusTileset(project)) return [];
   return scopeUsesCampus(project, mapIds) ? [CAMPUS_POINTER_LINE, CAMPUS_DETAIL_LINE, CAMPUS_INTERIOR_LINE] : [CAMPUS_POINTER_LINE];
@@ -151,8 +132,4 @@ export function formatCampusNote(target: CampusTarget, targetMap: { id: string; 
   ].join("\n");
 }
 
-/**
- * 컨셉 카드의 무대 낱말 → 타일셋 id. 활성화됨(2026-10-14): 같은 줄이 `harness-data/game-concepts/seed.json` tilesetHints 와
- * `src/concepts/format.ts` BUILDABLE_CONCEPT_TILESETS 에 있다(test/conceptSource.test.ts 가 둘이 같은 집합이 아니면 막는다).
- */
 export const CAMPUS_CONCEPT_HINT: Readonly<Record<string, string>> = { "현대 학원·캠퍼스": CAMPUS_TILESET_ID };

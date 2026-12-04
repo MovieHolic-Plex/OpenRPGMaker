@@ -27,7 +27,7 @@ import { VARIETY_GATE, closestTwin, type Twin } from "../structureSimilarity";
 export const VILLAGE_CARD =
   "[Village type:village] Beodeul fantasy village. The first make_place does not build: it returns a land picture (coordinate grid) and a summary. " +
   "Choose spots on it in hints.layout and call again to build: gather{x,y} (well) · landmark (high tier) · anchor (inn) · work · houses[{x,y}] (3–12) · fields[{x,y}] · exits (west|east|north|south). " +
-  "theme (id, the name is not read): river (grassland; a river or not is set by water) · coast (fishing port) · desert (oasis) · snow · swamp (stilt village). " +
+  "theme (id, the name is not read): river (grassland; a river or not is set by water) · coast (fishing port) · desert (oasis) · snow · swamp (stilt village) · city (large block city). " +
   "Land hints: landform · water · high (north|south|west|east|center) · tiers. " +
   "features (ids): plaza · riverbank · scatter (farms) · harbour (coast, big map) · walls (river·desert·snow, flat) · forest · dense forest · conifer · broadleaf · fishing (river) · fields · barn. " +
   "Other hints: houseCount (3–5) · roofs (red|slate|moss|log) · woods (edge|dense) · forestType · wallGate (S|N|NS|NE|NW|SE|SW) · width · height · variant. " +
@@ -160,7 +160,7 @@ export const COAST_TERRAIN_NOTE = "Coast terrain makes a seashore or bay. This b
 interface VillageState { readonly args: Record<string, unknown>; readonly seed?: number; readonly variant?: number; readonly doors?: readonly { x: number; y: number; kit?: string }[] }
 
 /** 마을 테마 id — spec.theme(또는 hints.theme)에 그대로 적힌 것만. 장소 이름·특징·구역 낱말로 고르지 않는다(AUDIT §7 · §10-9). */
-export const VILLAGE_THEMES = ["river", "coast", "desert", "snow", "swamp"] as const;
+export const VILLAGE_THEMES = ["river", "coast", "desert", "snow", "swamp", "city"] as const;
 /** spec.features 가 받는 마을 특징 id — 카드(VILLAGE_CARD)에 적힌 그대로. 모르는 값은 버리고 알린다. */
 export const VILLAGE_FEATURES = ["plaza", "riverbank", "scatter", "harbour", "walls", "forest", "dense forest", "conifer", "broadleaf", "fishing", "fields", "barn"] as const;
 const token = (v: unknown): string => (typeof v === "string" ? v.trim().toLowerCase().replace(/[_-]+/gu, " ").replace(/\s+/gu, " ") : "");
@@ -213,7 +213,8 @@ export function villageArgs(spec: PlaceSpec): { args: Record<string, unknown>; m
   if (features.has("harbour") && args.theme === "coast") args.harbour = true;
   // 강가 어촌(2026-10-30 씬 벤치 「강가 마을」: 어촌 요청인데 부두·그물 없이 강 낀 들판) — 물가에 그물 말림대·통발·배·계류 말뚝 띠
   if (features.has("fishing") && (args.theme === undefined || args.theme === "river")) args.fishing = true;
-  const count = spec.size === "small" ? 3 : spec.size === "large" ? 5 : spec.size === "medium" ? 4 : undefined;
+  // large 마을·도시는 houseCount 상한(3~5)을 걸지 않아야 전체 크기만큼 집·블록을 채운다(author_beodeul_town 규칙).
+  const count = spec.size === "small" ? 3 : spec.size === "medium" ? 4 : undefined;
   if (count) args.houseCount = count;
   for (const [key, value] of Object.entries(spec.hints ?? {})) {
     // 씨앗은 모델이 정하지 않는다 — 스키마 칸을 다 채우는 모델(terra)이 seed 0·1 을 보내 무작위가 꺼졌다(같은 요청 = 같은 마을). make_place 의 salt(요청마다 새로)가 정한다

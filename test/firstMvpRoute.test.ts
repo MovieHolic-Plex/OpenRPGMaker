@@ -11,14 +11,20 @@ describe("firstMvpRoute", () => {
   const fresh = () => createNewProjectSeed(null);
 
   it("runs a first MVP as a team only for the measured genres (recall, JRPG adventure); other genres stay on the v2 single run", () => {
-    // 2026-11-30 §10 1번: 경로는 낱말이 아니라 앱 표지(첫 화면 «사용자 의도:» · 장르 프리셋)로 정한다.
-    for (const text of ["회상 형 게임 만들어 줘", "용사가 마을에서 출발해 숲 너머 동굴의 마물을 물리치는 모험 게임을 만들어 줘."].map((t) => buildWelcomeFreeTextPrompt(t))) {
+    // 2026-11-30 §10 1번: 경로는 낱말이 아니라 앱 표지(첫 화면 «선택한 시작 장르:» · 장르 프리셋)로 정한다.
+    for (const text of [
+      buildWelcomeFreeTextPrompt("회상 형 게임 만들어 줘", { label: "회상 스토리", tone: "회상" }),
+      buildWelcomeFreeTextPrompt("용사가 마을에서 출발해 숲 너머 동굴의 마물을 물리치는 모험 게임을 만들어 줘.", { label: "모험 JRPG", tone: "모험" }),
+    ]) {
       const route = firstMvpRoute(fresh(), text);
       expect(route.firstMvp, text).toBe(true);
       expect(route.team, text).toBe(true);
     }
-    // 호러는 팀 2/2 가 끝 지점에 못 닿은 채 나갔다(2026-11-26 variant-remeasure) — 재지 않은 장르는 단일.
-    for (const text of [buildWelcomeFreeTextPrompt("밤의 미술관에 갇힌 아이가 단서를 모아 빠져나가는 공포 게임을 만들어 줘."), buildWelcomeFreeTextPrompt("추리 게임 만들어 줘")]) {
+    // 호러·추리 및 장르 미지정 자유 입력은 v2 단일(declare_turn 으로 분기)로 보낸다.
+    for (const text of [
+      buildWelcomeFreeTextPrompt("밤의 미술관에 갇힌 아이가 단서를 모아 빠져나가는 공포 게임을 만들어 줘.", { label: "이브 같은 갤러리 호러", tone: "호러" }),
+      buildWelcomeFreeTextPrompt("추리 게임 만들어 줘"),
+    ]) {
       const route = firstMvpRoute(fresh(), text);
       expect(route.firstMvp, text).toBe(true);
       expect(route.team, text).toBe(false);

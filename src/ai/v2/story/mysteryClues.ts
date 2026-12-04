@@ -80,13 +80,13 @@ function lackingLines(project: Project, last: Resolved, gatePages: readonly Obj[
       const name = String(project.database.items.find((i) => i.id === c.itemId)?.name ?? "").trim();
       const from = sources((g) => g.items.includes(String(c.itemId)))[0];
       if (!name || !from) continue;
-      const giver = from.ev.id.endsWith("_evidence") ? from.map.events.find((e) => e.id === from.ev.id.replace(/_evidence$/u, "")) : undefined;
+      const giver = from.ev.id.endsWith("_evidence") ? from.map.events.find((e) => e.id === from.ev.id.slice(0, -"_evidence".length)) : undefined;
       const where = giver ? `「${nameOf(giver)}」${jo(nameOf(giver), "이/가")} 일러 준 ${elsewhere(from.map)}${floorPhrase(project, from.map, from.ev.x, from.ev.y)} 바닥을 살펴보자.`
         : visiblePerson(from.ev) ? `${elsewhere(from.map)}「${nameOf(from.ev)}」에게 말을 걸어 보자.` : `${elsewhere(from.map)}「${nameOf(from.ev)}」${jo(nameOf(from.ev), "을/를")} 살펴보자.`;
       out.push({ kind: "fork", condition: { kind: "item", itemId: c.itemId, present: false }, then: [{ kind: "text", body: `· 증거 『${name}』${jo(name, "이/가")} 아직 없다. ${where}` }] });
     } else if (c.kind === "switch" && c.value !== false && !heard.has(String(c.switchId))) {
       const from = sources((g) => g.switches.includes(String(c.switchId)))[0];
-      if (!from || !nameOf(from.ev) || /^ev_/u.test(nameOf(from.ev))) continue;
+      if (!from || !nameOf(from.ev) || nameOf(from.ev).startsWith("ev_")) continue;
       out.push({ kind: "fork", condition: { kind: "switch", switchId: c.switchId, value: false }, then: [{ kind: "text", body: `· ${elsewhere(from.map)}「${nameOf(from.ev)}」에서 할 일이 남았다.` }] });
     }
   }
@@ -105,7 +105,7 @@ export function pendingClueChain(project: Project, fromMapId: string, final: Obj
   if (!bp || !last || last.k !== bp.steps.length - 1) return final;
   const clues = steps.filter((r) => r.k < last.k);
   const suspect = (ev: GameEvent) => (ev.pages ?? []).some((pg) => String((pg as { name?: string }).name ?? "").endsWith(" · 탐문"));
-  const label = (r: Resolved) => { const n = nameOf(r.ev); return n && !/^ev_/u.test(n) ? n : r.step.event; };
+  const label = (r: Resolved) => { const n = nameOf(r.ev); return n && !n.startsWith("ev_") ? n : r.step.event; };
   const pending: { cond: Obj; text: string }[] = [];
   let unknown = false;
   for (const [j, r] of clues.entries()) {
@@ -128,7 +128,7 @@ export function pendingClueChain(project: Project, fromMapId: string, final: Obj
   // 단서를 다 마친 뒤의 목표는 어느 페이지에서든 지목이다 — 그 페이지가 원래 걸던 «다음 단계»는 이미 끝낸 단계다.
   // 왜(2026-11-12 r1-mystery): 단서를 다 모은 뒤 첫 단계 「서진」에게 다시 말을 걸자 목표가 「「미란」을 찾아가자」로 돌아가, 판정자는 미란에게 일곱 번 다시 물었다.
   const lastName = label(last);
-  const settled = !unknown && pending.length > 0 && !/^ev_/u.test(lastName) && !String(((final.fields ?? {}) as Obj).message ?? "").includes(`「${lastName}」`)
+  const settled = !unknown && pending.length > 0 && !lastName.startsWith("ev_") && !String(((final.fields ?? {}) as Obj).message ?? "").includes(`「${lastName}」`)
     ? objectiveCommand(withWhere(project, fromMapId, `「${lastName}」${jo(lastName, "을/를")} 찾아가자`, last.ev.id)) as Obj
     : final;
   return pending.reduceRight<Obj>((acc, p) => ({ kind: "fork", condition: p.cond, then: [objectiveCommand(p.text) as Obj], else: [acc] }), settled);
@@ -163,13 +163,18 @@ export function explainRemainingClues(run: BuildRun): string[] {
   const firstOld = all.findIndex((pg) => String(pg.name ?? "").startsWith("남은 단서") && !(pg.conditions as unknown[] | undefined)?.length && Array.isArray(pg.commands) && (pg.commands as Obj[]).every((c) => c.kind === "text" || c.kind === "changeFace" || textFork(c)));
   if (lockedAt < 0 && firstOld >= 0) {
     lockedAt = all.slice(0, firstOld).filter((pg) => !String(pg.name ?? "").startsWith("남은 단서")).length;
-    locked = { ...all[firstOld]!, name: undefined, id: String(all[firstOld]!.id ?? "").replace(/_left\d+$/u, "") };
+    const rawId = String(all[firstOld]!.id ?? "");
+    const leftIdx = rawId.lastIndexOf("_left");
+    const strippedId = leftIdx >= 0 && rawId.length > leftIdx + 5 && [...rawId.slice(leftIdx + 5)].every((c) => c >= "0" && c <= "9")
+      ? rawId.slice(0, leftIdx)
+      : rawId;
+    locked = { ...all[firstOld]!, name: undefined, id: strippedId };
     pages0.splice(lockedAt, 0, locked);
   }
   if (lockedAt < 0 || !locked) return [];
   // 자리 = 맵 방위 + 이벤트가 실제로 놓인 물건 이름(「난로 옆 보관함」이 안락의자 위면 「가운데 안락의자」) — 이름 낱말만으로는 어느 가구를 눌러야 할지 모른다.
   // 이름은 이벤트 이름(청사진 step.event 가 이벤트 id 로 바뀐 판에 「ev_npc_…」가 샜다 — vm4 argon 추리).
-  const label = (r: Resolved) => { const n = nameOf(r.ev); return n && !/^ev_/u.test(n) ? n : r.step.event; };
+  const label = (r: Resolved) => { const n = nameOf(r.ev); return n && !n.startsWith("ev_") ? n : r.step.event; };
   // 우리가 세운 용의자 단계는 범인 한 명 이름 대신 용의자 모두(이름만 대면 범인을 알려 주는 셈 — vm5 argon 「남은 단서 1개: 「상인 오언」」),
   // 같은 맵에 선 사람은 방위를 붙이지 않는다(보이는 사람이다. 사람은 비켜 서며 옮겨 방위가 틀렸다 — 판정자는 「(남쪽)」을 남쪽 출구로 읽었다).
   const ours = (m: GameMap) => (m.events ?? []).filter((e) => (e.pages ?? []).some((pg) => String((pg as { name?: string }).name ?? "").endsWith(" · 탐문")));

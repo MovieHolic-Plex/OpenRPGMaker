@@ -268,8 +268,14 @@ export function pickChip(
       const bundledPicks: (ChipPick | undefined)[] = [undefined, undefined];
       for (const match of matches) {
         const entry = match.entry;
-        if (/^tex_oprn_charset_actor_poses/i.test(entry.textureKey)) continue;
-        if (/^tex_(?:oprn_charset_modern|oprn_charset_scarloxy_people|scarloxy_charset_people|oprn_charset_wizarding)/i.test(entry.textureKey)) continue;
+        const tkLow = entry.textureKey.toLowerCase();
+        if (tkLow.startsWith("tex_oprn_charset_actor_poses")) continue;
+        if (
+          tkLow.startsWith("tex_oprn_charset_modern")
+          || tkLow.startsWith("tex_oprn_charset_scarloxy_people")
+          || tkLow.startsWith("tex_scarloxy_charset_people")
+          || tkLow.startsWith("tex_oprn_charset_wizarding")
+        ) continue;
         const asset = findCharsetAsset(entry.textureKey);
         const isUploaded = !asset && (entry.spriteType === "uploaded" || project?.assets?.uploaded?.[entry.textureKey]?.kind === "charset");
         if (!asset && !isUploaded) continue;

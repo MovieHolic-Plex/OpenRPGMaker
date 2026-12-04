@@ -1,8 +1,5 @@
-// 전국·에도 일본(sengoku_edo) 조수 연결 — 전국시대·에도·사무라이·성하마을·일본 전통 마을 요청이 «칩셋이 프로젝트에 있을 때만» 이 칩셋으로 가게 한다.
-// campusPolicy.ts·jpCityPolicy.ts 와 같은 모양(대상 판정 + 포인터 줄 + 상세 줄 + 노트).
-//  - 시대 낱말이 분명할 때만 잡는다. 현대 일본 거리(편의점·지하철·이자카야·주택가)는 jp_city, 조선·한옥·바람의나라는 joseon_baram 이 맡는다 — 그런 낱말이 섞이면 잡지 않는다.
-//  - 「에도」는 조사(「여기에도」)와 겹치므로 뒤에 시대·막부·거리 같은 낱말이 붙을 때만, 「무사」는 「무사히」와 겹치므로 저택·마을이 붙을 때만, 「신사」는 일본·경내·참배가 붙을 때만 본다.
-//  - plainTurn 에서 jp_city 보다 먼저 본다(「일본 전통 마을」이 jp_city 거리로 새지 않게). 잡히면 jp_city·고딕·버들항 노트는 붙지 않는다.
+// 전국·에도 일본(sengoku_edo) 조수 연결 — 자연어 키워드 정규식 추측을 제거하고,
+// 대상 맵 타일셋·명시적 칩셋 ID·구조화 선언(declare_turn.world)만 사용한다.
 
 import type { IntentDeclaration } from "@/ai/intentDeclaration";
 import type { Project, TilesetDef } from "@/project/types";
@@ -15,21 +12,18 @@ export function isSengokuTilesetDef(tileset: Pick<TilesetDef, "image"> | undefin
   return tileset?.image.type === "bundled" && tileset.image.id === SENGOKU_TEXTURE;
 }
 
-const NAMES_SENGOKU_RE = /sengoku[_-]?edo|oprn-sengoku|전국\s*·?\s*에도\s*(?:칩셋|타일셋)/iu;
-/** 시대 낱말(분명한 것만). */
-const SENGOKU_RE = new RegExp([
-  "전국\\s*시대", "센고쿠", "(?<![가-힣])에도\\s*(?:시대|막부|시절|풍|성|거리|마을|시가지|의)", "사무라이", "무사\\s*(?:저택|마을|거리|집|屋敷)", "무가\\s*(?:저택|거리|屋敷|마을)",
-  "성하\\s*마을", "성하마치", "조카마치", "다이묘", "쇼군", "막부", "천수각", "닌자", "로닌", "낭인\\s*(?:무사|마을)",
-  "일본\\s*(?:전통|옛|옛날|고전|중세|봉건|성|시골|농촌|신사|절|사찰|사원|정원|여관|다실|무사)", "료칸", "하타고", "역참\\s*마을", "숙장\\s*마을", "도카이도", "나카센도",
-  "다실", "다도", "도리이", "일본\\s*신사", "신사\\s*(?:경내|참배|참배길)", "오층탑", "\\b(?:sengoku|samurai|shogun|daimyo|ninja|ronin|castle\\s*town|ryokan|feudal\\s+japan|edo\\s+(?:period|era|town|street))\\b",
-].join("|"), "iu");
-/** 다른 칩셋이 맡는 낱말 — 섞이면 잡지 않는다. */
-const OTHER_RE = /조선|한옥|바람의\s*나라|고려|삼국|무림|무협|중국|객잔|편의점|지하철|전철|이자카야|라멘|주택가|현대|아파트|버스|자동차|마법\s*학교|호그|\b(?:joseon|jp[_-]city|modern)\b/iu;
+const SENGOKU_ID_TOKENS = ["sengoku_edo", "sengoku-edo", "oprn-sengoku"] as const;
+const SENGOKU_STYLE_IDS = Object.keys(SENGOKU_STYLE_KO) as readonly SengokuStyle[];
 
-export function namesSengokuTileset(text: string | undefined): boolean { return !!text && NAMES_SENGOKU_RE.test(text); }
-/** 전국·에도 풍경을 말한 문장인가. */
-export function describesSengoku(text: string | undefined): boolean {
-  return !!text && SENGOKU_RE.test(text) && !OTHER_RE.test(text);
+export function namesSengokuTileset(text: string | undefined): boolean {
+  if (!text) return false;
+  const low = text.toLowerCase();
+  return SENGOKU_ID_TOKENS.some((t) => low.includes(t));
+}
+
+/** 자연어 키워드 정규식 판정을 제거했다 — 세계/칩셋 선택은 declare_turn.world 또는 명시적 칩셋 ID로 한다. */
+export function describesSengoku(_text: string | undefined): boolean {
+  return false;
 }
 
 export function hasSengokuTileset(project: Pick<Project, "tilesets">): boolean {
@@ -42,42 +36,27 @@ export interface SengokuTarget {
   readonly lived?: boolean;
   /** 실내(다다미 방·다실·알현실·여관 방) 요청. */
   readonly indoor?: boolean;
-  /** 문장에서 고른 구성 용도(compose_sengoku_edo_map style). */
+  /** 구성 용도(compose_sengoku_edo_map style). */
   readonly style?: SengokuStyle;
-  /** 문장이 실내도 함께 말했으면 그 방 종류(다실·여관 방 …). */
+  /** 함께 지을 실내 방 종류. */
   readonly alsoRooms?: readonly string[];
 }
 
-const INDOOR_RE = /다다미|실내|방\s*안|객실|여관\s*방|다실\s*(?:안|내부)|알현실|대광간|도장\s*안|가게\s*안|부엌|목욕간|이로리|\b(?:tatami|interior|indoors?)\b/iu;
-const OUTDOOR_RE = /마을|거리|성하|저택|경내|성\b|천수각|논|강|다리|역참|가도|\b(?:town|street|village|castle|shrine|temple)\b/iu;
-
-/** 문장 → 구성 용도. 여러 낱말이 있으면 더 구체적인 것을 먼저 본다. */
+/** 명시적 style id 가 텍스트에 있으면 반환하고, 아니면 기본값 castle_town. */
 export function sengokuStyleFor(text: string | undefined): SengokuStyle {
-  const s = text ?? "";
-  if (/성하\s*마을|성하마치|조카마치|castle\s*town/iu.test(s)) return "castle_town";
-  if (/여관|료칸|하타고|역참|숙장|가도|도카이도|나카센도|ryokan|post\s*town/iu.test(s)) return "inn_street";
-  if (/사무라이\s*저택|무사\s*(?:저택|집)|무가|다실|다도|samurai\s*(?:house|residence)/iu.test(s)) return "samurai";
-  if (/신사|절|사찰|사원|도리이|오층탑|shrine|temple|pagoda/iu.test(s)) return "temple";
-  if (/농촌|시골|논|농가|초가|어촌|farm|village|paddy/iu.test(s)) return "village";
-  if (/천수각|성곽|성벽|해자|성\s*(?:안|밖|문)|castle/iu.test(s)) return "castle";
-  if (/사무라이|samurai/iu.test(s)) return "samurai";
+  if (text) {
+    const low = text.toLowerCase();
+    for (const style of SENGOKU_STYLE_IDS) {
+      if (low.includes(style)) return style;
+    }
+  }
   return "castle_town";
-}
-
-/** 함께 지을 실내 방(문장에 나온 것). */
-function roomsMentioned(text: string): string[] {
-  const out: string[] = [];
-  if (/다실|다도/u.test(text)) out.push("tea");
-  if (/여관|료칸|하타고/u.test(text)) out.push("guest");
-  if (/알현실|대광간/u.test(text)) out.push("audience");
-  if (/도장/u.test(text)) out.push("dojo");
-  return out;
 }
 
 /**
  * 이 요청이 전국·에도 칩셋 작업인가.
  *  - 대상 맵이 이미 sengoku_edo 이면 그 맵(생성·수정).
- *  - 아니면 «생성» 요청이 칩셋 이름을 부르거나 시대 낱말을 말했을 때 — **프로젝트에 칩셋이 있을 때만**.
+ *  - 아니면 생성 요청이 명시적 칩셋 ID(sengoku_edo)를 부른 경우 — 프로젝트에 칩셋이 있을 때만.
  */
 export function sengokuTargetFor(
   project: Pick<Project, "tilesets" | "maps">,
@@ -92,11 +71,10 @@ export function sengokuTargetFor(
   const map = mapId ? project.maps[mapId] : undefined;
   if (map && isSengokuTilesetDef(project.tilesets[map.tilesetId])) return { mapId: map.id, lived, style: sengokuStyleFor(text) };
   if (intent.mode !== "create") return null;
-  if (!NAMES_SENGOKU_RE.test(text) && !describesSengoku(text)) return null;
-  const rooms = roomsMentioned(text);
-  if (intent.space === "interior" || ((intent.space === "unclear" || intent.space === "both") && INDOOR_RE.test(text) && !OUTDOOR_RE.test(text))) return { indoor: true, alsoRooms: rooms };
+  if (!namesSengokuTileset(text)) return null;
+  if (intent.space === "interior") return { indoor: true, alsoRooms: [] };
   if (intent.space !== "outdoor" && intent.space !== "both" && intent.space !== "unclear") return null;
-  return { style: sengokuStyleFor(text), alsoRooms: rooms };
+  return { style: sengokuStyleFor(text), alsoRooms: [] };
 }
 
 export function scopeUsesSengoku(project: Pick<Project, "tilesets" | "maps">, mapIds: readonly string[]): boolean {

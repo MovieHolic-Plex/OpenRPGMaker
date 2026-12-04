@@ -16,18 +16,18 @@ import { type GameCheck, Obj, obj, eventsOf, walkCommands, allCommands, projectH
 /** 날씨·화면 흔들림·번쩍임·효과음·음악 — 요청한 효과가 흉내가 아니라 실제 명령으로 있나. */
 export function effectChecks({ before, after, task, cmds, kinds, asked }: GameCheck): Finding[] {
   const problems: Finding[] = [];
+  const m2Has = (code: string) => cmds.some((r) => r.cmd.kind === "m2Command" && String(r.cmd.commandId ?? "").includes(code));
   // 1) 날씨: 실제 setWeather(컷신 weather 비트·set_scene_mood 도 결국 setWeather 다).
-  if (asked.has("weather") && !kinds.has("setWeather") && !cmds.some((r) => r.cmd.kind === "m2Command" && /m2-050/u.test(String(r.cmd.commandId)))) {
+  if (asked.has("weather") && !kinds.has("setWeather") && !m2Has("m2-050")) {
     problems.push(tagged("game", "날씨", `요청에 비·눈·날씨가 있는데 바꾼 이벤트에 실제 날씨 명령(setWeather)이 없다${kinds.has("tint") ? " — 화면 색(tint)은 비가 아니다" : ""}. add_event 의 weather 비트나 upsert_event 의 {kind:'setWeather',weather:'rain',intensity:0.6} 로 넣는다.`));
   }
   // 1b) 화면 흔들림·번쩍·음악: 실제 명령(카메라 이동·페이드로 흉내 내지 않는다).
-  const m2Has = (re: RegExp) => cmds.some((r) => r.cmd.kind === "m2Command" && re.test(String(r.cmd.commandId)));
   // TypeScript event scripts call the same effects through game.* (openwiki/script-sandbox.md) — 2026-10-31 live run:
   // a lever script with `await game.shake(6, 40)` was reported as «no shake command».
   const scriptSource = cmds.filter((r) => r.cmd.kind === "script").map((r) => String(r.cmd.source ?? "")).join("\n");
   const scriptCalls = (re: RegExp) => re.test(scriptSource);
-  if (asked.has("shake") && !m2Has(/m2-048/u) && !scriptCalls(/\bgame\.shake\s*\(|m2-048/u)) problems.push(tagged("game", "화면", "요청에 흔들림·지진이 있는데 실제 화면 흔들기 명령이 없다(카메라 이동은 흔들림이 아니다). add_event 의 shake 비트({do:'shake',strength:'strong',axis:'vertical'})로 넣는다.", { variant: "shake" }));
-  if (asked.has("flash") && !m2Has(/m2-047/u) && !scriptCalls(/\bgame\.flash\s*\(|m2-047/u) && !cmds.some((r) => r.cmd.kind === "setWeather" && r.cmd.weather === "storm")) problems.push(tagged("game", "화면", "요청에 번쩍임·번개가 있는데 실제 화면 번쩍 명령이 없다(페이드 아웃은 번쩍이 아니다). add_event 의 flash 비트({do:'flash',color:'white'})로 넣는다.", { variant: "flash" }));
+  if (asked.has("shake") && !m2Has("m2-048") && !scriptSource.includes("m2-048") && !scriptCalls(/\bgame\.shake\s*\(/u)) problems.push(tagged("game", "화면", "요청에 흔들림·지진이 있는데 실제 화면 흔들기 명령이 없다(카메라 이동은 흔들림이 아니다). add_event 의 shake 비트({do:'shake',strength:'strong',axis:'vertical'})로 넣는다.", { variant: "shake" }));
+  if (asked.has("flash") && !m2Has("m2-047") && !scriptSource.includes("m2-047") && !scriptCalls(/\bgame\.flash\s*\(/u) && !cmds.some((r) => r.cmd.kind === "setWeather" && r.cmd.weather === "storm")) problems.push(tagged("game", "화면", "요청에 번쩍임·번개가 있는데 실제 화면 번쩍 명령이 없다(페이드 아웃은 번쩍이 아니다). add_event 의 flash 비트({do:'flash',color:'white'})로 넣는다.", { variant: "flash" }));
   if (soundOnly(task) && !seBindingsChanged(before, after) && !kinds.has("playAudio") && !scriptCalls(/\bgame\.playSe\s*\(/u)) problems.push(tagged("game", "효과음", "요청에 효과음이 있는데 어느 자리에도 소리를 걸지 않았다. 화풍 통째로는 set_game_audio{role:'sfx-style', style}, 자리 하나는 store_find_sound → store_install → set_game_audio{role:'se', cue, resourceId}(프로젝트에 있는 소리면 list_resources{kind:'se'} 로 골라 바로 role:'se')."));
   const m2HasAudio = cmds.some((r) => {
     if (r.cmd.kind !== "m2Command") return false;
@@ -214,7 +214,7 @@ export function endingStateChecks({ before, after, cmds, kinds, asked }: GameChe
   if (asked.has("status_effect") || asked.has("cure")) {
     // 치료·해독 요청이면 상태를 «지우는» 것도 실제 상태 처리다(g-healer). 아이템의 healStateIds 도.
     const cures = asked.has("cure");
-    const applies = cmds.some((r) => r.cmd.kind === "m2Command" && /m2-019/u.test(String(r.cmd.commandId)) && (cures || obj(r.cmd.fields)?.operation !== "remove"))
+    const applies = cmds.some((r) => r.cmd.kind === "m2Command" && String(r.cmd.commandId ?? "").includes("m2-019") && (cures || obj(r.cmd.fields)?.operation !== "remove"))
       || (cures && cmds.some((r) => r.cmd.kind === "recoverAll"));
     const hasStateData = (node: unknown, wantCure: boolean): boolean => {
       if (Array.isArray(node)) return node.some((x) => hasStateData(x, wantCure));

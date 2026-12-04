@@ -19,14 +19,9 @@ export function isModernCityTilesetDef(tileset: Pick<TilesetDef, "image"> | unde
   return tileset?.image.type === "bundled" && tileset.image.id === MODERN_CITY_TEXTURE;
 }
 
-/** 사용자가 칩셋을 직접 가리킨 식별자·이름. 「도쿄풍」 하나만으로는 잡지 않는다(일본 거리는 jp_city). */
-const NAMES_MODERN_CITY_RE = /modern[_-]?city|oprn-modern|도쿄풍\s*(?:도시\s*)?(?:칩셋|타일셋)|현대\s*도시\s*(?:칩셋|타일셋)/iu;
-/** 실내 낱말 — 아홉 방 구성(program)에 대응한다. */
-const MC_INDOOR_RE = /사무실|오피스|회의실|업무\s*공간|편의점\s*(?:안|내부|실내|매장)|매장\s*안|아파트\s*(?:안|내부|방|실내)|원룸|거실|침실|병원|병실|병동|입원실|로비|엘리베이터\s*홀|카페|커피숍|찻집|은행|창구|대합실|개찰구|역\s*안|창고|물류|실내|내부|\b(?:office|konbini|apartment|hospital|ward|lobby|cafe|bank|concourse|warehouse|interior)\b/iu;
-const MC_OUTDOOR_RE = /거리|길거리|도로|교차로|큰길|골목|블록|시가지|번화가|도심|바깥|야외|\b(?:street|downtown|block|outdoor)\b/iu;
-
 export function namesModernCityTileset(text: string | undefined): boolean {
-  return !!text && NAMES_MODERN_CITY_RE.test(text);
+  const low = (text ?? "").toLowerCase();
+  return low.includes("modern_city") || low.includes("modern-city") || low.includes("oprn-modern");
 }
 
 /** 프로젝트가 modern_city 번들 칩셋을 갖고 있는가. */
@@ -48,38 +43,36 @@ export interface ModernCityTarget {
   readonly indoor?: boolean;
   /** 실내 요청이 modern_city 거리 맵에서 왔으면 그 맵(지은 실내를 건물 문과 잇는다). */
   readonly fromMapId?: string;
-  /** 요청 문장에서 고른 방 구성(program) — 없으면 노트가 표를 준다. */
+  /** 요청에서 고른 방 구성(program) — 없으면 노트가 표를 준다. */
   readonly program?: ModernCityProgram;
 }
 
 export type ModernCityProgram = "office-floor" | "konbini" | "apartment" | "hospital-ward" | "lobby" | "cafe" | "bank" | "concourse" | "warehouse";
-/** 방 구성 · 낱말 · 바닥 · 벽면(예제 평면 tiledata/modern-city/interior/examples 와 같다). */
-export const MODERN_CITY_PROGRAMS: readonly { program: ModernCityProgram; words: RegExp; ko: string; floor: string; wall: string }[] = [
-  { program: "hospital-ward", words: /병원|병실|병동|입원|hospital|ward/iu, ko: "병원 병동(4인 병실 + 대기 복도)", floor: "mci-vinyl-hospital", wall: "mci-wall-hospital" },
-  { program: "konbini", words: /편의점|konbini|convenience/iu, ko: "편의점(매장 + 뒷방)", floor: "mci-vinyl-store", wall: "mci-wall-store" },
-  { program: "apartment", words: /아파트|원룸|거실|침실|apartment/iu, ko: "아파트 1LDK(침실 + 거실·부엌)", floor: "mci-wood-oak", wall: "mci-wall-home" },
-  { program: "lobby", words: /로비|엘리베이터\s*홀|lobby/iu, ko: "빌딩 로비(엘리베이터·보안 게이트·안내 데스크)", floor: "mci-stone-lobby", wall: "mci-wall-lobby" },
-  { program: "cafe", words: /카페|커피숍|찻집|cafe|coffee/iu, ko: "카페(카운터·바 의자·둥근 탁자)", floor: "mci-wood-dark", wall: "mci-wall-brick" },
-  { program: "bank", words: /은행|창구|bank/iu, ko: "은행 지점(창구·대기 의자)", floor: "mci-stone-lobby", wall: "mci-wall-lobby" },
-  { program: "concourse", words: /대합실|개찰구|지하철|역\s*안|concourse|subway|station/iu, ko: "지하철 대합실(개찰구·노선도·매점)", floor: "mci-tile-concourse", wall: "mci-wall-tile" },
-  { program: "warehouse", words: /창고|물류|하역|warehouse/iu, ko: "물류 창고(랙·팔레트)", floor: "mci-concrete", wall: "mci-wall-metal" },
-  { program: "office-floor", words: /사무실|오피스|회의실|업무\s*공간|office/iu, ko: "사무실 한 층(열린 사무 공간 + 회의실 + 복도)", floor: "mci-carpet-office", wall: "mci-wall-office" },
+/** 방 구성 · 바닥 · 벽면(예제 평면 tiledata/modern-city/interior/examples 와 같다). */
+export const MODERN_CITY_PROGRAMS: readonly { program: ModernCityProgram; ko: string; floor: string; wall: string }[] = [
+  { program: "hospital-ward", ko: "병원 병동(4인 병실 + 대기 복도)", floor: "mci-vinyl-hospital", wall: "mci-wall-hospital" },
+  { program: "konbini", ko: "편의점(매장 + 뒷방)", floor: "mci-vinyl-store", wall: "mci-wall-store" },
+  { program: "apartment", ko: "아파트 1LDK(침실 + 거실·부엌)", floor: "mci-wood-oak", wall: "mci-wall-home" },
+  { program: "lobby", ko: "빌딩 로비(엘리베이터·보안 게이트·안내 데스크)", floor: "mci-stone-lobby", wall: "mci-wall-lobby" },
+  { program: "cafe", ko: "카페(카운터·바 의자·둥근 탁자)", floor: "mci-wood-dark", wall: "mci-wall-brick" },
+  { program: "bank", ko: "은행 지점(창구·대기 의자)", floor: "mci-stone-lobby", wall: "mci-wall-lobby" },
+  { program: "concourse", ko: "지하철 대합실(개찰구·노선도·매점)", floor: "mci-tile-concourse", wall: "mci-wall-tile" },
+  { program: "warehouse", ko: "물류 창고(랙·팔레트)", floor: "mci-concrete", wall: "mci-wall-metal" },
+  { program: "office-floor", ko: "사무실 한 층(열린 사무 공간 + 회의실 + 복도)", floor: "mci-carpet-office", wall: "mci-wall-office" },
 ];
 
 export function modernCityProgramFor(text: string | undefined): ModernCityProgram | undefined {
-  return text ? MODERN_CITY_PROGRAMS.find((p) => p.words.test(text))?.program : undefined;
+  const low = (text ?? "").trim().toLowerCase();
+  if (!low) return undefined;
+  return MODERN_CITY_PROGRAMS.find((p) => low === p.program || low.includes(p.program))?.program;
 }
 
 /**
- * 이 요청이 도쿄풍 도시 칩셋(modern_city) 작업인가. 호출자는 앞선 테마(시대 테마·jp_city·고딕·해적·하늘섬·캠퍼스)가 잡았으면 부르지 않는다.
- *  - 대상 맵이 modern_city: 실내 요청이면 새 실내({indoor, fromMapId}), 아니면 그 맵. 학교 낱말이면 캠퍼스에 양보해 null.
- *  - 칩셋 이름을 불렀으면 새 맵(실내 낱말이면 실내).
- *  - 실내 생성 요청이고 프로젝트가 modern_city 맵을 쓰면서 jp_city 맵은 안 쓰면 실내.
- * 질문·NPC 등 생성/수정이 아닌 요청은 잡지 않는다.
+ * 이 요청이 도쿄풍 도시 칩셋(modern_city) 작업인가 — 대상 맵이 modern_city 이거나 칩셋 id / compose_modern_city_street 도구를 가리킬 때.
  */
 export function modernCityTargetFor(
   project: Pick<Project, "tilesets" | "maps">,
-  intent: Pick<IntentDeclaration, "mode" | "space" | "source">,
+  intent: Pick<IntentDeclaration, "mode" | "space" | "source"> & { readonly tools?: readonly string[] },
   requestText: string | undefined,
   mapId: string | null | undefined,
   lived: boolean,
@@ -89,17 +82,16 @@ export function modernCityTargetFor(
   const text = requestText ?? "";
   if (describesCampus(text)) return null;
   const map = mapId ? project.maps[mapId] : undefined;
-  const indoorWords = MC_INDOOR_RE.test(text) && !MC_OUTDOOR_RE.test(text);
-  const wantsIndoor = intent.space === "interior" || ((intent.space === "unclear" || intent.space === "both") && indoorWords);
+  const wantsIndoor = intent.space === "interior";
   const program = modernCityProgramFor(text);
   if (map && isModernCityTilesetDef(project.tilesets[map.tilesetId])) {
-    // 이미 지은 실내 맵(맨 아래 줄 출입구가 있는 작은 맵)을 고치는 요청은 그 맵 그대로.
     if (intent.mode === "create" && wantsIndoor) return { indoor: true, fromMapId: map.id, ...(program ? { program } : {}) };
     return { mapId: map.id, lived };
   }
   if (intent.mode !== "create") return null;
-  if (NAMES_MODERN_CITY_RE.test(text)) return wantsIndoor ? { indoor: true, ...(program ? { program } : {}) } : {};
-  if (wantsIndoor && indoorWords && projectUses(project, MODERN_CITY_TEXTURE) && !projectUses(project, JP_CITY_TEXTURE)) return { indoor: true, ...(program ? { program } : {}) };
+  const pickedTool = intent.tools?.includes("compose_modern_city_street") === true;
+  if (pickedTool || namesModernCityTileset(text)) return wantsIndoor ? { indoor: true, ...(program ? { program } : {}) } : {};
+  if (wantsIndoor && projectUses(project, MODERN_CITY_TEXTURE) && !projectUses(project, JP_CITY_TEXTURE)) return { indoor: true, ...(program ? { program } : {}) };
   return null;
 }
 

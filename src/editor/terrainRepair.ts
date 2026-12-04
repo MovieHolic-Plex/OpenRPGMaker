@@ -35,7 +35,6 @@ import { polishMapTerrain, type TerrainPolishRect } from "@/editor/tools/v3/terr
 import { resolveAutotile, type AutotilePoint } from "@/editor/tools/v3/rmTypeExpander";
 import { autotileGroupsForTileset } from "@/project/defaults/autotileGroups";
 import { TILE } from "@/project/defaults/constants";
-import { isLakeAutotileTile } from "@/project/defaults/lakeAutotile";
 import { LAYOUT_TREE_CANOPY_IDS, LAYOUT_TREE_TRUNK_IDS } from "@/project/lint/layoutPlacementValidate";
 import { isCombinedTownCompatibleTileset } from "@/project/tilesetHarness/combinedTown";
 import { compactMapLayers, layerTileAt, setLayerTileAt } from "@/project/mapLayers";
@@ -104,14 +103,14 @@ function recomputeWaterDepth(
   waterSet: ReadonlySet<number>,
   area: TerrainPolishRect,
   structures: ReadonlySet<number>,
+  tileset?: TilesetDef,
 ): void {
   const w = map.width;
   const h = map.height;
   const total = w * h;
   const wet = new Set<number>();
   for (let i = 0; i < total; i += 1) {
-    const l1 = layerTileAt(map, 1, i);
-    if (waterSet.has(l1) || isLakeAutotileTile(l1)) wet.add(i);
+    if (isWaterCellAt(map, waterSet, i, tileset)) wet.add(i);
   }
   const prevDepth = map.terrainDesign?.waterDepth;
   const computed = new Array<number>(total).fill(0);
@@ -215,6 +214,20 @@ function smoothWaterPass(
   const w = work.width;
   const h = work.height;
   const fallbackGround = spec?.groundTile ?? terrainMaterialTile(tileset, "grass") ?? terrainMaterialTile(tileset, "dirt") ?? 0;
+  const waterUnderStructures = new Set<number>();
+  for (const pl of structurePlacementsOf(work)) {
+    const prevLower = pl.before?.lower;
+    if (!prevLower?.length) continue;
+    for (let dy = 0; dy < pl.h; dy += 1) {
+      for (let dx = 0; dx < pl.w; dx += 1) {
+        const gx = pl.x + dx;
+        const gy = pl.y + dy;
+        if (gx < 0 || gy < 0 || gx >= w || gy >= h) continue;
+        const prev = prevLower[dy * pl.w + dx];
+        if (prev !== undefined && waterSet.has(prev)) waterUnderStructures.add(gy * w + gx);
+      }
+    }
+  }
   let smoothed = 0;
 
   // 수렴할 때까지 최대 12패스: 1칸 폭 긴 물 촉수·고립 1칸 물웅덩이를 주변 바닥 타일로 정돈한다(폭 2칸 이상 강·호수는 보존).
@@ -224,7 +237,7 @@ function smoothWaterPass(
       for (let x = area.x; x < area.x + area.w; x += 1) {
         const i = y * w + x;
         if (terrainLocked(work.terrainDesign, i) || structures.has(i)) continue;
-        if (!isWaterCellAt(work, waterSet, i)) continue;
+        if (!isWaterCellAt(work, waterSet, i, tileset)) continue;
         let waterNbrs = 0;
         let inBoundsNbrs = 0;
         let landTile = fallbackGround;
@@ -235,9 +248,9 @@ function smoothWaterPass(
           inBoundsNbrs += 1;
           const ni = ny * w + nx;
           const nl1 = layerTileAt(work, 1, ni);
-          if (isWaterCellAt(work, waterSet, ni) || isBridgeDeckTile(spec, nl1)) {
+          if (isWaterCellAt(work, waterSet, ni, tileset) || isBridgeDeckTile(spec, nl1) || waterUnderStructures.has(ni)) {
             waterNbrs += 1;
-          } else if (nl1 >= 0 && (!spec || !spec.borderAndStairSet.has(nl1))) {
+          } else if (nl1 >= 0 && (!spec || !spec.hasDedicatedCliffSpec || !spec.borderAndStairSet.has(nl1))) {
             landTile = nl1;
           }
         }
@@ -255,7 +268,7 @@ function smoothWaterPass(
       smoothed += 1;
     }
   }
-  if (smoothed > 0) recomputeWaterDepth(work, waterSet, area, structures);
+  if (smoothed > 0) recomputeWaterDepth(work, waterSet, area, structures, tileset);
   return { smoothed };
 }
 
@@ -426,7 +439,7 @@ function cleanConflictsPass(
       const l1 = layerTileAt(work, 1, i);
       const l3 = layerTileAt(work, 3, i);
       const l4 = layerTileAt(work, 4, i);
-      const water = isWaterCellAt(work, waterSet, i);
+      const water = isWaterCellAt(work, waterSet, i, tileset);
 
       if (water) {
         if (l3 >= 0 && !isBridgeDeckTile(spec, l3)) {
@@ -440,8 +453,8 @@ function cleanConflictsPass(
         continue;
       }
 
-      // 절벽 테두리·남쪽 벽면 위 상층 기물/나무 제거
-      if (spec && (spec.rimSet.has(l1) || spec.southUpperSet.has(l1) || spec.southLowerSet.has(l1))) {
+      // 절벽 테두리·남쪽 벽면 위 상층 기물/나무 제거 (전용 절벽 규격이 있는 칩셋에서만)
+      if (spec && spec.hasDedicatedCliffSpec && (spec.rimSet.has(l1) || spec.southUpperSet.has(l1) || spec.southLowerSet.has(l1))) {
         if (l3 >= 0) {
           setLayerTileAt(work, 3, i, TILE.EMPTY);
           cleaned += 1;
@@ -455,7 +468,7 @@ function cleanConflictsPass(
   }
 
   // 1b. 마른 땅 위 물과 연결되지 않은 고아 다리 덩어리(1칸~다칸) 일괄 제거
-  const orphanBridges = findOrphanBridgeCells(work, spec, waterSet, area, structures);
+  const orphanBridges = findOrphanBridgeCells(work, spec, waterSet, area, structures, tileset);
   for (const pt of orphanBridges) {
     const i = pt.y * w + pt.x;
     if (terrainLocked(work.terrainDesign, i) || structures.has(i)) continue;
@@ -554,6 +567,7 @@ function clearStaleWaterDepthInArea(
   waterSet: ReadonlySet<number>,
   area: TerrainPolishRect,
   structures: ReadonlySet<number>,
+  tileset?: TilesetDef,
 ): number {
   if (work.terrainDesign?.frameLock === true || !work.terrainDesign?.waterDepth) return 0;
   const depth = work.terrainDesign.waterDepth.slice();
@@ -563,7 +577,7 @@ function clearStaleWaterDepthInArea(
     for (let x = area.x; x < area.x + area.w; x += 1) {
       const i = y * w + x;
       if (terrainLocked(work.terrainDesign, i) || structures.has(i)) continue;
-      if ((depth[i] ?? 0) > 0 && !isWaterCellAt(work, waterSet, i) && !isBridgeDeckTile(spec, layerTileAt(work, 1, i))) {
+      if ((depth[i] ?? 0) > 0 && !isWaterCellAt(work, waterSet, i, tileset) && !isBridgeDeckTile(spec, layerTileAt(work, 1, i))) {
         depth[i] = 0;
         cleared += 1;
       }
@@ -789,10 +803,10 @@ export function repairMapTerrain(
   const frameLocked = work.terrainDesign?.frameLock === true;
   if (fixSet.has("polishAutotiles")) {
     const polished = polishAutotilesSafe(work, tileset, area, structures, frameLocked);
-    const staleCleared = clearStaleWaterDepthInArea(work, spec, waterSet, area, structures);
+    const staleCleared = clearStaleWaterDepthInArea(work, spec, waterSet, area, structures, tileset);
     stats.autotilesPolished = polished + staleCleared;
     if (!frameLocked && (stats.waterSmoothed > 0 || polished > 0)) {
-      recomputeWaterDepth(work, waterSet, area, structures);
+      recomputeWaterDepth(work, waterSet, area, structures, tileset);
     }
   }
 

@@ -327,7 +327,8 @@ export const STEAMPUNK_BUILDER: PlaceBuilder = {
 
 export const STEAMPUNK_PLACE_PROMPT =
   "[Victorian Steampunk style:steampunk] Put style:\"steampunk\" for Victorian steam-age cities, clockwork workshops, boiler/turbine halls, canal docks, or airship cabins (the code does not read names for this). "
+  + "★ Outdoor (type:\"village\"|\"street\"): DO NOT default to a static preset — omit spec.preset and author a unique layout in spec.villageCanvas using the steampunk_city terrain & kit catalog below (curved canals, diagonal avenues, plazas, foundries, clocktowers, bridges). "
   + "★ Interiors (type:\"interior\"): automatic room-template copying is disabled — ALWAYS call find_pieces({style:\"steampunk\", tags:[…]}) to inspect steampunk_city floors, walls and object ids, then pass spec.layout to make_place and refine with review_layout. "
-  + `Outdoor (type:village or street, spec.preset): ${presetLine(STEAMPUNK_OUTDOOR_PRESETS)} (default street).`;
+  + `Built-in static presets (use ONLY if explicitly requested): ${presetLine(STEAMPUNK_OUTDOOR_PRESETS)}.`;
 
 export const STEAMPUNK_CARD = STEAMPUNK_PLACE_PROMPT;

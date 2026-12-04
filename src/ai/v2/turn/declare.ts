@@ -47,6 +47,9 @@ export function turnDeclareTool(turn: Pick<TurnContext, "store" | "state" | "res
       const cards = (): string[] => { try { return knowledgeCards(env.ctx.project, env.ctx.currentMapId, task, projectKey, options); } catch { return []; } };
       const before = new Set(cards());
       declareTurn(task, parsed.turn);
+      if (parsed.turn.genre === "monster" || parsed.turn.topics?.some((t) => t === "monsters" || t === "trainer")) {
+        (env.ctx as { monsterTurn?: boolean }).monsterTurn = true;
+      }
       state.declared = true;
       const intent = classifyRequest(task, env.ctx.project);
       const restored = intent.continuation && turn.restorePrior();

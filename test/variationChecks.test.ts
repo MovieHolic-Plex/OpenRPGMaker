@@ -6,7 +6,9 @@ import { buildWelcomeFreeTextPrompt } from "@/editor/welcomeGenrePresets";
 import { gameVariation } from "@/ai/v2/request/world";
 import { dayOf, floorOf, variationStructureProblems } from "@/ai/v2/judge/variationChecks";
 
-const HORROR = buildWelcomeFreeTextPrompt("밤의 미술관에 갇힌 아이가 단서를 모아 빠져나가는 공포 게임을 만들어 줘.");
+import { wholeGame } from "./support/declare";
+
+const HORROR = wholeGame(buildWelcomeFreeTextPrompt("밤의 미술관에 갇힌 아이가 단서를 모아 빠져나가는 공포 게임을 만들어 줘."), { genre: "horror" });
 // 빈 프로젝트는 크다(기본 타일셋·자료) — 한 번 만들어 읽기 전용으로 돌려 쓴다.
 const SEED = createBlankProject();
 const keyWhere = (pred: (v: NonNullable<ReturnType<typeof gameVariation>["variation"]>) => boolean): string => {

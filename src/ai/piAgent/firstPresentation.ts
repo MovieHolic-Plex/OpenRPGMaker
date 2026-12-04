@@ -2,11 +2,14 @@ import { hasAuthoredTextOpening } from '../../project/cinematicPresentation';
 import type { Project } from '../../project/types';
 import { presentationArtIds } from '../../editor/tools/presentationTools';
 
+const DEFAULT_PRESENTATION_TITLES: ReadonlySet<string> = new Set(["새 프로젝트", "새 게임", "new project", "new game"]);
+
 /** Minimum structural contract; semantic artwork review and shipping-player QA are separate. */
 export function inspectFirstPresentation(project: Project): string[] {
   const issues: string[] = [];
   const title = project.system.titleScreen;
-  if (!title?.title?.trim() || /^(새 프로젝트|새 게임|New Project|New Game)$/iu.test(title.title.trim())) issues.push('작품의 타이틀 제목이 없습니다.');
+  const trimmedTitle = title?.title?.trim() ?? "";
+  if (!trimmedTitle || DEFAULT_PRESENTATION_TITLES.has(trimmedTitle.toLowerCase())) issues.push('작품의 타이틀 제목이 없습니다.');
   const art = title?.backgroundResourceId ? project.assets.uploaded[title.backgroundResourceId] : undefined;
   if (!art || !(art.dataUrl || art.ref) || !['title', 'picture', 'backdrop'].includes(art.kind)) issues.push('작품 전용 타이틀 배경이 없습니다. 기본 마을 그림과 제목 교체만으로 완료할 수 없습니다.');
   if (!title?.logoStyle || !title.sequence || !title.transition) issues.push('타이틀의 로고·등장 순서·새 게임 전환을 작성해야 합니다.');
@@ -18,7 +21,7 @@ export function inspectFirstPresentation(project: Project): string[] {
     if (!opening.musicResourceId && !project.maps[opening.stage!.mapId]?.bgm) issues.push('오프닝 BGM을 고르거나 무대 맵에 BGM을 두어야 합니다.');
   } else {
     // 자막에 JSON 이스케이프가 그대로 남으면 화면에 「\"……어?\"」로 보인다(2026-10-07 헤드리스 판 실측). 맵 대사는 이미 막고 있었다.
-    const escaped = opening.scenes.filter(scene => /\\+["']/u.test(scene.narration ?? '')).map(scene => scene.id);
+    const escaped = opening.scenes.filter(scene => { const n = scene.narration ?? ''; return n.includes('\\"') || n.includes("\\'"); }).map(scene => scene.id);
     if (escaped.length) issues.push(`오프닝 자막에 JSON 이스케이프 문자(\\")가 보입니다: ${escaped.join(', ')}. 따옴표 앞 역슬래시를 지우고 실제 표시할 문장으로 쓰세요.`);
     const textOpening = hasAuthoredTextOpening(opening.scenes);
     if (!textOpening && !opening.scenes.some(scene => scene.kind === 'image' || scene.kind === 'video')) issues.push('오프닝이 검은 화면의 글뿐입니다. 작품의 장면 그림/영상이 필요합니다.');

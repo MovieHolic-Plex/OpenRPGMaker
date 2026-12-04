@@ -10,12 +10,41 @@ export function deepenCase(_run: BuildRun): string[] {
 
 /** 대사 속 「ev_npc_…」(청사진 step.event 가 id 라 그대로 적힌 이름)을 그 이벤트 이름으로. */
 export function nameLeakedEventIds(run: BuildRun): string[] {
-  const names = new Map(Object.values(run.ctx.project.maps).flatMap((m) => (m.events ?? []).map((ev) => [ev.id, nameOf(ev)] as const)).filter(([, n]) => n && !/^ev_/u.test(n)));
+  const names = new Map(Object.values(run.ctx.project.maps).flatMap((m) => (m.events ?? []).map((ev) => [ev.id, nameOf(ev)] as const)).filter(([, n]) => n && !n.startsWith("ev_")));
   let n = 0;
+  const replaceQuotedIds = (str: string): string => {
+    if (!str.includes("「ev_")) return str;
+    let out = str;
+    for (const [evId, label] of names) {
+      const needle = `「${evId}」`;
+      if (!out.includes(needle)) continue;
+      const parts = out.split(needle);
+      n += parts.length - 1;
+      out = parts.join(`「${label}」`);
+    }
+    return out;
+  };
+  const visit = (node: unknown): unknown => {
+    if (typeof node === "string") return replaceQuotedIds(node);
+    if (Array.isArray(node)) {
+      const mapped = node.map(visit);
+      return mapped.some((v, i) => v !== node[i]) ? mapped : node;
+    }
+    if (!node || typeof node !== "object") return node;
+    const obj = node as Obj;
+    let dirty = false;
+    const out: Obj = {};
+    for (const [k, v] of Object.entries(obj)) {
+      const nv = visit(v);
+      out[k] = nv;
+      if (nv !== v) dirty = true;
+    }
+    return dirty ? out : obj;
+  };
   const maps = Object.fromEntries(Object.entries(run.ctx.project.maps).map(([id, m]) => {
-    const json = JSON.stringify(m.events ?? []);
-    const next = json.replace(/「(ev_[^」"]+)」/gu, (all, evId: string) => { const to = names.get(evId); if (!to) return all; n += 1; return `「${to}」`; });
-    return [id, next === json ? m : { ...m, events: JSON.parse(next) }];
+    const evs = m.events ?? [];
+    const next = visit(evs) as GameEvent[];
+    return [id, next === evs ? m : { ...m, events: next }];
   }));
   if (!n) return [];
   run.ctx.project = { ...run.ctx.project, maps } as Project;
@@ -100,7 +129,7 @@ export function closeEndingShortcuts(run: BuildRun): string[] {
   }
   const gate = gates.find((g) => g.endings.size > 0);
   if (!gate) return [];
-  const gateName = nameOf(gate.ev) && !/^ev_/u.test(nameOf(gate.ev)) ? nameOf(gate.ev) : "범인 지목";
+  const gateName = nameOf(gate.ev) && !nameOf(gate.ev).startsWith("ev_") ? nameOf(gate.ev) : "범인 지목";
   const notes: string[] = [];
   let lastMoved = false;
   const lastStep = bp.steps.at(-1)!;

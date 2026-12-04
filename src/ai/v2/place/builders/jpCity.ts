@@ -66,7 +66,8 @@ const SHOP_HINT_SET = new Set(["furuhon", "kissa", "kusuri", "ramen", "pan", "iz
 const SHOP_HINT_TAILS = KIT_TAILS.filter((tail) => SHOP_HINT_SET.has(tail)).join("·");
 /** 가게 feature → 키트 id: 키트 id 그대로(kit:jp_city/ 앞붙임 허용, 옛 가족 키트도) 또는 새 가족 꼬리(«ramen» → jp-bldg-f-ramen). 이름·별칭으로 찾지 않는다. */
 export function jpKitForFeature(feature: string): string | undefined {
-  const w = feature.trim().toLowerCase().replace(/^kit:jp_city\//u, "");
+  const raw = feature.trim().toLowerCase();
+  const w = raw.startsWith("kit:jp_city/") ? raw.slice("kit:jp_city/".length) : raw;
   if (!w) return undefined;
   if (SCENE_BUILDINGS.some((b) => b.id === w)) return w;
   return ASKABLE_KITS.find((b) => b.id === `jp-bldg-f-${w}`)?.id;

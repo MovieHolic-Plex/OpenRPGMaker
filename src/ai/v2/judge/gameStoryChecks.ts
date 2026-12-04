@@ -32,7 +32,7 @@ export function storyChecks({ before, after, task, changed, asked }: GameCheck):
         }
         return false;
       };
-      const guessable = changed.some((ev) => !allCommands(ev).some((r) => /^input/u.test(String(r.cmd.kind)))
+      const guessable = changed.some((ev) => !allCommands(ev).some((r) => String(r.cmd.kind).startsWith("input"))
         && allCommands(ev).some((r) => r.cmd.kind === "choices" && hasChoiceReward(r.cmd.options)));
       const dead = guessable ? deadClues(after, changedIds) : [];
       if (dead.length) problems.push(tagged("game", "퍼즐", `${dead.slice(0, 3).join(" / ")} — 퍼즐 이벤트가 그 스위치를 보지 않아 단서를 안 읽어도 풀린다. 퍼즐 이벤트의 첫 페이지는 「뭔가 단서가 필요하다」 대사만 두고, 정답 고르기·보상은 그 단서 스위치 조건의 다음 페이지로 옮긴다.`, { variant: "unread-clue" }));
@@ -118,9 +118,15 @@ export function sceneChecks({ before, after, changed, cmds, kinds, asked }: Game
   if (asked.has("flashback")) {
     const others = (ev: { id: string }) => cmds.some((r) => r.ev.id === ev.id && (
       (r.cmd.kind === "moveEvent" && r.cmd.eventId !== undefined && r.cmd.eventId !== "player")
-      || (r.cmd.kind === "m2Command" && /m2-225/u.test(String(r.cmd.commandId)) && Number((r.cmd.fields as Obj | undefined)?.opacity ?? 0) > 0)
+      || (r.cmd.kind === "m2Command" && String(r.cmd.commandId ?? "").includes("m2-225") && Number((r.cmd.fields as Obj | undefined)?.opacity ?? 0) > 0)
       || (r.cmd.kind === "look" && r.cmd.target !== "player")));
-    const tinted = changed.filter((ev) => cmds.some((r) => r.ev.id === ev.id && (r.cmd.kind === "tint" || (r.cmd.kind === "m2Command" && /m2-046|m2-202/u.test(String(r.cmd.commandId))))));
+    const tinted = changed.filter((ev) => cmds.some((r) => {
+      if (r.ev.id !== ev.id) return false;
+      if (r.cmd.kind === "tint") return true;
+      if (r.cmd.kind !== "m2Command") return false;
+      const cid = String(r.cmd.commandId ?? "");
+      return cid.includes("m2-046") || cid.includes("m2-202");
+    }));
     if (tinted.length && !changed.some(others)) {
       problems.push(tagged("game", "회상", "요청은 과거 장면이 화면에 보이는 회상인데, 바꾼 이벤트는 화면 색만 바꾸고 지금 인물이 옛이야기를 말한다 — 과거 인물이 나오지 않는다. add_event{kind:'cutscene',when:'talk',after:'<말 거는 대상 이름>',beats:[{do:'tint',tone:'sepia'},{do:'appear',who:'<과거 인물>'},{do:'walk',…},{do:'say',who:'<과거 인물>',text:…},{do:'vanish',who:'<과거 인물>'},{do:'tint',tone:'clear'}]} 로 과거 인물을 세워 움직이고 말하게 한다(장면 뒤에는 사라진다)."));
     }
@@ -138,7 +144,7 @@ export function sceneChecks({ before, after, changed, cmds, kinds, asked }: Game
     const off: string[] = [];
     for (const ev of changed) {
       const rows = allCommands(ev);
-      const tints = rows.filter((r) => (r.cmd.kind === "tint" || (r.cmd.kind === "m2Command" && /m2-046/u.test(String(r.cmd.commandId)))) && nightTint(r.cmd));
+      const tints = rows.filter((r) => (r.cmd.kind === "tint" || (r.cmd.kind === "m2Command" && String(r.cmd.commandId ?? "").includes("m2-046"))) && nightTint(r.cmd));
       if (!tints.length || !rows.some((r) => r.cmd.kind === "setSwitch")) continue;
       if (rows.some((r) => timeKinds.has(String(r.cmd.kind)))) continue;
       off.push(`「${ev.name}」(${ev.id})`);

@@ -54,16 +54,26 @@ export function sanitizeAssistantText(text: string): string {
   return `${safePrefix}${RAW_TOOL_CALL_OMISSION_NOTICE}`;
 }
 
+const QUESTION_ENDINGS = ["까요", "을까요", "ㄹ까요", "나요", "인가요", "습니까", "하시겠어요", "해도 될까요"] as const;
+const TRAIL_PUNCT = new Set([".", "!", "…", " ", "\t"]);
+
+function trimTrailPunct(line: string): string {
+  let end = line.length;
+  while (end > 0 && TRAIL_PUNCT.has(line[end - 1]!)) end -= 1;
+  return line.slice(0, end);
+}
+
 export function assistantTextLooksLikeQuestion(text: string): boolean {
   const lines = text
-    .split(/\r?\n/u)
+    .split("\n")
     .map((line) => line.trim())
     .filter((line) => line.length > 0)
     .slice(-2);
-  return lines.some((line) => (
-    /[?？]\s*$/u.test(line) ||
-    /(까요|을까요|ㄹ까요|나요|인가요|습니까|하시겠어요|해도 될까요)[.!…\s]*$/u.test(line)
-  ));
+  return lines.some((line) => {
+    if (line.endsWith("?") || line.endsWith("？")) return true;
+    const stem = trimTrailPunct(line);
+    return QUESTION_ENDINGS.some((ending) => stem.endsWith(ending));
+  });
 }
 
 export function createRawMarkupTokenGuard(emit: (delta: string) => void): { feed(delta: string): void; flush(): void } {

@@ -164,7 +164,7 @@ export function fillStaleObjectives(project: Project): string[] {
     const live = readers.filter((r) => !vanishesWhenRead(project, r.mapId, r.eventId));
     // 청사진 밖 장치(레버)면 같은 맵의 청사진 단계 대상으로 — 길이 열린 뒤 할 일은 그 단계다.
     const sameMapStep = k < 0 ? steps.map((step) => (project.maps[event.mapId]?.events ?? []).find((e) => e.id === step.event || e.name === step.event)).find((e) => !!e && e.id !== event.eventId) : undefined;
-    const liveNamed = live.find((r) => r.name && !/^ev_/u.test(r.name));
+    const liveNamed = live.find((r) => r.name && !r.name.startsWith("ev_"));
     const target = stepTarget ?? liveNamed?.name ?? (sameMapStep ? String(sameMapStep.name ?? sameMapStep.id) : undefined);
     if (!target) continue;
     // 목표가 가리킬 이벤트를 함께 싣는다 — 이름이 같은 다른 이벤트가 있어도 표시는 이 이벤트에 선다(다음 단계 이벤트 · 이 이벤트가 켠 것을 읽는 이벤트 · 같은 맵 단계).

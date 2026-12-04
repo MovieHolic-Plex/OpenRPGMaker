@@ -324,8 +324,18 @@ export function rotateTemplate(tilesetId: string, kind: string, size: string | u
   return [...pool].sort((a, b) => (designUse.get(templateDesign(a)) ?? 0) - (designUse.get(templateDesign(b)) ?? 0) || (used.get(a.id) ?? 0) - (used.get(b.id) ?? 0) || Math.abs(area(a) - area(pref)) - Math.abs(area(b) - area(pref)) || a.id.localeCompare(b.id))[0];
 }
 
+const TEMPLATE_SIZE_TAGS = new Set(["xs", "s", "sq", "m", "l", "xl", "t"]);
+
 /** 견본의 «설계» — 손 견본은 크기 변형(-xs·-s·-sq·-m·-l·-l2…)을 한 설계로 친다. */
-function templateDesign(t: Pick<InteriorRoomTemplate, "map">): string { return t.map.startsWith("authored-") ? t.map.replace(/-(xs|s|sq|m|l|xl|t)\d?$/u, "") : t.map; }
+function templateDesign(t: Pick<InteriorRoomTemplate, "map">): string {
+  if (!t.map.startsWith("authored-")) return t.map;
+  const dash = t.map.lastIndexOf("-");
+  if (dash < 0) return t.map;
+  const tail = t.map.slice(dash + 1);
+  const last = tail.at(-1);
+  const tag = last && last >= "0" && last <= "9" ? tail.slice(0, -1) : tail;
+  return TEMPLATE_SIZE_TAGS.has(tag) ? t.map.slice(0, dash) : t.map;
+}
 
 /**
  * 방 종류의 견본 후보: 그 종류의 손 견본 + 같은 종류의 평범한(EXOTIC 아닌) 예제 견본(2026-10-29 「서재가 늘 같은 방」 — 손 견본이 있으면 그것만 써서

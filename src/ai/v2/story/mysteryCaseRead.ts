@@ -22,7 +22,29 @@ export const LOOKS: Record<string, string> = { 상인: "merchant", 하녀: "maid
 
 export type Obj = Record<string, unknown>;
 
-export const textOf = (value: unknown): string => JSON.stringify(value ?? "").replace(/"(kind|id|switchId|itemId|endingId|commandId|surface)":"[^"]*"/gu, "");
+const IGNORED_TEXT_KEYS: ReadonlySet<string> = new Set([
+  "kind", "id", "switchId", "itemId", "endingId", "commandId", "surface",
+]);
+function collectReadableStrings(value: unknown, out: string[]): void {
+  if (typeof value === "string") {
+    if (value) out.push(value);
+    return;
+  }
+  if (Array.isArray(value)) {
+    for (const item of value) collectReadableStrings(item, out);
+    return;
+  }
+  if (!value || typeof value !== "object") return;
+  for (const [key, child] of Object.entries(value as Obj)) {
+    if (IGNORED_TEXT_KEYS.has(key)) continue;
+    collectReadableStrings(child, out);
+  }
+}
+export const textOf = (value: unknown): string => {
+  const parts: string[] = [];
+  collectReadableStrings(value, parts);
+  return parts.join(" ");
+};
 
 export const hash = (s: string): number => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return Math.abs(h); };
 
@@ -30,13 +52,14 @@ export const nameOf = (ev: GameEvent | undefined): string => String((ev as { nam
 
 export const visiblePerson = (ev: GameEvent): boolean => (ev.pages ?? []).some((p) => Boolean((p.graphic as { sprite?: unknown } | undefined)?.sprite) && !(p.graphic as { transparent?: boolean }).transparent);
 
+const COMMAND_BRANCH_KEYS: ReadonlySet<string> = new Set(["then", "else", "branch", "commands", "body"]);
 export function walkCommands(list: unknown, visit: (cmd: Obj) => void): void {
   if (!Array.isArray(list)) return;
   for (const raw of list) {
     if (!raw || typeof raw !== "object") continue;
     const cmd = raw as Obj;
     visit(cmd);
-    for (const [key, value] of Object.entries(cmd)) if (Array.isArray(value) && (/^(then|else|branch|commands|body)$/u.test(key) || /Branch$/u.test(key))) walkCommands(value, visit);
+    for (const [key, value] of Object.entries(cmd)) if (Array.isArray(value) && (COMMAND_BRANCH_KEYS.has(key) || key.endsWith("Branch"))) walkCommands(value, visit);
     if (Array.isArray(cmd.options)) for (const o of cmd.options) walkCommands((o as Obj | undefined)?.branch, visit);
   }
 }

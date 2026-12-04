@@ -16,6 +16,13 @@ import type { BuildRun, PlaceBuildResult, PlaceBuilder, PlaceRecord, PlaceSpec }
 const BEODEUL_TILESET = "beodeul_city";
 const BACKGROUND_TOOL = "generate_map_background";
 
+function stripBdPrefix(kit: string): string {
+  for (const prefix of ["bd-obj-", "bd-pick-", "bd-"]) {
+    if (kit.startsWith(prefix)) return kit.slice(prefix.length);
+  }
+  return kit;
+}
+
 /** 명세의 hints.kind 글(빈 값은 안 준 것). */
 const kindWord = (spec: PlaceSpec): string | undefined => {
   const v = (spec.hints as Record<string, unknown> | undefined)?.kind;
@@ -120,7 +127,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   const summary = `${spec.name}: sheer terrain ${kind.id} ${report.width}×${report.height} (seed ${seed}) — `
     + (glade ? `one level, a clearing ringed by forest, ${report.bigTrees} big trees, walkable ${report.walkablePct}%, reach ${report.reach.ok ? "ok" : "MISSING"}`
       : `${report.levels} levels, face 3 cells a level, walkable ${report.walkablePct}%, ${report.devices.length} devices (${devices}), reach ${report.reach.ok ? "ok" : "MISSING"}`)
-    + `${report.landmark?.placed ? `, landmark ${report.landmark.kit.replace(/^bd-(?:obj-|pick-)?/u, "")} (${report.landmark.x},${report.landmark.y})` : ""}`
+    + `${report.landmark?.placed ? `, landmark ${stripBdPrefix(report.landmark.kit)} (${report.landmark.x},${report.landmark.y})` : ""}`
     + `${report.deadEnd ? `, ${glade ? "dead-end path" : "dead-end ledge"} (${report.deadEnd.x},${report.deadEnd.y})${report.deadEnd.chest ? " with a chest" : ""}` : ""}`
     + `${report.falls ? `, ${report.falls} waterfall(s)` : ""}, entry (${report.entry.x},${report.entry.y}) ${report.entry.side}`
     + `${report.exits.length ? `, exits ${report.exits.map((e) => `${e.side} (${e.x},${e.y})`).join(" ")}` : ""}.${backdrop ? ` ${backdrop}` : ""}`;

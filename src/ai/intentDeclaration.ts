@@ -150,30 +150,54 @@ export interface IntentFacts {
   readonly untouchedMapIds?: readonly string[];
 }
 
-/** 「작은 마을 맵에」「숲 깊은 곳 맵에」처럼 장소 이름을 붙인 맵. 「이 맵에」「빈 맵에」「현재 맵에」는 아니다. */
-const NAMED_PLACE_MAP = /([가-힣A-Za-z]+(?:\s+[가-힣A-Za-z]+){0,2})\s*맵\s*(?:에|에서|을|를|으로|로|의|안)/u;
 const NOT_A_PLACE = new Set(["이", "그", "저", "현재", "지금", "빈", "이번", "열린", "시작", "기존", "같은", "새", "다른", "모든", "각", "두"]);
-const INTERIOR_PLACE = /방|실내|가게|상점|여관|교회|성당|학교|사무실|서재|도서관|창고|지하|집\s*안|대장간|술집|카페/u;
+const MAP_PARTICLES = ["에서", "으로", "에", "을", "를", "로", "의", "안"] as const;
+const INTERIOR_PLACE_TOKENS = ["방", "실내", "가게", "상점", "여관", "교회", "성당", "학교", "사무실", "서재", "도서관", "창고", "지하", "집 안", "집안", "대장간", "술집", "카페"] as const;
 
-/**
- * 장소를 이름으로 말했는데(「작은 마을 맵에 NPC 세 명」) 선언이 템플릿의 빈 풀밭을 대상으로 잡았으면 대상을 비우고 새 장소를 짓게 한다.
- * 왜(2026-10-22 조수 능력 루프 r2·r3·r4 npc-portrait-match, r2·r3 boss-balance-sim): 선언이 「현재 맵에 세 명을 놓는다」로 읽어
- * space=none·targetMapId=빈 맵·needsPlan=false 를 냈고, 조수는 집 한 채 없는 풀밭에 인물만 세웠다(판정 「마을이 없다」 세 번).
- * 빈 맵에 놓으라는 경고(seedMapPlacementNote)는 놓은 뒤라 조수가 무시했다 — 계획 단계에서 바로잡는다.
- * 그 이름의 맵이 이미 있으면(사용자가 지은 「마을」 맵) 건드리지 않는다.
- */
+function isPlaceChar(ch: string): boolean {
+  const c = ch.charCodeAt(0);
+  return (c >= 0xac00 && c <= 0xd7a3) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122);
+}
+
+function extractNamedPlaceBeforeMap(text: string): string | null {
+  let from = 0;
+  while (from < text.length) {
+    const at = text.indexOf("맵", from);
+    if (at < 0) return null;
+    const after = text.slice(at + 1).trimStart();
+    if (!MAP_PARTICLES.some((p) => after.startsWith(p))) { from = at + 1; continue; }
+    let end = at;
+    while (end > 0 && (text[end - 1] === " " || text[end - 1] === "\t")) end -= 1;
+    const words: string[] = [];
+    let cursor = end;
+    while (cursor > 0 && words.length < 3) {
+      let wStart = cursor;
+      while (wStart > 0 && isPlaceChar(text[wStart - 1]!)) wStart -= 1;
+      if (wStart === cursor) break;
+      words.unshift(text.slice(wStart, cursor));
+      cursor = wStart;
+      let spaceStart = cursor;
+      while (spaceStart > 0 && (text[spaceStart - 1] === " " || text[spaceStart - 1] === "\t")) spaceStart -= 1;
+      if (spaceStart === cursor) break;
+      cursor = spaceStart;
+    }
+    if (words.length > 0 && !NOT_A_PLACE.has(words[words.length - 1]!) && !(words.length === 1 && NOT_A_PLACE.has(words[0]!))) {
+      return words.join(" ");
+    }
+    from = at + 1;
+  }
+  return null;
+}
+
 export function retargetNamedPlaceOffBlankMap<T extends Pick<IntentDeclaration, "mode" | "space" | "targetMapId" | "needsPlan" | "placeToBuild">>(intent: T, facts: Pick<IntentFacts, "userText" | "maps" | "untouchedMapIds">): T {
   if (intent.mode !== "create" && intent.mode !== "modify") return intent;
   if (!intent.targetMapId || !facts.untouchedMapIds?.includes(intent.targetMapId)) return intent;
-  const match = NAMED_PLACE_MAP.exec(facts.userText.normalize("NFKC"));
-  if (!match) return intent;
-  const words = match[1]!.trim().split(/\s+/u);
-  if (NOT_A_PLACE.has(words[words.length - 1]!) || words.length === 1 && NOT_A_PLACE.has(words[0]!)) return intent;
-  const place = words.join(" ");
+  const place = extractNamedPlaceBeforeMap(facts.userText.normalize("NFKC"));
+  if (!place) return intent;
   const named = facts.maps.some((map) => !facts.untouchedMapIds!.includes(map.id) && (map.name.includes(place) || place.includes(map.name)));
   if (named) return intent;
   return { ...intent, targetMapId: null, needsPlan: true, placeToBuild: place,
-    space: intent.space === "none" || intent.space === "unclear" ? (INTERIOR_PLACE.test(place) ? "interior" : "outdoor") : intent.space };
+    space: intent.space === "none" || intent.space === "unclear" ? (INTERIOR_PLACE_TOKENS.some((tok) => place.includes(tok)) ? "interior" : "outdoor") : intent.space };
 }
 
 export const INTENT_MODES: readonly IntentMode[] = ["create", "modify", "question", "other"];
@@ -185,7 +209,9 @@ export const INTENT_MAX_CLARIFY_OPTIONS = 4;
 const CONTINUATION_TOKENS: ReadonlySet<string> = new Set(["계속", "이어서", "다음", "계속해", "계속해줘", "go on", "continue", "next"]);
 
 export function isContinuationText(text: string): boolean {
-  return CONTINUATION_TOKENS.has(text.normalize("NFKC").trim().toLowerCase().replace(/[.!~]+$/u, ""));
+  let s = text.normalize("NFKC").trim().toLowerCase();
+  while (s.length > 0 && (s[s.length - 1] === "." || s[s.length - 1] === "!" || s[s.length - 1] === "~")) s = s.slice(0, -1);
+  return CONTINUATION_TOKENS.has(s);
 }
 
 /**

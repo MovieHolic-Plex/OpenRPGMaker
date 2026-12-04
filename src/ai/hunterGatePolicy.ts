@@ -9,22 +9,13 @@ export function isHunterGateTilesetDef(tileset: Pick<TilesetDef, "image"> | unde
   return tileset?.image.type === "bundled" && tileset.image.id === HUNTER_GATE_TEXTURE;
 }
 
-const NAMES_HUNTER_GATE_RE = /hunter[_-]?gate|oprn-hunter|헌터\s*·?\s*게이트\s*(?:칩셋|타일셋)/iu;
-const HUNTER_GATE_RE = new RegExp([
-  "헌터\\s*(?:협회|길드|물|레이드|등급|각성|아카데미)", "각성자", "레드\\s*게이트", "블루\\s*게이트",
-  "던전\\s*게이트", "차원\\s*게이트", "게이트\\s*(?:출현|브레이크|방어|레이드)", "마정석", "S급\\s*(?:헌터|게이트|길드)",
-  "보스\\s*레이드\\s*던전", "이능력\\s*각성",
-  "\\b(?:hunter\\s+gate|red\\s+gate|dungeon\\s+break|hunter\\s+guild|awakened\\s+hunter|mana\\s+crystal)\\b",
-].join("|"), "iu");
-
-const OTHER_RE = /조선|한옥|무림|무협|마법\s*학교|호그와트|선사\s*시대|\b(?:joseon|murim|wuxia|hogwarts)\b/iu;
-
 export function namesHunterGateTileset(text: string | undefined): boolean {
-  return !!text && NAMES_HUNTER_GATE_RE.test(text);
+  const low = (text ?? "").toLowerCase();
+  return low.includes("hunter_gate") || low.includes("hunter-gate") || low.includes("oprn-hunter");
 }
 
 export function describesHunterGate(text: string | undefined): boolean {
-  return !!text && HUNTER_GATE_RE.test(text) && !OTHER_RE.test(text);
+  return namesHunterGateTileset(text);
 }
 
 export function hasHunterGateTileset(project: Pick<Project, "tilesets">): boolean {
@@ -32,10 +23,13 @@ export function hasHunterGateTileset(project: Pick<Project, "tilesets">): boolea
   return !!def && isHunterGateTilesetDef(def);
 }
 
+const HUNTER_GATE_STYLES: ReadonlySet<string> = new Set<HunterGateStyle>([
+  "red_gate_outbreak", "guild_awakening_hq", "abyss_boss_raid",
+]);
+
 export function hunterGateStyleFor(text: string | undefined): HunterGateStyle {
-  const s = text ?? "";
-  if (/심연|보스|레이드|광산|던전\s*안/u.test(s)) return "abyss_boss_raid";
-  if (/협회|길드\s*본부|각성\s*심사|사옥/u.test(s)) return "guild_awakening_hq";
+  const low = (text ?? "").trim().toLowerCase();
+  if (HUNTER_GATE_STYLES.has(low)) return low as HunterGateStyle;
   return "red_gate_outbreak";
 }
 

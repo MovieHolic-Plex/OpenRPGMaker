@@ -1053,23 +1053,20 @@ describe("skyIsland", () => {
     isolateTimers();
     const START = "map_blank_start";
     const create = declaredIntent({ mode: "create", space: "outdoor" });
-    describe("낱말", () => {
-      it.each(["하늘섬 마을 만들어줘", "구름 위 신전", "비공정 부두", "떠 있는 섬", "공중 정원", "floating island village", "airship dock"])("%s", (text) => {
-        expect(describesSkyIsland(text)).toBe(true);
-      });
-      it.each(["먹구름 날씨 효과", "숲속 마을 만들어줘", "구름다리", "비구름이 끼는 날씨", "항구 도시"])("%s 는 아니다", (text) => {
+    describe("명시적 칩셋 ID (자유 문장 정규식 없음)", () => {
+      it.each(["하늘섬 마을 만들어줘", "구름 위 신전", "먹구름 날씨 효과", "숲속 마을 만들어줘"])("%s 는 자유 문장 정규식으로 추정하지 않는다", (text) => {
         expect(describesSkyIsland(text)).toBe(false);
       });
       it("칩셋 이름", () => {
         expect(namesSkyIslandTileset("sky_island 로 맵")).toBe(true);
-        expect(namesSkyIslandTileset("하늘섬 칩셋")).toBe(true);
+        expect(namesSkyIslandTileset("sky-island 로 맵")).toBe(true);
         expect(namesSkyIslandTileset("하늘섬 마을")).toBe(false);
       });
     });
-    describe("구성 종류", () => {
+    describe("명시적 구성 종류 ID", () => {
       it.each([
-        ["하늘섬 마을 만들어줘", "village"], ["구름 위 신전", "shrine"], ["비공정 부두", "dock"], ["섬 네 개를 다리로 이어줘", "archipelago"],
-        ["비공정 선실 만들어줘", "room-cabin"], ["천문대 내부", "room-observatory"], ["하늘섬 신전 실내", "room-shrine"], ["오두막 방 만들어줘", "room-cottage"],
+        ["sky_island village", "village"], ["sky_island shrine", "shrine"], ["sky_island dock", "dock"], ["sky_island archipelago", "archipelago"],
+        ["sky_island room-cabin", "room-cabin"], ["sky_island room-observatory", "room-observatory"], ["sky_island room-shrine", "room-shrine"], ["sky_island room-cottage", "room-cottage"],
       ] as const)("%s → %s", (text, style) => {
         expect(skyIslandStyleFor(text, false)).toBe(style);
       });
@@ -1081,16 +1078,16 @@ describe("skyIsland", () => {
       it("칩셋이 없으면 null", () => {
         const blank = createBlankProject();
         delete (blank.tilesets as Record<string, unknown>)[SKY_ISLAND_TILESET_ID];
-        expect(skyIslandTargetFor(blank, create, "하늘섬 마을 만들어줘", START, false)).toBeNull();
+        expect(skyIslandTargetFor(blank, create, "sky_island village", START, false)).toBeNull();
         expect(skyIslandPromptLines(blank, [START])).toEqual([]);
       });
-      it("생성 요청은 새 맵 + 문장의 구성 종류", () => {
+      it("명시적 칩셋 ID 생성 요청은 새 맵 + 명시 구성 종류", () => {
         const project = createBlankProject();
-        expect(skyIslandTargetFor(project, create, "하늘섬 마을 만들어줘", START, false)).toEqual({ style: "village" });
-        expect(skyIslandTargetFor(project, create, "구름 위 신전", START, false)).toEqual({ style: "shrine" });
-        expect(skyIslandTargetFor(project, create, "비공정 부두", START, false)).toEqual({ style: "dock" });
+        expect(skyIslandTargetFor(project, create, "sky_island village", START, false)).toEqual({ style: "village" });
+        expect(skyIslandTargetFor(project, create, "sky_island shrine", START, false)).toEqual({ style: "shrine" });
+        expect(skyIslandTargetFor(project, create, "sky_island dock", START, false)).toEqual({ style: "dock" });
         expect(skyIslandTargetFor(project, create, "숲속 마을 만들어줘", START, false)).toBeNull();
-        expect(skyIslandTargetFor(project, declaredIntent({ mode: "question", space: "outdoor" }), "하늘섬이 뭐야", START, false)).toBeNull();
+        expect(skyIslandTargetFor(project, declaredIntent({ mode: "question", space: "outdoor" }), "sky_island 가 뭐야", START, false)).toBeNull();
       });
       it("노트는 도구 이름과 style 을 싣는다", () => {
         const note = formatSkyIslandNote({ style: "dock" }, null);

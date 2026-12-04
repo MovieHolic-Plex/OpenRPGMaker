@@ -57,7 +57,7 @@ const OBS_GOODS: Obj[] = [{ id: "papers", x: 24, y: 11 }, { id: "candlestick", x
 function mirror(spec: HandInteriorSpec, width: number, o: Obj): Obj {
   const def = spec.objects[o.id.split(":")[0]!];
   const w = def?.w ?? 1;
-  const flipId = o.id.replace(/ (E|W)$/u, (_, d: string) => (d === "E" ? " W" : " E"));
+  const flipId = o.id.endsWith(" E") ? `${o.id.slice(0, -2)} W` : o.id.endsWith(" W") ? `${o.id.slice(0, -2)} E` : o.id;
   return { id: flipId, x: width - o.x - w, y: o.y };
 }
 

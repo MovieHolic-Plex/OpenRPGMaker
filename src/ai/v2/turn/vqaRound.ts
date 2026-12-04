@@ -19,7 +19,7 @@ import {
   type VqaShotPlanOptions,
 } from "../judge/vqa";
 import { clearMapVqaLedger, closeVqaUnchanged, handCarriedBlockers, noteVqaRound, recordMapVqaLedger } from "./vqaItems";
-import { familyOfProviderId } from "../../assistantRoles";
+import { familyOfProviderId, isArgonVisionModel } from "../../assistantRoles";
 import { runBaseOf, type PiAssistantV2Env } from "../shared/env";
 import { projectFingerprint } from "../loop/continuation";
 import type { TodoItem } from "../todo/types";
@@ -72,7 +72,7 @@ export function turnVqa(turn: TurnContext) {
     for (const [index, pick] of state.vqaCandidates.entries()) {
       if (index < state.vqaCandidateIndex) continue;
       // 단일/영역 맵 VQA(mapsOnly)는 20판 실측상 medium 이 high 와 정확도 동점·속도 ~40% 단축(단 Argon 은 high 만 그림을 본다).
-      const effectivePick = scope === "mapsOnly" && pick.effort === "high" && !/gemini-4-argon/iu.test(pick.model)
+      const effectivePick = scope === "mapsOnly" && pick.effort === "high" && !isArgonVisionModel(pick.model)
         ? { ...pick, effort: "medium" as const }
         : pick;
       reviewer = vqaReviewerLabel(effectivePick);

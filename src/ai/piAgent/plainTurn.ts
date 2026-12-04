@@ -159,8 +159,12 @@ export function selectedEventFact(project: SelectedEventSource, mapId: string | 
  */
 export function selectedEventBrief(selectedEvent: string | null | undefined): string | null {
   if (!selectedEvent) return null;
-  const body = /^\[선택한 이벤트\]\s*(.+?)\s*—\s*「이 이벤트」/u.exec(selectedEvent)?.[1];
-  return body ?? null;
+  const prefix = "[선택한 이벤트]";
+  if (!selectedEvent.startsWith(prefix)) return null;
+  const sep = selectedEvent.indexOf("—", prefix.length);
+  if (sep < 0 || !selectedEvent.slice(sep).includes("「이 이벤트」")) return null;
+  const body = selectedEvent.slice(prefix.length, sep).trim();
+  return body || null;
 }
 
 /** 평문 한 줄 → 실행 계획. 팀 비트는 설정에서, 읽기 전용·계획은 자율성 다이얼에서 온다. */
@@ -238,11 +242,11 @@ export async function classifyPlainPiTurn(input: PlainPiTurnInput): Promise<Plai
     let declared = await declareIntentCached(input.declarer(), declareFacts);
     // 공급자가 한 번 느렸다고 지시 전체를 버리지 않는다 — 시간 초과만 한 번 더 시도한다(분류 호출은 폴백을 캐시하지 않는다).
     // 실측 2026-10-13: 동시 실행 5건 중 2건이 「시간 초과(30000ms)」로 턴이 시작도 못 하고 끝났다.
-    if (declared.intent.source === "fallback" && !plan.readOnly && /시간 초과/u.test(declared.error ?? "")) {
+    if (declared.intent.source === "fallback" && !plan.readOnly && (declared.error ?? "").includes("시간 초과")) {
       declared = await declareIntentCached(input.declarer(2), declareFacts);
       // 느린 추론 공급자(2026-10-25 Salad DeepSeek: 30초 벽에 턴이 시작도 못 하고 죽었다)는 늘린 재시도도 넘길 수 있다.
       // 그때는 턴을 버리지 않고 중립 선언(아무 것도 추측하지 않는다 — 노출 툴·계획은 본문 모델이 정한다)으로 간다.
-      if (declared.intent.source === "fallback" && /시간 초과/u.test(declared.error ?? "")) {
+      if (declared.intent.source === "fallback" && (declared.error ?? "").includes("시간 초과")) {
         const { requestRequirements: _unresolved, ...neutral } = declared.intent as typeof declared.intent & { requestRequirements?: unknown };
         void _unresolved;
         declared = { ...declared, intent: neutral as typeof declared.intent };

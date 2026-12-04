@@ -67,12 +67,14 @@ export function landmarkWord(project: Project, map: GameMap, x: number, y: numbe
   const except = new Set(typeof exceptId === "string" ? [exceptId] : exceptId ?? []);
   const KNOWN: Record<string, string> = { ev_heal_spring: "회복의 샘", ev_supply_shop: "떠돌이 상인" };
   const cands: { name: string; x: number; y: number; quote: boolean }[] = [];
+  const NON_LANDMARK_PREFIXES = ["ev_dead_end", "ev_locked_door", "ev_objective", "ev_world_gate"] as const;
   for (const ev of map.events ?? []) {
-    if (except.has(ev.id) || /^ev_(dead_end|locked_door|objective|world_gate)/u.test(ev.id) || ev.id.includes("__")) continue;
+    if (except.has(ev.id) || NON_LANDMARK_PREFIXES.some((p) => ev.id.startsWith(p)) || ev.id.includes("__")) continue;
     // 보스 앞 「쉼터 결정」(ensureBossRest·던전 빌더 `ev_<맵>_rest`)은 이름 없이 저장되기도 하지만 빛나는 결정이라 눈에 잘 띈다.
-    const known = KNOWN[ev.id] ?? (/^ev_.+_rest$/u.test(ev.id) ? "쉼터 결정" : undefined);
+    const isRestCrystal = ev.id.startsWith("ev_") && ev.id.endsWith("_rest") && ev.id.length > "ev__rest".length;
+    const known = KNOWN[ev.id] ?? (isRestCrystal ? "쉼터 결정" : undefined);
     const name = known ?? String((ev as { name?: string }).name ?? "").trim();
-    if (!name || /^ev_/u.test(name)) continue;
+    if (!name || name.startsWith("ev_")) continue;
     const g = ((ev.pages ?? [])[0]?.graphic ?? {}) as { transparent?: boolean; sprite?: unknown; appearanceId?: unknown };
     if (!known && (g.transparent === true || !(g.sprite || g.appearanceId))) continue;
     cands.push({ name, x: ev.x, y: ev.y, quote: !known });

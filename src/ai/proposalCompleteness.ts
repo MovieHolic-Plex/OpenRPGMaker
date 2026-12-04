@@ -63,11 +63,27 @@ export function proposalCompletenessWarningLines(
   ].filter(isProposalCompletenessWarning));
 }
 
+function isAllDigits(s: string): boolean {
+  if (!s.length) return false;
+  for (let i = 0; i < s.length; i += 1) {
+    const c = s.charCodeAt(i);
+    if (c < 48 || c > 57) return false;
+  }
+  return true;
+}
+
+function isLockedPreservedWarning(warning: string): boolean {
+  const prefix = "잠긴 항목 ";
+  const suffix = "개 보존됨";
+  return warning.startsWith(prefix) && warning.endsWith(suffix)
+    && isAllDigits(warning.slice(prefix.length, warning.length - suffix.length));
+}
+
 export function isProposalCompletenessWarning(warning: string): boolean {
   return (
     warning.startsWith(PROPOSAL_COMPLETENESS_WARNING_PREFIX) ||
     warning.startsWith(PROPOSAL_SCOPE_WARNING_PREFIX) ||
-    /^잠긴 항목 \d+개 보존됨$/u.test(warning)
+    isLockedPreservedWarning(warning)
   );
 }
 
@@ -96,11 +112,33 @@ export function proposalCallChangedSomething(call: ProposalCompletenessCall): bo
   return call.result.ok && hasMeaningfulDiff(call.result.diff);
 }
 
+const ASCII_CHANGE_VERBS = ["create", "add", "place", "build", "paint", "draw", "decorate", "remove", "delete", "clear", "set", "make"] as const;
+const KO_CHANGE_VERBS = ["해줘", "해주세요", "만들", "생성", "추가", "배치", "놓아", "놔", "꾸며", "장식", "칠해", "그려", "지어", "파줘", "깔아", "정리", "삭제", "수정", "바꿔", "설정"] as const;
+
+function isWordAscii(ch: string | undefined): boolean {
+  if (!ch) return false;
+  const c = ch.charCodeAt(0);
+  return (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || ch === "_";
+}
+
+function hasAsciiWord(lower: string, words: readonly string[]): boolean {
+  for (const w of words) {
+    let from = 0;
+    while (from <= lower.length - w.length) {
+      const at = lower.indexOf(w, from);
+      if (at < 0) break;
+      if (!isWordAscii(at > 0 ? lower[at - 1] : undefined) && !isWordAscii(lower[at + w.length])) return true;
+      from = at + 1;
+    }
+  }
+  return false;
+}
+
 export function requestLikelyExpectsChange(text: string): boolean {
   const normalized = text.trim().toLowerCase();
   if (!normalized) return false;
-  if (/\b(create|add|place|build|paint|draw|decorate|remove|delete|clear|set|make)\b/.test(normalized)) return true;
-  return /(해줘|해주세요|만들|생성|추가|배치|놓아|놔|꾸며|장식|칠해|그려|지어|파줘|깔아|정리|삭제|수정|바꿔|설정)/.test(normalized);
+  if (hasAsciiWord(normalized, ASCII_CHANGE_VERBS)) return true;
+  return KO_CHANGE_VERBS.some((v) => normalized.includes(v));
 }
 
 export function buildSpecCompletenessWarnings(buildSpec: BuildSpec, calls: readonly ProposalCompletenessCall[], qualifyMap = false, project?: Project): string[] {
@@ -422,24 +460,146 @@ function hasMeaningfulDiff(diff: ChangeSummary | undefined): boolean {
   );
 }
 
+function stripFencesAndQuotes(text: string): string {
+  let out = text;
+  for (const fence of ["```", "~~~"] as const) {
+    while (true) {
+      const start = out.indexOf(fence);
+      if (start < 0) break;
+      const end = out.indexOf(fence, start + 3);
+      out = end < 0 ? `${out.slice(0, start)} ` : `${out.slice(0, start)} ${out.slice(end + 3)}`;
+    }
+  }
+  const lines = out.split("\n").map((line) => (line.trimStart().startsWith(">") ? " " : line));
+  out = lines.join("\n");
+  const pairs: readonly (readonly [string, string])[] = [
+    ['"', '"'], ["'", "'"], ["“", "”"], ["‘", "’"], ["「", "」"], ["`", "`"],
+  ];
+  let clean = "";
+  let i = 0;
+  while (i < out.length) {
+    const pair = pairs.find(([open]) => out[i] === open);
+    if (pair) {
+      const close = out.indexOf(pair[1], i + 1);
+      const nl = out.indexOf("\n", i + 1);
+      const allowNewline = pair[0] === "“" || pair[0] === "‘" || pair[0] === "「";
+      if (close > i && (allowNewline || nl < 0 || close < nl)) {
+        clean += " ";
+        i = close + 1;
+        continue;
+      }
+    }
+    clean += out[i];
+    i += 1;
+  }
+  return clean;
+}
+
+function stripDimensionPairs(text: string): string {
+  let out = "";
+  let i = 0;
+  while (i < text.length) {
+    if (text[i]! >= "0" && text[i]! <= "9") {
+      let j = i;
+      while (j < text.length && text[j]! >= "0" && text[j]! <= "9") j += 1;
+      let k = j;
+      while (k < text.length && text[k] === " ") k += 1;
+      if (text[k] === "x" || text[k] === "X" || text[k] === "×") {
+        let m = k + 1;
+        while (m < text.length && text[m] === " ") m += 1;
+        let end = m;
+        while (end < text.length && text[end]! >= "0" && text[end]! <= "9") end += 1;
+        if (end > m) { out += " "; i = end; continue; }
+      }
+    }
+    out += text[i];
+    i += 1;
+  }
+  return out;
+}
+
+const CLAUSE_BREAK_CHARS = new Set([".", "!", "?", ";", "\n"]);
+const CLAUSE_BREAK_SUFFIXES = ["하고", "하며", "있고", "이고", "지만", "두고", "두며", "한 채", "한 뒤"] as const;
+const PLACEMENT_ACTION_HEADS = ["배치", "추가", "생성", "설치"] as const;
+const PLACEMENT_ACTION_TAILS = ["해", "하", "할", "부탁"] as const;
+const PLACEMENT_DIRECT_KO = ["만들어", "만들자", "만들고", "지어", "심어", "놓아", "놔"] as const;
+const PLACEMENT_DIRECT_EN = ["add", "place", "build", "create", "plant"] as const;
+const PRESERVE_KO = ["보존", "유지", "그대로", "소비", "소모", "사용", "차감", "인벤토리", "소지", "보유"] as const;
+const PRESERVE_EN = ["inventory", "consume", "keep", "preserve"] as const;
+const COUNT_UNITS = ["개체", "그루", "송이", "마리", "채", "명", "곳", "개", "대"] as const;
+
+function splitRequestClauses(text: string): string[] {
+  const out: string[] = [];
+  let cur = "";
+  for (let i = 0; i < text.length; i += 1) {
+    const ch = text[i]!;
+    if (CLAUSE_BREAK_CHARS.has(ch)) {
+      if (cur.trim()) out.push(cur);
+      cur = "";
+      continue;
+    }
+    cur += ch;
+    if ((ch === " " || ch === "\t") && CLAUSE_BREAK_SUFFIXES.some((s) => cur.trimEnd().endsWith(s))) {
+      out.push(cur.trimEnd());
+      cur = "";
+    }
+  }
+  if (cur.trim()) out.push(cur);
+  return out;
+}
+
+function clauseIsPlacement(clause: string): boolean {
+  const low = clause.toLowerCase();
+  let hasAction = hasAsciiWord(low, PLACEMENT_DIRECT_EN) || PLACEMENT_DIRECT_KO.some((k) => clause.includes(k));
+  if (!hasAction) {
+    for (const head of PLACEMENT_ACTION_HEADS) {
+      let from = 0;
+      while (from <= clause.length - head.length) {
+        const at = clause.indexOf(head, from);
+        if (at < 0) break;
+        const rest = clause.slice(at + head.length).trimStart();
+        if (rest.length === 0 || PLACEMENT_ACTION_TAILS.some((t) => rest.startsWith(t))) { hasAction = true; break; }
+        from = at + 1;
+      }
+      if (hasAction) break;
+    }
+  }
+  if (!hasAction) return false;
+  if (PRESERVE_KO.some((k) => clause.includes(k)) || hasAsciiWord(low, PRESERVE_EN)) return false;
+  return true;
+}
+
+function extractUnitCounts(clause: string): number[] {
+  const counts: number[] = [];
+  let i = 0;
+  while (i < clause.length) {
+    if (clause[i]! >= "0" && clause[i]! <= "9") {
+      let j = i;
+      while (j < clause.length && clause[j]! >= "0" && clause[j]! <= "9") j += 1;
+      const digits = clause.slice(i, j);
+      if (digits.length >= 1 && digits.length <= 3) {
+        let k = j;
+        while (k < clause.length && (clause[k] === " " || clause[k] === "\t")) k += 1;
+        const unit = COUNT_UNITS.find((u) => clause.startsWith(u, k));
+        if (unit) {
+          const val = Number.parseInt(digits, 10);
+          if (Number.isInteger(val) && val > 0) counts.push(val);
+          i = k + unit.length;
+          continue;
+        }
+      }
+      i = j;
+      continue;
+    }
+    i += 1;
+  }
+  return counts;
+}
+
 function requestedPlacementCount(text: string): number | null {
-  // This fallback is a placement lint, not arithmetic over every counter in a
-  // correction. Quoted output is evidence, and preservation/consumption clauses
-  // cannot borrow a later addition's verb. Keep coordinated objects together.
-  const request = text
-    .replace(/```[\s\S]*?```|~~~[\s\S]*?~~~/g, " ")
-    .replace(/^\s*>.*$/gm, " ")
-    .replace(/"[^"\n]*"|'[^'\n]*'|“[^”]*”|‘[^’]*’|「[^」]*」|`[^`\n]*`/g, " ")
-    .replace(/\d+\s*(?:x|×)\s*\d+/gi, " ");
-  const clauses = request.split(/[.!?;\n]|(?<=하고|하며|있고|이고|지만|두고|두며|한 채|한 뒤)\s+/u);
-  const placements = clauses.filter((clause) => {
-    if (!/(?:배치|추가|생성|설치)(?:\s*(?:해|하|할|부탁)|\s*$)|만들(?:어|자|고)|지어|심어|놓아|놔|\b(add|place|build|create|plant)\b/i.test(clause)) return false;
-    return !/(보존|유지|그대로|소비|소모|사용|차감|인벤토리|소지|보유)|\b(inventory|consume|keep|preserve)\b/i.test(clause);
-  });
-  const matches = placements.flatMap((clause) => [...clause.matchAll(/(\d{1,3})\s*(개체|그루|송이|마리|채|명|곳|개|대)/g)]);
-  const counts = matches
-    .map((match) => Number.parseInt(match[1] ?? "", 10))
-    .filter((count) => Number.isInteger(count) && count > 0);
+  const request = stripDimensionPairs(stripFencesAndQuotes(text));
+  const placements = splitRequestClauses(request).filter(clauseIsPlacement);
+  const counts = placements.flatMap(extractUnitCounts);
   if (counts.length === 0) return null;
   return counts.reduce((total, count) => total + count, 0);
 }
@@ -459,14 +619,33 @@ function actualPlacementCountForCall(call: ProposalCompletenessCall): number {
   return 0;
 }
 
+const PROCEED_PHRASES = ["진행해", "진행하라고", "계속해", "계속 진행", "이어서 해", "이어 해", "그대로 해", "좋아 진행", "오케이 진행", "ok 진행", "정리하고 만들어"] as const;
+const PROMISE_ENDINGS = ["잠시만 기다려 주세요", "잠시만요", "다시 설계하겠습니다", "설계하겠습니다", "진행하겠습니다", "처리하겠습니다", "만들겠습니다", "하겠습니다", "하겠어요"] as const;
+
+function collapseSpaces(text: string): string {
+  let out = "";
+  let inSpace = true;
+  for (const ch of text) {
+    if (ch <= " " || ch === "\u00a0" || ch === "\u3000") {
+      if (!inSpace) { out += " "; inSpace = true; }
+    } else {
+      out += ch;
+      inSpace = false;
+    }
+  }
+  return out.endsWith(" ") ? out.slice(0, -1) : out;
+}
+
 function isProceedInstruction(text: string): boolean {
-  const normalized = text.normalize("NFKC").toLowerCase().replace(/\s+/g, " ").trim();
+  const normalized = collapseSpaces(text.normalize("NFKC").toLowerCase());
   if (!normalized) return false;
-  return /(?:진행해|진행하라고|계속해|계속 진행|이어(?:서)? 해|그대로 해|좋아 진행|오케이 진행|ok 진행|정리하고 만들어)/u.test(normalized);
+  return PROCEED_PHRASES.some((p) => normalized.includes(p));
 }
 
 function endsWithProgressPromise(text: string): boolean {
-  return /(?:잠시만\s*기다려\s*주세요|잠시만요|다시\s*설계하겠습니다|설계하겠습니다|진행하겠습니다|처리하겠습니다|만들겠습니다|하겠습니다|하겠어요)[.!?。…\s]*$/u.test(text.trim());
+  let s = collapseSpaces(text);
+  while (s.length > 0 && ".!?。… ".includes(s[s.length - 1]!)) s = s.slice(0, -1);
+  return PROMISE_ENDINGS.some((ending) => s.endsWith(ending));
 }
 
 /** 집 vs 실내 등 의도 확인 턴 — 체인지셋 0건 경고 면제. */

@@ -8,7 +8,7 @@ import { LAYOUT_FORMAT, LAYOUT_TAG, applyLayoutPatch, layoutGiven, layoutPatchIs
 import { layoutReviewRounds, REVIEWS_TAG } from "../../place/layoutReview";
 import { findPieces, gameInteriorTable, resolveInteriorSpec } from "../../place/interiorCatalog";
 import { HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, roomSpecOf } from "@/editor/handInterior/builder";
-import { JOSEON_TILESET_ID, wantsJoseonCanvas } from "../../place/builders/joseon";
+import { hasVillageCanvas, wantsOutdoorCanvas } from "../../place/builders/villageCanvas";
 import { villageCanvasCatalog } from "@/editor/tools/villageCanvas";
 import { builderFor } from "../../place/builders";
 import { PLACE_STYLE_IDS, unknownPlaceStyle } from "../../place/placeStyles";
@@ -51,7 +51,7 @@ import { assignStoreBgmToNewMaps, type AutoStoreBgmMapHint } from "../../place/a
 
 /** createV2Tools 에서 뗀 것 — buildWorldPlaces · buildWorld · makePlace · editPlace · reviewLayout · findPiecesVerb. (placeVerbs) */
 export function placeVerbs(c: VerbContext) {
-  const { env, session, task, run, localizeNewPlace, freshStart, lean, specShown, specGate, styleGate, outsideBuilt, noteLayoutPlace, finishPlace, finishContent, blueprintGate, interiorCardShown, showInteriorCard } = c;
+  const { env, session, task, run, localizeNewPlace, freshStart, lean, specShown, withSpecText, specGate, styleGate, outsideBuilt, noteLayoutPlace, finishPlace, finishContent, blueprintGate, interiorCardShown, showInteriorCard } = c;
   // 세계 짓기(world.ts): 청사진 장소 목록을 그 세계의 구성기로 한 번에 짓고 잇는다 — 모델은 장소 이름·종류만 정한다.
   // add 로 장소를 더할 수 있다(세는 맵이 모자랄 때). 종류를 못 읽으면 아직 덜 쓴 종류를 준다(막다른 길을 만들지 않는다).
   const buildWorldPlaces = async (toolCallId: string, verb: string, args: unknown, add: readonly { name?: unknown; kind?: unknown; from?: unknown; indoor?: boolean; danger?: boolean }[]): Promise<PiToolExecResult> => {
@@ -133,8 +133,8 @@ export function placeVerbs(c: VerbContext) {
   };
   const makePlace: PiToolShape = {
     name: "make_place", label: "장소 짓기", concurrency: "exclusive",
-    description: "Build a place from one spec. type world builds an overworld (ocean, continents, forests, mountains, town and dungeon entrances, world-map music, half walk speed) — use it for a world map. Other types: interior, village, dungeon, cave, street, house. Do not write cells, coordinates or tile numbers."
-      + (bboxPlacesOn() ? " Exception: for a dungeon floor (type dungeon) and a village on code terrain the first call returns a card asking for your exact cell layout (spec.dungeonLayout / spec.villageLayout) — then write it as the card says." : ""),
+    description: "Build a place from one spec. type world builds an overworld (ocean, continents, forests, mountains, town and dungeon entrances, world-map music, half walk speed) — use it for a world map. Other types: interior, village, dungeon, cave, street, house. For outdoor village/street maps on any themed or world chipset, author a bespoke layout in spec.villageCanvas (the first call returns the chipset's terrain & kit catalog if omitted). For hand-pixel interiors, pass spec.layout."
+      + (bboxPlacesOn() ? " For a dungeon floor (type dungeon) and a village on code terrain the first call returns a card asking for your exact cell layout (spec.dungeonLayout / spec.villageLayout) — then write it as the card says." : ""),
     parameters: { type: "object", properties: { spec: PLACE_SPEC_SCHEMA }, required: ["spec"] },
     async execute(id, params) {
       // 모델이 이 장소에 적은 종류는 어느 관문에서 돌려보내져도 남긴다 — 끝맺음 자동 짓기가 이름으로 추측하기 전에 읽는다(place/placeGuess.placeSpecFor).
@@ -159,27 +159,28 @@ export function placeVerbs(c: VerbContext) {
           }
         }
       }
-      // 구성기 세계의 게임이면 장소는 그 세계의 종류로 짓는다 — 다른 칩셋(버들항 마을·동굴)이 섞이지 않게 make_place 도 세계 짓기로 보낸다.
-      // 모델이 style:"world:<이 게임 세계>:<종류>" 로 부른 호출도 손 도트 실내 설계로 튕기지 않고 해당 종류로 바로 짓는다.
+      // 구성기 세계의 게임이면 실내·명시적 world:<세계>:<종류>는 그 세계의 종류로 짓는다 — 단, 모델이 spec.villageCanvas 를 직접 설계하거나
+      // 라이브 턴에서 야외(village·street) 직접 캔버스 설계를 요청한 경우는 고정 구성기 납치를 건너뛰고 탈빌더 캔버스 경로로 보낸다(Track C).
       {
         const asked = (params as { spec?: Partial<PlaceSpec> })?.spec;
         const world = worldOf(env.ctx.project);
         const styled = parseWorldStyle(asked?.style);
-        if (isComposedWorld(world) && asked?.name && (!styled || styled.world.id === world.id)) {
-          if (blueprintMapFor(env.ctx.project, asked.name) && !(env.ctx.project.gameBlueprint?.places ?? []).some((pl) => pl.name === asked.name)) return text({ ok: false, summary: `«${asked.name}» already stands and this world's maps are laid by composers in one pass — it is not rebuilt. Add another place with build_places{add:[{name, kind}]}.` });
+        const directOutdoorCanvas = hasVillageCanvas(asked) || (Boolean(env.contextEpoch) && Boolean(wantsOutdoorCanvas(asked, env.ctx.project, env.ctx.currentMapId)));
+        if (!directOutdoorCanvas && isComposedWorld(world) && asked?.name && (!styled || styled.world.id === world.id)) {
+          if (blueprintMapFor(env.ctx.project, asked.name) && !(env.ctx.project.gameBlueprint?.places ?? []).some((pl) => pl.name === asked.name)) return text({ ok: false, summary: `«${asked.name}» already stands and this world's maps are laid by composers in one pass — it is not rebuilt. Add another place with build_places{add:[{name, kind}]} or author a new outdoor place directly with make_place + spec.villageCanvas.` });
           const indoor = styled ? !!styled.kind.indoor : asked.type === "interior" || asked.type === "house";
           const danger = styled ? !!styled.kind.danger : asked.type === "dungeon" || asked.type === "cave";
           return buildWorldPlaces(id, "make_place", params, [{ name: asked.name, ...(styled ? { kind: styled.kind.id } : {}), indoor, danger }]);
         }
       }
-      // 청사진 없이도: 손댄 맵이 구성기 세계의 칩셋이면(낱말 없는 마을이 칩셋 풀에서 그 세계로 지어졌다) 뒤이은 새 장소는 그 세계의 종류로 짓는다.
-      // 손 도트 실내·버들항 숲길은 다른 칩셋 계열이라 도구 실행기가 거절한다(2026-11-11 map-vqa 깔기 village-chief-house: 풀 마을 뒤 «촌장 집» 실내가 끝내 서지 못했다).
+      // 청사진 없이도: 손댄 맵이 구성기 세계의 칩셋이면 뒤이은 새 장소(실내·세계 종류)는 그 세계의 종류로 짓는다.
+      // 단, 모델이 spec.villageCanvas 로 직접 설계하거나 라이브 턴에서 야외 캔버스 대상이면 구성기 납치를 건너뛴다.
       {
         const asked = (params as { spec?: Partial<PlaceSpec> })?.spec;
         // 그 세계의 실내 종류를 화풍으로 적어 온 호출(world:<세계>:<방>)도 여기서 짓는다 — 종전 길은 방을 짓기만 하고 집 문에 잇지 않았다.
         const styled = parseWorldStyle(asked?.style);
         const joseonOutdoor = asked?.style?.trim().toLowerCase() === "joseon" && (asked.type === "village" || asked.type === "street");
-        const skipWorldHijack = !!asked?.villageCanvas || joseonOutdoor;
+        const skipWorldHijack = hasVillageCanvas(asked) || joseonOutdoor || (Boolean(env.contextEpoch) && Boolean(wantsOutdoorCanvas(asked, env.ctx.project, env.ctx.currentMapId)));
         const lived = !skipWorldHijack && asked?.name && !env.ctx.project.gameBlueprint && !String(asked.style ?? "").startsWith("pool:") ? pickWorld(env.ctx.project, undefined, "") : undefined;
         const world = !styled || (styled.kind.indoor && styled.world === lived) ? lived : undefined;
         // 그 세계의 종류로 이미 선 장소에 손 도트 칸 배치나 다른 종류가 또 오면 다시 짓지 않는다(계열 거절 · 한 번에 짓는 맵) — 선 맵을 돌려주고 쓰지 않았다고 알린다.
@@ -317,6 +318,26 @@ export function placeVerbs(c: VerbContext) {
         return text({ ok: false, notFailure: true, ...(cardShown ? {} : { catalog: (ownTable ? showInteriorCard(table) : undefined) ?? interiorCatalogCard(env.ctx.project, env.ctx.currentMapId, String(task ?? ""), String(env.request.projectKey ?? "")) }), summary: `Not built yet (not a failure) — automatic room-template copying is disabled; you design "${spec.name}" cell by cell with spec.layout.${bounces > 1 ? ` Reminder ${bounces}: hand-pixel interiors always require spec.layout (zones, design, preset, and auto-templates are disabled).` : ""} Call make_place again with spec.layout: ${LAYOUT_FORMAT}. Ids are in the [Interior catalog] card (or call find_pieces); the grid rules are in the interior card. One place is one map with the rooms it needs (an inn: hall, kitchen, stairs, guest rooms; a jail: guard room, corridor, cells). Code lays your layout exactly and checks it.`,
           });
       }
+      // 전 야외 칩셋 탈빌더 캔버스(Track C): 정적 스냅샷·단일 스켈레톤 구성기 대신 모델이 spec.villageCanvas 로 직접 설계하게 한다.
+      // 전용 레거시 빌더가 없는 야외 세계 화풍(snow_north·desert_east·farm_valley 등)은 항상 카탈로그를 주고,
+      // 레거시 프리셋 빌더가 있는 화풍(joseon·steampunk·cyberpunk·wizarding·jp-modern·kr-modern)은 라이브 턴(contextEpoch)에서
+      // preset 을 명시하지 않았을 때 1회 카탈로그를 돌려준다.
+      {
+        const canvasTid = wantsOutdoorCanvas(spec, run.ctx.project, env.ctx.currentMapId);
+        const noLegacyBuilder = !builderFor(spec);
+        const bounceKey = `outdoor-canvas:${canvasTid}:${spec.name}`;
+        if (canvasTid && !(spec.mapId && session.places.has(spec.mapId)) && (noLegacyBuilder || (env.contextEpoch && !layoutSession(session).cards.has(bounceKey)))) {
+          layoutSession(session).cards.add(bounceKey);
+          const ts = run.ctx.project.tilesets[canvasTid];
+          const catalog = ts ? villageCanvasCatalog(ts) : "";
+          const head = {
+            ok: false,
+            notFailure: true,
+            summary: `Not built yet (not a failure) — author "${spec.name}" yourself cell by cell in spec.villageCanvas on chipset "${canvasTid}" instead of copying a static single-skeleton composer layout. Call make_place again with style:${JSON.stringify(spec.style ?? canvasTid)} and spec.villageCanvas (tilesetId:"${canvasTid}", width, height, baseMaterial?, surfaces[{material, rects?, ellipses?, paths?}], wallRings?, bridges?, buildings[], stamps[]). Vary road topology, terrain mix, plazas and building clusters so this map is genuinely unique.${noLegacyBuilder ? "" : " Pass spec.preset ONLY if the user explicitly asked for a built-in static reference map."}`,
+          };
+          return catalog ? withSpecText(head, catalog) : text(head);
+        }
+      }
       const builder = builderFor(spec);
       if (!builder) {
         session.missingArt.add(`${spec.name}(${spec.type}${spec.style ? `·${spec.style}` : ""}) — 이 종류를 짓는 빌더가 없다`);
@@ -417,19 +438,6 @@ export function placeVerbs(c: VerbContext) {
           }
           if (kept) spec = { ...spec, hints: { ...(spec.hints ?? {}), terrainSeed: kept.terrainSeed, width: kept.width, height: kept.height } };
         }
-      }
-      // 조선 야외 마을·거리(2026-12-01 탈빌더 캔버스): 정적 스냅샷 복붙 대신 모델이 spec.villageCanvas 로 직접 짓는다.
-      // styleGate 가 아직 카탈로그를 주지 않았고(예: 이미 joseon_baram 맵 위), preset 도 명시하지 않았으면 한 번 카탈로그와 함께 돌려보낸다.
-      if (builder.id === "joseon" && wantsJoseonCanvas(spec) && env.contextEpoch && !(spec.mapId && session.places.has(spec.mapId)) && !layoutSession(session).cards.has(`joseon-canvas:${spec.name}`)) {
-        layoutSession(session).cards.add(`joseon-canvas:${spec.name}`);
-        const ts = run.ctx.project.tilesets[JOSEON_TILESET_ID];
-        const catalog = ts ? villageCanvasCatalog(ts) : "";
-        return text({
-          ok: false,
-          notFailure: true,
-          summary: `Not built yet (not a failure) — author "${spec.name}" yourself cell by cell in spec.villageCanvas instead of copying a static Joseon snapshot. Call make_place again with style:"joseon" and spec.villageCanvas (width, height, baseMaterial?, surfaces[{material, rects?, ellipses?, paths?}], wallRings?, bridges?, buildings[], stamps[]). Use preset:"gungnae" | "gungnae-full" | "village" | "field" ONLY if the user explicitly asked for a built-in reference map.`,
-          ...(catalog ? { catalog } : {}),
-        });
       }
       const designed = (hasLayout(spec) || spec.type === "interior") ? { spec, notes: [] as string[] } : await designMissingRooms(env, spec, "make_place 설계 빈 방");
       if (doorNote) keptNote = [keptNote, doorNote].filter(Boolean).join(" ");

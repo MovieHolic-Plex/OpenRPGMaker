@@ -1,17 +1,14 @@
 import { GOAL_CAMPAIGN_MARKER } from "./goalCommand";
+import { declaredTurn } from "../v2/request/declaration";
 
 /**
  * composePiTask 가 사용자 글과 의도 메모(모험 지침·참조 작품·시공 노트…) 사이에 끼우는 경계선.
- * 메모는 사용자 글이 아니다 — 거기 적힌 「몬스터」「포켓몬풍」「트레이너」「수집」 같은 낱말을 몬스터 신호로 읽으면
- * 「FF6 같은 게임… 동료들을 다시 모으는 이야기」가 포켓몬형 캠페인(build_monster_game)으로 납치된다(jrpg-loop-1 ff1: 완료 검사가 센터·도감을 요구).
+ * 메모는 사용자 글이 아니다 — 경계선 뒤의 지침 텍스트는 사용자 의도 판정에서 제외한다.
  */
 export const INTENT_NOTE_BOUNDARY = "\n\n[의도 메모 — 아래는 사용자 글이 아니라 시스템 지침]\n";
 
 /**
  * 사용자 글 뒤에 우리가 조립한 지시(체크리스트·전투 화면 안내·장르 요령…)를 경계선 너머로 붙인다.
- * 모델은 둘 다 읽고, 낱말 판정(세계·주제·범위·전투)은 withoutIntentNote 로 사용자 글만 읽는다.
- * 2026-11-23 assistant-prompt-review: 한 덩어리로 붙였더니 안내 글의 «SF» 가 판타지 모험을 우주 정거장으로,
- * «보스·퀘스트를 할당하지 마세요» 가 빵집 게임에 전투·보스·퀘스트 주제를 켰다.
  */
 export function withIntentNote(userText: string, note: string): string {
   const own = userText.trim(), memo = note.trim();
@@ -21,8 +18,7 @@ export function withIntentNote(userText: string, note: string): string {
 const GOAL_USER_HEAD = "\n\n사용자 목표:\n";
 
 /**
- * 사용자 글만 돌려준다 — 경계선 뒤 의도 메모를 빼고, /goal 이 앞에 씌운 장기 캠페인 계약(goalCampaignTask)도 뺀다.
- * 계약의 «적·장비·보스전»·«결전/결말 지역» 이 사용자 요청 주제로 읽히면 안 된다. 경계선이 없으면 그대로.
+ * 사용자 글만 돌려준다 — 경계선 뒤 의도 메모와 /goal 캠페인 계약을 뺀다.
  */
 export function withoutIntentNote(task: string): string {
   let own = task;
@@ -46,7 +42,6 @@ export function auditedUserText(text: string): string {
 
 /**
  * 사용자 글과 우리가 붙인 지침(/goal 캠페인 계약·경계선 뒤 의도 메모)을 나눈다.
- * 기록·앞선 요청·팀장 «사용자 지시»에는 own 만 싣는다(assistant-prompt-review F3).
  */
 export function splitIntentNote(task: string): { readonly own: string; readonly notes: string } {
   const own = withoutIntentNote(task);
@@ -60,167 +55,134 @@ export function splitIntentNote(task: string): { readonly own: string; readonly 
   return { own, notes: [head.trim(), note.trim()].filter(Boolean).join("\n\n") };
 }
 
-/**
- * 「게임 한 편」을 가리키는 말. 게임·캠페인뿐 아니라 「RPG」「포켓몬 라이크」처럼 장르 이름으로 부르는 경우를 포함한다(2026-10-16 깊이 감사 ②③: 「…몬스터 수집 RPG」·「…포켓몬 라이크」가 null 로 샜다).
- * 「로그라이크」「소울라이크」의 라이크는 장르 접미가 아니라 다른 장르 이름이므로 뺀다. 이 낱말만으로는 몬스터 요청이 되지 않는다 — 호출부가 몬스터·포켓몬 신호를 따로 요구한다.
- */
-const WHOLE_GAME_RE = /게임|캠페인|\bgame\b|\bcampaign\b|장르 프리셋:|\brpgs?\b|라이크|클론|\bclone\b|(?:pok[eé]mon|monster|creature)[\s-]*like\b/iu;
-const ACTION_RE = /만들|제작|생성|개선|보수|고쳐|손봐|바꿔|바꾸|create|build|make|repair|improve|convert|update/iu;
-const QUESTION_RE = /어떻게|무엇|뭐야|알려|설명|추천|가능해|할 수 있|\bhow\b|\bexplain\b|\brecommend|\bcan (?:i|we)\b|(?:만들|제작|생성).{0,8}(?:수 있|가능)/iu;
-function mentionsWholeGame(task: string): boolean {
-  return WHOLE_GAME_RE.test(task.replace(/로그라이크|소울라이크|roguelike|soulslike/giu, ''));
+const MONSTER_HEADER_PREFIXES = ["장르 프리셋:", "선택한 시작 장르:"] as const;
+const MONSTER_HEADER_TOKENS = ["monster-collect", "monster_collect", "몬스터 수집", "포켓몬", "pokemon"] as const;
+const MONSTER_EXPLICIT_TOOLS = [
+  "build_monster_game",
+  "build_monster_tournament",
+  "build_monster_expedition",
+  "configure_monster_system",
+  "configure_monster_campaign",
+  "configure_monster_style",
+  "define_monster_species",
+  "define_monster_families",
+  "place_monster_center",
+  "place_trainer",
+  "place_badge_gate",
+  "give_starter_monsters",
+] as const;
+
+function hasCanonicalMonsterHeader(text: string): boolean {
+  for (const rawLine of text.split("\n")) {
+    let line = rawLine.trim();
+    if (line.startsWith("/goal ")) line = line.slice("/goal ".length).trimStart();
+    const prefix = MONSTER_HEADER_PREFIXES.find((p) => line.startsWith(p));
+    if (!prefix) continue;
+    const rest = line.slice(prefix.length).trim().toLowerCase();
+    if (MONSTER_HEADER_TOKENS.some((tok) => rest.includes(tok))) return true;
+  }
+  return false;
 }
 
-/** Shared by the browser intent route and the actual worker, before model prose. blank = 비어 있는 새 프로젝트(동사 없는 소개 문장도 요청으로 받는다). */
-function requestsNamedMonsterCampaign(task: string, blank = false): boolean {
-  const reference = /포켓몬(?:스터)?|pok[eé]mon|pocket\s*monsters?|포켓\s*몬스터|에메랄드|\bemerald\b|장르 프리셋:.*몬스터/iu.test(task);
-  const wholeGame = mentionsWholeGame(task);
-  const action = ACTION_RE.test(task) || blank;
-  const question = QUESTION_RE.test(task);
-  const excluded = /포켓몬(?:스터)?\s*(?:말고|없이)|(?:without|not)\s+pok[eé]mon/iu.test(task);
-  const otherReference=/포켓몬(?:스터)?\s*(?:레드|블루|옐로|골드|실버|크리스탈|루비|사파이어|다이아|펄|플래티넘|블랙|화이트|소드|실드|레전드)|pok[eé]mon\s+(?:red|blue|yellow|gold|silver|crystal|ruby|sapphire|diamond|pearl|platinum|black|white|sword|shield|legends)|에메랄드\s*(?:말고|제외)|(?:without|not)\s+emerald/iu.test(task);
-  return reference && wholeGame && action && !question && !excluded && !otherReference;
+function hasExplicitMonsterTool(text: string): boolean {
+  return MONSTER_EXPLICIT_TOOLS.some((tool) => text.includes(tool));
 }
 
-
-// ── 포켓몬 낱말 없이 말한 몬스터 수집·대회형 요청 (2026-10-14 자유도 감사 #3·#5) ─────────────────────────────
-// 감사 때 「화산 섬 몬스터 수집 게임」「대회형 · 포획 없음」은 포켓몬이라는 낱말이 없어 전용 제작 경로를 못 타고 자유 경로로 빠졌고,
-// 자유 경로는 칩셋이 버들항·사막·숲 섞임이었다. 몬스터를 모으거나 몬스터끼리 싸우는 게임이라는 말이 분명하면 같은 제작 경로(몬스터 칩셋·gen1 룰)로 보낸다.
-// 낱말 하나가 아니라 의도 신호로 판정한다 — 「몬스터」만으로는 일반 RPG 의 적도 되므로, 몬스터를 모으고·키우고·겨루는 제도(포획·도감·체육관·진화·조련사)가 한 가지 이상 함께 있어야 한다.
-// 포켓몬 낱말은 그 자체로 충분한 신호다. 헌터·서바이벌·호러·액션 같은 다른 장르의 몬스터는 건드리지 않는다.
-// 괴물·야생 동물도 「몬스터」의 다른 이름이다(2026-10-16 3차 적대 감사: 「괴물 키우고 배틀하는 게임」「야생 동물 잡아서 싸우는 RPG」). 호러·서바이벌·사냥은 FREE_NOT_COLLECT 가 먼저 걸러 낸다.
-const MONSTER_SUBJECT = /몬스터|monster|조련사|테이머|\btamer|크리처|\bcreature|괴물|야생\s*(?:의\s*)?(?:동물|생물|짐승)|wild\s+(?:animals?|creatures?|beasts?)/iu;
-const MONSTER_SYSTEM_SIGNALS: readonly RegExp[] = [
-  /포획|잡아\s*(?:서|모|보)|잡을\s*수|수집|모으|\bcapture|\bcollect/iu,
-  /도감|\bpok[eé]dex|\bdex\b/iu,
-  /체육관|관장|\bgyms?\b|배지/iu,
-  /진화|\bevolv/iu,
-  /트레이너|조련|테이머|\btrainer|\btamer/iu,
-  /종\s*(?:을|를)?\s*(?:정의|추가|만들)|몬스터\s*종|\bspecies\b/iu,
-  /대전|배틀|대회|토너먼트|\bbattle\b|\btournament/iu,
-  // 리그 우승·챔피언 도전(「리그 우승 노리는 트레이너 이야기」). 스포츠 리그는 SPORT_LEAGUE 로 먼저 지운다.
-  /리그.{0,8}(?:우승|제패|챔피언|도전|정상)|챔피언\s*(?:리그|도전|자리|에\s*도전)|\bleague\b.{0,16}(?:champion|title|trophy)|champion\s*league/iu,
-  // 함께 다니며 모험하는 동료 몬스터(「몬스터와 함께 모험하는 RPG」) — 2026-10-16 잠금 누수 감사 #1.
-  /(?:몬스터|monsters?)\s*(?:와|과|랑|이랑|를|을)?\s*(?:함께|같이|동료|파트너|친구|컴패니언|companions?|partners?|friends?)|(?:함께|같이)\s*(?:모험|여행|성장)|(?:with|alongside)\s+(?:your\s+|a\s+|their\s+)?monsters?\b/iu,
-];
-const POKEMON_WORD = /포켓몬(?:스터)?|pok[eé]mon|pocket\s*monsters?|포켓\s*몬스터|에메랄드|\bemerald\b/iu;
-const FREE_NOT_COLLECT = /몬스터\s*헌터|monster\s*hunter|좀비|호러|공포|디펜스|서바이벌|액션\s*rpg|로그라이크|몬스터\s*(?:를|을)?\s*(?:쓰러|사냥|퇴치)/iu;
-
-// ── 낱말 사전(2026-10-16 잠금 누수 감사 #1: 몬스터 의도 문장 25개 중 10개가 키트·잠금을 못 켰다) ───────────────────────────────
-// 몬스터·포켓몬이라는 낱말 없이 이 장르를 가리키는 말. 항목 하나만 있어도 의도가 선다 — 다른 뜻으로도 쓰이는 낱말(체육관·트레이너·수집형)은 옆말 조건을 붙였다.
-// 문장 정규식 하나에 걸지 않고 사전으로 두므로 새 낱말은 이 표에 한 줄을 더하면 된다. 요청이 이 표를 못 타도 몬스터 전용 도구의 첫 성공이 같은 잠금을 건다(toolRunner → lockOnFirstMonsterTool).
-const SCHOOL_OR_FITNESS = /(?:학교|농구|배구|헬스|피트니스|운동|퍼스널|\bpt\b)\s*(?:체육관|트레이너)|(?:personal|fitness|school|gym)\s+trainers?|\b(?:school|basketball|fitness)\s+gym\b/iu;
-/** 스포츠 리그(축구·야구·e스포츠…) — 「리그 우승」 신호를 몬스터 의도로 읽지 않도록 먼저 지운다. */
-const SPORT_LEAGUE = /(?:축구|야구|농구|배구|하키|골프|테니스|e\s*스포츠|이스포츠|프로|풋살|리그\s*오브\s*레전드|롤)\s*(?:\S{0,4}\s*)?리그|(?:soccer|football|baseball|basketball|hockey|esports?|premier|nba|nfl)\s+(?:league)|league\s+of\s+legends/giu;
-const MONSTER_REFERENCE_TERMS: readonly RegExp[] = [
-  // 마을 사이를 오가며 동료를 모으는 구조(「마을 사이를 오가며 동료를 모으는 게임」) — 동료 모으기와 마을 오가기가 함께 있을 때만. 동료 모으기만으로는 일반 파티 RPG 다.
-  // ^ 로 묶는다 — 없으면 앞보기가 글자마다 처음부터 다시 훑어 긴 요청(그림 도안 묘사 8~15천 자)에서 수십 초·브라우저 「too much recursion」으로 턴이 죽었다(2026-11-05 imageplan-describe).
-  /^(?=[\s\S]*동료\s*(?:를|을|들을)?\s*(?:모으|모아|수집|영입))(?=[\s\S]*(?:마을|도시|\btowns?\b|\bvillages?\b)\S{0,4}\s*(?:사이|간|를\s*오가|을\s*오가|\s*오가|을\s*돌|를\s*돌|\s*between))/iu,
-  /디지몬|\bdigimon\b|digital\s*monsters?|다마고치|tamagotchi|테이머|\btamers?\b/iu,
-  // 체육관을 도는·관장·배지 — 학교 체육관이 아니라 체육관 순회 구조.
-  /체육관\s*(?:을|를)?\s*(?:도|돌|순회|순례|도전|깨|격파|정복|여행)|체육관.{0,8}(?:관장|배지)|(?:관장|배지).{0,8}체육관|\bgym\s*(?:leaders?|badges?|challenge|hopping)/iu,
-  // 몬스터를 모으는 수집형 — 카드·아이템·장비 수집형은 다른 장르다.
-  /(?<!(?:카드|아이템|장비|보물|유물|무기|재료|스킨)\s{0,2})(?:수집형|collection\s*rpg|collect-?a-?thon)/iu,
-  /펫\s*(?:을|를)?\s*(?:키우|육성|기르|모으|수집)|\bpets?\s*(?:raising|training|collect\w*)|\braise\s+(?:a\s+)?pets?\b|virtual\s*pets?/iu,
-];
-/** 트레이너가 사는 마을·길을 말하는 문장(「트레이너가 돌아다니는 마을」) — 트레이너만으로는 헬스 트레이너일 수 있어 마을·도로 같은 무대 낱말이 함께 있어야 한다. */
-const TRAINER_SETTING = /(?:트레이너|\btrainers?\b)[\s\S]{0,20}(?:마을|도시|도로|길|town|village|route|city)|(?:마을|도시|도로|길|town|village|route|city)[\s\S]{0,20}(?:트레이너|\btrainers?\b)/iu;
-/** 몬스터를 모으거나 겨루지 않고 돌보기만 하는 말(다마고치·펫 키우기) — 키트·잠금은 켜되 8체육관 전체 캠페인으로는 보내지 않는다. */
-const CARE_ONLY = /다마고치|tamagotchi|펫\s*(?:을|를)?\s*(?:키우|육성|기르)|\bpets?\s*(?:raising|training)|virtual\s*pets?/iu;
-const CAMPAIGN_WORDS = /체육관|배지|도감|포획|수집|\bgym|capture|collect|pok[eé]dex/iu;
+function hasDeclaredMonsterTurn(rawTask: string): boolean {
+  const turn = declaredTurn(rawTask) ?? declaredTurn(withoutIntentNote(rawTask));
+  if (!turn) return false;
+  return turn.genre === "monster"
+    || turn.topics?.some((t) => t === "monsters" || t === "trainer") === true;
+}
 
 /**
- * 고전 JRPG 를 가리키는 말(FF·드퀘·크로노·용사·마왕·비공정·시간여행·세계 붕괴) — 몬스터 자산 역방향 잠금(2026-10-17)이 요청 턴 하나로 포켓몬 도구를 푸는 판정이라,
- * 「용사 파티가 배틀을 거쳐 동료를 모으는 FF풍 RPG」「동료를 모아 마을 사이를 오가며 마왕을 쓰러뜨리는 JRPG」 같은 문장이 몬스터 의도로 새면 안 된다(실측 2건).
- * 이 낱말이 있어도 몬스터·도감·포획·체육관·트레이너·조련·진화 같은 몬스터 수집 고유 낱말이 함께 있으면 의도로 본다 — 모호하면 허용한다.
+ * 몬스터 수집·육성·대전 의도가 있는가 — 자연어 정규식 추측을 제거하고,
+ * 구조화 선언(declare_turn.genre/topics) · 정본 장르 헤더 · 명시적 몬스터 도구 호출만 판정한다.
  */
-const CLASSIC_RPG_MARK = /jrpg|파이널\s*판타지|final\s*fantasy|\bff\s*\d+|\bff\s*(?:풍|처럼|같은|스타일|style)|드래곤\s*퀘스트|dragon\s*quest|크로노\s*(?:트리거|크로스)|chrono\s*(?:trigger|cross)|용사|마왕|비공정|시간\s*여행|세계(?:가|는)?\s*(?:한\s*번\s*)?(?:멸망|붕괴|무너)/iu;
-const MONSTER_COLLECT_OWN_WORDS = /몬스터|\bmonsters?\b|도감|pok[eé]dex|포획|\bcapture|체육관|\bgyms?\b|트레이너|\btrainers?\b|조련|테이머|\btamers?\b|크리처|\bcreatures?\b|디지몬|다마고치|괴물|야생|진화|\bevolv/iu;
-
-/** 몬스터 수집·육성·대전 의도가 있는가(요청 문장 기준). 포켓몬 낱말이 없어도 신호가 둘 이상 겹치면 참. */
 export function hasMonsterCollectIntent(rawTask: string): boolean {
+  if (hasDeclaredMonsterTurn(rawTask)) return true;
   const task = withoutIntentNote(rawTask);
-  if (FREE_NOT_COLLECT.test(task)) return false;
-  if (POKEMON_WORD.test(task)) return true;
-  const scrubbed = task.replace(SCHOOL_OR_FITNESS, " ").replace(SPORT_LEAGUE, " ");
-  if (CLASSIC_RPG_MARK.test(scrubbed) && !MONSTER_COLLECT_OWN_WORDS.test(scrubbed)) return false;
-  if (MONSTER_REFERENCE_TERMS.some(re => re.test(scrubbed)) || TRAINER_SETTING.test(scrubbed)) return true;
-  const signals = MONSTER_SYSTEM_SIGNALS.filter(re => re.test(scrubbed)).length;
-  return MONSTER_SUBJECT.test(scrubbed) ? signals >= 1 : signals >= 2;
+  return hasCanonicalMonsterHeader(task) || hasExplicitMonsterTool(task);
 }
-
-const NO_CAPTURE = /포획\s*(?:은|이|도|를)?\s*(?:없|안\s*(?:해|함|하|돼|되)|금지|하지\s*(?:않|말))|잡(?:지|을\s*수)\s*(?:않|없)|no\s*capture|without\s*captur/iu;
-const TOURNAMENT = /대회|토너먼트|tournament|리그전|본선|결승|트레이너\s*대전|대전\s*중심/iu;
-
-const NO_GYM = /체육관\s*(?:은|이|도)?\s*(?:없|제외|빼|필요\s*없)|체육관\s*없이|\bno\s+gyms?\b|without\s+(?:any\s+)?gyms?/iu;
 
 export type MonsterGameRequestKind = 'campaign' | 'tournament' | 'expedition' | null;
 
 /**
- * 몬스터 게임 제작 요청의 종류. tournament = 포획 없는 대회형(build_monster_tournament), campaign = 수집·체육관 캠페인(build_monster_game).
- * blank = 비어 있는 새 프로젝트 — 「…게임이야」처럼 동사 없이 설명만 하는 새 게임 소개를 요청으로 받아들이는 근거(저작된 게임에는 쓰지 않는다).
+ * 몬스터 게임 제작 요청의 종류 — 구조화 선언·정본 헤더·명시적 빌드 도구 이름만 읽는다.
  */
-export function classifyMonsterGameRequest(rawTask: string, blank = false): MonsterGameRequestKind {
+export function classifyMonsterGameRequest(rawTask: string, _blank = false): MonsterGameRequestKind {
   const task = withoutIntentNote(rawTask);
-  if (QUESTION_RE.test(task)) return null;
-  const wholeGame = mentionsWholeGame(task);
-  const action = ACTION_RE.test(task);
-  const monsterish = hasMonsterCollectIntent(task);
-  const pokemonish = POKEMON_WORD.test(task);
-  if (!wholeGame || !(action || blank)) return pokemonish && requestsNamedMonsterCampaign(task, blank) && !TOURNAMENT.test(task) && !NO_CAPTURE.test(task) ? 'campaign' : null;
-  if (!monsterish && !pokemonish) return null;
-  // 돌보기만 하는 말(다마고치·펫 키우기)은 키트·잠금(hasMonsterCollectIntent)만 켠다 — 체육관·도감·포획 말이 없으면 8체육관 캠페인은 짓지 않는다.
-  if (CARE_ONLY.test(task) && !pokemonish && !CAMPAIGN_WORDS.test(task)) return null;
-  if (TOURNAMENT.test(task) || NO_CAPTURE.test(task)) return 'tournament';
-  if (NO_GYM.test(task)) return 'expedition';
-  if (pokemonish) return requestsNamedMonsterCampaign(task, blank) ? 'campaign' : null;
-  return 'campaign';
+  if (task.includes("build_monster_tournament")) return 'tournament';
+  if (task.includes("build_monster_expedition")) return 'expedition';
+  if (task.includes("build_monster_game")) return 'campaign';
+  const turn = declaredTurn(rawTask) ?? declaredTurn(task);
+  if (turn?.genre === "monster" && turn.scope === "wholeGame") return 'campaign';
+  if (hasCanonicalMonsterHeader(task)) return 'campaign';
+  return null;
 }
 
-/** 포켓몬·에메랄드를 말한 전체 게임 제작(대회형·포획 없음 요청은 제외 — 그쪽은 build_monster_tournament). */
+/** 정본 몬스터 캠페인 제작 요청인가. */
 export function requestsEmeraldMonsterGame(rawTask: string): boolean {
-  const task = withoutIntentNote(rawTask);
-  return requestsNamedMonsterCampaign(task) && !TOURNAMENT.test(task) && !NO_CAPTURE.test(task);
+  return classifyMonsterGameRequest(rawTask) === 'campaign';
 }
 
-const KOREAN_COUNTS: Readonly<Record<string, number>> = { 한: 1, 하나: 1, 두: 2, 둘: 2, 세: 3, 셋: 3, 네: 4, 넷: 4, 다섯: 5, 여섯: 6, 일곱: 7, 여덟: 8 };
-const COUNT = String.raw`(\d{1,4}|한|하나|두|둘|세|셋|네|넷|다섯|여섯|일곱|여덟)`;
-const countOf = (raw: string | undefined): number | undefined => raw === undefined ? undefined : /^\d+$/u.test(raw) ? Number(raw) : KOREAN_COUNTS[raw];
-
-/** 요청에 적힌 캠페인 규모. 없으면 해당 키가 없다 — 없는 값을 지어내지 않는다(기본 캠페인은 그대로). */
+/** 요청에 적힌 캠페인 규모. 없으면 해당 키가 없다 — 없는 값을 지어내지 않는다. */
 export interface MonsterCampaignRequestScale {
-  /** 체육관(=배지) 수. 「체육관 없이」는 0. */
+  /** 체육관(=배지) 수. 0이면 체육관 없음. */
   readonly gymCount?: number;
   readonly speciesCount?: number;
   readonly mapCount?: number;
 }
 
-/** 사용자가 쓴 글만 본다 — 의도 메모·시스템 프롬프트(이 파일의 지침 문장)가 task 에 덧붙어 와도 거기 적힌 예시(「체육관 없이」「8개→5개」)를 요청으로 읽지 않는다. */
-function userText(task: string): string {
-  // 지침 문단(`[전체 몬스터 게임 제작]` … 다음 빈 줄까지)과 규모 한 줄을 통째로 뺀다 — 앞에 붙든 뒤에 붙든 사용자 글은 남는다.
-  return task.replace(/\[전체 몬스터 게임 제작\][\s\S]*?(?:\n\n|$)/u, "").replace(/\[요청에서 읽은 규모\][^\n]*/u, "");
+function stripSectionBlock(text: string, marker: string): string {
+  const start = text.indexOf(marker);
+  if (start < 0) return text;
+  const end = text.indexOf("\n\n", start);
+  return end < 0 ? text.slice(0, start) : `${text.slice(0, start)}${text.slice(end + 2)}`;
 }
 
+function stripLineStartingWith(text: string, marker: string): string {
+  const start = text.indexOf(marker);
+  if (start < 0) return text;
+  const end = text.indexOf("\n", start);
+  return end < 0 ? text.slice(0, start) : `${text.slice(0, start)}${text.slice(end)}`;
+}
+
+function userText(task: string): string {
+  const withoutBlock = stripSectionBlock(withoutIntentNote(task), "[전체 몬스터 게임 제작]");
+  return stripLineStartingWith(withoutBlock, "[요청에서 읽은 규모]");
+}
+
+function parseExplicitIntParam(text: string, key: string): number | undefined {
+  const low = text.toLowerCase();
+  const keyLow = key.toLowerCase();
+  let from = 0;
+  while (from < low.length) {
+    const at = low.indexOf(keyLow, from);
+    if (at < 0) return undefined;
+    let i = at + keyLow.length;
+    while (i < text.length && (text[i] === " " || text[i] === "\t" || text[i] === '"' || text[i] === "'")) i += 1;
+    if (text[i] !== ":" && text[i] !== "=") { from = at + 1; continue; }
+    i += 1;
+    while (i < text.length && (text[i] === " " || text[i] === "\t")) i += 1;
+    let j = i;
+    while (j < text.length && text[j]! >= "0" && text[j]! <= "9") j += 1;
+    if (j > i) return Number(text.slice(i, j));
+    from = at + 1;
+  }
+  return undefined;
+}
+
+/** 명시적 구조화 파라미터(gymCount/speciesCount/mapCount)만 읽는다 — 자연어 숫자 정규식 파싱을 제거했다. */
 export function parseMonsterCampaignScale(taskInput: string): MonsterCampaignRequestScale {
   const task = userText(taskInput);
   const out: { gymCount?: number; speciesCount?: number; mapCount?: number } = {};
-  const gym = String.raw`(?:체육관|도장|배지|관장)`;
-  const unit = String.raw`(?:개|곳|관|군데|명)`;
-  const particle = String.raw`[은는이가을를도만의]?`;
-  if (new RegExp(String.raw`${gym}${particle}\s*(?:전혀\s*)?(?:없이|없고|없는|없어|없다|없음|없으|빼고|제외|필요\s*없)`, "u").test(task)
-    || /체육관\s*(?:은|도)?\s*(?:안\s*(?:넣|만들|둬|두|나와)|생략)/u.test(task) || /(?:without|no)\s+gyms?\b/iu.test(task)) out.gymCount = 0;
-  // 「배지 8개를 5개로」「배지를 8개에서 5개로」「체육관을 5개로」 — 바꿀 값은 뒤쪽 수.
-  const change = new RegExp(String.raw`${gym}${particle}[^\d가-힣]{0,3}${COUNT}\s*${unit}?\s*(?:를|을|은|는)?\s*(?:에서|→|->|=>)?\s*${COUNT}\s*${unit}?\s*(?:로|으로|까지)`, "u").exec(task);
-  const single = new RegExp(String.raw`${gym}${particle}\s*(?:딱\s*)?${COUNT}\s*${unit}`, "u").exec(task)
-    ?? new RegExp(String.raw`${COUNT}\s*${unit}(?:의|짜리)?\s*${gym}`, "u").exec(task)
-    ?? /(\d{1,2})\s*gyms?\b/iu.exec(task) ?? /\bgyms?\s*[:=]?\s*(\d{1,2})\b/iu.exec(task) ?? /(\d{1,2})\s*badges?\b/iu.exec(task);
-  const gyms = change ? countOf(change[2]) : single ? countOf(single[1]) : undefined;
-  if (gyms !== undefined) out.gymCount = gyms;
-  const species = /(?:도감|몬스터|종)[^\d가-힣]{0,6}(\d{1,4})\s*(?:종|마리)/u.exec(task) ?? /(\d{1,4})\s*종(?:류)?(?:의|을|를|\s*(?:도감|몬스터))/u.exec(task) ?? /(\d{1,4})\s*species\b/iu.exec(task);
-  if (species) out.speciesCount = Number(species[1]);
-  const maps = /맵\s*(?:을|은|이)?\s*(\d{1,3})\s*(?:개|장)/u.exec(task) ?? /(\d{1,3})\s*(?:개|장)의\s*맵/u.exec(task);
-  if (maps) out.mapCount = Number(maps[1]);
-  if (out.gymCount !== undefined) out.gymCount = Math.max(0, Math.min(8, out.gymCount));
+  const gyms = parseExplicitIntParam(task, "gymCount");
+  if (gyms !== undefined) out.gymCount = Math.max(0, Math.min(8, gyms));
+  const species = parseExplicitIntParam(task, "speciesCount");
+  if (species !== undefined && species > 0) out.speciesCount = species;
+  const maps = parseExplicitIntParam(task, "mapCount");
+  if (maps !== undefined && maps > 0) out.mapCount = maps;
   return out;
 }
 
@@ -252,7 +214,6 @@ startTheme 는 시작 마을·1번길·전투 배경뿐 아니라 타이틀 키�
 벌레퇴치는 upsert_item 의 repelSteps(걸음 수)+occasion:'field'+scope:'none' (repelBelowLead:true 면 선두보다 약한 야생만 막는다), 탈출 로프는 escapeTo:'entrance'(던전·동굴 mapRole dungeon 에서만, 마지막 입구로 나간다)로 만들고 도구점 shop·상자로 구한다. 도망 뒤 무적 걸음은 configure_monster_system 의 escapeGraceSteps(기본 4, 0=끔). 낚싯대는 configure_fishing 의 몬스터 어획(speciesId)+upsert_tool_action {action:'fish', itemId} 로 이어 물가를 바라보고 조사하면 낚는다 — 기본 캠페인에는 낚시꾼 NPC·낚시 구역·낚싯대가 이미 있다.
 종 디자인 규칙(새 종·계통을 지을 때, 이름·설명·appearanceTags·그림 선택 모두): 종마다 **한 부위만 몸에 비해 과장한 시그니처**(꼬리 모양·침·갈기·귀·등껍질·뿔 등)를 정하고 설명 첫 문장에 적는다 — 「균형 잡힌 평범한 동물」은 종이 구별되지 않는다(외부 시험자 지적: 피카츄의 번개 꼬리처럼 어딘가 특출나야 한다). 1단계 종은 귀여운 비례(머리가 몸의 40~50%·큰 눈·짧고 통통한 몸), 진화할수록 시그니처가 커지거나 형태가 바뀌고 최종형은 위압감(이족·갈기·무기 같은 장식)을 준다. 검은 마스크 실루엣만 봐도 종이 구별되어야 하고, 한 종당 몸 색 3~4개 + 포인트 색 1개로 정한다. 눈은 64px 에서도 읽혀야 한다 — 앞모습 눈 둘(3/4 시점이면 가까운 눈이 더 큼), 눈동자 3×3 화소 이상(1~2단계는 더 크고 반짝이게) + 흰 하이라이트 필수(하이라이트 없는 어두운 구슬눈은 징그러워 안 된다), 밝은 얼굴 위에서 윤곽선과 떨어져 있고 털·잎·불꽃에 가려지지 않는다. 진화형도 눈을 가늘게 줄이지 않고 사나운 표정 대신 친근하고 용감한 얼굴로 둔다. 귀여움이 우선이다. 뒷모습에는 눈을 그리지 않는다. 원작 몬스터의 특징을 베끼지 않고, 그림은 이 설명에 맞는 외형을 고르거나 하네스(monster-collect-species)로 만든다.`;
 
-/** 포켓몬 낱말 없이 몬스터 수집·체육관 게임을 말했을 때 캠페인 프롬프트 뒤에 붙는다. */
 export const MONSTER_FREE_CAMPAIGN_NOTE = `
 [포켓몬 낱말 없는 몬스터 수집 요청]
 요청에 포켓몬이라는 말이 없어도 몬스터를 모으고 체육관에 도전하는 게임이면 위 제작 경로가 맞다 — 자유 경로로 맵·칩셋을 따로 모으면 버들항·사막·숲이 섞인다. 몬스터 칩셋·gen1 룰은 build_monster_game 이 한 번에 깐다. 요청이 정한 풍경(화산 섬→volcano)·체육관 수·고유명은 도구 인자로 넘긴다.
@@ -278,15 +239,12 @@ export const MONSTER_TOURNAMENT_PROMPT = `[포획 없는 대회형 몬스터 게
 review_monster_game 은 72맵·8체육관 캠페인 기준이라 이 게임에 맞지 않는다 — 쓰지 않는다. 마지막에 read_game_systems 와 review_game_systems, review_opening 을 실제로 실행하고 결과의 문제는 도구로 해결한다. 도감을 더 채우려면 define_monster_families, 이름을 바꾸려면 rename_monster_species.
 구조 검토는 플레이/저장 검증이 아니다. 실제 이동·첫 동료·연습·회전별 전투·회복·우승 엔딩·저장/Continue 와 정본 저장 재로드는 별도로 확인하고 미검증 범위를 보고한다.`;
 
-/** 포켓몬 낱말 없이 몬스터 수집 의도가 있는 작은 요청(마을·맵·종 하나)에 붙는다 — 전체 게임 제작 경로가 아닌 자유 경로. */
 export const MONSTER_FREE_KIT_NOTE = `[몬스터 수집 의도 — 몬스터 키트]
 이 프로젝트의 몬스터 수집 작업은 몬스터 칩셋 계열(oprn-monster·monster_overworld 등 몬스터 키트)을 기본으로 이어 간다. 사용자가 다른 화풍·시트를 직접 요청했으면 그대로 새 맵(create_map)을 만들어도 된다. 종을 정의하면 define_monster_species(한 종) 대신 계통이 여럿이면 define_monster_families 를 쓴다. 포획 없는 대전 중심이면 configure_monster_system(enabled:true, capture:false).`;
 
 /**
- * 이 사용자 요청 턴이 몬스터 수집(포켓몬식) 요청인가 — 몬스터 자산 역방향 잠금(genreLockMonsterAssets.ts)이 그 턴만 푸는 신호.
- * 키트·제작 경로 분류(hasMonsterCollectIntent · classifyMonsterGameRequest · requestsEmeraldMonsterGame)의 합집합이라 분류가 몬스터 경로로 보낸 요청은 첫 턴부터 도구가 풀린다.
- * 의도 메모는 사용자 글이 아니므로 각 판정이 withoutIntentNote 로 먼저 뺀다.
+ * 이 사용자 요청 턴이 몬스터 수집(포켓몬식) 요청인가 — 구조화 선언·정본 헤더·명시적 도구 이름만 판정한다.
  */
 export function isMonsterRequestTurn(rawTask: string): boolean {
-  return hasMonsterCollectIntent(rawTask) || classifyMonsterGameRequest(rawTask, true) !== null || requestsEmeraldMonsterGame(rawTask);
+  return hasMonsterCollectIntent(rawTask) || classifyMonsterGameRequest(rawTask, true) !== null;
 }

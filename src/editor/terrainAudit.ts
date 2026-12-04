@@ -2,6 +2,7 @@
 // 기존 맵의 "엉망인 지형" 결함을 좌표·영역·심각도·권장 복구 호출과 함께 결정론적으로 진단한다.
 // 순수 읽기 전용 모듈(브라우저·헤드리스·테스트 공용, store 의존 없음).
 
+import { supportsChipsetQuarterComposition } from "@/editor/chipsetComposition";
 import {
   activeFlatCliffSpec,
   buildWaterTileSet,
@@ -113,13 +114,20 @@ export function structureCellSet(map: GameMap): Set<number> {
   return cells;
 }
 
-export function isWaterCellAt(map: GameMap, waterSet: ReadonlySet<number>, index: number): boolean {
+export function isWaterCellAt(
+  map: GameMap,
+  waterSet: ReadonlySet<number>,
+  index: number,
+  tileset?: TilesetDef,
+): boolean {
   const l1 = layerTileAt(map, 1, index);
-  return waterSet.has(l1) || isLakeAutotileTile(l1);
+  if (waterSet.has(l1)) return true;
+  if (tileset && !supportsChipsetQuarterComposition(tileset)) return false;
+  return isLakeAutotileTile(l1, tileset);
 }
 
 export function isBridgeDeckTile(spec: FlatCliffSpec | null, tile: number): boolean {
-  if (!spec || tile < 0) return false;
+  if (!spec || !spec.hasDedicatedBridgeDeck || tile < 0) return false;
   return spec.bridgeDeck.includes(tile);
 }
 
@@ -132,6 +140,7 @@ export function findOrphanBridgeCells(
   waterSet: ReadonlySet<number>,
   area: TerrainPolishRect,
   structures: ReadonlySet<number>,
+  tileset?: TilesetDef,
 ): { x: number; y: number }[] {
   if (!spec || !spec.bridgeDeck.length) return [];
   const w = map.width;
@@ -139,7 +148,7 @@ export function findOrphanBridgeCells(
   const total = w * h;
   const isDryBridge = new Uint8Array(total);
   for (let i = 0; i < total; i += 1) {
-    if (structures.has(i) || isWaterCellAt(map, waterSet, i)) continue;
+    if (structures.has(i) || isWaterCellAt(map, waterSet, i, tileset)) continue;
     if (
       isBridgeDeckTile(spec, layerTileAt(map, 1, i)) ||
       isBridgeDeckTile(spec, layerTileAt(map, 3, i)) ||
@@ -166,7 +175,7 @@ export function findOrphanBridgeCells(
         const ny = cy + dy;
         if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
         const ni = ny * w + nx;
-        if (isWaterCellAt(map, waterSet, ni)) {
+        if (isWaterCellAt(map, waterSet, ni, tileset)) {
           touchesWater = true;
         } else if (isDryBridge[ni] && !seen[ni]) {
           seen[ni] = 1;
@@ -465,8 +474,26 @@ export function auditMapTerrain(
   const orphanTrees: { x: number; y: number }[] = [];
   const jaggedWater: { x: number; y: number }[] = [];
   const staleWaterDepth: { x: number; y: number }[] = [];
-  const orphanBridges = findOrphanBridgeCells(map, spec, waterSet, area, structures);
+  const orphanBridges = findOrphanBridgeCells(map, spec, waterSet, area, structures, tileset);
   const checkRtpTrees = Boolean(tileset && isCombinedTownCompatibleTileset(tileset));
+  // 다리·잔교·배처럼 물 위에 올려진 구조물(structurePlacements) 아래 칸은 물이 이어지는 것으로 본다(물가 톱니 오탐 방지).
+  const waterUnderStructures = new Set<number>();
+  const allowQuarterLake = !tileset || supportsChipsetQuarterComposition(tileset);
+  for (const pl of structurePlacementsOf(map)) {
+    const prevLower = pl.before?.lower;
+    if (!prevLower?.length) continue;
+    for (let dy = 0; dy < pl.h; dy += 1) {
+      for (let dx = 0; dx < pl.w; dx += 1) {
+        const gx = pl.x + dx;
+        const gy = pl.y + dy;
+        if (gx < 0 || gy < 0 || gx >= w || gy >= h) continue;
+        const prev = prevLower[dy * pl.w + dx];
+        if (prev !== undefined && (waterSet.has(prev) || (allowQuarterLake && isLakeAutotileTile(prev, tileset)))) {
+          waterUnderStructures.add(gy * w + gx);
+        }
+      }
+    }
+  }
 
   for (let y = area.y; y < area.y + area.h; y += 1) {
     for (let x = area.x; x < area.x + area.w; x += 1) {
@@ -476,7 +503,7 @@ export function auditMapTerrain(
       const l3 = layerTileAt(map, 3, i);
       const l4 = layerTileAt(map, 4, i);
       const hasUpper = l3 >= 0 || l4 >= 0;
-      const water = isWaterCellAt(map, waterSet, i);
+      const water = isWaterCellAt(map, waterSet, i, tileset);
       const bridgeOnUpper = isBridgeDeckTile(spec, l3) || isBridgeDeckTile(spec, l4);
 
       if (!water && !isBridgeDeckTile(spec, l1) && (map.terrainDesign?.waterDepth?.[i] ?? 0) > 0) {
@@ -497,7 +524,7 @@ export function auditMapTerrain(
             if (nx < 0 || ny < 0 || nx >= w || ny >= h) continue;
             inBoundsNbrs += 1;
             const ni = ny * w + nx;
-            if (isWaterCellAt(map, waterSet, ni) || isBridgeDeckTile(spec, layerTileAt(map, 1, ni))) {
+            if (isWaterCellAt(map, waterSet, ni, tileset) || isBridgeDeckTile(spec, layerTileAt(map, 1, ni)) || waterUnderStructures.has(ni)) {
               waterNbrs += 1;
             }
           }
@@ -506,8 +533,8 @@ export function auditMapTerrain(
           }
         }
       } else {
-        // 절벽 테두리/벽면 위에 얹힌 상층 기물/나무
-        if (hasUpper && spec && (spec.rimSet.has(l1) || spec.southUpperSet.has(l1) || spec.southLowerSet.has(l1))) {
+        // 절벽 테두리/벽면 위에 얹힌 상층 기물/나무 (전용 절벽 규격이 있는 칩셋에서만 검사)
+        if (hasUpper && spec && spec.hasDedicatedCliffSpec && (spec.rimSet.has(l1) || spec.southUpperSet.has(l1) || spec.southLowerSet.has(l1))) {
           cliffProps.push({ x, y });
         }
       }
@@ -625,7 +652,7 @@ export function auditMapTerrain(
           if (x < 0 || y < 0 || x >= w || y >= h) continue;
           const idx = y * w + x;
           lvls.add(legacy ? (map.relief?.levels[idx] ?? 0) : (flatLevels?.[idx] ?? 0));
-          if (spec && spec.borderAndStairSet.has(layerTileAt(map, 1, idx))) rimClip = true;
+          if (spec && spec.hasDedicatedCliffSpec && spec.borderAndStairSet.has(layerTileAt(map, 1, idx))) rimClip = true;
         }
       }
       let doorBlocked = false;

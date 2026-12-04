@@ -33,6 +33,7 @@ function conds(page: Obj): Obj[] {
   visit(page.conditions);
   return out;
 }
+const WALK_BRANCH_KEYS = new Set(["then", "else", "branch", "commands", "body", "loop", "beats"]);
 function walk(commands: unknown, visit: (cmd: Obj) => void): void {
   if (!Array.isArray(commands)) return;
   for (const raw of commands) {
@@ -40,7 +41,7 @@ function walk(commands: unknown, visit: (cmd: Obj) => void): void {
     if (!cmd) continue;
     visit(cmd);
     // 전투 victoryBranch·상점 transactionBranch 같은 「…Branch」 갈래도 걷는다(blueprint.ts walk 와 같은 규칙).
-    for (const [key, value] of Object.entries(cmd)) if (Array.isArray(value) && (/^(then|else|branch|commands|body|loop|beats)$/u.test(key) || /Branch$/u.test(key))) walk(value, visit);
+    for (const [key, value] of Object.entries(cmd)) if (Array.isArray(value) && (WALK_BRANCH_KEYS.has(key) || key.endsWith("Branch"))) walk(value, visit);
     if (Array.isArray(cmd.options)) for (const o of cmd.options) walk(obj(o)?.branch, visit);
     if (Array.isArray(cmd.branches)) for (const b of cmd.branches) walk(obj(b)?.commands, visit);
   }
@@ -180,7 +181,7 @@ export function selfRevealingLocks(project: Project, changedIds?: ReadonlySet<st
       const answers: string[] = [];
       let input = false;
       walk(page.commands, (cmd) => {
-        if (/^input/u.test(String(cmd.kind))) input = true;
+        if (String(cmd.kind).startsWith("input")) input = true;
         const c = obj(cmd.condition);
         if (cmd.kind === "fork" && c?.kind === "variable" && (c.op === "==" || c.op === undefined) && c.value !== undefined && String(c.value).length >= 3) answers.push(String(c.value));
       });
@@ -305,7 +306,7 @@ export function weakPuzzleLocks(project: Project, changedIds?: ReadonlySet<strin
       let input = false;
       walk(page.commands, (cmd) => {
         if (found) return;
-        if (/^input/u.test(String(cmd.kind))) input = true;
+        if (String(cmd.kind).startsWith("input")) input = true;
         const c = obj(cmd.condition);
         if (input && cmd.kind === "fork" && c?.kind === "variable" && (c.op === "==" || c.op === undefined) && trivialCode(String(c.value ?? ""))) found = `번호 자물쇠 답 ${String(c.value)} 은 누구나 먼저 쳐 보는 번호다`;
         if (cmd.kind === "choices" && Array.isArray(cmd.options) && cmd.options.length >= 3) {
@@ -360,7 +361,7 @@ export function unreachableCriticalEvents(project: Project): string[] {
         walk(page.commands, (cmd) => {
           if (cmd.kind === "triggerEnding") why.push("엔딩");
           else if (cmd.kind === "changeItem" && Number(cmd.amount ?? cmd.value ?? 1) > 0) why.push("아이템");
-          else if (/^input/u.test(String(cmd.kind))) why.push("숫자 입력");
+          else if (String(cmd.kind).startsWith("input")) why.push("숫자 입력");
           else if (cmd.kind === "setSwitch" && cmd.value !== false && usedSwitches.has(String(cmd.switchId))) why.push("단서 스위치");
         });
       }

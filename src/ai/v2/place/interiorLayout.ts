@@ -268,8 +268,17 @@ export function rejectionText(name: string, check: LayoutCheck, _sent: unknown, 
   if (size(whole) <= LAYOUT_REJECTION_MAX) return whole.join("\n");
   // 상한을 넘으면 잘리지 않게 스스로 줄인다(틀이 자르면 문장 가운데서 끊긴다): 가까운 id 가 붙은 낱말은 그대로 두고,
   // 가까운 것이 없는 낱말은 개수와 앞 셋만, 경고는 빼고, 그래도 넘으면 뒤 문제는 개수로 알린다(고쳐 다시 보내면 그때 온다).
-  const NONE = /(o near id in this table \([^)]*\): )(.*)\.$/u;
-  const lines = all.map((e) => { const m = NONE.exec(e); if (!m) return e; const ids = m[2]!.split(/, (?=")/u); return ids.length <= 3 ? e : e.replace(NONE, `$1${ids.slice(0, 3).join(", ")} and ${ids.length - 3} more.`); });
+  const NONE_MARK = "o near id in this table (";
+  const lines = all.map((e) => {
+    const start = e.indexOf(NONE_MARK);
+    if (start < 0 || !e.endsWith(".")) return e;
+    const sep = e.indexOf("): ", start + NONE_MARK.length);
+    if (sep < 0) return e;
+    const prefix = e.slice(0, sep + 3);
+    const body = e.slice(sep + 3, -1);
+    const ids = body.split(', "').map((part, idx) => (idx === 0 ? part : `"${part}`));
+    return ids.length <= 3 ? e : `${prefix}${ids.slice(0, 3).join(", ")} and ${ids.length - 3} more.`;
+  });
   const out = [head]; let rest = 0;
   const TAIL = 110;
   for (const e of lines) { if (!rest && size(out) + e.length + 3 <= LAYOUT_REJECTION_MAX - TAIL) out.push(`- ${e}`); else rest += 1; }
@@ -278,12 +287,28 @@ export function rejectionText(name: string, check: LayoutCheck, _sent: unknown, 
 }
 /** 자리만 다른 같은 문제는 한 줄로(«… at (3,5)» 넷 → «… at (3,5) (9,5) … ×4»가 아니라 글귀 한 번 + 자리 목록). */
 function groupSame(list: readonly string[]): string[] {
-  const AT = / at \((\d+),(\d+)\)/u;
+  const isDigits = (s: string) => s.length > 0 && [...s].every((c) => c >= "0" && c <= "9");
+  const parseAt = (e: string): { key: string; coord: string } | undefined => {
+    let from = 0;
+    while (from < e.length) {
+      const at = e.indexOf(" at (", from);
+      if (at < 0) return undefined;
+      const close = e.indexOf(")", at + 5);
+      if (close < 0) return undefined;
+      const inner = e.slice(at + 5, close);
+      const comma = inner.indexOf(",");
+      if (comma > 0 && isDigits(inner.slice(0, comma)) && isDigits(inner.slice(comma + 1))) {
+        return { key: `${e.slice(0, at)} at @${e.slice(close + 1)}`, coord: `(${inner})` };
+      }
+      from = at + 5;
+    }
+    return undefined;
+  };
   const by = new Map<string, string[]>(); const order: string[] = [];
   for (const e of list) {
-    const m = AT.exec(e); const key = m ? e.replace(AT, " at @") : e;
+    const m = parseAt(e); const key = m ? m.key : e;
     if (!by.has(key)) { by.set(key, []); order.push(key); }
-    by.get(key)!.push(m ? `(${m[1]},${m[2]})` : "");
+    by.get(key)!.push(m ? m.coord : "");
   }
   return order.map((key) => { const at = by.get(key)!; return at.length === 1 ? key.replace(" at @", ` at ${at[0]}`) : at[0] ? key.replace(" at @", ` at ${at.slice(0, 8).join(" ")}${at.length > 8 ? " …" : ""}`) + ` ×${at.length}` : `${key} ×${at.length}`; });
 }

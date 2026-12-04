@@ -75,31 +75,30 @@ describe("variation decks — every place has a build path that exists in code",
 });
 
 describe("pickVariation", () => {
-  const recall = "회상 형 게임 만들어 줘";
+  const recall = "recall" as const;
 
   it("same seed → same result; another key or regeneration → another result", () => {
-    const a = pickVariation({ text: recall, key: keyOf(1), allowedWorlds: ALL_WORLDS });
-    expect(pickVariation({ text: recall, key: keyOf(1), allowedWorlds: ALL_WORLDS })).toEqual(a);
-    const others = Array.from({ length: 20 }, (_, i) => pickVariation({ text: recall, key: keyOf(i + 2), allowedWorlds: ALL_WORLDS })!.places.map((p) => p.id).join("|"));
+    const a = pickVariation({ deck: recall, key: keyOf(1), allowedWorlds: ALL_WORLDS });
+    expect(pickVariation({ deck: recall, key: keyOf(1), allowedWorlds: ALL_WORLDS })).toEqual(a);
+    const others = Array.from({ length: 20 }, (_, i) => pickVariation({ deck: recall, key: keyOf(i + 2), allowedWorlds: ALL_WORLDS })!.places.map((p) => p.id).join("|"));
     expect(new Set(others).size).toBeGreaterThan(10);
-    const regen = Array.from({ length: 10 }, (_, i) => pickVariation({ text: recall, key: keyOf(1), regen: i, allowedWorlds: ALL_WORLDS })!.places.map((p) => p.id).join("|"));
+    const regen = Array.from({ length: 10 }, (_, i) => pickVariation({ deck: recall, key: keyOf(1), regen: i, allowedWorlds: ALL_WORLDS })!.places.map((p) => p.id).join("|"));
     expect(new Set(regen).size).toBeGreaterThan(5);
   });
 
   it("an empty key draws nothing; a request without a genre deck draws nothing", () => {
-    expect(pickVariation({ text: recall, key: "  " })).toBeUndefined();
+    expect(pickVariation({ deck: recall, key: "  " })).toBeUndefined();
     expect(pickVariation({ text: "카페 경영 게임 만들어 줘", key: keyOf(1) })).toBeUndefined();
     expect(deckFor("카페 경영 게임 만들어 줘", true)?.id).toBe("adventure");
-    expect(deckFor("회상 추리 게임", true)?.id).toBe("recall");
-    // 장르 이름이 다른 덱의 낱말(단서)보다 먼저다 — 공포 요청이 추리 카드를 받던 것(2026-11-24 assistant-measure).
-    expect(deckFor("밤의 미술관에 갇힌 아이가 단서를 모아 빠져나가는 공포 게임을 만들어 줘.")?.id).toBe("horror");
-    expect(deckFor("가족의 비밀을 파헤치는 추리 게임")?.id).toBe("mystery");
+    expect(deckFor("선택한 시작 장르: 회상 스토리", true)?.id).toBe("recall");
+    expect(deckFor("선택한 시작 장르: 이브 같은 갤러리 호러")?.id).toBe("horror");
+    expect(deckFor("mystery")?.id).toBe("mystery");
   });
 
   it("the three places have distinct kinds, the first is never an indoor kind of a world, and a world first place pulls the others from the same world", () => {
     for (const d of DECKS) {
       for (let i = 0; i < 60; i++) {
-        const v = pickVariation({ text: d.id === "adventure" ? "판타지 모험 게임" : d.match.source.split("|")[0]!, key: keyOf(i), allowedWorlds: ALL_WORLDS, adventureOk: true });
+        const v = pickVariation({ deck: d.id, key: keyOf(i), allowedWorlds: ALL_WORLDS, adventureOk: true });
         if (!v) continue;
         expect(v.places.length).toBeGreaterThanOrEqual(1);
         expect(new Set(v.places.map((p) => p.kind)).size).toBe(v.places.length);
@@ -113,42 +112,39 @@ describe("pickVariation", () => {
 
   it("no allowed world → no world-bound place; a fixed world or a stated place theme → no place axis", () => {
     for (let i = 0; i < 40; i++) {
-      const v = pickVariation({ text: recall, key: keyOf(i) })!;
+      const v = pickVariation({ deck: recall, key: keyOf(i) })!;
       expect(v.world).toBeUndefined();
       expect(v.places.every((p) => p.build.via !== "world")).toBe(true);
     }
-    expect(pickVariation({ text: recall, key: keyOf(1), allowedWorlds: ALL_WORLDS, worldFixed: true })!.places).toEqual([]);
-    expect(pickVariation({ text: recall, key: keyOf(1), allowedWorlds: ALL_WORLDS, placeStated: true })!.places).toEqual([]);
-    expect(pickVariation({ text: recall, key: keyOf(1), allowedWorlds: ALL_WORLDS, worldFixed: true })!.skipped).toContain("places");
+    expect(pickVariation({ deck: recall, key: keyOf(1), allowedWorlds: ALL_WORLDS, worldFixed: true })!.places).toEqual([]);
+    expect(pickVariation({ deck: recall, key: keyOf(1), allowedWorlds: ALL_WORLDS, placeStated: true })!.places).toEqual([]);
+    expect(pickVariation({ deck: recall, key: keyOf(1), allowedWorlds: ALL_WORLDS, worldFixed: true })!.skipped).toContain("places");
   });
 
-  it("the user's words win: a named place stays first, a stated season/event/structure is not drawn", () => {
+  it("structured pins, confined mode, and skipped axes work deterministically without NL regexes", () => {
     for (let i = 0; i < 30; i++) {
-      const v = pickVariation({ text: "마을이 나오는 회상 게임 만들어 줘", key: keyOf(i), allowedWorlds: ALL_WORLDS })!;
+      const v = pickVariation({ deck: "recall", pinnedPlaces: ["home-village"], key: keyOf(i), allowedWorlds: ALL_WORLDS })!;
       expect(v.places[0]!.kind).toBe("village");
       expect(v.pinned.length).toBeGreaterThan(0);
     }
-    // «할머니 집» 처럼 사람이 이름 붙인 집도 카드 장소로 고정된다(전에는 부엌·주방 낱말만 걸려 카드가 사용자 장소와 어긋났다).
     for (let i = 0; i < 30; i++) {
-      const v = pickVariation({ text: "할머니 집에서 옛 추억을 되짚으며 대화하는 이야기 게임을 만들어 줘.", key: keyOf(i), allowedWorlds: ALL_WORLDS })!;
+      const v = pickVariation({ deck: "recall", pinnedPlaces: ["grandma-kitchen"], key: keyOf(i), allowedWorlds: ALL_WORLDS })!;
       expect(v.pinned).toContain("할머니 집 부엌");
       expect(v.places[0]!.ko).toBe("할머니 집 부엌");
     }
-    // 공포 덱도 사용자가 말한 «미술관» 을 첫 장소로 고정한다(전에는 후보가 없어 카드 장소 셋이 사용자 말과 어긋났다).
     for (let i = 0; i < 30; i++) {
-      const v = pickVariation({ text: "밤의 미술관에 갇힌 아이가 단서를 모아 빠져나가는 공포 게임을 만들어 줘.", key: keyOf(i), allowedWorlds: ALL_WORLDS })!;
+      const v = pickVariation({ deck: "horror", pinnedPlaces: ["night-museum"], confined: true, key: keyOf(i), allowedWorlds: ALL_WORLDS })!;
       expect(v.deck).toBe("horror");
       expect(v.places[0]!.ko).toBe("미술관");
-      // 갇힌 이야기다 — 나머지 장소는 그 건물 안의 방이다(밖 마을·신전을 받은 모델은 미술관 한 맵만 지었다).
       expect(v.places.length).toBe(3);
       for (const p of v.places.slice(1)) expect(p.build.via).toBe("interior");
     }
-    const season = pickVariation({ text: "비 오는 날의 회상 게임", key: keyOf(3), allowedWorlds: ALL_WORLDS })!;
+    const season = pickVariation({ deck: "recall", skip: ["mood"], key: keyOf(3), allowedWorlds: ALL_WORLDS })!;
     expect(season.mood).toBeUndefined();
     expect(season.skipped).toContain("mood");
-    const event = pickVariation({ text: "유품 속 편지를 따라가는 회상 게임", key: keyOf(3), allowedWorlds: ALL_WORLDS })!;
+    const event = pickVariation({ deck: "recall", skip: ["event"], key: keyOf(3), allowedWorlds: ALL_WORLDS })!;
     expect(event.event).toBeUndefined();
-    const structure = pickVariation({ text: "갈림길 회상 게임", key: keyOf(3), allowedWorlds: ALL_WORLDS })!;
+    const structure = pickVariation({ deck: "recall", skip: ["structure"], key: keyOf(3), allowedWorlds: ALL_WORLDS })!;
     expect(structure.structure).toBeUndefined();
   });
 
@@ -156,7 +152,7 @@ describe("pickVariation", () => {
     const firsts = new Map<string, number>();
     const combos = new Set<string>();
     for (let i = 0; i < 100; i++) {
-      const v = pickVariation({ text: "회상 스토리", key: keyOf(i), allowedWorlds: ALL_WORLDS })!;
+      const v = pickVariation({ deck: "recall", key: keyOf(i), allowedWorlds: ALL_WORLDS })!;
       firsts.set(v.places[0]!.kind, (firsts.get(v.places[0]!.kind) ?? 0) + 1);
       combos.add(v.places.map((p) => p.kind).sort().join("|"));
     }
@@ -178,7 +174,7 @@ describe("variationCard", () => {
     let longest = 0;
     for (const d of DECKS) {
       for (let i = 0; i < 100; i++) {
-        const v = pickVariation({ text: d.id === "adventure" ? "판타지 모험 게임" : d.match.source.split("|")[0]!, key: keyOf(i), allowedWorlds: ALL_WORLDS, adventureOk: true });
+        const v = pickVariation({ deck: d.id, key: keyOf(i), allowedWorlds: ALL_WORLDS, adventureOk: true });
         if (!v) continue;
         for (const lang of ["en", "ko"] as const) {
           const card = variationCard(v, { lang });
@@ -195,7 +191,7 @@ describe("variationCard", () => {
 
   it("a descend card puts the floor in front of each written place name, so the place names stay as written", () => {
     for (let i = 0; i < 200; i++) {
-      const v = pickVariation({ text: "밤의 미술관에 갇힌 아이가 빠져나가는 공포 게임", key: keyOf(i), allowedWorlds: ALL_WORLDS });
+      const v = pickVariation({ deck: "horror", pinnedPlaces: ["night-museum"], confined: true, key: keyOf(i), allowedWorlds: ALL_WORLDS });
       if (v?.structure?.order !== "descend" || v.places.length < 2) continue;
       const card = variationCard(v, { lang: "ko" })!;
       expect(card).toContain(`지하 1층 ${v.places[1]!.ko}`);
@@ -204,8 +200,8 @@ describe("variationCard", () => {
     throw new Error("no descend card in 200 keys");
   });
 
-  it("has no card when the user's words settled every axis", () => {
-    const v = pickVariation({ text: "비 오는 날 유품 편지를 따라 갈림길 선택으로 가는 회상 게임", key: keyOf(1), allowedWorlds: ALL_WORLDS, worldFixed: true })!;
+  it("has no card when all axes are settled", () => {
+    const v = pickVariation({ deck: "recall", key: keyOf(1), allowedWorlds: ALL_WORLDS, worldFixed: true, skip: ["event", "mood", "structure"] })!;
     expect([...v.skipped].sort()).toEqual(["event", "mood", "places", "structure"]);
     expect(variationCard(v, { lang: "en" })).toBeUndefined();
   });
@@ -229,7 +225,7 @@ describe("structure tools", () => {
 });
 
 // 게임 하나인지는 모델의 선언이 정한다(§10 1번).
-const HORROR_TASK = wholeGame("밤의 미술관에 갇힌 아이가 빠져나가는 공포 게임을 만들어 줘.");
+const HORROR_TASK = wholeGame("밤의 미술관에 갇힌 아이가 빠져나가는 공포 게임을 만들어 줘.", { genre: "horror" });
 
 /** 카드 구조가 name 을 이름 대는 호러 게임 하나의 v2 동사 이름들(그런 카드가 없으면 빈 묶음). */
 function cardVerbs(name: string): Set<string> {

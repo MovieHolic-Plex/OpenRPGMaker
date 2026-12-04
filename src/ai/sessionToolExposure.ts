@@ -95,6 +95,24 @@ function schemasForIntent(intent: IntentDeclaration | null): OpenAiTool[] {
   if (names.some(n => ["generate_character_appearance", "upsert_character_appearance", "generate_walk_chip"].includes(n))) {
     names.push("upsert_character_appearance", "generate_character_appearance", "upsert_actor", "list_resources", "list_assistant_skills", "read_assistant_skill");
   }
+  const declared = intent.tools;
+  if (declared.some(n => ["sculpt_relief", "design_terrain", "inspect_terrain", "lay_terrain_road", "audit_terrain", "repair_terrain", "polish_terrain"].includes(n))) {
+    names.push("audit_terrain", "repair_terrain", "polish_terrain", "read_relief", "sculpt_relief", "check_relief", "design_terrain",
+      "inspect_terrain", "place_terrain_house", "lay_terrain_road", "place_terrain_ramp", "resize_terrain_house_roof", "check_terrain_access", "show_map_region");
+  }
+  if (declared.some(n => ["read_world_terrain", "edit_world_terrain", "author_worldmap_structure", "stamp_worldmap_icon", "list_worldmap_icons"].includes(n))) {
+    names.push("fill_region", "lay_path", "tile_erase", "list_tileset_references", "read_tileset_reference",
+      "list_worldmap_icons", "stamp_worldmap_icon", "inspect_worldmap_icon",
+      "list_worldmap_structures", "read_worldmap_structure_reference", "author_worldmap_structure", "inspect_worldmap_structure",
+      "list_worldmap_themes", "read_world_terrain", "edit_world_terrain", "derive_world_variant", "link_world_entrance",
+      "show_map_region", "check_reachability");
+  }
+  if (declared.includes("stage_map_reveal")) {
+    names.push("stage_map_reveal", "list_spatial_designs", "find_events", "get_event", "show_map_region");
+  }
+  if (declared.some(n => ["set_encounter_table", "tune_field_enemies", "place_field_enemy"].includes(n))) {
+    names.push("set_encounter_table", "tune_field_enemies", "place_field_enemy", "upsert_troop");
+  }
   return toolSchemasForNames(names) as OpenAiTool[];
 }
 
@@ -123,44 +141,9 @@ function buildSessionRegistryToolsUnfiltered(input: SessionToolExposureInput): O
   appendUnique(tools, seen, core);
   appendUnique(tools, seen, toolSchemasForNames(DISCOVERY_CONTROL_TOOL_NAMES) as OpenAiTool[]);
   appendUnique(tools, seen, schemasForIntent(input.intent));
-  if (/지도|월드맵|초원|사막|설원|산맥|다리|강.*(?:길|숲)|world.?map|overworld/i.test(input.requestText)) {
-    appendUnique(tools, seen, toolSchemasForNames(['fill_region', 'lay_path', 'tile_erase', 'list_tileset_references',
-      'read_tileset_reference', 'list_worldmap_icons', 'stamp_worldmap_icon', 'inspect_worldmap_icon', 'show_map_region', 'check_reachability']) as OpenAiTool[]);
-  }
-  if (/(월드맵|세계\s*지도|지역\s*지도|포켓몬.*(?:도로|지도)|마리오.*(?:맵|지도)|할로우.*지도|스파이어.*지도|world\s*map|overworld)/i.test(input.requestText)) {
-    appendUnique(tools, seen, toolSchemasForNames(['list_worldmap_structures', 'read_worldmap_structure_reference', 'author_worldmap_structure', 'inspect_worldmap_structure', 'list_worldmap_themes', 'read_world_terrain', 'edit_world_terrain', 'derive_world_variant', 'link_world_entrance']) as OpenAiTool[]);
-  }
   // 「여기 상점 만들어 줘」 — 외관·실내·문·주인을 한 번에 짓는 레시피(regionPlaceTools). 선언이 다른 도구를 골라도 보인다.
   if (regionPlaceRequest(input.requestText)) {
     appendUnique(tools, seen, toolSchemasForNames(["build_region_place", "set_shop_stock", "show_map_region", "check_reachability"]) as OpenAiTool[]);
-  }
-  if (/(태양|햇빛|그림자|\bsun(?:light)?\b|\bshadow\b)/i.test(input.requestText)) {
-    appendUnique(tools, seen, toolSchemasForNames(["set_map_properties", "inspect_terrain", "show_map_region"]) as OpenAiTool[]);
-  }
-  // 높이 편집에는 읽기·재편집·통행 검사까지 함께 필요하다. 단어 순위 상한에
-  // 걸려 조수가 평면 paint_road로 우회하지 않도록 같은 도구 묶음을 보인다.
-  if (/(절벽|경사로|고지|지붕|입체\s*지형|높이\s*지형|높낮이|단차|고도|언덕|구릉|산길|오르막|내리막|계단|평탄화|지형\s*(?:수정|복구|정리|다듬|고치|보수|감사)|엉망|오토타일|\bterrain\b|\brelief\b)/i.test(input.requestText)
-    || input.intent?.tools.some(name => ["sculpt_relief", "design_terrain", "inspect_terrain", "lay_terrain_road", "audit_terrain", "repair_terrain", "polish_terrain"].includes(name))) {
-    appendUnique(tools, seen, toolSchemasForNames(["audit_terrain", "repair_terrain", "polish_terrain", "read_relief", "sculpt_relief", "check_relief", "design_terrain",
-      "inspect_terrain", "place_terrain_house", "lay_terrain_road", "place_terrain_ramp", "resize_terrain_house_roof", "check_terrain_access", "show_map_region"]) as OpenAiTool[]);
-  }
-  if (/(퍼즐|기믹|레버|비밀\s*통로|오르간|화로|점화|발판|미끄럼|컨베이어|다이너마이트|미믹|수수께끼|수문|다리\s*개방|잠입|결계|비석|\bpuzzle\b|\bgimmick\b)/iu.test(input.requestText)) {
-    appendUnique(tools, seen, toolSchemasForNames(["list_puzzle_presets", "author_map_puzzle", "compile_puzzle", "tile_change_effect", "check_reachability", "show_map_region", "run_lint"]) as OpenAiTool[]);
-  }
-  // 「…이 드러난다/나타난다」 — 대사만 쓰고 지도는 그대로인 연출을 막는다(폴른 스타 승강 장치, 2026-10-25).
-  if (/(드러나|드러난|드러났|나타나게|나타난다|숨은\s*문|숨겨진\s*(문|통로|계단)|승강\s*장치|비밀\s*문|\breveal)/iu.test(input.requestText)) {
-    appendUnique(tools, seen, toolSchemasForNames(["stage_map_reveal", "list_spatial_designs", "find_events", "get_event", "show_map_region"]) as OpenAiTool[]);
-  }
-  // 보스와 마주 서는 대형·보스 HP 숨김 — 일반 설정 도구를 보인다.
-  if (/(대형|횡대|마주\s*(서|보)|일행.*(줄|나란히)|보스\s*HP|HP\s*(숨|가리)|체력\s*(숨|가리))/iu.test(input.requestText)) {
-    appendUnique(tools, seen, toolSchemasForNames(["configure_companion_rules", "upsert_enemy", "upsert_troop", "get_database_records"]) as OpenAiTool[]);
-  }
-  // 전투·저장·필드 적 규칙(폴른 스타 2026-10-25): 자동 전투 끄기·전투 뒤 상태 해제·세이브 포인트 전용·랜덤 조우 끄기·추격 세기·연계기 얼굴.
-  if (/(자동\s*전투|오토\s*배틀|auto[-\s]?battle|상태\s*이상.*(풀|해제|남)|전투\s*(뒤|후|끝).*(독|수면|상태)|세이브\s*포인트|저장.*(만|금지|막)|메뉴.*저장)/iu.test(input.requestText)) {
-    appendUnique(tools, seen, toolSchemasForNames(["set_project_settings", "upsert_state", "place_savepoint", "set_map_properties", "get_database_records"]) as OpenAiTool[]);
-  }
-  if (/(랜덤\s*(인카운터|조우)|무작위\s*(조우|전투)|걸을\s*때마다.*전투|조우\s*(없|끄)|필드\s*(몬스터|적)|보이는\s*적|덮치|달려들|멀리서.*(알아|보)|추격.*(빠르|세게|멀리))/iu.test(input.requestText)) {
-    appendUnique(tools, seen, toolSchemasForNames(["set_encounter_table", "tune_field_enemies", "place_field_enemy", "upsert_troop"]) as OpenAiTool[]);
   }
   appendUnique(tools, seen, mentionedToolSchemas(input.requestText) as OpenAiTool[]);
   appendUnique(tools, seen, input.discoveredToolNames

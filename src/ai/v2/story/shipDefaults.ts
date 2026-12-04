@@ -434,9 +434,16 @@ function explainLockedExits(project: Project): string[] {
     if (r.kind === "setSwitch" && r.switchId === switchId && r.value !== false) return true;
     return Object.values(r).some((v) => sets(v, switchId));
   };
+  const hasTransfer = (value: unknown): boolean => {
+    if (Array.isArray(value)) return value.some(hasTransfer);
+    if (!value || typeof value !== "object") return false;
+    const r = value as Record<string, unknown>;
+    if (r.kind === "transfer") return true;
+    return Object.values(r).some(hasTransfer);
+  };
   const setterName = (switchId: string): string | undefined => {
     for (const map of Object.values(project.maps)) for (const ev of map.events ?? []) {
-      if (ev.name && !/^ev_objective/u.test(ev.id) && sets(ev.pages ?? [], switchId)) return ev.name;
+      if (ev.name && !ev.id.startsWith("ev_objective") && sets(ev.pages ?? [], switchId)) return ev.name;
     }
     return undefined;
   };
@@ -445,7 +452,7 @@ function explainLockedExits(project: Project): string[] {
     const ev = map?.events.find((e) => e.id === hit.eventId);
     if (!map || !ev) continue;
     const pages = ev.pages as unknown as Record<string, unknown>[];
-    const lockedPage = pages.find((p) => JSON.stringify(p.commands ?? []).includes('"kind":"transfer"'))!;
+    const lockedPage = pages.find((p) => hasTransfer(p.commands ?? []))!;
     const cond = ((lockedPage.conditions as Record<string, unknown>[] | undefined) ?? [])[0] ?? {};
     let line = "아직 이쪽으로는 갈 수 없다.";
     if (cond.kind === "item" && typeof cond.itemId === "string") {

@@ -155,12 +155,13 @@ describe("dialogueRepair1", () => {
     });
   });
 
-  describe("D12 assistant system-tool declaration words", () => {
-    it.each(["add a visual novel backlog", "turn on auto-play and skip", "enable the message log", "バックログを付けて", "オートとスキップ", "加上对话记录和跳过", "개선 백로그"])("matches %s", (text) => {
+  describe("D12 assistant system-tool explicit declaration", () => {
+    it.each(["set_dialogue_system 으로 백로그 켜기", "set_vn_look 적용", "set_vn_extras 활성화", "read_game_systems 확인", "configure_field_menu"])("matches explicit tool name %s", (text) => {
       expect(GAME_SYSTEM_REQUEST_PATTERN.test(text)).toBe(true);
     });
-    it("does not match an unrelated sentence", () => {
+    it("does not match free-form prose without tool name", () => {
       expect(GAME_SYSTEM_REQUEST_PATTERN.test("make the hero taller")).toBe(false);
+      expect(GAME_SYSTEM_REQUEST_PATTERN.test("add a visual novel backlog")).toBe(false);
     });
   });
 });

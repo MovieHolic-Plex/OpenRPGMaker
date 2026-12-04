@@ -98,8 +98,23 @@ export function withMovedEventBaseProposal(base: ProposedCall, move: EventMoveTa
 
 function summaryWithFinalEventPosition(summary: string, move: EventMoveTarget): string {
   const coord = `(${move.x}, ${move.y})`;
-  const replaced = summary.replace(/배치 \(-?\d+,\s*-?\d+\)/, `배치 ${coord}`);
-  return replaced !== summary ? replaced : `${summary} — 최종 위치 ${coord}`;
+  const marker = "배치 (";
+  const start = summary.indexOf(marker);
+  if (start >= 0) {
+    const close = summary.indexOf(")", start + marker.length);
+    if (close > start) {
+      const inner = summary.slice(start + marker.length, close);
+      const comma = inner.indexOf(",");
+      if (comma > 0) {
+        const xStr = inner.slice(0, comma).trim();
+        const yStr = inner.slice(comma + 1).trim();
+        if (xStr && yStr && Number.isInteger(Number(xStr)) && Number.isInteger(Number(yStr))) {
+          return `${summary.slice(0, start)}배치 ${coord}${summary.slice(close + 1)}`;
+        }
+      }
+    }
+  }
+  return `${summary} — 최종 위치 ${coord}`;
 }
 
 function dataWithEventPosition(data: unknown, move: EventMoveTarget): unknown {

@@ -10,35 +10,73 @@ import { CHARSET_SEMANTICS, type CharsetSemanticEntry } from "@/assets/charsetSe
 import { sharedCharacterSemantics } from "@/project/sharedCharacters";
 
 interface RoleRule {
-  readonly role: RegExp;
+  readonly tokens: readonly string[];
+  readonly wordTokens?: readonly string[];
   readonly label: string;
   readonly looks: readonly string[];
   readonly brief: string;
 }
 
+function isWordChar(ch: string | undefined): boolean {
+  if (!ch) return false;
+  const code = ch.charCodeAt(0);
+  return (code >= 48 && code <= 57) || (code >= 65 && code <= 90) || (code >= 97 && code <= 122) || ch === "_";
+}
+
+function hasWord(lower: string, word: string, requireStart: boolean, requireEnd: boolean): boolean {
+  let from = 0;
+  while (from <= lower.length - word.length) {
+    const at = lower.indexOf(word, from);
+    if (at < 0) return false;
+    const okStart = !requireStart || !isWordChar(at > 0 ? lower[at - 1] : undefined);
+    const okEnd = !requireEnd || !isWordChar(lower[at + word.length]);
+    if (okStart && okEnd) return true;
+    from = at + 1;
+  }
+  return false;
+}
+
+function matchesTerms(text: string, tokens: readonly string[], wordTokens?: readonly string[]): boolean {
+  const lower = text.toLowerCase();
+  const compact = lower.split(" ").join("");
+  for (const tok of tokens) {
+    if (lower.includes(tok) || compact.includes(tok)) return true;
+  }
+  if (wordTokens) {
+    for (const w of wordTokens) {
+      const requireStart = w.startsWith("|");
+      const requireEnd = w.endsWith("|");
+      const clean = w.slice(requireStart ? 1 : 0, requireEnd ? -1 : undefined);
+      if (hasWord(lower, clean, requireStart, requireEnd)) return true;
+    }
+  }
+  return false;
+}
+
 // 순서가 뜻이 있다: 더 구체적인 가게(무기점·방어구점)가 일반 「상인」보다 먼저다.
 const ROLE_RULES: readonly RoleRule[] = [
-  { role: /무기 ?(점|상|가게|상점)|무기상|weapon ?(shop|smith|seller|merchant)/iu, label: "무기점", looks: ["무기", "검", "칼", "도끼", "창", "대장장이", "weapon", "sword", "axe"], brief: "weapon-shop owner with a sword on the back or belt, sturdy leather apron, rolled-up sleeves" },
-  { role: /대장장이|대장간|blacksmith|smith\b/iu, label: "대장장이", looks: ["대장장이", "망치", "모루", "가죽 앞치마", "blacksmith", "hammer"], brief: "blacksmith with a heavy hammer, soot-stained leather apron, bare muscular arms" },
-  { role: /방어구|갑옷 ?(점|가게|상)|armou?r ?(shop|smith|seller)/iu, label: "방어구점", looks: ["갑옷", "방패", "투구", "armor", "armour", "shield"], brief: "armor-shop owner wearing a breastplate, a round shield on the back" },
-  { role: /도구 ?(점|가게|상점)|잡화|만물|item ?shop|general ?store|tool ?shop/iu, label: "도구점", looks: ["잡화", "행상", "가방", "배낭", "상인", "앞치마", "merchant", "peddler", "bag"], brief: "general-goods shopkeeper with a big satchel and a green apron, pouches on the belt" },
-  { role: /약 ?(초|방|국|사|점|상)|약초|포션|물약|herb|apothecar|potion|alchemist|연금술/iu, label: "약초상", looks: ["약초", "약사", "드루이드", "연금술", "포션", "herb", "druid", "alchemist"], brief: "herbalist in a green robe with dried herbs hanging from the belt and a potion bottle" },
-  { role: /꽃 ?(집|가게|장수|파는)|플로리스트|florist|flower ?(girl|shop|seller)/iu, label: "꽃집", looks: ["꽃", "flower"], brief: "flower seller holding a basket of colorful flowers, flower in the hair, light dress and apron" },
-  { role: /음유 ?시인|악사|가수|bard|minstrel|musician|troubadour/iu, label: "음유시인", looks: ["음유시인", "악사", "류트", "하프", "bard", "minstrel", "lute"], brief: "wandering bard with a feathered hat, a lute on the back, colorful traveling tunic" },
-  { role: /어부|낚시|뱃사람|선원|fisher|sailor/iu, label: "어부", looks: ["어부", "낚시", "선원", "뱃사람", "fisher", "sailor"], brief: "fisherman in a straw hat and rolled trousers holding a fishing rod" },
-  { role: /기사|knight|paladin/iu, label: "기사", looks: ["기사", "갑옷", "knight", "armor"], brief: "knight in plate armor with a sword at the hip and a cape" },
-  { role: /수상한|정체 ?불명|밀수|암상인|도둑|shady|suspicious|smuggler|thief|rogue/iu, label: "수상한 인물", looks: ["후드", "두건", "망토", "복면", "가면", "도적", "hood", "cloak", "mask", "thief"], brief: "shady figure in a dark hooded cloak with the face half hidden, pouches of goods" },
-  { role: /여관|주점|술집|바텐더|inn ?keeper|innkeeper|tavern|bartender/iu, label: "여관 주인", looks: ["여관", "주점", "앞치마", "요리사", "innkeeper", "apron"], brief: "innkeeper with a white apron and a towel over the shoulder" },
-  { role: /사제|신부|수녀|성직자|priest|cleric|nun/iu, label: "사제", looks: ["사제", "신부", "수녀", "성직자", "priest", "nun"], brief: "priest in white and gold robes with a holy symbol" },
-  { role: /마법사|마녀|마도사|wizard|mage|witch/iu, label: "마법사", looks: ["마법사", "마녀", "로브", "wizard", "witch", "mage"], brief: "wizard in a long robe and pointed hat holding a staff" },
-  { role: /경비|문지기|병사|위병|guard|soldier/iu, label: "경비병", looks: ["병사", "경비", "갑옷", "창", "guard", "soldier"], brief: "town guard in a helmet and chain mail holding a spear" },
-  { role: /상인|장사꾼|행상|가게 ?주인|상점 ?주인|merchant|shopkeeper|peddler|vendor/iu, label: "상인", looks: ["상인", "행상", "장사", "점원", "가게", "merchant", "peddler", "shop"], brief: "merchant with a coin purse and a vest, friendly shopkeeper look" },
+  { tokens: ["무기점", "무기상", "무기가게", "무기상점", "weaponshop", "weaponsmith", "weaponseller", "weaponmerchant"], label: "무기점", looks: ["무기", "검", "칼", "도끼", "창", "대장장이", "weapon", "sword", "axe"], brief: "weapon-shop owner with a sword on the back or belt, sturdy leather apron, rolled-up sleeves" },
+  { tokens: ["대장장이", "대장간", "blacksmith"], wordTokens: ["smith|"], label: "대장장이", looks: ["대장장이", "망치", "모루", "가죽 앞치마", "blacksmith", "hammer"], brief: "blacksmith with a heavy hammer, soot-stained leather apron, bare muscular arms" },
+  { tokens: ["방어구", "갑옷점", "갑옷가게", "갑옷상", "armorshop", "armourshop", "armorsmith", "armoursmith", "armorseller", "armourseller"], label: "방어구점", looks: ["갑옷", "방패", "투구", "armor", "armour", "shield"], brief: "armor-shop owner wearing a breastplate, a round shield on the back" },
+  { tokens: ["도구점", "도구가게", "도구상점", "잡화", "만물", "itemshop", "generalstore", "toolshop"], label: "도구점", looks: ["잡화", "행상", "가방", "배낭", "상인", "앞치마", "merchant", "peddler", "bag"], brief: "general-goods shopkeeper with a big satchel and a green apron, pouches on the belt" },
+  { tokens: ["약초", "약방", "약국", "약사", "약점", "약상", "포션", "물약", "herb", "apothecar", "potion", "alchemist", "연금술"], label: "약초상", looks: ["약초", "약사", "드루이드", "연금술", "포션", "herb", "druid", "alchemist"], brief: "herbalist in a green robe with dried herbs hanging from the belt and a potion bottle" },
+  { tokens: ["꽃집", "꽃가게", "꽃장수", "꽃파는", "플로리스트", "florist", "flowergirl", "flowershop", "flowerseller"], label: "꽃집", looks: ["꽃", "flower"], brief: "flower seller holding a basket of colorful flowers, flower in the hair, light dress and apron" },
+  { tokens: ["음유시인", "악사", "가수", "bard", "minstrel", "musician", "troubadour"], label: "음유시인", looks: ["음유시인", "악사", "류트", "하프", "bard", "minstrel", "lute"], brief: "wandering bard with a feathered hat, a lute on the back, colorful traveling tunic" },
+  { tokens: ["어부", "낚시", "뱃사람", "선원", "fisher", "sailor"], label: "어부", looks: ["어부", "낚시", "선원", "뱃사람", "fisher", "sailor"], brief: "fisherman in a straw hat and rolled trousers holding a fishing rod" },
+  { tokens: ["기사", "knight", "paladin"], label: "기사", looks: ["기사", "갑옷", "knight", "armor"], brief: "knight in plate armor with a sword at the hip and a cape" },
+  { tokens: ["수상한", "정체불명", "밀수", "암상인", "도둑", "shady", "suspicious", "smuggler", "thief", "rogue"], label: "수상한 인물", looks: ["후드", "두건", "망토", "복면", "가면", "도적", "hood", "cloak", "mask", "thief"], brief: "shady figure in a dark hooded cloak with the face half hidden, pouches of goods" },
+  { tokens: ["여관", "주점", "술집", "바텐더", "innkeeper", "tavern", "bartender"], label: "여관 주인", looks: ["여관", "주점", "앞치마", "요리사", "innkeeper", "apron"], brief: "innkeeper with a white apron and a towel over the shoulder" },
+  { tokens: ["사제", "신부", "수녀", "성직자", "priest", "cleric", "nun"], label: "사제", looks: ["사제", "신부", "수녀", "성직자", "priest", "nun"], brief: "priest in white and gold robes with a holy symbol" },
+  { tokens: ["마법사", "마녀", "마도사", "wizard", "mage", "witch"], label: "마법사", looks: ["마법사", "마녀", "로브", "wizard", "witch", "mage"], brief: "wizard in a long robe and pointed hat holding a staff" },
+  { tokens: ["경비", "문지기", "병사", "위병", "guard", "soldier"], label: "경비병", looks: ["병사", "경비", "갑옷", "창", "guard", "soldier"], brief: "town guard in a helmet and chain mail holding a spear" },
+  { tokens: ["상인", "장사꾼", "행상", "가게주인", "상점주인", "merchant", "shopkeeper", "peddler", "vendor"], label: "상인", looks: ["상인", "행상", "장사", "점원", "가게", "merchant", "peddler", "shop"], brief: "merchant with a coin purse and a vest, friendly shopkeeper look" },
 ];
 
-const ELDER = /할아버지|할머니|노인|노파|영감|은퇴|늙은|백발|old man|old woman|elder|retired|grandpa|grandma/iu;
-const CHILD = /소녀|소년|아이|어린이|꼬마|girl|boy|kid|child/iu;
-const FEMALE = /소녀|할머니|노파|아주머니|아줌마|여자|여성|아가씨|부인|마녀|수녀|girl|woman|lady|witch|nun/iu;
-const MALE = /소년|할아버지|영감|아저씨|남자|남성|신부|boy|old man|grandpa|\bman\b/iu;
+const ELDER_TOKENS = ["할아버지", "할머니", "노인", "노파", "영감", "은퇴", "늙은", "백발", "old man", "old woman", "elder", "retired", "grandpa", "grandma"] as const;
+const CHILD_TOKENS = ["소녀", "소년", "아이", "어린이", "꼬마", "girl", "boy", "kid", "child"] as const;
+const FEMALE_TOKENS = ["소녀", "할머니", "노파", "아주머니", "아줌마", "여자", "여성", "아가씨", "부인", "마녀", "수녀", "girl", "woman", "lady", "witch", "nun"] as const;
+const MALE_TOKENS = ["소년", "할아버지", "영감", "아저씨", "남자", "남성", "신부", "boy", "old man", "grandpa"] as const;
+const MALE_WORD_TOKENS = ["|man|"] as const;
 
 export interface CharacterRole {
   readonly rule: RoleRule;
@@ -54,12 +92,15 @@ export interface CharacterRole {
  */
 export function characterRoleOf(text: string, name = text, told = ""): CharacterRole | undefined {
   const said = told.trim();
-  const rule = ROLE_RULES.find((entry) => entry.role.test(said || name));
+  const target = said || name;
+  const rule = ROLE_RULES.find((entry) => matchesTerms(target, entry.tokens, entry.wordTokens));
   if (!rule) return undefined;
   const named = `${said} ${name}`;
-  const look = (re: RegExp) => re.test(named) || re.test(text);
-  const gender = FEMALE.test(named) ? "female" : MALE.test(named) ? "male" : FEMALE.test(text) ? "female" : MALE.test(text) ? "male" : undefined;
-  return { rule, elder: look(ELDER), child: look(CHILD), ...(gender ? { gender } : {}) };
+  const hasFemale = (s: string) => matchesTerms(s, FEMALE_TOKENS);
+  const hasMale = (s: string) => matchesTerms(s, MALE_TOKENS, MALE_WORD_TOKENS);
+  const look = (tokens: readonly string[]) => matchesTerms(named, tokens) || matchesTerms(text, tokens);
+  const gender = hasFemale(named) ? "female" : hasMale(named) ? "male" : hasFemale(text) ? "female" : hasMale(text) ? "male" : undefined;
+  return { rule, elder: look(ELDER_TOKENS), child: look(CHILD_TOKENS), ...(gender ? { gender } : {}) };
 }
 
 function entryText(entry: CharsetSemanticEntry): string {
