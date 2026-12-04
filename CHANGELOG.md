@@ -6,6 +6,17 @@
 
 <!-- releases -->
 
+## 0.524.2 — 2026-12-04
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **beodeul-city** — raise B1-B3 arches and add 10 B5/B6 castle & European XL landmarks (#5756) (`007b2ba`)
+
+</details>
+
 ## 0.524.1 — 2026-12-04
 
 <details>
