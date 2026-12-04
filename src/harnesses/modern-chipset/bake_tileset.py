@@ -813,6 +813,9 @@ def main():
         # 이야기 기물(보관함·잔해·쪽지·기계 장치·장부, tiledata/modern-city/objects) — 이름 핀(story:*)으로 번호를 고정해 다시 붙인다. 3/4 관문 미통과 — 오너 면제 그림.
         import bake_story
         bake_story.apply()
+        # 지면 47-블롭 오토타일(잔디 위 흙길 · 읍내 판석, scripts/content/modern-city-street/bake_ground_autotiles.py) — 이름 핀(ground-at:*)으로 번호 고정.
+        import bake_ground_autotiles
+        bake_ground_autotiles.apply()
     rep = out['report']
     if a.selftest:
         rep['selftest'] = selftest(a.out_root)

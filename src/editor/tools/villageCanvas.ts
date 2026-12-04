@@ -37,6 +37,8 @@ export interface CanvasVignettePart {
   readonly dx: number;
   readonly dy: number;
   readonly isBuilding?: boolean;
+  /** true 면 성벽·건물·폐허 벽면 위에 바로 얹히는 4층 부착 장식(덩굴·이끼·벽등·횃불·깃발·현수막). */
+  readonly wallMount?: boolean;
   readonly label?: string;
 }
 
@@ -104,6 +106,8 @@ export interface CanvasStamp {
   readonly avoidOverlap?: boolean;
   /** true 면 앞줄 건물 뒤에 빽빽하게 겹쳐 서는 도시 스카이라인/배경 동(남쪽 문 도달성 검사 제외). */
   readonly background?: boolean;
+  /** true 면 성벽·건물·폐허 벽면 위에 바로 얹히는 4층 부착 장식(덩굴·이끼·벽등·횃불·깃발·현수막). */
+  readonly wallMount?: boolean;
 }
 
 export interface CanvasBuildingRowItem {
@@ -244,6 +248,7 @@ const STAMP_ITEM = {
     y: { type: "integer" },
     label: { type: "string" },
     avoidOverlap: { type: "boolean", description: "skip if upper footprint overlaps an existing object (default true in patch mode)" },
+    wallMount: { type: "boolean", description: "true for wall-mounted decor (vines, ivy, moss, banners, wall-lanterns, torches) layered on Layer 4 over buildings/walls" },
   },
   required: ["kitId", "x", "y"],
 } as const;
@@ -358,6 +363,7 @@ export const VILLAGE_CANVAS_SCHEMA = {
                       kitId: { type: "string" },
                       dx: { type: "integer" },
                       dy: { type: "integer" },
+                      wallMount: { type: "boolean" },
                       label: { type: "string" },
                     },
                     required: ["kitId", "dx", "dy"],
@@ -406,6 +412,7 @@ export const VILLAGE_CANVAS_SCHEMA = {
                 dx: { type: "integer" },
                 dy: { type: "integer" },
                 isBuilding: { type: "boolean" },
+                wallMount: { type: "boolean" },
                 label: { type: "string" },
               },
               required: ["kitId", "dx", "dy"],
@@ -445,6 +452,7 @@ const fillRegionTool = CONSTRUCTION_TOOLS_V3.find((t) => t.name === "fill_region
 
 const TALL_TREE_RE = /(?:tree|zelkova|ginkgo|pine|oak|apple|peach|cherry|pear|citrus|persimmon|bamboo|palm|cedar|willow|cypress|maple|birch|sakura|나무|가로수|느티|소나무|은행|벚꽃|대나무|오크)/i;
 const FOLIAGE_OVERLAP_RE = /(?:tree|bush|hedge|azalea|shrub|zelkova|ginkgo|pine|oak|apple|peach|cherry|pear|citrus|persimmon|bamboo|palm|cedar|willow|cypress|maple|birch|sakura|flower|plant|grass|weed|fern|moss|reed|나무|가로수|덤불|관목|꽃|수풀|갈대|잡초|화단)/i;
+const WALL_MOUNT_RE = /(?:out-ivy|ivy-wall|ivy-corner|vine-wall|sconce|wall-lamp|wall_lamp|lantern-wall|torch-wall|cav_torch|cav_moss|banner-hang|banner-aurora|furn-banner|crack-patch|벽\s*횃불|벽등|담쟁이|현수막)/i;
 
 interface UpperStackEntry {
   readonly z: number;
@@ -457,7 +465,13 @@ interface StampLayeredOptions {
   readonly isBuilding?: boolean;
   readonly isBridge?: boolean;
   readonly allowOverlap?: boolean;
+  readonly wallMount?: boolean;
   readonly zBias?: number;
+}
+
+function isWallMountKit(kit: StructureKitDef): boolean {
+  if (kit.width > 4 || kit.height > 3 || isBuildingKit(kit)) return false;
+  return WALL_MOUNT_RE.test(`${kit.id} ${kit.name ?? ""}`);
 }
 
 function isBlockedTileInTileset(ts: TilesetDef, tile: number): boolean {
@@ -626,6 +640,23 @@ class CanvasLayerComposer {
       return true;
     }
 
+    // 성벽·건물·폐허 벽면 부착 장식(덩굴·이끼·벽등·횃불·깃발·현수막): 건물 벽/발자국 위에 4층으로 바로 얹는다.
+    const isWallMount = opts.wallMount === true || (!opts.isBuilding && !opts.isBridge && isWallMountKit(kit));
+    if (isWallMount) {
+      for (let dy = 0; dy < kit.rows.length; dy++) {
+        const upper = kit.rows[dy]!.upperTiles;
+        if (!upper) continue;
+        for (let dx = 0; dx < upper.length; dx++) {
+          if ((upper[dx] ?? -1) < 0) continue;
+          const idx = (y + dy) * W + (x + dx);
+          if (this.bridgeCells.has(idx)) return false;
+          const existing = this.stacks.get(idx);
+          if (existing && existing.length >= 2) return false;
+        }
+      }
+      return true;
+    }
+
     const foot = kitFootCells(this.ts, kit, x, y, W, H, opts.isBuilding);
     for (const f of foot) {
       if (this.solidFoot.has(f.idx) || this.buildingFoot.has(f.idx) || this.bridgeCells.has(f.idx)) return false;
@@ -685,10 +716,28 @@ class CanvasLayerComposer {
     }
 
     // 3/4 시점 깊이: 지면에 닿는 맨 아래 행(y + height - 1)이 클수록(남쪽일수록) 앞에 그려진다.
+    // 벽면 부착 장식(덩굴·벽등·횃불·깃발)은 부착 대상 건물/성벽의 최대 z 보다 항상 앞에 오게 올려 4층에 그린다!
+    const isWallMount = opts.wallMount === true || (!isBuilding && !isBridge && isWallMountKit(kit));
     const bottomY = y + Math.max(1, kit.rows.length) - 1;
-    const z = isBridge
+    let maxOverlapZ = -Infinity;
+    if (isWallMount) {
+      for (let dy = 0; dy < kit.rows.length; dy++) {
+        const gy = y + dy;
+        if (gy < 0 || gy >= H) continue;
+        const upper = kit.rows[dy]!.upperTiles;
+        if (!upper) continue;
+        for (let dx = 0; dx < upper.length; dx++) {
+          const gx = x + dx;
+          if ((upper[dx] ?? -1) < 0 || gx < 0 || gx >= W) continue;
+          const list = this.stacks.get(gy * W + gx);
+          if (list) for (const e of list) if (e.z > maxOverlapZ) maxOverlapZ = e.z;
+        }
+      }
+    }
+    const baseZ = isBridge
       ? bottomY * 1024 - 512
       : bottomY * 1024 + (opts.zBias ?? 0) + ((this.seq++ & 255));
+    const z = isWallMount && maxOverlapZ > -Infinity ? Math.max(baseZ, maxOverlapZ + 64) : baseZ;
     const foliage = isFoliageOverlapKit(kit);
     const ent = isBuilding ? entrancePartOf(kit) : undefined;
 
@@ -731,7 +780,7 @@ class CanvasLayerComposer {
       }
     }
 
-    if (!isBridge) {
+    if (!isBridge && !isWallMount) {
       for (const f of kitFootCells(this.ts, kit, x, y, W, H, isBuilding)) {
         this.solidFoot.add(f.idx);
       }
@@ -823,8 +872,11 @@ function isBaseGrassTile(ts: TilesetDef, tile: number): boolean {
     }
     return false;
   }
+  if (isWaterTile(ts, tile) || isRoadOrYardTile(ts, tile)) return false;
   const meta = ts.tileMeta?.[tile];
-  return !!meta?.tags?.some((t: string) => t === "grass" || t === "meadow" || t === "lawn");
+  if (meta?.tags?.some((t: string) => /^(?:grass|meadow|lawn|snow|sand|desert|tundra|moss|잔디|풀|눈|눈밭|모래|설원|사막|초원)$/i.test(t))) return true;
+  if (meta?.role === "terrain" && meta?.passage === "passable") return true;
+  return false;
 }
 
 function kitsOfTileset(ts: TilesetDef): Map<string, StructureKitDef> {
@@ -1001,7 +1053,7 @@ type ResolvedDirectSurface =
   | { readonly kind: "kit"; readonly kit: StructureKitDef };
 
 function resolveDirectSurface(ts: TilesetDef, kits: Map<string, StructureKitDef>, material: string): ResolvedDirectSurface | undefined {
-  const raw = material.trim();
+  const raw = material.trim().replace(/^[`"']+|[`"']+$/g, "").trim();
   if (!raw) return undefined;
   const tileMatch = /^(?:tile:)?(\d+)$/i.exec(raw);
   if (tileMatch) {
@@ -1012,8 +1064,12 @@ function resolveDirectSurface(ts: TilesetDef, kits: Map<string, StructureKitDef>
   const kitHit = raw.startsWith("kit:") ? kits.get(normKit) : kits.get(raw);
   if (kitHit) return { kind: "kit", kit: kitHit };
   const lower = raw.toLowerCase();
+  // mc:green 은 팔레트 묶음(잔디 17·18 + 꽃밭 19 + 모래길 22)이라 통째 해시하면 모래 바둑판이 된다 — 순수 잔디(17·18)만 칠한다.
+  if (ts.id === "modern_city" && lower === "mc:green") {
+    return { kind: "tiles", tileIds: [17, 18] };
+  }
   // Autotile groups MUST resolve before tileGroups (many tilesets mirror the autotile name as a raw tileGroup of all 63 edge variants!)
-  const ag = (ts.autotileGroups ?? []).find((g) => g.id.toLowerCase() === lower || g.name.toLowerCase() === lower);
+  const ag = (ts.autotileGroups ?? []).find((g) => g.id.toLowerCase() === lower || g.name.toLowerCase() === lower || g.name.toLowerCase().includes(lower));
   if (ag && ag.memberTileIds.length) {
     const body = ag.variantMap[String((ag.neighborhood ?? 4) === 8 ? 255 : 15)] ?? ag.memberTileIds[0]!;
     return { kind: "tiles", tileIds: [body] };
@@ -1078,13 +1134,30 @@ function paintSurface(
   s: CanvasSurface,
   errors: string[],
 ): void {
-  const mat = String(s.material ?? "").trim();
+  const mat = String(s.material ?? "").trim().replace(/^[`"']+|[`"']+$/g, "").trim();
   if (!mat) return;
-  const organic = Boolean(s.organic) || (typeof s.feather === "number" && s.feather > 0);
-  const feather = typeof s.feather === "number" && s.feather > 0 ? s.feather : (s.organic ? 1 : 0);
-  const exactAutotile = (ts.autotileGroups ?? []).some((g) => g.id.toLowerCase() === mat.toLowerCase() || g.name.toLowerCase() === mat.toLowerCase());
-  const directPreferred = organic || exactAutotile || /^(?:tile:\d+|\d+|kit:|mc:)/i.test(mat) || kits.has(mat);
+  const matLower = mat.toLowerCase();
+  const exactAutotile = (ts.autotileGroups ?? []).some((g) => g.id.toLowerCase() === matLower || g.name.toLowerCase() === matLower);
+  const isAutotileMat = exactAutotile || (ts.autotileGroups ?? []).some((g) => g.name.toLowerCase().includes(matLower));
+  const wantsOrganic = Boolean(s.organic) || (typeof s.feather === "number" && s.feather > 0);
+  // 비오토타일 사각 타일(tile:22, kit:asphalt/pave 등)에 organic/feather 흔들기를 걸면 16px 레고 계단이 생기므로 실제 오토타일에만 적용한다.
+  const organic = wantsOrganic && isAutotileMat;
+  const feather = organic ? (typeof s.feather === "number" && s.feather > 0 ? s.feather : 1) : 0;
+  const directPreferred = organic || exactAutotile || /^(?:tile:\d+|\d+|kit:|[a-z]{2,3}:)/i.test(mat) || kits.has(mat);
   const direct = resolveDirectSurface(ts, kits, mat);
+
+  const normPath = (raw: unknown): CanvasPath | null => {
+    if (!raw || typeof raw !== "object") return null;
+    const obj = raw as { points?: unknown[]; width?: number };
+    const arr = Array.isArray(raw) ? raw : Array.isArray(obj.points) ? obj.points : null;
+    if (!arr?.length) return null;
+    const pts: { x: number; y: number }[] = [];
+    for (const p of arr) {
+      if (Array.isArray(p) && p.length >= 2) pts.push({ x: Number(p[0]), y: Number(p[1]) });
+      else if (p && typeof p === "object" && "x" in p && "y" in p) pts.push({ x: Number((p as { x: number }).x), y: Number((p as { y: number }).y) });
+    }
+    return pts.length ? { points: pts, width: typeof obj.width === "number" ? obj.width : undefined } : null;
+  };
 
   const runShape = (shape: "rect" | "ellipse" | "path", payload: CanvasRect | CanvasPath) => {
     if (!directPreferred) {
@@ -1116,9 +1189,21 @@ function paintSurface(
     paintDirectSurface(map, ts, direct, cells);
   };
 
-  for (const r of s.rects ?? []) runShape("rect", r);
-  for (const e of s.ellipses ?? []) runShape("ellipse", e);
-  for (const p of s.paths ?? []) if (p.points?.length) runShape("path", p);
+  const rawAny = s as unknown as {
+    rect?: CanvasRect; ellipse?: CanvasRect; path?: unknown; points?: unknown[]; width?: number;
+    x?: number; y?: number; w?: number; h?: number; shape?: string;
+  };
+  let ranAny = false;
+  for (const r of s.rects ?? (rawAny.rect ? [rawAny.rect] : [])) { runShape("rect", r); ranAny = true; }
+  for (const e of s.ellipses ?? (rawAny.ellipse ? [rawAny.ellipse] : [])) { runShape("ellipse", e); ranAny = true; }
+  const pathList = s.paths ?? (rawAny.path ? [rawAny.path] : rawAny.points ? [{ points: rawAny.points, width: rawAny.width }] : []);
+  for (const p of pathList) {
+    const np = normPath(p);
+    if (np) { runShape("path", np); ranAny = true; }
+  }
+  if (!ranAny && typeof rawAny.x === "number" && typeof rawAny.y === "number" && typeof rawAny.w === "number" && typeof rawAny.h === "number") {
+    runShape(rawAny.shape === "ellipse" ? "ellipse" : "rect", { x: rawAny.x, y: rawAny.y, w: rawAny.w, h: rawAny.h });
+  }
 }
 
 export interface VillageCanvasCatalogOptions {
@@ -1156,24 +1241,33 @@ export function villageCanvasCatalog(ts: TilesetDef, options?: VillageCanvasCata
   const tag = (options?.tag ?? "").trim();
   if (ts.id === "joseon_baram" && !query && !tag) return joseonCanvasCatalog(ts);
 
-  const maxPerGroup = Math.max(10, Math.min(80, options?.maxPerGroup ?? 36));
+  const maxPerGroup = Math.max(10, Math.min(80, options?.maxPerGroup ?? 48));
   const queryWords = query ? query.toLowerCase().split(/\s+/u).filter(Boolean) : [];
   const tagLower = tag.toLowerCase();
   const includeIndoor = queryWords.some((w) => /실내|indoor|interior|room/i.test(w));
 
   const lines: string[] = [
     `# Outdoor Village Canvas Catalog (chipset: ${ts.id} · ${ts.name ?? ts.id}, 16px flat cells)${tag ? ` [tag: ${tag}]` : ""}${query ? ` [query: "${query}"]` : ""}`,
-    "Author a rich, varied, non-barren outdoor map using exact material names and kitIds below. Never leave >60% blank grass or copy-paste 3+ identical buildings.",
+    "Author a rich, varied, non-barren outdoor map using exact material IDs and kitIds below. Call read_village_canvas_catalog at most 1–2 times, then IMMEDIATELY call lay_village_canvas in one batch!",
     "",
-    "## 1. Ground & Surface Materials (for surfaces[].material / baseMaterial)",
+    "## 1. Ground & Surface Materials (pass the exact backticked ID/name to surfaces[].material / baseMaterial)",
   ];
 
+  const autotileMemberTiles = new Set<number>();
   for (const g of (ts.autotileGroups ?? []).slice(0, 24)) {
-    lines.push(`- ${g.name} (autotile: ${g.id})`);
+    for (const t of g.memberTileIds) autotileMemberTiles.add(t);
+    const kindNote = (g.neighborhood ?? 4) === 8
+      ? "47-blob autotile — smooth edges on grass, great with organic:true"
+      : "4-dir autotile";
+    lines.push(`- \`${g.id}\` — ${g.name} (${kindNote})`);
   }
-  const OUTDOOR_TG_SKIP = /(?:interior|parking|building:|prop:|shadow|marking|floor-|wall-)/i;
-  for (const tg of (ts.tileGroups ?? []).filter((g) => !OUTDOOR_TG_SKIP.test(g.id) && (g.role === "terrain" || g.role === "water" || String(g.role) === "road" || /ground|road|sidewalk|lawn|brick|park|water|grass|dirt|sand|plaza/i.test(g.id))).slice(0, 24)) {
-    lines.push(`- ${tg.id} — ${tg.name} (${tg.tileIds.length} tile variants)`);
+  const OUTDOOR_TG_SKIP = /(?:interior|parking|building:|prop:|shadow|marking|floor-|wall-|:at-|curb|roadkit|^mc:green$)/i;
+  for (const tg of (ts.tileGroups ?? []).filter((g) => {
+    if (OUTDOOR_TG_SKIP.test(g.id)) return false;
+    if (g.tileIds.length > 8 && g.tileIds.every((t) => autotileMemberTiles.has(t))) return false;
+    return g.role === "terrain" || g.role === "water" || String(g.role) === "road" || /ground|road|sidewalk|lawn|brick|park|water|grass|dirt|sand|plaza|snow|pack|ice/i.test(g.id);
+  }).slice(0, 20)) {
+    lines.push(`- \`${tg.id}\` — ${tg.name} (${tg.tileIds.length} tile variants)`);
   }
 
   const terrainKits: { kit: StructureKitDef; score: number }[] = [];
@@ -1181,11 +1275,17 @@ export function villageCanvasCatalog(ts: TilesetDef, options?: VillageCanvasCata
   const trees: { kit: StructureKitDef; score: number }[] = [];
   const fences: { kit: StructureKitDef; score: number }[] = [];
   const props: { kit: StructureKitDef; score: number }[] = [];
+  const includeNicheCourse = queryWords.some((w) => /course|운전|학원/i.test(w));
 
   for (const k of ts.structureKits ?? []) {
     const idAndTags = `${k.id} ${(k.ai?.tags ?? []).join(" ")} ${k.name ?? ""}`;
     if (!includeIndoor && INDOOR_KIT_RE.test(idAndTags)) continue;
-    const score = kitMatchesFilter(k, queryWords, tagLower);
+    if (!includeNicheCourse && /-course-/i.test(k.id)) continue;
+    let score = kitMatchesFilter(k, queryWords, tagLower);
+    // tag 필터(예: country:kr) 시에도 일반 자연목·덤불·가로등·벤치·정류장은 함께 노출해 추가 검색 루프를 막는다.
+    if (score < 0 && tagLower && !queryWords.length && !isBuildingKit(k) && /(?:park-tree|ginkgo|azalea|shrub|hedge|street-tree|shelter|busstop|bench|lamp|vending|mailbox|bike|planter)/i.test(k.id)) {
+      score = 1;
+    }
     if (score < 0) continue;
     const role = String(k.ai?.role ?? "");
     if (role === "terrain" || (k.rows.every((r) => !r.upperTiles || r.upperTiles.every((u) => u < 0)) && k.rows.some((r) => r.tiles.some((t) => t >= 0)))) {
@@ -1206,13 +1306,13 @@ export function villageCanvasCatalog(ts: TilesetDef, options?: VillageCanvasCata
 
   if (terrainKits.length) {
     sortScored(terrainKits);
-    lines.push("- Repeating Ground/Road Kits (use as `kit:<id>` in surfaces or in `lines`):");
+    lines.push("- Repeating Ground/Road Kits (flat non-autotile slabs — straight edges only, do NOT scatter with organic:true on bare grass!):");
     for (const { kit } of terrainKits.slice(0, 24)) {
       lines.push(`  - kit:${kit.id} (${kit.width}×${kit.height}) — ${kit.name ?? kit.id}`);
     }
   }
   if (ts.id === "modern_city") {
-    lines.push("- Handy single tiles: `tile:1` (asphalt) · `tile:7` (sidewalk, auto-curbs ONLY next to road) · `tile:19` (flowerbed) · `tile:20` (light brick plaza) · `tile:22` (sandy rural path)");
+    lines.push("- Handy Korean urban/rural defaults: `mc-at-dirt-on-grass` (47-blob organic dirt road & rural yard on grass — smooth tufted edges, NO square blocks!), `mc-at-pave-on-grass` (47-blob eupnae stone paving on grass — crisp 3/4 curb for building aprons/bus stops), `kit:mc-prop-kr-compound-asphalt` (urban road asphalt — pair with `mc-sidewalk-curb` or `mc-prop-kr-road-4lane`/`mc-prop-kr-road-2lane-ns` in lines[], do NOT dump raw asphalt slabs onto grass), natural grass trees `mc-prop-park-tree-a` / `mc-prop-ginkgo-big-a` / `mc-ogv2-prop-street-tree-a/b` / `mc-ogv2-prop-ginkgo-a/b` / `mc-prop-azalea-a/b` (use `mc-prop-kr-street-*` ONLY on paved sidewalks!).");
   }
 
   // Collapse building color/letter variants so many distinct silhouettes fit in the catalog
@@ -1248,11 +1348,11 @@ export function villageCanvasCatalog(ts: TilesetDef, options?: VillageCanvasCata
 
   lines.push(
     "",
-    "## 6. Usage Rules (Avoid boxy rectangles!)",
-    "- New outdoor map: `lay_village_canvas({ canvas: { mode:'replace', width, height, surfaces, vignettes, lines, buildings, stamps, scatter }, tilesetId })`.",
-    "- Dress/upgrade an existing map in one batch (preserving events & buildings): `lay_village_canvas({ mapId, canvas: { mode:'patch', clearUpperRects?, surfaces, vignettes, lines, buildings?, stamps, scatter } })`.",
-    "- Break the grid: set `organic:true` + `feather:1..2` on yards/fields/paths, bundle each focal building + nearby trees/benches/signs into transparent `vignettes[]` with ±1–2 cell Y-stagger, and frame outer edges with clumped `scatter:[{region:'border', kitIds:[...]}]` instead of evenly-spaced rows.",
-    "- Filter this catalog further with `read_village_canvas_catalog({ mapId, tag:'country:kr' })` or `query:'...'`.",
+    "## 6. Usage Rules (Build in ONE atomic call!)",
+    "- New or full-remodel outdoor map: `lay_village_canvas({ mapId?, canvas: { mode:'replace', width, height, surfaces, buildingRows?, vignettes?, lines?, buildings?, stamps?, scatter? }, tilesetId })`.",
+    "- Dense cities/casbahs: use `buildingRows:[{ x, baselineY, gap:0, background?:true, sidewalk?:{material,depth}, items:[{kitId, props?:[{kitId,dx,dy,wallMount?}]}] }]` to pack mixed-height buildings wall-to-wall with 3/4 rear skyline stacking (Layer 4 front over Layer 3 back).",
+    "- Rural/fantasy towns: vary topology naturally — do NOT force a rectangular central plaza in every village! Use winding roadside lanes, T-junction hamlets, riverside strips, hillside clusters, or woodland clearings. Always use 47-blob autotiles (Section 1) with `organic:true` + `feather:1..2` for dirt paths/yards/ponds/paved aprons on grass (never raw square tiles/slabs in grass), `vignettes[]` (focal building + relative trees/benches/wallMount banners/vines/torches on Layer 4), and `scatter:[{region:'border', overlap:true, kitIds:[...]}]` for species-zoned interlocking multi-layer forests.",
+    "- STOP browsing after 1–2 catalog calls — pick kits from above and call `lay_village_canvas` immediately!",
   );
   return lines.join("\n");
 }
@@ -1504,11 +1604,11 @@ function stampVignette(
       placedBuildings.push({ kitId: item.kid, kit: item.kit, x: item.gx, y: item.gy, label: item.part.label ?? vig.label });
       continue;
     }
-    if (avoid && !composer.canStamp(item.kit, item.gx, item.gy, { allowOverlap: true })) {
+    if (avoid && !composer.canStamp(item.kit, item.gx, item.gy, { allowOverlap: true, wallMount: item.part.wallMount })) {
       skipped++;
       continue;
     }
-    composer.stamp(item.kit, item.gx, item.gy);
+    composer.stamp(item.kit, item.gx, item.gy, { wallMount: item.part.wallMount });
     stamped++;
   }
   return { stamped, skipped };
@@ -1685,7 +1785,7 @@ function stampBuildingRows(
 
   // 북→남(baselineY 오름차순)으로 처리해 뒷줄 스카이라인 건물이 3층, 앞줄 상가 건물이 4층에 쌓이게 한다.
   const orderedRows = [...rows].sort((a, b) => a.baselineY - b.baselineY || a.x - b.x);
-  const deferredProps: { kit: StructureKitDef; gx: number; gy: number }[] = [];
+  const deferredProps: { kit: StructureKitDef; gx: number; gy: number; wallMount?: boolean }[] = [];
 
   for (const row of orderedRows) {
     const rowGap = Math.max(0, Math.floor(row.gap ?? 0));
@@ -1760,7 +1860,7 @@ function stampBuildingRows(
           skipped++;
           continue;
         }
-        deferredProps.push({ kit: pkit, gx: px, gy: py });
+        deferredProps.push({ kit: pkit, gx: px, gy: py, wallMount: p.wallMount });
       }
     }
   }
@@ -1768,11 +1868,11 @@ function stampBuildingRows(
   // 모든 건물 열을 먼저 스탬프한 뒤 소품을 Y-sort 로 4층에 올려 뒷건물·앞건물과 깔끔하게 겹친다.
   deferredProps.sort((a, b) => (a.gy + a.kit.height) - (b.gy + b.kit.height) || a.gx - b.gx);
   for (const dp of deferredProps) {
-    if (!composer.canStamp(dp.kit, dp.gx, dp.gy, { allowOverlap: true })) {
+    if (!composer.canStamp(dp.kit, dp.gx, dp.gy, { allowOverlap: true, wallMount: dp.wallMount })) {
       skipped++;
       continue;
     }
-    composer.stamp(dp.kit, dp.gx, dp.gy);
+    composer.stamp(dp.kit, dp.gx, dp.gy, { wallMount: dp.wallMount });
     stamped++;
   }
   return { stamped, skipped };
@@ -1939,11 +2039,11 @@ export function layVillageCanvasInDraft(
       continue;
     }
     const avoid = st.avoidOverlap ?? defaultAvoid;
-    if (avoid && !composer.canStamp(kit, st.x, st.y, { allowOverlap: true })) {
+    if (avoid && !composer.canStamp(kit, st.x, st.y, { allowOverlap: true, wallMount: st.wallMount })) {
       skippedOverlaps += 1;
       continue;
     }
-    composer.stamp(kit, st.x, st.y);
+    composer.stamp(kit, st.x, st.y, { wallMount: st.wallMount });
     stampedProps += 1;
   }
 
@@ -2024,6 +2124,29 @@ export function layVillageCanvasInDraft(
         if (visited[ni] || !isPassable(draft, map, nx, ny)) continue;
         visited[ni] = 1;
         q.push(ni);
+      }
+    }
+  }
+
+  // 시작 맵을 다시 칠하거나 건물을 세워 기존 startPos 가 막혔으면 가장 가까운 도달 가능 보행 칸으로 자동 보정해 커밋 거부를 방지한다.
+  if (draft.startMapId === map.id && draft.startPos) {
+    const sx = draft.startPos.x;
+    const sy = draft.startPos.y;
+    const okStart = sx >= 0 && sy >= 0 && sx < W && sy < H && isPassable(draft, map, sx, sy);
+    if (!okStart) {
+      let bestX = entrance?.x ?? -1;
+      let bestY = entrance?.y ?? -1;
+      let bestDist = Infinity;
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          const idx = y * W + x;
+          if (!visited[idx]) continue;
+          const d = Math.hypot(x - sx, y - sy) - (isRoadOrYardTile(ts, map.lowerTiles[idx] ?? -1) ? 3 : 0);
+          if (d < bestDist) { bestDist = d; bestX = x; bestY = y; }
+        }
+      }
+      if (bestX >= 0 && bestY >= 0) {
+        draft.startPos = { ...draft.startPos, x: bestX, y: bestY };
       }
     }
   }
