@@ -377,7 +377,7 @@ export function resolveFlatCliffSpec(
     const m = tileset.tileMeta?.[i];
     if (!m || m.defaultLayer === "upper") continue;
     const text = `${m.role ?? ""} ${m.label ?? ""} ${(m.tags ?? []).join(" ")}`;
-    if (explicitCliffTile < 0 && isSolidPass(tileset, i) && /cliff|절벽|옹벽|석축/i.test(text)) explicitCliffTile = i;
+    if (explicitCliffTile < 0 && isSolidPass(tileset, i) && /cliff|절벽|옹벽|석축/i.test(text) && !/canal|quay|운하|물가|부두/i.test(text)) explicitCliffTile = i;
     if (cliffTile < 0 && isSolidPass(tileset, i) && /cliff|절벽|옹벽|바위|석축|wall/i.test(text)) cliffTile = i;
     if (stairTile < 0 && isOpenPass(tileset, i) && /stair|계단|비탈|경사/i.test(text)) stairTile = i;
     if (bridgeTile < 0 && isOpenPass(tileset, i) && /bridge|다리|잔교|널판|plank/i.test(text)) bridgeTile = i;
@@ -405,7 +405,7 @@ export function resolveFlatCliffSpec(
       groundTile + 1,
     ];
     for (const cand of candidates) {
-      if (cand !== undefined && cand >= 0 && cand !== groundTile && cand !== explicitCliffTile && cand !== resolvedStair && isOpenPass(tileset, cand)) {
+      if (cand !== undefined && cand >= 0 && cand !== groundTile && cand !== explicitCliffTile && cand !== resolvedStair && cand !== roadFallback && isOpenPass(tileset, cand)) {
         distinctPlateauTile = cand;
         break;
       }
@@ -449,11 +449,17 @@ export function inferFlatHillLevels(map: GameMap, spec: FlatCliffSpec): Uint8Arr
   const h = map.height;
   const total = w * h;
   const isRingTile = new Uint8Array(total);
+  let hasAnyRing = false;
 
   for (let i = 0; i < total; i += 1) {
     if ((map.terrainDesign?.waterDepth?.[i] ?? 0) > 0) continue;
-    if (isBorderOrStairCell(map, spec, i)) isRingTile[i] = 1;
+    if (isBorderOrStairCell(map, spec, i)) {
+      isRingTile[i] = 1;
+      hasAnyRing = true;
+    }
   }
+  // 절벽·테두리·계단 타일이 맵 전체에 단 한 칸도 없으면 완전 평지다(보도·광장 타일을 3단 고원으로 오인하지 않는다).
+  if (!hasAnyRing) return new Uint8Array(total);
 
   // Step 0: 0단(외부 평지/물) 판별
   const assigned = new Int8Array(total).fill(-1);
@@ -1263,13 +1269,21 @@ function roadFootprint(map: Pick<GameMap, "width" | "height">, points: readonly 
   return [...cells.values()];
 }
 
+function isBlockedWaterTile(tileset: TilesetDef, tileId: number): boolean {
+  const pass = tileset.passability?.[tileId];
+  if (!pass) return true;
+  return !(pass.up && pass.down && pass.left && pass.right);
+}
+
 export function buildWaterTileSet(tileset: TilesetDef): Set<number> {
   const set = new Set<number>();
   const baseWater = terrainMaterialTile(tileset, "water");
-  if (baseWater !== undefined && baseWater >= 0) set.add(baseWater);
+  if (baseWater !== undefined && baseWater >= 0 && isBlockedWaterTile(tileset, baseWater)) set.add(baseWater);
   for (const g of autotileGroupsForTileset(tileset)) {
     if (/water|river|lake|canal|lakeshore|lava|물|강|호수|운하|용암/i.test(`${g.id} ${g.name}`)) {
-      for (const id of g.memberTileIds) set.add(id);
+      for (const id of g.memberTileIds) {
+        if (isBlockedWaterTile(tileset, id)) set.add(id);
+      }
     }
   }
   return set;

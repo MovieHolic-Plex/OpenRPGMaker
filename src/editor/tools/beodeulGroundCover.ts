@@ -268,8 +268,16 @@ export function layBeodeulGroundCover(project: Project, map: GameMap, look: Tile
       for (let dy = -d; dy <= d; dy += 1) for (let dx = -d; dx <= d; dx += 1) if (inMap(x + dx, y + dy) && test((y + dy) * W + x + dx)) return true;
       return false;
     };
-    // softRoadVerge 모드에서는 길섶(roadKind)을 최우선으로 등록하고, ground-clover/ground-terra 등 ground-dry 금지 바닥에서도 어울리는 흙·이끼 길섶으로 폴백한다.
+    // softRoadVerge 모드에서는 길섶(roadKind)을 최우선으로 등록하고,
+    // frontier(어두운 맨흙)에서는 밝은 베이지 ground-dry 대신 이끼·풀 길섶을 우선하며,
+    // ground-clover/ground-terra 등 ground-dry 금지 바닥에서도 어울리는 흙·이끼 길섶으로 폴백한다.
     const resolveRoadVergeKind = (): number => {
+      if (options.softRoadVerge && look.surface === "frontier") {
+        for (const darkVerge of ["meadow-tall", "floor-litter", "floor-dry", "ground-clover"] as const) {
+          const idx = kindIndex(darkVerge);
+          if (idx >= 0) return idx;
+        }
+      }
       const primary = kindIndex(table.verge.road);
       if (primary >= 0 || !options.softRoadVerge) return primary;
       for (const fallback of ["ground-earth", "floor-moss", "meadow-tall", "ground-dry"] as const) {

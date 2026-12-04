@@ -1,6 +1,7 @@
 // Track C 탈빌더 — 공용 야외 villageCanvas 엔진·카탈로그·빌더·v2 make_place 통합 테스트.
 import { describe, expect, it } from "vitest";
 import { createBlankProject } from "@/project/defaults";
+import { auditMapTerrain } from "@/editor/terrainAudit";
 import { layVillageCanvasInDraft, villageCanvasCatalog, type VillageCanvasLayout } from "@/editor/tools/villageCanvas";
 import { MAP_TOOLS } from "@/editor/tools/mapTools";
 import type { ToolContext } from "@/editor/tools/types";
@@ -529,5 +530,95 @@ describe("Track C: v2 routing, make_place bounce, and map diversity", () => {
     // 3) Soft road verge overlays applied on Layer 2 even under terra (where ground-dry is avoided)!
     const layer2Count = (map.lowerOverlayTiles ?? []).filter((t) => t >= 0).length;
     expect(layer2Count).toBeGreaterThan(20);
+  });
+
+  it("produces 0 terrain-audit defects on rural rivers, bridges, piers, ships, and walled capitals (protects water-borne structures & natural banks)", () => {
+    const project = createBlankProject();
+    // 1) Rural riverside mill village: natural grass banks + bridge + waterwheel + boat + overlapping roof stamp protection
+    let ruralId = "";
+    const ruralRes = layVillageCanvasInDraft(project, {
+      tilesetId: "beodeul_city",
+      width: 48,
+      height: 38,
+      baseMaterial: "beodeul_grass",
+      surfaces: [
+        { material: "beodeul_canal_lake_47", paths: [{ points: [{ x: 22, y: 0 }, { x: 24, y: 18 }, { x: 22, y: 37 }], width: 4 }] },
+        { material: "farmland", rects: [{ x: 4, y: 25, w: 9, h: 6 }] },
+        { material: "beodeul_sand_autotile", paths: [{ points: [{ x: 0, y: 18 }, { x: 22, y: 18 }], width: 2 }, { points: [{ x: 26, y: 18 }, { x: 47, y: 18 }], width: 2 }] },
+      ],
+      bridges: [{ kitId: "bd-bridge-arch", x: 22, y: 16 }],
+      buildings: [
+        { kitId: "bd-house-mill1", x: 16, y: 6, label: "풍차 제분소" },
+        { kitId: "bd-house-mk-tithe-barn", x: 3, y: 17, label: "곡식 창고" },
+        { kitId: "bd-house-mk-inn", x: 29, y: 7, label: "강변 여관" },
+      ],
+      stamps: [
+        { kitId: "bd-pick-riverside-mill-waterwheel", x: 21, y: 10 },
+        { kitId: "bd-v4-boat-bobbing", x: 23, y: 28 },
+        // Deliberately collides with tithe-barn roof (x=3..12, y=17..21) — must be skipped with warning!
+        { kitId: "bd-prop-well_roofed", x: 10, y: 18 },
+      ],
+    }, {
+      tilesetId: "beodeul_city",
+      prepare: (W, H, tid) => {
+        ruralId = (createMapTool.run(project, { name: "강가 방앗간 마을", width: W, height: H, tilesetId: tid, border: "none" }).data as { mapId: string }).mapId;
+        return { map: project.maps[ruralId]! };
+      },
+    });
+    const ruralMap = project.maps[ruralId]!;
+    const ruralAudit = auditMapTerrain(project, ruralMap);
+    expect(ruralAudit.defects, JSON.stringify(ruralAudit.defects)).toEqual([]);
+    expect((ruralRes.warnings ?? []).some((w) => w.includes("overlaps a building body"))).toBe(true);
+    // Bridge, waterwheel, and boat registered in structurePlacements so repair_terrain never deletes them
+    expect(ruralMap.structurePlacements?.some((p) => p.kitId === "bd-bridge-arch")).toBe(true);
+    expect(ruralMap.structurePlacements?.some((p) => p.kitId === "bd-v4-boat-bobbing")).toBe(true);
+
+    // 2) Walled capital with townhouse right against south watchtower & slightly off-center gate: auto-nudges & audits clean
+    let capId = "";
+    layVillageCanvasInDraft(project, {
+      tilesetId: "beodeul_city",
+      width: 64,
+      height: 50,
+      baseMaterial: "beodeul_grass",
+      surfaces: [
+        { material: "beodeul_plaza_autotile", rects: [{ x: 20, y: 21, w: 18, h: 7 }] },
+        { material: "beodeul_road_autotile", paths: [{ points: [{ x: 30, y: 49 }, { x: 30, y: 27 }], width: 2 }] },
+      ],
+      wallRings: [{ x: 2, y: 2, w: 60, h: 46, gate: { x: 31 } }],
+      buildings: [
+        { kitId: "bd-bgen-royal-terrace-palace", x: 22, y: 8, label: "왕궁" },
+        // Placed right against south watchtower band (y=35, h=6 -> door front y=41 hits tower)
+        { kitId: "bd-house-h131_0", x: 17, y: 35, label: "남쪽 연립" },
+      ],
+    }, {
+      tilesetId: "beodeul_city",
+      prepare: (W, H, tid) => {
+        capId = (createMapTool.run(project, { name: "성곽 왕도", width: W, height: H, tilesetId: tid, border: "none" }).data as { mapId: string }).mapId;
+        return { map: project.maps[capId]! };
+      },
+    });
+    const capAudit = auditMapTerrain(project, project.maps[capId]!);
+    expect(capAudit.defects, JSON.stringify(capAudit.defects)).toEqual([]);
+  });
+
+  it("audits clean (0 false water/cliff/autotile defects) across non-Beodeul outdoor chipsets", () => {
+    const project = createBlankProject();
+    for (const tid of ["snow_north", "cyberpunk_city", "steampunk_city", "sengoku_edo"] as const) {
+      const ts = project.tilesets[tid]!;
+      const cat = villageCanvasCatalog(ts);
+      const match = cat.match(/JSON shape example for [^:]+: (\{.*\})/);
+      expect(match, `${tid} catalog sample missing`).toBeTruthy();
+      const layout = JSON.parse(match![1]!) as VillageCanvasLayout;
+      let mapId = "";
+      layVillageCanvasInDraft(project, layout, {
+        tilesetId: tid,
+        prepare: (W, H, id) => {
+          mapId = (createMapTool.run(project, { name: `audit_${id}`, width: W, height: H, tilesetId: id, border: "none" }).data as { mapId: string }).mapId;
+          return { map: project.maps[mapId]! };
+        },
+      });
+      const audit = auditMapTerrain(project, project.maps[mapId]!);
+      expect(audit.defects, `${tid} defects: ${JSON.stringify(audit.defects)}`).toEqual([]);
+    }
   });
 });

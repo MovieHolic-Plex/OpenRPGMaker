@@ -9,7 +9,10 @@
 // 다시 계산한다. 멤버가 아닌 칸은 손대지 않으므로 잔디 바닥·소품·상층은 그대로다.
 
 import { autotileGroupsForTileset } from "@/project/defaults/autotileGroups";
+import { BEODEUL_NATURE, BEODEUL_NATURE_TEXTURE } from "@/project/defaults/beodeulNature";
+import { layerTileAt } from "@/project/mapLayers";
 import type { AutotileGroup, GameMap, TilesetDef } from "@/project/types";
+import { waterShoreTiles } from "@/editor/tools/beodeulWater";
 import { resolveAutotile, type AutotilePoint } from "./rmTypeExpander";
 
 export interface TerrainPolishRect {
@@ -61,6 +64,28 @@ function memberCellsInRect(map: GameMap, group: AutotileGroup, rect: TerrainPoli
 }
 
 /**
+ * 버들항 자연 둑 물(1층 = canalBody 255, 2층 = beodeulWater/beodeulNature 자연 풀·눈·늪 둑 덧그림) 판별용 2층 타일 집합.
+ * 이 칸은 의도적으로 직선 돌둑 대신 둥근 자연 둑을 얹은 물가이므로 resolveAutotile 로 돌둑으로 되돌리면 안 된다.
+ */
+function naturalBankOverlayTiles(tileset: TilesetDef | undefined): Set<number> {
+  const out = tileset ? waterShoreTiles(tileset) : new Set<number>();
+  if (!tileset?.tileGrafts?.length) return out;
+  const natureBanks = new Set<number>([
+    ...BEODEUL_NATURE.bankGrass,
+    ...BEODEUL_NATURE.bankSnow,
+    ...BEODEUL_NATURE.bankBog,
+    ...BEODEUL_NATURE.bankLawn,
+    ...BEODEUL_NATURE.bankMud,
+  ].filter((t) => t >= 0));
+  for (const graft of tileset.tileGrafts) {
+    if (graft.sourceChipset === BEODEUL_NATURE_TEXTURE && natureBanks.has(graft.sourceTile)) {
+      out.add(graft.targetTile);
+    }
+  }
+  return out;
+}
+
+/**
  * 맵(또는 rect)의 지형 오토타일을 다시 계산한다. map.lowerTiles 를 제자리에서 수정한다.
  *
  * 주의: resolveAutotile 은 넘긴 칸의 **8-이웃 링까지** 재검사하므로 rect 경계 바로 밖의
@@ -76,10 +101,26 @@ export function polishMapTerrain(
   const results: TerrainPolishGroupResult[] = [];
   let changed = 0;
   if (area.w === 0 || area.h === 0) return { changed: 0, scannedCells: 0, groups: [] };
+  let naturalBanks: Set<number> | undefined;
   for (const group of autotileGroupsForTileset(tileset)) {
     const cells = memberCellsInRect(map, group, area);
     if (cells.length === 0) continue;
-    const groupChanged = resolveAutotile(group, cells, map, canWrite);
+    let groupCanWrite = canWrite;
+    if (group.id === "beodeul_canal_lake_47" && tileset) {
+      const canalBody = group.variantMap?.["255"];
+      naturalBanks ??= naturalBankOverlayTiles(tileset);
+      if (canalBody !== undefined && naturalBanks.size > 0) {
+        const banks = naturalBanks;
+        const baseCanWrite = canWrite;
+        groupCanWrite = (x, y) => {
+          if (baseCanWrite && !baseCanWrite(x, y)) return false;
+          const idx = y * map.width + x;
+          if (map.lowerTiles[idx] === canalBody && banks.has(layerTileAt(map, 2, idx))) return false;
+          return true;
+        };
+      }
+    }
+    const groupChanged = resolveAutotile(group, cells, map, groupCanWrite);
     changed += groupChanged;
     if (groupChanged > 0) {
       results.push({
