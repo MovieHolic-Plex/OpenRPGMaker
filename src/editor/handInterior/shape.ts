@@ -32,9 +32,9 @@ function shapeOf(width: number, height: number, inner: (x: number, y: number) =>
   const face = (x: number, y: number) => isInner(x, y) && (!isInner(x, y - 1) || (isInner(x, y - 1) && !isInner(x, y - 2)));
   const isFloor = (x: number, y: number) => isInner(x, y) && !face(x, y);
   const openings: HandInteriorPoint[] = [];
-  for (let y = 1; y < height; y++) for (let x = 0; x < width; x++) {
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
     if (!isInner(x, y)) continue;
-    if (y === height - 1 || x === 0 || x === width - 1) openings.push({ x, y });
+    if (y === 0 || y === height - 1 || x === 0 || x === width - 1) openings.push({ x, y });
   }
   const isOpening = new Set(openings.map((p) => p.y * width + p.x));
   let minX = width, minY = height, maxX = -1, maxY = -1, innerCells = 0;
@@ -47,6 +47,7 @@ function shapeOf(width: number, height: number, inner: (x: number, y: number) =>
   const inwardOf = (p: HandInteriorPoint) => {
     const candidates = [
       p.y === height - 1 ? { x: p.x, y: p.y - 1, direction: "up" as const } : null,
+      p.y === 0 ? { x: p.x, y: p.y + 1, direction: "down" as const } : null,
       p.x === 0 ? { x: p.x + 1, y: p.y, direction: "right" as const } : null,
       p.x === width - 1 ? { x: p.x - 1, y: p.y, direction: "left" as const } : null,
     ];

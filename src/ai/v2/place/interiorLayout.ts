@@ -19,7 +19,7 @@ export interface InteriorLayout extends WallsLayoutFields {
   readonly landmark?: LayoutObject & { readonly wall?: string };
   readonly regions?: readonly LayoutRegion[];
   readonly openings?: readonly (LayoutRect & { readonly purpose?: string })[];
-  readonly entrance: { readonly x: number; readonly y: number };
+  readonly entrance: { readonly x: number; readonly y: number; readonly width?: number };
   readonly carpets?: readonly (LayoutRect & { readonly id: string; readonly purpose?: string })[];
   readonly daises?: readonly (LayoutRect & { readonly id: string })[];
   readonly objects?: readonly LayoutObject[];
@@ -69,8 +69,8 @@ export const LAYOUT_FORMAT = `{"map":{"w":W,"h":H},
  "landmark":{"id":"<catalog id>","x":X,"y":Y,"wall":"<wall id, only for a wall piece>","purpose":"..."},
  "outer_wall":{"material":"<wall id>","path":[[x,y],...]},
  "walls":[{"id":"w_kitchen","material":"<wall id>","thickness":1,"path":[[x,y],[x,y]],"purpose":"..."}],
- "doors":[{"wall":"w_kitchen","x":X,"y":Y,"piece":null,"purpose":"..."}],
- "entrance":{"x":X,"y":H-1},
+ "doors":[{"wall":"w_kitchen","x":X,"y":Y,"width":1,"piece":null,"purpose":"..."}],
+ "entrance":{"x":X,"y":Y,"width":2},
  "rooms":[{"id":"hall","at":[x,y],"floor":"<floor id>","purpose":"...","role":"main|side|corridor|stairs","stairs":"up|down|none","repeat":false,"jo":N}],
  "floor_zones":[{"floor":"<floor id>","x":X,"y":Y,"w":W,"h":H,"purpose":"..."}], "daises":[{"id":"<dais id>","x":X,"y":Y,"w":W,"h":H}],
  "wall_items":[{"id":"<catalog id>","wall":"outer","x":X,"y":Y,"purpose":"..."}],
@@ -82,12 +82,12 @@ export const LAYOUT_GRID_RULES = [
   "Cells are 16px, x to the right, y down, origin top-left. A wall is a line of solid cells (seen from above as a dark cap).",
   "A wall shows a FACE only on its SOUTH side: the 2 cells directly below any wall cell are wall face (drawn as wall, not walkable), so a room's floor starts 3 rows below its north wall cell (wall on row 6 → face rows 7–8 → floor from row 9). Vertical walls and the building's south side show only the cap; nothing hangs on them.",
   "wall_items: wall-mounted pieces (h: windows, shelves, signs, pictures) hang on the UPPER face row y = wall row + 1; against-wall pieces (w: fireplace, bookshelves, beds, cupboards, stairs up, kitchen range) stand on y = wall row + 3. Each names its \"wall\". Windows only on the outer wall.",
-  "outer_wall: a closed ring of corner points (straight segments, back to the first point) around the whole building; outside it is void. Its south side runs along the bottom row y=H-1 where the entrance is. Notches (L, T, U shapes) are fine.",
-  "walls: partitions, each a path of corner points, thickness 1 (or 2), a material. A partition runs from wall to wall (both ends touch another wall or the ring) so every room is closed; \"stub\": true allows a freestanding piece.",
-  "doors: {wall, x, y} on a partition cell. Horizontal wall: a 1-cell or 2-cell gap (\"width\" auto-matches \"piece\" width: 1 for 1w single doors, 2 for 2w wide/double doors; 2–3 allowed for open arches) joining the rooms north and south. Vertical wall: 3 cells tall — (x,y) is the walkable bottom cell and (x,y-1),(x,y-2) must also be cells of that wall. Optional \"piece\": any door id listed in the catalog's doors line (1w single for small/toilet/utility rooms, 2w wide for main rooms/halls) or \"locked door\" | \"iron gate\" | \"iron gate open\" — only on a horizontal-wall door: a door leaf is drawn facing south, so a vertical-wall doorway stays open (no piece).",
-  "entrance: one cell of the outer wall on the bottom row with a room cell directly above; the only opening in the ring.",
+  "outer_wall: a closed ring of corner points (straight segments, back to the first point) around the whole building; outside it is void. ★ DO NOT default to a flat 4-corner rectangle (ㅁ) for multi-room or grand interiors! Carve a real architectural silhouette — L-shape, T-shape, U-shape, stepped side wing, or recessed entrance foyer (6–10 vertices), e.g. [[0,0],[16,0],[16,4],[23,4],[23,15],[5,15],[5,12],[0,12],[0,0]]. Only tiny 1-room huts/closets should be a plain rectangle.",
+  "walls: partitions, each a path of corner points, thickness 1 (or 2), a material. A partition runs from wall to wall (both ends touch another wall or the ring) so every room is closed; \"stub\": true allows a freestanding wing wall / fireplace alcove / bar partition (for a vertical stub, connect its bottom end cleanly into the south wall or stop at least 3 rows above the south wall — never leave a 1-2 cell vertical gap).",
+  "doors: {wall, x, y, width?, piece?} on a partition wall OR a secondary exterior exit on wall:\"outer\" (e.g., back garden door, side terrace door). Horizontal wall: 1-cell or 2-cell gap (\"width\" auto-matches \"piece\" width: 1 for 1w single doors, 2 for 2w wide/double doors; 2–3 allowed for open arches). Vertical wall: (x,y..y+width-1) are walkable floor rows (width 1..3, default 1 — use width:2 for wide side archways!), and (x,y-2),(x,y-1) above them must also be cells of that wall (they automatically draw the 2-row 3/4 wall face above the opening). Optional \"piece\": any door id listed in the catalog's doors line or \"locked door\" | \"iron gate\" | \"iron gate open\" — horizontal-wall doors only.",
+  "entrance: the main doorway on ANY side of outer_wall — south (horizontal, width 1..3, flush OR on a recessed porch notch), west or east (vertical side entry: walkable rows y..y+width-1 where width is 1..2 — prefer width:2 for grand side foyers — and (x,y-2),(x,y-1) above them on outer_wall draw the 2-row 3/4 wall face; keep the adjacent interior column at x=1 or W-2 open floor for y..y+width-1), or north (horizontal back/courtyard entry, width 1..3, with at least 3 interior rows south of it). Pick the side and width (e.g., width:2 for grand halls/inns, west/east side entry for L-shaped studies/lounges) that creates the most compelling architectural approach — do NOT always default to a tiny 1-cell south-center hole!",
   "rooms: every space closed by walls needs exactly one entry {id, at:[x,y] any cell inside, floor, purpose}; two labels in one space means a wall is not closed.",
-  "objects: floor pieces, x,y = top-left of the footprint, optional repeat {count,dx,dy}. Footprints must not overlap and must be on floor cells (not face rows). Keep every doorway and the cells in front of it free so every room and the landmark are reachable from the entrance. Tall art draws upward; keep that space free of other tall pieces. Carpets and decals are walkable.",
+  "objects: floor pieces, x,y = top-left of the footprint, optional repeat {count,dx,dy}. Footprints must not overlap and must be on floor cells (not face rows). Keep every doorway and the cells in front of it free so every room and the landmark are reachable from the entrance. Tall art (^1/^2) draws 1–2 rows UPWARD: leave those north rows clear of other standing pieces, and NEVER hang a wall item (h) on wall-face rows already covered by a tall wall piece (w ^1/^2). Carpets and decals are walkable.",
   "landmark: the one big piece the place is built around, written once (it may also appear in objects/wall_items at the same x,y — counted once).",
   "Stairs up (su) are a KIT 3 wide x 3 tall: they cover the 2 face rows of a NORTH wall plus the first floor row under it. Put them in wall_items with that wall, x,y = the LEFT cell of the floor row (y = wall row + 3); all 3 columns must be under one straight stretch of that wall (no door or corner), and the 3 cells south of them (y+1) must stay free floor — that is where the player walks in. Stairs down (sd) are a hole in the floor (WxH as listed) entered from the south: keep the row under them free. A room with \"stairs\": \"up\"|\"down\" must contain those stairs.",
   "Size each room to its content. Empty floor = a floor cell with nothing on it or next to it (wall, face, furniture). Laid, but listed as open work for your review_layout rounds: an empty area of 3x4 or more off the door-to-door walkways, over 25% of a room's floor empty, a hall of 80+ floor cells with under 20% of its off-walkway floor furnished, a room of 30+ floor cells (corridors aside) under 0.12 standing pieces per floor cell (0.08 from 60 cells, 0.06 from 100). Walkways (shortest paths between doors, entrance and stair entries, 3 cells wide) are never counted as empty. Rugs, carpets and decals do not count as furnishing; at most 1 rug per room (2 in a room of 150+ floor cells). Fix an empty room by moving its walls in or by adding a purposeful group of standing pieces.",
@@ -213,10 +213,11 @@ export function checkLayout(raw: unknown, S: HandInteriorSpec, tileset: TilesetD
     plan, floor: regions[0]!.floor, wall: regions[0]!.wall,
     zones: regions.map((r) => ({ x0: r.x, y0: r.y, x1: r.x + r.w - 1, y1: r.y + r.h - 1, floor: r.floor, wall: r.wall })),
     objects: objs.map(({ id, x, y }) => ({ id, x, y })), lines, daises, start: ent ? [{ x: ent.x, y: ent.y }] : undefined,
+    strictVisualOverlap: true,
   };
   const built = buildHandInteriorLayers(input, tileset, S);
   const EN: Record<string, string> = {
-    overlap: "two pieces overlap on this cell — move one of them",
+    overlap: "two pieces overlap visually or on the floor — move one apart (leave 1-2 rows north of tall ^1/^2 pieces clear, and do not hang wall items over tall wall furniture)",
     "not-on-floor": "this footprint cell is not walkable floor (solid, or a wall-face row: the two rows under any solid cell are wall face)",
     "hang-not-on-face": "an h (wall-mounted) piece must be on the UPPER wall-face row (the first row below a solid cell)",
     "wall-piece-needs-face": "a w (against-wall) piece must stand on the first floor row directly below a north wall face",
@@ -226,11 +227,28 @@ export function checkLayout(raw: unknown, S: HandInteriorSpec, tileset: TilesetD
     "no-entrance": "the entrance cell is blocked or not walkable",
   };
   const hits = (x?: number, y?: number) => x === undefined || y === undefined ? [] : objs.filter((p) => { const f = footprint(S, p.id); return x >= p.x && x < p.x + f.w && y >= p.y && y < p.y + f.h; });
+  const visualHits = (x?: number, y?: number) => x === undefined || y === undefined ? [] : objs.filter((p) => {
+    const d = S.objects[p.id];
+    if (d?.cells?.length) {
+      if (d.kind === "flat") return false;
+      return d.cells.some(([dx, dy]) => p.x + dx === x && p.y + dy === y);
+    }
+    const f = footprint(S, p.id);
+    const s = SIZED.exec(p.id);
+    const upRows = s && S.tables[s[1]!] ? Math.ceil((S.tables[s[1]!]!.up ?? 0) / 16) : 0;
+    return x >= p.x && x < p.x + f.w && y >= p.y - upRows && y < p.y + f.h;
+  });
   for (const i of built.issues) {
     const at = i.x !== undefined ? ` at (${i.x},${i.y})` : "";
-    const who = hits(i.x, i.y);
+    const vh = visualHits(i.x, i.y);
+    const who = vh.length ? vh : hits(i.x, i.y);
     const txt = `${EN[i.code] ?? i.code}${at}${who.length ? ` [${who.map((p) => `"${p.id}"@(${p.x},${p.y})`).join(", ")}]` : ""}`;
-    if (i.severity === "error") { errors.push(txt); for (const p of who) badObjects.add(p.src); }
+    if (i.severity === "error") {
+      errors.push(txt);
+      const offender = i.offenderIndex !== undefined ? objs[i.offenderIndex] : undefined;
+      if (offender) badObjects.add(offender.src);
+      else for (const p of who) badObjects.add(p.src);
+    }
     else if (i.code === "unreachable-piece") { warnings.push(`a piece has no reachable free side${at}${who.length ? ` [${who.map((p) => `"${p.id}"@(${p.x},${p.y})`).join(", ")}]` : ""}`); }
     else if (i.code === "too-many-layers") warnings.push(`too many stacked pieces${at}`);
   }

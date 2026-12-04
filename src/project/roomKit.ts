@@ -238,7 +238,7 @@ const HANG_PLACE = /벽에 건|벽면에 건|걸이|걸어 둔/u;
  * 이름이나 놓는 곳 문장이 벽면을 가리키면 벽걸이(hang)로 본다. 「벽 앞」(벽에 붙여 세우는 가구)은 여기에 들지 않는다.
  */
 const FACE_NAME = /칠판|blackboard|후드|· hood$|벽등|벽 촛대|벽 램프|wall[- ]lamp|sconce/u;
-const FACE_PLACE = /북벽 정면|벽 정면에|벽에 거는|벽에 매단|벽 위쪽에/u;
+const FACE_PLACE = /북벽 정면|벽 정면에|벽에 거는|벽에 매단|벽 위쪽에|벽면 윗줄|북벽 벽면|벽면에 건|벽면 위층|벽면 아랫줄 위|배관 벽면/u;
 
 /**
  * 칩셋의 조립 부품(structureKits) → 방 짓기 가구. 역할표에 가구 표가 없는 칩셋(마법 학교·사용자가 「방 짓기」 탭에서 만든 역할표)이
@@ -265,8 +265,9 @@ export function kitHandObjects(tileset: TilesetDef | undefined): Record<string, 
     const spec = kit.spec && validateObjectSpec(kit.spec).ok ? kit.spec : null;
     const specKind = objectSpecHandKind(spec);
     const onFace = !specKind && !stairContractOf(tileset.id, kit) && (FACE_NAME.test(kit.name ?? "") || FACE_PLACE.test(place));
+    const isFlatRug = firstBlocked < 0 && !HANG_PLACE.test(place) && FLAT_KIT_RE.test(`${kit.id} ${kit.name ?? ""}`);
     const kind: KitHandObject["kind"] = specKind ?? (onFace ? "hang" : firstBlocked < 0
-      ? (hasUpper ? (HANG_PLACE.test(place) ? "hang" : "floor") : "flat")
+      ? (isFlatRug ? "flat" : hasUpper ? (HANG_PLACE.test(place) ? "hang" : "floor") : "flat")
       : WALL_PLACE.test(kit.ai?.placementRules ?? "") ? "wall" : "floor");
     const foot = specKind ? (specKind === "floor" || specKind === "wall" ? Math.min(H, spec!.view.footRows) : 0) : firstBlocked < 0 ? 0 : H - firstBlocked;
     // 칸 좌표: floor·wall 은 발밑 첫 줄이 dy 0(솟은 칸은 음수), hang·flat 은 맨 윗줄이 dy 0 — 발밑 없는 floor 는 맨 아랫줄이 dy 0.
@@ -280,7 +281,9 @@ export function kitHandObjects(tileset: TilesetDef | undefined): Record<string, 
     const tags = (kit.ai?.tags ?? []).filter((t) => !t.startsWith("use:"));
     out[kit.id] = {
       ko: kit.name ?? kit.id, category: role || "prop", category_ko: tags[2] ?? tags[1] ?? "가구", kind,
-      w: W, h: kind === "hang" ? 0 : kind === "flat" ? H : foot, up: spec?.view.risePx ?? 0, cells,
+      w: W, h: kind === "hang" ? 0 : kind === "flat" ? H : foot,
+      up: spec?.view.risePx ?? (kind === "hang" || kind === "flat" ? 0 : top * tileset.tileSize),
+      cells,
       desc: (kit.ai?.description ?? spec?.summary ?? "").slice(0, 60), tags, place: kit.ai?.placementRules ?? spec?.placement.rule ?? "", pair: [],
       use: spec?.placement.use ?? (kit.ai?.tags ?? []).filter((t) => t.startsWith("use:")).map((t) => t.slice(4)),
     };
@@ -293,18 +296,130 @@ export function kitHandObjects(tileset: TilesetDef | undefined): Record<string, 
   return out;
 }
 
-const ALWAYS_NON_INDOOR_ID_TOKEN = /(?:^|[-:])(?:bgen|bld|house|iwall|ter|at|sf|veh|car|truck|bus|van|sedan|taxi|lorry|barge|boat|ship|bridge|road|rail|viaduct|perim|lake|hogsmeade|outdoor)(?:[-:]|$)/iu;
-const UNMARKED_OUTDOOR_ID_TOKEN = /(?:^|[-:])(?:wall|floor|tree|pine|birch|palm|bush|fence|gate|turret|arch|courtyard|grounds|street|alley|dock|harbor|stall)(?:[-:]|$)/iu;
+const FLAT_KIT_RE = /(?:^|[-_ ])(?:rug|carpet|runner|floor-pad)(?:$|[-_ ])|융단|카펫|러그|깔개/iu;
+const INDOOR_SUPPLEMENT_ID_RE = /(?:^|[-_:])(?:in|w12-in|f18-in|ogv2-in|v7-in|v1-in|v2-in)(?:[-:]|$)/iu;
+const INDOOR_SUPPLEMENT_SKIP_RE = /(?:^|[-_:])(?:wall|iwall|floor|flr|ter|roof|bld|bldg|bgen|tree)-/iu;
+const ALWAYS_NON_INDOOR_ID_TOKEN = /(?:^|[-_:])(?:iwall|flr|ter|roof|at|bld|bldg|bgen|tree|veh|car|bus|truck|van|sedan|taxi|lorry|train|ship|boat|barge|airship|street|road|rail|viaduct|curb|sidewalk|bridge|pier|dock|harbor|perim|fence|gate|hedge|grave|tomb|rock|stone|bush|grass|flower|crop|reed|stump|log|mushroom|puddle|decal|fountain|well|lamp|streetlamp|lantern-pillar|pole|hydrant|mailbox|trash|dumpster|sign|billboard|kiosk|stall|booth-ext|cart|carriage|hearse|wagon|wheelbarrow|shovel|woodpile|sundial|birdbath|picnic|parasol|playground|amphitheater|bleachers|basket-hoop|bike-rack|bus-shelter|guard-booth|school-gate|tower|chapel|mausoleum|conservatory|lodge|house|manor|castle|lake|hogsmeade|owl|qd|post|nv|sf|st|lot|subway|dng|dgn|pick|prop-vending|vending|curve-mirror|mirror2|ac-unit|clock-post|clock-gear|clock-axle|clock-crank|clock-rail|room-door|fx|bed-shadow|stair|arrow-board|bed-rocks|bed-herbs|evaporation|rain-barrel|handcart|shipwreck|prop-fish|prop-sword_barrel|v5-mage|v6|outdoor|pine|birch|palm|turret|arch|courtyard|grounds|alley)(?:$|[-_:])|(?:^|[-_:])(?:wall|floor)-/iu;
 const OUTDOOR_ONLY_TAG = /^(?:outdoor|야외|거리|호수|정원|마당|부두)$/iu;
-const OUTDOOR_ONLY_PLACE = /차량|자동차|트럭|버스|가로수|가로등|신호등|전봇대|야외 전용|야외 배치|도로 위|인도 위|물 위|가게 정면|외벽/u;
-const INDOOR_TAG = /^(?:indoor|interior|실내|가구|furniture)$/iu;
+const INDOOR_AUTO_OUTDOOR_TEXT_RE = /차량|자동차|트럭|버스|가로수|가로등|신호등|전봇대|야외|거리|도로|보도|인도 위|물 위|가게 정면|광장|교정|정원|묘지|무덤|외벽|외관|지붕|노천|노점|장터|차도|승강장|정류장|담장|생울타리|실외기|자판기|커브미러|공사현장|표지판|꽃밭|소금밭|화단|빗물|난파선|수레|하수도|화산|미궁|던전 겉가죽|유적 석조|착유|수송 상자|\(탁상\)|outdoor|exterior|street|sidewalk|graveyard|courtyard|plaza|alley/iu;
+const INDOOR_AUTO_TAG_RE = /^(?:indoor|interior|furniture|실내|가구|서재|식당|침실|주방|응접실|도서관|공방|연구실|객잔|박물관|미술관|예배당)$/iu;
+const INDOOR_AUTO_FURN_ID_RE = /(?:^|[-_])(?:bookshelf|bookcase|desk|chair|armchair|sofa|bed|wardrobe|closet|vanity|dining-table|table-round|kitchen-table|workbench|lab-bench|drafting-table|candelabra|stand-lamp|piano|organ|harpsichord|fireplace|stove|furnace|pot-shelf|shelf-wall|wine-rack|pew|altar|throne|screen|paint-portrait|paint-cursed|paint-landscape|triptych|vitrine|display-case|curio-cabinet|bust-plinth|vase-plinth|armor|stanchion|museum-bench|rug|carpet|lathe|clock|locker|counter|backbar|cabinet|sideboard|coffin|sarcophagus|barrel|crates|fridge|filing|reception|warehouse-rack|wait-bench|lounge-sofa|coffee-table|coffee-station|menu-board|notice-board|art-frame|window-blind|settee|gramophone|automaton-assembly|difference-engine|boiler|coal-bin|engine|dynamo|valve-wheel|tool-rack|anvil|drill-press|tesla-coil|nightstand|dresser|bar-counter|barrel-rack|tavern-table|inn-counter|stool|great-heart)(?:$|[-_])/iu;
+const WALL_BACKED_KIT_RE = /fireplace|bookcase|bookshelf|shelf|cabinet|wardrobe|clock|organ|harpsichord|throne|altar|sideboard|backbar|mirror|closet|rack|screen|locker|server|cryo-tower|armor|speaker|arcade|fridge|filing|vitrine|벽난로|책장|서가|약재장|선반|장롱|시계|오르간|하프시코드|제단|거울|찬장|진열장|병풍|사물함|보관함|서버|갑옷|스피커|오락기|냉장고|캐비닛/iu;
+const FREESTANDING_KIT_RE = /island|table|banquet|roundtable|sofa|bed|chair|stool|dummy|censer|counter|tub|cage|rug|carpet|mat|pedestal|booth|recliner|coat-rack|clothes-rack|laundry-rack|towel-rack|umbrella-rack|luggage-rack|bike-rack|cart-rack|fallen|toppled|stand|lathe|workbench|스탠드|건조대|행거|넘어진|탁자|식탁|원탁|소파|침대|침상|의자|목인장|향로|카운터|욕조|융단|러그|작업대/iu;
+const EXPLICIT_WALL_BACKED_IDS = new Set([
+  "cp-v1-in-vip-curved-booth",
+  "cp-v1-in-neon-window-shrine",
+  "cp-v1-in-capsule-sleep-pod-stack",
+  "gm-ogv2-harpsichord-candelabra",
+  "mu-in-sect-throne",
+  "mu-in-screen-dragon",
+]);
+
+interface NormalizableSpecObj {
+  readonly ko?: string;
+  readonly kind: string;
+  readonly w: number;
+  readonly h: number;
+  readonly up: number;
+  readonly cells: readonly (readonly [number, number, number, number])[];
+}
+
+/** 2~3줄 높이 벽붙이 가구를 북벽 벽면 + 첫 바닥 1줄(dy -2..0 또는 dy -1..0, h=1)에 밀착 정렬한다. */
+function alignWallBackedObject<T extends NormalizableSpecObj>(obj: T, tileSize: number): T {
+  if (!obj.cells.length) return { ...obj, kind: "wall" };
+  let minDy = Infinity, maxDy = -Infinity;
+  for (const c of obj.cells) {
+    if (c[1] < minDy) minDy = c[1];
+    if (c[1] > maxDy) maxDy = c[1];
+  }
+  if (minDy === -1 && maxDy === 1 && obj.h === 2) {
+    return {
+      ...obj,
+      kind: "wall",
+      h: 1,
+      up: tileSize * 2,
+      cells: obj.cells.map(([dx, dy, tile, layer]) => [dx, dy - 1, tile, layer] as const),
+    };
+  }
+  if (minDy === 0 && maxDy === 2 && obj.h === 3) {
+    return {
+      ...obj,
+      kind: "wall",
+      h: 1,
+      up: tileSize * 2,
+      cells: obj.cells.map(([dx, dy, tile, layer]) => [dx, dy - 2, tile, layer] as const),
+    };
+  }
+  if (minDy === 0 && maxDy === 1 && obj.h === 2) {
+    return {
+      ...obj,
+      kind: "wall",
+      h: 1,
+      up: tileSize,
+      cells: obj.cells.map(([dx, dy, tile, layer]) => [dx, dy - 1, tile, layer] as const),
+    };
+  }
+  return { ...obj, kind: "wall" };
+}
+
+/**
+ * 번들 실내 사양(base.objects)의 가구 정규화:
+ * 1) 벽붙이 분류가 없는 칩셋(cyberpunk_city 등, 기존 wall 0건)과 명시 예외의 벽붙이 가구를 kind:"wall" + 북벽 밀착 정렬한다.
+ *    이미 wall 분류가 큐레이션된 칩셋(jp_city · modern_city · beodeul_city 등)의 기존 floor 가구는 건드리지 않는다.
+ * 2) floor 가구의 dy=-1 상단 줄 타일이 칩셋 passability 에서 막힘(X)으로 고쳐진 경우 발밑 높이 h 와 dy 를 0..h-1 로 확장한다.
+ */
+export function normalizeIndoorSpecObjects<T extends NormalizableSpecObj>(
+  tileset: TilesetDef | undefined,
+  base: Readonly<Record<string, T>>,
+): Record<string, T> {
+  if (!tileset || tileset.id === "atlas_biome_interior") return { ...base };
+  const blocked = (tile: number) => {
+    const p = tileset.passability[tile];
+    return !!p && !p.up && !p.down && !p.left && !p.right;
+  };
+  const tileSize = tileset.tileSize || 16;
+  const hasCuratedWall = Object.values(base).some((o) => o.kind === "wall");
+  const out: Record<string, T> = {};
+  for (const [id, obj] of Object.entries(base)) {
+    const text = `${id} ${obj.ko ?? ""}`;
+    const shouldWall = obj.kind === "floor" && (
+      EXPLICIT_WALL_BACKED_IDS.has(id)
+      || (!hasCuratedWall && WALL_BACKED_KIT_RE.test(text) && !FREESTANDING_KIT_RE.test(text))
+    );
+    if (shouldWall) {
+      out[id] = alignWallBackedObject(obj, tileSize);
+      continue;
+    }
+    if (obj.kind === "floor" && obj.cells.length) {
+      let minDy = Infinity;
+      let negBlocked = false;
+      for (const c of obj.cells) {
+        if (c[1] < minDy) minDy = c[1];
+        if (c[1] < 0 && c[2] >= 0 && blocked(c[2])) negBlocked = true;
+      }
+      if (negBlocked && minDy < 0) {
+        const shift = -minDy;
+        out[id] = {
+          ...obj,
+          h: obj.h + shift,
+          up: Math.max(0, obj.up - shift * tileSize),
+          cells: obj.cells.map(([dx, dy, tile, layer]) => [dx, dy + shift, tile, layer] as const),
+        };
+        continue;
+      }
+    }
+    out[id] = obj;
+  }
+  return out;
+}
 
 /**
  * 역할표(base.objects)와 합칠 실내 조립 부품(structureKits):
- * - base.objects 가 비어 있는 칩셋(마법 학교·고딕 저택·사용자 정의 역할표)은 기존 kitHandObjects 전체를 그대로 쓴다.
- * - base.objects 가 이미 있는 하이브리드 칩셋은 ① 은퇴 키트(supersededBy)·출입구 건물·야외 기물을 제외하고,
- *   ② base.objects 에 이미 같은 타일 번호로 등록된 별칭 중복을 건너뛴 뒤,
- *   ③ 새로 추가된 실내 가구·기물(-in- / 실내·가구 태그 / 실내 전용 칩셋)만 병합한다.
+ * - base.objects 가 비어 있는 칩셋은 kitHandObjects 전체를 그대로 쓴다.
+ * - 하이브리드 칩셋은 ① 은퇴 키트(supersededBy)·출입구 건물·야외 기물을 제외하고,
+ *   ② 같은 어간의 신형 Carbon(-c-)/ogv2 리메이크가 있으면 구형 일반 ID 를 건너뛰며,
+ *   ③ 기존 objects 와 타일 번호가 50% 이상 겹치는 별칭 중복을 건너뛴 뒤,
+ *   ④ 명시적 실내(-in- / 실내·가구 태그)와 일반 실내 가구 키트(Carbon -c- / ogv2 등)를 벽붙이·깔개 정규화와 함께 자동 병합한다.
  */
 export function indoorKitHandObjects(
   tileset: TilesetDef | undefined,
@@ -312,34 +427,101 @@ export function indoorKitHandObjects(
 ): Record<string, KitHandObject> {
   const all = kitHandObjects(tileset);
   if (!tileset || Object.keys(existingObjects).length === 0) return all;
-  const coveredTiles = new Set<number>();
-  for (const obj of Object.values(existingObjects)) {
-    for (const c of obj.cells ?? []) {
-      const t = c[2];
-      if (typeof t === "number" && t >= 0) coveredTiles.add(t);
-    }
-  }
+  const existingTileSets: Set<number>[] = Object.values(existingObjects).map((o) => {
+    const s = new Set<number>();
+    for (const c of o.cells ?? []) if (typeof c[2] === "number" && c[2] >= 0) s.add(c[2]);
+    return s;
+  });
   const byId = new Map((tileset.structureKits ?? []).map((k) => [k.id, k] as const));
+  const tileSize = tileset.tileSize || 16;
+
+  const modernStems = new Set<string>();
+  const REMAKE_RE = /^([a-z]+)-(?:c|ogv2)-(.+)$/iu;
+  for (const id of Object.keys(all)) {
+    const m = REMAKE_RE.exec(id);
+    if (!m) continue;
+    const prefix = m[1]!.toLowerCase();
+    const stem = m[2]!.toLowerCase();
+    modernStems.add(`${prefix}:${stem}`);
+    const baseStem = stem.replace(/-(?:a|b|n|s|e|w|closed|open)$/iu, "");
+    if (baseStem !== stem) modernStems.add(`${prefix}:${baseStem}`);
+  }
+
   const out: Record<string, KitHandObject> = {};
-  for (const [id, item] of Object.entries(all)) {
+  const isPureIndoorTileset = tileset.id === "atlas_biome_interior";
+  for (const [id, rawObj] of Object.entries(all)) {
     if (existingObjects[id]) continue;
     const kit = byId.get(id);
     if (!kit || kit.ai?.supersededBy) continue;
     if ((kit.parts ?? []).some((p) => p.kind === "entrance")) continue;
-    if (item.cells.every((c) => coveredTiles.has(c[2]))) continue;
-    if (ALWAYS_NON_INDOOR_ID_TOKEN.test(id)) continue;
+
+    if (!REMAKE_RE.test(id)) {
+      const lm = /^([a-z]+)-(.+)$/iu.exec(id);
+      if (lm) {
+        const prefix = lm[1]!.toLowerCase();
+        const stem = lm[2]!.toLowerCase();
+        const baseStem = stem.replace(/-(?:a|b|n|s|e|w|closed|open)$/iu, "");
+        if (modernStems.has(`${prefix}:${stem}`) || modernStems.has(`${prefix}:${baseStem}`)) continue;
+      }
+    }
+
     const tags = kit.ai?.tags ?? [];
-    const place = `${kit.ai?.placementRules ?? ""} ${kit.ai?.description ?? ""}`;
-    if (tags.some((t) => OUTDOOR_ONLY_TAG.test(t)) || OUTDOOR_ONLY_PLACE.test(place)) continue;
-    const hasIndoorMarker = id.includes("-in-") || id.includes(":in:") || tags.some((t) => INDOOR_TAG.test(t));
-    if (!hasIndoorMarker && UNMARKED_OUTDOOR_ID_TOKEN.test(id)) continue;
-    const isPureIndoorTileset = tileset.id === "atlas_biome_interior";
-    const isIndoorKit = isPureIndoorTileset || hasIndoorMarker;
-    if (!isIndoorKit) continue;
-    out[id] = item;
+    const text = `${rawObj.ko ?? ""} ${rawObj.desc ?? ""} ${rawObj.place ?? ""} ${tags.join(" ")}`;
+    const isExplicitIndoor = INDOOR_SUPPLEMENT_ID_RE.test(id) && !INDOOR_SUPPLEMENT_SKIP_RE.test(id);
+    let include = isPureIndoorTileset || isExplicitIndoor;
+    if (!include) {
+      if (ALWAYS_NON_INDOOR_ID_TOKEN.test(id)) continue;
+      if (tags.some((t) => OUTDOOR_ONLY_TAG.test(t))) continue;
+      if (INDOOR_AUTO_OUTDOOR_TEXT_RE.test(text)) continue;
+      const hasIndoorTag = tags.some((t) => INDOOR_AUTO_TAG_RE.test(t));
+      const hasFurnId = INDOOR_AUTO_FURN_ID_RE.test(id);
+      if (!hasIndoorTag && !hasFurnId) continue;
+      include = true;
+    } else if (!isPureIndoorTileset) {
+      if (tags.some((t) => OUTDOOR_ONLY_TAG.test(t)) || INDOOR_AUTO_OUTDOOR_TEXT_RE.test(text)) continue;
+    }
+
+    const myTiles = rawObj.cells.map((c) => c[2]).filter((t) => t >= 0);
+    if (!myTiles.length) continue;
+    const dup = existingTileSets.some((s) => {
+      if (s.size === 0) return false;
+      let hit = 0;
+      for (const t of myTiles) if (s.has(t)) hit++;
+      return hit * 2 >= myTiles.length;
+    });
+    if (dup) continue;
+
+    let obj = rawObj;
+    const isFlatRug = obj.kind === "flat" || (obj.kind === "floor" && obj.h === 0 && FLAT_KIT_RE.test(`${id} ${obj.ko}`));
+    if (isFlatRug) {
+      let minDy = Infinity, maxDy = -Infinity;
+      for (const c of obj.cells) {
+        if (c[1] < minDy) minDy = c[1];
+        if (c[1] > maxDy) maxDy = c[1];
+      }
+      const shift = minDy < 0 ? -minDy : 0;
+      obj = {
+        ...obj,
+        kind: "flat",
+        h: Math.max(1, maxDy - minDy + 1),
+        up: 0,
+        cells: obj.cells.map(([dx, dy, tile]) => [dx, dy + shift, tile, 2] as const),
+      };
+    } else if (obj.kind === "floor") {
+      const checkText = `${id} ${obj.ko}`;
+      const shouldWall = EXPLICIT_WALL_BACKED_IDS.has(id)
+        || (WALL_BACKED_KIT_RE.test(checkText) && !FREESTANDING_KIT_RE.test(checkText));
+      if (shouldWall) {
+        obj = alignWallBackedObject(obj, tileSize);
+      }
+    }
+    out[id] = obj;
+    existingTileSets.push(new Set(myTiles));
   }
   return out;
 }
+
+export const supplementIndoorKitObjects = indoorKitHandObjects;
 
 /**
  * RPG Maker MV/MZ 오토타일 시트(A2 바닥 16×12칸 · A4 벽 16×15칸)인가. 칸 수로 본다(칸 크기는 상관없다).

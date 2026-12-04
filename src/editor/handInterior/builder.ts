@@ -191,8 +191,10 @@ export interface HandInteriorInput {
    * 그림만 바꾼다(통행·검사는 그대로 — 벽면 칸이라 걷지는 못한다).
    */
   readonly passages?: readonly { readonly x: number; readonly y: number }[];
+  /** AI 자동 배치(v2 interiorLayout/interiorWalls)용 엄격 시각 겹침 검사. true 일 때만 발밑 외 윗줄·벽걸이 시각 겹침을 error 로 잡는다(수작업 데모·퍼즐의 의도적 3·4층 겹침은 유지). */
+  readonly strictVisualOverlap?: boolean;
 }
-export interface HandInteriorIssue { readonly severity: "error" | "warning"; readonly code: string; readonly message: string; readonly x?: number; readonly y?: number }
+export interface HandInteriorIssue { readonly severity: "error" | "warning"; readonly code: string; readonly message: string; readonly x?: number; readonly y?: number; readonly offenderIndex?: number }
 export interface HandInteriorLayers {
   readonly width: number; readonly height: number;
   readonly lowerTiles: number[]; readonly lowerOverlayTiles: number[]; readonly upperTiles: number[]; readonly upperOverlayTiles: number[];
@@ -335,8 +337,13 @@ export function linePieceKey(cells: ReadonlySet<string>, x: number, y: number): 
 }
 
 const SEATS = ["chair", "stool", "bar stool", "armchair", "sofa", "bench", "pew", "theater seat", "choir stall"];
+const SEAT_ID_RE = /(?:^|[-_ ])(?:chair|stool|armchair|sofa|bench|pew|recliner|seat)(?:$|[-_ ])/iu;
+const SEAT_NOT_TABLE_RE = /(?:^|[-_ ])(?:table|desk|counter|kcounter|bar|console|booth)(?:$|[-_ ])/iu;
 /** room4.is_seat — 앉는 가구는 옆 가구의 「사용 칸」 노릇을 한다. */
-export function isSeatId(id: string, d?: Pick<SpecObject, "use">): boolean { return SEATS.some((s) => id.startsWith(s)) || !!d?.use?.includes("sit"); }
+export function isSeatId(id: string, d?: Pick<SpecObject, "use">): boolean {
+  if (SEATS.some((s) => id.startsWith(s)) || !!d?.use?.includes("sit")) return true;
+  return SEAT_ID_RE.test(id) && !SEAT_NOT_TABLE_RE.test(id);
+}
 
 /**
  * 천장 줄에 거는 걸이(천문대 둥근 지붕 조각, 폴른 스타 #3234). 좌표 y 가 벽면 윗줄이 아니라 그 위 천장 줄(막힌 칸)이다.
@@ -493,16 +500,21 @@ const TABLE_TAG = /^(식탁|탁자|책상|회의)$/u;
 function isTablePiece(id: string, d: SpecObject): boolean {
   return d.kind === "floor" && !isSeatId(id, d) && (TABLE_ID.test(id) || !!d.tags?.some((t) => TABLE_TAG.test(t)));
 }
-/** 남향 좌석 id 의 다른 방향 그림(같은 크기만): mci-chair-office-s -> mci-chair-office-n, mci-armchair -> mci-armchair-e. */
-function facingSibling(id: string, dir: "n" | "e" | "w", S: HandInteriorSpec): string | undefined {
+/** 남향/북향 좌석 id 의 다른 방향 그림(같은 크기만): mci-chair-office-s -> mci-chair-office-n, gm-c-chair-s -> gm-c-chair-n, chair S -> chair N. */
+function facingSibling(id: string, dir: "n" | "s" | "e" | "w", S: HandInteriorSpec): string | undefined {
   const d = S.objects[id]!;
-  const sib = /-s$/u.test(id) ? id.replace(/-s$/u, `-${dir}`) : `${id}-${dir}`;
+  const sib = /-[ns]$/u.test(id)
+    ? id.replace(/-[ns]$/u, `-${dir}`)
+    : / [NS]$/u.test(id)
+      ? id.replace(/ [NS]$/u, ` ${dir.toUpperCase()}`)
+      : `${id}-${dir}`;
+  if (sib === id) return undefined;
   const e = S.objects[sib];
   return e && e.w === d.w && e.h === d.h ? sib : undefined;
 }
 /**
- * 남향(그림 기본) 좌석이 탁자를 등지지 않게 돌린다 - 탁자 남쪽 의자는 북향, 서쪽 의자는 동향, 동쪽 의자는 서향 그림으로 바꾼다
- * (2026-10-18 사용자 「의자가 아래 방향만 구현되어있는거냐. 학생회실 보니까 어이가없네」). 남쪽에 탁자가 있는(이미 탁자를 보는) 좌석, 탁자에 안 붙은 좌석,
+ * 좌석이 탁자를 등지지 않게 돌린다 - 탁자 남쪽 의자는 북향, 북쪽 의자는 남향, 서쪽 의자는 동향, 동쪽 의자는 서향 그림으로 바꾼다
+ * (2026-10-18 사용자 「의자가 아래 방향만 구현되어있는거냐. 학생회실 보니까 어이가없네」). 이미 탁자를 보는 좌석, 탁자에 안 붙은 좌석,
  * 방향 그림이 없는 칩셋의 좌석은 그대로 둔다. 견본·조수·청사진 어느 길로 들어온 의자든 여기서 한 번에 맞춘다.
  */
 export function faceSeatsToTables(objects: readonly HandInteriorObject[], tables: readonly HandInteriorTable[], S: HandInteriorSpec): HandInteriorObject[] {
@@ -513,11 +525,24 @@ export function faceSeatsToTables(objects: readonly HandInteriorObject[], tables
   if (!cells.size) return [...objects];
   const any = (pts: readonly (readonly [number, number])[]) => pts.some(([x, y]) => cells.has(`${x},${y}`));
   const span = (n: number, f: (k: number) => readonly [number, number]) => Array.from({ length: n }, (_, k) => f(k));
+  const seatFacing = (id: string, d: SpecObject): "N" | "S" | "E" | "W" => {
+    if (/-n$/u.test(id) || / N$/u.test(id)) return "N";
+    if (/-s$/u.test(id) || / S$/u.test(id)) return "S";
+    if (/-e$/u.test(id) || / E$/u.test(id)) return "E";
+    if (/-w$/u.test(id) || / W$/u.test(id)) return "W";
+    return d.facing ?? "S";
+  };
   return objects.map((o) => {
     const d = S.objects[o.id];
-    if (!d || !isSeatId(o.id, d) || (d.facing ?? "S") !== "S") return o;
-    if (any(span(d.w, (k) => [o.x + k, o.y + d.h]))) return o;
-    const dir = any(span(d.w, (k) => [o.x + k, o.y - 1])) ? "n"
+    if (!d || !isSeatId(o.id, d)) return o;
+    const f = seatFacing(o.id, d);
+    if (f !== "S" && f !== "N") return o;
+    const tableSouth = any(span(d.w, (k) => [o.x + k, o.y + d.h]));
+    const tableNorth = any(span(d.w, (k) => [o.x + k, o.y - 1]));
+    if (f === "S" && tableSouth) return o;
+    if (f === "N" && tableNorth) return o;
+    const dir = tableNorth ? "n"
+      : tableSouth ? "s"
       : any(span(d.h, (k) => [o.x + d.w, o.y + k])) ? "e"
       : any(span(d.h, (k) => [o.x - 1, o.y + k])) ? "w" : undefined;
     const sib = dir && facingSibling(o.id, dir, S);
@@ -543,7 +568,9 @@ export function buildHandInteriorLayers(input: HandInteriorInput, tileset?: Tile
   const surfaceCells = new Set<number>();
   /** 받침대 칸 → 그 위 상판 칸(surfaceRow 가구). */
   const liftGoods = new Map<number, number>();
-  const footprint = new Map<number, string>();
+  const footprint = new Map<number, { label: string; origIdx?: number }>();
+  const visualClaim = new Map<number, { label: string; kind: SpecObject["kind"] | "table"; origIdx?: number; isSeat: boolean; isTable: boolean; up: number }>();
+  const reportedOverlapPairs = new Set<string>();
   const seats = new Set<number>();
   let order = 0;
   const inBounds = (x: number, y: number) => x >= 0 && y >= 0 && x < W && y < H;
@@ -552,25 +579,72 @@ export function buildHandInteriorLayers(input: HandInteriorInput, tileset?: Tile
     const i = y * W + x;
     (per.get(i) ?? per.set(i, []).get(i)!).push({ ...e, order: order++ });
   };
-  const claim = (x: number, y: number, label: string) => {
+  const TABLE_LIKE_RE = /(?:^|[-_ ])(?:table|desk|counter|kcounter|console|monitor-rig|workbench|booth|bar)(?:$|[-_ ])/iu;
+  const SEAT_WORD_RE = /(?:^|[-_ ])(?:chair|stool|recliner|sofa|bench|chaise|seat|pew|cushion)(?:$|[-_ ])/iu;
+  const isStandaloneSeat = (id: string, d?: SpecObject) => (isSeatId(id, d) || SEAT_WORD_RE.test(id)) && (!TABLE_LIKE_RE.test(id) || (!!d && d.w === 1 && d.h === 1 && SEAT_WORD_RE.test(id)));
+  const isTableLike = (id: string, d?: SpecObject) => !isStandaloneSeat(id, d) && ((!!d && isTablePiece(id, d)) || TABLE_LIKE_RE.test(id));
+  const pairKey = (a?: number, b?: number, fallbackA = "", fallbackB = "") => {
+    if (a !== undefined && b !== undefined) return a < b ? `${a}|${b}` : `${b}|${a}`;
+    return fallbackA < fallbackB ? `${fallbackA}|${fallbackB}` : `${fallbackB}|${fallbackA}`;
+  };
+  const pickOffender = (a: { kind: string; origIdx?: number }, b: { kind: string; origIdx?: number }): number | undefined => {
+    // 랜드마크(origIdx === 0)는 우선 보호하고, 벽붙이 가구와 벽걸이(hang)가 겹치면 걸이(hang)를 문제 기물로 지목한다.
+    if (a.origIdx === 0 && b.origIdx !== undefined) return b.origIdx;
+    if (b.origIdx === 0 && a.origIdx !== undefined) return a.origIdx;
+    if (a.kind === "hang" && b.kind !== "hang" && a.origIdx !== undefined) return a.origIdx;
+    if (b.kind === "hang" && a.kind !== "hang" && b.origIdx !== undefined) return b.origIdx;
+    return b.origIdx ?? a.origIdx;
+  };
+  const claim = (x: number, y: number, label: string, origIdx?: number, kind = "floor") => {
     if (!inBounds(x, y)) return;
     const i = y * W + x, had = footprint.get(i);
-    if (had) issues.push({ severity: "error", code: "overlap", message: `${label} (${x},${y}) 가 ${had} 와 겹친다`, x, y });
-    footprint.set(i, label);
+    if (had) {
+      const pk = pairKey(had.origIdx, origIdx, had.label, label);
+      if (!reportedOverlapPairs.has(pk)) {
+        reportedOverlapPairs.add(pk);
+        const offenderIndex = pickOffender({ kind: "floor", origIdx: had.origIdx }, { kind, origIdx });
+        issues.push({ severity: "error", code: "overlap", message: `${label} (${x},${y}) 가 ${had.label} 와 겹친다`, x, y, ...(offenderIndex !== undefined ? { offenderIndex } : {}) });
+      }
+    }
+    footprint.set(i, { label, origIdx });
+  };
+  const claimVisual = (x: number, y: number, cur: { label: string; kind: SpecObject["kind"] | "table"; origIdx?: number; isSeat: boolean; isTable: boolean; up: number }) => {
+    if (!input.strictVisualOverlap) return;
+    if (!inBounds(x, y)) return;
+    const i = y * W + x, had = visualClaim.get(i);
+    if (had && (had.origIdx === undefined || cur.origIdx === undefined || had.origIdx !== cur.origIdx)) {
+      // 합법 예외 1: 좌석(의자·리클라이너)이 발밑은 안 겹치고 탁자/책상/모니터 바로 옆·남쪽에 붙어 솟은 줄만 스치는 경우.
+      const seatBesideTable = (had.isSeat && cur.isTable) || (cur.isSeat && had.isTable);
+      // 합법 예외 2: 카운터(up<=8)의 반 칸 솟은 상판과 벽면 걸이(hang)가 살짝 만나는 경우.
+      const lowCounterVsHang = (had.kind === "hang" && cur.kind !== "wall" && cur.kind !== "hang" && cur.up <= 8)
+        || (cur.kind === "hang" && had.kind !== "wall" && had.kind !== "hang" && had.up <= 8);
+      if (!seatBesideTable && !lowCounterVsHang) {
+        const pk = pairKey(had.origIdx, cur.origIdx, had.label, cur.label);
+        if (!reportedOverlapPairs.has(pk)) {
+          reportedOverlapPairs.add(pk);
+          const offenderIndex = pickOffender(had, cur);
+          issues.push({ severity: "error", code: "overlap", message: `${cur.label} 그림이 (${x},${y}) 에서 ${had.label} 와 겹친다`, x, y, ...(offenderIndex !== undefined ? { offenderIndex } : {}) });
+        }
+      }
+    }
+    // 이미 등록된 주 가구(wall/floor/table)는 뒤이어 온 hang 이 덮어쓰지 않고 먼저 등록된 쪽을 유지한다.
+    if (!had || (had.kind === "hang" && cur.kind !== "hang")) visualClaim.set(i, cur);
   };
   const drawKey = (kind: SpecObject["kind"], y: number, h: number) => (kind === "hang" ? y * 16 : kind === "flat" ? -1 : kind === "door" ? (y + 3) * 16 : kind === "sidedoor" ? (y + 1) * 16 : (y + h) * 16);
 
   // "dining 1x3" / "dais 5x2 wood" 처럼 크기를 이름에 넣은 id 는 탁자·단 자동 타일로 푼다(예제 정답 배열의 표기).
   const tables: HandInteriorTable[] = [...(input.tables ?? [])];
+  const tableOrigIdx: (number | undefined)[] = tables.map(() => undefined);
   const daises: HandInteriorDais[] = [...(input.daises ?? [])];
   const raw: HandInteriorObject[] = [];
-  for (const o of input.objects ?? []) {
+  const rawOrigIdx: number[] = [];
+  (input.objects ?? []).forEach((o, origIdx) => {
     const t = /^([a-z]+) (\d+)x(\d+)$/u.exec(o.id);
     const da = /^(dais(?:-w)?) (\d+)x(\d+) ([a-z]+)$/u.exec(o.id);
-    if (!S.objects[o.id] && t && S.tables[t[1]!]) tables.push({ style: t[1]!, x: o.x, y: o.y, w: Number(t[2]), h: Number(t[3]) });
+    if (!S.objects[o.id] && t && S.tables[t[1]!]) { tables.push({ style: t[1]!, x: o.x, y: o.y, w: Number(t[2]), h: Number(t[3]) }); tableOrigIdx.push(origIdx); }
     else if (!S.objects[o.id] && da && S.daises[`${da[1]} ${da[4]}`]) daises.push({ id: `${da[1]} ${da[4]}`, x: o.x, y: o.y, w: Number(da[2]), h: Number(da[3]) });
-    else raw.push(o);
-  }
+    else { raw.push(o); rawOrigIdx.push(origIdx); }
+  });
   const objects = faceSeatsToTables(raw, tables, S);
   /** 벽면에 딱 맞춰 박은 탈것: 벽면 칸 → 이름표(걸이와 겹치면 안 된다), 탈 자리(그 앞 첫 바닥 줄 칸). */
   const flushFace = new Map<number, string>();
@@ -578,7 +652,9 @@ export function buildHandInteriorLayers(input: HandInteriorInput, tileset?: Tile
   const landings: { i: number; label: string; trigger?: number; facing?: HandInteriorTravelSpot["facing"]; leads?: StairContract["leads"]; mode?: StairContract["mode"]; stair?: string }[] = [];
   const stairLabels = new Map<string, { approach: string }>();
   const specTs = tileset ? (tileset.roomKit?.builtin ?? tileset.id) : specTilesetId(S);
-  for (const o of objects) {
+  for (let objPos = 0; objPos < objects.length; objPos++) {
+    const o = objects[objPos]!;
+    const origIdx = rawOrigIdx[objPos];
     const d = S.objects[o.id];
     if (!d) { issues.push({ severity: "error", code: "unknown-object", message: `물건 "${o.id}" 이 없다 — list_hand_interior_parts 로 id 를 찾는다`, x: o.x, y: o.y }); continue; }
     const label = `${d.ko}(${o.id}) @(${o.x},${o.y})`;
@@ -604,8 +680,8 @@ export function buildHandInteriorLayers(input: HandInteriorInput, tileset?: Tile
     if (d.kind === "floor" || d.kind === "wall") {
       for (let dy = 0; dy < d.h; dy++) for (let dx = 0; dx < d.w; dx++) {
         const x = o.x + dx, y = o.y + dy;
-        if (!A.isFloor(x, y) && (flush || d.stairs !== "up")) issues.push({ severity: "error", code: "not-on-floor", message: flush ? `${label} 앞 탈 자리 (${x},${y}) 가 바닥이 아니다 — 벽면 바로 아래 첫 바닥 줄 칸을 준다(그림은 그 위 벽면 두 줄에 박힌다)` : `${label} 발밑 (${x},${y}) 이 바닥이 아니다`, x, y });
-        claim(x, y, label);
+        if (!A.isFloor(x, y) && (flush || d.stairs !== "up")) issues.push({ severity: "error", code: "not-on-floor", message: flush ? `${label} 앞 탈 자리 (${x},${y}) 가 바닥이 아니다 — 벽면 바로 아래 첫 바닥 줄 칸을 준다(그림은 그 위 벽면 두 줄에 박힌다)` : `${label} 발밑 (${x},${y}) 이 바닥이 아니다`, x, y, ...(origIdx !== undefined ? { offenderIndex: origIdx } : {}) });
+        claim(x, y, label, origIdx, d.kind);
         if (stair && stair.contract.leads !== "same") { /* 계약이 탈 자리를 정했다 */ }
         else if (flush && inBounds(x, y)) landings.push({ i: y * W + x, label });
         else if ((d.use?.includes("travel") || Boolean(d.stairs)) && dy === d.h - 1 && A.isFloor(x, y + 1)) landings.push({ i: (y + 1) * W + x, label });
@@ -672,7 +748,7 @@ export function buildHandInteriorLayers(input: HandInteriorInput, tileset?: Tile
     } else if (d.stairs === "down") {
       for (let dy = 0; dy < Math.max(1, d.h); dy++) for (let dx = 0; dx < d.w; dx++) {
         const x = o.x + dx, y = o.y + dy;
-        claim(x, y, label);
+        claim(x, y, label, origIdx, d.kind);
         if (!(stair && stair.contract.leads !== "same") && dy === Math.max(1, d.h) - 1 && A.isFloor(x, y + 1)) landings.push({ i: (y + 1) * W + x, label });
       }
     }
@@ -680,6 +756,9 @@ export function buildHandInteriorLayers(input: HandInteriorInput, tileset?: Tile
     const lift = flush ? 1 : 0;
     const key = drawKey(d.kind, o.y - lift, d.h);
     const isSurfaceObj = Boolean(d.surface) || /counter|table|desk|booth|zashiki|kotatsu|chabudai|reception|teller/iu.test(o.id);
+    const checkVisual = (d.kind === "wall" || (d.kind === "floor" && d.h > 0) || (d.kind === "hang" && !ceilingHang(o.id) && o.id !== "round arch"));
+    const visualMeta = checkVisual ? { label, kind: d.kind, origIdx, isSeat: isStandaloneSeat(o.id, d), isTable: isTableLike(o.id, d), up: d.up ?? 0 } : undefined;
+    const objVisualSeen = checkVisual ? new Set<number>() : undefined;
     let placementIdx: number | undefined;
     if (tileset && d.kind !== "door" && d.kind !== "sidedoor") {
       const matched = resolveInteriorObjectKit(tileset, o.id, d);
@@ -699,8 +778,16 @@ export function buildHandInteriorLayers(input: HandInteriorInput, tileset?: Tile
       }
     }
     for (const [dx, dy, tile, layer] of d.cells) {
-      push(o.x + dx, o.y + dy - lift, { key, tile, layer: layer as 2 | 3, label, ...(placementIdx !== undefined ? { placementIdx } : {}) });
-      if (flush && inBounds(o.x + dx, o.y + dy - lift)) flushFace.set((o.y + dy - lift) * W + o.x + dx, label);
+      const cx = o.x + dx, cy = o.y + dy - lift;
+      push(cx, cy, { key, tile, layer: layer as 2 | 3, label, ...(placementIdx !== undefined ? { placementIdx } : {}) });
+      if (visualMeta && objVisualSeen && inBounds(cx, cy)) {
+        const ci = cy * W + cx;
+        if (!objVisualSeen.has(ci)) {
+          objVisualSeen.add(ci);
+          claimVisual(cx, cy, visualMeta);
+        }
+      }
+      if (flush && inBounds(cx, cy)) flushFace.set(cy * W + cx, label);
       const row = surfaceRowOf(o.id, d);
       if (row !== undefined) {
         if (dy === row && inBounds(o.x + dx, o.y + dy)) {
@@ -711,29 +798,45 @@ export function buildHandInteriorLayers(input: HandInteriorInput, tileset?: Tile
     }
   }
   // 걸이(액자·시계·창)는 벽면에 박은 엘리베이터 문·계단과 같은 칸에 걸 수 없다 — 문 위에 액자가 덮였다.
-  for (const o of objects) {
+  for (let objPos = 0; objPos < objects.length; objPos++) {
+    const o = objects[objPos]!;
+    const origIdx = rawOrigIdx[objPos];
     const d = S.objects[o.id];
     if (d?.kind !== "hang") continue;
     const hit = d.cells.map(([dx, dy]) => [o.x + dx, o.y + dy] as const).find(([x, y]) => inBounds(x, y) && flushFace.has(y * W + x));
-    if (hit) issues.push({ severity: "error", code: "hang-over-travel", message: `${d.ko}(${o.id}) @(${o.x},${o.y}) 가 ${flushFace.get(hit[1] * W + hit[0])} 의 벽면 (${hit[0]},${hit[1]}) 을 덮는다 — 걸이는 옆 벽면으로`, x: hit[0], y: hit[1] });
+    if (hit) issues.push({ severity: "error", code: "hang-over-travel", message: `${d.ko}(${o.id}) @(${o.x},${o.y}) 가 ${flushFace.get(hit[1] * W + hit[0])} 의 벽면 (${hit[0]},${hit[1]}) 을 덮는다 — 걸이는 옆 벽면으로`, x: hit[0], y: hit[1], ...(origIdx !== undefined ? { offenderIndex: origIdx } : {}) });
   }
-  for (const t of tables) {
+  for (let tPos = 0; tPos < tables.length; tPos++) {
+    const t = tables[tPos]!;
+    const tOrigIdx = tableOrigIdx[tPos];
     const d = S.tables[t.style];
     if (!d) { issues.push({ severity: "error", code: "unknown-table", message: `탁자 스타일 "${t.style}" 이 없다 — ${Object.keys(S.tables).join(", ")}`, x: t.x, y: t.y }); continue; }
     if (!(t.w >= 1 && t.h >= 1)) { issues.push({ severity: "error", code: "invalid-table", message: `탁자 크기 ${t.w}×${t.h}`, x: t.x, y: t.y }); continue; }
     if (d.oneRow && t.h !== 1) issues.push({ severity: "error", code: "table-one-row", message: `${d.ko} 는 한 줄(h=1)만 된다`, x: t.x, y: t.y });
     const label = `${d.ko} ${t.w}×${t.h} @(${t.x},${t.y})`;
     const key = (t.y + t.h) * 16;
+    const tVisualSeen = new Set<number>();
+    const tVisualMeta = { label, kind: "table" as const, origIdx: tOrigIdx, isSeat: false, isTable: true, up: d.up ?? 0 };
     for (let j = 0; j < t.h; j++) for (let i = 0; i < t.w; i++) {
       const rc = t.h === 1 ? "S" : j === 0 ? "T" : j === t.h - 1 ? "B" : "M";
       const cc = t.w === 1 ? "S" : i === 0 ? "L" : i === t.w - 1 ? "R" : "M";
       const cells = d.pieces[cc + rc];
       if (!cells) { issues.push({ severity: "error", code: "table-piece", message: `${label} 조각 ${cc}${rc} 없음` }); continue; }
       const x = t.x + i, y = t.y + j;
-      if (!A.isFloor(x, y)) issues.push({ severity: "error", code: "not-on-floor", message: `${label} 발밑 (${x},${y}) 이 바닥이 아니다`, x, y });
-      claim(x, y, label);
+      if (!A.isFloor(x, y)) issues.push({ severity: "error", code: "not-on-floor", message: `${label} 발밑 (${x},${y}) 이 바닥이 아니다`, x, y, ...(tOrigIdx !== undefined ? { offenderIndex: tOrigIdx } : {}) });
+      claim(x, y, label, tOrigIdx, "floor");
       if (inBounds(x, y)) surfaceCells.add(y * W + x);
-      for (const [dx, dy, tile, layer] of cells) push(x + dx, y + dy, { key, tile, layer: layer as 2 | 3, label });
+      for (const [dx, dy, tile, layer] of cells) {
+        const cx = x + dx, cy = y + dy;
+        push(cx, cy, { key, tile, layer: layer as 2 | 3, label });
+        if (inBounds(cx, cy)) {
+          const ci = cy * W + cx;
+          if (!tVisualSeen.has(ci)) {
+            tVisualSeen.add(ci);
+            claimVisual(cx, cy, tVisualMeta);
+          }
+        }
+      }
     }
   }
   for (const l of input.lines ?? []) {
@@ -836,7 +939,7 @@ export function buildHandInteriorLayers(input: HandInteriorInput, tileset?: Tile
     for (const l of landings) if (!l.stair && !seen.has(l.i)) issues.push({ severity: "error", code: "travel-landing-unreached", message: `${l.label} 앞 탈 자리 (${l.i % W},${Math.floor(l.i / W)}) 에 출입구에서 닿지 못한다 — 앞을 막은 가구를 치운다`, x: l.i % W, y: Math.floor(l.i / W) });
     // every standing piece needs a reachable side — or a seat beside it that is itself reachable (room4.check seat_ok)
     const byLabel = new Map<string, number[]>();
-    for (const [i, label] of footprint) (byLabel.get(label) ?? byLabel.set(label, []).get(label)!).push(i);
+    for (const [i, { label }] of footprint) (byLabel.get(label) ?? byLabel.set(label, []).get(label)!).push(i);
     const near = (i: number, ok: (j: number) => boolean) => {
       const x = i % W, y = (i - x) / W;
       return ([[1, 0], [-1, 0], [0, 1], [0, -1]] as const).some(([dx, dy]) => { const X = x + dx, Y = y + dy; return inBounds(X, Y) && ok(Y * W + X); });
