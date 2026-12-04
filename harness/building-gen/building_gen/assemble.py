@@ -153,6 +153,7 @@ def assemble_compound(
     for op in raw_ops:
         expanded.extend(_expand_macro(op))
 
+    accepted_stamps: list[dict[str, Any]] = []
     for st in expanded:
         pid = str(st["part"])
         sx, sy = int(st["x"]), int(st["y"])
@@ -167,6 +168,7 @@ def assemble_compound(
             errs.append(f"{cid}: stamp {pid} at ({sx},{sy}) size {pw}x{ph} exceeds compound {tw}x{th}")
             continue
         canvas.alpha_composite(pim, (sx * TILE_SIZE, sy * TILE_SIZE))
+        accepted_stamps.append(st)
 
         walk_override = st.get("walk")
         parr = np.asarray(pim)
@@ -292,7 +294,7 @@ def assemble_compound(
 
     # C5: Load-bearing column continuity — every `porch_column` must connect directly to an
     #     overhead roof/beam (`gy_top - 1` opaque) and rest on a solid deck/plinth (`gy_bot + 1` opaque)
-    for st in expanded:
+    for st in accepted_stamps:
         pid = str(st["part"])
         pdef = part_defs.get(pid)
         pim = part_images.get(pid)
@@ -344,17 +346,17 @@ def assemble_compound(
                         break
 
     # C7: Under-Eave & Mid-Wall Vertical Seam Slit Gate — forbid hollow vertical grass slits
-    #     (`>= 24px` tall) under an opaque roof eave between flanking building walls/towers
-    #     (e.g., forgetting to extend `wall_mid` behind a narrow cylindrical tower margin).
+    #     (`>= 24px` tall) under an opaque roof eave when flanked within 3 tiles (`48px`) on
+    #     both left and right by solid building walls/towers (exempting declared passable/open bays).
     H_px, W_px = arr_full.shape[:2]
     alpha_full = arr_full[:, :, 3] > 0
     open_arch_mask = np.zeros((H_px, W_px), dtype=bool)
     for ry in range(th):
         for rx in range(tw):
-            if cell_role[ry][rx] in ("B", "O", "."):
+            if cell_role[ry][rx] in ("B", "O"):
                 open_arch_mask[ry * TILE_SIZE : (ry + 1) * TILE_SIZE, rx * TILE_SIZE : (rx + 1) * TILE_SIZE] = True
-    eave_rows: dict[int, int] = {}
-    for st in expanded:
+    eave_cols_by_y: dict[int, set[int]] = {}
+    for st in accepted_stamps:
         pid = str(st["part"])
         pdef = part_defs.get(pid)
         if not pdef:
@@ -362,28 +364,49 @@ def assemble_compound(
         role = str(pdef.get("role", ""))
         sx, sy = int(st["x"]), int(st["y"])
         pw, ph = int(pdef.get("w", 1)), int(pdef.get("h", 1))
-        if role in {"piloti_bay", "skybridge", "arcade_bay", "porch_column", "awning"}:
+        if role in {"piloti_bay", "skybridge", "arcade_bay", "porch_column", "awning", "porch_left", "porch_mid", "porch_right"}:
             open_arch_mask[sy * TILE_SIZE : (sy + ph) * TILE_SIZE, sx * TILE_SIZE : (sx + pw) * TILE_SIZE] = True
         if role in {"roof_left", "roof_mid", "roof_right"}:
             y_eave = (sy + ph) * TILE_SIZE
-            for xx in range(sx * TILE_SIZE + 2, (sx + pw) * TILE_SIZE - 2):
-                if 0 <= xx < W_px and 0 < y_eave < H_px and alpha_full[y_eave - 1, xx]:
-                    eave_rows[xx] = max(eave_rows.get(xx, 0), y_eave)
+            if 0 < y_eave < H_px:
+                bucket = eave_cols_by_y.setdefault(y_eave, set())
+                for xx in range(sx * TILE_SIZE, min(W_px, (sx + pw) * TILE_SIZE)):
+                    if alpha_full[y_eave - 1, xx]:
+                        bucket.add(xx)
+
+    eave_pairs: list[tuple[int, int]] = []
+    for y_eave, cols_set in sorted(eave_cols_by_y.items()):
+        sorted_xs = sorted(cols_set)
+        idx_x = 0
+        while idx_x < len(sorted_xs):
+            run_x0 = sorted_xs[idx_x]
+            run_x1 = run_x0
+            while idx_x + 1 < len(sorted_xs) and sorted_xs[idx_x + 1] == run_x1 + 1:
+                idx_x += 1
+                run_x1 = sorted_xs[idx_x]
+            # Trim 2px only at exterior ends of the assembled contiguous eave span (preserving internal stamp seams!)
+            for xx in range(run_x0 + 2, run_x1 - 1):
+                eave_pairs.append((xx, y_eave))
+            idx_x += 1
 
     slit_cols: list[tuple[int, int, int]] = []
-    for xx, y_eave in sorted(eave_rows.items()):
+    flank_px = 3 * TILE_SIZE
+    for xx, y_eave in sorted(eave_pairs):
         y_end = min(H_px, y_eave + 3 * TILE_SIZE)
         if y_end - y_eave < 24:
             continue
-        has_left = bool(alpha_full[y_eave:y_end, : max(0, xx - 12)].any())
-        has_right = bool(alpha_full[y_eave:y_end, min(W_px, xx + 13) :].any())
-        if not (has_left and has_right):
-            continue
-        col_empty = (~alpha_full[y_eave:y_end, xx]) & (~open_arch_mask[y_eave:y_end, xx])
         cur_run = 0
         best_run = 0
-        for v in col_empty:
-            if bool(v):
+        lx0 = max(0, xx - flank_px)
+        rx1 = min(W_px, xx + flank_px + 1)
+        for yy in range(y_eave, y_end):
+            is_flanked_empty = (
+                (not alpha_full[yy, xx])
+                and (not open_arch_mask[yy, xx])
+                and bool(alpha_full[yy, lx0:xx].any())
+                and bool(alpha_full[yy, xx + 1 : rx1].any())
+            )
+            if is_flanked_empty:
                 cur_run += 1
                 if cur_run > best_run:
                     best_run = cur_run
@@ -401,9 +424,9 @@ def assemble_compound(
         )
 
     # C8: Foreground Terrace / Balustrade Contiguity Gate — forbid floating `wall_fence` stamps
-    #     that leave a full-width horizontal grass band (`>= 7px` tall across `>= 75%` of width)
-    #     between the upper building plinth and the balustrade rail.
-    for st in expanded:
+    #     that leave `>= 7` consecutive horizontal transparent rows (`>= 75%` clear across width)
+    #     between an upper building plinth (within 1 tile above the fence) and the balustrade rail.
+    for st in accepted_stamps:
         pid = str(st["part"])
         pdef = part_defs.get(pid)
         if not pdef or pdef.get("role") != "wall_fence":
@@ -414,15 +437,27 @@ def assemble_compound(
             continue
         x0, x1 = sx * TILE_SIZE, min(W_px, (sx + pw) * TILE_SIZE)
         y0, y1 = sy * TILE_SIZE, min(H_px, (sy + ph) * TILE_SIZE)
-        if x1 > x0 and y0 > 0 and float(alpha_full[y0 - 1, x0:x1].mean()) >= 0.75:
-            gap_rows = 0
-            for yy in range(y0, y1):
+        if x1 <= x0 or y0 <= 0 or y1 <= y0:
+            continue
+        y_plinth = None
+        for yp in range(y0 - 1, max(-1, y0 - TILE_SIZE - 1), -1):
+            if float(alpha_full[yp, x0:x1].mean()) >= 0.75:
+                y_plinth = yp
+                break
+        if y_plinth is not None:
+            cur_gap = 0
+            max_gap = 0
+            for yy in range(y_plinth + 1, y1):
                 if float((~alpha_full[yy, x0:x1]).mean()) >= 0.75 and bool(alpha_full[yy + 1 : y1, x0:x1].any()):
-                    gap_rows += 1
-            if gap_rows >= 7:
+                    cur_gap += 1
+                    if cur_gap > max_gap:
+                        max_gap = cur_gap
+                else:
+                    cur_gap = 0
+            if max_gap >= 7:
                 errs.append(
-                    f"{cid}: floating balustrade/fence C8 failed — '{pid}' at ({sx},{sy}) leaves {gap_rows}px tall "
-                    f"horizontal transparent gap below building plinth; pave terrace deck or align fence flush with wall"
+                    f"{cid}: floating balustrade/fence C8 failed — '{pid}' at ({sx},{sy}) leaves {max_gap}px tall "
+                    f"consecutive horizontal transparent gap below building plinth; pave terrace deck or align fence flush with wall"
                 )
 
     sign_slot = comp_spec.get("signSlot")

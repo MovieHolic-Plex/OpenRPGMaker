@@ -126,9 +126,11 @@ def cmd_bake(args: argparse.Namespace) -> int:
         retire_legacy=not args.no_retire,
         waiver_id=args.waiver_id,
         only_tileset=args.tileset,
+        write_waiver=args.write_waiver,
     )
     print(
-        f"[building-gen] baked {report['totalCompounds']} compounds ({report['totalParts']} parts across {report['totalKits']} kits) "
+        f"[building-gen] baked {report['bakedCompounds']} compounds ({report['bakedParts']} parts across {report['bakedKits']} kits; "
+        f"validated {report['totalCompounds']} compounds across {report['totalKits']} seed kits) "
         f"& retired {report['totalRetiredLegacyBuildings']} legacy buildings (signboards={report['signboardsAdded']})"
     )
     return 0
@@ -172,6 +174,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_bk.add_argument("--no-retire", action="store_true", help="Skip retiring unreferenced legacy buildings")
     p_bk.add_argument("--waiver-id", default="owner-building-gen-100-2026-12-02")
     p_bk.add_argument("--tileset", default=None, help="Optionally bake only one target tilesetId (e.g. beodeul_city)")
+    p_bk.add_argument("--write-waiver", action="store_true", help="Write/update --waiver-id receipt from seed hashes")
     p_bk.set_defaults(fn=cmd_bake)
     return ap
 

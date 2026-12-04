@@ -249,7 +249,7 @@ describe("집 벌 — 게임마다 다른 집 그림 가족", () => {
   }, 120_000);
 
   it("광장 구성: 고른 게임마다 가운데 기물이 다르고 우물은 남는다 · 고르지 않은 게임은 원래 광장", () => {
-    const count = (map: GameMap, kit: RegExp) => (map.structurePlacements ?? []).filter((p) => kit.test(p.kitId)).length;
+    const count = (map: GameMap, kit: RegExp) => (map.structurePlacements ?? []).filter((p) => p.source !== "ai" && kit.test(p.kitId)).length;
     const centre: Record<string, RegExp> = { round: /fountain/, market: /column_monument/, green: /^bd-tree-d43edd/, statue: /statue/ };
     expect([...tilesetLookOptions(lookTable, "plaza")].filter(Boolean).sort()).toEqual(Object.keys(centre).sort());
     // 광장은 청한 마을에만 선다(form "plaza") — 아래 «광장을 청하지 않은 마을» 시험이 반대쪽을 본다
@@ -272,7 +272,7 @@ describe("집 벌 — 게임마다 다른 집 그림 가족", () => {
 
   // 2026-11-14 오너 «마을 중앙에 항상 광장을 배치하는 이유는 도대체 뭐지»: 코드 지형 마을이 적지 않은 gather.plaza 를 true 로 읽어 전부 광장 마을이 됐다.
   it("광장을 청하지 않은 마을에는 판석 광장도 가운데 기물도 없고 우물 하나만 선다 · 청하면(form plaza · gather.plaza true) 선다", () => {
-    const count = (map: GameMap, kit: RegExp) => (map.structurePlacements ?? []).filter((p) => kit.test(p.kitId)).length;
+    const count = (map: GameMap, kit: RegExp) => (map.structurePlacements ?? []).filter((p) => p.source !== "ai" && kit.test(p.kitId)).length;
     const centrepiece = /fountain|column_monument|statue/;
     const built = (extra: Record<string, unknown>) => {
       const project = createBlankProject() as Project;

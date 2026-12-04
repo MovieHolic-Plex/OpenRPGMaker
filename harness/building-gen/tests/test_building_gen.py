@@ -208,6 +208,122 @@ class BuildingGenTests(unittest.TestCase):
         self.assertTrue(any("C7 failed" in e for e in errs), f"Expected C7 error, got {errs}")
         self.assertTrue(any("C8 failed" in e for e in errs), f"Expected C8 error, got {errs}")
 
+    def test_c7_and_c8_edge_cases(self) -> None:
+        from building_gen.assemble import assemble_compound
+        from building_gen.bake import bake_seed_to_bundles
+
+        pal = load_palette(PAL_PATH)
+        c_roof = pal.ramps["kawara"][4]
+        c_wall = pal.ramps["stone"][3]
+        c_door = pal.ramps["aka"][3]
+
+        part_defs = {
+            "rl": {"id": "rl", "role": "roof_left", "w": 2, "h": 2},
+            "rm": {"id": "rm", "role": "roof_mid", "w": 1, "h": 2},
+            "rr": {"id": "rr", "role": "roof_right", "w": 2, "h": 2},
+            "wl": {"id": "wl", "role": "wall_left", "w": 1, "h": 2},
+            "wm": {"id": "wm", "role": "wall_mid", "w": 1, "h": 2},
+            "wr": {"id": "wr", "role": "wall_right", "w": 1, "h": 2},
+            "gate": {"id": "gate", "role": "grand_portal", "w": 4, "h": 2},
+            "fence_gap0": {"id": "fence_gap0", "role": "wall_fence", "w": 4, "h": 2},
+            "fence_slats": {"id": "fence_slats", "role": "wall_fence", "w": 4, "h": 2},
+            "seam_rm": {"id": "seam_rm", "role": "roof_mid", "w": 2, "h": 2},
+            "seam_wall_l": {"id": "seam_wall_l", "role": "wall_mid", "w": 1, "h": 2},
+            "seam_wall_r": {"id": "seam_wall_r", "role": "wall_mid", "w": 1, "h": 2},
+        }
+        # Fence with dy=0..7 transparent right below a solid plinth at y0-1
+        fn_gap0 = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
+        for y in range(8, 28):
+            for x in range(64):
+                fn_gap0.putpixel((x, y), (*c_wall, 255))
+
+        # Slatted rail with 8 non-consecutive 1px horizontal openings (must NOT trigger C8)
+        fn_slats = _solid_part(4, 2, c_wall)
+        for y in (2, 4, 6, 8, 10, 12, 14, 16):
+            for x in range(64):
+                fn_slats.putpixel((x, y), (0, 0, 0, 0))
+
+        # Wall parts leaving a 2px vertical seam right at the internal boundary between two roof stamps
+        sw_l = _solid_part(1, 2, c_wall)
+        sw_r = _solid_part(1, 2, c_wall)
+        for y in range(32):
+            sw_l.putpixel((15, y), (0, 0, 0, 0))
+            sw_r.putpixel((0, y), (0, 0, 0, 0))
+
+        part_images = {
+            "rl": _solid_part(2, 2, c_roof),
+            "rm": _solid_part(1, 2, c_roof),
+            "rr": _solid_part(2, 2, c_roof),
+            "wl": _solid_part(1, 2, c_wall),
+            "wm": _solid_part(1, 2, c_wall),
+            "wr": _solid_part(1, 2, c_wall),
+            "gate": _solid_part(4, 2, c_door),
+            "fence_gap0": fn_gap0,
+            "fence_slats": fn_slats,
+            "seam_rm": _solid_part(2, 2, c_roof),
+            "seam_wall_l": sw_l,
+            "seam_wall_r": sw_r,
+        }
+
+        # (a) Empty "." cell at x=4 under upper eave + lower roof at y=5..6 must still fail C7,
+        #     and internal roof stamp seam at x=2|3 (px 47..48) must also fail C7.
+        multi_roof_slit = {
+            "id": "c7-empty-dot-and-stacked-roof",
+            "name": "Empty Dot Slit Above Lower Roof",
+            "topology": "courtyard_u",
+            "tier": "large",
+            "w": 12,
+            "h": 9,
+            "door": {"dx": 6, "dy": 4, "w": 2, "h": 1},
+            "stamps": [
+                {"part": "rl", "x": 0, "y": 0},
+                {"part": "seam_rm", "x": 2, "y": 0},
+                {"part": "rm", "x": 4, "y": 0},
+                {"part": "rm", "x": 5, "y": 0},
+                {"part": "rr", "x": 6, "y": 0},
+                {"part": "wl", "x": 0, "y": 2},
+                {"part": "seam_wall_l", "x": 1, "y": 2},
+                {"part": "seam_wall_r", "x": 2, "y": 2},
+                {"part": "wm", "x": 3, "y": 2},
+                # x=4 intentionally left "." empty under upper roof eave!
+                {"part": "wm", "x": 5, "y": 2},
+                {"part": "gate", "x": 6, "y": 3},
+                # Lower roof below the slit at y=5..6 (must not mask upper eave slit at y_eave=32)
+                {"macro": "ridge_span", "x": 2, "y": 5, "w": 6, "left": "rl", "mids": ["rm"], "right": "rr"},
+                {"macro": "wall_span", "x": 2, "y": 7, "w": 6, "left": "wl", "mids": ["wm"], "right": "wr"},
+            ],
+        }
+        _c1, errs1 = assemble_compound(multi_roof_slit, part_defs, part_images)
+        self.assertTrue(any("C7 failed" in e for e in errs1), f"Expected C7 error, got {errs1}")
+
+        # (b) Tile-aligned fence gap (plinth in row above fence, fence_slats ok, out-of-bounds fence safe)
+        c8_plinth_above = {
+            "id": "c8-plinth-above-and-oob",
+            "name": "Plinth Above Fence And OOB",
+            "topology": "terrace_acropolis",
+            "tier": "large",
+            "w": 12,
+            "h": 8,
+            "door": {"dx": 4, "dy": 5, "w": 2, "h": 1},
+            "stamps": [
+                {"macro": "ridge_span", "x": 0, "y": 0, "w": 10, "left": "rl", "mids": ["rm"], "right": "rr"},
+                {"macro": "wall_span", "x": 0, "y": 2, "w": 10, "left": "wl", "mids": ["wm"], "right": "wr"},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 10, "left": "wl", "mids": ["wm"], "right": "wr"},
+                {"part": "gate", "x": 4, "y": 4},
+                {"part": "fence_gap0", "x": 0, "y": 6},
+                {"part": "fence_slats", "x": 6, "y": 6},
+                {"part": "fence_gap0", "x": 20, "y": 6},
+            ],
+        }
+        _c2, errs2 = assemble_compound(c8_plinth_above, part_defs, part_images)
+        self.assertTrue(any("exceeds compound" in e for e in errs2), errs2)
+        self.assertTrue(any("C8 failed" in e and "'fence_gap0' at (0,6)" in e for e in errs2), errs2)
+        self.assertFalse(any("fence_slats" in e for e in errs2), errs2)
+
+        # (c) Unknown --tileset rejected immediately before reading/writing seed artifacts
+        with self.assertRaises(ValueError):
+            bake_seed_to_bundles(Path("."), Path("nonexistent-seed.json"), only_tileset="not_a_world")
+
 
 if __name__ == "__main__":
     unittest.main()

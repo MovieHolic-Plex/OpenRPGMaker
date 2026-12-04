@@ -4233,7 +4233,7 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
   const kindTotal = new Map<string, number>(), kindSeen = new Map<string, number>();
   for (const s of stamps) { const kind = stampKind(s); kindTotal.set(kind, (kindTotal.get(kind) ?? 0) + 1); }
   // 나중에 걷어 낼 수 있는 찍기(나무·덤불·풀꽃·소품 — 기록하지 않는 것)는 찍기 전 네 층을 남긴다(13 앞에서 갇힌 빈터를 여는 데 쓴다)
-  const undo = new Map<Stamp, { w: number; h: number; layers: number[][] }>();
+  const undo = new Map<Stamp, { w: number; h: number; layers: number[][]; placementId?: string }>();
   const shadowOwner = new Map<number, Stamp>();
   const failedStamps = new Set<Stamp>(); // 찍기가 거절된 것 — 장면의 조각이면 그 장면은 깨진 것이다
   const reviewedStamps: Stamp[] = [];
@@ -4259,6 +4259,7 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
       for (let j = 0; j < k.h; j += 1) for (let i = 0; i < k.w; i += 1) { const c = inMap(s.x + i, s.y + j) ? idx(s.x + i, s.y + j) : -1; for (const L of [1, 2, 3, 4] as const) layers[L - 1]!.push(c < 0 ? -1 : layerTileAt(mm, L, c)); }
       undo.set(s, { w: k.w, h: k.h, layers });
     }
+    const prevPlacementCount = draft.maps[mapId]!.structurePlacements?.length ?? 0;
     try { const put = () => withoutAutoShadow(() => withTreePick(treePicks.get(s), () => stampObjectTool.run(draft, { objectId: `kit:${TS_ID}/${s.kit}`, mapId, x: s.x, y: s.y }))); if (roofsAsked) withoutHouseSet(put); else put(); stamped += 1; }
     catch (e) {
       failedStamps.add(s);
@@ -4268,15 +4269,17 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
       if (villageKind && !s.record && [...Array(k.w * k.h).keys()].some((n) => { const x = s.x + (n % k.w), y = s.y + Math.floor(n / k.w); if (!inMap(x, y)) return false; const c = idx(x, y); return occ[c] !== WATERC && occ[c] !== KEEP && canalMembers.has(draft.maps[mapId]!.lowerTiles[c]!); })) { flooded += 1; continue; }
       failed += 1; if (failed <= 3) warnings.push(`찍기 실패 ${s.kit}@(${s.x},${s.y}): ${(e as Error).message.slice(0, 200)}`); continue; }
     if (reviewedPrefix(s.kit)) reviewedStamps.push(s);
+    const existing = draft.maps[mapId]!.structurePlacements;
+    const added = existing && existing.length > prevPlacementCount ? existing[existing.length - 1] : undefined;
     if (before) {
-      const existing = draft.maps[mapId]!.structurePlacements;
-      const last = existing?.[existing.length - 1];
-      const alreadyRecorded = !!last && last.kitId === s.kit && last.x === rect.x && last.y === rect.y;
-      if (alreadyRecorded) {
-        delete last.source;
+      if (added && added.x === rect.x && added.y === rect.y) {
+        delete added.source;
       } else {
         appendStructurePlacement(draft.maps[mapId]!, { kitId: s.kit, rect, before });
       }
+    } else if (added) {
+      const u = undo.get(s);
+      if (u) u.placementId = added.id;
     }
     // 물레방아 맨 아래 줄은 운하 돌 둑에 맞춘 물보라 기둥(반투명 파란 막대)이라 들판 물에서는 떠 보인다 — 바퀴가 물에 잠긴 모습으로 둔다
     if (s.kit === "bd-pick-riverside-mill-waterwheel" && naturalWater) for (let i = 0; i < k.w; i += 1) if (inMap(s.x + i, s.y + k.h - 1)) draft.maps[mapId]!.upperTiles[idx(s.x + i, s.y + k.h - 1)] = -1;
@@ -4563,6 +4566,7 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
           for (const Lr of [1, 2, 3, 4] as const) setLayerTileAt(mw, Lr, c, u.layers[Lr - 1]![j * u.w + i]!);
           if (occ[c] === PROP) { occ[c] = FREE; if (!asked.has(c)) stray.push(c); } owner.delete(c); }
         for (const [c, ow] of shadowOwner) if (ow === st) { setLayerTileAt(mw, 2, c, -1); shadowOwner.delete(c); }
+        if (u.placementId && mw.structurePlacements) mw.structurePlacements = mw.structurePlacements.filter((p) => p.id !== u.placementId);
         undo.delete(st); stamps.splice(stamps.indexOf(st), 1); if (treeKits.has(st.kit)) treeCount -= 1;
       }
       // 걷어 낸 소품이 길 밖으로 걸친 칸: 찍기 전 1층을 되돌리면 그 사이 바뀐 땅(지운 옛 길의 가장자리)이 되살아난다
@@ -4856,6 +4860,7 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
       for (const L of [1, 2, 3, 4] as const) setLayerTileAt(m, L, c, u.layers[L - 1]![j * u.w + i]!);
       if (occ[c] === PROP || occ[c] === FIELD) occ[c] = FREE; }
     for (const [c, ow] of shadowOwner) if (ow === best) { setLayerTileAt(m, 2, c, -1); shadowOwner.delete(c); }
+    if (u.placementId && m.structurePlacements) m.structurePlacements = m.structurePlacements.filter((p) => p.id !== u.placementId);
     undo.delete(best); stamps.splice(stamps.indexOf(best), 1); if (treeKits.has(best.kit)) treeCount -= 1;
     const slot = newObjectStamps.get(best); if (slot && newObjects[slot]) newObjects[slot] -= 1;
   };
@@ -5002,8 +5007,10 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
         for (let tries = 0; tries < pictures && near.has(pick); tries += 1) pick = (pick + 1) % pictures;
         treePicks.set(st, pick);
       }
+      const prevPls = m.structurePlacements?.length ?? 0;
       try { withoutAutoShadow(() => withTreePick(treePicks.get(st), () => stampObjectTool.run(draft, { objectId: `kit:${TS_ID}/${kit}`, mapId, x, y }))); } catch { treePicks.delete(st); return null; }
-      undo.set(st, { w: k.w, h: k.h, layers }); stamps.push(st); treeCount += 1;
+      const addedPl = m.structurePlacements && m.structurePlacements.length > prevPls ? m.structurePlacements[m.structurePlacements.length - 1] : undefined;
+      undo.set(st, { w: k.w, h: k.h, layers, ...(addedPl ? { placementId: addedPl.id } : {}) }); stamps.push(st); treeCount += 1;
       for (let j = 0; j < k.h; j += 1) for (let i = 0; i < k.w; i += 1) if (inMap(x + i, y + j) && occ[idx(x + i, y + j)] === FREE) occ[idx(x + i, y + j)] = PROP;
       return st;
     };
@@ -5028,14 +5035,17 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
       for (const t of under) occ[idx(t.x, t.y)] = FIELD;
       return ok ? under : null;
     };
-    type TuftBack = { st: Stamp; u: { w: number; h: number; layers: number[][] }; tiles: number[]; slot: string | undefined };
+    type TuftBack = { st: Stamp; u: { w: number; h: number; layers: number[][]; placementId?: string }; tiles: number[]; slot: string | undefined; placement?: NonNullable<(typeof m)["structurePlacements"]>[number] };
     /** 풀꽃들을 걷는다 — 나무를 되돌릴 때 그대로 돌려놓을 수 있게 그 칸의 네 층을 적어 둔다. */
     const takeTufts = (under: Stamp[]): TuftBack[] => under.map((st) => {
-      const c = idx(st.x, st.y); const back: TuftBack = { st, u: undo.get(st)!, tiles: ([1, 2, 3, 4] as const).map((L) => layerTileAt(m, L, c)), slot: newObjectStamps.get(st) };
+      const c = idx(st.x, st.y); const u = undo.get(st)!;
+      const placement = u.placementId ? m.structurePlacements?.find((p) => p.id === u.placementId) : undefined;
+      const back: TuftBack = { st, u, tiles: ([1, 2, 3, 4] as const).map((L) => layerTileAt(m, L, c)), slot: newObjectStamps.get(st), ...(placement ? { placement } : {}) };
       liftStamp(st); return back;
     });
     const giveBack = (backs: TuftBack[]): void => { for (const b of backs) {
       const c = idx(b.st.x, b.st.y); for (const L of [1, 2, 3, 4] as const) setLayerTileAt(m, L, c, b.tiles[L - 1]!);
+      if (b.placement) (m.structurePlacements ??= []).push(b.placement);
       undo.set(b.st, b.u); stamps.push(b.st); occ[c] = FIELD; if (b.slot && newObjects[b.slot] !== undefined) newObjects[b.slot]! += 1;
     } };
     /** 심은 뒤에도 입구에서 닿던 칸이 (새 나무의 발치 말고는) 다 닿는가. */
