@@ -568,7 +568,8 @@ def bake(out_root, dry=False, budget=BUDGET, inject=False, quiet=False):
     CURB = {15: 6, 14: 9, 13: 10, 11: 8, 7: 11, 12: 14, 6: 15, 9: 12, 3: 13}
     vm = {str(mask): sid(CURB.get(mask, 6)) for mask in range(16)}
     member = sorted({sid(i) for i in [6] + list(range(8, 16))}); connect = sorted({sid(i) for i in range(6, 16)})
-    autotiles = [dict(id='mc-sidewalk-curb', name='보도·연석(4방향 자동)', neighborhood=4, memberTileIds=member, connectTileIds=connect, variantMap=vm, layer='lower', edgeConnects=True)]
+    road_border = sorted({sid(i) for i in range(6)} | {c['id'] for c in sh.cells.values() if c.get('group') == 'roadkit'} - set(connect))
+    autotiles = [dict(id='mc-sidewalk-curb', name='보도·연석(4방향 자동)', neighborhood=4, memberTileIds=member, connectTileIds=connect, borderTileIds=road_border, variantMap=vm, layer='lower', edgeConnects=True)]
     # 4) 시트 번호 마무리: 핀에서 쓰이지 않은 번호(legacy)는 이전 시트 그림을 그대로 보존
     count = sh.next_id
     prev_tpr = pins.get('tilesPerRow')

@@ -241,8 +241,23 @@ function connectSet(group: AutotileGroup): ReadonlySet<number> {
   return tileIdSet(group.connectTileIds ?? group.memberTileIds);
 }
 
+function borderSet(group: AutotileGroup): ReadonlySet<number> | undefined {
+  return group.borderTileIds?.length ? tileIdSet(group.borderTileIds) : undefined;
+}
+
+function isNeighborConnected(group: AutotileGroup): (tile: number) => boolean {
+  const border = borderSet(group);
+  if (border) return (tile: number): boolean => !border.has(tile);
+  const connect = connectSet(group);
+  return (tile: number): boolean => connect.has(tile);
+}
+
 function triggerSet(group: AutotileGroup): ReadonlySet<number> {
-  return tileIdSet(group.triggerTileIds ?? group.connectTileIds ?? group.memberTileIds);
+  const base = group.triggerTileIds ?? group.connectTileIds ?? group.memberTileIds;
+  if (!group.borderTileIds?.length) return tileIdSet(base);
+  const combined = new Set<number>(base);
+  for (const id of group.borderTileIds) combined.add(id);
+  return combined;
 }
 
 // (x,y) 가 그룹 멤버 타일일 때 이웃 기반으로 결정된 변형 타일. 아니면 undefined.
@@ -251,8 +266,8 @@ export function autotileVariantForCell(map: AutotileMapView, group: AutotileGrou
   if (typeof current !== "number") return undefined;
   const members = memberSet(group);
   if (!members.has(current)) return undefined;
-  const connect = connectSet(group);
-  const mask = autotileNeighborMask(map, x, y, (tile) => connect.has(tile), group.neighborhood ?? 4, group.edgeConnects === true || group.outsideConnects === true);
+  const isConnected = isNeighborConnected(group);
+  const mask = autotileNeighborMask(map, x, y, isConnected, group.neighborhood ?? 4, group.edgeConnects === true || group.outsideConnects === true);
   return autotileVariantForMask(group, mask, x, y);
 }
 
@@ -272,8 +287,7 @@ export function shapeAutotileGroupAround(
   canWrite?: (x: number, y: number) => boolean
 ): void {
   const members = new Set<number>(group.memberTileIds);
-  const connect = connectSet(group);
-  const isConnected = (tile: number): boolean => connect.has(tile);
+  const isConnected = isNeighborConnected(group);
   const neighborhood = group.neighborhood ?? 4;
   const edgeConnects = group.edgeConnects === true || group.outsideConnects === true;
   const offsets = neighborhood === 8 ? RECHECK_OFFSETS_8 : RECHECK_OFFSETS;

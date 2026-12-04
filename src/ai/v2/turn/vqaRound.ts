@@ -179,7 +179,7 @@ export function turnVqa(turn: TurnContext) {
       return { ran: true, skipped: true, blockers, polish, outside, round: prevRound };
     }
     lastMapVqaFingerprint = fingerprint;
-    const repairCap = options?.repairCap ?? 1;
+    const repairCap = options?.repairCap ?? 2;
     const maxRounds = repairCap + 1;
     const round = await runVqaRound(env, {
       scope: "mapsOnly",
@@ -212,7 +212,7 @@ export function turnVqa(turn: TurnContext) {
       state.directVqaRepairs += 1;
       state.reinjections += 1;
       const repairPrompt = [
-        `[Map visual QA round ${round.round}/${maxRounds} — reviewer (${round.reviewer}) inspected the actual rendered map screenshot(s) and found ${blockers.length} blocking visual defect(s) (do NOT call todo)] Look at the map with show_map_region/inspect if needed and fix these visual defect(s) directly in one batch, then summarize briefly:`,
+        `[Map visual QA round ${round.round}/${maxRounds} — reviewer (${round.reviewer}) inspected the actual rendered map screenshot(s) and found ${blockers.length} blocking visual defect(s) (do NOT call todo)] Look at the map with show_map_region/inspect if needed and fix these visual defect(s) directly in one batch (for outdoor maps needing paths, fences, tree borders, or grouped props, prefer read_village_canvas_catalog + lay_village_canvas with mode:"patch" over stamping one prop at a time), then summarize briefly:`,
         ...blockers.slice(0, 6).map((d, i) => vqaDefectLine(d, i, env.ctx.project)),
       ].join("\n");
       return { ran: true, repairPrompt, blockers, polish, outside, round };

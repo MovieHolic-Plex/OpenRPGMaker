@@ -172,11 +172,15 @@ export const V2_TERRAIN_TOOLS: readonly string[] = [
   "inspect_terrain", "read_relief", "sculpt_relief", "check_relief",
   "design_terrain", "lay_terrain_road", "place_terrain_ramp", "check_terrain_access",
   "place_terrain_house", "resize_terrain_house_roof",
+  "read_village_canvas_catalog", "lay_village_canvas",
   "list_spatial_designs", "stamp_object", "fill_region", "tile_erase", "lay_beodeul_grass", "harmonize_beodeul_daylight",
 ];
 
-/** 휑한 야외를 소품으로 채우는 도구(kit dress). */
-export const V2_DRESS_TOOLS: readonly string[] = ["find_empty_ground", "furnish_outdoor_area", "list_spatial_designs", "stamp_object", "lay_beodeul_grass", "harmonize_beodeul_daylight"];
+/** 휑한 야외를 소품·길·담장·수풀로 한 번에 채우는 도구(kit dress). */
+export const V2_DRESS_TOOLS: readonly string[] = [
+  "read_village_canvas_catalog", "lay_village_canvas",
+  "find_empty_ground", "furnish_outdoor_area", "list_spatial_designs", "stamp_object", "lay_beodeul_grass", "harmonize_beodeul_daylight",
+];
 
 /**
  * 스토어에 올린 내 게임의 평가·답글·소식(2026-10-25). 프로젝트를 바꾸지 않는 요청이라 게임 낱말과 따로 싣는다.
