@@ -1346,8 +1346,8 @@ def build_arcane_spire_parts(pal: LoadedPalette) -> list[tuple[dict[str, Any], I
 
 
 # ===========================================================================
-# 3. Adventurer Grand Guildhall Parts (`rs_skybridge_guild_arch` 4x4,
-#    `rs_portal_guild_crest`, `rs_arcade_quest_board`)
+# 3. Adventurer Grand Guildhall Parts (`rs_skybridge_guild_arch` 4x6,
+#    `rs_portal_guild_crest` 4x4, `rs_arcade_quest_board` 4x3)
 # ===========================================================================
 
 
@@ -1363,13 +1363,12 @@ def build_adventurer_guild_parts(pal: LoadedPalette) -> list[tuple[dict[str, Any
     tl = pal.ramps["teal"]
 
     # -----------------------------------------------------------------------
-    # 19. rs_skybridge_guild_arch (4x4 = 64x64, skybridge, grounded=True — P6!)
-    #     Upgraded from `4x3` -> `4x4` (`y=6..9` = `px 96..159`) so BOTH rusticated
-    #     stone arch piers (`x=0..10` & `x=53..63`) ground ALL THE WAY DOWN to `y=9` (`px=159`),
-    #     100% flush with the West Guildhall plinth & interlocking with the East Wing!
-    #     42px (`x=11..52` >= 24px!) Open Walkable Breezeway!
+    # 19. rs_skybridge_guild_arch (4x6 = 64x96, skybridge, grounded=True — P6!)
+    #     Elevated 3F/Upper-2F Covered Tudor Skybridge (`y=5..10`) over a SOARING
+    #     `44px wide x 52px tall` (`3.25` tiles clear headroom >> `24x32` Actor1!)
+    #     Vaulted Stone Carriage & Adventurer Breezeway!
     # -----------------------------------------------------------------------
-    cv_sb = Canvas(4, 4, pal)  # 64x64
+    cv_sb = Canvas(4, 6, pal)  # 64x96
 
     # A. Pitched Terracotta-Tile Covered Bridge Roof (`y=1..10, x=0..63`)
     cv_sb.hline(0, 63, 1, tc[22])
@@ -1391,11 +1390,11 @@ def build_adventurer_guild_parts(pal: LoadedPalette) -> list[tuple[dict[str, Any
                 col = rd[9]
             cv_sb.px(x, y, col)
 
-    # B. 2F Half-Timber & Leaded-Glass Adventurer Gallery (`y=10..28, x=0..63`)
+    # B. Elevated Half-Timber & Leaded-Glass Adventurer Gallery (`y=10..29, x=0..63`)
     B1.paint_oak_beam_h(cv_sb, 0, 63, 10, thickness=3)
     B1.paint_plaster_panel(cv_sb, 0, 13, 63, 26, seed=511, top_cast_shadow=True, left_cast_shadow=False)
     for px0 in (0, 13, 29, 32, 48, 61):
-        B1.paint_oak_post_v(cv_sb, px0, 10, 28, width=3)
+        B1.paint_oak_post_v(cv_sb, px0, 10, 29, width=3)
     B1.paint_oak_brace_diag(cv_sb, 3, 25, 11, 14, plaster_shadow=True)
     B1.paint_oak_brace_diag(cv_sb, 60, 25, 52, 14, plaster_shadow=True)
 
@@ -1408,7 +1407,7 @@ def build_adventurer_guild_parts(pal: LoadedPalette) -> list[tuple[dict[str, Any
         cv_sb.px(wx0 + 7, 16, gd[1])
         cv_sb.rect(wx0 + 2, 20, wx0 + 4, 22, gd[0])
 
-    B1.paint_oak_beam_h(cv_sb, 0, 63, 27, thickness=3)
+    B1.paint_oak_beam_h(cv_sb, 0, 63, 27, thickness=4)
 
     # Central Golden Compass-Shield Medallion (`x=27..36, y=15..26`)
     for y in range(15, 27):
@@ -1418,221 +1417,237 @@ def build_adventurer_guild_parts(pal: LoadedPalette) -> list[tuple[dict[str, Any
             on_star = (x in (31, 32) and 17 <= y <= 24) or (y == 20 and 29 <= x <= 34)
             cv_sb.px(x, y, gd[1] if (on_rim or on_star) else (rd[13] if x <= 31 else bl[5]))
 
-    # C. Full-Height Grounded Stone Archway & Rusticated Piers (`y=30..63`, `x=0..10` & `x=53..63`!)
-    #    Open walkable center `x=11..52` (`42px >= 24px` transparent at `y=63`!)
-    B1.paint_stone_wall_1f(cv_sb, 0, 30, 10, 63, seed=517, with_plinth=True, top_shadow=True)
-    B1.paint_stone_wall_1f(cv_sb, 53, 30, 63, 63, seed=519, with_plinth=True, top_shadow=True)
-    # Moulded stone impost capitals at arch springing (`y=41..42`) + warm lanterns on piers (`y=46..51`)
-    for px0, px1 in ((0, 10), (53, 63)):
-        cv_sb.hline(px0, px1, 41, gy[24])
-        cv_sb.hline(px0, px1, 42, gy[14])
-        lx_p = 5 if px0 == 0 else 56
-        cv_sb.rect(lx_p, 46, lx_p + 2, 50, gd[1])
-        cv_sb.px(lx_p + 1, 48, gy[25])
-        cv_sb.hline(px0, px1, 60, gy[15])
-        cv_sb.hline(px0, px1, 61, gy[8])
-        cv_sb.hline(px0, px1, 62, gy[4])
-        cv_sb.hline(px0, px1, 63, gy[1])
+    # C. Monumental High-Vaulted Stone Archway & Grounded Rusticated Piers (`y=31..95`)
+    #    Piers `x=0..9` & `x=54..63` -> `44px` wide x `52px` tall (`y=43..95`) clear opening!
+    B1.paint_stone_wall_1f(cv_sb, 0, 31, 9, 95, seed=517, with_plinth=True, top_shadow=True)
+    B1.paint_stone_wall_1f(cv_sb, 54, 31, 63, 95, seed=519, with_plinth=True, top_shadow=True)
 
-    for x in range(11, 53):
-        nx = (x - 31.5) / 21.5
-        arch_y = int(round(33.0 + 9.0 * (nx * nx)))  # 33 at crown -> 42 at imposts!
-        for y in range(30, min(46, arch_y + 3)):
-            if y < arch_y - 2:
-                j_sp = (y in (33, 37)) or ((x + (y // 3) * 3) % 6 == 0)
-                col = gy[11] if y == 30 else (gy[13] if j_sp else (gy[18] if x < 32 else gy[15]))
+    # Moulded stone impost capitals at `y=54..55` (`40px` above ground!) + warm guild lanterns at `y=62..67`
+    for px0, px1 in ((0, 9), (54, 63)):
+        cv_sb.hline(px0, px1, 54, gy[25] if px0 == 0 else gy[22])
+        cv_sb.hline(px0, px1, 55, gy[14])
+        cv_sb.hline(px0, px1, 74, gy[20])
+        lx_p = 4 if px0 == 0 else 57
+        cv_sb.hline(lx_p, lx_p + 2, 61, gy[5])
+        cv_sb.rect(lx_p, 62, lx_p + 2, 66, gd[1])
+        cv_sb.px(lx_p + 1, 64, gy[25])
+        cv_sb.hline(px0, px1, 92, gy[15])
+        cv_sb.hline(px0, px1, 93, gy[8])
+        cv_sb.hline(px0, px1, 94, gy[4])
+        cv_sb.hline(px0, px1, 95, gy[1])
+
+    # High semicircular-pointed stone arch (`arch_y = 40` crown -> `54` imposts, `3px` recessed barrel-vault soffit -> `y=43` clear crown!)
+    for x in range(10, 54):
+        nx = (x - 31.5) / 22.5
+        arch_y = int(round(40.0 + 14.0 * (nx * nx)))
+        for y in range(31, min(58, arch_y + 3)):
+            if y < arch_y - 3:
+                j_sp = (y in (35, 40, 45, 50)) or ((x + (y // 4) * 3) % 6 == 0)
+                col = gy[9] if y == 31 else (gy[13] if j_sp else (gy[19] if x < 32 else gy[15]))
                 cv_sb.px(x, y, col)
             elif y < arch_y:
                 v_seg = int((x + y) // 3)
                 col = (gy[24] if x < 32 else gy[20]) if v_seg % 2 == 0 else (pl[10] if x < 32 else gy[16])
-                if x in (30, 31, 32, 33) and y <= 33:
-                    col = gd[1] if y == 30 else gy[25]
+                if x in (30, 31, 32, 33) and y <= 40:
+                    col = gd[1] if y <= 37 else gy[25]
                 cv_sb.px(x, y, col)
             else:
                 cv_sb.px(x, y, gy[8] if y == arch_y else (gy[5] if x < 32 else gy[3]))
 
-    # Hanging Crimson & Royal-Blue Adventurer Guild Banners (`y=28..39`)
-    for bx0, bcol1, bcol2 in ((12, rd[14], rd[8]), (48, bl[6], bl[4])):
-        cv_sb.hline(bx0 - 1, bx0 + 4, 28, gd[1])
-        for by in range(29, 40):
+    # Hanging Crimson & Royal-Blue Adventurer Guild Banners on upper bridge spandrels (`y=30..45`, clear of archway!)
+    for bx0, bcol1, bcol2 in ((11, rd[14], rd[8]), (49, bl[6], bl[4])):
+        cv_sb.hline(bx0 - 1, bx0 + 4, 30, gd[1])
+        for by in range(31, 45):
             for dx in range(4):
-                if by == 39 and dx in (1, 2):
+                if by == 44 and dx in (1, 2):
                     continue
-                on_emblem = (by in (33, 34) and dx in (1, 2))
+                on_emblem = (by in (36, 37) and dx in (1, 2))
                 cv_sb.px(bx0 + dx, by, gd[1] if on_emblem else (bcol1 if dx <= 1 else bcol2))
 
     out.append((
         {
             "id": "rs_skybridge_guild_arch",
-            "name": "모험가 대길드 2층 문장배너·전고석조교각 스카이브리지",
+            "name": "모험가 대길드 고층 문장배너·대아치 스카이브리지 4x6",
             "role": "skybridge",
             "w": 4,
-            "h": 4,
+            "h": 6,
             "grounded": True,
         },
         cv_sb.to_image(),
     ))
 
     # -----------------------------------------------------------------------
-    # 20. rs_portal_guild_crest (4x3 = 64x48, grand_portal, grounded=True)
-    #     Harmonized Half-Timber Oak Framing (`y=0..15`) + Projecting Dark-Oak &
-    #     Terracotta Gable Canopy Hood + Crossed-Swords & Shield Crest!
+    # 20. rs_portal_guild_crest (4x4 = 64x64, grand_portal, grounded=True)
+    #     Upgraded from `4x3` -> `4x4` (`y=7..10`) so the Stone Portal Archway is
+    #     `43px` tall (`y=19..61`) and the Double Oak Doors are `34px` tall (`y=28..61`
+    #     > `30px` Actor1 sprite!) under the Pitched Timber Gable & Crossed-Swords Crest!
     # -----------------------------------------------------------------------
-    cv_gp = Canvas(4, 3, pal)
-    B1.paint_plaster_panel(cv_gp, 0, 0, 63, 13, seed=521, top_cast_shadow=True, left_cast_shadow=False)
-    # Preserve half-timber vertical oak posts (`x=0, 14, 47, 61`) & bressummer beam (`y=13..15`) so 2F timber grid never breaks!
+    cv_gp = Canvas(4, 4, pal)  # 64x64
+    B1.paint_plaster_panel(cv_gp, 0, 0, 63, 28, seed=521, top_cast_shadow=True, left_cast_shadow=False)
     for px0 in (0, 14, 47, 61):
-        B1.paint_oak_post_v(cv_gp, px0, 0, 14, width=3)
-    B1.paint_oak_beam_h(cv_gp, 0, 63, 13, thickness=3)
-    B1.paint_stone_wall_1f(cv_gp, 0, 16, 63, 47, seed=523, quoins_left=True, quoins_right=True, with_plinth=True, top_shadow=True)
+        B1.paint_oak_post_v(cv_gp, px0, 0, 29, width=3)
+    B1.paint_oak_beam_h(cv_gp, 0, 63, 29, thickness=3)
+    B1.paint_stone_wall_1f(cv_gp, 0, 32, 63, 63, seed=523, quoins_left=True, quoins_right=True, with_plinth=True, top_shadow=True)
 
-    # Projecting Pitched Terracotta & Dark-Oak Timber Entrance Gable Hood (`y=1..15, x=9..54`)
-    for x in range(9, 55):
-        d = abs(x - 31.5) / 22.5
-        ey = 1 + int(round(d * 11))
+    # Projecting Pitched Terracotta & Dark-Oak Timber Entrance Gable Hood (`y=2..17, x=8..55`)
+    for x in range(8, 56):
+        d = abs(x - 31.5) / 23.5
+        ey = 2 + int(round(d * 12))
         r_top = max(0, ey - 3)
         for y in range(r_top, ey):
-            cv_gp.px(x, y, (gd[1] if x in (31, 32) and y == 0 else (tc[21] if x < 32 else tc[15])) if y == r_top else (rd[13] if x < 32 else rd[9]))
-        for y in range(ey, 16):
+            cv_gp.px(x, y, (gd[1] if x in (31, 32) and y <= 1 else (tc[21] if x < 32 else tc[15])) if y == r_top else (rd[13] if x < 32 else rd[9]))
+        for y in range(ey, 18):
             if y in (ey, ey + 1):
-                cv_gp.px(x, y, tc[16] if x < 32 else tc[9])  # sturdy dark-oak bargeboard rafters!
-            elif y == 15:
-                cv_gp.px(x, y, gy[5])  # crisp under-canopy shadow
+                cv_gp.px(x, y, tc[16] if x < 32 else tc[9])
+            elif y == 17:
+                cv_gp.px(x, y, gy[5])
             else:
-                cv_gp.px(x, y, tc[6] if (x in (10, 53) or y == 14) else (pl[10] if x < 32 else pl[7]))
+                cv_gp.px(x, y, tc[6] if (x in (9, 54) or y == 16) else (pl[10] if x < 32 else pl[7]))
 
-    # Heroic Crossed-Swords & Royal Shield Crest (`cx=31.5, cy=13.5`)
+    # Heroic Crossed-Swords & Royal Shield Crest (`cx=31.5, cy=14.5`)
     for i in range(-9, 9):
         for ox_s in (0, 1):
-            cv_gp.px(31 + i + ox_s, 13 + i, gd[1] if i <= -5 else (gy[25] if ox_s == 0 else gy[17]))
-            cv_gp.px(32 - i - ox_s, 13 + i, gd[1] if i <= -5 else (gy[25] if ox_s == 0 else gy[17]))
-    for gx_c, gy_c in ((24, 8), (26, 6), (39, 8), (37, 6)):
+            cv_gp.px(31 + i + ox_s, 14 + i, gd[1] if i <= -5 else (gy[25] if ox_s == 0 else gy[17]))
+            cv_gp.px(32 - i - ox_s, 14 + i, gd[1] if i <= -5 else (gy[25] if ox_s == 0 else gy[17]))
+    for gx_c, gy_c in ((24, 9), (26, 7), (39, 9), (37, 7)):
         cv_gp.px(gx_c, gy_c, gd[1])
-    for y in range(8, 20):
-        hw_sh = 5 if y < 15 else max(0, 19 - y)
+    for y in range(9, 21):
+        hw_sh = 5 if y < 16 else max(0, 20 - y)
         for x in range(31 - hw_sh, 33 + hw_sh):
-            if x in (31 - hw_sh, 32 + hw_sh) or y == 8:
+            if x in (31 - hw_sh, 32 + hw_sh) or y == 9:
                 col = gd[1] if x <= 31 else gd[0]
-            elif (x in (31, 32) and 10 <= y <= 17) or (y == 12 and 28 <= x <= 35):
+            elif (x in (31, 32) and 11 <= y <= 18) or (y == 13 and 28 <= x <= 35):
                 col = gd[1]
             else:
                 col = rd[13] if x <= 31 else bl[5]
             cv_gp.px(x, y, col)
 
-    # Brass Guild Signboard Plaque (`dx=3, dy=1` -> `x=50..59, y=20..29`)
-    cv_gp.rect(50, 20, 59, 29, tc[8])
-    cv_gp.hline(50, 59, 20, tc[17])
-    cv_gp.rect(51, 21, 58, 28, bl[4])
-    cv_gp.vline(54, 22, 27, gd[1])
-    cv_gp.hline(52, 56, 24, gd[0])
+    # Brass Guild Signboard Plaque (`dx=3, dy=2` -> `x=50..59, y=35..44`)
+    cv_gp.rect(50, 35, 59, 44, tc[8])
+    cv_gp.hline(50, 59, 35, tc[17])
+    cv_gp.rect(51, 36, 58, 43, bl[4])
+    cv_gp.vline(54, 37, 42, gd[1])
+    cv_gp.hline(52, 56, 39, gd[0])
 
-    # Flanking Warm Brass Adventurer Lanterns
-    for lx0, ly0 in ((7, 23), (52, 32)):
+    # Flanking Warm Brass Adventurer Lanterns (`x=7..10, y=36..41` & `x=52..55, y=47..52`)
+    for lx0, ly0 in ((7, 36), (52, 47)):
         cv_gp.hline(lx0, lx0 + 3, ly0, gy[5])
         cv_gp.rect(lx0, ly0 + 1, lx0 + 3, ly0 + 4, gd[1])
         cv_gp.rect(lx0 + 1, ly0 + 2, lx0 + 2, ly0 + 3, gy[25])
         cv_gp.hline(lx0, lx0 + 3, ly0 + 5, tc[12])
 
-    for y in range(20, 46):
-        hw_g = (5.0 + (((y - 20) / 8.0) ** 0.72) * 11.5) if y < 28 else 16.5
-        for x in range(13, 50):
+    # Tall `42px` Stone Portal Archway (`y=20..61`) & `34px`-Tall Double Iron-Bound Oak Doors (`y=28..61`)!
+    for y in range(20, 62):
+        hw_g = (5.5 + (((y - 20) / 9.0) ** 0.72) * 11.5) if y < 29 else 17.0
+        for x in range(12, 51):
             adx = abs(x - 31.5)
-            if hw_g < adx <= hw_g + 2.2:
-                cv_gp.px(x, y, gy[23] if x < 32 else gy[16])
+            if hw_g < adx <= hw_g + 2.4:
+                cv_gp.px(x, y, gy[24] if x < 32 else gy[16])
             elif adx <= hw_g:
-                if y < 26:
-                    cv_gp.px(x, y, gd[1] if (adx < 2.0 and y in (22, 23)) else (tl[1] if (x + y) % 3 == 0 else bl[4]))
-                elif y == 26:
+                if y < 27:
+                    cv_gp.px(x, y, gd[1] if (adx < 2.2 and y in (22, 23)) else (tl[1] if (x + y) % 3 == 0 else bl[4]))
+                elif y == 27:
                     cv_gp.px(x, y, tc[16])
                 else:
-                    if x in (15, 47) or y == 27:
+                    if x in (15, 48) or y == 28:
                         col = tc[4]
                     elif x in (31, 32):
                         col = tc[18] if x == 31 else tc[3]
-                    elif y in (31, 38, 43) and 17 <= x <= 45:
+                    elif y in (33, 44, 55) and 17 <= x <= 46:
                         col = gd[1] if (x % 4 == 0) else gy[15]
-                    elif x in (27, 36) and y in (34, 35):
+                    elif x in (27, 36) and 46 <= y <= 48:
                         col = gd[1]
                     else:
                         col = tc[14] if ((x % 3 == 1) and x < 31) else (tc[11] if x < 31 else tc[8])
                     cv_gp.px(x, y, col)
 
-    cv_gp.hline(14, 48, 44, gy[22])
-    cv_gp.hline(14, 48, 45, gy[15])
-    cv_gp.hline(0, 63, 46, gy[5])
-    cv_gp.hline(14, 48, 46, gy[9])
-    cv_gp.hline(0, 63, 47, gy[1])
+    cv_gp.hline(14, 49, 60, gy[22])
+    cv_gp.hline(14, 49, 61, gy[15])
+    cv_gp.hline(0, 63, 62, gy[5])
+    cv_gp.hline(14, 49, 62, gy[9])
+    cv_gp.hline(0, 63, 63, gy[1])
 
     out.append((
         {
             "id": "rs_portal_guild_crest",
-            "name": "왕립 모험가 대길드 목골박공·교차검 문장 대문",
+            "name": "왕립 모험가 대길드 목골박공·교차검 대문 4x4",
             "role": "grand_portal",
             "w": 4,
-            "h": 3,
+            "h": 4,
             "grounded": True,
         },
         cv_gp.to_image(),
     ))
 
     # -----------------------------------------------------------------------
-    # 21. rs_arcade_quest_board (4x2 = 64x32, arcade_bay, grounded=True)
+    # 21. rs_arcade_quest_board (4x3 = 64x48, arcade_bay, grounded=True)
+    #     Upgraded from `4x2` -> `4x3` (`y=9..11`) so the Open Timber-and-Stone
+    #     Quest-Board & Cartography Loggia has `39px` clear headroom (`y=5..43` >> 30px Actor1)!
     # -----------------------------------------------------------------------
-    cv_qb = Canvas(4, 2, pal)
+    cv_qb = Canvas(4, 3, pal)  # 64x48
     B1.paint_oak_beam_h(cv_qb, 0, 63, 0, thickness=4, peg_step=8, peg_offset=3)
-    cv_qb.rect(0, 4, 63, 25, gy[3])
-    for y in range(26, 32):
+    cv_qb.rect(0, 4, 63, 41, gy[3])
+    for y in range(42, 48):
         for x in range(64):
-            cv_qb.px(x, y, gy[1] if y == 31 else (gy[4] if y == 30 else (gy[8] if (x + y) % 5 == 0 else gy[11])))
+            cv_qb.px(x, y, gy[1] if y == 47 else (gy[4] if y == 46 else (gy[8] if (x + y) % 5 == 0 else gy[11])))
 
-    cv_qb.rect(7, 7, 27, 23, tc[15])
-    cv_qb.rect(8, 8, 26, 22, tc[7])
+    # Warm Brass Hanging Lanterns inside the high-ceilinged loggia (`x=17, 46`, `y=5..10`)
+    for lx_q in (17, 45):
+        cv_qb.vline(lx_q, 4, 6, gy[9])
+        cv_qb.rect(lx_q - 1, 7, lx_q + 1, 10, gd[1])
+        cv_qb.px(lx_q, 8, gy[25])
+
+    # Left Bay (`x=7..27, y=13..36`): Tall Grand Oak Quest & Bounty Notice Board
+    cv_qb.rect(7, 13, 27, 35, tc[15])
+    cv_qb.rect(8, 14, 26, 34, tc[7])
     notices = (
-        (9, 9, 13, 14, pl[12], rd[2]),
-        (15, 9, 20, 15, gd[1], rd[14]),
-        (22, 10, 25, 14, gy[24], bl[6]),
-        (10, 16, 14, 21, pl[11], rd[2]),
-        (16, 17, 20, 21, gy[25], gr[2]),
-        (22, 16, 25, 20, pl[10], rd[14]),
+        (9, 15, 13, 21, pl[12], rd[2]),
+        (15, 15, 20, 22, gd[1], rd[14]),
+        (22, 16, 25, 21, gy[24], bl[6]),
+        (10, 24, 14, 31, pl[11], rd[2]),
+        (16, 25, 20, 32, gy[25], gr[2]),
+        (22, 24, 25, 30, pl[10], rd[14]),
     )
     for nx0, ny0, nx1, ny1, pcol, scol in notices:
         cv_qb.rect(nx0, ny0, nx1, ny1, pcol)
         cv_qb.px((nx0 + nx1) // 2, ny0, gd[0])
         cv_qb.px(nx1 - 1, ny1 - 1, scol)
 
-    cv_qb.rect(36, 18, 49, 21, tc[18])
-    cv_qb.hline(36, 49, 18, tc[22])
-    cv_qb.rect(38, 18, 46, 20, pl[12])
-    cv_qb.px(40, 19, gr[3])
-    cv_qb.px(43, 19, bl[6])
-    cv_qb.px(44, 19, rd[2])
-    cv_qb.vline(37, 22, 27, tc[10])
-    cv_qb.vline(48, 22, 27, tc[8])
-    for gy_g in range(15, 21):
+    # Right Bay (`x=36..56`): 3/4 Oak Cartography Table (`y=32..42`) + Brass Terrestrial Globe (`y=26..41`)
+    cv_qb.rect(36, 32, 49, 35, tc[18])
+    cv_qb.hline(36, 49, 32, tc[22])
+    cv_qb.rect(38, 32, 46, 34, pl[12])
+    cv_qb.px(40, 33, gr[3])
+    cv_qb.px(43, 33, bl[6])
+    cv_qb.px(44, 33, rd[2])
+    cv_qb.vline(37, 36, 42, tc[10])
+    cv_qb.vline(48, 36, 42, tc[8])
+    for gy_g in range(28, 35):
         for gx_g in range(51, 57):
-            if math.hypot(gx_g - 53.5, gy_g - 17.5) <= 2.7:
+            if math.hypot(gx_g - 53.5, gy_g - 31.0) <= 2.8:
                 cv_qb.px(gx_g, gy_g, gr[4] if (gx_g + gy_g) % 3 == 0 else (tl[1] if gx_g <= 53 else bl[5]))
-    cv_qb.vline(53, 21, 26, gd[0])
-    cv_qb.hline(51, 55, 26, tc[16])
+    cv_qb.vline(53, 35, 41, gd[0])
+    cv_qb.hline(51, 55, 41, tc[16])
 
-    B1.paint_oak_post_v(cv_qb, 1, 4, 25, width=5)
-    B1.paint_oak_post_v(cv_qb, 29, 4, 25, width=6)
-    B1.paint_oak_post_v(cv_qb, 58, 4, 25, width=5)
+    # Tall `38px` Foreground 3D Oak Columns + High Knee-Braces + Grounded Stone Plinths (`y=4..47`)
+    B1.paint_oak_post_v(cv_qb, 1, 4, 41, width=5)
+    B1.paint_oak_post_v(cv_qb, 29, 4, 41, width=6)
+    B1.paint_oak_post_v(cv_qb, 58, 4, 41, width=5)
     B1.paint_knee_brace(cv_qb, 6, 8, +1, span=4)
     B1.paint_knee_brace(cv_qb, 28, 8, -1, span=4)
     B1.paint_knee_brace(cv_qb, 35, 8, +1, span=4)
     B1.paint_knee_brace(cv_qb, 57, 8, -1, span=4)
-    B1.paint_stone_column_plinth(cv_qb, 1, 5, 26, 31, flare_left=1, flare_right=1)
-    B1.paint_stone_column_plinth(cv_qb, 29, 6, 26, 31, flare_left=1, flare_right=1)
-    B1.paint_stone_column_plinth(cv_qb, 58, 5, 26, 31, flare_left=1, flare_right=1)
+    B1.paint_stone_column_plinth(cv_qb, 1, 5, 42, 47, flare_left=1, flare_right=1)
+    B1.paint_stone_column_plinth(cv_qb, 29, 6, 42, 47, flare_left=1, flare_right=1)
+    B1.paint_stone_column_plinth(cv_qb, 58, 5, 42, 47, flare_left=1, flare_right=1)
 
     out.append((
         {
             "id": "rs_arcade_quest_board",
-            "name": "모험가 대길드 1층 의뢰 게시판·지도실 회랑",
+            "name": "모험가 대길드 고천장 의뢰 게시판·지도실 회랑 4x3",
             "role": "arcade_bay",
             "w": 4,
-            "h": 2,
+            "h": 3,
             "grounded": True,
         },
         cv_qb.to_image(),
@@ -1907,50 +1922,120 @@ def build_paladin_cloister_parts(pal: LoadedPalette) -> list[tuple[dict[str, Any
         im_gw,
     ))
 
+    # Variable-height 3D cloister pier & high-vaulted arch helpers (supporting `h=48` & `h=64` monumental headroom!)
+    def _paint_tall_pier_full(px_t: Any, wt: int, ht: int, x0_s: int, ys: int) -> None:
+        yb = ht - 1
+        for dx in range(8):
+            B2.put(px_t, wt, ht, x0_s - 1 + dx, ys, B2._CLOISTER_CAP_8[dx])
+            B2.put(px_t, wt, ht, x0_s - 1 + dx, yb - 2, B2._CLOISTER_BASE1_8[dx])
+            B2.put(px_t, wt, ht, x0_s - 1 + dx, yb - 1, B2._CLOISTER_BASE2_8[dx])
+            B2.put(px_t, wt, ht, x0_s - 1 + dx, yb, GY[2])
+        for dx in range(6):
+            B2.put(px_t, wt, ht, x0_s + dx, ys + 1, B2._CLOISTER_NECK_6[dx])
+            B2.put(px_t, wt, ht, x0_s + dx, yb - 3, B2._CLOISTER_TORUS_6[dx])
+        for yy in range(ys + 2, yb - 3):
+            prof = B2._CLOISTER_DRUM_6 if (yy - ys) % 10 == 0 else B2._CLOISTER_SHAFT_6
+            for dx in range(6):
+                B2.put(px_t, wt, ht, x0_s + dx, yy, prof[dx])
+
+    def _paint_tall_half_pier_left(px_t: Any, wt: int, ht: int, ys: int) -> None:
+        yb = ht - 1
+        for dx in range(4):
+            B2.put(px_t, wt, ht, dx, ys, B2._CLOISTER_CAP_8[4 + dx])
+            B2.put(px_t, wt, ht, dx, yb - 2, B2._CLOISTER_BASE1_8[4 + dx])
+            B2.put(px_t, wt, ht, dx, yb - 1, B2._CLOISTER_BASE2_8[4 + dx])
+            B2.put(px_t, wt, ht, dx, yb, GY[2])
+        for dx in range(3):
+            B2.put(px_t, wt, ht, dx, ys + 1, B2._CLOISTER_NECK_6[3 + dx])
+            B2.put(px_t, wt, ht, dx, yb - 3, B2._CLOISTER_TORUS_6[3 + dx])
+        for yy in range(ys + 2, yb - 3):
+            prof = B2._CLOISTER_DRUM_6 if (yy - ys) % 10 == 0 else B2._CLOISTER_SHAFT_6
+            for dx in range(3):
+                B2.put(px_t, wt, ht, dx, yy, prof[3 + dx])
+
+    def _paint_tall_half_pier_right(px_t: Any, wt: int, ht: int, ys: int) -> None:
+        yb = ht - 1
+        for dx in range(4):
+            B2.put(px_t, wt, ht, wt - 4 + dx, ys, B2._CLOISTER_CAP_8[dx])
+            B2.put(px_t, wt, ht, wt - 4 + dx, yb - 2, B2._CLOISTER_BASE1_8[dx])
+            B2.put(px_t, wt, ht, wt - 4 + dx, yb - 1, B2._CLOISTER_BASE2_8[dx])
+            B2.put(px_t, wt, ht, wt - 4 + dx, yb, GY[2])
+        for dx in range(3):
+            B2.put(px_t, wt, ht, wt - 3 + dx, ys + 1, B2._CLOISTER_NECK_6[dx])
+            B2.put(px_t, wt, ht, wt - 3 + dx, yb - 3, B2._CLOISTER_TORUS_6[dx])
+        for yy in range(ys + 2, yb - 3):
+            prof = B2._CLOISTER_DRUM_6 if (yy - ys) % 10 == 0 else B2._CLOISTER_SHAFT_6
+            for dx in range(3):
+                B2.put(px_t, wt, ht, wt - 3 + dx, yy, prof[dx])
+
+    def _carve_tall_vault_arch(
+        px_t: Any, wt: int, ht: int, *, acx: float, y_top: int, ys: int, rx_o: float, ry_o: float
+    ) -> None:
+        xa0 = max(0, int(math.floor(acx - rx_o - 2)))
+        xa1 = min(wt - 1, int(math.ceil(acx + rx_o + 2)))
+        for yy in range(y_top, ht):
+            for xx in range(xa0, xa1 + 1):
+                if yy < ys:
+                    nx = (xx - acx) / rx_o
+                    ny = (ys - yy) / ry_o
+                    r_e = math.hypot(nx, ny)
+                    if 1.00 < r_e <= 1.22:
+                        ang = int(math.atan2(ys - yy, xx - acx) * 7.0)
+                        px_t[xx, yy] = (GY[25] if xx < acx else GY[22]) if ang % 2 == 0 else (PL[10] if xx < acx else GY[16])
+                    elif r_e <= 1.00:
+                        r_bk = math.hypot((xx - (acx + 0.8)) / (rx_o - 0.8), (ys - (yy - 2.6)) / (ry_o - 0.3))
+                        if r_bk > 1.00:
+                            px_t[xx, yy] = (GY[11] if xx < acx else GY[8]) if r_e > 0.88 else (GY[7] if xx < acx else GY[4])
+                        else:
+                            px_t[xx, yy] = B2.CLEAR
+                else:
+                    if abs(xx - acx) <= rx_o:
+                        px_t[xx, yy] = B2.CLEAR
+
     # -----------------------------------------------------------------------
-    # 27. rs_piloti_paladin_walk_2w (2x2 = 32x32, piloti_bay, grounded=True — P6!)
-    #     Harmonized 2-Bay Twin-Arch Cloister Walk (`x=0..31`) so pier widths match
-    #     the flanking gatehouse colonnade seamlessly!
+    # 27. rs_piloti_paladin_walk_2w (2x3 = 32x48, piloti_bay, grounded=True — P6!)
+    #     Upgraded from `2x2` (`21px` mouse-hole) -> `2x3` (`32x48px`) with a SOARING
+    #     Single Vaulted Sanctuary Arch (`24px` wide x `37px` clear height >> 24x32 Actor1)!
     # -----------------------------------------------------------------------
-    im_pw = B2.new_canvas(2, 2)  # 32x32
+    im_pw = B2.new_canvas(2, 3)  # 32x48
     px_pw = im_pw.load()
     for y in range(0, 4):
         for x in range(32):
-            B2.put(px_pw, 32, 32, x, y, B2.slate_scale_pixel(x, y + 8, tone=0, seed=61))
+            B2.put(px_pw, 32, 48, x, y, B2.slate_scale_pixel(x, y + 8, tone=0, seed=61))
     for x in range(32):
-        B2.put(px_pw, 32, 32, x, 4, BL[6] if x % 4 != 3 else BL[5])
-        B2.put(px_pw, 32, 32, x, 5, BL[2] if x % 6 == 0 else BL[1])
-        B2.put(px_pw, 32, 32, x, 6, GY[25] if x % 8 != 5 else GY[24])
-        B2.put(px_pw, 32, 32, x, 7, PL[10] if (x % 4) in (0, 1, 2) else GY[14])
-        B2.put(px_pw, 32, 32, x, 8, GY[12])
-    for y in range(9, 16):
+        B2.put(px_pw, 32, 48, x, 4, BL[6] if x % 4 != 3 else BL[5])
+        B2.put(px_pw, 32, 48, x, 5, BL[2] if x % 6 == 0 else BL[1])
+        B2.put(px_pw, 32, 48, x, 6, GY[25] if x % 8 != 5 else GY[24])
+        B2.put(px_pw, 32, 48, x, 7, PL[10] if (x % 4) in (0, 1, 2) else GY[14])
+        B2.put(px_pw, 32, 48, x, 8, GY[12])
+    for y in range(9, 19):
         for x in range(32):
-            B2.put(px_pw, 32, 32, x, y, B2.ashlar_wall_pixel(x, y, shade=0, seed=613))
-    # Twin rhythmic Romanesque-Gothic arches (`acx = 8.0` & `23.5`) + central marble colonnette (`x=14..17`)!
-    B2._carve_vaulted_cloister_arch(px_pw, 32, 32, acx=8.0, y_top_wall=9, y_spring=15, rx_open=5.6, ry_open=5.2)
-    B2._carve_vaulted_cloister_arch(px_pw, 32, 32, acx=23.5, y_top_wall=9, y_spring=15, rx_open=5.6, ry_open=5.2)
-    B2._paint_cloister_half_pier_left_edge(px_pw, 32, 32, y_spring=15)
-    B2._paint_cloister_pier_full(px_pw, 32, 32, x_shaft0=14, y_spring=15)
-    B2._paint_cloister_half_pier_right_edge(px_pw, 32, 32, y_spring=15)
-    for kx in (8, 23):
-        B2.put(px_pw, 32, 32, kx, 9, GD[1])
+            B2.put(px_pw, 32, 48, x, y, B2.ashlar_wall_pixel(x, y, shade=0, seed=613))
+    # Wide, soaring vaulted sanctuary arch (`acx=15.5, rx_o=12.4 -> 24px wide, y_spring=18, ry_o=8.2 -> clear crown at y=11 => 37px tall!`)
+    _carve_tall_vault_arch(px_pw, 32, 48, acx=15.5, y_top=9, ys=18, rx_o=12.4, ry_o=8.2)
+    _paint_tall_half_pier_left(px_pw, 32, 48, ys=18)
+    _paint_tall_half_pier_right(px_pw, 32, 48, ys=18)
+    B2.rect(px_pw, 32, 48, 15, 9, 16, 11, GD[1])
 
     out.append((
         {
             "id": "rs_piloti_paladin_walk_2w",
-            "name": "성기사단 1층 개방 쌍아치 열주 회랑 2w",
+            "name": "성기사단 고천장 개방 대아치 열주 회랑 2x3",
             "role": "piloti_bay",
             "w": 2,
-            "h": 2,
+            "h": 3,
             "grounded": True,
         },
         im_pw,
     ))
 
     # -----------------------------------------------------------------------
-    # 28. rs_portal_paladin_gate_3w (3x3 = 48x48, portal, grounded=True — P5+P8+C3!)
+    # 28. rs_portal_paladin_gate_3w (3x4 = 48x64, portal, grounded=True — P5+P8+C3!)
+    #     Upgraded from `3x3` (`21px` arch) -> `3x4` (`48x64px`) so the Central
+    #     Sanctuary Gatehouse Archway has `42px` clear vertical headroom (`y=21..63`
+    #     — 2x taller than before, giving +12px clearance above `24x32` Actor1!)!
     # -----------------------------------------------------------------------
-    im_pg = B2.new_canvas(3, 3)  # 48x48
+    im_pg = B2.new_canvas(3, 4)  # 48x64
     px_pg = im_pg.load()
     for x in range(48):
         d = abs(x + 0.5 - 24.0) / 24.0
@@ -1958,55 +2043,60 @@ def build_paladin_cloister_parts(pal: LoadedPalette) -> list[tuple[dict[str, Any
         r_top = max(1, e - 5)
         for y in range(r_top, e):
             c = (GD[1] if x == 23 else TC[18]) if (x in (23, 24) and y <= r_top + 1) else B2.slate_scale_pixel(x, y, tone=(1 if x < 24 else -1), seed=619)
-            B2.put(px_pg, 48, 48, x, y, c)
+            B2.put(px_pg, 48, 64, x, y, c)
         for y in range(e, 22):
             c = (GY[25] if x < 24 else GY[24]) if y == e else ((PL[12] if x < 24 else PL[10]) if y == e + 1 else ((PL[4] if x < 24 else GY[12]) if y == e + 2 else B2.ashlar_wall_pixel(x, y, shade=(1 if x < 24 else 0), seed=619)))
-            B2.put(px_pg, 48, 48, x, y, c)
+            B2.put(px_pg, 48, 64, x, y, c)
 
-    B2.hline(px_pg, 48, 48, 22, 25, 1, GD[1])
-    B2.rect(px_pg, 48, 48, 23, 0, 24, 2, GD[1])
-    B2._draw_heraldic_shield(px_pg, 48, 48, 23, 15)
+    B2.hline(px_pg, 48, 64, 22, 25, 1, GD[1])
+    B2.rect(px_pg, 48, 64, 23, 0, 24, 2, GD[1])
+    B2._draw_heraldic_shield(px_pg, 48, 64, 23, 14)
 
+    # Seamless Cloister Entablature (`y=22..24` — aligns 0px-step with `rs_piloti_paladin_walk_2w` `y=6..8`!)
     for x in range(48):
-        B2.put(px_pg, 48, 48, x, 22, GY[25] if x % 8 != 5 else GY[24])
-        B2.put(px_pg, 48, 48, x, 23, PL[10] if (x % 4) in (0, 1, 2) else GY[14])
-        B2.put(px_pg, 48, 48, x, 24, GY[12])
-    for y in range(25, 48):
+        B2.put(px_pg, 48, 64, x, 22, GY[25] if x % 8 != 5 else GY[24])
+        B2.put(px_pg, 48, 64, x, 23, PL[10] if (x % 4) in (0, 1, 2) else GY[14])
+        B2.put(px_pg, 48, 64, x, 24, GY[12])
+    for y in range(25, 64):
         for x in range(48):
-            if x <= 9 or x >= 38:
-                B2.put(px_pg, 48, 48, x, y, B2.ashlar_wall_pixel(x, y, shade=(1 if x <= 9 else -1), seed=619))
+            if x <= 9 or x >= 38 or y < 34:
+                B2.put(px_pg, 48, 64, x, y, B2.ashlar_wall_pixel(x, y, shade=(1 if x <= 14 else -1), seed=619))
 
-    B2._carve_vaulted_cloister_arch(px_pg, 48, 48, acx=23.5, y_top_wall=25, y_spring=31, rx_open=13.5, ry_open=5.8)
-    B2._paint_cloister_half_pier_left_edge(px_pg, 48, 48, y_spring=31)
-    B2._paint_cloister_half_pier_right_edge(px_pg, 48, 48, y_spring=31)
-    B2._paint_cloister_pier_full(px_pg, 48, 48, x_shaft0=5, y_spring=31)
-    B2._paint_cloister_pier_full(px_pg, 48, 48, x_shaft0=37, y_spring=31)
+    # Soaring High-Vaulted Gatehouse Arch (`ys=34`, `ry_o=9.2` -> clear crown at `y=26..27` => `37..38px` clear vault headroom!)
+    _carve_tall_vault_arch(px_pg, 48, 64, acx=23.5, y_top=25, ys=34, rx_o=13.5, ry_o=8.8)
+    _paint_tall_half_pier_left(px_pg, 48, 64, ys=34)
+    _paint_tall_half_pier_right(px_pg, 48, 64, ys=34)
+    _paint_tall_pier_full(px_pg, 48, 64, x0_s=5, ys=34)
+    _paint_tall_pier_full(px_pg, 48, 64, x0_s=37, ys=34)
+    B2.rect(px_pg, 48, 64, 23, 25, 24, 27, GD[1])
 
-    B2.rect(px_pg, 48, 48, 37, 25, 44, 30, TC[12])
-    B2.rect(px_pg, 48, 48, 38, 26, 43, 29, BL[5])
-    B2.vline(px_pg, 48, 48, 40, 26, 29, GD[1])
-    B2.hline(px_pg, 48, 48, 39, 42, 27, GD[1])
+    # Brass Paladin Shield Signboard Plaque on Right Gate Pier (`dx=2, dy=1` -> `x=37..44, y=26..32`)
+    B2.rect(px_pg, 48, 64, 37, 26, 44, 32, TC[12])
+    B2.rect(px_pg, 48, 64, 38, 27, 43, 31, BL[5])
+    B2.vline(px_pg, 48, 64, 40, 27, 31, GD[1])
+    B2.hline(px_pg, 48, 64, 39, 42, 29, GD[1])
 
-    for y in range(32, 48):
+    # Tall Folded Gilded Wrought-Iron Gates (`x=11..13` & `x=34..36`, `y=35..63`) leaving `20px..26px` wide x `37px` tall clear central path!
+    for y in range(35, 64):
         for gx0, gx1 in ((11, 13), (34, 36)):
             for x in range(gx0, gx1 + 1):
-                if y == 47:
-                    B2.put(px_pg, 48, 48, x, y, GY[2])
-                elif y == 46:
-                    B2.put(px_pg, 48, 48, x, y, GY[5])
-                elif x in (gx0, gx1) or y in (33, 39, 45):
-                    B2.put(px_pg, 48, 48, x, y, GD[1] if y == 32 else (GD[0] if y == 33 else GY[8]))
+                if y == 63:
+                    B2.put(px_pg, 48, 64, x, y, GY[2])
+                elif y == 62:
+                    B2.put(px_pg, 48, 64, x, y, GY[5])
+                elif x in (gx0, gx1) or y in (36, 44, 52, 60):
+                    B2.put(px_pg, 48, 64, x, y, GD[1] if y == 35 else (GD[0] if y == 36 else GY[8]))
     for x in range(21, 27):
-        B2.put(px_pg, 48, 48, x, 46, GD[1] if x in (23, 24) else GY[16])
-        B2.put(px_pg, 48, 48, x, 47, GY[4])
+        B2.put(px_pg, 48, 64, x, 62, GD[1] if x in (23, 24) else GY[16])
+        B2.put(px_pg, 48, 64, x, 63, GY[4])
 
     out.append((
         {
             "id": "rs_portal_paladin_gate_3w",
-            "name": "성기사단 축성 수도원 남측 회랑 문장 아치정문 3w",
+            "name": "성기사단 축성 수도원 남측 고천장 문장 대아치정문 3x4",
             "role": "portal",
             "w": 3,
-            "h": 3,
+            "h": 4,
             "grounded": True,
         },
         im_pg,
@@ -2113,27 +2203,28 @@ def build_b4_compound_specs() -> list[dict[str, Any]]:
     ]
 
     # -----------------------------------------------------------------------
-    # 15. bd-bgen-adventurer-grand-guildhall (skybridge_twin, XL 15x11)
-    #     - 0px inner-wall inset slivers (`tc_wall_stone1f_mB` at `(5, 8)`!)
-    #     - Full-height `4x4` grounded stone-pier `rs_skybridge_guild_arch` (`x=6..9, y=6..9`)
-    #       landing flush with West Guildhall (`y=9`) & interlocking with East Wing (`y=9..10`)!
+    # 15. bd-bgen-adventurer-grand-guildhall (skybridge_twin, XL 15x12)
+    #     - Elevated `4x6` `rs_skybridge_guild_arch` (`x=6..9, y=5..10`) giving a
+    #       SOARING `44x52px` (`3.25` tiles tall!) vaulted carriage & adventurer breezeway!
+    #     - `4x4` `rs_portal_guild_crest` (`x=1..4, y=7..10`) with `34px`-tall double doors!
+    #     - `4x3` `rs_arcade_quest_board` (`x=10..13, y=9..11`) with `39px` loggia headroom!
     # -----------------------------------------------------------------------
     c15_stamps: list[dict[str, Any]] = [
-        # West 3-Storey Tudor-Stone Main Guildhall (`x=0..5, y=0..9`, inner right edge 100% 0-inset `*_m*`!)
+        # West 3-Storey Tudor-Stone Main Guildhall (`x=0..5, y=0..10`, inner right edge 100% 0-inset `*_m*`!)
         {"part": "tc_addon_chimney_pair", "x": 1, "y": 0},
         {"macro": "ridge_span", "x": 0, "y": 1, "w": 6, "left": "tc_roof_hip_l", "mids": r_mids, "right": "tc_roof_hip_r"},
-        {"macro": "wall_span", "x": 0, "y": 4, "w": 6, "left": "tc_wall_timber2f_l", "mids": t_mids, "right": "tc_wall_timber2f_r"},
+        {"macro": "wall_span", "x": 0, "y": 4, "w": 6, "left": "tc_wall_timber2f_l", "mids": t_mids, "right": "tc_wall_timber2f_mB"},
         {"part": "tc_win_flowerbox", "x": 1, "y": 4},
         {"part": "tc_win_flowerbox", "x": 3, "y": 4},
         {"macro": "band_span", "x": 0, "y": 6, "w": 6, "left": "tc_band_oak_l", "mids": ["tc_band_oak_m"], "right": "tc_band_oak_m"},
         {"macro": "wall_span", "x": 0, "y": 7, "w": 6, "left": "tc_wall_timber2f_l", "mids": t_mids, "right": "tc_wall_timber2f_mB"},
-        {"macro": "wall_span", "x": 0, "y": 8, "w": 6, "left": "tc_wall_stone1f_l", "mids": s_mids, "right": "tc_wall_stone1f_mB"},
+        {"macro": "wall_span", "x": 0, "y": 9, "w": 6, "left": "tc_wall_stone1f_l", "mids": s_mids, "right": "tc_wall_stone1f_mB"},
         {"part": "rs_portal_guild_crest", "x": 1, "y": 7},
 
-        # Central Full-Height `4x4` Covered 2F Guild Skybridge & Grounded Stone Arch Piers (`x=6..9, y=6..9`)!
-        {"part": "rs_skybridge_guild_arch", "x": 6, "y": 6},
+        # Central Elevated `4x6` Covered Guild Skybridge & High-Vaulted Stone Archway (`x=6..9, y=5..10`)!
+        {"part": "rs_skybridge_guild_arch", "x": 6, "y": 5},
 
-        # East 2-Storey Quest-Board & Cartography Wing stepped 1 tile south (`x=10..14, y=2..10`)
+        # East 2-Storey High-Ceilinged Quest-Board & Cartography Wing (`x=10..14, y=2..11`)
         {"part": "tc_addon_chimney_pair", "x": 12, "y": 2},
         {"macro": "ridge_span", "x": 10, "y": 3, "w": 5, "left": "tc_roof_hip_l", "mids": ["tc_roof_hip_mB"], "right": "tc_roof_hip_r"},
         {"macro": "wall_span", "x": 10, "y": 6, "w": 5, "left": "tc_wall_timber2f_mA", "mids": t_mids, "right": "tc_wall_timber2f_r"},
@@ -2141,14 +2232,15 @@ def build_b4_compound_specs() -> list[dict[str, Any]]:
         {"part": "tc_win_amber_lit", "x": 13, "y": 6},
         {"macro": "band_span", "x": 10, "y": 8, "w": 5, "left": "tc_band_oak_m", "mids": ["tc_band_oak_m"], "right": "tc_band_oak_r"},
         {"macro": "wall_span", "x": 10, "y": 9, "w": 5, "left": "tc_wall_stone1f_mA", "mids": s_mids, "right": "tc_wall_stone1f_r"},
+        {"macro": "wall_span", "x": 10, "y": 10, "w": 5, "left": "tc_wall_stone1f_mA", "mids": s_mids, "right": "tc_wall_stone1f_r"},
         {"part": "rs_arcade_quest_board", "x": 10, "y": 9},
-        {"part": "tc_win_amber_lit", "x": 14, "y": 9},
+        {"part": "tc_win_amber_lit", "x": 14, "y": 10},
     ]
 
     # -----------------------------------------------------------------------
-    # 16. bd-bgen-royal-paladin-cloister (cloister_quad, XL 15x12)
-    #     - Semicircular Marble Sanctuary Step (`rs_step_paladin_font_3w` at `(6, 7)`)
-    #       connecting North Holy-Water Font Shrine smoothly into the open courtyard!
+    # 16. bd-bgen-royal-paladin-cloister (cloister_quad, XL 15x13)
+    #     - South High-Vaulted Cloister Colonnade (`2x3` `rs_piloti_paladin_walk_2w`, `37px` clear arch)
+    #       & Monumental Gatehouse (`3x4` `rs_portal_paladin_gate_3w`, `38px` clear vault headroom >> 24x32 Actor1)!
     # -----------------------------------------------------------------------
     c16_stamps: list[dict[str, Any]] = [
         *B2.ridge_stamps(0, 1, 15, plain_xs={2, 3, 5, 6, 7, 8, 9, 11, 12}),
@@ -2160,26 +2252,28 @@ def build_b4_compound_specs() -> list[dict[str, Any]]:
         {"part": "rs_col_paladin_pier", "x": 4, "y": 4},
         {"part": "rs_col_paladin_pier", "x": 10, "y": 4},
 
-        # West (`x=0..3`) & East (`x=11..14`) Paladin Dormitory & Reliquary Wings (`y=2..11`)
+        # West (`x=0..3`) & East (`x=11..14`) Paladin Dormitory & Reliquary Wings (`y=2..12`)
         {"part": "sl_gable_valley_4w", "x": 0, "y": 2},
         {"part": "sl_gable_slope_4w", "x": 0, "y": 4},
         {"part": "sl_gable_slope_4w", "x": 0, "y": 5},
-        {"part": "rs_gable_paladin_wing_4w", "x": 0, "y": 6},
-        *B2.wall_stamps(0, 8, 4, pilaster_xs=set(), left_outer=True, right_outer=False),
-        *B2.plinth_stamps(0, 10, 4, left_outer=True, right_outer=False),
-        {"part": "rs_win_stained_lancet", "x": 1, "y": 8},
-        {"part": "sl_win_noble_shutter", "x": 1, "y": 10},
+        {"part": "sl_gable_slope_4w", "x": 0, "y": 6},
+        {"part": "rs_gable_paladin_wing_4w", "x": 0, "y": 7},
+        *B2.wall_stamps(0, 9, 4, pilaster_xs=set(), left_outer=True, right_outer=False),
+        *B2.plinth_stamps(0, 11, 4, left_outer=True, right_outer=False),
+        {"part": "rs_win_stained_lancet", "x": 1, "y": 9},
+        {"part": "sl_win_noble_shutter", "x": 1, "y": 11},
 
         {"part": "sl_gable_valley_4w", "x": 11, "y": 2},
         {"part": "sl_gable_slope_4w", "x": 11, "y": 4},
         {"part": "sl_gable_slope_4w", "x": 11, "y": 5},
-        {"part": "rs_gable_paladin_wing_4w", "x": 11, "y": 6},
-        *B2.wall_stamps(11, 8, 4, pilaster_xs=set(), left_outer=False, right_outer=True),
-        *B2.plinth_stamps(11, 10, 4, left_outer=False, right_outer=True),
-        {"part": "rs_win_stained_lancet", "x": 11, "y": 8},
-        {"part": "sl_win_noble_shutter", "x": 11, "y": 10},
+        {"part": "sl_gable_slope_4w", "x": 11, "y": 6},
+        {"part": "rs_gable_paladin_wing_4w", "x": 11, "y": 7},
+        *B2.wall_stamps(11, 9, 4, pilaster_xs=set(), left_outer=False, right_outer=True),
+        *B2.plinth_stamps(11, 11, 4, left_outer=False, right_outer=True),
+        {"part": "rs_win_stained_lancet", "x": 11, "y": 9},
+        {"part": "sl_win_noble_shutter", "x": 11, "y": 11},
 
-        # South Vaulted Twin-Arch Cloister Colonnade & Centered Paladin Gatehouse (`x=4..10, y=9..11`)
+        # South High-Vaulted Cloister Colonnade (`y=9..12`) & Centered Paladin Gatehouse (`3x4` at `x=6, y=9`)
         *[{"part": "sl_band_cloister_eave", "x": cx_e, "y": 9} for cx_e in range(4, 11)],
         {"part": "rs_piloti_paladin_walk_2w", "x": 4, "y": 10},
         {"part": "rs_piloti_paladin_walk_2w", "x": 9, "y": 10},
@@ -2189,7 +2283,7 @@ def build_b4_compound_specs() -> list[dict[str, Any]]:
     c16_passable = (
         [[qx, 7] for qx in (4, 5, 7, 9, 10)]
         + [[qx, 8] for qx in range(4, 11)]
-        + [[7, 10]]
+        + [[7, 11]]
     )
 
     return [
@@ -2233,13 +2327,13 @@ def build_b4_compound_specs() -> list[dict[str, Any]]:
         },
         {
             "id": "bd-bgen-adventurer-grand-guildhall",
-            "name": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지",
+            "name": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지",
             "topology": "skybridge_twin",
             "tier": "xlarge",
             "w": 15,
-            "h": 11,
-            "door": {"dx": 2, "dy": 9, "w": 2, "h": 1},
-            "signSlot": {"dx": 4, "dy": 8, "w": 1, "h": 1},
+            "h": 12,
+            "door": {"dx": 2, "dy": 10, "w": 2, "h": 1},
+            "signSlot": {"dx": 4, "dy": 9, "w": 1, "h": 1},
             "labels": {
                 "ko": "모험가 대길드",
                 "en": "ADVENTURER GUILD",
@@ -2247,22 +2341,24 @@ def build_b4_compound_specs() -> list[dict[str, Any]]:
                 "zh": "冒险者大公会",
             },
             "passableCells": [
+                [7, 7], [8, 7],
                 [7, 8], [8, 8],
                 [7, 9], [8, 9],
-                [6, 10], [7, 10], [8, 10], [9, 10],
+                [7, 10], [8, 10],
+                [6, 11], [7, 11], [8, 11], [9, 11],
             ],
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "tags": ["beodeul", "guild", "adventurer", "skybridge", "quest-board", "tudor"],
             "stamps": c15_stamps,
         },
         {
             "id": "bd-bgen-royal-paladin-cloister",
-            "name": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원",
+            "name": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원",
             "topology": "cloister_quad",
             "tier": "xlarge",
             "w": 15,
-            "h": 12,
-            "door": {"dx": 7, "dy": 11, "w": 1, "h": 1},
+            "h": 13,
+            "door": {"dx": 7, "dy": 12, "w": 1, "h": 1},
             "signSlot": {"dx": 8, "dy": 10, "w": 1, "h": 1},
             "labels": {
                 "ko": "성기사단 수도원",
@@ -2271,7 +2367,7 @@ def build_b4_compound_specs() -> list[dict[str, Any]]:
                 "zh": "圣骑士团修道院",
             },
             "passableCells": c16_passable,
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "tags": ["beodeul", "royal", "paladin", "cloister", "courtyard", "sanctuary"],
             "stamps": c16_stamps,
         },
@@ -2318,13 +2414,13 @@ def render_b4_inworld_scene(
                         is_edging = True
 
             if 0 <= lx < comp.width and 0 <= ly < comp.height:
-                if comp.id == "bd-bgen-royal-paladin-cloister" and 4 <= lx <= 10 and 7 <= ly <= 11:
+                if comp.id == "bd-bgen-royal-paladin-cloister" and 4 <= lx <= 10 and 7 <= ly <= 12:
                     if lx == 7 or ly >= 10:
                         in_plaza = True
                         is_edging = (lx == 7 and ly in (7, 8))
-                elif comp.id == "bd-bgen-adventurer-grand-guildhall" and 6 <= lx <= 9 and ly >= 8:
+                elif comp.id == "bd-bgen-adventurer-grand-guildhall" and ((6 <= lx <= 9 and ly >= 7) or (0 <= lx <= 5 and ly >= 11)):
                     in_plaza = True
-                    is_edging = lx in (7, 8)
+                    is_edging = lx in (7, 8) or (lx in (2, 3) and ly == 11)
                 elif comp.id == "bd-bgen-archmage-arcane-spire" and 0 <= lx <= 8 and ly >= 10:
                     in_plaza = True
                     is_edging = lx in (5, 6)

@@ -169,28 +169,28 @@
     },
     {
       "id": "rs_skybridge_guild_arch",
-      "name": "모험가 대길드 2층 문장배너·전고석조교각 스카이브리지",
+      "name": "모험가 대길드 고층 문장배너·대아치 스카이브리지 4x6",
       "role": "skybridge",
       "w": 4,
-      "h": 4,
+      "h": 6,
       "grounded": true,
       "file": "rs_skybridge_guild_arch.png"
     },
     {
       "id": "rs_portal_guild_crest",
-      "name": "왕립 모험가 대길드 목골박공·교차검 문장 대문",
+      "name": "왕립 모험가 대길드 목골박공·교차검 대문 4x4",
       "role": "grand_portal",
       "w": 4,
-      "h": 3,
+      "h": 4,
       "grounded": true,
       "file": "rs_portal_guild_crest.png"
     },
     {
       "id": "rs_arcade_quest_board",
-      "name": "모험가 대길드 1층 의뢰 게시판·지도실 회랑",
+      "name": "모험가 대길드 고천장 의뢰 게시판·지도실 회랑 4x3",
       "role": "arcade_bay",
       "w": 4,
-      "h": 2,
+      "h": 3,
       "grounded": true,
       "file": "rs_arcade_quest_board.png"
     },
@@ -241,19 +241,19 @@
     },
     {
       "id": "rs_piloti_paladin_walk_2w",
-      "name": "성기사단 1층 개방 쌍아치 열주 회랑 2w",
+      "name": "성기사단 고천장 개방 대아치 열주 회랑 2x3",
       "role": "piloti_bay",
       "w": 2,
-      "h": 2,
+      "h": 3,
       "grounded": true,
       "file": "rs_piloti_paladin_walk_2w.png"
     },
     {
       "id": "rs_portal_paladin_gate_3w",
-      "name": "성기사단 축성 수도원 남측 회랑 문장 아치정문 3w",
+      "name": "성기사단 축성 수도원 남측 고천장 문장 대아치정문 3x4",
       "role": "portal",
       "w": 3,
-      "h": 3,
+      "h": 4,
       "grounded": true,
       "file": "rs_portal_paladin_gate_3w.png"
     }
@@ -1156,20 +1156,20 @@
     },
     {
       "id": "bd-bgen-adventurer-grand-guildhall",
-      "name": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지",
+      "name": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지",
       "topology": "skybridge_twin",
       "tier": "xlarge",
       "w": 15,
-      "h": 11,
+      "h": 12,
       "door": {
         "dx": 2,
-        "dy": 9,
+        "dy": 10,
         "w": 2,
         "h": 1
       },
       "signSlot": {
         "dx": 4,
-        "dy": 8,
+        "dy": 9,
         "w": 1,
         "h": 1
       },
@@ -1182,6 +1182,14 @@
       "passableCells": [
         [
           7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          7,
           8
         ],
         [
@@ -1195,25 +1203,33 @@
         [
           8,
           9
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          10
         ],
         [
           6,
-          10
+          11
         ],
         [
           7,
-          10
+          11
         ],
         [
           8,
-          10
+          11
         ],
         [
           9,
-          10
+          11
         ]
       ],
-      "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+      "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
       "tags": [
         "beodeul",
         "guild",
@@ -1250,7 +1266,7 @@
             "tc_wall_timber2f_mA",
             "tc_wall_timber2f_mB"
           ],
-          "right": "tc_wall_timber2f_r"
+          "right": "tc_wall_timber2f_mB"
         },
         {
           "part": "tc_win_flowerbox",
@@ -1288,7 +1304,7 @@
         {
           "macro": "wall_span",
           "x": 0,
-          "y": 8,
+          "y": 9,
           "w": 6,
           "left": "tc_wall_stone1f_l",
           "mids": [
@@ -1305,7 +1321,7 @@
         {
           "part": "rs_skybridge_guild_arch",
           "x": 6,
-          "y": 6
+          "y": 5
         },
         {
           "part": "tc_addon_chimney_pair",
@@ -1369,6 +1385,18 @@
           "right": "tc_wall_stone1f_r"
         },
         {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 10,
+          "w": 5,
+          "left": "tc_wall_stone1f_mA",
+          "mids": [
+            "tc_wall_stone1f_mA",
+            "tc_wall_stone1f_mB"
+          ],
+          "right": "tc_wall_stone1f_r"
+        },
+        {
           "part": "rs_arcade_quest_board",
           "x": 10,
           "y": 9
@@ -1376,20 +1404,20 @@
         {
           "part": "tc_win_amber_lit",
           "x": 14,
-          "y": 9
+          "y": 10
         }
       ]
     },
     {
       "id": "bd-bgen-royal-paladin-cloister",
-      "name": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원",
+      "name": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원",
       "topology": "cloister_quad",
       "tier": "xlarge",
       "w": 15,
-      "h": 12,
+      "h": 13,
       "door": {
         "dx": 7,
-        "dy": 11,
+        "dy": 12,
         "w": 1,
         "h": 1
       },
@@ -1456,10 +1484,10 @@
         ],
         [
           7,
-          10
+          11
         ]
       ],
-      "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+      "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
       "tags": [
         "beodeul",
         "royal",
@@ -1685,59 +1713,64 @@
           "y": 5
         },
         {
-          "part": "rs_gable_paladin_wing_4w",
+          "part": "sl_gable_slope_4w",
           "x": 0,
           "y": 6
         },
         {
+          "part": "rs_gable_paladin_wing_4w",
+          "x": 0,
+          "y": 7
+        },
+        {
           "part": "sl_wall_ashlar_l",
           "x": 0,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_ashlar_mA",
           "x": 1,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_ashlar_mA",
           "x": 2,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_ashlar_mA",
           "x": 3,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_plinth_l",
           "x": 0,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 1,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 2,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 3,
-          "y": 10
+          "y": 11
         },
         {
           "part": "rs_win_stained_lancet",
           "x": 1,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_win_noble_shutter",
           "x": 1,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_gable_valley_4w",
@@ -1755,59 +1788,64 @@
           "y": 5
         },
         {
-          "part": "rs_gable_paladin_wing_4w",
+          "part": "sl_gable_slope_4w",
           "x": 11,
           "y": 6
         },
         {
+          "part": "rs_gable_paladin_wing_4w",
+          "x": 11,
+          "y": 7
+        },
+        {
           "part": "sl_wall_ashlar_mA",
           "x": 11,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_ashlar_mA",
           "x": 12,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_ashlar_mA",
           "x": 13,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_ashlar_r",
           "x": 14,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 11,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 12,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 13,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_wall_plinth_r",
           "x": 14,
-          "y": 10
+          "y": 11
         },
         {
           "part": "rs_win_stained_lancet",
           "x": 11,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_win_noble_shutter",
           "x": 11,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_band_cloister_eave",

@@ -1,7 +1,7 @@
 {
   "schema": "oprn-store-pack/1",
   "title": "버들항(beodeul_city) 조립형 중·대형(L·XL) 16동 시공 건축 키트 v1",
-  "summary": "Modular 3/4 building kit (16 L/XL compounds, 1199 deduped tiles)",
+  "summary": "Modular 3/4 building kit (16 L/XL compounds, 1217 deduped tiles)",
   "description": "Generated with building-gen 0.1.0 (gemini-4-carbon (thought_level: medium)).",
   "tags": [
     "buildings",
@@ -19,14 +19,14 @@
         "id": "tex_beodeul-city-bgen-v1",
         "name": "beodeul-city-bgen-v1.png",
         "kind": "tileset",
-        "blob": "5a9fc3d4fb14d59ca7580367d7ce32404dc8e9d0a18a044b7953d3446dafcd26",
+        "blob": "91d3d799ae40481619dd9fb2260dceb6434a95532a73804ee29038b403b7f557",
         "mime": "image/png",
         "meta": {
           "width": 256,
-          "height": 1200,
+          "height": 1232,
           "tileSize": 16,
           "tilesPerRow": 16,
-          "frameCount": 1199
+          "frameCount": 1217
         },
         "generation": {
           "method": "generative-model",
@@ -46,7 +46,7 @@
         "kind": "custom",
         "tileSize": 16,
         "tilesPerRow": 16,
-        "count": 1199,
+        "count": 1217,
         "passability": [
           {
             "up": false,
@@ -4861,30 +4861,6 @@
             "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
             "up": true,
             "down": true,
             "left": true,
@@ -4981,76 +4957,10 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": true,
@@ -5095,28 +5005,16 @@
             "right": false
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
-          },
-          {
-            "up": false,
-            "down": false,
-            "left": false,
-            "right": false
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -5305,10 +5203,106 @@
             "right": false
           },
           {
-            "up": true,
-            "down": true,
-            "left": true,
-            "right": true
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
           },
           {
             "up": false,
@@ -5323,10 +5317,124 @@
             "right": true
           },
           {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
             "up": false,
             "down": false,
             "left": false,
             "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": false,
+            "down": false,
+            "left": false,
+            "right": false
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
+          },
+          {
+            "up": true,
+            "down": true,
+            "left": true,
+            "right": true
           },
           {
             "up": false,
@@ -8046,10 +8154,6 @@
           "upper",
           "upper",
           "upper",
-          "lower",
-          "lower",
-          "lower",
-          "lower",
           "upper",
           "upper",
           "upper",
@@ -8068,6 +8172,24 @@
           "lower",
           "upper",
           "upper",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "lower",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "lower",
@@ -8107,6 +8229,9 @@
           "lower",
           "lower",
           "lower",
+          "upper",
+          "upper",
+          "upper",
           "lower",
           "lower",
           "upper",
@@ -8114,6 +8239,7 @@
           "upper",
           "lower",
           "lower",
+          "upper",
           "upper",
           "upper",
           "upper",
@@ -8445,6 +8571,24 @@
           "upper"
         ],
         "terrain": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
           0,
           0,
           0,
@@ -28381,8 +28525,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (7,7)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (7,6)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "overhead",
             "defaultLayer": "upper",
@@ -28405,8 +28549,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (8,7)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (8,6)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "overhead",
             "defaultLayer": "upper",
@@ -28429,8 +28573,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (9,7)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (9,6)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "overhead",
             "defaultLayer": "upper",
@@ -28453,8 +28597,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (10,7)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (10,6)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "overhead",
             "defaultLayer": "upper",
@@ -28477,104 +28621,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (2,8)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "lower",
-            "tags": [
-              "building-gen",
-              "modular-compound",
-              "topology:skybridge_twin",
-              "tier:xlarge",
-              "xlarge",
-              "building",
-              "landmark",
-              "beodeul",
-              "guild",
-              "adventurer",
-              "skybridge",
-              "quest-board",
-              "tudor"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (3,8)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "lower",
-            "tags": [
-              "building-gen",
-              "modular-compound",
-              "topology:skybridge_twin",
-              "tier:xlarge",
-              "xlarge",
-              "building",
-              "landmark",
-              "beodeul",
-              "guild",
-              "adventurer",
-              "skybridge",
-              "quest-board",
-              "tudor"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (4,8)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "lower",
-            "tags": [
-              "building-gen",
-              "modular-compound",
-              "topology:skybridge_twin",
-              "tier:xlarge",
-              "xlarge",
-              "building",
-              "landmark",
-              "beodeul",
-              "guild",
-              "adventurer",
-              "skybridge",
-              "quest-board",
-              "tudor"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (5,8)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "lower",
-            "tags": [
-              "building-gen",
-              "modular-compound",
-              "topology:skybridge_twin",
-              "tier:xlarge",
-              "xlarge",
-              "building",
-              "landmark",
-              "beodeul",
-              "guild",
-              "adventurer",
-              "skybridge",
-              "quest-board",
-              "tudor"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (7,8)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (7,7)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "overhead",
             "defaultLayer": "upper",
@@ -28597,8 +28645,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (8,8)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (8,7)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "overhead",
             "defaultLayer": "upper",
@@ -28621,8 +28669,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (9,8)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (9,7)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "overhead",
             "defaultLayer": "upper",
@@ -28645,8 +28693,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (10,8)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (10,7)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "overhead",
             "defaultLayer": "upper",
@@ -28669,8 +28717,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (2,9)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (2,8)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -28693,8 +28741,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (3,9)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (3,8)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -28717,8 +28765,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (4,9)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (4,8)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -28741,8 +28789,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (5,9)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (5,8)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -28765,8 +28813,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (7,9)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (7,8)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "overhead",
             "defaultLayer": "upper",
@@ -28789,8 +28837,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (8,9)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (8,8)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "overhead",
             "defaultLayer": "upper",
@@ -28813,8 +28861,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (9,9)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (9,8)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "overhead",
             "defaultLayer": "upper",
@@ -28837,8 +28885,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (10,9)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (10,8)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "overhead",
             "defaultLayer": "upper",
@@ -28861,8 +28909,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (2,10)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (2,9)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -28885,8 +28933,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (3,10)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (3,9)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -28909,8 +28957,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (4,10)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (4,9)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -28933,8 +28981,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (5,10)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (5,9)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -28957,8 +29005,440 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (7,10)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (7,9)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:skybridge_twin",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "guild",
+              "adventurer",
+              "skybridge",
+              "quest-board",
+              "tudor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (8,9)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:skybridge_twin",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "guild",
+              "adventurer",
+              "skybridge",
+              "quest-board",
+              "tudor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (9,9)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:skybridge_twin",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "guild",
+              "adventurer",
+              "skybridge",
+              "quest-board",
+              "tudor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (10,9)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:skybridge_twin",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "guild",
+              "adventurer",
+              "skybridge",
+              "quest-board",
+              "tudor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (2,10)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:skybridge_twin",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "guild",
+              "adventurer",
+              "skybridge",
+              "quest-board",
+              "tudor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (3,10)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:skybridge_twin",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "guild",
+              "adventurer",
+              "skybridge",
+              "quest-board",
+              "tudor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (4,10)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:skybridge_twin",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "guild",
+              "adventurer",
+              "skybridge",
+              "quest-board",
+              "tudor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (5,10)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:skybridge_twin",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "guild",
+              "adventurer",
+              "skybridge",
+              "quest-board",
+              "tudor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (7,10)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:skybridge_twin",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "guild",
+              "adventurer",
+              "skybridge",
+              "quest-board",
+              "tudor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (10,10)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "role": "building",
+            "passage": "overhead",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:skybridge_twin",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "guild",
+              "adventurer",
+              "skybridge",
+              "quest-board",
+              "tudor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (11,10)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:skybridge_twin",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "guild",
+              "adventurer",
+              "skybridge",
+              "quest-board",
+              "tudor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (12,10)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:skybridge_twin",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "guild",
+              "adventurer",
+              "skybridge",
+              "quest-board",
+              "tudor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (13,10)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:skybridge_twin",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "guild",
+              "adventurer",
+              "skybridge",
+              "quest-board",
+              "tudor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (14,10)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:skybridge_twin",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "guild",
+              "adventurer",
+              "skybridge",
+              "quest-board",
+              "tudor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (2,11)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:skybridge_twin",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "guild",
+              "adventurer",
+              "skybridge",
+              "quest-board",
+              "tudor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (3,11)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:skybridge_twin",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "guild",
+              "adventurer",
+              "skybridge",
+              "quest-board",
+              "tudor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (4,11)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:skybridge_twin",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "guild",
+              "adventurer",
+              "skybridge",
+              "quest-board",
+              "tudor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (5,11)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:skybridge_twin",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "guild",
+              "adventurer",
+              "skybridge",
+              "quest-board",
+              "tudor"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (7,11)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "upper",
@@ -28981,8 +29461,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (10,10)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (10,11)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "upper",
@@ -29005,8 +29485,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (11,10)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (11,11)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29029,8 +29509,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (12,10)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (12,11)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29053,8 +29533,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (13,10)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (13,11)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29077,8 +29557,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (14,10)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (14,11)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29101,8 +29581,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (15,10)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (15,11)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "upper",
@@ -29125,8 +29605,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (11,11)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (11,12)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29149,8 +29629,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (12,11)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (12,12)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29173,8 +29653,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (13,11)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (13,12)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29197,8 +29677,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (14,11)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (14,12)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29221,8 +29701,8 @@
             "confidence": "high"
           },
           {
-            "label": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지 (15,11)",
-            "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+            "label": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지 (15,12)",
+            "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "upper",
@@ -29245,8 +29725,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (7,1)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (7,1)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "overhead",
             "defaultLayer": "upper",
@@ -29269,8 +29749,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (8,1)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (8,1)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "overhead",
             "defaultLayer": "upper",
@@ -29293,8 +29773,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (9,1)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (9,1)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "overhead",
             "defaultLayer": "upper",
@@ -29317,8 +29797,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (7,2)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (7,2)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "upper",
@@ -29341,8 +29821,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (8,2)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (8,2)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29365,8 +29845,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (9,2)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (9,2)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "upper",
@@ -29389,8 +29869,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (7,3)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (7,3)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29413,8 +29893,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (8,3)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (8,3)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29437,8 +29917,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (9,3)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (9,3)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29461,8 +29941,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (5,5)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (5,5)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29485,8 +29965,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (6,5)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (6,5)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29509,8 +29989,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (7,5)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (7,5)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29533,8 +30013,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (8,5)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (8,5)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29557,8 +30037,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (9,5)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (9,5)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29581,8 +30061,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (10,5)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (10,5)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29605,8 +30085,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (5,6)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (5,6)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29629,8 +30109,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (6,6)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (6,6)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29653,8 +30133,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (7,6)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (7,6)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29677,8 +30157,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (8,6)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (8,6)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29701,8 +30181,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (9,6)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (9,6)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29725,8 +30205,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (10,6)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (10,6)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29749,8 +30229,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (2,7)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (5,7)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29773,8 +30253,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (3,7)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (6,7)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29797,8 +30277,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (5,7)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (7,7)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29821,8 +30301,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (6,7)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (8,7)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29845,8 +30325,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (7,7)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (9,7)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29869,8 +30349,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (8,7)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (10,7)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29893,8 +30373,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (9,7)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (2,8)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29917,8 +30397,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (10,7)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (3,8)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -29941,56 +30421,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (2,8)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "lower",
-            "tags": [
-              "building-gen",
-              "modular-compound",
-              "topology:cloister_quad",
-              "tier:xlarge",
-              "xlarge",
-              "building",
-              "landmark",
-              "beodeul",
-              "royal",
-              "paladin",
-              "cloister",
-              "courtyard",
-              "sanctuary"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (3,8)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "lower",
-            "tags": [
-              "building-gen",
-              "modular-compound",
-              "topology:cloister_quad",
-              "tier:xlarge",
-              "xlarge",
-              "building",
-              "landmark",
-              "beodeul",
-              "royal",
-              "paladin",
-              "cloister",
-              "courtyard",
-              "sanctuary"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (7,8)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (7,8)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "overhead",
             "defaultLayer": "upper",
@@ -30013,8 +30445,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (8,8)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (8,8)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "overhead",
             "defaultLayer": "upper",
@@ -30037,8 +30469,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (9,8)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (9,8)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "overhead",
             "defaultLayer": "upper",
@@ -30061,8 +30493,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (2,10)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (2,9)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -30085,8 +30517,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (3,10)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (3,9)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "lower",
@@ -30109,8 +30541,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (7,10)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (7,10)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "upper",
@@ -30133,8 +30565,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (8,10)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (8,10)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "upper",
@@ -30157,8 +30589,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (9,10)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (9,10)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "upper",
@@ -30181,8 +30613,56 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (5,11)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (2,11)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "royal",
+              "paladin",
+              "cloister",
+              "courtyard",
+              "sanctuary"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (3,11)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "lower",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "royal",
+              "paladin",
+              "cloister",
+              "courtyard",
+              "sanctuary"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (5,11)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "upper",
@@ -30205,8 +30685,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (6,11)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (6,11)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "upper",
@@ -30229,8 +30709,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (7,11)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (7,11)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "upper",
@@ -30253,8 +30733,152 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (8,11)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (8,11)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "royal",
+              "paladin",
+              "cloister",
+              "courtyard",
+              "sanctuary"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (9,11)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "royal",
+              "paladin",
+              "cloister",
+              "courtyard",
+              "sanctuary"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (5,12)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "royal",
+              "paladin",
+              "cloister",
+              "courtyard",
+              "sanctuary"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (6,12)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "royal",
+              "paladin",
+              "cloister",
+              "courtyard",
+              "sanctuary"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (7,12)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "royal",
+              "paladin",
+              "cloister",
+              "courtyard",
+              "sanctuary"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (9,12)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-compound",
+              "topology:cloister_quad",
+              "tier:xlarge",
+              "xlarge",
+              "building",
+              "landmark",
+              "beodeul",
+              "royal",
+              "paladin",
+              "cloister",
+              "courtyard",
+              "sanctuary"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (5,13)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "overhead",
             "defaultLayer": "upper",
@@ -30277,32 +30901,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (9,11)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "upper",
-            "tags": [
-              "building-gen",
-              "modular-compound",
-              "topology:cloister_quad",
-              "tier:xlarge",
-              "xlarge",
-              "building",
-              "landmark",
-              "beodeul",
-              "royal",
-              "paladin",
-              "cloister",
-              "courtyard",
-              "sanctuary"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (5,12)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (6,13)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "overhead",
             "defaultLayer": "upper",
@@ -30325,8 +30925,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (6,12)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (7,13)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "upper",
@@ -30349,8 +30949,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (7,12)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (8,13)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "upper",
@@ -30373,32 +30973,8 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (8,12)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "upper",
-            "tags": [
-              "building-gen",
-              "modular-compound",
-              "topology:cloister_quad",
-              "tier:xlarge",
-              "xlarge",
-              "building",
-              "landmark",
-              "beodeul",
-              "royal",
-              "paladin",
-              "cloister",
-              "courtyard",
-              "sanctuary"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원 (9,12)",
-            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+            "label": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원 (9,13)",
+            "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
             "role": "building",
             "passage": "blocked",
             "defaultLayer": "upper",
@@ -34789,7 +35365,7 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 1층 개방 쌍아치 열주 회랑 2w (1,2)",
+            "label": "성기사단 고천장 개방 대아치 열주 회랑 2x3 (1,3)",
             "description": "Modular part rs_piloti_paladin_walk_2w (piloti_bay)",
             "role": "building",
             "passage": "blocked",
@@ -34803,7 +35379,21 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 남측 회랑 문장 아치정문 3w (1,1)",
+            "label": "성기사단 고천장 개방 대아치 열주 회랑 2x3 (2,3)",
+            "description": "Modular part rs_piloti_paladin_walk_2w (piloti_bay)",
+            "role": "building",
+            "passage": "blocked",
+            "defaultLayer": "upper",
+            "tags": [
+              "building-gen",
+              "modular-part",
+              "part-role:piloti_bay"
+            ],
+            "source": "authored",
+            "confidence": "high"
+          },
+          {
+            "label": "성기사단 축성 수도원 남측 고천장 문장 대아치정문 3x4 (1,1)",
             "description": "Modular part rs_portal_paladin_gate_3w (portal)",
             "role": "building",
             "passage": "blocked",
@@ -34817,21 +35407,7 @@
             "confidence": "high"
           },
           {
-            "label": "성기사단 축성 수도원 남측 회랑 문장 아치정문 3w (3,1)",
-            "description": "Modular part rs_portal_paladin_gate_3w (portal)",
-            "role": "building",
-            "passage": "blocked",
-            "defaultLayer": "upper",
-            "tags": [
-              "building-gen",
-              "modular-part",
-              "part-role:portal"
-            ],
-            "source": "authored",
-            "confidence": "high"
-          },
-          {
-            "label": "성기사단 축성 수도원 남측 회랑 문장 아치정문 3w (2,2)",
+            "label": "성기사단 축성 수도원 남측 고천장 문장 대아치정문 3x4 (3,1)",
             "description": "Modular part rs_portal_paladin_gate_3w (portal)",
             "role": "building",
             "passage": "blocked",
@@ -41771,9 +42347,9 @@
           {
             "id": "bd-bgen-adventurer-grand-guildhall",
             "kind": "section",
-            "name": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지",
+            "name": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지",
             "width": 15,
-            "height": 11,
+            "height": 12,
             "tileSize": 16,
             "rows": [
               {
@@ -41927,7 +42503,7 @@
                   23,
                   22,
                   23,
-                  -1,
+                  40,
                   -1,
                   -1,
                   -1,
@@ -41944,7 +42520,7 @@
                   -1,
                   -1,
                   -1,
-                  26,
+                  -1,
                   -1,
                   -1,
                   -1,
@@ -41963,7 +42539,7 @@
                   30,
                   29,
                   30,
-                  -1,
+                  50,
                   -1,
                   -1,
                   -1,
@@ -41980,11 +42556,11 @@
                   -1,
                   -1,
                   -1,
-                  33,
                   -1,
-                  -1,
-                  -1,
-                  -1,
+                  798,
+                  799,
+                  800,
+                  801,
                   -1,
                   -1,
                   -1,
@@ -42017,10 +42593,10 @@
                   -1,
                   -1,
                   -1,
-                  798,
-                  799,
-                  800,
-                  801,
+                  802,
+                  803,
+                  804,
+                  805,
                   -1,
                   -1,
                   -1,
@@ -42031,10 +42607,10 @@
               {
                 "tiles": [
                   -1,
-                  802,
-                  803,
-                  804,
-                  805,
+                  806,
+                  807,
+                  808,
+                  809,
                   40,
                   -1,
                   -1,
@@ -42053,10 +42629,10 @@
                   -1,
                   -1,
                   -1,
-                  806,
-                  807,
-                  808,
-                  809,
+                  810,
+                  811,
+                  812,
+                  813,
                   -1,
                   -1,
                   -1,
@@ -42067,11 +42643,11 @@
               {
                 "tiles": [
                   -1,
-                  810,
-                  811,
-                  812,
-                  813,
-                  123,
+                  814,
+                  815,
+                  816,
+                  817,
+                  50,
                   -1,
                   -1,
                   -1,
@@ -42083,16 +42659,16 @@
                   -1
                 ],
                 "upperTiles": [
-                  56,
+                  28,
                   -1,
                   -1,
                   -1,
                   -1,
                   -1,
-                  814,
-                  815,
-                  816,
-                  817,
+                  818,
+                  819,
+                  820,
+                  821,
                   -1,
                   -1,
                   -1,
@@ -42103,19 +42679,55 @@
               {
                 "tiles": [
                   -1,
-                  818,
-                  819,
-                  820,
-                  821,
+                  822,
+                  823,
+                  824,
+                  825,
+                  123,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  828,
+                  829,
+                  830,
+                  831,
+                  -1
+                ],
+                "upperTiles": [
+                  56,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  826,
+                  -1,
+                  -1,
+                  827,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  63
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  832,
+                  833,
+                  834,
+                  835,
                   130,
                   -1,
                   -1,
                   -1,
                   -1,
-                  824,
-                  825,
-                  826,
-                  827,
+                  838,
+                  839,
+                  840,
+                  841,
                   -1
                 ],
                 "upperTiles": [
@@ -42125,15 +42737,15 @@
                   -1,
                   -1,
                   -1,
-                  822,
+                  836,
                   -1,
                   -1,
-                  823,
+                  837,
                   -1,
                   -1,
                   -1,
                   -1,
-                  828
+                  842
                 ]
               },
               {
@@ -42148,10 +42760,10 @@
                   -1,
                   -1,
                   -1,
-                  829,
-                  830,
-                  831,
-                  832,
+                  843,
+                  844,
+                  845,
+                  846,
                   -1
                 ],
                 "upperTiles": [
@@ -42169,7 +42781,7 @@
                   -1,
                   -1,
                   -1,
-                  833
+                  847
                 ]
               }
             ],
@@ -42178,7 +42790,7 @@
                 "id": "door",
                 "kind": "entrance",
                 "dx": 2,
-                "dy": 9,
+                "dy": 10,
                 "w": 2,
                 "h": 1,
                 "note": "대형 정문 출입구"
@@ -42187,7 +42799,7 @@
                 "id": "sign",
                 "kind": "sign",
                 "dx": 4,
-                "dy": 8,
+                "dy": 9,
                 "w": 1,
                 "h": 1,
                 "note": "다국어 간판 오버레이 슬롯 (기본 픽토그램 내장)"
@@ -42195,7 +42807,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "목골 박공 교차검 문장 대문이 선 서측 3층 모험가 본관과 동측 2층 의뢰 게시판·지도실 회랑을 전고 석조 아치 교각 2층 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
+              "description": "목골 박공 교차검 대문이 선 서측 3층 모험가 본관과 동측 고천장 의뢰 게시판·지도실 회랑을 3칸 높이 석조 대아치 스카이브리지로 잇는 왕립 모험가 대길드 본부.",
               "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
               "tags": [
                 "building-gen",
@@ -42220,16 +42832,16 @@
               "snap": "floor",
               "anchor": {
                 "dx": 2,
-                "dy": 10
+                "dy": 11
               },
               "access": [
                 {
                   "dx": 2,
-                  "dy": 10
+                  "dy": 11
                 },
                 {
                   "dx": 3,
-                  "dy": 10
+                  "dy": 11
                 }
               ]
             }
@@ -42237,9 +42849,9 @@
           {
             "id": "bd-bgen-royal-paladin-cloister",
             "kind": "section",
-            "name": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원",
+            "name": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원",
             "width": 15,
-            "height": 12,
+            "height": 13,
             "tileSize": 16,
             "rows": [
               {
@@ -42267,9 +42879,9 @@
                   -1,
                   -1,
                   -1,
-                  834,
-                  835,
-                  836,
+                  848,
+                  849,
+                  850,
                   -1,
                   -1,
                   -1,
@@ -42287,7 +42899,7 @@
                   -1,
                   -1,
                   -1,
-                  838,
+                  852,
                   -1,
                   -1,
                   -1,
@@ -42303,9 +42915,9 @@
                   185,
                   185,
                   185,
-                  837,
+                  851,
                   -1,
-                  839,
+                  853,
                   185,
                   185,
                   185,
@@ -42322,9 +42934,9 @@
                   309,
                   195,
                   195,
-                  840,
-                  841,
-                  842,
+                  854,
+                  855,
+                  856,
                   195,
                   195,
                   306,
@@ -42392,13 +43004,13 @@
                   215,
                   216,
                   324,
-                  843,
-                  844,
-                  845,
-                  846,
-                  847,
-                  848,
-                  843,
+                  857,
+                  858,
+                  859,
+                  860,
+                  861,
+                  862,
+                  857,
                   323,
                   215,
                   216,
@@ -42428,13 +43040,49 @@
                   215,
                   216,
                   324,
-                  849,
-                  850,
-                  851,
-                  852,
-                  853,
-                  854,
-                  849,
+                  863,
+                  864,
+                  865,
+                  866,
+                  867,
+                  868,
+                  863,
+                  323,
+                  215,
+                  216,
+                  324
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  323,
+                  215,
+                  216,
+                  324,
+                  869,
+                  870,
+                  871,
+                  872,
+                  873,
+                  874,
+                  869,
                   323,
                   215,
                   216,
@@ -42461,19 +43109,19 @@
               {
                 "tiles": [
                   224,
-                  855,
-                  856,
+                  875,
+                  876,
                   227,
-                  857,
-                  858,
-                  859,
-                  860,
-                  861,
-                  862,
-                  857,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1,
                   224,
-                  855,
-                  856,
+                  875,
+                  876,
                   227
                 ],
                 "upperTiles": [
@@ -42483,9 +43131,9 @@
                   -1,
                   -1,
                   -1,
-                  -1,
-                  -1,
-                  -1,
+                  877,
+                  878,
+                  879,
                   -1,
                   -1,
                   -1,
@@ -42497,8 +43145,8 @@
               {
                 "tiles": [
                   -1,
-                  863,
-                  864,
+                  880,
+                  881,
                   -1,
                   -1,
                   -1,
@@ -42508,8 +43156,8 @@
                   -1,
                   -1,
                   -1,
-                  863,
-                  864,
+                  880,
+                  881,
                   -1
                 ],
                 "upperTiles": [
@@ -42519,9 +43167,9 @@
                   238,
                   -1,
                   -1,
-                  865,
-                  866,
-                  867,
+                  -1,
+                  -1,
+                  -1,
                   -1,
                   -1,
                   232,
@@ -42553,13 +43201,13 @@
                   -1,
                   -1,
                   -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1,
+                  426,
+                  426,
+                  882,
+                  883,
+                  884,
+                  426,
+                  426,
                   -1,
                   -1,
                   -1,
@@ -42569,8 +43217,8 @@
               {
                 "tiles": [
                   -1,
-                  868,
-                  869,
+                  885,
+                  886,
                   389,
                   -1,
                   -1,
@@ -42579,8 +43227,8 @@
                   -1,
                   -1,
                   -1,
-                  868,
-                  869,
+                  885,
+                  886,
                   389,
                   -1
                 ],
@@ -42589,13 +43237,13 @@
                   -1,
                   -1,
                   -1,
-                  426,
-                  426,
-                  870,
-                  871,
-                  872,
-                  426,
-                  426,
+                  887,
+                  888,
+                  889,
+                  890,
+                  891,
+                  887,
+                  888,
                   -1,
                   -1,
                   -1,
@@ -42625,13 +43273,13 @@
                   -1,
                   -1,
                   -1,
-                  873,
-                  874,
-                  875,
-                  876,
-                  877,
-                  873,
-                  874,
+                  892,
+                  893,
+                  894,
+                  -1,
+                  895,
+                  892,
+                  893,
                   -1,
                   -1,
                   -1,
@@ -42661,13 +43309,13 @@
                   -1,
                   -1,
                   -1,
-                  878,
-                  879,
-                  880,
-                  881,
-                  882,
-                  878,
-                  879,
+                  896,
+                  897,
+                  898,
+                  899,
+                  900,
+                  896,
+                  897,
                   -1,
                   -1,
                   -1,
@@ -42680,7 +43328,7 @@
                 "id": "door",
                 "kind": "entrance",
                 "dx": 7,
-                "dy": 11,
+                "dy": 12,
                 "w": 1,
                 "h": 1,
                 "note": "대형 정문 출입구"
@@ -42697,7 +43345,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 쌍아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
+              "description": "황금검십자 종루 큐폴라와 백대리석 축성 성수대·반원형 성소 계단이 자리한 북측 본당, 동·서 성유물 익랑, 남측 고천장 대아치 열주 회랑과 문장 정문이 중앙 성수 정원을 ㅁ자로 감싸는 성기사단 수도원.",
               "placementRules": "조립형 복합 랜드마크 — 남향 대문 접근칸과 중정·통로를 길과 연결한다.",
               "tags": [
                 "building-gen",
@@ -42722,12 +43370,12 @@
               "snap": "floor",
               "anchor": {
                 "dx": 7,
-                "dy": 11
+                "dy": 12
               },
               "access": [
                 {
                   "dx": 7,
-                  "dy": 12
+                  "dy": 13
                 }
               ]
             }
@@ -42976,10 +43624,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  883,
-                  884,
-                  885,
-                  886
+                  901,
+                  902,
+                  903,
+                  904
                 ]
               },
               {
@@ -42990,10 +43638,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  887,
-                  888,
-                  889,
-                  890
+                  905,
+                  906,
+                  907,
+                  908
                 ]
               }
             ],
@@ -43616,8 +44264,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  891,
-                  892
+                  909,
+                  910
                 ]
               },
               {
@@ -43626,8 +44274,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  893,
-                  894
+                  911,
+                  912
                 ]
               }
             ],
@@ -43665,7 +44313,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  895
+                  913
                 ]
               },
               {
@@ -43673,7 +44321,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  896
+                  914
                 ]
               }
             ],
@@ -43787,11 +44435,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  897,
-                  898,
-                  899,
-                  900,
-                  901
+                  915,
+                  916,
+                  917,
+                  918,
+                  919
                 ]
               },
               {
@@ -43803,11 +44451,11 @@
                   -1
                 ],
                 "upperTiles": [
-                  902,
+                  920,
                   -1,
                   -1,
                   -1,
-                  903
+                  921
                 ]
               },
               {
@@ -44067,8 +44715,8 @@
                 ],
                 "upperTiles": [
                   51,
-                  904,
-                  905,
+                  922,
+                  923,
                   54
                 ]
               }
@@ -44110,10 +44758,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  906,
-                  907,
-                  908,
-                  909
+                  924,
+                  925,
+                  926,
+                  927
                 ]
               },
               {
@@ -44138,10 +44786,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  910,
-                  911,
-                  912,
-                  913
+                  928,
+                  929,
+                  930,
+                  931
                 ]
               }
             ],
@@ -44190,8 +44838,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  914,
-                  915
+                  932,
+                  933
                 ]
               }
             ],
@@ -44231,9 +44879,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  916,
-                  917,
-                  918
+                  934,
+                  935,
+                  936
                 ]
               },
               {
@@ -44243,9 +44891,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  919,
-                  920,
-                  921
+                  937,
+                  938,
+                  939
                 ]
               },
               {
@@ -44255,9 +44903,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  922,
-                  923,
-                  924
+                  940,
+                  941,
+                  942
                 ]
               }
             ],
@@ -44298,52 +44946,52 @@
                   -1
                 ],
                 "upperTiles": [
-                  925,
-                  926,
-                  927,
-                  928
+                  943,
+                  944,
+                  945,
+                  946
                 ]
               },
               {
                 "tiles": [
                   -1,
-                  930,
-                  931,
+                  948,
+                  949,
                   -1
                 ],
                 "upperTiles": [
-                  929,
+                  947,
                   -1,
                   -1,
-                  932
+                  950
                 ]
               },
               {
                 "tiles": [
                   -1,
-                  934,
-                  935,
+                  952,
+                  953,
                   -1
                 ],
                 "upperTiles": [
-                  933,
+                  951,
                   -1,
                   -1,
-                  936
+                  954
                 ]
               },
               {
                 "tiles": [
                   -1,
-                  938,
-                  939,
+                  956,
+                  957,
                   -1
                 ],
                 "upperTiles": [
-                  937,
+                  955,
                   -1,
                   -1,
-                  940
+                  958
                 ]
               }
             ],
@@ -44379,29 +45027,29 @@
               {
                 "tiles": [
                   -1,
-                  942,
-                  943,
+                  960,
+                  961,
                   -1
                 ],
                 "upperTiles": [
-                  941,
+                  959,
                   -1,
                   -1,
-                  944
+                  962
                 ]
               },
               {
                 "tiles": [
                   -1,
-                  946,
-                  947,
+                  964,
+                  965,
                   -1
                 ],
                 "upperTiles": [
-                  945,
+                  963,
                   -1,
                   -1,
-                  948
+                  966
                 ]
               },
               {
@@ -44412,10 +45060,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  949,
-                  950,
-                  951,
-                  952
+                  967,
+                  968,
+                  969,
+                  970
                 ]
               }
             ],
@@ -44786,10 +45434,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  953,
-                  954,
-                  955,
-                  956
+                  971,
+                  972,
+                  973,
+                  974
                 ]
               },
               {
@@ -44800,10 +45448,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  957,
-                  958,
-                  959,
-                  960
+                  975,
+                  976,
+                  977,
+                  978
                 ]
               }
             ],
@@ -45025,7 +45673,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  961
+                  979
                 ]
               },
               {
@@ -45033,7 +45681,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  962
+                  980
                 ]
               },
               {
@@ -45041,7 +45689,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  963
+                  981
                 ]
               },
               {
@@ -45049,7 +45697,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  964
+                  982
                 ]
               }
             ],
@@ -45378,8 +46026,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  965,
-                  966
+                  983,
+                  984
                 ]
               },
               {
@@ -45388,8 +46036,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  967,
-                  968
+                  985,
+                  986
                 ]
               }
             ],
@@ -45428,8 +46076,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  969,
-                  970
+                  987,
+                  988
                 ]
               },
               {
@@ -45438,8 +46086,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  971,
-                  972
+                  989,
+                  990
                 ]
               }
             ],
@@ -45564,10 +46212,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  973,
+                  991,
                   -1,
                   -1,
-                  974
+                  992
                 ]
               },
               {
@@ -45652,12 +46300,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  975,
-                  976,
-                  977,
-                  978,
-                  979,
-                  980
+                  993,
+                  994,
+                  995,
+                  996,
+                  997,
+                  998
                 ]
               },
               {
@@ -45708,8 +46356,8 @@
                 "upperTiles": [
                   413,
                   414,
-                  981,
-                  982,
+                  999,
+                  1000,
                   417,
                   418
                 ]
@@ -45766,10 +46414,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  983,
-                  984,
-                  983,
-                  984
+                  1001,
+                  1002,
+                  1001,
+                  1002
                 ]
               }
             ],
@@ -45808,8 +46456,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  985,
-                  986
+                  1003,
+                  1004
                 ]
               },
               {
@@ -45818,8 +46466,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  987,
-                  988
+                  1005,
+                  1006
                 ]
               },
               {
@@ -45865,8 +46513,8 @@
               {
                 "tiles": [
                   -1,
-                  989,
-                  990,
+                  1007,
+                  1008,
                   -1
                 ],
                 "upperTiles": [
@@ -45909,10 +46557,10 @@
               {
                 "tiles": [
                   279,
-                  991,
-                  992,
-                  993,
-                  994,
+                  1009,
+                  1010,
+                  1011,
+                  1012,
                   284
                 ],
                 "upperTiles": [
@@ -45927,10 +46575,10 @@
               {
                 "tiles": [
                   285,
-                  995,
-                  996,
-                  997,
-                  998,
+                  1013,
+                  1014,
+                  1015,
+                  1016,
                   291
                 ],
                 "upperTiles": [
@@ -46030,7 +46678,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  999,
+                  1017,
                   -1,
                   -1,
                   387
@@ -46044,7 +46692,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1000,
+                  1018,
                   -1,
                   -1,
                   388
@@ -46088,7 +46736,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  999,
+                  1017,
                   -1,
                   -1,
                   387
@@ -46102,7 +46750,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1000,
+                  1018,
                   -1,
                   -1,
                   388
@@ -46204,10 +46852,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  1001,
-                  1002,
-                  1003,
-                  1004
+                  1019,
+                  1020,
+                  1021,
+                  1022
                 ]
               },
               {
@@ -46218,10 +46866,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  1005,
-                  1006,
-                  1007,
-                  1008
+                  1023,
+                  1024,
+                  1025,
+                  1026
                 ]
               },
               {
@@ -46232,10 +46880,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  1009,
-                  1010,
-                  1011,
-                  1012
+                  1027,
+                  1028,
+                  1029,
+                  1030
                 ]
               }
             ],
@@ -46277,8 +46925,8 @@
                 ],
                 "upperTiles": [
                   -1,
-                  1013,
-                  1014,
+                  1031,
+                  1032,
                   -1
                 ]
               },
@@ -46304,10 +46952,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  1015,
+                  1033,
                   -1,
                   -1,
-                  1016
+                  1034
                 ]
               },
               {
@@ -46318,10 +46966,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  1017,
+                  1035,
                   -1,
                   -1,
-                  1018
+                  1036
                 ]
               }
             ],
@@ -46362,10 +47010,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  1019,
-                  1020,
-                  1021,
-                  1022
+                  1037,
+                  1038,
+                  1039,
+                  1040
                 ]
               },
               {
@@ -46390,7 +47038,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1023,
+                  1041,
                   -1,
                   -1,
                   379
@@ -46404,7 +47052,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1024,
+                  1042,
                   -1,
                   -1,
                   385
@@ -46448,10 +47096,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  1025,
-                  1026,
-                  1027,
-                  1028
+                  1043,
+                  1044,
+                  1045,
+                  1046
                 ]
               },
               {
@@ -46462,7 +47110,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1029,
+                  1047,
                   -1,
                   -1,
                   446
@@ -46476,7 +47124,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1030,
+                  1048,
                   -1,
                   -1,
                   450
@@ -46490,7 +47138,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1031,
+                  1049,
                   -1,
                   -1,
                   454
@@ -46534,7 +47182,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1032,
+                  1050,
                   -1,
                   -1,
                   470
@@ -46548,7 +47196,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1033,
+                  1051,
                   -1,
                   -1,
                   478
@@ -46592,7 +47240,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1034,
+                  1052,
                   -1,
                   -1,
                   462
@@ -46636,7 +47284,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1035,
+                  1053,
                   -1,
                   -1,
                   486
@@ -46650,7 +47298,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1036,
+                  1054,
                   -1,
                   -1,
                   494
@@ -46778,8 +47426,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  1037,
-                  1038
+                  1055,
+                  1056
                 ]
               },
               {
@@ -46788,8 +47436,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  1039,
-                  1040
+                  1057,
+                  1058
                 ]
               }
             ],
@@ -46838,8 +47486,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  1041,
-                  1042
+                  1059,
+                  1060
                 ]
               }
             ],
@@ -46990,10 +47638,10 @@
             "rows": [
               {
                 "tiles": [
-                  1043,
-                  1044,
-                  1045,
-                  1046
+                  1061,
+                  1062,
+                  1063,
+                  1064
                 ],
                 "upperTiles": [
                   -1,
@@ -47004,10 +47652,10 @@
               },
               {
                 "tiles": [
-                  1047,
+                  1065,
                   517,
                   518,
-                  1048
+                  1066
                 ],
                 "upperTiles": [
                   -1,
@@ -47048,7 +47696,7 @@
             "rows": [
               {
                 "tiles": [
-                  1049
+                  1067
                 ],
                 "upperTiles": [
                   -1
@@ -47056,7 +47704,7 @@
               },
               {
                 "tiles": [
-                  1050
+                  1068
                 ],
                 "upperTiles": [
                   -1
@@ -47094,7 +47742,7 @@
             "rows": [
               {
                 "tiles": [
-                  1051
+                  1069
                 ],
                 "upperTiles": [
                   -1
@@ -47102,7 +47750,7 @@
               },
               {
                 "tiles": [
-                  1052
+                  1070
                 ],
                 "upperTiles": [
                   -1
@@ -47140,7 +47788,7 @@
             "rows": [
               {
                 "tiles": [
-                  1053
+                  1071
                 ],
                 "upperTiles": [
                   -1
@@ -47148,7 +47796,7 @@
               },
               {
                 "tiles": [
-                  1054
+                  1072
                 ],
                 "upperTiles": [
                   -1
@@ -47186,7 +47834,7 @@
             "rows": [
               {
                 "tiles": [
-                  1055
+                  1073
                 ],
                 "upperTiles": [
                   -1
@@ -47194,7 +47842,7 @@
               },
               {
                 "tiles": [
-                  1056
+                  1074
                 ],
                 "upperTiles": [
                   -1
@@ -47235,7 +47883,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1057
+                  1075
                 ]
               },
               {
@@ -47243,7 +47891,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1058
+                  1076
                 ]
               },
               {
@@ -47251,7 +47899,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1059
+                  1077
                 ]
               },
               {
@@ -47259,7 +47907,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1060
+                  1078
                 ]
               }
             ],
@@ -47297,7 +47945,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1061
+                  1079
                 ]
               },
               {
@@ -47305,7 +47953,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1062
+                  1080
                 ]
               },
               {
@@ -47313,7 +47961,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1063
+                  1081
                 ]
               },
               {
@@ -47321,7 +47969,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1064
+                  1082
                 ]
               }
             ],
@@ -47359,7 +48007,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1065
+                  1083
                 ]
               },
               {
@@ -47367,7 +48015,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1066
+                  1084
                 ]
               },
               {
@@ -47375,7 +48023,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1067
+                  1085
                 ]
               },
               {
@@ -47383,7 +48031,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1068
+                  1086
                 ]
               }
             ],
@@ -47421,7 +48069,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1069
+                  1087
                 ]
               },
               {
@@ -47429,7 +48077,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1070
+                  1088
                 ]
               },
               {
@@ -47437,7 +48085,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1071
+                  1089
                 ]
               },
               {
@@ -47445,7 +48093,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1072
+                  1090
                 ]
               }
             ],
@@ -47483,7 +48131,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1073
+                  1091
                 ]
               }
             ],
@@ -47524,17 +48172,17 @@
                   -1
                 ],
                 "upperTiles": [
-                  1074,
-                  1075,
-                  1076,
-                  1077
+                  1092,
+                  1093,
+                  1094,
+                  1095
                 ]
               },
               {
                 "tiles": [
                   544,
-                  1078,
-                  1079,
+                  1096,
+                  1097,
                   547
                 ],
                 "upperTiles": [
@@ -47590,8 +48238,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  1080,
-                  1081
+                  1098,
+                  1099
                 ]
               }
             ],
@@ -47764,12 +48412,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  1082,
-                  1083,
-                  1084,
-                  1085,
-                  1086,
-                  1087
+                  1100,
+                  1101,
+                  1102,
+                  1103,
+                  1104,
+                  1105
                 ]
               },
               {
@@ -47783,10 +48431,10 @@
                 ],
                 "upperTiles": [
                   582,
-                  1088,
-                  1089,
-                  1090,
-                  1091,
+                  1106,
+                  1107,
+                  1108,
+                  1109,
                   587
                 ]
               },
@@ -47800,12 +48448,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  1092,
-                  1093,
-                  1094,
-                  1095,
-                  1096,
-                  1097
+                  1110,
+                  1111,
+                  1112,
+                  1113,
+                  1114,
+                  1115
                 ]
               },
               {
@@ -47818,12 +48466,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  1098,
-                  1099,
-                  1100,
-                  1101,
-                  1102,
-                  1103
+                  1116,
+                  1117,
+                  1118,
+                  1119,
+                  1120,
+                  1121
                 ]
               }
             ],
@@ -47867,10 +48515,10 @@
                 ],
                 "upperTiles": [
                   -1,
-                  1104,
-                  1105,
-                  1106,
-                  1107,
+                  1122,
+                  1123,
+                  1124,
+                  1125,
                   -1
                 ]
               },
@@ -47884,12 +48532,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  1108,
-                  1109,
-                  1110,
-                  1111,
-                  1112,
-                  1113
+                  1126,
+                  1127,
+                  1128,
+                  1129,
+                  1130,
+                  1131
                 ]
               }
             ],
@@ -47950,12 +48598,12 @@
                   -1
                 ],
                 "upperTiles": [
-                  1114,
+                  1132,
                   -1,
                   -1,
                   -1,
                   -1,
-                  1115
+                  1133
                 ]
               }
             ],
@@ -48075,10 +48723,10 @@
               {
                 "tiles": [
                   -1,
-                  1116,
-                  1117,
-                  1118,
-                  1119,
+                  1134,
+                  1135,
+                  1136,
+                  1137,
                   -1
                 ],
                 "upperTiles": [
@@ -48142,10 +48790,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  1120,
-                  1121,
-                  1122,
-                  1123
+                  1138,
+                  1139,
+                  1140,
+                  1141
                 ]
               }
             ],
@@ -48186,10 +48834,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  1124,
-                  1125,
-                  1126,
-                  1127
+                  1142,
+                  1143,
+                  1144,
+                  1145
                 ]
               },
               {
@@ -48214,10 +48862,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  1128,
-                  1129,
-                  1130,
-                  1131
+                  1146,
+                  1147,
+                  1148,
+                  1149
                 ]
               },
               {
@@ -48228,10 +48876,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  1132,
-                  1133,
-                  1134,
-                  1135
+                  1150,
+                  1151,
+                  1152,
+                  1153
                 ]
               }
             ],
@@ -48269,7 +48917,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1136
+                  1154
                 ]
               },
               {
@@ -48277,7 +48925,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1137
+                  1155
                 ]
               },
               {
@@ -48285,7 +48933,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1138
+                  1156
                 ]
               },
               {
@@ -48293,7 +48941,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1139
+                  1157
                 ]
               },
               {
@@ -48301,7 +48949,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1140
+                  1158
                 ]
               }
             ],
@@ -48356,10 +49004,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  1141,
+                  1159,
                   -1,
                   -1,
-                  1142
+                  1160
                 ]
               }
             ],
@@ -48398,8 +49046,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  1143,
-                  1144
+                  1161,
+                  1162
                 ]
               },
               {
@@ -48408,8 +49056,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  1145,
-                  1146
+                  1163,
+                  1164
                 ]
               }
             ],
@@ -48450,10 +49098,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  1147,
+                  1165,
                   -1,
                   -1,
-                  1148
+                  1166
                 ]
               },
               {
@@ -48464,10 +49112,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  1149,
+                  1167,
                   -1,
                   -1,
-                  1150
+                  1168
                 ]
               },
               {
@@ -48517,8 +49165,8 @@
               {
                 "tiles": [
                   -1,
-                  1151,
-                  1152,
+                  1169,
+                  1170,
                   -1
                 ],
                 "upperTiles": [
@@ -48566,10 +49214,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  1153,
-                  1154,
-                  1155,
-                  1156
+                  1171,
+                  1172,
+                  1173,
+                  1174
                 ]
               },
               {
@@ -48580,7 +49228,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1157,
+                  1175,
                   -1,
                   -1,
                   728
@@ -48594,7 +49242,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1158,
+                  1176,
                   -1,
                   -1,
                   732
@@ -48608,7 +49256,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1159,
+                  1177,
                   -1,
                   -1,
                   736
@@ -48652,7 +49300,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1160,
+                  1178,
                   -1,
                   -1,
                   745
@@ -48696,7 +49344,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1161,
+                  1179,
                   -1,
                   -1,
                   754
@@ -48710,7 +49358,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1162,
+                  1180,
                   -1,
                   -1,
                   764
@@ -48754,7 +49402,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1163,
+                  1181,
                   -1,
                   -1,
                   387
@@ -48768,7 +49416,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1164,
+                  1182,
                   -1,
                   -1,
                   388
@@ -48812,7 +49460,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1165,
+                  1183,
                   -1,
                   -1,
                   793
@@ -48936,8 +49584,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  1166,
-                  1167
+                  1184,
+                  1185
                 ]
               }
             ],
@@ -48975,7 +49623,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1168
+                  1186
                 ]
               },
               {
@@ -48983,7 +49631,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1169
+                  1187
                 ]
               },
               {
@@ -48991,7 +49639,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1170
+                  1188
                 ]
               },
               {
@@ -48999,7 +49647,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1171
+                  1189
                 ]
               },
               {
@@ -49007,7 +49655,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1172
+                  1190
                 ]
               }
             ],
@@ -49047,7 +49695,7 @@
                 ],
                 "upperTiles": [
                   -1,
-                  1173
+                  1191
                 ]
               }
             ],
@@ -49086,8 +49734,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  1174,
-                  1175
+                  1192,
+                  1193
                 ]
               },
               {
@@ -49096,8 +49744,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  1176,
-                  1177
+                  1194,
+                  1195
                 ]
               }
             ],
@@ -49249,8 +49897,8 @@
               {
                 "tiles": [
                   785,
-                  1178,
-                  1179,
+                  1196,
+                  1197,
                   788
                 ],
                 "upperTiles": [
@@ -49285,9 +49933,9 @@
           {
             "id": "mod-rs_skybridge_guild_arch",
             "kind": "section",
-            "name": "[부품] 모험가 대길드 2층 문장배너·전고석조교각 스카이브리지",
+            "name": "[부품] 모험가 대길드 고층 문장배너·대아치 스카이브리지 4x6",
             "width": 4,
-            "height": 4,
+            "height": 6,
             "tileSize": 16,
             "rows": [
               {
@@ -49312,10 +49960,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  806,
-                  807,
-                  808,
-                  809
+                  802,
+                  803,
+                  804,
+                  805
                 ]
               },
               {
@@ -49326,10 +49974,10 @@
                   -1
                 ],
                 "upperTiles": [
-                  814,
-                  815,
-                  816,
-                  817
+                  810,
+                  811,
+                  812,
+                  813
                 ]
               },
               {
@@ -49340,16 +49988,44 @@
                   -1
                 ],
                 "upperTiles": [
-                  822,
+                  818,
+                  819,
+                  820,
+                  821
+                ]
+              },
+              {
+                "tiles": [
                   -1,
                   -1,
-                  823
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  826,
+                  -1,
+                  -1,
+                  827
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  836,
+                  -1,
+                  -1,
+                  837
                 ]
               }
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "모험가 대길드 2층 문장배너·전고석조교각 스카이브리지 — building-gen 조립 부품 (skybridge).",
+              "description": "모험가 대길드 고층 문장배너·대아치 스카이브리지 4x6 — building-gen 조립 부품 (skybridge).",
               "placementRules": "조립형 L·XL 건물 시공 부품.",
               "tags": [
                 "building-gen",
@@ -49364,24 +50040,24 @@
               "snap": "floor",
               "anchor": {
                 "dx": 0,
-                "dy": 3
+                "dy": 5
               }
             }
           },
           {
             "id": "mod-rs_portal_guild_crest",
             "kind": "section",
-            "name": "[부품] 왕립 모험가 대길드 목골박공·교차검 문장 대문",
+            "name": "[부품] 왕립 모험가 대길드 목골박공·교차검 대문 4x4",
             "width": 4,
-            "height": 3,
+            "height": 4,
             "tileSize": 16,
             "rows": [
               {
                 "tiles": [
-                  802,
-                  803,
-                  804,
-                  805
+                  806,
+                  807,
+                  808,
+                  809
                 ],
                 "upperTiles": [
                   -1,
@@ -49392,10 +50068,10 @@
               },
               {
                 "tiles": [
-                  810,
-                  811,
-                  812,
-                  813
+                  814,
+                  815,
+                  816,
+                  817
                 ],
                 "upperTiles": [
                   -1,
@@ -49406,10 +50082,24 @@
               },
               {
                 "tiles": [
-                  818,
-                  819,
-                  820,
-                  821
+                  822,
+                  823,
+                  824,
+                  825
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  832,
+                  833,
+                  834,
+                  835
                 ],
                 "upperTiles": [
                   -1,
@@ -49421,7 +50111,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "왕립 모험가 대길드 목골박공·교차검 문장 대문 — building-gen 조립 부품 (grand_portal).",
+              "description": "왕립 모험가 대길드 목골박공·교차검 대문 4x4 — building-gen 조립 부품 (grand_portal).",
               "placementRules": "조립형 L·XL 건물 시공 부품.",
               "tags": [
                 "building-gen",
@@ -49436,24 +50126,24 @@
               "snap": "floor",
               "anchor": {
                 "dx": 0,
-                "dy": 2
+                "dy": 3
               }
             }
           },
           {
             "id": "mod-rs_arcade_quest_board",
             "kind": "section",
-            "name": "[부품] 모험가 대길드 1층 의뢰 게시판·지도실 회랑",
+            "name": "[부품] 모험가 대길드 고천장 의뢰 게시판·지도실 회랑 4x3",
             "width": 4,
-            "height": 2,
+            "height": 3,
             "tileSize": 16,
             "rows": [
               {
                 "tiles": [
-                  824,
-                  825,
-                  826,
-                  827
+                  828,
+                  829,
+                  830,
+                  831
                 ],
                 "upperTiles": [
                   -1,
@@ -49464,10 +50154,24 @@
               },
               {
                 "tiles": [
-                  829,
-                  830,
-                  831,
-                  832
+                  838,
+                  839,
+                  840,
+                  841
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  843,
+                  844,
+                  845,
+                  846
                 ],
                 "upperTiles": [
                   -1,
@@ -49479,7 +50183,7 @@
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "모험가 대길드 1층 의뢰 게시판·지도실 회랑 — building-gen 조립 부품 (arcade_bay).",
+              "description": "모험가 대길드 고천장 의뢰 게시판·지도실 회랑 4x3 — building-gen 조립 부품 (arcade_bay).",
               "placementRules": "조립형 L·XL 건물 시공 부품.",
               "tags": [
                 "building-gen",
@@ -49494,7 +50198,7 @@
               "snap": "floor",
               "anchor": {
                 "dx": 0,
-                "dy": 1
+                "dy": 2
               }
             }
           },
@@ -49513,9 +50217,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  1180,
-                  1181,
-                  1182
+                  1198,
+                  1199,
+                  1200
                 ]
               },
               {
@@ -49525,9 +50229,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  1183,
-                  1184,
-                  1185
+                  1201,
+                  1202,
+                  1203
                 ]
               },
               {
@@ -49537,9 +50241,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  1186,
-                  1187,
-                  1188
+                  1204,
+                  1205,
+                  1206
                 ]
               }
             ],
@@ -49574,43 +50278,43 @@
             "rows": [
               {
                 "tiles": [
-                  844,
-                  845,
-                  846,
-                  847,
-                  848
-                ],
-                "upperTiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
-                  850,
-                  851,
-                  852,
-                  853,
-                  854
-                ],
-                "upperTiles": [
-                  -1,
-                  -1,
-                  -1,
-                  -1,
-                  -1
-                ]
-              },
-              {
-                "tiles": [
                   858,
                   859,
                   860,
                   861,
                   862
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  864,
+                  865,
+                  866,
+                  867,
+                  868
+                ],
+                "upperTiles": [
+                  -1,
+                  -1,
+                  -1,
+                  -1,
+                  -1
+                ]
+              },
+              {
+                "tiles": [
+                  870,
+                  871,
+                  872,
+                  873,
+                  874
                 ],
                 "upperTiles": [
                   -1,
@@ -49653,13 +50357,13 @@
               {
                 "tiles": [
                   -1,
-                  1190,
+                  1208,
                   -1
                 ],
                 "upperTiles": [
-                  1189,
+                  1207,
                   -1,
-                  1191
+                  1209
                 ]
               }
             ],
@@ -49697,7 +50401,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1192
+                  1210
                 ]
               },
               {
@@ -49705,7 +50409,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1193
+                  1211
                 ]
               },
               {
@@ -49713,7 +50417,7 @@
                   -1
                 ],
                 "upperTiles": [
-                  1194
+                  1212
                 ]
               }
             ],
@@ -49749,8 +50453,8 @@
               {
                 "tiles": [
                   224,
-                  855,
-                  856,
+                  875,
+                  876,
                   227
                 ],
                 "upperTiles": [
@@ -49763,8 +50467,8 @@
               {
                 "tiles": [
                   -1,
-                  863,
-                  864,
+                  880,
+                  881,
                   -1
                 ],
                 "upperTiles": [
@@ -49799,9 +50503,9 @@
           {
             "id": "mod-rs_piloti_paladin_walk_2w",
             "kind": "section",
-            "name": "[부품] 성기사단 1층 개방 쌍아치 열주 회랑 2w",
+            "name": "[부품] 성기사단 고천장 개방 대아치 열주 회랑 2x3",
             "width": 2,
-            "height": 2,
+            "height": 3,
             "tileSize": 16,
             "rows": [
               {
@@ -49810,8 +50514,8 @@
                   -1
                 ],
                 "upperTiles": [
-                  873,
-                  874
+                  887,
+                  888
                 ]
               },
               {
@@ -49820,14 +50524,24 @@
                   -1
                 ],
                 "upperTiles": [
-                  1195,
-                  879
+                  892,
+                  893
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  1213,
+                  1214
                 ]
               }
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "성기사단 1층 개방 쌍아치 열주 회랑 2w — building-gen 조립 부품 (piloti_bay).",
+              "description": "성기사단 고천장 개방 대아치 열주 회랑 2x3 — building-gen 조립 부품 (piloti_bay).",
               "placementRules": "조립형 L·XL 건물 시공 부품.",
               "tags": [
                 "building-gen",
@@ -49842,16 +50556,16 @@
               "snap": "floor",
               "anchor": {
                 "dx": 0,
-                "dy": 1
+                "dy": 2
               }
             }
           },
           {
             "id": "mod-rs_portal_paladin_gate_3w",
             "kind": "section",
-            "name": "[부품] 성기사단 축성 수도원 남측 회랑 문장 아치정문 3w",
+            "name": "[부품] 성기사단 축성 수도원 남측 고천장 문장 대아치정문 3x4",
             "width": 3,
-            "height": 3,
+            "height": 4,
             "tileSize": 16,
             "rows": [
               {
@@ -49861,9 +50575,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  1196,
-                  871,
-                  1197
+                  1215,
+                  883,
+                  1216
                 ]
               },
               {
@@ -49873,9 +50587,9 @@
                   -1
                 ],
                 "upperTiles": [
-                  875,
-                  1198,
-                  877
+                  889,
+                  890,
+                  891
                 ]
               },
               {
@@ -49885,15 +50599,27 @@
                   -1
                 ],
                 "upperTiles": [
-                  880,
-                  881,
-                  882
+                  894,
+                  -1,
+                  895
+                ]
+              },
+              {
+                "tiles": [
+                  -1,
+                  -1,
+                  -1
+                ],
+                "upperTiles": [
+                  898,
+                  899,
+                  900
                 ]
               }
             ],
             "learnedFrom": "pack-preset",
             "ai": {
-              "description": "성기사단 축성 수도원 남측 회랑 문장 아치정문 3w — building-gen 조립 부품 (portal).",
+              "description": "성기사단 축성 수도원 남측 고천장 문장 대아치정문 3x4 — building-gen 조립 부품 (portal).",
               "placementRules": "조립형 L·XL 건물 시공 부품.",
               "tags": [
                 "building-gen",
@@ -49908,7 +50634,7 @@
               "snap": "floor",
               "anchor": {
                 "dx": 0,
-                "dy": 2
+                "dy": 3
               }
             }
           }
@@ -49917,18 +50643,18 @@
     }
   },
   "previews": [
-    "cd46ea3316121647aacc45cae47d76ac410cfe2d80654508d2ce7a5553ce5766"
+    "22694accec26826a46acadbb7c73d52d94eccbc998710f1899437a8a77cf62b8"
   ],
   "blobs": [
     {
-      "sha256": "5a9fc3d4fb14d59ca7580367d7ce32404dc8e9d0a18a044b7953d3446dafcd26",
+      "sha256": "91d3d799ae40481619dd9fb2260dceb6434a95532a73804ee29038b403b7f557",
       "mime": "image/png",
-      "bytes": 194461
+      "bytes": 195695
     },
     {
-      "sha256": "cd46ea3316121647aacc45cae47d76ac410cfe2d80654508d2ce7a5553ce5766",
+      "sha256": "22694accec26826a46acadbb7c73d52d94eccbc998710f1899437a8a77cf62b8",
       "mime": "image/png",
-      "bytes": 240838
+      "bytes": 242447
     }
   ]
 }

@@ -14,8 +14,8 @@
       "summary": "버들항 실화소 100색 잠금 · 124종 조립 부품(테라코타·반목조 + 청석·백회석 + 성당·비전탑·대길드·수도원) + 8종 표준 토폴로지 전수 구현 L·XL 16동",
       "partsCount": 124,
       "compoundsCount": 16,
-      "dedupedTileCount": 1199,
-      "sheetBlob": "5a9fc3d4fb14d59ca7580367d7ce32404dc8e9d0a18a044b7953d3446dafcd26",
+      "dedupedTileCount": 1217,
+      "sheetBlob": "91d3d799ae40481619dd9fb2260dceb6434a95532a73804ee29038b403b7f557",
       "parts": [
         {
           "id": "tc_roof_hip_l",
@@ -819,22 +819,22 @@
           "id": "rs_skybridge_guild_arch",
           "role": "skybridge",
           "w": 4,
-          "h": 4,
-          "fileSha256": "437574a263b9f4f358319cebd722aeb90c4f0543de8539daafec48a292802ce5"
+          "h": 6,
+          "fileSha256": "851481a61f10f2beceff70a6cf03ff76e0a24e9704fcf0fee13c0d1e77b135c3"
         },
         {
           "id": "rs_portal_guild_crest",
           "role": "grand_portal",
           "w": 4,
-          "h": 3,
-          "fileSha256": "5e0deadc28c6454567f9561697703d25d9a6c4cdeecb9de749206acf78a4864e"
+          "h": 4,
+          "fileSha256": "1d8cd3f3f726c1ad31082c39f94532e6dac7d63be4ef19d1ab8855c4d7610894"
         },
         {
           "id": "rs_arcade_quest_board",
           "role": "arcade_bay",
           "w": 4,
-          "h": 2,
-          "fileSha256": "f620d9ff318fedc1a1e86ee21b45854a85d5a831ce1a65fd90b7046428343a2f"
+          "h": 3,
+          "fileSha256": "966f8e9c4574fba7f1cdfa00cdd4c198029d0657c99ebc9573e519e45d69738b"
         },
         {
           "id": "rs_crown_paladin_cupola_3w",
@@ -875,15 +875,15 @@
           "id": "rs_piloti_paladin_walk_2w",
           "role": "piloti_bay",
           "w": 2,
-          "h": 2,
-          "fileSha256": "084bd7c2218e97c9df8a09e2879bf7876ab241f92de138b33b044164165f3e4f"
+          "h": 3,
+          "fileSha256": "4b9b02b233fbeaf55b1ca84f685969d043b7374ab9da8c32ba4a1f5a4067eea9"
         },
         {
           "id": "rs_portal_paladin_gate_3w",
           "role": "portal",
           "w": 3,
-          "h": 3,
-          "fileSha256": "f1284f01eb128567a0f4be372364bf47a5af182ece4268d0cc0d0d20674be9dc"
+          "h": 4,
+          "fileSha256": "1140cf8c70006fe8f590f3238d8241a3b153e33848fcccfb01e188e3e3097959"
         }
       ],
       "compounds": [
@@ -1015,21 +1015,21 @@
         },
         {
           "id": "bd-bgen-adventurer-grand-guildhall",
-          "name": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지",
+          "name": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지",
           "topology": "skybridge_twin",
           "tier": "xlarge",
           "w": 15,
-          "h": 11,
-          "fileSha256": "3e8e8146f73adbbdb52cb36fd7cee64e2238d3886fb5359fd31c876855ac2ce4"
+          "h": 12,
+          "fileSha256": "4f91469e6380117e77bfd592c2e209da570e78faf256f32e81890dbbbfa4861d"
         },
         {
           "id": "bd-bgen-royal-paladin-cloister",
-          "name": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원",
+          "name": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원",
           "topology": "cloister_quad",
           "tier": "xlarge",
           "w": 15,
-          "h": 12,
-          "fileSha256": "8a6a97431c5049b5cc9a9e6e96c0f2763051f56caefccfd1fc649b4e5a16b0d7"
+          "h": 13,
+          "fileSha256": "8fc294b37cfc8875fbbe0e9eafacc007d15c8a9266ac0a3c81cd2eefcf5108d9"
         }
       ]
     },

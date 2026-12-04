@@ -109,18 +109,18 @@
       "height": 176
     },
     {
-      "pixelSha256": "86584d72f78e652c97cb040ece3fc35017197776792b3cc71015845311cb826c",
+      "pixelSha256": "b4d29d45dc0fdd717dd7eb01871b4a882651f208dcae8b5ee4000820ac901d3b",
       "kind": "structure",
       "label": "beodeul_city/bd-bgen-adventurer-grand-guildhall",
       "width": 240,
-      "height": 176
+      "height": 192
     },
     {
-      "pixelSha256": "8f3e596c31cf623d49dfec395ba629da1cdfe2818da86782af17f20ae8e9c624",
+      "pixelSha256": "d412a1f897f08fd0e6cfa6a28c46cd45d99097c753deec5feb9d45477a668e38",
       "kind": "structure",
       "label": "beodeul_city/bd-bgen-royal-paladin-cloister",
       "width": 240,
-      "height": 192
+      "height": 208
     },
     {
       "pixelSha256": "b7810d0fedd789bf1f3fb8a3781340a6ecc19916e07dba707f8fb8f40f407ec7",
