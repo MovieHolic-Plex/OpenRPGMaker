@@ -12,7 +12,7 @@ import { SHEER_KINDS_CARD_LINE } from "../sheerKindLines";
 import { isPassable } from "@/project/collision";
 import { kitServesBuilding, kitTier, type BuildingNeed } from "@/project/kitTier";
 import { projectTilesetLook } from "@/project/tilesetLook";
-import { eventsOf, tileLabel } from "../cells";
+import { eventsOf } from "../cells";
 import { roadCells } from "../surface";
 import type { BuildRun, BuilderCall, PlaceBuildResult, PlaceBuilder, PlaceRecord, PlaceSpec } from "../../shared/types";
 import { NOT_BEODEUL_VILLAGE, placeStyleOf } from "../placeStyles";
@@ -27,7 +27,7 @@ import { VARIETY_GATE, closestTwin, type Twin } from "../structureSimilarity";
 export const VILLAGE_CARD =
   "[Village type:village] Beodeul fantasy village. The first make_place does not build: it returns a land picture (coordinate grid) and a summary. " +
   "Choose spots on it in hints.layout and call again to build: gather{x,y} (well) · landmark (high tier) · anchor (inn) · work · houses[{x,y}] (3–12) · fields[{x,y}] · exits (west|east|north|south). " +
-  "theme (id, the name is not read): river (grassland; a river or not is set by water) · coast (fishing port) · desert (oasis) · snow · swamp (stilt village). " +
+  "theme (id, the name is not read): river (grassland; a river or not is set by water) · coast (fishing port) · desert (oasis) · snow · swamp (stilt village) · city (large block city). " +
   "Land hints: landform · water · high (north|south|west|east|center) · tiers. " +
   "features (ids): plaza · riverbank · scatter (farms) · harbour (coast, big map) · walls (river·desert·snow, flat) · forest · dense forest · conifer · broadleaf · fishing (river) · fields · barn. " +
   "Other hints: houseCount (3–5) · roofs (red|slate|moss|log) · woods (edge|dense) · forestType · wallGate (S|N|NS|NE|NW|SE|SW) · width · height · variant. " +
@@ -160,7 +160,7 @@ export const COAST_TERRAIN_NOTE = "Coast terrain makes a seashore or bay. This b
 interface VillageState { readonly args: Record<string, unknown>; readonly seed?: number; readonly variant?: number; readonly doors?: readonly { x: number; y: number; kit?: string }[] }
 
 /** 마을 테마 id — spec.theme(또는 hints.theme)에 그대로 적힌 것만. 장소 이름·특징·구역 낱말로 고르지 않는다(AUDIT §7 · §10-9). */
-export const VILLAGE_THEMES = ["river", "coast", "desert", "snow", "swamp"] as const;
+export const VILLAGE_THEMES = ["river", "coast", "desert", "snow", "swamp", "city"] as const;
 /** spec.features 가 받는 마을 특징 id — 카드(VILLAGE_CARD)에 적힌 그대로. 모르는 값은 버리고 알린다. */
 export const VILLAGE_FEATURES = ["plaza", "riverbank", "scatter", "harbour", "walls", "forest", "dense forest", "conifer", "broadleaf", "fishing", "fields", "barn"] as const;
 const token = (v: unknown): string => (typeof v === "string" ? v.trim().toLowerCase().replace(/[_-]+/gu, " ").replace(/\s+/gu, " ") : "");
@@ -213,7 +213,8 @@ export function villageArgs(spec: PlaceSpec): { args: Record<string, unknown>; m
   if (features.has("harbour") && args.theme === "coast") args.harbour = true;
   // 강가 어촌(2026-10-30 씬 벤치 「강가 마을」: 어촌 요청인데 부두·그물 없이 강 낀 들판) — 물가에 그물 말림대·통발·배·계류 말뚝 띠
   if (features.has("fishing") && (args.theme === undefined || args.theme === "river")) args.fishing = true;
-  const count = spec.size === "small" ? 3 : spec.size === "large" ? 5 : spec.size === "medium" ? 4 : undefined;
+  // large 마을·도시는 houseCount 상한(3~5)을 걸지 않아야 전체 크기만큼 집·블록을 채운다(author_beodeul_town 규칙).
+  const count = spec.size === "small" ? 3 : spec.size === "medium" ? 4 : undefined;
   if (count) args.houseCount = count;
   for (const [key, value] of Object.entries(spec.hints ?? {})) {
     // 씨앗은 모델이 정하지 않는다 — 스키마 칸을 다 채우는 모델(terra)이 seed 0·1 을 보내 무작위가 꺼졌다(같은 요청 = 같은 마을). make_place 의 salt(요청마다 새로)가 정한다
@@ -274,21 +275,36 @@ export function villageMapSize(spec: PlaceSpec, args: Record<string, unknown>, p
   const flat = args.walls === true || args.landform === "flat" || args.terrain === "flat";
   if (w !== undefined && h !== undefined) return [w, h];
   const theme = args.theme as string | undefined;
+  let outW: number;
+  let outH: number;
   if (spec.salt !== undefined && (theme === undefined || theme === "river" || theme === "coast") && w === undefined && h === undefined) {
     const [a, b] = ([[42, 34], [50, 32], [38, 40]] as const)[Math.floor(spec.salt / 9) % 3]!;
-    const height = b + (flat ? 0 : 8);
-    if (!flat && project && !spec.hints?.layout && !spec.villageLayout) {
-      const kits = beodeulKits(project);
-      const footprints = askedBuildingWords(spec.hints?.buildings).flatMap(word => askedBuildingKits(kits, word).slice(0, 1));
-      // Coast and river terrains share their height between water, banks and terraces.
-      return [Math.max(a, ...footprints.map(k => 4 * k.width)), Math.max(height, ...footprints.map(k => 4 * k.height))];
-    }
-    return [a, height];
+    outW = a;
+    outH = b + (flat ? 0 : 8);
+  } else {
+    const hc = num(args.houseCount);
+    const base: [number, number] = hc === undefined ? ({ river: [56, 44], coast: [56, 40], desert: [58, 44], snow: [56, 44], swamp: [56, 44] } as Record<string, [number, number]>)[theme ?? "river"] ?? [56, 44]
+      : hc <= 3 ? [40, 32] : hc === 4 ? [42, 34] : [44, 36];
+    outW = w ?? base[0];
+    outH = h ?? base[1] + (flat ? 0 : 8);
   }
-  const hc = num(args.houseCount);
-  const base: [number, number] = hc === undefined ? ({ river: [56, 44], coast: [56, 40], desert: [58, 44], snow: [56, 44], swamp: [56, 44] } as Record<string, [number, number]>)[theme ?? "river"] ?? [56, 44]
-    : hc <= 3 ? [40, 32] : hc === 4 ? [42, 34] : [44, 36];
-  return [w ?? base[0], h ?? base[1] + (flat ? 0 : 8)];
+  if (project && !spec.hints?.layout && !spec.villageLayout && w === undefined && h === undefined) {
+    const kits = beodeulKits(project);
+    const askedFp = askedVillageBuildings(project, spec).buildings.flatMap((word) => askedBuildingKits(kits, word).slice(0, 1));
+    const needs = (Array.isArray(args.buildingNeeds) ? args.buildingNeeds : []) as BuildingNeed[];
+    const needFp = needs.flatMap((need) => kits.filter((k) => !k.ai?.supersededBy && kitServesBuilding(k, need)).slice(0, 1));
+    const footprints = [...askedFp, ...needFp];
+    if (footprints.length) {
+      if (!flat && (theme === undefined || theme === "river" || theme === "coast")) {
+        outW = Math.max(outW, ...footprints.map((k) => 4 * k.width));
+        outH = Math.max(outH, ...footprints.map((k) => 4 * k.height));
+      } else if (footprints.some((k) => k.width >= 11 || k.height >= 10)) {
+        outW = Math.max(outW, ...footprints.map((k) => 3 * k.width + 16));
+        outH = Math.max(outH, ...footprints.map((k) => 3 * k.height + 16));
+      }
+    }
+  }
+  return [outW, outH];
 }
 
 /** 지을 맵 고르기: 명세 mapId → (이전 기록) → 현재 맵이 빈 버들항 맵이면 그 맵 → 새 맵. */
@@ -331,7 +347,13 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
       : (["broadleaf", "conifer", "mixed"] as const)[Math.floor(spec.salt / 3) % 3];
     // 맵 크기가 블록 격자를 정한다 — 같은 형태라도 가로·세로가 다르면 집·광장·밭 자리가 달라진다.
     // 지형 먼저(평지·성벽이 아닌 마을)는 낮은 단·마을 단·높은 단이 세로로 쌓이므로 8줄 더
-    if (args.width === undefined && args.height === undefined) { const [w, h] = ([[42, 34], [50, 32], [38, 40]] as const)[Math.floor(spec.salt / 9) % 3]!; args.width = w; args.height = h + (args.walls === true || args.landform === "flat" || args.terrain === "flat" ? 0 : 8); }
+    if (args.width === undefined && args.height === undefined) {
+      const [w, h] = villageMapSize(spec, args, run.ctx.project);
+      args.width = w; args.height = h;
+    }
+  } else if (args.width === undefined && args.height === undefined && (wanted.buildings.length > 0 || (Array.isArray(args.buildingNeeds) && args.buildingNeeds.length > 0))) {
+    const [w, h] = villageMapSize(spec, args, run.ctx.project);
+    args.width = w; args.height = h;
   }
   const prev = previous?.result.state as VillageState | undefined;
   const mapId = targetMapId(run, spec, previous);
@@ -369,11 +391,16 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
       // 한 킷은 한 주문만 채운다(여관과 회관을 한 건물이 겸하지 않는다).
       let stood = 0;
       for (const need of needs) { const at = left.findIndex((k) => kitServesBuilding(k, need)); if (at >= 0) { left.splice(at, 1); stood++; } }
+      const askedRows = ((data as { asked?: { asked?: string; kit?: string; door?: unknown }[] } | undefined)?.asked ?? []);
+      const askedBuilt = askedRows.filter((a) => !!a.kit && !!a.door && wanted.buildings.includes(a.asked ?? "")
+        && (data?.doors ?? []).some((d) => d.kit === a.kit && d.reached !== false)).length;
+      stood += askedBuilt;
+      const totalWanted = needs.length + wanted.buildings.length;
       const houseDelta = wantHouses === undefined ? 0 : Math.abs(houses! - wantHouses);
       const twin = closestTwin(trial.ctx.project, tm, (id) => before.has(id) && id !== tm.id);
       const cand = { seed, stood, houseDelta, ...(twin ? { twin } : {}) };
       if (!best || (gated(best) && !gated(cand)) || (gated(best) === gated(cand) && (stood > best.stood || (stood === best.stood && houseDelta < best.houseDelta)))) best = cand;
-      if (!gated(cand) && stood === needs.length && (wantHouses === undefined || houses! >= wantHouses)) break;
+      if (!gated(cand) && stood >= totalWanted && (wantHouses === undefined || houses! >= wantHouses)) break;
     }
     };
     trySeeds();
@@ -411,7 +438,8 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
   // 그 맵에 이벤트가 없고 다른 맵이 그 맵으로 이어지지 않으면 새 id 로 다시 짓고, 시작 맵이었으면 시작을 새 맵으로 옮긴 뒤 옛 맵을 지운다
   // (맵째 지운 집은 보호 대상이 아니다 — houseProtection). 문이 이어진 맵은 그대로 두고 고치는 길을 알려 준다.
   let replacedFrom: string | undefined;
-  if (!result.ok && mapId && run.ctx.project.maps[mapId] && /집 보호|house|완성된/.test(`${result.summary} ${(result.issues ?? []).map((i) => i.message).join(" ")}`)) {
+  const houseProtected = (result.issues ?? []).some((i) => i.code === "protected-house-write" || i.code === "house-overlap");
+  if (!result.ok && mapId && run.ctx.project.maps[mapId] && houseProtected) {
     const proj = run.ctx.project, old = proj.maps[mapId]!;
     const linked = Object.values(proj.maps).some((m) => m.id !== mapId && JSON.stringify(m.events ?? []).includes(`"${mapId}"`));
     if (old.events.length === 0 && !linked) {
@@ -484,14 +512,39 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
  * 2026-10-24 스위트: 「밭이 있는 강가 마을」에 밭이 없고, 「헛간 있는 농촌 마을」에 헛간이 없었다(마을 도구는 농장 키트를 안 놓는다).
  * 자리: 키트 칸 + 둘레 한 칸이 모두 풀밭(길·물·물건·이벤트·건물 도장 아님)이고 걸을 수 있는 곳 — 둘레가 비어 길이 끊기지 않는다.
  */
+function farmTileSets(project: Project, tilesetId: string): { crops: Set<number>; grass: Set<number>; deco: Set<number>; tree: Set<number>; fence: Set<number>; labeled: Set<number> } {
+  const ts = project.tilesets[tilesetId];
+  const crops = new Set<number>(), grass = new Set<number>(), deco = new Set<number>(), tree = new Set<number>(), fence = new Set<number>(), labeled = new Set<number>();
+  for (const g of ts?.tileGroups ?? []) {
+    const ids = (g.tileIds ?? []) as readonly number[];
+    if (g.id === "beodeul:farm_crops" || g.id === "beodeul:farmland" || g.id === "beodeul:farmland_watered") for (const t of ids) crops.add(t);
+    if (g.id === "beodeul:farm_fence") for (const t of ids) fence.add(t);
+    if (g.id.startsWith("beodeul:grass") || g.id === "beodeul:farm_grass") for (const t of ids) grass.add(t);
+  }
+  const cropTags = new Set(["farmland", "작물", "밭", "경작지", "seeded"]);
+  for (const [k, meta] of Object.entries(ts?.tileMeta ?? {})) {
+    const t = Number(k);
+    if (!Number.isInteger(t)) continue;
+    if (meta?.label) labeled.add(t);
+    const tags = meta?.tags ?? [];
+    if (tags.some((tg) => cropTags.has(tg))) crops.add(t);
+    if (tags.includes("grass")) grass.add(t);
+    if (tags.includes("decal")) deco.add(t);
+    if (tags.includes("tree")) tree.add(t);
+    if (tags.includes("fence")) fence.add(t);
+  }
+  return { crops, grass, deco, tree, fence, labeled };
+}
+
 function farmAddons(run: BuildRun, mapId: string, features: ReadonlySet<string>, warnings: string[], missing: string[]): string[] {
   const wantBarn = features.has("barn");
   const wantFields = features.has("fields");
   if (!wantBarn && !wantFields) return [];
   const kits: { id: string; w: number; h: number; label: string }[] = [];
   const map0 = run.ctx.project.maps[mapId];
-  // 마을 도구가 이미 그린 밭(위층 「밀밭 칸·이랑」)이 넉넉하면 밭은 더 놓지 않는다.
-  const cropCells = map0 ? ((map0 as unknown as { upperTiles?: number[] }).upperTiles ?? []).filter((t) => t >= 0 && /밀밭|밭 칸|이랑|작물|crop/i.test(tileLabel(run.ctx.project, map0, t))).length : 0;
+  const sets0 = map0 ? farmTileSets(run.ctx.project, map0.tilesetId) : undefined;
+  // 마을 도구가 이미 그린 밭(위층 작물·경작지 타일)이 넉넉하면 밭은 더 놓지 않는다.
+  const cropCells = map0 && sets0 ? ((map0 as unknown as { upperTiles?: number[] }).upperTiles ?? []).filter((t) => t >= 0 && sets0.crops.has(t)).length : 0;
   const done: string[] = cropCells >= 20 ? [`이미 그린 밭 ${cropCells}칸`] : [];
   if (wantBarn) kits.push({ id: "bd-farm-barn", w: 6, h: 6, label: "헛간" });
   if (wantFields && cropCells < 20) kits.push({ id: "bd-farm-fenced-plot", w: 7, h: 6, label: "울타리 밭" }, { id: "bd-farm-plot-cabbage", w: 0, h: 0, label: "작물 밭" });
@@ -499,6 +552,7 @@ function farmAddons(run: BuildRun, mapId: string, features: ReadonlySet<string>,
   for (const kit of kits) {
     const map = run.ctx.project.maps[mapId];
     if (!map) break;
+    const tileSets = farmTileSets(run.ctx.project, map.tilesetId);
     // 작물 밭 키트 크기는 모른다 — 울타리 밭과 같은 자리 찾기로 7×5 를 쓴다.
     const w = kit.w || 7, h = kit.h || 5;
     const roads = roadCells(run.ctx.project, map);
@@ -506,26 +560,17 @@ function farmAddons(run: BuildRun, mapId: string, features: ReadonlySet<string>,
     const stamps = ((map as unknown as { structurePlacements?: { x: number; y: number; w: number; h: number }[] }).structurePlacements ?? []);
     const lower = (map as unknown as { lowerTiles?: number[] }).lowerTiles ?? [];
     const upper = (map as unknown as { upperTiles?: number[] }).upperTiles ?? [];
-    const grassCache = new Map<number, boolean>();
-    // 걷어 내도 되는 작은 풀밭 장식(들꽃·고사리·낮은 덤불·징검돌·짚가리) — 나무는 반쪽이 남으니 안 걷는다.
-    const decoCache = new Map<number, boolean>();
-    const deco = (t: number): boolean => {
-      let d = decoCache.get(t);
-      if (d === undefined) { d = /들꽃|고사리|헤더 덤불|꽃 무더기|풀덩이|별꽃|징검돌|짚가리|밀 단|곡식 자루/.test(tileLabel(run.ctx.project, map, t)); decoCache.set(t, d); }
-      return d;
-    };
+    // 걷어 내도 되는 작은 풀밭 장식(decal 태그) — 나무는 반쪽이 남으니 안 걷는다.
+    const deco = (t: number): boolean => tileSets.deco.has(t);
     const grass = (i: number): boolean => {
       const t = lower[i];
-      if (typeof t !== "number" || t < 0) return false;
-      let g = grassCache.get(t);
-      if (g === undefined) { g = /풀|잔디|grass/i.test(tileLabel(run.ctx.project, map, t)); grassCache.set(t, g); }
-      return g;
+      return typeof t === "number" && t >= 0 && tileSets.grass.has(t);
     };
-    // 「나무·덤불」 칸 하나가 홀로 있으면(위아래·좌우에 같은 이름 없음) 한 칸 덤불이다 — 큰 나무는 여러 칸이 붙어 있다.
+    // 나무·덤불(tree 태그) 칸 — 붙은 덩이가 16칸 이하면 통째로 걷을 수 있다.
     const bushy = (x: number, y: number): boolean => {
       if (x < 0 || y < 0 || x >= map.width || y >= map.height) return false;
       const t = upper[y * map.width + x] ?? -1;
-      return t >= 0 && /나무·덤불/.test(tileLabel(run.ctx.project, map, t));
+      return t >= 0 && tileSets.tree.has(t);
     };
     // 붙은 「나무·덤불」 덩이가 16칸 이하면(덤불·측백·작은 나무) 통째로 걷을 수 있다 — 걷을 때 덩이 전체가 걷는 칸 안에 들어야 한다(아래 후보 검사).
     const loneCache = new Map<number, boolean>();
@@ -571,7 +616,7 @@ function farmAddons(run: BuildRun, mapId: string, features: ReadonlySet<string>,
     cands.sort((a, b) => a.d - b.d);
     let placed = false;
     for (const c of cands.slice(0, 12)) {
-      run.call("clear_region", { mapId, x: c.x - 1, y: c.y - 1, w: w + 2, h: h + 2, layer: "upper" });
+      run.call("tile_erase", { mapId, rect: { x: c.x - 1, y: c.y - 1, w: w + 2, h: h + 2 }, layer: "upper" });
       const r = run.call("stamp_object", { objectId: `kit:beodeul_city/${kit.id}`, mapId, x: c.x, y: c.y });
       if (r.ok) {
         placed = true;
@@ -586,11 +631,9 @@ function farmAddons(run: BuildRun, mapId: string, features: ReadonlySet<string>,
         if (x < 0 || y < 0 || x >= map.width || y >= map.height) return false;
         const t = upper[y * map.width + x] ?? -1;
         if (t < 0) return false;
-        // 울타리 칸은 이름표가 비어 있다(실측 34560~34567) — 이름 없는 칸도 잇고, 덩이에 밭 칸이 8개 이상일 때만 밭으로 본다.
-        const l = tileLabel(run.ctx.project, map, t);
-        return !l || /밀밭|밭 칸|이랑|울타리|fence|허수아비/i.test(l);
+        return !tileSets.labeled.has(t) || tileSets.crops.has(t) || tileSets.fence.has(t);
       };
-      const crop = (x: number, y: number): boolean => /밀밭|밭 칸|이랑/.test(tileLabel(run.ctx.project, map, upper[y * map.width + x] ?? -1));
+      const crop = (x: number, y: number): boolean => tileSets.crops.has(upper[y * map.width + x] ?? -1);
       const seenF = new Set<number>();
       const boxes: { x0: number; y0: number; x1: number; y1: number; n: number; crops: number }[] = [];
       for (let y = 0; y < map.height; y++) for (let x = 0; x < map.width; x++) {
@@ -608,7 +651,7 @@ function farmAddons(run: BuildRun, mapId: string, features: ReadonlySet<string>,
       for (const b of boxes) {
         const bw = b.x1 - b.x0 + 1, bh = b.y1 - b.y0 + 1;
         const x = b.x0 + Math.floor((bw - w) / 2), y = b.y1 - h + 1;
-        run.call("clear_region", { mapId, x: b.x0, y: b.y0, w: bw, h: bh, layer: "upper" });
+        run.call("tile_erase", { mapId, rect: { x: b.x0, y: b.y0, w: bw, h: bh }, layer: "upper" });
         const r = run.call("stamp_object", { objectId: `kit:beodeul_city/${kit.id}`, mapId, x, y });
         if (r.ok) { placed = true; done.push(`${kit.label}(${x},${y}, 울타리 밭 하나를 헛간 마당으로)`); break; }
       }

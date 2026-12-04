@@ -11,6 +11,7 @@
 // 순수 함수다(프로젝트를 모른다). 칸 번호는 호출자가 준 사전(palette)에서 — 도구는 번들 정의에서 만든다(modernCityPaletteFromTileset).
 
 import type { MapTransit } from "./mapTransit";
+import type { StructurePlacement } from "./types";
 import { composeKoreanDistrict } from "./modernCityKoreanDistrict";
 import { autoTrafficRoutes, DEFAULT_MODERN_CAR_MIX, type RoadBand, type StopAnchor } from "./transitAuto";
 import { BIG_STREET_TREES, Board, lawnTile, MC_BUILDING_TYPES, mcBuildingType, mulberry, pick, shuffle, type MCBuilding, type MCCell, type MCKit, type MCPalette, type Use } from "./modernCityBoard";
@@ -48,6 +49,8 @@ export interface MCStreetResult {
   readonly subwayExits: MCSubwayExit[];
   /** 한국 지구 구성기가 지었으면 그 종류. */
   readonly district?: { readonly id: string; readonly ko: string; readonly en: string };
+  /** 거리 위에 배치된 건물·소품·차량의 기물 편집용 배치 기록. */
+  readonly placements?: readonly StructurePlacement[];
 }
 
 export const MODERN_CITY_STREET_MIN = { w: 40, h: 30 } as const;
@@ -82,7 +85,7 @@ function frontage(b: Board, r: () => number, x0: number, x1: number, accessY: nu
         b.stamp(id, x, y, "bld");
         const acc = (kit.access?.length ? kit.access : [{ dx: Math.floor(kit.width / 2), dy: kit.height }]).filter((a, i, all) => all.findIndex((o) => o.dx === a.dx) === i);
         const access = acc.map((a) => ({ x: x + a.dx, y: y + a.dy }));
-        for (const a of access) for (const dx of [-1, 0, 1]) for (const dy of [0, 1]) if (b.in(a.x + dx, a.y + dy)) b.keep[b.k(a.x + dx, a.y + dy)] = true;
+        for (const a of access) for (const dx of [-1, 0, 1]) for (let py = a.y; py <= y + kit.height + 1; py++) if (b.in(a.x + dx, py)) b.keep[b.k(a.x + dx, py)] = true;
         const info = MC_BUILDING_TYPES[pendingLandmark.type]!;
         b.buildings.unshift({ name: info.ko, kind: pendingLandmark.type, kit: id, rect: { x, y, w: kit.width, h: kit.height }, doors: access.map((a) => ({ x: a.x, y: a.y - 1 })), access, ...(info.program ? { program: info.program } : {}) });
         counts.set(pendingLandmark.type, (counts.get(pendingLandmark.type) ?? 0) + 1); prev = pendingLandmark.type;
@@ -123,7 +126,7 @@ function frontage(b: Board, r: () => number, x0: number, x1: number, accessY: nu
   const green = b.pal.group("mc:green");
   for (let X = x0; X <= x1; X++) {
     let top = accessY - 1; while (top >= 0 && b.use[b.k(X, top)] === "bld") top--;
-    for (let Y = top; Y >= accessY - maxH && Y >= 0; Y--) { const i = b.k(X, Y); if (b.use[i] !== "ground" && b.use[i] !== "walk") break; if (Y < accessY - 1 && green.length) { b.lower[i] = lawnTile(b.pal, X, Y); b.use[i] = "park"; } }
+    for (let Y = top; Y >= accessY - maxH && Y >= 0; Y--) { const i = b.k(X, Y); if (b.keep[i] || (b.use[i] !== "ground" && b.use[i] !== "walk")) break; if (Y < accessY - 1 && green.length) { b.lower[i] = lawnTile(b.pal, X, Y); b.use[i] = "park"; } }
   }
   // 잎 덩이 큰 나무(있으면)는 한 열에 위아래 둘까지 — 건물 뒤 녹지가 빈 잔디 판으로 남지 않게(버들항처럼 나무 덩이로 채운다).
   const bigOk = !!b.pal.kit("mc-prop-keyaki-a");
@@ -507,7 +510,7 @@ export function composeModernCityStreet(spec: MCStreetSpec, pal: MCPalette): MCS
       busStops,
     }).routes,
   };
-  return { lower: b.lower, upper: b.upper, upper2: b.upper2, buildings, start, props: b.props, roads: { horizontal: hz, vertical: vt }, park: parkBlock ? { x: parkBlock.x0, y: parkBlock.y0, w: parkBlock.x1 - parkBlock.x0 + 1, h: parkBlock.y1 - parkBlock.y0 + 1 } : null, notes: b.notes, transit, subwayExits };
+  return { lower: b.lower, upper: b.upper, upper2: b.upper2, buildings, start, props: b.props, roads: { horizontal: hz, vertical: vt }, park: parkBlock ? { x: parkBlock.x0, y: parkBlock.y0, w: parkBlock.x1 - parkBlock.x0 + 1, h: parkBlock.y1 - parkBlock.y0 + 1 } : null, notes: b.notes, transit, subwayExits, placements: b.placements };
 }
 
 /** 번들 정의(또는 그 사본)에서 사전을 만든다. */
@@ -520,13 +523,20 @@ export function modernCityPaletteFromTileset(def: {
   const groups = new Map((def.tileGroups ?? []).map((g) => [g.id, g.tileIds] as const));
   const kits = new Map<string, MCKit>();
   for (const raw of def.structureKits ?? []) {
-    const k = raw as { id: string; name?: string; width: number; height: number; rows: MCKit["rows"]; ai?: { access?: { dx: number; dy: number }[]; tags?: string[]; roofFace?: MCKit["roof"] } };
+    const k = raw as { id: string; name?: string; width: number; height: number; rows: MCKit["rows"]; parts?: { kind?: string; dx?: number; dy?: number; w?: number }[]; ai?: { access?: { dx: number; dy: number }[]; tags?: string[]; roofFace?: MCKit["roof"] } };
     if (!k?.id || !Array.isArray(k.rows)) continue;
+    const ent = (k.parts ?? []).find((p) => p.kind === "entrance" && typeof p.dx === "number" && typeof p.dy === "number");
+    const derivedAccess = !k.ai?.access && ent ? Array.from({ length: ent.w ?? 1 }, (_, i) => ({ dx: ent.dx! + i, dy: ent.dy! + 1 })) : undefined;
     const cells = def.passability && def.priority
-      ? k.rows.map((row) => Array.from({ length: k.width }, (_, c) => { const t = row.upperTiles?.[c] ?? -1; return t < 0 ? ((row.tiles[c] ?? -1) >= 0 ? "." : " ") : def.passability![t]?.up === false ? "S" : def.priority![t] === "upper" ? "*" : "."; }).join(""))
+      ? k.rows.map((row) => Array.from({ length: k.width }, (_, c) => {
+          const t = row.upperTiles?.[c] ?? -1, lo = row.tiles?.[c] ?? -1;
+          return t < 0
+            ? (lo < 0 ? " " : def.passability![lo]?.up === false ? "S" : ".")
+            : def.passability![t]?.up === false ? "S" : def.priority![t] === "upper" ? "*" : ".";
+        }).join(""))
       : undefined;
-    kits.set(k.id, { id: k.id, width: k.width, height: k.height, rows: k.rows, ...(k.ai?.access ? { access: k.ai.access } : {}), ...(k.name ? { name: k.name } : {}), ...(k.ai?.tags ? { tags: k.ai.tags } : {}), ...(cells ? { cells } : {}), ...(k.ai?.roofFace ? { roof: k.ai.roofFace } : {}) });
+    kits.set(k.id, { id: k.id, width: k.width, height: k.height, rows: k.rows, ...(k.ai?.access ? { access: k.ai.access } : derivedAccess ? { access: derivedAccess } : {}), ...(k.name ? { name: k.name } : {}), ...(k.ai?.tags ? { tags: k.ai.tags } : {}), ...(cells ? { cells } : {}), ...(k.ai?.roofFace ? { roof: k.ai.roofFace } : {}) });
   }
-  const bld = [...kits.keys()].filter((id) => id.startsWith("mc-bld-"));
+  const bld = [...kits.keys()].filter((id) => id.startsWith("mc-bgen-") || id.startsWith("mc-bld-"));
   return { group: (id) => groups.get(id) ?? [], kit: (id) => kits.get(id), buildingKits: () => bld, kitIds: () => [...kits.keys()] };
 }

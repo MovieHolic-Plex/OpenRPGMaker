@@ -380,6 +380,13 @@ function buildNodes(
           if (elseNodes.length) out.push({ k: "block", label: thenNodes.length ? "아니면" : `만약 아님: ${condition}`, tone: "cond", children: elseNodes });
           return;
         }
+        case "chance": {
+          for (const branch of branches) {
+            const children = meaningful(visit(branch.commands, [...path, branch.branchIndex]));
+            if (children.length) out.push({ k: "block", label: branch.label, tone: "cond", children });
+          }
+          return;
+        }
         default: {
           const dir = directionFor(command, names, mapId, storySwitches);
           if (command.kind === "presentItem") {

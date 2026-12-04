@@ -1,0 +1,106 @@
+[
+  {
+    "id": "pr-f18-in-meat-butcher-block",
+    "name": "거대 적삼나무 그루터기 원시 갈비 해체 도마대",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "indoor",
+      "furniture",
+      "hunter",
+      "butcher-block",
+      "meat",
+      "obsidian"
+    ],
+    "description": "나이테가 선명한 거대 적삼나무 그루터기 도마 위에 원시 맹수 통갈비 정육과 예리한 흑요석 식칼, 현무암 암염 사발을 올리고 옆에 힘줄 엮음 바구니를 곁들인 사냥꾼의 고기 손질대."
+  },
+  {
+    "id": "pr-f18-in-tallow-stone-brazier",
+    "name": "매머드 갈비뼈 삼각대 현무암 수지 화로",
+    "type": "furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "indoor",
+      "furniture",
+      "brazier",
+      "fire",
+      "lighting",
+      "mammoth-bone"
+    ],
+    "description": "휘어진 탈색 매머드 갈비뼈 세 개를 힘줄로 결속해 세운 삼각 받침대 위에 기하학 문양을 새긴 현무암 화구를 얹고 따뜻한 송진·수지 기름 불꽃을 피운 실내 조명 화로."
+  },
+  {
+    "id": "pr-f18-in-raptor-saddle-stand",
+    "name": "적토 가죽 공룡 안장·뼈 재갈 목재 거치대",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "indoor",
+      "furniture",
+      "tamer",
+      "raptor",
+      "saddle",
+      "tack-stand"
+    ],
+    "description": "튼튼하게 엮은 삼나무 A형 안장 거치대 위에 상아 앞가리개와 뼈 등자가 달린 적토 염색 가죽 공룡 승마 안장을 걸치고 양옆에 조각 뼈 재갈과 감긴 덩굴 고삐를 걸어 둔 조련사 마구대."
+  },
+  {
+    "id": "pr-f18-in-stalagmite-crystal-cluster",
+    "name": "청록·호박 광물 수정 박힌 석회동굴 석순 기둥",
+    "type": "prop",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "prehistoric",
+      "indoor",
+      "prop",
+      "cavern",
+      "stalagmite",
+      "crystal",
+      "turquoise",
+      "amber"
+    ],
+    "description": "계단식 유석 기단 위로 솟아오른 종유 석회암 석순 기둥 옆구리에 은은하게 빛나는 청록색 광물 결정과 따뜻한 황금빛 호박 수정 군락이 촘촘히 박힌 동굴 광석 기둥."
+  },
+  {
+    "id": "pr-f18-in-fermenting-berry-vats",
+    "name": "야자잎 밀봉 적토 열매 발효 독 쌍과 뿔잔 걸이",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "indoor",
+      "furniture",
+      "brewing",
+      "vat",
+      "pottery",
+      "drinking-horn"
+    ],
+    "description": "넓은 야자수 잎과 삼줄로 밀봉한 숙성 독과 보랏빛 산열매 거품이 보글거리는 발효 독 한 쌍에 긴 나무 으깸 주걱과 들소 뿔잔 3개를 건 거치대를 함께 배치한 부족 양조 설비."
+  },
+  {
+    "id": "pr-f18-in-bone-flute-drum-mat",
+    "name": "뼈 피리·손북·거북등 딸랑이 갈대 악사 돗자리",
+    "type": "furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "prehistoric",
+      "indoor",
+      "furniture",
+      "ritual",
+      "music",
+      "drum",
+      "bone-flute",
+      "mat"
+    ],
+    "description": "적토 테두리와 술 장식을 넣어 촘촘히 짠 갈대 의식용 돗자리 위에 크고 작은 생가죽 손북 한 쌍, 지공을 뚫은 독수리 뼈 피리, 육각 거북 등껍질 딸랑이를 정갈히 늘어놓은 부족 악사 자리."
+  }
+]

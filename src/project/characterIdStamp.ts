@@ -52,6 +52,8 @@ function commandIsSocial(command: Command): boolean {
     case "fork":
       if (conditionIsSocial(command.condition)) return true;
       return commandsHaveSocial(command.then) || commandsHaveSocial(command.else);
+    case "chance":
+      return command.branches.some((branch) => commandsHaveSocial(branch.then));
     case "choices":
       return command.options.some((option) => commandsHaveSocial(option.branch))
         || commandsHaveSocial(command.cancelBranch);

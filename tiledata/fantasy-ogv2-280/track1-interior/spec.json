@@ -1,0 +1,2957 @@
+{
+  "packId": "fantasy-280-t1-interior",
+  "title": "판타지 핵심 실내 기물 90종 (왕성·길드·주점·연금·대장간·대성당)",
+  "summary": "Carbon Medium 1-Pass 3/4 판타지 핵심 실내 기물 90종 (왕성·길드·주점·연금·대장간·대성당) (90종, fable-city.json)",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "items": [
+    {
+      "id": "abi-ogv2-royal-lion-throne-dais",
+      "name": "왕성 사자문장 진홍 단상 대옥좌",
+      "type": "prop",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "왕성",
+        "옥좌",
+        "알현실",
+        "단상",
+        "사자문장",
+        "왕실"
+      ],
+      "words": [
+        "왕성 사자문장 진홍 단상 대옥좌",
+        "abi-ogv2-royal-lion-throne-dais"
+      ],
+      "description": "이단 백대리석 진홍 양탄자 단상 위에 황금 사자 팔걸이와 홍옥 보주 대옥좌를 올린 알현실 중심 좌석",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-council-war-map-table",
+      "name": "왕국 전략 지형모형 작전 원탁",
+      "type": "prop",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "작전탁자",
+        "전략지도",
+        "지형모형",
+        "왕성",
+        "알현실",
+        "회의"
+      ],
+      "words": [
+        "왕국 전략 지형모형 작전 원탁",
+        "abi-ogv2-council-war-map-table"
+      ],
+      "description": "양피지 대륙 지도 위에 채색 성채와 군기 모형 및 황동 컴퍼스와 촛불을 배치한 참나무 작전 탁자",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-heraldic-sword-shield-crest",
+      "name": "쌍검 교차 왕가 방패 벽장식",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "방패장식",
+        "쌍검",
+        "왕가문장",
+        "벽장식",
+        "기사",
+        "왕성"
+      ],
+      "words": [
+        "쌍검 교차 왕가 방패 벽장식",
+        "abi-ogv2-heraldic-sword-shield-crest"
+      ],
+      "description": "은빛 대검 두 자루를 교차하고 황금 사자 문장과 진홍 리본을 두른 왕가 방패를 건 벽면 장식",
+      "block": []
+    },
+    {
+      "id": "abi-ogv2-velvet-royal-banner-gold",
+      "name": "금수놓이 진홍 왕실 수직 배너",
+      "type": "prop",
+      "w": 1,
+      "h": 3,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "왕실배너",
+        "진홍깃발",
+        "금수",
+        "벽걸이",
+        "알현실",
+        "왕관문양"
+      ],
+      "words": [
+        "금수놓이 진홍 왕실 수직 배너",
+        "abi-ogv2-velvet-royal-banner-gold"
+      ],
+      "description": "황동 가로봉 아래 황금 태양 왕관 자수와 금실 술을 매단 제비꼬리 진홍 벨벳 왕실 배너",
+      "block": []
+    },
+    {
+      "id": "abi-ogv2-azure-knight-banner-silver",
+      "name": "은빛 독수리 청색 기사단 배너",
+      "type": "prop",
+      "w": 1,
+      "h": 3,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "기사단배너",
+        "청색깃발",
+        "독수리문장",
+        "은술",
+        "벽걸이",
+        "왕성"
+      ],
+      "words": [
+        "은빛 독수리 청색 기사단 배너",
+        "abi-ogv2-azure-knight-banner-silver"
+      ],
+      "description": "창끝 장식봉에 걸린 짙은 청색 비단 바탕 위 은빛 쌍날개 독수리 문장과 은술 기사단 배너",
+      "block": []
+    },
+    {
+      "id": "abi-ogv2-palace-feast-roast-table",
+      "name": "통구이 만찬과 은촛대 연회 식탁",
+      "type": "prop",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "연회식탁",
+        "만찬",
+        "통구이",
+        "은촛대",
+        "궁전연회",
+        "식탁"
+      ],
+      "words": [
+        "통구이 만찬과 은촛대 연회 식탁",
+        "abi-ogv2-palace-feast-roast-table"
+      ],
+      "description": "백색 식탁보와 진홍 러너 위에 노릇한 통구이 대접시와 과일 그릇 및 삼지 은촛대를 차린 연회상",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-royal-canopy-bed-crimson",
+      "name": "금관 천개 진홍 비단 왕실 침대",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "왕실침대",
+        "천개침대",
+        "진홍휘장",
+        "귀족침실",
+        "호두나무",
+        "침구"
+      ],
+      "words": [
+        "금관 천개 진홍 비단 왕실 침대",
+        "abi-ogv2-royal-canopy-bed-crimson"
+      ],
+      "description": "황금 왕관 천개와 묶어 올린 진홍 비단 휘장 및 금박 자수 침구를 갖춘 호두나무 사주 왕실 침대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-carved-oak-throne-chair",
+      "name": "금장 조각 참나무 귀빈 팔걸이의자",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "귀빈의자",
+        "팔걸이의자",
+        "벨벳의자",
+        "참나무",
+        "왕성가구",
+        "좌석"
+      ],
+      "words": [
+        "금장 조각 참나무 귀빈 팔걸이의자",
+        "abi-ogv2-carved-oak-throne-chair"
+      ],
+      "description": "누빔 진홍 벨벳 등받이와 황동 징을 박고 소용돌이 조각 팔걸이를 더한 참나무 귀빈 의자",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-gilded-treasure-coffer",
+      "name": "보석 박힌 왕실 황금 보물궤",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "보물궤",
+        "황금상자",
+        "보석상자",
+        "왕실금고",
+        "수납함",
+        "사자장식"
+      ],
+      "words": [
+        "보석 박힌 왕실 황금 보물궤",
+        "abi-ogv2-gilded-treasure-coffer"
+      ],
+      "description": "둥근 금장 덮개에 청옥과 홍옥을 박고 정면에 황금 사자 머리 걸쇠를 단 중후한 왕실 보물궤",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-marble-bust-pedestal-king",
+      "name": "초대 국왕 백대리석 흉상 기단",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "대리석흉상",
+        "국왕조각",
+        "기단",
+        "궁전장식",
+        "조각상",
+        "왕실"
+      ],
+      "words": [
+        "초대 국왕 백대리석 흉상 기단",
+        "abi-ogv2-marble-bust-pedestal-king"
+      ],
+      "description": "월계 왕관과 망토를 두른 수염 난 국왕 흉상을 세로 홈 조각 백대리석 기단 위에 올린 조형물",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-wrought-chandelier-brazier",
+      "name": "육각 연철 촛불 대형 입식 화로대",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "입식화로",
+        "촛불조명",
+        "연철받침",
+        "화로대",
+        "궁전조명",
+        "불빛"
+      ],
+      "words": [
+        "육각 연철 촛불 대형 입식 화로대",
+        "abi-ogv2-wrought-chandelier-brazier"
+      ],
+      "description": "묵직한 삼각 연철 받침 위에 붉은 숯불 화구와 촛불 여섯 개를 두른 청동 고리형 입식 화로대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-royal-red-gold-runner",
+      "name": "황금 테두리 진홍 궁전 직조 양탄자",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "궁전양탄자",
+        "진홍카펫",
+        "금박문양",
+        "깔개",
+        "알현실바닥",
+        "직조러그"
+      ],
+      "words": [
+        "황금 테두리 진홍 궁전 직조 양탄자",
+        "abi-ogv2-royal-red-gold-runner"
+      ],
+      "description": "진홍 바탕에 황금 덩굴 테두리와 네 귀퉁이 청옥 메달리온 및 양끝 술을 직조한 궁전 양탄자",
+      "block": []
+    },
+    {
+      "id": "abi-ogv2-stained-lancet-sun-window",
+      "name": "태양문양 첨두 스테인드글라스 창",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "스테인드글라스",
+        "첨두창",
+        "태양문양",
+        "색유리창",
+        "석조아치",
+        "궁전창문"
+      ],
+      "words": [
+        "태양문양 첨두 스테인드글라스 창",
+        "abi-ogv2-stained-lancet-sun-window"
+      ],
+      "description": "뾰족한 석조 아치 틀 안에 황금 태양광과 청색 하늘 및 보석빛 색유리를 끼운 궁전 첨두창",
+      "block": []
+    },
+    {
+      "id": "abi-ogv2-nobles-wine-goblet-sideboard",
+      "name": "황금 성배와 포도주병 귀족 찬장",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "귀족찬장",
+        "포도주병",
+        "황금성배",
+        "호두나무",
+        "연회가구",
+        "수납장"
+      ],
+      "words": [
+        "황금 성배와 포도주병 귀족 찬장",
+        "abi-ogv2-nobles-wine-goblet-sideboard"
+      ],
+      "description": "레이스 덮개를 깐 호두나무 찬장 위에 은주전자와 홍빛 포도주병 및 황금 잔을 진열한 가구",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-court-scribe-lectern-desk",
+      "name": "양피지 칙서와 깃펜 재상 집무대",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "재상집무대",
+        "경사책상",
+        "양피지칙서",
+        "깃펜",
+        "잉크병",
+        "궁전서재"
+      ],
+      "words": [
+        "양피지 칙서와 깃펜 재상 집무대",
+        "abi-ogv2-court-scribe-lectern-desk"
+      ],
+      "description": "밀랍 인장을 찍은 양피지 칙서와 흰 깃펜 및 황동 잉크병과 촛불을 올린 경사형 재상 집무대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-ceremonial-halberd-rack",
+      "name": "금장 미늘창과 의장검 거치 선반",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "무기거치대",
+        "미늘창",
+        "의장검",
+        "근위대",
+        "왕성무기고",
+        "창거치대"
+      ],
+      "words": [
+        "금장 미늘창과 의장검 거치 선반",
+        "abi-ogv2-ceremonial-halberd-rack"
+      ],
+      "description": "붉은 술이 달린 은빛 금장 미늘창과 왕실 의장검을 나란히 세워 보관하는 참나무 무기 거치대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-palace-hearth-mantelpiece",
+      "name": "사자 부조 대리석 궁전 대벽난로",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "대리석벽난로",
+        "궁전난로",
+        "사자부조",
+        "장작불",
+        "귀족침실",
+        "난방"
+      ],
+      "words": [
+        "사자 부조 대리석 궁전 대벽난로",
+        "abi-ogv2-palace-hearth-mantelpiece"
+      ],
+      "description": "사자 머리 기둥과 금장 상부 장식을 갖추고 황동 장작받침 뒤로 불꽃이 타오르는 대리석 벽난로",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-gilded-folding-screen",
+      "name": "금박 문양 삼폭 귀족 탈의 병풍",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "삼폭병풍",
+        "금박병풍",
+        "학문양",
+        "귀족침실",
+        "접이식가림막",
+        "궁전장식"
+      ],
+      "words": [
+        "금박 문양 삼폭 귀족 탈의 병풍",
+        "abi-ogv2-gilded-folding-screen"
+      ],
+      "description": "황동 경첩으로 이은 흑단 틀 안에 황금 학과 덩굴 그림 비단을 장식한 삼폭 접이식 귀족 병풍",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-guild-quest-notice-board",
+      "name": "모험가 길드 봉랍 의뢰 공고판",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "길드",
+        "의뢰",
+        "공고판",
+        "봉랍",
+        "모험가",
+        "단검"
+      ],
+      "words": [
+        "모험가 길드 봉랍 의뢰 공고판",
+        "abi-ogv2-guild-quest-notice-board"
+      ],
+      "description": "작은 지붕 아래 봉랍 의뢰서와 단검이 꽂힌 참나무 길드 공고판",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-guild-reception-counter",
+      "name": "모험가 길드 등급패 접수 카운터",
+      "type": "prop",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "길드",
+        "카운터",
+        "접수대",
+        "천칭",
+        "등급패",
+        "모험가"
+      ],
+      "words": [
+        "모험가 길드 등급패 접수 카운터",
+        "abi-ogv2-guild-reception-counter"
+      ],
+      "description": "황동 천칭과 등급 휘장함, 호출 종을 갖춘 참나무 석재 접수대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-monster-trophy-wyvern-head",
+      "name": "참나무 방패판 와이번 뿔 박제",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "와이번",
+        "박제",
+        "트로피",
+        "방패판",
+        "길드",
+        "벽장식"
+      ],
+      "words": [
+        "참나무 방패판 와이번 뿔 박제",
+        "abi-ogv2-monster-trophy-wyvern-head"
+      ],
+      "description": "참나무 문장 방패판에 고정한 진홍 비늘 와이번 머리 박제 장식",
+      "block": []
+    },
+    {
+      "id": "abi-ogv2-adventurer-gear-locker-rack",
+      "name": "모험가 배낭과 랜턴 장비 보관대",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "모험가",
+        "배낭",
+        "랜턴",
+        "밧줄",
+        "보관대",
+        "장비"
+      ],
+      "words": [
+        "모험가 배낭과 랜턴 장비 보관대",
+        "abi-ogv2-adventurer-gear-locker-rack"
+      ],
+      "description": "가죽 배낭과 밧줄, 황동 랜턴과 망토를 수납한 목재 장비 선반",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-tavern-oak-tap-bar",
+      "name": "황동 맥주 탭과 거품 잔 주점 바",
+      "type": "prop",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "주점",
+        "카운터",
+        "맥주탭",
+        "생맥주",
+        "참나무",
+        "술집"
+      ],
+      "words": [
+        "황동 맥주 탭과 거품 잔 주점 바",
+        "abi-ogv2-tavern-oak-tap-bar"
+      ],
+      "description": "삼구 황동 생맥주 탭과 거품 가득한 잔이 놓인 참나무 주점 바",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-stacked-ale-keg-cradle",
+      "name": "무쇠 테 에일 오크통 이단 거치대",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "주점",
+        "오크통",
+        "에일",
+        "맥주통",
+        "거치대",
+        "양조"
+      ],
+      "words": [
+        "무쇠 테 에일 오크통 이단 거치대",
+        "abi-ogv2-stacked-ale-keg-cradle"
+      ],
+      "description": "무쇠 테를 두른 에일 오크통과 물받이 양동이가 놓인 이단 거치대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-hearth-roast-spit-fire",
+      "name": "회전 통구이 꼬치와 무쇠솥 화덕",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "화덕",
+        "벽난로",
+        "통구이",
+        "무쇠솥",
+        "모닥불",
+        "주점"
+      ],
+      "words": [
+        "회전 통구이 꼬치와 무쇠솥 화덕",
+        "abi-ogv2-hearth-roast-spit-fire"
+      ],
+      "description": "이글거리는 숯불 위 통구이 고기와 무쇠 수프 솥이 걸린 돌 화덕",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-tavern-round-mug-table",
+      "name": "맥주 조끼와 스튜 통나무 원탁",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "원탁",
+        "식탁",
+        "주점",
+        "맥주잔",
+        "스튜",
+        "의자"
+      ],
+      "words": [
+        "맥주 조끼와 스튜 통나무 원탁",
+        "abi-ogv2-tavern-round-mug-table"
+      ],
+      "description": "거품 맥주잔과 구운 빵, 따뜻한 스튜 그릇이 차려진 주점 원탁",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-bard-lute-stage-corner",
+      "name": "류트와 작은 북 음유시인 연주단",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "음유시인",
+        "류트",
+        "연주단",
+        "무대",
+        "주점",
+        "악기"
+      ],
+      "words": [
+        "류트와 작은 북 음유시인 연주단",
+        "abi-ogv2-bard-lute-stage-corner"
+      ],
+      "description": "붉은 융단 위 류트와 손북, 보면대와 촛불을 갖춘 목재 연주단",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-inn-bunk-bed-oak",
+      "name": "양모 담요 참나무 여관 이층침대",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "여관",
+        "이층침대",
+        "침대",
+        "참나무",
+        "양모담요",
+        "숙소"
+      ],
+      "words": [
+        "양모 담요 참나무 여관 이층침대",
+        "abi-ogv2-inn-bunk-bed-oak"
+      ],
+      "description": "측면 사다리와 격자무늬 양모 담요를 갖춘 튼튼한 참나무 이층침대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-inn-washstand-pitcher",
+      "name": "백자 물주전자와 대야 여관 세면대",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "여관",
+        "세면대",
+        "물주전자",
+        "대야",
+        "수건",
+        "삼나무"
+      ],
+      "words": [
+        "백자 물주전자와 대야 여관 세면대",
+        "abi-ogv2-inn-washstand-pitcher"
+      ],
+      "description": "푸른 테 백자 대야와 물주전자, 비누와 수건이 걸린 삼나무 세면대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-bounty-poster-pillar-rack",
+      "name": "수배 초상화 육각 기둥 알림대",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "길드",
+        "수배서",
+        "초상화",
+        "기둥",
+        "알림대",
+        "랜턴"
+      ],
+      "words": [
+        "수배 초상화 육각 기둥 알림대",
+        "abi-ogv2-bounty-poster-pillar-rack"
+      ],
+      "description": "랜턴 지붕 아래 수배 초상화 전단이 둘러 붙은 참나무 육각 기둥",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-tavern-bottle-backbar",
+      "name": "호박빛 증류주와 와인 주점 뒷선반",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "주점",
+        "뒷선반",
+        "술병",
+        "와인",
+        "증류주",
+        "진열장"
+      ],
+      "words": [
+        "호박빛 증류주와 와인 주점 뒷선반",
+        "abi-ogv2-tavern-bottle-backbar"
+      ],
+      "description": "거울 아치 선반마다 호박빛 증류주와 루비 와인병이 진열된 뒷선반",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-traveler-trunk-bedroll",
+      "name": "가죽 벨트 여장 궤짝과 침낭 묶음",
+      "type": "prop",
+      "w": 2,
+      "h": 1,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "궤짝",
+        "침낭",
+        "여행짐",
+        "수통",
+        "모험가",
+        "수납"
+      ],
+      "words": [
+        "가죽 벨트 여장 궤짝과 침낭 묶음",
+        "abi-ogv2-traveler-trunk-bedroll"
+      ],
+      "description": "황동 모서리 나무 궤짝 옆에 둥글게 만 양모 침낭과 수통을 둔 짐",
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-fireplace-kettle-armchair",
+      "name": "누빔 가죽 안락의자와 양털 발받침",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "안락의자",
+        "의자",
+        "가죽",
+        "발받침",
+        "양털",
+        "여관"
+      ],
+      "words": [
+        "누빔 가죽 안락의자와 양털 발받침",
+        "abi-ogv2-fireplace-kettle-armchair"
+      ],
+      "description": "황동 징을 박은 갈색 가죽 날개 안락의자와 복슬한 양털 발받침",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-hanging-cured-ham-herbs",
+      "name": "훈제 햄 다리와 마늘 향초 들보걸이",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "훈제햄",
+        "마늘",
+        "향초",
+        "소시지",
+        "주방",
+        "들보걸이"
+      ],
+      "words": [
+        "훈제 햄 다리와 마늘 향초 들보걸이",
+        "abi-ogv2-hanging-cured-ham-herbs"
+      ],
+      "description": "무쇠 갈고리 들보에 훈제 햄과 엮은 마늘, 말린 향초를 매단 걸이",
+      "block": []
+    },
+    {
+      "id": "abi-ogv2-dice-card-gambler-table",
+      "name": "상아 주사위와 금화 녹색 유희탁",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "유희탁",
+        "주사위",
+        "금화",
+        "팔각탁자",
+        "주점",
+        "식탁"
+      ],
+      "words": [
+        "상아 주사위와 금화 녹색 유희탁",
+        "abi-ogv2-dice-card-gambler-table"
+      ],
+      "description": "녹색 천 팔각 탁자 위에 상아 주사위와 금화 더미, 패를 펼친 유희탁",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-inn-room-tag-pigeonhole",
+      "name": "황동 객실 번호패 여관 벽걸이함",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "여관",
+        "객실번호패",
+        "걸이판",
+        "서신함",
+        "벽걸이함",
+        "황동종"
+      ],
+      "words": [
+        "황동 객실 번호패 여관 벽걸이함",
+        "abi-ogv2-inn-room-tag-pigeonhole"
+      ],
+      "description": "객실 번호패 걸이판과 봉인 서신, 황동 종을 갖춘 호두나무 벽걸이함",
+      "block": []
+    },
+    {
+      "id": "abi-ogv2-copper-alembic-distiller",
+      "name": "나선 냉각관 구리 증류기 실험대",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "연금술",
+        "증류기",
+        "구리솥",
+        "실험대",
+        "플라스크"
+      ],
+      "words": [
+        "나선 냉각관 구리 증류기 실험대",
+        "abi-ogv2-copper-alembic-distiller"
+      ],
+      "description": "망치질한 구리 증류솥과 나선형 냉각관, 청록 플라스크를 갖춘 증류 실험대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-bubbling-ruby-cauldron",
+      "name": "루비빛 영약 끓는 무쇠 가마솥",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "연금술",
+        "가마솥",
+        "영약",
+        "무쇠솥",
+        "화덕"
+      ],
+      "words": [
+        "루비빛 영약 끓는 무쇠 가마솥",
+        "abi-ogv2-bubbling-ruby-cauldron"
+      ],
+      "description": "달아오른 숯불 화덕 위에서 루비빛 영약 거품이 보글거리는 둥근 무쇠 가마솥",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-apothecary-herb-drawer-wall",
+      "name": "백자 약단지와 다칸 약재 서랍장",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "약재장",
+        "서랍장",
+        "백자단지",
+        "연금술",
+        "약방"
+      ],
+      "words": [
+        "백자 약단지와 다칸 약재 서랍장",
+        "abi-ogv2-apothecary-herb-drawer-wall"
+      ],
+      "description": "청화백자 약단지가 줄지어 놓인 상단 선반과 황동 손잡이 다칸 약재 서랍장",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-glowing-elixir-display-case",
+      "name": "적청금 비약병 발광 유리 진열장",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "진열장",
+        "비약병",
+        "포션",
+        "연금술",
+        "유리장"
+      ],
+      "words": [
+        "적청금 비약병 발광 유리 진열장",
+        "abi-ogv2-glowing-elixir-display-case"
+      ],
+      "description": "붉고 푸른 황금빛 비약 유리병들이 은은하게 빛나는 마호가니 유리 진열장",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-alchemist-mortar-scale-bench",
+      "name": "옥 약절구와 황동 천칭 조제 작업대",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "약절구",
+        "황동천칭",
+        "조제대",
+        "시험관",
+        "연금술"
+      ],
+      "words": [
+        "옥 약절구와 황동 천칭 조제 작업대",
+        "abi-ogv2-alchemist-mortar-scale-bench"
+      ],
+      "description": "푸른 옥 약절구와 양팔 황동 천칭, 시험관 꽂이가 놓인 약제 조제 작업대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-herb-drying-ceiling-rack",
+      "name": "라벤더와 발광버섯 약초 건조걸이",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "약초",
+        "건조걸이",
+        "발광버섯",
+        "라벤더",
+        "연금술"
+      ],
+      "words": [
+        "라벤더와 발광버섯 약초 건조걸이",
+        "abi-ogv2-herb-drying-ceiling-rack"
+      ],
+      "description": "보랏빛 라벤더와 붉은 독초, 청록 발광버섯 다발을 매단 삼나무 건조걸이",
+      "block": []
+    },
+    {
+      "id": "abi-ogv2-arcane-enchants-rune-table",
+      "name": "은빛 룬 각인판 마법부여 작업대",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "마법부여",
+        "룬석판",
+        "마력석",
+        "마법진",
+        "작업대"
+      ],
+      "words": [
+        "은빛 룬 각인판 마법부여 작업대",
+        "abi-ogv2-arcane-enchants-rune-table"
+      ],
+      "description": "청록빛 마법진 석판과 떠오른 마력석, 은 끌이 놓인 마법부여 작업대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-brass-celestial-armillary",
+      "name": "다중 황동 궤도 고리 대형 혼천의",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "혼천의",
+        "천구의",
+        "황동고리",
+        "마법기구",
+        "성좌"
+      ],
+      "words": [
+        "다중 황동 궤도 고리 대형 혼천의",
+        "abi-ogv2-brass-celestial-armillary"
+      ],
+      "description": "조각된 석재 받침 위 황금 태양핵과 푸른 천구를 감싼 다중 황동 혼천의",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-grimoire-pedestal-open",
+      "name": "보석 장정 고대 마도서 독서대",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "마도서",
+        "독서대",
+        "마법서",
+        "고서",
+        "마법"
+      ],
+      "words": [
+        "보석 장정 고대 마도서 독서대",
+        "abi-ogv2-grimoire-pedestal-open"
+      ],
+      "description": "금장 경첩과 보석 장식 고대 마도서가 펼쳐진 어두운 참나무 독서대",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-scroll-cubby-arch-shelf",
+      "name": "봉인 양피지 격자 두루마리 서가",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "서가",
+        "판타지두루마리",
+        "양피지",
+        "서재",
+        "보관장"
+      ],
+      "words": [
+        "봉인 양피지 격자 두루마리 서가",
+        "abi-ogv2-scroll-cubby-arch-shelf"
+      ],
+      "description": "적청금 리본으로 묶은 양피지 두루마리가 빼곡한 아치형 격자 서가",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-crystal-scrying-orb-table",
+      "name": "성운 감도는 예언 수정구 벨벳 원탁",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "수정구",
+        "예언",
+        "점성술",
+        "벨벳원탁",
+        "마법"
+      ],
+      "words": [
+        "성운 감도는 예언 수정구 벨벳 원탁",
+        "abi-ogv2-crystal-scrying-orb-table"
+      ],
+      "description": "별무늬 남색 벨벳 식탁보 위 황동 발톱 받침에 놓인 예언 수정구 원탁",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-mana-battery-glass-tank",
+      "name": "청색 에테르 결정 황동 유리 수조",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "마력수조",
+        "에테르결정",
+        "마법공학",
+        "유리수조",
+        "마법"
+      ],
+      "words": [
+        "청색 에테르 결정 황동 유리 수조",
+        "abi-ogv2-mana-battery-glass-tank"
+      ],
+      "description": "리벳 박힌 황동 덮개와 압력계 사이 푸른 마력 결정이 떠 있는 유리 수조",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-homunculus-specimen-shelf",
+      "name": "정령핵과 용비늘 유리 표본 선반장",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "표본장",
+        "정령핵",
+        "용비늘",
+        "유리종",
+        "연금술"
+      ],
+      "words": [
+        "정령핵과 용비늘 유리 표본 선반장",
+        "abi-ogv2-homunculus-specimen-shelf"
+      ],
+      "description": "빛나는 정령핵과 붉은 용비늘, 산호 표본 유리병을 진열한 이단 선반장",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-star-chart-easel-board",
+      "name": "남색 별자리 성도 삼각 목재 이젤",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "성도",
+        "별자리",
+        "이젤",
+        "점성술",
+        "마법"
+      ],
+      "words": [
+        "남색 별자리 성도 삼각 목재 이젤",
+        "abi-ogv2-star-chart-easel-board"
+      ],
+      "description": "황금 별자리 선이 그려진 남색 성도 액자와 황동 컴퍼스를 받친 목재 이젤",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-wizard-arched-bookcase",
+      "name": "사다리 달린 아치형 마법 대서가",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "대서가",
+        "마법서장",
+        "책장",
+        "사다리",
+        "서재"
+      ],
+      "words": [
+        "사다리 달린 아치형 마법 대서가",
+        "abi-ogv2-wizard-arched-bookcase"
+      ],
+      "description": "다채로운 가죽 장정 마법서와 황동 이동식 사다리, 천구의가 있는 대서가",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-rune-chalk-study-rug",
+      "name": "금빛 기하학 연성진 원형 연구 깔개",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "깔개",
+        "양탄자",
+        "연성진",
+        "마법진",
+        "연구실"
+      ],
+      "words": [
+        "금빛 기하학 연성진 원형 연구 깔개",
+        "abi-ogv2-rune-chalk-study-rug"
+      ],
+      "description": "짙은 남색과 청록 직물 위에 금빛 기하학 연성진을 수놓은 원형 연구 깔개",
+      "block": []
+    },
+    {
+      "id": "abi-ogv2-gem-cutting-loupe-desk",
+      "name": "루비와 사파이어 원석 보석세공대",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "보석세공",
+        "원석",
+        "연마대",
+        "확대경",
+        "연금술"
+      ],
+      "words": [
+        "루비와 사파이어 원석 보석세공대",
+        "abi-ogv2-gem-cutting-loupe-desk"
+      ],
+      "description": "황동 연마 휠과 확대경 암, 깎아낸 루비와 사파이어가 놓인 보석세공대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-alchemical-furnace-athanor",
+      "name": "불꽃 관측창 벽돌 연금술 아타노르",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "아타노르",
+        "연금술화로",
+        "용광로",
+        "도가니",
+        "연금술"
+      ],
+      "words": [
+        "불꽃 관측창 벽돌 연금술 아타노르",
+        "abi-ogv2-alchemical-furnace-athanor"
+      ],
+      "description": "주황빛 불꽃이 타오르는 아치형 화구와 구리 굴뚝을 갖춘 벽돌 연금술 화로",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-smith-brick-forge-hood",
+      "name": "시뻘건 숯불 적벽돌 대장간 용광로",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "대장간",
+        "용광로",
+        "화덕",
+        "적벽돌",
+        "숯불",
+        "제련"
+      ],
+      "words": [
+        "시뻘건 숯불 적벽돌 대장간 용광로",
+        "abi-ogv2-smith-brick-forge-hood"
+      ],
+      "description": "시뻘건 숯불과 달궈진 검신이 놓인 리벳 철제 후드 적벽돌 대장간 화덕",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-leather-giant-bellows",
+      "name": "황동 노즐 가죽 주름 대형 풀무",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "대장간",
+        "풀무",
+        "가죽",
+        "황동",
+        "송풍기",
+        "공방"
+      ],
+      "words": [
+        "황동 노즐 가죽 주름 대형 풀무",
+        "abi-ogv2-leather-giant-bellows"
+      ],
+      "description": "참나무 받침대 위에 올린 황동 징 장식 가죽 주름과 무쇠 노즐 대형 풀무",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-heavy-horn-anvil-stump",
+      "name": "참나무 그루터기 강철 뿔모루",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "대장간",
+        "판타지모루",
+        "뿔모루",
+        "그루터기",
+        "망치",
+        "단조"
+      ],
+      "words": [
+        "참나무 그루터기 강철 뿔모루",
+        "abi-ogv2-heavy-horn-anvil-stump"
+      ],
+      "description": "굵은 참나무 그루터기에 단단히 고정된 강철 뿔모루와 망치 집게 세트",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-stone-quenching-trough",
+      "name": "달군 검 잠긴 석조 담금질 냉각수조",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "대장간",
+        "수조",
+        "담금질",
+        "냉각수조",
+        "석조",
+        "검"
+      ],
+      "words": [
+        "달군 검 잠긴 석조 담금질 냉각수조",
+        "abi-ogv2-stone-quenching-trough"
+      ],
+      "description": "차가운 물 위로 하얀 수증기가 피어오르고 달군 검이 걸친 화강암 담금질 수조",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-pedal-grindstone-wheel",
+      "name": "발판 회전 숫돌 무기 연마기",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "대장간",
+        "숫돌",
+        "연마기",
+        "회전숫돌",
+        "발판",
+        "공방"
+      ],
+      "words": [
+        "발판 회전 숫돌 무기 연마기",
+        "abi-ogv2-pedal-grindstone-wheel"
+      ],
+      "description": "목재 삼각틀에 둥근 사암 숫돌 바퀴와 발판 페달 물받이를 갖춘 연마기",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-forged-sword-wall-rack",
+      "name": "대검과 전투도끼 무기점 벽선반",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "무기점",
+        "벽선반",
+        "대검",
+        "전투도끼",
+        "전투망치",
+        "진열대"
+      ],
+      "words": [
+        "대검과 전투도끼 무기점 벽선반",
+        "abi-ogv2-forged-sword-wall-rack"
+      ],
+      "description": "양손 대검과 은빛 세검 양날 전투도끼 전투망치를 나란히 거치한 참나무 벽선반",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-paladin-plate-armor-stand",
+      "name": "금테 은빛 성기사 판금갑옷 거치대",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "무기점",
+        "판금갑옷",
+        "성기사",
+        "투구",
+        "거치대",
+        "갑주"
+      ],
+      "words": [
+        "금테 은빛 성기사 판금갑옷 거치대",
+        "abi-ogv2-paladin-plate-armor-stand"
+      ],
+      "description": "붉은 깃털 투구와 황금 십자 문양 은빛 흉갑을 세워 둔 성기사 판금갑옷 거치대",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-crimson-shield-spear-display",
+      "name": "문장 방패와 장창 무기고 진열대",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "무기고",
+        "방패",
+        "장창",
+        "문장",
+        "진열대",
+        "무기점"
+      ],
+      "words": [
+        "문장 방패와 장창 무기고 진열대",
+        "abi-ogv2-crimson-shield-spear-display"
+      ],
+      "description": "사자와 태양 십자 문장 방패 세 점 뒤로 강철 장창을 꽂아 둔 무기고 진열대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-ingot-coal-crate-stack",
+      "name": "미스릴과 구리 주괴 광석 보관함",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "대장간",
+        "미스릴",
+        "주괴",
+        "광석",
+        "석탄",
+        "보관함"
+      ],
+      "words": [
+        "미스릴과 구리 주괴 광석 보관함",
+        "abi-ogv2-ingot-coal-crate-stack"
+      ],
+      "description": "푸른빛 미스릴 주괴와 구리 금괴 석탄 덩이가 가득 담긴 보강 목재 보관함",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-weapon-shop-glass-counter",
+      "name": "벨벳 명검 진열 무기상점 매대",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "무기점",
+        "카운터",
+        "진열장",
+        "명검",
+        "벨벳",
+        "매대"
+      ],
+      "words": [
+        "벨벳 명검 진열 무기상점 매대",
+        "abi-ogv2-weapon-shop-glass-counter"
+      ],
+      "description": "붉은 벨벳 방석 위 보석 단검과 금장 칼집이 유리창 너머 보이는 무기점 매대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-tailor-silk-bolt-shelf",
+      "name": "비단과 벨벳 원단 재단사 선반장",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "재단사",
+        "포목점",
+        "비단",
+        "벨벳",
+        "원단",
+        "선반장"
+      ],
+      "words": [
+        "비단과 벨벳 원단 재단사 선반장",
+        "abi-ogv2-tailor-silk-bolt-shelf"
+      ],
+      "description": "진홍과 군청 비취색 비단 두루마리와 색실 실패가 칸마다 찬 재단사 선반장",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-mage-robe-mannequin-pair",
+      "name": "금수놓이 마법로브와 망토 마네킹",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "의상실",
+        "마네킹",
+        "마법로브",
+        "망토",
+        "재단사",
+        "상점"
+      ],
+      "words": [
+        "금수놓이 마법로브와 망토 마네킹",
+        "abi-ogv2-mage-robe-mannequin-pair"
+      ],
+      "description": "별무늬 남색 마법로브와 흰 털깃 진홍 귀족 망토를 입힌 목제 마네킹 한 쌍",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-oak-spinning-loom-frame",
+      "name": "금실 무늬 천 짜는 참나무 베틀",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "베틀",
+        "직조기",
+        "비단",
+        "금실",
+        "참나무",
+        "포목점"
+      ],
+      "words": [
+        "금실 무늬 천 짜는 참나무 베틀",
+        "abi-ogv2-oak-spinning-loom-frame"
+      ],
+      "description": "팽팽한 흰 날실 위로 붉은 금실 비단과 북이 놓인 참나무 베틀과 직조 의자",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-general-goods-barrel-trio",
+      "name": "곡물 자루와 기름 단지 잡화 더미",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "잡화점",
+        "곡물자루",
+        "기름단지",
+        "밧줄",
+        "수납",
+        "화물"
+      ],
+      "words": [
+        "곡물 자루와 기름 단지 잡화 더미",
+        "abi-ogv2-general-goods-barrel-trio"
+      ],
+      "description": "황금 밀알이 보이는 삼베 곡물 자루와 유약 발린 기름 단지 밧줄 상자 더미",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-merchant-abacus-safe-desk",
+      "name": "나무 주판과 무쇠 금고 상인 계산대",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "상점",
+        "계산대",
+        "주판",
+        "금고",
+        "저울",
+        "카운터"
+      ],
+      "words": [
+        "나무 주판과 무쇠 금고 상인 계산대",
+        "abi-ogv2-merchant-abacus-safe-desk"
+      ],
+      "description": "나무 주판과 황동 양팔 저울 금화 더미 아래 리벳 무쇠 금고를 둔 상인 계산대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-bakery-stone-dome-oven",
+      "name": "황금빛 화덕빵 굽는 아치형 돌가마",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "빵집",
+        "돌가마",
+        "화덕",
+        "화덕빵",
+        "주방",
+        "베이커리"
+      ],
+      "words": [
+        "황금빛 화덕빵 굽는 아치형 돌가마",
+        "abi-ogv2-bakery-stone-dome-oven"
+      ],
+      "description": "불꽃 타는 벽돌 아치 아궁이와 갓 구운 빵 나무 빵삽을 갖춘 회벽 돔 돌가마",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-artisan-bread-pastry-rack",
+      "name": "바게트와 과일파이 삼단 빵 진열대",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "빵집",
+        "바게트",
+        "과일파이",
+        "진열대",
+        "타르트",
+        "상점"
+      ],
+      "words": [
+        "바게트와 과일파이 삼단 빵 진열대",
+        "abi-ogv2-artisan-bread-pastry-rack"
+      ],
+      "description": "둥근 시골빵과 바게트 과일 타르트 크루아상을 가득 채운 삼단 등나무 빵 진열대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-leatherworker-saddle-bench",
+      "name": "안장과 화살통 가죽공방 작업대",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "가죽공방",
+        "안장",
+        "화살통",
+        "작업대",
+        "가죽",
+        "상점"
+      ],
+      "words": [
+        "안장과 화살통 가죽공방 작업대",
+        "abi-ogv2-leatherworker-saddle-bench"
+      ],
+      "description": "박음질된 말 안장과 깃털 화살통 무두질 가죽 반달칼을 올린 가죽공방 작업대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-cathedral-high-altar-gold",
+      "name": "황금 태양 성유물함 대성당 주성단",
+      "type": "prop",
+      "w": 4,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "성당",
+        "주성단",
+        "성유물함",
+        "대리석",
+        "촛대",
+        "신전"
+      ],
+      "words": [
+        "황금 태양 성유물함 대성당 주성단",
+        "abi-ogv2-cathedral-high-altar-gold"
+      ],
+      "description": "백색과 금빛 비단 제단보를 드리우고 태양 성광기와 쌍촛대를 올린 대리석 주성단",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-cathedral-pipe-organ-grand",
+      "name": "황금 파이프 열 대성당 파이프오르간",
+      "type": "prop",
+      "w": 4,
+      "h": 3,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "성당",
+        "파이프오르간",
+        "오르간",
+        "악기",
+        "성가대",
+        "참나무"
+      ],
+      "words": [
+        "황금 파이프 열 대성당 파이프오르간",
+        "abi-ogv2-cathedral-pipe-organ-grand"
+      ],
+      "description": "대칭을 이루는 황동·은빛 파이프 열과 이단 상아 건반을 갖춘 참나무 대성당 오르간",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-goddess-wings-marble-statue",
+      "name": "성배 받든 날개 여신 백대리석상",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "성당",
+        "여신상",
+        "석상",
+        "대리석",
+        "성배",
+        "신전"
+      ],
+      "words": [
+        "성배 받든 날개 여신 백대리석상",
+        "abi-ogv2-goddess-wings-marble-statue"
+      ],
+      "description": "팔각 대리석 기단 위에서 빛나는 황금 성배를 두 손으로 받쳐 든 날개 여신 조각상",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-carved-oak-church-pew",
+      "name": "백합 조각 옆판 성당 참나무 신도석",
+      "type": "prop",
+      "w": 3,
+      "h": 1,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "성당",
+        "신도석",
+        "긴의자",
+        "참나무",
+        "의자",
+        "예배당"
+      ],
+      "words": [
+        "백합 조각 옆판 성당 참나무 신도석",
+        "abi-ogv2-carved-oak-church-pew"
+      ],
+      "description": "백합 문양을 조각한 참나무 옆판과 진홍 벨벳 좌석 방석을 갖춘 성당 긴 신도석",
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-holy-water-marble-font",
+      "name": "조개 조각 대리석 성당 성수반",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "성당",
+        "성수반",
+        "성수",
+        "대리석",
+        "정화",
+        "예배당"
+      ],
+      "words": [
+        "조개 조각 대리석 성당 성수반",
+        "abi-ogv2-holy-water-marble-font"
+      ],
+      "description": "세로 홈 기둥 위에 황금 테두리와 맑은 푸른 성수를 담은 조개 모양 대리석 성수반",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-confessional-carved-booth",
+      "name": "격자 창과 벨벳 커튼 참나무 고해소",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "성당",
+        "고해소",
+        "참나무",
+        "벨벳커튼",
+        "예배당",
+        "성소"
+      ],
+      "words": [
+        "격자 창과 벨벳 커튼 참나무 고해소",
+        "abi-ogv2-confessional-carved-booth"
+      ],
+      "description": "나무 격자 창문과 진홍 벨벳 커튼, 십자 첨탑 지붕을 갖춘 이칸식 참나무 고해소",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-votive-candle-tier-stand",
+      "name": "봉헌 촛불 가득한 연철 계단식 촛대",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "성당",
+        "봉헌촛대",
+        "촛대",
+        "조명",
+        "촛불",
+        "기도"
+      ],
+      "words": [
+        "봉헌 촛불 가득한 연철 계단식 촛대",
+        "abi-ogv2-votive-candle-tier-stand"
+      ],
+      "description": "모래 받침 위 삼단 연철 선반마다 따뜻한 봉헌 밀랍초 불빛이 가득 켜진 성소 촛대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-sacred-flame-gold-brazier",
+      "name": "순백 성화 타오르는 황금 성소 화로",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "성당",
+        "성화대",
+        "화로",
+        "조명",
+        "황금",
+        "신전"
+      ],
+      "words": [
+        "순백 성화 타오르는 황금 성소 화로",
+        "abi-ogv2-sacred-flame-gold-brazier"
+      ],
+      "description": "세 발 달린 도금 청동 화로 위에서 순백과 황금빛 성화가 타오르는 신전 성화대",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-reliquary-glass-shrine",
+      "name": "성자의 왕관 안치된 유리 성유물함",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "성당",
+        "성유물함",
+        "왕관",
+        "유리관",
+        "성소",
+        "유물"
+      ],
+      "words": [
+        "성자의 왕관 안치된 유리 성유물함",
+        "abi-ogv2-reliquary-glass-shrine"
+      ],
+      "description": "석조 기단 위 황동·수정 유리관 속 진홍 베개에 보석 왕관을 모신 고딕 성유물함",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-temple-sun-mosaic-medallion",
+      "name": "황금과 청금석 태양 신전 모자이크",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "성당",
+        "모자이크",
+        "태양문양",
+        "바닥장식",
+        "신전",
+        "청금석"
+      ],
+      "words": [
+        "황금과 청금석 태양 신전 모자이크",
+        "abi-ogv2-temple-sun-mosaic-medallion"
+      ],
+      "description": "청금석과 상아색 돌조각 바탕에 팔각 황금 태양별을 상감한 원형 대리석 바닥 문양",
+      "block": []
+    },
+    {
+      "id": "abi-ogv2-monastery-scriptorium-desk",
+      "name": "채색 필사본과 잉크 수도원 필사대",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "수도원",
+        "필사대",
+        "책상",
+        "필사본",
+        "서재",
+        "깃펜"
+      ],
+      "words": [
+        "채색 필사본과 잉크 수도원 필사대",
+        "abi-ogv2-monastery-scriptorium-desk"
+      ],
+      "description": "금박 채색 필사본과 안료 단지, 깃펜 및 작은 걸상을 갖춘 경사진 참나무 필사대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-ancient-chronicle-globe-stand",
+      "name": "고대 대륙 해도 목재 지구본 거치대",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "서재",
+        "지구본",
+        "고대지도",
+        "수도원",
+        "도서관",
+        "거치대"
+      ],
+      "words": [
+        "고대 대륙 해도 목재 지구본 거치대",
+        "abi-ogv2-ancient-chronicle-globe-stand"
+      ],
+      "description": "호두나무 사각 받침대와 황동 자오선 고리 안에 양피지빛 고대 대륙을 그린 지구본",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-sanctuary-bell-rope-frame",
+      "name": "청동 대종 매달린 종탑 목조 가구",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "성당",
+        "종탑",
+        "청동종",
+        "대종",
+        "밧줄",
+        "목조틀"
+      ],
+      "words": [
+        "청동 대종 매달린 종탑 목조 가구",
+        "abi-ogv2-sanctuary-bell-rope-frame"
+      ],
+      "description": "두꺼운 대각 버팀목 목조 틀에 주조 청동 대종과 땋은 당김 밧줄을 매단 종탑 가구",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-healing-spring-lily-basin",
+      "name": "빛나는 수련 핀 신전 치유 수반",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "성당",
+        "치유수반",
+        "수련",
+        "대리석",
+        "신전",
+        "성소"
+      ],
+      "words": [
+        "빛나는 수련 핀 신전 치유 수반",
+        "abi-ogv2-healing-spring-lily-basin"
+      ],
+      "description": "황금 모서리 장식 백대리석 계단 수조에 청록 치유수와 흰 수련이 떠 있는 성소 수반",
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-knight-tomb-effigy-white",
+      "name": "성검 품은 성기사 백대리석 석관",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "성당",
+        "석관",
+        "성기사",
+        "백대리석",
+        "성검",
+        "기념비"
+      ],
+      "words": [
+        "성검 품은 성기사 백대리석 석관",
+        "abi-ogv2-knight-tomb-effigy-white"
+      ],
+      "description": "방패 부조 석관 뚜껑 위에 장검을 가슴에 품고 누운 갑옷 성기사상을 조각한 대리석관",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-stained-triptych-arch-window",
+      "name": "성녀와 천사 삼연 아치 색유리 대창",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "성당",
+        "색유리창",
+        "스테인드글라스",
+        "창문",
+        "아치창",
+        "대성당"
+      ],
+      "words": [
+        "성녀와 천사 삼연 아치 색유리 대창",
+        "abi-ogv2-stained-triptych-arch-window"
+      ],
+      "description": "후광 두른 황금 성녀와 청색·홍옥빛 천사 날개가 빛나는 고딕 삼연 아치 스테인드글라스",
+      "block": []
+    },
+    {
+      "id": "abi-ogv2-incense-censer-pillar-pair",
+      "name": "은빛 향연 피어오르는 쌍둥이 향로기둥",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "성당",
+        "향로",
+        "향로기둥",
+        "조명",
+        "신전",
+        "성소"
+      ],
+      "words": [
+        "은빛 향연 피어오르는 쌍둥이 향로기둥",
+        "abi-ogv2-incense-censer-pillar-pair"
+      ],
+      "description": "조각된 짧은 돌기둥 한 쌍 위에 타공 황동 향로와 은백색 향연이 피어오르는 성소 기둥",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "abi-ogv2-bishop-gilded-lectern-eagle",
+      "name": "황금 독수리 날개 성전 대주교 강단",
+      "type": "prop",
+      "w": 1,
+      "h": 2,
+      "tags": [
+        "atlas_biome_interior",
+        "object-gen-v2",
+        "성당",
+        "독수리강단",
+        "강단",
+        "성경",
+        "예배당",
+        "황금"
+      ],
+      "words": [
+        "황금 독수리 날개 성전 대주교 강단",
+        "abi-ogv2-bishop-gilded-lectern-eagle"
+      ],
+      "description": "날개를 활짝 편 도금 황동 독수리 받침 위에 진홍 표지 성경과 금빛 책갈피를 얹은 강단",
+      "block": [
+        [
+          0,
+          1
+        ]
+      ]
+    }
+  ]
+}

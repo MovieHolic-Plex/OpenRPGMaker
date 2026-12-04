@@ -6,20 +6,22 @@
 import { roomSpecOf, type HandInteriorSpec } from "@/editor/handInterior/builder";
 import { isBareTileMap } from "../blankStart";
 import { searchParts } from "@/editor/handInterior/parts";
-import { kitHandObjects } from "@/project/roomKit";
+import { indoorKitHandObjects, normalizeIndoorSpecObjects } from "@/project/roomKit";
+import { ensureInteriorTileset } from "@/editor/tools/handInteriorTools";
 import type { Project, TilesetDef } from "@/project/types";
-import { CAMPUS_INTERIOR_TILESET_ID, CYBERPUNK_INTERIOR_TILESET_ID, GOTHIC_INTERIOR_TILESET_ID, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, JP_INTERIOR_TILESET_ID, MODERN_CITY_INTERIOR_TILESET_ID, MURIM_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_TILESET_ID, STEAMPUNK_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
+import { CAMPUS_INTERIOR_TILESET_ID, CYBERPUNK_INTERIOR_TILESET_ID, FARM_VALLEY_INTERIOR_TILESET_ID, GOTHIC_INTERIOR_TILESET_ID, HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID, HUNTER_GATE_INTERIOR_TILESET_ID, JP_INTERIOR_TILESET_ID, MODERN_CITY_INTERIOR_TILESET_ID, MURIM_INTERIOR_TILESET_ID, OCCULT_ZOMBIE_INTERIOR_TILESET_ID, SENGOKU_INTERIOR_TILESET_ID, STEAMPUNK_INTERIOR_TILESET_ID, WIZARDING_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
 import { placeStyleOf, type PlaceStyleId } from "./placeStyles";
 import { layoutCatalog } from "./interiorLayout";
 import { nearIds } from "./unknownWords";
 import { gameColour, paletteFamilies } from "./interiorPalette";
 
-/** 칩셋의 실효 방 사양 — roomKit 역할표(roomSpecOf), 가구 표가 비면 조립 킷 기물(kitHandObjects). 편집기 도구 specFor 와 같은 규칙. */
+/** 칩셋의 실효 방 사양 — roomKit 역할표(roomSpecOf) + 벽붙이·충돌 정규화 + 실내 조립 킷 기물(indoorKitHandObjects). 편집기 도구 specFor 와 같은 규칙. */
 export function effectiveSpec(tileset: TilesetDef | undefined): HandInteriorSpec | undefined {
   const base = roomSpecOf(tileset);
   if (!base) return undefined;
-  const kits = Object.keys(base.objects).length ? {} : kitHandObjects(tileset);
-  return Object.keys(kits).length ? { ...base, objects: { ...base.objects, ...kits } as HandInteriorSpec["objects"] } : base;
+  const normBase = Object.keys(base.objects).length ? normalizeIndoorSpecObjects(tileset, base.objects) : base.objects;
+  const kits = indoorKitHandObjects(tileset, normBase);
+  return { ...base, objects: { ...kits, ...normBase } as HandInteriorSpec["objects"] };
 }
 
 const RULE: Record<string, string> = { floor: "f", wall: "w", hang: "h", flat: "d", door: "door", sidedoor: "sidedoor" };
@@ -34,7 +36,7 @@ const entry = (S: HandInteriorSpec, id: string): string | undefined => {
 function roomKindsFor(S: HandInteriorSpec, text: string): string[] {
   const t = text.toLowerCase();
   return Object.entries(S.rooms?.kinds ?? {}).filter(([k, v]) => {
-    const words = [k.replace(/_/gu, " "), v.ko, ...(v.alias ?? [])].filter((w) => w && w.length >= 2);
+    const words = [k.replaceAll("_", " "), v.ko, ...(v.alias ?? [])].filter((w) => w && w.length >= 2);
     return words.some((w) => t.includes(w.toLowerCase()));
   }).map(([k]) => k);
 }
@@ -97,7 +99,7 @@ function planLine(S: HandInteriorSpec, kinds: readonly string[], key: string): s
   const own = ex.filter(([, , room]) => room === kind);
   const buildings = new Set(own.map(([b]) => b));
   const side = [...new Set(ex.filter(([b, , room]) => buildings.has(b) && room !== kind && room !== "entrance" && room !== "corridor").map(([, , room]) => room))]
-    .sort((a, b) => h(`side|${a}`) - h(`side|${b}`) || a.localeCompare(b)).slice(0, 1 + (h("count") % 2)).map((r) => r.replace(/_/gu, " "));
+    .sort((a, b) => h(`side|${a}`) - h(`side|${b}`) || a.localeCompare(b)).slice(0, 1 + (h("count") % 2)).map((r) => r.replaceAll("_", " "));
   // 랜드마크가 동·서 끝에 설 수 있는 방 = 그 예제 방에 그 쪽을 보는 기물이 둘 이상(제단과 회중석처럼 방 전체가 그쪽을 본다). 의자 하나로는 방의 축이 아니다.
   const facing = new Map<string, Set<string>>();
   for (const [, , , items] of own) for (const [id] of items) { const f = S.objects[id]?.facing; if (f === "E" || f === "W") (facing.get(f) ?? facing.set(f, new Set()).get(f)!).add(id); }
@@ -106,7 +108,7 @@ function planLine(S: HandInteriorSpec, kinds: readonly string[], key: string): s
   const sides = ["west", "east", "north"].filter((s) => !end.startsWith(s) && !(s === "north" && end === "north wall"));
   const turned = end === "east end" ? [...facing.get("E")!] : end === "west end" ? [...facing.get("W")!] : [];
   const cloth = gameColour(S, key);
-  return `plan for this game (seeded per game so two games' ${kind.replace(/_/gu, " ")} rooms differ; anything the request names wins): landmark at the ${end}${turned.length ? ` (pieces that face it: ${turned.join(", ")})` : ""}`
+  return `plan for this game (seeded per game so two games' ${kind.replaceAll("_", " ")} rooms differ; anything the request names wins): landmark at the ${end}${turned.length ? ` (pieces that face it: ${turned.join(", ")})` : ""}`
     + `${side.length ? `; side rooms: ${side.join(", ")}, on the ${pick(sides, "side")} side` : ""}; entrance ${pick(["left of centre", "at the centre", "right of centre"], "door")} of the south wall.${cloth?.ids.length ? ` This game's cloth colour: ${cloth.colour} (${cloth.ids.join(", ")}).` : ""}`;
 }
 
@@ -114,11 +116,13 @@ function planLine(S: HandInteriorSpec, kinds: readonly string[], key: string): s
 function carpetsFirst(catalog: string, game: { colour: string; ids: string[] } | undefined): string {
   if (!game) return catalog;
   return catalog.split("\n").map((line) => {
-    const m = /^(carpets[^:]*: )(.*)$/u.exec(line);
-    if (!m) return line;
-    const items = m[2]!.split(", ");
+    if (!line.startsWith("carpets")) return line;
+    const colon = line.indexOf(": ");
+    if (colon < 0) return line;
+    const prefix = line.slice(0, colon + 2);
+    const items = line.slice(colon + 2).split(", ");
     const mine = items.filter((id) => game.ids.includes(id));
-    return mine.length ? m[1] + [...mine, ...items.filter((id) => !mine.includes(id))].join(", ") : line;
+    return mine.length ? prefix + [...mine, ...items.filter((id) => !mine.includes(id))].join(", ") : line;
   }).join("\n");
 }
 
@@ -185,7 +189,30 @@ const STYLE_TO_ROOM_TILESET: Partial<Record<PlaceStyleId, string>> = {
   murim: MURIM_INTERIOR_TILESET_ID,
   campus: CAMPUS_INTERIOR_TILESET_ID,
   gothic: GOTHIC_INTERIOR_TILESET_ID,
+  farm_valley: FARM_VALLEY_INTERIOR_TILESET_ID,
+  hunter_gate: HUNTER_GATE_INTERIOR_TILESET_ID,
+  occult_zombie: OCCULT_ZOMBIE_INTERIOR_TILESET_ID,
 };
+
+const BUNDLED_INTERIOR_CACHE = new Map<string, HandInteriorSpec>();
+
+function bundledEffectiveSpec(id: string): HandInteriorSpec | undefined {
+  const cached = BUNDLED_INTERIOR_CACHE.get(id);
+  if (cached) return cached;
+  if (!HAND_INTERIOR_SPECS[id]) return undefined;
+  try {
+    const tmp = { tilesets: {} as Record<string, TilesetDef> } as Project;
+    const ts = ensureInteriorTileset(tmp, id);
+    const eff = effectiveSpec(ts);
+    if (eff) {
+      BUNDLED_INTERIOR_CACHE.set(id, eff);
+      return eff;
+    }
+  } catch {
+    // Bundled JSON not preloaded yet in browser — fall back to static room spec.
+  }
+  return HAND_INTERIOR_SPECS[id];
+}
 
 /**
  * Resolve an interior room spec by explicit tileset id, place style id, or current project map.
@@ -200,7 +227,7 @@ export function resolveInteriorSpec(
     if (!clean) return undefined;
     const fromProject = effectiveSpec(project?.tilesets[clean]);
     if (fromProject) return { id: clean, spec: fromProject };
-    const builtin = HAND_INTERIOR_SPECS[clean];
+    const builtin = bundledEffectiveSpec(clean);
     return builtin ? { id: clean, spec: builtin } : undefined;
   };
   if (opts.tileset?.trim()) return byId(opts.tileset);

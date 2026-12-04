@@ -39,7 +39,7 @@ import { autoLayout, pathRuns, routePath, type LayoutPoint, type VillageLayout }
 import { layYardVillage, nearCells, yardParts, type YardWant } from "./beodeulYardLayout";
 import { appendStructurePlacement, captureStructureTiles } from "@/project/structurePlacements";
 import { CONSTRUCTION_TOOLS_V3 } from "./v3/constructionTools";
-import { SHARED_OBJECT_TOOLS, withoutAutoShadow } from "./sharedObjectTools";
+import { beodeulTreeShadowSource, resolveBeodeulTreeShadow, SHARED_OBJECT_TOOLS, withoutAutoShadow } from "./sharedObjectTools";
 import { ToolError, type ToolDefinition } from "./types";
 import { analyzeCityForm } from "./cityForm";
 import { beginConstructionTiles, logConstructionPlan, logConstructionTiles } from "./constructionLog";
@@ -122,7 +122,21 @@ const rv = (names: string): string[] => names.split(/\s+/).filter(Boolean).map((
 // 중세 건물(medieval, 2026-10-25): bk-massing-100 덩어리 모형을 손 도트로 그려 3/4 관문 + 독립 검수 둘을 통과한 bd-house-mk-*(beodeulMassing).
 // 아직 설치되지 않은 id 는 have() 가 거른다 — 목록은 이름만 미리 적어 둔다.
 const mk = (names: string): string[] => names.split(/\s+/).filter(Boolean).map((n) => `bd-house-mk-${n}`);
-const MEDIEVAL_ANCHORS = mk("town-hall market-hall chapel inn great-hall");
+const BGEN_CIVIC_ANCHORS = [
+  "bd-bgen-coaching-inn-courtyard",
+  "bd-bgen-grand-arcade-market-hall",
+  "bd-bgen-clocktower-city-hall",
+  "bd-bgen-guild-canopy-forge-hall",
+  "bd-bgen-alchemist-apothecary-lodge",
+  "bd-bgen-blacksmith-foundry-courtyard",
+];
+const BGEN_COAST_ANCHORS = [
+  "bd-bgen-harbour-customs-skybridge",
+  "bd-bgen-coaching-inn-courtyard",
+  "bd-bgen-grand-arcade-market-hall",
+  "bd-bgen-harbour-bastion-citadel",
+];
+const MEDIEVAL_ANCHORS = [...BGEN_CIVIC_ANCHORS, ...mk("town-hall market-hall chapel inn great-hall")];
 export const BEODEUL_ROOF_PALETTES = ["red", "slate", "moss", "log", "medieval"] as const;
 export type BeodeulRoofPalette = (typeof BEODEUL_ROOF_PALETTES)[number];
 export const ROOF_PALETTE_LABEL: Record<BeodeulRoofPalette, string> = { red: "붉은 기와", slate: "청회색 슬레이트", moss: "이끼 초가·너와", log: "통나무집", medieval: "중세 건물(목골·막돌·탑)" };
@@ -325,7 +339,7 @@ const WALLB = 12;
 const PLAN_CLASSES: Record<number, string> = { [ROAD]: "road", [WATERC]: "water", [PLAZAC]: "plaza", [BLD]: "building", [PROP]: "prop", [FIELD]: "field", [KEEP]: "keep", [POND_RING]: "ring", [FENCE]: "prop", [FOREST]: "prop", [WALLB]: "keep" };
 const SAND_PATH = "버들항 모랫길";
 
-interface Kit { id: string; w: number; h: number; door: { dx: number; dy: number } | null; def: StructureKitDef }
+interface Kit { id: string; w: number; h: number; door: { dx: number; dy: number; innerDy: number } | null; def: StructureKitDef }
 /** 언덕 절벽 양식(relief/styles.ts RELIEF_STYLES) — 풀밭은 잔디 둑 흙벽, 사막은 사암, 설원은 눈 둑, 늪은 이탄 둑. */
 // 2026-10-30 「경사로를 전부 계단으로」: 같은 색·벽의 *-steps 양식 — 자동 계단(5~8)을 칩셋 bd-mpart-stairs 돌계단 화소로 칠한다(styles.ts·rampArt.json).
 const RELIEF_STYLE: Record<BeodeulVillageTheme, string> = { river: "grass-steps", coast: "grass-steps", desert: "sand-steps", snow: "snow-steps", swamp: "peat-steps" };
@@ -436,28 +450,31 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
   const missingHouseKinds = new Set<string>(); // 조수가 houses[].kind 로 달라 했지만 이 지붕 무리에 그 폭의 집 그림이 없는 크기
   for (const k of ts.structureKits ?? []) {
     const ent = (k.parts ?? []).find((p) => p.kind === "entrance");
-    // 허용 건물(bd-house-rv-*)의 문은 두 칸 높이(dy = 문 윗칸) — 문 앞 계산은 아랫칸 기준이라 아랫칸으로 맞춘다
-    // 참고 건물(bd-bld-ref-*)의 문도 두 칸 높이다 — 이야기가 청한 큰 건물로 설 때 같은 셈.
-    const doorDy = ent ? (reviewedPrefix(k.id) || k.id.startsWith("bd-bld-ref-") ? ent.dy + Math.max(1, ent.h ?? 1) - 1 : ent.dy) : 0;
-    kitIndex.set(k.id, { id: k.id, w: k.width, h: k.height, door: ent ? { dx: ent.dx, dy: doorDy } : null, def: k });
+    // 허용 건물(bd-house-rv-*)·참고 건물(bd-bld-ref-*)의 문은 두 칸 높이(dy = 문 윗칸) — 실제 문 앞 계산은 아랫칸(innerDy) 기준.
+    // building-gen(bd-bgen-*)의 축대·중정 건물은 문 아래에서 아랫줄까지 모두 걷는 통로이므로, 길 연결용 입구(door.dy)는 아랫줄에 맞추고 실제 문(innerDy)은 따로 기억한다.
+    const innerDy = ent ? (reviewedPrefix(k.id) || k.id.startsWith("bd-bld-ref-") ? ent.dy + Math.max(1, ent.h ?? 1) - 1 : ent.dy) : 0;
+    const doorDy = ent ? (k.id.includes("-bgen-") ? k.height - 1 : innerDy) : 0;
+    kitIndex.set(k.id, { id: k.id, w: k.width, h: k.height, door: ent ? { dx: ent.dx, dy: doorDy, innerDy } : null, def: k });
   }
   const have = (ids: readonly string[]) => ids.filter((id) => kitIndex.has(id));
   const K = (id: string) => kitIndex.get(id)!;
   const doorAtBottom = (id: string) => { const d = K(id).door; return !!d && d.dy === K(id).h - 1; };
   // 요청 건물(beodeulAskedBuildings.ts, 2026-11-16 r6 «광장 곁 대성당»): 킷 id 나 종류 낱말로 청한 건물을 모이는 곳(광장) 가장자리에 앉힌다.
-  // 문이 아랫줄에 있는 건물 킷만 받는다(문 앞 계산이 아랫칸 기준이다). 맞는 킷이 여럿이면 씨앗이 고르고, 자리에 맞는 것이 선다.
-  // 그대로 맞는 킷이 없으면 가장 가까운 건물로 세우고 알린다(askedNear) — 거절하지 않는다. 다른 양식·다른 묶음의 킷이어도 실제로 있으면 그대로 세운다.
+  // 문이 아랫줄에 있거나 남쪽 통로가 내장된 건물 킷을 받는다. 맞는 킷이 여럿이면 building-gen 고품질 건물을 먼저 세우고 좁으면 작은 건물로 폴백한다.
   const askedNear = new Set<string>();
   const askedKits = (word: string): Kit[] => { const found = nearestBuildingKits(ts.structureKits ?? [], word); const ks = found.kits.map((d) => K(d.id)).filter((k) => doorAtBottom(k.id)); if (found.near && ks.length) askedNear.add(word); return ks; };
   const askedWords = [...new Set((options.buildings ?? []).map((w) => String(w).trim()).filter(Boolean))].slice(0, 3);
   const askedPool = new Map<string, Kit[]>([...askedWords, ...[options.layoutKits?.landmark, options.layoutKits?.anchor].filter((w): w is string => !!w && !!w.trim()).map((w) => w.trim())].map((w) => [w, askedKits(w)] as const));
   // 이야기가 청한 큰 건물(options.buildingNeeds — 청사진 장소 종류가 준 쓰임 · 단, 안쪽 칸): 모델이 낱말로 청한 건물과 같은 길(모이는 곳 가장자리)로 앉힌다.
-  // 그 쓰임·단의 킷(kitServesBuilding) 가운데 씨앗이 고른 순서로 — 같은 주문이면 같은 킷. 모델이 이미 같은 건물을 낱말로 청했으면(같은 킷이 겹치면) 더하지 않는다.
+  // 비퇴역 building-gen 킷을 최우선으로 고르고, 좁은 터 폴백용으로 일반 활성 킷을 뒤에 붙인다.
   (options.buildingNeeds ?? []).forEach((need, i) => {
-    const fit = [...kitIndex.keys()].filter((id) => doorAtBottom(id) && kitServesBuilding(K(id).def, need)).sort();
+    const allFit = [...kitIndex.keys()].filter((id) => doorAtBottom(id) && kitServesBuilding(K(id).def, need)).sort();
+    const activeFit = allFit.filter((id) => !K(id).def.ai?.supersededBy);
+    const fit = activeFit.length ? activeFit : allFit;
     if (!fit.length || [...askedPool.values()].some((ks) => ks.some((k) => fit.includes(k.id)))) return;
-    const start = Math.abs(Math.floor(seed) + i * 7) % fit.length;
-    askedPool.set(`${need.kinds[0] ?? "building"} ${need.tiers.join("/")}`, [...fit.slice(start), ...fit.slice(0, start)].map(K));
+    const rotate = (xs: readonly string[]) => { if (!xs.length) return []; const s = Math.abs(Math.floor(seed) + i * 7) % xs.length; return [...xs.slice(s), ...xs.slice(0, s)]; };
+    const bgenFit = fit.filter((id) => id.includes("-bgen-")), restFit = fit.filter((id) => !id.includes("-bgen-"));
+    askedPool.set(`${need.kinds[0] ?? "building"} ${need.tiers.join("/")}`, [...rotate(bgenFit), ...rotate(restFit)].map(K));
   });
   const neededWords = [...askedPool.keys()].filter((w) => !askedWords.includes(w) && w !== options.layoutKits?.landmark?.trim() && w !== options.layoutKits?.anchor?.trim());
   askedWords.push(...neededWords);
@@ -874,26 +891,33 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
     const doorKits = (ids: readonly string[]) => have(ids).filter(doorAtBottom).map(K);
     // 요청 건물(options.buildings · layoutKits): 첫째는 큰 건물(anchor) 자리를 쓴다 — 조수가 anchor 자리를 주었으면 거기, 아니면 모이는 곳 가장자리.
     // 나머지는 그 곁에 줄지어 선다. 자동 배치(마당 먼저)는 마당의 여관 자리(북쪽 줄, 문이 마당을 본다)에 앉힌다 — 아래 seat("anchor").
-    const askedFree = (word: string) => shuffled(askedPool.get(word) ?? []).filter((k) => !spots.some((sp) => sp.k.id === k.id));
+    const bgenFirst = (ks: readonly Kit[]) => [...shuffled(ks.filter((k) => k.id.includes("-bgen-"))), ...shuffled(ks.filter((k) => !k.id.includes("-bgen-")))];
+    const askedFree = (word: string) => bgenFirst(askedPool.get(word) ?? []).filter((k) => !spots.some((sp) => sp.k.id === k.id));
     const isSeated = (word: string) => spots.some((sp) => sp.asked === word);
     const tag = (sp: CodeSpot | null, word: string): CodeSpot | null => { if (sp) sp.asked = word; return sp; };
-    /** 모이는 곳 가장자리: 북쪽(문 앞이 광장 윗줄에 닿는다) → 서 → 동, 그래도 없으면 모이는 곳에서 가까운 한 단 평지(14칸까지). */
-    const seatByGather = (word: string, box?: { x0: number; x1: number; y0: number }): CodeSpot | null => {
-      const ks = askedFree(word); if (!ks.length) return null;
+    /** 모이는 곳 가장자리: 북쪽(문 앞이 광장 윗줄에 닿는다) → 서 → 동, 그래도 없으면 모이는 곳에서 가까운 한 단 평지(14칸까지). bgen 대형 건물을 먼저 시도하고 터가 좁으면 일반 건물로 폴백한다. */
+    const seatByGatherPool = (ks: readonly Kit[], word: string, box?: { x0: number; x1: number; y0: number }): CodeSpot | null => {
+      if (!ks.length) return null;
       const hold = plazaHold.length ? plazaHold : [g0];
       const bx0 = box?.x0 ?? Math.min(...hold.map((c) => c % W)), bx1 = box?.x1 ?? Math.max(...hold.map((c) => c % W)), by0 = box?.y0 ?? Math.min(...hold.map((c) => Math.floor(c / W)));
       for (const side of ["n", "w", "e"] as const) for (const k of ks) {
-        const want: YardWant = side === "n" ? { x: gx - k.door!.dx, y: by0 - 2, corner: "sw", maxR: 3 } : side === "w" ? { x: bx0 - 1 - k.w, y: gy - 1, corner: "sw", maxR: 3 } : { x: bx1 + 2, y: gy - 1, corner: "sw", maxR: 3 };
-        const sp = place("anchor", [k], want, 3); if (sp) return tag(sp, word);
+        const want: YardWant = side === "n" ? { x: gx - k.door!.dx, y: by0 - 2, corner: "sw", maxR: 4 } : side === "w" ? { x: bx0 - 1 - k.w, y: gy - 1, corner: "sw", maxR: 4 } : { x: bx1 + 2, y: gy - 1, corner: "sw", maxR: 4 };
+        const sp = place("anchor", [k], want, 4); if (sp) return tag(sp, word);
       }
-      // 가장자리에 자리가 없으면 모이는 곳에서 가까운 한 단 평지 — 14칸, 그래도 없으면 맵 어디든(청한 건물이 멀리라도 서는 편이 안 서는 것보다 낫다. 옮긴 거리는 결과에 적힌다)
-      return tag(place("anchor", ks, { x: gx, y: by0 - 5, maxR: 14 }, 14) ?? place("anchor", ks, { x: gx, y: gy, maxR: Math.max(W, H) }, Math.max(W, H)), word);
+      return tag(place("anchor", [...ks], { x: gx, y: by0 - 5, maxR: 14 }, 14), word);
+    };
+    const seatByGather = (word: string, box?: { x0: number; x1: number; y0: number }): CodeSpot | null => {
+      const ks = askedFree(word); if (!ks.length) return null;
+      const bgenKs = ks.filter((k) => k.id.includes("-bgen-")), restKs = ks.filter((k) => !k.id.includes("-bgen-"));
+      return seatByGatherPool(bgenKs, word, box)
+        ?? seatByGatherPool(restKs, word, box)
+        ?? tag(place("anchor", ks, { x: gx, y: gy, maxR: Math.max(W, H) }, Math.max(W, H)), word);
     };
     /** 이미 선 요청 건물 곁(동 → 서, 아랫줄을 맞춘다) — 없으면 모이는 곳 가장자리. */
     const seatBeside = (word: string, by: CodeSpot): CodeSpot | null => {
       const ks = askedFree(word); if (!ks.length) return null;
       const foot = by.y + by.k.h - 1;
-      for (const k of ks) { const sp = place("anchor", [k], { x: by.x + by.k.w + 1, y: foot, corner: "sw", maxR: 3 }, 3) ?? place("anchor", [k], { x: by.x - 2, y: foot, corner: "se", maxR: 3 }, 3); if (sp) return tag(sp, word); }
+      for (const k of ks) { const sp = place("anchor", [k], { x: by.x + by.k.w + 1, y: foot, corner: "sw", maxR: 4 }, 4) ?? place("anchor", [k], { x: by.x - 2, y: foot, corner: "se", maxR: 4 }, 4); if (sp) return tag(sp, word); }
       return seatByGather(word);
     };
     /** 큰 건물 자리를 쓰는 요청 건물(조수가 anchor 에 적은 kit 이 먼저, 없으면 청한 첫 건물)과 그 뒤에 설 나머지. */
@@ -905,12 +929,31 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
       const ks = mine.length ? mine : shuffled(doorKits(culturePool(TIER_LANDMARKS[theme] ?? spec.anchors)));
       if (ks.length) { const sp = place("landmark", ks, layout.landmark) ?? (mine.length ? place("landmark", mine, { ...layout.landmark, maxR: 16 }, 16) : null); if (mine.length) tag(sp, word!); }
     }
-    const anchorIds = roofs === "medieval" && have(MEDIEVAL_ANCHORS).length ? MEDIEVAL_ANCHORS : culturePool(spec.anchors);
+    const bgenDefaultAnchors = !gameLook?.houses && roofs !== "log" && (ground.rank === "town" || form === "plaza")
+      ? (theme === "coast" ? BGEN_COAST_ANCHORS : theme === "river" ? BGEN_CIVIC_ANCHORS : [])
+      : [];
+    const anchorIds = roofs === "medieval" && have(MEDIEVAL_ANCHORS).length ? MEDIEVAL_ANCHORS : [...bgenDefaultAnchors, ...culturePool(spec.anchors)];
     if (anchorWord) {
-      // 조수가 준 자리에 먼저(9칸 안), 못 앉으면 모이는 곳 가장자리 — 요청 건물은 큰 건물이라 준 자리 둘레에 한 단 평지가 없을 수 있다
-      const sp = (layout.anchor ? tag(place("anchor", askedFree(anchorWord), { ...layout.anchor, maxR: 9 }, 9), anchorWord) : null) ?? seatByGather(anchorWord);
+      // 조수가 준 자리에 먼저(9칸 안, bgen 우선), 못 앉으면 모이는 곳 가장자리 — 요청 건물은 큰 건물이라 준 자리 둘레에 한 단 평지가 없을 수 있다
+      const af = askedFree(anchorWord);
+      const afBgen = af.filter((k) => k.id.includes("-bgen-")), afRest = af.filter((k) => !k.id.includes("-bgen-"));
+      const sp = (layout.anchor
+        ? tag(
+          (afBgen.length ? place("anchor", afBgen, { ...layout.anchor, maxR: 9 }, 9) : null)
+          ?? (afRest.length ? place("anchor", afRest, { ...layout.anchor, maxR: 9 }, 9) : null),
+          anchorWord,
+        )
+        : null) ?? seatByGather(anchorWord);
       seatRest(sp);
-    } else if (layout.anchor) { const ks = shuffled(doorKits(anchorIds)).filter((k) => !spots.some((sp) => sp.k.id === k.id)); if (ks.length) place("anchor", ks, layout.anchor); }
+    } else if (layout.anchor) {
+      const ks = bgenFirst(doorKits(anchorIds)).filter((k) => !spots.some((sp) => sp.k.id === k.id));
+      const ksBgen = ks.filter((k) => k.id.includes("-bgen-")), ksRest = ks.filter((k) => !k.id.includes("-bgen-"));
+      if (ksBgen.length) {
+        const failedBefore = report.failed.length;
+        const seated = place("anchor", ksBgen, layout.anchor);
+        if (!seated && ksRest.length) { report.failed.length = failedBefore; place("anchor", ksRest, layout.anchor); }
+      } else if (ksRest.length) place("anchor", ksRest, layout.anchor);
+    }
     // 일터 건물은 종류가 정한다(대장간 마을의 대장간·방앗간 마을의 방앗간) — 종류에 일터 건물이 없으면(나루터·빨래터) 세우지 않는다.
     const kindWork = villageKind ? doorKits(villageKind.work) : [];
     // 일터 건물: 씨앗이 고른 차례대로 한 킷씩 가까운 자리(4칸)를 먼저 본다 — 고리 거리마다 모든 킷을 시험하면 늘 같은 킷이 먼저 맞아
@@ -1315,8 +1358,15 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
   const north: { s: Street; x0: number; x1: number } | null = codeT || form === "riverbank" || form === "scatter" ? null : (() => {
     // 큰길 북쪽 띠(집 한 줄, 6~8칸) + 뒷길 북쪽 띠(집 한 줄)가 들어가게: 큰길에서 10~12칸 위, 맵 위에서 7칸 아래
     const yBase = coastStreet ? (yAt(main, Math.round(W / 2)) ?? yMainBase) : yMainBase;
+    // 요청한 대형 building-gen 건물(성당 18줄·여관 14줄 등)이 있으면 큰길 북쪽 블록을 가르는 뒷길을 그 위로 올리거나 생략해 통블록 부지를 확보한다
+    const askedTopBgenH = Math.max(0, ...[...askedPool.values()].map((ks) => {
+      const b = ks.find((k) => k.id.includes("-bgen-"));
+      return b ? b.h : 0;
+    }));
+    const bgenNorthDepth = !terrain.northSeam && askedTopBgenH > 9 ? askedTopBgenH + 2 : 0;
+    if (bgenNorthDepth > 0 && yBase - bgenNorthDepth < (walls ? 14 : 8)) return null;
     // 뒷길 북쪽에 집 띠(6~8줄)가 안 들어가는 낮은 맵(포구 큰길 y≈15)이면 뒷길을 더 올려 큰길 북쪽 띠를 앵커 높이(9줄)까지 넓힌다
-    const yN0 = yBase - 10 - ri(0, 2);
+    const yN0 = bgenNorthDepth > 0 ? Math.min(yBase - 10 - ri(0, 2), yBase - bgenNorthDepth) : yBase - 10 - ri(0, 2);
     const yN = yN0 >= 7 ? yN0 : Math.max(2, Math.min(7, yBase - 12));
     if (!terrain.northSeam && yBase - yN < 9) return null;
     const toWestEdge = riverX >= 0 ? !riverLeft : pondSide === "e";
@@ -1946,7 +1996,7 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
     }
     return false;
   };
-  const doorFronts: { x: number; y: number; kit: string }[] = [];
+  const doorFronts: { x: number; y: number; kit: string; actualY?: number }[] = [];
   // 모이는 곳 — 형태마다 「왜 거기」가 있는 자리. 앵커 건물은 그 길의 북쪽에서 문으로 길을 본다.
   /** 코드 지형: 미리 잡아 둔 건물 자리를 계단·길 정리 뒤 다시 확인하고 앉힌다. */
   const claimCodeSpot = (sp: CodeSpot): boolean => {
@@ -1954,7 +2004,8 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
     if (!fits(sp.k, sp.x, sp.y)) { codePlan!.report.failed.push(`${sp.role}(${sp.want.x},${sp.want.y}) — 계단·길을 놓은 뒤 문 앞이 계단·절벽 끝이 되어 앉지 못했다`); return false; }
     claim(sp.k, sp.x, sp.y, BLD, true);
     const f = idx(sp.front.x, sp.front.y); if (occ[f] === FREE) occ[f] = ROAD;
-    doorFronts.push({ x: sp.front.x, y: sp.front.y, kit: sp.k.id });
+    const actualY = sp.y + sp.k.door!.innerDy + 1;
+    doorFronts.push({ x: sp.front.x, y: sp.front.y, kit: sp.k.id, ...(actualY !== sp.front.y ? { actualY } : {}) });
     return true;
   };
   const gather: { s: Street; x: number; why: string } = codePlan ? { s: main, x: codePlan.g.x, why: codePlan.report.auto ? "자동 배치(물가 · 큰길 어귀 쪽)" : "조수가 고른 모이는 곳" } : (() => {
@@ -1984,36 +2035,50 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
   if (codePlan) {
     for (const sp of codePlan.spots) if ((sp.role === "landmark" || sp.role === "anchor") && claimCodeSpot(sp)) {
       anchors.push(sp.k.id); if (sp.role === "anchor" && (!gatherDoor || !askedPool.size)) gatherDoor = { ...sp.front }; // 요청 건물이 여럿이면 첫째(큰 건물 자리)의 문 앞이 모이는 곳이다
-      if (sp.asked) askedSeats.set(sp.asked, { kit: sp.k.id, x: sp.x, y: sp.y, door: { ...sp.front } });
+      if (sp.asked) askedSeats.set(sp.asked, { kit: sp.k.id, x: sp.x, y: sp.y, door: { x: sp.front.x, y: sp.y + sp.k.door!.innerDy + 1 } });
     }
     if (!gatherDoor && !codePlan.plaza) gatherDoor = { x: codePlan.g.x, y: codePlan.g.y - 1 };
   } else {
-    // 중세 건물 마을은 모이는 곳에 시청·장터·예배당·여관 같은 공공 건물(2026-10-25 VQA: 광장·장터·교회가 없고 앵커가 원본 버들항 집이었다)
+    // 중세 건물 마을 및 큰 광장·읍 마을은 모이는 곳에 building-gen 공공·앵커 건물을 최우선 배치하고 자리가 좁으면 기본 앵커로 폴백한다
+    const bgenStreetAnchors = !gameLook?.houses && roofs !== "log" && (ground.rank === "town" || form === "plaza")
+      ? have(theme === "coast" ? BGEN_COAST_ANCHORS : theme === "river" ? BGEN_CIVIC_ANCHORS : [])
+      : [];
     const anchorPool = roofs === "medieval" ? have(MEDIEVAL_ANCHORS) : [];
-    const cand = (anchorPool.length ? anchorPool : have(culturePool(spec.anchors))).filter((id) => K(id).door);
-    const order = cand.map((id) => ({ id, r: rand() })).sort((a, b) => a.r - b.r).map((o) => o.id);
+    const cand = (anchorPool.length ? anchorPool : [...bgenStreetAnchors, ...have(culturePool(spec.anchors))]).filter((id) => K(id).door);
+    const shuf = (xs: readonly string[]) => xs.map((id) => ({ id, r: rand() })).sort((a, b) => a.r - b.r).map((o) => o.id);
+    const order = [...shuf(cand.filter((id) => id.includes("-bgen-"))), ...shuf(cand.filter((id) => !id.includes("-bgen-")))];
     // 가까운 자리부터, 안 되면 ±16칸까지(계단식 비탈 물가 띠 88×56 seed 11 은 ±10 안이 다 단 경계였다 — 길가 집 띠가 지형·물에 좁아진 마을에서 앵커를 놓치지 않게 — 앞 자리에서 찾으면 결과는 그대로)
     // 길에 바로 붙일 자리가 없으면 1~2칸 물러앉히고 문 앞을 길로 잇는다(굽은 길이 집 밑으로 파고드는 자리·좁은 집 띠) — 바로 붙는 자리를 다 본 뒤에만
     /** 모이는 곳의 큰길 북쪽에 건물 하나(ids 가운데 먼저 맞는 것)를 앉힌다 — 앉힌 자리, 없으면 null. */
-    const seatOnGatherStreet = (ids: readonly string[]): { id: string; x: number; y: number; door: { x: number; y: number } } | null => {
-      for (const setback of [0, 1, 2]) {
-        for (const off of [0, -2, 2, -4, 4, -6, 6, -8, 8, -10, 10, -13, 13, -16, 16]) {
-          for (const id of ids) {
-            const k = K(id); const d = k.door!; const fx = gather.x + off; const top = yAt(gather.s, fx) ?? -1;
-            if (top < 0) continue;
-            const x = fx - d.dx, y = top - 1 - d.dy - setback;
-            const stub = Array.from({ length: setback }, (_, j) => idx(fx, top - 1 - j));
-            if (stub.some((c) => occ[c] !== FREE) || !flatCells([...stub, idx(fx, top)])) continue;
-            if (fits(k, x, y)) {
-              claim(k, x, y, BLD, true); for (const c of stub) occ[c] = ROAD;
-              anchors.push(id); doorFronts.push({ x: fx, y: top - setback, kit: id }); gatherDoor ??= { x: fx, y: top };
-              return { id, x, y, door: { x: fx, y: top - setback } };
+    const seatOnGatherStreetPool = (ids: readonly string[]): { id: string; x: number; y: number; door: { x: number; y: number } } | null => {
+      if (!ids.length) return null;
+      const candStreets = [gather.s, ...streets.filter((s) => s.horizontal && s !== gather.s)];
+      for (const st of candStreets) {
+        for (const setback of [0, 1, 2, 3, 4]) {
+          for (const off of [0, -2, 2, -4, 4, -6, 6, -8, 8, -10, 10, -13, 13, -16, 16, -20, 20]) {
+            for (const id of ids) {
+              const k = K(id); const d = k.door!; const fx = gather.x + off;
+              let top = yAt(st, fx) ?? -1;
+              if (top < 0) continue;
+              while (top > 1 && (occ[idx(fx, top - 1)] === PLAZAC || occ[idx(fx, top - 1)] === ROAD)) top -= 1;
+              const x = fx - d.dx, y = top - 1 - d.dy - setback;
+              const stub = Array.from({ length: setback }, (_, j) => idx(fx, top - 1 - j));
+              if (stub.some((c) => occ[c] !== FREE && occ[c] !== PLAZAC) || !flatCells([...stub, idx(fx, top)])) continue;
+              if (fits(k, x, y)) {
+                claim(k, x, y, BLD, true); for (const c of stub) if (occ[c] === FREE) occ[c] = ROAD;
+                const actualY = y + d.innerDy + 1, mouthY = top - setback;
+                anchors.push(id); doorFronts.push({ x: fx, y: mouthY, kit: id, ...(actualY !== mouthY ? { actualY } : {}) }); gatherDoor ??= { x: fx, y: top };
+                return { id, x, y, door: { x: fx, y: actualY } };
+              }
             }
           }
         }
       }
       return null;
     };
+    const seatOnGatherStreet = (ids: readonly string[]): { id: string; x: number; y: number; door: { x: number; y: number } } | null =>
+      seatOnGatherStreetPool(ids.filter((id) => id.includes("-bgen-")))
+      ?? seatOnGatherStreetPool(ids.filter((id) => !id.includes("-bgen-")));
     // 요청 건물(성벽 마을 · 띠 지형 마을)이 먼저 모이는 곳의 큰길가에 선다 — 하나라도 서면 그것이 이 마을의 큰 건물이다(여관을 더 세우지 않는다)
     let done = false;
     for (const [w, ks] of askedPool) {
@@ -4168,7 +4233,7 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
   const kindTotal = new Map<string, number>(), kindSeen = new Map<string, number>();
   for (const s of stamps) { const kind = stampKind(s); kindTotal.set(kind, (kindTotal.get(kind) ?? 0) + 1); }
   // 나중에 걷어 낼 수 있는 찍기(나무·덤불·풀꽃·소품 — 기록하지 않는 것)는 찍기 전 네 층을 남긴다(13 앞에서 갇힌 빈터를 여는 데 쓴다)
-  const undo = new Map<Stamp, { w: number; h: number; layers: number[][] }>();
+  const undo = new Map<Stamp, { w: number; h: number; layers: number[][]; placementId?: string }>();
   const shadowOwner = new Map<number, Stamp>();
   const failedStamps = new Set<Stamp>(); // 찍기가 거절된 것 — 장면의 조각이면 그 장면은 깨진 것이다
   const reviewedStamps: Stamp[] = [];
@@ -4194,6 +4259,7 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
       for (let j = 0; j < k.h; j += 1) for (let i = 0; i < k.w; i += 1) { const c = inMap(s.x + i, s.y + j) ? idx(s.x + i, s.y + j) : -1; for (const L of [1, 2, 3, 4] as const) layers[L - 1]!.push(c < 0 ? -1 : layerTileAt(mm, L, c)); }
       undo.set(s, { w: k.w, h: k.h, layers });
     }
+    const prevPlacementCount = draft.maps[mapId]!.structurePlacements?.length ?? 0;
     try { const put = () => withoutAutoShadow(() => withTreePick(treePicks.get(s), () => stampObjectTool.run(draft, { objectId: `kit:${TS_ID}/${s.kit}`, mapId, x: s.x, y: s.y }))); if (roofsAsked) withoutHouseSet(put); else put(); stamped += 1; }
     catch (e) {
       failedStamps.add(s);
@@ -4203,7 +4269,18 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
       if (villageKind && !s.record && [...Array(k.w * k.h).keys()].some((n) => { const x = s.x + (n % k.w), y = s.y + Math.floor(n / k.w); if (!inMap(x, y)) return false; const c = idx(x, y); return occ[c] !== WATERC && occ[c] !== KEEP && canalMembers.has(draft.maps[mapId]!.lowerTiles[c]!); })) { flooded += 1; continue; }
       failed += 1; if (failed <= 3) warnings.push(`찍기 실패 ${s.kit}@(${s.x},${s.y}): ${(e as Error).message.slice(0, 200)}`); continue; }
     if (reviewedPrefix(s.kit)) reviewedStamps.push(s);
-    if (before) appendStructurePlacement(draft.maps[mapId]!, { kitId: s.kit, rect, before });
+    const existing = draft.maps[mapId]!.structurePlacements;
+    const added = existing && existing.length > prevPlacementCount ? existing[existing.length - 1] : undefined;
+    if (before) {
+      if (added && added.x === rect.x && added.y === rect.y) {
+        delete added.source;
+      } else {
+        appendStructurePlacement(draft.maps[mapId]!, { kitId: s.kit, rect, before });
+      }
+    } else if (added) {
+      const u = undo.get(s);
+      if (u) u.placementId = added.id;
+    }
     // 물레방아 맨 아래 줄은 운하 돌 둑에 맞춘 물보라 기둥(반투명 파란 막대)이라 들판 물에서는 떠 보인다 — 바퀴가 물에 잠긴 모습으로 둔다
     if (s.kit === "bd-pick-riverside-mill-waterwheel" && naturalWater) for (let i = 0; i < k.w; i += 1) if (inMap(s.x + i, s.y + k.h - 1)) draft.maps[mapId]!.upperTiles[idx(s.x + i, s.y + k.h - 1)] = -1;
     const kind = stampKind(s); const n = (kindSeen.get(kind) ?? 0) + 1; kindSeen.set(kind, n);
@@ -4293,32 +4370,56 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
     // 물 위를 걷게 된다(openwiki/editor-ai-tools.md 「나무 밑 그림자」 같은 함정). 2층은 캐릭터 밑 묶음이라 상위여도 인물 아래에 그린다.
     // 길·광장 칸은 2층이 길 가장자리 그림이라 차 있어 그림자를 두지 않는다(4층은 상위면 인물 위에 그려지므로 쓰지 않는다).
     let shadowCells = 0;
+    const kitDefById = new Map((ts.structureKits ?? []).map((kit) => [kit.id, kit] as const));
+    const wantTreeShadow = new Map<number, number>();
     for (const st of stamps) {
       if (st.v === FIELD) continue;
+      const kitDef = kitDefById.get(st.kit);
+      const kitDim = kitIndex.get(st.kit);
+      const treeSh = resolveBeodeulTreeShadow(kitDef, kitDim?.w ?? kitDef?.width ?? 1, kitDim?.h ?? kitDef?.height ?? 1);
+      if (treeSh) {
+        treeSh.rows.forEach((row, j) => row.forEach((t, i) => {
+          if (t < 0) return; const x = st.x + treeSh.dx + i, y = st.y + treeSh.dy + j; if (!inMap(x, y)) return;
+          const c = idx(x, y); if (occ[c] === WATERC || occ[c] === KEEP || occ[c] === FOREST || want.has(c) || wantTreeShadow.has(c) || layerTileAt(m, 2, c) >= 0) return;
+          if (hasTerrain && (lv[c] !== LV(st.x, st.y + (kitDim?.h ?? 1) - 1) || rampCells.has(c))) return;
+          wantTreeShadow.set(c, t); shadowCells += 1; shadowOwner.set(c, st);
+        }));
+        continue;
+      }
       const sh = BEODEUL_NATURE.shadows[st.kit]; if (!sh) continue;
       sh.rows.forEach((row, j) => row.forEach((t, i) => {
         if (t < 0) return; const x = st.x + sh.dx + i, y = st.y + sh.dy + j; if (!inMap(x, y)) return;
-        const c = idx(x, y); if (occ[c] === WATERC || occ[c] === KEEP || occ[c] === FOREST || want.has(c) || layerTileAt(m, 2, c) >= 0) return;
-        if (hasTerrain && (lv[c] !== LV(st.x, st.y + (kitIndex.get(st.kit)?.h ?? 1) - 1) || rampCells.has(c))) return; // 단 너머·경사로에는 그림자를 두지 않는다
+        const c = idx(x, y); if (occ[c] === WATERC || occ[c] === KEEP || occ[c] === FOREST || want.has(c) || wantTreeShadow.has(c) || layerTileAt(m, 2, c) >= 0) return;
+        if (hasTerrain && (lv[c] !== LV(st.x, st.y + (kitDim?.h ?? 1) - 1) || rampCells.has(c))) return; // 단 너머·경사로에는 그림자를 두지 않는다
         want.set(c, t); shadowCells += 1; shadowOwner.set(c, st);
       }));
     }
-    if (want.size || canopyAt.size) {
-      const nat = natureTileset();
-      const tr = translateTiles(nat, ts, new Set([...want.values(), ...canopyAt.values()]));
-      const blocked = new Set(canopyAt.values());
-      for (const [from, to] of tr.map) {
-        ts.priority[to] = "upper";
-        ts.passability[to] = blocked.has(from) ? { up: false, down: false, left: false, right: false } : { up: true, down: true, left: true, right: true };
+    if (want.size || canopyAt.size || wantTreeShadow.size) {
+      if (want.size || canopyAt.size) {
+        const nat = natureTileset();
+        const tr = translateTiles(nat, ts, new Set([...want.values(), ...canopyAt.values()]));
+        const blocked = new Set(canopyAt.values());
+        for (const [from, to] of tr.map) {
+          ts.priority[to] = "upper";
+          ts.passability[to] = blocked.has(from) ? { up: false, down: false, left: false, right: false } : { up: true, down: true, left: true, right: true };
+        }
+        for (const [c, t] of want) setLayerTileAt(m, 2, c, tr.map.get(t)!);
+        // 남쪽도 숲인 수관 칸은 3층 — 2층은 높이 지형 동서 끝 1px 선보다 먼저 그려져 그 선이 숲을 갈랐다(writeBeodeulCanopy 와 같은 규칙)
+        for (const [c, t] of canopyAt) setLayerTileAt(m, c + W < W * H && canopyAt.has(c + W) ? 3 : 2, c, tr.map.get(t)!);
+        // 숲 구성을 고른 게임: 수관 위로 솟은 나무 머리(4층) — 수관 오토타일의 여섯 칸 주기를 자리 해시로 깬다
+        if (stand && canopyAt.size) raiseBeodeulCrowns(m, ts, new Set(canopyAt.keys()), seed);
       }
-      for (const [c, t] of want) setLayerTileAt(m, 2, c, tr.map.get(t)!);
-      // 남쪽도 숲인 수관 칸은 3층 — 2층은 높이 지형 동서 끝 1px 선보다 먼저 그려져 그 선이 숲을 갈랐다(writeBeodeulCanopy 와 같은 규칙)
-      for (const [c, t] of canopyAt) setLayerTileAt(m, c + W < W * H && canopyAt.has(c + W) ? 3 : 2, c, tr.map.get(t)!);
-      // 숲 구성을 고른 게임: 수관 위로 솟은 나무 머리(4층) — 수관 오토타일의 여섯 칸 주기를 자리 해시로 깬다
-      if (stand && canopyAt.size) raiseBeodeulCrowns(m, ts, new Set(canopyAt.keys()), seed);
+      if (wantTreeShadow.size) {
+        const trTree = translateTiles(beodeulTreeShadowSource(), ts, new Set(wantTreeShadow.values()));
+        for (const [, to] of trTree.map) {
+          ts.priority[to] = "upper";
+          ts.passability[to] = { up: true, down: true, left: true, right: true };
+        }
+        for (const [c, t] of wantTreeShadow) setLayerTileAt(m, 2, c, trTree.map.get(t)!);
+      }
       logConstructionTiles(m, "stamp", canopyAt.size ? "물가·숲 수관·그림자" : "물가·그림자", { major: false });
     }
-    natureStats = { overlay: want.size + canopyAt.size, shadowCells, forestCells: canopyAt.size };
+    natureStats = { overlay: want.size + wantTreeShadow.size + canopyAt.size, shadowCells, forestCells: canopyAt.size };
   }
 
   // 마감 점검: 도시 형태 자(check_city_form 과 같은 계산)가 짚는 막다른 토막을 바탕으로 되돌린다(문 앞 칸은 두고)
@@ -4465,6 +4566,7 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
           for (const Lr of [1, 2, 3, 4] as const) setLayerTileAt(mw, Lr, c, u.layers[Lr - 1]![j * u.w + i]!);
           if (occ[c] === PROP) { occ[c] = FREE; if (!asked.has(c)) stray.push(c); } owner.delete(c); }
         for (const [c, ow] of shadowOwner) if (ow === st) { setLayerTileAt(mw, 2, c, -1); shadowOwner.delete(c); }
+        if (u.placementId && mw.structurePlacements) mw.structurePlacements = mw.structurePlacements.filter((p) => p.id !== u.placementId);
         undo.delete(st); stamps.splice(stamps.indexOf(st), 1); if (treeKits.has(st.kit)) treeCount -= 1;
       }
       // 걷어 낸 소품이 길 밖으로 걸친 칸: 찍기 전 1층을 되돌리면 그 사이 바뀐 땅(지운 옛 길의 가장자리)이 되살아난다
@@ -4758,6 +4860,7 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
       for (const L of [1, 2, 3, 4] as const) setLayerTileAt(m, L, c, u.layers[L - 1]![j * u.w + i]!);
       if (occ[c] === PROP || occ[c] === FIELD) occ[c] = FREE; }
     for (const [c, ow] of shadowOwner) if (ow === best) { setLayerTileAt(m, 2, c, -1); shadowOwner.delete(c); }
+    if (u.placementId && m.structurePlacements) m.structurePlacements = m.structurePlacements.filter((p) => p.id !== u.placementId);
     undo.delete(best); stamps.splice(stamps.indexOf(best), 1); if (treeKits.has(best.kit)) treeCount -= 1;
     const slot = newObjectStamps.get(best); if (slot && newObjects[slot]) newObjects[slot] -= 1;
   };
@@ -4904,8 +5007,10 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
         for (let tries = 0; tries < pictures && near.has(pick); tries += 1) pick = (pick + 1) % pictures;
         treePicks.set(st, pick);
       }
+      const prevPls = m.structurePlacements?.length ?? 0;
       try { withoutAutoShadow(() => withTreePick(treePicks.get(st), () => stampObjectTool.run(draft, { objectId: `kit:${TS_ID}/${kit}`, mapId, x, y }))); } catch { treePicks.delete(st); return null; }
-      undo.set(st, { w: k.w, h: k.h, layers }); stamps.push(st); treeCount += 1;
+      const addedPl = m.structurePlacements && m.structurePlacements.length > prevPls ? m.structurePlacements[m.structurePlacements.length - 1] : undefined;
+      undo.set(st, { w: k.w, h: k.h, layers, ...(addedPl ? { placementId: addedPl.id } : {}) }); stamps.push(st); treeCount += 1;
       for (let j = 0; j < k.h; j += 1) for (let i = 0; i < k.w; i += 1) if (inMap(x + i, y + j) && occ[idx(x + i, y + j)] === FREE) occ[idx(x + i, y + j)] = PROP;
       return st;
     };
@@ -4930,14 +5035,17 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
       for (const t of under) occ[idx(t.x, t.y)] = FIELD;
       return ok ? under : null;
     };
-    type TuftBack = { st: Stamp; u: { w: number; h: number; layers: number[][] }; tiles: number[]; slot: string | undefined };
+    type TuftBack = { st: Stamp; u: { w: number; h: number; layers: number[][]; placementId?: string }; tiles: number[]; slot: string | undefined; placement?: NonNullable<(typeof m)["structurePlacements"]>[number] };
     /** 풀꽃들을 걷는다 — 나무를 되돌릴 때 그대로 돌려놓을 수 있게 그 칸의 네 층을 적어 둔다. */
     const takeTufts = (under: Stamp[]): TuftBack[] => under.map((st) => {
-      const c = idx(st.x, st.y); const back: TuftBack = { st, u: undo.get(st)!, tiles: ([1, 2, 3, 4] as const).map((L) => layerTileAt(m, L, c)), slot: newObjectStamps.get(st) };
+      const c = idx(st.x, st.y); const u = undo.get(st)!;
+      const placement = u.placementId ? m.structurePlacements?.find((p) => p.id === u.placementId) : undefined;
+      const back: TuftBack = { st, u, tiles: ([1, 2, 3, 4] as const).map((L) => layerTileAt(m, L, c)), slot: newObjectStamps.get(st), ...(placement ? { placement } : {}) };
       liftStamp(st); return back;
     });
     const giveBack = (backs: TuftBack[]): void => { for (const b of backs) {
       const c = idx(b.st.x, b.st.y); for (const L of [1, 2, 3, 4] as const) setLayerTileAt(m, L, c, b.tiles[L - 1]!);
+      if (b.placement) (m.structurePlacements ??= []).push(b.placement);
       undo.set(b.st, b.u); stamps.push(b.st); occ[c] = FIELD; if (b.slot && newObjects[b.slot] !== undefined) newObjects[b.slot]! += 1;
     } };
     /** 심은 뒤에도 입구에서 닿던 칸이 (새 나무의 발치 말고는) 다 닿는가. */
@@ -5111,7 +5219,7 @@ export function buildBeodeulVillage(draft: Project, mapId: string, theme: Beodeu
       ...(waterLife && waterLife.clusters ? { waterLife } : {}),
       gathering: { why: gather.why, ...(gatherDoor ? { door: gatherDoor } : {}) }, fenceCells: fenceAt.size, ...(ferry ? { ferry } : {}), ...(ford ? { ford: { x: ford.x, y: ford.top, stones: fordStones.length } } : {}),
       anchors, work: workAt, ...(coastWork.length ? { coastWork } : {}), houses: placedHouses.length, distinctHouses: distinct,
-      doors: doorFronts.map((d) => ({ kit: d.kit, x: d.x, y: d.y, reached: !!seen[idx(d.x, d.y)] })),
+      doors: doorFronts.map((d) => { const y = d.actualY ?? d.y; return { kit: d.kit, x: d.x, y, reached: !!seen[idx(d.x, d.y)] && !!seen[idx(d.x, y)] }; }),
       fenceGates: gateInfo, levelReach, ...(upperLost.length ? { upperLost } : {}), opened, ...(codeT?.habit ? { hillBehind } : {}),
       ...(bridge ? { bridge } : {}), ...(millBridge ? { millBridge } : {}), fields, trees: treeCount, filler, stamped, stampFailed: failed, ...(flooded ? { stampFlooded: flooded } : {}), nature: natureStats, ...(standMix ? { standMix } : {}), ...(askedReport.length ? { asked: askedReport } : {}),
       terrain: terrain.name, ...(hf && !hfFlat ? { landform: hf.landform, settle: hf.settle, tiers: hf.tiers, high: hf.high } : { landform: "flat", ...(hfFlat ? { settle: "low" } : {}) }), ...(requestedTerrain !== null ? { requestedTerrain, terrainSwapped } : {}), ...(reliefInfo ? { relief: reliefInfo } : {}),

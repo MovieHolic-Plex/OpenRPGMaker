@@ -10,6 +10,7 @@ import {
   editorStateChangedOnlyEventSelection,
   editorStateChangedOnlySelectedTile,
   editorStateChangedOnlySelectedTileAndLayer,
+  editorStateChangedOnlySmartPalettePick,
   editorStateChangedOnlyToolPick,
   editorStateNeedsMapTreeRefresh,
   editorStateNeedsPaletteRefresh,
@@ -32,12 +33,12 @@ import { locationLayerState, subscribeLocationLayer } from "@/editor/mapLocation
 import { subscribeMapBackgroundPreview } from "@/editor/mapBackgroundPreviewState";
 import { installLocationDrawModeGuard } from "@/editor/locationDrawMode";
 import { getMapEditHistoryState } from "@/editor/mapEditHistory";
+import { isObjectEditMode } from "@/editor/objectEditMode";
 import { bindMapSurfaceFocusHandoff } from "@/editor/mapSurfaceFocus";
 import { installEditorToolHook } from "@/editor/editorToolHook";
 import { cleanupProjectE2EBridge } from "@/editor/editorToolHook";
 import { selectEditorMap } from "@/editor/mapSelection";
 import { renderAiChatPanel, teardownAiChatPanel } from "@/editor/panels/aiChatPanel";
-import { mountAgentModeDock } from "@/editor/agentMode/agentModeDock";
 import { createAiSidebarWorkspace } from "@/editor/panels/aiSidebarWorkspace";
 import { mountFloatingMinimapHud } from "@/editor/panels/floatingMinimapHud";
 import { mountEditorMoodPreview } from "@/editor/editorMoodPreview";
@@ -65,7 +66,8 @@ import {
 // 좌측 패널 본문(팔레트·맵 트리)은 이제 패널 레지스트리가 그린다 — 여기서 직접 import 하지 않는다.
 // 선택 타일만 바뀐 경우는 시트를 다시 그리지 않도록 팔레트가 활성 칸만 옮긴다.
 import { syncMountedEventSelection } from "@/editor/panels/eventEditor";
-import { syncMountedPaletteLayerSelection, syncMountedPaletteSelection, syncMountedPaletteToolPick } from "@/editor/panels/tilePalette";
+import { syncMountedMapListActiveSelection, syncMountedMapRowMeta } from "@/editor/panels/mapList";
+import { syncMountedPaletteLayerSelection, syncMountedPaletteSelection, syncMountedPaletteToolPick, syncMountedSmartPaletteSelection } from "@/editor/panels/tilePalette";
 import { dockSignature, mountDock, renderDockPanels, type DockMount } from "@/editor/workspace/dockHost";
 import { resolveLeftDockPanels } from "@/editor/workspace/leftDockPanels";
 import { isMapPanelCollapsed, subscribeMapPanel } from "@/editor/workspace/mapPanelSection";
@@ -73,7 +75,7 @@ import type { PanelId } from "@/editor/workspace/panelRegistry";
 import { getWorkspaceLayout, subscribeWorkspace } from "@/editor/workspace/workspaceStore";
 import { ProjectExportMirror } from "@/editor/projectExportMirror";
 import { isSaveSkippedLocation } from "@/project/devProjectPersistence";
-import { store, type ProjectChangeDescriptor } from "@/project/store";
+import { isEventOnlyMapChange, isTileCellChange, store, type ProjectChangeDescriptor } from "@/project/store";
 import { createLogger } from "@/util/logger";
 import { clearChildren, el } from "@/util/dom";
 import {
@@ -90,7 +92,6 @@ import { mountProjectEssentialsToast } from "@/editor/panels/projectEssentialsTo
 import { mountCanvasStatus } from "@/editor/panels/canvasToolPill";
 import { installPointerStrokeGate, runWhenPointerReleased } from "@/editor/pointerStrokeGate";
 import { mountEventAiQueueView, unmountEventAiQueueView } from "@/editor/eventAiQueue/eventAiQueueView";
-import { mountAiTeamWing } from "./aiTeamWing";
 
 /** 자동 연결 선택·한도 전환 감시는 편집기 수명 동안 한 번만 건다(편집기를 다시 열어도 중복되지 않게). */
 let autoProviderSwitchingInstalled = false;
@@ -171,6 +172,8 @@ let disposeCanvasStatus: (() => void) | null = null;
 // 부팅 뒤에 persistence 상태가 바뀌어도 배너가 붙고 떨어진다(emit(project) 가 repaint 를 탄다).
 let persistenceBannerHost: HTMLElement | null = null;
 let persistenceBannerObserver: ResizeObserver | null = null;
+let bodyOverlayObserver: MutationObserver | null = null;
+let bodyBackdropClassObserver: MutationObserver | null = null;
 let authoringJourneyOpen = false;
 let authoringJourneyReferenceIssues: readonly string[] | null = null;
 let unsubStore: (() => void) | null = null;
@@ -193,7 +196,6 @@ let unsubMapBackgroundPreview: (() => void) | null = null;
 let lastRenderedLocationLayerEnabled: boolean | null = null;
 let unsubWorkspace: (() => void) | null = null;
 let disposeFirstBuildTheater: (() => void) | null = null;
-let disposeAgentModeDock: (() => void) | null = null;
 // 좌측 도크 마운트 — 패널 호스트를 레이아웃 데이터에서 만든 결과. 구성이 바뀔 때만 다시 짓는다.
 let leftDock: DockMount | null = null;
 
@@ -319,6 +321,34 @@ export function renderEditor(main: HTMLElement): void {
   persistenceBannerObserver?.observe(bannerHost);
   syncCanvasChromeOffsets();
   paintPersistenceBanner();
+  // body:has(> .database-modal-backdrop:not(.is-parked)) / body:has(> .right-panel) 는 DOM 변이마다
+  // body 전체 서브트리 :has() 무효화를 일으킨다. body 직계 자식만 관찰해 명시 클래스로 토글한다.
+  bodyOverlayObserver?.disconnect();
+  bodyBackdropClassObserver?.disconnect();
+  if (typeof MutationObserver === "function" && typeof document !== "undefined" && document.body) {
+    const observedBackdrops = new WeakSet<Element>();
+    const syncBodyOverlayClasses = (): void => {
+      if (!document.body) return;
+      let hasOpenDbModal = false;
+      let hasRightPanel = false;
+      for (const child of document.body.children) {
+        if (child.classList.contains("right-panel")) hasRightPanel = true;
+        if (child.classList.contains("database-modal-backdrop")) {
+          if (!observedBackdrops.has(child)) {
+            observedBackdrops.add(child);
+            bodyBackdropClassObserver?.observe(child, { attributes: true, attributeFilter: ["class"] });
+          }
+          if (!child.classList.contains("is-parked")) hasOpenDbModal = true;
+        }
+      }
+      document.body.classList.toggle("has-open-database-modal", hasOpenDbModal);
+      document.body.classList.toggle("has-right-panel", hasRightPanel);
+    };
+    bodyBackdropClassObserver = new MutationObserver(syncBodyOverlayClasses);
+    bodyOverlayObserver = new MutationObserver(syncBodyOverlayClasses);
+    bodyOverlayObserver.observe(document.body, { childList: true });
+    syncBodyOverlayClasses();
+  }
   // 오른쪽 아래 배율 알약 [지도 | − 200% +] (방향 C). 미니맵은 평소 숨고 이 지도 단추가 띄운다.
   const zoomPill = el("div", { class: "canvas-zoom-pill-host", dataset: { testid: "canvas-zoom-pill" } });
   canvasArea.append(canvasScrollShell, mapLockBanner, zoomPill, authoringJourney, canvasStatus, cursorDiagnostics);
@@ -358,6 +388,7 @@ export function renderEditor(main: HTMLElement): void {
   });
   aiDockRoot = aiDock;
   layout.append(aiSidebarWorkspace.root, leftResizer, canvasArea, aiDock);
+  layout.classList.toggle("has-open-left-sidebar", !aiSidebarWorkspace.isCollapsed());
   const aiPanel = renderAiChatPanel();
   disposeAiSelectionContextStrip?.();
   disposeAiSelectionContextStrip = mountAiSelectionContextStrip(aiPanel, canvasArea);
@@ -376,12 +407,8 @@ export function renderEditor(main: HTMLElement): void {
   const suggestionPeek = aiPanel.querySelector<HTMLElement>(".ai-suggestion-peek");
   if (suggestionPeek) canvasArea.append(suggestionPeek);
   main.append(layout, projectExportNodeElement());
-  // 공방 작업 줄(내려받기 관리자처럼 오른쪽 아래) — 작업이 있을 때만 보인다. 새로 고침 뒤 남은 작업도 여기서 다시 잇는다.
-  void import("@/editor/workshop/queue/queueDock").then(({ mountWorkshopQueueDock }) => mountWorkshopQueueDock()).catch((error: unknown) => {
-    console.warn("[workshop-queue] 작업 줄을 붙이지 못했다:", error);
-  });
   disposeFirstBuildTheater?.();
-  disposeFirstBuildTheater = mountAiTeamWing(aiPanel, canvasArea, layout, () => { applyLayout(); scheduleFitCanvas(); });
+  disposeFirstBuildTheater = null;
 
   leftRoot = left;
   phaserHost = phaserContainer;
@@ -392,8 +419,6 @@ export function renderEditor(main: HTMLElement): void {
   authoringJourneyRoot = authoringJourney;
 
   mountAssistantOverlay();
-  disposeAgentModeDock?.();
-  disposeAgentModeDock = mountAgentModeDock(chatFloatHost);
   applyLayout();
   applyLeftDockLayout();
   refreshPanels();
@@ -444,10 +469,41 @@ export function renderEditor(main: HTMLElement): void {
     if (canvasToolbarRoot) renderCanvasToolbar(canvasToolbarRoot);
     // 맵을 바꿀 때만 맵 트리를 다시 짓는다. 타일·도구·레이어는 썸네일을 다시 그릴 이유가 없다.
     if (editorStateNeedsMapTreeRefresh(previous, state)) {
-      scheduleFullPanelRefresh(false);
+      const project = store.getCurrent();
+      const prevMap = previous.currentMapId ? project.maps[previous.currentMapId] : undefined;
+      const nextMap = state.currentMapId ? project.maps[state.currentMapId] : undefined;
+      const sameTileset = Boolean(prevMap && nextMap && prevMap.tilesetId === nextMap.tilesetId);
+      const onlyMapIdChanged =
+        previous.layer === state.layer
+        && state.layer !== "event"
+        && !isObjectEditMode(state)
+        && previous.tool === state.tool
+        && state.tool !== "relief"
+        && previous.activePaletteStamp === state.activePaletteStamp
+        && previous.activeInteractivePropId === state.activeInteractivePropId
+        && previous.selectedTile === state.selectedTile
+        && previous.upperEditUnit === state.upperEditUnit
+        && previous.brushSize === state.brushSize
+        && previous.paintShape === state.paintShape;
+      const tilesHost = leftDock?.hosts.get("tiles");
+      const mapHost = leftDock?.hosts.get("maps");
+      const thisMapTabActive = Boolean(tilesHost?.querySelector('[data-testid="palette-smart"] [data-tab="this-map"].is-active'));
+      const hasSidebarSurface = Boolean(tilesHost?.querySelector("[data-sidebar-surface]"));
+      if (sameTileset && onlyMapIdChanged && !thisMapTabActive && !hasSidebarSurface && leftDock && mapHost) {
+        // 같은 타일셋 맵 간 전환이면 팔레트 DOM(readPaletteScroll·drawImage)을 허물지 않고
+        // 맵 트리 활성 행만 제자리 동기화(폴백 시 maps 패널만 재렌더) + 잠금 배너만 갱신한다.
+        if (!syncMountedMapListActiveSelection(mapHost)) {
+          renderDockPanels(leftDock, ["maps"]);
+        }
+        if (mapLockBannerRoot) renderMapEditLockBanner(mapLockBannerRoot);
+        return;
+      }
+      scheduleFullPanelRefresh(true);
       return;
     }
     if (editorStateNeedsPaletteRefresh(previous, state)) {
+      // 스마트 팔레트(브러시·오브젝트 카드 클릭, 바닥↔상위 전환)는 DOM 을 갈아엎지 않고 활성 상태·옵션만 제자리에서 맞춘다.
+      if (editorStateChangedOnlySmartPalettePick(previous, state) && syncMountedSmartPaletteSelection()) return;
       // 타일만 고른 클릭은 시트 전체를 다시 만들지 않는다. 2,000칸 커스텀 팔레트는
       // 그 재생성 때문에 지연 배치가 처음부터 다시 돌고, 맵 프레임까지 밀린다.
       if (editorStateChangedOnlySelectedTile(previous, state) && syncMountedPaletteSelection()) return;
@@ -466,7 +522,12 @@ export function renderEditor(main: HTMLElement): void {
   unsubMapBackgroundPreview = subscribeMapBackgroundPreview(() => {
     if (canvasToolbarRoot) renderCanvasToolbar(canvasToolbarRoot);
   });
-  unsubMapLocks = subscribeMapEditLocks(() => scheduleFullPanelRefresh());
+  unsubMapLocks = subscribeMapEditLocks(() => {
+    if (mapLockBannerRoot) renderMapEditLockBanner(mapLockBannerRoot);
+    if (leftDock && leftDockPanels().includes("maps")) {
+      renderDockPanels(leftDock, ["maps"]);
+    }
+  });
   // 패널 이동·열기/닫기(프리셋 전환 포함)는 도크를 다시 짓는다. syncLeftDock 은 멱등이다.
   unsubWorkspace = subscribeWorkspace(() => syncLeftDock());
   // 맵 섹션 접기/펴기 — 헤더 토글(mapList.ts)이 상태를 바꾸면 도크 행 높이를 따라 바꾼다.
@@ -595,7 +656,6 @@ function applyLeftDockLayout(): void {
 }
 
 export function teardownEditor(): void {
-  void import("@/editor/workshop/queue/queueDock").then(({ unmountWorkshopQueueDock }) => unmountWorkshopQueueDock()).catch(() => undefined);
   disposeFirstBuildTheater?.();
   disposeFirstBuildTheater = null;
   panelRefreshEpoch += 1;
@@ -674,8 +734,6 @@ export function teardownEditor(): void {
   disposeCanvasPortalBadges = null;
   disposeProjectEssentialsToast?.();
   disposeProjectEssentialsToast = null;
-  disposeAgentModeDock?.();
-  disposeAgentModeDock = null;
   chatFloatRoot = null;
   aiDockRoot = null;
   aiChatPanelRoot = null;
@@ -684,6 +742,13 @@ export function teardownEditor(): void {
   persistenceBannerHost = null;
   persistenceBannerObserver?.disconnect();
   persistenceBannerObserver = null;
+  bodyOverlayObserver?.disconnect();
+  bodyOverlayObserver = null;
+  bodyBackdropClassObserver?.disconnect();
+  bodyBackdropClassObserver = null;
+  if (typeof document !== "undefined" && document.body) {
+    document.body.classList.remove("has-open-database-modal", "has-right-panel");
+  }
   authoringJourneyOpen = false;
   authoringJourneyReferenceIssues = null;
   authoringJourneyIssuesDocumentKey = null;
@@ -737,6 +802,7 @@ function paintPersistenceBanner(): void {
   clearChildren(persistenceBannerHost);
   const banner = renderPersistenceModeBanner();
   if (banner) persistenceBannerHost.append(banner);
+  persistenceBannerHost.closest(".canvas-area")?.classList.toggle("has-persistence-banner", Boolean(banner));
   lastBannerKey = key;
   lastBannerHost = persistenceBannerHost;
   lastBannerChild = persistenceBannerHost.firstElementChild;
@@ -807,7 +873,9 @@ function renderPersistenceModeBanner(): HTMLElement | null {
           on: {
             click: () => {
               persistenceBannerDismissed = true;
+              const area = banner.closest(".canvas-area");
               banner.remove();
+              area?.classList.remove("has-persistence-banner");
             },
           },
         }),
@@ -965,18 +1033,19 @@ function scheduleMapTreeFit(): void {
 /** 자동 모드: 맵 패널 내용 높이를 재서 도크 3행을 맞춘다. 측정이 불가하면 그대로 둔다. */
 function fitMapTreeHeight(): void {
   if (!leftRoot || !leftMapRoot || !mapTreeAuto || isMapPanelCollapsed()) return;
-  const desired = measureMapTreeContentHeight(leftMapRoot);
-  if (desired === null) return;
   const panelHeight = measuredHeight(leftRoot, 0);
   const ratioCap = panelHeight > 0 ? Math.floor(panelHeight * MAP_TREE_AUTO_MAX_RATIO) : MAP_TREE_AUTO_MAX_HEIGHT;
   const sheetCap = paletteSheetReserveCap(panelHeight);
+  const upperCap = Math.max(MAP_TREE_AUTO_MIN_HEIGHT, Math.min(MAP_TREE_AUTO_MAX_HEIGHT, ratioCap, sheetCap));
+  const desired = measureMapTreeContentHeight(leftMapRoot, upperCap + 32);
+  if (desired === null) return;
   // Keep the existing three-row list viewport usable when sidebar tools consume
   // more palette chrome; the sheet's preferred reserve must not starve maps.
   const list = leftMapRoot.querySelector<HTMLElement>(".map-tree-list");
   const minimum = Math.max(MAP_TREE_AUTO_MIN_HEIGHT, list
-    ? Math.ceil(measuredHeight(leftMapRoot, 0) - measuredHeight(list, 0) + Math.min(108, listContentHeight(list)))
+    ? Math.ceil(measuredHeight(leftMapRoot, 0) - measuredHeight(list, 0) + Math.min(108, listContentHeight(list, 108)))
     : 0);
-  const max = Math.max(minimum, Math.min(MAP_TREE_AUTO_MAX_HEIGHT, ratioCap, sheetCap));
+  const max = Math.max(minimum, upperCap);
   const next = clamp(desired + MAP_TREE_AUTO_SLACK, minimum, max);
   if (next === mapTreeAutoHeight) return;
   mapTreeAutoHeight = next;
@@ -1013,7 +1082,7 @@ function paletteSheetReserveCap(panelHeight: number): number {
  * 자동 맞춤이 한 번도 줄어들지 않는다(실측: 1행인데 305px). fake DOM 처럼 치수가 없으면
  * null 을 돌려 자동 맞춤을 건너뛴다.
  */
-function measureMapTreeContentHeight(host: HTMLElement): number | null {
+function measureMapTreeContentHeight(host: HTMLElement, maxListHeight?: number): number | null {
   const panel = host.querySelector?.<HTMLElement>(".map-tree-panel");
   if (!panel) return null;
   const list = panel.querySelector<HTMLElement>(".map-tree-list");
@@ -1021,7 +1090,7 @@ function measureMapTreeContentHeight(host: HTMLElement): number | null {
   let measuredAny = false;
   for (const child of Array.from(panel.children)) {
     if (!(child instanceof HTMLElement) || child.hidden) continue;
-    const content = child === list ? listContentHeight(child) : measuredHeight(child, 0);
+    const content = child === list ? listContentHeight(child, maxListHeight) : measuredHeight(child, 0);
     if (!Number.isFinite(content) || content <= 0) continue;
     measuredAny = true;
     total += content + verticalMargin(child);
@@ -1029,12 +1098,13 @@ function measureMapTreeContentHeight(host: HTMLElement): number | null {
   return measuredAny ? Math.ceil(total) : null;
 }
 
-/** 목록 자식(행 + 하위 그룹)의 높이 합 + 목록 자체의 세로 패딩. 하위 그룹은 안의 행을 포함한다. */
-function listContentHeight(list: HTMLElement): number {
+/** 목록 자식(행 + 하위 그룹)의 높이 합 + 목록 자체의 세로 패딩. cap 에 도달하면 즉시 멈춰 수십 개 맵의 레이아웃 측정을 줄인다. */
+function listContentHeight(list: HTMLElement, cap?: number): number {
   let total = verticalPadding(list);
   for (const child of Array.from(list.children)) {
     if (!(child instanceof HTMLElement)) continue;
     total += measuredHeight(child, 0) + verticalMargin(child);
+    if (cap !== undefined && total >= cap) return total;
   }
   return total;
 }
@@ -1105,8 +1175,8 @@ function scheduleStorePanelRefresh(change: ProjectChangeDescriptor): void {
   if (!fullPanelRefreshQueued) pendingPanelChange = change;
   else if (!pendingPanelChange || pendingPanelChange.scope !== change.scope
     || change.projectSwitch || pendingPanelChange.projectSwitch
-    || change.scope === "map" && ((!change.cells?.length && !change.relief)
-      || (pendingPanelChange.scope === "map" && pendingPanelChange.eventDraftStarted))) pendingPanelChange = undefined;
+    || (change.scope === "map" && (!isTileCellChange(change)
+      || (pendingPanelChange.scope === "map" && pendingPanelChange.eventDraftStarted)))) pendingPanelChange = undefined;
   if (paletteRefreshQueued) pendingPanelChange = undefined;
   scheduleFullPanelRefresh(false, true);
 }
@@ -1151,7 +1221,19 @@ function refreshPanels(change?: ProjectChangeDescriptor, editorStateOnly = false
   if (change?.scope === "map" && change.eventDraftStarted) return;
   // 좌측 패널 호스트는 프리셋에 따라 없을 수 있다 — 캔버스 크롬만 있으면 갱신을 진행한다.
   if (!canvasToolbarRoot || !mapLockBannerRoot) return;
-  if (change?.scope === "map" && (change.cells?.length || change.relief)) {
+  if (isTileCellChange(change)) {
+    renderCanvasToolbar(canvasToolbarRoot);
+    renderMapEditLockBanner(mapLockBannerRoot);
+    return;
+  }
+  if (isEventOnlyMapChange(change) && editorState.get().layer !== "event" && leftDock) {
+    // 기물·타일 레이어에서 상호작용 프롭을 배치/되돌리기할 때 팔레트·기물 42카드와 36개 맵 행을
+    // 통째로 재렌더하지 않고 대상 맵 행 메타와 툴바만 제자리 갱신한다.
+    const mapHost = leftDock.hosts.get("maps");
+    const mapId = change?.scope === "map" ? change.mapId : undefined;
+    if (!mapHost || !mapId || !syncMountedMapRowMeta(mapId, mapHost)) {
+      renderDockPanels(leftDock, ["maps"]);
+    }
     renderCanvasToolbar(canvasToolbarRoot);
     renderMapEditLockBanner(mapLockBannerRoot);
     return;
@@ -1182,15 +1264,27 @@ function refreshAuthoringJourney(change?: ProjectChangeDescriptor): void {
   const documentKey = `${versionToken.lineage}:${versionToken.generation}`;
   // 칸·높이 칠하기는 참조를 바꾸지 않는다. 그런데 칠하기마다 store 세대가 올라 문서 키가 늘 달라지므로, 키만 보면
   // 붓 표본마다 프로젝트 전체 점검(100×100 마을 기준 표본당 수 ms~수십 ms)을 다시 돌렸다(2026-10-03 높이 붓 렉 실측) — 키만 따라간다.
-  const paintOnly = change?.scope === "map" && Boolean(change.cells?.length || change.relief);
-  if (paintOnly && authoringJourneyReferenceIssues !== null) authoringJourneyIssuesDocumentKey = documentKey;
+  const paintOnly = isTileCellChange(change);
+  // 저작 진행 띠가 닫힌 상태에서 비-페인트 편집(이벤트/DB/프로젝트 변경)이 일어나면 캐시를 무효화해
+  // 뒤이어 들어온 타일 칠하기가 낡은 이슈 목록에 새 documentKey 를 덮어쓰지 못하게 한다.
+  if (!authoringJourneyOpen && !paintOnly) {
+    authoringJourneyReferenceIssues = null;
+    authoringJourneyIssuesDocumentKey = null;
+  }
+  if (paintOnly && authoringJourneyReferenceIssues !== null && authoringJourneyIssuesDocumentKey !== null) {
+    authoringJourneyIssuesDocumentKey = documentKey;
+  }
+  // 저작 진행 띠가 닫혀 있을 때(기본 숨김, ⌘K 로만 열림)는 매 이벤트 배치마다 36맵·수천 이벤트의
+  // 전체 명령 참조 검증(validateCommands, 수백 ms)을 동기로 돌리지 않고 열릴 때 즉시 계산한다.
   if (
-    authoringJourneyReferenceIssues === null ||
-    documentKey !== authoringJourneyIssuesDocumentKey ||
-    change?.scope === "database" ||
-    change?.scope === "system" ||
-    change?.scope === "project" ||
-    (change?.scope === "map" && !change.cells?.length && !change.relief)
+    authoringJourneyOpen && (
+      authoringJourneyReferenceIssues === null ||
+      documentKey !== authoringJourneyIssuesDocumentKey ||
+      change?.scope === "database" ||
+      change?.scope === "system" ||
+      change?.scope === "project" ||
+      (change?.scope === "map" && !paintOnly)
+    )
   ) {
     authoringJourneyReferenceIssues = collectEditorProjectReferenceIssues(project);
     authoringJourneyIssuesDocumentKey = documentKey;
@@ -1198,11 +1292,15 @@ function refreshAuthoringJourney(change?: ProjectChangeDescriptor): void {
   // 칸을 칠하는 통지(cells/relief)는 여정 띠 출력을 «진행 기록»으로만 바꾼다(맵·이벤트 수·제목·참조 점검은 그대로 —
   // 위에서도 이 경우엔 점검을 다시 안 돌린다). 진행 기록이 지난 렌더와 같으면 DOM 을 그대로 두고, 달라졌으면(첫 칠하기의
   // 「맵 변경 감지」) 손을 뗄 때까지 미룬다 — 스트로크마다 띠를 통째로 다시 만들면 document 리스너·transient layer 도 같이 갈렸다.
-  if (change?.scope === "map" && (change.cells?.length || change.relief)) {
+  if (paintOnly) {
     const key = journeyRenderKey(scope, progress);
     if (key === lastJourneyRenderKey && authoringJourneyRoot.firstElementChild === lastJourneyRenderChild && lastJourneyRenderChild?.isConnected) return;
     runWhenPointerReleased(flushAuthoringJourneyAfterStroke);
     return;
+  }
+  if (!authoringJourneyOpen && authoringJourneyRoot.firstElementChild === lastJourneyRenderChild && lastJourneyRenderChild?.isConnected) {
+    const key = journeyRenderKey(scope, progress);
+    if (key === lastJourneyRenderKey) return;
   }
   renderAuthoringJourneyNow(project, scope, progress);
 }
@@ -1245,10 +1343,11 @@ function renderAuthoringJourneyNow(project: ReturnType<typeof store.getCurrent>,
   ) return;
   clearChildren(authoringJourneyRoot);
   authoringJourneyRoot.append(renderAuthoringJourney(project, progress, {
-    referenceIssues: authoringJourneyReferenceIssues ?? undefined,
+    referenceIssues: authoringJourneyOpen ? (authoringJourneyReferenceIssues ?? undefined) : (authoringJourneyReferenceIssues ?? []),
     open: authoringJourneyOpen,
     onOpenChange: (open) => {
       authoringJourneyOpen = open;
+      if (open) refreshAuthoringJourney();
     },
     onManualToggle: (stage, complete) => {
       const current = loadAuthoringJourneyProgress(scope);
@@ -1537,27 +1636,32 @@ function bindMapTreeResizer(): void {
   });
 }
 
-/** 맵 캔버스를 scroll-shell / 가용 영역에 맞게 리사이즈. 레이아웃 직후 0 크기면 다음 프레임에 재시도. */
+/** 맵 캔버스를 호스트(.phaser-container) 가용 영역에 맞게 리사이즈. 레이아웃 직후 0 크기면 다음 프레임에 재시도. */
 function fitCanvas(): void {
   if (!phaserHost) return;
   const game = getGame();
   if (!game) return;
-  // 컨테이너가 캔버스 고유 크기에 묶이지 않도록 부모 셸(absolute fill) 기준으로 잰다.
+  // .phaser-container 는 아래 16px 가로 카메라 트랙을 뺀 실제 캔버스 영역이다.
+  // 부모 셸(shell)을 재면 높이가 16px 더 커서 canvas.style.height 와 max-height:100% 가 어긋나고,
+  // ScaleManager.RESIZE 가 parentSize 를 갱신하지 않은 채 resize() 하면 포인터 displayScale 이 틀어진다.
   const shell = phaserHost.closest(".editor-canvas-scroll-shell") as HTMLElement | null;
-  const measureEl = shell && shell.clientWidth > 0 ? shell : phaserHost;
+  const measureEl = phaserHost.clientWidth > 0 && phaserHost.clientHeight > 0
+    ? phaserHost
+    : shell && shell.clientWidth > 0 ? shell : phaserHost;
   const w = Math.max(200, Math.floor(measureEl.clientWidth || measureEl.getBoundingClientRect().width));
   const h = Math.max(200, Math.floor(measureEl.clientHeight || measureEl.getBoundingClientRect().height));
   if (w < 32 || h < 32) {
     scheduleFitCanvas();
     return;
   }
+  syncCanvasCssSize(game, w, h);
+  game.scale.getParentBounds?.();
   const prev = game.scale.gameSize;
   if (prev && Math.abs(prev.width - w) < 1 && Math.abs(prev.height - h) < 1) {
-    syncCanvasCssSize(game, w, h);
+    game.scale.updateBounds?.();
     return;
   }
   game.scale.resize(w, h);
-  syncCanvasCssSize(game, w, h);
 }
 
 function syncCanvasCssSize(game: { canvas?: HTMLCanvasElement | null }, w: number, h: number): void {

@@ -26,10 +26,10 @@ v2 는 같은 실행기 위에서 역할을 나눈다.
 |---|---|---|
 | ① | 모델이 그 장소로 보낸 `make_place` 명세(종류·화풍·방 목록) — 거절됐어도 | `verbs/place.ts` (관문 앞에서 종류, 명세를 다듬은 뒤 명세 전체) |
 | ② | 청사진 `places` 의 `kind` · `from`, 할 일 목록 장소 항목의 `placeKind` | `verbs/blueprint.ts`, `sessionHooks.ts` `factsOf` |
-| ③ | 이름이 말하는 종류 — 마을은 **끝 낱말** 이 마을 낱말일 때만(「갈매기 포구」 = 마을, 「포구 회관」 = 모름), 「○○ 안」 · 「○○ 내부」 = 실내 | `placeTypeFromName` |
-| ④ | 건물 안이 기본인 장르(방탈출·추리·공포·연애·일상)면 실내 | `placeSpecFor` |
+| ~~③~~ | ~~이름이 말하는 종류~~ — 2026-12-01 지움(아래) | ~~`placeTypeFromName`~~ |
+| ~~④~~ | ~~건물 안이 기본인 장르면 실내~~ — 2026-12-01 지움 | — |
 
-넷 다 없으면 **짓지 않는다**. 틀렸을 때 가장 비싼 쪽(마을 한 장)으로 조용히 떨어지지 않고, 모델에게 한 줄을 돌려준다(자동 짓기 글의 맨 앞, 영어):
+둘 다 없으면 **짓지 않는다**. 틀렸을 때 가장 비싼 쪽(마을 한 장)으로 조용히 떨어지지 않고, 모델에게 한 줄을 돌려준다(자동 짓기 글의 맨 앞, 영어):
 `NOT built, place type unknown: "물때 어물전", "포구 회관". Build each with make_place and a type (interior, village, dungeon, cave).`
 맵이 없다는 출하 막힘(`blueprint-place-missing`)은 그대로 남는다.
 
@@ -38,6 +38,10 @@ v2 는 같은 실행기 위에서 역할을 나눈다.
 - `from` 이 적힌 실내는 그 장소(마을)의 집 문에 달린다.
 - 이미 선 맵을 잇기만 할 때는 맵이 사실이다(`isIndoorMap`) — 실내 맵은 실내로, 바깥 맵은 바깥으로 잇는다.
 - 낱말 목록은 늘리지 않았다. `guessPlaceType` · `guessPlaceSpec` 는 없어졌다.
+- **이름·장르 추측도 지웠다 (2026-12-01, 하네스 걷기 §10 6번 · AUDIT 6.14).** ③ 이름 낱말(`placeTypeFromName` 과 실내·동굴·던전·마을·거리·들판 정규식)과 ④ 장르 낱말(방탈출·추리… = 실내, 모험 = 모름, 현대 낱말이 없으면 거리 → 마을)을 지웠다.
+  `placeSpecFor(name, project, facts)` 는 ①②만 읽는다 — 장르와 요청 글을 받지 않는다. 세계 없는 게임의 청사진 `places[].kind` 는 스키마에서 이미 필수이고, 단계에만 나온 장소는 make_place 나 할 일 `placeKind` 로 종류가 온다.
+  끝맺음이 지어 둔 맵을 청사진 장소에 이을 때(`finish/stages/adopt-model-places.ts`)도 실내/바깥을 이름이 아니라 그 장소의 사실로 맞춘다(사실이 없으면 어느 쪽이든 맞는다).
+  시험 `test/aiPfx9.test.ts` «aiV2PlaceTypeKnown»: 「물레강 마을」 「방앗간 안」 도 사실이 없으면 짓지 않고 한 줄에 실린다.
 
 모델 없는 탐침(세계 없는 JRPG 청사진, 단계 장소 여섯): 종전은 여섯 장소가 모두 마을 한 장씩(38×48 ~ 92×44), 지금은 마을 하나와 실내 「방앗간 안」 뿐이고 넷은 위 한 줄로 돌아간다.
 청사진에 종류를 적고 한 곳을 `make_place` 로 청한 판은 실내 셋(9×9 ~ 9×10)과 마을 하나, 모르는 둘만 남는다. 시험 aiV2PlaceTypeKnown 계약.
@@ -1129,10 +1133,7 @@ main 에서도 남쪽으로 이으면 같은 결함이 났다. 목적표 판의 
 
 ## 빌더가 하는 것 / 못 하는 것
 
-- 실내(`builders/interior.ts`, 손 도트 v5 — 주인공 물건이 고른 칩셋보다 v5 에 더 많이 있으면 v5 로): 방 종류 낱말 → layout, 주인공 물건(부품 사전 낱말, 「큰」은 가장 큰 것) 자리 찾기·견본 가구 밀어내기·도달 재검사,
-  빈 바닥 덩이를 방 쓰임 한 벌로 메우기(≤15%), 올라가는 계단 → 위층(남쪽 출구 없음)·양방향 이동, 계단은 맨 북쪽 바깥 벽 방에, `dressing` 아늑하게.
-  장소 견본(`builders/interiorVenues.ts`, 천문대 관측 홀·선술집 통나무 홀)은 **새로 짓는 방에 깔지 않는다**(2026-10-29) — 이미 그 견본으로 지은 방을 설계 없이 고칠 때만 다시 쓴다.
-  방은 모델 설계(`zones[].design`)로 선다 — 아래 「방은 모델이 설계한다」.
+- 실내(`builders/interior.ts`, 손 도트 v5 및 테마 칩셋 실내): **2026-12-02부터 자동 견본 복사·자동 가구 채우기(`buildTierAroundLayout`·`buildTier`·`buildVenue`·`pickTemplate`·`vignettes`·`fillBare`·`dressEmptyRooms`·`dress_room`)가 완전히 배제되었다.** 모든 실내는 LLM 이 `find_pieces` 로 실제 칩셋 부품 id 를 확인한 뒤 `spec.layout` 으로 직접 셀 단위 설계해 짓고 `review_layout` / `edit_place(layoutPatch)` 로 보완한다(`!hasLayout(spec)` 은 즉시 거절). (역사 기록: 2026-10-29~11월 구경로의 `zones[].design`·자동 빈 바닥 채우기·3회 바운스 폴백은 아래 2026-12-02 절에서 제거됨.)
   북쪽 출구(`exits:["north"]`·「북쪽 뒷문」): 맨 북쪽 방 북벽 발치에 `locked door`(쇠띠 나무문, 서 있는 문 그림)를 놓고 벽면에 `round arch` 문틀을 함께 걸어(문만 두면 벽장처럼 읽혔다) 작은 뒷방을 지어 양방향으로 잇는다. 동·서 출구는 못 함(보고됨).
   요청한 주인공 물건이 최종 맵에 없으면 `anchor-missing` 실패 검사로 센다(되돌리기·완료 관문에 걸린다).
 - 마을(`village.ts` → `author_beodeul_town`), 던전·동굴(`dungeon.ts` → `author_dungeon`), 일본 도시 거리·집(`jpCity.ts` → `compose_jp_city_street`·`compose_jp_region`·jp 실내).
@@ -1166,11 +1167,7 @@ main 에서도 남쪽으로 이으면 같은 결함이 났다. 목적표 판의 
   빈 시작 맵은 같은 id 로 다시 쓴다(시작 위치는 남쪽 가운데 걸을 수 있는 칸). 방 여러 개(주막 + 뒷방)는 둘째 구역부터 등록 방을 새 맵으로 가져와 첫 방의 북벽 밑 걸을 수 있는 칸(들어오는 칸에서 먼 순)과 그 방의 들어오는 칸을 `create_transfer_pair` 로 잇는다. 등록 방은 종류마다 한 장뿐이라 방 그림은 판마다 같다. 주인공 물건은 등록 방 가구 그대로다(경고). 조선 지식 카드는 조선 낱말이 있거나 지금 맵이 joseon_baram 일 때만 싣는다.
   같은 함수가 일본 현대 낱말(일본·도쿄·오사카·교토…, 센고쿠·에도 낱말이 없을 때)이 있는 village 를 `jp-modern` 으로 보내 일본 빌더가 짓게 한다. 무협(무림·강호·객잔·문파)은 전용 칩셋이 번들에 없어 마을·실내가 버들항·v5 로 지어지고 missingArt 로 알린다.
 - 한국 현대 실내(`make_place`의 `type:"house"`, `style:"kr-modern"`)는 `hints.program`이 없으면 시설 카탈로그에서 장소 이름과 테마를 찾는다. 오래된 아파트는 복도·계단이 있는 기존 `mc_old_apartment`, 만화 카페는 부스와 책장이 있는 `mc_manga_cafe`로 짓는다. 일반 카페·편의점은 기존 구성을 쓰고, 장소의 쓰임이 그대로인 편집은 저장된 프로그램과 씨앗을 이어받는다.
-- 마법 학교(`builders/wizarding.ts`, `style:'wizarding'`, 조선 다음·실내 빌더 앞, 2026-10-28): 요청·명세에 마법학교·기숙사·호그와트·마법 수업·퀴디치 낱말이 있으면 실내·마을 명세의 style 을 `wizarding` 으로(`localizeCultureSpec`, 명세 낱말이 요청 낱말보다 먼저).
-  구역(방)마다 `build_wizarding_space` 한 번 — 공간은 이름 낱말로: 휴게실·기숙사 침실·복도(shared 변형)·연회장/입학 홀·마법약 교실(교실·수업)·도서관(서재·연구실)·병동·온실·부엉이 탑·천문탑/시계탑(clocktower)·우체국·지팡이 가게·과자점 창고·퀴디치·호수·숲 마차, 일반 「홀」은 맨 뒤. 첫 방은 장소 이름이 먼저(「천문탑 관측실」).
-  첫 방에 남문(정문) + 다른 방 셋까지 북·동·서 문을 내고 다른 방의 남문과 `create_transfer_pair` 로 잇는다(넷째 방부터는 경고). 시드는 요청 해시, density 는 size.
-  주인공 물건은 세트 기물 이름으로 찾아 `furniture` 로 먼저 놓고, 없으면 가장 가까운 기물로 바꿔 경고한다(망원경 → 검사 열람대, 별자리표·지도 → 양피지 기록 탁자). 판타지 v5 로 도망가지 않는다 —
-  예전에는 「주인공 물건이 v5 에 더 많으면 v5」로 학교가 통나무 여관풍이 됐고, wizarding_world 로 방 종류 견본을 지으면 가구 없는 빈 돌방 다섯이 섰다.
+- 마법 학교(`builders/wizarding.ts`, `style:'wizarding'`): 야외(`type:"village"|"street"`)만 `WIZARDING_BUILDER` 프리셋(`courtyard`·`hogsmeade`·`quidditch`)으로 짓는다. **2026-12-02부터 실내(`type:"interior"|"house"`)는 `steampunk`·`cyberpunk` 와 동일하게 `interiorBuilder` 로 라우팅되어 `find_pieces({style:"wizarding"})` + `spec.layout` 직접 설계를 요구한다.** (역사 기록: 2026-10-28 구경로의 `build_wizarding_space` 프리셋 실내 자동 복사는 2026-12-02 배제됨.)
 - 두 선택 대화 장면(`scene.ts`, 동사 `add_scene`): 확정 연애 기획(romance-scene 계약)이 있으면 `author_romance_scene` → 상대 그림을 짝 얼굴 칩으로 바꾸고 상대 줄 앞에만 얼굴(`withSpeakerFaces`, 주인공 줄은 얼굴 지움) → `inspect_romance_scene`.
   현대 무대(일본 도시·학교 칩셋)인데 주인공이 판타지 기본 걷기 그림이면 `upsert_actor` 로 남학생 칩(짝 얼굴 포함)으로 갈아입힌다(외형 프리셋을 쓰는 배우는 그대로).
   계약이 없으면 `place_npc` 한 번(첫 대화 + 선택별 반응·자기 스위치 A/B + 선택별 재대화 쪽)을 세우고 `runSceneTest` 로 두 선택·재대화를 돌린다. 출하 플레이어 확인 `scripts/qa/runtime/v2-romance-scene.scenario.mjs`.
@@ -1389,8 +1386,26 @@ bun scripts/qa/assistant-v2/specBank.mts run --out B && bun scripts/qa/assistant
 
 **어떻게.** 모델은 청사진에 이름과 한 줄만 적고, 레코드는 결정적 함수가 짓는다.
 - 청사진 칸(`src/project/gameBlueprint.ts`): `cast{hero, companions[≤3], boss}`(name·role·looks·bio·skill) · `world{name, premise, rules[≤4], tones}` · `items[≤8]`. 다시 쓰기가 칸을 빼면 앞 청사진 것을 물려받는다(`tools/verbs/blueprint.ts`).
-- 빌더 `story/draftCast.ts` `applyDraftCast(project, request)`: 세계 허리가 비었으면 world(없으면 오프닝·목표·요청 글)로 채우고, 주인공 이름·이 게임 직업(주인공 직업이 프리셋일 때), 동료 2명 이상(배우·직업·대표 기술, 싸우는 게임만 시작 파티), 인물 소개 `project.characters[<배우 id>]`·보스는 `characters.boss`, 프리셋이 아닌 아이템이 셋이 될 때까지 청사진 물건, 싸우는 게임에 이 게임 적이 0이면 보스 적. id 는 `*_cast_*` 고정이라 두 번 돌아도 같다. cast 가 비면 파티·청사진에서 채운다(대체 이름 리안·세라·카이·유나).
+- 빌더 `story/draftCast.ts` `applyDraftCast(project, request)`: 세계 허리가 비었으면 world(없으면 오프닝·목표·요청 글)로 채우고, 주인공 이름·이 게임 직업(주인공 직업이 프리셋일 때), 청사진에 명시된 동료(배우·직업·대표 기술, 싸우는 게임만 시작 파티), 인물 소개 `project.characters[<배우 id>]`·보스는 `characters.boss`, 프리셋이 아닌 아이템이 셋이 될 때까지 청사진 물건, 싸우는 게임에 이 게임 적이 0이면 보스 적. id 는 `*_cast_*` 고정이라 두 번 돌아도 같다. **2026-12-02부터 고정 대체 동료(`리안·세라·카이·유나`) 자동 주입은 제거되어, 청사진 cast·기존 파티에 없는 동료는 임의로 끼워 넣지 않는다.**
 - 끝맺음 단계 `finish/stages/draft-cast.ts`(assembly 128 — 출하 기본값 130 앞, 주인공 이름을 먼저 정한다). 팀 실행 첫 MVP 는 맵 담당만 돌아 이 단계가 안 타므로 `scripts/lib/piTeamRuntime.ts` 의 finish 가 병합본에 같은 함수를 부른다(`firstMvpRoute(base, task).team`).
 - 팀장 지시문 `FIRST_MVP_DATA_RULE`(`piAgent/team.ts`): 맵 배정 뒤 assign_task_agent mode=project 로 자료 한 번.
 - 게임 하나 요청은 `set_world_canon` · `upsert_character_profile` 을 처음부터 싣는다(`tools/toolExposure.ts` `WHOLE_GAME_ALWAYS`).
 - 재는 법: `npx vite-node --script scripts/qa/draft-cast-replay.mts -- <out.json> <이름=after.json.gz|blank:<청사진 json>|count:<after.json.gz>>`(모델 없음, 장르 하나씩 — 저장본 여럿을 한 프로세스에 실으면 힙이 넘친다). 실제 조수 판은 작은 일 다섯째 묶음 `start-maou` 를 더했다.
+
+## 맵 깔기·편집 뒤 사진 촬영 적대적 VQA (2026-12-02)
+
+- **배경:** 기존 `afterMain` 은 전체 게임(`buildsWholeGame`)에서만 ⑥ 화면 검수(`vqaStep`)를 돌렸고, `createTurnContext` 가 `declare_turn` 이전에 `vqaDone: !vqaEnabled(request)` 를 고정해 `declare_turn(wholeGame)` 턴에서도 VQA 가 조기 닫히는 버그가 있었다. 또한 단일 장소(`scope: "place"`)·맵 편집(`scope: "edit"`)·선택 영역 지시(`fastRegion`)는 `build_region_place`·`stamp_object`·`tile_paint` 등으로 맵을 깐 뒤 실제 렌더 사진을 찍어 적대적 VQA 를 하지 않고 종료했다.
+- **변경:**
+  - `src/ai/v2/judge/vqa.ts`: `changedVisualMapIds(before, after)` 로 타일·지형·조명·NPC/이벤트 자리·외형 등 실제 화면 변경 맵만 구조 비교로 판별(BGM·대사·DB 수정은 제외). `vqaShotPlan(..., { scope: "mapsOnly", focusRegion })` 는 바뀐 맵(+선택 영역 여유 3칸 클로즈업)과 **큰 맵(`>26`칸)의 4칸 오버랩 N등분**(`vqaOverlapGrid`, 512px 상한 내 ≥18px/칸 확보)을 촬영한다(≤26칸 소형·실내 맵은 1장 유지). `reviewVqaRound(..., { scope: "mapsOnly" })` 는 타이틀·오프닝 누락 오탐을 막고 깨진 지붕·반쪽 나무·지붕/벽 속 NPC·뜬 조각·끊긴 다리·문 길막을 무조건 `blocker` 로 분류하는 엄격 루브릭을 쓴다.
+  - **20판 블라인드 실측(`gpt-6.2-sol`, 24×11 실내 · 52×40 표준 마을 · 72×54 초대형 마을 + 정상 대조군):** 512px 전체 1장은 대형 맵 재현율 33%(2/6)였으나 26칸 기준 4칸 오버랩 분할(`≥17px/칸`)에서 100%(6/6 + 빌더 실제 버그 추가 적발), 정상 맵 `blocker` 오탐 0건. `medium` 강도가 `high` 와 정확도 동점이면서 소요 시간 ~40% 단축 → `mapsOnly` 검수자(Argon 제외)에 `medium` 강도 적용.
+  - `src/editor/handInterior/furnish.ts` · `layout.ts` · `rooms.ts`: 2실 이상 실내 조합 시 바깥 출구가 없는 보조 방(`kitchen` 등)의 `door mat` 를 제거하고, `beodeul_city` 에서는 상자 장애물처럼 보이는 `door mat`(49619) 생략 + 세로 칸막이(좌우 통로)에 정면 닫힌 문처럼 보이는 `sidedoor oak` 대신 `door:"none"` + `passages` 트인 벽돌 통로를 쓴다.
+  - `src/ai/v2/turn/context.ts` · `support.ts`: `vqaDone` 초기값을 `!vqaGloballyEnabled(request)`(`OPRN_V2_VQA !== "0" && !readOnly`)로 고쳐 `declare_turn(wholeGame)` 뒤에도 전체 VQA 가 정상 실행되게 했다.
+  - `src/ai/v2/turn/vqaRound.ts` · `afterMain.ts` · `finishTurn.ts`: `mapVqaStep` 을 추가해 `fastRegion` · `direct` · 비-전체게임 할 일 턴에서 맵 화면이 바뀌었을 때 1배 PNG 를 촬영해 적대적 VQA 를 실행하고, 고칠 수 있는 `blocker` 가 있으면 1회 직행 시각 보정 후 재촬영으로 검증한다. 남은 결함은 `v2.fast.warnings`·`v2.vqa`·최종 보고에 정직하게 싣는다.
+  - **자동 견본 복사·구시대 프리셋 크러치 배제 (Phase 1 + Phase 2, 2026-12-02):**
+    - `interior.ts` · `place.ts` · `sessionHooks.ts`: `interiorBuilder` 에서 `buildTierAroundLayout`·`buildTier`·`buildVenue`·`pickTemplate`·`vignettes`·`fillBare`·`dressEmptyRooms`·`personal` 을 제거하고 `!hasLayout(spec)` 을 즉시 거절한다. `make_place` 3회 바운스 탈출구(`LAYOUT_BOUNCES`)·`hints.door` 우회·`designMissingRooms`·턴 끝 블루프린트 자동 실내 짓기·bbox 3회 거절 시 자동 빌더 폴백을 모두 차단했다.
+    - `interiorLayoutBuild.ts` · `handInteriorTools.ts`: `spec.layout` 직접 배치에 `noAutoDoormat: true` 를 넘겨 `withDoormat` 자동 발깔개 삽입을 차단했다.
+    - `objects.ts` · `prompt/core.ts` · `prompt/mapEditCards.ts`: `dress_room` 자동 방 채우기를 비활성화하고 프롬프트에서 `dress_room`·견본 유도를 제거했다.
+    - `wizarding.ts` · `steampunk.ts` · `cyberpunk.ts` · `modernCity.ts`: `type: "interior"` 를 프리셋 복사 대신 `interiorBuilder`(`spec.layout`) 로 라우팅하고 카드를 직접 설계 기준으로 갱신했다.
+    - `request/toolGroups.ts`: `author_map_puzzle` · `list_puzzle_presets` · `make_gallery_room` · `make_horror_loop` 을 v2 도구 풀에서 제거했다.
+    - `finish/lanes/stages/index.ts` · `story/draftCast.ts` · `genreDefaults.ts` · `romancePreset.ts`: 고정 용의자 3명 자동 주입(`mysteryCase`), 고정 대체 동료(`리안·세라·카이·유나`), 연애 고정 주인공 이름(`한결`)·타이틀 부제 자동 주입(`skipCannedCopy: true`)을 배제했다.
+  - 계약 테스트: `test/v2MapVqa.test.ts` · `test/aiPfx1.test.ts` · `test/aiV2PlaceStyles.test.ts` · `test/beodeulInteriorTiers.test.ts` · `test/beodeulTierAroundLayout.test.ts`.

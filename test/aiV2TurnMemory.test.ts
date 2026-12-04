@@ -279,18 +279,25 @@ describe("aiV2TurnMemory", () => {
       return { ...turn(project, task, session), carried, memory };
     }
     describe("장소 설계 기억 — 다음 턴의 edit_place", () => {
+      const innLayout = {
+        map: { w: 14, h: 10 },
+        regions: [{ id: "tavern", x: 1, y: 1, w: 12, h: 8, floor: "dplank", wall: "grey", purpose: "손님이 먹고 마시는 홀" }],
+        entrance: { x: 6, y: 9 },
+        objects: [{ id: "crate:cabbage", x: 3, y: 5 }],
+      };
+
       it("앞 턴이 지은 실내를 새 세션에서 그 설계로 고친다", async () => {
         const first = turn(createBlankProject(), "여관 실내 하나 지어 줘");
-        expect((await first.make({ type: "interior", name: "달빛 여관", zones: [{ kind: "tavern", purpose: "손님이 먹고 마시는 홀" }, { kind: "bedroom", purpose: "손님 방" }] })).ok).toBe(true);
+        expect((await first.make({ type: "interior", name: "달빛 여관", layout: innLayout })).ok).toBe(true);
         const mapId = [...first.session.places.keys()][0]!;
 
-        const second = nextTurn(first, "달빛 여관에 벽난로 하나 더 놓아 줘");
+        const second = nextTurn(first, "달빛 여관에 상자 하나 더 놓아 줘");
         expect(second.carried).toEqual({ restored: 1, stale: 0 });
         // 이어 받은 기록은 «이번 턴에 지은 것»이 아니다 — 끝맺음 단계·관문이 읽는 places 는 비어 있다.
         expect(second.session.places.size).toBe(0);
         expect((await second.call("inspect", { mapId })).record?.name).toBe("달빛 여관");
         const before = JSON.stringify(second.ctx.project.maps[mapId]!.upperTiles);
-        const edited = await second.call("edit_place", { patch: { mapId, addAnchors: [{ what: "벽난로", zone: "tavern" }] } });
+        const edited = await second.call("edit_place", { patch: { mapId, layoutPatch: { add_objects: [{ id: "basket:carrot", x: 9, y: 5 }] } } });
         expect(edited.ok, edited.summary).toBe(true);
         expect(JSON.stringify(second.ctx.project.maps[mapId]!.upperTiles)).not.toBe(before);
         expect((edited.warnings ?? []).join(" ")).toContain("design saved when this place was built in an earlier turn");
@@ -301,7 +308,7 @@ describe("aiV2TurnMemory", () => {
 
       it("조수 밖에서 바뀐 맵은 설계를 버리고, 거절 글이 이유와 되는 도구를 이른다", async () => {
         const first = turn(createBlankProject(), "여관 실내 하나 지어 줘");
-        expect((await first.make({ type: "interior", name: "달빛 여관", zones: [{ kind: "tavern", purpose: "홀" }] })).ok).toBe(true);
+        expect((await first.make({ type: "interior", name: "달빛 여관", layout: innLayout })).ok).toBe(true);
         const mapId = [...first.session.places.keys()][0]!;
         // 사람이 그 뒤에 벽 한 칸을 손으로 바꿨다(방 구성 꼬리표도 지웠다 — 다시 지을 구성을 읽을 수 없다).
         const second = nextTurn(first, "달빛 여관을 좀 더 넓게 해 줘", (project) => {

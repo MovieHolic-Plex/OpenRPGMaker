@@ -247,6 +247,22 @@ export const COMMAND_SCHEMA: JsonSchema = {
     victoryBranch: { type: "array", items: COMMAND_BRANCH_ITEM_SCHEMA, description: "battleProcessing(branchOnResult:true): 이겼을 때 실행할 Command[]" },
     defeatBranch: { type: "array", items: COMMAND_BRANCH_ITEM_SCHEMA, description: "battleProcessing(branchOnResult:true, canLose:true): 졌을 때 실행할 Command[]" },
     escapeBranch: { type: "array", items: COMMAND_BRANCH_ITEM_SCHEMA, description: "battleProcessing(branchOnResult:true, canEscape:true): 도망쳤을 때 실행할 Command[]" },
+    branches: {
+      type: "array",
+      description:
+        'chance: 가중치로 결과 하나를 뽑는다. 각 항목 {label?, weight, then: Command[]}. 빈 then 은 아무 일도 없음. '
+        + '예: {kind:"chance",branches:[{label:"물약",weight:70,then:[{kind:"changeItem",itemId:"item_potion",op:"+=",amount:1}]},{label:"없음",weight:30,then:[]}]}',
+      items: {
+        type: "object",
+        properties: {
+          label: { type: "string", description: "chance: 결과 이름(목록·미리보기용)" },
+          weight: { type: "number", description: "chance: 상대 가중치. 편집기에서 퍼센트로 보여 준다." },
+          then: { type: "array", items: COMMAND_BRANCH_ITEM_SCHEMA, description: "chance: 이 결과가 뽑혔을 때 실행할 Command[]" },
+        },
+        required: ["weight", "then"],
+      },
+    },
+    resultVariableId: { type: "string", description: "chance: 뽑힌 결과의 저장값(양수 가중 행만 0부터)을 쓸 변수 ID. 생략하면 저장하지 않는다." },
   },
 };
 /** 같은 도구 안에 Command 목록이 두 번째로 나올 때 쓰는 설명 없는 사본. 설명은 첫 commands 에 있다. */

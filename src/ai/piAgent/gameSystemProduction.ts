@@ -1,7 +1,16 @@
 import type { Project } from '../../project/types';
 import type { ToolResult } from '../../editor/tools/types';
-/** 게임 시스템(상점·ESC 메뉴·몬스터·음악·대사 읽기 보조 등) 요청으로 보고 시스템 도구를 처음부터 선언하게 하는 낱말(한·영·일·중). */
-export const GAME_SYSTEM_REQUEST_PATTERN = /시스템|상점|shop|메뉴|esc|포켓몬|몬스터|음악|작곡|\bost\b|\bbgm\b|백로그|오토|스킵|대사 기록|미연시|(?:cg|씨지) ?갤러리|갤러리 ?(?:화면|메뉴|확장|잠금|해금|엔딩 회상)|엔딩 목록|엔딩 회상|엔딩 체크|세이브 카드|저장 칸 ?(?:카드|썸네일|대사)|backlog|(?:cg|visual novel) gallery|gallery (?:screen|menu|extras?|unlock)|ending (?:list|checklist|recall)|save (?:card|slot thumbnail)|CGギャラリー|ギャラリー(?:画面|メニュー)|エンディング一覧|セーブ画面|CG ?画廊|画廊(?:界面|画面)|结局列表|結局列表|存档卡|대사\s?창|텍스트\s?(?:크|작)|글자\s?(?:크|작)|글씨\s?(?:크|작)|이름표|파스텔|말풍선|(?:느낌|분위기)\s?창|(?:dialogue|message) window|(?:text|font) size|name\s?plate|visual.?novel|auto.?(?:play|advance)|\bskip\b|(?:message|dialogue|dialog) (?:log|history)|バックログ|オート|スキップ|回顾|回顧|自动播放|自動播放|跳过|跳過|对话记录|對話記錄/iu;
+const GAME_SYSTEM_TOOL_NAMES = [
+  "read_game_systems", "review_game_systems", "configure_monster_style", "build_monster_game",
+  "configure_field_menu", "set_dialogue_system", "set_vn_extras", "set_vn_look",
+  "configure_shop_presentation", "set_sell_prices", "configure_monster_campaign",
+  "configure_monster_system", "compose_music", "set_game_audio",
+] as const;
+
+/** 자연어 4개국어 정규식 추측을 제거하고 명시적 게임 시스템 도구 이름만 판정한다. */
+export const GAME_SYSTEM_REQUEST_PATTERN = {
+  test: (text: string): boolean => GAME_SYSTEM_TOOL_NAMES.some((tool) => text.includes(tool)),
+} as const;
 
 /** Completion evidence from actual tools, independent of the assistant's final text. */
 export class PiGameSystemProduction {

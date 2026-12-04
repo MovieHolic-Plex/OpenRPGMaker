@@ -17,6 +17,7 @@ import { deserialize, serialize } from "@/project/io";
 import { closeVqaUnchanged, noteVqaRound, vqaLedgerLines, vqaUnofferedBlockers, type VqaFinding } from "@/ai/v2/turn/vqaItems";
 import { reviewVqaRound, vqaClassify, vqaDefectLine, vqaFixCall, vqaSameDefect, vqaShotPlan, type VqaDefect, type VqaRound } from "@/ai/v2/judge/vqa";
 import { isolateTimers } from "./mergedTeardown";
+import { wholeGame } from "./support/declare";
 import { roomSpecOf } from "@/editor/handInterior/builder";
 import { isPassable } from "@/project/collision";
 import { isDoorArtCell } from "@/project/staging/doorCells";
@@ -156,12 +157,14 @@ describe("shipChecks", () => {
         expect(isEscapeBlueprint(bp("방향을 찾아 숲을 탈출하자", "숲 게임"))).toBe(false);
         expect(isEscapeBlueprint(bp("나가는 방법을 찾아 탈출하자", "숲 게임"))).toBe(false);
       });
-      it("방탈출·밀실·갇힌·감옥 탈출은 갇힌 방 게임이다", () => {
-        expect(isEscapeBlueprint(bp("서재를 탈출하자", "방탈출 게임 하나 만들어 줘"))).toBe(true);
-        expect(isEscapeBlueprint(bp("밀실에서 나가자", "밀실 추리"))).toBe(true);
-        expect(isEscapeBlueprint(bp("갇힌 저택에서 나가자", "저택 게임"))).toBe(true);
-        expect(isEscapeBlueprint(bp("잠긴 방에서 탈출하자", "방에서 탈출하는 게임"))).toBe(true);
-        expect(isEscapeBlueprint(bp("감옥에서 탈출한다", "감옥 탈출 게임"))).toBe(true);
+      it("declare_turn oneRoom: true 선언이 있는 청사진만 갇힌 방 게임이다(산문 키워드로 추측하지 않는다)", () => {
+        expect(isEscapeBlueprint(bp("서재를 탈출하자", "선언 없는 방탈출 요청"))).toBe(false);
+        expect(isEscapeBlueprint(bp("밀실에서 나가자", "선언 없는 밀실 추리"))).toBe(false);
+        expect(isEscapeBlueprint(bp("갇힌 저택에서 나가자", "저택 게임"))).toBe(false);
+        expect(isEscapeBlueprint(bp("서재를 탈출하자", wholeGame("방탈출 게임 하나 만들어 줘", { oneRoom: true })))).toBe(true);
+        expect(isEscapeBlueprint(bp("밀실에서 나가자", wholeGame("밀실 추리", { oneRoom: true })))).toBe(true);
+        expect(isEscapeBlueprint(bp("잠긴 방에서 탈출하자", wholeGame("방에서 탈출하는 게임", { oneRoom: true })))).toBe(true);
+        expect(isEscapeBlueprint(bp("감옥에서 탈출한다", wholeGame("감옥 탈출 게임", { oneRoom: true })))).toBe(true);
       });
       it("갇힌 공주·감옥 동료 구출 같은 열린 맵 이야기는 갇힌 방이 아니다", () => {
         expect(isEscapeBlueprint(bp("마왕성에 갇힌 공주를 구하자", "공주를 구하는 모험 게임"))).toBe(false);
@@ -183,8 +186,8 @@ describe("shipChecks", () => {
       it("숲에서 탈출 게임에서는 시작 맵의 출구를 누수로 세지 않는다", () => {
         expect(escapeLeaks(projectWithExit("무서운 숲에서 탈출하는 게임 만들어줘", "숲의 출구로 탈출하자"))).toEqual([]);
       });
-      it("방탈출 게임에서는 같은 출구를 누수로 센다(기존 동작 유지)", () => {
-        const leaks = escapeLeaks(projectWithExit("방탈출 게임 만들어줘", "방을 탈출하자"));
+      it("oneRoom 으로 선언된 방탈출 게임에서는 같은 출구를 누수로 센다", () => {
+        const leaks = escapeLeaks(projectWithExit(wholeGame("방탈출 게임 만들어줘", { oneRoom: true }), "방을 탈출하자"));
         expect(leaks.map((l) => l.toMapId)).toEqual(["map_edge"]);
       });
     });
@@ -392,6 +395,10 @@ describe("shipChecks", () => {
         expect(vqaFixCall(d)).toContain("author_opening_stage");
         expect(vqaDefectLine(d, 0)).toContain("do not turn the opening off");
       });
+      it("explicit fixable: false marks a defect as outside-model without keyword regexes", () => {
+        const outside: VqaDefect = { ...onMap("start", "런타임 HUD 겹침", "polish"), fixable: false, category: "runtime-hud" };
+        expect(vqaClassify(outside)).toMatchObject({ fixable: false, kind: "runtime-hud" });
+      });
       it("the ship gate's opening line does not offer turning the opening off either", () => {
         const line = editorDefaultsLeft(createBlankProject() as Project).find((b) => b.id === "opening")!.message;
         expect(line).toContain("author_opening_stage");
@@ -402,7 +409,7 @@ describe("shipChecks", () => {
       const dragon = onMap("tomb", "붉은 용 스프라이트가 윗벽 장식 띠에 겹쳐 반쯤 벽 속에 박힌 것처럼 보인다.", "blocker");
       const dragonAgain = onMap("tomb", "붉은 용 스프라이트의 머리가 윗벽 장식 띠에 맞닿아 벽에 박힌 것처럼 보인다.", "blocker");
       const chest = onMap("tomb", "보물상자가 방의 오른쪽 벽 경계에 걸쳐 있어 벽에 묻힌 것처럼 보이고 다가가기 어렵다.", "blocker");
-      const sparse = onMap("hall", "긴 집 내부의 하단 절반이 가구 없이 빈 나무 바닥으로 남아 있어 족장의 방으로는 휑하다.");
+      const sparse: VqaDefect = { ...onMap("hall", "긴 집 내부의 하단 절반이 가구 없이 빈 나무 바닥으로 남아 있어 족장의 방으로는 휑하다."), category: "terrain" };
       const boat = onMap("lake", "배가 물이나 얼음 위가 아니라 호수 바깥 눈밭과 나무 사이에 놓여 있어 배치가 어색하다.");
       const crop = onOpening("bp-open-1", "오프닝이 인물도 사건도 없는 통나무집 외관 맵 캡처 한 장뿐이다.");
       const project = createBlankProject() as Project;
@@ -791,8 +798,10 @@ describe("shipObjectiveDefaults", () => {
         // set_objective 가 where 의 이벤트를 대상으로 싣는다: 어부 마루는 이 맵에 있다 — «(대성당 입구: …)» 가 붙지 않는다.
         const withTarget = harbour();
         expect(hang(withTarget, { mapId: withTarget.startMapId, eventId: "ev_maru" })).toMatchObject({ raw: text, target: "ev_maru" });
-        // 대상이 없던 옛 글은 글에 나온 맵 이름으로 꼬리가 붙는다(r6 에서 화면 밖에 남아 있던 틀린 꼬리).
-        expect(hang(harbour()).raw).toContain("대성당 입구");
+        // 대상이 없는 글도 청사진 첫 단계가 같은 맵이면 글에 지나가며 나온 다른 맵 이름으로 꼬리를 붙이지 않는다.
+        const withoutTarget = hang(harbour());
+        expect(withoutTarget.raw).toBe(text);
+        expect(withoutTarget.raw).not.toContain("대성당 입구");
       });
 
       it("대사가 다음 사람·장소를 말했는지 이름의 낱말로 본다 — 말하지 않았으면 잇는 서술 한 줄", () => {

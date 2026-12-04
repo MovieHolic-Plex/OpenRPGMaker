@@ -184,7 +184,6 @@ describe("structurePlacementContextMenu & eventLayerContextMenu integration", ()
       "structure-duplicate",
       "structure-unpack",
       "structure-edit-kit",
-      "structure-ai-variant",
       "structure-event",
       "structure-erase",
       "structure-pick-tile",

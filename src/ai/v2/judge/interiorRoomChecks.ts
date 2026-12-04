@@ -106,24 +106,24 @@ export function floorChecks(W: number, H: number, floorAt: (i: number) => string
   return { problems, notes, islands, tatamiMats };
 }
 
-/** 되풀이가 자연스러운 조각(줄 지은 의자·창·촛대·감방 침상·책장…). */
-const REPEAT_OK = /chair|stool|bench|pew|seat|candle|sconce|torch|lantern|lamp|window|column|pillar|bars|gate|cot|straw|plant|fern|potted|bunk|bed|book|shelf|bookcase|stack|desk|table|dining|work|crate|barrel|sack|counter/u;
-const GENERIC = /window|sconce|torch|candle|chair|stool|bench|gate|locked door|bars|doormat|lamp|lantern/u;
 const famOf = (id: string) => /^([a-z-]+) \d+x\d+$/u.exec(id)?.[1] ?? id;
 
 interface VarietyRoom { readonly id: string; readonly purpose?: string; readonly repeat?: boolean; readonly pieces: readonly string[] }
-/** 다양성 알림 — 한 방에 같은 조각 5번 이상, 같은 용도 방 셋 이상에 같은 조각(같은 범주 다른 조각이 있을 때). 숫자도 낸다. */
+/** 다양성 알림 — 한 방에 같은 조각 5번 이상, 같은 용도 방 셋 이상에 같은 조각(명시적 메타데이터 repeatable/generic 기준). 숫자도 낸다. */
 export function varietyNotes(rooms: readonly VarietyRoom[], S: HandInteriorSpec): { notes: string[]; distinctPerRoom: number; repetition: number } {
   const notes: string[] = [];
+  const metaOf = (id: string) => S.objects[id] as (HandInteriorSpec["objects"][string] & { repeatable?: boolean; generic?: boolean }) | undefined;
+  const isRepeatable = (id: string) => Boolean(metaOf(id)?.repeatable);
+  const isGeneric = (id: string) => Boolean(metaOf(id)?.generic);
   const catOf = (id: string) => S.objects[id]?.category;
-  const altsOf = (id: string, used: ReadonlySet<string>) => { const c = catOf(id); return c ? Object.keys(S.objects).filter((o) => catOf(o) === c && o !== id && !used.has(o) && S.objects[o]!.kind === S.objects[id]!.kind && !GENERIC.test(o)).slice(0, 4) : []; };
+  const altsOf = (id: string, used: ReadonlySet<string>) => { const c = catOf(id); return c ? Object.keys(S.objects).filter((o) => catOf(o) === c && o !== id && !used.has(o) && S.objects[o]!.kind === S.objects[id]!.kind && !isGeneric(o)).slice(0, 4) : []; };
   let n = 0, distinct = 0;
   const kindOf = (r: VarietyRoom) => (r.purpose ?? r.id).toLowerCase().split(/[\s,.;—-]+/u).find((w) => w.length > 2) ?? r.id;
   for (const r of rooms) {
     const cnt = new Map<string, number>(); for (const id of r.pieces) cnt.set(famOf(id), (cnt.get(famOf(id)) ?? 0) + 1);
     n += r.pieces.length; distinct += cnt.size;
-    if (r.repeat || /\bcells?\b|guest/u.test(`${r.id} ${r.purpose ?? ""}`.toLowerCase())) continue;
-    for (const [f, m] of cnt) if (m > 4 && !REPEAT_OK.test(f)) {
+    if (r.repeat) continue;
+    for (const [f, m] of cnt) if (m > 4 && !isRepeatable(f)) {
       const alts = altsOf(f, new Set(cnt.keys()));
       notes.push(`room "${r.id}" uses "${f}" ${m} times. Rooms collect different things over time, so the same piece stamped over and over reads as a placeholder; keep the repetition only where the use repeats (a row of chairs, cell after cell) and swap some for other pieces of the same kind${alts.length ? ` — e.g. ${alts.map((a) => `"${a}"`).join(", ")} (find_pieces("${catOf(f)}") lists them all)` : ""}.`);
     }
@@ -133,7 +133,7 @@ export function varietyNotes(rooms: readonly VarietyRoom[], S: HandInteriorSpec)
     if (rs.length < 3) continue;
     const used = new Set(rs.flatMap((r) => r.pieces.map(famOf)));
     for (const id of used) {
-      if (GENERIC.test(id) || !S.objects[id]) continue;
+      if (isGeneric(id) || !S.objects[id]) continue;
       const inRooms = rs.filter((r) => r.pieces.map(famOf).includes(id)); if (inRooms.length < 3) continue;
       const alts = altsOf(id, used); if (alts.length < 2) continue;
       notes.push(`"${id}" appears in ${inRooms.length} of the ${rs.length} "${k}" rooms (${inRooms.map((r) => `"${r.id}"`).join(", ")}). Rooms that share a use still belong to different people; give some of them a different ${catOf(id)} — e.g. ${alts.slice(0, 3).map((o) => `"${o}"`).join(", ")} (mind each one's footprint).`);
@@ -142,8 +142,8 @@ export function varietyNotes(rooms: readonly VarietyRoom[], S: HandInteriorSpec)
   return { notes, distinctPerRoom: Math.round((10 * distinct) / Math.max(1, rooms.length)) / 10, repetition: Math.round(100 * (1 - distinct / Math.max(1, n))) / 100 };
 }
 
-/** 감방인가 — 방 이름이나 쓰임에 cell/감방/감옥 칸. */
-export const isPrisonCell = (r: { id: string; purpose?: string }): boolean => /\bcells?\b|prison cell|감방/u.test(`${r.id} ${r.purpose ?? ""}`.toLowerCase()) && !/corridor|guard/u.test(r.id.toLowerCase());
+/** 감방인가 — 자연어 키워드 추측 대신 방 그래프의 명시적 roomType 필드만 확인한다. */
+export const isPrisonCell = (r: { id: string; purpose?: string; roomType?: string }): boolean => r.roomType === "prison_cell";
 
 /** 감방 앞 알림 — 문살(가로 벽 문의 쇠창살 문짝, 또는 bars 난간)이 없는 감방. */
 export function cellFrontNote(id: string): string {

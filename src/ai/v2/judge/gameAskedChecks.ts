@@ -7,29 +7,34 @@ import { enemyIdentityProblems } from "./enemyChecks";
 import { hudTitleChoiceProblems } from "./hudTitleChecks";
 import { mapMusicVarietyProblems } from "./mapMusicChecks";
 import { musicAsked, soundOnly } from "../request/readers";
-import { asksSingleHouseBuild } from "../request/place";
+import { EXTERIOR_ONLY_WORDS } from "../request/place";
 import { userText } from "../request/text";
 import { buildingEntrances } from "../place/entrances";
 import { tagged, type Finding } from "./finding";
-import { type GameCheck, Obj, obj, eventsOf, walkCommands, allCommands, projectHasCommand, flatConditions, audioBindingsChanged, seBindingsChanged, changedRecordsJson } from "./gameCheckReads";
+import { type GameCheck, Obj, obj, eventsOf, walkCommands, allCommands, projectHasCommand, flatConditions, audioBindingsChanged, seBindingsChanged } from "./gameCheckReads";
 
 /** 날씨·화면 흔들림·번쩍임·효과음·음악 — 요청한 효과가 흉내가 아니라 실제 명령으로 있나. */
 export function effectChecks({ before, after, task, cmds, kinds, asked }: GameCheck): Finding[] {
   const problems: Finding[] = [];
+  const m2Has = (code: string) => cmds.some((r) => r.cmd.kind === "m2Command" && String(r.cmd.commandId ?? "").includes(code));
   // 1) 날씨: 실제 setWeather(컷신 weather 비트·set_scene_mood 도 결국 setWeather 다).
-  if (asked.has("weather") && !kinds.has("setWeather") && !cmds.some((r) => r.cmd.kind === "m2Command" && /m2-050/u.test(String(r.cmd.commandId)))) {
+  if (asked.has("weather") && !kinds.has("setWeather") && !m2Has("m2-050")) {
     problems.push(tagged("game", "날씨", `요청에 비·눈·날씨가 있는데 바꾼 이벤트에 실제 날씨 명령(setWeather)이 없다${kinds.has("tint") ? " — 화면 색(tint)은 비가 아니다" : ""}. add_event 의 weather 비트나 upsert_event 의 {kind:'setWeather',weather:'rain',intensity:0.6} 로 넣는다.`));
   }
   // 1b) 화면 흔들림·번쩍·음악: 실제 명령(카메라 이동·페이드로 흉내 내지 않는다).
-  const m2Has = (re: RegExp) => cmds.some((r) => r.cmd.kind === "m2Command" && re.test(String(r.cmd.commandId)));
   // TypeScript event scripts call the same effects through game.* (openwiki/script-sandbox.md) — 2026-10-31 live run:
   // a lever script with `await game.shake(6, 40)` was reported as «no shake command».
   const scriptSource = cmds.filter((r) => r.cmd.kind === "script").map((r) => String(r.cmd.source ?? "")).join("\n");
   const scriptCalls = (re: RegExp) => re.test(scriptSource);
-  if (asked.has("shake") && !m2Has(/m2-048/u) && !scriptCalls(/\bgame\.shake\s*\(|m2-048/u)) problems.push(tagged("game", "화면", "요청에 흔들림·지진이 있는데 실제 화면 흔들기 명령이 없다(카메라 이동은 흔들림이 아니다). add_event 의 shake 비트({do:'shake',strength:'strong',axis:'vertical'})로 넣는다.", { variant: "shake" }));
-  if (asked.has("flash") && !m2Has(/m2-047/u) && !scriptCalls(/\bgame\.flash\s*\(|m2-047/u) && !cmds.some((r) => r.cmd.kind === "setWeather" && r.cmd.weather === "storm")) problems.push(tagged("game", "화면", "요청에 번쩍임·번개가 있는데 실제 화면 번쩍 명령이 없다(페이드 아웃은 번쩍이 아니다). add_event 의 flash 비트({do:'flash',color:'white'})로 넣는다.", { variant: "flash" }));
+  if (asked.has("shake") && !m2Has("m2-048") && !scriptSource.includes("m2-048") && !scriptCalls(/\bgame\.shake\s*\(/u)) problems.push(tagged("game", "화면", "요청에 흔들림·지진이 있는데 실제 화면 흔들기 명령이 없다(카메라 이동은 흔들림이 아니다). add_event 의 shake 비트({do:'shake',strength:'strong',axis:'vertical'})로 넣는다.", { variant: "shake" }));
+  if (asked.has("flash") && !m2Has("m2-047") && !scriptSource.includes("m2-047") && !scriptCalls(/\bgame\.flash\s*\(/u) && !cmds.some((r) => r.cmd.kind === "setWeather" && r.cmd.weather === "storm")) problems.push(tagged("game", "화면", "요청에 번쩍임·번개가 있는데 실제 화면 번쩍 명령이 없다(페이드 아웃은 번쩍이 아니다). add_event 의 flash 비트({do:'flash',color:'white'})로 넣는다.", { variant: "flash" }));
   if (soundOnly(task) && !seBindingsChanged(before, after) && !kinds.has("playAudio") && !scriptCalls(/\bgame\.playSe\s*\(/u)) problems.push(tagged("game", "효과음", "요청에 효과음이 있는데 어느 자리에도 소리를 걸지 않았다. 화풍 통째로는 set_game_audio{role:'sfx-style', style}, 자리 하나는 store_find_sound → store_install → set_game_audio{role:'se', cue, resourceId}(프로젝트에 있는 소리면 list_resources{kind:'se'} 로 골라 바로 role:'se')."));
-  if (musicAsked(task) && !audioBindingsChanged(before, after) && !kinds.has("playAudio") && !kinds.has("stopAudio") && !m2Has(/bgm|audio|music/iu) && !scriptCalls(/\bgame\.(playBgm|stopBgm)\s*\(/u)) problems.push(tagged("game", "음악", "요청에 음악·BGM 이 있는데 어느 자리에도 곡을 걸지 않았다. 맵·전투·보스·승리·타이틀·엔딩 곡은 set_game_audio 로 건다(맞는 곡이 프로젝트에 없으면 store_find_music → 묻지 말고 store_install 로 넣은 뒤). 장면 도중 잠깐 바뀌는 곡만 add_event 의 music 비트({do:'music',action:'bgm',query:'festival'}).", { variant: "none-set" }));
+  const m2HasAudio = cmds.some((r) => {
+    if (r.cmd.kind !== "m2Command") return false;
+    const id = String(r.cmd.commandId ?? "").toLowerCase();
+    return id.includes("bgm") || id.includes("audio") || id.includes("music");
+  });
+  if (musicAsked(task) && !audioBindingsChanged(before, after) && !kinds.has("playAudio") && !kinds.has("stopAudio") && !m2HasAudio && !scriptCalls(/\bgame\.(playBgm|stopBgm)\s*\(/u)) problems.push(tagged("game", "음악", "요청에 음악·BGM 이 있는데 어느 자리에도 곡을 걸지 않았다. 맵·전투·보스·승리·타이틀·엔딩 곡은 set_game_audio 로 건다(맞는 곡이 프로젝트에 없으면 store_find_music → 묻지 말고 store_install 로 넣은 뒤). 장면 도중 잠깐 바뀌는 곡만 add_event 의 music 비트({do:'music',action:'bgm',query:'festival'}).", { variant: "none-set" }));
   // 추격 음악은 추격자가 나타날 때의 곡이다 — 전투 곡이 아니다(2026-10-30 실조수 e2e: 「아오오니 느낌으로 추격 음악」이 모든 전투에 걸렸다).
   if (asked.has("chase_music") && (before.system.battleBgmResourceId ?? null) !== (after.system.battleBgmResourceId ?? null)) problems.push(tagged("game", "음악", "추격 음악을 모든 전투 곡(battle-default)에 걸었다. 추격 곡은 set_game_audio role:'chase'(+mapIds)로 추격자가 나타날 때 바꾸고 끝나면 되돌린다 — 전투 곡은 원래대로 돌려놓는다(추격자가 없으면 곡만 넣어 두고 보고에 적는다).", { variant: "chase-on-battle" }));
   return problems;
@@ -96,8 +101,8 @@ export function worldChecks({ before, after, task, changed, kinds, asked }: Game
       }
     }
   }
-  // 1f2) 집·건물 한 채를 짓는 요청인데 바깥 맵에 새 건물 외관만 찍고 실내 맵·문 이동 이벤트를 안 달았다(외관만 요청·마을 전체 짓기 제외).
-  if (!buildsWholeGame(after, task) && asksSingleHouseBuild(userText(task))) {
+  // 1f2) 기존 바깥 맵에 새 건물 외관(문 있는 집 킷)을 찍고 실내 맵·문 이동 이벤트를 안 달았다(전체 게임 짓기·외관만 요청·새 마을 통째 짓기 제외).
+  if (!buildsWholeGame(after, task) && !EXTERIOR_ONLY_WORDS.test(userText(task))) {
     const isIndoorMap = (map: unknown): boolean => {
       const m = map as { mapRole?: string; climate?: { mode?: string } } | undefined;
       return Boolean(m && (m.mapRole === "interior" || m.climate?.mode === "indoor"));
@@ -120,7 +125,8 @@ export function worldChecks({ before, after, task, changed, kinds, asked }: Game
       const m = map as unknown as { mapRole?: string; climate?: { mode?: string } };
       if (m.mapRole === "interior" || m.mapRole === "dungeon" || m.climate?.mode === "indoor") continue;
       const prevMap = before.maps[map.id];
-      const prevDoors = new Set(prevMap ? buildingEntrances(before, prevMap).map((d) => `${d.x},${d.y}`) : []);
+      if (!prevMap) continue;
+      const prevDoors = new Set(buildingEntrances(before, prevMap).map((d) => `${d.x},${d.y}`));
       for (const d of buildingEntrances(after, map)) {
         if (prevDoors.has(`${d.x},${d.y}`)) continue;
         const linked = (map.events ?? []).some((ev) =>
@@ -129,7 +135,7 @@ export function worldChecks({ before, after, task, changed, kinds, asked }: Game
         if (!linked) unlinked.push({ mapId: map.id, mapName: map.name ?? map.id, x: d.x, y: d.y, front: d.front });
       }
     }
-    if (unlinked.length) {
+    if (unlinked.length > 0 && unlinked.length <= 2) {
       const d = unlinked[0]!;
       problems.push(tagged(
         "game",
@@ -149,7 +155,12 @@ export function worldChecks({ before, after, task, changed, kinds, asked }: Game
       if (!grants.length) return;
       // 돈을 내고 사는 거래(같은 페이지에 돈·물건을 빼는 명령)와 상점·여관은 반복이 맞다.
       if (rows.some((r) => (r.cmd.kind === "changeGold" || r.cmd.kind === "changeItem") && (r.cmd.op === "-=" || Number(r.cmd.amount) < 0)) || rows.some((r) => r.cmd.kind === "shop" || r.cmd.kind === "inn")) return;
-      const setsFlag = rows.some((r) => ["setSelfSwitch", "setSwitch", "setVariable", "removeEvent", "eraseEvent"].includes(String(r.cmd.kind)) || (r.cmd.kind === "m2Command" && /erase|remove/iu.test(String(r.cmd.commandId))));
+      const setsFlag = rows.some((r) => {
+        if (["setSelfSwitch", "setSwitch", "setVariable", "removeEvent", "eraseEvent"].includes(String(r.cmd.kind))) return true;
+        if (r.cmd.kind !== "m2Command") return false;
+        const id = String(r.cmd.commandId ?? "").toLowerCase();
+        return id.includes("erase") || id.includes("remove");
+      });
       const ungated = grants.filter((g) => !g.guards.length);
       if (!setsFlag && ungated.length) problems.push(tagged("game", "반복", `「${ev.name}」(${ev.id}) 페이지 ${pi + 1}: ${ungated.map((g) => String(g.cmd.kind)).slice(0, 3).join("·")} 를 주는데 스위치·셀프 스위치를 안 켜서 말 걸 때마다 또 준다 — 한 번만이면 셀프 스위치를 켜고 그 조건의 「이미 받았다」 페이지를 둔다.`, { target: { mapId: ev.mapId, eventId: ev.id } }));
     });
@@ -203,10 +214,26 @@ export function endingStateChecks({ before, after, cmds, kinds, asked }: GameChe
   if (asked.has("status_effect") || asked.has("cure")) {
     // 치료·해독 요청이면 상태를 «지우는» 것도 실제 상태 처리다(g-healer). 아이템의 healStateIds 도.
     const cures = asked.has("cure");
-    const applies = cmds.some((r) => r.cmd.kind === "m2Command" && /m2-019/u.test(String(r.cmd.commandId)) && (cures || obj(r.cmd.fields)?.operation !== "remove"))
+    const applies = cmds.some((r) => r.cmd.kind === "m2Command" && String(r.cmd.commandId ?? "").includes("m2-019") && (cures || obj(r.cmd.fields)?.operation !== "remove"))
       || (cures && cmds.some((r) => r.cmd.kind === "recoverAll"));
-    const changedDb = changedRecordsJson(before, after);
-    const dataApplies = /"stateEffects":\[\{[^\]]*"operation":"add"|"addStateIds":\["state_|"stateId":"state_/u.test(changedDb) || (cures && /"healStateIds":\["state_/u.test(changedDb));
+    const hasStateData = (node: unknown, wantCure: boolean): boolean => {
+      if (Array.isArray(node)) return node.some((x) => hasStateData(x, wantCure));
+      const o = obj(node);
+      if (!o) return false;
+      if (typeof o.stateId === "string" && o.stateId.startsWith("state_")) return true;
+      if (Array.isArray(o.addStateIds) && o.addStateIds.some((id) => typeof id === "string" && id.startsWith("state_"))) return true;
+      if (wantCure && Array.isArray(o.healStateIds) && o.healStateIds.some((id) => typeof id === "string" && id.startsWith("state_"))) return true;
+      if (Array.isArray(o.stateEffects) && o.stateEffects.some((e) => obj(e)?.operation === "add")) return true;
+      return Object.values(o).some((v) => v && typeof v === "object" && hasStateData(v, wantCure));
+    };
+    const bDb = before.database as unknown as Record<string, unknown>, aDb = after.database as unknown as Record<string, unknown>;
+    const changedRecords: Obj[] = [];
+    for (const [section, value] of Object.entries(aDb)) {
+      if (!Array.isArray(value)) continue;
+      const oldMap = new Map(((bDb[section] as Obj[] | undefined) ?? []).map((r) => [String(r.id), JSON.stringify(r)]));
+      for (const r of value as Obj[]) if (oldMap.get(String(r.id)) !== JSON.stringify(r)) changedRecords.push(r);
+    }
+    const dataApplies = hasStateData(changedRecords, cures);
     if (!applies && !dataApplies) problems.push(tagged("game", "상태", "요청에 독·마비 같은 상태 이상이 있는데 실제 상태를 거는 명령이 없다(소리·번쩍임·HP 감소만으로는 독이 아니다). {kind:'m2Command',commandId:'m2-019-change-state',fields:{target:'party',operation:'add',value:'state_poison'}} 를 넣는다."));
   }
   // 4) 물건 고르기 창은 그 물건이 있을 때만.

@@ -466,7 +466,7 @@ export function mountFloatingMinimapHud(canvasArea: HTMLElement): () => void {
   const moodSummaryText = el("span", { class: "fmh-mood-summary", dataset: { testid: "floating-mood-summary" }, text: "" });
   const previewToggleBtn = el("button", {
     class: "fmh-mood-chip",
-    attrs: { type: "button", title: "에디터 캔버스 위 실시간 분위기·입자 미리보기 켜기/끄기", "aria-pressed": "true" },
+    attrs: { type: "button", title: "에디터 캔버스 위 실시간 분위기·입자 미리보기 켜기/끄기", "aria-pressed": String(isEditorMoodPreviewEnabled()) },
     dataset: { testid: "fmh-mood-preview-toggle" },
     text: "👁 미리보기",
     on: {

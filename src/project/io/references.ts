@@ -432,7 +432,12 @@ function validateEndings(
   }
 }
 
-export function repairProjectReferences(project: Project): void {
+export function repairProjectReferences(
+  project: Project,
+  options?: { readonly skipDatabaseRepair?: boolean; readonly skipMapIds?: ReadonlySet<string> },
+): void {
+  const skipDatabaseRepair = options?.skipDatabaseRepair === true;
+  const skipMapIds = options?.skipMapIds;
   const mapIds = new Set(Object.keys(project.maps));
   const eventIds = new Set(Object.values(project.maps).flatMap((map) => map.events.map((event) => event.id)));
   const animationIds = new Set(project.database.battleAnimations.map((record) => record.id));
@@ -452,35 +457,38 @@ export function repairProjectReferences(project: Project): void {
   const connections = project.mapConnections ?? [];
   project.mapConnections = connections.filter((connection) => mapIds.has(connection.from.mapId) && mapIds.has(connection.to.mapId));
   noteLoadRepair("removed", "map-connection-missing-map", "없는 맵을 잇던 맵 연결", undefined, connections.length - project.mapConnections.length);
-  for (const actor of project.database.actors) {
-    if (actor.unarmedAnimationId && !animationIds.has(actor.unarmedAnimationId)) {
-      noteLoadRepair("removed", "actor-missing-animation", "없는 전투 애니메이션을 가리키던 배우 맨손 공격", actor.id);
-      delete actor.unarmedAnimationId;
+  if (!skipDatabaseRepair) {
+    for (const actor of project.database.actors) {
+      if (actor.unarmedAnimationId && !animationIds.has(actor.unarmedAnimationId)) {
+        noteLoadRepair("removed", "actor-missing-animation", "없는 전투 애니메이션을 가리키던 배우 맨손 공격", actor.id);
+        delete actor.unarmedAnimationId;
+      }
     }
-  }
-  for (const klass of project.database.classes) {
-    if (klass.animationId && !animationIds.has(klass.animationId)) {
-      noteLoadRepair("removed", "class-missing-animation", "없는 전투 애니메이션을 가리키던 직업 공격", klass.id);
-      delete klass.animationId;
+    for (const klass of project.database.classes) {
+      if (klass.animationId && !animationIds.has(klass.animationId)) {
+        noteLoadRepair("removed", "class-missing-animation", "없는 전투 애니메이션을 가리키던 직업 공격", klass.id);
+        delete klass.animationId;
+      }
     }
-  }
-  // 존재하지 않는 속성을 가리키는 스킬 elementId는 로드 실패 대신 제거한다 — 타입 상성(9b) 검증
-  // 추가로 기존 저장본(skill_leaf 등)이 열리지 않던 사고의 재발 방지.
-  const validElementIds = elementIds(project);
-  for (const skill of project.database.skills) {
-    if (skill.elementId && !validElementIds.has(skill.elementId)) {
-      noteLoadRepair("removed", "skill-missing-element", "없는 속성을 가리키던 스킬 속성", skill.id);
-      delete skill.elementId;
+    // 존재하지 않는 속성을 가리키는 스킬 elementId는 로드 실패 대신 제거한다 — 타입 상성(9b) 검증
+    // 추가로 기존 저장본(skill_leaf 등)이 열리지 않던 사고의 재발 방지.
+    const validElementIds = elementIds(project);
+    for (const skill of project.database.skills) {
+      if (skill.elementId && !validElementIds.has(skill.elementId)) {
+        noteLoadRepair("removed", "skill-missing-element", "없는 속성을 가리키던 스킬 속성", skill.id);
+        delete skill.elementId;
+      }
     }
+    // 삭제된 속성(database.elements) 을 가리키는 actor/enemy/class 의 elementRates 잔재 제거.
+    // 요소 개수 축소로 잘린 id 가 잔존하다가, 같은 ordinal 로 재생성될 때 stale 등급이 소생하는
+    // 위험(B4) 을 로드 시점에 원천 차단한다. skill.elementId 정리와 동일한 자동치유 정책.
+    pruneDanglingElementRates(project);
   }
-  // 삭제된 속성(database.elements) 을 가리키는 actor/enemy/class 의 elementRates 잔재 제거.
-  // 요소 개수 축소로 잘린 id 가 잔존하다가, 같은 ordinal 로 재생성될 때 stale 등급이 소생하는
-  // 위험(B4) 을 로드 시점에 원천 차단한다. skill.elementId 정리와 동일한 자동치유 정책.
-  pruneDanglingElementRates(project);
   // 삭제/미생성 맵을 가리키는 transfer·changeTile 과 생활 이동 목적지는 로드를 벽돌내는 대신
   // 여기서 정리한다 — AI가 만들다 만 맵 참조가 저장본에 남아 프로젝트 전체가 열리지 않던 사고의 재발 방지.
   const prune = new PruneStats();
   for (const map of Object.values(project.maps)) {
+    if (skipMapIds?.has(map.id)) continue;
     for (const event of map.events) {
       prune.owner = `${map.id}/${event.id}`;
       repairNpcScheduleReferences(event, project.maps, prune);
@@ -491,10 +499,12 @@ export function repairProjectReferences(project: Project): void {
       }
     }
   }
-  for (const troop of project.database.troops) {
-    prune.owner = `troop/${troop.id}`;
-    for (const page of troop.battleEventPages) page.commands = pruneDanglingCommandRefs(page.commands, commonEventIds, mapIds, eventIds, prune);
-    mapTroopAfterBattleLists(troop, (commands) => pruneDanglingCommandRefs(commands, commonEventIds, mapIds, eventIds, prune));
+  if (!skipDatabaseRepair) {
+    for (const troop of project.database.troops) {
+      prune.owner = `troop/${troop.id}`;
+      for (const page of troop.battleEventPages) page.commands = pruneDanglingCommandRefs(page.commands, commonEventIds, mapIds, eventIds, prune);
+      mapTroopAfterBattleLists(troop, (commands) => pruneDanglingCommandRefs(commands, commonEventIds, mapIds, eventIds, prune));
+    }
   }
   for (const commonEvent of project.commonEvents) {
     prune.owner = `common/${commonEvent.id}`;
@@ -1654,6 +1664,13 @@ function pruneDanglingCommandRefs(
     }
     if (command.kind === "fork") {
       pruned.push({ ...command, then: recurse(command.then), else: command.else ? recurse(command.else) : undefined });
+      continue;
+    }
+    if (command.kind === "chance") {
+      pruned.push({
+        ...command,
+        branches: command.branches.map((branch) => ({ ...branch, then: recurse(branch.then) })),
+      });
       continue;
     }
     if (command.kind === "loop") {

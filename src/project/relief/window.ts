@@ -137,10 +137,25 @@ export function planReliefPatch(prev: ReliefScene | null, next: ReliefScene, ima
   if (reliefFaceRows(next.opts.style) > 1) return null;
   // 평지에서 시작하면 양식은 빈 그림에 영향이 없다. 경사로 도트(rampArt)는 양식을 따른다.
   // 바뀐 칸 상자 [x0, y0, x1, y1](끝 포함). x1 < 0 이면 없음.
+  // Collect changed cell boxes into coarse 12x12 clusters so scattered ground/relief edits
+  // bake a few tiny windows instead of one giant map-spanning bounding box.
+  const CLUSTER = 12;
+  const clusterCols = Math.ceil(W / CLUSTER);
+  const clusters = new Map<number, Box>();
   const box: Box = [W, H, -1, -1];
   const grow = (x0: number, y0: number, x1: number, y1: number) => {
-    box[0] = Math.min(box[0], Math.max(0, x0)); box[1] = Math.min(box[1], Math.max(0, y0));
-    box[2] = Math.max(box[2], Math.min(W - 1, x1)); box[3] = Math.max(box[3], Math.min(H - 1, y1));
+    const cx0 = Math.max(0, x0), cy0 = Math.max(0, y0);
+    const cx1 = Math.min(W - 1, x1), cy1 = Math.min(H - 1, y1);
+    box[0] = Math.min(box[0], cx0); box[1] = Math.min(box[1], cy0);
+    box[2] = Math.max(box[2], cx1); box[3] = Math.max(box[3], cy1);
+    const key = Math.floor(cy0 / CLUSTER) * clusterCols + Math.floor(cx0 / CLUSTER);
+    const c = clusters.get(key);
+    if (c) {
+      c[0] = Math.min(c[0], cx0); c[1] = Math.min(c[1], cy0);
+      c[2] = Math.max(c[2], cx1); c[3] = Math.max(c[3], cy1);
+    } else {
+      clusters.set(key, [cx0, cy0, cx1, cy1]);
+    }
   };
   for (let y = 0; y < H; y++) {
     const ne = next.grids.eff[y]!, np = next.grids.pruned[y]!, pe = prev?.grids.eff[y], pp = prev?.grids.pruned[y];
@@ -158,45 +173,63 @@ export function planReliefPatch(prev: ReliefScene | null, next: ReliefScene, ima
   if (box[2] < 0) return "same";
   const pad = reliefPadPx(next.grids.pruned, slopes);
   const PH = H * T, SH = PH + pad;
-  let [dx0, dy0, dx1, dy1] = box;
-  for (;;) {
-    // 바뀐 칸 둘레(마칭 ±1칸)의 최고 단 — 바뀐 화소는 이 높이까지만 위로 들려 그려진다(경사로는 높은 끝까지)
-    let cmax = 0;
-    for (let y = Math.max(0, dy0 - 1); y <= Math.min(H - 1, dy1 + 1); y++) {
-      for (let x = Math.max(0, dx0 - 1); x <= Math.min(W - 1, dx1 + 1); x++) {
-        cmax = Math.max(cmax, prev?.grids.pruned[y]![x] ?? 0, next.grids.pruned[y]![x]!);
+  const buildWindow = (b: Box): ReliefWindowPlan => {
+    let [dx0, dy0, dx1, dy1] = b;
+    for (;;) {
+      let cmax = 0;
+      for (let y = Math.max(0, dy0 - 1); y <= Math.min(H - 1, dy1 + 1); y++) {
+        for (let x = Math.max(0, dx0 - 1); x <= Math.min(W - 1, dx1 + 1); x++) {
+          cmax = Math.max(cmax, prev?.grids.pruned[y]![x] ?? 0, next.grids.pruned[y]![x]!);
+        }
       }
+      for (const list of [prevSlopes, slopes]) {
+        for (const s of list) if (s.x <= dx1 + 1 && s.x + s.w >= dx0 - 1 && s.y <= dy1 + 1 && s.y + s.h >= dy0 - 1) cmax = Math.max(cmax, Math.ceil(Math.max(s.hi, s.lo)));
+      }
+      cmax = Math.min(cmax, Math.max(pad, image.pad) / T);
+      let x0 = Math.max(0, dx0 * T - 8 - REACH), x1 = Math.min(PW, (dx1 + 1) * T + 8 + REACH);
+      if (x0 <= REACH || x1 >= PW - REACH) { x0 = 0; x1 = PW; }
+      const y0 = dy0 === 0 ? 0 : Math.max(0, dy0 * T - 8 + pad - cmax * T - REACH), y1 = Math.min(SH, (dy1 + 1) * T + 8 + pad + REACH);
+      const main = reliefWindowFor(x0, y0, x1, y1, W, H, pad);
+      let grown = false;
+      for (const s of slopes) {
+        if (s.x + s.w < main.cx || s.x >= main.cx + main.w || s.y + s.h < main.cy || s.y >= main.cy + main.h) continue;
+        if (s.x >= dx0 && s.x + s.w - 1 <= dx1 && s.y >= dy0 && s.y + s.h - 1 <= dy1) continue;
+        dx0 = Math.min(dx0, s.x); dy0 = Math.min(dy0, s.y);
+        dx1 = Math.max(dx1, s.x + s.w - 1); dy1 = Math.max(dy1, s.y + s.h - 1);
+        grown = true;
+      }
+      if (!grown) return main;
     }
-    for (const list of [prevSlopes, slopes]) {
-      for (const s of list) if (s.x <= dx1 + 1 && s.x + s.w >= dx0 - 1 && s.y <= dy1 + 1 && s.y + s.h >= dy0 - 1) cmax = Math.max(cmax, Math.ceil(Math.max(s.hi, s.lo)));
+  };
+  const single = buildWindow(box);
+  let windows: ReliefWindowPlan[] = [single];
+  if (clusters.size > 1 && clusters.size <= 8) {
+    // Merge adjacent/overlapping cluster boxes before building windows.
+    const merged: Box[] = [];
+    for (const c of clusters.values()) {
+      const nextBox: Box = [c[0], c[1], c[2], c[3]];
+      for (let i = merged.length - 1; i >= 0; i -= 1) {
+        const m = merged[i]!;
+        if (nextBox[0] <= m[2] + 4 && nextBox[2] >= m[0] - 4 && nextBox[1] <= m[3] + 4 && nextBox[3] >= m[1] - 4) {
+          nextBox[0] = Math.min(nextBox[0], m[0]);
+          nextBox[1] = Math.min(nextBox[1], m[1]);
+          nextBox[2] = Math.max(nextBox[2], m[2]);
+          nextBox[3] = Math.max(nextBox[3], m[3]);
+          merged.splice(i, 1);
+        }
+      }
+      merged.push(nextBox);
     }
-    // 옛 그림의 여백이 더 컸으면(최고 단이 낮아지는 붓질) 옛 화소는 옛 최고 단까지 들려 있다 — 새 pad 로만 자르면 그 윗부분이 창 밖에 남는다
-    cmax = Math.min(cmax, Math.max(pad, image.pad) / T);
-    // 덮어쓸 사각형: 바뀐 화소(마칭 스퀘어라 바뀐 칸 둘레 반 칸까지)가 칠하는 화면(윗면은 cmax 단까지 위, 벽은 땅 높이 pad 까지 아래)
-    // + 뒤 패스 이웃
-    let x0 = Math.max(0, dx0 * T - 8 - REACH), x1 = Math.min(PW, (dx1 + 1) * T + 8 + REACH);
-    if (x0 <= REACH || x1 >= PW - REACH) { x0 = 0; x1 = PW; }
-    // 맨 위 줄이 바뀌면 그 위 여백 채움(render.ts: 0번 줄 바닥을 화면 맨 위까지 잇는다) 전체가 바뀔 수 있다 — 화면 맨 위부터 덮는다
-    const y0 = dy0 === 0 ? 0 : Math.max(0, dy0 * T - 8 + pad - cmax * T - REACH), y1 = Math.min(SH, (dy1 + 1) * T + 8 + pad + REACH);
-    const main = reliefWindowFor(x0, y0, x1, y1, W, H, pad);
-    // 창에 걸친 경사로는 통째로 바뀐 칸에 넣고 다시 잰다(계단 양식이 경사로 화면 높이 전체를 본다)
-    let grown = false;
-    for (const s of slopes) {
-      if (s.x + s.w < main.cx || s.x >= main.cx + main.w || s.y + s.h < main.cy || s.y >= main.cy + main.h) continue;
-      if (s.x >= dx0 && s.x + s.w - 1 <= dx1 && s.y >= dy0 && s.y + s.h - 1 <= dy1) continue;
-      dx0 = Math.min(dx0, s.x); dy0 = Math.min(dy0, s.y);
-      dx1 = Math.max(dx1, s.x + s.w - 1); dy1 = Math.max(dy1, s.y + s.h - 1);
-      grown = true;
+    if (merged.length > 1 && merged.length <= 6) {
+      const splitWindows = merged.map(buildWindow);
+      const splitArea = splitWindows.reduce((sum, w) => sum + w.w * w.h, 0);
+      if (splitArea < single.w * single.h * 0.65) windows = splitWindows;
     }
-    if (grown) continue;
-    const windows = [main];
-    // pad 가 바뀌면 그림은 세로로 밀리기만 한다. 다만 맨 위 줄(sy = 0)은 북쪽 외곽선·둑을 그리지 않는 경계라, 옛 경계였던 줄(밀린 뒤 shift 줄)과
-    // 새 경계 줄 둘레를 다시 굽는다.
-    const shift = pad - image.pad;
-    if (shift !== 0) windows.push(reliefWindowFor(0, 0, PW, Math.min(SH, Math.max(0, shift) + 16 + 2 * REACH), W, H, pad));
-    if (windows.reduce((sum, w) => sum + w.w * w.h, 0) > W * H * FULL_RATIO) return null;
-    return { pad, windows };
   }
+  const shift = pad - image.pad;
+  if (shift !== 0) windows.push(reliefWindowFor(0, 0, PW, Math.min(SH, Math.max(0, shift) + 16 + 2 * REACH), W, H, pad));
+  if (windows.reduce((sum, w) => sum + w.w * w.h, 0) > W * H * FULL_RATIO) return null;
+  return { pad, windows };
 }
 
 export const cropReliefGrid = (grid: HeightGrid, plan: ReliefWindowPlan): HeightGrid =>

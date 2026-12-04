@@ -2,7 +2,7 @@
 // 에디터 캔버스 실시간 분위기 · 후처리(PostFX) · 환경 입자(Atmosphere) · 기후 · 야간 조명 미리보기 레이어.
 // - 원본 타일 데이터는 건드리지 않고, phaserContainer CSS 필터 + 비중첩 2D 오버레이 캔버스로 즉시 시각화한다.
 // - 애니메이션 입자/기후가 없을 때는 RAF 루프를 완전히 멈춰 유휴 CPU 점유율을 0으로 유지한다.
-// - 상단 미니맵 HUD의 ☀ 분위기 팝오버 [👁 미리보기] 토글로 언제든 끄고 켤 수 있다.
+// - 상단 미니맵 HUD의 ☀ 분위기 팝오버 [👁 미리보기] 토글로 원할 때만 켤 수 있다(기본 꺼짐 — 에디터 원색 유지).
 
 import { resolveCurrentMapId } from "@/editor/mapSelection";
 import { ATMOSPHERE_PRESETS, normalizeAtmosphereEffects, type AtmosphereEffect } from "@/project/atmosphere";
@@ -19,9 +19,9 @@ const FRAME_INTERVAL_MS = 33; // ~30fps
 
 export function isEditorMoodPreviewEnabled(): boolean {
   try {
-    return localStorage.getItem(EDITOR_MOOD_PREVIEW_KEY) !== "0";
+    return localStorage.getItem(EDITOR_MOOD_PREVIEW_KEY) === "1";
   } catch {
-    return true;
+    return false;
   }
 }
 

@@ -127,7 +127,13 @@ function buildStreet(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): Pl
   const built = (data.buildings ?? []).map((b) => b.name);
   for (const s of shops) if (!built.some((b) => b.includes(s.slice(0, 2)))) missing.push(`${s}(거리 구성기가 이 크기 거리에 못 세움)`);
   // 같은 가게가 둘(「카페」·「카페 2」)이면 이야기의 가게가 어느 쪽인지 헷갈린다 — 이어 줄 한 곳 말고는 문을 잠근 간판으로 남는다(J95 미끼 카페).
-  const twins = built.filter((b) => / \d+$/u.test(b));
+  const builtSet = new Set(built);
+  const twins = built.filter((b) => {
+    const sp = b.lastIndexOf(" ");
+    if (sp <= 0 || sp === b.length - 1) return false;
+    const tail = b.slice(sp + 1);
+    return [...tail].every((c) => c >= "0" && c <= "9") && builtSet.has(b.slice(0, sp));
+  });
   if (twins.length) warnings.push(`같은 종류 가게가 여럿이다(${twins.join(" · ")}) — 이야기에 나오는 가게 하나만 실내와 잇고, 나머지는 들어갈 수 없다는 안내가 뜨는지 확인한다. 새 플레이어가 간판만 보고 엉뚱한 가게로 간다.`);
   return {
     ok: true, mapIds: [mapId], ...(start ? { entrance: { mapId, ...start } } : {}),
@@ -181,12 +187,12 @@ function buildHouse(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): Pla
 
 export const MODERN_KR_BUILDER: PlaceBuilder = {
   id: "kr-modern",
+  // 자동 견본 복사 배제(2026-12-02): type:"interior" 는 interiorBuilder 로 보내 LLM 이 spec.layout 으로 직접 설계한다.
   accepts: (spec) =>
     placeStyleOf(spec) === "kr-modern"
     && (
       spec.type === "street"
       || (spec.type === "house" && !hasLayout(spec))
-      || (spec.type === "interior" && !hasLayout(spec) && Boolean(askedProgram(spec).program))
     ),
   build: (run, spec, previous) => (spec.type === "street" ? buildStreet(run, spec, previous) : buildHouse(run, spec, previous)),
 };

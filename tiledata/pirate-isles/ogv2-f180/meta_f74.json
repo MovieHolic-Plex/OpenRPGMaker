@@ -1,0 +1,144 @@
+[
+  {
+    "id": "pi-f18-veh-crimson-sloop-corsair",
+    "name": "진홍 범포 해적 브리건틴 쾌속 범선",
+    "type": "vehicle",
+    "w": 8,
+    "h": 5,
+    "tags": [
+      "pirate-isles",
+      "pirate",
+      "vehicle",
+      "ship",
+      "sloop",
+      "brigantine",
+      "corsair",
+      "cannon",
+      "harbor"
+    ],
+    "description": "해풍에 바랜 티크 목재 3/4 포갑판과 광택 황동 조타륜, 좌현 포문 밖으로 돌출된 주철 현측 함포 4문, 말아 묶은 진홍·크림 줄무늬 가로 범포, 황금 인어 선수상과 해골 깃발을 갖춘 정박 해적 브리건틴 슬루프."
+  },
+  {
+    "id": "pi-f18-veh-whaler-jolly-boat",
+    "name": "보물상자 적재 클링커 해적 단정 보트",
+    "type": "vehicle",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "pirate-isles",
+      "pirate",
+      "vehicle",
+      "boat",
+      "jolly-boat",
+      "longboat",
+      "skiff",
+      "treasure-chest"
+    ],
+    "description": "겹판 클링커 목재 선체 내부에 황동 띠로 보강한 돔형 보물상자와 사려 감은 삼베 밧줄, 럼주 오크통, 뱃머리 황동 폭풍 랜턴, 현측 노걸이에 걸친 나무 노 한 쌍을 실은 해적 상륙 단정."
+  },
+  {
+    "id": "pi-f18-str-reef-beacon-lighthouse",
+    "name": "산호 석회암 적백 줄무늬 암초 봉화 등대",
+    "type": "structure",
+    "w": 4,
+    "h": 7,
+    "tags": [
+      "pirate-isles",
+      "pirate",
+      "structure",
+      "lighthouse",
+      "beacon",
+      "reef",
+      "coral-limestone",
+      "harbor"
+    ],
+    "description": "파도가 부서지는 암초 석축 기단 위로 산호 석회암과 진홍 경고 줄무늬가 교차하는 원통형 탑신, 아치형 철징 선박목 출입문, 철제 난간 전망 회랑, 황금 봉화가 타오르는 청동·구리 등롱을 얹은 암초 등대."
+  },
+  {
+    "id": "pi-f18-prop-kraken-shattered-wreck",
+    "name": "크라켄 거대 촉수에 붙잡힌 난파 갤리온 선미",
+    "type": "prop",
+    "w": 6,
+    "h": 4,
+    "tags": [
+      "pirate-isles",
+      "pirate",
+      "prop",
+      "shipwreck",
+      "galleon",
+      "kraken",
+      "tentacles",
+      "reef"
+    ],
+    "description": "산호 암초 사이 소용돌이에서 솟구친 빨판 달린 자줏빛·진홍 크라켄 거대 촉수 두 줄기가 부러진 돛대와 금박 선미루 유리창이 부서진 난파 갤리온 선미 잔해를 휘감아 으스러뜨리는 해양 랜드마크 기물."
+  },
+  {
+    "id": "pi-f18-str-rope-jetty-pier-h",
+    "name": "해풍 고재 선박목·삼베밧줄 항구 가로 잔교",
+    "type": "structure",
+    "w": 6,
+    "h": 3,
+    "block": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ],
+      [
+        4,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        2
+      ]
+    ],
+    "tags": [
+      "pirate-isles",
+      "pirate",
+      "structure",
+      "bridge",
+      "jetty",
+      "pier",
+      "horizontal",
+      "harbor",
+      "rope"
+    ],
+    "description": "상하단(ry=0, 2)에 철테 두른 해풍 고재 계선주 말뚝과 느슨하게 늘어진 굵은 삼베 난간 밧줄·황동 부두등을 배치하고, 중앙(ry=1)에 저대비 보행 가능 선박목 널빤지 상판을 깐 가로형 해적 항구 잔교."
+  }
+]

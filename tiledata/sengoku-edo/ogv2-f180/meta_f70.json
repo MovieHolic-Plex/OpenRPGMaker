@@ -1,0 +1,92 @@
+[
+  {
+    "id": "se-f18-prop-ochaya-dango-tea-stall",
+    "name": "주홍 노다테가사와 삼색당고 가도 찻집 다점",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sengoku-edo",
+      "prop",
+      "ochaya",
+      "tea-stall",
+      "dango",
+      "wagasa",
+      "tetsubin",
+      "kaido"
+    ],
+    "description": "진홍 비모전(緋毛氈)을 깐 가도 찻집 평상 위로 대형 주홍 사노메 노다테가사 양산을 펼치고 쟁반 위 삼색당고 꼬치와 녹차 찻잔, 숯불 화로 위 무쇠 남부철병 주전자를 차려낸 에도 가도 다점 소품"
+  },
+  {
+    "id": "se-f18-prop-stone-toro-lantern-pair",
+    "name": "이끼 낀 화강석 가스가 석등 쌍과 시시오도시 수조",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sengoku-edo",
+      "prop",
+      "stone-lantern",
+      "toro",
+      "kasuga",
+      "shishi-odoshi",
+      "tsukubai",
+      "bamboo"
+    ],
+    "description": "푸른 이끼가 내려앉은 어영석 조각 가스가 석등(春日灯籠) 한 쌍이 호박빛 등불을 밝히고 그 사이로 청죽 대통 물줄기와 시시오도시(鹿威し), 츠쿠바이 돌수조가 어우러진 성하·신사 정원 석등 소품"
+  },
+  {
+    "id": "se-f18-prop-kosatsuba-edict-board",
+    "name": "이부시 기와 지붕과 이시가키 기단 고사츠바 방문각",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "sengoku-edo",
+      "prop",
+      "kosatsuba",
+      "edict-board",
+      "kawara",
+      "ishigaki",
+      "kamon",
+      "kaido"
+    ],
+    "description": "다듬은 이시가키 석축 기단과 흑칠 목책 울타리 위로 은회색 이부시 기와 맞배지붕을 얹고 가몬 문장과 붉은 인장 문양을 새긴 히노키 오매 고사츠(高札) 목패 다섯 장을 내건 관아 방문각"
+  },
+  {
+    "id": "se-f18-prop-sake-kagamibiraki-barrels",
+    "name": "홍백 새끼줄 고모다루 축연 술통 탑과 카가미비라키 목추·마스잔",
+    "type": "prop",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "sengoku-edo",
+      "prop",
+      "sake-barrel",
+      "komodaru",
+      "kagamibiraki",
+      "masu",
+      "festival",
+      "castle-town"
+    ],
+    "description": "홍백 장식줄과 가몬 문장 표지를 두른 짚단 고모다루(菰樽) 술통 3단 적층 탑 옆에 거울 뚜껑을 깨어 맑은 청주를 채운 카가미비라키 술통과 나무 망치(木槌), 삼나무 사각 마스잔을 함께 차린 축연 소품"
+  },
+  {
+    "id": "se-f18-prop-samurai-yari-teppo-rack",
+    "name": "성곽 번소 주칠·흑칠 십문자창·나기나타·화승총 무구 거치대와 사시모노 군기",
+    "type": "prop",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "sengoku-edo",
+      "prop",
+      "weapon-rack",
+      "yari",
+      "naginata",
+      "teppo",
+      "sashimono",
+      "samurai"
+    ],
+    "description": "주칠·흑칠 옻칠에 황동 장식을 더한 성곽 번소 무구 거치대에 십문자창·장창·나기나타와 다네가시마 화승총 세 자루, 화약통을 세워 거치하고 금빛 가몬 문장의 남색 사시모노 군기를 꽂은 무기고 소품"
+  }
+]

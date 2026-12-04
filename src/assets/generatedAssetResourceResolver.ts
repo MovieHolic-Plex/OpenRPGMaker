@@ -12,6 +12,7 @@ import { FIRST_LOVE_OPENING_BACKDROP_URLS } from "./firstLoveOpeningBackdrops";
 import { uploadedAssetUrl } from "@/project/persistence/assetAccessors";
 import { withInlineAsset } from "./inlineAssetStore";
 import { resolveCc0IconAssetUrl } from "./cc0IconAssets";
+import { resolveBeodeulObjectUrl } from "./beodeulPlaceableObjects";
 import { resolveCc0AudioAssetUrl } from "./cc0AudioAssets";
 import { resolveBgmCatalogAssetUrl } from "./bgmCatalogResolver";
 import { resolveOprnBgmAssetUrl } from "./oprnBgmAssets";
@@ -29,6 +30,7 @@ import { resolveUndeadCharsetUrl } from "./undeadCharsets";
 import { resolveGiantBossCharsetUrl } from "./giantBossCharsets";
 import { resolveGiantAirshipCharsetUrl } from "./giantAirshipCharsets";
 import { resolveWizardingCharsetUrl } from "./wizardingCharsets";
+import { resolveJoseonCharsetUrl } from "./joseonCharsets";
 import { resolveFallenMirrorCharsetUrl } from "./fallenMirrorCharsets";
 import { resolveActorPosesCharsetUrl } from "./actorPosesCharsets";
 import { resolveGeneratedEffectAssetUrl } from "./generatedEffectSheets";
@@ -298,6 +300,7 @@ export function resolveAssetResourceUrl(resourceId: string | undefined, options:
     resolveFarmingAssetUrl(resourceId) ??
     resolveOprnMonsterCharsetUrl(resourceId) ??
     resolveWizardingCharsetUrl(resourceId) ??
+    resolveJoseonCharsetUrl(resourceId) ??
     resolveHeroesCharsetUrl(resourceId) ??
     resolveFantasyPeopleCharsetUrl(resourceId) ??
     resolveModernCharsetUrl(resourceId) ??
@@ -308,6 +311,7 @@ export function resolveAssetResourceUrl(resourceId: string | undefined, options:
     resolveActorPosesCharsetUrl(resourceId) ??
     resolveScarloxyPeopleCharsetUrl(resourceId) ??
     resolveCc0IconAssetUrl(resourceId) ??
+    resolveBeodeulObjectUrl(resourceId) ??
     resolveOgaBackdropAssetUrl(resourceId) ??
     resolveOgaCraftpixAssetUrl(resourceId) ??
     resolveOprnPanoramaAssetUrl(resourceId) ??

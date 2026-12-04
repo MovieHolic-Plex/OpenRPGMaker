@@ -2,6 +2,7 @@
 // 배치는 구성기 src/project/campusComposer.ts 가 짠다(계획 → 건물 → 길 → 소품, 씨앗마다 다른 교정). 이 도구는 그 결과를 맵에 쓰고,
 // 문 칸은 막힘·접근칸은 걸을 수 있음·시작 칸에서 모든 접근칸에 닿는지를 엔진 통행(isPassable)으로 다시 확인한다. 실패하면 맵을 바꾸지 않는다.
 import { isCampusTilesetDef } from "@/ai/campusPolicy";
+import { applyComposerPlacements } from "@/project/composerPlacements";
 import { isPassable } from "@/project/collision";
 import { setLayerTileAt } from "@/project/mapLayers";
 import { clearTileStack } from "@/project/mapOverlayTiles";
@@ -132,6 +133,7 @@ export const COMPOSE_CAMPUS_GROUNDS_TOOL: ToolDefinition = {
     for (let i = 0; i < target.lowerTiles.length; i++) { setLayerTileAt(target, 3, i, -1); setLayerTileAt(target, 4, i, -1); clearTileStack(target, "upper", i); }
     target.lowerTiles = [...r.lower];
     target.upperTiles = [...r.upper];
+    applyComposerPlacements(target, tileset, r.placements);
     const errs: string[] = [];
     const W = target.width;
     if (!walkable(next, target, r.start.x, r.start.y)) errs.push(`시작 칸 (${r.start.x},${r.start.y}) 이 막혔다`);

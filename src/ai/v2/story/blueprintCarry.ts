@@ -12,11 +12,11 @@
 // 함수가 지은 이벤트(ev_chain_*)만 지우고 이름을 바꾼다 — 모델·사람이 지은 이벤트는 건드리지 않는다.
 import type { GameBlueprint, GameBlueprintStep, GameBlueprintStepBuilt } from "@/project/gameBlueprint";
 import type { GameMap, Project } from "@/project/types";
-import { josa, mapFor, norm } from "./blueprintPathNames";
+import { mapFor, norm } from "./blueprintPathNames";
 
 type Ev = GameMap["events"][number];
 const nameOf = (ev: Ev): string => String((ev as { name?: string }).name ?? "");
-const BUILT_BY_FUNCTION = /^ev_chain_/u;
+const isBuiltByFunction = (id: string): boolean => id.startsWith("ev_chain_");
 
 /** 새 청사진의 단계에 앞 청사진 단계의 built 를 옮긴다. 모델이 보낸 built·retired 는 버린다(함수만 쓴다). */
 export function carryBuilt(prior: GameBlueprint | undefined, next: GameBlueprint): GameBlueprint {
@@ -59,12 +59,10 @@ function dropSwitchConditions(project: Project, switchId: string): number {
   return dropped;
 }
 
-/** 「옛 이름」을 부르는 글(잠김 안내 · 목표 꼬리)을 새 이름으로 — 조사는 새 이름 받침에 맞춘다. */
+/** 「옛 이름」을 부르는 글(잠김 안내 · 목표 꼬리)을 새 이름으로 바꾼다. */
 function swapNames(project: Project, pairs: readonly (readonly [string, string])[]): void {
   if (!pairs.length) return;
-  const esc = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
-  const fit = (to: string, particle: string | undefined): string => !particle ? "" : /^[을를]$/u.test(particle) ? josa(to, "을", "를") : /^[이가]$/u.test(particle) ? josa(to, "이", "가") : /^[은는]$/u.test(particle) ? josa(to, "은", "는") : /^[과와]$/u.test(particle) ? josa(to, "과", "와") : particle;
-  const swap = (json: string): string => pairs.reduce((text, [from, to]) => text.replace(new RegExp(`「${esc(JSON.stringify(from).slice(1, -1))}」(?:(을|를|이|가|은|는|과|와)(?![가-힣]))?`, "gu"), (_all, particle?: string) => `「${JSON.stringify(to).slice(1, -1)}」${fit(to, particle)}`), json);
+  const swap = (json: string): string => pairs.reduce((text, [from, to]) => text.replaceAll(`「${JSON.stringify(from).slice(1, -1)}」`, `「${JSON.stringify(to).slice(1, -1)}」`), json);
   for (const map of Object.values(project.maps)) {
     const before = JSON.stringify(map.events ?? []);
     const after = swap(before);
@@ -85,7 +83,7 @@ export function settleCarriedSteps(project: Project): CarriedSteps {
   const remove = (built: GameBlueprintStepBuilt, why: string): boolean => {
     const map = project.maps[built.mapId];
     const ev = find(built);
-    if (!map || !ev || !BUILT_BY_FUNCTION.test(ev.id)) return false;
+    if (!map || !ev || !isBuiltByFunction(ev.id)) return false;
     map.events = map.events.filter((other) => other.id !== ev.id);
     notes.push(`앞 경로의 「${nameOf(ev) || ev.id}」(${map.name ?? map.id}) 를 걷었다 — ${why}`);
     return true;
@@ -106,7 +104,7 @@ export function settleCarriedSteps(project: Project): CarriedSteps {
     if (ev.id === step.event || norm(name) === norm(step.event)) continue;
     // 그 이름의 이벤트가 따로 있으면(모델이 손으로 세웠다) 그것이 이 단계다 — 앞 경로의 것은 남는 것이다.
     if (target.events.some((other) => other.id !== ev.id && norm(nameOf(other)) === norm(step.event))) { remove(built, `${step.id} 단계의 이벤트 「${step.event}」가 따로 있다`); continue; }
-    if (!BUILT_BY_FUNCTION.test(ev.id)) continue;
+    if (!isBuiltByFunction(ev.id)) continue;
     target.events = target.events.map((other) => (other.id === ev.id ? { ...other, name: step.event } : other));
     renamed.add(ev.id);
     if (name.trim()) pairs.push([name.trim(), step.event]);

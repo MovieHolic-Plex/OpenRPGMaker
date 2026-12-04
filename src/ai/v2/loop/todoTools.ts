@@ -15,29 +15,39 @@ import { callKey, effectFingerprint, maskVolatile, type TodoLoop } from "./conti
 import { bindRefs, changedSince, checkItem, indexProject, isAmbiguous, refsFromDiff, refsLabel } from "./refs";
 import { HookStats } from "./hookStats";
 import { closeBuilderCovered } from "./builderCover";
+import { getTool } from "@/editor/tools/toolRegistry";
 import { withActiveToolLockRegion } from "@/editor/tools/types";
-import { isRegistryTool, preCheck, retryCandidates } from "./argGuard";
+import { isRegistryTool, preCheck } from "./argGuard";
 import { correctionFor, englishFailureLine, englishVerbFailureHead, formatV2Failure, formatV2VerbFailure } from "./failureText";
-import { callInText, formatCall, isFilledCall, MISSING_HIGH_VERB, VERB_SCOPE, nextAfterFailure, nextForItem, scopeRedirect, skeletonFor, strategyAfterRepeat, type NextCall } from "./nextCall";
+import { formatCall, nextAfterFailure, nextForItem, strategyAfterRepeat, type NextCall } from "./nextCall";
 import { isWriteRequest } from "../request/readers";
 
 const text = (value: unknown): PiToolExecResult => ({ content: [{ type: "text", text: typeof value === "string" ? value : JSON.stringify(value) }] });
 
 /**
- * 프로젝트를 바꾸지 않는 동사·도구 — 할 일 목록 없이도 부를 수 있고, 실패해도 항목 실패로 세지 않는다.
- * run_scene_test·simulate_battle 도 여기다: 장면·전투를 돌려 보기만 한다. 쓰기로 세면 «기대와 다름»이 항목 실패로 쌓여 고치는 중인 항목이 막힘으로 닫혔다.
+ * 프로젝트를 바꾸지 않는 동사·도구 — 레지스트리 도구는 선언된 `mode === "read"` / `concurrency === "shared"` 를 읽고,
+ * v2 전용 비쓰기 동사만 명시 집합으로 둔다(도구 이름 정규식 추측 제거).
  */
-const READ_VERB = /^(todo|inspect|ask_user|ask_helpers|room_parts|dungeon_parts|run_scene_test|simulate_battle)$|^(get|list|find|read|show|preview|search|lint|check|validate|probe|describe|view|inspect)_|^store_(find|read|list|get)/u;
-const isReadVerb = (name: string): boolean => READ_VERB.test(name);
+const V2_NON_WRITE_VERBS: ReadonlySet<string> = new Set([
+  "todo", "declare_turn", "load_tools",
+  "inspect", "ask_user", "ask_helpers", "room_parts", "dungeon_parts", "read_specs", "find_pieces",
+]);
+const isReadVerb = (tool: Pick<PiToolShape, "name" | "concurrency">): boolean =>
+  tool.concurrency === "shared" || V2_NON_WRITE_VERBS.has(tool.name) || getTool(tool.name)?.mode === "read";
 
 /** 도구 결과의 첫 글과 ok:false 여부. */
 function readResult(result: PiToolExecResult | undefined): { text: string; failed: boolean } {
   const first = result?.content.find((c) => c.type === "text") as { text?: string } | undefined;
   const body = first?.text ?? "";
   let failed = false;
-  try { const parsed = JSON.parse(body) as { ok?: unknown; notFailure?: unknown }; failed = parsed?.ok === false && parsed?.notFailure !== true; } catch { failed = /^\s*(실패|거절|Rejected:)|\bok\s*[:=]\s*false\b/u.test(body.slice(0, 200)); }
-  // «아직 짓지 않았다(실패 아님)»(마을 땅 미리보기·굴 입구 되돌림)는 정상 흐름이다 — 항목 실패로 세지 않는다.
-  if (failed && /\(실패 아님\)/u.test(body.slice(0, 300))) failed = false;
+  try {
+    const parsed = JSON.parse(body) as { ok?: unknown; notFailure?: unknown };
+    failed = parsed?.ok === false && parsed?.notFailure !== true;
+  } catch {
+    const head = body.slice(0, 200).trimStart();
+    failed = head.startsWith("실패") || head.startsWith("거절") || head.startsWith("Rejected:");
+  }
+  if (failed && body.slice(0, 300).includes("(실패 아님)")) failed = false;
   return { text: body, failed };
 }
 
@@ -250,31 +260,9 @@ function createTodoTool(env: PiAssistantV2Env, store: TodoStore, state: TodoTool
           const reason = String(p.reason ?? "").trim();
           if (!reason) { result = done(`${op} needs a reason (one line)`, false); break; }
           if (op === "block") {
-            // 거절 글이 대안 동사를 일렀는데 아직 안 써 봤으면 한 번 되돌린다(omo: 막힘은 «어렵다»가 아니라 다른 길이 없을 때만).
             const meta = store.meta.get(item.id) ?? {};
             const lately = state.failures.filter((f) => f.at >= state.callNo - 8);
-            // 되돌림은 이 항목의 거절이 이른 대안만 본다 — 다른 항목에서 난 거절 하나가 뒤따르는 항목들의 막힘을 하나씩 되돌리지 않게. 어느 항목 것인지 모르는 거절은 예전처럼 본다.
-            const recent = lately.filter((f) => f.item === undefined || f.item === item.id).at(-1);
-            const alternatives = recent ? [...verbNames].filter((n) => n !== recent.name && n !== "todo" && new RegExp(`(^|[^a-z_])${n}([^a-z_]|$)`, "u").test(recent.text) && (state.calledAt.get(n) ?? 0) < recent.at) : [];
-            if (alternatives.length && !meta.blockBounced) {
-              meta.blockBounced = true; store.meta.set(item.id, meta);
-              env.emit({ type: "execution_status", name: "v2.todo.block_bounce", ok: false, summary: `할 일 ${item.id} 막힘 되돌림 — ${recent!.name} 거절 글이 이른 ${alternatives.join(", ")} 를 아직 안 씀` });
-              // 되돌릴 때는 «무엇을 부를지»를 채운 호출 하나로 준다(H7 뼈대) — 2026-10-30 ce04 판: 막힘 되돌림이 판당 0.33, 모델은 같은 막힘을 다시 보냈다.
-              // 그 항목의 다음 호출이 대안 동사면 그것, 아니면 첫 대안 동사의 뼈대. 다음 차례 상태 카드가 그 호출을 보인다(H3 강제는 걸지 않는다 — 대안이 여럿이면 다른 대안도 맞다). 두 번째 막힘은 받는다(blockBounced).
-              const fromItem = nextForItem(item, env.ctx.project, verbNames);
-              const alt = alternatives[0]!;
-              // 거절 글이 인자를 다 채운 호출을 줬으면 그것을 그대로(뼈대로 바꾸지 않는다).
-              const given = callInText(recent!.text, alternatives);
-              const call: NextCall = given ?? (fromItem && alternatives.includes(fromItem.verb) ? fromItem
-                : { verb: alt, args: skeletonFor(alt, /\b(map_[\w-]+)/u.exec(`${item.content} ${recent!.text}`)?.[1]), why: `the ${recent!.name} rejection names ${alt}` });
-              const callText = formatCall(call);
-              store.meta.set(item.id, { ...meta, nextCall: { verb: call.verb, text: callText } });
-              result = done(`Not blocked yet — ${englishFailureLine(recent!.text, 220)} That ${recent!.name} rejection points to ${alternatives.join(", ")}, which you have not tried for ${item.id}. Next call: ${callText}. If that also fails, send todo block again with the reason — the second block is accepted.`, false);
-              break;
-            }
-            // 아무 도구도 거절하지 않았는데 막힘으로 닫으면 한 번 되돌린다 — 2026-10-31 asst-parity 사냥꾼 계약 terra: 시작 자리·게시판·단서 집계·일지를
-            // 한 번도 시도하지 않고(또는 성공한 호출 하나 뒤) 6.6분 만에 할 일 7개를 막힘으로 닫았다. 같은 장면을 Opus 는 set_start_position·stamp_object·
-            // 조건 페이지·공통 이벤트로 다 지었다. 두 번째 막힘은 받는다.
+            // 아무 도구도 거절하지 않았는데 막힘으로 닫으면 한 번 되돌린다. 두 번째 막힘은 받는다.
             if (!meta.blockBounced && item.attempts === 0 && !lately.length && isOpen(item.status)) {
               store.meta.set(item.id, { ...meta, blockBounced: true });
               let nc: NextCall | undefined;
@@ -369,13 +357,9 @@ export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: Todo
     const cur = store.current();
     if (cur) store.meta.set(cur.id, { ...(store.meta.get(cur.id) ?? {}), nextCall: { verb: nc.verb, text: formatCall(nc) } });
   };
-  const prefer = (nc: NextCall, line: string) => {
+  const prefer = (nc: NextCall, _line: string) => {
+    // 하드 tool_choice 강제(preferToolNextTurn)는 약한 모델 시절 크러치 — 다음 호출 힌트만 메타·결과 글에 남기고 도구 선택은 LLM 에 맡긴다.
     remember(nc);
-    // 인자가 다 찬 호출만 강제한다(NextCall.exact) — 나머지는 결과 글의 알림으로 충분하다.
-    if (!env.preferToolNextTurn || !nc.exact) return;
-    env.preferToolNextTurn(nc.verb, line);
-    pendingPrefer = nc.verb;
-    hooks.fire("prefer", `다음 차례 ${nc.verb} 우선`, { verb: nc.verb });
   };
   /** H8 — 같은 항목에서 같은 거절 두 번: 전략 글(한 번). */
   const strategyFor = (toolName: string, failText: string) => (item: TodoItem): string | undefined => {
@@ -398,10 +382,10 @@ export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: Todo
     return line;
   };
   const wrap = (tool: PiToolShape): PiToolShape => Object.assign(Object.create(Object.getPrototypeOf(tool)) as PiToolShape, tool, {
-    ...(isReadVerb(tool.name) || skipTodo ? {} : { parameters: withTodoId(tool.parameters) }),
+    ...(isReadVerb(tool) || skipTodo ? {} : { parameters: withTodoId(tool.parameters), prepareArguments: undefined }),
     execute: async (id: string, rawParams: unknown, signal?: AbortSignal): Promise<PiToolExecResult> => {
       state.callNo += 1;
-      const write = !isReadVerb(tool.name);
+      const write = !isReadVerb(tool);
       if (write && tool.name !== "load_tools") { loop.writeCalls += 1; loop.writeTools.add(tool.name); }
       // todoId 는 감싸개 몫이다 — 동사에는 넘기지 않는다.
       const { params, todoId } = splitTodoId(rawParams);
@@ -424,28 +408,6 @@ export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: Todo
       // 묶을 항목: 인자 todoId 의 항목, 없으면 진행 중 항목. 판정이 refs 를 쓰는 항목일 때만 전후 지문을 뜬다.
       const bindTo = write ? (todoId ? store.resolve(todoId) : undefined) ?? store.current() : undefined;
       const before = bindTo?.check && bindTo.check.kind !== "none" ? indexProject(env.ctx.project) : undefined;
-      // H5 동사 범위(nextCall.ts VERB_SCOPE): 항목 종류의 상위 동사를 아직 안 부르고 하위 도구로 조립하려 하면 항목마다 한 번 돌려보내고 상위 동사 호출을 준다.
-      // 같은 호출을 다시 하면 실행한다(실패로 세지 않는다). 상위 동사가 없는 종류(전투·엔딩)는 기록만 한다.
-      if (write && bindTo && isOpen(bindTo.status)) {
-        const meta = store.meta.get(bindTo.id) ?? {};
-        const kind = bindTo.check?.kind ?? "";
-        const missing = MISSING_HIGH_VERB[kind] && !(VERB_SCOPE[kind]?.high ?? []).some((v) => verbNames.has(v)) && (kind !== "battle" || (bindTo.check as { boss?: boolean }).boss) ? MISSING_HIGH_VERB[kind] : undefined;
-        if (missing && !meta.scoped) {
-          store.meta.set(bindTo.id, { ...meta, scoped: true });
-          hooks.fire("scope", `${bindTo.id} ${kind}: 상위 동사 없음 — ${tool.name} 로 조립 (${missing})`, { item: bindTo.id, kind, tool: tool.name, missingHighVerb: true });
-        } else if (!meta.scoped) {
-          let redirect: NextCall | undefined;
-          try { redirect = scopeRedirect(bindTo, tool.name, itemVerbs.get(bindTo.id), env.ctx.project, verbNames); } catch { redirect = undefined; }
-          if (redirect) {
-            store.meta.set(bindTo.id, { ...meta, scoped: true, nextCall: { verb: redirect.verb, text: formatCall(redirect) } });
-            hooks.fire("scope", `${bindTo.id} ${kind}: ${tool.name} → ${redirect.verb}`, { item: bindTo.id, kind, tool: tool.name, to: redirect.verb });
-            prefer(isFilledCall(redirect) ? { ...redirect, exact: true } : redirect, `${bindTo.id} is built with ${redirect.verb}`);
-            const summary = `[Verb scope — not run (not a failure)] ${bindTo.id} «${bindTo.content.slice(0, 60)}» (${checkLabel(bindTo.check, true)}) is built with one high-level verb call, not piece by piece with the low-level tool ${tool.name} — Next call: ${formatCall(redirect)}. If you really need ${tool.name}, repeat the same call and it will run.`;
-            if (isRegistryTool(tool.name)) env.record({ toolCallId: id, name: tool.name, args: params, result: { ok: true, summary: summary.slice(0, 400), notFailure: true } as never }); // 실패 아님 — tool_end 를 FAIL 로 남기지 않는다
-            return text({ ok: false, notFailure: true, summary });
-          }
-        }
-      }
       if (write && bindTo) { const set = itemVerbs.get(bindTo.id) ?? new Set<string>(); set.add(tool.name); itemVerbs.set(bindTo.id, set); store.noteTried(bindTo, tool.name); }
       // H2 실행 전 인자 검사·보정(argGuard.ts): 답이 하나뿐이면 고쳐 실행하고 결과에 «고침:», 아니면 실행하지 않고 고친 호출 예시를 돌려준다.
       const fixNotes: string[] = [];
@@ -464,7 +426,7 @@ export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: Todo
         fixNotes.push(...pre.notes);
         hooks.fire("arg_fix", `${tool.name}: ${pre.notes.join(" · ")}`, { tool: tool.name });
       }
-      // 실행 — 거절되면 결정적으로 고칠 수 있는 것만 같은 호출 id 로 다시 부른다(retryCandidates). 실패한 쓰기는 커밋되지 않는다.
+      // 실행 — 거절되면 인자를 임의로 변형해 자동 재시도하지 않고 정확한 오류를 모델에 돌려줘 직접 고치게 한다.
       const attempt = async (p: unknown): Promise<{ result?: PiToolExecResult; error?: unknown; failText?: string }> => {
         try {
           const r = await tool.execute(id, p, signal);
@@ -472,22 +434,8 @@ export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: Todo
           return rr.failed ? { result: r, failText: rr.text } : { result: r };
         } catch (error) { return { error, failText: error instanceof Error ? error.message : String(error) }; }
       };
-      let outcome = await attempt(callParams);
+      const outcome = await attempt(callParams);
       const triedFixes: { note: string; failure: string; args: unknown }[] = [];
-      if (outcome.failText !== undefined && !signal?.aborted && isRegistryTool(tool.name)) {
-        let candidates: ReturnType<typeof retryCandidates> = [];
-        try { candidates = retryCandidates(tool.name, tool.parameters, callParams, outcome.failText, env.ctx.project); } catch { candidates = []; }
-        for (const cand of candidates.slice(0, 4)) {
-          const again = await attempt(cand.args);
-          if (again.failText === undefined) {
-            hooks.fire("retry_fix", `${tool.name}: ${cand.note}`, { tool: tool.name });
-            fixNotes.push(cand.note);
-            outcome = again; callParams = cand.args;
-            break;
-          }
-          triedFixes.push({ note: cand.note, failure: again.failText ?? "", args: cand.args });
-        }
-      }
       // 편집기 도구 거절을 모델이 바로 고칠 수 있는 글로(failureText.ts): 막은 이유 전부·걸린 인자의 보낸 값·고친 호출.
       // 기록·실패 세기(state.failures·attributeFailure)는 원래 글 그대로 쓴다 — 같은 거절인지 가르는 서명이 바뀌지 않게.
       const forModel = (failText: string): string => {

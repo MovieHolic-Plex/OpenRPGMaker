@@ -4,6 +4,7 @@
 // 방 크기는 고른 견본이 정하므로(게임 열쇠가 벌을 고른다) 평면은 좌표가 아니라 붙는 자리로 적고, 여기서 사각형으로 푼다 — 그 사각형을 방 짓기 도구의
 // layout.placed(rooms.ts composeHandInteriorRooms: 칸막이 1칸 · 문 틈 · 방별 바닥/벽면)가 그대로 받는다. 새 배치기를 옆에 두지 않는다.
 import type { HandInteriorConnect, HandInteriorExit } from "./rooms";
+import { bgenBuildingSemantics } from "@/project/kitTier";
 import { hashText, mixHash } from "./vignettes";
 // 버들항 집 안의 크기 단 구성 표 — scripts/content/beodeul-interiors/rooms.mts 가 tiers.mts 에서 굽는다.
 import beodeulTiers from "@/assets/beodeulInteriorTiers.json" with { type: "json" };
@@ -130,11 +131,11 @@ function hits0(r: { x0: number; y0: number; x1: number; y1: number }, ref: { id:
   return false;
 }
 
-/** 집 킷 태그 `interior:<방+방…|구성 이름>` → 방 종류 목록. */
+/** 집 킷 태그 `interior:<방+방…|구성 이름>` (또는 building-gen 의미 태그) → 방 종류 목록. */
 export function kitInteriorKinds(table: TierTable | undefined, tags: readonly string[]): string[] {
   const v = tags.find((t) => t.startsWith("interior:"))?.slice(9);
-  if (!v) return [];
-  return v.split("+").map((k) => table?.kitPrograms?.[k] ?? k);
+  const raw = v ? v.split("+") : [...(bgenBuildingSemantics(tags)?.interior ?? [])];
+  return raw.map((k) => table?.kitPrograms?.[k] ?? k);
 }
 
 /**

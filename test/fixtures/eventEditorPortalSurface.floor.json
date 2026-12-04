@@ -1,6 +1,6 @@
 {
  "commandPicker": {
-  "testidCount": 120,
+  "testidCount": 119,
   "controlCount": 114,
   "classCount": 41,
   "rootCount": 1
@@ -42,13 +42,13 @@
   "rootCount": 1
  },
  "commandPickerFavorites": {
-  "testidCount": 130,
+  "testidCount": 129,
   "controlCount": 122,
   "classCount": 47,
   "rootCount": 1
  },
  "commandPickerGrid": {
-  "testidCount": 120,
+  "testidCount": 119,
   "controlCount": 114,
   "classCount": 42,
   "rootCount": 1

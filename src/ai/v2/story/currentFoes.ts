@@ -25,9 +25,13 @@ export const leadEnemyId = (project: Project, troopId: string | undefined): stri
   return troop?.members?.length ? troop.members[0]!.enemyId : troop?.enemyIds?.[0];
 };
 
+const stripPrefix = (value: string, prefix: string): string => (value.startsWith(prefix) ? value.slice(prefix.length) : value);
+
 /** 바란 그림의 이름 — 그 적 그림 id 의 꼬리(lizardman-spear). 같은 종은 늘 같은 이름이다. */
-export const wantedArtName = (project: Project, enemyId: string): string =>
-  (standInOriginalArt(enemyOf(project, enemyId) as { id: string; monsterResourceId?: string } | undefined) ?? artOf(project, enemyId) ?? enemyId).replace(/^generated-enemy-/u, "").replace(/^enemy_/u, "").replace(/_/gu, "-");
+export const wantedArtName = (project: Project, enemyId: string): string => {
+  const raw = standInOriginalArt(enemyOf(project, enemyId) as { id: string; monsterResourceId?: string } | undefined) ?? artOf(project, enemyId) ?? enemyId;
+  return stripPrefix(stripPrefix(raw, "generated-enemy-"), "enemy_").replaceAll("_", "-");
+};
 
 /** 그 적의 그림이 현행 세트인가. */
 /** 그 적의 그림이 현행 세트인가 — 새 프로젝트가 대역 그림을 실어 둔 기본 적(standInOriginalArt)은 제 그림이 아니므로 아니다. */
@@ -48,7 +52,7 @@ export interface CurrentFoe {
 export function currentFoe(project: Project, enemyId: string | undefined): CurrentFoe | undefined {
   if (!enemyId || !enemyOf(project, enemyId)) return undefined;
   if (hasCurrentArt(project, enemyId)) { useCurrentArt(project, enemyId); return { enemyId }; }
-  const standIn = `enemy_${STAND_IN[enemyId.replace(/^enemy_/u, "")] ?? ""}`;
+  const standIn = `enemy_${STAND_IN[stripPrefix(enemyId, "enemy_")] ?? ""}`;
   if (!hasCurrentArt(project, standIn)) return undefined;
   useCurrentArt(project, standIn);
   return { enemyId: standIn, wanted: wantedArtName(project, enemyId) };
@@ -107,12 +111,12 @@ export function settleCurrentArtIn(project: Project): { readonly notes: string[]
       if (!art) continue;
       // 제 그림이 없는 종: 옛 그림(올리지 않은 generated-enemy-*)이거나, 새 프로젝트가 대역 현행 그림을 실어 둔 기본 적(2026-11-24 qa1124 — 바란 그림은 원래 그림).
       const ownArtMissing = !!standInOriginalArt(enemyOf(project, enemyId) as { id: string; monsterResourceId?: string } | undefined)
-        || (!isCurrentMonsterArt(art) && /^generated-enemy-/u.test(art) && !project.assets.uploaded[art]);
+        || (!isCurrentMonsterArt(art) && art.startsWith("generated-enemy-") && !project.assets.uploaded[art]);
       if (ownArtMissing) { const wanted = wantedArtName(project, enemyId); if (!missing.has(wanted)) missing.set(wanted, { wanted, where, name: String(enemyOf(project, enemyId)?.name ?? enemyId) }); }
       if (!isCurrentMonsterArt(art)) continue;
       if (hasCurrentMonsterArt(project, art)) continue;
       useCurrentArt(project, enemyId);
-      if (hasCurrentMonsterArt(project, art)) installed.push(art.replace(/^generated-enemy-/u, ""));
+      if (hasCurrentMonsterArt(project, art)) installed.push(stripPrefix(art, "generated-enemy-"));
     }
   }
   if (installed.length) notes.push(`적 그림 ${[...new Set(installed)].length}종을 현행 그림으로(${[...new Set(installed)].join("·")})`);
@@ -160,10 +164,10 @@ const BOSS_KIN: Readonly<Record<string, readonly string[]>> = {
   hound_hell: ["wolf_dire", "spirit_fire"],
 };
 
-const BOSS_EVENT = /_boss(?:_|$)/u;
+const isBossId = (id: string): boolean => id.endsWith("_boss") || id.includes("_boss_");
 
 /**
- * 이 게임의 보스들이 이미 쓰는 적 그림 — 보스 이벤트(id·무리 id 가 …_boss)의 전투 무리에서 앞장선 적의 그림. skip 맵(지금 다시 짓는 던전)은 뺀다.
+ * 이 게임의 보스들이 이미 쓰는 적 그림 — 도망 불가 보스전 또는 _boss 식별자의 전투 무리에서 앞장선 적의 그림. skip 맵은 뺀다.
  */
 export function bossArtInUse(project: Project, skip: (map: { id: string; name?: string }) => boolean = () => false): Set<string> {
   const used = new Set<string>();
@@ -171,7 +175,7 @@ export function bossArtInUse(project: Project, skip: (map: { id: string; name?: 
     if (skip(map)) continue;
     for (const ev of map.events ?? []) walk(ev.pages ?? [], (c) => {
       if (c.kind !== "battleProcessing" || typeof c.troopId !== "string") return;
-      if (!BOSS_EVENT.test(ev.id) && !BOSS_EVENT.test(c.troopId)) return;
+      if (c.canEscape !== false && !isBossId(ev.id) && !isBossId(c.troopId)) return;
       const a = artOf(project, leadEnemyId(project, c.troopId));
       if (a) used.add(a);
     });
@@ -189,9 +193,9 @@ const keyHash = (key: string): number => [...key].reduce((h, ch) => (Math.imul(h
 export function distinctBossFoe(project: Project, want: string, used: ReadonlySet<string>, avoid: (enemyId: string) => boolean, key: string): string {
   const free = (id: string): boolean => { const a = artOf(project, id); return !!a && hasCurrentArt(project, id) && !used.has(a) && !avoid(id); };
   if (!used.has(artOf(project, want) ?? "")) return want;
-  const kin = (BOSS_KIN[want.replace(/^enemy_/u, "")] ?? []).map((t) => `enemy_${t}`).filter((id) => enemyOf(project, id));
+  const kin = (BOSS_KIN[stripPrefix(want, "enemy_")] ?? []).map((t) => `enemy_${t}`).filter((id) => enemyOf(project, id));
   const strength = (id: string): number => { const s = enemyOf(project, id)?.stats; return (s?.maxHp ?? 0) + 4 * (s?.attack ?? 0); };
-  const pool = project.database.enemies.map((e) => e.id).filter((id) => /^enemy_(?!v2_|dg_)/u.test(id) && hasCurrentArt(project, id))
+  const pool = project.database.enemies.map((e) => e.id).filter((id) => id.startsWith("enemy_") && !id.startsWith("enemy_v2_") && !id.startsWith("enemy_dg_") && hasCurrentArt(project, id))
     .sort((a, b) => strength(b) - strength(a) || a.localeCompare(b));
   const head = pool.slice(0, 6), turn = head.length ? keyHash(key) % head.length : 0;
   const order = [...kin, ...head.slice(turn), ...head.slice(0, turn), ...pool.slice(6)];
@@ -213,7 +217,7 @@ export function namedFoeArt(project: Project, text: string): string | undefined 
   const scored = project.database.enemies.flatMap((enemy) => {
     // 대역 그림으로 선 기본 적은 원래 그림의 설계 글로 이름을 맞춘다(«해골 병사» 는 대역 유령이 아니라 해골 적을 가리킨다).
     const art = standInOriginalArt(enemy as { id: string; monsterResourceId?: string }) ?? (enemy as { monsterResourceId?: string }).monsterResourceId;
-    if (!art || /^enemy_(?:v2|path|fit)_/u.test(enemy.id) || !(isCurrentMonsterArt(art) || isGeneratedMonsterSprite(art))) return [];
+    if (!art || enemy.id.startsWith("enemy_v2_") || enemy.id.startsWith("enemy_path_") || enemy.id.startsWith("enemy_fit_") || !(isCurrentMonsterArt(art) || isGeneratedMonsterSprite(art))) return [];
     const words = new Set(`${enemy.name ?? ""} ${design.get(art) ?? ""}`.split(/[\s·,()]+/u).filter((w) => w.length >= 2 && said.includes(w)));
     return words.size >= 2 ? [{ id: enemy.id, art, hits: words.size }] : [];
   }).sort((a, b) => b.hits - a.hits);

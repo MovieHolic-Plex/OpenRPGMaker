@@ -2,6 +2,7 @@
 // 배치는 구성기 src/project/skyIslandComposer.ts 가 짠다(계획 → 섬 → 땅 → 건물 → 다리 → 소품 → 빈 땅 쓰임 → 하늘 꾸밈, 씨앗마다 다른 한 장). 이 도구는 그 결과를 맵에 쓰고,
 // 문 칸은 막힘·접근칸은 걸을 수 있음·시작 칸에서 모든 접근칸·다리 끝·실내 출구에 닿는지를 엔진 통행(isPassable)으로 다시 확인한다. 실패하면 맵을 바꾸지 않는다.
 import { isSkyIslandTilesetDef } from "@/ai/skyIslandPolicy";
+import { applyComposerPlacements } from "@/project/composerPlacements";
 import { isPassable } from "@/project/collision";
 import { cropExtraLayers, setLayerTileAt } from "@/project/mapLayers";
 import { clearTileStack } from "@/project/mapOverlayTiles";
@@ -110,6 +111,7 @@ export const COMPOSE_SKY_ISLAND_MAP_TOOL: ToolDefinition = {
     for (let i = 0; i < W * H; i++) { setLayerTileAt(target, 3, i, -1); setLayerTileAt(target, 4, i, -1); clearTileStack(target, "upper", i); }
     target.lowerTiles = [...r.lower];
     target.upperTiles = [...r.upper];
+    applyComposerPlacements(target, tileset, r.placements);
     const errs: string[] = [];
     if (!walkable(next, target, r.start.x, r.start.y)) errs.push(`시작 칸 (${r.start.x},${r.start.y}) 이 막혔다`);
     const seen = walkable(next, target, r.start.x, r.start.y) ? reachable(next, target, r.start) : new Set<number>();

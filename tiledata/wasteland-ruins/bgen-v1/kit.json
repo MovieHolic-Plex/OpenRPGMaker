@@ -1,0 +1,1218 @@
+{
+  "kitId": "wasteland-ruins-bgen-v1",
+  "title": "황무지 폐허(wasteland_ruins) 조립형 중·대형(L·XL) 건축 키트 v1",
+  "summary": "폐컨테이너·골함석·철골 트러스·리벳 급수탑 모듈 28종 + 5대 황무지 생존 요새 랜드마크",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/building-gen/palettes/wasteland-ruins.json",
+  "partsDir": "parts",
+  "assembledDir": "assembled",
+  "tags": [
+    "wasteland-ruins",
+    "post-apoc",
+    "scrap",
+    "bunker",
+    "buildings",
+    "modular",
+    "3/4",
+    "building-gen"
+  ],
+  "parts": [
+    {
+      "id": "wl_roof_iron_l",
+      "name": "황무지 골함석 3/4 우진각지붕 좌측",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 22,
+      "file": "wl_roof_iron_l.png"
+    },
+    {
+      "id": "wl_roof_iron_mA",
+      "name": "황무지 골함석 지붕 중앙 A",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "wl_roof_iron_mA.png"
+    },
+    {
+      "id": "wl_roof_iron_mB",
+      "name": "황무지 폐태양광 패치 골함석 지붕 B",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "wl_roof_iron_mB.png"
+    },
+    {
+      "id": "wl_roof_iron_r",
+      "name": "황무지 골함석 3/4 우진각지붕 우측",
+      "role": "roof_right",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 22,
+      "file": "wl_roof_iron_r.png"
+    },
+    {
+      "id": "wl_gable_valley_4w",
+      "name": "황무지 4칸 철골 박공 골지붕 연결",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 2,
+      "file": "wl_gable_valley_4w.png"
+    },
+    {
+      "id": "wl_gable_front_4w",
+      "name": "황무지 철골 트러스 호이스트 박공 정면",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2,
+      "file": "wl_gable_front_4w.png"
+    },
+    {
+      "id": "wl_wall_scrap1f_l",
+      "name": "황무지 1층 고철 컨테이너 방벽 좌측",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "wl_wall_scrap1f_l.png"
+    },
+    {
+      "id": "wl_wall_scrap1f_mA",
+      "name": "황무지 1층 적녹 컨테이너 방벽 중앙 A",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "wl_wall_scrap1f_mA.png"
+    },
+    {
+      "id": "wl_wall_scrap1f_mB",
+      "name": "황무지 1층 청색 컨테이너 장갑판 중앙 B",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "wl_wall_scrap1f_mB.png"
+    },
+    {
+      "id": "wl_wall_scrap1f_r",
+      "name": "황무지 1층 고철 컨테이너 방벽 우측",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "wl_wall_scrap1f_r.png"
+    },
+    {
+      "id": "wl_wall_bunker2f_l",
+      "name": "황무지 2층 벙커 콘크리트 외벽 좌측",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "file": "wl_wall_bunker2f_l.png"
+    },
+    {
+      "id": "wl_wall_bunker2f_mA",
+      "name": "황무지 2층 벙커 배관 콘크리트 중앙",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "wl_wall_bunker2f_mA.png"
+    },
+    {
+      "id": "wl_wall_bunker2f_r",
+      "name": "황무지 2층 벙커 콘크리트 외벽 우측",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "file": "wl_wall_bunker2f_r.png"
+    },
+    {
+      "id": "wl_win_slit_grille",
+      "name": "황무지 철창 장갑 총안구 창문",
+      "role": "window",
+      "w": 1,
+      "h": 2,
+      "file": "wl_win_slit_grille.png"
+    },
+    {
+      "id": "wl_portal_blast_gate_4w",
+      "name": "황무지 철조망 방폭 벙커 정문",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "wl_portal_blast_gate_4w.png"
+    },
+    {
+      "id": "wl_portal_garage_canopy_4w",
+      "name": "황무지 수송단 정비창 셔터·캐노피 대문",
+      "role": "canopy_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "wl_portal_garage_canopy_4w.png"
+    },
+    {
+      "id": "wl_arcade_bazaar_4w",
+      "name": "황무지 천막·철기둥 장터 개방 아케이드",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "wl_arcade_bazaar_4w.png"
+    },
+    {
+      "id": "wl_skybridge_truss_4w",
+      "name": "황무지 폐고가 철골 트러스 컨테이너 다리",
+      "role": "skybridge",
+      "w": 4,
+      "h": 3,
+      "file": "wl_skybridge_truss_4w.png"
+    },
+    {
+      "id": "wl_porch_col_hbeam_3h",
+      "name": "황무지 전고 H빔 철골 통기둥",
+      "role": "porch_column",
+      "w": 1,
+      "h": 3,
+      "minShaftPx": 48,
+      "file": "wl_porch_col_hbeam_3h.png"
+    },
+    {
+      "id": "wl_terrace_ramp_6w",
+      "name": "황무지 모래주머니 진지·철판 경사로 계단",
+      "role": "terrace_stair",
+      "w": 6,
+      "h": 2,
+      "grounded": true,
+      "file": "wl_terrace_ramp_6w.png"
+    },
+    {
+      "id": "wl_chimney_exhaust_2w",
+      "name": "황무지 쌍열 디젤 배기 연통",
+      "role": "chimney_topdown",
+      "w": 2,
+      "h": 2,
+      "file": "wl_chimney_exhaust_2w.png"
+    },
+    {
+      "id": "wl_tower_watertank_4w",
+      "name": "황무지 리벳 철제 오아시스 급수탑 상부",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "radial_34",
+      "file": "wl_tower_watertank_4w.png"
+    },
+    {
+      "id": "wl_tower_shaft_4w",
+      "name": "황무지 정수 배관 원통형 탑신",
+      "role": "tower_shaft",
+      "w": 4,
+      "h": 2,
+      "file": "wl_tower_shaft_4w.png"
+    },
+    {
+      "id": "wl_tower_base_4w",
+      "name": "황무지 원통형 방호 콘크리트 탑 기단",
+      "role": "tower_base",
+      "w": 4,
+      "h": 2,
+      "projection": "radial_34",
+      "minEllipseSagPx": 7,
+      "minEllipseRatio": 0.25,
+      "grounded": true,
+      "file": "wl_tower_base_4w.png"
+    },
+    {
+      "id": "wl_deck_north",
+      "name": "황무지 상층 감시 데크 북측 난간",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1,
+      "file": "wl_deck_north.png"
+    },
+    {
+      "id": "wl_deck_south",
+      "name": "황무지 상층 감시 데크 남측 파라펫·처마",
+      "role": "mansard_mid",
+      "w": 1,
+      "h": 1,
+      "file": "wl_deck_south.png"
+    },
+    {
+      "id": "wl_deck_fill",
+      "name": "황무지 상층 철판 그레이팅 데크 상판",
+      "role": "deck_fill",
+      "w": 1,
+      "h": 1,
+      "file": "wl_deck_fill.png"
+    },
+    {
+      "id": "wl_crown_rustdome_6w",
+      "name": "황무지 녹슨 지오데식 채광 돔·클레어스토리 크라운 6x3",
+      "role": "crown",
+      "w": 6,
+      "h": 3,
+      "projection": "radial_34",
+      "minEllipseSagPx": 9,
+      "minEllipseRatio": 0.28,
+      "file": "wl_crown_rustdome_6w.png"
+    }
+  ],
+  "compounds": [
+    {
+      "id": "wl-bgen-scrap-warlord-citadel",
+      "name": "황무지 고철 워로드 요새",
+      "topology": "courtyard_u",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 11,
+      "door": {
+        "dx": 7,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 7,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "워로드 고철요새",
+        "en": "WARLORD CITADEL",
+        "ja": "鉄屑ウォーロード砦",
+        "zh": "废铁军阀要塞"
+      },
+      "passableCells": [
+        [
+          4,
+          8
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          10
+        ]
+      ],
+      "tags": [
+        "wasteland-ruins",
+        "citadel",
+        "fortress",
+        "warlord",
+        "courtyard"
+      ],
+      "description": "적녹·청색 폐컨테이너와 골함석 장갑 방벽이 ㄷ자 중정을 이루고 철조망 방폭 정문과 쌍열 디젤 배기 연통이 솟은 워로드 요새",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 16,
+          "left": "wl_roof_iron_l",
+          "mids": [
+            "wl_roof_iron_mA",
+            "wl_roof_iron_mB"
+          ],
+          "right": "wl_roof_iron_r"
+        },
+        {
+          "part": "wl_chimney_exhaust_2w",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "wl_chimney_exhaust_2w",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 16,
+          "left": "wl_wall_bunker2f_l",
+          "mids": [
+            "wl_wall_bunker2f_mA"
+          ],
+          "right": "wl_wall_bunker2f_r"
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 16,
+          "left": "wl_wall_scrap1f_l",
+          "mids": [
+            "wl_wall_scrap1f_mA",
+            "wl_wall_scrap1f_mB"
+          ],
+          "right": "wl_wall_scrap1f_r"
+        },
+        {
+          "part": "wl_portal_blast_gate_4w",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "wl_terrace_ramp_6w",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "left": "wl_roof_iron_l",
+          "mids": [
+            "wl_roof_iron_mA"
+          ],
+          "right": "wl_roof_iron_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "wl_wall_bunker2f_l",
+          "mids": [
+            "wl_wall_bunker2f_mA"
+          ],
+          "right": "wl_wall_bunker2f_mA"
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 4,
+          "left": "wl_wall_scrap1f_l",
+          "mids": [
+            "wl_wall_scrap1f_mB",
+            "wl_wall_scrap1f_mA"
+          ],
+          "right": "wl_wall_scrap1f_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 12,
+          "y": 4,
+          "w": 4,
+          "left": "wl_roof_iron_l",
+          "mids": [
+            "wl_roof_iron_mA"
+          ],
+          "right": "wl_roof_iron_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 7,
+          "w": 4,
+          "left": "wl_wall_bunker2f_mA",
+          "mids": [
+            "wl_wall_bunker2f_mA"
+          ],
+          "right": "wl_wall_bunker2f_r"
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 14,
+          "y": 7
+        },
+        {
+          "macro": "wall_span",
+          "x": 12,
+          "y": 9,
+          "w": 4,
+          "left": "wl_wall_scrap1f_l",
+          "mids": [
+            "wl_wall_scrap1f_mA",
+            "wl_wall_scrap1f_mB"
+          ],
+          "right": "wl_wall_scrap1f_r"
+        }
+      ]
+    },
+    {
+      "id": "wl-bgen-overpass-skybridge-shanty",
+      "name": "붕괴 고가도로 스카이브리지 정착촌",
+      "topology": "skybridge_twin",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 10,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 10,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "폐고가 정착촌",
+        "en": "OVERPASS SHANTY",
+        "ja": "崩落高架集落",
+        "zh": "断桥天桥聚落"
+      },
+      "passableCells": [
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "tags": [
+        "wasteland-ruins",
+        "overpass",
+        "skybridge",
+        "shanty",
+        "settlement"
+      ],
+      "description": "1층 폐고속도로 통로가 중앙을 관통하고 2층 철골 트러스 컨테이너 브리지가 양측 콘크리트 교각 타워를 잇는 정착촌",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "wl_roof_iron_l",
+          "mids": [
+            "wl_roof_iron_mB"
+          ],
+          "right": "wl_roof_iron_r"
+        },
+        {
+          "part": "wl_chimney_exhaust_2w",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "wl_wall_bunker2f_l",
+          "mids": [
+            "wl_wall_bunker2f_mA"
+          ],
+          "right": "wl_wall_bunker2f_r"
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "wl_wall_bunker2f_l",
+          "mids": [
+            "wl_wall_bunker2f_mA"
+          ],
+          "right": "wl_wall_bunker2f_r"
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "wl_wall_scrap1f_l",
+          "mids": [
+            "wl_wall_scrap1f_mB",
+            "wl_wall_scrap1f_mA",
+            "wl_wall_scrap1f_mB"
+          ],
+          "right": "wl_wall_scrap1f_r"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 1,
+          "w": 5,
+          "left": "wl_roof_iron_l",
+          "mids": [
+            "wl_roof_iron_mA"
+          ],
+          "right": "wl_roof_iron_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 5,
+          "left": "wl_wall_bunker2f_l",
+          "mids": [
+            "wl_wall_bunker2f_mA"
+          ],
+          "right": "wl_wall_bunker2f_r"
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 5,
+          "left": "wl_wall_bunker2f_l",
+          "mids": [
+            "wl_wall_bunker2f_mA"
+          ],
+          "right": "wl_wall_bunker2f_r"
+        },
+        {
+          "part": "wl_wall_scrap1f_r",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "wl_portal_blast_gate_4w",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "wl_skybridge_truss_4w",
+          "x": 5,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "wl-bgen-rustdome-bazaar-arcade",
+      "name": "녹슨 돔 교역소 장터 아케이드",
+      "topology": "arcade_hall",
+      "tier": "large",
+      "w": 12,
+      "h": 9,
+      "door": {
+        "dx": 5,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "녹슨돔 교역장터",
+        "en": "RUSTDOME BAZAAR",
+        "ja": "錆ドーム交易市場",
+        "zh": "锈穹顶集市"
+      },
+      "passableCells": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          9,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          8
+        ]
+      ],
+      "tags": [
+        "wasteland-ruins",
+        "bazaar",
+        "market",
+        "arcade",
+        "rustdome"
+      ],
+      "description": "1층 군용 캔버스 천막과 철기둥 개방 장터 아케이드 위로 3/4 골함석 우진각 지붕과 채광창 클레어스토리 지오데식 대형 돔이 얹힌 교역소",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "wl_roof_iron_l",
+          "mids": [
+            "wl_roof_iron_mB",
+            "wl_roof_iron_mA",
+            "wl_roof_iron_mA",
+            "wl_roof_iron_mA",
+            "wl_roof_iron_mA",
+            "wl_roof_iron_mA",
+            "wl_roof_iron_mA",
+            "wl_roof_iron_mB"
+          ],
+          "right": "wl_roof_iron_r"
+        },
+        {
+          "part": "wl_crown_rustdome_6w",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "wl_wall_bunker2f_l",
+          "mids": [
+            "wl_wall_bunker2f_mA"
+          ],
+          "right": "wl_wall_bunker2f_r"
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "wl_arcade_bazaar_4w",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "wl_portal_garage_canopy_4w",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "wl_arcade_bazaar_4w",
+          "x": 8,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "wl-bgen-water-purifier-watchkeep",
+      "name": "오아시스 정수탑 요새",
+      "topology": "asymmetric_tower_l",
+      "tier": "large",
+      "w": 12,
+      "h": 10,
+      "door": {
+        "dx": 3,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "오아시스 정수탑",
+        "en": "WATER PURIFIER KEEP",
+        "ja": "浄水塔砦",
+        "zh": "绿洲净水塔堡"
+      },
+      "passableCells": [
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ]
+      ],
+      "tags": [
+        "wasteland-ruins",
+        "water-tower",
+        "purifier",
+        "oasis",
+        "keep"
+      ],
+      "description": "3/4 리벳 철제 급수탑과 고압 정수 배관 탑신이 우측 전면에 우뚝 서고 좌측 펌프 기관동과 철판 경사로가 결합된 정수탑 요새",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "wl_roof_iron_l",
+          "mids": [
+            "wl_roof_iron_mA",
+            "wl_roof_iron_mB"
+          ],
+          "right": "wl_roof_iron_r"
+        },
+        {
+          "part": "wl_chimney_exhaust_2w",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "wl_wall_bunker2f_l",
+          "mids": [
+            "wl_wall_bunker2f_mA"
+          ],
+          "right": "wl_wall_bunker2f_mA"
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "wl_wall_scrap1f_l",
+          "mids": [
+            "wl_wall_scrap1f_mB",
+            "wl_wall_scrap1f_mA"
+          ],
+          "right": "wl_wall_scrap1f_mB"
+        },
+        {
+          "part": "wl_portal_blast_gate_4w",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "wl_terrace_ramp_6w",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "wl_tower_base_4w",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "wl_tower_shaft_4w",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "wl_tower_shaft_4w",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "wl_tower_watertank_4w",
+          "x": 8,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "wl-bgen-convoy-garage-depot",
+      "name": "장갑 수송단 정비창 본부",
+      "topology": "canopy_annex",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 6,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 6,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "수송단 정비창",
+        "en": "CONVOY GARAGE DEPOT",
+        "ja": "装甲輸送団整備廠",
+        "zh": "装甲车队维修厂"
+      },
+      "passableCells": [
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "tags": [
+        "wasteland-ruins",
+        "garage",
+        "depot",
+        "convoy",
+        "canopy"
+      ],
+      "description": "호이스트 철골 트러스 정비 캐노피와 전고 H빔 통기둥, 다이아몬드 철판 경사로가 남향으로 돌출된 장갑 수송단 정비창 본부",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 14,
+          "left": "wl_roof_iron_l",
+          "mids": [
+            "wl_roof_iron_mA",
+            "wl_roof_iron_mB"
+          ],
+          "right": "wl_roof_iron_r"
+        },
+        {
+          "part": "wl_chimney_exhaust_2w",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 14,
+          "left": "wl_wall_bunker2f_l",
+          "mids": [
+            "wl_wall_bunker2f_mA"
+          ],
+          "right": "wl_wall_bunker2f_r"
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "wl_win_slit_grille",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "wl_wall_scrap1f_l",
+          "mids": [
+            "wl_wall_scrap1f_mB",
+            "wl_wall_scrap1f_mA"
+          ],
+          "right": "wl_wall_scrap1f_r"
+        },
+        {
+          "macro": "gable_wing",
+          "x": 5,
+          "y": 1,
+          "valley": "wl_gable_valley_4w",
+          "slopeRows": 0,
+          "front": "wl_gable_front_4w"
+        },
+        {
+          "part": "wl_portal_garage_canopy_4w",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "wl_terrace_ramp_6w",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "wl_porch_col_hbeam_3h",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "wl_porch_col_hbeam_3h",
+          "x": 8,
+          "y": 5
+        }
+      ]
+    }
+  ]
+}

@@ -30,17 +30,26 @@ export interface PrebuildResult {
 type Edge = "west" | "east" | "north" | "south";
 type Pt = { readonly x: number; readonly y: number };
 
-// 낱말 → 던전 종류. 장소 이름·컨셉을 읽는다(팀장이 build_world 노드에 적은 글). 순서가 우선순위다.
-const TYPE_WORDS: readonly (readonly [RegExp, (typeof DUNGEON_TYPES)[number]])[] = [
-  [/늪|swamp|marsh/iu, "swamp"], [/화산|용암|volcano|lava/iu, "volcano"], [/얼음|빙하|설원|ice|frozen/iu, "ice"],
-  [/광산|갱도|mine/iu, "mine"], [/하수|sewer/iu, "sewer"], [/피라미드|pyramid/iu, "pyramid"], [/탑|tower/iu, "tower"],
-  [/신전|사원|temple|shrine/iu, "temple"], [/성채|성 |고성|castle|fortress/iu, "castle"], [/미궁|미로|labyrinth|maze/iu, "labyrinth"],
-  [/지하묘|묘지|무덤|catacomb|crypt|tomb/iu, "catacomb"], [/마계|이계|otherworld|abyss/iu, "otherworld"],
-  [/동굴|굴|cave|cavern/iu, "cave"], [/숲|수풀|forest|woods/iu, "forest"],
+const TYPE_TOKENS: readonly (readonly [readonly string[], (typeof DUNGEON_TYPES)[number]])[] = [
+  [["늪", "swamp", "marsh"], "swamp"],
+  [["화산", "용암", "volcano", "lava"], "volcano"],
+  [["얼음", "빙하", "설원", "ice", "frozen"], "ice"],
+  [["광산", "갱도", "mine"], "mine"],
+  [["하수", "sewer"], "sewer"],
+  [["피라미드", "pyramid"], "pyramid"],
+  [["탑", "tower"], "tower"],
+  [["신전", "사원", "temple", "shrine"], "temple"],
+  [["성채", "성 ", "고성", "castle", "fortress"], "castle"],
+  [["미궁", "미로", "labyrinth", "maze"], "labyrinth"],
+  [["지하묘", "묘지", "무덤", "catacomb", "crypt", "tomb"], "catacomb"],
+  [["마계", "이계", "otherworld", "abyss"], "otherworld"],
+  [["동굴", "굴", "cave", "cavern"], "cave"],
+  [["숲", "수풀", "forest", "woods"], "forest"],
 ];
 
 export function dungeonTypeFor(role: string | undefined, text: string): (typeof DUNGEON_TYPES)[number] {
-  for (const [re, type] of TYPE_WORDS) if (re.test(text)) return type;
+  const low = text.toLowerCase();
+  for (const [tokens, type] of TYPE_TOKENS) if (tokens.some((tok) => low.includes(tok))) return type;
   return role === "field" ? "forest" : "cave";
 }
 
@@ -121,9 +130,10 @@ function townRun(base: ToolDefinition): ToolDefinition {
 }
 
 function interiorRooms(text: string): { kind: string }[] {
-  if (/부엌|주방|식탁|kitchen/iu.test(text)) return [{ kind: "kitchen" }, { kind: "dining" }];
-  if (/침실|다락|bedroom/iu.test(text)) return [{ kind: "bedroom" }];
-  if (/창고|광|저장|storeroom/iu.test(text)) return [{ kind: "storeroom" }];
+  const low = text.toLowerCase();
+  if (["부엌", "주방", "식탁", "kitchen"].some((tok) => low.includes(tok))) return [{ kind: "kitchen" }, { kind: "dining" }];
+  if (["침실", "다락", "bedroom"].some((tok) => low.includes(tok))) return [{ kind: "bedroom" }];
+  if (["창고", "광", "저장", "storeroom"].some((tok) => low.includes(tok))) return [{ kind: "storeroom" }];
   return [{ kind: "dining" }, { kind: "bedroom" }];
 }
 

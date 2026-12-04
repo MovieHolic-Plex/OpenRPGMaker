@@ -110,7 +110,11 @@ export class TilesetReferenceEvidence {
         ? groups.filter(g => this.groupFullyRead(id, owner.id, g)) : [];
       const group = args.referencePurpose === undefined && groups.length === 1 ? groups[0]
         : fullyRead.length === 1 ? fullyRead[0] : groups.find(g => g.id === args.referencePurpose);
-      if (!group) { missing.push(`${id}: referencePurpose에 용도 ID 지정 (${groups.map(g => `${g.id}=${g.name}`).join(", ")})`); continue; }
+      if (!group) {
+        missing.push(`${id}: referencePurpose에 용도 ID 지정 (${groups.map(g => `${g.id}=${g.name}`).join(", ")})`);
+        for (const candidate of groups) bundles.add(`read_tileset_reference({tilesetId:"${id}", categoryId:"${candidate.id}"})`);
+        continue;
+      }
       const packet: Packet = { tilesetId: id, ownerId: owner.id, categoryId: group.id, revision: referenceRevision(group) };
       const base = key(packet);
       const before = missing.length;

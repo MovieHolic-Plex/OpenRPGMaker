@@ -1,0 +1,79 @@
+[
+  {
+    "id": "se-f18-bld-kabuki-shibai-theater",
+    "name": "에도 가부키 시바이고야 대극장",
+    "type": "building",
+    "w": 8,
+    "h": 7,
+    "passage": "blocked",
+    "signSlot": {
+      "dx": 2,
+      "dy": 4,
+      "w": 4,
+      "h": 1,
+      "note": "다국어 간판 오버레이 슬롯 (펼친 부채·가부키 구마도리 쌍가면 픽토그램 현판 내장)"
+    },
+    "tags": [
+      "sengoku-edo",
+      "sengoku",
+      "edo",
+      "kabuki",
+      "shibai-goya",
+      "theater",
+      "building"
+    ],
+    "description": "검푸른 이부시 기와 지붕 꼭대기에 얹힌 야구라(櫓) 북루와 큰북, 진홍·쪽빛·순백 삼색 줄무늬 극장 휘장과 제등(提灯) 행렬, 순백 백회벽·나마코카베 허리벽과 그림 간판·코모다루 술통, 펼친 접부채와 가부키 가면 픽토그램 현판을 갖춘 에도 시바이고야 가부키 극장"
+  },
+  {
+    "id": "se-f18-bld-tanegashima-gun-arsenal",
+    "name": "전국 다네가시마 조총·화약고 도조 쿠라",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "passage": "blocked",
+    "signSlot": {
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "note": "다국어 간판 오버레이 슬롯 (교차한 다네가시마 화승총·화염 포락옥 픽토그램 현판 내장)"
+    },
+    "tags": [
+      "sengoku-edo",
+      "sengoku",
+      "edo",
+      "tanegashima",
+      "teppo",
+      "arsenal",
+      "kura",
+      "building"
+    ],
+    "description": "계단식 순백 우다쓰(卯建) 방화벽과 두꺼운 백회벽(漆喰)·나마코카베 기단, 철문 덧창이 달린 방화창과 중후한 쌍여닫이 철갑 금고문, 처마 아래 다네가시마 화승총 5정 거치대와 화약통·철환 상자, 교차 화승총과 화염탄 픽토그램 현판을 갖춘 전국 시대 조총·화약고 쿠라"
+  },
+  {
+    "id": "se-f18-bld-shinobi-karakuri-yashiki",
+    "name": "이가·코가 시노비 카라쿠리 저택",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "passage": "blocked",
+    "signSlot": {
+      "dx": 1,
+      "dy": 3,
+      "w": 4,
+      "h": 1,
+      "note": "다국어 간판 오버레이 슬롯 (십자 수리검·초승달 그림자 구름 픽토그램 현판 내장)"
+    },
+    "tags": [
+      "sengoku-edo",
+      "sengoku",
+      "edo",
+      "shinobi",
+      "ninja",
+      "karakuri",
+      "yashiki",
+      "building"
+    ],
+    "description": "은폐형 다락 감시 슬릿과 비밀 지붕 탈출구가 숨겨진 가파른 이부시 기와 지붕, 그을린 야키스기(焼杉) 삼나무 벽체와 돈덴가에시(どんでん返し) 회전 비밀문, 푸른 왕대나무 차폐림과 석축 비밀 배수구, 사방 십자 수리검과 초승달 그림자 픽토그램 현판을 갖춘 시노비 카라쿠리 저택"
+  }
+]

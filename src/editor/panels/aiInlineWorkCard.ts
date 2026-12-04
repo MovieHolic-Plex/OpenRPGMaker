@@ -69,6 +69,13 @@ export function createInlineWorkCard(input: { title: string; onStop: () => void;
     details.open = level === "detail" || level === "trace";
   });
   activity.update(trace);
+  const syncPanelRunningWork = (): void => {
+    const panel = root.closest(".ai-chat-panel");
+    if (!panel) return;
+    const running = root.dataset.state === "running"
+      || Boolean(panel.querySelector('.ai-work-inline[data-state="running"]'));
+    panel.classList.toggle("has-running-work", running);
+  };
   const finish = (result: { readonly ok: boolean; readonly message?: string }): void => {
     trace = activityPhase(trace, result.ok ? "완료" : /중단|중지/.test(result.message ?? "") ? "중단" : "실패", Date.now(), result.ok ? undefined : result.message);
     if (!hasBoard) {
@@ -76,6 +83,7 @@ export function createInlineWorkCard(input: { title: string; onStop: () => void;
       activity.update(trace);
     }
     root.dataset.state = result.ok ? "done" : "failed";
+    syncPanelRunningWork();
     if (ticker !== null) clearInterval(ticker);
     title.textContent = "작업 결과";
     head.querySelector(".ai-work-inline-spinner")?.remove();
@@ -164,7 +172,10 @@ export function createInlineWorkCard(input: { title: string; onStop: () => void;
     finish,
     discardIfEmpty: () => {
       if (hasContent || writes || trace.entries.some(e => e.kind === "tool")) return false;
-      root.remove(); return true;
+      const panel = root.closest(".ai-chat-panel");
+      root.remove();
+      if (panel) panel.classList.toggle("has-running-work", Boolean(panel.querySelector('.ai-work-inline[data-state="running"]')));
+      return true;
     },
   };
 }

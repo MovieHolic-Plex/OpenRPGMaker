@@ -1,0 +1,110 @@
+[
+  {
+    "id": "fm-f18-veh-hay-wagon",
+    "name": "건초 수레 마차",
+    "type": "vehicle",
+    "w": 5,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "vehicle",
+      "wagon",
+      "hay-wagon",
+      "cart",
+      "harvest",
+      "timber",
+      "ranch"
+    ],
+    "description": "네 개의 쇠테 나무 바퀴와 살대 난간 적재함 위에 노끈으로 묶은 황금빛 건초 더미를 가득 쌓고 전면 마부석·손브레이크·멍에 끌채(말 없음)를 갖춘 3/4 시점 목재 건초 수레 마차."
+  },
+  {
+    "id": "fm-f18-veh-combine-harvester",
+    "name": "붉은 콤바인 수확기",
+    "type": "vehicle",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "farm-valley",
+      "vehicle",
+      "combine",
+      "harvester",
+      "machinery",
+      "grain",
+      "wheat",
+      "agriculture"
+    ],
+    "description": "좌측의 회전 릴 커터바 헤더와 파노라마 통유리 운전석 크림색 지붕, 황금 밀알이 가득 담긴 개방형 곡물 호퍼 및 우상단 곡물 배출 오거 슈트를 갖춘 3/4 붉은·크림색 콤바인 수확기."
+  },
+  {
+    "id": "fm-f18-veh-milk-delivery-van",
+    "name": "목장 우유 배달 밴",
+    "type": "vehicle",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "vehicle",
+      "van",
+      "milk-van",
+      "delivery",
+      "dairy",
+      "vintage",
+      "car-side"
+    ],
+    "description": "둥근 크림색 지붕과 스카이블루 투톤 차체, 화이트월 타이어와 크롬 범퍼를 갖추고 측면 패널에 무문자(ZERO text) 유리 우유병 엠블럼을 새긴 빈티지 3/4 목장 우유 배달 패널 밴."
+  },
+  {
+    "id": "fm-f18-prop-wood-wheelbarrow",
+    "name": "농장 외바퀴 손수레",
+    "type": "vehicle",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "vehicle",
+      "wheelbarrow",
+      "cart",
+      "compost",
+      "soil",
+      "trowel",
+      "gardening"
+    ],
+    "description": "기름진 퇴비 흙이 수북하게 담기고 붉은 손잡이 원예 모종삽이 꽂힌 참나무 적재함과 단조 쇠테 살대 외바퀴를 갖춘 농장 목재 외바퀴 손수레."
+  },
+  {
+    "id": "fm-f18-prop-orchard-ladder-cart",
+    "name": "과수원 사다리 수확 손수레",
+    "type": "vehicle",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "vehicle",
+      "handcart",
+      "orchard",
+      "apple-crate",
+      "ladder",
+      "harvest",
+      "farm"
+    ],
+    "description": "탐스러운 붉은 사과와 황금 사과가 가득 담긴 나무 수확 상자 두 칸과 접이식 A자형 과수원 수확 사다리를 함께 실은 2륜 목재 손수레."
+  },
+  {
+    "id": "fm-f18-veh-creek-rowboat",
+    "name": "시냇가 나무 나룻배",
+    "type": "vehicle",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "vehicle",
+      "rowboat",
+      "boat",
+      "creek",
+      "cedar",
+      "oars",
+      "fishing"
+    ],
+    "description": "윤기 나는 삼나무 클링커 겹판 선체 내부에 세 개의 가로 의자(thwarts)와 뱃머리에 사려 감은 밧줄, 한 쌍의 나무 노를 갖춘 3/4 시점 시냇가 나무 나룻배."
+  }
+]

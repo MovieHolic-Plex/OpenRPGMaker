@@ -3,6 +3,7 @@
 //  - place_search_containers: 기존 수납 뒤지기 패턴 + 선택적 propId(100종 실원본 멀티프레임 PNG 스트립) 지원.
 //  - list_interactive_props: 100종 실원본 상호작용 오브젝트(판타지·던전·현대·조선·무림·SF·스팀펑크) 검색.
 //  - place_interactive_props: 항아리 파괴·양문 옷장·비밀 책장·자판기·화로 점화·에어록·봉인 제단 등 100종을 맵에 즉시 배치.
+import { parseLootOutcomes } from "@/editor/lootFeedback";
 import { buildContainerSearchEvent, ownerNoticeCommands, withLootPopups } from "@/project/containerSearchPattern";
 import {
   normalizeCharacterFootprint,
@@ -79,27 +80,47 @@ function stampVisible(project: Project, mapId: string, x: number, y: number, sty
   warnings.push(`(${x},${y}) ${STYLE_NAME[style]}: 이 칩셋에 맞는 1칸 물건을 못 찾아 그림 없이 두었다 — stamp_object 로 그 칸에 물건을 찍거나 propId 를 지정하라.`);
 }
 
-function buildLootCommands(draft: Project, rawLoot: unknown, label: string, warnings: string[]): Command[] {
+function lootFinds(draft: Project, itemId: string | undefined, count: number, gold: number, label: string, warnings: string[]): Command[] {
   const loot: Command[] = [];
-  const l = isRec(rawLoot) ? rawLoot : {};
-  if (typeof l.itemId === "string" && l.itemId) {
-    const item = draft.database.items.find((i) => i.id === l.itemId) ?? draft.database.equipment.find((i) => i.id === l.itemId);
-    if (!item) warnings.push(`${label} itemId '${l.itemId}' 없음 — 아이템 빼고 둔다`);
+  if (itemId) {
+    const item = draft.database.items.find((i) => i.id === itemId) ?? draft.database.equipment.find((i) => i.id === itemId);
+    if (!item) warnings.push(`${label} itemId '${itemId}' 없음 — 아이템 빼고 둔다`);
     else {
-      const count = Math.max(1, Math.min(99, Number(l.count ?? 1) || 1));
-      loot.push({ kind: "changeItem", itemId: l.itemId, op: "+=", amount: count } as Command, say(undefined, `${withJosa(item.name, "을/를")} 찾았다!${count > 1 ? ` (×${count})` : ""}`));
+      loot.push({ kind: "changeItem", itemId, op: "+=", amount: count } as Command, say(undefined, `${withJosa(item.name, "을/를")} 찾았다!${count > 1 ? ` (×${count})` : ""}`));
     }
   }
-  const gold = Math.max(0, Math.floor(Number(l.gold ?? 0) || 0));
   if (gold > 0) loot.push({ kind: "changeGold", op: "+=", amount: gold } as Command, say(undefined, `${gold}골드를 찾았다!`));
   return loot;
+}
+
+function buildLootCommands(draft: Project, rawLoot: unknown, label: string, warnings: string[]): Command[] {
+  const l = isRec(rawLoot) ? rawLoot : {};
+  const outcomes = parseLootOutcomes(l.outcomes);
+  if (outcomes.length > 0) {
+    if (!outcomes.some((row) => row.weight > 0)) {
+      warnings.push(`${label} outcomes 의 weight 가 모두 0 이라 확률 결과는 비워 둔다`);
+      return [];
+    }
+    return [{
+      kind: "chance",
+      branches: outcomes.map((row) => {
+        const then = lootFinds(draft, row.itemId, row.itemAmount ?? 1, row.gold ?? 0, label, warnings);
+        const name = row.label || (row.itemId ? row.itemId : row.gold ? `${row.gold}G` : "없음");
+        return { label: name, weight: row.weight, then: then.length ? then : [say(undefined, "아무것도 찾지 못했다.")] };
+      }),
+    } as Command];
+  }
+  const itemId = typeof l.itemId === "string" && l.itemId ? l.itemId : undefined;
+  const count = Math.max(1, Math.min(99, Number(l.count ?? 1) || 1));
+  const gold = Math.max(0, Math.floor(Number(l.gold ?? 0) || 0));
+  return lootFinds(draft, itemId, itemId ? count : 1, gold, label, warnings);
 }
 
 const placeSearchContainers: ToolDefinition = {
   name: "place_search_containers",
   description:
     "뒤질 수 있는 통·상자·항아리·자루·서랍·옷장을 여러 개 한 번에 둔다(폴른 스타 마을 수납 패턴). 뒤지면 여는 연출(소리·파편 또는 100종 멀티프레임 PNG 스트립)과 전리품 떠오르기, "
-    + "처음 한 번만 나오고 다시 보면 「비어 있다」. propId(list_interactive_props 로 조회한 100종 id, 예: water-jug-smash, treasure-chest, beodeul-wardrobe)를 지정하면 "
+    + "처음 한 번만 나오고 다시 보면 「비어 있다」. loot.outcomes 가 있으면 확률 명령으로 결과 하나를 뽑는다. propId(list_interactive_props 로 조회한 100종 id, 예: water-jug-smash, treasure-chest, beodeul-wardrobe)를 지정하면 "
     + "기존 고퀄리티 원본 PNG 5프레임 애니메이션으로 렌더링·재생한다(break 계열은 파괴 후 밟고 지나갈 수 있음). "
     + "ownerId(집주인 이벤트 id)를 주면 주인이 그 칸을 「볼 수 있을 때만」 들킨다.",
   mode: "write",
@@ -118,8 +139,21 @@ const placeSearchContainers: ToolDefinition = {
             name: { type: "string" },
             loot: {
               type: "object",
-              properties: { itemId: { type: "string" }, count: { type: "integer" }, gold: { type: "integer" } },
-              description: "없으면 빈 수납",
+              properties: {
+                itemId: { type: "string" },
+                count: { type: "integer" },
+                gold: { type: "integer" },
+                outcomes: {
+                  type: "array",
+                  description: "있으면 고정 전리품 대신 확률로 하나 뽑는다.",
+                  items: {
+                    type: "object",
+                    properties: { weight: { type: "number" }, itemId: { type: "string" }, count: { type: "integer" }, gold: { type: "integer" }, label: { type: "string" } },
+                    required: ["weight"],
+                  },
+                },
+              },
+              description: "고정 {itemId?, count?, gold?} 또는 outcomes 확률표. 없으면 빈 수납",
             },
             ownerId: { type: "string", description: "지켜보는 집주인 이벤트 id" },
             caughtLines: { type: "array", items: { type: "string" }, description: "주인이 보았을 때 꾸중(화자 = 주인 이름)" },
@@ -138,7 +172,10 @@ const placeSearchContainers: ToolDefinition = {
     const map = requireMap(draft, mapId);
     const list = Array.isArray(args.containers) ? args.containers : [];
     if (!list.length) throw new ToolError("containers 가 비었습니다.");
-    const used = new Set(Object.values(draft.maps).flatMap((m) => m.events.map((e) => e.id)));
+    const used = new Set<string>();
+    for (const m of Object.values(draft.maps)) {
+      for (let i = 0; i < m.events.length; i += 1) used.add(m.events[i]!.id);
+    }
     const taken = new Set(map.events.map((e) => `${e.x},${e.y}`));
     const warnings: string[] = [];
     const placed: string[] = [];
@@ -309,7 +346,10 @@ const placeInteractivePropsTool: ToolDefinition = {
     const map = requireMap(draft, mapId);
     const list = Array.isArray(args.props) ? args.props : [];
     if (!list.length) throw new ToolError("props 가 비었습니다.");
-    const used = new Set(Object.values(draft.maps).flatMap((m) => m.events.map((e) => e.id)));
+    const used = new Set<string>();
+    for (const m of Object.values(draft.maps)) {
+      for (let i = 0; i < m.events.length; i += 1) used.add(m.events[i]!.id);
+    }
     const takenAnchors = new Set(map.events.map((e) => `${e.x},${e.y}`));
     const occupiedPassageRects: FootprintRect[] = [];
     for (const existing of map.events) {
@@ -435,7 +475,7 @@ function stripLootInSeen(command: Command, ownerId: string): Command {
   const fork = command as Command & { condition?: { kind?: string; eventId?: string; range?: number }; then?: Command[]; else?: Command[] };
   const seen = fork.condition?.kind === "eventSeesPlayer" && fork.condition.eventId === ownerId && (fork.condition.range ?? 5) > 0;
   if (!seen) return { ...fork, ...(fork.then ? { then: fork.then.map((c) => stripLootInSeen(c, ownerId)) } : {}), ...(fork.else ? { else: fork.else.map((c) => stripLootInSeen(c, ownerId)) } : {}) } as Command;
-  const lootKinds = new Set(["changeItem", "changeGold", "setSelfSwitch"]);
+  const lootKinds = new Set(["changeItem", "changeGold", "setSelfSwitch", "chance"]);
   const then = (fork.then ?? []).filter((c) => !lootKinds.has(c.kind) && !(c.kind === "showAnimation" && String((c as { animationId?: string }).animationId).startsWith("fx:popup:"))
     && !(c.kind === "text" && /찾았다|아무것도 없다/u.test(String((c as { body?: string }).body))));
   return { ...fork, then: then.length ? then : ownerNoticeCommands(ownerId) } as Command;

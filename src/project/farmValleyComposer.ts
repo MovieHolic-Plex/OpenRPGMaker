@@ -88,6 +88,12 @@ export interface FarmValleyResult {
 }
 
 const BUILDING_LABELS: Readonly<Record<string, string>> = {
+  "fm-bgen-homestead-veranda-manor": "목장주 통나무 베란다 본채",
+  "fm-bgen-gambrel-barn-silo": "붉은 갬브럴 대외양간·곡물 사일로",
+  "fm-bgen-glass-conservatory-cloister": "왕립 유리 화훼 대온실 중정원",
+  "fm-bgen-harvest-market-arcade": "추수 직거래 파머스 마켓 회랑",
+  "fm-bgen-windmill-winery-terrace": "언덕 풍차 와이너리 양조장",
+  "fm-bgen-equestrian-stable-courtyard": "승마 목장 마구간 중정",
   "fm-bld-farmhouse-cottage": "박공 농가 본채",
   "fm-bld-red-gambrel-barn": "클래식 붉은 외양간",
   "fm-bld-stone-grain-silo": "석조 곡물 사일로",
@@ -394,7 +400,7 @@ class FarmBoard {
       doors.push({ x: dx, y: dy });
       if (this.inBounds(dx, dy + 1)) {
         access.push({ x: dx, y: dy + 1 });
-        this.reserve({ x: dx, y: dy + 1, w: 1, h: 2 });
+        this.reserve({ x: dx, y: dy + 1, w: 1, h: Math.max(2, y + kit.height - dy + 1) });
       }
     }
 
@@ -406,6 +412,20 @@ class FarmBoard {
       access,
     });
     return true;
+  }
+
+  placeBuildingChoice(
+    kitIds: readonly string[],
+    x: number,
+    y: number,
+    shifts: readonly [number, number][] = [[0, 0], [0, -1], [-1, 0], [1, 0], [-2, -1], [2, -1]],
+  ): string | undefined {
+    for (const id of kitIds) {
+      for (const [sx, sy] of shifts) {
+        if (this.placeBuilding(id, x + sx, y + sy)) return id;
+      }
+    }
+    return undefined;
   }
 
   placeProp(
@@ -552,15 +572,16 @@ function buildHomesteadFarm(
   // 4. Creek Wood Bridge (`5x3` spanning the 3-tile-wide stream at `creekX..creekX+2` cleanly!)
   b.placeBridge("fm-str-creek-wood-bridge", creekX - 1, bridgeY);
 
-  // 5. Landmark Farmstead Buildings
-  // Cozy Farmhouse Cottage (7x7)
-  b.placeBuilding("fm-bld-farmhouse-cottage", 7, 2);
-  // Stone Grain Silo (3x8) + Classic Red Gambrel Barn (8x8)
-  b.placeBuilding("fm-bld-stone-grain-silo", 22, 1);
-  b.placeBuilding("fm-bld-red-gambrel-barn", 25, 1);
+  // 5. Landmark Farmstead Buildings (prioritize building-gen modular farmstead compounds)
+  b.placeBuildingChoice(["fm-bgen-homestead-veranda-manor", "fm-bld-farmhouse-cottage"], 4, 1);
+  const placedBarn = b.placeBuildingChoice(["fm-bgen-gambrel-barn-silo"], 22, 1);
+  if (!placedBarn) {
+    b.placeBuilding("fm-bld-stone-grain-silo", 22, 1);
+    b.placeBuilding("fm-bld-red-gambrel-barn", 25, 1);
+  }
 
   // Chicken Coop (3x3) & Poultry Yard beside Red Barn
-  b.placeProp("fm-ogv2-chicken-coop", 34, 3, { ignoreReserved: true });
+  b.placeProp("fm-ogv2-chicken-coop", placedBarn ? 36 : 34, 3, { ignoreReserved: true });
 
   // 6. Closed, Leak-Free Fenced Livestock Pasture (`14x12` at x=24..37, y=17..28)
   //    - Interior horizontal span x=25..36 (3 x 4w intact kits)
@@ -703,12 +724,18 @@ function buildOrchardWineryMarket(
   const start: FarmValleyCell = { x: 24, y: H - 3 };
   b.reserve({ x: 23, y: H - 4, w: 3, h: 4 });
 
-  // 3. Four Signature Estate & Market Buildings (+ Flour Grain Silo beside Windmill)
-  b.placeBuilding("fm-bld-glass-greenhouse", 3, 1); // 7x6 at x=3..9, y=1..6
-  b.placeBuilding("fm-bld-winery-brewery", 17, 1); // 7x6 at x=17..23, y=1..6
-  b.placeBuilding("fm-bld-farmers-market-hall", 29, 1); // 7x6 at x=29..35, y=1..6
-  b.placeBuilding("fm-bld-dutch-windmill", 4, 15); // 6x9 at x=4..9, y=15..23
-  b.placeBuilding("fm-bld-stone-grain-silo", 11, 15); // 3x8 at x=11..13, y=15..22
+  // 3. Signature Estate & Market Buildings (building-gen modular compounds first, legacy fallback on compact maps)
+  b.placeBuildingChoice(["fm-bgen-glass-conservatory-cloister", "fm-bld-glass-greenhouse"], 2, 1);
+  const marketPlaced = b.placeBuildingChoice(["fm-bgen-harvest-market-arcade"], 25, 1);
+  if (!marketPlaced) {
+    b.placeBuilding("fm-bld-winery-brewery", 17, 1);
+    b.placeBuilding("fm-bld-farmers-market-hall", 29, 1);
+  }
+  const wineryPlaced = b.placeBuildingChoice(["fm-bgen-windmill-winery-terrace"], 2, 14);
+  if (!wineryPlaced) {
+    b.placeBuilding("fm-bld-dutch-windmill", 4, 15);
+    b.placeBuilding("fm-bld-stone-grain-silo", 11, 15);
+  }
 
   // 4. Greenhouse Potting & Seedling Zone (NW)
   b.placeProp("fm-ogv2-seed-potting-bench", 11, 2);

@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { CHARACTER_FOOTPRINT_AXIS_MAX } from "@/project/footprint";
+import type { CharacterFootprint } from "@/project/types";
 import catalog from "../../public/assets/beodeul-objects/catalog.json";
 import manifest from "../../public/assets/beodeul-objects/manifest.json";
 
@@ -98,6 +100,37 @@ export const BEODEUL_OBJECT_IMAGE_ASSETS = BEODEUL_PLACEABLE_OBJECTS.map(object 
   path: `assets/beodeul-objects/${object.id}.png`,
   name: object.nameKo,
 }));
+
+export function beodeulObjectTextureKey(id: string): string {
+  return textureKey(id);
+}
+
+export function beodeulObjectImageUrl(object: BeodeulPlaceableObject): string {
+  return `/assets/beodeul-objects/${object.id}.png`;
+}
+
+export function resolveBeodeulObjectUrl(resourceId: string): string | null {
+  const object = byTexture.get(resourceId);
+  return object ? beodeulObjectImageUrl(object) : null;
+}
+
+export function beodeulObjectFootprint(object: BeodeulPlaceableObject): CharacterFootprint {
+  return {
+    width: Math.max(1, Math.min(CHARACTER_FOOTPRINT_AXIS_MAX, object.widthTiles)),
+    height: Math.max(1, Math.min(CHARACTER_FOOTPRINT_AXIS_MAX, object.heightTiles)),
+  };
+}
+
+export function beodeulObjectPassRows(object: BeodeulPlaceableObject): number {
+  const fp = beodeulObjectFootprint(object);
+  let bottomSolid = 0;
+  for (let i = object.footprint.length - 1; i >= 0; i -= 1) {
+    if (object.footprint[i]!.includes("X")) bottomSolid += 1;
+    else break;
+  }
+  if (bottomSolid > 0) return Math.min(fp.height, bottomSolid);
+  return fp.height <= 2 ? fp.height : Math.max(1, fp.height - 1);
+}
 
 export function beodeulPlaceableObjectForTexture(key: string): BeodeulPlaceableObject | undefined {
   return byTexture.get(key);

@@ -1253,6 +1253,18 @@ function checkSystemOptInConsistency(project: Project, issues: LintIssue[]): voi
   if (actionCombatMaps.length > 0 && system.actionCombat?.enabled !== true) {
     issues.push({ severity: "warning", code: "opt-in:action-combat-map-without-system", message: "맵이 액션 전투를 켰으나 시스템 스위치가 꺼져 무시됩니다." });
   }
+  // 11b. actionCombat + fieldCommand collision on the same map
+  for (const m of maps) {
+    const fcActive = m.fieldCommandPreset ? m.fieldCommandPreset !== "off" : system.fieldCommand?.enabled === true;
+    const acActive = m.actionCombat === true && system.actionCombat?.enabled === true;
+    if (fcActive && acActive) {
+      issues.push({
+        severity: "warning",
+        code: "opt-in:combat-engine-conflict",
+        message: `맵 '${m.name}' 에 실시간 액션 전투와 현장 커맨드 전투가 동시에 켜져 있습니다(전투 이벤트는 현장 커맨드로, 필드 스폰 접촉은 액션 전투로 갈립니다).`,
+      });
+    }
+  }
   // 12. craftRecipes but no calling commands
   if ((system.craftRecipes ?? []).length > 0 && craftRecipeCalls === 0) {
     issues.push({ severity: "warning", code: "opt-in:craft-recipes-no-call", message: "제작 레시피가 있으나 호출하는 이벤트 명령이 없습니다." });

@@ -1,0 +1,1224 @@
+{
+  "kitId": "farm-valley-bgen-v1",
+  "title": "목장·농장(farm-valley) 조립형 중·대형(L) 6종 건축 키트 v1",
+  "summary": "갬브럴 외양간·원통 사일로·통나무 베란다·왕립 유리온실·추수 장터·풍차 양조장·승마 마구간 6종 다중 시공 랜드마크",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/building-gen/palettes/farm-valley.json",
+  "partsDir": "parts",
+  "assembledDir": "assembled",
+  "tags": [
+    "farm-valley",
+    "pastoral",
+    "barn",
+    "modular",
+    "3/4",
+    "building-gen"
+  ],
+  "parts": [
+    {
+      "id": "fm_roof_gambrel_l",
+      "name": "fm_roof_gambrel_l",
+      "file": "fm_roof_gambrel_l.png",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 24
+    },
+    {
+      "id": "fm_roof_gambrel_r",
+      "name": "fm_roof_gambrel_r",
+      "file": "fm_roof_gambrel_r.png",
+      "role": "roof_right",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 24
+    },
+    {
+      "id": "fm_roof_gambrel_mA",
+      "name": "fm_roof_gambrel_mA",
+      "file": "fm_roof_gambrel_mA.png",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3
+    },
+    {
+      "id": "fm_roof_gambrel_mB",
+      "name": "fm_roof_gambrel_mB",
+      "file": "fm_roof_gambrel_mB.png",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3
+    },
+    {
+      "id": "fm_gable_valley_4w",
+      "name": "fm_gable_valley_4w",
+      "file": "fm_gable_valley_4w.png",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 2
+    },
+    {
+      "id": "fm_gable_slope_4w",
+      "name": "fm_gable_slope_4w",
+      "file": "fm_gable_slope_4w.png",
+      "role": "gable_slope",
+      "w": 4,
+      "h": 1
+    },
+    {
+      "id": "fm_gable_hayloft_4w",
+      "name": "fm_gable_hayloft_4w",
+      "file": "fm_gable_hayloft_4w.png",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2
+    },
+    {
+      "id": "fm_glass_roof_l",
+      "name": "fm_glass_roof_l",
+      "file": "fm_glass_roof_l.png",
+      "role": "roof_left",
+      "w": 2,
+      "h": 2,
+      "projection": "hip_34",
+      "minSideEavePx": 20
+    },
+    {
+      "id": "fm_glass_roof_r",
+      "name": "fm_glass_roof_r",
+      "file": "fm_glass_roof_r.png",
+      "role": "roof_right",
+      "w": 2,
+      "h": 2,
+      "projection": "hip_34",
+      "minSideEavePx": 20
+    },
+    {
+      "id": "fm_glass_roof_m",
+      "name": "fm_glass_roof_m",
+      "file": "fm_glass_roof_m.png",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "fm_cloister_glass_bay",
+      "name": "fm_cloister_glass_bay",
+      "file": "fm_cloister_glass_bay.png",
+      "role": "piloti_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "fm_wall_barn_l",
+      "name": "fm_wall_barn_l",
+      "file": "fm_wall_barn_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "fm_wall_barn_mA",
+      "name": "fm_wall_barn_mA",
+      "file": "fm_wall_barn_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "fm_wall_barn_mB",
+      "name": "fm_wall_barn_mB",
+      "file": "fm_wall_barn_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "fm_wall_barn_r",
+      "name": "fm_wall_barn_r",
+      "file": "fm_wall_barn_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "fm_wall_log_mA",
+      "name": "fm_wall_log_mA",
+      "file": "fm_wall_log_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "fm_wall_log_post",
+      "name": "fm_wall_log_post",
+      "file": "fm_wall_log_post.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "fm_plinth_cobble_m",
+      "name": "fm_plinth_cobble_m",
+      "file": "fm_plinth_cobble_m.png",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "grounded": true
+    },
+    {
+      "id": "fm_arcade_stable_4w",
+      "name": "fm_arcade_stable_4w",
+      "file": "fm_arcade_stable_4w.png",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "fm_silo_dome_top",
+      "name": "fm_silo_dome_top",
+      "file": "fm_silo_dome_top.png",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "radial_34"
+    },
+    {
+      "id": "fm_silo_stone_base",
+      "name": "fm_silo_stone_base",
+      "file": "fm_silo_stone_base.png",
+      "role": "tower_base",
+      "w": 4,
+      "h": 3,
+      "projection": "radial_34",
+      "minEllipseSagPx": 10,
+      "grounded": true
+    },
+    {
+      "id": "fm_windmill_sails_top",
+      "name": "fm_windmill_sails_top",
+      "file": "fm_windmill_sails_top.png",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 12
+    },
+    {
+      "id": "fm_chimney_brick",
+      "name": "fm_chimney_brick",
+      "file": "fm_chimney_brick.png",
+      "role": "chimney_topdown",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "fm_portal_barn_4w",
+      "name": "fm_portal_barn_4w",
+      "file": "fm_portal_barn_4w.png",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "fm_portal_ranch_4w",
+      "name": "fm_portal_ranch_4w",
+      "file": "fm_portal_ranch_4w.png",
+      "role": "portal",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "fm_porch_deck_m",
+      "name": "fm_porch_deck_m",
+      "file": "fm_porch_deck_m.png",
+      "role": "porch_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "fm_porch_col",
+      "name": "fm_porch_col",
+      "file": "fm_porch_col.png",
+      "role": "porch_column",
+      "w": 1,
+      "h": 3,
+      "minShaftPx": 46
+    },
+    {
+      "id": "fm_porch_stair_4w",
+      "name": "fm_porch_stair_4w",
+      "file": "fm_porch_stair_4w.png",
+      "role": "terrace_stair",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "fm_arcade_market_4w",
+      "name": "fm_arcade_market_4w",
+      "file": "fm_arcade_market_4w.png",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "fm_terrace_winery_2w",
+      "name": "fm_terrace_winery_2w",
+      "file": "fm_terrace_winery_2w.png",
+      "role": "wall_fence",
+      "w": 2,
+      "h": 2,
+      "grounded": true
+    }
+  ],
+  "compounds": [
+    {
+      "id": "fm-bgen-gambrel-barn-silo",
+      "name": "붉은 갬브럴 대외양간·원통 곡물 사일로",
+      "topology": "asymmetric_tower_l",
+      "tier": "large",
+      "w": 13,
+      "h": 10,
+      "door": {
+        "dx": 3,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "붉은 외양간",
+        "en": "RED BARN",
+        "ja": "赤の大納屋",
+        "zh": "红谷仓"
+      },
+      "description": "붉은 2단 갬브럴 삼나무 지붕과 건초 다락 도르래 박공, 우측 전진 배치된 3/4 원통형 함석·석조 곡물 사일로가 결합된 대목장 외양간.",
+      "tags": [
+        "farm",
+        "barn",
+        "silo",
+        "gambrel",
+        "pastoral"
+      ],
+      "passableCells": [
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "stamps": [
+        {
+          "part": "fm_chimney_brick",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "fm_roof_gambrel_l",
+          "mids": [
+            "fm_roof_gambrel_mA",
+            "fm_roof_gambrel_mB"
+          ],
+          "right": "fm_roof_gambrel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 10,
+          "left": "fm_wall_barn_l",
+          "mids": [
+            "fm_wall_barn_mB",
+            "fm_wall_barn_mA"
+          ],
+          "right": "fm_wall_barn_mB"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 10,
+          "left": "fm_wall_barn_l",
+          "mids": [
+            "fm_wall_barn_mA",
+            "fm_wall_barn_mB"
+          ],
+          "right": "fm_wall_barn_mA"
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 8,
+          "w": 10,
+          "left": "fm_plinth_cobble_m",
+          "mids": [
+            "fm_plinth_cobble_m"
+          ],
+          "right": "fm_plinth_cobble_m"
+        },
+        {
+          "macro": "gable_wing",
+          "x": 2,
+          "y": 1,
+          "valley": "fm_gable_valley_4w",
+          "slope": "fm_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "fm_gable_hayloft_4w"
+        },
+        {
+          "part": "fm_portal_barn_4w",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "fm_silo_stone_base",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "fm_silo_stone_base",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "fm_silo_dome_top",
+          "x": 9,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "id": "fm-bgen-homestead-veranda-manor",
+      "name": "목장주 통나무 베란다 본채",
+      "topology": "canopy_annex",
+      "tier": "large",
+      "w": 12,
+      "h": 9,
+      "door": {
+        "dx": 3,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 4,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "목장 본채",
+        "en": "HOMESTEAD",
+        "ja": "牧場母屋",
+        "zh": "牧场本馆"
+      },
+      "description": "통나무 안장맞춤 본채 앞에 깊은 애쉬오크 데크 베란다와 끊김 없는 통기둥, 오버바이트 나무 계단, 벽돌 굴뚝을 갖춘 목장주 저택.",
+      "tags": [
+        "farm",
+        "homestead",
+        "veranda",
+        "lodge",
+        "porch"
+      ],
+      "passableCells": [
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ]
+      ],
+      "stamps": [
+        {
+          "part": "fm_chimney_brick",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "fm_roof_gambrel_l",
+          "mids": [
+            "fm_roof_gambrel_mA",
+            "fm_roof_gambrel_mB"
+          ],
+          "right": "fm_roof_gambrel_r"
+        },
+        {
+          "part": "fm_wall_log_post",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "fm_wall_log_mA",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "fm_portal_ranch_4w",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "fm_wall_log_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "fm_wall_log_post",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "macro": "porch_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "fm_porch_deck_m",
+          "mids": [
+            "fm_porch_deck_m"
+          ],
+          "right": "fm_porch_deck_m",
+          "stairPart": "fm_porch_stair_4w",
+          "stairDx": 2,
+          "stairDy": 1
+        },
+        {
+          "part": "fm_porch_col",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "fm_porch_col",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "fm_porch_col",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "fm_porch_col",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "fm_wall_log_post",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "fm_wall_log_mA",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "fm_wall_log_mA",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "fm_wall_log_post",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "fm_wall_log_post",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "fm_wall_log_mA",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "fm_wall_log_mA",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "fm_wall_log_post",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "macro": "band_span",
+          "x": 8,
+          "y": 8,
+          "w": 4,
+          "left": "fm_plinth_cobble_m",
+          "mids": [
+            "fm_plinth_cobble_m"
+          ],
+          "right": "fm_plinth_cobble_m"
+        },
+        {
+          "macro": "gable_wing",
+          "x": 8,
+          "y": 1,
+          "valley": "fm_gable_valley_4w",
+          "slope": "fm_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "fm_gable_hayloft_4w"
+        }
+      ]
+    },
+    {
+      "id": "fm-bgen-glass-conservatory-cloister",
+      "name": "왕립 유리 화훼 대온실 중정원",
+      "topology": "cloister_quad",
+      "tier": "large",
+      "w": 12,
+      "h": 10,
+      "door": {
+        "dx": 5,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "유리 대온실",
+        "en": "CONSERVATORY",
+        "ja": "大温室",
+        "zh": "玻璃温室"
+      },
+      "description": "백색 연철 골조와 하늘빛 유리 지붕이 ㅁ자로 사방을 감싸고 중앙 야외 화훼 정원을 품은 왕립 식물 대온실.",
+      "tags": [
+        "farm",
+        "conservatory",
+        "greenhouse",
+        "cloister",
+        "garden"
+      ],
+      "passableCells": [
+        [
+          4,
+          4
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 2,
+          "y": 0,
+          "w": 8,
+          "left": "fm_glass_roof_l",
+          "mids": [
+            "fm_glass_roof_m"
+          ],
+          "right": "fm_glass_roof_r"
+        },
+        {
+          "part": "fm_cloister_glass_bay",
+          "x": 4,
+          "y": 2
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 4,
+          "left": "fm_glass_roof_l",
+          "mids": [],
+          "right": "fm_glass_roof_r"
+        },
+        {
+          "part": "fm_cloister_glass_bay",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "fm_cloister_glass_bay",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 1,
+          "w": 4,
+          "left": "fm_glass_roof_l",
+          "mids": [],
+          "right": "fm_glass_roof_r"
+        },
+        {
+          "part": "fm_cloister_glass_bay",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "fm_cloister_glass_bay",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "fm_glass_roof_l",
+          "mids": [
+            "fm_glass_roof_m"
+          ],
+          "right": "fm_glass_roof_r"
+        },
+        {
+          "part": "fm_cloister_glass_bay",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "fm_cloister_glass_bay",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "fm_cloister_glass_bay",
+          "x": 8,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "fm-bgen-harvest-market-arcade",
+      "name": "추수 직거래 파머스 마켓 회랑",
+      "topology": "arcade_hall",
+      "tier": "large",
+      "w": 12,
+      "h": 9,
+      "door": {
+        "dx": 5,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "추수 직거래장",
+        "en": "FARM MARKET",
+        "ja": "収穫市場",
+        "zh": "丰收市集"
+      },
+      "description": "1층 개방형 차양 아케이드 아래 사과·호박·꿀 농산물 진열대가 늘어서고 2층에 곡물 조합 회당이 자리한 추수 장터 회랑.",
+      "tags": [
+        "farm",
+        "market",
+        "arcade",
+        "harvest",
+        "shop"
+      ],
+      "passableCells": [
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          8
+        ]
+      ],
+      "stamps": [
+        {
+          "part": "fm_chimney_brick",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "fm_roof_gambrel_l",
+          "mids": [
+            "fm_roof_gambrel_mA",
+            "fm_roof_gambrel_mB"
+          ],
+          "right": "fm_roof_gambrel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "fm_wall_log_post",
+          "mids": [
+            "fm_wall_log_mA",
+            "fm_wall_barn_mA"
+          ],
+          "right": "fm_wall_log_post"
+        },
+        {
+          "macro": "gable_wing",
+          "x": 4,
+          "y": 1,
+          "valley": "fm_gable_valley_4w",
+          "slope": "fm_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "fm_gable_hayloft_4w"
+        },
+        {
+          "part": "fm_arcade_market_4w",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "fm_arcade_market_4w",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "fm_portal_barn_4w",
+          "x": 4,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "fm-bgen-windmill-winery-terrace",
+      "name": "언덕 풍차 와이너리 양조장",
+      "topology": "terrace_acropolis",
+      "tier": "large",
+      "w": 13,
+      "h": 10,
+      "door": {
+        "dx": 4,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "풍차 양조장",
+        "en": "WINERY MILL",
+        "ja": "風車醸造所",
+        "zh": "风车酒庄"
+      },
+      "description": "포도덩굴과 오크통이 놓인 돌담 옹벽 축대 위에 자리 잡은 발효 본관과 4익 목제 날개 풍차 탑동 복합 양조장.",
+      "tags": [
+        "farm",
+        "windmill",
+        "winery",
+        "terrace",
+        "vineyard"
+      ],
+      "passableCells": [
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          12,
+          9
+        ]
+      ],
+      "stamps": [
+        {
+          "part": "fm_chimney_brick",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 2,
+          "w": 8,
+          "left": "fm_roof_gambrel_l",
+          "mids": [
+            "fm_roof_gambrel_mA",
+            "fm_roof_gambrel_mB"
+          ],
+          "right": "fm_roof_gambrel_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 5,
+          "w": 8,
+          "left": "fm_wall_log_post",
+          "mids": [
+            "fm_wall_log_mA",
+            "fm_wall_barn_mA"
+          ],
+          "right": "fm_wall_log_mA"
+        },
+        {
+          "macro": "band_span",
+          "x": 1,
+          "y": 7,
+          "w": 8,
+          "left": "fm_plinth_cobble_m",
+          "mids": [
+            "fm_plinth_cobble_m"
+          ],
+          "right": "fm_plinth_cobble_m"
+        },
+        {
+          "part": "fm_portal_ranch_4w",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "fm_silo_stone_base",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "fm_silo_stone_base",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "fm_windmill_sails_top",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "part": "fm_terrace_winery_2w",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "fm_terrace_winery_2w",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "fm_terrace_winery_2w",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "fm_porch_stair_4w",
+          "x": 3,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "fm-bgen-equestrian-stable-courtyard",
+      "name": "승마 목장 마구간 중정",
+      "topology": "courtyard_u",
+      "tier": "large",
+      "w": 13,
+      "h": 9,
+      "door": {
+        "dx": 5,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "승마 마구간",
+        "en": "STABLES",
+        "ja": "乗馬厩舎",
+        "zh": "骑术马厩"
+      },
+      "description": "좌우로 돌출된 ㄷ자 붉은 마방 익랑이 모래 패독 중정을 감싸고 정면에 통나무 지붕 아치 대문을 세운 승마 목장 마구간.",
+      "tags": [
+        "farm",
+        "stable",
+        "horse",
+        "courtyard",
+        "ranch"
+      ],
+      "passableCells": [
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          8,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          4,
+          8
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 3,
+          "y": 0,
+          "w": 7,
+          "left": "fm_roof_gambrel_l",
+          "mids": [
+            "fm_roof_gambrel_mA",
+            "fm_roof_gambrel_mB"
+          ],
+          "right": "fm_roof_gambrel_r"
+        },
+        {
+          "part": "fm_wall_barn_l",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "fm_arcade_stable_4w",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "fm_wall_barn_r",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "macro": "gable_wing",
+          "x": 0,
+          "y": 1,
+          "valley": "fm_gable_valley_4w",
+          "slope": "fm_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "fm_gable_hayloft_4w"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "fm_wall_barn_l",
+          "mids": [
+            "fm_wall_barn_mA",
+            "fm_wall_barn_mB"
+          ],
+          "right": "fm_wall_barn_r"
+        },
+        {
+          "part": "fm_arcade_stable_4w",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "macro": "gable_wing",
+          "x": 9,
+          "y": 1,
+          "valley": "fm_gable_valley_4w",
+          "slope": "fm_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "fm_gable_hayloft_4w"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 4,
+          "left": "fm_wall_barn_l",
+          "mids": [
+            "fm_wall_barn_mB",
+            "fm_wall_barn_mA"
+          ],
+          "right": "fm_wall_barn_r"
+        },
+        {
+          "part": "fm_arcade_stable_4w",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "fm_portal_ranch_4w",
+          "x": 5,
+          "y": 7
+        }
+      ]
+    }
+  ]
+}

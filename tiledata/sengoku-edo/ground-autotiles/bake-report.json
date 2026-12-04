@@ -1,0 +1,16 @@
+{
+  "id": "sengoku_edo",
+  "count_before": 3462,
+  "count_after": 3462,
+  "added_cells": 0,
+  "sheet": [
+    768,
+    1168
+  ],
+  "autotiles": [
+    "se-at-dirt-on-grass",
+    "se-at-stone-on-grass",
+    "se-at-water-on-grass"
+  ],
+  "total_autotiles": 3
+}

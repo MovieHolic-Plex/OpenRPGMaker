@@ -14,7 +14,7 @@ import {
 } from "@/project/postFx";
 import type { Command, EventPage, GameEvent, LightingBlend, LightingState, LightSource, LightSourceAnchor, Rect, WeatherKind } from "@/project/types";
 import { requireMap } from "./mapHelpers";
-import { ToolError, type JsonSchema, type ToolDefinition, type ToolExecResult } from "./types";
+import { activeToolLockRegion, ToolError, type JsonSchema, type ToolDefinition, type ToolExecResult } from "./types";
 import { LIGHT_SOURCE_SCHEMA, RECT_SCHEMA } from "./schemaShapes";
 
 const PASSIVE: EventPage["movement"] = { type: "fixed", speed: 3, frequency: 3 };
@@ -91,9 +91,11 @@ const setLightingVolume: ToolDefinition = {
       sources: sourceArgs(split.always),
       ...lightingLookArgs(args),
     });
+    const lock = activeToolLockRegion(draft);
+    const lockPos = lock && lock.mapId === map.id ? { x: lock.x, y: lock.y } : { x: 0, y: 0 };
     if (applyMode === "map") {
       map.defaultLighting = lighting;
-      const conditionalEventIds = upsertConditionalLightEvents(map, split.bySwitch);
+      const conditionalEventIds = upsertConditionalLightEvents(map, split.bySwitch, lockPos);
       const conditionalCount = [...split.bySwitch.values()].reduce((n, list) => n + list.length, 0);
       return {
         summary: `${map.name} 기본 조명 설정 — ambient ${lighting.ambient.toFixed(2)}, 광원 ${lighting.sources.length}개` +
@@ -102,14 +104,22 @@ const setLightingVolume: ToolDefinition = {
       };
     }
 
-    const area = rectArg(args.area, "area");
+    let area = rectArg(args.area, "area");
+    if (lock && lock.mapId === map.id) {
+      const x0 = Math.max(area.x, lock.x), y0 = Math.max(area.y, lock.y);
+      const x1 = Math.min(area.x + area.w, lock.x + lock.width), y1 = Math.min(area.y + area.h, lock.y + lock.height);
+      if (x1 <= x0 || y1 <= y0) throw new ToolError(`area 가 선택 잠금 영역 (${lock.x},${lock.y}) ${lock.width}×${lock.height} 밖입니다.`, { code: "out-of-lock-region", mapId: map.id });
+      area = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+    }
     assertAreaInMap(map, area);
     const eventIds: string[] = [];
     const skipped: Array<{ x: number; y: number }> = [];
     let skippedCount = 0;
     const commands = lightingCommands(lighting.ambient, lighting.color, lighting.sources);
+    const perimeterOnly = area.w * area.h > 16;
     for (let y = area.y; y < area.y + area.h; y += 1) {
       for (let x = area.x; x < area.x + area.w; x += 1) {
+        if (perimeterOnly && x > area.x && x < area.x + area.w - 1 && y > area.y && y < area.y + area.h - 1) continue;
         if (!isPassable(draft, map, x, y)) {
           skippedCount += 1;
           if (skipped.length < 5) skipped.push({ x, y });
@@ -121,9 +131,9 @@ const setLightingVolume: ToolDefinition = {
       }
     }
     return {
-      summary: `${map.name} 영역 조명 트리거 ${eventIds.length}개 생성 — ambient ${lighting.ambient.toFixed(2)}, 광원 ${lighting.sources.length}개`,
+      summary: `${map.name} 영역 조명 트리거 ${eventIds.length}개 생성${perimeterOnly ? "(경계선 최적화)" : ""} — ambient ${lighting.ambient.toFixed(2)}, 광원 ${lighting.sources.length}개`,
       ...(skippedCount > 0 ? { warnings: [impassableCellsWarning(skippedCount, skipped)] } : {}),
-      data: { mapId: map.id, applyMode, area, eventIds, lightCount: lighting.sources.length },
+      data: { mapId: map.id, applyMode, area, eventIds, lightCount: lighting.sources.length, perimeterOnly },
     };
   },
 };
@@ -244,14 +254,23 @@ const setSceneMood: ToolDefinition = {
         else map.postFx = nextFx;
       }
       const casters = (map.structurePlacements?.length ?? 0) + (map.doodadGroups?.length ?? 0);
-      const moodEventId = effectiveWeather ? upsertSceneMoodAutoEvent(map, [effectiveWeather]) : undefined;
+      const lock = activeToolLockRegion(draft);
+      const lockPos = lock && lock.mapId === map.id ? { x: lock.x, y: lock.y } : { x: 0, y: 0 };
+      const moodEventId = effectiveWeather ? upsertSceneMoodAutoEvent(map, [effectiveWeather], lockPos) : undefined;
       return {
         summary: `${map.name} 분위기 설정${comboId ? ` [콤보: ${CINEMATIC_COMBO_PRESETS[comboId].label}]` : ""} — ${effectiveWeather ? `날씨 ${effectiveWeather.weather}` : "날씨 유지"}, ${lighting || map.defaultLighting ? `ambient ${(lighting ?? map.defaultLighting)!.ambient.toFixed(2)}` : "조명 유지"}${map.sunlight && (sun || comboId) ? `, 태양 그림자 방향 ${map.sunlight.azimuth}°·고도 ${map.sunlight.altitude}°${casters ? "" : " (이 맵엔 그림자를 던질 집·나무 기록이 없다 — 마을·숲 도구로 지은 맵에서 보인다)"}` : ""}${postFxArg || comboId ? `, 후처리 ${map.postFx ? POST_FX_PRESETS[map.postFx.preset].label : "없음(원본)"}` : ""}`,
         data: { mapId: map.id, applyMode, combo: comboId, weatherKind: effectiveWeather?.weather, lightCount: (lighting ?? map.defaultLighting)?.sources.length ?? 0, postFxPreset: map.postFx?.preset ?? "none", eventIds: moodEventId ? [moodEventId] : [] },
       };
     }
 
-    const area = sceneMoodAreaArg(args.lighting);
+    let area = sceneMoodAreaArg(args.lighting);
+    const lock = activeToolLockRegion(draft);
+    if (lock && lock.mapId === map.id) {
+      const x0 = Math.max(area.x, lock.x), y0 = Math.max(area.y, lock.y);
+      const x1 = Math.min(area.x + area.w, lock.x + lock.width), y1 = Math.min(area.y + area.h, lock.y + lock.height);
+      if (x1 <= x0 || y1 <= y0) throw new ToolError(`lighting.area 가 선택 잠금 영역 (${lock.x},${lock.y}) ${lock.width}×${lock.height} 밖입니다.`, { code: "out-of-lock-region", mapId: map.id });
+      area = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+    }
     assertAreaInMap(map, area);
     const commands = [
       ...(weather ? [weather] : []),
@@ -260,8 +279,10 @@ const setSceneMood: ToolDefinition = {
     const eventIds: string[] = [];
     const skipped: Array<{ x: number; y: number }> = [];
     let skippedCount = 0;
+    const perimeterOnly = area.w * area.h > 16;
     for (let y = area.y; y < area.y + area.h; y += 1) {
       for (let x = area.x; x < area.x + area.w; x += 1) {
+        if (perimeterOnly && x > area.x && x < area.x + area.w - 1 && y > area.y && y < area.y + area.h - 1) continue;
         if (!isPassable(draft, map, x, y)) {
           skippedCount += 1;
           if (skipped.length < 5) skipped.push({ x, y });
@@ -273,9 +294,9 @@ const setSceneMood: ToolDefinition = {
       }
     }
     return {
-      summary: `${map.name} 분위기 트리거 ${eventIds.length}개 생성 — ${weather ? `날씨 ${weather.weather}` : "날씨 유지"}, ${lighting ? `ambient ${lighting.ambient.toFixed(2)}` : "조명 유지"}`,
+      summary: `${map.name} 분위기 트리거 ${eventIds.length}개 생성${perimeterOnly ? "(경계선 최적화)" : ""} — ${weather ? `날씨 ${weather.weather}` : "날씨 유지"}, ${lighting ? `ambient ${lighting.ambient.toFixed(2)}` : "조명 유지"}`,
       ...(skippedCount > 0 ? { warnings: [impassableCellsWarning(skippedCount, skipped)] } : {}),
-      data: { mapId: map.id, applyMode, area, weatherKind: weather?.weather, lightCount: lighting?.sources.length ?? 0, eventIds },
+      data: { mapId: map.id, applyMode, area, weatherKind: weather?.weather, lightCount: lighting?.sources.length ?? 0, eventIds, perimeterOnly },
     };
   },
 };
@@ -312,13 +333,13 @@ function splitConditionalSources(
  * 스위치 조건 광원 — 맵 조명은 맵에 들 때마다 기본값으로 돌아가므로, 그 스위치가 켜진 동안 도는 투명 병렬 이벤트가
  * 들 때마다 광원을 다시 붙인다(한 번 붙이고 오래 기다려 같은 빛을 거듭 붙이지 않는다). 같은 맵·스위치로 다시 부르면 덮어쓴다.
  */
-function upsertConditionalLightEvents(map: GameMapLike, bySwitch: ReadonlyMap<string, readonly LightSource[]>): string[] {
+function upsertConditionalLightEvents(map: GameMapLike, bySwitch: ReadonlyMap<string, readonly LightSource[]>, pos: { readonly x: number; readonly y: number } = { x: 0, y: 0 }): string[] {
   const ids: string[] = [];
   for (const [switchId, sources] of bySwitch) {
     const id = `ev_light_when_${sanitizeId(switchId)}`;
     const base = { graphic: { transparent: true }, priority: "below" as const, overlapForbidden: false, animationType: "fixedGraphic" as const, movement: PASSIVE };
     const event: GameEvent = {
-      id, name: `조건 광원 · ${switchId}`, x: 0, y: 0, trigger: { kind: "parallel" }, commands: [],
+      id, name: `조건 광원 · ${switchId}`, x: pos.x, y: pos.y, trigger: { kind: "parallel" }, commands: [],
       pages: [
         { ...base, id: `${id}_off`, name: "꺼짐", conditions: [], trigger: { kind: "action" }, commands: [] },
         {
@@ -370,9 +391,9 @@ function sceneMoodTriggerEvent(id: string, x: number, y: number, commands: reado
   };
 }
 
-function upsertSceneMoodAutoEvent(map: GameMapLike, commands: readonly Command[]): string {
+function upsertSceneMoodAutoEvent(map: GameMapLike, commands: readonly Command[], pos: { readonly x: number; readonly y: number } = { x: 0, y: 0 }): string {
   const id = `ev_scene_mood_${sanitizeId(map.id)}`;
-  const event = sceneMoodAutoEvent(id, commands);
+  const event = sceneMoodAutoEvent(id, commands, pos);
   const index = map.events.findIndex((entry) => entry.id === id);
   if (index >= 0) map.events[index] = event;
   else map.events.push(event);
@@ -386,11 +407,11 @@ type GameMapLike = {
   events: GameEvent[];
 };
 
-function sceneMoodAutoEvent(id: string, commands: readonly Command[]): GameEvent {
+function sceneMoodAutoEvent(id: string, commands: readonly Command[], pos: { readonly x: number; readonly y: number } = { x: 0, y: 0 }): GameEvent {
   return {
     id,
-    x: 0,
-    y: 0,
+    x: pos.x,
+    y: pos.y,
     trigger: { kind: "auto" },
     commands: [],
     pages: [

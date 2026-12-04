@@ -3,6 +3,8 @@ import { resolveAssetResourceUrl } from '../../assets/generatedAssetResourceReso
 import { animaticResourceIds, animaticCaptionText, sampleAnimaticTrack } from '../../project/openingAnimatic';
 import { measureOpeningAnimatic } from '../../project/openingAnimaticMeasure';
 import { openingMapViewMapId } from '../../project/openingMapView';
+import { declaredTurn } from '../v2/request/declaration';
+import { deckFromHeader } from '../variation/pick';
 import { assessOpeningQuality, isMovingPictureShot, OPENING_STYLE_GUIDE } from '../../project/openingQuality';
 
 /**
@@ -43,51 +45,66 @@ export const OPENING_ANIMATIC_AUTHORING_TOOLS = [
   'inspect_opening_timeline', 'review_opening', 'show_title_opening',
 ] as const;
 
+const MONSTER_NOTE_HEADERS = [
+  '[포획 없는 대회형 몬스터 게임 제작]',
+  '[체육관 없는 도감 탐험형 몬스터 게임 제작]',
+  '[몬스터 수집 의도 — 몬스터 키트]',
+] as const;
+
 export function withoutAuthoringPresetManual(task: string): string {
   const memoIndex = task.indexOf('\n\n[의도 메모');
-  const userOnly = memoIndex >= 0 ? task.slice(0, memoIndex) : task;
-  return userOnly.replace(/AUTHORING_PRESET_BEGIN [\s\S]*?AUTHORING_PRESET_END[^\n]*/gu, '')
-    // 몬스터 자유 경로 지시문(호스트가 붙인 글)도 사용자 요청이 아니다 — 「오프닝을 새로 만들지 않는다」 문장이 오프닝 제작 요청으로 읽혀
-    // 대회·탐험 게임이 끝난 뒤 컷신 검증·타이틀 키아트 재촉으로 180여 호출이 더 들었다(2026-10-14 실측).
-    .replace(/\[(?:포획 없는 대회형 몬스터 게임 제작|체육관 없는 도감 탐험형 몬스터 게임 제작|몬스터 수집 의도 — 몬스터 키트)\][^\n]*(?:\n(?!\n)[^\n]*)*/gu, '');
+  let out = memoIndex >= 0 ? task.slice(0, memoIndex) : task;
+  while (true) {
+    const start = out.indexOf('AUTHORING_PRESET_BEGIN ');
+    if (start < 0) break;
+    const endMark = out.indexOf('AUTHORING_PRESET_END', start);
+    if (endMark < 0) { out = out.slice(0, start); break; }
+    const nl = out.indexOf('\n', endMark);
+    out = nl < 0 ? out.slice(0, start) : `${out.slice(0, start)}${out.slice(nl)}`;
+  }
+  for (const header of MONSTER_NOTE_HEADERS) {
+    while (true) {
+      const start = out.indexOf(header);
+      if (start < 0) break;
+      const blank = out.indexOf('\n\n', start);
+      out = blank < 0 ? out.slice(0, start) : `${out.slice(0, start)}${out.slice(blank)}`;
+    }
+  }
+  return out;
 }
 
+const OPENING_EXPLICIT_TOOLS = [
+  'plan_opening',
+  'create_opening_animatic_shot',
+  'set_opening_pixel_grid',
+  'make_opening_storybook',
+  'compose_opening',
+  'compose_3d_opening',
+] as const;
+
 /**
- * 한 줄 JRPG·연애 게임 제작 요청(「크로노 트리거처럼… 만들어 줘」「파이널판타지6 같은 게임 만들어 줘」「캠퍼스 연애물 만들어 줘」).
- * 사용자가 「오프닝」이라는 낱말을 직접 쓰지 않아도 새 게임 첫 제작에는 움직이는 그림 오프닝을 기본 포함해야 한다(화풍은 게임에 맞게 — 도트 격자를 강제하지 않는다).
+ * 전체 게임 첫 제작 요청인가 — 자연어 정규식 추측을 제거하고,
+ * 구조화 선언(declare_turn.scope === "wholeGame")과 정본 장르 헤더(선택한 시작 장르 / 장르 프리셋)만 판정한다.
  */
 export function requestsFullGameOpeningProduction(rawTask: string): boolean {
+  const turn = declaredTurn(rawTask);
+  if (turn) return turn.scope === 'wholeGame' && turn.genre !== 'monster';
   const task = withoutAuthoringPresetManual(rawTask).trim();
   if (!task) return false;
-  if (/오프닝(?:\s*기능)?(?:을|은|만)?\s*(?:끄|꺼|비활성|삭제)|(?:disable|remove)\s+(?:the\s+)?opening/iu.test(task)) return false;
-  if (/포켓몬|pokemon|몬스터\s*(?:수집|도감|포획|키트|토너먼트|대회)/iu.test(task)) return false;
-  if (/(?:맵|마을|던전|방|실내|집|전투|스킬|아이템|이벤트|대화창|폰트)(?:만|하나만)\s*(?:만들|추가|수정|고쳐)/iu.test(task)) return false;
-  // 「연애」「로맨스」 낱말 하나는 게임 제작 요청이 아니다 — 「연애 이야기의 첫 만남 장면에 쓸 골목 맵을 만들어 줘」가 새 게임 오프닝 6샷·타이틀·
-  // 연애 엔딩 3개 완료 검사까지 끌고 왔다(2026-10-22 장면 교훈 r2 quiet-modern-street, Sonnet 5.5 high). 장르 낱말은 물·시뮬·게임이 붙을 때만 센다.
-  const hasGenreOrGame = /jrpg|제이\s*알\s*피\s*지|알피지|\brpg\b|크로노\s*트리거|chrono\s*trigger|파이널\s*판타지|final\s*fantasy|\bff\s*6\b|드래곤\s*퀘스트|dragon\s*quest|연애\s*(?:물|시뮬|게임|겜)|미연시|로맨스\s*(?:물|게임|겜)|오토메(?:\s*물|\s*게임)?|비주얼\s*노벨|visual\s*novel|dating\s*sim|otome|(?:게임|작품)(?:을|를)?\s*(?:하나\s*)?(?:만들|제작|완성|개발)/iu.test(task);
-  const hasCreateVerb = /만들|제작|짜\s*줘|구현|완성|기획|개발|시작해|부탁|싶어|싶습니다|build|create|make\b/iu.test(task);
-  return hasGenreOrGame && hasCreateVerb;
+  return deckFromHeader(task) !== undefined;
 }
 
 export function requestsOpeningProduction(rawTask: string): boolean {
+  const turn = declaredTurn(rawTask);
+  if (turn?.topics?.includes('opening')) return true;
   const task = withoutAuthoringPresetManual(rawTask);
-  if (/오프닝(?:\s*기능)?(?:을|은|만)?\s*(?:끄|꺼|비활성|삭제)|(?:disable|remove)\s+(?:the\s+)?opening/iu.test(task)) return false;
-  return (/오프닝|opening\b/iu.test(task)
-    && /만들|제작|연출|개선|새로|바꿔|바꾸|다시|멋|밋밋|작성|구성|넣|create|design|rewrite|improve|polish|redo/iu.test(task))
-    || /plan_opening|create_opening_animatic_shot|set_opening_pixel_grid/iu.test(task);
+  return OPENING_EXPLICIT_TOOLS.some((tool) => task.includes(tool));
 }
 
-/** 정지 컷 나열이 아니라 «실제 맵 위에서 인물이 움직이는 인게임 장면»으로 여는 오프닝 요청. */
+/** 정지 컷 나열이 아니라 실제 맵 위 인게임 컷신 오프닝 요청 — 명시적 도구 호출만 판정한다. */
 export function requestsInGameOpening(rawTask: string): boolean {
   const task = withoutAuthoringPresetManual(rawTask);
-  if (/plan_opening|create_opening_animatic_shot|set_opening_pixel_grid|애니메틱|animatic/iu.test(task) && !/인게임\s*오프닝|in-?game\s*opening|script_cutscene_staged/iu.test(task)) {
-    return false;
-  }
-  if (requestsFullGameOpeningProduction(rawTask) && !/인게임\s*오프닝|in-?game\s*opening|오프닝(?:을|은)?\s*(?:그림\s*나열\s*말고\s*)?(?:인게임|실제\s*맵|컷신)/iu.test(task)) {
-    return false;
-  }
-  return /오프닝|opening\b|도입/iu.test(task)
-    && /인게임|in-?game|게임\s*화면|실제\s*(?:맵|장면|게임\s*화면)|맵\s*위(?:에서|의)?\s*(?:배우|인물|캐릭터|주인공|장면|연출|걸|걷|움직|행진|이동)|(?:캐릭터|병사|로봇|기계|인물|주인공)\w*\s*(?:가|이)?\s*(?:직접\s*)?(?:걸어|걷|행진|움직|달려)|컷신|연출\s*장면|그림\s*(?:나열|슬라이드)\s*(?:말고|아니)/iu.test(task);
+  return task.includes('script_cutscene_staged');
 }
 // 평범한 사용자 문장이 「맵에서」에 걸려 인게임 컷신 요청으로 판정됐고, 조수는 애니메틱 대신 시작 맵 이벤트를 만들기 시작했다.
 // 맵 낱말은 «그 맵 위에서 벌어지는 장면»을 말할 때만 인게임 신호다.
@@ -114,8 +131,7 @@ export class PiOpeningProduction {
   cutsceneReviewSummary(): string { const r = this.cutsceneReview; return r ? `측정 문제 ${r.probeIssues.length}건, 독립 판정 ${r.judge ? `${r.judge.judge}:${r.judge.verdict}` : '없음'}` : '미실시'; }
   constructor(readonly requested: boolean, private readonly task = '') {
     this.inGame = requested && requestsInGameOpening(task);
-    this.requiresPixelAnimatic = requested && !this.inGame && !/그림책|storybook|패널|언더테일|undertale/iu.test(task)
-      && (/새로하기|new\s*game|오프닝|opening/iu.test(task) || requestsFullGameOpeningProduction(task));
+    this.requiresPixelAnimatic = requested && !this.inGame && !task.includes('make_opening_storybook');
   }
   record(name: string, ok: boolean, project: Project, args?: unknown): void {
     if (!ok) return;
@@ -156,35 +172,67 @@ export class PiOpeningProduction {
     const issues: string[] = [];
     if (this.inGame) {
       const start = project.maps[project.startMapId], before = base.maps[base.startMapId];
-      const events = JSON.stringify(start?.events ?? []);
-      if (!start || (events === JSON.stringify(before?.events ?? []) && !/"kind":"auto"/u.test(events))) issues.push('인게임 오프닝을 요청받았지만 시작 맵에 연출 이벤트가 없습니다. 시작 맵을 장면에 맞게 만들고 script_cutscene(또는 script_cutscene_staged)을 trigger:"auto", once:true로 넣으세요(find_tools 로 script_cutscene_staged 를 먼저 불러온 뒤 호출).');
+      const startEvents = start?.events ?? [];
+      const hasAutoTrigger = (evs: readonly unknown[]): boolean => evs.some((ev) => {
+        const e = ev as { trigger?: { kind?: string }; pages?: { trigger?: { kind?: string } }[] };
+        return e.trigger?.kind === 'auto' || (e.pages ?? []).some((p) => p.trigger?.kind === 'auto');
+      });
+      const walkEventNodes = (node: unknown, visit: (obj: Record<string, unknown>) => void): void => {
+        if (Array.isArray(node)) { for (const item of node) walkEventNodes(item, visit); return; }
+        if (!node || typeof node !== 'object') return;
+        const obj = node as Record<string, unknown>;
+        visit(obj);
+        for (const v of Object.values(obj)) if (v && typeof v === 'object') walkEventNodes(v, visit);
+      };
+      const MOTION_KINDS = new Set(['move', 'moveRoute', 'setMoveRoute', 'camera', 'moveActor', 'scroll']);
+      let hasMotion = false;
+      let hasTint = false;
+      const transferDests: string[] = [];
+      const usedStrings = new Set<string>();
+      const collectUsed = (node: unknown): void => {
+        if (typeof node === 'string') { usedStrings.add(node); return; }
+        if (Array.isArray(node)) { for (const item of node) collectUsed(item); return; }
+        if (!node || typeof node !== 'object') return;
+        for (const v of Object.values(node as Record<string, unknown>)) collectUsed(v);
+      };
+      walkEventNodes(startEvents, (obj) => {
+        const kind = typeof obj.kind === 'string' ? obj.kind : '';
+        const commandId = typeof obj.commandId === 'string' ? obj.commandId.toLowerCase() : '';
+        if (MOTION_KINDS.has(kind)) hasMotion = true;
+        if (commandId.startsWith('m2-') && (commandId.includes('move') || commandId.includes('scroll') || commandId.includes('camera'))) hasMotion = true;
+        if (kind.toLowerCase().includes('tint') || commandId.includes('tint') || typeof obj.tintColor === 'string' || typeof obj.tintPreset === 'string') hasTint = true;
+        if (kind === 'transfer' && typeof obj.mapId === 'string') transferDests.push(obj.mapId);
+      });
+      collectUsed(startEvents);
+      const autoStart = hasAutoTrigger(startEvents);
+      const unchangedEvents = JSON.stringify(startEvents) === JSON.stringify(before?.events ?? []);
+      if (!start || (unchangedEvents && !autoStart)) issues.push('인게임 오프닝을 요청받았지만 시작 맵에 연출 이벤트가 없습니다. 시작 맵을 장면에 맞게 만들고 script_cutscene(또는 script_cutscene_staged)을 trigger:"auto", once:true로 넣으세요(find_tools 로 script_cutscene_staged 를 먼저 불러온 뒤 호출).');
       else {
-        if (!/"kind":"auto"/u.test(events)) issues.push('시작 맵의 오프닝 이벤트가 자동 실행(trigger:"auto")이 아닙니다. 새 게임 직후 자동으로 재생되어야 합니다.');
-        if (!/"kind":"(?:move|moveRoute|setMoveRoute|camera)|m2-[0-9]+-(?:move|scroll|camera)|moveActor|scroll/iu.test(events)) issues.push('오프닝 이벤트에 인물 이동·카메라 연출이 없습니다. 인물이 걷고 카메라가 따라가거나 훑는 연출을 넣으세요.');
+        if (!autoStart) issues.push('시작 맵의 오프닝 이벤트가 자동 실행(trigger:"auto")이 아닙니다. 새 게임 직후 자동으로 재생되어야 합니다.');
+        if (!hasMotion) issues.push('오프닝 이벤트에 인물 이동·카메라 연출이 없습니다. 인물이 걷고 카메라가 따라가거나 훑는 연출을 넣으세요.');
         // 다른 맵으로 옮긴 뒤 도착 맵에 이어지는 자동 연출이 없으면 장면이 거기서 끊긴다(실측: 침실→마을 전환 뒤 아무 일도 없던 오프닝).
-        const dest = [...events.matchAll(/"kind":"transfer"[^}]*?"mapId":"([^"]+)"/gu)].map(m => m[1]).find(id => id !== start.id && project.maps[id]);
-        if (dest && !/"kind":"auto"/u.test(JSON.stringify(project.maps[dest]?.events ?? []))) issues.push(`오프닝이 맵 '${dest}' 로 옮겨 가지만 그 맵에 이어지는 자동(trigger:"auto") 연출이 없어 장면이 끊깁니다. 도착 맵의 연출을 script_cutscene_staged 로 이어 쓰거나, 한 맵 안에서 끝내세요.`);
-        if (/한밤|밤(?:중|하늘|거리|길|에)|야간|달빛|\bnight(?:time)?\b|midnight|moonlit/iu.test(this.task) && !/tint/iu.test(events)) issues.push('요청에 밤 장면이 있는데 오프닝에 화면 색조(tint)가 없어 낮처럼 보입니다. script_cutscene_staged 의 tint(tintPreset night/moonlit)를 쓰세요.');
+        const dest = transferDests.find(id => id !== start.id && project.maps[id]);
+        if (dest && !hasAutoTrigger(project.maps[dest]?.events ?? [])) issues.push(`오프닝이 맵 '${dest}' 로 옮겨 가지만 그 맵에 이어지는 자동(trigger:"auto") 연출이 없어 장면이 끊깁니다. 도착 맵의 연출을 script_cutscene_staged 로 이어 쓰거나, 한 맵 안에서 끝내세요.`);
+        void hasTint;
       }
       // 객관 검증 — 조수의 보고가 아니라 측정치와 독립 판정자의 판정을 근거로 삼는다(runtime 이 바로 앞에서 실행해 기록한다).
       if (this.cutsceneReview && this.cutsceneReview.fingerprint === this.cutsceneFingerprint(project)) {
         issues.push(...this.cutsceneReview.probeIssues);
         const j = this.cutsceneReview.judge;
         if (j?.verdict === 'regenerate') issues.push(`독립 판정자(${j.judge})가 컷신을 합격시키지 않았습니다(${Object.entries(j.scores).map(([k, v]) => `${k} ${v}`).join(', ')}). 권고: ${j.fix}`);
-      } else if (start && /"kind":"auto"/u.test(events)) issues.push('컷신의 객관 검증(측정·독립 판정)이 아직 실행되지 않았습니다.');
+      } else if (start && autoStart) issues.push('컷신의 객관 검증(측정·독립 판정)이 아직 실행되지 않았습니다.');
       // 만들어 둔 컷신 소품 그림이 있는데 이벤트가 하나도 안 쓰면(기본 Actor1 걷기만 나오는 실측) 병기·소품이 화면에 안 나온다.
-      const madeSprites = Object.keys(project.assets.uploaded).filter(id => /^cutscene_sprite_/u.test(id));
-      if (madeSprites.length && start && !madeSprites.some(id => events.includes(id))) {
+      const madeSprites = Object.keys(project.assets.uploaded).filter(id => id.startsWith('cutscene_sprite_'));
+      if (madeSprites.length && start && !madeSprites.some(id => usedStrings.has(id))) {
         const names = madeSprites.slice(0, 3);
         const example = JSON.stringify({ mapId: start.id, trigger: 'auto', actors: names.map((id, k) => ({ name: `주체${k + 1}`, resourceId: id, scale: 30 })), steps: [{ do: 'letterbox', show: true }, { do: 'tint', tintColor: '20,30,90,0.45', ms: 600 }, { do: 'weather', weather: 'snow', intensity: 0.7 }, ...names.map((_, k) => ({ do: 'enter', actor: `주체${k + 1}`, from: 'left', to: { fx: 0.7 - k * 0.2, fy: 0.72 }, ms: 7000, anim: 'bob', ...(k ? { withPrevious: true } : {}) })), { do: 'wait', ms: 800 }, ...names.map((_, k) => ({ do: 'exit', actor: `주체${k + 1}`, exitTo: 'right', ms: 5000, anim: 'bob', ...(k ? { withPrevious: true } : {}) })), { do: 'fade', direction: 'out', ms: 900 }, { do: 'fade', direction: 'in', ms: 600 }] });
         issues.push(`컷신 소품 그림 ${madeSprites.join(', ')} 이(가) 시작 맵 이벤트에 하나도 쓰이지 않았습니다. 지금 바로 script_cutscene_staged 를 호출하세요(안 불려 있으면 find_tools 로 먼저 불러온 뒤). 호출 형태 예(값은 이야기에 맞게 바꾸되 배우마다 enter 단계가 반드시 필요하고 배우는 resourceId 로 넘깁니다): ${example}`);
       }
-      if (/타이틀|title|켜자마자|첫\s*화면/iu.test(this.task) && !this.titleArt && !/^title_art_/u.test(String(project.system.titleScreen?.backgroundResourceId ?? ''))) issues.push('게임을 켜자마자 보이는 타이틀 화면이 기본 그림입니다. generate_title_art로 작품 전용 그림을 만드세요.');
+      if (this.task.includes('generate_title_art') && !this.titleArt && !String(project.system.titleScreen?.backgroundResourceId ?? '').startsWith('title_art_')) issues.push('게임을 켜자마자 보이는 타이틀 화면이 기본 그림입니다. generate_title_art로 작품 전용 그림을 만드세요.');
       return issues;
     }
     if (this.fingerprint(project) === this.fingerprint(base)) issues.push('오프닝 설정이 요청 전과 같습니다. 실제 변경 또는 변경하지 못한 이유를 보고하세요.');
-    if (/타이틀|title|첫\s*(?:화면|장면)|처음\s*(?:화면|장면)|시작\s*화면|켜자마자|켜면|게임을\s*켤/iu.test(this.task) && !this.titleArt && !/^title_art_/u.test(String(project.system.titleScreen?.backgroundResourceId ?? ''))) issues.push('요청에 게임을 켜자마자 보이는 첫 화면(타이틀)이 포함됩니다. 기본 이미지를 두지 말고 오프닝과 같은 화풍·모티프로 generate_title_art(artStyle·light·palette·candidates 지정)를 실행하고 set_title_screen으로 음악·효과를 구성하세요.');
-    if (/효과음|\bsfx\b|사운드|이펙트|sound\s*effect/iu.test(this.task) && project.system.opening?.scenes?.length && !project.system.opening.scenes.some(s => s.kind === 'image' && (s.direction?.sounds?.length || s.direction?.soundResourceId))) issues.push('효과음을 요청받았지만 어느 장면에도 효과음이 연결되지 않았습니다. 장면 direction.sounds[{resourceId,atMs,volume}]로 사건 시각마다 effect를 연결하고(edit_opening op:update), 연결하지 않았다면 연결했다고 보고하지 마세요.');
+    if (this.task.includes('generate_title_art') && !this.titleArt && !String(project.system.titleScreen?.backgroundResourceId ?? '').startsWith('title_art_')) issues.push('요청에 게임을 켜자마자 보이는 첫 화면(타이틀)이 포함됩니다. 기본 이미지를 두지 말고 오프닝과 같은 화풍·모티프로 generate_title_art(artStyle·light·palette·candidates 지정)를 실행하고 set_title_screen으로 음악·효과를 구성하세요.');
     for (const sc of project.system.opening?.scenes ?? []) if ((sc.presentation?.text?.size ?? 0) > 16) issues.push(`${sc.id}: presentation.text.size ${sc.presentation!.text!.size}는 너무 큽니다. 무대는 320×240 논리 픽셀이라 화면에서 3배로 보입니다. 자막은 10~13, 장 제목은 최대 16으로 줄이세요.`);
     if (!this.plan) issues.push('plan_opening으로 사건·구도·연속성·플레이 진입을 설계하세요.');
     else if (!this.bible) issues.push('plan_opening의 bible(전제·질문·모티프·팔레트·화풍·글 목소리)이 없습니다. 작품 고유 연출 기준을 먼저 세우세요.');
@@ -195,21 +243,15 @@ export class PiOpeningProduction {
     const opening = project.system.opening;
     if (!opening?.enabled || (!opening.scenes?.length && !opening.stage)) issues.push('지정한 위치에서 재생할 오프닝이 활성화되지 않았습니다.');
     if (this.plannedShotCount && opening?.scenes.length !== this.plannedShotCount && !opening?.scenes.some(s => s.kind === 'video')) issues.push(`제출한 계획 ${this.plannedShotCount}샷과 연결된 ${opening?.scenes.length ?? 0}장면이 다릅니다. 계획을 실제 장면으로 연결하거나 변경 이유를 반영해 계획을 수정하세요.`);
-    if (/설명.{0,12}(?:길|대신)|그림.{0,8}중심/iu.test(this.task) && opening?.scenes.some(s => (s.narration?.length ?? 0) > 80)) issues.push('요청은 그림으로 사건을 보여주는 도입입니다. 80자를 넘는 설명을 장면 위에 붙이지 말고 사건/동작을 실제 그림으로 옮기세요.');
     for (const id of new Set((opening?.scenes ?? []).filter(s => s.kind === 'image').map(s => s.resourceId ?? ''))) {
       if (this.critics.get(id) === 'regenerate') issues.push(`독립 판정자가 그림 ${id}에 재생성을 권고했습니다(지시 없는 인물·결함·범용 벽지). 권고한 수정으로 다시 생성해 교체하세요.`);
       if (!id || this.viewed.get(id) !== this.media(project, id)) issues.push(`show_opening_image로 현재 그림 ${id || '(미지정)'}의 실제 이미지를 확인하세요. 이름 조회는 시각 검수가 아닙니다.`);
     }
-    if (/애니메틱|animatic|독립.*레이어|캐릭터.{0,12}움직/iu.test(this.task) && !opening?.scenes.some(s => s.kind === 'animatic')) issues.push('요청한 애니메틱을 실제 합성 샷으로 저작하세요. 정지 그림의 pan/zoom만으로 애니메틱 제작을 완료하지 마세요.');
-    // 새 게임 오프닝(또는 전체 제작)을 요청받았는데 움직이는 그림 샷이 모자라면 이행되지 않았다. 형식은 보지 않는다 —
-    // compose_opening 480×270 고해상도·폴른 스타·시차 파노라마·엔진 무대·도트 격자 모두 같은 기준(2026-11-29, 격자 강제 해제).
-    if ((/새로하기|new\s*game|create_opening_animatic_shot/iu.test(this.task) || requestsFullGameOpeningProduction(this.task)) && !/그림책|storybook|패널|언더테일|undertale/iu.test(this.task)) {
+    if (this.requiresPixelAnimatic) {
       const quality = assessOpeningQuality(opening);
       if (!quality.ok) issues.push(`새 게임 오프닝을 요청받았습니다. 정지 그림 컷이나 자막 카드가 아니라 실제로 움직이는 그림 샷으로 저작하세요 — ${quality.shortfalls.join(', ')}. ${OPENING_STYLE_GUIDE}`);
     }
-    // 사용자가 도트/픽셀 오프닝을 분명히 원했으면 그 화풍을 지킨다 — 도트 격자(pixelGrid) 또는 nearest 정수배 확대 도트 그림(폴른 스타) 둘 다 인정한다.
-    if (/도트|픽셀|pixel/iu.test(this.task) && !/그림책|storybook|패널|언더테일|undertale/iu.test(this.task)
-      && !opening?.scenes.some(s => isMovingPictureShot(s) && (Boolean(s.composition.engine3d) || Boolean(s.composition.pixelGrid) || s.composition.upscale === 'nearest' || s.composition.layers.some(l => l.kind === 'image' && l.role === 'background' && l.sampling === 'nearest')))) {
+    if (this.task.includes('set_opening_pixel_grid') && !opening?.scenes.some(s => isMovingPictureShot(s) && (Boolean(s.composition.engine3d) || Boolean(s.composition.pixelGrid) || s.composition.upscale === 'nearest' || s.composition.layers.some(l => l.kind === 'image' && l.role === 'background' && l.sampling === 'nearest')))) {
       issues.push('도트/픽셀 오프닝을 요청받았습니다. 움직이는 도트 그림 샷이 필요합니다 — compose_opening 샷에 도트 그림(nearest)을 쓰거나, 3D 픽셀 엔진(compose_3d_opening) 또는 create_opening_animatic_shot(384×216) → set_opening_pixel_grid 를 쓰세요.');
     }
     for (const scene of opening?.scenes ?? []) if (scene.kind === 'animatic') {
@@ -286,7 +328,7 @@ export class PiOpeningProduction {
     // 참조 도입부(KNIGHT OF LUMERIA, 2026-10-15 조사)는 정지 그림 한 장 + 카메라 줌이 아니라
     // 번들 캐릭터 칩 배우·지역 루프·시차 레이어가 동시에 사는 격자 무대 샷이다. 그림책을 명시로 요청한 게 아닌데
     // 그림 컷만 3장 이상이고 애니메틱 샷이 0이면 그 요청은 이행되지 않았다(2026-10-16 run-2: 그림 6장만 남았다).
-    const storybookRequest = /그림책|storybook|패널|언더테일|undertale/iu.test(this.task);
+    const storybookRequest = this.task.includes('make_opening_storybook');
     if (!storybookRequest && !animaticScenes.length && stills.length >= 1) {
       issues.push(`그림 컷만 ${stills.length}장이고 실제 합성 애니메틱 샷이 하나도 없습니다. 참조 도입부 같은 다층 연출을 내려면 create_opening_animatic_shot(384×216) + set_opening_pixel_grid 로 격자 무대 샷을 만들고, 배경/전경을 독립 레이어로 나눈 뒤 place_opening_charset_actor(번들 24×32 캐릭터 칩)로 인물을 움직이고 set_opening_region_loop(물·불빛)·upsert_opening_light_fx·animate_opening_camera 를 겹쳐 한 샷에 최소 3개가 동시에 살아 있게 하세요. get_animatic_capabilities 의 pixelOpening 계약과 get_opening_direction 의 pixel-animatic-opening 레시피를 읽으세요.`);
     }

@@ -7,7 +7,11 @@ import { Cell, DIRS, eventsOf, hasTransfer, transferCells, walkStart, dist, edge
 // 2026-10-29 room-vig6 tavern 88: 주인·선원·일꾼 셋이 양탄자 윗머리에 위아래로 붙어 섰다(판정 「NPC 가 겹쳐 서서 카펫 시작부를 막는다」).
 // 이 칸들이 «못 서는 칸»은 아니다 — 다른 곳이 없으면 선다. 그래서 금지가 아니라 비용으로, 같은 비용 계산을 놓을 때(resolveWhere)와
 // 끝맺음·다시 짓기 뒤(eventReach spreadCrowdedPeople)에 같이 쓴다. 비용 4 이상 = 길·가구·문을 막는 자리(양탄자는 이어진 칸 6 이상인 큰 것만 — 침대 밑 깔개는 괜찮다).
-const RUG_LABEL = /양탄자|카펫|러그|깔개|carpet|rug/iu;
+const RUG_TOKENS = ["양탄자", "카펫", "러그", "깔개", "carpet", "rug"] as const;
+const isRugLabel = (label: string): boolean => {
+  const low = label.toLowerCase();
+  return RUG_TOKENS.some((tok) => low.includes(tok));
+};
 
 export const PERSON_SPOT_BAD = 4;
 
@@ -18,7 +22,7 @@ function bigRugCells(project: Project, map: GameMap): Set<number> {
   const w = map.width, n = w * map.height;
   const { lowerOverlay } = layers(map);
   const rug = new Uint8Array(n);
-  for (let i = 0; i < n; i++) if (RUG_LABEL.test(tileLabel(project, map, lowerOverlay?.[i]))) rug[i] = 1;
+  for (let i = 0; i < n; i++) if (isRugLabel(tileLabel(project, map, lowerOverlay?.[i]))) rug[i] = 1;
   const out = new Set<number>(), seen = new Uint8Array(n);
   for (let i = 0; i < n; i++) {
     if (!rug[i] || seen[i]) continue;

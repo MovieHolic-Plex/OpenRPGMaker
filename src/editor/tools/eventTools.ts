@@ -43,7 +43,8 @@ import { collectResourceIds } from "@/project/io/resourceReferenceValidation";
 import { countLimitedRuntimeSupportCommandsForEvent } from "@/project/lint/projectLint";
 import { genId } from "@/util/id";
 import { resolveCc0IconAssetUrl } from "@/assets/cc0IconAssets";
-import { chestOpenCommands, chestOpenedGraphic, lootGrantCommands } from "@/editor/lootFeedback";
+import { chestOpenCommands, chestOpenedGraphic, lootGrantCommands, parseLootOutcomes } from "@/editor/lootFeedback";
+import { formatChanceSummary } from "@/project/eventCommands/chanceCommand";
 import { buildMapPlacementContext } from "@/ai/mapPlacementContext";
 import { laneCells } from "@/ai/v2/place/placementRules";
 import { resolveWhere } from "@/ai/v2/place/where";
@@ -97,7 +98,7 @@ import { activeToolLockRegion, isToolAdvisoryEnabled, ToolError, type SimplePage
 import { isFlushPassable, snapFlushToWall } from "./wallFlush";
 import { movementKeyProblems, movementKeyRejectMessage, pageKeyFindings, pageKeyRejectMessage, pageKeyWarning } from "./eventPageKeys";
 import { CHANGE_TILE_USAGE, changeTileProblems, collectChangeTileCommands } from "@/project/changeTileValidation";
-import { josa, withJosa } from "@/util/josa";
+import { josa } from "@/util/josa";
 import { npcStandReach } from "./npcStandReach";
 import { assertDoorExitWidths, playerAnchors, reachableGateCandidates, transferGatesStayApproachable, transferTileSeversWalk, walkableFromAnchors } from "./transferReachability";
 import {
@@ -3775,6 +3776,11 @@ const placeTrap: ToolDefinition = {
         code: "trap-impassable",
       });
       if (placement.adjusted) warnings.push(placementAdjustedWarning("트랩", cell, placement));
+      if (steppable && graphic.transparent) {
+        const idx = placement.y * map.width + placement.x;
+        const hasMark = (map.upperTiles?.[idx] ?? -1) >= 0 || (map.lowerOverlayTiles?.[idx] ?? -1) >= 0;
+        if (!hasMark) warnings.push(`트랩 (${placement.x},${placement.y})이 투명 그래픽으로 빈 바닥에 놓여 화면에서 보이지 않습니다 — graphic 을 지정하거나 바닥 표식 타일을 깔아 주세요.`);
+      }
       const event = trapEvent(id, placement.x, placement.y, trigger, graphic, typeof args.message === "string" ? args.message : undefined);
       assertEventShape(event);
       upsertEventIntoMap(map, event);
@@ -4364,7 +4370,7 @@ function lyingItemIcon(record: { iconResourceId?: string; imageResourceId?: stri
 export const placeChest: ToolDefinition = {
   name: "place_chest",
   description:
-    "보물상자 이벤트를 배치한다. 조사하면 contents의 아이템(contents.count 개, 기본 1)/골드를 지급하고 셀프스위치 A로 개봉 상태를 기억한다(2페이지).  보물상자(열면 아이템/골드 지급, 개봉 기억)는 반드시 이 툴 — place_npc/upsert_event 로 흉내내지 말 것. 장식용 박스·나무상자는 이 툴이 아니라 place_props(material:\"나무 상자\"). 넣고 빼는 보관 상자는 place_storage_chest." +
+    "보물상자 이벤트를 배치한다. 조사하면 contents의 아이템(contents.count 개, 기본 1)/골드를 지급하고 셀프스위치 A로 개봉 상태를 기억한다(2페이지). contents.outcomes 가 있으면 확률 명령으로 결과 하나를 뽑는다.  보물상자(열면 아이템/골드 지급, 개봉 기억)는 반드시 이 툴 — place_npc/upsert_event 로 흉내내지 말 것. 장식용 박스·나무상자는 이 툴이 아니라 place_props(material:\"나무 상자\"). 넣고 빼는 보관 상자는 place_storage_chest." +
     "'보물상자'·'상자를 열면 ~을 주는' 요청, 그리고 바닥에 떨어진·놓인 물건을 줍는 요청(look:\"item\")이 이 툴. " +
     "look:\"item\" 은 상자 없이 그 아이템의 아이콘이 칸에 보이고, 조사하면 줍고 그림이 사라진다 — 물건 그림을 따로 그리거나(draw_object) 투명 이벤트로 흉내내지 말 것. " +
     "장식용 박스·나무상자·나무박스·과일박스는 place_props(harness-combined-town-wood-box / fruit-box) — place_chest 금지. " +
@@ -4379,8 +4385,27 @@ export const placeChest: ToolDefinition = {
       y: { type: "integer" },
       contents: {
         type: "object",
-        description: "{itemId?: string, count?: number, gold?: number} — itemId 또는 gold 중 최소 1개",
-        properties: { itemId: { type: "string" }, count: { type: "integer", description: "How many of itemId the chest gives (default 1)." }, gold: { type: "integer" } },
+        description: "{itemId?, count?, gold?} 고정 보상(itemId 또는 gold 최소 1개). 또는 outcomes:[{weight, itemId?, count?, gold?, label?}] 이면 확률 명령으로 하나 뽑는다(아이템·골드 없는 행은 빈 결과).",
+        properties: {
+          itemId: { type: "string" },
+          count: { type: "integer", description: "How many of itemId the chest gives (default 1)." },
+          gold: { type: "integer" },
+          outcomes: {
+            type: "array",
+            description: "있으면 고정 보상 대신 확률로 하나 뽑는다. weight>0 인 행이 하나 이상 필요.",
+            items: {
+              type: "object",
+              properties: {
+                weight: { type: "number" },
+                itemId: { type: "string" },
+                count: { type: "integer" },
+                gold: { type: "integer" },
+                label: { type: "string" },
+              },
+              required: ["weight"],
+            },
+          },
+        },
       },
       look: { type: "string", enum: ["chest", "item"], description: "chest(기본) = 보물상자. item = 물건이 바닥에 놓여 있다 — 아이템 아이콘이 보이고, 조사하면 줍고 사라진다." },
       name: { type: "string" },
@@ -4408,36 +4433,78 @@ export const placeChest: ToolDefinition = {
     });
     const { x, y, adjusted } = placement;
     assertChestDrySurface(draft, map, x, y);
-    const contents = (args.contents ?? {}) as { itemId?: unknown; count?: unknown; gold?: unknown };
+    const contents = (args.contents ?? {}) as { itemId?: unknown; count?: unknown; gold?: unknown; outcomes?: unknown };
     const itemId = typeof contents.itemId === "string" && contents.itemId.length > 0 ? contents.itemId : undefined;
     // 수량: 0·음수·빈 칸은 안 준 것(1개). 한 상자에 99개까지.
     const itemAmount = typeof contents.count === "number" && Number.isFinite(contents.count) && contents.count >= 1 ? Math.min(99, Math.floor(contents.count)) : 1;
     const gold = typeof contents.gold === "number" && Number.isFinite(contents.gold) && contents.gold > 0
       ? Math.floor(contents.gold)
       : undefined;
-    if (!itemId && !gold) {
-      throw new ToolError("contents.itemId 또는 contents.gold(양수) 중 최소 하나가 필요합니다.", { code: "chest-empty-contents" });
+    const outcomes = parseLootOutcomes(contents.outcomes);
+    if (outcomes.length === 0 && !itemId && !gold) {
+      throw new ToolError("contents.itemId 또는 contents.gold(양수) 중 최소 하나가 필요하거나, contents.outcomes 로 확률 결과를 지정하세요.", { code: "chest-empty-contents" });
+    }
+    if (outcomes.length > 0 && !outcomes.some((row) => row.weight > 0)) {
+      throw new ToolError("contents.outcomes 에 0보다 큰 weight 가 하나 이상 필요합니다.", { code: "chest-zero-outcomes" });
     }
     const warnings: string[] = [];
     if (adjusted) warnings.push(placementAdjustedWarning(label, { x: requestedX, y: requestedY }, placement));
-    // 금액은 이 맵의 진행도(전투 보상·기존 상자·상점)와 견준다. 막지는 않는다 — 일부러 적은 상자도 있다.
-    const basis = gold ? buildMapPlacementContext(readOnlyProjectView(draft), map.id)?.chestGold : undefined;
-    if (gold && basis && (gold < basis.min || gold > basis.max)) {
-      warnings.push(`보상 ${gold}G 는 이 맵 기준 ${basis.min}~${basis.max}G(${basis.reason}) 밖입니다 — 의도가 아니면 그 범위로 다시 놓으세요`);
-    }
-    const itemRecord = itemId
-      ? draft.database.items.find((item) => item.id === itemId) ?? draft.database.equipment.find((record) => record.id === itemId)
+    const lookupRecord = (id: string | undefined) => id
+      ? draft.database.items.find((item) => item.id === id) ?? draft.database.equipment.find((record) => record.id === id)
       : undefined;
-    if (itemId && !itemRecord) {
-      warnings.push(`아이템 '${itemId}'가 데이터베이스(아이템·장비)에 없습니다 — upsert_item/upsert_equipment 로 먼저 만들거나 기존 id를 쓰세요`);
-    }
+    const warnMissing = (id: string | undefined): void => {
+      if (id && !lookupRecord(id)) {
+        warnings.push(`아이템 '${id}'가 데이터베이스(아이템·장비)에 없습니다 — upsert_item/upsert_equipment 로 먼저 만들거나 기존 id를 쓰세요`);
+      }
+    };
+    const obtainPhrase = (rowItemId: string | undefined, rowAmount: number, rowGold: number | undefined, verb: "얻었다" | "주웠다"): string => {
+      const rowRecord = lookupRecord(rowItemId);
+      const rowLabel = rowRecord?.name.trim() || rowItemId;
+      if (!rowLabel && !rowGold) return verb === "얻었다" ? "상자 안은 비어 있다." : "아무것도 주울 수 없었다.";
+      const lootWord = rowAmount > 1 ? "개" : rowLabel ?? "";
+      const lootItem = rowLabel ? `「${rowLabel}」${rowAmount > 1 ? ` ${rowAmount}개` : ""}` : "";
+      const lootPhrase = lootItem ? (rowGold ? `${lootItem}${josa(lootWord, "와/과")} ${rowGold}G를` : `${lootItem}${josa(lootWord, "을/를")}`) : `${rowGold}G를`;
+      return `${lootPhrase} ${verb}.`;
+    };
+    const grantAndSay = (rowItemId: string | undefined, rowAmount: number, rowGold: number | undefined, verb: "얻었다" | "주웠다"): Command[] => [
+      ...lootGrantCommands({ itemId: rowItemId, gold: rowGold, ...(rowItemId && rowAmount > 1 ? { itemAmount: rowAmount } : {}) }),
+      { kind: "text", body: obtainPhrase(rowItemId, rowAmount, rowGold, verb) },
+    ];
+    const itemRecord = lookupRecord(itemId);
+    warnMissing(itemId);
+    for (const row of outcomes) warnMissing(row.itemId);
     const itemLabel = itemRecord?.name.trim() || itemId;
-    const rewardText = [itemLabel ? (itemAmount > 1 ? `${itemLabel} ${itemAmount}개` : itemLabel) : null, gold ? `${gold}G` : null].filter(Boolean).join(" · ");
-    // 보물상자의 얻은 것 알림은 과거형 한 줄이다 — 「상급 회복약」과 120G를 / 「각성초」 2개를 / 150G를. 조사는 받침을 보고 고른다.
-    // 여는 동작은 뚜껑 그림과 소리가 보여 준다(예전 「보물상자를 열었다! 불씨 병 · 60G를 손에 넣었다.」).
-    const lootWord = itemAmount > 1 ? "개" : itemLabel ?? "";
-    const lootItem = itemLabel ? `「${itemLabel}」${itemAmount > 1 ? ` ${itemAmount}개` : ""}` : "";
-    const lootPhrase = lootItem ? (gold ? `${lootItem}${josa(lootWord, "와/과")} ${gold}G를` : `${lootItem}${josa(lootWord, "을/를")}`) : `${gold}G를`;
+    const rewardText = outcomes.length > 0
+      ? `확률 ${formatChanceSummary(outcomes.map((row) => ({
+        label: row.label || lookupRecord(row.itemId)?.name.trim() || row.itemId || (row.gold ? `${row.gold}G` : "없음"),
+        weight: row.weight,
+        then: [],
+      })))}`
+      : [itemLabel ? (itemAmount > 1 ? `${itemLabel} ${itemAmount}개` : itemLabel) : null, gold ? `${gold}G` : null].filter(Boolean).join(" · ");
+    // 금액은 이 맵의 진행도(전투 보상·기존 상자·상점)와 견준다. 막지는 않는다 — 일부러 적은 상자도 있다.
+    const goldAmounts = outcomes.length > 0 ? outcomes.map((row) => row.gold).filter((value): value is number => typeof value === "number") : (gold ? [gold] : []);
+    const basis = goldAmounts.length ? buildMapPlacementContext(readOnlyProjectView(draft), map.id)?.chestGold : undefined;
+    if (basis) {
+      for (const amount of goldAmounts) {
+        if (amount < basis.min || amount > basis.max) {
+          warnings.push(`보상 ${amount}G 는 이 맵 기준 ${basis.min}~${basis.max}G(${basis.reason}) 밖입니다 — 의도가 아니면 그 범위로 다시 놓으세요`);
+        }
+      }
+    }
+    const verb = lying ? "주웠다" as const : "얻었다" as const;
+    const rewardCommands: Command[] = outcomes.length > 0
+      ? [{
+        kind: "chance",
+        branches: outcomes.map((row) => {
+          const rowLabel = row.label || lookupRecord(row.itemId)?.name.trim() || row.itemId || (row.gold ? `${row.gold}G` : "없음");
+          return {
+            label: rowLabel,
+            weight: row.weight,
+            then: grantAndSay(row.itemId, row.itemAmount ?? 1, row.gold, verb),
+          };
+        }),
+      }]
+      : grantAndSay(itemId, itemAmount, gold, verb);
     const trigger: Trigger = { kind: "action" };
     if (lying) {
       // 바닥에 놓인 물건: 그 아이템의 아이콘이 칸에 보인다(한 장 그림 — 런타임이 16px 로 맞춘다). 주우면 그림도 막음도 사라진다.
@@ -4453,8 +4520,7 @@ export const placeChest: ToolDefinition = {
             graphic: { sprite: { type: "bundled", id: icon ?? LYING_FALLBACK_ICON } },
             trigger, priority: "same", overlapForbidden: true, animationType: "fixedGraphic", movement: PASSIVE,
             commands: [
-              ...lootGrantCommands({ itemId, gold, ...(itemAmount > 1 ? { itemAmount } : {}) }),
-              { kind: "text", body: `${/G$/u.test(rewardText) ? `${rewardText}를` : withJosa(rewardText, "을/를")} 주웠다.` },
+              ...rewardCommands,
               { kind: "setSelfSwitch", key: "A", value: true } as Command,
             ],
           },
@@ -4479,8 +4545,7 @@ export const placeChest: ToolDefinition = {
     const name = (args.name as string | undefined) ?? "보물상자";
     const openCommands: Command[] = [
       ...chestOpenCommands(id, graphic),
-      ...lootGrantCommands({ itemId, gold, ...(itemAmount > 1 ? { itemAmount } : {}) }),
-      { kind: "text", body: `${lootPhrase} 얻었다.` },
+      ...rewardCommands,
       { kind: "setSelfSwitch", key: "A", value: true } as Command,
     ];
     const event: GameEvent = {
@@ -5103,8 +5168,12 @@ const moveEvent: ToolDefinition = {
  * 쓰고, 통행 칸이 하나도 없으면 종전대로 (0,0).
  */
 function checkpointSpot(project: Project, map: GameMap, id: string): Point {
+  const lock = activeToolLockRegion(project);
+  const lockRect = lock && lock.mapId === map.id ? lock : undefined;
+  const originX = lockRect ? lockRect.x : 0;
+  const originY = lockRect ? lockRect.y : 0;
   try {
-    const placement = resolveEventPlacement(project, map, 0, 0, {
+    const placement = resolveEventPlacement(project, map, originX, originY, {
       kind: "character",
       ignoreEventId: id,
       label: "진입 체크포인트",
@@ -5114,12 +5183,16 @@ function checkpointSpot(project: Project, map: GameMap, id: string): Point {
   } catch (cause) {
     if (!(cause instanceof ToolError)) throw cause;
   }
-  for (let y = 0; y < map.height; y += 1) {
-    for (let x = 0; x < map.width; x += 1) {
+  const y0 = lockRect ? lockRect.y : 0;
+  const y1 = lockRect ? Math.min(map.height, lockRect.y + lockRect.height) : map.height;
+  const x0 = lockRect ? lockRect.x : 0;
+  const x1 = lockRect ? Math.min(map.width, lockRect.x + lockRect.width) : map.width;
+  for (let y = y0; y < y1; y += 1) {
+    for (let x = x0; x < x1; x += 1) {
       if (isPassable(project, map, x, y)) return { x, y };
     }
   }
-  return { x: 0, y: 0 };
+  return { x: originX, y: originY };
 }
 
 const CUTSCENE_TRIGGER_TAG = "cutscene-trigger";

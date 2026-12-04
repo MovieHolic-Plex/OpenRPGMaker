@@ -20,13 +20,13 @@ export function createV2Turn(request: PiAgentRequest, options: TurnOptions, io: 
   const turn = createTurnContext(request, options, io);
   const { store, state } = turn;
   const { onEvent } = turnEvents(turn);
-  const { vqaStep } = turnVqa(turn);
+  const { vqaStep, mapVqaStep } = turnVqa(turn);
   const { refreshChecks, stamp } = turnRecheck(turn);
   const { reinject, newBatch } = turnReinject(turn);
   const { autoBuild, lateBuildPending } = turnAutoBuild(turn);
   const { lateTool } = turnLateTools(turn);
   const { tools, stateCard, firstPromptSuffix, beforeFirstPrompt, keepToolsOn } = turnModelHooks(turn, lateTool);
-  const { afterMain } = turnAfterMain({ ...turn, vqaStep, refreshChecks, stamp, reinject, newBatch, autoBuild, lateBuildPending, lateTool });
+  const { afterMain } = turnAfterMain({ ...turn, vqaStep, mapVqaStep, refreshChecks, stamp, reinject, newBatch, autoBuild, lateBuildPending, lateTool });
   const { finishTurn } = turnFinish({ ...turn, refreshChecks, stamp });
   const hooks: PiAssistantV2Hooks = {
     tools,
@@ -49,7 +49,9 @@ export function createV2Turn(request: PiAgentRequest, options: TurnOptions, io: 
       if (!state.resume) return;
       if (call && call.name !== "todo") {
         const before = state.resume.dropped ?? 0;
-        state.resume = withAppliedCall(state.resume, { k: appliedCallKey(call.name, call.args), tool: call.name, at: Date.now() });
+        const next = withAppliedCall(state.resume, { k: appliedCallKey(call.name, call.args), tool: call.name, at: Date.now() });
+        if (next !== state.resume) state.resumeDirty = true;
+        state.resume = next;
         if ((state.resume.dropped ?? 0) > before && before === 0) env.emit({ type: "execution_status", name: "v2.resume.trimmed", ok: false, summary: `이어 하기 기록이 상한을 넘어 오래된 호출부터 버림 — 앱이 꺼지면 그 호출들은 중복 검사 없이 다시 불릴 수 있다` });
       }
       stamp(env);

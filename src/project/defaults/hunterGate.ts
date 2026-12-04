@@ -40,6 +40,7 @@ export function createHunterGateTileset(): TilesetDef {
     animationStrips: structuredClone(data().animationStrips),
     structureKits: structuredClone(data().structureKits) as unknown as StructureKitDef[],
     referenceDocuments: hunterGateBundledReferenceDocuments(),
+    roomKit: { builtin: HUNTER_GATE_ID },
   };
 }
 
@@ -104,6 +105,7 @@ export function ensureHunterGateTileset(tileset: TilesetDef, project?: Relocatio
   if (tileset.id !== HUNTER_GATE_ID || !isHunterGateTileset(tileset)) return false;
   let changed = false;
   if (tileset.family !== HUNTER_GATE_FAMILY) { tileset.family = HUNTER_GATE_FAMILY; changed = true; }
+  if (!tileset.roomKit) { tileset.roomKit = { builtin: HUNTER_GATE_ID }; changed = true; }
   if (tileset.tilesPerRow === sheet.tilesPerRow) {
     const tail = settleThemeBundleTail(tileset, project, { count: sheet.count, fresh: createHunterGateTileset, owned: isOwned, signature: shapeSignature, bundleSignature: bundleShape });
     if (tail !== undefined) return tail || changed;

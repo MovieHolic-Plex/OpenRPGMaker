@@ -88,18 +88,6 @@ export function threadTitleMatches(title: string, query: string): boolean {
   return label.toLowerCase().includes(q) || t(label).toLowerCase().includes(q);
 }
 
-const searchListeners = new Set<() => void>();
-
-/** 맵 트리 필터 문자열이 바뀔 때 왼쪽 열 「게임 전체」 칸도 함께 거른다. */
-export function notifyThreadSearchChange(): void {
-  for (const listener of [...searchListeners]) listener();
-}
-
-export function subscribeThreadSearchChange(listener: () => void): () => void {
-  searchListeners.add(listener);
-  return () => { searchListeners.delete(listener); };
-}
-
 async function promptRenameThread(id: string, currentLabel: string): Promise<void> {
   const next = await showPromptInput({
     title: "스레드 이름 바꾸기",
@@ -196,7 +184,7 @@ export function renderThreadRow(
     "ai-thread-row",
     echo ? "ai-thread-echo" : "",
     opts.selected ? "is-selected" : "",
-    badgeKind ? `is-${badgeKind}` : "",
+    badgeKind ? `is-${badgeKind} has-row-badge` : "",
   ].filter(Boolean).join(" ");
 
   const children: HTMLElement[] = [

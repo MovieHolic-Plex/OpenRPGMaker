@@ -1,7 +1,7 @@
 // 청사진 경로의 전투 단계 — 이겨야 진행되게(gateBattleSteps), 단계 순서대로 싸우게(orderStepBattles), 보스 승리가 단계를 끝내게, 못 이기는 전투 맞추기(fitUnwinnableStepBattles).
 import type { GameMap, Project } from "@/project/types";
 import type { BuildRun } from "../shared/types";
-import { battleStepBypass, isBattleStep, isCodeStep, victoryGatedSwitches } from "./blueprint";
+import { battleStepBypass, isBattleStep, isCodeStep, victoryGatedSwitches, walk } from "./blueprint";
 import { foeTroop } from "./stepFoeTroop";
 import { fitTroopCopy } from "@/editor/tools/bossThreatScaling";
 import { simulateBattle } from "@/battle/simulate";
@@ -36,14 +36,20 @@ export function gateBattleSteps(run: BuildRun, gaps?: string[]): string[] {
     if (!map || !ev || !battleStepBypass(project, ev)) continue;
     const won = victoryGatedSwitches(project);
     const bosses = map.events.filter((e) => e.id !== ev.id).flatMap((e) => {
-      const text = JSON.stringify(e.pages ?? []);
-      const sw = [...text.matchAll(/"switchId":"([^"]+)"/gu)].map((m) => m[1]!).find((id) => won.has(id));
-      const troopId = /"troopId":"([^"]+)"/u.exec(text)?.[1];
-      // 보스·수문장만 — 도망칠 수 있는 떠도는 잡몹(임프 무리)을 「이겨야 할 상대」로 걸지 않는다.
-      const boss = /boss|보스/iu.test(`${e.id} ${troopId ?? ""}`) || text.includes('"canEscape":false');
-      return sw && boss ? [{ event: e, sw, troopId, named: /boss|보스/iu.test(`${e.id} ${troopId ?? ""}`) }] : [];
+      let sw: string | undefined;
+      let troopId: string | undefined;
+      let cannotEscape = false;
+      for (const p of e.pages ?? []) {
+        walk(p.commands, (cmd) => {
+          if (!sw && cmd.kind === "setSwitch" && typeof cmd.switchId === "string" && won.has(cmd.switchId)) sw = cmd.switchId;
+          if (!troopId && cmd.kind === "battleProcessing" && typeof cmd.troopId === "string") troopId = cmd.troopId;
+          if (cmd.kind === "battleProcessing" && cmd.canEscape === false) cannotEscape = true;
+        });
+      }
+      // 보스·수문장만 — 도망칠 수 있는 떠도는 잡몹을 「이겨야 할 상대」로 걸지 않는다.
+      return sw && cannotEscape ? [{ event: e, sw, troopId }] : [];
     });
-    const boss = bosses.find((b) => b.named) ?? bosses.at(-1);
+    const boss = bosses.at(-1);
     const pages = structuredClone(ev.pages ?? []) as unknown as RawPage[];
     const out: RawPage[] = [];
     if (boss) {
@@ -212,28 +218,6 @@ export function orderStepBattlesIn(project: Project): string[] {
       }
     }
   }
-  // 잠김 대사 「X이 있어야 할 것 같다.」 → X 를 주는 앞 단계 이벤트를 함께 말한다.
-  bp.steps.forEach((_step, k) => {
-    const ref = stepEvents[k];
-    const prev = k > 0 ? bp.steps[k - 1] : undefined;
-    const prevRef = k > 0 ? stepEvents[k - 1] : undefined;
-    if (!ref || !prev?.gives || !prevRef) return;
-    const prevName = String((prevRef.ev as { name?: string }).name ?? prev.event);
-    const where = prevRef.map.id === ref.map.id ? "" : `${prevRef.map.name ?? prevRef.map.id}의 `;
-    let touched = false;
-    const pages = ((ref.ev.pages ?? []) as unknown as RawPage[]).map((pg) => {
-      const cmds = (pg.commands ?? []) as { kind?: string; body?: string }[];
-      const hit = cmds.findIndex((c) => c.kind === "text" && typeof c.body === "string" && /^(.+?)(이|가) 있어야 할 것 같다\.$/u.test(c.body) && sameName(/^(.+?)(이|가) 있어야/u.exec(c.body)![1]!, prev.gives!));
-      if (hit < 0) return structuredClone(pg);
-      touched = true;
-      const next = structuredClone(cmds);
-      const talkTo = ((prevRef.ev.pages ?? []) as unknown as RawPage[]).some((p) => { const g = (p.graphic ?? {}) as { sprite?: unknown; transparent?: boolean }; return Boolean(g.sprite) && g.transparent !== true; }) && !JSON.stringify(prevRef.ev.pages ?? []).includes('"battleProcessing"');
-      next[hit] = { ...next[hit], body: `${next[hit]!.body} 먼저 ${where}「${prevName}」${talkTo ? "에게 말을 걸어야 한다." : `${josa(prevName, "을", "를")} 마쳐야 한다.`}` };
-      return { ...structuredClone(pg), commands: next };
-    });
-    if (touched) ref.map.events = ref.map.events.map((e) => e.id === ref.ev.id ? { ...e, pages: pages as unknown as typeof e.pages } : e);
-    if (touched) notes.push(`「${String((ref.ev as { name?: string }).name ?? ref.ev.id)}」 잠김 대사가 「${prevName}」 을 가리킨다`);
-  });
   return notes;
 }
 
@@ -338,7 +322,7 @@ export function fitUnwinnableStepBattlesIn(project: Project, write?: (mapId: str
         const cmd = node as Record<string, unknown>;
         if (cmd.kind === "battleProcessing" && typeof cmd.troopId === "string") {
           const troopId = cmd.troopId;
-          const gating = cmd.canEscape === false || /boss|보스|마왕/iu.test(`${ev.id} ${troopId} ${project.database.troops.find((t) => t.id === troopId)?.name ?? ""}`);
+          const gating = cmd.canEscape === false;
           if (gating) {
             if (!verdict.has(troopId)) {
               let replace: string | undefined;

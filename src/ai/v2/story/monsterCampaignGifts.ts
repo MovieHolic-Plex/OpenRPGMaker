@@ -68,7 +68,7 @@ export function equipMonsterCampaign(project: Project): string[] {
     let helpers = 0;
     for (const event of map.events ?? []) walkRequired(event.pages, (cmd) => { if (cmd.kind === "battleProcessing" && typeof cmd.troopId === "string" && !gate.troopIds.includes(cmd.troopId) && cmd.canEscape !== true) helpers += 1; });
     if (!helpers) continue;
-    const guide = (map.events ?? []).find((event) => /gym_guide/.test(event.id));
+    const guide = (map.events ?? []).find((event) => event.id.includes("gym_guide"));
     const page = guide?.pages?.[0] as { commands?: unknown[] } | undefined;
     if (!guide || !page) continue;
     page.commands = [

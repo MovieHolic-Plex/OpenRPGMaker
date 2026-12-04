@@ -42,24 +42,15 @@ function partyFights(project: Project, blueprint: GameBlueprint | undefined): bo
   return !monsters && blueprint?.battles !== false;
 }
 
-const FALLBACK_COMPANIONS: readonly GameBlueprintPerson[] = [
-  { name: "리안", role: "검사", looks: "young man" },
-  { name: "세라", role: "치유사", looks: "young woman" },
-  { name: "카이", role: "궁수", looks: "young man" },
-  { name: "유나", role: "길잡이", looks: "young woman" },
-];
-
 /**
- * 청사진 cast 칸, 모자라면 이 게임의 이야기 사람(청사진 대화·고르기 단계의 who, 없으면 인물 소개가 있는 사람)에서, 그래도 모자라면 대체 이름에서 채운다.
- * party = cast 가 적은 동료만 시작 파티에 선다 — 2026-11-24 실측(Sonnet 호러): cast 없는 호러에 대체 검사·치유사가 파티로 들어갔다.
+ * 청사진 cast 칸과 이야기 대화 인물(청사진 대화·고르기 단계의 who, 인물 소개)만 자료집에 옮긴다.
+ * 고정 대체 이름(리안·세라·카이·유나) 자동 주입은 2026-12-02 배제했다.
  */
 export function draftPeople(project: Project, blueprint: GameBlueprint | undefined): { hero: GameBlueprintPerson; companions: (GameBlueprintPerson & { party?: boolean; actorId?: string })[]; boss?: GameBlueprintPerson } {
   const heroActor = project.database.actors.find((a) => a.id === project.system.startActorIds?.[0]);
   const cast = blueprint?.cast;
   const hero: GameBlueprintPerson = { name: cast?.hero?.name ?? heroActor?.name ?? "주인공", ...(cast?.hero ?? {}) };
   if (!cast?.hero?.name && heroActor) hero.name = heroActor.name;
-  const taken = new Set<string>([hero.name, ...project.database.actors.map((a) => a.name),
-    ...(blueprint?.steps ?? []).map((s) => s.who ?? "").filter(Boolean)]);
   const battleWho = (blueprint?.steps ?? []).filter((s) => s.kind === "battle" && s.who?.trim()).map((s) => s.who!.trim()).pop();
   const boss = cast?.boss ?? (battleWho ? { name: battleWho } : undefined);
   // 이미 시작 파티에 선 동료(모델·작가가 지었다)가 먼저다 — 그 위에 대체 동료를 더 세우지 않는다(2026-11-24 마왕 실측: 세이라·미레 위에 리안·세라가 붙었다).
@@ -70,7 +61,7 @@ export function draftPeople(project: Project, blueprint: GameBlueprint | undefin
   const bioOf = (name: string) => Object.values(project.characters ?? {}).find((p) => p.displayName?.trim() === name)?.note;
   if (companions.length < 2) {
     const story = (blueprint?.steps ?? []).filter((s) => (s.kind === "talk" || s.kind === "choice") && s.who?.trim())
-      .map((s) => ({ name: s.who!.trim().replace(/\s*\(.*\)$/u, "").slice(0, 24), ...(s.looks ? { looks: s.looks } : {}) }));
+      .map((s) => { const w = s.who!.trim(); const p = w.indexOf("("); return { name: (p > 0 ? w.slice(0, p).trim() : w).slice(0, 24), ...(s.looks ? { looks: s.looks } : {}) }; });
     const profiled = Object.values(project.characters ?? {}).filter((p) => p.displayName?.trim() && p.note).map((p) => ({ name: p.displayName!.trim().slice(0, 24) }));
     for (const person of [...story, ...profiled]) {
       if (companions.length >= 2) break;
@@ -79,10 +70,7 @@ export function draftPeople(project: Project, blueprint: GameBlueprint | undefin
       companions.push({ ...person, ...(bio ? { bio } : {}) });
     }
   }
-  if (companions.length < 2) {
-    const extra = FALLBACK_COMPANIONS.filter((p) => !taken.has(p.name) && !have(p.name));
-    companions = [...companions, ...extra].slice(0, 2);
-  }
+  // 고정 대체 동료(리안·세라·카이·유나) 자동 주입 배제(2026-12-02) — 청사진 cast 와 이야기 대화 인물만 자료집에 옮긴다.
   return { hero, companions, ...(boss ? { boss } : {}) };
 }
 
@@ -249,7 +237,7 @@ export function applyDraftCast(project: Project, request = ""): string[] {
   // 이 게임 물건 — 프리셋이 아닌 아이템이 셋이 될 때까지 청사진 물건(없으면 세계 이름을 붙인 약초·부적·지도)을 더한다.
   const itemTemplate = templateItem(project);
   if (itemTemplate) {
-    const short = (blueprint?.world?.name ?? title).split(/\s+/u)[0]?.slice(0, 8) || "여행";
+    const short = (blueprint?.world?.name ?? title).trim().split(" ")[0]?.slice(0, 8) || "여행";
     const names = [...(blueprint?.items ?? []), ...(blueprint?.steps ?? []).map((s) => s.text?.item ?? "").filter(Boolean), `${short} 약초`, `${short} 부적`, `${short} 지도 조각`];
     const have = new Set(project.database.items.map((it) => it.name));
     let game = countGameDatabaseRecords("items", project.database.items);

@@ -1,0 +1,42 @@
+{
+  "schema": "oprn-object-gate-owner-waiver/1",
+  "id": "owner-building-gen-b4-remake-2026-12-04",
+  "owner": "버들항 B4 판타지 랜드마크 4종(#13 왕실 대성당·#14 대마도사 비전 첨탑·#15 모험가 대길드·#16 성기사단 수도원) 적대적 VQA 리메이크 진행 지시(\"그래\") 및 #15·#16 아치·출입구 캐릭터 통과 층고 상향 후 병합 지시(\"#15 모험가 대길드 / #16 성기사단 수도원 이 둘 아치가 너무 낮게있어서 캐릭터가 못들어갈거같은 느낌을 주는데 흠 ..\" → \"그래...\") + 2026-11-12 상시 오너 면제.",
+  "decidedAt": "2026-12-04",
+  "recordedBy": "Antigravity — 사용자 대화 직접 지시 (2026-12-04)",
+  "contexts": [
+    "bundle",
+    "shared"
+  ],
+  "note": "버들항 B4 랜드마크 4종 적대적 VQA 결함 교정 및 Actor1(24x32) 대비 아치·문 층고 상향 리메이크분 (잠금 팔레트 pv=0·av=0·#000000=0, P1~P10·C1~C8 전수 통과) (3/4 관문 미통과 — 오너 면제)",
+  "items": [
+    {
+      "pixelSha256": "08993fd5c38051f6133a934ba9cbefb49fafaaf8c6c8a8e576cd3ba2115d5e49",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-royal-sunlight-cathedral",
+      "width": 256,
+      "height": 192
+    },
+    {
+      "pixelSha256": "4eea662997c6eee02d5d2188a2618c81e7f432559100ce2f7c53a6f6cc8c723c",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-archmage-arcane-spire",
+      "width": 208,
+      "height": 176
+    },
+    {
+      "pixelSha256": "b4d29d45dc0fdd717dd7eb01871b4a882651f208dcae8b5ee4000820ac901d3b",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-adventurer-grand-guildhall",
+      "width": 240,
+      "height": 192
+    },
+    {
+      "pixelSha256": "d412a1f897f08fd0e6cfa6a28c46cd45d99097c753deec5feb9d45477a668e38",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-royal-paladin-cloister",
+      "width": 240,
+      "height": 208
+    }
+  ]
+}

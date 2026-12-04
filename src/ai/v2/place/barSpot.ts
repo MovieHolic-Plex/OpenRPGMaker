@@ -34,6 +34,14 @@ const STEPS = [[1, 0], [-1, 0], [0, 1], [0, -1]] as const;
  * from 에서 가장 가까운 «막으면 길이 끊기는» 자리. 없으면 undefined(트인 곳 — 어디에 서도 돌아간다).
  * except = 지금 놓는 적 자신의 이벤트 id(제 칸을 막힌 칸으로 세지 않는다).
  */
+function hasGoalCommand(node: unknown): boolean {
+  if (Array.isArray(node)) return node.some(hasGoalCommand);
+  if (!node || typeof node !== "object") return false;
+  const r = node as Record<string, unknown>;
+  if (r.canEscape === false || r.kind === "transfer" || r.kind === "triggerEnding") return true;
+  return Object.values(r).some((v) => v && typeof v === "object" && hasGoalCommand(v));
+}
+
 export function findBarSpot(project: Project, map: GameMap, from: Pt, except?: string): BarSpot | undefined {
   const W = map.width, H = map.height;
   const others = blockersOf(map, except);
@@ -47,7 +55,7 @@ export function findBarSpot(project: Project, map: GameMap, from: Pt, except?: s
   const before = reachFrom(project, map, anchors, others);
   // 막은 저쪽에 «갈 곳» 이 있는 자리가 먼저다 — 도망 못 치는 싸움(보스), 다른 맵으로 가는 이동, 엔딩을 부르는 이벤트.
   // 왜(r6a 되풀이): 가장 가까운 끊는 자리가 보물 곁방 입구라 병사가 거기로 갔고, 보스 가는 통로는 그대로 열려 있었다.
-  const goals = (map.events ?? []).filter((e) => e.id !== except && /"canEscape":false|"kind":"transfer"|"kind":"triggerEnding"/u.test(JSON.stringify(e.pages ?? [])));
+  const goals = (map.events ?? []).filter((e) => e.id !== except && hasGoalCommand(e.pages ?? []));
   const touched = (seen: Uint8Array, e: Pt): boolean => [[0, 0], ...STEPS].some(([dx, dy]) => { const x = e.x + dx!, y = e.y + dy!; return x >= 0 && y >= 0 && x < W && y < H && !!seen[y * W + x]; });
   /** 이 칸들을 막으면 들어오는 쪽에서 못 닿게 되는 칸 수(막은 칸은 빼고)와, 그 저쪽에 갈 곳이 있는가. 들어오는 칸을 막는 자리는 -1. */
   const beyond = (cells: readonly Pt[]): { cut: number; goal: boolean } => {

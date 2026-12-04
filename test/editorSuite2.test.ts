@@ -1010,7 +1010,7 @@ describe("imagePlan", () => {
         const note = imagePlanBuildNote({ subject: "forest" } as never, { subject: "forest", cols: 48, rows: 32, data: {}, cells, description: d });
         expect(note.indexOf("속 빈 고목")).toBeGreaterThan(0);
         expect(note.indexOf("속 빈 고목")).toBeLessThan(note.indexOf("author_forest_route"));
-        expect(note).toContain("generate_missing_object");
+        expect(note).toContain("store_search");
       });
 
       it("carries the ideas on the point-read and no-layout paths too", () => {
@@ -1031,7 +1031,7 @@ describe("imagePlan", () => {
         })!;
         const note = describeNote(long);
         expect(note.length).toBeLessThanOrEqual(1600);
-        expect(note).toContain("generate_missing_object");
+        expect(note).toContain("store_search");
         expect(note).toContain("분위기·재질");
         expect(note).toContain("랜드마크0");
         expect(note).not.toContain("랜드마크9");

@@ -357,6 +357,14 @@ export type MessageWindowPosition = "top" | "center" | "bottom";
  * 선택지 한 줄. `showWhen` 이 거짓이면 목록에서 빠지고, `enableWhen` 이 거짓이면 흐리게 보이며 고를 수 없다
  * (`disabledText` 가 그 이유 한 줄). 둘 다 없으면 예전과 같이 늘 보이고 고를 수 있다. project/choiceView.ts.
  */
+export type ChanceBranch = {
+  /** 편집기 이름. 실행에는 쓰이지 않는다. */
+  label?: string;
+  /** 상대 가중치. 0 이하는 뽑히지 않는다. */
+  weight: number;
+  then: Command[];
+};
+
 export type ChoiceOption = {
   text: string;
   branch: Command[];
@@ -504,6 +512,12 @@ export type Command =
       consume?: boolean;
     }
   | { kind: "fork"; condition: Condition; then: Command[]; else?: Command[] }
+  /**
+   * 확률: 가중치가 있는 분기 중 하나를 뽑아 실행한다. 빈 분기는 아무 일도 없다.
+   * resultVariableId 가 있으면 뽑힌 번호(양수 가중치 행만, 기본 1부터)를 그 변수에 넣는다.
+   * resultIndexBase 가 0 이면 옛 가중 분기 호환으로 0부터 센다.
+   */
+  | { kind: "chance"; branches: ChanceBranch[]; resultVariableId?: string; resultIndexBase?: 0 | 1 }
   | { kind: "wait"; ms: number; /** 설정 시 이 변수 값(ms)만큼 대기. */ variableId?: string }
   | { kind: "inputWait"; variableId?: string }
   | {

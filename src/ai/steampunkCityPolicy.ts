@@ -15,19 +15,13 @@ export function isSteampunkTilesetDef(tileset: Pick<TilesetDef, "image"> | undef
   return tileset?.image.type === "bundled" && tileset.image.id === STEAMPUNK_TEXTURE;
 }
 
-/** 사용자가 칩셋을 직접 가리킨 식별자·이름. */
-const NAMES_STEAMPUNK_RE = /steampunk[_-]?city|oprn-steampunk|스팀\s*펑크\s*(?:칩셋|타일셋)/iu;
-/** 스팀펑크 풍경 낱말. 「공장」 하나만으로는 잡지 않는다(공장 지대·공장 도시·공장 마당처럼 장소를 말할 때만). */
-const STEAMPUNK_RE = /스팀\s*펑크|steam\s*punk|증기\s*(?:기관|도시|공장|열차|기차|전차|거리|선|시대)?|공장\s*(?:지대|도시|거리|마당|단지|구역)|산업\s*(?:도시|혁명)|공업\s*도시|보일러\s*실|기관\s*실|빅토리아\s*(?:풍|시대)|비행선\s*(?:정박|계류|선착)|\b(?:steam\s*(?:city|engine|train)|boiler\s*room|engine\s*room|industrial\s+(?:city|district|town)|victorian\s+(?:city|street))\b/iu;
-/** 하늘섬 — 다른 칩셋(sky_island)이 맡는다. */
-const SKY_ISLAND_RE = /하늘\s*섬|공중\s*섬|떠\s*있는\s*섬|부유\s*섬|sky\s*island|floating\s+island/iu;
-
 export function namesSteampunkTileset(text: string | undefined): boolean {
-  return !!text && NAMES_STEAMPUNK_RE.test(text);
+  const low = (text ?? "").toLowerCase();
+  return low.includes("steampunk_city") || low.includes("steampunk-city") || low.includes("oprn-steampunk");
 }
-/** 스팀펑크 도시 풍경을 말한 문장인가(하늘섬 제외). */
+/** 스팀펑크 칩셋 식별자 일치 판정 — 자연어 키워드 정규식 제거. */
 export function describesSteampunk(text: string | undefined): boolean {
-  return !!text && STEAMPUNK_RE.test(text) && !SKY_ISLAND_RE.test(text);
+  return namesSteampunkTileset(text);
 }
 export function hasSteampunkTileset(project: Pick<Project, "tilesets">): boolean {
   const def = project.tilesets[STEAMPUNK_TILESET_ID];
@@ -44,36 +38,24 @@ export interface SteampunkTarget {
   readonly outdoor?: "street" | "industrial" | "dock";
 }
 
-const ROOM_WORDS: readonly [RegExp, SteampunkRoom][] = [
-  [/보일러\s*실|boiler\s*room|화부실/iu, "boiler-room"],
-  [/기관\s*실|엔진\s*룸|engine\s*room|발전실/iu, "engine-room"],
-  [/연구실|실험실|연구소\s*(?:안|내부|실내)|\blab(?:oratory)?\b/iu, "lab"],
-  [/공방|작업장|대장간|workshop/iu, "workshop"],
-  [/선술집|술집|주점|펍|\b(?:tavern|pub)\b/iu, "tavern"],
-  [/여관|숙소|\binn\b/iu, "inn"],
-];
-const INDOOR_RE = /실내|안\s*(?:쪽|모습)|내부|방\s*안|interior|indoor/iu;
-const OUTDOOR_RE = /거리|도시|마을|광장|공장\s*(?:지대|마당|단지)|철도|선로|역|운하|부두|항구|선착장|비행선|street|city|district|station|canal|dock/iu;
+const STEAMPUNK_OUTDOORS: ReadonlySet<string> = new Set(["street", "industrial", "dock"]);
+const STEAMPUNK_ROOMS: ReadonlySet<string> = new Set<SteampunkRoom>(["boiler-room", "engine-room", "workshop", "lab", "inn", "tavern"]);
 
-/** 문장 → 야외 구성(거리 street · 공장과 역 industrial · 운하 부두 dock). */
 export function steampunkOutdoorStyleFor(text: string): "street" | "industrial" | "dock" {
-  if (/운하|부두|항구|선착장|비행선|잔교|\b(?:canal|dock|harbou?r|airship)\b/iu.test(text)) return "dock";
-  if (/공장|철도|선로|역\b|기차역|역사|화물|측선|기중기|급수탑|\b(?:factory|station|rail|industrial)\b/iu.test(text)) return "industrial";
-  return "street";
+  const low = text.trim().toLowerCase();
+  return STEAMPUNK_OUTDOORS.has(low) ? (low as "street" | "industrial" | "dock") : "street";
 }
 export function steampunkRoomFor(text: string): SteampunkRoom | null {
-  for (const [re, room] of ROOM_WORDS) if (re.test(text)) return room;
-  return null;
+  const low = text.trim().toLowerCase();
+  return STEAMPUNK_ROOMS.has(low) ? (low as SteampunkRoom) : null;
 }
 
 /**
- * 이 요청이 스팀펑크 칩셋 작업인가.
- *  - 대상 맵이 이미 steampunk_city 이면 그 맵(생성·수정만).
- *  - 아니면 «생성» 요청이 칩셋 이름을 부르거나 스팀펑크·증기·공장 도시·보일러실을 말했을 때 새 맵 — **프로젝트에 칩셋이 있을 때만**.
+ * 이 요청이 스팀펑크 칩셋 작업인가 — 대상 맵이 steampunk_city 이거나 LLM 의도 선언이 compose_steampunk_city_map / steampunk_city 식별자를 가리킬 때.
  */
 export function steampunkTargetFor(
   project: Pick<Project, "tilesets" | "maps">,
-  intent: Pick<IntentDeclaration, "mode" | "space" | "source">,
+  intent: Pick<IntentDeclaration, "mode" | "space" | "source"> & { readonly tools?: readonly string[] },
   requestText: string | undefined,
   mapId: string | null | undefined,
   lived: boolean,
@@ -83,12 +65,13 @@ export function steampunkTargetFor(
   const text = requestText ?? "";
   const map = mapId ? project.maps[mapId] : undefined;
   const room = steampunkRoomFor(text);
-  const indoorAsk = intent.space === "interior" || (!!room && (INDOOR_RE.test(text) || !OUTDOOR_RE.test(text)));
+  const indoorAsk = intent.space === "interior" || !!room;
   if (map && isSteampunkTilesetDef(project.tilesets[map.tilesetId])) {
     return indoorAsk && room ? { mapId: map.id, lived, room } : { mapId: map.id, lived, outdoor: steampunkOutdoorStyleFor(text) };
   }
   if (intent.mode !== "create") return null;
-  if (!NAMES_STEAMPUNK_RE.test(text) && !describesSteampunk(text)) return null;
+  const pickedTool = intent.tools?.includes("compose_steampunk_city_map") === true;
+  if (!pickedTool && !namesSteampunkTileset(text)) return null;
   if (indoorAsk) return { room: room ?? "workshop" };
   return { outdoor: steampunkOutdoorStyleFor(text) };
 }

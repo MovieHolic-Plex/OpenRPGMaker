@@ -29,7 +29,7 @@ export function shownChecks({ after, task, changed, cmds }: GameCheck): Finding[
       const w = Number(map.width), i = Number(raw.y) * w + Number(raw.x);
       const at = (layer: unknown) => Array.isArray(layer) ? Number(layer[i]) : -1;
       // 도구가 만든 장면 받침(ev_cutscene_*·호위 목적지)은 빼고, 그 칸이나 바로 위(북쪽) 칸에 물건 타일·건물 도장이 있으면 «그 물건 앞»이라 본다.
-      if (/^ev_(cutscene|escort)_/u.test(ev.id)) continue;
+      if (ev.id.startsWith("ev_cutscene_") || ev.id.startsWith("ev_escort_")) continue;
       // 바닥에 떨어진 증거(evidenceOnThing `<사람 id>_evidence`)는 그림 대신 가까이 오면 반짝인다(nearSparkle) — 맨땅이 아니다.
       // 이 칸에 「물건을 찍거나 옮겨라」를 내면 모델이 칸을 일곱 번 옮기고 대사의 자리 말과 어긋났다(2026-10-31 mef3 terra 추리).
       if (examinePages.every((pg) => !!obj((pg as Obj).nearSparkle))) continue;
@@ -52,7 +52,7 @@ export function shownChecks({ after, task, changed, cmds }: GameCheck): Finding[
   // 1c2) 그림 있는 사람의 「그림 없는 기본 페이지」가 말을 한다 — 장면 전에는 빈 바닥인데 결정 키를 누르면 대사가 나온다
   //   (2026-10-25 장난감 가게 G38: 회상 대역 ev_flashback_* 의 투명 페이지 0 에 「젊은 제페토: …」 한 줄).
   for (const ev of changed) {
-    if (ev.mapId === "common" || /^ev_(cutscene|escort)_/u.test(ev.id)) continue;
+    if (ev.mapId === "common" || ev.id.startsWith("ev_cutscene_") || ev.id.startsWith("ev_escort_")) continue;
     const drawn = (pg: Obj) => { const g = obj(pg.graphic); return !!(g && (g.sprite || g.appearanceId)); };
     if (!ev.pages.some((pg) => drawn(pg as unknown as Obj))) continue;
     const bare = ev.pages.find((pg) => { const p = pg as unknown as Obj; return !drawn(p) && obj(p.trigger)?.kind === "action" && !((p.conditions as unknown[] | undefined) ?? []).length

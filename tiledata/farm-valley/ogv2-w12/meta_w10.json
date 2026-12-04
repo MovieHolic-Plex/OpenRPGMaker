@@ -177,6 +177,12 @@
     "type": "building",
     "w": 7,
     "h": 6,
+    "signSlot": {
+      "dx": 1,
+      "dy": 2,
+      "w": 5,
+      "h": 1
+    },
     "tags": [
       "farm-valley",
       "building",
@@ -184,7 +190,7 @@
       "shop",
       "produce"
     ],
-    "description": "줄무늬 차양과 청과물 진열대가 펼쳐진 농산물 직판장 상점"
+    "description": "사과·저울·밀단 수확 픽토그램 간판과 줄무늬 차양·청과물 진열대가 펼쳐진 농산물 직판장 상점"
   },
   {
     "id": "fm-bld-winery-brewery",

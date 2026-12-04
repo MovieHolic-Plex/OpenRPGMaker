@@ -172,12 +172,13 @@ export function vanishingChasers(project: Project): string[] {
 /** 같은 이름·같은 역할의 맵(「저택 2층」 둘, 「지하 예배당」과 「저택 지하 예배당」) — 이번 실행이 새로 만들거나 이름을 바꾼 맵이 낀 쌍만(G19). */
 export function duplicateMaps(before: Project, after: Project): string[] {
   const norm = (s: string) => s.replace(/\s+/gu, "").replace(/\(.*?\)|（.*?）/gu, "");
-  const maps = Object.values(after.maps).map((m) => ({ id: m.id, name: m.name ?? m.id, key: norm(m.name ?? ""), touched: !before.maps[m.id] || before.maps[m.id]!.name !== m.name }));
+  const maps = Object.values(after.maps)
+    .filter((m) => { const meta = m as unknown as { archived?: boolean; unused?: boolean }; return !meta.archived && !meta.unused; })
+    .map((m) => ({ id: m.id, name: m.name ?? m.id, key: norm(m.name ?? ""), touched: !before.maps[m.id] || before.maps[m.id]!.name !== m.name }));
   const out: string[] = [];
   for (let i = 0; i < maps.length; i++) for (let j = i + 1; j < maps.length; j++) {
     const a = maps[i]!, b = maps[j]!;
     if (!a.touched && !b.touched) continue;
-    if (/미사용|unused|백업|backup|사본|copy/iu.test(`${a.name}${b.name}`)) continue;
     const [short, long] = a.key.length <= b.key.length ? [a.key, b.key] : [b.key, a.key];
     if (short.length < 4 || !(long === short || long.endsWith(short))) continue;
     out.push(`「${a.name}」(${a.id}) 와 「${b.name}」(${b.id})`);
@@ -199,9 +200,9 @@ export function flatPerDayPeople(project: Project, task: string, asked: Readonly
     row.ids.push(ev.id);
     const note = (c: Obj) => {
       const id = String(c.variableId ?? (c.kind === "var" ? c.id : "") ?? "");
-      if (!id || /affection|호감|love|like|heart/iu.test(id)) return;
-      const name = project.variables.find((v) => v.id === id)?.name ?? "";
-      if (/호감|affection/iu.test(name)) return;
+      if (!id) return;
+      const v = project.variables.find((entry) => entry.id === id) as ({ role?: string } | undefined);
+      if (v?.role === "affection") return;
       row.values.add(`${id}:${String(c.value)}`);
     };
     for (const pg of pages) {

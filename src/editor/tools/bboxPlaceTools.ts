@@ -14,6 +14,7 @@ import { resolveGraphic } from "./eventCompile";
 import { DUNGEON_ENTRANCE_TAG, linkEntranceInDraft } from "./dungeonLinkTools";
 import { ToolError, type ToolDefinition } from "./types";
 import { layBboxVillageInDraft, type BboxVillageLayout } from "./bboxVillage";
+import { layVillageCanvasInDraft, villageCanvasCatalog, VILLAGE_CANVAS_SCHEMA, type CanvasPlacedBuilding, type VillageCanvasLayout } from "./villageCanvas";
 
 const createMapTool = MAP_TOOLS.find((tool) => tool.name === "create_map")!;
 const resizeMapTool = MAP_TOOLS.find((tool) => tool.name === "resize_map")!;
@@ -185,5 +186,118 @@ export const LAY_VILLAGE_LAYOUT_TOOL: ToolDefinition = {
   },
 };
 
-export const BBOX_PLACE_TOOLS: readonly ToolDefinition[] = [LAY_DUNGEON_LAYOUT_TOOL, LAY_VILLAGE_LAYOUT_TOOL];
+export const READ_VILLAGE_CANVAS_CATALOG_TOOL: ToolDefinition = {
+  name: "read_village_canvas_catalog",
+  description:
+    "Returns the compact role-grouped outdoor catalog (surfaces, autotiles, tileGroups, repeating road/paving kits, buildings with door coordinates, trees, fences/hedges, and props) for any flat chipset so you can author a new outdoor map or batch-dress an existing map with lay_village_canvas.",
+  mode: "read",
+  parameters: {
+    type: "object",
+    properties: {
+      mapId: { type: "string", description: "optional target map id (uses its tilesetId)" },
+      tilesetId: { type: "string", description: "optional chipset id (e.g. modern_city, joseon_baram, jp_city, farm_valley)" },
+      tag: { type: "string", description: "optional tag filter (e.g. 'country:kr' for Korean modern_city kits)" },
+      query: { type: "string", description: "optional search words to narrow kits" },
+      maxPerGroup: { type: "integer", description: "max items per role section (10–80, default 36)" },
+    },
+  },
+  run(project, args) {
+    const mapId = typeof args.mapId === "string" && args.mapId.trim() ? args.mapId.trim() : "";
+    const map = mapId ? project.maps[mapId] : undefined;
+    if (mapId && !map) throw new ToolError(`map ${mapId} does not exist.`, { code: "map-not-found", mapId });
+    const tilesetId = (typeof args.tilesetId === "string" && args.tilesetId.trim()) || map?.tilesetId || project.maps[project.startMapId]?.tilesetId || "joseon_baram";
+    const ts = project.tilesets[tilesetId];
+    if (!ts) throw new ToolError(`tileset "${tilesetId}" is not in this project.`, { code: "tileset-missing" });
+    const catalog = villageCanvasCatalog(ts, {
+      ...(typeof args.query === "string" && args.query.trim() ? { query: args.query.trim() } : {}),
+      ...(typeof args.tag === "string" && args.tag.trim() ? { tag: args.tag.trim() } : {}),
+      ...(typeof args.maxPerGroup === "number" ? { maxPerGroup: args.maxPerGroup } : {}),
+    });
+    return {
+      summary: `${tilesetId} 야외 캔버스 카탈로그 (${catalog.length}자)`,
+      data: { tilesetId, catalog },
+    };
+  },
+};
+
+export const LAY_VILLAGE_CANVAS_TOOL: ToolDefinition = {
+  name: "lay_village_canvas",
+  description:
+    "Lays a model-authored outdoor canvas on ANY flat chipset (modern_city, joseon_baram, jp_city, farm_valley, snow_north, desert_east, etc.) in one atomic pass: paints surfaces (autotiles, tileGroups, kit:<id>, tile:<n>), repeats lines (fences, hedges, tree borders, 2-lane roads, street lamps), stamps wallRings/bridges/buildings/stamps, and checks overlaps, door reachability & ground density. Use canvas.mode:'replace' (default) for a fresh map or canvas.mode:'patch' with mapId to richly dress an existing map while preserving events & layout.",
+  mode: "write",
+  parameters: {
+    type: "object",
+    properties: {
+      canvas: VILLAGE_CANVAS_SCHEMA,
+      tilesetId: { type: "string", description: "chipset id (defaults to target map's tileset or joseon_baram)" },
+      name: { type: "string" },
+      mapId: { type: "string", description: "existing map id (required when canvas.mode is 'patch')" },
+      id: { type: "string" },
+    },
+    required: ["canvas"],
+  },
+  run(draft, args) {
+    const canvas = args.canvas as VillageCanvasLayout | null | undefined;
+    const mode = canvas?.mode === "patch" ? "patch" : "replace";
+    if (!canvas || typeof canvas !== "object") {
+      throw new ToolError("canvas must be an object.", { code: "invalid-args" });
+    }
+    if (mode === "replace" && (!Array.isArray(canvas.surfaces) || (!Array.isArray(canvas.buildings) && !Array.isArray(canvas.vignettes) && !Array.isArray(canvas.buildingRows)))) {
+      throw new ToolError("replace mode canvas must include width, height, surfaces[] and buildings[] (or buildingRows[] / vignettes[]).", { code: "invalid-args" });
+    }
+    const existingMap = typeof args.mapId === "string" && args.mapId.trim() ? draft.maps[args.mapId.trim()] : undefined;
+    if (mode === "patch" && !existingMap) {
+      throw new ToolError("patch mode requires an existing mapId.", { code: "map-not-found" });
+    }
+    let old: GameEvent[] = [];
+    const tilesetId = (typeof args.tilesetId === "string" && args.tilesetId.trim())
+      || canvas.tilesetId?.trim()
+      || existingMap?.tilesetId
+      || "joseon_baram";
+    const res = layVillageCanvasInDraft(draft, { ...canvas, ...(typeof args.name === "string" && args.name.trim() ? { name: args.name.trim() } : {}) }, {
+      tilesetId,
+      prepare: (W, H, tsId, m) => {
+        if (m === "patch") {
+          return { map: existingMap! };
+        }
+        const p = prepareMap(draft, args, W, H, tsId, "village");
+        old = p.old;
+        return p;
+      },
+    });
+    const data = res.data as { mapId: string; tilesetId: string; mode: "replace" | "patch"; entrance: Pt | null; doors: unknown[]; buildings?: CanvasPlacedBuilding[]; stats: unknown };
+    const map = draft.maps[data.mapId]!;
+    if (mode === "replace") {
+      map.locations = (map.locations ?? []).filter((l) => !(l.tags ?? []).some((t) => t === BBOX_DECL_TAG || t === "canvas-building" || t === COMPOSED_LAYOUT_TAG));
+      writeLayoutDecl(map, "village", { canvas: true, tilesetId: data.tilesetId, doors: data.doors, entrance: data.entrance, stats: data.stats });
+    }
+    for (const b of data.buildings ?? []) {
+      const note = b.door && b.front ? `문 (${b.door[0]},${b.door[1]}) · 접근칸 (${b.front[0]},${b.front[1]})` : `건물 (${b.kitId})`;
+      addMapLocation(map, {
+        name: b.name,
+        x: b.x,
+        y: b.y,
+        w: b.w,
+        h: b.h,
+        note,
+        tags: ["canvas-building", `${data.tilesetId}-building`, COMPOSED_LAYOUT_TAG, b.kitId],
+      });
+    }
+    const notes = [...(res.warnings ?? [])];
+    if (mode === "replace") {
+      if (old.length && data.entrance) carryEvents(draft, map, old, undefined, data.entrance, notes);
+      if (draft.startMapId === map.id && data.entrance && isPassable(draft, map, data.entrance.x, data.entrance.y)) {
+        draft.startPos = { ...draft.startPos, x: data.entrance.x, y: data.entrance.y };
+      }
+    }
+    return { ...res, warnings: notes };
+  },
+};
+
+export const BBOX_PLACE_TOOLS: readonly ToolDefinition[] = [
+  LAY_DUNGEON_LAYOUT_TOOL,
+  LAY_VILLAGE_LAYOUT_TOOL,
+  READ_VILLAGE_CANVAS_CATALOG_TOOL,
+  LAY_VILLAGE_CANVAS_TOOL,
+];
 export { carryEvents as carryRelaidEvents };

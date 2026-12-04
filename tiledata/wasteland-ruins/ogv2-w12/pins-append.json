@@ -531,7 +531,15 @@
     "wl:kit:wl-w12-in-vault-overseer-desk:0,1": 3625,
     "wl:kit:wl-w12-in-vault-overseer-desk:1,1": 3626,
     "wl:kit:wl-w12-in-vault-overseer-desk:2,1": 3627,
-    "wl:kit:wl-w12-in-vault-overseer-desk:3,1": 3628
+    "wl:kit:wl-w12-in-vault-overseer-desk:3,1": 3628,
+    "wl:kit:wl-w12-water-purifier-tower:0,0": 3968,
+    "wl:kit:wl-w12-water-purifier-tower:5,0": 3969,
+    "wl:kit:wl-w12-water-purifier-tower:5,1": 3970,
+    "wl:kit:wl-w12-water-purifier-tower:5,4": 3971,
+    "wl:kit:wl-w12-wind-solar-station:0,3": 3972,
+    "wl:kit:wl-sign-en-saloon-bar:0,0": 3973,
+    "wl:kit:wl-sign-en-saloon-bar:1,0": 3974,
+    "wl:kit:wl-sign-en-saloon-bar:2,0": 3975
   },
   "baseCount": 3098
 }

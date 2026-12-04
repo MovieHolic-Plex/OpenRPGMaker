@@ -18,14 +18,18 @@ import { placeLayoutProblems } from "../place/builders/placeLayout";
 import { V2Session } from "../turn/session";
 import { placeFixVerbs } from "./placeFix";
 import { repairCapOf } from "../turn/session";
-import { stageOpensBattle } from "../story/stageBattle";
-import { findingKey, findingLine, tagged, type Finding } from "./finding";
+import { findingBody, findingKey, findingLine, tagged, type Finding } from "./finding";
 import { findingEn, refNames, type RefNames } from "./findingEn";
 import { endsAtMvp } from "./blueprintScale";
 import { jsonEqual } from "@/util/structuralJson";
 
-/** 안 바뀌어도 정상인 쓰기 도구 — 설정(이미 기본값일 수 있다)·스토어 평가/답글/소식 카드. */
-const NO_CHANGE_OK = (name: string): boolean => name === "set_project_settings" || /^store_(game|review)_/u.test(name);
+/** 안 바뀌어도 정상인 도구 — 설정(이미 기본값일 수 있다) 및 프로젝트 파일을 바꾸지 않는 스토어 조회·제안 카드 도구. */
+const NO_CHANGE_OK_TOOLS: ReadonlySet<string> = new Set([
+  "set_project_settings",
+  "store_search", "store_my_items", "store_game_reviews", "store_game_changes",
+  "store_game_post", "store_review_reply", "store_publish", "store_set_visibility",
+]);
+const NO_CHANGE_OK = (name: string): boolean => NO_CHANGE_OK_TOOLS.has(name);
 
 /** 음악 요청의 일감인 게임 검사 — 나머지(이미 있던 위협·출하 차단 등)는 음악만 바라는 요청에서 참고다. */
 const MUSIC_WORK: ReadonlySet<string> = new Set(["음악", "효과음", "실행", "부작용"]);
@@ -82,7 +86,7 @@ function gameFindings(before: Project, after: Project, task: string, writes?: St
  */
 export function v2BaselineGameKeys(project: Project, task: string): Set<string> {
   const baselineGame = gameFindings(project, project, task).filter(
-    (f) => !(f.judge === "game" && /^\[게임 검사 [^\]]+\] 요청(?:에|은)(?=\s)/u.test(f.ko)),
+    (f) => !(f.requestScoped === true || (f.judge === "game" && (findingBody(f).startsWith("요청에 ") || findingBody(f).startsWith("요청은 ")))),
   );
   return new Set([...baselineGame, ...autoPlayFindings(project, task)].map(textKey));
 }
@@ -93,24 +97,9 @@ function autoPlayFindings(project: Project, task: string): readonly Finding[] {
   try { return playProblems(project); } catch { return []; }
 }
 
-/**
- * 연출 비평가는 지도 틀만 본다 — 전투 화면은 그 틀에 없다. 컷신(또는 그 사람)이 지금 전투를 연다면 «싸움이 안 보인다»류 지적은 지난 일이다
- * (2026-10-30 omo-loop-1030b terra boss-room r1·r3: 컷신에 전투를 patch_event_page 로 붙이고 run_scene_test 로 전투 진입까지 확인했는데,
- * 붙이기 전에 받은 연출 비평 «요청한 싸움은 보이지 않는다»가 관문 항목으로 남아 두 판 모두 막힘으로 끝났다).
- */
-const FIGHT_WORD = /싸움|싸우|전투|결투|battle|fight/iu;
-
-function withoutStaleFightCritique(project: Project, session: V2Session, open: ReturnType<V2Session["unresolved"]>): ReturnType<V2Session["unresolved"]> {
-  return open.map((o) => {
-    const st = o.name.includes("컷신(") ? session.stages.get(o.mapId) : undefined;
-    if (!st || !stageOpensBattle(project, o.mapId, st.eventIds)) return o;
-    return { ...o, problems: o.problems.filter((p) => !(p.startsWith("[연출 비평]") && FIGHT_WORD.test(p))) };
-  }).filter((o) => o.problems.length);
-}
-
 export function v2GateProblems(session: V2Session, env?: PiAssistantV2Env): { problems: V2GateProblem[]; leftovers: string[]; missing: string[] } {
   if (session.questions.length) return { problems: [], leftovers: [], missing: [] };
-  const open = env ? withoutStaleFightCritique(env.ctx.project, session, session.unresolved()) : session.unresolved();
+  const open = session.unresolved();
   const missing = [...session.missingArt];
   const fixable = open.filter((o) => o.rounds < o.cap);
   // 게임 내용 검사(날씨·엔딩·상태·물건 고르기·깃발·부작용) — 요청 낱말과 실제로 바뀐 이벤트를 맞댄다.

@@ -5,6 +5,12 @@
     "type": "building",
     "w": 6,
     "h": 9,
+    "signSlot": {
+      "dx": 1,
+      "dy": 6,
+      "w": 3,
+      "h": 1
+    },
     "tags": [
       "murim",
       "sect",
@@ -14,7 +20,7 @@
       "tower",
       "building"
     ],
-    "description": "소림·명문정파 삼층 장경각 목탑 (3단 겹처마 청기와·풍경·주칠 난간·장경각 현판)"
+    "description": "소림·명문정파 삼층 장경각 목탑 (3단 겹처마 청기와·풍경·주칠 난간·금빛 팔정법륜 쌍연화 픽토그램 현판)"
   },
   {
     "id": "mu-w12-alchemy-furnace-hall",

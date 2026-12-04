@@ -63,6 +63,7 @@ import { abortHop, clearAllHopScales, PLAYER_SHADOW_KEY } from "@/player/charact
 import { destroyCharacterShadow, destroyAllCharacterShadows } from "@/player/characterShadow";
 import { startMapBgm, startMapBgs } from "@/player/mapBgm";
 import { eventSpriteFrameForDirection, eventSpriteScale, resolveEventSpriteTexture, withDerivedFieldFoe } from "@/player/eventSpriteResources";
+import { ensureTilesetKitTexture } from "@/assets/tilesetKitTextures";
 import {
   characterDepth,
   characterSpriteY,
@@ -88,6 +89,9 @@ import { applyMapDefaultLighting } from "@/project/lightingRules";
 import { initializeFieldSpawnsForScene } from "@/player/playSceneFieldSpawns";
 import { renderFarmOverlays } from "@/player/playSceneFarming";
 import { renderPlaceableOverlays, syncForageWarnings } from "@/player/playScenePlaceables";
+import { renderPlaySceneSignboards } from "@/player/playSceneSignboards";
+import { runtimeUiLocale } from "@/player/runtimeUiStrings";
+import type { SupportedLocale } from "@/i18n/locale";
 import { eventMayMatchTrigger, initialRuntimeEventPositions,
 runtimeEventViewsForMap,
 type RuntimeEventView, } from "@/project/runtimeEventState"
@@ -158,6 +162,7 @@ interface TileLayerSignature {
   readonly relief: number;
   readonly overlays: string;
   readonly crops: unknown;
+  readonly signLocale: SupportedLocale;
 }
 
 const tileLayerSignatures = new WeakMap<object, TileLayerSignature>();
@@ -447,6 +452,10 @@ export function renderTiles<
   }
   renderFarmOverlays(scene, store.getCurrent().database.crops ?? []);
   renderPlaceableOverlays(scene);
+  renderPlaySceneSignboards(scene, tileset, pass.textureKey, (image) => {
+    bumpPerfCounter(scene, "tileObjectsCreated");
+    trackRootYSortTile(scene, image);
+  });
   renderEvents(scene);
 }
 
@@ -536,6 +545,7 @@ function tileLayerSignature<TImage extends RenderedTileImage, TSprite extends Re
     relief: reliefSignature(map.relief),
     overlays: mapOverlaysSignature(map.id, session),
     crops: project.database.crops,
+    signLocale: runtimeUiLocale(project),
   };
 }
 
@@ -574,6 +584,7 @@ function sameTileLayerSignature(left: TileLayerSignature, right: TileLayerSignat
     && left.relief === right.relief
     && left.overlays === right.overlays
     && left.crops === right.crops
+    && left.signLocale === right.signLocale
   );
 }
 
@@ -1032,6 +1043,9 @@ function renderEvents<TImage extends RenderedTileImage, TSprite extends Rendered
     const pattern = overrideFrame ?? authoredPattern;
     const spriteTexture = withDerivedFieldFoe(scene, resolveEventSpriteTexture(store.getCurrent(), sprite.id, pattern), view.page?.graphic);
     if (!spriteTexture) scene.missingResources.add(sprite.id);
+    if (spriteTexture?.texture.startsWith("kit:")) {
+      ensureTilesetKitTexture(scene as unknown as Phaser.Scene, project, spriteTexture.texture);
+    }
     // Static art has one frame. Charset overrides already encode direction/walk.
     const activePropFrame = activeInteractivePropFrameForEvent(
       scene as unknown as PlaySceneContext,
@@ -1042,7 +1056,7 @@ function renderEvents<TImage extends RenderedTileImage, TSprite extends Rendered
     const frame =
       activePropFrame !== undefined
         ? activePropFrame
-        : spriteTexture?.fitSize || spriteTexture?.propTileScale
+        : spriteTexture?.fitSize || (spriteTexture?.propTileScale && !spriteTexture?.transitVehicle)
           ? spriteTexture.frame
           : overrideFrame !== undefined
             ? overrideFrame

@@ -45,23 +45,12 @@ const minDensityFor = (floor: number): number => floor >= 100 ? 0.06 : floor >= 
 export const SPACE = { densityMinFloor: 30, roomEmptyPct: 25, roomEmptyMinFloor: 30, rectMinSide: 3, rectArea: 12, corridorEmptyPct: 30, bigHall: 80, hallFillPct: 20, hallFarPct: 10, rugBigRoom: 150 } as const;
 
 const N4: readonly (readonly [number, number])[] = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-const IDEAS: readonly [RegExp, string][] = [
-  [/stair/u, "a centrepiece (statue, plant stand or side table), benches along the walls, a coat rack, a notice board"],
-  [/book|stack|librar|archive/u, "rows of bookshelves back to back with 1-2 cell aisles, a library ladder, catalog drawers, a reading desk"],
-  [/reading|study|office/u, "reading tables with chairs and lamps, a lectern, a desk with its chair, a globe"],
-  [/common|tavern|taproom|hall|bar|dining|mess/u, "dining tables in rows with benches or chairs, a bar counter with stools, a hearth corner with armchairs"],
-  [/entrance|foyer|lobby|reception/u, "a centrepiece (fountain or statue) flanked by columns, benches, plants and vases along the walls, a reception counter"],
-  [/drawing|parlou?r|lounge|sitting/u, "a seating group (sofa, armchairs, tea table), a piano, display cabinets"],
-  [/kitchen|pantry|larder/u, "work counters, a prep table, a range, barrels and sacks, shelves with pots"],
-  [/guard|watch|barrack/u, "a table with stools, weapon racks, a brazier, a notice board"],
-  [/cell|prison|jail|dungeon/u, "a cot, a straw pile, a slop bucket, shackles"],
-  [/bed|guest|sleep|chamber/u, "a bed with a nightstand, a wardrobe, a chest at the foot, a washbasin"],
-  [/stor|cellar|ware/u, "stacks of crates, barrels, sacks, shelves"],
-  [/chapel|church|shrine|temple/u, "rows of pews facing an altar, candle stands, a lectern"],
-  [/forge|smith|workshop/u, "an anvil by the forge, a quench tub, tool racks, a workbench"],
-];
-const ideasFor = (text: string): string => IDEAS.find(([re]) => re.test(text))?.[1] ?? "groups of furniture that belong together (a table with its chairs, a work counter with shelves, a seating corner)";
-const isCorridor = (r: SpaceRoom) => r.role === "corridor" || /corridor|hallway|passage/u.test(`${r.id} ${r.purpose ?? ""}`.toLowerCase());
+const ideasFor = (_text: string): string => "groups of furniture that belong together (a table with its chairs, a work counter with shelves, a seating corner)";
+const isCorridor = (r: SpaceRoom) => {
+  if (r.role === "corridor") return true;
+  const id = r.id.trim().toLowerCase();
+  return id === "corridor" || id === "hallway" || id === "passage";
+};
 
 /** 가장 큰 참 사각형(막대 그래프 방법) — [x, y, w, h]. */
 function largestRect(W: number, H: number, ok: (i: number) => boolean): { area: number; rect: [number, number, number, number] | null } {

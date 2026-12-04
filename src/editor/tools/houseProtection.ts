@@ -57,10 +57,12 @@ function ownerships(map: GameMap): Ownership[] {
   return [
     ...(map.layoutPlan?.regions ?? []).filter((region) => region.role === "house")
       .map((region): Ownership => ({ source: "layout", id: region.id, rect: region, cells: regionCells(map, region) })),
-    ...(map.structurePlacements ?? []).map((placement): Ownership => ({
-      source: "placement", id: placement.id, rect: placement,
-      cells: rectCells(placement, map),
-    })),
+    ...(map.structurePlacements ?? [])
+      .filter((placement) => placement.source !== "ai")
+      .map((placement): Ownership => ({
+        source: "placement", id: placement.id, rect: placement,
+        cells: rectCells(placement, map),
+      })),
   ];
 }
 

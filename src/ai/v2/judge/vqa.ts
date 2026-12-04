@@ -4,11 +4,12 @@
 // 한 판 = 찍기(맵마다 1배 전체 · 타이틀 그림 · 오프닝 그림/애니메틱 틀) → 검수자(역할표의 «눈» 또는 «검토자», 주 모델과 다른 계열을 먼저)
 // → 결함 목록(어디·무엇·왜) → 조수가 고침 → 다음 판. 결함 판정은 모델이 하되, 판 수·끝내기·보고 문구는 코드가 정한다.
 // 이 파일은 순수하다(찍기·호출은 넘겨받는다). 실행기 연결은 scripts/lib/assistantV2Runtime.ts.
+import { ARGON_VISION_MODELS } from "../../assistantRoles";
 import { ASSISTANT_CHATGPT_EFFORT, ASSISTANT_CHATGPT_MODEL } from "../../chatgptDefault";
 import { ASSISTANT_CLAUDE_EFFORT, ASSISTANT_CLAUDE_MODEL } from "../../claudeDefault";
-import { roomSpecOf } from "@/editor/handInterior/builder";
 import { BLUEPRINT_OPENING_SHOT_PREFIX } from "@/editor/tools/blueprintOpening";
-import type { Project } from "@/project/types";
+import type { GameMap, Project } from "@/project/types";
+import { jsonEqual } from "@/util/structuralJson";
 import { isProgramRoom, programRoomKind } from "../place/programMark";
 
 export const VQA_MAX_ROUNDS = 3;
@@ -29,6 +30,8 @@ export interface VqaShot {
   /** 대상 열쇠 — 맵 id · 그림 자원 id · 오프닝 애니메틱 장면 id · 오프닝 무대(`stage:<mapId>:<eventId>`). 같은 결함인지는 이 열쇠로 먼저 가른다. */
   readonly ref?: string;
   readonly image: string;
+  /** 확대·분할 클로즈업 샷 여부. */
+  readonly isCrop?: boolean;
 }
 
 export interface VqaDefect {
@@ -38,6 +41,10 @@ export interface VqaDefect {
   readonly severity: "blocker" | "polish";
   /** 결함이 난 그림의 대상(VqaShot.ref) — 고치기 지시가 «어디를 고칠지»를 짚고, 판 사이에 같은 결함을 알아보는 열쇠다. */
   readonly target?: { readonly kind: VqaShot["kind"]; readonly ref?: string };
+  /** VQA 모델이 에디터 맵/이벤트 도구로 고칠 수 있는지 직접 판정한 값(생략 시 true 취급). */
+  readonly fixable?: boolean;
+  /** VQA 모델이 분류한 결함 카테고리(예: runtime-hud, outside-model 등). */
+  readonly category?: string;
 }
 
 export interface VqaRound {
@@ -49,13 +56,125 @@ export interface VqaRound {
   readonly problem?: string;
 }
 
+export type VqaScope = "wholeGame" | "mapsOnly";
+
+export interface VqaFocusRegion {
+  readonly mapId: string;
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+export interface VqaShotPlanOptions {
+  /** "wholeGame" (기본) = 타이틀·오프닝·전체 맵 · "mapsOnly" = 이번 턴에 깔거나 바꾼 맵(+선택 영역 확대)만. */
+  readonly scope?: VqaScope;
+  /** 선택 영역 편집 시 수정 구역(주변 여유 포함)을 1배 클로즈업으로 함께 찍는다. */
+  readonly focusRegion?: VqaFocusRegion;
+  /** 이미 계산해 둔 바뀐 맵 id 집합(없으면 captureVqaShots 가 before/after 로 계산한다). */
+  readonly changedMapIds?: ReadonlySet<string>;
+}
+
+/** 맵 화면 렌더에 실제로 보이는 데이터만 뽑는다 — BGM·조우율·대사 텍스트만 바뀐 턴은 제외한다. */
+function mapVisualSnapshot(map: GameMap): unknown {
+  return {
+    width: map.width,
+    height: map.height,
+    tilesetId: map.tilesetId,
+    tileSize: map.tileSize,
+    visualTopOverhangPx: map.visualTopOverhangPx ?? null,
+    lowerTiles: map.lowerTiles,
+    upperTiles: map.upperTiles,
+    lowerOverlayTiles: map.lowerOverlayTiles ?? null,
+    upperOverlayTiles: map.upperOverlayTiles ?? null,
+    shadowBits: map.shadowBits ?? null,
+    lowerTileStacks: map.lowerTileStacks ?? null,
+    upperTileStacks: map.upperTileStacks ?? null,
+    relief: map.relief ?? null,
+    doodadGroups: map.doodadGroups ?? null,
+    defaultLighting: map.defaultLighting ?? null,
+    background: map.background ?? null,
+    worldmapSource: map.worldmapSource ?? null,
+    climate: map.climate ?? null,
+    events: (map.events ?? []).map((ev) => ({
+      id: ev.id,
+      x: ev.x,
+      y: ev.y,
+      sprite: ev.sprite ?? null,
+      pages: (ev.pages ?? []).map((p) => ({
+        graphic: p.graphic,
+        priority: p.priority,
+        footprint: p.footprint ?? null,
+        conditions: p.conditions,
+      })),
+    })),
+  };
+}
+
+/** 기준선 대비 화면(타일·지형·조명·NPC/이벤트 자리·외형)이 새로 생기거나 바뀐 맵 id 집합. */
+export function changedVisualMapIds(before: Project, after: Project): Set<string> {
+  const changed = new Set<string>();
+  for (const [id, map] of Object.entries(after.maps ?? {})) {
+    if (!map) continue;
+    const prev = before.maps?.[id];
+    if (!prev || !jsonEqual(mapVisualSnapshot(prev), mapVisualSnapshot(map))) {
+      changed.add(id);
+    }
+  }
+  return changed;
+}
+
+/**
+ * 512px 렌더 상한에서 최소 ~18~20px/칸 해상도를 보장하는 분할 창 크기와 오버랩(2026-12-02 gpt-6.2-sol 20판 실측):
+ * - ≤26칸(실내·소형 맵): 이미 ≥20px/칸이므로 분할 없이 1장이 문맥·재현율 우세(24×11: 75% vs 50%).
+ * - >26칸(52×40 → 2×2, 72×54 → 3×2): 4칸 오버랩 분할로 재현율 33%→100% · 정상 맵 blocker 오탐 0건.
+ */
+export const VQA_OVERLAP_TILE_SPAN = 26;
+export const VQA_OVERLAP_CELLS = 4;
+
+/** 큰 맵(>26칸)을 4칸 오버랩 격자로 나눈 촬영 창 목록. 소형 맵(≤26×26)은 빈 배열(분할 안 함). */
+export function vqaOverlapGrid(map: Pick<GameMap, "width" | "height">, maxSpan = VQA_OVERLAP_TILE_SPAN, overlap = VQA_OVERLAP_CELLS): Array<{ readonly name: string; readonly x: number; readonly y: number; readonly w: number; readonly h: number }> {
+  const cols = Math.min(3, Math.max(1, Math.ceil(map.width / maxSpan)));
+  const rows = Math.min(3, Math.max(1, Math.ceil(map.height / maxSpan)));
+  if (cols * rows <= 1) return [];
+  const cellW = Math.ceil(map.width / cols);
+  const cellH = Math.ceil(map.height / rows);
+  const halfOv = Math.floor(overlap / 2);
+  const out: Array<{ readonly name: string; readonly x: number; readonly y: number; readonly w: number; readonly h: number }> = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const x0 = Math.max(0, c * cellW - (c > 0 ? halfOv : 0));
+      const y0 = Math.max(0, r * cellH - (r > 0 ? halfOv : 0));
+      const x1 = Math.min(map.width, (c + 1) * cellW + (c + 1 < cols ? overlap - halfOv : 0));
+      const y1 = Math.min(map.height, (r + 1) * cellH + (r + 1 < rows ? overlap - halfOv : 0));
+      out.push({ name: `${cols}×${rows} R${r + 1}C${c + 1}`, x: x0, y: y0, w: x1 - x0, h: y1 - y0 });
+    }
+  }
+  return out;
+}
+
+/** 선택 영역 주변 맥락(길·이웃 건물)이 함께 보이도록 여유 3칸·최소 12×10칸으로 감싼 촬영 구역을 계산한다. */
+function paddedFocusCrop(map: GameMap, focus: VqaFocusRegion): { x: number; y: number; w: number; h: number } | undefined {
+  const pad = 3;
+  const minW = Math.min(map.width, 12);
+  const minH = Math.min(map.height, 10);
+  const rawW = Math.min(map.width, Math.max(minW, Math.max(1, Math.round(focus.width)) + pad * 2));
+  const rawH = Math.min(map.height, Math.max(minH, Math.max(1, Math.round(focus.height)) + pad * 2));
+  if (rawW >= map.width && rawH >= map.height) return undefined;
+  const cx = focus.x + focus.width / 2;
+  const cy = focus.y + focus.height / 2;
+  const x = Math.max(0, Math.min(map.width - rawW, Math.floor(cx - rawW / 2)));
+  const y = Math.max(0, Math.min(map.height - rawH, Math.floor(cy - rawH / 2)));
+  return { x, y, w: rawW, h: rawH };
+}
+
 interface VqaShotPlanItem {
   readonly kind: VqaShot["kind"];
   readonly where: string;
   readonly ref?: string;
   readonly shotId?: string;
   readonly atMs?: number[];
-  /** 맵의 한 구역만 찍는다(오프닝 무대 둘레). */
+  /** 맵의 한 구역만 찍는다(오프닝 무대 둘레 · 선택 영역 클로즈업). */
   readonly region?: { readonly mapId: string; readonly x: number; readonly y: number; readonly w: number; readonly h: number };
 }
 
@@ -64,10 +183,51 @@ const STAGE_VIEW = { w: 24, h: 14 } as const;
 const stageRef = (mapId: string, eventId: string): string => `stage:${mapId}:${eventId}`;
 
 /**
- * 찍을 자리. 이미지는 호출자가 그린다(편집기 렌더 브로커). 차례: 타이틀 → 오프닝 무대 → 모델이 지은 오프닝 장면 → 시작 맵 → 이번 실행에서 바뀐 맵
- * → 나머지 맵 → 끝맺음 단계가 자동으로 지은 맵 조각 오프닝(빌더 몫이라 그림 수 상한에서 맨 뒤로 민다).
+ * 찍을 자리. 이미지는 호출자가 그린다(편집기 렌더 브로커).
+ * - wholeGame(기본): 타이틀 → 오프닝 무대 → 모델이 지은 오프닝 장면 → 시작 맵 → 이번 실행에서 바뀐 맵 → 나머지 맵 → 자동 맵 조각 오프닝 → 목적표 방 표본.
+ * - mapsOnly(단일 장소·맵/영역 편집): 선택 영역 클로즈업(있을 때) → 이번 실행에서 깔거나 바꾼 맵들만.
  */
-export function vqaShotPlan(project: Project, changedMapIds: ReadonlySet<string>): VqaShotPlanItem[] {
+export function vqaShotPlan(project: Project, changedMapIds: ReadonlySet<string>, options?: VqaShotPlanOptions): VqaShotPlanItem[] {
+  const startNote = project.startPos ? ` · 시작 맵 · 주인공은 게임에서만 그려짐, 시작 칸 ${project.startPos.x},${project.startPos.y}` : " · 시작 맵";
+  const mapShot = (id: string): VqaShotPlanItem => { const map = project.maps[id]!; return { kind: "map", where: `맵 «${map.name}» (${map.width}×${map.height}칸${id === project.startMapId ? startNote : ""})`, ref: id }; };
+  if (options?.scope === "mapsOnly") {
+    const plan: VqaShotPlanItem[] = [];
+    const focus = options.focusRegion;
+    const focusMap = focus ? project.maps[focus.mapId] : undefined;
+    if (focus && focusMap) {
+      const crop = paddedFocusCrop(focusMap, focus);
+      if (crop) {
+        plan.push({
+          kind: "map",
+          where: `맵 «${focusMap.name}» 수정 영역 확대 (요청 구역 ${focus.x},${focus.y} ${focus.width}×${focus.height}칸 · 촬영 범위 ${crop.x},${crop.y}~${crop.x + crop.w - 1},${crop.y + crop.h - 1} · 전체 ${focusMap.width}×${focusMap.height}칸)`,
+          ref: focusMap.id,
+          region: { mapId: focusMap.id, ...crop },
+        });
+      }
+    }
+    const targetIds = [...new Set([
+      ...(focusMap ? [focusMap.id] : []),
+      ...[...changedMapIds].filter((id) => Boolean(project.maps[id])),
+    ])];
+    for (const id of targetIds) plan.push(mapShot(id));
+    // 큰 변경 맵(>26칸)은 4칸 오버랩 N등분 클로즈업을 함께 찍어 512px 축소로 인한 세부 결함 누락을 막는다(선택 영역 확대 컷이 이미 집중 커버하는 맵은 중복 분할 생략).
+    for (const id of targetIds) {
+      if (focusMap && id === focusMap.id && plan.some((s) => s.ref === id && s.region)) continue;
+      const map = project.maps[id]!;
+      const tiles = vqaOverlapGrid(map);
+      if (!tiles.length) continue;
+      for (const tile of tiles) {
+        if (plan.length >= VQA_MAX_IMAGES) break;
+        plan.push({
+          kind: "map",
+          where: `맵 «${map.name}» 분할 ${tile.name} (셀 ${tile.x},${tile.y}~${tile.x + tile.w - 1},${tile.y + tile.h - 1} · 4칸 오버랩 · 전체 ${map.width}×${map.height}칸)`,
+          ref: id,
+          region: { mapId: id, x: tile.x, y: tile.y, w: tile.w, h: tile.h },
+        });
+      }
+    }
+    return plan.slice(0, VQA_MAX_IMAGES);
+  }
   const plan: VqaShotPlanItem[] = [];
   const autoOpening: VqaShotPlanItem[] = [];
   const title = project.system.titleScreen?.backgroundResourceId;
@@ -95,9 +255,6 @@ export function vqaShotPlan(project: Project, changedMapIds: ReadonlySet<string>
   const mapIds = Object.keys(project.maps);
   const ordered = [project.startMapId, ...mapIds.filter((id) => changedMapIds.has(id) && id !== project.startMapId), ...mapIds.filter((id) => !changedMapIds.has(id) && id !== project.startMapId)]
     .filter((id, i, all): id is string => Boolean(id && project.maps[id]) && all.indexOf(id) === i);
-  // 맵 그림은 줄여서 간다 — 칸 수를 적어 두지 않으면 검수자가 그림에서 크기를 어림해 «시작 칸이 맵 밖»이라고 한다. 주인공은 편집기 렌더에 없다.
-  const startNote = project.startPos ? ` · 시작 맵 · 주인공은 게임에서만 그려짐, 시작 칸 ${project.startPos.x},${project.startPos.y}` : " · 시작 맵";
-  const mapShot = (id: string): VqaShotPlanItem => { const map = project.maps[id]!; return { kind: "map", where: `맵 «${map.name}» (${map.width}×${map.height}칸${id === project.startMapId ? startNote : ""})`, ref: id }; };
   // 목적표가 지은 방(가게·여관 안)은 맨 뒤에, 방 종류마다 한 장만 — 그림 예산은 청사진의 장소가 먼저 쓴다.
   const kinds = new Set<string>();
   const samples = ordered.filter((id) => { const kind = programRoomKind(project, id); if (kind === undefined || kinds.has(kind)) return false; kinds.add(kind); return true; });
@@ -109,16 +266,32 @@ export function vqaShotPlan(project: Project, changedMapIds: ReadonlySet<string>
 const isAutoOpeningRef = (ref: string | undefined): boolean => !!ref && ref.startsWith(BLUEPRINT_OPENING_SHOT_PREFIX);
 
 /** 검수자에게 보내는 지시. 게임을 만든 이유·조수 보고는 보여 주지 않는다(눈가림) — 요청 원문과 그림만. */
-function vqaPrompt(task: string, shots: readonly VqaShot[], round: number, previous: readonly VqaDefect[]): string {
+function vqaPrompt(task: string, shots: readonly VqaShot[], round: number, previous: readonly VqaDefect[], scope: VqaScope = "wholeGame", maxRounds = VQA_MAX_ROUNDS): string {
+  if (scope === "mapsOnly") {
+    const hasCrops = shots.some((s) => s.isCrop || s.where.includes("분할") || s.where.includes("확대"));
+    return [
+      "You are an adversarial visual QA reviewer inspecting rendered screenshot(s) of map(s) that an AI assistant just built or edited for a 2D top-down 3/4-view RPG. You did NOT build it. Find concrete visual, layout, or placement defects a player would notice.",
+      `The user's request (Korean, verbatim): «${task.slice(0, 1500)}»`,
+      `Round ${round} of ${maxRounds}. Images, in order: ${shots.map((s, i) => `[${i + 1}] ${s.where}`).join(" · ")}.`,
+      ...(previous.length ? [`Last round you reported these; check whether each is still visible and report it again only if it is:\n${previous.map((d) => `- ${d.where}: ${d.what}`).join("\n")}`] : []),
+      ...(hasCrops ? ["Cropped/tiled shots (marked 분할 or 확대) overlap neighboring regions to show higher tile resolution. Do NOT report objects cut off cleanly at the outer frame edge of a cropped image as defects — only report genuine defects inside the map itself. Report each unique defect ONCE (prefer the zoomed crop image number and its approximate map cell coordinates)."] : []),
+      "Severity rubric (STRICT — follow exactly):\n- \"blocker\": ANY visibly broken/corrupted map asset, invalid placement, poor spatial usability, barren/unfinished townscape, or missing requested feature, including: missing/punched-out roof, wall, or floor tiles (grass/checker/black void showing inside a roof or floor); detached/floating roof, wall, road/curb capsules, or furniture/bush fragments stranded in empty grass; severed/half-cut trees or canopies floating without trunks; broken/severed bridges or roads with water cutting into them or unlined flat asphalt where lanes/crosswalks belong; characters/NPCs standing inside or overlapping roofs, walls, water, or furniture; doors/stairs/exits blocked by misplaced tiles or obstacles right in front of the doorway; illogical/unreadable prop placement; scattered obstacles disrupting corridors/walkways; crowded inspection hotspots clumped right beside doorways; layouts that break the room's clear functional role; severely barren or sparse outdoor expanses (large stretches of untouched uniform flat grass/ground with no framing trees, fences, ground variation, or yards) when the user asked to build or richly dress a lived-in village/street; 3+ copy-pasted identical buildings standing together when distinct facilities/homes were asked for; half-hearted minimal edits or untouched empty/default placeholder tiles where the user asked to build or decorate.\n- \"polish\": ONLY minor aesthetic or decorative improvements where nothing is broken, clipped, floating, blocked, mis-layered, severely barren, copy-pasted, or spatially disorganized.",
+      "Each defect MUST include \"fixable\": true or false. Set \"fixable\": false ONLY for things impossible to fix with editor map/event tools (such as runtime HUD/UI overlays, missing player sprite in editor render, or chipset pixel-art resolution/style limits). Otherwise set \"fixable\": true (default true when omitted).",
+      "Each image label gives the real map size in cells (and for a zoomed/tiled shot, the exact cell range). Never estimate the map size or cell positions from pixels alone.",
+      "Do NOT count: missing title screen, opening cutscene, endings, HUD, or other unrequested maps; missing player character (editor renders do not draw the player sprite); normal villagers standing cleanly on roads/plazas/open floor; normal tree/house shadows; pixel-art style itself; small subjective decoration preferences; objects cut off cleanly at the outer border of a cropped shot.",
+      "If the map looks genuinely clean with no concrete defects, return {\"defects\":[]}. Answer with JSON only: {\"defects\":[{\"image\":<number>,\"where\":\"<spot in that image + approximate cell coords>\",\"what\":\"<the defect in one Korean sentence>\",\"severity\":\"blocker\"|\"polish\",\"fixable\":true|false,\"category\"?:\"terrain\"|\"layout\"|\"placement\"|\"asset\"}]}. No more than 12 defects; most important first.",
+    ].join("\n\n");
+  }
   return [
     "You are an adversarial visual QA reviewer for a 2D RPG built by an AI assistant. You did NOT build it. Find concrete defects a player would notice.",
     `The user's request (Korean, verbatim): «${task.slice(0, 1500)}»`,
-    `Round ${round} of ${VQA_MAX_ROUNDS}. Images, in order: ${shots.map((s, i) => `[${i + 1}] ${s.where}`).join(" · ")}.`,
+    `Round ${round} of ${maxRounds}. Images, in order: ${shots.map((s, i) => `[${i + 1}] ${s.where}`).join(" · ")}.`,
     ...(previous.length ? [`Last round you reported these; check whether each is still visible and report it again only if it is:\n${previous.map((d) => `- ${d.where}: ${d.what}`).join("\n")}`] : []),
-    "Count as defects (with the exact image and spot): placeholder or editor-default art (generic fields, the default kingdom/sword opening, empty grey blocks); art that contradicts the request (wrong era, setting, characters, genre); unreadable or clipped text; characters standing inside walls, furniture or roofs; doors or exits that lead nowhere visible; rooms that are mostly empty floor; mismatched tile styles; a title that spoils the ending; obviously broken layering (tiles cut off, half trees).",
+    "Count as defects (with the exact image and spot): placeholder or editor-default art (generic fields, the default kingdom/sword opening, empty grey blocks); art that contradicts the request (wrong era, setting, characters, genre); unreadable or clipped text; characters standing inside walls, furniture or roofs; doors or exits that lead nowhere visible; rooms that are mostly empty floor or outdoor towns/villages that are mostly barren flat grass with copy-pasted identical buildings or floating road strips; mismatched tile styles; a title that spoils the ending; obviously broken layering (tiles cut off, half trees).",
+    "Each defect MUST include \"fixable\": true or false. Set \"fixable\": false ONLY for things impossible to fix with editor map/event/art tools (such as runtime HUD/UI overlays, missing player sprite in editor render, or chipset resolution/art-style limits). Otherwise set \"fixable\": true (default true when omitted).",
     "Each map image shows the whole map scaled to fit; its label gives the real size in cells (e.g. 44×36칸) and cell coordinates in labels are cells of that grid. Never estimate the map size or a cell position from pixels. An «오프닝 무대» image is the map area where the opening cutscene plays in the running game (characters walk and talk there); judge what is placed there, not the missing motion.",
     "Do NOT count: pixel-art style itself, small decoration choices, things that need sound or animation to judge, anything you cannot actually see in the image, and a missing player character on a map image — map images are editor renders of the tiles and placed events; the player sprite is drawn only in the running game.",
-    "Answer with JSON only: {\"defects\":[{\"image\":<number>,\"where\":\"<spot in that image, e.g. top-left, the shop counter>\",\"what\":\"<the defect in one Korean sentence>\",\"severity\":\"blocker\"|\"polish\"}]}. Empty list if you find nothing concrete. No more than 12 defects; most important first.",
+    "Answer with JSON only: {\"defects\":[{\"image\":<number>,\"where\":\"<spot in that image, e.g. top-left, the shop counter>\",\"what\":\"<the defect in one Korean sentence>\",\"severity\":\"blocker\"|\"polish\",\"fixable\":true|false}]}. Empty list if you find nothing concrete. No more than 12 defects; most important first.",
   ].join("\n\n");
 }
 
@@ -132,13 +305,17 @@ export function parseVqaReply(text: string, shots: readonly VqaShot[]): { defect
   const list = (parsed as { defects?: unknown }).defects;
   if (!Array.isArray(list)) return { defects: [], problem: "검수자 답에 defects 목록이 없음" };
   const defects = list.flatMap((raw): VqaDefect[] => {
-    const item = raw as { image?: unknown; where?: unknown; what?: unknown; severity?: unknown };
+    const item = raw as { image?: unknown; where?: unknown; what?: unknown; severity?: unknown; fixable?: unknown; category?: unknown };
     const what = typeof item.what === "string" ? item.what.trim() : "";
     if (!what) return [];
     const shot = typeof item.image === "number" ? shots[item.image - 1] : undefined;
     const spot = typeof item.where === "string" && item.where.trim() ? item.where.trim() : "";
+    const fixable = typeof item.fixable === "boolean" ? item.fixable : undefined;
+    const category = typeof item.category === "string" && item.category.trim() ? item.category.trim() : undefined;
     return [{ where: [shot?.where, spot].filter(Boolean).join(" · ") || spot || "(자리 없음)", what, severity: item.severity === "polish" ? "polish" : "blocker",
-      ...(shot ? { target: { kind: shot.kind, ...(shot.ref ? { ref: shot.ref } : {}) } } : {}) }];
+      ...(shot ? { target: { kind: shot.kind, ...(shot.ref ? { ref: shot.ref } : {}) } } : {}),
+      ...(fixable !== undefined ? { fixable } : {}),
+      ...(category !== undefined ? { category } : {}) }];
   }).slice(0, 12);
   return { defects };
 }
@@ -151,6 +328,8 @@ export async function reviewVqaRound(input: {
   readonly previous: readonly VqaDefect[];
   readonly chat: (messages: readonly unknown[], signal?: AbortSignal) => Promise<string>;
   readonly reviewer: string;
+  readonly scope?: VqaScope;
+  readonly maxRounds?: number;
   readonly signal?: AbortSignal;
 }): Promise<VqaRound> {
   const t0 = Date.now();
@@ -158,7 +337,7 @@ export async function reviewVqaRound(input: {
   if (!input.shots.length) return { round: input.round, shots, defects: [], ms: 0, reviewer: input.reviewer, problem: "찍은 그림이 없음 — 검수하지 못함" };
   try {
     const reply = await input.chat([{ role: "user", content: [
-      { type: "text", text: vqaPrompt(input.task, input.shots, input.round, input.previous) },
+      { type: "text", text: vqaPrompt(input.task, input.shots, input.round, input.previous, input.scope ?? "wholeGame", input.maxRounds ?? VQA_MAX_ROUNDS) },
       ...input.shots.map((shot) => ({ type: "image_url", image_url: { url: shot.image } })),
     ] }], input.signal);
     const { defects, problem } = parseVqaReply(reply, input.shots);
@@ -170,49 +349,16 @@ export async function reviewVqaRound(input: {
 }
 
 // ── 고칠 수 있는 결함인가 ───────────────────────────────────────────────────────────
-// 2026-10-28 mt2 terra 방탈출 1턴 575초 중 대부분이 고치기 반복이었다(결함 9→6→5→4→4). 남은 넷은 조명 막·타이틀 그림 잘림·
-// 타이틀/맵 화풍 차이처럼 조수 동사로 못 고치는 것인데, 모델이 조명값만 바꾸며 돌았다. 결함마다 «동사로 고칠 수 있는가»를
-// 낱말로 결정적으로 나눈다. 못 고치는 것은 장부(ai-activity 「런타임/빌더 결함(모델 밖)」)로만 남기고 고치기 차례에 넘기지 않는다.
-// 남은 결함 수(보고·출하 차단)는 그대로 센다 — 장부로 뺐다고 결함이 사라지지 않는다.
-type VqaDefectKind =
-  | "runtime-screen" | "runtime-hud" | "runtime-text" | "lighting" | "art-style" | "missing-art" | "title-art" | "sprite-scale" | "player-not-drawn" | "shot-limit" | "builder-exit" | "builder-tiles" | "builder-opening"
-  | "fixable";
-interface VqaDefectClass { readonly fixable: boolean; readonly kind: VqaDefectKind; readonly why: string }
-type Target = VqaShot["kind"] | undefined;
-/** 순서대로 처음 맞는 것. only = 그 대상(맵·타이틀·오프닝) 결함에만. */
-const OUTSIDE: readonly (readonly [VqaDefectKind, RegExp, string, (readonly Target[])?])[] = [
-  ["player-not-drawn", /플레이어 ?캐릭터가 (어디에도 )?(보이지|없)|주인공이 (어디에도 )?(보이지|없)|player (character|sprite) (is )?(missing|not visible)/iu, "검수 그림은 편집기 렌더라 주인공을 그리지 않는다"],
-  ["shot-limit", /제목 글자|시작 버튼|메뉴 (글|항목|버튼)|타이틀 (글자|문구)가 (없|안 보)/u, "검수 그림은 타이틀 배경 그림만 찍는다(제목·메뉴는 런타임이 겹쳐 그린다)", ["title"]],
-  ["runtime-text", /(자막|오프닝 문구|문구|글씨)[^.。]{0,20}(작|읽기 어렵|안 읽)/u, "애니메틱 자막 크기·자리는 런타임 렌더가 정한다", ["opening"]],
-  ["art-style", /화풍|그림체|시점|아이소메트릭|isometric|회화풍|같은 게임으로 보이지/iu, "타이틀·오프닝 그림과 칩셋의 화풍 차이는 칩셋이 정한다"],
-  ["sprite-scale", /픽셀이 (굵|크)|해상도가 어긋|크기가 (안 맞|어긋)/u, "칩 그림 배율은 빌더·런타임이 정한다"],
-  ["runtime-screen", /배율|확대[^.。]{0,6}(되어|돼)|레터박스|검은 ?(띠|테두리|여백)|화면 (밖|아래|위|가장자리)[^.。]{0,10}(잘|끊|돌출)|가장자리에서 끊|여백|카메라|letterbox|margin/u, "화면 배율·여백·잘림은 런타임 화면 맞춤이 정한다"],
-  ["runtime-hud", /HUD|목표 ?(표시|창|칩)|상태창|미니맵|메뉴 ?창|체력 ?바|UI ?가/u, "HUD·UI 는 런타임이 그린다"],
-  ["lighting", /조명|어둠 ?\d|밝기|조도|광원|불빛|명암|색조|색감|분위기|긴장감|아늑|ambient|tint/iu, "맵 조명 막·분위기 색은 조명 값으로 해결되지 않는다(조명값만 바꾸며 돌았다)", ["map"]],
-  ["builder-exit", /(출구|출입구|출입문|통로|복도)[^.。]{0,40}(어두운|빈|끊|잘|돌출|공백|어디로)|문틀|문 표시가 없/u, "실내 출구 통로·문 모양은 방 빌더·런타임 여백이 정한다", ["map"]],
-  ["builder-tiles", /타일 ?(스타일|질감)|질감과 색이 서로 달|아무 타일도|남색 (빈|공백)|단색 [^.。]{0,6}공백|격자 ?선|그리드/u, "타일 짜임·빈 공백은 빌더 템플릿 문제다", ["map"]],
-  ["missing-art", /맞는 그림이 없|그림이 없어|칩셋에 없|플레이스홀더|placeholder/iu, "칩셋에 맞는 그림이 없다", ["map"]],
-];
-const EMPTY_MAP = /빈 맵|기본 (초록 )?잔디|잔디 (타일 )?(하나|한 장|한 가지|만)|(오브젝트|물체|사물|가구)[^.。]{0,8}(하나도 |아무것도 )?없|에디터 기본|플레이 공간이 (만들어지지|없)/u;
-/** 타이틀·오프닝 그림 «품질»(잘림·격자·구도)은 모델이 고칠 수 없다. 장르·장소에 안 맞는 그림·모델이 지은 오프닝 장면은 고칠 수 있다(다른 그림·무대 오프닝 — 오프닝을 끄는 것은 고치기가 아니다). */
-const TITLE_QUALITY = /잘(려|린|림|렸)|구도|격자|그리드|여백|공백|마름모|끊겨|흐릿|번져/u;
-/** 결함 글 + 그림 속 자리(위치 글의 맨 뒤 조각) — 위치 글 앞쪽(맵 이름·주석)의 낱말이 분류에 걸리지 않게. */
-const spotText = (d: VqaDefect): string => `${d.where.includes(" · ") ? d.where.slice(d.where.lastIndexOf(" · ") + 3) : ""} ${d.what}`;
-const isEmptyMap = (d: VqaDefect): boolean => d.target?.kind === "map" && (EMPTY_MAP.test(spotText(d)) || /«빈 맵»/u.test(d.where));
+// 결함 분류는 정규식 낱말 추측 없이 구조적 사실(자동 생성 오프닝 여부 · VQA 모델의 fixable 판정)로만 가른다.
+interface VqaDefectClass { readonly fixable: boolean; readonly kind: string; readonly why: string }
+
 export function vqaClassify(d: VqaDefect): VqaDefectClass {
-  // 자동으로 지은 맵 조각 오프닝의 결함은 검수자가 뭐라고 쓰든 빌더 몫이다(같은 것을 한 판은 «모델 밖», 다른 판은 «막음»으로 올렸다).
+  // 자동으로 지은 맵 조각 오프닝의 결함은 빌더 몫이다.
   if (d.target?.kind === "opening" && isAutoOpeningRef(d.target.ref))
     return { fixable: false, kind: "builder-opening", why: "끝맺음 단계가 맵을 잘라 지은 기본 오프닝이다 — 빌더가 고칠 것(모델에게 넘기지 않는다)" };
-  const text = spotText(d);
-  const target = d.target?.kind;
-  if ((target === "title" || target === "opening") && TITLE_QUALITY.test(d.what) && !/글자|제목|문구|자막/u.test(d.what))
-    return { fixable: false, kind: "title-art", why: "타이틀·오프닝 그림 자체의 품질(잘림·구도·격자)은 자원 문제다" };
-  // 빈 맵(바닥 한 장·오브젝트 없음·기본 잔디)은 그림이 없어서가 아니라 장소를 안 지었거나 안 쓰는 맵이 남은 것 — 짓거나 지우면 된다
-  // (2026-10-28 mt3 flash: «빈 맵» 잔디 한 장이 missing-art 로 빠져 아무도 고치지 않았다).
-  if (isEmptyMap(d))
-    return { fixable: true, kind: "fixable", why: "빈 맵은 장소를 짓거나(make_place) 쓰지 않는 맵을 지우면(remove_map) 고친다 — 마감 게이트도 빈 시작 맵을 치운다" };
-  for (const [kind, re, why, only] of OUTSIDE) if ((!only || only.includes(target)) && re.test(text)) return { fixable: false, kind, why };
-  return { fixable: true, kind: "fixable", why: "가구·빈 방·이벤트·대사·그림 선택은 동사로 고친다" };
+  if (d.fixable === false)
+    return { fixable: false, kind: d.category || "outside-model", why: "VQA 모델이 에디터 도구 밖 결함으로 판정" };
+  return { fixable: true, kind: "fixable", why: "조수가 도구로 직접 수정" };
 }
 
 /** 장부 줄(ai-activity 실행 상태로 남는다) — 우리가 모아 런타임·빌더에서 고칠 결함. */
@@ -225,21 +371,17 @@ export function vqaLedgerLine(d: VqaDefect): string {
 export const vqaClean = (round: VqaRound): boolean => !round.problem && round.defects.length === 0;
 
 /**
- * 이 결함을 고치는 호출 — 있을 때만 돌려준다. 다듬기 급 결함은 이 호출이 있을 때만 할 일로 한 번 건넨다(없으면 장부에만 남는다).
- * dress_room 은 방 짓기 역할표(roomKit)가 있는 칩셋의 방만 채운다 — 역할표 없는 칩셋 맵에 권하면 거절만 받는다.
+ * 이 결함을 고치는 대상별 구조 안내 — title/opening 만 안내하고 map 결함은 조수가 직접 적합한 도구를 고르도록 비워 둔다.
  */
-export function vqaFixCall(d: VqaDefect, project?: Project): string | undefined {
-  const kind = d.target?.kind, ref = d.target?.ref;
+export function vqaFixCall(d: VqaDefect, _project?: Project): string | undefined {
+  const kind = d.target?.kind;
+  const ref = d.target?.ref;
   if (kind === "title") return "set_title_screen{backgroundResourceId} with a picture of this story's place (list_resources{kind:\"backdrop\"}), or generate_art{target:\"title\"}";
   if (kind === "opening") return "restage the opening on the real map with author_opening_stage{mapId, x, y, beats} (people walk and talk there); do not turn the opening off";
-  if (kind !== "map" || !ref) return undefined;
-  // 빈 방 낱말이 먼저다 — «가구 없이 빈 바닥»은 빈 맵 낱말에도 걸리지만 채울 방이지 지울 맵이 아니다.
-  if (!SPARSE_ROOM.test(`${d.where} ${d.what}`)) return isEmptyMap(d) ? `build the place with make_place, or remove the unused map with remove_map{mapId:"${ref}"}` : undefined;
-  const map = project?.maps[ref];
-  const handRoom = !map || !project || !!roomSpecOf(project.tilesets[map.tilesetId]);
-  return handRoom
-    ? `dress_room({ mapId: "${ref}", at: <one floor cell of that room>, purpose: "<what the room is for>" }) fills it (do not stamp objects one by one)`
-    : `this map's chipset has no room kit (dress_room·edit_place are refused here): add 2–4 props of this chipset with place_object (names from list_spatial_designs{kind:"object", mapId:"${ref}"}) or people with add_people; if nothing fits, block this item`;
+  if (kind === "map" && ref && d.category === "terrain") {
+    return `audit_terrain({ mapId: "${ref}" }) → repair_terrain({ mapId: "${ref}" }) then verify with inspect`;
+  }
+  return undefined;
 }
 
 /** 결함 한 줄 — 고칠 대상(mapId·그림)과, 있으면 고치는 호출을 같이 적는다. */
@@ -250,9 +392,6 @@ export function vqaDefectLine(d: VqaDefect, index: number, project?: Project): s
   const call = vqaFixCall(d, project);
   return `${index + 1}. [${d.severity === "blocker" ? "막음" : "다듬기"}] ${d.where}${target} — ${d.what}${call ? ` → ${call}` : ""}`;
 }
-
-/** 「방이 비었다·빈 바닥이 많다」 결함 — 고치기 동사는 dress_room 이다(2026-10-26: 고치기 차례가 stamp_object 로 하나씩 찍다 겹침 거부에 막혀 결함이 1건에서 멈췄다). */
-const SPARSE_ROOM = /빈 바닥|맨바닥|빈 방|텅 빈|empty room|bare floor|(방|실|복도|바닥|공간|교실|room|office|classroom|floor|corridor|hall)[^.。\n]{0,24}(비어|비었|텅|휑|허전|썰렁|empty|bare|sparse|barren)|(비어|비었|텅|휑|허전|썰렁|empty|bare|sparse|barren)[^.。\n]{0,24}(방|실|복도|바닥|공간|room|floor|corridor|hall)/i;
 
 /**
  * 고치기 차례의 자기완결 머리글(J78): 고치기 차례는 앞 대화를 비우고 시작한다(로컬 Claude CLI 가 긴 실행 끝에 「Autocompact is thrashing」으로
@@ -332,8 +471,7 @@ export interface VqaReviewerPick { readonly provider: string; readonly model: st
  * gemini-4-argon-high), 이름에 강도가 박힌 사용자 지정 엔드포인트(openai-compat:*)는 모델 ID 자체를 -high 로.
  */
 function vqaVisionModel(pick: { readonly provider: string; readonly model: string; readonly effort?: "medium" | "high" }): { provider: string; model: string; effort?: "medium" | "high" } {
-  const argon = /^gemini-4-argon(?:-(?:low|medium|high))?$/u.exec(pick.model);
-  if (!argon) return { provider: pick.provider, model: pick.model, ...(pick.effort ? { effort: pick.effort } : {}) };
+  if (!ARGON_VISION_MODELS.has(pick.model)) return { provider: pick.provider, model: pick.model, ...(pick.effort ? { effort: pick.effort } : {}) };
   if (pick.provider.startsWith("openai-compat:")) return { provider: pick.provider, model: "gemini-4-argon-high" };
   return { provider: pick.provider, model: "gemini-4-argon", effort: "high" };
 }
@@ -370,7 +508,7 @@ interface VqaReviewerInput {
 export function vqaReviewerCandidates(input: VqaReviewerInput): VqaReviewerPick[] {
   const mainFamily = input.familyOf(input.main.provider);
   const differs = (provider: string) => { const f = input.familyOf(provider); return Boolean(f && f !== mainFamily); };
-  const seesImages = (provider: string) => !/deepseek/iu.test(provider) && input.familyOf(provider) !== "deepseek";
+  const seesImages = (provider: string) => input.familyOf(provider) !== "deepseek" && !provider.toLowerCase().includes("deepseek");
   const usable = (provider: string) =>
     input.keyed.has(provider) || provider === "local-cli:codex" || (provider.startsWith("local-cli:") && !differs(provider));
   const out: VqaReviewerPick[] = [];

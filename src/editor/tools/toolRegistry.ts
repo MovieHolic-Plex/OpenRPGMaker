@@ -96,6 +96,7 @@ import { LIFE_FLOWER_TOOLS } from "./lifeFlowerTools";
 import { GENRE_DEVICE_TOOLS } from "./genreDeviceTools";
 import { LIGHTING_TOOLS } from "./lightingTools";
 import { ACTION_TOOLS } from "./actionTools";
+import { FIELD_COMMAND_TOOLS } from "./fieldCommandTools";
 import { PROJECT_WIKI_TOOLS } from "./projectWikiTools";
 import { MAP_TOOLS } from "./mapTools";
 import { LAYER_TOOLS } from "./layerTools";
@@ -141,6 +142,9 @@ import { WIZARDING_WORLD_TOOLS } from "./wizardingWorldTools";
 import { PIRATE_ISLES_TOOLS } from "./pirateIslesTools";
 import { SENGOKU_EDO_TOOLS } from "./sengokuEdoTools";
 import { MURIM_WUXIA_TOOLS } from "./murimWuxiaTools";
+import { FARM_VALLEY_TOOLS } from "./farmValleyTools";
+import { HUNTER_GATE_TOOLS } from "./hunterGateTools";
+import { OCCULT_ZOMBIE_TOOLS } from "./occultZombieTools";
 import { JOSEON_DOOR_TOOLS } from "./joseonInteriorLink";
 import { SKY_ISLAND_TOOLS } from "./skyIslandTools";
 import { STEAMPUNK_CITY_TOOLS } from "./steampunkCityTools";
@@ -208,7 +212,6 @@ import { TILESET_CHANGE_TOOLS } from "./tilesetChangeTools";
 import { STORE_TOOLS } from "./storeTools";
 import { STORE_ICON_TOOLS } from "./storeIconTools";
 import { TIMED_ESCAPE_TOOLS } from "./timedEscapeTools";
-import { OBJECT_GEN_TOOLS } from "./objectGenTool";
 import { SCENE_SETTING_TOOLS } from "./sceneSettingTools";
 import { withoutClosedLifeTools } from "./lifeSimClosure";
 
@@ -341,6 +344,10 @@ export const TOOL_REGISTRY: readonly ToolDefinition[] = withoutClosedLifeTools(t
   ...withDomain(SENGOKU_EDO_TOOLS, "tile"),
   // 무림 강호(murim_wuxia) 야외 구성(명문정파 본산·강호 객잔 거리·죽림 은거지·무관·강남 사합원·마교 총단)과 건물 문 ↔ 실내 이음. murim_wuxia 맵에서만 동작한다.
   ...withDomain(MURIM_WUXIA_TOOLS, "tile"),
+  // 농장·목장(farm_valley)·헌터 게이트(hunter_gate)·K-오컬트 좀비(occult_zombie) 결정론 구성기 및 건물 문 ↔ 실내 이음.
+  ...withDomain(FARM_VALLEY_TOOLS, "tile"),
+  ...withDomain(HUNTER_GATE_TOOLS, "tile"),
+  ...withDomain(OCCULT_ZOMBIE_TOOLS, "tile"),
   // 조선(joseon_baram) 등록 장소 마을·도성의 건물 문 ↔ 실내 방 이음(문 표 src/project/defaults/joseonDoors.json). 조선 칩셋 맵에서만 동작한다.
   ...withDomain(JOSEON_DOOR_TOOLS, "tile"),
   // 하늘섬(sky_island) 구성기 — 마을·신전 섬·비공정 부두·섬 사슬·실내 방 한 장(섬·건물·다리·소품, 도달 검사)과 건물 문 ↔ 실내 이음. sky_island 맵에서만 동작한다.
@@ -383,6 +390,7 @@ export const TOOL_REGISTRY: readonly ToolDefinition[] = withoutClosedLifeTools(t
   ...withDomain(TERRAIN_TOOLS, "map"),
   ...withDomain(MAP_LOCATION_TOOLS, "map"),
   ...withDomain(ACTION_TOOLS, "map"),
+  ...withDomain(FIELD_COMMAND_TOOLS, "map"),
   ...withDomain(MAP_GEN_TOOLS, "map").map(retireEasyRpgGenerator),
   ...withDomain(WILD_ROUTE_TOOLS, "map"),
   ...withDomain(EVENT_TOOLS, "event"),
@@ -464,7 +472,6 @@ export const TOOL_REGISTRY: readonly ToolDefinition[] = withoutClosedLifeTools(t
   ...TILESET_CHANGE_TOOLS,
   ...STORE_TOOLS,
   ...STORE_ICON_TOOLS,
-  ...OBJECT_GEN_TOOLS,
   ...TILE_ASSEMBLY_GUIDE_TOOLS,
   ...INTERIOR_PLACEMENT_TOOLS,
   ...KIT_AREA_TOOLS,

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "hg-f18-dng-obsidian-wall-h",
+    "name": "군주 신전 흑요석 부조 벽",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "structure",
+      "wall",
+      "obsidian",
+      "relief",
+      "monarch",
+      "horizontal"
+    ],
+    "description": "48px 수평 무이음 반복 구조를 갖춘 3/4 흑요석 상부 두겁석(y=0..9)과 시안·바이올렛 마력 맥이 흐르는 매입 기하학 부조 패널, 묵직한 석조 기단으로 이루어진 군주 신전 흑요석 부조 벽."
+  },
+  {
+    "id": "hg-f18-dng-obsidian-gate-arch",
+    "name": "보스방 이중 흑요석 대문",
+    "type": "structure",
+    "w": 5,
+    "h": 4,
+    "doorway": {
+      "dx": 2,
+      "dy": 3
+    },
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "boss",
+      "structure",
+      "gate",
+      "arch",
+      "obsidian",
+      "doorway"
+    ],
+    "description": "뿔 장식 아키트레이브 3/4 상판과 진홍·자색 마력 봉인 고리가 새겨진 이중 흑요석 문짝, 좌우 쌍둥이 오벨리스크 문설주 및 중앙 출입 문지방(dx=2, dy=3)을 갖춘 보스방 이중 흑요석 대문."
+  },
+  {
+    "id": "hg-f18-dng-grand-stairs-up",
+    "name": "신전 상층 흑요석 대계단",
+    "type": "structure",
+    "w": 3,
+    "h": 3,
+    "place": "ground",
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "structure",
+      "stairs",
+      "stairs-up",
+      "obsidian",
+      "ground"
+    ],
+    "description": "시안 마나 등불이 얹힌 좌우 조각 흑요석 난간과 좌상단 광원을 받는 7단 디딤판·챌판 대비, 청록 마력 장식선이 조화된 3/4 상향 흑요석 대계단."
+  },
+  {
+    "id": "hg-f18-dng-grand-stairs-down",
+    "name": "심층 던전 하강 석계단",
+    "type": "structure",
+    "w": 3,
+    "h": 3,
+    "place": "ground",
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "structure",
+      "stairs",
+      "stairs-down",
+      "abyss",
+      "ground"
+    ],
+    "description": "북·동·서 3면을 두른 3/4 석조 파라펫 연석 안쪽으로 심연을 향해 단계적으로 어두워지며 내려가는 매입 석계단과 심층에서 피어오르는 보랏빛 마력 광휘를 표현한 하강 석계단."
+  },
+  {
+    "id": "hg-f18-dng-cracked-pillar-ruin",
+    "name": "부서진 고대 신전 석주",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "pillar",
+      "column",
+      "ruin",
+      "cracked",
+      "mana-fissure"
+    ],
+    "description": "사선으로 파단된 3/4 석재 단면 상판과 기둥 몸통을 갈라 흐르는 시안·자색 마력 균열, 기단 주변에 무너져 내린 세로홈 석주 파편을 갖춘 부서진 고대 신전 석주."
+  },
+  {
+    "id": "hg-f18-dng-stone-bridge-v",
+    "name": "심연 횡단 고대 석교",
+    "type": "structure",
+    "w": 3,
+    "h": 5,
+    "place": "ground",
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "structure",
+      "bridge",
+      "vertical",
+      "abyss",
+      "ground"
+    ],
+    "description": "좌우 외측 열(dx=0, dx=2)의 낮은 조각 석조 난간과 시안 마나 석등 교각 사이로 넓은 중앙 보행 판석 차선(dx=1)이 남북으로 이어지는 심연 횡단 고대 석교."
+  },
+  {
+    "id": "hg-f18-dng-summoning-magic-circle",
+    "name": "군주 소환 마법진",
+    "type": "ground_deco",
+    "w": 4,
+    "h": 4,
+    "place": "ground",
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "boss",
+      "magic-circle",
+      "summoning",
+      "arcane",
+      "ground"
+    ],
+    "description": "팔각 흑요석 바닥 상감 석판 위에 순수 기하학 팔각성 고리와 시안·마젠타 마력 도관, 중심 코어 보석이 무문자 문양으로 정교하게 새겨진 군주 소환 마법진."
+  },
+  {
+    "id": "hg-f18-dng-chained-titan-sword",
+    "name": "사슬에 봉인된 거신 대검",
+    "type": "landmark",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "boss",
+      "landmark",
+      "sword",
+      "chained",
+      "altar"
+    ],
+    "description": "푸른빛과 보랏빛 마력 수정이 솟구치는 균열 흑요석 제단 한복판에 사선으로 꽂힌 채 굵은 쇠사슬에 칭칭 묶여 봉인된 고대 거신 대검."
+  },
+  {
+    "id": "hg-f18-dng-soul-brazier-trio",
+    "name": "푸른 영혼 불꽃 화로대",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "brazier",
+      "soul-fire",
+      "cyan-flame",
+      "lighting"
+    ],
+    "description": "단조 강철과 흑요석 의식용 받침대 위에 3/4 타원형 화로 테두리가 선명한 세 개의 화구가 놓이고 시안·바이올렛 영혼 불꽃이 타오르는 3연장 화로대."
+  },
+  {
+    "id": "hg-f18-dng-sarcophagus-monarch",
+    "name": "고대 군주의 석관",
+    "type": "low_furniture",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "boss",
+      "sarcophagus",
+      "tomb",
+      "monarch"
+    ],
+    "description": "기사 방패와 대검 문장이 양각된 3/4 석관 덮개가 살짝 어긋나 열리며 황금 걸쇠 사이로 보랏빛 군주 마력이 새어 나오는 고대 군주의 석관."
+  },
+  {
+    "id": "hg-f18-dng-gargoyle-sentinel",
+    "name": "석조 가고일 파수꾼 석상",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "statue",
+      "gargoyle",
+      "sentinel",
+      "guardian"
+    ],
+    "description": "조각된 흑요석 좌대 위에서 거대한 박쥐형 석조 날개를 접고 웅크린 채 루비·호박빛 안광을 번뜩이는 3/4 시점 석조 가고일 파수꾼 석상."
+  },
+  {
+    "id": "hg-f18-dng-blood-font-chalice",
+    "name": "진홍 마력 성배 제단",
+    "type": "low_furniture",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "hunter-gate",
+      "dungeon",
+      "boss",
+      "chalice",
+      "blood-font",
+      "altar"
+    ],
+    "description": "황금 테두리가 장식된 팔각 암석 대좌 성배 수반 위로 진홍·마젠타빛 발광 마력 용액의 3/4 상부 수면과 파문이 선명하게 차오른 진홍 마력 성배 제단."
+  }
+]

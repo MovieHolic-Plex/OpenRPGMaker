@@ -45,7 +45,6 @@ const cases: ReadonlyArray<{
 }> = [
   { command: "206-wait-until", initial: { condition: "eventIdle" }, change: { timeoutMs: 3000 }, invalid: { target: MISS }, fixture: "blank" },
   { command: "208-quest-objective", initial: { questId: "찾아온 부탁", objectiveId: "열쇠", text: "열쇠 찾기" }, change: { state: "complete" }, invalid: { objectiveId: "" } },
-  { command: "211-weighted-branch", initial: { table: "성공=3\n실패=1", resultVariableId: VAR }, change: { table: "성공=1\n실패=2" }, invalid: { table: "성공=0\n실패=0" } },
   { command: "214-ui-command", initial: { message: "입구 문을 살펴보세요." }, change: { surface: "banner", durationMs: 1500 }, invalid: { message: "" } },
   { command: "215-debug-log", initial: { message: "재고 확인 시작" }, change: { level: "warn" }, invalid: { message: " " } },
   { command: "216-evaluate-expression", initial: { expression: "gold + 5 * 2", resultVariableId: VAR }, change: { expression: "(10 + 2) / 3" }, invalid: { expression: "missing_variable + 4" } },
@@ -145,6 +144,67 @@ describe("현대 명령 한 줄 편집", () => {
       ...page, commands: [...page.commands, FIRST],
     }));
     for (const primitiveId of [insertId, updateId]) {
+      const primitive = PRIMITIVES.find(row => row.id === primitiveId)!;
+      const verdict = checkSmallTaskScope(project, attempted, primitive.scope({ project, target }, { pageId: OTHER }));
+      expect(verdict.ok).toBe(false);
+      if (!verdict.ok) expect(verdict.reason).toMatch(/범위 밖/u);
+      expectRefused(project, mapTarget(project, id)!, primitiveId, { index: 0, ...initial });
+    }
+    expect(jsonEqual(findEvent(project).pages![0]!.commands, [FIRST])).toBe(true);
+  }, 60_000);
+
+  const chanceInitial: Command = {
+    kind: "chance",
+    branches: [
+      { label: "성공", weight: 3, then: [] },
+      { label: "실패", weight: 1, then: [] },
+    ],
+    resultVariableId: VAR,
+  };
+  const chanceChanged: Command = {
+    kind: "chance",
+    branches: [
+      { label: "성공", weight: 1, then: [] },
+      { label: "실패", weight: 2, then: [] },
+    ],
+    resultVariableId: VAR,
+  };
+
+  it("확률 명령을 추가·수정·되돌리기", async () => {
+    const { project, target, findEvent } = scenario("built");
+    const added = runPrimitive(project, target, "m2.211.insert", { table: "성공=3\n실패=1", resultVariableId: VAR });
+    expectKoreanSentence(added.sentence, target);
+    expect(added.sentence).toMatch(/명령을 추가합니다\.$/u);
+    expect(findEvent(added.after).pages![0]!.commands).toEqual([FIRST, chanceInitial]);
+    expect(findEvent(added.after).pages![1]).toBe(findEvent(project).pages![1]);
+    expect(findEvent(project).pages![0]!.commands).toEqual([FIRST]);
+    await expectUndoRestores(project, added.after, target);
+
+    const updated = runPrimitive(added.after, target, "m2.211.update", {
+      index: 1, expectedHash: eventCommandHash(chanceInitial), table: "성공=1\n실패=2",
+    });
+    expectKoreanSentence(updated.sentence, target);
+    expect(updated.sentence).toMatch(/명령을 수정합니다\.$/u);
+    expect(findEvent(updated.after).pages![0]!.commands).toEqual([FIRST, chanceChanged]);
+    expect(findEvent(added.after).pages![0]!.commands).toEqual([FIRST, chanceInitial]);
+    await expectUndoRestores(added.after, updated.after, target);
+  }, 600_000);
+
+  it("확률 명령의 범위 밖 변경과 잘못된 입력을 거절한다", () => {
+    const { project, target, id, findEvent } = scenario("built");
+    const initial = { table: "성공=3\n실패=1", resultVariableId: VAR };
+    const invalid = { table: "성공=0\n실패=0" };
+    expect(() => runPrimitive(project, target, "m2.211.insert", { ...initial, ...invalid })).toThrow(PrimitiveError);
+    const { after } = runPrimitive(project, target, "m2.211.insert", initial);
+    const commands = findEvent(after).pages![0]!.commands;
+    expect(() => runPrimitive(after, target, "m2.211.update", editArgs(commands, 1, invalid))).toThrow(PrimitiveError);
+    expect(() => runPrimitive(after, target, "m2.211.update", editArgs(commands, 0, initial))).toThrow(/범위 밖/u);
+
+    const otherTarget = mapTarget(project, id, EVENT, OTHER)!;
+    const attempted = updateScopedPage({ project, target: otherTarget }, page => ({
+      ...page, commands: [...page.commands, FIRST],
+    }));
+    for (const primitiveId of ["m2.211.insert", "m2.211.update"] as const) {
       const primitive = PRIMITIVES.find(row => row.id === primitiveId)!;
       const verdict = checkSmallTaskScope(project, attempted, primitive.scope({ project, target }, { pageId: OTHER }));
       expect(verdict.ok).toBe(false);
@@ -542,10 +602,10 @@ describe("추가한 현대 명령을 실제 해석기로 실행", () => {
     expect(() => runPrimitive(project, target, "m2.208.insert", { questId: "순찰", text })).toThrow(PrimitiveError);
   });
 
-  it("확률 결과는 0보다 큰 가중치 줄에 매긴 0부터의 번호로 저장한다", () => {
+  it("확률 결과는 0보다 큰 가중치 줄에 매긴 1부터의 번호로 저장한다", () => {
     const { play, interpreter } = runtime("m2.211.insert", { table: "없음=0\n열쇠=5", resultVariableId: VAR });
     expect(interpreter.start()).toEqual({ kind: "done" });
-    expect(play.variables[VAR]).toBe(0);
+    expect(play.variables[VAR]).toBe(1);
   });
 
   it("식 계산은 소지금과 곱셈 우선순위를 반영한다", () => {

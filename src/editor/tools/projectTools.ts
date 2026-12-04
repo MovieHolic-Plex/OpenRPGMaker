@@ -1,5 +1,6 @@
 import { TOUCH_STICK_MODES, isTouchStickMode, normalizeTouchControls, resolveTouchControls } from "@/project/touchControls";
-import { ensureHighResFullbodyPlayResolution } from "@/project/playResolution";
+import { ensureHighResFullbodyPlayResolution, keepsExplicitDefaultResolution, normalizePlayResolution, resolvePlayResolution } from "@/project/playResolution";
+import { isAdaptiveDefaultEligible, resolvePlaySurfaceScaleMode } from "@/project/playSurfaceScaleMode";
 import { isCatalogBgmAvailable } from '@/assets/audioResourceCatalog';
 import { createBlankProject } from "@/project/defaults";
 import { retitlePlaceholderOpening } from "@/project/defaults/defaultOpeningSequence";
@@ -211,13 +212,15 @@ const setProjectSettings: ToolDefinition = {
         description:
           "프로젝트 기본 카메라 배율(0.25~6, 생략=1). 사용자가 전역 배율 변경을 직접 요청했을 때만 설정한다(도트 게임 ≤540p는 정수 1·2만, 특정 방 확대는 set_map_properties의 zoom 사용)."
           + " 1920x1080 배경 아트를 1:1로 쓰려면 playResolution 1440x1080 + cameraZoom 4.5."
+          + " cameraZoom > 1 프로젝트는 화면 배율 기본값이 adaptive 대신 fit 이 된다(단, dual-fullbody-veil 은 integer 기본·명시 playSurfaceScale 우선)."
           + " 이벤트 명령(m2-201)은 이 값을 일시적으로 덮어쓴다.",
       },
       playResolution: {
         type: "object",
         description:
           "게임 논리 해상도(픽셀 밀도). 사용자가 해상도·화면 비율 변경을 직접 요청했을 때만 설정한다 — 임의로 바꾸면 모든 맵의 시야와 UI 비율이 어긋난다. "
-          + "고해상도(>540p)로 올릴 때는 cameraZoom을 함께 맞춰야 한다(예: 1440x1080 + cameraZoom 4.5).",
+          + "고해상도(>540p)로 올릴 때는 cameraZoom을 함께 맞춰야 한다(예: 1440x1080 + cameraZoom 4.5). "
+          + "고해상도(>640×400) 또는 cameraZoom > 1 프로젝트는 화면 배율 기본값이 adaptive 가 아닌 fit 이 된다(단, dual-fullbody-veil 은 integer 기본·명시 playSurfaceScale 우선).",
         properties: {
           width: { type: "integer", minimum: 160, maximum: 1920 },
           height: { type: "integer", minimum: 120, maximum: 1080 },
@@ -462,6 +465,7 @@ const setProjectSettings: ToolDefinition = {
     const changed: string[] = [];
     const teamWarnings: string[] = [];
     let zoomWarningArg = false;
+    let viewportChanged = false;
     if (args.fonts !== undefined) {
       if (!args.fonts || typeof args.fonts !== "object" || Array.isArray(args.fonts)) {
         throw new ToolError("fonts는 역할별 글꼴 객체여야 합니다.", { code: "invalid-args" });
@@ -596,11 +600,23 @@ const setProjectSettings: ToolDefinition = {
       storeCameraZoom(draft.system, args.cameraZoom);
       changed.push(`카메라 배율=${resolveCameraZoom(draft.system)}`);
       zoomWarningArg = true;
+      viewportChanged = true;
     }
     if (args.playResolution && typeof args.playResolution === "object" && !Array.isArray(args.playResolution)) {
       const resolution = args.playResolution as { width: number; height: number };
-      draft.system.playResolution = { width: resolution.width, height: resolution.height };
+      const requestedStyle = args.dialogue && typeof args.dialogue === "object" && !Array.isArray(args.dialogue)
+        ? (args.dialogue as Record<string, unknown>).style
+        : undefined;
+      const effectiveDialogueStyle = isDialogueStyleId(requestedStyle)
+        ? (requestedStyle === DEFAULT_DIALOGUE_STYLE_ID ? undefined : requestedStyle)
+        : draft.system.dialogueStyle;
+      const normalized = normalizePlayResolution(resolution, {
+        keepDefault: keepsExplicitDefaultResolution({ dialogueStyle: effectiveDialogueStyle }),
+      });
+      if (normalized) draft.system.playResolution = normalized;
+      else delete draft.system.playResolution;
       changed.push("화면");
+      viewportChanged = true;
     }
     if (args.resources && typeof args.resources === "object" && !Array.isArray(args.resources)) {
       const resources = args.resources as Record<string, unknown>;
@@ -737,6 +753,7 @@ const setProjectSettings: ToolDefinition = {
             draft.system.playResolution = { width: 1024, height: 768 };
             if (draft.system.cameraZoom === undefined) draft.system.cameraZoom = 3.2;
             changed.push("화면=1024x768");
+            viewportChanged = true;
           }
         }
         // meta.oprnVnLook 이 남아 있으면 CSS 특이도상 dialogueStyle 을 덮어써서 대사창 교체가 무효가 된다.
@@ -812,6 +829,15 @@ const setProjectSettings: ToolDefinition = {
       draft.system.startActorIds = ids;
       draft.session.partyActorIds = [...ids];
       changed.push("초기 파티");
+    }
+    if (
+      viewportChanged
+      && draft.system.playSurfaceScale === "adaptive"
+      && !isAdaptiveDefaultEligible({ ...draft.system, playResolution: resolvePlayResolution(draft.system) })
+    ) {
+      delete draft.system.playSurfaceScale;
+      const fallbackMode = resolvePlaySurfaceScaleMode(draft);
+      changed.push(`화면맞춤=자동(${fallbackMode})`);
     }
     if (changed.length === 0) throw new ToolError("바꿀 프로젝트 설정이 없습니다.", { code: "invalid-args" });
     // 해상도와 배율을 함께 바꿀 수 있으니 경고는 최종 system 으로 판정한다. 저장값은 그대로 둔다(옛 프로젝트 호환).

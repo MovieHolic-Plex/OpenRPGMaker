@@ -11,7 +11,7 @@ import { commandCategoryVisual, renderCategoryIcon } from "./commandCategoryIcon
 import { renderScriptLines, richLineText, shortArmLabel } from "./scriptLines";
 import { renderEditorIcon } from "./editorIcons";
 import { brokenCommandDigest } from "./storyboardView";
-import { commandSummaryParts, forkSentenceParts, isSummaryIconPart, isSummaryVisualPart, type CommandSummaryVisual } from "./commandSummary";
+import { chanceSentenceParts, commandSummaryParts, forkSentenceParts, isSummaryIconPart, isSummaryVisualPart, type CommandSummaryVisual } from "./commandSummary";
 import { shortRecordName } from "@/editor/shortRecordName";
 import { resolveAssetResourceUrl } from "@/assets/generatedAssetResourceResolver";
 import {
@@ -542,7 +542,9 @@ function renderCommandSummary(cmd: Command): HTMLElement {
   // Fork rows read as a sentence in the list: 「만약 돈이 35 이상이면」 (commandSummary text stays 「조건 분기: …」).
   // Korean only — the sentence is built from parts the DOM translator cannot match, so other locales keep the
   // catalogued 「조건 분기: …」 wording.
-  const parts = cmd.kind === "fork" && getLocale() === "ko" ? forkSentenceParts(cmd) : commandSummaryParts(cmd);
+  const parts = getLocale() === "ko" && cmd.kind === "fork" ? forkSentenceParts(cmd)
+    : getLocale() === "ko" && cmd.kind === "chance" ? chanceSentenceParts(cmd)
+    : commandSummaryParts(cmd);
   for (const part of parts) {
     // 아이콘 토큰은 텍스트 대신 16px 이미지로 렌더. URL 을 못 찾으면 조용히 생략한다.
     if (isSummaryIconPart(part)) {

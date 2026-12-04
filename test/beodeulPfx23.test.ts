@@ -107,9 +107,9 @@ describe("beodeulAskedBuildings", () => {
       // 소품 이름을 거쳐 건물을 고르지 않는다(«dock» 이 부두 소품을 거쳐 바위 굴을 세웠다)
       expect(nearestBuildingKits(kits, "zeppelin dock")).toEqual({ kits: [], near: false });
       // 목록 한 줄: 큰 건물부터, 문 앞을 잡을 수 있는 것만
-      const menu = askedBuildingMenu(kits, 12);
+      const menu = askedBuildingMenu(kits, 16);
       expect(menu).toContain("bd-house-cathedral (");
-      expect(menu.split(" · ").length).toBeLessThanOrEqual(12 * 2);
+      expect(menu.split(" · ").length).toBeLessThanOrEqual(16 * 2);
     });
 
     it("빌더: hints.buildings · layout 의 kit · features 의 킷 낱말을 모으고, 가까운 건물도 없는 이름만 «모른다» 로 돌린다", () => {
@@ -308,7 +308,7 @@ describe("beodeulAskedBuildings", () => {
       };
       const kitOf = (id: string): StructureKitDef => kitsOf(base.project).find((k) => k.id === id)!;
       const cases: { id: string; at: { x: number; y: number }; why: RegExp }[] = [];
-      const house = (base.map.structurePlacements ?? [])[0]!;
+      const house = (base.map.structurePlacements ?? []).find((p) => p.source !== "ai") ?? (base.map.structurePlacements ?? [])[0]!;
       cases.push({ id: "bd-house-mk-market-hall", at: { x: house.x, y: house.y }, why: /it covers a completed house/ });
       cases.push({ id: "bd-house-inn", at: window(kitOf("bd-house-inn"), (cells) => cells.filter(wet).length), why: /a building does not stand on water|it covers a completed house|it cuts the road/ });
       cases.push({ id: "bd-house-mk-chapel", why: /not on one height level|it covers a completed house/,

@@ -253,7 +253,7 @@ describe("단은 문이 달린 집 킷이 정한다", () => {
     expect(fits(kindOf("inn").building!)).toEqual(expect.arrayContaining(["bd-house-inn", "bd-house-mk-inn", "bd-bld-ref-tavern-a", "bd-bld-ref-tavern-b"]));
     expect(fits(kindOf("hall").building!)).toEqual(expect.arrayContaining(["bd-bld-ref-guildhall-a", "bd-house-mk-town-hall", "bd-house-mk-great-hall"]));
     expect(fits(kindOf("church").building!)).toEqual(expect.arrayContaining(["bd-house-cathedral", "bd-house-mk-chapel"]));
-    expect(fits(kindOf("castle").building!)).toEqual(["bd-bld-ref-gatehall-a", "bd-bld-ref-keep-a"]);
+    expect(fits(kindOf("castle").building!)).toEqual(expect.arrayContaining(["bd-bld-ref-gatehall-a", "bd-bld-ref-keep-a", "bd-bgen-harbour-bastion-citadel", "bd-bgen-royal-terrace-palace"]));
     expect(fits(kindOf("church").building!)).toContain("bd-bld-ref-cathedral-a");
     // 살림집 킷은 어느 주문에도 맞지 않는다(쓰임이 적히지 않았다)
     for (const need of ["inn", "hall", "church", "castle"].map((id) => kindOf(id).building!)) expect(kitServesBuilding(kit("bd-house-h101_0"), need)).toBe(false);
@@ -289,9 +289,8 @@ describe("단은 문이 달린 집 킷이 정한다", () => {
     }
     expect(seen.size).toBe(1);
   }, 300_000);
-  it("크기 단 때문에 모델의 배치를 거절하지 않는다 — 방이 모자라도 그대로 깔고, 겉의 단과 그 단의 구성을 받는 법을 적는다", () => {
+  it("크기 단 때문에 모델의 배치를 거절하지 않는다 — 방이 모자라도 그대로 깔고, 자동 견본 폴백 없이 spec.layout 확장을 안내한다", () => {
     const one = { map: { w: 9, h: 8 }, entrance: { x: 4, y: 7 }, landmark: { id: "chest", x: 3, y: 4 }, regions: [{ id: "r", x: 1, y: 1, w: 7, h: 6, floor: "dplank", wall: "plaster" }] };
-    // 모델이 고른 큰 문(asked) · 코드가 골라 준 큰 문 · size 를 크게 적은 장소 — 어느 것도 단을 이유로 거절하지 않는다
     for (const extra of [{ exterior: { kit: "bd-bld-ref-tavern-b", asked: true } }, { exterior: { kit: "bd-bld-ref-tavern-b" } }, { size: "large", exterior: { kit: "bd-bld-ref-tavern-b" } }] as const) {
       const a = fresh();
       const spec = { type: "interior", name: "물레방아 여관", mapId: "map_inn", layout: one, ...extra, exterior: { tileset: a.ts.id, ...extra.exterior } } as unknown as PlaceSpec;
@@ -299,32 +298,22 @@ describe("단은 문이 달린 집 킷이 정한다", () => {
       expect(laid.ok, laid.summary).toBe(true);
       expect(roomsOf(a.run, laid.mapIds[0]!).length).toBeLessThanOrEqual(1);
       expect(laid.warnings.join(" ")).toMatch(/outside is medium \(bd-bld-ref-tavern-b\) — medium buildings have 2 or more rooms; the inside is laid as you designed it, 1 room/u);
-      expect(laid.warnings.join(" ")).toContain("again without layout");
+      expect(laid.warnings.join(" ")).not.toContain("again without layout");
     }
-    // 작은 집의 한 방 배치에는 단 이야기가 붙지 않는다
     const b = fresh();
     const small = interiorBuilder.build(b.run, { type: "interior", name: "움집", mapId: "map_inn", layout: one, exterior: { tileset: b.ts.id, kit: "bd-bld-ref-rootcellar-a" } } as unknown as PlaceSpec);
     expect(small.ok, small.summary).toBe(true);
     expect(small.warnings.join(" ")).not.toMatch(/buildings have/u);
   }, 120_000);
-  it("실내 빌더: 중형 킷의 문으로 들어가는 여관은 방 넷, 킷을 모르는 여관은 전처럼 한 방", () => {
+  it("실내 빌더: 자동 견본 복사가 배제되어 spec.layout 없는 호출은 킷 유무와 무관하게 거절한다", () => {
     const a = fresh();
     const big = interiorBuilder.build(a.run, { type: "interior", name: "물레방아 여관", mapId: "map_inn", exterior: { tileset: a.ts.id, kit: "bd-bld-ref-tavern-b" } } as PlaceSpec);
-    expect(big.ok, big.summary).toBe(true);
-    expect(roomsOf(a.run, big.mapIds[0]!)).toHaveLength(4);
-    expect(a.run.ctx.project.maps[big.mapIds[0]!]!.tilesetId).toBe(a.ts.id);
+    expect(big.ok).toBe(false);
+    expect(big.summary).toContain("automatic room-template copying is disabled");
     const b = fresh();
     const small = interiorBuilder.build(b.run, { type: "interior", name: "물레방아 여관", mapId: "map_inn", exterior: { tileset: b.ts.id } } as PlaceSpec);
-    expect(small.ok, small.summary).toBe(true);
-    expect(roomsOf(b.run, small.mapIds[0]!)).toHaveLength(1);
-  }, 120_000);
-  it("다시 지어도 같은 구성·같은 맵이다", () => {
-    const a = fresh();
-    const spec = { type: "interior", name: "물레방아 여관", mapId: "map_inn", exterior: { tileset: a.ts.id, kit: "bd-bld-ref-tavern-b" } } as PlaceSpec;
-    const one = interiorBuilder.build(a.run, spec);
-    const two = interiorBuilder.build(a.run, spec, { spec, result: one, rounds: 1 } as never);
-    expect(two.ok).toBe(true); expect(two.mapIds).toEqual(one.mapIds);
-    expect((two.state as { tier: { program: string; shape: number } }).tier).toEqual((one.state as { tier: { program: string; shape: number } }).tier);
+    expect(small.ok).toBe(false);
+    expect(small.summary).toContain("spec.layout");
   }, 120_000);
   it("모델이 읽는 실내 목록 카드에 크기 단 전용 견본·구성 이름이 실리지 않는다", () => {
     const a = fresh(); const m = a.run.ctx.project.maps[a.run.ctx.project.startMapId]!; m.tilesetId = a.ts.id; m.upperTiles[0] = 1;
@@ -423,8 +412,8 @@ describe("버들항 표로 읽는다 — room_parts · 목록 카드 · 없는 �
     const layout = { ...mill("log", "plank"), objects: [{ id: "crate", x: 9, y: 9 }, { id: "barrel", x: 9, y: 9 }, { id: "stool", x: 0, y: 0 }, { id: "chest", x: 4, y: 8 }] };
     const built = buildFromLayout(run, { type: "interior", name: "방앗간", layout, hints: { newMap: true } } as unknown as PlaceSpec, ES, ts.id, undefined);
     expect(built.ok, built.summary).toBe(true);
-    expect(built.summary).toMatch(/laid 3 of your 6 pieces — left out/u);
-    expect(built.warnings.some((w) => w.startsWith("left out — two pieces overlap on this cell"))).toBe(true);
+    expect(built.summary).toMatch(/laid 4 of your 6 pieces — left out/u);
+    expect(built.warnings.some((w) => w.startsWith("left out — two pieces overlap"))).toBe(true);
     expect(built.warnings.some((w) => w.startsWith("left out — ") && w.includes('"stool"@(0,0)'))).toBe(true);
     const { run: run2 } = fresh();
     const open = { ...mill("log", "plank"), objects: [], outer_wall: { material: "log", path: [[0, 0], [13, 0], [13, 11]] } };

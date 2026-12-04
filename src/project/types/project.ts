@@ -89,6 +89,8 @@ export interface GameMap {
   safeZones?: Rect[];
   // system.actionCombat.enabled 일 때 이 맵의 필드 스폰 접촉을 턴제 대신 실시간 액션으로 라우팅.
   actionCombat?: boolean;
+  /** 이 맵 전용 현장 커맨드 전투 프리셋(① classic · ② tacticalMove · ③ terrainPhysics · off=표준 전투 강제). 생략 시 system.fieldCommand 를 따른다. */
+  fieldCommandPreset?: import("./database").FieldCommandMapMode;
   /**
    * 옆에서 보는 필드(횡스크롤). 켜면 주인공이 매 걸음 중력으로 떨어지고, 위 키는 점프,
    * 지형 기록 climbable 칸(사다리·밧줄)은 위아래로 오른다. 없으면 기존 탑다운 이동 그대로. player/sideViewPhysics.ts.
@@ -244,18 +246,34 @@ export interface GameMap {
   planningItems?: MapPlanningItem[];
 }
 
-/** 맵에 찍힌 구조물 킷 한 채. 좌상단(x,y) + 크기(w,h)는 찍은 순간의 킷 크기다. */
+/** 맵에 찍힌 구조물 킷 또는 타일 조립형 대형 기물 한 채. 좌상단(x,y) + 크기(w,h)는 찍은 순간의 외접 사각형 크기다. */
 export interface StructurePlacement {
   id: string;
-  /** tileset.structureKits[].id. */
+  /** tileset.structureKits[].id 또는 조립형 가상 id(예: "assembled:house:blue-stone"). */
   kitId: string;
   x: number;
   y: number;
   w: number;
   h: number;
   stampedAt?: string;
-  /** 찍기 직전 그 자리의 타일 (길이 w*h) — 지우기 복원용. 행 우선(y*w+x). */
-  before: { lower: number[]; upper: number[] };
+  /** 배치 출처. 생략 시 사람 팔레트/완성 집(houseProtection 보호 대상), "ai" 는 AI 조수 시공 오브젝트(기물 편집 가능, AI 재시공 허용). */
+  source?: "ai";
+  /** 조립형 대형 기물의 표시 이름(없으면 킷 이름 또는 kitId). */
+  label?: string;
+  /**
+   * 고정 타일셋 킷 대신 배치 자체에 담는 인라인 조립 타일 스냅샷(build_house · ㄱ/ㄴ자 houseKit · 대형 성채/블록 등).
+   * - 행 우선 길이 w*h. `-1`(TILE.EMPTY)은 해당 층에 쓰지 않은 빈 칸.
+   * - `mask`(길이 w*h, 0/1)가 있으면 1인 칸만 이 기물의 실제 발자국(ㄱ/ㄴ자 비정형 건물의 빈 모서리 제외).
+   */
+  tiles?: {
+    lower: number[];
+    upper: number[];
+    lowerOverlay?: number[];
+    upperOverlay?: number[];
+    mask?: number[];
+  };
+  /** 찍기 직전 그 자리의 타일 (길이 w*h) — 지우기 복원용. 행 우선(y*w+x). 2·4층은 있을 때만 저장. */
+  before: { lower: number[]; upper: number[]; lowerOverlay?: number[]; upperOverlay?: number[] };
   /** 찍은 직후 맵에서 되읽은 타일의 해시 — 이후 덧칠 감지용(soft hint). */
   afterHash: string;
 }

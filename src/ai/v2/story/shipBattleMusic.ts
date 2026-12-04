@@ -12,7 +12,6 @@ import { looksLikeBoss } from "../judge/audioVarietyLint";
 export type BattleRegion = "forest" | "snow" | "dungeon" | "desert" | "other";
 
 const BOSS_CUE = "m2-027-change-system-bgm";
-const FINAL_BOSS_NAME = /마왕|최종|대마왕|魔王|final/iu;
 
 /** 지역 종류별 어울리는 일반 전투곡(oprnBgmAssets.ts 의 brief 와 『폴른 스타』 지역 배치 기록 기준). 모르는 지역은 곡 목록을 돌려 쓴다. */
 const REGION_TRACK: Readonly<Record<Exclude<BattleRegion, "other">, string>> = {
@@ -77,10 +76,12 @@ export function fillRegionBattleBgm(project: Project): string[] {
     }
     const bosses = BOSS_ROTATION.filter((id) => available.has(id));
     let turn = 0;
-    for (const troopId of order) {
+    for (let i = 0; i < order.length; i += 1) {
+      const troopId = order[i]!;
       const name = project.database.troops.find((t) => t.id === troopId)?.name ?? "";
-      const finalTrack = available.has(FINAL_BOSS_TRACK) && FINAL_BOSS_NAME.test(name) ? FINAL_BOSS_TRACK : undefined;
-      const pick = finalTrack ?? (bosses.length ? bosses[turn++ % bosses.length] : undefined);
+      const isFinal = order.length > 1 && i === order.length - 1;
+      const finalTrack = isFinal && available.has(FINAL_BOSS_TRACK) ? FINAL_BOSS_TRACK : undefined;
+      const pick = finalTrack ?? (bosses.length ? bosses[turn++ % bosses.length] : (available.has(FINAL_BOSS_TRACK) ? FINAL_BOSS_TRACK : undefined));
       if (!pick) continue;
       if (setBossBattleMusic(project, pick, [troopId]).length) out.push(`보스곡 ${name || troopId} → ${pick}`);
     }

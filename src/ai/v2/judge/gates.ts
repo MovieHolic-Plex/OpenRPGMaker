@@ -9,7 +9,8 @@ import type { ProjectIndex } from "../loop/refs";
 const SHIP_DEFAULT_LEAK: ReadonlySet<string> = new Set(["ending-bg", "ending-screen", "title-image", "title-name", "bundled-picture", "art-generation", "opening", "opening-music", "opening-missing", "maps-min", "quests-min", "act-depth-min"]);
 
 /** 관문이 낸 항목의 열쇠인가 — 판정 묶음(game·ship·scene·play)이나 장소 고치기(place). 검토자(adv·lead)·화면 검수(vqa) 열쇠는 아니다. */
-const isGateKey = (key: string): boolean => /^(?:game|ship|scene|play|place):/u.test(key);
+const GATE_KEY_PREFIXES = ["game:", "ship:", "scene:", "play:", "place:"] as const;
+const isGateKey = (key: string): boolean => GATE_KEY_PREFIXES.some((p) => key.startsWith(p));
 
 const keyOf = (store: TodoStore, item: TodoItem): string | undefined => store.meta.get(item.id)?.key;
 
@@ -26,16 +27,73 @@ function capReopened(store: TodoStore, items: readonly TodoItem[], what: string)
  * 끝맺음 관문 문제(v2GateProblems)를 gate·critic 항목으로. capMapIds = 고치기 상한에 닿은 장소 맵 — 그 맵의 장소 항목이 문제 목록에서 사라져도
  * «고쳐짐»이 아니라 «상한»이다(막힘으로 닫는다).
  */
-const ID_PREFIX = /^(?:sw|var|ev|map|item|troop|enemy|actor|skill|state|class|armor|weapon|chest|npc|tex)_/u;
-/** 문제 글이 고치는 법으로 이르는 도구 이름들(`configure_field_menu{…}`·`upsert_actor(…)` 모양). */
-function namedTools(text: string): string[] {
-  // 스위치·이벤트 id(«sw_kmt0gqg_k39y2je(「숲길 탐색」)»)는 도구 이름이 아니다 — 2026-10-30 omo-unfinished forest: 깃발 항목이 «고치는 도구가 없다»로 막혔다.
-  return [...new Set([...text.matchAll(/\b([a-z][a-z0-9]*(?:_[a-z0-9]+)+)\s*[{(]/gu)].map((m) => m[1]!).filter((n) => !ID_PREFIX.test(n)))];
+const ID_PREFIXES = ["sw_", "var_", "ev_", "map_", "item_", "troop_", "enemy_", "actor_", "skill_", "state_", "class_", "armor_", "weapon_", "chest_", "npc_", "tex_"] as const;
+const isWordChar = (c: string | undefined): boolean => !!c && ((c >= "a" && c <= "z") || (c >= "A" && c <= "Z") || (c >= "0" && c <= "9") || c === "_");
+const isLowerIdent = (s: string): boolean => {
+  if (!s.includes("_") || s.startsWith("_") || s.endsWith("_") || s.includes("__")) return false;
+  if (!(s[0]! >= "a" && s[0]! <= "z")) return false;
+  for (let i = 1; i < s.length; i++) {
+    const c = s[i]!;
+    if (!((c >= "a" && c <= "z") || (c >= "0" && c <= "9") || c === "_")) return false;
+  }
+  return !ID_PREFIXES.some((p) => s.startsWith(p));
+};
+
+function scanTools(text: string): { named: string[]; mentioned: string[] } {
+  const named: string[] = [];
+  const mentioned: string[] = [];
+  const seenNamed = new Set<string>(), seenMentioned = new Set<string>();
+  let i = 0;
+  while (i < text.length) {
+    if (!isWordChar(text[i])) { i++; continue; }
+    let j = i;
+    while (j < text.length && isWordChar(text[j])) j++;
+    const tok = text.slice(i, j);
+    if (isLowerIdent(tok)) {
+      if (!seenMentioned.has(tok)) { seenMentioned.add(tok); mentioned.push(tok); }
+      let k = j;
+      while (k < text.length && (text[k] === " " || text[k] === "\t")) k++;
+      if ((text[k] === "{" || text[k] === "(") && !seenNamed.has(tok)) { seenNamed.add(tok); named.push(tok); }
+    }
+    i = j;
+  }
+  return { named, mentioned };
 }
 
+/** 문제 글이 고치는 법으로 이르는 도구 이름들(`configure_field_menu{…}`·`upsert_actor(…)` 모양). */
+function namedTools(text: string): string[] { return scanTools(text).named; }
+
 /** 문제 글에 이름만 나온 도구 후보(«create_transfer_pair 로 잇는다» — 호출 모양이 아니다). 싣는 데만 쓴다 — 없는 이름이어도 항목을 빼지 않는다. */
-function mentionedTools(text: string): string[] {
-  return [...new Set([...text.matchAll(/(?<![A-Za-z0-9_])([a-z][a-z0-9]*(?:_[a-z0-9]+)+)(?![A-Za-z0-9_])/gu)].map((m) => m[1]!).filter((n) => !ID_PREFIX.test(n)))];
+function mentionedTools(text: string): string[] { return scanTools(text).mentioned; }
+
+function parseNextCall(text: string): { verb: string; argsJson: string } | undefined {
+  const marker = "Next call: ";
+  const start = text.indexOf(marker);
+  if (start < 0) return undefined;
+  const lineEnd = text.indexOf("\n", start);
+  const slice = lineEnd >= 0 ? text.slice(start + marker.length, lineEnd) : text.slice(start + marker.length);
+  const open = slice.indexOf("({");
+  if (open <= 0) return undefined;
+  const verb = slice.slice(0, open);
+  for (let k = 0; k < verb.length; k++) if (!isWordChar(verb[k])) return undefined;
+  const close = slice.indexOf("})", open + 1);
+  if (close < 0) return undefined;
+  return { verb, argsJson: slice.slice(open + 1, close + 1) };
+}
+
+function scanEventIds(text: string): string[] {
+  const out = new Set<string>();
+  const isEvChar = (c: string | undefined) => !!c && (isWordChar(c) || c === "-");
+  let idx = text.indexOf("ev_");
+  while (idx >= 0) {
+    if (!isWordChar(text[idx - 1])) {
+      let end = idx + 3;
+      while (end < text.length && isEvChar(text[end])) end++;
+      if (end > idx + 3) out.add(text.slice(idx, end));
+    }
+    idx = text.indexOf("ev_", idx + 3);
+  }
+  return [...out];
 }
 
 /**
@@ -90,11 +148,11 @@ export function syncGateItems(store: TodoStore, problems: readonly V2GateProblem
   // 같은 열쇠의 항목이 아직 열려 있으면 append 는 opened 에 넣지 않는다 — 호출이 바뀌었거나 모델이 호출해 meta 가 지워졌어도 다시 채우도록 열린 gate 항목 전부를 돈다.
   for (const item of store.items) {
     if (item.source !== "gate" || !isOpen(item.status)) continue;
-    const call = /Next call: (\w+)\((\{[^\n]*?\})\)/u.exec(problems.find((p) => p.key === keyOf(store, item))?.text ?? "");
-    if (!call || (available && !available.has(call[1]!))) continue;
+    const call = parseNextCall(problems.find((p) => p.key === keyOf(store, item))?.text ?? "");
+    if (!call || (available && !available.has(call.verb))) continue;
     try {
-      const args: unknown = JSON.parse(call[2]!);
-      if (args && typeof args === "object" && !Array.isArray(args)) store.meta.set(item.id, { ...(store.meta.get(item.id) ?? {}), nextCall: { verb: call[1]!, text: `${call[1]}(${call[2]})` } });
+      const args: unknown = JSON.parse(call.argsJson);
+      if (args && typeof args === "object" && !Array.isArray(args)) store.meta.set(item.id, { ...(store.meta.get(item.id) ?? {}), nextCall: { verb: call.verb, text: `${call.verb}(${call.argsJson})` } });
     } catch { /* 뼈대로 */ }
   }
   return { opened: opened.filter((i) => !capped.includes(i) && !unfixable.includes(i)), closed, capped, loaded, unfixable };
@@ -140,7 +198,7 @@ export function splitPreexisting(problems: readonly V2GateProblem[], baselineKey
     // 시작 저장본 대조는 글까지 같아야 한다 — 같은 규칙이라도 이번 턴에 새로 생긴 것(글이 다르다)은 기존 결함이 아니다.
     if (baselineKeys?.has(p.textKey ?? p.key) && !(p.finding.judge === "ship" && SHIP_DEFAULT_LEAK.has(p.finding.id))) { preexisting.push(p); continue; }
     if (p.finding.judge === "play") { current.push(p); continue; }
-    const ids = [...new Set([...p.text.matchAll(/\bev_[A-Za-z0-9_\-]+/gu)].map((m) => m[0]))];
+    const ids = p.finding.target?.eventId ? [p.finding.target.eventId] : scanEventIds(p.text);
     const keys = ids.flatMap((id) => byId.get(id) ?? []);
     // 함수 마감(출구 길 잇기·출구 넓히기)만 건드린 기존 이벤트도 «조수가 안 건드림»으로 본다 — 2026-10-30 boss-room: 마감이 버들마을 출구를 옮기자
     // 원래 그림 없던 출구가 이번 턴 변경으로 잡혀 세 판 모두 할 일이 됐다.

@@ -11,7 +11,7 @@
 import BAKED from "@/assets/bundledTilesetDigests.json" with { type: "json" };
 import { bundledTilesetDefinitionReady } from "@/project/defaults/defaultAssets";
 import { cachedBundledTilesetComparisonBase } from "@/project/bundledTilesetDiff";
-import { isPendingLazyTileset } from "@/project/bundledTilesetLazy";
+import { isFreshBundledTileset, isPendingLazyTileset } from "@/project/bundledTilesetLazy";
 import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
 import { isTrustedSharedEntry, seedTrustedEntryDigest } from "@/project/persistence/core/contentDigest";
 import { jsonEqual } from "@/util/structuralJson";
@@ -35,9 +35,13 @@ export function seedBundledTilesetDigests(project: Pick<Project, "tilesets">): v
     if (isTrustedSharedEntry(entry)) continue;
     checked.add(entry);
     if ((entry as { count?: unknown }).count !== bake.count) continue;
+    if (isFreshBundledTileset(entry)) {
+      seedTrustedEntryDigest(entry, bake.digest);
+      continue;
+    }
     if (bundledTilesetDefinitionReady(id) === false) continue;
     const definition = cachedBundledTilesetComparisonBase(id);
-    if (definition && jsonEqual(entry, definition)) seedTrustedEntryDigest(entry, bake.digest);
+    if (definition && (entry === definition || jsonEqual(entry, definition))) seedTrustedEntryDigest(entry, bake.digest);
   }
 }
 
@@ -45,12 +49,14 @@ export function seedBundledTilesetDigests(project: Pick<Project, "tilesets">): v
 export async function seedBundledTilesetDigestsSliced(
   tilesets: Readonly<Record<string, unknown>> | undefined,
   yieldNow: () => Promise<void>,
+  isStale: () => boolean = () => false,
 ): Promise<void> {
-  if (!tilesets) return;
+  if (!tilesets || isStale()) return;
   const hasPending = hasPendingDefaultTilesets(tilesets);
   const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
   let sliceStart = now();
   for (const id of Object.keys(tilesets)) {
+    if (isStale()) return;
     if (hasPending && pendingDefaultTilesetBuilder(tilesets, id)) continue;
     const entry = tilesets[id];
     if (!entry || typeof entry !== "object" || isPendingLazyTileset(entry)) continue;
@@ -58,6 +64,7 @@ export async function seedBundledTilesetDigestsSliced(
     seedBundledTilesetDigests({ tilesets: { [id]: entry } as Project["tilesets"] });
     if (now() - sliceStart >= 12) {
       await yieldNow();
+      if (isStale()) return;
       sliceStart = now();
     }
   }

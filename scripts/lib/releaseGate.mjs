@@ -292,16 +292,29 @@ export function evaluateDirectMainRelease({
 }
 
 const TRUSTED_RECOVERY_MARKER_AUTHORS = new Set(["github-actions[bot]"]);
+const RUNNER_DISCONNECT_PATTERN =
+  /self-hosted runner lost communication|lost communication with the server|runner has received a shutdown signal/iu;
 
 /**
- * 추적 이슈 코멘트에서 특정 초안 태그에 대해 자동화 계정이 이미 복구 디스패치한 source_ref SHA 목록을 뽑는다.
- * `{ author, body }` 객체를 받으면 신뢰된 자동화 작성자(`github-actions[bot]`)의 코멘트만 인정해 외부 위조를 차단한다.
- * 형식: `<!-- draft-recovery tag=v0.450.0 source_ref=<40-hex> -->`
+ * 실패한 desktop-release 잡이 코드·스크립트 오류가 아니라 셀프호스트 러너 통신 끊김(재부팅·OOM·단절)으로
+ * 중단됐는지 순수 판정한다. 실제 실패한 스텝이 하나라도 있으면 보수적으로 false 를 돌려준다.
+ *
+ * @param {{ conclusion?: string | null, steps?: { conclusion?: string | null }[] } | null} job
+ * @param {({ message?: string | null } | string)[] | null} [annotations]
  */
-export function parseRecoveryAttemptedShas(comments = [], tag = "", trustedAuthors = TRUSTED_RECOVERY_MARKER_AUTHORS) {
-  const out = new Set();
-  if (!tag || !Array.isArray(comments)) return out;
-  const pattern = /<!--\s*draft-recovery\s+tag=(v\d+\.\d+\.\d+)\s+source_ref=([0-9a-f]{40})\s*-->/giu;
+export function isRunnerDisconnectJob(job, annotations = []) {
+  if (!job || typeof job !== "object" || job.conclusion !== "failure") return false;
+  if (!Array.isArray(job.steps) || job.steps.some((step) => step?.conclusion === "failure")) return false;
+  if (!Array.isArray(annotations) || annotations.length === 0) return false;
+  return annotations.some((entry) => {
+    const text = typeof entry === "string" ? entry : typeof entry?.message === "string" ? entry.message : "";
+    return RUNNER_DISCONNECT_PATTERN.test(text);
+  });
+}
+
+function iterTrustedCommentBodies(comments = [], trustedAuthors = TRUSTED_RECOVERY_MARKER_AUTHORS) {
+  const bodies = [];
+  if (!Array.isArray(comments)) return bodies;
   for (const item of comments) {
     let body = null;
     if (typeof item === "string") {
@@ -311,7 +324,21 @@ export function parseRecoveryAttemptedShas(comments = [], tag = "", trustedAutho
       if (!trustedAuthors.has(author)) continue;
       body = typeof item.body === "string" ? item.body : null;
     }
-    if (!body) continue;
+    if (body) bodies.push(body);
+  }
+  return bodies;
+}
+
+/**
+ * 추적 이슈 코멘트에서 특정 초안 태그에 대해 자동화 계정이 이미 복구 디스패치한 source_ref SHA 목록을 뽑는다.
+ * `{ author, body }` 객체를 받으면 신뢰된 자동화 작성자(`github-actions[bot]`)의 코멘트만 인정해 외부 위조를 차단한다.
+ * 형식: `<!-- draft-recovery tag=v0.450.0 source_ref=<40-hex> -->`
+ */
+export function parseRecoveryAttemptedShas(comments = [], tag = "", trustedAuthors = TRUSTED_RECOVERY_MARKER_AUTHORS) {
+  const out = new Set();
+  if (!tag) return out;
+  const pattern = /<!--\s*draft-recovery\s+tag=(v\d+\.\d+\.\d+)\s+source_ref=([0-9a-f]{40})\s*-->/giu;
+  for (const body of iterTrustedCommentBodies(comments, trustedAuthors)) {
     for (const match of body.matchAll(pattern)) {
       if (match[1] === tag) out.add(match[2].toLowerCase());
     }
@@ -320,9 +347,30 @@ export function parseRecoveryAttemptedShas(comments = [], tag = "", trustedAutho
 }
 
 /**
+ * 추적 이슈 코멘트에서 특정 초안 태그에 대해 자동화 계정이 러너 통신 끊김으로 즉시 재시도한 횟수를 센다.
+ * 형식: `<!-- draft-recovery-disconnect tag=v0.510.0 run_id=46839982898 -->`
+ */
+export function parseDisconnectRecoveryAttempts(comments = [], tag = "", trustedAuthors = TRUSTED_RECOVERY_MARKER_AUTHORS) {
+  if (!tag) return { count: 0, runIds: new Set() };
+  const pattern = /<!--\s*draft-recovery-disconnect\s+tag=(v\d+\.\d+\.\d+)\s+run_id=([0-9]+|unknown)\s*-->/giu;
+  const runIds = new Set();
+  let count = 0;
+  for (const body of iterTrustedCommentBodies(comments, trustedAuthors)) {
+    for (const match of body.matchAll(pattern)) {
+      if (match[1] !== tag) continue;
+      count += 1;
+      if (match[2] !== "unknown") runIds.add(match[2]);
+    }
+  }
+  return { count, runIds };
+}
+
+/**
  * 산출물 대기 중인 초안(draft) 릴리스의 desktop-release 가 실패했거나 디스패치가 누락돼 멈춰 있을 때,
- * 새 초록 origin/main 커밋으로 자동 복구(`desktop-release -f tag=<tag> -f source_ref=<sha>`)를
- * 실행해도 안전한지 순수 판정한다. 동일 (tag, source_ref) 에 대해 최대 1회만 시도해 무한 재시도를 막는다.
+ * 자동 복구 디스패치를 실행해도 안전한지 순수 판정한다.
+ *   1) 새 초록 origin/main 커밋이 있으면 `source_ref=<mainSha>` 로 복구한다(동일 (tag, source_ref) 최대 1회).
+ *   2) 직전 완료 런이 코드 오류가 아닌 셀프호스트 러너 통신 끊김(`runnerDisconnect: true`)으로 중단됐으면,
+ *      새 커밋을 기다리지 않고 초안당 최대 `maxDisconnectRetries`(기본 1회) 즉시 재시도한다.
  *
  * @param {object} input
  * @param {{ tag: string, createdAt?: string | null }[]} input.draftReleases
@@ -330,8 +378,10 @@ export function parseRecoveryAttemptedShas(comments = [], tag = "", trustedAutho
  * @param {string | null} input.currentMainSha
  * @param {string | null} [input.draftTagCommitSha]  초안 태그가 가리키는 실제 커밋 SHA (schedule 이 실패한 경우 구분용)
  * @param {{ missing?: string[], pending?: unknown[], failed?: unknown[] } | null} input.mainChecksEvaluation
- * @param {{ id?: number, status?: string, conclusion?: string | null, headSha?: string | null, event?: string | null, createdAt?: string | null }[] | null} input.desktopRuns
- * @param {Iterable<string>} [input.attemptedSourceShas]  이 초안 태그에 대해 이미 source_ref 로 복구 시도한 SHA 목록
+ * @param {{ id?: number, status?: string, conclusion?: string | null, headSha?: string | null, event?: string | null, createdAt?: string | null, runnerDisconnect?: boolean }[] | null} input.desktopRuns
+ * @param {Iterable<string> | null} [input.attemptedSourceShas]  이 초안 태그에 대해 이미 source_ref 로 복구 시도한 SHA 목록
+ * @param {number | null} [input.attemptedDisconnectRetries]  이 초안 태그에 대해 이미 러너 끊김 재시도한 횟수
+ * @param {number} [input.maxDisconnectRetries]
  * @param {Date | string | number} input.now
  * @param {number} [input.minAgeMinutes]
  */
@@ -343,6 +393,8 @@ export function evaluateDraftRecovery({
   mainChecksEvaluation = null,
   desktopRuns = null,
   attemptedSourceShas = [],
+  attemptedDisconnectRetries = 0,
+  maxDisconnectRetries = 1,
   now = new Date(),
   minAgeMinutes = 5,
 } = {}) {
@@ -360,28 +412,15 @@ export function evaluateDraftRecovery({
   if (!Array.isArray(desktopRuns)) {
     return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "desktop-release 실행 이력 조회 실패" };
   }
-  if (attemptedSourceShas === null) {
+  if (attemptedSourceShas === null || attemptedDisconnectRetries === null) {
     return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "복구 시도 이력 조회 실패" };
   }
   if (desktopRuns.some((run) => run?.status && run.status !== "completed")) {
     return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "desktop-release 실행 중 — 완료 대기" };
   }
-  const isSha = (value) => typeof value === "string" && /^[0-9a-f]{40}$/iu.test(value.trim());
-  if (!isSha(currentMainSha)) {
-    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "origin/main SHA 확인 불가" };
-  }
-  const mainSha = currentMainSha.trim().toLowerCase();
-  const tagSha = isSha(draftTagCommitSha) ? draftTagCommitSha.trim().toLowerCase() : null;
-  if (!mainChecksEvaluation || typeof mainChecksEvaluation !== "object") {
-    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: "origin/main ci-fast 체크 조회 실패" };
-  }
-  const missing = mainChecksEvaluation.missing ?? [];
-  const pending = mainChecksEvaluation.pending ?? [];
-  const failed = mainChecksEvaluation.failed ?? [];
-  if (failed.length > 0 || missing.length > 0 || pending.length > 0) {
-    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: `origin/main(${mainSha.slice(0, 9)}) ci-fast 미통과/진행 중` };
-  }
 
+  const isSha = (value) => typeof value === "string" && /^[0-9a-f]{40}$/iu.test(value.trim());
+  const tagSha = isSha(draftTagCommitSha) ? draftTagCommitSha.trim().toLowerCase() : null;
   const nowMs = new Date(now).getTime();
   const draftCreatedMs = targetDraft.createdAt ? new Date(targetDraft.createdAt).getTime() : Number.NaN;
   const runsSinceDraft = desktopRuns.filter((run) => {
@@ -390,45 +429,102 @@ export function evaluateDraftRecovery({
     return Number.isFinite(createdMs) && createdMs >= draftCreatedMs - 60_000;
   });
 
-  // 실제 빌드 소스 SHA 기준으로 중복 시도를 막는다:
-  // - 추적 이슈에 기록된 (tag, source_ref) 복구 시도 SHA
-  // - workflow_dispatch 로 실행된 headSha (schedule 실행은 항상 태그 커밋을 체크아웃하므로 main headSha 를 시도로 오인하지 않는다)
-  // - 실패 이력이 있을 때 초안 태그 자체 커밋(tagSha)은 이미 깨진 소스이므로 재시도 대상에서 제외
-  const attemptedShas = new Set();
+  const attemptedSourceList = [];
   for (const sha of attemptedSourceShas ?? []) {
-    if (isSha(sha)) attemptedShas.add(sha.trim().toLowerCase());
-  }
-  for (const run of runsSinceDraft) {
-    const sha = isSha(run?.headSha) ? run.headSha.trim().toLowerCase() : "";
-    if (run.event === "workflow_dispatch" && sha) {
-      attemptedShas.add(sha);
-    } else if (run.status === "completed" && run.conclusion !== "success" && tagSha) {
-      attemptedShas.add(tagSha);
-    }
-  }
-  if (attemptedShas.has(mainSha)) {
-    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: `origin/main(${mainSha.slice(0, 9)}) 소스로 이미 desktop-release 시도함` };
+    if (isSha(sha)) attemptedSourceList.push(sha.trim().toLowerCase());
   }
 
-  const hadFailedRun = runsSinceDraft.some((run) => run?.status === "completed" && run.conclusion !== "success");
-  if (hadFailedRun) {
+  // ── 경로 A: 새 초록 origin/main 커밋으로 복구 (또는 디스패치 누락 복구) ──
+  let mainBlockReason = null;
+  if (!isSha(currentMainSha)) {
+    mainBlockReason = "origin/main SHA 확인 불가";
+  } else {
+    const mainSha = currentMainSha.trim().toLowerCase();
+    if (!mainChecksEvaluation || typeof mainChecksEvaluation !== "object") {
+      mainBlockReason = "origin/main ci-fast 체크 조회 실패";
+    } else {
+      const missing = mainChecksEvaluation.missing ?? [];
+      const pending = mainChecksEvaluation.pending ?? [];
+      const failed = mainChecksEvaluation.failed ?? [];
+      if (failed.length > 0 || missing.length > 0 || pending.length > 0) {
+        mainBlockReason = `origin/main(${mainSha.slice(0, 9)}) ci-fast 미통과/진행 중`;
+      } else {
+        // 실제 빌드 소스 SHA 기준으로 중복 시도를 막는다:
+        // - 추적 이슈에 기록된 (tag, source_ref) 복구 시도 SHA
+        // - workflow_dispatch 로 실행된 headSha (schedule 실행은 항상 태그 커밋을 체크아웃하므로 main headSha 를 시도로 오인하지 않는다)
+        // - 실패 이력이 있을 때 초안 태그 자체 커밋(tagSha)은 이미 깨진 소스이므로 재시도 대상에서 제외
+        const attemptedShas = new Set(attemptedSourceList);
+        for (const run of runsSinceDraft) {
+          const sha = isSha(run?.headSha) ? run.headSha.trim().toLowerCase() : "";
+          if (run.event === "workflow_dispatch" && sha) {
+            attemptedShas.add(sha);
+          } else if (run.status === "completed" && run.conclusion !== "success" && tagSha) {
+            attemptedShas.add(tagSha);
+          }
+        }
+        if (attemptedShas.has(mainSha)) {
+          mainBlockReason = `origin/main(${mainSha.slice(0, 9)}) 소스로 이미 desktop-release 시도함`;
+        } else {
+          const hadFailedRun = runsSinceDraft.some((run) => run?.status === "completed" && run.conclusion !== "success");
+          if (hadFailedRun) {
+            return {
+              recover: true,
+              tag: targetDraft.tag,
+              sourceRef: mainSha,
+              reason: `직전 desktop-release 실패 후 새 초록 origin/main(${mainSha.slice(0, 9)}) 감지`,
+            };
+          }
+          if (Number.isFinite(draftCreatedMs) && Number.isFinite(nowMs) && nowMs - draftCreatedMs < minAgeMinutes * 60_000) {
+            return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: `초안 생성 후 ${minAgeMinutes}분 미만 대기 중` };
+          }
+          return {
+            recover: true,
+            tag: targetDraft.tag,
+            sourceRef: mainSha,
+            reason: `진행 중인 desktop-release 없음 · 초록 origin/main(${mainSha.slice(0, 9)}) 로 복구`,
+          };
+        }
+      }
+    }
+  }
+
+  // ── 경로 B: 셀프호스트 러너 통신 끊김(인프라 중단) 시 새 커밋 없이 최대 1회 즉시 재시도 ──
+  const completedRuns = runsSinceDraft
+    .filter((run) => run?.status === "completed")
+    .sort((a, b) => {
+      const timeDiff = new Date(b?.createdAt ?? 0).getTime() - new Date(a?.createdAt ?? 0).getTime();
+      if (Number.isFinite(timeDiff) && timeDiff !== 0) return timeDiff;
+      return (Number(b?.id) || 0) - (Number(a?.id) || 0);
+    });
+  const latestCompletedRun = completedRuns[0] ?? null;
+  if (latestCompletedRun?.conclusion === "failure" && latestCompletedRun?.runnerDisconnect === true) {
+    const disconnectLimit = Math.max(0, Number(maxDisconnectRetries) || 0);
+    const disconnectFailedCount = completedRuns.filter(
+      (run) => run?.conclusion === "failure" && run?.runnerDisconnect === true,
+    ).length;
+    const retriesUsed = Number.isInteger(attemptedDisconnectRetries) && attemptedDisconnectRetries >= 0
+      ? attemptedDisconnectRetries
+      : Number.POSITIVE_INFINITY;
+    if (retriesUsed < disconnectLimit && disconnectFailedCount <= disconnectLimit) {
+      const retrySourceRef = attemptedSourceList.length > 0 ? attemptedSourceList[attemptedSourceList.length - 1] : null;
+      return {
+        recover: true,
+        disconnectRetry: true,
+        failedRunId: latestCompletedRun.id ?? null,
+        tag: targetDraft.tag,
+        sourceRef: retrySourceRef,
+        reason: `직전 desktop-release(run ${latestCompletedRun.id ?? "?"}) 러너 통신 끊김 감지 — ${retrySourceRef ? `source_ref=${retrySourceRef.slice(0, 9)}` : `${targetDraft.tag} 태그`} 1회 즉시 재시도`,
+      };
+    }
     return {
-      recover: true,
+      recover: false,
       tag: targetDraft.tag,
-      sourceRef: mainSha,
-      reason: `직전 desktop-release 실패 후 새 초록 origin/main(${mainSha.slice(0, 9)}) 감지`,
+      sourceRef: null,
+      reason: `러너 통신 끊김 즉시 재시도 한도(${disconnectLimit}회) 도달 — 새 초록 커밋 또는 30분 스케줄 대기`,
     };
   }
 
-  if (Number.isFinite(draftCreatedMs) && Number.isFinite(nowMs) && nowMs - draftCreatedMs < minAgeMinutes * 60_000) {
-    return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: `초안 생성 후 ${minAgeMinutes}분 미만 대기 중` };
-  }
-  return {
-    recover: true,
-    tag: targetDraft.tag,
-    sourceRef: mainSha,
-    reason: `진행 중인 desktop-release 없음 · 초록 origin/main(${mainSha.slice(0, 9)}) 로 복구`,
-  };
+  return { recover: false, tag: targetDraft.tag, sourceRef: null, reason: mainBlockReason ?? "복구 조건 미충족" };
 }
 
 /**
@@ -523,8 +619,68 @@ export function evaluateStaleAutoReleasePrRecovery({
 /** 사용자가 체감하지 않는 범위. `fix(test): …`·`feat(ci): …` 는 앱을 바꾸지 않는다. */
 const NON_USER_SCOPES = new Set(["test", "tests", "ci", "ci-fast", "ci-full", "gates", "release", "deps-dev", "openwiki", "docs"]);
 
+/** 사용자 체감 커밋 타입. releaseNotes.mjs 의 USER_SECTION_TITLES(feat·fix·perf·revert·breaking)와 일치시킨다. */
+const USER_FACING_COMMIT_TYPES = new Set(["feat", "fix", "perf", "revert"]);
+
+/** 실제 데스크톱 앱 패키지에 들어가는 경로(말머리가 refactor/style/chore 라도 앱이 바뀌었으면 릴리스). */
+export const SHIPPED_APP_PATH_PATTERNS = Object.freeze([
+  /^src\//u,
+  /^electron\//u,
+  /^public\//u,
+  /^index\.html$/u,
+  /^player\.html$/u,
+  /^build\//u,
+  /^scripts\/oh-my-pi-worker\.ts$/u,
+  /^scripts\/build-electron\.mjs$/u,
+  /^scripts\/electron-builder\.config\.mjs$/u,
+  /^electron-builder\.config\.mjs$/u,
+  /^scripts\/nsis-wine-shim\//u,
+  /^tiledata\/(?:gen-kits|worldmap-kit)\.lock\.json$/u,
+]);
+
+const SHIPPED_APP_EXCLUDE_PATTERNS = Object.freeze([
+  /^src\/harnesses\//u,
+  /(?:^|\/)__tests__\//u,
+  /\.(?:test|spec)\.[cm]?[jt]sx?$/u,
+  /\.md$/iu,
+]);
+
+/** 파일 경로가 실제 배포 데스크톱 앱 산출물에 포함되는 경로인지 순수 판정한다. */
+export function isShippedAppPath(filePath) {
+  const file = String(filePath ?? "").trim().replace(/^\/+/u, "");
+  if (!file) return false;
+  if (SHIPPED_APP_EXCLUDE_PATTERNS.some((pattern) => pattern.test(file))) return false;
+  return SHIPPED_APP_PATH_PATTERNS.some((pattern) => pattern.test(file));
+}
+
 /**
- * 지난 태그 이후 커밋 중 사용자가 체감할 변경(feat·fix, 깨지는 변경 포함)을 고른다.
+ * 지난 태그 이후 변경된 파일 중 실제 데스크톱 앱에 실리는 파일만 추린다.
+ * package.json·package-lock.json 은 루트 version 만 바뀐 릴리스 범프를 제외한다.
+ */
+export function selectShippedAppFiles(
+  changedFiles = [],
+  { packageManifestDiffOnlyVersion = true, lockfileDiffOnlyVersion = true } = {},
+) {
+  if (!Array.isArray(changedFiles)) return [];
+  const matched = [];
+  for (const rawFile of changedFiles) {
+    const file = String(rawFile ?? "").trim();
+    if (!file) continue;
+    if (file === "package.json") {
+      if (!packageManifestDiffOnlyVersion) matched.push(file);
+      continue;
+    }
+    if (file === "package-lock.json") {
+      if (!lockfileDiffOnlyVersion) matched.push(file);
+      continue;
+    }
+    if (isShippedAppPath(file)) matched.push(file);
+  }
+  return matched;
+}
+
+/**
+ * 지난 태그 이후 커밋 중 사용자가 체감할 변경(feat·fix·perf·revert·깨지는 변경)을 고른다.
  * @param {{ sha: string, subject: string }[]} commits
  */
 export function selectUserFacingCommits(commits = []) {
@@ -532,12 +688,12 @@ export function selectUserFacingCommits(commits = []) {
   for (const commit of commits) {
     const parsed = parseCommitSubject(commit.subject ?? "");
     if (!parsed) continue;
-    if (parsed.type !== "feat" && parsed.type !== "fix") continue;
+    if (!parsed.breaking && !USER_FACING_COMMIT_TYPES.has(parsed.type)) continue;
     const scopes = String(parsed.scope ?? "")
       .split(/[,/]/u)
       .map((part) => part.trim().toLowerCase())
       .filter(Boolean);
-    if (scopes.length > 0 && scopes.every((scope) => NON_USER_SCOPES.has(scope))) continue;
+    if (!parsed.breaking && scopes.length > 0 && scopes.every((scope) => NON_USER_SCOPES.has(scope))) continue;
     picked.push({ sha: commit.sha, subject: commit.subject });
   }
   return picked;
@@ -639,7 +795,20 @@ export function decideAutoRelease(input) {
   const add = (id, label, ok, value, need) => checks.push({ id, label, ok: Boolean(ok), value, need });
 
   const userCount = (input.userCommits ?? []).length;
-  add("user-commits", `${input.sinceTag ?? "태그"} 이후 사용자 체감 변경(feat/fix)`, userCount >= rules.minUserCommits, `${userCount}개`, `${rules.minUserCommits}개 이상`);
+  const shippedAppFiles = Array.isArray(input.shippedAppFiles) ? input.shippedAppFiles : [];
+  const hasUserChange = userCount >= rules.minUserCommits || shippedAppFiles.length > 0;
+  const userChangeValue = userCount > 0
+    ? `${userCount}개${shippedAppFiles.length > 0 ? ` · 앱 경로 ${shippedAppFiles.length}파일` : ""}`
+    : shippedAppFiles.length > 0
+      ? `0개 (앱 경로 ${shippedAppFiles.length}파일 변경: ${shippedAppFiles.slice(0, 3).join(", ")})`
+      : "0개";
+  add(
+    "user-commits",
+    `${input.sinceTag ?? "태그"} 이후 사용자 체감 변경(feat/fix/perf/revert·앱 경로)`,
+    hasUserChange,
+    userChangeValue,
+    `${rules.minUserCommits}개 이상 또는 앱 경로 변경`,
+  );
 
   const requireCiFull = input.requireCiFull ?? rules.requireCiFull;
   if (requireCiFull) {

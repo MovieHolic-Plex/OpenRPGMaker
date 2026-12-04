@@ -6,6 +6,9 @@
 import { isPassable } from "@/project/collision";
 import { terrainReachability } from "@/project/terrainReachability";
 import { openStartCell } from "@/editor/tools/startOnBuiltMap";
+import { activeFlatCliffSpec, detectFlatTerrainMode } from "@/editor/flatGridTerrain";
+import { auditMapTerrain } from "@/editor/terrainAudit";
+import { hasRelief } from "@/project/relief/walk";
 import { INTERIOR_BARE_FLOOR_LIMIT, measureInteriorBareFloor } from "@/editor/handInterior/bareFloor";
 import { roomSpecOf } from "@/editor/handInterior/builder";
 import { roomBarePct } from "../place/builders/dressRoom";
@@ -95,7 +98,7 @@ export function runMachineChecks(project: Project, mapIds: readonly string[], en
         const rooms = Object.entries(layoutSpace.rooms ?? {});
         checks.push({ id: "bare-floor", mapId, ok: !(layoutSpace.open ?? 0), detail: `empty floor per room off the door-to-door walkways: ${rooms.map(([k, v]) => `${k} ${v.emptyPct ?? 0}%`).join(", ")}${layoutSpace.open ? ` — ${layoutSpace.open} space problem(s) still open from the layout checks (see the build warnings): shrink those rooms' walls or add purposeful groups with review_layout` : ""}` });
       } else if (designedMap && roomLocs.length >= 2) {
-        const per = roomLocs.filter((l) => !/corridor|hall ?way|복도/iu.test(l.name) && !graphCorr.has((l.tags ?? []).find((t) => t.startsWith("room:"))?.slice(5)))
+        const per = roomLocs.filter((l) => !(l.tags ?? []).includes("role:corridor") && !graphCorr.has((l.tags ?? []).find((t) => t.startsWith("room:"))?.slice(5)))
           .map((l) => ({ l, pct: roomBarePct(project, map, { name: l.name, x0: l.x, y0: l.y, x1: l.x + l.w - 1, y1: l.y + l.h - 1 }) }));
         const limit = INTERIOR_BARE_FLOOR_LIMIT + 5;
         const over = per.filter((r) => r.pct > limit).sort((a, b) => b.pct - a.pct);
@@ -114,6 +117,25 @@ export function runMachineChecks(project: Project, mapIds: readonly string[], en
       for (let i = 0; i < map.width * map.height; i++) if ((map.lowerTiles[i] ?? -1) < 0) empty++;
       const pct = Math.round((empty / (map.width * map.height)) * 100);
       checks.push({ id: "void", mapId, ok: pct <= 15, detail: `아무것도 안 깔린 칸 ${pct}%(기준 15%)` });
+      // 야외 지형 정합성 자동 감사: 전용 1:1 절벽·지형 규격이 있는 야외 칩셋(beodeul_city 등)이나 구 relief 맵에서만 돌린다.
+      // 일괄 구성기 칩셋(pirate_isles 등)의 부두·배·해안 상층 타일을 물 위 충돌로 오탐하지 않게 한다.
+      const ts = project.tilesets[map.tilesetId];
+      const supportsTerrainAudit = Boolean(ts && (hasRelief(map.relief) || activeFlatCliffSpec(map, ts, detectFlatTerrainMode(map, ts))?.hasDedicatedCliffSpec));
+      if (supportsTerrainAudit) {
+        const terrainAudit = auditMapTerrain(project, map);
+        const terrainErrors = terrainAudit.defects.filter((d) => d.severity === "error" || d.kind === "autotile-seam" || d.kind === "jagged-water-spur" || d.kind === "orphan-bridge");
+        if (terrainErrors.length > 0) {
+          const first = terrainErrors[0]!;
+          const at = first.sampleCells[0] ?? { x: first.rect.x, y: first.rect.y };
+          checks.push({
+            id: "terrain-health",
+            mapId,
+            ok: false,
+            detail: `${terrainAudit.summary} — repair_terrain({mapId:"${mapId}"}) 또는 audit_terrain({mapId:"${mapId}"}) 로 복구`,
+            at,
+          });
+        }
+      }
     }
   }
   return checks;

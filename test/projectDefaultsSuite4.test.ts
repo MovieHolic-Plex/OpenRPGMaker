@@ -13,7 +13,11 @@ import { COMBINED_TOWN_TILESET_ID, COMBINED_TOWN_TILESET_TEXTURE_KEY } from "@/p
 import { withRetiredEasyRpgTilesets } from "./support/retiredEasyRpgTilesets";
 import { roleCapabilities } from "@/project/tileRoles";
 import { deserialize, ProjectFormatError, serialize } from "@/project/io";
-import { BUNDLED_TILESET_DIFF, bundledTilesetDiffForTest, setBundledTilesetDiffWriting } from "@/project/bundledTilesetDiff";
+import { projectWireView } from "@/project/io/serialize";
+import { BUNDLED_TILESET_DIFF, bundledTilesetDiffForTest, setBundledTilesetDiffWriting, withLazyBundledTilesets } from "@/project/bundledTilesetDiff";
+import { isPendingLazyTileset } from "@/project/bundledTilesetLazy";
+import { cloneProjectSharingReferenceDocuments } from "@/project/projectClone";
+import { diffProjectDocuments } from "@/project/persistence/core/projectPatch";
 import { jsonEqual } from "@/util/structuralJson";
 import { BUNDLED_EASYRPG_CHIPSET_ASSETS } from "@/assets/bundled";
 import fs from "node:fs";
@@ -802,6 +806,55 @@ describe("defaultAssets", () => {
       const restored = bundledTilesetDiffForTest.restore(base.id, view, later).tileset;
 
       expect(restored.referenceDocuments).toEqual(reordered.filter(doc => doc.id !== docs[0]!.id));
+    });
+
+    it("preserves properties added to or deleted from a pending lazy tileset before materialization", () => {
+      const saved = serialize(blank());
+      const loaded = withLazyBundledTilesets(new Set(), () => deserialize(saved));
+      const bd = loaded.tilesets.beodeul_city!;
+      expect(isPendingLazyTileset(bd)).toBe(true);
+      const look = { textureKey: "tex_beodeul_looks", surface: "mosswood", water: "jade", waterKey: "tex_beodeul_water" };
+      bd.look = look;
+
+      const withLookText = serialize(loaded);
+      const reloadedWithLook = withLazyBundledTilesets(new Set(), () => deserialize(withLookText));
+      expect(reloadedWithLook.tilesets.beodeul_city?.look).toEqual(look);
+
+      const bdLoaded = reloadedWithLook.tilesets.beodeul_city!;
+      expect(isPendingLazyTileset(bdLoaded)).toBe(true);
+      delete bdLoaded.look;
+
+      const withoutLookText = serialize(reloadedWithLook);
+      const reloadedWithoutLook = deserialize(withoutLookText);
+      expect(reloadedWithoutLook.tilesets.beodeul_city?.look).toBeUndefined();
+    });
+
+    it("isolates cloned pending lazy tilesets so live edits are captured in save patches", () => {
+      const saved = serialize(blank());
+      const live = withLazyBundledTilesets(new Set(), () => deserialize(saved));
+      const baseline = cloneProjectSharingReferenceDocuments(live);
+      expect(isPendingLazyTileset(live.tilesets.beodeul_city)).toBe(true);
+      expect(isPendingLazyTileset(baseline.tilesets.beodeul_city)).toBe(true);
+      expect(baseline.tilesets.beodeul_city).not.toBe(live.tilesets.beodeul_city);
+
+      const look = { textureKey: "tex_beodeul_looks", surface: "mosswood" };
+      live.tilesets.beodeul_city!.look = look;
+      expect(baseline.tilesets.beodeul_city?.look).toBeUndefined();
+
+      const patch = diffProjectDocuments(projectWireView(baseline), projectWireView(live));
+      expect(patch.tilesets?.set?.beodeul_city).toBeDefined();
+      expect((patch.tilesets?.set?.beodeul_city as { look?: unknown }).look).toEqual(look);
+
+      // Pending header read detaches mutable header arrays/objects from the shared view.
+      const pendingLive = withLazyBundledTilesets(new Set(), () => deserialize(saved));
+      const pendingBase = cloneProjectSharingReferenceDocuments(pendingLive);
+      const graftsBefore = (pendingBase.tilesets.beodeul_city?.tileGrafts ?? []).length;
+      const liveGrafts = pendingLive.tilesets.beodeul_city!.tileGrafts!;
+      expect(pendingLive.tilesets.beodeul_city!.tileGrafts).toBe(liveGrafts);
+      liveGrafts.push({ targetTile: 9999, sourceChipset: "tex_test", sourceTile: 0 });
+      expect((pendingBase.tilesets.beodeul_city?.tileGrafts ?? []).length).toBe(graftsBefore);
+      const graftPatch = diffProjectDocuments(projectWireView(pendingBase), projectWireView(pendingLive));
+      expect(graftPatch.tilesets?.set?.beodeul_city).toBeDefined();
     });
   });
   describe("bundledTilesetIdParity", () => {

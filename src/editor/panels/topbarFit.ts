@@ -23,8 +23,11 @@ export function installTopbarFit(bar: HTMLElement): () => void {
   const fit = (): void => {
     frame = 0;
     if (!bar.isConnected) return;
+    const prev = bar.dataset.fitLevel;
+    // 이미 fitLevel=0 상태에서 넘치지 않으면 DOM 속성을 다시 써서 스타일 무효화를 유발하지 않는다.
+    if (prev === "0" && !overflows()) return;
     let level = 0;
-    bar.dataset.fitLevel = "0";
+    if (prev !== "0") bar.dataset.fitLevel = "0";
     while (level < MAX_FIT_LEVEL && overflows()) {
       level += 1;
       bar.dataset.fitLevel = String(level);

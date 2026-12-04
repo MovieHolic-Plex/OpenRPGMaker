@@ -1,6 +1,9 @@
 // Assistant adapters for the same planners used by the terrain icon dock.
 // 1:1 평지 격자 언덕(flatGridTerrain)을 기본 경로로 사용하여 구 map.relief 렌더링 들어올리기 버그를 방지한다.
-import { applyFlatHillGridToDraft, applyFlatRoadToDraft, applyFlatWaterToDraft, detectFlatTerrainMode, flatHillStats, MAX_FLAT_HILL_TIER, planFlatStairOnDraft } from "@/editor/flatGridTerrain";
+import { applyFlatHillGridToDraft, applyFlatRoadToDraft, applyFlatWaterToDraft, detectFlatTerrainMode, flatHillStats, MAX_FLAT_HILL_TIER, planFlatStairOnDraft, type FlatCliffStyle } from "@/editor/flatGridTerrain";
+import { auditMapTerrain, clampTerrainRect, structureCellSet } from "@/editor/terrainAudit";
+import { ALL_TERRAIN_REPAIR_FIXES, repairMapTerrain, type TerrainRepairFix } from "@/editor/terrainRepair";
+import { describeTerrainPolish, polishMapTerrain, type TerrainPolishRect } from "@/editor/tools/v3/terrainPolish";
 import { lineCells, polygonCells, symmetryVariants, transformPoint, type TerrainPoint } from "@/editor/terrainDesignGeometry";
 import { copiedTerrainMap, planTerrainDesign, terrainEditable, type TerrainDesignOptions } from "@/editor/terrainDesignPlans";
 import { planTerrainFeature, terrainFeatureCell } from "@/editor/terrainFeatures";
@@ -18,7 +21,8 @@ import type { GameMap, Project, TilesetDef } from "@/project/types";
 import { genId } from "@/util/id";
 import { requireMap } from "./mapHelpers";
 import { commitWorkedMap, validateBakedStructures } from "./reliefTools";
-import { ToolError, type JsonSchema, type ToolDefinition } from "./types";
+import { stampBeodeulObjectShadow } from "./sharedObjectTools";
+import { activeToolLockRegion, ToolError, type JsonSchema, type ToolDefinition } from "./types";
 
 const point: JsonSchema = { type: "object", properties: { x: { type: "integer", minimum: 0 }, y: { type: "integer", minimum: 0 } }, required: ["x", "y"], additionalProperties: false };
 const mapId: JsonSchema = { type: "string" };
@@ -154,6 +158,8 @@ const designTool: ToolDefinition = {
     symmetry: { type: "string", enum: ["none", "mirrorX", "mirrorY", "both", "rotate2", "rotate4"] },
     waterLevel: { type: "integer", minimum: 0, maximum: 14 }, maxDepth: { type: "integer", minimum: 1, maximum: 14 }, shallowWidth: { type: "integer", minimum: 0, maximum: 8 },
     density: { type: "integer", minimum: 1, maximum: 100 }, weights: { type: "array", items: { type: "integer", minimum: 0, maximum: 100 } }, unlock: { type: "boolean" }, editId: { type: "string" },
+    cliffStyle: { type: "string", enum: ["earth", "snowfield", "desert-oasis", "mining-valley"] },
+    groundStyle: { type: "string" },
   }, required: ["mapId"], additionalProperties: false },
   run(project, args) {
     const map = requireMap(project, args.mapId as string), ts = tilesetFor(project, map);
@@ -200,8 +206,15 @@ const designTool: ToolDefinition = {
         const area = polygon ? polygonCells(transformed, work.width, work.height) : circularFootprint(work, line, options.width, distances);
         for (const c of area) all.set(c.y * work.width + c.x, c);
       }
+      const rawLock = activeToolLockRegion(project);
+      const clipRegion = rawLock && rawLock.mapId === map.id ? rawLock : undefined;
+      const inClipIndex = (idx: number): boolean => {
+        if (!clipRegion) return true;
+        const cx = idx % work.width, cy = Math.floor(idx / work.width);
+        return cx >= clipRegion.x && cx < clipRegion.x + clipRegion.width && cy >= clipRegion.y && cy < clipRegion.y + clipRegion.height;
+      };
       const approaches = houseApproachCells(work, ts);
-      const cells = [...all.keys()].filter(i => terrainEditable(work, i) && !approaches.has(i));
+      const cells = [...all.keys()].filter(i => inClipIndex(i) && terrainEditable(work, i) && !approaches.has(i));
       if (!cells.length) throw new ToolError("잠금·물체·통로를 피해 빈 영역을 고르세요", { code: "terrain-placement", mapId: map.id });
 
       const contextMode = detectFlatTerrainMode(work, ts);
@@ -210,7 +223,7 @@ const designTool: ToolDefinition = {
         if (options.waterLevel > 0) {
           throw new ToolError("1:1 평지 격자 호수에서는 waterLevel > 0(들어올린 수면)을 지원하지 않습니다. waterLevel:0 으로 두고 maxDepth·shallowWidth 로 깊이를 조절하세요", { code: "invalid-args", mapId: map.id });
         }
-        const res = applyFlatWaterToDraft(work, ts, cells, { contextMode, maxDepth: options.maxDepth, shallowWidth: options.shallowWidth });
+        const res = applyFlatWaterToDraft(work, ts, cells, { contextMode, maxDepth: options.maxDepth, shallowWidth: options.shallowWidth, ...(clipRegion ? { clipRegion } : {}) });
         if (!res.ok) throw new ToolError(res.reason, { code: "terrain-placement", mapId: map.id });
         const afterLevels = flatHillStats(work, ts, contextMode)?.levels ?? new Uint8Array(work.width * work.height);
         const structureIssue = validateBakedStructures(base, work, ts, afterLevels, contextMode);
@@ -240,7 +253,17 @@ const designTool: ToolDefinition = {
         }
       }
       if (!modified) throw new ToolError("변경되는 높이 칸이 없습니다. 영역이나 delta 값을 확인하세요", { code: "terrain-placement", mapId: map.id });
-      const res = applyFlatHillGridToDraft(work, ts, grid, { contextMode, clearLegacyCells: cells });
+      const cliffStyle = args.cliffStyle === "earth" || args.cliffStyle === "snowfield" || args.cliffStyle === "desert-oasis" || args.cliffStyle === "mining-valley"
+        ? (args.cliffStyle as FlatCliffStyle)
+        : undefined;
+      const groundStyle = typeof args.groundStyle === "string" && args.groundStyle.trim() ? args.groundStyle.trim() : undefined;
+      const res = applyFlatHillGridToDraft(work, ts, grid, {
+        contextMode,
+        clearLegacyCells: cells,
+        ...(clipRegion ? { clipRegion } : {}),
+        ...(cliffStyle ? { cliffStyle } : {}),
+        ...(groundStyle ? { groundStyle } : {}),
+      });
       if (!res.ok) throw new ToolError(res.reason, { code: "terrain-placement", mapId: map.id });
       if (res.changed === 0) {
         const changedVsLive = old
@@ -294,6 +317,7 @@ const houseTool: ToolDefinition = {
     if (!ts.structureKits?.some(k => k.id === plan.kit!.id)) ts.structureKits = [...(ts.structureKits ?? []), plan.kit];
     const flatBefore = !hasRelief(map.relief) ? flatHillStats(map, ts)?.levels : null;
     plan.apply(map);
+    stampBeodeulObjectShadow(project, map, plan.kit, plan.x, plan.y, { width: plan.kit.width, height: plan.kit.height }, activeToolLockRegion(project));
     return { summary: plan.reason, data: { kitId: plan.kit.id, x: plan.x, y: plan.y, width: plan.kit.width, height: plan.kit.height,
       level: effectiveCellLevel(map, ts, anchor.x, anchor.y, flatBefore), doorFront: { x: anchor.x, y: anchor.y + 1 }, placementId: map.structurePlacements?.at(-1)?.id } };
   },
@@ -326,8 +350,10 @@ const roadTool: ToolDefinition = {
         }
         for (const patch of old.patches) restoreFeatureCell(work, patch.index, patch.before);
       }
+      const rawLock = activeToolLockRegion(project);
+      const clipRegion = rawLock && rawLock.mapId === map.id ? rawLock : undefined;
       const base = copiedTerrainMap(work);
-      const res = applyFlatRoadToDraft(work, ts, points, width, roadOptions.symmetry);
+      const res = applyFlatRoadToDraft(work, ts, points, width, roadOptions.symmetry, undefined, clipRegion);
       if (!res.ok) throw new ToolError(res.reason, { code: "terrain-road-placement", mapId: map.id });
       const featureId = commitFlatFeature(work, base, "road", points, roadOptions, old);
       commitWorkedMap(map, work);
@@ -386,9 +412,11 @@ const rampTool: ToolDefinition = {
     if (map.terrainDesign?.frameLock === true) {
       throw new ToolError(`${map.name}(${map.id}): 땅 모양 잠금이 켜져 있어 돌계단·경사로를 바꿀 수 없습니다`, { code: "terrain-frame-locked", mapId: map.id });
     }
+    const rawLock = activeToolLockRegion(project);
+    const clipRegion = rawLock && rawLock.mapId === map.id ? rawLock : undefined;
     const width = typeof args.width === "number" ? args.width : 2;
     if (!hasRelief(map.relief)) {
-      const plan = planFlatStairOnDraft(map, ts, at, width);
+      const plan = planFlatStairOnDraft(map, ts, at, width, undefined, clipRegion);
       if (!plan.ok || !plan.apply) throw new ToolError(plan.reason, { code: "terrain-ramp-placement", mapId: map.id });
       plan.apply(map);
       return { summary: plan.reason, data: { terrainMode: "flat-grid", cells: plan.cells, rampLength: reliefRampLength(map, ts) } };
@@ -405,6 +433,9 @@ const inspectTool: ToolDefinition = {
   description: "지형 도구의 실제 단차(1:1 평지 격자 0~3단 또는 구 relief)·돌계단/경사로 수·시야 차단 설정·배치 집의 평탄성·문 앞 좌표·사용 가능한 기본 집 스타일을 읽는다. 집터가 전부 평평한지 확인하고 check_terrain_access로 아래 출발점부터 모든 문 앞까지 실제 통행을 검사한다. 기존 지형 수정·검수는 includeCatalog:false로 읽는다. 새 집 선택 시 houseKits는 쪽별 목록이며 catalog.nextOffset으로 다음 쪽을 조회한다. read_relief는 단차 행렬, show_map_region은 실제 화면 검수에 쓴다.",
   parameters: { type: "object", properties: { mapId,
     includeCatalog: { type: "boolean", description: "기존 지형 수정·검수는 false로 집 카탈로그를 제외한다. 기본 true" },
+    query: { type: "string", description: "원본 집 이름/id/태그 검색어(예: 'cabin', '작은', '오두막')" },
+    maxWidth: { type: "integer", minimum: 1, description: "집 너비 상한(칸). 좁은 언덕 위 집을 찾을 때 사용" },
+    maxHeight: { type: "integer", minimum: 1, description: "집 높이 상한(칸). 좁은 언덕 위 집을 찾을 때 사용" },
     catalogOffset: { type: "integer", minimum: 0, description: "원본 집 목록의 시작 위치. 다음 쪽은 catalog.nextOffset 사용" },
     catalogLimit: { type: "integer", minimum: 1, maximum: 24, description: "원본 집 목록의 쪽 크기. 기본 16" },
   }, required: ["mapId"] },
@@ -425,7 +456,21 @@ const inspectTool: ToolDefinition = {
         roofResizable: ts.id === "beodeul_city" && /^quick_house_beodeul-/.test(p.kitId),
         parts: kit?.parts?.map(part => ({ id: part.id, kind: part.kind, x: p.x + part.dx, y: p.y + part.dy, width: part.w, height: part.h })) }];
     });
-    const kits = quickHouseCatalog(ts), offset = Number(args.catalogOffset ?? 0), limit = Number(args.catalogLimit ?? 16);
+    const rawKits = quickHouseCatalog(ts);
+    const queryStr = typeof args.query === "string" ? args.query.trim().toLowerCase() : "";
+    const maxW = typeof args.maxWidth === "number" && Number.isFinite(args.maxWidth) ? args.maxWidth : undefined;
+    const maxH = typeof args.maxHeight === "number" && Number.isFinite(args.maxHeight) ? args.maxHeight : undefined;
+    let kits = rawKits.filter((k) => {
+      if (maxW !== undefined && k.width > maxW) return false;
+      if (maxH !== undefined && k.height > maxH) return false;
+      if (queryStr) {
+        const hay = `${k.id} ${k.name} ${(k.ai?.tags ?? []).join(" ")}`.toLowerCase();
+        if (!hay.includes(queryStr)) return false;
+      }
+      return true;
+    });
+    if (maxW !== undefined || maxH !== undefined) kits = [...kits].sort((a, b) => (a.width * a.height) - (b.width * b.height));
+    const offset = Number(args.catalogOffset ?? 0), limit = Number(args.catalogLimit ?? 16);
     const sun = sunlightField(map, ts);
     const maxHeight = legacy ? Math.max(0, ...(map.relief?.levels ?? [])) : (flat?.maxTier ?? 0);
     const stairCells = legacy ? (map.relief?.ramps?.filter(v => v >= 5 && v <= 8).length ?? 0) : (flat?.stairCells ?? 0);
@@ -465,4 +510,178 @@ const accessTool: ToolDefinition = {
     return { summary: `실제 지형 통행: ${routes.filter(r => r.reachable).length}/${routes.length}곳 도달`, data: { reachable, routes } };
   },
 };
-export const TERRAIN_TOOLS: readonly ToolDefinition[] = [designTool, houseTool, roadTool, rampTool, roofTool, inspectTool, accessTool];
+const rectSchema: JsonSchema = {
+  type: "object",
+  properties: {
+    x: { type: "integer", minimum: 0 },
+    y: { type: "integer", minimum: 0 },
+    w: { type: "integer", minimum: 1 },
+    h: { type: "integer", minimum: 1 },
+  },
+  required: ["x", "y", "w", "h"],
+  additionalProperties: false,
+};
+
+function parseOptionalRect(value: unknown, mapId: string): TerrainPolishRect | undefined {
+  if (value === undefined || value === null) return undefined;
+  const r = value as Record<string, unknown>;
+  if (
+    typeof r !== "object" ||
+    !Number.isInteger(r.x) || !Number.isInteger(r.y) ||
+    !Number.isInteger(r.w) || !Number.isInteger(r.h) ||
+    (r.x as number) < 0 || (r.y as number) < 0 ||
+    (r.w as number) < 1 || (r.h as number) < 1
+  ) {
+    throw new ToolError("rect 는 {x, y, w, h} 양의 정수 사각형이어야 합니다", { code: "invalid-args", mapId });
+  }
+  return { x: r.x as number, y: r.y as number, w: r.w as number, h: r.h as number };
+}
+
+const auditTerrainTool: ToolDefinition = {
+  name: "audit_terrain", mode: "read", domains: ["map", "tile"],
+  description: "기존 맵(또는 지정 rect)의 망가진 지형 결함을 결정론적으로 진단한다. 평지 잔류 투명벽(557)·깨진 절벽/고아 테두리·직각 오토타일 이음매·물/절벽 위 떠 있는 소품/나무·고아 나무·1칸 톱니 물가·고아 다리·고립 고원(돌계단 위치)·집터 단차 어긋남·구 map.relief 혼재를 좌표·영역·권장 복구 호출과 함께 돌려준다. 기존 지형을 수정하기 전에 가장 먼저 부른다.",
+  parameters: {
+    type: "object",
+    properties: {
+      mapId,
+      rect: { ...rectSchema, description: "검사할 영역 {x,y,w,h}. 생략하면 맵 전체" },
+    },
+    required: ["mapId"],
+    additionalProperties: false,
+  },
+  run(project, args) {
+    const map = requireMap(project, args.mapId as string);
+    const rect = parseOptionalRect(args.rect, map.id);
+    const report = auditMapTerrain(project, map, rect);
+    return { summary: report.summary, data: report };
+  },
+};
+
+const repairTerrainTool: ToolDefinition = {
+  name: "repair_terrain", mode: "write", domains: ["map", "tile"],
+  description: "기존 맵(또는 지정 rect)의 엉망인 지형을 건물·이벤트·잠금칸을 보존하며 한 번에 자동 복구한다. fixes 생략 시 전체 수행: smoothWater(1칸 톱니 물가 정돈) → healCliffs(고아 절벽·잘린 남쪽 절벽·1칸 틈새를 1:1 격자로 재봉합) → cleanStrayOverlays(평지 투명 충돌벽 557 제거 및 빠진 테두리 오버레이 복구) → cleanConflicts(물·절벽 위 기물/나무·고아 나무·고아 다리 정리) → polishAutotiles(물가·모래·흙길 오토타일 마스크 재계산) → connectPlateaus(고립 고원에 돌계단 자동 연결). 구 map.relief 맵을 1:1 격자로 안전 전환하려면 migrateLegacyRelief:true 를 함께 준다. 복구 전/후 감사 결과를 모두 반환한다.",
+  parameters: {
+    type: "object",
+    properties: {
+      mapId,
+      rect: { ...rectSchema, description: "복구할 영역 {x,y,w,h}. 생략하면 맵 전체" },
+      fixes: {
+        type: "array",
+        items: { type: "string", enum: [...ALL_TERRAIN_REPAIR_FIXES] },
+        description: "수행할 복구 항목 목록. 생략하면 전부 수행",
+      },
+      migrateLegacyRelief: {
+        type: "boolean",
+        description: "true 면 구 map.relief 언덕을 1:1 평지 격자로 전환(잠긴 칸은 보존)",
+      },
+    },
+    required: ["mapId"],
+    additionalProperties: false,
+  },
+  run(project, args) {
+    const map = requireMap(project, args.mapId as string);
+    const rect = parseOptionalRect(args.rect, map.id);
+    const rawFixes = args.fixes;
+    let fixes: TerrainRepairFix[] | undefined;
+    if (rawFixes !== undefined) {
+      if (!Array.isArray(rawFixes)) throw new ToolError("fixes 는 문자열 배열이어야 합니다", { code: "invalid-args", mapId: map.id });
+      const valid = new Set<string>(ALL_TERRAIN_REPAIR_FIXES);
+      for (const f of rawFixes) {
+        if (typeof f !== "string" || !valid.has(f)) {
+          throw new ToolError(`지원하지 않는 repair_terrain fix: ${String(f)}`, { code: "invalid-args", mapId: map.id });
+        }
+      }
+      fixes = rawFixes as TerrainRepairFix[];
+    }
+    const rawLock = activeToolLockRegion(project);
+    const lockRect: TerrainPolishRect | undefined = rawLock && rawLock.mapId === map.id
+      ? { x: rawLock.x, y: rawLock.y, w: rawLock.width, h: rawLock.height }
+      : undefined;
+    let effectiveRect = rect;
+    if (lockRect) {
+      if (!effectiveRect) {
+        effectiveRect = lockRect;
+      } else {
+        const x0 = Math.max(effectiveRect.x, lockRect.x);
+        const y0 = Math.max(effectiveRect.y, lockRect.y);
+        const x1 = Math.min(effectiveRect.x + effectiveRect.w, lockRect.x + lockRect.w);
+        const y1 = Math.min(effectiveRect.y + effectiveRect.h, lockRect.y + lockRect.h);
+        effectiveRect = { x: x0, y: y0, w: Math.max(0, x1 - x0), h: Math.max(0, y1 - y0) };
+      }
+    }
+    const result = repairMapTerrain(project, map, {
+      ...(effectiveRect ? { rect: effectiveRect } : {}),
+      ...(fixes !== undefined ? { fixes } : {}),
+      ...(args.migrateLegacyRelief === true ? { migrateLegacyRelief: true } : {}),
+    });
+    if (!result.ok) throw new ToolError(result.summary, { code: "terrain-repair-failed", mapId: map.id });
+    return {
+      summary: result.summary,
+      ...(result.warnings.length ? { warnings: [...result.warnings] } : {}),
+      data: {
+        mapId: map.id,
+        changedCells: result.changedCells,
+        stats: result.stats,
+        beforeDefects: result.before.defectCount,
+        beforeDefectCells: result.before.totalDefectCells,
+        afterDefects: result.after.defectCount,
+        afterDefectCells: result.after.totalDefectCells,
+        healthy: result.after.healthy,
+        remainingDefects: result.after.defects,
+      },
+    };
+  },
+};
+
+const polishTerrainTool: ToolDefinition = {
+  name: "polish_terrain", mode: "write", domains: ["map", "tile"],
+  description: "이미 깔려 있는 하층 지형(모래·흙길·물가 등 저장 시점 오토타일)의 이웃 마스크를 다시 계산해 직각/계단식 경계를 부드럽게 다듬는다. 멤버가 아닌 바닥·소품·상층·이벤트는 손대지 않는다.",
+  parameters: {
+    type: "object",
+    properties: {
+      mapId,
+      rect: { ...rectSchema, description: "다듬을 영역 {x,y,w,h}. 생략하면 맵 전체" },
+    },
+    required: ["mapId"],
+    additionalProperties: false,
+  },
+  run(project, args) {
+    const map = requireMap(project, args.mapId as string);
+    const ts = tilesetFor(project, map);
+    const rect = parseOptionalRect(args.rect, map.id);
+    const rawLock = activeToolLockRegion(project);
+    const lockRect: TerrainPolishRect | undefined = rawLock && rawLock.mapId === map.id
+      ? { x: rawLock.x, y: rawLock.y, w: rawLock.width, h: rawLock.height }
+      : undefined;
+    let effectiveRect = rect;
+    if (lockRect) {
+      if (!effectiveRect) {
+        effectiveRect = lockRect;
+      } else {
+        const x0 = Math.max(effectiveRect.x, lockRect.x);
+        const y0 = Math.max(effectiveRect.y, lockRect.y);
+        const x1 = Math.min(effectiveRect.x + effectiveRect.w, lockRect.x + lockRect.w);
+        const y1 = Math.min(effectiveRect.y + effectiveRect.h, lockRect.y + lockRect.h);
+        effectiveRect = { x: x0, y: y0, w: Math.max(0, x1 - x0), h: Math.max(0, y1 - y0) };
+      }
+    }
+    const area = clampTerrainRect(map, effectiveRect);
+    const structures = structureCellSet(map);
+    const canWrite = (x: number, y: number): boolean => {
+      const idx = y * map.width + x;
+      return x >= area.x && y >= area.y && x < area.x + area.w && y < area.y + area.h
+        && !terrainLocked(map.terrainDesign, idx)
+        && !structures.has(idx);
+    };
+    const res = polishMapTerrain(map, ts, area, canWrite);
+    return {
+      summary: describeTerrainPolish(map.name || map.id, res),
+      data: { mapId: map.id, ...res },
+    };
+  },
+};
+
+export const TERRAIN_TOOLS: readonly ToolDefinition[] = [
+  designTool, houseTool, roadTool, rampTool, roofTool, inspectTool, accessTool,
+  auditTerrainTool, repairTerrainTool, polishTerrainTool,
+];

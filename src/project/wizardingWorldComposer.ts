@@ -1,6 +1,11 @@
 // 마법 학교 · 호그스미드 (wizarding_world v3) 결정론 야외 작곡기 —
 // Carbon Medium 4x4(64px) 저대비 토로이달 심리스 바닥 + 47-모양 256-마스크 블롭 오토타일 + 6대 야외 스타일.
-import type { AutotileGroup, StructureKitDef, TilesetDef } from "./types";
+import {
+  createDeferredPlacementRecorder,
+  type DeferredPlacementRecorder,
+  type RecordedStampCell,
+} from "./composerPlacements";
+import type { AutotileGroup, StructureKitDef, StructurePlacement, TilesetDef } from "./types";
 
 export const WIZARDING_OUTDOOR_STYLES = [
   "castle_courtyard",
@@ -60,6 +65,7 @@ export interface WizardingResult {
   readonly buildings: WizardingPlacedBuilding[];
   readonly start: WizardingCell;
   readonly props: { readonly kit: string; readonly x: number; readonly y: number }[];
+  readonly placements?: StructurePlacement[];
 }
 
 export interface WizardingAutotilePalette {
@@ -152,6 +158,7 @@ class Board {
   readonly fixedLower: boolean[];
   readonly use: Use[];
   readonly reserved: boolean[];
+  readonly recorder: DeferredPlacementRecorder;
   readonly buildings: WizardingPlacedBuilding[] = [];
   readonly props: { kit: string; x: number; y: number }[] = [];
 
@@ -171,6 +178,7 @@ class Board {
     this.fixedLower = new Array<boolean>(w * h).fill(false);
     this.use = new Array<Use>(w * h).fill(baseMat);
     this.reserved = new Array<boolean>(w * h).fill(false);
+    this.recorder = createDeferredPlacementRecorder(w, h);
   }
 
   inBounds(x: number, y: number): boolean {
@@ -270,6 +278,7 @@ class Board {
   stampRaw(kitId: string, x: number, y: number, mark: Use): StructureKitDef | undefined {
     const kit = this.pal.kit(kitId);
     if (!kit) return undefined;
+    const cells: RecordedStampCell[] = [];
     for (let dy = 0; dy < kit.height; dy++) {
       const row = kit.rows[dy];
       if (!row) continue;
@@ -284,9 +293,13 @@ class Board {
           this.fixedLower[idx] = true;
         }
         if (up >= 0) this.upper[idx] = up;
-        if (lo >= 0 || up >= 0) this.use[idx] = mark;
+        if (lo >= 0 || up >= 0) {
+          this.use[idx] = mark;
+          cells.push({ idx, lo, up });
+        }
       }
     }
+    this.recorder.record(kit.id, x, y, kit.width, kit.height, cells);
     return kit;
   }
 
@@ -305,16 +318,20 @@ class Board {
     const dxs = ent
       ? Array.from({ length: ent.w ?? 1 }, (_, k) => ent.dx + k)
       : [Math.floor(kit.width / 2)];
-    const doors = dxs.map((dx) => ({ x: x + dx, y: y + kit.height - 1 }));
-    const access = dxs.map((dx) => ({ x: x + dx, y: y + kit.height }));
-    for (const a of access) {
+    const doorDy = ent?.dy ?? kit.height - 1;
+    const doors = dxs.map((dx) => ({ x: x + dx, y: y + doorDy }));
+    const access = dxs.map((dx) => ({ x: x + dx, y: y + doorDy + 1 }));
+    const outerAccess = dxs.map((dx) => ({ x: x + dx, y: y + kit.height }));
+    for (const a of outerAccess) {
       if (!this.inBounds(a.x, a.y + 1)) return undefined;
     }
     this.stampRaw(kitId, x, y, "building");
-    for (const a of access) {
+    for (let i = 0; i < outerAccess.length; i++) {
+      const a = outerAccess[i]!;
+      const innerA = access[i]!;
       this.paintCell(a.x, a.y, roadMat);
       this.paintCell(a.x, a.y + 1, roadMat);
-      this.reserve({ x: a.x, y: a.y, w: 1, h: 2 });
+      this.reserve({ x: a.x, y: innerA.y, w: 1, h: a.y - innerA.y + 2 });
       if (roadY !== undefined) {
         const yMin = Math.min(a.y, roadY), yMax = Math.max(a.y, roadY);
         this.paint({ x: a.x, y: yMin, w: 2, h: yMax - yMin + 1 }, roadMat);
@@ -324,6 +341,22 @@ class Board {
     const placed: WizardingPlacedBuilding = { kit: kit.id, name: kit.name ?? kit.id, rect: r, doors, access };
     this.buildings.push(placed);
     return placed;
+  }
+
+  placeBuildingChoice(
+    kitIds: readonly string[],
+    x: number,
+    y: number,
+    roadY?: number,
+    roadMat: GroundMat = "stone",
+  ): WizardingPlacedBuilding | undefined {
+    for (const id of kitIds) {
+      for (const [sx, sy] of [[0, 0], [0, -1], [-1, 0], [1, 0], [-2, -1]] as const) {
+        const p = this.placeBuilding(id, x + sx, y + sy, roadY, roadMat);
+        if (p) return p;
+      }
+    }
+    return undefined;
   }
 
   placeProp(
@@ -352,20 +385,20 @@ class Board {
     }
   }
 
-  finalizeGround(): void {
+  computeGroundLower(): number[] {
+    const out = new Array<number>(this.W * this.H);
     for (let y = 0; y < this.H; y++) {
       for (let x = 0; x < this.W; x++) {
         const idx = y * this.W + x;
-        if (this.fixedLower[idx]) continue;
         const mat = this.groundMat[idx]!;
         if (mat === "grass" || mat === "snowfield") {
-          this.lower[idx] = this.baseGroundTile(mat, x, y);
+          out[idx] = this.baseGroundTile(mat, x, y);
           continue;
         }
         const atId = AT_ID_OF[mat];
         const at = this.pal.autotiles?.[atId];
         if (!at) {
-          this.lower[idx] = this.fallbackTile(mat, x, y);
+          out[idx] = this.fallbackTile(mat, x, y);
           continue;
         }
         const sameAt = (nx: number, ny: number): boolean => {
@@ -383,12 +416,21 @@ class Board {
         if (sameAt(x - 1, y - 1)) mask |= 128;
         const cm = canonMask8(mask);
         if (cm === 255 && at.bodies16 && at.bodies16.length === 16) {
-          this.lower[idx] = at.bodies16[(y % 4) * 4 + (x % 4)]!;
+          out[idx] = at.bodies16[(y % 4) * 4 + (x % 4)]!;
         } else {
-          this.lower[idx] = at.variantMap[String(cm)] ?? at.variantMap["255"] ?? this.fallbackTile(mat, x, y);
+          out[idx] = at.variantMap[String(cm)] ?? at.variantMap["255"] ?? this.fallbackTile(mat, x, y);
         }
       }
     }
+    return out;
+  }
+
+  finalizeGround(): number[] {
+    const ground = this.computeGroundLower();
+    for (let i = 0; i < ground.length; i++) {
+      if (!this.fixedLower[i]) this.lower[i] = ground[i]!;
+    }
+    return ground;
   }
 }
 
@@ -405,17 +447,20 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     style === "hogsmeade_village" ? "snow"
     : style === "forbidden_forest" ? "dirt"
     : "stone";
-  const northStop = style === "castle_courtyard" ? 12 : 0;
+  const northStop = style === "castle_courtyard" ? 15 : 0;
   b.roadLine(cx, H - 1, cx, northStop, 3, mainMat);
   b.roadLine(0, cy, W - 1, cy, 3, mainMat);
 
   if (style === "castle_courtyard") {
-    // Grand Hogwarts Gothic Courtyard with rounded limestone terrace, Great Hall, Clocktower, Astronomy Turret & Fountain
+    // Grand Hogwarts Gothic Courtyard with rounded limestone terrace, Great Hall, Owlery Skybridge & Herbology Cloister
     b.paintRounded({ x: 9, y: 8, w: W - 18, h: H - 17 }, "stone", 3);
-    b.placeBuilding("wz-v2-bld-great-hall", cx - 4, 2, 13, "stone");
-    b.placeBuilding("wz-v2-bld-clocktower", 10, 4, 15, "stone");
-    b.placeBuilding("wz-v2-bld-astronomy-tower", W - 15, 4, 15, "stone");
-    b.placeBuilding("wz-v2-bld-greenhouse", 10, cy + 3, cy, "stone");
+    const placedHall = b.placeBuildingChoice(["wz-bgen-astronomy-great-hall"], cx - 8, 2, 15, "stone");
+    if (!placedHall) {
+      b.placeBuilding("wz-v2-bld-great-hall", cx - 4, 2, 13, "stone");
+      b.placeBuilding("wz-v2-bld-clocktower", 10, 4, 15, "stone");
+      b.placeBuilding("wz-v2-bld-astronomy-tower", W - 15, 4, 15, "stone");
+    }
+    b.placeBuildingChoice(["wz-bgen-owlery-dorm-skybridge", "wz-v2-bld-greenhouse"], 8, cy + 2, cy, "stone");
     b.placeBuilding("wz-ogv2-bld-owl-post-tower", W - 15, cy + 3, cy, "stone");
     const gateY = H - 8;
     b.stampRaw("wz-v2-gate-boar-arch", cx - 3, gateY, "wall");
@@ -431,7 +476,8 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     b.placeProp("wz-v2-wall-cloister-v", W - 10, 14, ["grass", "stone"], 0);
     b.placeProp("wz-v4-nat-courtyard-hedge", cx - 8, 12, ["stone"], 0);
     b.placeProp("wz-v4-nat-courtyard-hedge", cx + 5, 12, ["stone"], 0);
-    b.placeProp("wz-v2-prop-courtyard-fountain", cx + 3, 15, ["stone"], 1);
+    b.placeProp(pal.kit("wz-ogv2-ancient-rune-fountain-basin") ? "wz-ogv2-ancient-rune-fountain-basin" : "wz-v2-prop-courtyard-fountain", cx + 3, 15, ["stone"], 1);
+    b.placeProp("wz-ogv2-courtyard-griffin-sundial", cx - 6, cy + 4, ["stone", "grass"], 1);
     b.placeProp("wz-v2-prop-magic-streetlamp", cx - 5, 15, ["stone"], 0);
     b.placeProp("wz-v2-prop-magic-streetlamp", cx + 4, cy + 3, ["stone"], 0);
     b.scatterTrees(["wz-v2-nat-forbidden-pine", "wz-v4-nat-highland-oak", "wz-v2-nat-whomping-willow"], 12);
@@ -495,9 +541,9 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     b.stampRaw("wz-v2-prop-viaduct-bridge", lakeX, cy - 1, "bridge");
     b.reserve({ x: lakeX - 1, y: cy - 1, w: 6, h: 3 });
     b.paintRounded({ x: cx - 1, y: 8, w: W - cx - 4, h: 10 }, "stone", 3);
-    b.placeBuilding("wz-v2-bld-boathouse", cx + 2, 4, 13, "stone");
+    b.placeBuildingChoice(["wz-bgen-potions-boathouse-terrace", "wz-v2-bld-boathouse"], cx + 2, 3, 14, "stone");
     b.placeBuilding("wz-v2-bld-astronomy-tower", W - 12, 4, 15, "stone");
-    b.placeBuilding("wz-v2-bld-great-hall", cx + 2, cy + 2, cy, "stone");
+    b.placeBuildingChoice(["wz-bgen-diagon-spellbook-arcade", "wz-v2-bld-great-hall"], cx + 2, cy + 2, cy, "stone");
     b.placeBuilding("wz-v2-bld-hagrid-hut", 3, 5, cy, "stone");
     b.placeProp("wz-v2-prop-magic-boat", lakeX, 7, ["water"], 0);
     b.placeProp("wz-v2-prop-magic-boat", lakeX + 1, cy + 6, ["water"], 0);
@@ -528,10 +574,10 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     // greenhouse_grounds: Herbology Conservatory Complex with stone walks, topiary hedges & recessed loam garden beds
     b.paintRounded({ x: 8, y: 8, w: W - 16, h: H - 16 }, "stone", 3);
     b.paintRounded({ x: cx + 2, y: cy + 2, w: 10, h: 7 }, "dirt", 2);
-    b.placeBuilding("wz-v2-bld-greenhouse", 9, 4, 13, "stone");
-    b.placeBuilding("wz-v2-bld-greenhouse", cx + 2, 4, 13, "stone");
+    b.placeBuildingChoice(["wz-bgen-herbology-glass-cloister", "wz-v2-bld-greenhouse"], 8, 2, 13, "stone");
+    b.placeBuilding("wz-v2-bld-greenhouse", cx + 3, 4, 13, "stone");
     b.placeBuilding("wz-ogv2-bld-apothecary-magic", W - 14, 4, 14, "stone");
-    b.placeBuilding("wz-v2-bld-clocktower", 10, cy + 2, cy, "stone");
+    b.placeBuildingChoice(["wz-bgen-diagon-spellbook-arcade", "wz-v2-bld-clocktower"], 9, cy + 2, cy, "stone");
     b.placeBuilding("wz-v2-bld-tome-scroll-shop", W - 15, cy + 3, cy, "stone");
     b.placeProp("wz-v4-nat-courtyard-hedge", 10, 12, ["stone"], 0);
     b.placeProp("wz-v4-nat-courtyard-hedge", cx + 3, 12, ["stone"], 0);
@@ -541,8 +587,8 @@ export function composeWizardingWorld(spec: WizardingSpec, pal: WizardingPalette
     b.scatterTrees(["wz-v2-nat-forbidden-pine", "wz-v4-nat-highland-oak"], 12);
   }
 
-  b.finalizeGround();
+  const baseLower = b.finalizeGround();
 
   const start: WizardingCell = { x: cx, y: H - 2 };
-  return { lower: b.lower, upper: b.upper, buildings: b.buildings, start, props: b.props };
+  return { lower: b.lower, upper: b.upper, buildings: b.buildings, start, props: b.props, placements: b.recorder.build(baseLower) };
 }

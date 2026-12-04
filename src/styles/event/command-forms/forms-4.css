@@ -259,7 +259,8 @@
 }
 
 .event-custom-select-options {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: 2px;
   max-height: calc(var(--event-custom-select-max-height) - 12px);
   min-height: 0;
@@ -277,6 +278,7 @@
 
 .event-custom-select-group {
   color: var(--text-2);
+  flex: 0 0 auto;
   font: 700 10px/16px Inter, "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
   letter-spacing: 0.06em;
   padding: 7px 9px 3px;
@@ -294,6 +296,7 @@
   color: var(--text-1);
   cursor: pointer;
   display: grid;
+  flex: 0 0 auto;
   font: 500 13px/19px Inter, "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
   gap: 10px;
   grid-template-columns: minmax(0, 1fr) 16px;

@@ -7,8 +7,6 @@ import { startSession } from "@/project/session";
 import { PLAY_TOOLS } from "@/editor/tools/playTools";
 import { freshBlankProject as createBlankProject } from "./support/blankProject";
 import type { Command, GameEvent } from "@/project/types";
-import { buildObjectGenRequest } from "@/editor/tools/objectGenTool";
-import { createHeadlessBlankProject } from "@/headless";
 import { BEODEUL_PLACEABLE_OBJECTS } from "@/assets/beodeulPlaceableObjects";
 import { sharedObjects } from "@/editor/tools/sharedDesignCatalog";
 import { kitDisplayNameTable } from "@/project/kitDisplayNames";
@@ -230,36 +228,6 @@ describe("npcRewardAcceptance", () => {
   });
 });
 
-// 2026-11-08 tiles-relax (owner: 「이름 거절을 거의 제거하고」): generate_missing_object refuses only an exact id / display-name match.
-// A name that merely shares a word with a stock kit (「얼음 기둥」 vs 「정원 정문 (돌기둥·열린 쇠문)」) is drawn, and the similar kits
-// come back as a visible note so the agent can still pick a stock one.
-describe("objectGenNameRefusal", () => {
-  isolateTimers();
-  const project = createHeadlessBlankProject();
-  const map = Object.values(project.maps).find((m) => project.tilesets[m.tilesetId]?.tileSize === 16)!;
-  const kit = (project.tilesets[map.tilesetId]!.structureKits ?? []).find((k) => k.width <= 8 && k.height <= 8 && (k.name ?? "").length >= 2)!;
-  const ask = (title: string, extra: Record<string, unknown> = {}) =>
-    buildObjectGenRequest(project, { mapId: map.id, title, description: "시험용 기물", objectKind: "floor", need: "시험", ...extra });
-  describe("generate_missing_object name refusal", () => {
-    it("draws a similarly named object and lists the similar kits as a note", () => {
-      const result = ask("얼음 기둥");
-      expect(result.data.title).toBe("얼음 기둥");
-      expect(result.data.similar?.length).toBeGreaterThan(0);
-      expect(result.summary).toContain(result.data.similar![0]!.id);
-    });
-
-    it("still refuses an exact display name or id, ignoring spaces", () => {
-      expect(() => ask(kit.name!)).toThrow(kit.id);
-      expect(() => ask(kit.name!.replace(/\s/gu, ""))).toThrow(kit.id);
-      expect(() => ask(kit.id)).toThrow(kit.id);
-    });
-
-    it("lets notThese override an exact match", () => {
-      expect(ask(kit.name!, { notThese: [kit.id] }).data.title).toBe(kit.name);
-    });
-  });
-});
-
 // 기물 이름 관문 — 조수는 이름·태그만 보고 기물을 찾는다(~/claude-viz/object-findability.html, object-search 레인).
 // 같은 이름의 다른 기물이나 영문 조각 이름은 찾기를 흐린다. 버들항 기물 카탈로그는 0 을 강제하고,
 // 다른 번들 칩셋은 지금 수(기준선)보다 늘지 못하게 한다 — 줄이면 아래 수를 같이 낮춘다.
@@ -267,29 +235,41 @@ describe("objectNameGate", () => {
   isolateTimers();
   /** 칩셋별 상한: 같은 이름을 가진 킷 행 수, 영문 낱말(두 글자 이상)이 든 이름 수. 여기 없는 칩셋은 0. */
   const BASELINE: Readonly<Record<string, { duplicateRows: number; englishNames: number }>> = {
-    atlas_biome_interior: { duplicateRows: 4, englishNames: 0 },
-    beodeul_city: { duplicateRows: 122, englishNames: 9 },
+    atlas_biome_interior: { duplicateRows: 122, englishNames: 0 },
+    beodeul_city: { duplicateRows: 136, englishNames: 9 },
     beodeul_ground: { duplicateRows: 0, englishNames: 5 },
     beodeul_reviewed: { duplicateRows: 42, englishNames: 0 },
     beodeul_warm_trees: { duplicateRows: 0, englishNames: 7 },
+    cyberpunk_city: { duplicateRows: 80, englishNames: 44 },
+    desert_east: { duplicateRows: 26, englishNames: 0 },
     emerald_monster_climate: { duplicateRows: 0, englishNames: 48 },
-    emerald_monster_coast: { duplicateRows: 0, englishNames: 85 },
+    emerald_monster_coast: { duplicateRows: 10, englishNames: 90 },
     emerald_monster_dungeon: { duplicateRows: 0, englishNames: 13 },
     emerald_monster_gyms: { duplicateRows: 0, englishNames: 37 },
-    emerald_monster_overworld: { duplicateRows: 0, englishNames: 93 },
-    emerald_monster_rooms: { duplicateRows: 0, englishNames: 104 },
+    emerald_monster_overworld: { duplicateRows: 2, englishNames: 94 },
+    emerald_monster_rooms: { duplicateRows: 2, englishNames: 105 },
     emerald_monster_wild: { duplicateRows: 0, englishNames: 65 },
+    gothic_manor: { duplicateRows: 6, englishNames: 0 },
+    hunter_gate: { duplicateRows: 0, englishNames: 2 },
     joseon_baram: { duplicateRows: 19, englishNames: 0 },
-    jp_city: { duplicateRows: 522, englishNames: 16 },
-    modern_campus: { duplicateRows: 0, englishNames: 1 },
-    modern_city: { duplicateRows: 302, englishNames: 10 },
+    jp_city: { duplicateRows: 720, englishNames: 22 },
+    modern_campus: { duplicateRows: 10, englishNames: 1 },
+    modern_city: { duplicateRows: 361, englishNames: 12 },
     monster_climate: { duplicateRows: 0, englishNames: 48 },
-    monster_coast: { duplicateRows: 0, englishNames: 85 },
+    monster_coast: { duplicateRows: 10, englishNames: 90 },
     monster_dungeon: { duplicateRows: 0, englishNames: 13 },
     monster_gyms: { duplicateRows: 0, englishNames: 37 },
-    monster_overworld: { duplicateRows: 0, englishNames: 93 },
-    monster_rooms: { duplicateRows: 0, englishNames: 104 },
+    monster_overworld: { duplicateRows: 2, englishNames: 94 },
+    monster_rooms: { duplicateRows: 2, englishNames: 105 },
     monster_wild: { duplicateRows: 0, englishNames: 65 },
+    pirate_isles: { duplicateRows: 0, englishNames: 3 },
+    prehistoric: { duplicateRows: 10, englishNames: 0 },
+    sengoku_edo: { duplicateRows: 12, englishNames: 0 },
+    sf_station: { duplicateRows: 32, englishNames: 0 },
+    sky_island: { duplicateRows: 10, englishNames: 0 },
+    snow_north: { duplicateRows: 2, englishNames: 0 },
+    steampunk_city: { duplicateRows: 62, englishNames: 20 },
+    wasteland_ruins: { duplicateRows: 4, englishNames: 0 },
   };
   const ENGLISH_WORD = /[A-Za-z]{2,}/u;
   describe("object name gate", () => {

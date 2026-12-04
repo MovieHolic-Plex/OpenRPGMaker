@@ -10,6 +10,15 @@
 //   - 문 칸은 막힘, 바로 아래 접근칸과 그 아래 한 칸은 비운다. 소품 하나를 놓을 때마다 시작 칸 BFS 로 «이미 닿던 칸이 끊기지 않는지» 확인하고, 끊으면 되돌린다.
 // 순수 함수다(프로젝트를 모른다). 칸 번호·통행은 호출자가 준 사전(palette)에서 얻는다 — 도구(steampunkCityTools.ts)는 번들 정의에서, QA 스크립트는 구운 JSON 에서.
 
+import {
+  createComposerPlacementTracker,
+  createDeferredPlacementRecorder,
+  type ComposerPlacementTracker,
+  type DeferredPlacementRecorder,
+  type RecordedStampCell,
+} from "./composerPlacements";
+import type { StructurePlacement } from "./types";
+
 export type SteampunkOutdoorStyle = "street" | "industrial" | "dock";
 export type SteampunkRoomStyle = "boiler-room" | "engine-room" | "workshop" | "lab" | "inn" | "tavern";
 export type SteampunkStyle = SteampunkOutdoorStyle | SteampunkRoomStyle;
@@ -67,6 +76,8 @@ export interface SteampunkResult {
   /** 구역(이름·용도·사각형) — 도구가 맵 장소로 남긴다. */
   readonly zones: { name: string; use: string; rect: { x: number; y: number; w: number; h: number } }[];
   readonly notes: string[];
+  /** 에디터 기물 편집용 배치 목록(source: "ai"). */
+  readonly placements?: StructurePlacement[];
 }
 
 /** 최소 크기. */
@@ -113,6 +124,7 @@ class Board {
   readonly upper: number[];
   readonly use: Use[];
   readonly reserved: boolean[];
+  readonly tracker: ComposerPlacementTracker;
   readonly buildings: SteampunkBuilding[] = [];
   readonly props: { kit: string; x: number; y: number }[] = [];
   readonly zones: SteampunkResult["zones"] = [];
@@ -127,6 +139,7 @@ class Board {
     this.upper = new Array(W * H).fill(-1);
     this.use = new Array(W * H).fill(groundUse);
     this.reserved = new Array(W * H).fill(false);
+    this.tracker = createComposerPlacementTracker(W, H, { lower: this.lower, upper: this.upper });
   }
   in(x: number, y: number): boolean { return x >= 0 && y >= 0 && x < this.W && y < this.H; }
   t(piece: string): number {
@@ -179,19 +192,21 @@ class Board {
   stamp(kitId: string, x: number, y: number, use: Use): SteampunkKit {
     const kit = this.pal.kit(kitId);
     if (!kit) throw new Error(`스팀펑크 칩셋에 키트 ${kitId} 가 없다`);
-    kit.rows.forEach((row, r) => {
-      for (let c = 0; c < kit.width; c++) {
-        const X = x + c, Y = y + r;
-        if (!this.in(X, Y)) continue;
-        const k = Y * this.W + X, lo = row.tiles[c] ?? -1, up = row.upperTiles?.[c] ?? -1;
-        if (lo < 0 && up < 0) continue;
-        if (lo >= 0) this.lower[k] = lo;
-        if (up >= 0) this.upper[k] = up;
-        // 소품의 별 칸(뒤로 지나가는 윗줄)은 바닥 용도를 그대로 둔다 — 막힌 칸·아래층 조각 칸만 «prop»
-        if (use !== "prop" || lo >= 0 || !this.pal.pass(up)) this.use[k] = use;
-      }
+    return this.tracker.track(kit.id, x, y, kit.width, kit.height, () => {
+      kit.rows.forEach((row, r) => {
+        for (let c = 0; c < kit.width; c++) {
+          const X = x + c, Y = y + r;
+          if (!this.in(X, Y)) continue;
+          const k = Y * this.W + X, lo = row.tiles[c] ?? -1, up = row.upperTiles?.[c] ?? -1;
+          if (lo < 0 && up < 0) continue;
+          if (lo >= 0) this.lower[k] = lo;
+          if (up >= 0) this.upper[k] = up;
+          // 소품의 별 칸(뒤로 지나가는 윗줄)은 바닥 용도를 그대로 둔다 — 막힌 칸·아래층 조각 칸만 «prop»
+          if (use !== "prop" || lo >= 0 || !this.pal.pass(up)) this.use[k] = use;
+        }
+      });
+      return kit;
     });
-    return kit;
   }
   private reach(): Set<number> {
     const s = this.start;
@@ -229,12 +244,13 @@ class Board {
       if (!this.in(xx, yy)) continue;
       const k = yy * this.W + xx; saved.push([k, this.lower[k]!, this.upper[k]!, this.use[k]!]);
     }
+    const plLen = this.tracker.placements.length;
     this.stamp(kitId, x, y, "prop");
     if (before) {
       const after = this.reach();
       let cut = ring.some(([xx, yy, was]) => was >= 2 && this.walk(xx, yy) && this.exits(xx, yy) <= 1);
       for (const k of before) { if (!after.has(k) && this.walk(k % this.W, Math.floor(k / this.W))) { cut = true; break; } }
-      if (cut) { for (const [k, lo, up, u] of saved) { this.lower[k] = lo; this.upper[k] = up; this.use[k] = u; } return false; }
+      if (cut) { for (const [k, lo, up, u] of saved) { this.lower[k] = lo; this.upper[k] = up; this.use[k] = u; } this.tracker.truncate(plLen); return false; }
     }
     this.props.push({ kit: kitId, x, y });
     return true;
@@ -996,8 +1012,8 @@ function canonMask8(m: number): number {
 }
 
 const V2_SHORT_BUILDING_POOLS: Readonly<Record<string, readonly string[]>> = {
-  inn: ["sp-ogv2-v3-bld-crimson-tavern", "sp-v2-house-21", "sp-v2-house-25"],
-  tavern: ["sp-ogv2-v3-bld-crimson-tavern", "sp-v2-house-07", "sp-v2-house-30"],
+  inn: ["sp-bgen-victorian-pub-hotel", "sp-ogv2-v3-bld-crimson-tavern", "sp-v2-house-21", "sp-v2-house-25"],
+  tavern: ["sp-bgen-victorian-pub-hotel", "sp-ogv2-v3-bld-crimson-tavern", "sp-v2-house-07", "sp-v2-house-30"],
   "shop-gears": ["sp-ogv2-v3-bld-prussian-haberdasher", "sp-v2-house-02", "sp-v2-house-03"],
   "shop-apoth": ["sp-ogv2-v3-bld-royal-apothecary", "sp-v2-house-04", "sp-v2-house-37"],
   "shop-bakery": ["sp-ogv2-v3-bld-bathstone-bakery", "sp-v2-house-05", "sp-v2-house-10"],
@@ -1006,30 +1022,32 @@ const V2_SHORT_BUILDING_POOLS: Readonly<Record<string, readonly string[]>> = {
   "row-4": ["sp-v4-rowhouse-terrace-b", "sp-v2-house-12", "sp-v2-house-15"],
   "row-soot-3": ["sp-v4-rowhouse-terrace-a", "sp-v2-house-13", "sp-v2-house-09"],
   "row-soot-4": ["sp-v4-rowhouse-terrace-b", "sp-v2-house-16", "sp-v2-house-13"],
-  "guild-hall": ["sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-23", "sp-v2-house-27", "sp-v2-house-40"],
-  "clock-tower": ["sp-v2-house-31", "sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-33"],
-  factory: ["sp-ogv2-v3-bld-copper-foundry-hall", "sp-v4-sub-boiler-shed", "sp-v2-house-24"],
-  "boiler-house": ["sp-v4-grand-copper-boiler", "sp-v4-sub-boiler-shed", "sp-ogv2-v3-bld-copper-foundry-hall"],
+  "guild-hall": ["sp-bgen-crystal-exhibition-portico", "sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-23", "sp-v2-house-27", "sp-v2-house-40"],
+  "clock-tower": ["sp-bgen-clockwork-parliament-spire", "sp-v2-house-31", "sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-33"],
+  factory: ["sp-bgen-boiler-foundry-courtyard", "sp-ogv2-v3-bld-copper-foundry-hall", "sp-v4-sub-boiler-shed", "sp-v2-house-24"],
+  "boiler-house": ["sp-v4-grand-copper-boiler", "sp-bgen-boiler-foundry-courtyard", "sp-v4-sub-boiler-shed", "sp-ogv2-v3-bld-copper-foundry-hall"],
   warehouse: ["sp-v2-house-26", "sp-v2-house-20", "sp-v2-house-34"],
-  "dock-warehouse": ["sp-ogv2-bld-airship-mooring", "sp-v2-house-26", "sp-v2-house-21"],
-  station: ["sp-v4-viaduct-station", "sp-ogv2-bld-locomotive-depot", "sp-v2-house-32"],
+  "dock-warehouse": ["sp-bgen-airship-gantry-skybridge", "sp-ogv2-bld-airship-mooring", "sp-v2-house-26", "sp-v2-house-21"],
+  station: ["sp-bgen-steam-station-arcade", "sp-v4-viaduct-station", "sp-ogv2-bld-locomotive-depot", "sp-v2-house-32"],
   workshop: ["sp-v4-sub-boiler-shed", "sp-ogv2-v3-bld-copper-foundry-hall", "sp-v2-house-03"],
-  lab: ["sp-ogv2-v3-bld-royal-apothecary", "sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-38"],
+  lab: ["sp-bgen-crystal-exhibition-portico", "sp-ogv2-v3-bld-royal-apothecary", "sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-38"],
   "pump-house": ["sp-v4-steam-pumpworks", "sp-v2-bld-rotunda-pump-house", "sp-v2-house-35"],
 };
 
-function resolveV2BuildingOverride(raw: string, pal: SteampunkPalette, idx: number, seed: number): string | undefined {
+function resolveV2BuildingOverride(raw: string, pal: SteampunkPalette, idx: number, seed: number, maxHeight?: number): string | undefined {
   const trimmed = raw.trim();
   if (!trimmed) return undefined;
-  if ((trimmed.startsWith("sp-v2-") || trimmed.startsWith("sp-ogv2-") || trimmed.startsWith("sp-v4-")) && pal.kit(trimmed)) {
+  if ((trimmed.startsWith("sp-bgen-") || trimmed.startsWith("sp-v2-") || trimmed.startsWith("sp-ogv2-") || trimmed.startsWith("sp-v4-")) && pal.kit(trimmed)) {
     return trimmed;
   }
   const short = trimmed.replace(/^sp-/, "");
   const pool = V2_SHORT_BUILDING_POOLS[short];
   if (pool) {
     const avail = pool.filter((id) => Boolean(pal.kit(id)));
-    if (avail.length > 0) {
-      return avail[Math.abs(seed * 5 + idx * 3) % avail.length];
+    const fit = maxHeight !== undefined ? avail.filter((id) => (pal.kit(id)?.height ?? 0) <= maxHeight) : avail;
+    const pickFrom = fit.length > 0 ? fit : avail;
+    if (pickFrom.length > 0) {
+      return pickFrom[Math.abs(seed * 5 + idx * 3) % pickFrom.length];
     }
   }
   const direct = trimmed.startsWith("sp-") ? trimmed : `sp-${trimmed}`;
@@ -1048,6 +1066,7 @@ class V2Board {
   readonly fixedLower: boolean[];
   readonly use: V2Use[];
   readonly reserved: boolean[];
+  readonly recorder: DeferredPlacementRecorder;
   readonly buildings: SteampunkBuilding[] = [];
   readonly props: { kit: string; x: number; y: number }[] = [];
   readonly zones: SteampunkResult["zones"] = [];
@@ -1069,6 +1088,7 @@ class V2Board {
     this.fixedLower = new Array<boolean>(W * H).fill(false);
     this.use = new Array<V2Use>(W * H).fill(baseMat);
     this.reserved = new Array<boolean>(W * H).fill(false);
+    this.recorder = createDeferredPlacementRecorder(W, H);
   }
 
   inBounds(x: number, y: number): boolean {
@@ -1189,6 +1209,7 @@ class V2Board {
   stampRaw(kitId: string, x: number, y: number, mark: V2Use): SteampunkKit | undefined {
     const kit = this.pal.kit(kitId);
     if (!kit) return undefined;
+    const cells: RecordedStampCell[] = [];
     for (let dy = 0; dy < kit.height; dy++) {
       const row = kit.rows[dy];
       if (!row) continue;
@@ -1203,9 +1224,13 @@ class V2Board {
           this.fixedLower[idx] = true;
         }
         if (up >= 0) this.upper[idx] = up;
-        if (lo >= 0 || up >= 0) this.use[idx] = mark;
+        if (lo >= 0 || up >= 0) {
+          this.use[idx] = mark;
+          cells.push({ idx, lo, up });
+        }
       }
     }
+    this.recorder.record(kit.id, x, y, kit.width, kit.height, cells);
     return kit;
   }
 
@@ -1267,20 +1292,20 @@ class V2Board {
     return placed;
   }
 
-  finalizeGround(): void {
+  computeGroundLower(): number[] {
+    const out = new Array<number>(this.W * this.H);
     for (let y = 0; y < this.H; y++) {
       for (let x = 0; x < this.W; x++) {
         const idx = y * this.W + x;
-        if (this.fixedLower[idx]) continue;
         const mat = this.groundMat[idx]!;
         if (mat === "turf" || mat === "cinder" || mat === "cobbleBase") {
-          this.lower[idx] = this.baseTile(mat, x, y);
+          out[idx] = this.baseTile(mat, x, y);
           continue;
         }
         const atId = V2_AT_KEY[mat];
         const at = this.pal.autotiles?.[atId];
         if (!at) {
-          this.lower[idx] = this.baseTile(this.baseMat, x, y);
+          out[idx] = this.baseTile(this.baseMat, x, y);
           continue;
         }
         const sameAt = (nx: number, ny: number): boolean => {
@@ -1301,11 +1326,19 @@ class V2Board {
         if (sameAt(x - 1, y - 1)) mask |= 128;
         const cm = canonMask8(mask);
         if (cm === 255 && at.bodies16 && at.bodies16.length === 16) {
-          this.lower[idx] = at.bodies16[(y % 4) * 4 + (x % 4)]!;
+          out[idx] = at.bodies16[(y % 4) * 4 + (x % 4)]!;
         } else {
-          this.lower[idx] = at.variantMap[String(cm)] ?? at.variantMap["255"] ?? this.baseTile(this.baseMat, x, y);
+          out[idx] = at.variantMap[String(cm)] ?? at.variantMap["255"] ?? this.baseTile(this.baseMat, x, y);
         }
       }
+    }
+    return out;
+  }
+
+  finalizeGround(): void {
+    const ground = this.computeGroundLower();
+    for (let i = 0; i < ground.length; i++) {
+      if (!this.fixedLower[i]) this.lower[i] = ground[i]!;
     }
   }
 
@@ -1391,6 +1424,7 @@ class V2Board {
     }
 
     const mark: V2Use = kitId.includes("arch") || kitId.includes("gate") ? "arch" : "prop";
+    const plLen = this.recorder.stamps.length;
     this.stampRaw(kitId, x, y, mark);
     if (!this.checkAllReachable()) {
       for (const s of snap) {
@@ -1399,6 +1433,7 @@ class V2Board {
         this.fixedLower[s.idx] = s.fl;
         this.use[s.idx] = s.u;
       }
+      this.recorder.truncate(plLen);
       return false;
     }
     this.props.push({ kit: kit.id, x, y });
@@ -1492,7 +1527,9 @@ function packBuildingRow(
         const heightJumpGap = prevPlaced && tightPartyWall && Math.abs(prevPlaced.rect.h - kit.height) >= 2 ? 1 : 0;
         const tryX = cursor + heightJumpGap;
         if (tryX + kit.width > xEnd) continue;
-        const y = Math.max(0, southFaceY - kit.height + 1);
+        const rawY = southFaceY - kit.height + 1;
+        if (rawY < (tightPartyWall ? 0 : 1)) continue;
+        const y = rawY;
         placed = b.placeBuilding(cid, tryX, y, roadY, roadMat, allowGround, tightPartyWall);
         if (placed) {
           cursor = tryX;
@@ -1531,7 +1568,7 @@ function hugStorefrontClutter(
   if (c2.length === 0 && c1.length === 0) return;
 
   b.buildings.forEach((bld, bi) => {
-    if (/boiler|pumpworks|viaduct-station|canteen|gatehouse/.test(bld.kit)) return;
+    if (/boiler|pumpworks|viaduct-station|canteen|gatehouse|-bgen-/.test(bld.kit)) return;
     const doorXs = new Set(bld.doors.map((d) => d.x));
     const pyTop = bld.rect.y + bld.rect.h - 1;
     const pyBot = pyTop + 1;
@@ -1798,6 +1835,7 @@ function closeV2NorthRowBack(b: V2Board): SteampunkResult {
     props: b.props,
     zones: b.zones,
     notes: b.notes,
+    placements: b.recorder.build(b.computeGroundLower()),
   };
 }
 
@@ -1811,8 +1849,9 @@ function composeSteampunkV2Outdoor(
   const H = spec.height;
   const cx = Math.floor(W / 2);
   const cy = Math.floor(H / 2);
+  const streetUpperMaxH = spec.style === "street" ? (H >= 40 ? 10 : H >= 38 ? 7 : 6) : undefined;
   const wantQueue = (spec.buildings ?? [])
-    .map((raw, i) => resolveV2BuildingOverride(raw, pal, i, seed))
+    .map((raw, i) => resolveV2BuildingOverride(raw, pal, i, seed, streetUpperMaxH))
     .filter((id): id is string => Boolean(id));
 
   const pickOne = (ids: readonly string[], salt: number): string | undefined => {
@@ -1828,13 +1867,13 @@ function composeSteampunkV2Outdoor(
   if (spec.style === "street") {
     const b = new V2Board(W, H, pal, rng, seed, "cinder");
     const allowStreet: readonly V2Use[] = ["cinder", "cobbleCinder", "brick", "grate"];
-    const viaductY = H >= 38 ? 12 : 11;              // 12 on H=38 -> gives 7 full rows (y=0..6) for Upper Skyline!
-    const upperRoadY = viaductY - 4;                 // 8 on H=38
-    const railY = viaductY - 2;                      // 10 on H=38
-    const lowerMidY = viaductY + 8;                  // 20 on H=38
-    const rowFaceY = Math.min(H - 9, viaductY + 15); // 27 on H=38 (y=21..27)
-    const forecourtRoadY = rowFaceY + 2;             // 29 on H=38
-    const southPromY = H - 4;                        // 34 on H=38 (leaves 4 rows y=30..33 for forecourt!)
+    const viaductY = H >= 40 ? 15 : H >= 38 ? 12 : 11;
+    const upperRoadY = viaductY - 4;                 // 11 on H=40 -> 10 full rows (y=0..9) for bgen Upper Skyline!
+    const railY = viaductY - 2;                      // 13 on H=40
+    const lowerMidY = viaductY + 8;                  // 23 on H=40
+    const rowFaceY = Math.min(H - 9, viaductY + 15); // 30 on H=40 (y=24..30)
+    const forecourtRoadY = rowFaceY + 2;             // 32 on H=40
+    const southPromY = H - 4;                        // 36 on H=40
     const archPassX = W >= 50 ? 21 : Math.max(15, cx - 4);
     const aveCenterX = archPassX + 4;
     const grandStairsX = W >= 50 ? 1 : 2;
@@ -1872,12 +1911,21 @@ function composeSteampunkV2Outdoor(
     b.zone("무간격 연립 적벽돌 타운하우스와 앞마당", "workers-terrace", { x: 1, y: lowerMidY + 1, w: archPassX - 1, h: H - lowerMidY - 2 });
     b.zone("시립 증기 펌프장·압력탱크·하역 마당", "pumpworks-yard", { x: archPassX + 8, y: lowerMidY + 1, w: W - archPassX - 9, h: H - lowerMidY - 2 });
 
-    // 1) Upper Tier Wall-to-Wall Diverse Civic & Shop Skyline (`y = 0..6`, ZERO duplicate shops!)
-    const stationId = wantQueue.shift() ?? (pal.kit("sp-v4-viaduct-station") ? "sp-v4-viaduct-station" : "sp-v2-house-32");
-    b.placeBuilding(stationId, 1, Math.max(0, upperRoadY - 7), upperRoadY - 1, "cobbleCinder", allowStreet, true, true);
+    // 1) Upper Tier Wall-to-Wall Diverse Civic & Shop Skyline
+    const defaultStationId = pal.kit("sp-v4-viaduct-station") ? "sp-v4-viaduct-station" : "sp-v2-house-32";
+    const requestedStation = wantQueue[0];
+    const requestedStationY = requestedStation ? upperRoadY - 1 - (pal.kit(requestedStation)?.height ?? 6) : -1;
+    let stationPlaced = requestedStation && requestedStationY >= 0
+      ? b.placeBuilding(requestedStation, 1, requestedStationY, upperRoadY - 1, "cobbleCinder", allowStreet, true, true)
+      : undefined;
+    if (stationPlaced) {
+      wantQueue.shift();
+    } else {
+      stationPlaced = b.placeBuilding(defaultStationId, 1, Math.max(0, upperRoadY - 7), upperRoadY - 1, "cobbleCinder", allowStreet, true, true);
+    }
     const upperTownPools: readonly (readonly string[])[] = [
-      ["sp-v2-house-31", "sp-v2-house-23"],
-      ["sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-33"],
+      ["sp-bgen-victorian-pub-hotel", "sp-bgen-crystal-exhibition-portico", "sp-v2-house-31", "sp-v2-house-23"],
+      ["sp-bgen-steam-station-arcade", "sp-ogv2-v3-bld-cobalt-telegraph", "sp-v2-house-33"],
       ["sp-ogv2-v3-bld-crimson-tavern", "sp-v2-house-14"],
       ["sp-ogv2-v3-bld-royal-apothecary", "sp-v4-brick-annex-5w"],
       ["sp-ogv2-v3-bld-prussian-haberdasher", "sp-ogv2-v3-bld-bathstone-bakery"],
@@ -2047,7 +2095,7 @@ function composeSteampunkV2Outdoor(
     const pipeX = boilerX + 16;
     const shedX = boilerX + 19;
     const courtyardRoadY = has3Sheds ? 24 : 22;
-    const gateY = H - 16;
+    const gateY = H >= 46 ? H - 19 : H - 16;
     const southRoadY = H - 6;
     const railY = H - 4;
     const gateX = cx - 2;
@@ -2130,12 +2178,12 @@ function composeSteampunkV2Outdoor(
 
     // 5) Distinct West vs East Lower Foundry Rows (`packBuildingRow` enforces uniqueness across the whole map!)
     const lowerWestFoundryPools: readonly (readonly string[])[] = [
-      ["sp-ogv2-v3-bld-copper-foundry-hall", "sp-v2-house-24"],
+      ["sp-bgen-boiler-foundry-courtyard", "sp-ogv2-v3-bld-copper-foundry-hall", "sp-v2-house-24"],
       ["sp-v4-rowhouse-terrace-a", "sp-v2-house-35"],
       ["sp-v4-brick-annex-5w", "sp-v4-rowhouse-narrow-4w"],
     ];
     const lowerEastFoundryPools: readonly (readonly string[])[] = [
-      ["sp-v2-house-24", "sp-v2-house-35"],
+      ["sp-bgen-victorian-pub-hotel", "sp-ogv2-bld-locomotive-depot", "sp-v2-house-24", "sp-v2-house-35"],
       ["sp-v4-rowhouse-terrace-b", "sp-ogv2-v3-bld-crimson-tavern"],
       ["sp-v2-house-20", "sp-v2-house-13", "sp-v4-rowhouse-narrow-4w"],
     ];
@@ -2322,7 +2370,7 @@ function composeSteampunkV2Outdoor(
 
   // 2) West Quayside South: `packBuildingRow` automatically inserts a 1-tile alley when heights differ by >= 2 tiles!
   const westSouthPools: readonly (readonly string[])[] = [
-    ["sp-v4-foreman-canteen", "sp-ogv2-v3-bld-copper-foundry-hall"],
+    ["sp-bgen-victorian-pub-hotel", "sp-bgen-airship-gantry-skybridge", "sp-ogv2-bld-airship-mooring", "sp-v4-foreman-canteen", "sp-ogv2-v3-bld-copper-foundry-hall"],
     ["sp-v4-brick-annex-5w", "sp-v4-rowhouse-narrow-4w"],
   ];
   packBuildingRow(b, 1, canalX - 1, bridgeY + 9, bridgeY + 10, "cobbleBase", allowDock, wantQueue, westSouthPools, seed + 5, true);
@@ -2452,7 +2500,7 @@ export function composeSteampunkCity(spec: SteampunkSpec, pal: SteampunkPalette)
   const exits: SteampunkCell[] = [];
   if (indoor) { for (let x = 0; x < b.W; x++) if (b.walk(x, b.H - 1)) exits.push({ x, y: b.H - 1 }); }
   else exits.push(start);
-  return { lower: b.lower, upper: b.upper, buildings: b.buildings, start, exits, props: b.props, zones: b.zones, notes: b.notes };
+  return { lower: b.lower, upper: b.upper, buildings: b.buildings, start, exits, props: b.props, zones: b.zones, notes: b.notes, placements: b.tracker.placements };
 }
 
 /** 번들 정의(TilesetDef 모양)에서 사전을 만든다: 한 칸 바닥은 그룹 `sp:sp-<조각>`, v2 4×4 바닥·47-블롭 오토타일·키트(출입구 dy 포함)·통행을 함께 뽑는다. */

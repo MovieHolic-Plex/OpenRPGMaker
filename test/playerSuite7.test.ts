@@ -340,6 +340,10 @@ describe("playerSuite7", () => {
     function spawnScene(resourceId = monsterId) {
       const project = projectWithSpawn(resourceId);
       const map = project.maps[project.startMapId]!;
+      map.fieldSpawns![0] = {
+        ...map.fieldSpawns![0]!,
+        graphic: { sprite: { type: "uploaded", id: resourceId }, direction: "down", pattern: 0 },
+      };
       const eventPositions = {};
       const runtime = createFieldSpawnRuntime(project, map, { x: 0, y: 0 });
       syncFieldSpawnEventsIntoMap(map, runtime, eventPositions);

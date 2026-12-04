@@ -122,11 +122,13 @@ export function interiorStampEdit(run: BuildRun, spec: PlaceSpec, mapId: string,
   }
 
   // 3) 북쪽 뒷문: 맨 북쪽 방 북벽 발치에 문 그림 + 작은 뒷방 + 양방향 이동.
+  const backDoorRoles = new Set(["kitchen", "storeroom", "pantry", "cellar", "corridor"]);
+  const isBackDoorHost = (id: string) => [...backDoorRoles].some((role) => id === role || id.startsWith(role));
   let backMapId = prev?.backMapId;
   if (req.north) {
     const door = roomSpec.objects["locked door"] ? "locked door" : roomSpec.objects["round arch"] ? "round arch" : undefined;
     const top = Math.min(...rooms.map((r) => r.y0));
-    const hosts = rooms.filter((r) => r.y0 === top).sort((a, b) => Number(/kitchen|storeroom|pantry|cellar|corridor/u.test(b.id)) - Number(/kitchen|storeroom|pantry|cellar|corridor/u.test(a.id)));
+    const hosts = rooms.filter((r) => r.y0 === top).sort((a, b) => Number(isBackDoorHost(b.id)) - Number(isBackDoorHost(a.id)));
     let made = false;
     if (door && !backMapId) {
       const back = run.call("build_hand_interior_room", { tileset: tilesetId, name: `${spec.name} 뒷방`, layout: { rooms: [{ kind: "storeroom", w: 7, h: 6 }] } });

@@ -9,9 +9,10 @@ const cave = (name: string, request: string, key = "g1"): PlaceSpec => ({ type: 
 const village = (name: string, request: string, key = "g1"): PlaceSpec => ({ type: "village", theme: "river", size: "small", name, salt: 0, variety: `${key}|${request}` });
 
 describe("pickGrammar", () => {
-  it("reads the place name before the request", () => {
-    expect(pickGrammar(cave("지하 호수 동굴", "갈래길 미로 탈출 게임"), "cave").grammar).toBe("lake");
-    expect(pickGrammar(cave("메아리 동굴", "갈래길이 많은 미로 동굴에서 탈출"), "cave")).toMatchObject({ grammar: "branch", why: "words" });
+  it("uses explicit hints.grammar and hints.side instead of scanning place names", () => {
+    expect(pickGrammar({ ...cave("지하 호수 동굴", "갈래길 미로 탈출 게임"), hints: { grammar: "lake" } }, "cave")).toMatchObject({ grammar: "lake", why: "plan" });
+    expect(pickGrammar({ ...cave("메아리 동굴", "갈래길이 많은 미로 동굴에서 탈출"), hints: { grammar: "branch", side: "west" } }, "cave")).toMatchObject({ grammar: "branch", why: "plan", side: "west" });
+    expect(pickGrammar(cave("지하 호수 동굴", "갈래길 미로 탈출 게임"), "cave").why).toBe("hash");
   });
 
   it("reads only the user's words, not the assembled guidance after the intent note", () => {
@@ -24,10 +25,11 @@ describe("pickGrammar", () => {
     expect(pickGrammar({ ...village("마을", "광장 마을"), hints: { grammar: "scatter" } }, "village")).toMatchObject({ grammar: "scatter", why: "plan" });
   });
 
-  it("moves to another grammar when the worded one is avoided", () => {
+  it("moves to another grammar when the hashed one is avoided", () => {
     const spec = village("광장 마을", "광장 한가운데 우물");
-    expect(pickGrammar(spec, "village").grammar).toBe("plaza");
-    expect(pickGrammar(spec, "village", ["plaza"]).grammar).not.toBe("plaza");
+    const first = pickGrammar(spec, "village");
+    expect(first.why).toBe("hash");
+    expect(pickGrammar(spec, "village", [first.grammar]).grammar).not.toBe(first.grammar);
   });
 
   it("spreads requests without place words over several grammars", () => {
@@ -49,7 +51,7 @@ describe("grammarDesign", () => {
   });
 
   it("gives the lake grammar a lake room", () => {
-    expect(grammarDesign(pickGrammar(cave("지하 호수 동굴", ""), "cave")).rooms?.some((r) => r.water === "lake")).toBe(true);
+    expect(grammarDesign(pickGrammar({ ...cave("지하 호수 동굴", ""), hints: { grammar: "lake" } }, "cave")).rooms?.some((r) => r.water === "lake")).toBe(true);
   });
 });
 

@@ -1,6 +1,7 @@
 // 장소 짓기 동사(make_place·edit_place·review_layout)의 인자 스키마 — 방 설계·구역·힌트·칸 배치·칸 배치 고침.
 import type { PlaceType } from "../shared/types";
 import { DUNGEON_LAYOUT_SCHEMA, VILLAGE_LAYOUT_SCHEMA, bboxPlacesOn } from "../place/builders/placeLayout";
+import { VILLAGE_CANVAS_SCHEMA } from "@/editor/tools/villageCanvas";
 import { DUNGEON_DESIGN_SCHEMA } from "../place/dungeonParts";
 import { SHEER_KIND_IDS } from "../place/sheerKindLines";
 import { PLACE_STYLES } from "../place/placeStyles";
@@ -149,7 +150,7 @@ export const LAYOUT_SCHEMA = {
       floor: { type: "string" }, wall: { type: "string" }, purpose: { type: "string" }, role: { type: "string", description: "main · side · corridor · stairs" }, landmark: { type: "string", description: "optional: the catalog id this region is built around (an object you place inside it)" },
       stairs: { type: "string", enum: ["none", "up", "down"] } }, required: ["id", "x", "y", "w", "h", "floor", "wall"] } },
     openings: { type: "array", description: "cells carved through solid walls between regions (1 cell in a horizontal wall, 3 tall in a vertical wall)", items: { type: "object", properties: { ...RECT_PROPS, purpose: { type: "string" } }, required: ["x", "y"] } },
-    entrance: { type: "object", properties: { x: { type: "integer" }, y: { type: "integer" } }, required: ["x", "y"], description: "one cell on the bottom map row, under a region" },
+    entrance: { type: "object", properties: { x: { type: "integer" }, y: { type: "integer" }, width: { type: "integer", minimum: 1, maximum: 3, description: "optional opening width 1..3 for horizontal (south/north) entrances; default 1 (use 2 for grand halls/inns)" } }, required: ["x", "y"], description: "main entrance on ANY side of outer_wall (south, west, east, or north — including recessed notch walls). For west/east side entrances, (x,y) is the walkable bottom cell of a 3-cell vertical opening." },
     carpets: { type: "array", items: { type: "object", properties: { id: { type: "string" }, ...RECT_PROPS }, required: ["id", "x", "y", "w", "h"] } },
     daises: { type: "array", description: "raised walkable platforms (dais ids)", items: { type: "object", properties: { id: { type: "string" }, ...RECT_PROPS }, required: ["id", "x", "y", "w", "h"] } },
     floor_zones: { type: "array", description: "a second floor inside one room (entry, kitchen tiles, wet area)", items: { type: "object", properties: { floor: { type: "string" }, ...RECT_PROPS, purpose: { type: "string" } }, required: ["floor", "x", "y", "w", "h"] } },
@@ -196,6 +197,7 @@ export const PLACE_SPEC_SCHEMA = {
     hints: HINTS_SCHEMA,
     dungeonDesign: DUNGEON_DESIGN_SCHEMA,
     floorDesigns: { type: "array", items: DUNGEON_DESIGN_SCHEMA, description: "(multi-floor dungeon) a design per floor (bottom floor first)" },
+    villageCanvas: VILLAGE_CANVAS_SCHEMA,
     ...(bboxPlacesOn() ? { dungeonLayout: DUNGEON_LAYOUT_SCHEMA, villageLayout: VILLAGE_LAYOUT_SCHEMA } : {}),
   },
   required: ["type", "name"],

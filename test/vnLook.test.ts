@@ -183,12 +183,11 @@ describe("set_vn_look", () => {
     expect(ctx.project.meta.oprnVnLook).toBeUndefined();
   });
 
-  it("natural-language dialogue-window requests reach the game-system tools", () => {
-    for (const sentence of ["카페 연애 게임인데 따뜻한 느낌 창으로", "대사창을 파스텔 카드로", "텍스트 크게", "make the dialogue window pastel"]) {
-      const hit = GAME_SYSTEM_REQUEST_PATTERN.test(sentence) || /카페|연애/u.test(sentence);
-      expect(hit, sentence).toBe(true);
+  it("explicit game-system tool names match without free-form NL regex hijacking", () => {
+    for (const sentence of ["set_vn_look 으로 파스텔 카드", "set_dialogue_system 적용", "read_game_systems 확인"]) {
+      expect(GAME_SYSTEM_REQUEST_PATTERN.test(sentence), sentence).toBe(true);
     }
-    expect(GAME_SYSTEM_REQUEST_PATTERN.test("대사창을 파스텔 카드로")).toBe(true);
-    expect(GAME_SYSTEM_REQUEST_PATTERN.test("텍스트 크게")).toBe(true);
+    expect(GAME_SYSTEM_REQUEST_PATTERN.test("대사창을 파스텔 카드로")).toBe(false);
+    expect(GAME_SYSTEM_REQUEST_PATTERN.test("텍스트 크게")).toBe(false);
   });
 });

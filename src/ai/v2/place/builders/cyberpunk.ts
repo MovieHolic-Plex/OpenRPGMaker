@@ -7,7 +7,6 @@ import { askedPlaceTarget } from "../placeTarget";
 import { isPassable } from "@/project/collision";
 import type { GameMap, Project } from "@/project/types";
 import type { BuildRun, PlaceBuildResult, PlaceBuilder, PlaceRecord, PlaceSpec, ZoneSpec } from "../../shared/types";
-import { hasLayout } from "./interiorLayoutBuild";
 import { stableHash } from "./joseon";
 import { placeStyleOf, presetLine, presetOf, unknownPreset, type PlacePreset } from "../placeStyles";
 
@@ -273,17 +272,17 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
 
 export const CYBERPUNK_BUILDER: PlaceBuilder = {
   id: "cyberpunk",
+  // 자동 견본 복사 배제(2026-12-02): 실내(type:"interior"·"house")는 interiorBuilder 로 보내 LLM 이 spec.layout 으로 직접 설계한다.
   accepts: (spec) =>
     placeStyleOf(spec) === "cyberpunk"
-    && (spec.type === "interior" || spec.type === "village" || spec.type === "street" || spec.type === "house")
-    && !((spec.type === "interior" || spec.type === "house") && hasLayout(spec)),
+    && (spec.type === "village" || spec.type === "street"),
   build,
 };
 
 export const CYBERPUNK_PLACE_PROMPT =
   "[Cyberpunk city style:cyberpunk] Put style:\"cyberpunk\" for cyberpunk megacity, ripperdoc clinic, netrunner bunker, megacorp HQ, neon nightclub, Kowloon slum or cyber ramen-bar places (the code does not read names for this). "
-  + `Recommended — Preset rooms (omit spec.layout; ONE call builds the full interior; spec.preset = first room, zones[].kind = each further room): ${presetLine(CYBERPUNK_ROOM_PRESETS)} (default neon-club). `
-  + `Outdoor (type:village or street, spec.preset): ${presetLine(CYBERPUNK_OUTDOOR_PRESETS)} (default neon-avenue). `
-  + "Custom spec.layout (ONLY if no preset above fits): call find_pieces({style:\"cyberpunk\", tags:[…]}) to get cyberpunk_city floors, walls and described object ids, then pass spec.layout.";
+  + "★ Outdoor (type:\"village\"|\"street\"): DO NOT default to a static preset — omit spec.preset and author a DENSE, WALL-TO-WALL cyberpunk district in spec.villageCanvas (10–18 packed 2-row/3-row/arcade/megacorp/Kowloon buildings shoulder-to-shoulder along crisp orthogonal sidewalk rects, tight 2–4 tile neon back-alleys and 4–6 tile wet-tarmac avenues, overhead neon cables & holo-ribbons spanning streets, wet-road neon reflections & mirror puddles, neon standees, red chochin lanterns, streetlamps, vending/gachapon/arcade banks, yatai stalls + tables, and cyber vehicles). "
+  + "★ Interiors (type:\"interior\"): automatic room-template copying is disabled — ALWAYS call find_pieces({style:\"cyberpunk\", tags:[…]}) to inspect cyberpunk_city floors, walls and object ids, then pass spec.layout to make_place and refine with review_layout. "
+  + `Built-in static presets (use ONLY if explicitly requested): ${presetLine(CYBERPUNK_OUTDOOR_PRESETS)}.`;
 
 export const CYBERPUNK_CARD = CYBERPUNK_PLACE_PROMPT;

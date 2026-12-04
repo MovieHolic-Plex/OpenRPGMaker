@@ -759,7 +759,7 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     const held = heldSurface!;
     const senderId = held.threadId!;
     expect(senderId).toBeTruthy();
-    expect(findByTestId(phaserHost as unknown as FakeElement, "ai-canvas-progress")).not.toBeNull();
+    expect(findByTestId(phaserHost as unknown as FakeElement, "ai-canvas-progress")).toBeNull();
     expect((findByTestId(panel, "ai-abort") as unknown as { hidden?: boolean } | null)?.hidden).toBe(false);
     expect(findByTestId(panel, "ai-status")?.textContent).toBe("열심히 시공 중");
 
@@ -767,16 +767,16 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     // Break: 예전에는 새 대화가 돌던 턴을 중단했다(retireConversationTurn) — 시킨 일이 말없이 멈췄다.
     expect(held.signal?.aborted).toBe(false);
     expect(panel.dataset.aiConversationId).not.toBe(senderId);
-    // 공용 겉모양(캔버스 진행 배너·중단 단추·상태 글)은 보이는 스레드의 것만 비춘다.
+    // 공용 겉모양(중단 단추·상태 글)은 보이는 스레드의 것만 비춘다. 캔버스 진행 배너는 띄우지 않는다.
     expect(findByTestId(phaserHost as unknown as FakeElement, "ai-canvas-progress")).toBeNull();
     expect((findByTestId(panel, "ai-abort") as unknown as { hidden?: boolean } | null)?.hidden).toBe(true);
 
-    // 도는 중에 다시 보낸 스레드를 열면 「이전 대화」로 덮지 않고 실행 중 상태·중단 단추·캔버스 진행을 그대로 되살린다.
+    // 도는 중에 다시 보낸 스레드를 열면 「이전 대화」로 덮지 않고 실행 중 상태·중단 단추를 그대로 되살린다.
     await whenAiChatPanelSettled();
     await openConversation(panel, senderId);
     expect(findByTestId(panel, "ai-status")?.textContent).toBe("열심히 시공 중");
     expect((findByTestId(panel, "ai-abort") as unknown as { hidden?: boolean } | null)?.hidden).toBe(false);
-    expect(findByTestId(phaserHost as unknown as FakeElement, "ai-canvas-progress")).not.toBeNull();
+    expect(findByTestId(phaserHost as unknown as FakeElement, "ai-canvas-progress")).toBeNull();
 
     // 다시 새 대화로 옮긴 뒤 숨은 상태에서 끝낸다.
     findByTestId(panel, "ai-new-chat")!.click();
@@ -1349,7 +1349,7 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     });
     const panel = renderAiChatPanel({ clock: () => 70_000 }) as unknown as FakeElement;
     await whenAiChatPanelSettled();
-    const recoverBtn = findByTestId(panel, "ai-command-menu-recover-conversations");
+    const recoverBtn = findByTestId(panel, "ai-more-recover-conversations");
     expect(recoverBtn).not.toBeNull();
     recoverBtn!.click();
     await whenAiChatPanelSettled();
@@ -1474,10 +1474,14 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     expect(findByTestId(panel, "ai-input")?.getAttribute("placeholder")).toBe("리드에게 시키기 (현재: 숲길)…");
 
     // 2) 리드에게 지시하면 리드는 잠금 없이 두 워커를 비동기 위임하고, 화면은 리드에 머문다.
+    //    리드 턴은 하단 작업 스트림·인라인 작업 카드를 쌓지 않고 위임 워커 행과 말풍선만 깔끔하게 보여 준다.
     await send(panel, "광장에 분수, 숲길에 오두막을 동시에 지어 줘");
     await vi.waitFor(() => expect(vi.mocked(runPiCommand).mock.calls.length).toBe(3), SEND_WAIT);
     expect(panel.dataset.aiConversationId).toBe(leadId);
     expect(panel.querySelectorAll('[data-testid="ai-lead-worker-card"]').length).toBe(2);
+    expect(panel.querySelectorAll('[data-testid="ai-run-stream"]').length).toBe(0);
+    expect(panel.querySelectorAll('[data-testid="ai-work-card"]').length).toBe(0);
+    expect(panel.querySelectorAll('[data-testid="ai-lead-thinking"]').length).toBe(0);
     expect(mapRunQueue().running().length).toBe(2);
 
     // 3) 워커 스레드 열람 시 「← 리드로 돌아가기」 띠가 나타나고, 클릭하면 리드로 복귀한다.
@@ -1488,9 +1492,14 @@ describe("Pi 실행 결과는 보낸 대화에 붙는다", () => {
     expect(panel.dataset.aiConversationId).toBe(leadId);
     expect((findByTestId(panel, "ai-back-to-lead-bar") as unknown as { hidden?: boolean })?.hidden).toBe(true);
 
-    // 4) 워커 완료 시 리드 로그에 자동 보고 카드가 붙는다.
+    // 4) 워커 완료 시 별도 중복 보고 카드를 쌓지 않고 기존 1줄 위임 카드가 제자리에서 완료 상태로 갱신된다.
     for (const release of workerReleases) release();
-    await vi.waitFor(() => expect(panel.querySelectorAll('[data-testid="ai-lead-worker-report"]').length).toBe(2), SEND_WAIT);
+    await vi.waitFor(() => {
+      const cards = [...panel.querySelectorAll('[data-testid="ai-lead-worker-card"]')] as unknown as FakeElement[];
+      expect(cards.length).toBe(2);
+      expect(cards.every((card) => card.dataset.state === "done")).toBe(true);
+    }, SEND_WAIT);
+    expect(panel.querySelectorAll('[data-testid="ai-lead-worker-report"]').length).toBe(0);
     expect(openLead()?.id).toBe(leadId);
   });
 });

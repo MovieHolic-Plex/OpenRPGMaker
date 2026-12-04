@@ -36,27 +36,33 @@ import { collectResourceIds } from "@/project/io/resourceReferenceValidation";
 import { collectWebExportAssets } from "@/project/webExportAssets";
 
 describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () => {
-  it("ships a 576x384 RGBA sheet with 4 occupied 48x48 boss slots", () => {
-    expect(GIANT_BOSS_CHARSET_ASSETS).toHaveLength(1);
-    const sheet = GIANT_BOSS_CHARSET_ASSETS[0]!;
-    const file = [resolve(sheet.path), resolve("public", sheet.path)].find(existsSync);
-    expect(file).toBeDefined();
-    const png = PNG.sync.read(readFileSync(file!));
-    expect(png.width).toBe(576);
-    expect(png.height).toBe(384);
-    expect(sheet.cellWidth).toBe(48);
-    expect(sheet.cellHeight).toBe(48);
-    expect(sheet.footprint).toEqual({ width: 3, height: 3 });
-    expect(sheet.passRows).toBe(2);
-    expect(GIANT_BOSS_CHARSET_SEMANTICS).toHaveLength(4);
+  it("ships 576x384 RGBA sheets (UndeadBoss1 & FantasyBoss1) with 8 occupied 48x48 boss slots", () => {
+    expect(GIANT_BOSS_CHARSET_ASSETS).toHaveLength(2);
+    for (const sheet of GIANT_BOSS_CHARSET_ASSETS) {
+      const file = [resolve(sheet.path), resolve("public", sheet.path)].find(existsSync);
+      expect(file).toBeDefined();
+      const png = PNG.sync.read(readFileSync(file!));
+      expect(png.width).toBe(576);
+      expect(png.height).toBe(384);
+      expect(sheet.cellWidth).toBe(48);
+      expect(sheet.cellHeight).toBe(48);
+      expect(sheet.footprint).toEqual({ width: 3, height: 3 });
+      expect(sheet.passRows).toBe(2);
+    }
+    expect(GIANT_BOSS_CHARSET_SEMANTICS).toHaveLength(8);
   });
 
-  it("resolves all 4 undead giant bosses by Korean & English semantic queries", () => {
+  it("resolves all 8 undead & fantasy giant bosses by Korean & English semantic queries", () => {
     expect(pickNpcGraphic("리치 대군주")?.characterIndex).toBe(0);
     expect(pickNpcGraphic("고대 해골 드래곤")?.characterIndex).toBe(1);
     expect(pickNpcGraphic("거대 시체 누더기 괴수")?.characterIndex).toBe(2);
     expect(pickNpcGraphic("심연 사령 기마왕")?.characterIndex).toBe(3);
+    expect(pickNpcGraphic("고대 화염 드래곤")).toMatchObject({ textureKey: "tex_oprn_boss_charset_fantasy1", characterIndex: 0 });
+    expect(pickNpcGraphic("태고의 룬 거신병")).toMatchObject({ textureKey: "tex_oprn_boss_charset_fantasy1", characterIndex: 1 });
+    expect(pickNpcGraphic("심연의 대마왕")).toMatchObject({ textureKey: "tex_oprn_boss_charset_fantasy1", characterIndex: 2 });
+    expect(pickNpcGraphic("삼두 마수 히드라")).toMatchObject({ textureKey: "tex_oprn_boss_charset_fantasy1", characterIndex: 3 });
     expect(queryNpcGraphics("언데드 보스", 10).length).toBeGreaterThanOrEqual(4);
+    expect(queryNpcGraphics("판타지 보스", 10).length).toBeGreaterThanOrEqual(4);
   });
 
   it("renders 1:1 (scale 1 on 16px, scale 3 on 48px) without 3x mixel inflation and walks across 12 frames", () => {
@@ -169,7 +175,7 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
     const run = createBuildRun({ project, currentMapId: mapId });
     const bossRes = buildBossEncounter(run, {
       mapId,
-      boss: { name: "고대 해골 드래곤", where: "북쪽" },
+      boss: { name: "고대 해골 드래곤", enemy: "generated-enemy-dragon-blue", where: "북쪽" },
       lines: ["산 자여, 내 뼈날개 앞에 꿇어라."],
       afterWin: ["재로 돌아가마…"],
     });
@@ -181,11 +187,12 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
     expect(placedBoss.pages?.[0]?.passRows).toBe(2);
     expect(placedBoss.pages?.at(-1)?.footprint).toEqual({ width: 1, height: 1 });
 
-    // 2) v2 add_people / place_npc: picks UndeadBoss1#0 for 리치 대군주 & injects 3x3 footprint
+    // 2) v2 add_people / place_npc: explicit chip UndeadBoss1#0 for 리치 대군주 & injects 3x3 footprint
     const peopleRes = buildPeople(run, [{
       mapId,
       role: "리치 대군주",
       name: "리치 대군주 말자하르",
+      chip: "tex_oprn_boss_charset_undead1#0",
       at: { x: 4, y: 6 },
       firstTalk: ["심연의 마도서를 보았느냐."],
     }]);
@@ -345,9 +352,12 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
     expect(matchGiantBossCharset("Dracolich King")?.characterIndex).toBe(1);
 
     const project = createBlankProject();
-    expect(enemyArtFor(project, "undead-dragon")).toBe("enemy_dragon_bone");
-    expect(enemyArtFor(project, "Dracolich King")).toBe("enemy_dragon_bone");
-    expect(enemyArtFor(project, "Bone Dragonfly")).not.toBe("enemy_dragon_bone");
+    expect(enemyArtFor(project, "enemy_dragon_bone")).toBe("enemy_dragon_bone");
+    expect(enemyArtFor(project, "dragon_bone")).toBe("enemy_dragon_bone");
+    expect(enemyArtFor(project, "본 드래곤")).toBe("enemy_dragon_bone");
+    expect(enemyArtFor(project, "undead-dragon")).toBeUndefined();
+    expect(enemyArtFor(project, "Dracolich King")).toBeUndefined();
+    expect(enemyArtFor(project, "Bone Dragonfly")).toBeUndefined();
 
     const mapId = project.startMapId;
     const map = project.maps[mapId]!;
@@ -363,12 +373,12 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
     map.name = "검증 광장";
     project.startPos = { x: 10, y: 14 };
 
-    // "여관 주인 리치몬드" and "사령부 경비병" stay non-hostile humans, while "Corpse Giant" picks UndeadBoss1 slot 2
+    // "여관 주인 리치몬드" and "사령부 경비병" stay non-hostile humans, while explicit chip picks UndeadBoss1 slot 2
     const peopleRun = createBuildRun({ project: structuredClone(project), currentMapId: mapId });
     const pRes = buildPeople(peopleRun, [
       { mapId, name: "여관 주인 리치몬드", role: "여관 주인 리치몬드", at: { x: 4, y: 6 }, firstTalk: ["어서 오세요."] },
       { mapId, name: "사령부 경비병", role: "사령부 경비병", looks: "경비병", at: { x: 8, y: 6 }, firstTalk: ["이상이 없습니다."] },
-      { mapId, name: "Corpse Giant", role: "Corpse Giant", at: { x: 14, y: 6 }, firstTalk: ["크오오..."] },
+      { mapId, name: "Corpse Giant", role: "Corpse Giant", chip: "tex_oprn_boss_charset_undead1#2", at: { x: 14, y: 6 }, firstTalk: ["크오오..."] },
     ]);
     expect(pRes.ok).toBe(true);
     const richmond = peopleRun.ctx.project.maps[mapId]!.events.find((e) => e.name === "여관 주인 리치몬드")!;
@@ -384,7 +394,7 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
     const slimeTroop = explicitRun.ctx.project.database.troops[0]!;
     const firstBoss = buildBossEncounter(explicitRun, {
       mapId,
-      boss: { name: "Deathlord", where: "북쪽" },
+      boss: { name: "Deathlord", enemy: "generated-enemy-golem-iron", where: "북쪽" },
       lines: ["덤벼라!"],
       afterWin: ["물러가마."],
       laterTalk: ["이제 조용하다."],
@@ -529,7 +539,7 @@ describe("3x3 Giant Boss Walking Charset (UndeadBoss1, 48x48 native 1:1)", () =>
     const gateRun = createBuildRun({ project: gateProject, currentMapId: mapId });
     const gateRes = buildBossEncounter(gateRun, {
       mapId,
-      boss: { name: "리치 대군주", enemy: "리치 대군주", at: { x: 8, y: 4 }, blocks: true },
+      boss: { name: "리치 대군주", enemy: "generated-enemy-wraith-dark", at: { x: 8, y: 4 }, blocks: true },
       lines: ["이 길은 지나갈 수 없다!"],
       afterWin: ["길이 열렸다..."],
     });

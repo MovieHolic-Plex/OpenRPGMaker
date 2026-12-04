@@ -13,6 +13,12 @@
 //   - 문 칸은 막힘, 바로 아래 접근칸과 그 아래 한 칸은 비우고 길로 잇는다. 소품을 놓을 때마다 시작 칸 BFS 로 «이미 닿던 칸이 끊기지 않는지» 보고, 끊으면 되돌린다.
 // 순수 함수다(프로젝트를 모른다). 칸 번호·통행은 호출자가 준 사전(palette)에서 얻는다 — 도구(prehistoricTools.ts)는 번들 정의에서, QA 스크립트는 구운 JSON 에서.
 import { exitRoadThroughWild, type ExitSide } from "./composerExitRoads";
+import {
+  createDeferredPlacementRecorder,
+  type DeferredPlacementRecorder,
+  type RecordedStampCell,
+} from "./composerPlacements";
+import type { StructurePlacement } from "./types";
 
 export type PrehistoricOutdoorStyle = "village" | "swamp" | "volcano" | "fossil";
 export type PrehistoricRoomStyle = "cave-dwelling" | "chieftain-hut" | "shaman-hut" | "cave-gallery";
@@ -25,7 +31,7 @@ export interface PrehistoricKit {
   readonly width: number;
   readonly height: number;
   readonly rows: readonly { readonly tiles: readonly number[]; readonly upperTiles?: readonly number[] }[];
-  readonly door?: { readonly dx: number; readonly w: number };
+  readonly door?: { readonly dx: number; readonly dy?: number; readonly w: number };
 }
 
 export interface PrehistoricPalette {
@@ -57,6 +63,7 @@ export interface PrehistoricResult {
   readonly props: { kit: string; x: number; y: number }[];
   readonly zones: { name: string; use: string; rect: { x: number; y: number; w: number; h: number } }[];
   readonly notes: string[];
+  readonly placements?: StructurePlacement[];
 }
 
 export const PREHISTORIC_MIN_SIZE: Readonly<Record<PrehistoricStyle, { w: number; h: number }>> = {
@@ -65,6 +72,13 @@ export const PREHISTORIC_MIN_SIZE: Readonly<Record<PrehistoricStyle, { w: number
 };
 
 const BUILDING_NAME: Readonly<Record<string, string>> = {
+  "pr-bgen-mammoth-chieftain-greathall": "매머드 갈비뼈 대족장 연회장",
+  "pr-bgen-obsidian-ziggurat-altar": "흑요석 태양 화산 제단",
+  "pr-bgen-cliff-ropebridge-lodge": "절벽 쌍둥이 움집",
+  "pr-bgen-volcano-flint-courtyard": "화산석 부싯돌 공방 부락",
+  "pr-bgen-totem-shaman-watchtower": "고대 거석 토템 무당 신전",
+  "ph-ogv2-bld-mammoth-rib-chieftain": "매머드 뼈 족장 막사",
+  "ph-ogv2-bld-shaman-cave-shrine": "동굴벽화 주술사 바위굴",
   "ph-hut-thatch-s": "이엉 움집", "ph-hut-thatch-l": "큰 이엉 움집", "ph-hut-log": "통나무 움집", "ph-tipi": "가죽 천막", "ph-shaman-tent": "무당 천막",
   "ph-bone-hut": "매머드 뼈 집", "ph-cave-mouth": "동굴", "ph-cave-mouth-l": "큰 동굴", "ph-cave-mouth-v": "현무암 동굴", "ph-chief-house": "족장 집", "ph-earth-lodge": "흙 움집",
 };
@@ -115,6 +129,7 @@ class Board {
   readonly upper: number[];
   readonly use: Use[];
   readonly reserved: boolean[];
+  readonly bldLower: boolean[];
   /** 칸 바닥 이름: 'dirt' · 'grass' … 가득 찬 칸, 'edge:<쌍>' 가장자리 칸, 'path' · 'gravel' 같은 칸 덮어쓰기. settle 뒤에 채운다. */
   readonly ground: string[];
   /** 꼭짓점 (W+1)×(H+1). */
@@ -123,6 +138,8 @@ class Board {
   readonly vlock: boolean[];
   /** 칸 덮어쓰기(길·자갈·실내 조각) — 꼭짓점 그림보다 앞선다. */
   readonly over: (string | null)[];
+  readonly recorder: DeferredPlacementRecorder;
+  readonly preStampLower = new Map<number, number>();
   readonly buildings: PrehistoricBuilding[] = [];
   readonly props: { kit: string; x: number; y: number }[] = [];
   readonly zones: PrehistoricResult["zones"] = [];
@@ -134,10 +151,12 @@ class Board {
     this.upper = new Array(n).fill(-1);
     this.use = new Array(n).fill("open");
     this.reserved = new Array(n).fill(false);
+    this.bldLower = new Array(n).fill(false);
     this.ground = new Array(n).fill("dirt");
     this.over = new Array(n).fill(null);
     this.vf = new Array(nv).fill("none");
     this.vl = new Array(nv).fill(0);
+    this.recorder = createDeferredPlacementRecorder(W, H);
     this.vlock = new Array(nv).fill(false);
   }
   in(x: number, y: number): boolean { return x >= 0 && y >= 0 && x < this.W && y < this.H; }
@@ -285,6 +304,7 @@ class Board {
     // ④ 칸 바닥
     for (let y = 0; y < this.H; y++) for (let x = 0; x < this.W; x++) {
       const k = y * this.W + x;
+      if (this.bldLower[k]) continue;
       const o = this.over[k];
       if (o) { this.lower[k] = this.t(o); this.ground[k] = o; continue; }
       const cs = [this.vi(x, y), this.vi(x + 1, y), this.vi(x, y + 1), this.vi(x + 1, y + 1)];
@@ -366,17 +386,24 @@ class Board {
   stamp(kitId: string, x: number, y: number, use: Use): PrehistoricKit {
     const kit = this.pal.kit(kitId);
     if (!kit) throw new Error(`선사 칩셋에 키트 ${kitId} 가 없다`);
+    const cells: RecordedStampCell[] = [];
     kit.rows.forEach((row, r) => {
       for (let c = 0; c < kit.width; c++) {
         const X = x + c, Y = y + r;
         if (!this.in(X, Y)) continue;
         const k = Y * this.W + X, lo = row.tiles[c] ?? -1, up = row.upperTiles?.[c] ?? -1;
         if (lo < 0 && up < 0) continue;
-        if (lo >= 0) this.lower[k] = lo;
+        if (lo >= 0) {
+          if (!this.preStampLower.has(k)) this.preStampLower.set(k, this.lower[k]!);
+          this.lower[k] = lo;
+          this.bldLower[k] = true;
+        }
         if (up >= 0) this.upper[k] = up;
+        cells.push({ idx: k, lo, up });
         if (!this.pal.walk(this.lower[k]!, this.upper[k]!) || use === "bld") this.use[k] = use;
       }
     });
+    this.recorder.record(kit.id, x, y, kit.width, kit.height, cells);
     return kit;
   }
   reach(): Set<number> {
@@ -406,12 +433,14 @@ class Board {
       if (!this.in(xx, yy)) continue;
       const k = yy * this.W + xx; saved.push([k, this.lower[k]!, this.upper[k]!, this.use[k]!]);
     }
+    const plLen = this.recorder.stamps.length;
     this.stamp(kitId, x, y, "prop");
     if (before) {
       const after = this.reach();
       for (const k of before) {
         if (!after.has(k) && this.walk(k % this.W, Math.floor(k / this.W))) {
           for (const [kk, lo, up, u] of saved) { this.lower[kk] = lo; this.upper[kk] = up; this.use[kk] = u; }
+          this.recorder.truncate(plLen);
           return false;
         }
       }
@@ -492,10 +521,11 @@ class Board {
   }
   building(kitId: string, x: number, y: number): PrehistoricBuilding {
     const kit = this.stamp(kitId, x, y, "bld");
-    const d = kit.door ?? { dx: Math.floor(kit.width / 2), w: 1 };
-    const doors = Array.from({ length: d.w }, (_, i) => ({ x: x + d.dx + i, y: y + kit.height - 1 }));
+    const d = kit.door ?? { dx: Math.floor(kit.width / 2), dy: kit.height - 1, w: 1 };
+    const doorDy = d.dy ?? kit.height - 1;
+    const doors = Array.from({ length: d.w }, (_, i) => ({ x: x + d.dx + i, y: y + doorDy }));
     const access = doors.map((c) => ({ x: c.x, y: c.y + 1 }));
-    for (const a of access) this.reserve({ x: a.x, y: a.y, w: 1, h: 2 });
+    for (const a of access) this.reserve({ x: a.x, y: a.y, w: 1, h: Math.max(2, y + kit.height - a.y + 2) });
     const b = { name: BUILDING_NAME[kitId] ?? kitId, kit: kitId, rect: { x, y, w: kit.width, h: kit.height }, doors, access };
     this.buildings.push(b);
     return b;
@@ -539,6 +569,8 @@ class Board {
         if (k < 0) continue;
         this.upper[k] = -1; this.reserved[k] = false; if (this.use[k] === "prop") this.use[k] = "wild";
       }
+      const dropped = this.props[i];
+      if (dropped) this.recorder.removeAt(dropped.x, dropped.y, dropped.kit);
       this.props.splice(i, 1);
     }
     if (!road.cells.length) return;
@@ -692,15 +724,27 @@ function composeVillage(b: Board, rng: () => number): PrehistoricCell {
   for (const c of plazaCells) b.use[c.y * W + c.x] = "plaza";
   b.zone("마을 광장", "화톳불·북·토템 광장", plaza);
   // ③ 북쪽: 동굴(숲 띠 앞, 광장 북쪽) — 동굴 앞 빈터 흙
-  const caveKit = b.has("ph-cave-mouth-l") && W >= 48 ? "ph-cave-mouth-l" : "ph-cave-mouth";
+  const wantBgenChief = W >= 48 && plaza.y >= 11 && b.has("pr-bgen-mammoth-chieftain-greathall");
+  const caveKit = !wantBgenChief && b.has("ph-cave-mouth-l") && W >= 48 ? "ph-cave-mouth-l" : "ph-cave-mouth";
   const cs = b.kitSize(caveKit);
-  const cvx = Math.max(2, Math.min(W - cs.w - 12, pcx - Math.floor(cs.w / 2) + (rng() < 0.5 ? -9 : 9)));
+  const cvx = wantBgenChief
+    ? 2
+    : Math.max(2, Math.min(W - cs.w - 12, pcx - Math.floor(cs.w / 2) + (rng() < 0.5 ? -9 : 9)));
   const cvy = 2;
   b.clearRect({ x: cvx - 1, y: cvy + cs.h - 2, w: cs.w + 2, h: 4 });
   // ④ 집 줄: 광장 북쪽 족장 집, 광장 서·동쪽 움집 — 접근칸이 광장 가장자리나 짧은 샛길에 닿게
-  const chief = b.has("ph-chief-house") ? "ph-chief-house" : "ph-hut-thatch-l";
+  const chief = wantBgenChief
+    ? "pr-bgen-mammoth-chieftain-greathall"
+    : b.has("ph-ogv2-bld-mammoth-rib-chieftain")
+      ? "ph-ogv2-bld-mammoth-rib-chieftain"
+      : b.has("ph-chief-house")
+        ? "ph-chief-house"
+        : "ph-hut-thatch-l";
   const chs = b.kitSize(chief);
-  const chx = pcx - Math.floor(chs.w / 2), chy = plaza.y - chs.h + 1;
+  const chx = wantBgenChief
+    ? Math.max(cvx + cs.w + 3, pcx - Math.floor(chs.w / 2))
+    : pcx - Math.floor(chs.w / 2);
+  const chy = Math.max(1, plaza.y - chs.h + 1);
   const hutsW = shuffle(rng, ["ph-hut-thatch-s", "ph-hut-log", "ph-tipi", "ph-earth-lodge"]).filter((k) => b.has(k));
   const hutsE = shuffle(rng, ["ph-hut-thatch-l", "ph-bone-hut", "ph-hut-thatch-s", "ph-tipi"]).filter((k) => b.has(k));
   const sites: { kit: string; x: number; y: number }[] = [{ kit: chief, x: chx, y: chy }];
@@ -1346,7 +1390,8 @@ export function composePrehistoric(spec: PrehistoricSpec, pal: PrehistoricPalett
   const exits: PrehistoricCell[] = [];
   if (indoor) { for (let x = 0; x < b.W; x++) if (b.walk(x, b.H - 1)) exits.push({ x, y: b.H - 1 }); }
   else exits.push(start);
-  return { lower: b.lower, upper: b.upper, buildings: b.buildings, start, exits, props: b.props, zones: b.zones, notes: b.notes };
+  const baseLower = b.lower.map((t, i) => b.preStampLower.get(i) ?? t);
+  return { lower: b.lower, upper: b.upper, buildings: b.buildings, start, exits, props: b.props, zones: b.zones, notes: b.notes, placements: b.recorder.build(baseLower) };
 }
 
 /** 번들 정의(TilesetDef 모양)에서 사전을 만든다: 한 칸 바닥은 그룹 `ph:ph-<조각>`, 키트는 structureKits(출입구 부품), 통행은 passability + ★ 표시. */
@@ -1359,10 +1404,10 @@ export function prehistoricPaletteFromTileset(def: {
   const groups = new Map((def.tileGroups ?? []).map((g) => [g.id, g.tileIds] as const));
   const kits = new Map<string, PrehistoricKit>();
   for (const raw of def.structureKits ?? []) {
-    const k = raw as { id: string; width: number; height: number; rows: PrehistoricKit["rows"]; parts?: { kind: string; dx: number; w: number }[] };
+    const k = raw as { id: string; width: number; height: number; rows: PrehistoricKit["rows"]; parts?: { kind: string; dx: number; dy?: number; w: number }[] };
     if (!k?.id || !Array.isArray(k.rows)) continue;
     const part = k.parts?.find((p) => p.kind === "entrance");
-    kits.set(k.id, { id: k.id, width: k.width, height: k.height, rows: k.rows, door: part ? { dx: part.dx, w: part.w } : undefined });
+    kits.set(k.id, { id: k.id, width: k.width, height: k.height, rows: k.rows, door: part ? { dx: part.dx, dy: part.dy, w: part.w } : undefined });
   }
   const pass = def.passability ?? [], meta = def.tileMeta ?? [];
   const ok = (t: number) => t >= 0 && !!pass[t]?.up;

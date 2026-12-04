@@ -1033,86 +1033,248 @@ def cand_roof_hip_low_C():
 
 # >>> cand_roof_spire_A
 def cand_roof_spire_A():
-    """첨탑 — m 은 1칸 탑용 연필 첨탑, l·r 은 2칸 탑용 반쪽(빛 쪽·그늘 쪽). 주 지붕과 같은 roof 램프."""
+    # 붉은 기와 원뿔 첨탑 — l+r 은 2칸 종탑·성채탑용 32x64 연속 원뿔 첨탑(원통 드럼 없음), m 은 1칸 탑용 16x64 원뿔 첨탑.
+    # 외곽 1px 전체를 어두운·중간 테라코타(a·b)로 마감해 밝은 하이라이트가 하늘 경계에 절대 닿지 않는다.
+    leg = dot.legend(
+        'fantasy-kingdom',
+        a=('roof', 0), b=('roof', 1), c=('roof', 2), d=('roof', 3),
+    )
     H = 64
 
-    def tone(gx, y, f):
-        t = 3 if f < 0.25 else 2 if f < 0.6 else 1 if f < 0.85 else 0
-        k, r = (y - 2) // 4, (y - 2) % 4
-        if r == 3:
-            t -= 1                            # 기와 줄 그늘
-        if (gx + 2 * (k % 2)) % 4 == 3:
-            t -= 1                            # 기와 사이 홈
-        return 'abcd'[max(0, t)]
-
-    def piece(lo_of, n_of, base):
-        """base = 이 조각 왼쪽 열의 첨탑 좌표(lo_of·n_of 와 같은 좌표계)."""
-        g = []
-        for y in range(H):
-            lo, n = lo_of(y), n_of(y)
-            row = []
-            for x in range(16):
-                gx = base + x
-                if y == H - 1:
-                    row.append('a')
-                    continue
-                if not lo <= gx < lo + n:
-                    row.append('.')
-                    continue
-                f = (gx - lo) / max(n - 1, 1)
-                if y == H - 2:
-                    ch = ('cbba' if f < 0.5 else 'bbaa')[(gx + 2) % 4]   # 처마 입술
-                elif gx == lo and y % 8 == 2:
-                    ch = 'e'                  # 빛 쪽 드문 하이라이트
-                else:
-                    ch = tone(gx, y, f)
-                row.append(ch)
-            g.append(''.join(row))
-        return g
+    def hw2(y):
+        if y < 2:
+            return 1
+        if y < 58:
+            return 2 + (y - 2) // 4
+        return 16
 
     def hw1(y):
-        return 8 if y >= H - 2 else 7 if y >= 24 else 1 + y // 4
+        if y < 2:
+            return 1
+        if y < 58:
+            return 2 + (y - 2) // 9
+        return 8
 
-    def hw2(y):
-        return 16 if y >= H - 2 else 15 if y >= 28 else 1 + y // 2
+    def spire_row(W, hw_fn, y):
+        hw = hw_fn(y)
+        cx = W // 2
+        lo, hi = cx - hw, cx - 1 + hw
+        w = hi - lo + 1
+        row = ['.'] * W
 
-    l = piece(lambda y: 16 - hw2(y), lambda y: 2 * hw2(y), 0)
-    m = piece(lambda y: 8 - hw1(y), lambda y: 2 * hw1(y), 0)
-    r = piece(lambda y: 16 - hw2(y), lambda y: 2 * hw2(y), 16)
-    l[0] = l[0][:15] + 'e'                    # 끝 꼭지
-    m[0] = m[0][:7] + 'e' + m[0][8:]
-    rows = [l[y] + m[y] + r[y] for y in range(H)]
-    return dot.grid(rows, _fkA_legend()), {'note': '붉은 기와 연필 첨탑 — 왼쪽 빛·오른쪽 그늘'}
+        if y < 2:
+            row[cx - 1], row[cx] = 'b', 'a'
+            return row
+        if y == 2:
+            row[lo:hi + 1] = ['b', 'd', 'c', 'a']
+            return row
+        if y == 3:
+            row[lo:hi + 1] = ['a', 'd', 'b', 'a']
+            return row
+        if y == 4:
+            row[lo:hi + 1] = ['a', 'c', 'b', 'a']
+            return row
+        if y == 5:
+            row[lo:hi + 1] = ['a', 'b', 'a', 'a']
+            return row
+
+        if y == 63:
+            return ['a'] * W
+        if y == 62:
+            return [
+                'a' if (gx == 0 or gx >= cx + 2 or (gx + 1) % 4 == 3)
+                else ('c' if gx < cx - 3 else 'b')
+                for gx in range(W)
+            ]
+        if y == 61:
+            return ['a' if (gx == 0 or gx >= cx + 1) else 'b' for gx in range(W)]
+        if y == 60:
+            for gx in range(W):
+                f = gx / max(W - 1, 1)
+                u = (gx + 1) % 4
+                if gx in (0, W - 1):
+                    row[gx] = 'a'
+                elif u == 3:
+                    row[gx] = 'b' if f < 0.46 else 'a'
+                elif f < 0.46:
+                    row[gx] = 'c'
+                elif f < 0.76:
+                    row[gx] = 'b'
+                else:
+                    row[gx] = 'a'
+            return row
+
+        c, ry = (y - 2) // 4, (y - 2) % 4
+        shift = 1 + 2 * (c % 2)
+        cut_lit = 0.56 if c % 2 == 0 else 0.48
+        cut_line = 0.54 if c % 2 == 0 else 0.46
+
+        for gx in range(lo, hi + 1):
+            f = (gx - lo) / max(w - 1, 1)
+            u = (gx + shift) % 4
+            tile_mid = gx - u + 1.0
+            tf = (tile_mid - lo) / max(w - 1, 1)
+            if gx == lo:
+                ch = 'b' if (ry == 0 and hw > hw_fn(y - 1)) else 'a'
+            elif gx == hi:
+                ch = 'a'
+            elif gx == lo + 1 and w >= 6:
+                ch = 'b' if ry == 3 else ('d' if (ry in (0, 1) and y < 56) else 'c')
+            elif gx == hi - 1 and w >= 8:
+                ch = 'a'
+            elif ry == 3:
+                ch = 'b' if f < cut_line else 'a'
+            elif u == 3:
+                next_tf = (tile_mid + 4.0 - lo) / max(w - 1, 1)
+                ch = 'b' if (tf < cut_lit and next_tf < cut_lit) else 'a'
+            else:
+                if tf < cut_lit:
+                    glint = (
+                        (ry == 0 and u in (0, 1) and gx >= lo + 2 and tf < 0.42 and y < 56)
+                        or (ry == 1 and u == 0 and gx >= lo + 2 and tf < 0.34 and y < 54)
+                    )
+                    ch = 'd' if glint else 'c'
+                elif tf < 0.78:
+                    glint = (ry == 0 and u == 0 and tf < 0.64 and c % 2 == 0 and y < 56)
+                    ch = 'c' if glint else 'b'
+                elif tf < 0.90:
+                    ch = 'b' if (ry in (0, 1) and u in (0, 1)) else 'a'
+                else:
+                    ch = 'a'
+            row[gx] = ch
+        return row
+
+    rows = []
+    for y in range(H):
+        lr = spire_row(32, hw2, y)
+        mm = spire_row(16, hw1, y)
+        rows.append(''.join(lr[:16] + mm + lr[16:]))
+    return dot.grid(rows, leg), {}
 # <<< cand_roof_spire_A
 
 # >>> cand_roof_spire_B
 def cand_roof_spire_B():
-    # 청석 첨탑 — 주 지붕과 같은 slate 램프, 왼쪽 밝고 오른쪽 어두운 4단, 비늘 줄, 쇠 꼭지, 맨 아래 2행 꽉 참.
+    # 청석 첨탑 — l+r 은 2칸 종탑용 통합 32×64 첨탑(왼쪽 빛·오른쪽 그늘), m 은 1칸 탑용 16×64 첨탑. 엇갈린 청석 비늘 줄·쇠 꼭지·맨 아래 어두운 처마 그늘.
     L = dot.legend('fantasy-kingdom',
                    A=('slate', 0), B=('slate', 1), C=('slate', 2), D=('slate', 3),
-                   i=('iron', 1), j=('iron', 2), o=('iron', 3))
-    def px(x, y):
-        if y == 0: return 'o' if x == 7 else '.'
-        if y in (1, 2): return ('o' if x == 7 else 'j') if x in (7, 8) else '.'
-        if y == 3: return 'i' if x in (7, 8) else '.'
+                   i=('iron', 1), j=('iron', 2), k=('iron', 3), m=('iron', 4), o=('iron', 5))
+    H = 64
+
+    def hw2(y):
+        if y == 0: return 1
+        if y == 1: return 2
+        if y in (2, 3): return 1
+        if y < 7: return 2
+        if y < 55: return 3 + (y - 7) // 4
+        if y < 58: return 15
+        return 16
+
+    def hw1(y):
+        if y == 0: return 1
+        if y == 1: return 2
+        if y in (2, 3): return 1
+        if y < 7: return 2
+        if y < 55: return 2 + (y - 7) // 8
+        if y < 58: return 7
+        return 8
+
+    def spire_row(W, hw_fn, y):
+        hw = hw_fn(y)
+        cx = W // 2
+        lo, hi = cx - hw, cx - 1 + hw
+        w = hi - lo + 1
+        row = ['.'] * W
+        if y == 0:
+            row[cx - 1], row[cx] = 'o', 'j'
+            return row
+        if y == 1:
+            row[cx - 2:cx + 2] = ['o', 'o', 'k', 'j']
+            return row
+        if y == 2:
+            row[cx - 1], row[cx] = 'm', 'j'
+            return row
+        if y == 3:
+            row[cx - 1], row[cx] = 'm', 'i'
+            return row
+        if y == 4:
+            row[lo:hi + 1] = ['D', 'C', 'B', 'A']
+            return row
+        if y == 5:
+            row[lo:hi + 1] = ['C', 'C', 'B', 'A']
+            return row
+        if y == 6:
+            row[lo:hi + 1] = ['B', 'B', 'A', 'A']
+            return row
+        if y == 63:
+            return ['A'] * W
+        if y == 62:
+            return ['A' if gx == 0 or gx >= cx + 2 or (gx + 1) % 4 == 3 else 'B' for gx in range(W)]
+        if y == 61:
+            for gx in range(W):
+                f = gx / max(W - 1, 1)
+                u = (gx + 1) % 4
+                if gx in (0, W - 1):
+                    row[gx] = 'A'
+                elif u == 3:
+                    row[gx] = 'B' if f < 0.46 else 'A'
+                elif f < 0.48:
+                    row[gx] = 'C'
+                elif f < 0.78:
+                    row[gx] = 'B'
+                else:
+                    row[gx] = 'A'
+            return row
+        if y == 60:
+            return ['A' if gx == 0 or gx >= cx + 1 else 'B' for gx in range(W)]
+
         if y >= 58:
-            if y == 58: return 'C' if x < 8 else 'B'
-            if y == 59: return 'B'
-            if y in (60, 61): return 'A' if x % 4 == 1 else 'B'
-            if y == 62: return 'A'
-            return 'i'
-        half = 1 + (y - 4) * 7 // 53
-        l0 = 8 - half; r0 = 7 + half
-        if x < l0 or x > r0: return '.'
-        w = r0 - l0 + 1
-        t = (x - l0) / max(1, w - 1)
-        if x == r0: return 'A'
-        if (y - 4) % 4 == 3: return 'A' if t > 0.5 else 'B'
-        if t < 0.2 and w >= 4: return 'D' if y % 8 in (1, 2) else 'C'
-        if t < 0.55: return 'C'
-        return 'B'
-    one = [''.join(px(x, y) for x in range(16)) for y in range(64)]
-    rows = [r * 3 for r in one]
+            c, ry = 13, y - 58
+        elif y >= 55:
+            c, ry = 12, (3 if y == 57 else y - 55)
+        else:
+            c, ry = (y - 7) // 4, (y - 7) % 4
+
+        shift = 1 + 2 * (c % 2)
+        cut_lit = 0.56 if c % 2 == 0 else 0.48
+        cut_line = 0.54 if c % 2 == 0 else 0.46
+
+        for gx in range(lo, hi + 1):
+            f = (gx - lo) / max(w - 1, 1)
+            u = (gx + shift) % 4
+            tile_mid = gx - u + 1.0
+            tf = (tile_mid - lo) / max(w - 1, 1)
+            if gx == lo:
+                ch = 'B' if (ry == 0 and hw > hw_fn(y - 1)) else 'A'
+            elif gx == hi:
+                ch = 'A'
+            elif gx == lo + 1 and w >= 6:
+                ch = 'B' if ry == 3 else ('D' if (ry in (0, 1) and y < 55) else 'C')
+            elif gx == hi - 1 and w >= 8:
+                ch = 'A'
+            elif ry == 3:
+                ch = 'B' if f < cut_line else 'A'
+            elif u == 3:
+                next_tf = (tile_mid + 4.0 - lo) / max(w - 1, 1)
+                ch = 'B' if (tf < cut_lit and next_tf < cut_lit) else 'A'
+            else:
+                if tf < cut_lit:
+                    glint = (ry == 0 and u == 0 and gx >= lo + 3 and tf < 0.38 and y < 53)
+                    ch = 'D' if glint else 'C'
+                elif tf < 0.78:
+                    glint = (ry == 0 and u == 0 and tf < 0.64 and c % 2 == 0 and y < 55)
+                    ch = 'C' if glint else 'B'
+                elif tf < 0.90:
+                    ch = 'B' if ry in (0, 1) and u in (0, 1) else 'A'
+                else:
+                    ch = 'A'
+            row[gx] = ch
+        return row
+
+    rows = []
+    for y in range(H):
+        lr = spire_row(32, hw2, y)
+        mm = spire_row(16, hw1, y)
+        rows.append(''.join(lr[:16] + mm + lr[16:]))
     return dot.grid(rows, L), {}
 # <<< cand_roof_spire_B
 

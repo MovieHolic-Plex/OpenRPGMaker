@@ -15,17 +15,27 @@ export interface PlaceStyle {
 
 /** 모델이 고르는 화풍 — 앞이 기본(fantasy). */
 export const PLACE_STYLES = [
-  { id: "fantasy", about: "default medieval fantasy (Beodeul chipset): village, dungeon, cave, interior" },
-  { id: "joseon", about: "Joseon-dynasty / historical Korea (joseon_baram registered places): village, street, interior, cave, dungeon" },
-  { id: "kr-modern", about: "present-day Korea (Seoul etc., modern_city chipset): street, house, interior" },
-  { id: "jp-modern", about: "present-day Japan (jp_city chipset): street, house, village" },
-  { id: "wizarding", about: "magic school, Hogwarts-like (wizarding_world): interior, house, village, street" },
-  { id: "steampunk", about: "Victorian steampunk city (steampunk_city): interior, house, village, street" },
-  { id: "cyberpunk", about: "neon cyberpunk megacity (cyberpunk_city): interior, house, village, street" },
-  { id: "sengoku", about: "Sengoku/Edo Japan interiors (sengoku_edo, interior with layout)" },
-  { id: "murim", about: "Chinese martial arts / wuxia interiors (murim_wuxia, interior with layout)" },
-  { id: "campus", about: "modern school / campus interiors (modern_campus, interior with layout)" },
-  { id: "gothic", about: "gothic manor / dark mansion interiors (gothic_manor, interior with layout)" },
+  { id: "fantasy", about: "default medieval fantasy (beodeul_city): village, dungeon, cave, interior (or villageCanvas)" },
+  { id: "joseon", about: "Joseon-dynasty Korea (joseon_baram): author village/street in spec.villageCanvas" },
+  { id: "kr-modern", about: "present-day Korea (modern_city): author street in spec.villageCanvas or built-in preset; interior" },
+  { id: "jp-modern", about: "present-day Japan (jp_city): author street/village in spec.villageCanvas or preset; house" },
+  { id: "wizarding", about: "magic school (wizarding_world): author outdoor in spec.villageCanvas or preset; interior" },
+  { id: "steampunk", about: "Victorian steampunk city (steampunk_city): author outdoor in spec.villageCanvas or preset; interior" },
+  { id: "cyberpunk", about: "neon cyberpunk megacity (cyberpunk_city): author outdoor in spec.villageCanvas or preset; interior" },
+  { id: "snow_north", about: "snowbound north (snow_north): author outdoor village/lake/market in spec.villageCanvas" },
+  { id: "desert_east", about: "Arabian desert oasis/bazaar (desert_east): author outdoor in spec.villageCanvas" },
+  { id: "pirate_isles", about: "tropical pirate harbor/beach (pirate_isles): author outdoor in spec.villageCanvas" },
+  { id: "sky_island", about: "floating sky islands (sky_island): author outdoor in spec.villageCanvas" },
+  { id: "prehistoric", about: "primeval village/volcano (prehistoric): author outdoor in spec.villageCanvas" },
+  { id: "sf_station", about: "sci-fi orbital station/moonbase (sf_station): author outdoor in spec.villageCanvas" },
+  { id: "wasteland", about: "post-apocalyptic ruins (wasteland_ruins): author outdoor in spec.villageCanvas" },
+  { id: "farm_valley", about: "cozy farm/orchard valley (farm_valley): author outdoor in spec.villageCanvas" },
+  { id: "hunter_gate", about: "modern hunter/dimensional gate (hunter_gate): author outdoor in spec.villageCanvas" },
+  { id: "occult_zombie", about: "K-occult quarantine/shaman village (occult_zombie): author outdoor in spec.villageCanvas" },
+  { id: "sengoku", about: "Sengoku/Edo Japan (sengoku_edo): outdoor via spec.villageCanvas, interior via spec.layout" },
+  { id: "murim", about: "wuxia martial world (murim_wuxia): outdoor via spec.villageCanvas, interior via spec.layout" },
+  { id: "campus", about: "modern school/campus (modern_campus): outdoor via spec.villageCanvas, interior via spec.layout" },
+  { id: "gothic", about: "gothic manor/graveyard (gothic_manor): outdoor via spec.villageCanvas, interior via spec.layout" },
   { id: "modern", about: "generic modern interiors (interior with layout, modern_city room kit)" },
   { id: "monster", about: "monster-collecting (Pokémon-like) starter town: village, empty project only" },
 ] as const satisfies readonly PlaceStyle[];
@@ -34,8 +44,12 @@ export type PlaceStyleId = (typeof PLACE_STYLES)[number]["id"];
 export const DEFAULT_PLACE_STYLE: PlaceStyleId = "fantasy";
 export const PLACE_STYLE_IDS: readonly PlaceStyleId[] = PLACE_STYLES.map((s) => s.id);
 
-/** 버들항 마을 빌더(village·칸 배치 마을)가 받지 않는 화풍 — 그 화풍의 마을은 제 빌더가 짓거나(일본·마법 학교·스팀펑크·사이버펑크) 지을 빌더가 없다(전국). */
-export const NOT_BEODEUL_VILLAGE: ReadonlySet<string> = new Set<PlaceStyleId>(["jp-modern", "wizarding", "steampunk", "cyberpunk", "sengoku"]);
+/** 버들항 마을 빌더(village·칸 배치 마을)가 받지 않는 화풍 — 그 화풍의 마을은 제 빌더 또는 공용 villageCanvas 빌더가 짓는다. */
+export const NOT_BEODEUL_VILLAGE: ReadonlySet<string> = new Set<PlaceStyleId>([
+  "jp-modern", "wizarding", "steampunk", "cyberpunk", "sengoku", "murim", "campus", "gothic",
+  "snow_north", "desert_east", "pirate_isles", "sky_island", "prehistoric", "sf_station",
+  "wasteland", "farm_valley", "hunter_gate", "occult_zombie",
+]);
 
 /** 구조 있는 화풍 값 — 세계 장소(world.ts)와 칩셋 풀 마을(villageChipsetPool.ts). 앞붙이를 떼어 읽는다(낱말 판정이 아니다). */
 export const STRUCTURED_STYLE_PREFIXES = ["world:", "pool:"] as const;
@@ -82,8 +96,8 @@ const line = (presets: readonly PlacePreset[]): string => presets.map((p) => `${
 /** 화풍 카드 — 장소 짓기 카드 맨 앞에 싣는다. style·preset 은 모델이 고른다(코드는 낱말로 고르지 않는다). */
 export function placeStyleCard(): string {
   return `[Place style — you choose] spec.style = one id: ${PLACE_STYLES.map((s) => s.id).join(" · ")} (ids explained in the make_place schema). `
-    + "Omit for fantasy; a village with no style, theme or hints.kind gets this game's own village chipset. Never guessed from names — a Joseon tavern needs style:\"joseon\". "
-    + "spec.preset = one prepared layout of that style (its ids come with the style's card on first use); omit for the default.";
+    + "Omit for fantasy; a village with no style, theme or hints.kind gets this game's own village chipset. Never guessed from names — a snow village needs style:\"snow_north\", a cyberpunk street needs style:\"cyberpunk\". "
+    + "For outdoor village/street maps, author a bespoke layout in spec.villageCanvas (1st make_place call returns the chipset's terrain & kit catalog; use spec.preset only if asked for a static reference map).";
 }
 
 export { line as presetLine };

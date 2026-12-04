@@ -22,6 +22,7 @@ import { RELIEF_MAX_LEVEL } from "@/project/relief/types";
 import { reliefPaintsCell } from "@/project/relief/screen";
 import { prepareReliefRead, reliefGroundAvailable, reliefTilesetImage } from "./reliefGroundSurface";
 import { ensureTilesetTexture } from "./tilesetImage";
+import { renderEditSceneSignboards } from "./editSceneSignboards";
 import { cellLift, reliefLiftField } from "@/project/relief/screen";
 import { terrainReachability } from "@/project/terrainReachability";
 import { renderTerrainDesignOverlay } from "./terrainDesignOverlay";
@@ -31,10 +32,6 @@ export { editorEventMarkerTexture, eventMarkerTileScale, renderEventLayerClickFe
 type CameraFocus = {
   readonly x: number;
   readonly y: number;
-};
-
-type TintableGameObject = {
-  readonly setTint: (tint: number) => unknown;
 };
 
 type RenderableTileCell = ProjectChangeCell & { readonly layer: "lower" | "upper" };
@@ -309,6 +306,14 @@ function renderTiles(context: EditSceneRenderContext, map: GameMap, mapOnlyCaptu
       tileObjectsUpdated += renderTileCellLayer(context, map, activeLayer, "upper", x, y).length;
     }
   }
+  tileObjectsUpdated += renderEditSceneSignboards(
+    context.scene,
+    context.upperTileLayer,
+    map,
+    tileset,
+    window,
+    activeLayer === "lower" ? 0.55 : 1,
+  );
   return tileObjectsUpdated;
 }
 
@@ -366,8 +371,8 @@ function renderTileCellLayer(
   const i = y * map.width + x;
   const tileSize = mapTileSize(map, tileset);
   if (layer === "lower") {
-    // 비활성 레이어의 실물을 눈으로 분리한다(2026-09-21). upper 에서는 물들인 회록,
-    // event 에서도 0.62 로 내린다 — 이벤트 배지만 선명하면 배지가 어디에 떠 있는지가 즉시 읽힌다.
+    // 비활성 레이어의 실물을 눈으로 분리한다(2026-09-21). 칩셋 원색을 유지하도록 틴트는 씌우지 않고,
+    // upper(0.58)·event(0.62) 에서 하층 알파로만 구분한다.
     const lowerAlpha = activeLayer === "upper" ? 0.58 : activeLayer === "event" ? 0.62 : 1;
     const lower = map.lowerTiles[i];
     const ownsGround = reliefGroundAvailable(map, reliefTilesetImage(context.scene.textures, ensureTilesetTexture(context.scene, tileset)));
@@ -375,7 +380,6 @@ function renderTileCellLayer(
     if (lower >= 0 && !ownsGround && !reliefPaintsCell(map.relief, x, y)) {
       const lowerTile = createChipsetTileObject(context.scene, map, tileset, x, y, lower);
       lowerTile.setAlpha(lowerAlpha);
-      if (activeLayer === "upper") tintIfPossible(lowerTile, 0xc8d9bf);
       addTileObject(context, objects, lowerTile, 0, "lower", x, y);
     } else if (lower < 0) {
       addTileObject(context, objects, createEmptyTile(context.scene, x, y, tileSize, context.backgroundPreview === true), 0, "lower", x, y);
@@ -384,7 +388,6 @@ function renderTileCellLayer(
       for (const stackedLower of tileStackAt(map, "lower", i)) {
         const lowerTile = createChipsetTileObject(context.scene, map, tileset, x, y, stackedLower);
         lowerTile.setAlpha(lowerAlpha);
-        if (activeLayer === "upper") tintIfPossible(lowerTile, 0xc8d9bf);
         addTileObject(context, objects, lowerTile, 1, "lower", x, y);
       }
       // 2층·그림자 — 게임과 같은 순서(1층 → 1층 스택 → 2층 → 그림자). 2층은 합성 없이 칩 그대로.
@@ -392,7 +395,6 @@ function renderTileCellLayer(
       if (overlay >= 0) {
         const overlayTile = createRawChipsetTileObject(context.scene, map, tileset, x, y, overlay);
         overlayTile.setAlpha(lowerAlpha);
-        if (activeLayer === "upper") tintIfPossible(overlayTile, 0xc8d9bf);
         addTileObject(context, objects, overlayTile, 1, "lower", x, y);
       }
       const bits = shadowAt(map, i);
@@ -404,24 +406,20 @@ function renderTileCellLayer(
       }
     }
   } else {
-    const dimUpper = activeLayer === "lower";
     const upper = map.upperTiles[i];
     if (upper >= 0) {
       const upperTile = createChipsetTileObject(context.scene, map, tileset, x, y, upper);
-      if (dimUpper) tintIfPossible(upperTile, 0xc8d9bf);
       // depth 2 was too close to lower(0); keep upper clearly above lower stacks for canopy preview
       addTileObject(context, objects, upperTile, 20, "upper", x, y);
     }
     for (const stackedUpper of tileStackAt(map, "upper", i)) {
       const upperTile = createChipsetTileObject(context.scene, map, tileset, x, y, stackedUpper);
-      if (dimUpper) tintIfPossible(upperTile, 0xc8d9bf);
       addTileObject(context, objects, upperTile, 21, "upper", x, y);
     }
     // 4층 — 3층 스택 위, 합성 없이 칩 그대로.
     const overlay = layerTileAt(map, 4, i);
     if (overlay >= 0) {
       const overlayTile = createRawChipsetTileObject(context.scene, map, tileset, x, y, overlay);
-      if (dimUpper) tintIfPossible(overlayTile, 0xc8d9bf);
       addTileObject(context, objects, overlayTile, 21, "upper", x, y);
     }
   }
@@ -550,15 +548,6 @@ function isOutsideTileWindow(window: EditSceneTileWindow, x: number, y: number):
 
 function isPartialTileWindow(window: EditSceneTileWindow, map: GameMap): boolean {
   return window.minX > 0 || window.minY > 0 || window.maxX < map.width - 1 || window.maxY < map.height - 1;
-}
-
-function tintIfPossible(object: Phaser.GameObjects.GameObject, tint: number): void {
-  if (!isTintable(object)) return;
-  object.setTint(tint);
-}
-
-function isTintable(object: Phaser.GameObjects.GameObject): object is Phaser.GameObjects.GameObject & TintableGameObject {
-  return "setTint" in object && typeof object.setTint === "function";
 }
 
 /** 그림자 조각(칸의 ¼)마다 검정 사각형 하나. bit0 왼위·bit1 오른위·bit2 왼아래·bit3 오른아래. 알파는 호출자가 정한다. */

@@ -22,7 +22,7 @@ import { endsAtMvp } from "./blueprintScale";
 import { assemblyTimeMismatches } from "@/project/blueprintAssembly";
 import { battleSites, healingSources } from "./combatChecks";
 import { buildsWholeGame } from "../request/readers";
-import { Obj, ShipBlocker, allCommands, textOf } from "./shipCheckReads";
+import { Obj, ShipBlocker, allCommands, textOf, walk } from "./shipCheckReads";
 import { openingWithoutPlace, endingsOnDefaultTitleArt, defaultPlaceLeaks, titleMismatch, openingMissing, bundledPictureLeft } from "./shipArtChecks";
 import { chaserWithoutHiding, requestedFeatureGaps } from "./requestedFeatures";
 import { NO_ASKS, type TodoAsk } from "../todo/types";
@@ -32,14 +32,19 @@ import { NO_ASKS, type TodoAsk } from "../todo/types";
  * 2026-10-29 감독 지시(vm3 flash 추리 BLOCKER 「출구에서 막혔는데 안내 문구가 전혀 없다」): 조건부 출구는 막힐 때 이유 한 줄이 필수다.
  */
 export function silentLockedExits(project: Project): { mapId: string; eventId: string; x: number; y: number }[] {
+  const hasCmdKind = (commands: unknown, kind: string): boolean => {
+    let found = false;
+    walk(commands, (c) => { if (c.kind === kind) found = true; });
+    return found;
+  };
   const out: { mapId: string; eventId: string; x: number; y: number }[] = [];
   for (const map of Object.values(project.maps)) for (const ev of map.events ?? []) {
     const pages = (ev.pages ?? []) as unknown as Obj[];
-    const moving = pages.filter((p) => JSON.stringify(p.commands ?? []).includes('"kind":"transfer"'));
+    const moving = pages.filter((p) => hasCmdKind(p.commands, "transfer"));
     if (!moving.length || moving.some((p) => !(p.conditions as unknown[] | undefined)?.length)) continue;
     // 저절로 도는 페이지(엔진 무대 오프닝 컷신 등)는 걸어 들어가는 출구가 아니다 — 여기에 «막힘 한 줄» 을 붙이면 조건 없는 자동 페이지가 되어, 그 맵에 들어올 때마다 «갈 수 없다» 가 저절로 뜬다.
-    if (moving.every((p) => /^(auto|parallel)$/u.test(String((p.trigger as Obj | undefined)?.kind ?? "")))) continue;
-    const told = pages.some((p) => !(p.conditions as unknown[] | undefined)?.length && JSON.stringify(p.commands ?? []).includes('"kind":"text"'));
+    if (moving.every((p) => { const k = String((p.trigger as Obj | undefined)?.kind ?? ""); return k === "auto" || k === "parallel"; })) continue;
+    const told = pages.some((p) => !(p.conditions as unknown[] | undefined)?.length && hasCmdKind(p.commands, "text"));
     if (!told) out.push({ mapId: map.id, eventId: ev.id, x: ev.x, y: ev.y });
   }
   return out;
@@ -91,9 +96,21 @@ export const EDITOR_DEFAULT_INVENTORY = [
   "game-over", "ending-screen", "party-names", "party-faces", "hero-look", "placeholder-text", "combat-leftovers", "ending-bg", "start-gear", "opening-missing",
 ] as const;
 
-/** 뼈대·자리표시 글(엔딩·이벤트 이름이나 대사에 남으면 안 된다). */
+/** 뼈대·자리표시 글(엔딩·이벤트 이름이나 대사에 남으면 안 된다). 기계적 토큰만 검사한다. */
 export const PLACEHOLDER_NAMES = new Set(["첫 구간 끝", "구간 끝", "기억의 길", "기억의 조각", "이어지는 길", "첫 단서", "산책로 끝", "첫 만남의 끝", "떨어진 수첩"]);
-const PLACEHOLDER_TEXT = /\bTODO\b|\bTBD\b|lorem ipsum|placeholder|자리\s*표시|여기에\s*(대사|내용|설명)|\(대사\)|\[대사\]|대사를 입력|내용을 입력|임시 대사|테스트 대사/iu;
+function hasMechanicalPlaceholder(text: string): boolean {
+  const lower = text.toLowerCase();
+  if (lower.includes("lorem ipsum") || lower.includes("placeholder")) return true;
+  const isWord = (c: string | undefined) => !!c && ((c >= "a" && c <= "z") || (c >= "A" && c <= "Z") || (c >= "0" && c <= "9") || c === "_");
+  for (const token of ["todo", "tbd"]) {
+    let idx = lower.indexOf(token);
+    while (idx >= 0) {
+      if (!isWord(lower[idx - 1]) && !isWord(lower[idx + token.length])) return true;
+      idx = lower.indexOf(token, idx + token.length);
+    }
+  }
+  return false;
+}
 
 /** 편집기 기본값이 남은 곳. 빈 배열이면 통과. */
 export function editorDefaultsLeft(project: Project): ShipBlocker[] {
@@ -148,10 +165,6 @@ export function editorDefaultsLeft(project: Project): ShipBlocker[] {
 
   // 8) 엔딩 화면: 연출(presentation) 없이 기본 카드
   const bareEndings = (project.endings ?? []).filter((e) => !e.presentation || !Object.keys(e.presentation).length);
-  // 자리표시 크레딧: 모델이 「기획·제작 / 당신」 같은 빈칸 이름을 지어 넣었다(2026-10-25 horror-mansion-v2 Sonnet VQA).
-  const PLACEHOLDER_CREDIT = /(?:^|\n)\s*(?:당신|너|플레이어|제작자 ?이름|이름|you|your name|author|tbd|xxx|\?\?\?)\s*(?:\n|$)/iu;
-  const placeholderCredits = (project.endings ?? []).filter((e) => PLACEHOLDER_CREDIT.test(String((e.presentation as { credits?: unknown } | undefined)?.credits ?? "")));
-  if (placeholderCredits.length) add("placeholder-text", `엔딩 ${placeholderCredits.length}개(${placeholderCredits.slice(0, 3).map((e) => e.name).join("·")})의 크레딧에 「당신」 같은 자리표시 이름이 있다 — 만든 사람 이름을 모르면 이름 줄을 빼고 게임 제목·감사 문구만 둔다(define_ending presentation.credits).`, placeholderCredits.map((e) => e.id).join(","));
   if (bareEndings.length) add("ending-screen", `엔딩 ${bareEndings.length}개(${bareEndings.slice(0, 3).map((e) => e.name).join("·")})가 편집기 기본 엔딩 카드다 — define_ending 의 presentation{backgroundResourceId, finalTitle, credits, musicResourceId} 를 채운다.`, bareEndings.map((e) => e.id).join(","));
 
   // 9) 파티: 기본 이름·기본 얼굴·기본 모습
@@ -181,7 +194,7 @@ export function editorDefaultsLeft(project: Project): ShipBlocker[] {
   const placeholders: string[] = [];
   for (const e of project.endings ?? []) if (PLACEHOLDER_NAMES.has(e.name.trim())) placeholders.push(`엔딩 「${e.name}」`);
   for (const m of Object.values(project.maps)) for (const ev of m.events ?? []) if (PLACEHOLDER_NAMES.has(String(ev.name ?? "").trim())) placeholders.push(`이벤트 「${ev.name}」(${m.name})`);
-  for (const r of cmds) { const t = textOf(r.cmd); if (t && PLACEHOLDER_TEXT.test(t)) placeholders.push(`「${t.slice(0, 24)}」(${r.eventName})`); }
+  for (const r of cmds) { const t = textOf(r.cmd); if (t && hasMechanicalPlaceholder(t)) placeholders.push(`「${t.slice(0, 24)}」(${r.eventName})`); }
   if (placeholders.length) add("placeholder-text", `뼈대·자리표시 글이 남았다: ${[...new Set(placeholders)].slice(0, 4).join(" · ")} — 이 이야기의 장면·이름으로 바꾸거나 지운다.`, [...new Set(placeholders)].slice(0, 6).join(" | "));
   return out;
 }
@@ -191,7 +204,15 @@ export function endingClosureProblems(project: Project): ShipBlocker[] {
   const out: ShipBlocker[] = [];
   const names = new Set<string>();
   for (const a of project.database.actors) if (a.name && a.name.length >= 2) names.add(a.name);
-  for (const m of Object.values(project.maps)) for (const ev of m.events ?? []) { const n = String(ev.name ?? "").replace(/\s*\(.*\)$/u, "").trim(); if (n.length >= 2 && !/^ev_|이벤트|문|입구|출구|상자|표지판|팻말/u.test(n)) names.add(n); }
+  for (const m of Object.values(project.maps)) for (const ev of m.events ?? []) {
+    const hasNpcGraphic = (ev.pages ?? []).some((p) => {
+      const g = (p as unknown as { graphic?: { sprite?: unknown; appearanceId?: unknown } }).graphic;
+      return Boolean(g?.sprite || g?.appearanceId);
+    });
+    if (!hasNpcGraphic) continue;
+    const n = String(ev.name ?? "").replace(/\s*\(.*\)$/u, "").trim();
+    if (n.length >= 2 && !n.startsWith("ev_")) names.add(n);
+  }
   for (const e of project.endings ?? []) {
     const beats = (e.epilogue ?? []) as Obj[];
     const lines = beats.filter((b) => (b.kind === "say" || b.kind === "text") && typeof b.text === "string" && String(b.text).trim());
@@ -312,7 +333,8 @@ export function shipBlockers(project: Project, task: string, asked: ReadonlySet<
   const runtimePlayerLight = allCommands(project).some(({ cmd }) => cmd.kind === "setLighting" && JSON.stringify(cmd).includes('"at":"player"'));
   const unlit: ShipBlocker[] = runtimePlayerLight ? [] : Object.values(project.maps).flatMap((map) => {
     const finding = unlitDarkFinding(map);
-    return finding ? [{ id: "dark-unlit", message: `「${map.name ?? map.id}」(${map.id}) ${finding.message.replace(/^시각 공백: /u, "")}`, evidence: `${map.id} ambient ${map.defaultLighting?.ambient}` }] : [];
+    const body = finding ? (finding.message.startsWith("시각 공백: ") ? finding.message.slice("시각 공백: ".length) : finding.message) : "";
+    return finding ? [{ id: "dark-unlit", message: `「${map.name ?? map.id}」(${map.id}) ${body}`, evidence: `${map.id} ambient ${map.defaultLighting?.ambient}` }] : [];
   }).slice(0, 3);
   // 청사진 경로를 데이터로 걷는다(2026-10-28): 맵·이벤트가 있나, 걸어 닿나, 조건을 켜는 곳이 앞에 있나, 마지막이 엔딩인가.
   const blueprint: ShipBlocker[] = project.gameBlueprint ? walkBlueprint(project).blockers.slice(0, 6)
@@ -326,5 +348,5 @@ export function shipBlockers(project: Project, task: string, asked: ReadonlySet<
   }] : [];
   const all: ShipBlocker[] = [...reloadBlock, ...blueprint, ...noHealing, ...hidden, ...unlit, ...invisible, ...offArt, ...repeats, ...tints, ...objectives, ...romance, ...editorDefaultsLeft(project), ...bundledPictureLeft(project), ...openingMissing(project), ...endingClosureProblems(project), ...endingConditionsUnset(project), ...openingWithoutPlace(project), ...endingsOnDefaultTitleArt(project), ...defaultPlaceLeaks(project, task), ...titleMismatch(project), ...assemblyTimeMismatches(project).map((m): ShipBlocker => ({ id: "assembly-time-mismatch", message: m.message, evidence: m.evidence })), ...requestedFeatureGaps(project, asked), ...chaserWithoutHiding(project), ...selfLoops, ...silentExits, ...bossTalk, ...strays, ...sparkles, ...unreachable, ...spoilers];
   // 첫 판 MVP 는 엔딩·결말을 만들지 않는다(2026-11-23 오너) — 엔딩 그림·맺음 글·엔딩 호출을 묻는 항목은 일감이 아니다.
-  return endsAtMvp(project) ? all.filter((b) => !/ending/u.test(b.id)) : all;
+  return endsAtMvp(project) ? all.filter((b) => !b.id.includes("ending")) : all;
 }

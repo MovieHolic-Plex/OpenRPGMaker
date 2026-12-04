@@ -64,7 +64,7 @@ export function roadFoeSpecies(project: Project): string[] {
   const pictures = new Set<string>();
   for (const troop of project.database.troops) {
     // 단계의 상대(사본 troop_fit_foe_* 와 그 길 사본)는 길 적이 아니다 — 다시 지을 때 제 종을 스스로 막지 않게.
-    if (!troopIds.has(troop.id) || troop.id.includes(stepFoe.replace(/^troop_/u, ""))) continue;
+    if (!troopIds.has(troop.id) || troop.id.includes(stepFoe.startsWith("troop_") ? stepFoe.slice(6) : stepFoe)) continue;
     for (const enemyId of troop.enemyIds ?? []) { const picture = (project.database.enemies.find((e) => e.id === enemyId) as { monsterResourceId?: string } | undefined)?.monsterResourceId; if (picture) pictures.add(picture); }
   }
   return project.database.enemies.filter((e) => pictures.has((e as { monsterResourceId?: string }).monsterResourceId ?? "")).map((e) => e.id);

@@ -86,6 +86,22 @@ export function calculateAdaptiveViewport(
     };
   }
 
+  // 고해상도 논리 캔버스(640×400 초과, 예: 1280×720·1920×1080)가 명시적으로 adaptive 로 들어온 경우:
+  // 아래 정수 올림(minZoomForCap = ceil(availW / maxW))은 창 폭이 1281px 만 돼도 z=2 로 뛰어
+  // 논리 캔버스를 절반(641×360·720×450·960×540)으로 자르고 cameraZoom 과 겹쳐 6배 과대 확대를 만든다.
+  // 고해상도 기준 캔버스는 논리 크기를 보존한 contain 배율로 안전하게 맞춘다.
+  if (safeBaseW > ADAPTIVE_MAX_LOGICAL_WIDTH || safeBaseH > ADAPTIVE_MAX_LOGICAL_HEIGHT) {
+    const containScale = Math.min(safeW / safeBaseW, safeH / safeBaseH);
+    return {
+      scale: containScale,
+      logicalWidth: safeBaseW,
+      logicalHeight: safeBaseH,
+      stageWidth: safeBaseW * containScale,
+      stageHeight: safeBaseH * containScale,
+      portrait,
+    };
+  }
+
   const baseShort = Math.min(safeBaseW, safeBaseH);
   // 세로 폰(폭 < 600)과 작은 폰 가로(높이 <= 460)는 타일이 작아지지 않게 짧은 변 목표를 200px(약 12.5칸)로 잡는다.
   // 태블릿 세로(폭 >= 600)는 240px, 데스크톱 가로는 프로젝트 기준 짧은 변(480×270 이면 270px)을 따른다.

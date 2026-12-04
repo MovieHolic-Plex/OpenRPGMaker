@@ -354,6 +354,7 @@ export function eventCommandCatalogSections(
       "",
       "중첩 규칙:",
       '- fork: {"kind":"fork","condition":<Condition>,"then":[<Command>...],"else":[<Command>...]} (else는 선택).',
+      '- chance: {"kind":"chance","branches":[{"label"?,"weight","then":[<Command>...]}],"resultVariableId"?} — 가중치로 결과 하나를 뽑아 then만 실행. 빈 then은 아무 일도 없음.',
       '- Condition 종류: {"kind":"switch","switchId","value"} / {"kind":"variable","variableId","op","value"} / {"kind":"selfSwitch","key":"A"~"D","value"} / {"kind":"item","itemId","present"} / {"kind":"actor","actorId","present"} / {"kind":"gold","op","amount"} / {"kind":"timer","timerId","seconds"}.',
       '- runControl action variants: start, advance, end, setFlag, resetRoom. 필드: start(seed?,runId?,startFloor?), advance(amount?), end(result), setFlag(flag,value), resetRoom(roomId?).',
       '- run condition queries: active, floor, flag, result. 필드: active(value?), floor(op,value), flag(flag,value), result(result).',
@@ -719,6 +720,9 @@ function validateSupplementalReferences(commands: readonly Command[], context: R
       case "fork":
         validateSupplementalReferences(command.then, context);
         validateSupplementalReferences(command.else ?? [], context);
+        break;
+      case "chance":
+        for (const branch of command.branches) validateSupplementalReferences(branch.then, context);
         break;
       case "choices":
         for (const option of command.options) validateSupplementalReferences(option.branch, context);

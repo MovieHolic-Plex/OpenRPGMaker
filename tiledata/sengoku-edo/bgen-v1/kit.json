@@ -1,0 +1,1871 @@
+{
+  "kitId": "sengoku-edo-bgen-v1",
+  "title": "전국·에도(sengoku_edo) 조립형 중·대형(L·XL) 6종 시공 건축 키트 v1",
+  "summary": "전국·에도 잠금 팔레트(pv=0·av=0·#000000=0) 31종 소형 조립 부품 + 6종 다중 토폴로지 L·XL 6동",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/building-gen/palettes/sengoku-edo.json",
+  "partsDir": "parts",
+  "assembledDir": "assembled",
+  "tags": [
+    "sengoku",
+    "edo",
+    "japanese",
+    "modular",
+    "3/4",
+    "building-gen"
+  ],
+  "parts": [
+    {
+      "id": "se_roof_ibushi_l",
+      "name": "전국·에도 이부시 기와·금샤치호코 지붕 좌측",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 22,
+      "file": "se_roof_ibushi_l.png"
+    },
+    {
+      "id": "se_roof_ibushi_mA",
+      "name": "전국·에도 이부시 기와 지붕 중앙 A",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "se_roof_ibushi_mA.png"
+    },
+    {
+      "id": "se_roof_ibushi_mB",
+      "name": "전국·에도 이부시 기와 지붕 중앙 B (소박공)",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "se_roof_ibushi_mB.png"
+    },
+    {
+      "id": "se_roof_ibushi_r",
+      "name": "전국·에도 이부시 기와·금샤치호코 지붕 우측",
+      "role": "roof_right",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 22,
+      "file": "se_roof_ibushi_r.png"
+    },
+    {
+      "id": "se_gable_valley_4w",
+      "name": "전국·에도 4칸 치도리 박공 골(^) 결합",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 2,
+      "file": "se_gable_valley_4w.png"
+    },
+    {
+      "id": "se_gable_slope_4w",
+      "name": "전국·에도 4칸 사선 이부시 기와 사면",
+      "role": "gable_slope",
+      "w": 4,
+      "h": 1,
+      "file": "se_gable_slope_4w.png"
+    },
+    {
+      "id": "se_gable_front_4w",
+      "name": "전국·에도 4칸 치도리하후 백회·현어 박공 정면",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2,
+      "file": "se_gable_front_4w.png"
+    },
+    {
+      "id": "se_wall_shikkui_l",
+      "name": "전국·에도 순백 백회벽(漆喰) 상층 좌측",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "file": "se_wall_shikkui_l.png"
+    },
+    {
+      "id": "se_wall_shikkui_mA",
+      "name": "전국·에도 순백 백회벽 상층 중앙 A",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "se_wall_shikkui_mA.png"
+    },
+    {
+      "id": "se_wall_shikkui_mB",
+      "name": "전국·에도 백회벽 총안구(사마) 상층 중앙 B",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "se_wall_shikkui_mB.png"
+    },
+    {
+      "id": "se_wall_shikkui_r",
+      "name": "전국·에도 순백 백회벽(漆喰) 상층 우측",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "file": "se_wall_shikkui_r.png"
+    },
+    {
+      "id": "se_wall_ishigaki_l",
+      "name": "전국·에도 이시가키 석축·산기즈미 1층 좌측",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "se_wall_ishigaki_l.png"
+    },
+    {
+      "id": "se_wall_ishigaki_mA",
+      "name": "전국·에도 이시가키 석축·산기즈미 1층 중앙 A",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "se_wall_ishigaki_mA.png"
+    },
+    {
+      "id": "se_wall_ishigaki_r",
+      "name": "전국·에도 이시가키 석축·산기즈미 1층 우측",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "se_wall_ishigaki_r.png"
+    },
+    {
+      "id": "se_wall_namako_mB",
+      "name": "전국·에도 나마코벽(해삼벽)·백회 1층 중앙 B",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "se_wall_namako_mB.png"
+    },
+    {
+      "id": "se_band_hisashi_l",
+      "name": "전국·에도 이부시 눈썹처마(히사시) 띠 좌측",
+      "role": "band_left",
+      "w": 1,
+      "h": 1,
+      "file": "se_band_hisashi_l.png"
+    },
+    {
+      "id": "se_band_hisashi_m",
+      "name": "전국·에도 이부시 눈썹처마(히사시) 띠 중앙",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "file": "se_band_hisashi_m.png"
+    },
+    {
+      "id": "se_band_hisashi_r",
+      "name": "전국·에도 이부시 눈썹처마(히사시) 띠 우측",
+      "role": "band_right",
+      "w": 1,
+      "h": 1,
+      "file": "se_band_hisashi_r.png"
+    },
+    {
+      "id": "se_col_hinoki_3h",
+      "name": "전국·에도 노송나무(히노키) 통기둥·두공·초석 3h",
+      "role": "porch_column",
+      "w": 1,
+      "h": 3,
+      "minShaftPx": 42,
+      "file": "se_col_hinoki_3h.png"
+    },
+    {
+      "id": "se_win_renji_koshi",
+      "name": "전국·에도 렌지고시(연자격자)·장지창 2x2",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "se_win_renji_koshi.png"
+    },
+    {
+      "id": "se_portal_karahafu_goten",
+      "name": "전국·에도 카라하후(당박공)·국화문 어전·성문 6x3",
+      "role": "grand_portal",
+      "w": 6,
+      "h": 3,
+      "grounded": true,
+      "file": "se_portal_karahafu_goten.png"
+    },
+    {
+      "id": "se_portal_shrine_romon",
+      "name": "전국·에도 주칠 신사 누문(로몬)·금줄·방울 6x3",
+      "role": "grand_portal",
+      "w": 6,
+      "h": 3,
+      "grounded": true,
+      "file": "se_portal_shrine_romon.png"
+    },
+    {
+      "id": "se_arcade_machiya_noren",
+      "name": "전국·에도 마치야 남색 노렌·히노키 상점 회랑 4x2",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "se_arcade_machiya_noren.png"
+    },
+    {
+      "id": "se_piloti_engawa_dojo",
+      "name": "전국·에도 번교 도장 개방 히노키 연무 회랑 4x2",
+      "role": "piloti_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "se_piloti_engawa_dojo.png"
+    },
+    {
+      "id": "se_skybridge_ryokan_2f",
+      "name": "전국·에도 료칸 2층 주칠 의보주 난간 운교각 4x3",
+      "role": "skybridge",
+      "w": 4,
+      "h": 3,
+      "file": "se_skybridge_ryokan_2f.png"
+    },
+    {
+      "id": "se_terrace_ishigaki_wall",
+      "name": "전국·에도 이시가키 축대·백회담장·석등 2x2",
+      "role": "wall_fence",
+      "w": 2,
+      "h": 2,
+      "grounded": true,
+      "file": "se_terrace_ishigaki_wall.png"
+    },
+    {
+      "id": "se_terrace_ishigaki_stair",
+      "name": "전국·에도 이시가키 축대 광폭 화강석 계단 6x2",
+      "role": "terrace_stair",
+      "w": 6,
+      "h": 2,
+      "grounded": true,
+      "file": "se_terrace_ishigaki_stair.png"
+    },
+    {
+      "id": "se_tower_tenshu_top",
+      "name": "전국·에도 천수각 최상층 금샤치호코·고란 망루 4x4",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 14,
+      "file": "se_tower_tenshu_top.png"
+    },
+    {
+      "id": "se_roof_tenshu_skirt_4w",
+      "name": "전국·에도 천수각 중층 치도리하후·이부시 초중지붕 4x3",
+      "role": "crown",
+      "w": 4,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 18,
+      "requireOverhang": false,
+      "file": "se_roof_tenshu_skirt_4w.png"
+    },
+    {
+      "id": "se_crown_hiwadabuki_4w",
+      "name": "전국·에도 신사 히와다부키(노송수피)·치기·가쓰오기 본전 지붕 4x3",
+      "role": "crown",
+      "w": 4,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 10,
+      "file": "se_crown_hiwadabuki_4w.png"
+    },
+    {
+      "id": "se_chimney_onsen_2x2",
+      "name": "전국·에도 온천·양조장 3/4 백회 쌍둥이 연통 2x2",
+      "role": "chimney_topdown",
+      "w": 2,
+      "h": 2,
+      "file": "se_chimney_onsen_2x2.png"
+    }
+  ],
+  "compounds": [
+    {
+      "id": "se-bgen-tenshukaku-castle-keep",
+      "name": "백회벽 삼중 천수각·이시가키 망루 성채",
+      "topology": "asymmetric_tower_l",
+      "tier": "xlarge",
+      "w": 15,
+      "h": 12,
+      "door": {
+        "dx": 6,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "tags": [
+        "sengoku",
+        "castle",
+        "tenshukaku",
+        "ishigaki",
+        "fortress"
+      ],
+      "description": "산기즈미 이시가키 석축 위에 카라하후 성문과 좌측 치도리하후 망루, 우측 금샤치호코 삼중 고층 천수각이 비대칭으로 솟은 전국 성채.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "se_roof_ibushi_l",
+          "mids": [
+            "se_roof_ibushi_mA",
+            "se_roof_ibushi_mB"
+          ],
+          "right": "se_roof_ibushi_r"
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "se_win_renji_koshi",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "se_win_renji_koshi",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "se_band_hisashi_m",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "se_band_hisashi_m",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "se_band_hisashi_m",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "se_band_hisashi_m",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "se_band_hisashi_m",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "se_band_hisashi_m",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "se_band_hisashi_m",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "se_portal_karahafu_goten",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "macro": "gable_wing",
+          "x": 0,
+          "y": 3,
+          "valley": "se_gable_valley_4w",
+          "slope": "se_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "se_gable_front_4w"
+        },
+        {
+          "part": "se_wall_shikkui_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "se_win_renji_koshi",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "se_wall_ishigaki_l",
+          "x": 0,
+          "y": 10
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 1,
+          "y": 10
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 3,
+          "y": 10
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 11,
+          "y": 10
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 12,
+          "y": 10
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 13,
+          "y": 10
+        },
+        {
+          "part": "se_wall_ishigaki_r",
+          "x": 14,
+          "y": 10
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "se_wall_shikkui_r",
+          "x": 14,
+          "y": 8
+        },
+        {
+          "part": "se_win_renji_koshi",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "se_roof_tenshu_skirt_4w",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "se_tower_tenshu_top",
+          "x": 11,
+          "y": 1
+        }
+      ]
+    },
+    {
+      "id": "se-bgen-daimyo-goten-courtyard",
+      "name": "다이묘 어전 카라하후·쇼인즈쿠리 ㄷ자 저택",
+      "topology": "courtyard_u",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 6,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 6,
+        "dy": 4,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "번주 어전 본관",
+        "en": "DAIMYO GOTEN",
+        "ja": "大名御殿",
+        "zh": "大名御殿"
+      },
+      "tags": [
+        "sengoku",
+        "edo",
+        "goten",
+        "daimyo",
+        "courtyard"
+      ],
+      "description": "황금 국화문 카라하후 현관을 갖춘 북측 쇼인즈쿠리 어전과 좌·우 나마코벽 다다미 익랑이 백사 중정을 감싸는 다이묘 저택.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 14,
+          "left": "se_roof_ibushi_l",
+          "mids": [
+            "se_roof_ibushi_mA",
+            "se_roof_ibushi_mB"
+          ],
+          "right": "se_roof_ibushi_r"
+        },
+        {
+          "part": "se_wall_shikkui_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 12,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_r",
+          "x": 13,
+          "y": 3
+        },
+        {
+          "part": "se_wall_ishigaki_l",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "se_wall_ishigaki_r",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "part": "se_portal_karahafu_goten",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "macro": "gable_wing",
+          "x": 0,
+          "y": 1,
+          "valley": "se_gable_valley_4w",
+          "slope": "se_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "se_gable_front_4w"
+        },
+        {
+          "part": "se_wall_shikkui_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "se_win_renji_koshi",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "se_wall_ishigaki_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "se_col_hinoki_3h",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "macro": "gable_wing",
+          "x": 10,
+          "y": 1,
+          "valley": "se_gable_valley_4w",
+          "slope": "se_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "se_gable_front_4w"
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "se_wall_shikkui_r",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "part": "se_win_renji_koshi",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "se_wall_ishigaki_r",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "se_col_hinoki_3h",
+          "x": 10,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "se-bgen-machiya-noren-arcade",
+      "name": "성하마을 마치야 남색노렌·회반죽 창고 상점가",
+      "topology": "arcade_hall",
+      "tier": "large",
+      "w": 12,
+      "h": 9,
+      "door": {
+        "dx": 5,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "성하마을 상점가",
+        "en": "MACHIYA SHOP",
+        "ja": "城下町商家",
+        "zh": "城下町商铺"
+      },
+      "tags": [
+        "edo",
+        "machiya",
+        "merchant",
+        "noren",
+        "arcade"
+      ],
+      "description": "2층 백회벽 방화 창고층 아래 1층 남색 노렌과 술통·히노키 격자 회랑이 열리고 중앙 박공 대점포가 남향 돌출된 성하마을 상점가.",
+      "stamps": [
+        {
+          "part": "se_chimney_onsen_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "se_roof_ibushi_l",
+          "mids": [
+            "se_roof_ibushi_mA"
+          ],
+          "right": "se_roof_ibushi_r"
+        },
+        {
+          "part": "se_wall_shikkui_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "se_wall_shikkui_r",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "se_win_renji_koshi",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "se_win_renji_koshi",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "se_wall_ishigaki_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "se_wall_ishigaki_r",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "se_arcade_machiya_noren",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "se_arcade_machiya_noren",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "macro": "gable_wing",
+          "x": 4,
+          "y": 2,
+          "valley": "se_gable_valley_4w",
+          "slope": "se_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "se_gable_front_4w"
+        },
+        {
+          "part": "se_band_hisashi_l",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "se_band_hisashi_m",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "se_band_hisashi_m",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "se_band_hisashi_r",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "se_wall_ishigaki_l",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "se_wall_ishigaki_r",
+          "x": 7,
+          "y": 7
+        },
+        {
+          "part": "se_arcade_machiya_noren",
+          "x": 4,
+          "y": 7
+        }
+      ]
+    },
+    {
+      "id": "se-bgen-kabuki-ryokan-skybridge",
+      "name": "가부키 온천 료칸 주칠 의보주 난간 운교각",
+      "topology": "skybridge_twin",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 2,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 2,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "홍매 온천 료칸",
+        "en": "KABUKI RYOKAN",
+        "ja": "紅梅温泉旅館",
+        "zh": "红梅温泉旅馆"
+      },
+      "passableCells": [
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "tags": [
+        "edo",
+        "ryokan",
+        "onsen",
+        "kabuki",
+        "skybridge"
+      ],
+      "description": "백회 쌍둥이 온천 연통이 솟은 3층 카라하후 본관과 우측 목조 욕장 별관을 2층 주칠 의보주 난간 구름다리로 연결한 온천 료칸.",
+      "stamps": [
+        {
+          "part": "se_chimney_onsen_2x2",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "left": "se_roof_ibushi_l",
+          "mids": [
+            "se_roof_ibushi_mA"
+          ],
+          "right": "se_roof_ibushi_r"
+        },
+        {
+          "part": "se_wall_shikkui_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "se_wall_shikkui_r",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "se_win_renji_koshi",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "se_wall_ishigaki_l",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 2,
+          "y": 7
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 5,
+          "y": 7
+        },
+        {
+          "part": "se_portal_karahafu_goten",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "se_skybridge_ryokan_2f",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "macro": "ridge_span",
+          "x": 10,
+          "y": 3,
+          "w": 4,
+          "left": "se_roof_ibushi_l",
+          "mids": [
+            "se_roof_ibushi_mA"
+          ],
+          "right": "se_roof_ibushi_r"
+        },
+        {
+          "part": "se_wall_shikkui_l",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "se_wall_shikkui_r",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "part": "se_win_renji_koshi",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "se_wall_ishigaki_l",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "se_wall_ishigaki_r",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "se_arcade_machiya_noren",
+          "x": 10,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "se-bgen-shrine-romon-terrace",
+      "name": "주칠 신사 누문·히와다부키 본전 석단",
+      "topology": "terrace_acropolis",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 6,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 6,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "대사 주칠 누문",
+        "en": "SHRINE ROMON",
+        "ja": "大社朱塗楼門",
+        "zh": "大社朱漆楼门"
+      },
+      "tags": [
+        "sengoku",
+        "edo",
+        "shrine",
+        "romon",
+        "terrace"
+      ],
+      "description": "석등이 늘어선 이시가키 석조 축대 대계단 위에 시메나와 금줄이 걸린 주칠 누문과 황금 치기·가쓰오기 히와다부키 본전이 솟은 신사.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 2,
+          "w": 12,
+          "left": "se_roof_ibushi_l",
+          "mids": [
+            "se_roof_ibushi_mA"
+          ],
+          "right": "se_roof_ibushi_r"
+        },
+        {
+          "part": "se_crown_hiwadabuki_4w",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "se_wall_shikkui_l",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "part": "se_wall_shikkui_r",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "se_wall_ishigaki_l",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "se_wall_ishigaki_mA",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "se_wall_ishigaki_r",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "se_win_renji_koshi",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "se_win_renji_koshi",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "se_portal_shrine_romon",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "se_col_hinoki_3h",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "se_col_hinoki_3h",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "se_terrace_ishigaki_wall",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "se_terrace_ishigaki_wall",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "se_terrace_ishigaki_wall",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "se_terrace_ishigaki_wall",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "se_terrace_ishigaki_stair",
+          "x": 4,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "se-bgen-samurai-dojo-cloister",
+      "name": "번교 검술 도장 ㅁ자 히노키 연무 회랑관",
+      "topology": "cloister_quad",
+      "tier": "large",
+      "w": 12,
+      "h": 10,
+      "door": {
+        "dx": 5,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "번교 검술 도장",
+        "en": "SAMURAI DOJO",
+        "ja": "藩校剣術道場",
+        "zh": "藩校剑术道场"
+      },
+      "passableCells": [
+        [
+          4,
+          5
+        ],
+        [
+          5,
+          5
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ]
+      ],
+      "tags": [
+        "sengoku",
+        "edo",
+        "dojo",
+        "samurai",
+        "cloister"
+      ],
+      "description": "북측 사범 연무 본전과 좌·우 무기고·기숙 익랑, 남측 개방 히노키 마루 회랑이 중앙 연무장을 ㅁ자로 감싸는 번교 검술 도장.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "left": "se_roof_ibushi_l",
+          "mids": [
+            "se_roof_ibushi_mA"
+          ],
+          "right": "se_roof_ibushi_r"
+        },
+        {
+          "part": "se_wall_shikkui_l",
+          "x": 0,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 2,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 3,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 7,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "se_wall_shikkui_r",
+          "x": 11,
+          "y": 3
+        },
+        {
+          "part": "se_win_renji_koshi",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "se_win_renji_koshi",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "part": "se_piloti_engawa_dojo",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "macro": "gable_wing",
+          "x": 0,
+          "y": 1,
+          "valley": "se_gable_valley_4w",
+          "slope": "se_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "se_gable_front_4w"
+        },
+        {
+          "part": "se_wall_shikkui_l",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "se_win_renji_koshi",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "se_wall_ishigaki_l",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "se_win_renji_koshi",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "se_col_hinoki_3h",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "macro": "gable_wing",
+          "x": 8,
+          "y": 1,
+          "valley": "se_gable_valley_4w",
+          "slope": "se_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "se_gable_front_4w"
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "se_wall_shikkui_mA",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "se_wall_shikkui_r",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "se_win_renji_koshi",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "se_wall_namako_mB",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "se_wall_ishigaki_r",
+          "x": 11,
+          "y": 8
+        },
+        {
+          "part": "se_win_renji_koshi",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "se_col_hinoki_3h",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "se_piloti_engawa_dojo",
+          "x": 4,
+          "y": 8
+        }
+      ]
+    }
+  ]
+}

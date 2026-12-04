@@ -1,0 +1,87 @@
+{
+  "packId": "joseon-ogv2-biomes-props",
+  "title": "Joseon/Baram Hunting-Dungeon & Biome Landmarks (object-gen-v2 Carbon Medium)",
+  "summary": "6 iconic 3/4 Joseon/Baram-ui Nara hunting-dungeon entrances, boss altars, polar/underwater biome landmarks, and sacred revival tree generated via object-gen-v2 Carbon Medium 1-pass.",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+  "piecesDir": "pieces",
+  "tags": ["joseon", "baram", "dungeon", "biome", "landmarks", "object-gen-v2", "3/4"],
+  "items": [
+    {
+      "id": "js-ogv2-biome-haunted-house",
+      "name": "조선 흉가 폐가",
+      "description": "Decrepit haunted Joseon giwa house with sagging/broken roof tiles, torn hanji lattice doors, pale cobwebs, crooked wooden porch & mossy stone base.",
+      "w": 5,
+      "h": 5,
+      "block": [
+        [0, 1], [1, 1], [2, 1], [3, 1], [4, 1],
+        [0, 2], [1, 2], [2, 2], [3, 2], [4, 2],
+        [0, 3], [1, 3], [2, 3], [3, 3], [4, 3],
+        [0, 4], [1, 4], [2, 4], [3, 4], [4, 4]
+      ],
+      "tags": ["조선", "바람의나라", "흉가", "폐가", "기와집", "사냥터"]
+    },
+    {
+      "id": "js-ogv2-biome-bone-altar",
+      "name": "해골굴·유령굴 보스 제단",
+      "description": "Dark stone dungeon boss altar inlaid with pale bone/skull carvings, twin eerie cyan dokkaebi-fire braziers, tattered yellow talisman banners.",
+      "w": 4,
+      "h": 4,
+      "block": [
+        [0, 1], [1, 1], [2, 1], [3, 1],
+        [0, 2], [1, 2], [2, 2], [3, 2],
+        [0, 3], [1, 3], [2, 3], [3, 3]
+      ],
+      "tags": ["조선", "해골굴", "유령굴", "제단", "도깨비불", "부적", "보스"]
+    },
+    {
+      "id": "js-ogv2-biome-ice-igloo",
+      "name": "극지방 얼음 움막·설원 초소",
+      "description": "Polar Joseon-frontier snow-and-ice block dome lodge with timber framed wooden doorway, fur-trimmed banner & hanging frost lantern.",
+      "w": 5,
+      "h": 4,
+      "block": [
+        [0, 1], [1, 1], [2, 1], [3, 1], [4, 1],
+        [0, 2], [1, 2], [2, 2], [3, 2], [4, 2],
+        [0, 3], [1, 3], [2, 3], [3, 3], [4, 3]
+      ],
+      "tags": ["조선", "극지방", "설원", "얼음움막", "북방", "초소"]
+    },
+    {
+      "id": "js-ogv2-biome-dragon-gate",
+      "name": "용궁 산호 패루·해저 문",
+      "description": "Underwater Dragon Palace ceremonial archway with teal-jade curved eaves, vivid coral-red pillars, glowing pearl orb centerpiece & stepped sea-stone base.",
+      "w": 5,
+      "h": 5,
+      "block": [
+        [0, 4], [1, 3], [1, 4], [3, 3], [3, 4], [4, 4]
+      ],
+      "tags": ["조선", "용궁", "패루", "산호", "야광주", "해저", "문"]
+    },
+    {
+      "id": "js-ogv2-biome-dungeon-stairs",
+      "name": "사냥굴 1~10굴 계단 입구",
+      "description": "Recessed carved stone archway with descending underground stone steps leading into shadow, flanked by iron wall torches.",
+      "w": 3,
+      "h": 3,
+      "block": [
+        [0, 1], [1, 1], [2, 1],
+        [0, 2], [2, 2]
+      ],
+      "tags": ["조선", "사냥굴", "던전", "계단", "입구", "횃불"]
+    },
+    {
+      "id": "js-ogv2-biome-seonang-tree",
+      "name": "대형 성황당 부활 신목",
+      "description": "Massive gnarled ancient sacred tree wrapped with vibrant Korean obangsaek (5-color) cloth ribbons, stone cairn (doltap) altar at roots.",
+      "w": 4,
+      "h": 5,
+      "block": [
+        [1, 3], [2, 3],
+        [0, 4], [1, 4], [2, 4], [3, 4]
+      ],
+      "tags": ["조선", "성황당", "서낭당", "신목", "돌탑", "오방색", "부활"]
+    }
+  ]
+}

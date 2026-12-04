@@ -4,6 +4,7 @@
 // 도착지는 이미 있는 화면(탭 + 시스템 구획 + 카드)을 가리킬 뿐이고, 새 화면을 만들지 않는다.
 import type { DatabaseTab } from "@/editor/panels/database";
 import type { SystemSectionSlug } from "@/editor/panels/databaseSystemView";
+import type { BattleMethod } from "@/project/battleMethod";
 import type { InterviewGenre } from "@/project/gameInterview";
 
 export type DatabaseSearchDestination = {
@@ -44,6 +45,7 @@ export const DATABASE_SEARCH_DESTINATIONS: readonly DatabaseSearchDestination[] 
   { id: "characters-affinity", tab: "characters", section: "호감도 · 선물 기록", keywords: ["호감", "호감도", "선물", "관계도"] },
   { id: "opening-scenes", tab: "opening", section: "오프닝 장면", keywords: ["장면 시퀀스", "장면 순서", "장면 추가", "새 게임 시작"] },
   { id: "game-over-screen", tab: "gameOver", section: "게임 오버 화면", keywords: ["패배", "패배 후 처리", "암전"] },
+  { id: "battle-field-command", tab: "battleScreen", section: "현장 전술 규칙", scrollTestId: "db-field-command-card", keywords: ["현장 커맨드", "합체기", "반경 이동", "지형 엄폐", "수면 감전"] },
   // 시작 위치는 자료집에서 고치는 값이 아니다(맵 속성). 개요가 지금 값을 보여 주므로 거기로 데려간다.
   { id: "overview-start", tab: "overview", section: "시작 지점 확인", keywords: ["시작 위치", "시작 지점", "시작 맵", "시작점"] },
 ];
@@ -183,4 +185,16 @@ export const GENRE_FOLD_PROFILE: Readonly<Record<InterviewGenre, readonly Databa
 export function genreFoldedTabs(genre: InterviewGenre | undefined): readonly DatabaseTab[] {
   if (!genre || !Object.prototype.hasOwnProperty.call(GENRE_FOLD_PROFILE, genre)) return [];
   return GENRE_FOLD_PROFILE[genre];
+}
+
+/**
+ * 주 전투 방식별 초기 접기 탭.
+ * 현장 커맨드 전투에서는 포획·성장 종족과 측면 전용 20칸 도트 연출이 쓰이지 않으므로
+ * 초기 레일에서 접어 두고 필요할 때만 「숨긴 탭」으로 열 수 있게 한다.
+ * 기본값(측면 파티)에서는 숨김 0이다.
+ */
+export function combatModeFoldedTabs(method: BattleMethod): readonly DatabaseTab[] {
+  if (method === "fieldCommand" || method === "action") return ["monsterSpecies", "retroChoreographies"];
+  if (method === "monster") return ["retroChoreographies"];
+  return [];
 }

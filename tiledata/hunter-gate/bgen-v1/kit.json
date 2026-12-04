@@ -1,0 +1,1500 @@
+{
+  "kitId": "hunter-gate-bgen-v1",
+  "title": "헌터·차원게이트(hunter_gate) 조립형 중·대형(L·XL) 건축 키트 v1",
+  "summary": "각성자협회·S급 방벽기지·마정석 연구동·레이드 길드·아티팩트 거래소·헌터 아카데미 6종 조립 키트",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/building-gen/palettes/hunter-gate.json",
+  "partsDir": "parts",
+  "assembledDir": "assembled",
+  "tags": [
+    "hunter-gate",
+    "modern-fantasy",
+    "buildings",
+    "modular",
+    "3/4",
+    "building-gen"
+  ],
+  "parts": [
+    {
+      "id": "hg_deck_nw",
+      "name": "헌터 평옥상 북서 모서리",
+      "file": "hg_deck_nw.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "hg_deck_n",
+      "name": "헌터 평옥상 북측 난간",
+      "file": "hg_deck_n.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "hg_deck_ne",
+      "name": "헌터 평옥상 북동 모서리",
+      "file": "hg_deck_ne.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "hg_deck_w",
+      "name": "헌터 평옥상 서측 난간",
+      "file": "hg_deck_w.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "hg_deck_c",
+      "name": "헌터 평옥상 우레탄 슬래브 중앙",
+      "file": "hg_deck_c.png",
+      "role": "deck_fill",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "hg_deck_e",
+      "name": "헌터 평옥상 동측 난간",
+      "file": "hg_deck_e.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "hg_deck_sw",
+      "name": "헌터 평옥상 남서 모서리",
+      "file": "hg_deck_sw.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "hg_deck_s",
+      "name": "헌터 평옥상 남측 코니스 난간",
+      "file": "hg_deck_s.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "hg_deck_se",
+      "name": "헌터 평옥상 남동 모서리",
+      "file": "hg_deck_se.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "hg_wall_up_l",
+      "name": "헌터 상층 플래티넘 외벽 좌측",
+      "file": "hg_wall_up_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "hg_wall_up_mA",
+      "name": "헌터 상층 마나글래스 커튼월 중앙 A",
+      "file": "hg_wall_up_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "hg_wall_up_mB",
+      "name": "헌터 상층 마나안정기 커튼월 중앙 B",
+      "file": "hg_wall_up_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "hg_wall_up_r",
+      "name": "헌터 상층 플래티넘 외벽 우측",
+      "file": "hg_wall_up_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "hg_wall_1f_l",
+      "name": "헌터 1층 강화석재 기단벽 좌측",
+      "file": "hg_wall_1f_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "hg_wall_1f_mA",
+      "name": "헌터 1층 강화석재 기단벽 중앙 A",
+      "file": "hg_wall_1f_mA.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "hg_wall_1f_mB",
+      "name": "헌터 1층 마나배기 기단벽 중앙 B",
+      "file": "hg_wall_1f_mB.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "hg_wall_1f_r",
+      "name": "헌터 1층 강화석재 기단벽 우측",
+      "file": "hg_wall_1f_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "hg_win_atrium_2w",
+      "name": "헌터 청록 마나석 아트리움 통창",
+      "file": "hg_win_atrium_2w.png",
+      "role": "window",
+      "w": 2,
+      "h": 2
+    },
+    {
+      "id": "hg_sign_led_3w",
+      "name": "헌터 전광 픽토그램 현판 3w",
+      "file": "hg_sign_led_3w.png",
+      "role": "prop_addon",
+      "w": 3,
+      "h": 1
+    },
+    {
+      "id": "hg_portal_assoc_5w",
+      "name": "각성자협회 보안 포티코 대문",
+      "file": "hg_portal_assoc_5w.png",
+      "role": "grand_portal",
+      "w": 5,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "hg_portal_auction_4w",
+      "name": "아티팩트 거래소 아트리움 대문",
+      "file": "hg_portal_auction_4w.png",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "hg_portal_bunker_5w",
+      "name": "S급 차원게이트 방폭 격벽문",
+      "file": "hg_portal_bunker_5w.png",
+      "role": "grand_portal",
+      "w": 5,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "hg_canopy_guild_5w",
+      "name": "레이드 길드 전술차량 캐노피",
+      "file": "hg_canopy_guild_5w.png",
+      "role": "canopy_portal",
+      "w": 5,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "hg_col_steel_3h",
+      "name": "헌터 강철 H빔 통기둥 3h",
+      "file": "hg_col_steel_3h.png",
+      "role": "porch_column",
+      "w": 1,
+      "h": 3,
+      "minShaftPx": 40
+    },
+    {
+      "id": "hg_arcade_auction_4w",
+      "name": "헌터 1층 네온 아티팩트 쇼윈도 회랑",
+      "file": "hg_arcade_auction_4w.png",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "hg_skybridge_mana_4w",
+      "name": "2층 고압 마나파이프 스카이브리지",
+      "file": "hg_skybridge_mana_4w.png",
+      "role": "skybridge",
+      "w": 4,
+      "h": 3,
+      "grounded": true
+    },
+    {
+      "id": "hg_stair_acropolis_5w",
+      "name": "강화 콘크리트 옹벽 중앙 대계단",
+      "file": "hg_stair_acropolis_5w.png",
+      "role": "terrace_stair",
+      "w": 5,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "hg_wall_bastion_2w",
+      "name": "강화 콘크리트 경사 옹벽",
+      "file": "hg_wall_bastion_2w.png",
+      "role": "wall_fence",
+      "w": 2,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "hg_crown_helipad_3w",
+      "name": "평옥상 전술 헬리패드",
+      "file": "hg_crown_helipad_3w.png",
+      "role": "prop_addon",
+      "w": 3,
+      "h": 3
+    },
+    {
+      "id": "hg_crown_manacore_5w",
+      "name": "자색 S급 마나 봉인 코어 돔",
+      "file": "hg_crown_manacore_5w.png",
+      "role": "crown",
+      "w": 5,
+      "h": 3,
+      "projection": "radial_34"
+    }
+  ],
+  "compounds": [
+    {
+      "id": "hg-bgen-awakener-association-hq",
+      "name": "각성자협회 중앙본부 타워",
+      "topology": "cruciform_portico",
+      "tier": "xlarge",
+      "w": 15,
+      "h": 11,
+      "door": {
+        "dx": 6,
+        "dy": 10,
+        "w": 3,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 6,
+        "dy": 7,
+        "w": 3,
+        "h": 1
+      },
+      "labels": {
+        "ko": "각성자협회",
+        "en": "HUNTER HQ",
+        "ja": "覚醒者協会",
+        "zh": "觉醒者协会"
+      },
+      "description": "청록 마나석 글래스 아트리움과 평옥상 전술 헬리패드, 남향 돌출 보안 포티코를 갖춘 각성자협회 중앙본부 타워.",
+      "tags": [
+        "hunter",
+        "association",
+        "hq",
+        "helipad",
+        "mana-glass"
+      ],
+      "passableCells": [
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          10
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 3,
+          "w": 15,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 15,
+          "left": "hg_wall_up_l",
+          "mids": [
+            "hg_wall_up_mA",
+            "hg_wall_up_mB"
+          ],
+          "right": "hg_wall_up_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 15,
+          "left": "hg_wall_1f_l",
+          "mids": [
+            "hg_wall_1f_mA",
+            "hg_wall_1f_mB"
+          ],
+          "right": "hg_wall_1f_r"
+        },
+        {
+          "part": "hg_win_atrium_2w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "hg_win_atrium_2w",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 0,
+          "w": 9,
+          "h": 4,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "part": "hg_crown_helipad_3w",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 9,
+          "left": "hg_wall_up_l",
+          "mids": [
+            "hg_wall_up_mA",
+            "hg_wall_up_mB"
+          ],
+          "right": "hg_wall_up_r"
+        },
+        {
+          "part": "hg_win_atrium_2w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "hg_win_atrium_2w",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 5,
+          "w": 5,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 7,
+          "w": 5,
+          "left": "hg_wall_up_l",
+          "mids": [
+            "hg_wall_up_mA",
+            "hg_wall_up_mB"
+          ],
+          "right": "hg_wall_up_r"
+        },
+        {
+          "part": "hg_portal_assoc_5w",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "hg_sign_led_3w",
+          "x": 6,
+          "y": 7
+        }
+      ]
+    },
+    {
+      "id": "hg-bgen-srank-gate-bunker",
+      "name": "S급 차원게이트 봉쇄 방벽기지",
+      "topology": "terrace_acropolis",
+      "tier": "xlarge",
+      "w": 15,
+      "h": 11,
+      "door": {
+        "dx": 6,
+        "dy": 8,
+        "w": 3,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 1,
+        "dy": 6,
+        "w": 3,
+        "h": 1
+      },
+      "labels": {
+        "ko": "S급 방벽기지",
+        "en": "GATE BUNKER",
+        "ja": "S級防衛基地",
+        "zh": "S级防壁基地"
+      },
+      "description": "강화 콘크리트 경사 옹벽과 중앙 전술 계단 위에 자색 마나 봉인 코어 돔과 방폭 격벽문을 세운 S급 차원게이트 봉쇄기지.",
+      "tags": [
+        "hunter",
+        "bunker",
+        "s-rank",
+        "gate",
+        "fortress"
+      ],
+      "passableCells": [
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          10
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 1,
+          "w": 11,
+          "h": 3,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "part": "hg_crown_manacore_5w",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 11,
+          "left": "hg_wall_up_l",
+          "mids": [
+            "hg_wall_up_mA",
+            "hg_wall_up_mB"
+          ],
+          "right": "hg_wall_up_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 10,
+          "y": 5,
+          "w": 5,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 15,
+          "left": "hg_wall_1f_l",
+          "mids": [
+            "hg_wall_1f_mA",
+            "hg_wall_1f_mB"
+          ],
+          "right": "hg_wall_1f_r"
+        },
+        {
+          "part": "hg_portal_bunker_5w",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "hg_sign_led_3w",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "hg_wall_bastion_2w",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "hg_wall_bastion_2w",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "hg_stair_acropolis_5w",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "hg_wall_bastion_2w",
+          "x": 10,
+          "y": 9
+        },
+        {
+          "part": "hg_wall_bastion_2w",
+          "x": 12,
+          "y": 9
+        }
+      ]
+    },
+    {
+      "id": "hg-bgen-manacore-skybridge-labs",
+      "name": "마정석 제련·연금 연구동",
+      "topology": "skybridge_twin",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 1,
+        "dy": 9,
+        "w": 3,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 1,
+        "dy": 6,
+        "w": 3,
+        "h": 1
+      },
+      "labels": {
+        "ko": "마정석 연구동",
+        "en": "MANA LABS",
+        "ja": "魔晶石研究所",
+        "zh": "魔晶石研究所"
+      },
+      "description": "1층 장갑차 수송 통로를 관통시키고 2층 고압 청록 마나 파이프 스카이브리지로 제련동과 분석동을 연결한 연구단지.",
+      "tags": [
+        "hunter",
+        "laboratory",
+        "mana-crystal",
+        "skybridge",
+        "research"
+      ],
+      "passableCells": [
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 5,
+          "h": 3,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "left": "hg_wall_up_l",
+          "mids": [
+            "hg_wall_up_mA",
+            "hg_wall_up_mB"
+          ],
+          "right": "hg_wall_up_r"
+        },
+        {
+          "part": "hg_win_atrium_2w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "left": "hg_wall_up_l",
+          "mids": [
+            "hg_wall_up_mA",
+            "hg_wall_up_mB"
+          ],
+          "right": "hg_wall_up_r"
+        },
+        {
+          "part": "hg_portal_assoc_5w",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "hg_sign_led_3w",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 9,
+          "y": 2,
+          "w": 5,
+          "h": 3,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 5,
+          "w": 5,
+          "left": "hg_wall_up_l",
+          "mids": [
+            "hg_wall_up_mA",
+            "hg_wall_up_mB"
+          ],
+          "right": "hg_wall_up_r"
+        },
+        {
+          "part": "hg_win_atrium_2w",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 7,
+          "w": 5,
+          "left": "hg_wall_1f_l",
+          "mids": [
+            "hg_wall_1f_mA",
+            "hg_wall_1f_mB"
+          ],
+          "right": "hg_wall_1f_r"
+        },
+        {
+          "part": "hg_skybridge_mana_4w",
+          "x": 5,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "hg-bgen-raid-guild-canopy-hall",
+      "name": "대형 레이드 길드 청사",
+      "topology": "canopy_annex",
+      "tier": "large",
+      "w": 13,
+      "h": 9,
+      "door": {
+        "dx": 5,
+        "dy": 8,
+        "w": 3,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 5,
+        "w": 3,
+        "h": 1
+      },
+      "labels": {
+        "ko": "레이드 길드",
+        "en": "RAID GUILD",
+        "ja": "レイドギルド",
+        "zh": "突袭公会"
+      },
+      "description": "고층 길드 작전 본관 남쪽으로 강철 H빔 통기둥이 떠받치는 전술차량 브리핑 캐노피가 돌출된 대형 레이드 길드 청사.",
+      "tags": [
+        "hunter",
+        "guild",
+        "raid",
+        "canopy",
+        "headquarters"
+      ],
+      "passableCells": [
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          10,
+          7
+        ],
+        [
+          11,
+          7
+        ],
+        [
+          12,
+          7
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          8
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          8
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 1,
+          "w": 13,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 9,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 13,
+          "left": "hg_wall_up_l",
+          "mids": [
+            "hg_wall_up_mA",
+            "hg_wall_up_mB"
+          ],
+          "right": "hg_wall_up_r"
+        },
+        {
+          "part": "hg_win_atrium_2w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "hg_win_atrium_2w",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 13,
+          "left": "hg_wall_1f_l",
+          "mids": [
+            "hg_wall_1f_mA",
+            "hg_wall_1f_mB"
+          ],
+          "right": "hg_wall_1f_r"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 4,
+          "y": 4,
+          "w": 5,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "part": "hg_canopy_guild_5w",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "hg_col_steel_3h",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "hg_col_steel_3h",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "hg_sign_led_3w",
+          "x": 5,
+          "y": 5
+        }
+      ]
+    },
+    {
+      "id": "hg-bgen-artifact-auction-arcade",
+      "name": "헌터 아티팩트 거래소 아케이드",
+      "topology": "arcade_hall",
+      "tier": "large",
+      "w": 12,
+      "h": 9,
+      "door": {
+        "dx": 5,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "아티팩트 거래소",
+        "en": "AUCTION",
+        "ja": "遺物取引所",
+        "zh": "神器交易所"
+      },
+      "description": "1층 네온 아티팩트 쇼윈도 열주 회랑과 상층 VIP 경매장을 결합한 헌터 장비·마석 거래소.",
+      "tags": [
+        "hunter",
+        "artifact",
+        "auction",
+        "arcade",
+        "market"
+      ],
+      "passableCells": [
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          10,
+          8
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 2,
+          "y": 0,
+          "w": 8,
+          "h": 3,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 12,
+          "left": "hg_wall_up_l",
+          "mids": [
+            "hg_wall_up_mA",
+            "hg_wall_up_mB"
+          ],
+          "right": "hg_wall_up_r"
+        },
+        {
+          "part": "hg_win_atrium_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "hg_win_atrium_2w",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "hg_win_atrium_2w",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "left": "hg_wall_up_l",
+          "mids": [
+            "hg_wall_up_mA",
+            "hg_wall_up_mB"
+          ],
+          "right": "hg_wall_up_r"
+        },
+        {
+          "part": "hg_arcade_auction_4w",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "hg_arcade_auction_4w",
+          "x": 8,
+          "y": 7
+        },
+        {
+          "part": "hg_portal_auction_4w",
+          "x": 4,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "hg-bgen-hunter-training-courtyard",
+      "name": "헌터 측정·대련 아카데미",
+      "topology": "courtyard_u",
+      "tier": "large",
+      "w": 13,
+      "h": 9,
+      "door": {
+        "dx": 5,
+        "dy": 5,
+        "w": 3,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 2,
+        "w": 3,
+        "h": 1
+      },
+      "labels": {
+        "ko": "헌터 아카데미",
+        "en": "ACADEMY",
+        "ja": "ハンター学院",
+        "zh": "猎人学院"
+      },
+      "description": "ㄷ자 강화유리 훈련동이 야외 마력 측정·대련 중정을 감싸는 헌터 양성 및 등급 심사 아카데미.",
+      "tags": [
+        "hunter",
+        "academy",
+        "training",
+        "courtyard",
+        "arena"
+      ],
+      "passableCells": [
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          9,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 13,
+          "h": 2,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "h": 5,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 10,
+          "y": 0,
+          "w": 3,
+          "h": 5,
+          "nw": "hg_deck_nw",
+          "n": "hg_deck_n",
+          "ne": "hg_deck_ne",
+          "w_edge": "hg_deck_w",
+          "center": "hg_deck_c",
+          "e_edge": "hg_deck_e",
+          "sw": "hg_deck_sw",
+          "s": "hg_deck_s",
+          "se": "hg_deck_se"
+        },
+        {
+          "part": "hg_deck_n",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "hg_deck_n",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "part": "hg_deck_c",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "hg_deck_c",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 2,
+          "w": 7,
+          "left": "hg_wall_up_mA",
+          "mids": [
+            "hg_wall_up_mA",
+            "hg_wall_up_mB"
+          ],
+          "right": "hg_wall_up_mA"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 7,
+          "left": "hg_wall_1f_mA",
+          "mids": [
+            "hg_wall_1f_mA",
+            "hg_wall_1f_mB"
+          ],
+          "right": "hg_wall_1f_mA"
+        },
+        {
+          "part": "hg_portal_assoc_5w",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "part": "hg_sign_led_3w",
+          "x": 5,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "left": "hg_wall_up_l",
+          "mids": [
+            "hg_wall_up_mA",
+            "hg_wall_up_mB"
+          ],
+          "right": "hg_wall_up_r"
+        },
+        {
+          "part": "hg_win_atrium_2w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "left": "hg_wall_1f_l",
+          "mids": [
+            "hg_wall_1f_mA",
+            "hg_wall_1f_mB"
+          ],
+          "right": "hg_wall_1f_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 3,
+          "left": "hg_wall_up_l",
+          "mids": [
+            "hg_wall_up_mA",
+            "hg_wall_up_mB"
+          ],
+          "right": "hg_wall_up_r"
+        },
+        {
+          "part": "hg_win_atrium_2w",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 3,
+          "left": "hg_wall_1f_l",
+          "mids": [
+            "hg_wall_1f_mA",
+            "hg_wall_1f_mB"
+          ],
+          "right": "hg_wall_1f_r"
+        }
+      ]
+    }
+  ]
+}

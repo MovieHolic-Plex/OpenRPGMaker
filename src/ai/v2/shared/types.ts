@@ -101,6 +101,8 @@ export interface PlaceSpec {
   readonly dungeonLayout?: import("@/editor/dungeonKit/bboxFloor").BboxDungeonLayout;
   /** (코드 지형 마을, 칸 배치 bbox) 조수가 칸 단위로 쓴 마을 배치 — 형식 src/editor/tools/bboxVillage.ts BBOX_VILLAGE_FORMAT. */
   readonly villageLayout?: import("@/editor/tools/bboxVillage").BboxVillageLayout;
+  /** (평면 칩셋 마을, 얇은 캔버스 배치 — 2026-12-01 조선 탈빌더) 모델이 좌표·곡선 길·강·건물·소품을 직접 쓴 배치 — 형식 src/editor/tools/villageCanvas.ts VILLAGE_CANVAS_FORMAT. */
+  readonly villageCanvas?: import("@/editor/tools/villageCanvas").VillageCanvasLayout;
 }
 
 /** 고치기 패치 — edit_place 의 인자. 명세의 그 부분만 바꾼 뒤 같은 빌더로 다시 짓는다. */
@@ -194,8 +196,10 @@ export interface PersonSpec {
   readonly where?: string;
   readonly at?: { readonly x: number; readonly y: number };
   readonly mapId?: string;
-  /** 외형 낱말(경비병·노인·소녀…). 빌더가 캐릭터 목록에서 고른다. */
+  /** 외형 낱말(경비병·노인·소녀…). chip 을 주지 않을 때 빌더가 캐릭터 목록에서 고른다. */
   readonly looks?: string;
+  /** [Available NPC chips] 목록에서 직접 고른 칩 id(예: "actor2#6", "fp1#2", "people2#7" 또는 업로드 textureKey#index). */
+  readonly chip?: string;
   /** 대사: 처음 말 걸 때 / 두 번째부터(선택). 줄 여럿이면 배열. */
   readonly firstTalk?: readonly string[];
   readonly laterTalk?: readonly string[];

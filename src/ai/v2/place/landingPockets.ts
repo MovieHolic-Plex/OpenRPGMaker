@@ -34,6 +34,14 @@ function transfersInto(project: Project, mapId: string): { from: string; cmd: Ob
 
 const count = (a: Uint8Array) => { let n = 0; for (const v of a) n += v; return n; };
 
+function hasTransferToAny(node: unknown, mapIds: ReadonlySet<string>): boolean {
+  if (Array.isArray(node)) return node.some((n) => hasTransferToAny(n, mapIds));
+  if (!node || typeof node !== "object") return false;
+  const r = node as Obj;
+  if (r.kind === "transfer" && typeof r.mapId === "string" && mapIds.has(r.mapId)) return true;
+  return Object.values(r).some((v) => v && typeof v === "object" && hasTransferToAny(v, mapIds));
+}
+
 /** 이 맵의 착지 주머니를 옮긴다. project 를 그 자리에서 고친다(부르는 쪽이 사본을 넘긴다). 한 일 글. */
 function fixLandingPockets(project: Project, mapId: string): string[] {
   const map = project.maps[mapId] as GameMap | undefined;
@@ -57,7 +65,7 @@ function fixLandingPockets(project: Project, mapId: string): string[] {
     if (!cmds.length) continue;
     // 돌아가는 문: 이 맵에서 출발 맵으로 옮기는 이벤트(그 칸 곁의 덩어리 칸이 새 착지 후보 1순위).
     const fromMaps = new Set(cmds.map((t) => t.from));
-    const gates = (map.events ?? []).filter((e) => JSON.stringify(e.pages ?? []).match(/"kind":"transfer","mapId":"([^"]+)"/g)?.some((s) => [...fromMaps].some((f) => s.includes(`"${f}"`))));
+    const gates = (map.events ?? []).filter((e) => hasTransferToAny(e.pages ?? [], fromMaps));
     const ok = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < map.height && !!main.r[y * w + x] && !eventAt.has(y * w + x) && isPassable(project, map, x, y);
     const dist = (c: Cell) => Math.abs(c.x - a.x) + Math.abs(c.y - a.y);
     let spot: (Cell & { face?: string }) | undefined;

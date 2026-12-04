@@ -57,12 +57,18 @@ export function chainFightStepsIn(project: Project): string[] {
     const built = prev.step.built?.eventId === prevEv.id ? prev.step.built : undefined;
     const gave = eventSetter(project, prevEv);
     const won = victoryGatedSwitches(project);
-    const sw = built?.switchId ?? [...gave.switches].find((id) => won.has(id)) ?? [...gave.switches].find((id) => !/_taken_\d+$/u.test(id)) ?? [...gave.switches][0];
+    const isTakenSwitch = (id: string): boolean => {
+      const idx = id.lastIndexOf("_taken_");
+      if (idx < 0) return false;
+      const tail = id.slice(idx + "_taken_".length);
+      return tail.length > 0 && [...tail].every((c) => c >= "0" && c <= "9");
+    };
+    const sw = built?.switchId ?? [...gave.switches].find((id) => won.has(id)) ?? [...gave.switches].find((id) => !isTakenSwitch(id)) ?? [...gave.switches][0];
     const item = built?.itemId ?? (sw ? undefined : [...gave.items][0]);
     let cond: Obj | undefined = built?.itemId && !built.switchId ? { kind: "item", itemId: built.itemId, present: true } : sw ? { kind: "switch", switchId: sw, value: true } : item ? { kind: "item", itemId: item, present: true } : undefined;
     if (!cond) {
       // 상점·이동처럼 대화가 아닌 앞 단계는 「마침」 을 켤 자리가 없다 — 잇지 않는다.
-      if (pagesOf(prevEv).some((pg) => { let hit = false; walk(pg.commands, (c) => { if (/^(battleProcessing|transfer|shop)$/u.test(String(c.kind ?? ""))) hit = true; }); return hit; })) continue;
+      if (pagesOf(prevEv).some((pg) => { let hit = false; walk(pg.commands, (c) => { const k = String(c.kind ?? ""); if (k === "battleProcessing" || k === "transfer" || k === "shop") hit = true; }); return hit; })) continue;
       cond = markStepDone(project, prev.map!, prevEv, prev.step).cond;
     }
     // 제가 켜는 것을 제 조건으로 걸면 영영 못 싸운다.

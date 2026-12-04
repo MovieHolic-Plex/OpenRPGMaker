@@ -6,6 +6,8 @@ import { findGiantBossCharsetAsset, isGiantBossCharsetTextureKey } from "@/asset
 import { findGiantAirshipCharsetAsset, isGiantAirshipCharsetTextureKey } from "@/assets/giantAirshipCharsets";
 import { EASYRPG_PICTURE_ASSETS } from "@/assets/easyrpgRtp";
 import { resolveCc0IconAssetUrl } from "@/assets/cc0IconAssets";
+import { beodeulPlaceableObjectForTexture } from "@/assets/beodeulPlaceableObjects";
+import { FARMING_CROP_SPRITE_ASSETS } from "@/assets/farmingSprites";
 import { isGeneratedMonsterSprite } from "@/assets/generatedMonsterSprites";
 import type { Project } from "@/project/types";
 import type { Dir } from "@/player/input";
@@ -19,6 +21,15 @@ import {
   interactivePropFrameName,
   interactivePropFromSpriteId,
 } from "@/project/interactiveProps";
+import {
+  transitVehicleFrameForDirection,
+  transitVehicleFromSpriteId,
+} from "@/project/transitVehicleSprites";
+import {
+  resolveTilesetKitSprite,
+  resolveTilesetTileSprite,
+} from "@/project/tilesetEventSprites";
+import { tilesetEventTextureKey } from "@/assets/tilesetKitTextures";
 import type { EventPageGraphic } from "@/project/types";
 
 export type EventSpriteTexture = {
@@ -34,8 +45,12 @@ export type EventSpriteTexture = {
   readonly derived?: boolean;
   /** Derived sheet cut at this many times more detail than the usual chip — the authored scale is divided by it so the on-map size stays the same. */
   readonly gain?: number;
-  /** 16px 격자 기반 멀티프레임 상호작용 오브젝트 스트립(`iprop:<id>`). `tileSize / 16` 배율로 그린다. */
+  /** 격자 기반 정식 이벤트 그래픽(`iprop:` · `tveh:` · `tile:` · `kit:`). `tileSize / (tileUnitPx ?? 16)` 배율로 그린다. */
   readonly propTileScale?: boolean;
+  /** `propTileScale` 의 기준 한 칸 픽셀 크기(생략 = 16). 32px 타일셋에서 뽑은 타일/프리팹은 32. */
+  readonly tileUnitPx?: number;
+  /** 4방향 차량 이벤트 그래픽(`tveh:<id>`). 방향 변경 시 `up/down/left/right` 프레임으로 전환한다. */
+  readonly transitVehicle?: boolean;
   /** 16px 격자 3×3(48×48px) 1:1 거대 보스 걷기 시트. `tileSize / 16` 배율로 그린다. */
   readonly giantTileScale?: boolean;
 };
@@ -85,6 +100,65 @@ export function resolveEventSpriteTexture(
       texture: spriteId,
       frame: interactivePropFrameName(frameIndex),
       origin: { x: interactiveProp.anchorX, y: interactiveProp.anchorY },
+      propTileScale: true,
+    };
+  }
+
+  // 4방향 차량 이벤트 그래픽(`tveh:<id>`).
+  const vehicle = transitVehicleFromSpriteId(spriteId);
+  if (vehicle) {
+    return {
+      texture: spriteId,
+      frame: transitVehicleFrameForDirection(vehicle).name,
+      origin: { x: 0.5, y: 1 },
+      propTileScale: true,
+      transitVehicle: true,
+    };
+  }
+
+  // 타일셋 1×1 타일 이벤트 그래픽(`tile:<tilesetId>:<tileIndex>`).
+  const tileSprite = resolveTilesetTileSprite(project, spriteId);
+  if (tileSprite) {
+    return {
+      texture: tilesetEventTextureKey(tileSprite.tileset),
+      frame: tileSprite.frameName,
+      origin: { x: 0.5, y: 1 },
+      propTileScale: true,
+      tileUnitPx: tileSprite.tileSize,
+    };
+  }
+
+  // 타일셋 멀티타일 프리팹 이벤트 그래픽(`kit:<tilesetId>:<kitId>`).
+  const kitSprite = resolveTilesetKitSprite(project, spriteId);
+  if (kitSprite) {
+    return {
+      texture: kitSprite.spriteId,
+      frame: "__BASE",
+      origin: { x: 0.5, y: 1 },
+      propTileScale: true,
+      tileUnitPx: kitSprite.tileSize,
+    };
+  }
+
+  // 버들항 기본 기물(`tex_beodeul_object_<id>`, 1,797종) 정식 이벤트 그래픽.
+  if (beodeulPlaceableObjectForTexture(spriteId)) {
+    return {
+      texture: spriteId,
+      frame: "__BASE",
+      origin: { x: 0.5, y: 1 },
+      propTileScale: true,
+    };
+  }
+
+  // 농사 작물 성장 스프라이트(`farming-crop-*`, 16×16 단계별 프레임).
+  const crop = FARMING_CROP_SPRITE_ASSETS.find((asset) => asset.id === spriteId);
+  if (crop) {
+    const rawIndex = typeof pattern === "number" ? Math.trunc(pattern) : Number(pattern);
+    const frameIndex = Number.isFinite(rawIndex) ? Math.max(0, Math.min(crop.frameCount - 1, rawIndex)) : 0;
+    return {
+      texture: spriteId,
+      frame: frameIndex,
+      origin: { x: 0.5, y: 1 },
       propTileScale: true,
     };
   }
@@ -149,7 +223,7 @@ export function eventSpriteScale(
     return characterRenderScale(texture?.derived ? CHARSET_FRAME_WIDTH : sprite.width, tileSize, { scale: authoredScale, scaleMode }, referenceTileSize) * mapCharacterFactor / (texture?.gain ?? 1);
   }
   const scale = normalizeCharacterScale(authoredScale);
-  if (texture?.propTileScale) return scale * (tileSize / 16);
+  if (texture?.propTileScale) return scale * (tileSize / (texture.tileUnitPx ?? 16));
   if (!texture?.fitSize) return scale;
   const size = Math.max(sprite.width ?? 0, sprite.height ?? 0);
   return Number.isFinite(size) && size > 0 ? scale * texture.fitSize / size : scale;
@@ -168,6 +242,10 @@ export function eventSpriteFrameForDirection(
   direction: Dir | undefined
 ): string | number | undefined {
   if (!texture) return undefined;
+  if (texture.transitVehicle) {
+    const vehicle = transitVehicleFromSpriteId(texture.texture);
+    return vehicle ? transitVehicleFrameForDirection(vehicle, direction).name : texture.frame;
+  }
   if (!direction) return texture.frame;
   if (typeof texture.frame !== "number") return texture.frame;
   if (!texture.charset && !isCharsetLikeTextureKey(texture.texture)) return texture.frame;

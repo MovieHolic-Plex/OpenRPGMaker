@@ -40,7 +40,6 @@ import {
 } from "@/editor/structureObjectEditorModel";
 import { restampStructurePlacement } from "@/editor/structurePlacementActions";
 import { showConfirm } from "@/editor/ui/modal";
-import { currentDrawTarget } from "@/editor/workshop/mapObjectTarget";
 import { isCounterTile, setCounterTile } from "@/project/counterTiles";
 import { TILE } from "@/project/defaults/constants";
 import { store } from "@/project/store";
@@ -122,30 +121,6 @@ export interface OpenStructureObjectEditorOptions {
 export function isStructureObjectEditorOpen(): boolean {
   if (typeof document === "undefined") return false;
   return document.querySelector(`[data-testid="${OBJECT_EDITOR_TESTID}"]`) !== null;
-}
-
-/** 공방(map-objects / interior-props)을 이 기물 변형/재생성 초안으로 바로 연다. */
-export async function openWorkshopForKitVariant(
-  tilesetId: TilesetId,
-  kit: SectionStructureKitDef,
-): Promise<boolean> {
-  const tileset = store.getCurrent().tilesets[tilesetId];
-  const target = currentDrawTarget();
-  if (!target.harnessId) {
-    toast(target.reason, "info");
-    return false;
-  }
-  const baseName = (kit.name ?? kit.id).trim();
-  const tilePx = kit.tileSize ?? tileset?.tileSize ?? TILE_SIZE;
-  const description = [
-    `'${baseName}' (${kit.width}×${kit.height}칸 · ${kit.width * tilePx}×${kit.height * tilePx}px) 변형 또는 새 버전`,
-    kit.ai?.description?.trim() ? `기존 설명: ${kit.ai.description.trim()}` : "",
-  ].filter(Boolean).join("\n");
-  const { openWorkshop } = await import("@/editor/workshop/workshopWorkspace");
-  await openWorkshop(target.harnessId, {
-    newItem: { title: `${baseName} 변형`, description },
-  });
-  return true;
 }
 
 /** 기물 배치의 기준 칸에 기존 이벤트를 열거나 새 상호작용 이벤트를 생성해 연다. */
@@ -692,21 +667,6 @@ export function openStructureObjectEditor(options: OpenStructureObjectEditorOpti
                 on: { click: () => { void applyLayerToCurrentMap(); } },
               }),
             ] : []),
-            el("button", {
-              class: "soe-action-btn is-accent",
-              attrs: { type: "button" },
-              dataset: { testid: "structure-object-editor-ai-variant" },
-              children: [
-                el("span", { text: "✦ AI로 변형 / 다시 그리기" }),
-                el("span", { class: "soe-action-tag", text: "공방" }),
-              ],
-              on: {
-                click: () => {
-                  closeDialog();
-                  void openWorkshopForKitVariant(tilesetId, kit);
-                },
-              },
-            }),
             ...(mapId && placementId && eventAnchor ? [
               el("button", {
                 class: "soe-action-btn",

@@ -105,6 +105,38 @@ export function lootGrantCommands(reward: LootReward, context?: SeVariantContext
   return commands;
 }
 
+export type LootOutcomeSpec = LootReward & {
+  readonly weight: number;
+  readonly label?: string;
+};
+
+/** Assistant-facing outcomes table: {weight, itemId?, count?, gold?, label?}. Invalid rows are dropped. */
+export function parseLootOutcomes(raw: unknown): LootOutcomeSpec[] {
+  if (!Array.isArray(raw)) return [];
+  const outcomes: LootOutcomeSpec[] = [];
+  for (const row of raw) {
+    if (!row || typeof row !== "object" || Array.isArray(row)) continue;
+    const rec = row as Record<string, unknown>;
+    const weight = typeof rec.weight === "number" ? rec.weight : Number(rec.weight);
+    if (!Number.isFinite(weight) || weight < 0) continue;
+    const itemId = typeof rec.itemId === "string" && rec.itemId.trim() ? rec.itemId.trim() : undefined;
+    const countRaw = typeof rec.count === "number" ? rec.count : typeof rec.itemAmount === "number" ? rec.itemAmount : undefined;
+    const itemAmount = itemId
+      ? (typeof countRaw === "number" && Number.isFinite(countRaw) && countRaw >= 1 ? Math.min(99, Math.floor(countRaw)) : 1)
+      : undefined;
+    const goldRaw = typeof rec.gold === "number" ? rec.gold : undefined;
+    const gold = typeof goldRaw === "number" && Number.isFinite(goldRaw) && goldRaw > 0 ? Math.floor(goldRaw) : undefined;
+    const label = typeof rec.label === "string" && rec.label.trim() ? rec.label.trim() : undefined;
+    outcomes.push({
+      weight,
+      ...(label ? { label } : {}),
+      ...(itemId ? { itemId, itemAmount } : {}),
+      ...(gold ? { gold } : {}),
+    });
+  }
+  return outcomes;
+}
+
 /** 그래픽이 없는 타일 가구(서랍·나무 상자·캐비닛)를 뒤지는 소리와 짧은 사이. seed 없으면 기본 상수. */
 export function lootRummageCommands(context?: SeVariantContext): Command[] {
   return [

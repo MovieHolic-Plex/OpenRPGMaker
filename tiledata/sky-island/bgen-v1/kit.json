@@ -1,0 +1,1343 @@
+{
+  "kitId": "sky-island-bgen-v1",
+  "title": "천공 부유섬(sky_island) 조립형 중·대형(L·XL) 건축 키트 v1",
+  "summary": "백대리석·황금 코니스·청슬레이트/마력석 지붕 모듈 28종 + 5대 천공 부유섬 복합 랜드마크",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/building-gen/palettes/sky-island.json",
+  "partsDir": "parts",
+  "assembledDir": "assembled",
+  "tags": [
+    "sky-island",
+    "celestial",
+    "marble",
+    "aether",
+    "buildings",
+    "modular",
+    "3/4",
+    "building-gen"
+  ],
+  "parts": [
+    {
+      "id": "si_roof_hip_l",
+      "name": "천공 청슬레이트 3/4 우진각지붕 좌측",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 22,
+      "file": "si_roof_hip_l.png"
+    },
+    {
+      "id": "si_roof_hip_mA",
+      "name": "천공 청슬레이트 지붕 중앙 A",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "si_roof_hip_mA.png"
+    },
+    {
+      "id": "si_roof_hip_mB",
+      "name": "천공 에테르 수정 채광창 지붕 중앙 B",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "si_roof_hip_mB.png"
+    },
+    {
+      "id": "si_roof_hip_r",
+      "name": "천공 청슬레이트 3/4 우진각지붕 우측",
+      "role": "roof_right",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 22,
+      "file": "si_roof_hip_r.png"
+    },
+    {
+      "id": "si_gable_valley_4w",
+      "name": "천공 4칸 박공 골지붕 연결",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 2,
+      "file": "si_gable_valley_4w.png"
+    },
+    {
+      "id": "si_gable_slope_4w",
+      "name": "천공 4칸 박공 사선 슬레이트 사면",
+      "role": "gable_slope",
+      "w": 4,
+      "h": 1,
+      "file": "si_gable_slope_4w.png"
+    },
+    {
+      "id": "si_gable_front_4w",
+      "name": "천공 황금 천구의 페디먼트 박공 정면",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2,
+      "file": "si_gable_front_4w.png"
+    },
+    {
+      "id": "si_wall_marble1f_l",
+      "name": "천공 1층 백대리석 외벽 좌측",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "si_wall_marble1f_l.png"
+    },
+    {
+      "id": "si_wall_marble1f_mA",
+      "name": "천공 1층 백대리석 외벽 중앙 A",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "si_wall_marble1f_mA.png"
+    },
+    {
+      "id": "si_wall_marble1f_mB",
+      "name": "천공 1층 황금성화대 백대리석 중앙 B",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "si_wall_marble1f_mB.png"
+    },
+    {
+      "id": "si_wall_marble1f_r",
+      "name": "천공 1층 백대리석 외벽 우측",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "si_wall_marble1f_r.png"
+    },
+    {
+      "id": "si_wall_marble2f_l",
+      "name": "천공 2층 설화석고 외벽 좌측",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "file": "si_wall_marble2f_l.png"
+    },
+    {
+      "id": "si_wall_marble2f_mA",
+      "name": "천공 2층 설화석고 외벽 중앙 A",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "si_wall_marble2f_mA.png"
+    },
+    {
+      "id": "si_wall_marble2f_mB",
+      "name": "천공 2층 태양문양 외벽 중앙 B",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "si_wall_marble2f_mB.png"
+    },
+    {
+      "id": "si_wall_marble2f_r",
+      "name": "천공 2층 설화석고 외벽 우측",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "file": "si_wall_marble2f_r.png"
+    },
+    {
+      "id": "si_win_aether_lancet",
+      "name": "천공 에테르 스테인드글라스 아치창",
+      "role": "window",
+      "w": 1,
+      "h": 2,
+      "file": "si_win_aether_lancet.png"
+    },
+    {
+      "id": "si_portal_sanctuary_4w",
+      "name": "천공 대신전 황금 천구의 대문",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "si_portal_sanctuary_4w.png"
+    },
+    {
+      "id": "si_portal_mooring_4w",
+      "name": "천공 비공정 황동 계류 캐노피 대문",
+      "role": "canopy_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "si_portal_mooring_4w.png"
+    },
+    {
+      "id": "si_skybridge_cloud_4w",
+      "name": "천공 백석 아치 구름다리",
+      "role": "skybridge",
+      "w": 4,
+      "h": 3,
+      "file": "si_skybridge_cloud_4w.png"
+    },
+    {
+      "id": "si_piloti_colonnade_3w",
+      "name": "천공 백색 열주 아치 회랑",
+      "role": "piloti_bay",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "si_piloti_colonnade_3w.png"
+    },
+    {
+      "id": "si_porch_col_fluted_3h",
+      "name": "천공 전고 코린트 백대리석 통기둥",
+      "role": "porch_column",
+      "w": 1,
+      "h": 3,
+      "minShaftPx": 48,
+      "file": "si_porch_col_fluted_3h.png"
+    },
+    {
+      "id": "si_terrace_stair_6w",
+      "name": "천공 부유암 석축·백대리석 중앙 대계단",
+      "role": "terrace_stair",
+      "w": 6,
+      "h": 2,
+      "grounded": true,
+      "file": "si_terrace_stair_6w.png"
+    },
+    {
+      "id": "si_terrace_wall_2w",
+      "name": "천공 부유암 석축 난간·황동 계류주",
+      "role": "wall_fence",
+      "w": 2,
+      "h": 2,
+      "grounded": true,
+      "file": "si_terrace_wall_2w.png"
+    },
+    {
+      "id": "si_tower_obs_dome_4w",
+      "name": "천공 황금리브 청록 돔 천문탑 상부",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "radial_34",
+      "file": "si_tower_obs_dome_4w.png"
+    },
+    {
+      "id": "si_tower_shaft_4w",
+      "name": "천공 원통형 백대리석 천문탑 몸체",
+      "role": "tower_shaft",
+      "w": 4,
+      "h": 2,
+      "file": "si_tower_shaft_4w.png"
+    },
+    {
+      "id": "si_tower_base_4w",
+      "name": "천공 원통형 부유암 다듬돌 기단",
+      "role": "tower_base",
+      "w": 4,
+      "h": 2,
+      "projection": "radial_34",
+      "minEllipseSagPx": 7,
+      "minEllipseRatio": 0.25,
+      "grounded": true,
+      "file": "si_tower_base_4w.png"
+    },
+    {
+      "id": "si_crown_astrolabe_3w",
+      "name": "천공 황금 혼천의·에테르 수정 크라운",
+      "role": "crown",
+      "w": 3,
+      "h": 2,
+      "file": "si_crown_astrolabe_3w.png"
+    },
+    {
+      "id": "si_addon_skyspring_2w",
+      "name": "천공 하늘샘 분수·황금 바람종 성소",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 2,
+      "grounded": true,
+      "file": "si_addon_skyspring_2w.png"
+    }
+  ],
+  "compounds": [
+    {
+      "id": "si-bgen-aether-astrolabe-sanctuary",
+      "name": "천공 에테르 천구의 대신전",
+      "topology": "cruciform_portico",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 11,
+      "door": {
+        "dx": 7,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 7,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "천구의 대신전",
+        "en": "ASTROLABE SANCTUARY",
+        "ja": "天球儀大神殿",
+        "zh": "天球仪大神殿"
+      },
+      "passableCells": [
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          12,
+          8
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          14,
+          8
+        ],
+        [
+          15,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          14,
+          9
+        ],
+        [
+          15,
+          9
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          10
+        ],
+        [
+          3,
+          10
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          12,
+          10
+        ],
+        [
+          13,
+          10
+        ],
+        [
+          14,
+          10
+        ],
+        [
+          15,
+          10
+        ]
+      ],
+      "tags": [
+        "sky-island",
+        "sanctuary",
+        "temple",
+        "astrolabe",
+        "portico"
+      ],
+      "description": "순백 운해 대리석과 황금 코니스, 청색 슬레이트 지붕 위로 회전 혼천의 크라운이 솟고 돌출 코린트 열주 포티코와 대리석 계단이 맞이하는 천공 대신전",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 16,
+          "left": "si_roof_hip_l",
+          "mids": [
+            "si_roof_hip_mA",
+            "si_roof_hip_mB",
+            "si_roof_hip_mA"
+          ],
+          "right": "si_roof_hip_r"
+        },
+        {
+          "part": "si_crown_astrolabe_3w",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 16,
+          "left": "si_wall_marble2f_l",
+          "mids": [
+            "si_wall_marble2f_mA",
+            "si_wall_marble2f_mB"
+          ],
+          "right": "si_wall_marble2f_r"
+        },
+        {
+          "part": "si_win_aether_lancet",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "si_win_aether_lancet",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "si_win_aether_lancet",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "part": "si_win_aether_lancet",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "part": "si_piloti_colonnade_3w",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "si_wall_marble1f_mA",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "part": "si_wall_marble1f_mB",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "si_wall_marble1f_mA",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "si_wall_marble1f_mA",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "si_wall_marble1f_mB",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "si_wall_marble1f_mA",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "si_piloti_colonnade_3w",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "macro": "gable_wing",
+          "x": 6,
+          "y": 2,
+          "valley": "si_gable_valley_4w",
+          "slope": "si_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "si_gable_front_4w"
+        },
+        {
+          "part": "si_portal_sanctuary_4w",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "si_terrace_stair_6w",
+          "x": 5,
+          "y": 9
+        },
+        {
+          "part": "si_porch_col_fluted_3h",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "si_porch_col_fluted_3h",
+          "x": 9,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "si-bgen-cloudbridge-twin-spires",
+      "name": "구름다리 쌍둥이 비공 학술원",
+      "topology": "skybridge_twin",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 10,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 10,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "비공 학술원",
+        "en": "CLOUDBRIDGE ACADEMY",
+        "ja": "飛空学術院",
+        "zh": "飞空学术院"
+      },
+      "passableCells": [
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "tags": [
+        "sky-island",
+        "academy",
+        "skybridge",
+        "twin-spires"
+      ],
+      "description": "1층 부유석 바람길이 시원하게 관통하고 2층 백석 아치 구름다리가 동·서 쌍둥이 학술 탑을 잇는 비공 학술원",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "left": "si_roof_hip_l",
+          "mids": [
+            "si_roof_hip_mB"
+          ],
+          "right": "si_roof_hip_r"
+        },
+        {
+          "part": "si_crown_astrolabe_3w",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "left": "si_wall_marble2f_l",
+          "mids": [
+            "si_wall_marble2f_mA",
+            "si_wall_marble2f_mB",
+            "si_wall_marble2f_mA"
+          ],
+          "right": "si_wall_marble2f_r"
+        },
+        {
+          "part": "si_win_aether_lancet",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "si_win_aether_lancet",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 5,
+          "left": "si_wall_marble2f_l",
+          "mids": [
+            "si_wall_marble2f_mB",
+            "si_wall_marble2f_mA",
+            "si_wall_marble2f_mB"
+          ],
+          "right": "si_wall_marble2f_r"
+        },
+        {
+          "part": "si_win_aether_lancet",
+          "x": 2,
+          "y": 6
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 5,
+          "left": "si_wall_marble1f_l",
+          "mids": [
+            "si_wall_marble1f_mA",
+            "si_wall_marble1f_mB",
+            "si_wall_marble1f_mA"
+          ],
+          "right": "si_wall_marble1f_r"
+        },
+        {
+          "part": "si_win_aether_lancet",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "si_win_aether_lancet",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "macro": "ridge_span",
+          "x": 9,
+          "y": 1,
+          "w": 5,
+          "left": "si_roof_hip_l",
+          "mids": [
+            "si_roof_hip_mB"
+          ],
+          "right": "si_roof_hip_r"
+        },
+        {
+          "part": "si_crown_astrolabe_3w",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 4,
+          "w": 5,
+          "left": "si_wall_marble2f_l",
+          "mids": [
+            "si_wall_marble2f_mA",
+            "si_wall_marble2f_mB",
+            "si_wall_marble2f_mA"
+          ],
+          "right": "si_wall_marble2f_r"
+        },
+        {
+          "part": "si_win_aether_lancet",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "si_win_aether_lancet",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 9,
+          "y": 6,
+          "w": 5,
+          "left": "si_wall_marble2f_l",
+          "mids": [
+            "si_wall_marble2f_mB",
+            "si_wall_marble2f_mA",
+            "si_wall_marble2f_mB"
+          ],
+          "right": "si_wall_marble2f_r"
+        },
+        {
+          "part": "si_wall_marble1f_r",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "si_portal_sanctuary_4w",
+          "x": 9,
+          "y": 7
+        },
+        {
+          "part": "si_skybridge_cloud_4w",
+          "x": 5,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "si-bgen-skyship-mooring-terrace",
+      "name": "비공정 계류 부두 청사",
+      "topology": "terrace_acropolis",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 6,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 6,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "비공정 계류소",
+        "en": "SKYSHIP MOORING",
+        "ja": "飛空艇係留所",
+        "zh": "飞空艇系留所"
+      },
+      "passableCells": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          13,
+          0
+        ],
+        [
+          13,
+          1
+        ],
+        [
+          13,
+          2
+        ],
+        [
+          13,
+          3
+        ],
+        [
+          13,
+          4
+        ],
+        [
+          13,
+          5
+        ],
+        [
+          13,
+          6
+        ],
+        [
+          13,
+          7
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "tags": [
+        "sky-island",
+        "skyship",
+        "mooring",
+        "harbour",
+        "terrace"
+      ],
+      "description": "부유암 석축과 황동 계류주 테라스 위로 중앙 대계단이 오르고 비공정 탑승 캐노피 대문이 열린 계류 부두 청사",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 1,
+          "y": 1,
+          "w": 12,
+          "left": "si_roof_hip_l",
+          "mids": [
+            "si_roof_hip_mA",
+            "si_roof_hip_mB"
+          ],
+          "right": "si_roof_hip_r"
+        },
+        {
+          "part": "si_crown_astrolabe_3w",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 4,
+          "w": 12,
+          "left": "si_wall_marble2f_l",
+          "mids": [
+            "si_wall_marble2f_mA",
+            "si_wall_marble2f_mB"
+          ],
+          "right": "si_wall_marble2f_r"
+        },
+        {
+          "part": "si_win_aether_lancet",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "si_win_aether_lancet",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "si_win_aether_lancet",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "si_win_aether_lancet",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 1,
+          "y": 6,
+          "w": 12,
+          "left": "si_wall_marble1f_l",
+          "mids": [
+            "si_wall_marble1f_mA",
+            "si_wall_marble1f_mB"
+          ],
+          "right": "si_wall_marble1f_r"
+        },
+        {
+          "part": "si_portal_mooring_4w",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "si_terrace_wall_2w",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "si_terrace_wall_2w",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "si_terrace_stair_6w",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "si_terrace_wall_2w",
+          "x": 10,
+          "y": 8
+        },
+        {
+          "part": "si_terrace_wall_2w",
+          "x": 12,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "si-bgen-windchime-cloister-abbey",
+      "name": "바람종 수도원 회랑 성소",
+      "topology": "cloister_quad",
+      "tier": "large",
+      "w": 12,
+      "h": 10,
+      "door": {
+        "dx": 5,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "바람종 수도원",
+        "en": "WINDCHIME ABBEY",
+        "ja": "風鈴修道院",
+        "zh": "风铃修道院"
+      },
+      "passableCells": [
+        [
+          4,
+          5
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          11,
+          8
+        ],
+        [
+          11,
+          9
+        ]
+      ],
+      "tags": [
+        "sky-island",
+        "abbey",
+        "cloister",
+        "courtyard",
+        "shrine"
+      ],
+      "description": "ㅁ자 백색 열주 아치 회랑이 황금 바람종과 에테르 하늘샘 분수가 빛나는 중정을 감싸는 천공 수도원 성소",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "left": "si_roof_hip_l",
+          "mids": [
+            "si_roof_hip_mA",
+            "si_roof_hip_mB"
+          ],
+          "right": "si_roof_hip_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "left": "si_wall_marble1f_l",
+          "mids": [
+            "si_wall_marble1f_mA",
+            "si_wall_marble1f_mB"
+          ],
+          "right": "si_wall_marble1f_r"
+        },
+        {
+          "part": "si_win_aether_lancet",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "si_win_aether_lancet",
+          "x": 6,
+          "y": 3
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "left": "si_roof_hip_l",
+          "mids": [
+            "si_roof_hip_mA"
+          ],
+          "right": "si_roof_hip_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "left": "si_wall_marble1f_l",
+          "mids": [
+            "si_wall_marble1f_mB",
+            "si_wall_marble1f_mA"
+          ],
+          "right": "si_wall_marble1f_mA"
+        },
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 3,
+          "w": 4,
+          "left": "si_roof_hip_l",
+          "mids": [
+            "si_roof_hip_mA"
+          ],
+          "right": "si_roof_hip_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "left": "si_wall_marble1f_mA",
+          "mids": [
+            "si_wall_marble1f_mA",
+            "si_wall_marble1f_mB"
+          ],
+          "right": "si_wall_marble1f_r"
+        },
+        {
+          "part": "si_addon_skyspring_2w",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "si_piloti_colonnade_3w",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "si_piloti_colonnade_3w",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "si_portal_sanctuary_4w",
+          "x": 4,
+          "y": 7
+        }
+      ]
+    },
+    {
+      "id": "si-bgen-crystal-observatory-keep",
+      "name": "천공 마력석 천문대 탑",
+      "topology": "asymmetric_tower_l",
+      "tier": "large",
+      "w": 12,
+      "h": 10,
+      "door": {
+        "dx": 3,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "labels": {
+        "ko": "마력석 천문대",
+        "en": "CRYSTAL OBSERVATORY",
+        "ja": "魔力石天文台",
+        "zh": "魔力石天文台"
+      },
+      "passableCells": [
+        [
+          0,
+          8
+        ],
+        [
+          0,
+          9
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          2,
+          8
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ]
+      ],
+      "tags": [
+        "sky-island",
+        "observatory",
+        "tower",
+        "crystal",
+        "scholar"
+      ],
+      "description": "황금 리브와 청록 마력석으로 빚은 3/4 원통 돔 천문탑이 전진 배치되고 좌측으로 학자 관사와 대리석 계단이 이어지는 천문대 요새",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 9,
+          "left": "si_roof_hip_l",
+          "mids": [
+            "si_roof_hip_mA",
+            "si_roof_hip_mB"
+          ],
+          "right": "si_roof_hip_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 9,
+          "left": "si_wall_marble2f_l",
+          "mids": [
+            "si_wall_marble2f_mA",
+            "si_wall_marble2f_mB"
+          ],
+          "right": "si_wall_marble2f_mA"
+        },
+        {
+          "part": "si_win_aether_lancet",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "si_win_aether_lancet",
+          "x": 6,
+          "y": 4
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 9,
+          "left": "si_wall_marble1f_l",
+          "mids": [
+            "si_wall_marble1f_mA",
+            "si_wall_marble1f_mB"
+          ],
+          "right": "si_wall_marble1f_mA"
+        },
+        {
+          "macro": "gable_wing",
+          "x": 2,
+          "y": 1,
+          "valley": "si_gable_valley_4w",
+          "slope": "si_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "si_gable_front_4w"
+        },
+        {
+          "part": "si_portal_sanctuary_4w",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "si_terrace_stair_6w",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "si_tower_base_4w",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "si_tower_shaft_4w",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "si_tower_shaft_4w",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "si_tower_obs_dome_4w",
+          "x": 8,
+          "y": 0
+        }
+      ]
+    }
+  ]
+}

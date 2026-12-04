@@ -143,6 +143,24 @@ const THEMES: Readonly<Record<string, { readonly base: ThemeEntry; readonly indo
       "demon-sanctum": { ...NO_BACKDROP, wantedBackdrop: "blood cult fortress crag", foes: ["hound_hell", "wisp_blue", "bandit_mask", "centipede_fire"], bosses: ["wraith_dark", "knight_fallen", "spirit_fire"] },
     },
   },
+  farm_valley: {
+    base: { backdrop: B.plains, foes: ["boar_tusk", "wolf_grey", "bee_giant", "beetle_horn", "rat_giant"], bosses: ["bear_brown", "wolf_dire", "golem_clay"], wantedFoes: "crop pests, orchard hornets, wild boars" },
+    indoor: { wantedBackdrop: "farmhouse / barn / winery cellar interior", foes: ["rat_giant", "spider_cave", "bat_cave", "slime_green"] },
+  },
+  hunter_gate: {
+    base: { wantedBackdrop: "cordoned urban S-rank dimensional gate plaza", foes: ["hound_hell", "armor_living", "golem_crystal", "eye_floating", "wolf_dire"], bosses: ["knight_fallen", "golem_iron", "wraith_dark", "dragon_blue"], wantedFoes: "dimensional gate beasts, mana golems, raid monarchs" },
+    indoor: { wantedBackdrop: "hunter association / guild atrium interior", foes: ["armor_living", "sword_flying", "eye_floating", "wisp_blue"] },
+    kinds: {
+      "abyss-raid": { ...NO_BACKDROP, backdrop: B.cave, wantedBackdrop: "abyssal mana-crystal raid cavern" },
+    },
+  },
+  occult_zombie: {
+    base: { wantedBackdrop: "barricaded Korean quarantine street", foes: ["zombie_rot", "ghoul_grave", "ghost_pale", "hound_hell", "rat_giant"], bosses: ["wraith_dark", "totem_cursed", "knight_fallen", "ogre_club"], wantedFoes: "infected zombies, vengeful spirits, cursed jangseung" },
+    indoor: { wantedBackdrop: "abandoned Korean hospital / classroom / shaman shrine interior", foes: ["zombie_rot", "ghost_pale", "spider_cave", "wisp_blue"] },
+    kinds: {
+      "shaman-village": { ...NO_BACKDROP, backdrop: B.forest, wantedBackdrop: "mountain shaman shrine village under sacred dangsan tree", foes: ["ghost_pale", "wisp_blue", "totem_cursed", "zombie_rot", "snake_viper"] },
+    },
+  },
 };
 
 /**
@@ -224,7 +242,12 @@ export function applyThemeBackdrop(project: Project, mapId: string): { readonly 
   return { note: `전투 배경 ${placeName(map)} → ${pick.id}`, ...(gap ? { gap } : {}) };
 }
 
-const slugOf = (enemyId: string): string => enemyId.replace(/^enemy_/u, "");
+const slugOf = (enemyId: string): string => (enemyId.startsWith("enemy_") ? enemyId.slice(6) : enemyId);
+const isDigits = (s: string): boolean => s.length > 0 && [...s].every((c) => c >= "0" && c <= "9");
+const isWorldFoeId = (mapId: string, eventId: string): boolean => {
+  const prefix = `ev_${mapId}_wfoe`;
+  return eventId.startsWith(prefix) && isDigits(eventId.slice(prefix.length));
+};
 
 /** 그 적 하나짜리 무리(`troop_theme_<적>`) — 없으면 기본 무리 하나를 본떠 만든다. */
 function soloTroop(project: Project, enemyId: string): string | undefined {
@@ -268,9 +291,8 @@ function withOwnSkills(project: Project, troopIds: readonly string[], others: re
 function otherFoeSkills(project: Project, map: GameMap): ReadonlySet<string>[] {
   const out: ReadonlySet<string>[] = [];
   const seen = new Set<string>();
-  const worldFoe = new RegExp(`^ev_${map.id}_wfoe\\d+$`, "u");
   for (const event of map.events ?? []) {
-    if (worldFoe.test(event.id)) continue;
+    if (isWorldFoeId(map.id, event.id)) continue;
     const visit = (node: unknown): void => {
       if (Array.isArray(node)) { node.forEach(visit); return; }
       if (!node || typeof node !== "object") return;
@@ -335,7 +357,7 @@ export function themeBossTroop(project: Project, mapId: string, who: string | un
   if (!map) return { gaps: [] };
   const entry = theme?.entry ?? COMMON;
   const want = drawn(project, entry.bosses), road = drawn(project, entry.foes);
-  const words = (who ?? "").split(/[\s의]+/u).filter((w) => w.length >= 2);
+  const words = (who ?? "").split(/\s+/u).filter((w) => w.length >= 2);
   // 이름 겹침: 보스 후보는 어느 낱말이든, 길 적은 머리 명사(마지막 낱말)만 — 「모래 수호자」 가 모래 전갈이 되지 않게.
   const akin = want.ids.find((id) => words.some((w) => nameOf(project, id).includes(w))) ?? road.ids.find((id) => !!words.at(-1) && nameOf(project, id).includes(words.at(-1)!));
   // 이름이 짚은 종의 그림이 어느 묶음에든 있으면 그 종 그대로(story/currentFoes.namedFoe — 오너 «에셋을 자유롭게»). 현행 세트 대역만 보면
@@ -343,7 +365,7 @@ export function themeBossTroop(project: Project, mapId: string, who: string | un
   const worded = akin ? undefined : namedFoe(project, enemyArtFor(project, who ?? ""));
   const natural = akin ?? worded?.enemyId ?? want.ids[Math.abs(salt) % Math.max(1, want.ids.length)];
   const named = !!akin || (!!worded && !worded.wanted);
-  const kin = (id: string) => { const head = id.replace(/^enemy_/u, "").split("_")[0]; return project.database.enemies.map((e) => e.id).filter((e) => e.startsWith(`enemy_${head}_`) && hasCurrentArt(project, e)); };
+  const kin = (id: string) => { const head = slugOf(id).split("_")[0]; return project.database.enemies.map((e) => e.id).filter((e) => e.startsWith(`enemy_${head}_`) && hasCurrentArt(project, e)); };
   const pick = natural && taken?.has(natural) && !named ? [...want.ids, ...kin(natural), ...road.ids].find((id) => !taken.has(id)) ?? natural : natural;
   const troopId = pick ? fitted(project, [pick], final ? "boss" : "midBoss")[0] : undefined;
   if (troopId) useCurrentArt(project, pick);

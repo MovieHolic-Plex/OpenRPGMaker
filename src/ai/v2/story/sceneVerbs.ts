@@ -36,6 +36,8 @@ import { findMapId } from "../loop/argGuard";
 import { nameScore } from "../todo/names";
 import { findBarSpot } from "../place/barSpot";
 import { findMap } from "./blueprint";
+import { listMonsterResources } from "@/assets/monsterResourceCatalog";
+import { expandMonsterShorthand } from "@/assets/assetShorthand";
 
 type Obj = Record<string, unknown>;
 type Pt = { x: number; y: number };
@@ -81,7 +83,25 @@ function bossTroop(run: BuildRun, spec: BossEncounterSpec["boss"], warnings: str
   const project = run.ctx.project;
   if (spec.troopId && project.database.troops.some((t) => t.id === spec.troopId)) return spec.troopId;
   if (spec.troopId) warnings.push(`적 그룹 ${spec.troopId} 이 없다 — 이름으로 골랐다`);
-  const named = project.database.enemies.find((e) => nameScore(spec.name, String(e.name ?? "")) >= 3) ?? project.database.enemies.find((e) => nameScore(spec.enemy ?? spec.name, String(e.name ?? "")) > 0 && /^enemy_v2_boss_|^enemy_boss/.test(e.id));
+  // 모델이 [Available enemy/monster sprites] 의 monsterResourceId 를 boss.enemy 로 직접 넘긴 경우 그대로 쓴다.
+  if (spec.enemy) {
+    const exactMonsterId = expandMonsterShorthand(spec.enemy);
+    const exactRes = listMonsterResources(project).find((m) => m.resourceId === exactMonsterId);
+    if (exactRes) {
+      const existingByArt = project.database.enemies.find((e) => e.monsterResourceId === exactRes.resourceId);
+      if (existingByArt) return ensureFoeTroop(run, existingByArt.id, "boss", pickTroops(project, undefined).boss, spec.name);
+      const slug = exactRes.resourceId.replace(/[^a-z0-9]+/giu, "_").replace(/^_|_$/gu, "").slice(0, 24) || "custom";
+      const hash = [...exactRes.resourceId].reduce((h, ch) => Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0, 2166136261).toString(36).slice(0, 6);
+      const enemyId = `enemy_v2_boss_${slug}_${hash}`;
+      const troopId = `troop_v2_boss_${slug}_${hash}`;
+      const made = run.call("upsert_enemy", { enemy: { id: enemyId, name: spec.name, monsterResourceId: exactRes.resourceId, stats: { maxHp: 120, attack: 20, defense: 10, mind: 12, agility: 12 } }, role: "boss" });
+      if (made.ok) {
+        const tr = run.call("upsert_troop", { troop: { id: troopId, name: spec.name, enemyIds: [enemyId] } });
+        if (tr.ok) return troopId;
+      }
+    }
+  }
+  const named = project.database.enemies.find((e) => nameScore(spec.name, String(e.name ?? "")) >= 3) ?? project.database.enemies.find((e) => nameScore(spec.enemy ?? spec.name, String(e.name ?? "")) > 0 && (e.id.startsWith("enemy_v2_boss_") || e.id.startsWith("enemy_boss")));
   if (named) {
     const own = project.database.troops.find((t) => { const ids = [...(t.enemyIds ?? []), ...(t.members ?? []).map((m) => m.enemyId)]; return ids.length === 1 && ids[0] === named.id; });
     if (own) return own.id;
@@ -173,10 +193,10 @@ export function buildBossEncounter(run: BuildRun, spec: BossEncounterSpec): Cont
     matchGiantBossCharset(spec.boss.enemy, { bossContext: true })
     ?? matchGiantBossCharset(name, { bossContext: true })
     ?? matchGiantBossCharset(spec.boss.looks, { bossContext: true });
-  const matchedGiant = rawMatchedGiant && giantBossMatchesEnemy(rawMatchedGiant.characterIndex, resolvedLead)
+  const matchedGiant = rawMatchedGiant && giantBossMatchesEnemy(rawMatchedGiant.characterIndex, resolvedLead, rawMatchedGiant.asset.textureKey)
     ? rawMatchedGiant
     : undefined;
-  const existingGiant = existingGiantRaw && giantBossMatchesEnemy(existingSlot, resolvedLead)
+  const existingGiant = existingGiantRaw && giantBossMatchesEnemy(existingSlot, resolvedLead, existingGiantRaw.textureKey)
     ? existingGiantRaw
     : undefined;
   const resetOverriddenGiantBody = Boolean(existingGiantRaw && !matchedGiant && !existingGiant);
@@ -186,8 +206,8 @@ export function buildBossEncounter(run: BuildRun, spec: BossEncounterSpec): Cont
   if (matchedGiant || existingGiant) {
     const slot = matchedGiant ? matchedGiant.characterIndex : existingSlot;
     const dir = (existingPageGraphic?.direction as "down" | "left" | "right" | "up" | undefined) ?? "down";
-    giantLook = giantBossPageGraphic(slot, dir);
     const bossAsset = matchedGiant?.asset ?? existingGiant!;
+    giantLook = giantBossPageGraphic(slot, dir, bossAsset.textureKey);
     const rawLock = run.ctx.lockRegion ?? activeToolLockRegion(run.ctx.project);
     const allowedBounds = rawLock && rawLock.mapId === mapId
       ? { left: rawLock.x, top: rawLock.y, right: rawLock.x + rawLock.width - 1, bottom: rawLock.y + rawLock.height - 1 }
@@ -265,15 +285,15 @@ export function buildBossEncounter(run: BuildRun, spec: BossEncounterSpec): Cont
 function existingBossEvent(project: Project, mapId: string, at?: Pt): GameEvent | undefined {
   const map = project.maps[mapId];
   const bossy = (ev: GameEvent): boolean => {
-    let fight = false, named = /(^|_)boss($|_)|보스/iu.test(ev.id);
+    const idLower = ev.id.toLowerCase();
+    let fight = false, named = idLower === "boss" || idLower.endsWith("_boss") || idLower.includes("_boss_");
     const visit = (node: unknown): void => {
       if (Array.isArray(node)) { node.forEach(visit); return; }
       if (!node || typeof node !== "object") return;
       const cmd = node as Obj;
       if (cmd.kind === "battleProcessing" && cmd.canEscape === false) {
         fight = true;
-        const troop = project.database.troops.find((t) => t.id === cmd.troopId);
-        if (/boss|보스|마왕|군주/iu.test(`${String(cmd.troopId ?? "")} ${troop?.name ?? ""}`)) named = true;
+        if (String(cmd.troopId ?? "").toLowerCase().includes("boss")) named = true;
       }
       for (const v of Object.values(cmd)) if (v && typeof v === "object") visit(v);
     };
@@ -341,13 +361,20 @@ function adoptExistingBoss(run: BuildRun, mapId: string, spec: BossEncounterSpec
       }
       const win = cmd.kind === "fork" && (cmd.condition as Obj | undefined)?.kind === "battleResult" && (cmd.condition as Obj).result === "victory";
       if (win && Array.isArray(cmd.then)) { cmd.then = [...structuredClone(won), ...said(cmd.then)]; sw ??= (cmd.then as Obj[]).find((c) => c.kind === "setSwitch")?.switchId as string | undefined; }
-      for (const [k, v] of Object.entries(cmd)) if (Array.isArray(v) && !(win && k === "then") && k !== "victoryBranch" && /^(then|else|commands)$|Branch$/u.test(k)) cmd[k] = dress(v);
+      for (const [k, v] of Object.entries(cmd)) if (Array.isArray(v) && !(win && k === "then") && k !== "victoryBranch" && (k === "then" || k === "else" || k === "commands" || k.endsWith("Branch"))) cmd[k] = dress(v);
       out.push(cmd);
     }
     return out;
   };
+  const hasBattle = (node: unknown): boolean => {
+    if (Array.isArray(node)) return node.some(hasBattle);
+    if (!node || typeof node !== "object") return false;
+    const obj = node as Obj;
+    if (obj.kind === "battleProcessing") return true;
+    return Object.values(obj).some((v) => v && typeof v === "object" && hasBattle(v));
+  };
   const dressedPages = (ev.pages ?? []).map((p) => {
-    if (!JSON.stringify(p.commands ?? []).includes('"battleProcessing"')) {
+    if (!hasBattle(p.commands ?? [])) {
       return { ...p, battlePage: false as const, pageDressedBoss: false, pageTroop: undefined };
     }
     currentPageTroop = undefined;
@@ -391,9 +418,9 @@ function adoptExistingBoss(run: BuildRun, mapId: string, spec: BossEncounterSpec
     })();
     if (!pageDressedBoss && !existingPageGiant) return p;
     const pLead = run.ctx.project.database.enemies.find((e) => e.id === leadEnemyId(run.ctx.project, pageTroop));
-    const pageGiant = pageDressedBoss && requestedGiant && giantBossMatchesEnemy(requestedGiant.characterIndex, pLead)
+    const pageGiant = pageDressedBoss && requestedGiant && giantBossMatchesEnemy(requestedGiant.characterIndex, pLead, requestedGiant.asset.textureKey)
       ? requestedGiant
-      : (existingPageGiant && giantBossMatchesEnemy(existingPageGiant.characterIndex, pLead) ? existingPageGiant : undefined);
+      : (existingPageGiant && giantBossMatchesEnemy(existingPageGiant.characterIndex, pLead, existingPageGiant.asset.textureKey) ? existingPageGiant : undefined);
     const pageFit = pageGiant ? fitForAsset(pageGiant.asset) : undefined;
     const stripStaleGiant = Boolean(existingPageGiant && !pageGiant);
     const baseP = { ...p };
@@ -402,7 +429,7 @@ function adoptExistingBoss(run: BuildRun, mapId: string, spec: BossEncounterSpec
       delete baseP.passRows;
     }
     const pLook = pageGiant
-      ? giantBossPageGraphic(pageGiant.characterIndex)
+      ? giantBossPageGraphic(pageGiant.characterIndex, "down", pageGiant.asset.textureKey)
       : ((pageDressedBoss && swapTo) || stripStaleGiant) ? foeGraphic(run.ctx.project, pageTroop) : undefined;
     return {
       ...baseP,
@@ -449,17 +476,18 @@ function nameFightAfter(project: Project, troopId: string | undefined, name: str
 function pickAfterSwitch(project: Project, spec: EndingSceneSpec): string | undefined {
   const switches = (project.switches ?? []) as { id: string; name?: string }[];
   if (spec.afterSwitchId) return switches.some((s) => s.id === spec.afterSwitchId) ? spec.afterSwitchId : undefined;
-  const beaten = switches.filter((s) => /_beaten$|격파|쓰러|처치|물리|무찌|clear|defeat/iu.test(`${s.id} ${s.name ?? ""}`));
+  const beaten = switches.filter((s) => s.id.endsWith("_beaten") || s.id.endsWith("_clear"));
   if (spec.after) {
-    const hit = beaten.find((s) => nameScore(spec.after!, String(s.name ?? "").replace(/\s*(격파|처치|쓰러뜨림)$/u, "")) > 0) ?? switches.find((s) => nameScore(spec.after!, String(s.name ?? "")) > 0);
+    const hit = beaten.find((s) => nameScore(spec.after!, String(s.name ?? "")) > 0) ?? switches.find((s) => nameScore(spec.after!, String(s.name ?? "")) > 0);
     if (hit) return hit.id;
-    // 격파 스위치가 가리키는 이벤트(sw_<이벤트 id>_clear|_beaten)의 이름·그 맵 이름으로 — 「마왕」 → 마왕의 동굴의 보스 처치 스위치.
     const scored = beaten.map((s) => {
-      const evId = /^sw_(.+)_(?:clear|beaten)$/u.exec(s.id)?.[1];
+      const evId = s.id.startsWith("sw_")
+        ? (s.id.endsWith("_clear") ? s.id.slice(3, -6) : s.id.endsWith("_beaten") ? s.id.slice(3, -7) : undefined)
+        : undefined;
       for (const m of Object.values(project.maps)) {
         const ev = (m.events ?? []).find((e) => e.id === evId);
         if (!ev) continue;
-        const score = Math.max(nameScore(spec.after!, String(ev.name ?? "")) * 2, nameScore(spec.after!, m.name)) + (/boss|보스/iu.test(`${ev.id} ${ev.name ?? ""}`) ? 1 : 0);
+        const score = Math.max(nameScore(spec.after!, String(ev.name ?? "")) * 2, nameScore(spec.after!, m.name)) + (ev.id.toLowerCase().includes("boss") ? 1 : 0);
         return { id: s.id, score: nameScore(spec.after!, String(ev.name ?? "")) || nameScore(spec.after!, m.name) ? score : 0 };
       }
       return { id: s.id, score: 0 };
@@ -469,11 +497,24 @@ function pickAfterSwitch(project: Project, spec: EndingSceneSpec): string | unde
   return beaten.length === 1 ? beaten[0]!.id : undefined;
 }
 
+function parseEndingLine(l: string | { readonly who?: string; readonly text: string }): { who?: string; text: string } {
+  if (typeof l !== "string") return { who: l.who, text: String(l.text ?? "") };
+  const ascii = l.indexOf(":");
+  const wide = l.indexOf("：");
+  const colon = ascii >= 0 && wide >= 0 ? Math.min(ascii, wide) : Math.max(ascii, wide);
+  if (colon >= 1 && colon <= 12) {
+    const who = l.slice(0, colon).trim();
+    const text = l.slice(colon + 1).trim();
+    if (who && text) return { who, text };
+  }
+  return { text: l };
+}
+
 export function buildEndingScene(run: BuildRun, spec: EndingSceneSpec): ContentBuildResult {
   const first = run.calls.length;
   const warnings: string[] = [];
   const title = String(spec.title ?? "").trim() || "엔딩";
-  const lines = (spec.lines ?? []).map((l) => typeof l === "string" ? (/^([^:：]{1,12})[:：]\s*(.+)$/u.exec(l) ? { who: /^([^:：]{1,12})[:：]/u.exec(l)![1]!.trim(), text: l.replace(/^[^:：]{1,12}[:：]\s*/u, "") } : { text: l }) : { who: l.who, text: String(l.text ?? "") })
+  const lines = (spec.lines ?? []).map(parseEndingLine)
     .filter((l) => l.text.trim()).slice(0, 16);
   if (!lines.length && !(spec.beats ?? []).some((b) => b.do === "say")) return result(false, run, first, "lines(엔딩 장면 대사 1줄 이상, 「이름: 대사」 또는 {who,text}) 또는 say 비트가 필요하다", warnings, []);
   const mapId = findMapId(run.ctx.project, spec.mapId) ?? (spec.mapId && run.ctx.project.maps[spec.mapId] ? spec.mapId : run.ctx.currentMapId);
@@ -515,7 +556,12 @@ export function buildEndingScene(run: BuildRun, spec: EndingSceneSpec): ContentB
       ? { ...structuredClone(pg), conditions: [...(pg.conditions ?? []), ...cond] as typeof pg.conditions, commands: [...(pg.commands ?? []), { kind: "triggerEnding", endingId }] as typeof pg.commands }
       : structuredClone(pg));
     run.ctx.project = replaceEvent(run.ctx.project, mapId, { ...host, pages } as GameEvent);
-    return result(true, run, first, `엔딩 「${title}」 [${endingId}] — ${afterSw ? `${afterSw} 켜진 뒤 ` : ""}${map.name} 에 들어오면 무대 장면(비트 ${beats.length}, ${built.summary.replace(/^컷신 '[^']*' /u, "").slice(0, 120)}) 뒤 엔딩(${host.id})${epilogue.length ? `, 에필로그 ${epilogue.length}줄` : ""}.`,
+    const summaryTail = (() => {
+      if (!built.summary.startsWith("컷신 '")) return built.summary;
+      const end = built.summary.indexOf("' ", 4);
+      return end >= 0 ? built.summary.slice(end + 2) : built.summary;
+    })();
+    return result(true, run, first, `엔딩 「${title}」 [${endingId}] — ${afterSw ? `${afterSw} 켜진 뒤 ` : ""}${map.name} 에 들어오면 무대 장면(비트 ${beats.length}, ${summaryTail.slice(0, 120)}) 뒤 엔딩(${host.id})${epilogue.length ? `, 에필로그 ${epilogue.length}줄` : ""}.`,
       warnings, [mapId], [...(built.eventIds ?? [{ mapId, eventId: host.id }])]);
   }
   if (talker) {

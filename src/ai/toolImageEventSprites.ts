@@ -6,12 +6,24 @@ import { findCharsetAsset } from "@/assets/charsetCatalog";
 import { findGiantBossCharsetAsset, giantBossFrameSource } from "@/assets/giantBossCharsets";
 import { findGiantAirshipCharsetAsset, giantAirshipFrameSource } from "@/assets/giantAirshipCharsets";
 import { CC0_ICON_ASSETS, resolveCc0IconAssetUrl } from '@/assets/cc0IconAssets';
+import { beodeulObjectImageUrl, beodeulPlaceableObjectForTexture } from "@/assets/beodeulPlaceableObjects";
+import { FARMING_CROP_SPRITE_ASSETS } from "@/assets/farmingSprites";
 import { generatedMonsterSpriteUrl } from "@/assets/generatedMonsterSprites";
 import {
   interactivePropFrameIndex,
   interactivePropFromSpriteId,
   interactivePropStripUrl,
 } from "@/project/interactiveProps";
+import {
+  transitVehicleFrameForDirection,
+  transitVehicleFromSpriteId,
+  transitVehicleImageUrl,
+} from "@/project/transitVehicleSprites";
+import {
+  resolveTilesetKitSprite,
+  resolveTilesetTileSprite,
+} from "@/project/tilesetEventSprites";
+import { tilesetImageUrl } from "@/editor/tilesetImage";
 import {
   charsetFrameSource,
   decodeCharsetFrameIndex,
@@ -36,12 +48,25 @@ import type {
   Project,
 } from "@/project/types";
 
+export type RegionKitCell = {
+  readonly sx: number;
+  readonly sy: number;
+  readonly sw: number;
+  readonly sh: number;
+  readonly dxRatio: number;
+  readonly dyRatio: number;
+  readonly dwRatio: number;
+  readonly dhRatio: number;
+};
+
 export type RegionEventSprite = {
   readonly eventId: string;
   readonly priority: EventPriority;
   readonly imageUrl: string;
   readonly preserveAlpha?: boolean;
   readonly frame: CharsetFrameSource;
+  /** 멀티타일 타일셋 프리팹(`kit:`)의 셀별 소스·목적지 비율. 있으면 단일 frame 대신 셀들을 순서대로 그린다. */
+  readonly kitCells?: readonly RegionKitCell[];
   /** true = draw the whole image (frame size is the field box, not a source rect) — generated monster field sprites. */
   readonly wholeImage?: boolean;
   /** Destination top-left in region canvas pixels (origin at authored ground anchor). */
@@ -64,8 +89,10 @@ type ClaimedPageVisual = {
   readonly imageUrl: string;
   readonly preserveAlpha?: boolean;
   readonly frame: CharsetFrameSource;
+  readonly kitCells?: readonly RegionKitCell[];
   readonly wholeImage?: boolean;
   readonly propTileScale?: boolean;
+  readonly tileUnitPx?: number;
   readonly scale: number;
   readonly footprint: CharacterFootprint;
   readonly priority: EventPriority;
@@ -105,6 +132,22 @@ export async function drawRegionEventSprites(
 ): Promise<void> {
   for (const sprite of sprites) {
     const image = sprite.preserveAlpha ? await loadUnkeyedSpriteImage(sprite.imageUrl) : await loadKeyedCharsetImage(sprite.imageUrl);
+    if (sprite.kitCells && sprite.kitCells.length > 0) {
+      for (const cell of sprite.kitCells) {
+        context.drawImage(
+          image,
+          cell.sx,
+          cell.sy,
+          cell.sw,
+          cell.sh,
+          sprite.destX + cell.dxRatio * sprite.destW,
+          sprite.destY + cell.dyRatio * sprite.destH,
+          cell.dwRatio * sprite.destW,
+          cell.dhRatio * sprite.destH,
+        );
+      }
+      continue;
+    }
     context.drawImage(
       image,
       sprite.wholeImage ? 0 : sprite.frame.x,
@@ -139,7 +182,7 @@ function resolveEventSprite(
   const visual = claimed.visuals.length === 1 ? claimed.visuals[0] : startPageVisual(project, event);
   if (!visual) return { ok: true, sprite: null };
   const worldScale = pixelsPerTile / tileSize;
-  const propScale = visual.propTileScale ? tileSize / 16 : 1;
+  const propScale = visual.propTileScale ? tileSize / (visual.tileUnitPx ?? 16) : 1;
   const destW = visual.frame.width * worldScale * visual.scale * propScale;
   const destH = visual.frame.height * worldScale * visual.scale * propScale;
   const feetX = (footprintSpriteX(event.x, visual.footprint, tileSize) - region.x * tileSize) * worldScale;
@@ -152,6 +195,7 @@ function resolveEventSprite(
       imageUrl: visual.imageUrl,
       preserveAlpha: visual.preserveAlpha,
       frame: visual.frame,
+      ...(visual.kitCells ? { kitCells: visual.kitCells } : {}),
       ...(visual.wholeImage ? { wholeImage: true } : {}),
       destX: feetX - destW * (visual.origin?.x ?? 0.5),
       destY: feetY - destH * (visual.origin?.y ?? 1),
@@ -256,7 +300,7 @@ function anchorInRegion(event: GameEvent, region: RegionBox): boolean {
     && event.y >= region.y && event.y < region.y + region.h;
 }
 
-function graphicVisual(project: Project, graphic: EventPageGraphic): { imageUrl: string; frame: CharsetFrameSource; preserveAlpha?: boolean; fitScale?: number; origin?: SpriteFrameOrigin; wholeImage?: boolean; propTileScale?: boolean } | null {
+function graphicVisual(project: Project, graphic: EventPageGraphic): { imageUrl: string; frame: CharsetFrameSource; kitCells?: readonly RegionKitCell[]; preserveAlpha?: boolean; fitScale?: number; origin?: SpriteFrameOrigin; wholeImage?: boolean; propTileScale?: boolean; tileUnitPx?: number } | null {
   const id = graphic.sprite?.id;
   if (!id) return null;
   const def = project.assets.sprites[id];
@@ -285,6 +329,92 @@ function graphicVisual(project: Project, graphic: EventPageGraphic): { imageUrl:
       frame: { x: frameIndex * prop.frameWidth, y: 0, width: prop.frameWidth, height: prop.frameHeight },
       preserveAlpha: true,
       origin: { x: prop.anchorX, y: prop.anchorY },
+      propTileScale: true,
+    };
+  }
+  const vehicle = transitVehicleFromSpriteId(id);
+  if (vehicle) {
+    const { rect } = transitVehicleFrameForDirection(vehicle, graphic.direction);
+    return {
+      imageUrl: transitVehicleImageUrl(vehicle),
+      frame: { x: rect.x, y: rect.y, width: rect.w, height: rect.h },
+      preserveAlpha: true,
+      origin: { x: 0.5, y: 1 },
+      propTileScale: true,
+    };
+  }
+  const tileSprite = resolveTilesetTileSprite(project, id);
+  if (tileSprite) {
+    return {
+      imageUrl: tilesetImageUrl(tileSprite.tileset),
+      frame: {
+        x: tileSprite.column * tileSprite.tileSize,
+        y: tileSprite.row * tileSprite.tileSize,
+        width: tileSprite.tileSize,
+        height: tileSprite.tileSize,
+      },
+      preserveAlpha: true,
+      origin: { x: 0.5, y: 1 },
+      propTileScale: true,
+      tileUnitPx: tileSprite.tileSize,
+    };
+  }
+  const kitSprite = resolveTilesetKitSprite(project, id);
+  if (kitSprite) {
+    const { tileset, kit, width, height, tileSize } = kitSprite;
+    const tileCount = Math.max(1, tileset.count || 0);
+    const cols = Math.max(1, tileset.tilesPerRow || 1);
+    const cells: RegionKitCell[] = [];
+    const pushTile = (tileIdx: number | undefined, col: number, row: number): void => {
+      if (typeof tileIdx !== "number" || !Number.isInteger(tileIdx) || tileIdx < 0 || tileIdx >= tileCount) return;
+      cells.push({
+        sx: (tileIdx % cols) * tileSize,
+        sy: Math.floor(tileIdx / cols) * tileSize,
+        sw: tileSize,
+        sh: tileSize,
+        dxRatio: col / width,
+        dyRatio: row / height,
+        dwRatio: 1 / width,
+        dhRatio: 1 / height,
+      });
+    };
+    for (let row = 0; row < height; row += 1) {
+      const rowDef = kit.rows[row];
+      if (!rowDef) continue;
+      for (let col = 0; col < width; col += 1) {
+        pushTile(rowDef.tiles[col], col, row);
+        pushTile(rowDef.upperTiles?.[col], col, row);
+      }
+    }
+    return {
+      imageUrl: tilesetImageUrl(tileset),
+      frame: { x: 0, y: 0, width: width * tileSize, height: height * tileSize },
+      kitCells: cells,
+      preserveAlpha: true,
+      origin: { x: 0.5, y: 1 },
+      propTileScale: true,
+      tileUnitPx: tileSize,
+    };
+  }
+  const beodeulObject = beodeulPlaceableObjectForTexture(id);
+  if (beodeulObject) {
+    return {
+      imageUrl: beodeulObjectImageUrl(beodeulObject),
+      frame: { x: 0, y: 0, width: beodeulObject.widthPx, height: beodeulObject.heightPx },
+      preserveAlpha: true,
+      origin: { x: 0.5, y: 1 },
+      propTileScale: true,
+    };
+  }
+  const crop = FARMING_CROP_SPRITE_ASSETS.find((asset) => asset.id === id);
+  if (crop) {
+    const rawIndex = typeof graphic.pattern === "number" ? Math.trunc(graphic.pattern) : Number(graphic.pattern);
+    const frameIndex = Number.isFinite(rawIndex) ? Math.max(0, Math.min(crop.frameCount - 1, rawIndex)) : 0;
+    return {
+      imageUrl: `/${crop.path}`,
+      frame: { x: frameIndex * crop.frameWidth, y: 0, width: crop.frameWidth, height: crop.frameHeight },
+      preserveAlpha: true,
+      origin: { x: 0.5, y: 1 },
       propTileScale: true,
     };
   }

@@ -1,0 +1,105 @@
+[
+  {
+    "id": "pr-f18-prop-amber-barter-stall",
+    "name": "원시 부족 가죽차양 호박·소라·흑요석 교역 가판대",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "barter",
+      "stall",
+      "amber",
+      "conch",
+      "obsidian",
+      "pelt"
+    ],
+    "description": "적토 기하 문양을 그린 무두가죽 경사 차양 아래 황금빛 화석 호박 덩어리, 거대 나선 소라껍데기, 타제 흑요석 단검 3자루, 접은 맹수 모피 묶음을 진열한 원시 부족 물물교환 가판대."
+  },
+  {
+    "id": "pr-f18-prop-fish-drying-rack",
+    "name": "강변 대나무·유목 A자형 태고 물고기 훈연 건조대",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "fish",
+      "drying-rack",
+      "bamboo",
+      "smoke",
+      "trap-basket"
+    ],
+    "description": "덩굴로 결속한 대나무·유목 A자형 2단 건조대에 은빛·주홍빛 태고 강물고기가 줄지어 매달려 훈연되고, 강돌 불구덩이와 원뿔형 대나무 통발 바구니가 놓인 강변 어로 소품."
+  },
+  {
+    "id": "pr-f18-prop-stone-grain-quern",
+    "name": "오목 현무암 갈돌·갈판과 적토 곡물 단지",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "quern",
+      "grinding-stone",
+      "basalt",
+      "winnowing-tray",
+      "ochre-jar"
+    ],
+    "description": "갈대 자리 위 오목하게 파인 화산 현무암 안장형 갈판과 원통형 갈돌, 빻은 가루와 야생 씨앗을 담은 엮은 키 바구니, 기하 무늬 적토 토기 단지 2점을 갖춘 원시 제분 작업대."
+  },
+  {
+    "id": "pr-f18-prop-raptor-bamboo-cage",
+    "name": "덩굴 결속 통나무·왕대나무 맹수 포획 낙하문 우리",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "cage",
+      "trap",
+      "raptor",
+      "bamboo",
+      "bait"
+    ],
+    "description": "두꺼운 통나무 기둥과 왕대나무 창살을 덩굴로 엮고, 뼈 걸쇠 레버와 연결된 낙하식 길로틴 창살문 및 내부 뼈 갈고리에 매단 생고기 미끼 넓적다리를 갖춘 원시 포획 함정 우리."
+  },
+  {
+    "id": "pr-f18-prop-skull-torch-beacon",
+    "name": "삼각대 뿔짐승 두개골·송진 화로 봉화대",
+    "type": "prop",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "beacon",
+      "torch",
+      "brazier",
+      "skull",
+      "fire"
+    ],
+    "description": "가죽 끈으로 묶은 세 발 통나무 삼각대 정면에 거대한 뿔짐승 두개골 트로피를 걸고, 상단 석재·점토 화로에서 끓는 송진 역청 불길이 타오르는 원시 부족 경계 봉화대."
+  },
+  {
+    "id": "pr-f18-prop-water-gourd-cistern",
+    "name": "거대 거북등껍질·돌 빗물 수조와 대나무 홈통·조롱박",
+    "type": "prop",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "prehistoric",
+      "prop",
+      "cistern",
+      "water",
+      "tortoise-shell",
+      "bamboo-spout",
+      "gourd"
+    ],
+    "description": "이끼 낀 현무암 받침 위에 속을 파낸 거대 육지거북 등껍질 수조를 얹고, 토란잎 집수기와 대나무 홈통으로 맑은 빗물이 쏟아지며 식수용 조롱박 물통들을 매단 원시 집수 시설."
+  }
+]

@@ -1,0 +1,84 @@
+[
+  {
+    "id": "si-f18-bld-airship-hangar-bay",
+    "name": "천공 비공정 아치 격납고",
+    "type": "building",
+    "w": 8,
+    "h": 7,
+    "passage": "blocked",
+    "tags": [
+      "sky-island",
+      "airship",
+      "hangar",
+      "drydock",
+      "bronze",
+      "building"
+    ],
+    "signSlot": {
+      "dx": 3,
+      "dy": 2,
+      "w": 2,
+      "h": 1,
+      "note": "다국어 간판 오버레이 슬롯 (비공정 선체·정비 렌치 픽토그램 엠블럼 내장)"
+    },
+    "description": "산화 청동·강철 리벳 아치 지붕과 채광창, 중앙 개방 도크 안 계류된 소형 쾌속정 선수, 비공정·렌치 픽토그램 간판을 갖춘 3/4 천공 비공정 격납고."
+  },
+  {
+    "id": "si-f18-bld-beacon-lighthouse",
+    "name": "운해 경계 에테르 등대탑",
+    "type": "building",
+    "w": 5,
+    "h": 8,
+    "passage": "blocked",
+    "tags": [
+      "sky-island",
+      "lighthouse",
+      "beacon",
+      "aether",
+      "tower",
+      "building"
+    ],
+    "description": "체감형 순백 운해석 팔각 탑신과 황동 전망 회랑, 청록·금빛 에테르 프레넬 수정 렌즈와 남향 아치 출입문을 갖춘 천공 등대탑."
+  },
+  {
+    "id": "si-f18-bld-cartographer-hall",
+    "name": "천공 해도·나침반 길드회관",
+    "type": "building",
+    "w": 6,
+    "h": 6,
+    "passage": "blocked",
+    "tags": [
+      "sky-island",
+      "cartographer",
+      "compass",
+      "guild",
+      "navigation",
+      "building"
+    ],
+    "signSlot": {
+      "dx": 2,
+      "dy": 3,
+      "w": 2,
+      "h": 1,
+      "note": "다국어 간판 오버레이 슬롯 (나침반 장미·두루마리 천공 해도 픽토그램 엠블럼 내장)"
+    },
+    "description": "셀레스트 슬레이트 모임지붕과 옥상 황동 풍배 혼천의, 나침반 장미·두루마리 지도 픽토그램 간판과 천공 항로 게시판을 갖춘 항해사 길드회관."
+  },
+  {
+    "id": "si-f18-bld-wind-cottage-b",
+    "name": "계단식 구름직조 공방 민가",
+    "type": "building",
+    "w": 5,
+    "h": 5,
+    "passage": "blocked",
+    "tags": [
+      "sky-island",
+      "cottage",
+      "residence",
+      "weaver",
+      "terrace",
+      "building"
+    ],
+    "description": "따뜻한 삼나무 판벽과 순백 석재 투톤 외벽, 박공 지붕창, 옥상 테라스 구름비단 건조대와 돌계단 출입문을 갖춘 천공 직조공 민가."
+  }
+]

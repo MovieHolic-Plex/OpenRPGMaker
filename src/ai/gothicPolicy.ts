@@ -1,6 +1,5 @@
-// 고딕 저택(gothic_manor) 조수 연결 — 호러·추리·미술관·폐성 요청이 이 번들 칩셋과 장소 빌더(build_gothic_place)로 가게 한다. jpCityPolicy 와 같은 모양이다
-// (대상 판정 + 포인터·상세 줄 + 의도 노트). 칩셋이 프로젝트에 «있을 때만» 라우팅한다 — 없으면 기존 경로(판타지 성·버들항)가 그대로 간다.
-// 칩셋 정의는 project/defaults/gothicManor.ts — 여기서는 id 문자열만 쓴다. 주의: 노트·문장은 모델 지시문에 실린다 — PAW 게이트 낱말(현대·모던·modern)을 쓰지 않는다.
+// 고딕 저택(gothic_manor) 조수 연결 — 자연어 키워드 정규식 추측을 제거하고,
+// 대상 맵 타일셋·명시적 칩셋 ID·구조화 선언(declare_turn.world)만 사용한다.
 
 import type { IntentDeclaration } from "@/ai/intentDeclaration";
 import type { Project, TilesetDef } from "@/project/types";
@@ -12,23 +11,17 @@ export function isGothicManorTilesetDef(tileset: Pick<TilesetDef, "image" | "id"
   return !!tileset && (tileset.id === GOTHIC_MANOR_TILESET_ID || (tileset.image.type === "bundled" && tileset.image.id === GOTHIC_MANOR_TEXTURE));
 }
 
-/** 사용자가 칩셋을 직접 가리킨 식별자·이름. */
-const NAMES_GOTHIC_RE = /gothic[_-]?manor|고딕\s*(?:저택\s*)?(?:칩셋|타일셋)/iu;
-/** 이 칩셋이 그 일을 하는 낱말(저택·묘지·예배당·납골당·폐성·고딕·호러·미술관·고아원·정신병원·흉가). */
-const GOTHIC_WORD_RE = /저택|대저택|묘지|공동묘지|예배당|납골당|폐성|고딕|호러|공포\s*게임|흉가|귀신\s*(?:의\s*)?집|미술관|갤러리|박물관|고아원|정신\s*병원|폐병원|유령\s*(?:의\s*)?(?:집|저택)|haunted|gothic|horror|mansion|asylum|orphanage|cemetery|graveyard/iu;
-/** 진짜 판타지 성 요청 — 고딕 낱말이 없으면 이 칩셋으로 끌지 않는다. */
-const FANTASY_CASTLE_RE = /(?:판타지|중세|왕국|왕궁|왕성|마왕성|용사|성채|요새|기사단)/u;
-/** 판타지 성 요청이어도 이 낱말이 있으면 고딕이다(폐성은 고딕, 마왕성은 아니다). */
-const STRONG_GOTHIC_RE = /고딕|호러|공포|흉가|폐성|저택|묘지|haunted|gothic|horror|mansion/iu;
+const GOTHIC_ID_TOKENS = ["gothic_manor", "gothic-manor"] as const;
 
 export function namesGothicManorTileset(text: string | undefined): boolean {
-  return !!text && NAMES_GOTHIC_RE.test(text);
+  if (!text) return false;
+  const low = text.toLowerCase();
+  return GOTHIC_ID_TOKENS.some((t) => low.includes(t));
 }
 
-/** 고딕 저택 풍경·장소를 말한 문장인가(칩셋 이름은 안 불렀어도). 판타지 성 요청은 강한 고딕 낱말이 없으면 아니다. */
-export function describesGothicPlace(text: string | undefined): boolean {
-  if (!text || !GOTHIC_WORD_RE.test(text)) return false;
-  return !(FANTASY_CASTLE_RE.test(text) && !STRONG_GOTHIC_RE.test(text));
+/** 자연어 키워드 정규식 판정을 제거했다 — 세계/칩셋 선택은 declare_turn.world 또는 명시적 칩셋 ID로 한다. */
+export function describesGothicPlace(_text: string | undefined): boolean {
+  return false;
 }
 
 export interface GothicTarget {
@@ -38,8 +31,9 @@ export interface GothicTarget {
 }
 
 /**
- * 이 요청이 고딕 저택 칩셋 작업인가. 대상 맵이 이미 gothic_manor 면 그 맵(생성·수정), 아니면 프로젝트에 칩셋이 «있고» 요청이 칩셋을 부르거나 고딕 장소를 말한 새 맵 생성.
- * 질문·NPC·단순 수정 요청은 낱말 하나로 끌려오지 않게 의도 선언을 같이 본다. 호출자는 jp_city 대상이 잡힌 요청에서는 부르지 않는다.
+ * 이 요청이 고딕 저택 칩셋 작업인가.
+ *  - 대상 맵이 이미 gothic_manor 면 그 맵(생성·수정).
+ *  - 아니면 프로젝트에 칩셋이 있고 생성 요청이 명시적 칩셋 ID(gothic_manor)를 부른 경우.
  */
 export function gothicTargetFor(
   project: Pick<Project, "tilesets" | "maps">,
@@ -53,9 +47,7 @@ export function gothicTargetFor(
   if (map && isGothicManorTilesetDef(project.tilesets[map.tilesetId])) return { mapId: map.id, lived };
   if (intent.mode !== "create") return null;
   if (!Object.values(project.tilesets).some(isGothicManorTilesetDef)) return null;
-  const text = requestText ?? "";
-  if (NAMES_GOTHIC_RE.test(text) || describesGothicPlace(text)) return {};
-  return null;
+  return namesGothicManorTileset(requestText) ? {} : null;
 }
 
 /** 범위 맵 중 하나라도 gothic_manor 인가(시스템 프롬프트 상세 줄 조건). */

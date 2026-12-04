@@ -14,6 +14,7 @@ import { formatNonEntrancePartsNote, resolveKitParts } from "@/project/kitSemant
 import { lookKit } from "@/project/kitLook";
 import { footprintFromUpper, footprintRefusal } from "@/project/objectFootprint";
 import { checkKitPlacement } from "@/project/kitPlacementRules";
+import { appendStructurePlacement, captureStructureTiles, structureRectFitsMap } from "@/project/structurePlacements";
 import {
   findSharedPrefabSourceTilesetIds,
   installSharedPrefabOnTileset,
@@ -31,8 +32,12 @@ import { OBJECT_FILTER_PROPERTIES, collapseVariants, describeObjectFilter, match
 const KIND_TAGS = new Set(["decal", "prop", "tall", "wallmount", "door", "overhead"]);
 
 function packObjects(tileset: TilesetDef | undefined): SectionStructureKitDef[] {
+  const isBeodeul = tileset?.id === "beodeul_city" || tileset?.family === "oprn-atlas";
   return (tileset?.structureKits ?? []).filter(
-    (kit) => kit.learnedFrom === "pack-preset" || kit.learnedFrom === "workshop" || (kit.learnedFrom === "db-authored" && kit.id.startsWith("mc-")),
+    (kit) =>
+      kit.learnedFrom === "pack-preset"
+      || kit.learnedFrom === "workshop"
+      || (!isBeodeul && (kit.learnedFrom === "db-authored" || String(kit.learnedFrom) === "ogv2-carbon-medium")),
   );
 }
 
@@ -335,7 +340,7 @@ const listTilesetObjects: ToolDefinition = {
     const familyCount = ranked.filter(({ source }) => source === "family").length;
     return {
       summary: total === 0
-        ? `${map.name} 타일셋(${map.tilesetId})과 같은 화풍에 ${label ? `${label} 에 맞는 ` : ""}물체가 없습니다. 다른 칩셋 소품 킷은 list_spatial_designs({kind:"object", query}) 로 찾고 stamp_object 로 놓는다 — 거기에도 없을 때만 generate_missing_object.`
+        ? `${map.name} 타일셋(${map.tilesetId})과 같은 화풍에 ${label ? `${label} 에 맞는 ` : ""}물체가 없습니다. 다른 칩셋 소품 킷은 list_spatial_designs({kind:"object", query}) 로 찾고 stamp_object 로 놓는다 — 거기에도 없으면 store_search 나 ask_missing_tiles 로 스토어에서 찾는다.`
         : `${map.name} 타일셋의 물체 ${total}개${label ? `(${label})` : ""}${familyCount ? ` — 계열 묶음 ${familyCount}개 포함` : ""}${styleRows.length ? ` · 같은 화풍 타 시트 ${styleRows.length}개 포함` : ""}${folded ? ` · 변형 ${folded}개는 variantIds 로 접음` : ""}${filter.place !== undefined ? ` · 장소 맞음 ${placedCount}개가 앞` : ""}`
           + `${total > objects.length ? ` · ${offset + 1}~${offset + objects.length}번째` : ""}${tagCounts.length ? ` · 많은 태그: ${formatCounts(tagCounts)}` : ""}`,
       data: { tilesetId: map.tilesetId, total, objects, ...(offset + limit < total ? { nextOffset: offset + limit } : {}),
@@ -576,8 +581,18 @@ const stampTilesetObject: ToolDefinition = {
         if (plain !== undefined) { map.lowerTiles[w.index] = plain; plainSwapped += 1; }
       }
     }
+    const placementUnits: { rect: { x: number; y: number; w: number; h: number }; before: ReturnType<typeof captureStructureTiles> }[] = [];
+    if (kit.kind === "section") {
+      for (let ry = 0; ry < repeatY; ry += 1) for (let rx = 0; rx < repeatX; rx += 1) {
+        const rect = { x: ox + rx * kit.width, y: oy + ry * kit.height, w: kit.width, h: kit.height };
+        if (structureRectFitsMap(rect, map)) placementUnits.push({ rect, before: captureStructureTiles(map, rect) });
+      }
+    }
     if (writes.some((w) => w.layer === "upperOverlayTiles") && !map.upperOverlayTiles) map.upperOverlayTiles = new Array(map.width * map.height).fill(-1);
     for (const w of writes) map[w.layer]![w.index] = w.tile;
+    for (const unit of placementUnits) {
+      appendStructurePlacement(map, { kitId: kit.id, rect: unit.rect, before: unit.before, source: "ai" });
+    }
     const cells = [...new Map(writes.map((w) => [w.index, w])).values()];
     const blockedCells = cells.filter((c) => !isPassable(draft, map, c.x, c.y)).map((c) => ({ x: c.x, y: c.y }));
     const resolvedParts = resolveKitParts(kit, { x: ox, y: oy }, repeatX, repeatY);

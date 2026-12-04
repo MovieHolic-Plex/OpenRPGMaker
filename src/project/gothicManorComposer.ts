@@ -76,6 +76,11 @@ export interface GothicManorResult {
 }
 
 const BLD_NAME: Readonly<Record<string, string>> = {
+  "gm-bgen-vampire-rose-manor": "뱀파이어 장미창 대저택",
+  "gm-bgen-gargoyle-belfry-abbey": "가고일 종루 고딕 대수도원",
+  "gm-bgen-wrought-crypt-cloister": "흑철 회랑 납골 성소",
+  "gm-bgen-sanatorium-skybridge": "폐쇄된 고딕 요양원 쌍둥이 병동",
+  "gm-bgen-bloodmoon-mausoleum-terrace": "혈월 언덕 대영묘 제단",
   "gm-w12-manor-main-wing": "폭풍의 고딕 대저택 본관",
   "gm-w12-crimson-chapel": "핏빛 스테인드글라스 고딕 예배당",
   "gm-w12-clock-belltower": "자정 괘종 종탑 별관",
@@ -457,11 +462,11 @@ class ManorBoard {
     for (let k = 0; k < doorW; k++) {
       const dx = x + doorDx + k;
       doors.push({ x: dx, y: y + doorDy });
-      access.push({ x: dx, y: y + kit.height });
+      access.push({ x: dx, y: y + doorDy + 1 });
     }
     // Pave full-width building apron + reserve clear entry south of door
     this.paintTerrain({ x, y: y + kit.height, w: kit.width, h: 2 }, paveKind, false);
-    this.reserve({ x: doors[0]!.x - 1, y: y + kit.height, w: doorW + 2, h: 2 });
+    this.reserve({ x: doors[0]!.x - 1, y: y + doorDy + 1, w: doorW + 2, h: Math.max(2, kit.height - doorDy + 1) });
     if (connectToY !== undefined) {
       const y0 = Math.min(y + kit.height, connectToY);
       const y1 = Math.max(y + kit.height, connectToY);
@@ -475,6 +480,21 @@ class ManorBoard {
       access,
     });
     return true;
+  }
+
+  placeBuildingChoice(
+    kitIds: readonly string[],
+    x: number,
+    y: number,
+    connectToY?: number,
+    paveKind: TerrainKind = "cobble-dark",
+  ): string | undefined {
+    for (const id of kitIds) {
+      for (const [sx, sy] of [[0, 0], [0, -1], [-1, 0], [1, 0], [-2, -1]] as const) {
+        if (this.placeBuilding(id, x + sx, y + sy, connectToY, paveKind)) return id;
+      }
+    }
+    return undefined;
   }
 
   placeProp(
@@ -594,13 +614,18 @@ function buildManorEstate(b: ManorBoard, rng: () => number): GothicManorCell {
   // 2. Sealed Pier-to-Pier Stone-Iron Perimeter Enclosure + Open 2-Tile Wrought-Iron Carriageway Gate
   b.stampSealedEstatePerimeter(westX, eastX, gateX, gateY);
 
-  // 3. Grand Estate Buildings (all doors face south onto dark cobble paths)
-  b.placeBuilding("gm-w12-manor-main-wing", cx - 5, 4, 16, "cobble-dark");
-  b.placeBuilding("gm-w12-clock-belltower", cx - 12, 3, 15, "cobble-dark");
-  b.paintTerrain({ x: cx - 11, y: 14, w: 5, h: 3 }, "cobble-dark", true);
-  b.placeBuilding("gm-ogv2-bld-mausoleum-crypt", cx + 8, 5, 15, "cobble-dark");
-  b.paintTerrain({ x: cx + 6, y: 14, w: 5, h: 3 }, "cobble-dark", true);
-  b.placeBuilding("gm-w12-conservatory-glass", westX + 3, 15, driveY, "cobble-dark");
+  // 3. Grand Estate Buildings (building-gen rose manor centerpiece first, legacy wing fallback)
+  const placedManor = b.placeBuildingChoice(["gm-bgen-vampire-rose-manor"], cx - 8, 3, 16, "cobble-dark");
+  if (!placedManor) {
+    b.placeBuilding("gm-w12-manor-main-wing", cx - 5, 4, 16, "cobble-dark");
+    b.placeBuilding("gm-w12-clock-belltower", cx - 12, 3, 15, "cobble-dark");
+    b.paintTerrain({ x: cx - 11, y: 14, w: 5, h: 3 }, "cobble-dark", true);
+    b.placeBuilding("gm-ogv2-bld-mausoleum-crypt", cx + 8, 5, 15, "cobble-dark");
+    b.paintTerrain({ x: cx + 6, y: 14, w: 5, h: 3 }, "cobble-dark", true);
+  } else {
+    b.placeBuilding("gm-ogv2-bld-mausoleum-crypt", cx + 10, 5, 15, "cobble-dark");
+  }
+  b.placeBuildingChoice(["gm-bgen-wrought-crypt-cloister", "gm-w12-conservatory-glass"], westX + 3, 14, driveY, "cobble-dark");
   b.placeBuilding("gm-w12-caretaker-lodge", eastX - 8, 15, driveY, "cobble-dark");
 
   // 4. Centerpiece Fountain, Parked Victorian Hearse Carriage, Cursed Well & Symmetrical Props
@@ -692,10 +717,16 @@ function buildCrimsonChapelGraveyard(b: ManorBoard, rng: () => number): GothicMa
   // 2. Sealed Pier-to-Pier Stone-Iron Perimeter Enclosure + Open 2-Tile Cemetery Gate
   b.stampSealedEstatePerimeter(westX, eastX, gateX, gateY);
 
-  // 3. Crimson Chapel, Aristocratic Family Mausoleums & Caretaker Lodge
-  b.placeBuilding("gm-w12-crimson-chapel", gateX - 1, 3, upperCrossY, "cobble-dark");
-  b.placeBuilding("gm-w12-family-mausoleum", westX + 7, 6, upperCrossY, "cobble-dark");
-  b.placeBuilding("gm-w12-family-mausoleum", eastX - 11, 6, upperCrossY, "cobble-dark");
+  // 3. Crimson Chapel / Gargoyle Belfry Abbey, Aristocratic Family Mausoleums & Caretaker Lodge
+  const placedAbbey = b.placeBuildingChoice(["gm-bgen-gargoyle-belfry-abbey"], gateX - 4, 2, upperCrossY, "cobble-dark");
+  if (!placedAbbey) {
+    b.placeBuilding("gm-w12-crimson-chapel", gateX - 1, 3, upperCrossY, "cobble-dark");
+    b.placeBuilding("gm-w12-family-mausoleum", westX + 7, 6, upperCrossY, "cobble-dark");
+    b.placeBuilding("gm-w12-family-mausoleum", eastX - 11, 6, upperCrossY, "cobble-dark");
+  } else {
+    b.placeBuilding("gm-w12-family-mausoleum", westX + 5, 5, upperCrossY, "cobble-dark");
+    b.placeBuilding("gm-w12-family-mausoleum", eastX - 10, 5, upperCrossY, "cobble-dark");
+  }
   b.placeBuilding("gm-ogv2-bld-mausoleum-crypt", westX + 4, 16, lowerCrossY, "cobble-dark");
   b.placeBuilding("gm-w12-caretaker-lodge", eastX - 8, 16, lowerCrossY, "cobble-dark");
 
@@ -763,6 +794,8 @@ function buildCrimsonChapelGraveyard(b: ManorBoard, rng: () => number): GothicMa
   if (rng() >= 0) {
     b.placeProp("gm-tomb-cross", westX + 2, 11, { margin: 0 });
     b.placeProp("gm-tomb-cross", eastX - 2, 11, { margin: 0 });
+    b.placeProp("gm-ogv2-weeping-angel-grave-monument", westX + 16, 17, { ignoreRoadReserve: false });
+    b.placeProp("gm-ogv2-celtic-cross-tombstone-trio", gateX + 7, 16, { ignoreRoadReserve: false });
   }
 
   b.notes.push("crimson_chapel_graveyard: 개방형 주철 정문·밀봉 석조 철책·핏빛 예배당·쌍둥이 귀족 영묘·천사상·파헤친 무덤 배치 완료");

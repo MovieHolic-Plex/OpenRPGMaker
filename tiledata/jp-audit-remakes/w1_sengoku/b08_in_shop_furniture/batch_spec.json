@@ -1,0 +1,72 @@
+[
+  {
+    "old_id": "se-in-shop-counter",
+    "new_id": "se-ogv2-in-shop-counter",
+    "w": 2,
+    "h": 2,
+    "px_w": 32,
+    "px_h": 32,
+    "role": "prop",
+    "verdict": "DROP",
+    "code": "FLAT",
+    "note": "깊이감 없이 수직선만 그어진 평면 카운터",
+    "name": "가게 장부 자리(초바, 낮은 책상 + 격자 가림)",
+    "description": "낮은 장부 책상과 앞에 세운 격자 가림 — 윗면에 주판·장부(글자 없음)."
+  },
+  {
+    "old_id": "se-in-cash-box",
+    "new_id": "se-ogv2-in-cash-box",
+    "w": 1,
+    "h": 2,
+    "px_w": 16,
+    "px_h": 32,
+    "role": "prop",
+    "verdict": "DROP",
+    "code": "FLAT",
+    "note": "단조로운 어두운 사각형 금고 상자",
+    "name": "돈궤(쇠 장식 작은 궤)",
+    "description": "쇠 모서리 장식을 단 검은 작은 궤 — 뚜껑 윗면, 자물쇠."
+  },
+  {
+    "old_id": "se-in-writing-desk",
+    "new_id": "se-ogv2-in-writing-desk",
+    "w": 1,
+    "h": 2,
+    "px_w": 16,
+    "px_h": 32,
+    "role": "prop",
+    "verdict": "DROP",
+    "code": "FLAT",
+    "note": "평면 직사각형에 가까운 단조로운 서안",
+    "name": "앉은뱅이 책상(붓·벼루)",
+    "description": "낮은 나무 책상 — 윗면에 펼친 종이·벼루·붓."
+  },
+  {
+    "old_id": "se-in-tansu",
+    "new_id": "se-ogv2-in-tansu",
+    "w": 2,
+    "h": 2,
+    "px_w": 32,
+    "px_h": 32,
+    "role": "prop",
+    "verdict": "BORDER",
+    "code": "FLAT",
+    "note": "입체감과 나무 질감이 약한 평면적 서랍장",
+    "name": "장롱(탄스, 서랍 + 쇠 장식)",
+    "description": "느티나무 서랍장 — 윗면 판, 서랍 여섯, 검은 쇠 손잡이 장식."
+  },
+  {
+    "old_id": "se-in-window-shoji",
+    "new_id": "se-ogv2-in-window-shoji",
+    "w": 2,
+    "h": 2,
+    "px_w": 32,
+    "px_h": 32,
+    "role": "prop",
+    "verdict": "BORDER",
+    "code": "FLAT",
+    "note": "음영과 깊이감이 얕은 단순 격자 쇼지 창",
+    "name": "장지 창(벽면, 밝은 종이 + 대 살)",
+    "description": "벽면에 낸 장지 창 — 나무 틀 안 흰 종이 칸, 아래 창턱."
+  }
+]

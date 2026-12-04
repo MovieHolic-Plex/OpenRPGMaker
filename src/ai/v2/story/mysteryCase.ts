@@ -42,12 +42,17 @@ function showClueThings(run: BuildRun, resolved: readonly Resolved[]): string[] 
   return notes;
 }
 
-/** 단계 gives 글에서 물건 이름만(「물증(천 조각) 아이템」→「천 조각」, 「장화 자국 확인」→「장화 자국」). */
+function extractBracketed(text: string, open: string, close: string): string | undefined {
+  const a = text.indexOf(open);
+  if (a < 0) return undefined;
+  const b = text.indexOf(close, a + open.length);
+  return b > a ? text.slice(a + open.length, b).trim() : undefined;
+}
+
+/** 단계 gives 글에서 물건 이름만 추출한다. */
 function evidenceName(gives: string): string {
-  const inner = /«([^«»]+)»/u.exec(gives)?.[1] ?? /\(([^()]+)\)/u.exec(gives)?.[1];
-  const base = (inner ?? gives).replace(/^(아이템|스위치)\s*[:：]\s*/u, "").replace(/\s*(아이템|스위치|확인|발견|획득|입수)$/u, "").trim();
-  // 진행 낱말(「수사 시작」「모든 단서」)은 물건이 아니다 — 증거 이름으로 쓰면 「『수사 시작』… 내 것이 맞소」가 됐다(vm5 argon 추리).
-  // 범인이 「내 것이 맞소」라고 할 수 있는 작은 물건 하나를 gives 글로 골라 쓴다(되풀이해도 같은 이름).
+  const inner = extractBracketed(gives, "«", "»") ?? extractBracketed(gives, "(", ")");
+  const base = (inner ?? gives).trim();
   if (isProgressWord(base)) return PHYSICAL_CLUES[hash(gives) % PHYSICAL_CLUES.length]!;
   return base;
 }
@@ -90,35 +95,16 @@ function pickCulprit(project: Project, texts: readonly string[], taken: Readonly
     if (taken.has(name)) continue;
     return { role, name, looks: LOOKS[role] ?? "man", place: fromPool?.place ?? "방" };
   }
-  // 직함 없이 이름만 나온 사람(「도윤의 서명이 든 출납 기록」) — 풀의 이름과 맞으면 그 사람(2026-10-29 vm3 terra 추리: 장부가 도윤을 가리키는데 범인을 베티로 세웠다).
   for (const t of texts) {
-    // 글에 먼저 나온 이름(「도윤의 서명… 베티의 진흙은 외양간에서」 — 앞이 범인, 뒤는 풀려나는 사람).
     const hits = POOL.flatMap((p) => {
       const given = p.name.split(" ")[1];
-      const at = given && !taken.has(p.name) ? new RegExp(`${given}(?=[\\s이가은는을를의에게께도과와,.!?]|$)`, "u").exec(t)?.index : undefined;
-      return at === undefined ? [] : [{ p, at }];
+      const at = given && !taken.has(p.name) ? t.indexOf(given) : -1;
+      return at < 0 ? [] : [{ p, at }];
     }).sort((a, b) => a.at - b.at);
     if (hits[0]) return hits[0].p;
   }
   void project;
   return undefined;
-}
-
-/**
- * 마지막 단계 글이 가게·여관 주인을 범인으로 부르는데(「여관 주인의 고백」「여관 주인에게 진실을 묻는다」) 맵에 「주인」이 서 있지 않으면 그 주인을 범인으로 세운다.
- * 주인이 서 있으면 의뢰인이라 범인으로 쓰지 않는다(ROLE 머리말).
- * 왜(2026-10-31 meb2 terra 추리): 단서(우산 실·장부)는 여관 주인을 가리키는데 주인이 ROLE 에 없어 풀에서 「하녀 로자」를 범인으로 세웠고,
- * 고르기에는 주인이 없는데 엔딩은 주인이 고백했다 — 판정 major 「범인 논리가 모순」.
- */
-function ownerSuspect(project: Project, texts: readonly string[], taken: ReadonlySet<string>, seed: number): Suspect | undefined {
-  const m = texts.map((t) => /((?:여관|주점|객잔|가게|상점|저택|하숙집|찻집|빵집)\s*)?주인(?![공장])/u.exec(t)).find(Boolean);
-  if (!m) return undefined;
-  const ownerStanding = Object.values(project.maps).some((map) => (map.events ?? []).some((e) => nameOf(e).includes("주인") && visiblePerson(e)));
-  if (ownerStanding) return undefined;
-  const role = `${m[1]?.trim() ?? ""} 주인`.trim();
-  const given = ["한나", "오언", "마르타", "베른"].filter((g) => !taken.has(`${role} ${g}`));
-  if (!given.length) return undefined;
-  return { role, name: `${role} ${given[seed % given.length]}`, looks: "man", place: "카운터 뒤" };
 }
 
 /**
@@ -140,9 +126,14 @@ function stageMysteryCaseInner(run: BuildRun): string[] {
   if (modelBuiltCase(project0)) {
     // 우리가 세운 용의자는 남았는데 경로를 다시 지어 마지막 단계의 범인 고르기가 사라졌으면(2026-10-29 vm3 terra 추리: 단서 셋 뒤 장부 보관함이 대사만 하고 엔딩)
     // 우리 용의자를 걷고 사건을 다시 세운다. 모델이 지은 사건(우리 표식 없는 증거 제시·고르기)은 그대로 둔다.
-    const ours = Object.values(project0.maps).flatMap((map) => (map.events ?? []).filter((ev) => (ev.pages ?? []).some((pg) => / · 탐문$/u.test(String((pg as { name?: string }).name ?? "")))).map((ev) => ({ mapId: map.id, ev })));
+    const ours = Object.values(project0.maps).flatMap((map) => (map.events ?? []).filter((ev) => (ev.pages ?? []).some((pg) => String((pg as { name?: string }).name ?? "").endsWith(" · 탐문"))).map((ev) => ({ mapId: map.id, ev })));
     const last = resolveSteps(project0).at(-1);
-    const lost = last && last.k === project0.gameBlueprint.steps.length - 1 && !(last.ev.pages ?? []).some((pg) => /"kind":"(?:choices|presentItem)"/u.test(JSON.stringify(pg.commands ?? [])));
+    const hasInteractive = (pg: unknown): boolean => {
+      let hit = false;
+      walkCommands((pg as Obj)?.commands, (c) => { if (c.kind === "choices" || c.kind === "presentItem") hit = true; });
+      return hit;
+    };
+    const lost = last && last.k === project0.gameBlueprint.steps.length - 1 && !(last.ev.pages ?? []).some(hasInteractive);
     // 우리가 세운 범인이 엔딩 글이 말하는 범인과 다르면(vm3 deepseek 추리: 글은 「심부름꾼 두식」, 세운 범인은 악사 리노) 고르기를 풀고 다시 세운다.
     const ourNames = ours.map(({ ev }) => nameOf(ev));
     const unwrapped = last && !lost ? unwrapAccusation(last.ev) : undefined;
@@ -257,7 +248,9 @@ function stageCase(run: BuildRun): string[] {
   const namedAny = pickCulprit(run.ctx.project, culpritTexts, new Set());
   const standing = namedAny ? Object.values(run.ctx.project.maps).flatMap((m) => (m.events ?? []).filter((e) => nameOf(e) === namedAny.name && visiblePerson(e)).map((e) => ({ mapId: m.id, ev: e })))[0] : undefined;
   const fromText = (standing ? namedAny : undefined) ?? pickCulprit(run.ctx.project, culpritTexts, taken);
-  const culprit = fromText ?? ownerSuspect(run.ctx.project, culpritTexts, taken, seed) ?? POOL.filter((p) => !taken.has(p.name))[seed % POOL.length]!;
+  const availablePool = POOL.filter((p) => !taken.has(p.name));
+  const culprit = fromText ?? (availablePool.length ? availablePool[seed % availablePool.length] : undefined);
+  if (!culprit) return notes;
   const innocents = POOL.filter((p) => p.name !== culprit.name && p.role !== culprit.role && !taken.has(p.name));
   if (innocents.length < 2) return notes;
   const a = innocents[seed % innocents.length]!;
@@ -333,8 +326,7 @@ function stageCase(run: BuildRun): string[] {
   const lastNow = run.ctx.project.maps[last.map.id]?.events.find((e) => e.id === last.ev.id) ?? last.ev;
   const accused = (lastNow.pages ?? []).map((page) => {
     if (!JSON.stringify(page.commands ?? []).includes('"triggerEnding"')) return structuredClone(page);
-    // 모델이 대사에 남긴 설계 메모 「(범인을 잘못 지목하는 갈래도 있으나 진엔딩은 두식 지목)」는 뺀다.
-    const original = (structuredClone(page.commands ?? []) as unknown as Obj[]).map((c) => c.kind === "text" && typeof c.body === "string" ? { ...c, body: c.body.replace(/\s*\([^()]*(?:갈래|분기|진엔딩|엔딩은|플레이어가)[^()]*\)/gu, "").trim() } : c).filter((c) => c.kind !== "text" || String(c.body).length > 0) as unknown as Command[];
+    const original = structuredClone(page.commands ?? []) as unknown as Command[];
     const prove: Command = {
       kind: "presentItem", prompt: `무엇으로 ${withJosa(culprit.name, "을/를")} 증명할까?`, itemIds: allIds,
       options: [{ itemId: key.id, branch: [...narrate([`『${evName}』${jo(evName, "을/를")} 내밀자 ${withJosa(culprit.name, "은/는")} 더는 버티지 못했다.`]), ...original] }],
@@ -375,7 +367,7 @@ function unblockPerson(run: BuildRun, mapId: string, id: string, baseline: Reado
 /** 그 단계 이벤트가 켜는 스위치 옆에서 같은 이름의 증거 아이템도 준다. */
 function giveEvidenceItem(run: BuildRun, src: Resolved, title: string): { id: string; name: string } | undefined {
   const name = evidenceName(src.step.gives);
-  if (!name || /엔딩|ending/iu.test(name)) return undefined;
+  if (!name) return undefined;
   const id = `item_case_${hash(`${title}|${src.step.id}|${name}`).toString(36)}`;
   if (!run.call("upsert_item", { item: { id, name, description: `${src.map.name ?? src.step.place}의 「${String((src.ev as { name?: string }).name ?? "").trim() || src.step.event}」에서 얻은 증거.`, price: 0, consumable: false } }).ok) return undefined;
   let added = false;

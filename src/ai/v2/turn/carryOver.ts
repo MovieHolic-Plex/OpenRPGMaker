@@ -8,16 +8,39 @@ import type { TodoItem } from "../todo/types";
 
 /** 검토자·리드 항목의 열쇠 — 지적 글에서 만든다(순번 열쇠는 다음 검토의 다른 지적이 같은 열쇠를 받아 내용을 덮었다). */
 export const reviewKey = (prefix: "adv" | "lead", text: string): string => `${prefix}:${textHash(text)}`;
-const isReportReview = (meta: TodoMeta): boolean => /^(adv|lead):/u.test(meta.key ?? "");
+const isReportReview = (meta: TodoMeta): boolean => {
+  const k = meta.key ?? "";
+  return k.startsWith("adv:") || k.startsWith("lead:");
+};
+
+/** 문자열에서 지정 접두사로 시작하는 식별자 토큰(`map_*` · `ev_*`)을 뽑는다. */
+function extractPrefixedIds(text: string, prefix: string): string[] {
+  const out: string[] = [];
+  const isIdent = (c: string) => (c >= "a" && c <= "z") || (c >= "A" && c <= "Z") || (c >= "0" && c <= "9") || c === "_" || c === "-";
+  let i = 0;
+  while (i < text.length) {
+    const at = text.indexOf(prefix, i);
+    if (at < 0) break;
+    if (at > 0 && isIdent(text[at - 1]!)) { i = at + prefix.length; continue; }
+    let end = at + prefix.length;
+    while (end < text.length && isIdent(text[end]!)) end += 1;
+    if (end > at + prefix.length) out.push(text.slice(at, end));
+    i = end;
+  }
+  return out;
+}
 
 /** 항목이 가리키는 맵·이벤트의 지금 지문들 — 묶인 id(refs), 장소 열쇠의 맵, 항목 글에 적힌 맵·이벤트 id. */
 function targetPrints(item: TodoItem, meta: TodoMeta, now: ProjectIndex): string[] {
   const mapIds = new Set<string>(item.refs?.mapIds ?? []);
   const eventIds = new Set<string>(item.refs?.eventIds ?? []);
-  const place = /^place:([^:]+):/u.exec(meta.key ?? "");
-  if (place) mapIds.add(place[1]!);
-  for (const m of item.content.matchAll(/\bmap_[A-Za-z0-9_-]+/gu)) mapIds.add(m[0]);
-  for (const m of item.content.matchAll(/\bev_[A-Za-z0-9_-]+/gu)) eventIds.add(m[0]);
+  const key = meta.key ?? "";
+  if (key.startsWith("place:")) {
+    const end = key.indexOf(":", 6);
+    if (end > 6) mapIds.add(key.slice(6, end));
+  }
+  for (const id of extractPrefixedIds(item.content, "map_")) mapIds.add(id);
+  for (const id of extractPrefixedIds(item.content, "ev_")) eventIds.add(id);
   const out: string[] = [];
   for (const id of mapIds) if (now.maps.has(id)) out.push(`map:${id}=${now.maps.get(id)}`);
   for (const [key, print] of now.events) if (eventIds.has(key) || eventIds.has(key.slice(key.indexOf(":") + 1))) out.push(`ev:${key}=${print}`);

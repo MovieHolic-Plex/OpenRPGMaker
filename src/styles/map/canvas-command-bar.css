@@ -325,11 +325,11 @@
   z-index: var(--z-canvas-chip);
 }
 
-.canvas-area:has(> .canvas-command-bar.is-slim:not(.has-selection):not(.is-quick-open)) > .canvas-live-line-host {
+.canvas-area > .canvas-live-line-host.is-command-bar-slim-idle {
   bottom: 18px;
 }
 
-.canvas-area:has(> .canvas-command-bar.is-slim.has-selection) > .canvas-live-line-host {
+.canvas-area > .canvas-live-line-host.is-command-bar-slim-selection {
   bottom: 112px;
 }
 
@@ -415,11 +415,14 @@
   border: 2px solid color-mix(in srgb, var(--accent) 22%, transparent);
   border-top-color: var(--accent);
   box-sizing: border-box;
+  contain: layout style;
   height: 14px;
   width: 14px;
+  will-change: transform;
 }
 
 @keyframes canvas-live-spin {
+  from { transform: rotate(0deg); }
   to { transform: rotate(360deg); }
 }
 
@@ -472,6 +475,6 @@
 }
 
 /* 칠하는 레이어에서는 포털 배지를 숨긴다(이벤트 레이어에서만 보인다) — canvasPortalBadges.ts 의 data-edit-layer. */
-body:has(.canvas-command-bar) .canvas-portal-overlay:not([data-edit-layer="event"]) {
+body.has-canvas-command-bar .canvas-portal-overlay:not([data-edit-layer="event"]) {
   display: none;
 }

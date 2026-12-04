@@ -7,7 +7,7 @@ import { isGenrePresetBriefRequest, isStartScreenRequest } from "@/ai/genrePrese
 import { isFreshProject } from "@/ai/v2/request/scope";
 import { isGoalCommand } from "./goalCommand";
 import { isMonsterRequestTurn, withoutIntentNote } from "./monsterGameRequest";
-import { deckFor } from "@/ai/variation/pick";
+import { deckFromHeader } from "@/ai/variation/pick";
 
 export interface FirstMvpRoute {
   /** 빈 프로젝트에서 게임 하나를 만드는 첫 요청이다(작업 카드의 «MVP까지 만들었어요» 문구). */
@@ -34,9 +34,8 @@ export function firstMvpRoute(project: Pick<Project, "maps" | "endings"> & { rea
     // 장르 프리셋 요청은 adventure-jrpg 또는 명시적 모험/JRPG 요청일 때만 adventure 덱 기본값을 허용한다 —
     // 비회상 스토리 어드벤처나 일반 프리셋 팀 실행("장르 프리셋: 작은 첫 구간")이 adventure 팀으로 오분류되지 않게.
     const cleaned = withoutIntentNote(text);
-    const presetRequest = isGenrePresetBriefRequest(text);
-    const adventureOk = !presetRequest || project.system?.genre === "adventure-jrpg" || /모험|jrpg/iu.test(cleaned);
-    const deck = deckFor(cleaned, adventureOk)?.id;
+    const headerDeck = deckFromHeader(cleaned);
+    const deck = headerDeck ?? (project.system?.genre === "adventure-jrpg" ? "adventure" : undefined);
     return deck === "recall" || deck === "adventure"
       ? { firstMvp: true, team: true, why: `whole game on a fresh project (${deck}): team prebuilds the world and keeps the first-MVP gates` }
       : { firstMvp: true, team: false, why: `whole game on a fresh project (${deck ?? "no genre"}): v2 single until the team path is measured for this genre` };

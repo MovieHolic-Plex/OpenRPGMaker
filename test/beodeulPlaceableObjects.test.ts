@@ -268,7 +268,7 @@ describe("bundled Beodeul placeable objects", () => {
 
   it("folds lettered variants of one object into a single row", () => {
     const ctx = { project: createBlankProject() };
-    const listed = runTool(ctx, "list_spatial_designs", { kind: "object", query: "편의점", limit: 200 });
+    const listed = runTool(ctx, "list_spatial_designs", { kind: "object", query: "입간판", limit: 200 });
     expect(listed.ok, listed.summary).toBe(true);
     const rows = (listed.data as { shared: { rows: { name: string; tilesetId: string; variantIds?: string[] }[] } }).shared.rows;
     const bases = rows.filter(row => /\s(?:[A-Z]|\d{1,2})$/u.test(row.name)).map(row => `${row.tilesetId}|${row.name.replace(/\s+(?:[A-Z]|\d{1,2})$/u, "")}`);

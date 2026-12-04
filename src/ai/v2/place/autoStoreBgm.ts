@@ -57,10 +57,6 @@ export interface AutoStoreBgmAssigned {
   readonly scene: StoreMusicScene;
 }
 
-const DUNGEON_NAME_RE = /던전|동굴|유적|지하|미궁|폐광|광산|탑|묘실|감옥|하수도|소굴|신전\s*내부|dungeon|cave|cavern|ruin|mine|crypt|sewer|lair|tower/iu;
-const FIELD_NAME_RE = /숲|들판|초원|필드|평원|설원|고갯길|황무지|사막|해안|바닷가|섬|밀림|정글|산길|오솔길|성운|우주|외곽|섹터|행성|탐사|forest|woods|field|meadow|plains|snow|desert|coast|island|jungle|trail|route|sector|nebula|orbit|space/iu;
-const TOWN_NAME_RE = /마을|도시|거리|상점가|광장|성|항구|여관|가게|상점|집|방|교실|학교|캠퍼스|사무실|카페|병원|미술관|갤러리|저택|궁궐|객잔|도장|기숙사|village|town|city|street|square|harbor|port|inn|shop|house|room|school|campus|office|cafe|gallery|museum|mansion|dorm/iu;
-
 /** 일반 판타지 프로젝트가 15곡짜리 기본 fantasy 팩 하나에만 쏠리지 않도록 프로젝트 시드로 한 줄을 고른다. */
 const PEACEFUL_FANTASY_PALETTES = [
   "판타지",
@@ -86,22 +82,15 @@ function fnv1a32(input: string): number {
   return out === 0 ? 1 : out;
 }
 
-/** 맵의 종류·역할·이름에서 스토어 음악 장면(town | field | dungeon)을 추론한다. */
+/** 맵의 구조적 종류·역할(specType / mapRole / danger / indoor)에서 스토어 음악 장면(town | field | dungeon)을 정한다. */
 export function inferMapStoreScene(map: Pick<GameMap, "name" | "mapRole">, hint?: AutoStoreBgmMapHint): StoreMusicScene {
   if (hint?.specType === "dungeon" || hint?.specType === "cave" || hint?.danger === true || map.mapRole === "dungeon") {
     return "dungeon";
   }
-  if (hint?.specType === "interior" || hint?.indoor === true) {
-    if (DUNGEON_NAME_RE.test(map.name ?? "")) return "dungeon";
-    return "town";
-  }
+  if (hint?.specType === "interior" || hint?.indoor === true) return "town";
   if (hint?.specType === "village") return "town";
-  if (hint?.specType === "field" || map.mapRole === "field") return "field";
-  const name = map.name ?? "";
-  if (DUNGEON_NAME_RE.test(name)) return "dungeon";
-  if (TOWN_NAME_RE.test(name)) return "town";
-  if (FIELD_NAME_RE.test(name)) return "field";
-  const inferred = inferStoreMusicScene(name, hint?.kind ?? "");
+  if (hint?.specType === "field" || hint?.specType === "forest" || map.mapRole === "field") return "field";
+  const inferred = inferStoreMusicScene("", hint?.kind ?? "");
   if (inferred === "dungeon" || inferred === "field" || inferred === "town") return inferred;
   return "town";
 }
@@ -148,13 +137,7 @@ export function tilesetMusicGenreHint(tilesetId: string | undefined, tilesetFami
   return tilesetMusicHint(tilesetId, tilesetFamily, 1, false).genre;
 }
 
-/** 요청·청사진에서 장르 줄·게임 느낌에 직접 대응하는 낱말만 추출한다. */
-const GENRE_STYLE_RE = /학교\s*(?:공포|괴담)|다크\s*(?:판타지|포크)|잔혹\s*동화|조선|무협|무림|판타지|호러|공포|무서|괴담|으스스|오싹|폐교|교실|미술관|갤러리|현대|몬스터|포켓몬|연애|일상|sf|우주|16비트|레트로|칩튠|8비트|심포닉|오케스트라|피아노|멜로드라마|몽환|기묘|joseon|wuxia|fantasy|horror|school\s*horror|classroom|gallery|museum|modern|monster|romance|scifi|sci-fi|16-?bit|retro|chiptune|8-?bit|symphonic|orchestra|piano|dark\s*folk|dream|eerie/giu;
-const EXPLICIT_GENRE_RE = /조선|무협|무림|호러|공포|무서|괴담|으스스|오싹|폐교|미술관|갤러리|현대|몬스터|포켓몬|연애|일상|sf|우주|16비트|레트로|칩튠|8비트|심포닉|오케스트라|피아노|멜로드라마|다크\s*포크|잔혹\s*동화|몽환|기묘|joseon|wuxia|horror|gallery|museum|modern|monster|romance|scifi|sci-fi|16-?bit|retro|chiptune|8-?bit|symphonic|orchestra|piano/iu;
-/** 곡의 mood·feelTags·summaryKo 와 대조할 분위기·바이옴 낱말(query가 아닌 mood로 넘겨 장르 감점을 피한다). */
-const MOOD_BIOME_RE = /평화|따뜻|밝은|활기|경쾌|신나는|잔잔|고요|쓸쓸|슬픈|애절|서정|웅장|장엄|비장|신비|몽환|기묘|긴장|으스스|오싹|어두운|어둡|불안|설원|겨울|얼음|사막|오아시스|바다|항구|해적|숲|초원|하늘|밤|저녁|안개|폐허|황무지|마법|시계|증기|기계|유적|지하|동굴|고대|peaceful|calm|warm|bright|cheerful|melancholic|sad|epic|grand|mysterious|dreamy|tense|eerie|dark|snow|winter|desert|ocean|harbor|pirate|forest|magic|clock|steam|ancient/giu;
-
-/** 요청·청사진·맵 이름에서 장르 query 와 분위기 mood 를 분리해 조립한다. */
+/** 타일셋 힌트와 구조화된 음악 쿼리를 바탕으로 장르 query 와 분위기 mood 를 조립한다. */
 export function buildAutoMusicWant(
   hint: TilesetMusicHint,
   taskText: string,
@@ -164,19 +147,10 @@ export function buildAutoMusicWant(
 ): { readonly query: string; readonly mood: string; readonly hasExplicitGenre: boolean } {
   const source = `${taskText} ${blueprintText} ${mapName}`;
   const games = expandStoreMusicQuery(source).games;
-  const styleWords = source.match(GENRE_STYLE_RE) ?? [];
-  // 일반 "판타지" 한 단어만 말한 경우는 구체적 판타지 결(심포닉·16비트·멜로드라마·다크포크)이 타일셋/시드에서 합류할 수 있게 열어 둔다.
-  const hasSpecificGenre = games.length > 0 || EXPLICIT_GENRE_RE.test(source);
+  const hasSpecificGenre = games.length > 0;
   const genreFallback = hasSpecificGenre || hasStoredLine ? [] : hint.genre.split(/\s+/u);
-  // 구체적 판타지 결(심포닉 등)이 합류할 때 중복되는 "판타지"만 넣으면 fantasy(15곡)가 +6을 독식하므로,
-  // 타일셋/시드가 구체적 하위 판타지 줄(심포닉·16비트·멜로드라마·다크 포크)을 골랐으면 단독 "판타지" 토큰은 생략한다.
-  const subFantasyChosen = !hasSpecificGenre && !hasStoredLine && /심포닉|16비트|멜로드라마|다크\s*포크/u.test(hint.genre);
-  const filteredStyles = subFantasyChosen
-    ? styleWords.filter((w) => !/^(?:판타지|fantasy)$/iu.test(w.trim()))
-    : styleWords;
-  const queryParts = [...new Set([...games, ...filteredStyles, ...genreFallback].map((s) => s.trim()).filter(Boolean))];
-  const moodWords = source.match(MOOD_BIOME_RE) ?? [];
-  const moodParts = [...new Set([...moodWords, ...hint.mood.split(/\s+/u)].map((s) => s.trim()).filter(Boolean))];
+  const queryParts = [...new Set([...games, ...genreFallback].map((s) => s.trim()).filter(Boolean))];
+  const moodParts = [...new Set(hint.mood.split(/\s+/u).map((s) => s.trim()).filter(Boolean))];
   return {
     query: queryParts.join(" "),
     mood: moodParts.join(" "),
@@ -307,7 +281,7 @@ export async function assignStoreBgmToNewMaps(
       const hint = options?.hints?.[map.id];
       const scene = inferMapStoreScene(map, hint);
       const tileset = project.tilesets[map.tilesetId];
-      const darkOrDungeon = scene === "dungeon" || /어두운|어둡|황무지|폐허|저주|암흑|dark|cursed/iu.test(`${taskText} ${map.name ?? ""}`);
+      const darkOrDungeon = scene === "dungeon";
       const tsHint = tilesetMusicHint(map.tilesetId, tileset?.family, projectSeed, darkOrDungeon);
       const storedLines = projectMusicLines(project.assets.uploaded);
       const hasStoredLine = Object.keys(storedLines).length > 0;

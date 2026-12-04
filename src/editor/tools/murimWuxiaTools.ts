@@ -1,5 +1,6 @@
 // 무림 강호 · 중원 협객 (murim_wuxia) 야외 구성 도구 — compose_murim_wuxia_map, link_murim_wuxia_interior.
 import { isMurimTilesetDef } from "@/ai/murimWuxiaPolicy";
+import { applyComposerPlacements } from "@/project/composerPlacements";
 import { canMove, isPassable } from "@/project/collision";
 import { cropExtraLayers, setLayerTileAt } from "@/project/mapLayers";
 import { clearTileStack } from "@/project/mapOverlayTiles";
@@ -61,6 +62,7 @@ function writeAndCheck(next: Project, target: GameMap, r: MurimResult): string[]
   }
   target.lowerTiles = [...r.lower];
   target.upperTiles = [...r.upper];
+  applyComposerPlacements(target, next.tilesets[target.tilesetId], r.placements);
   const errs: string[] = [];
   const W = target.width;
   if (!walkable(next, target, r.start.x, r.start.y)) errs.push(`시작 칸 (${r.start.x},${r.start.y}) 이 막혔다`);

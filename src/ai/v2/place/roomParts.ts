@@ -52,15 +52,31 @@ export const SHAPE_EXAMPLES: readonly { readonly shape: string; readonly ko: str
       { name: "chest", at: "sw", items: [{ id: "chest" }, { id: "crate", dx: 1 }] }] } }] },
 ];
 
-const KIND_WORDS: readonly [RegExp, string][] = [
-  [/서재|study|집무|연구실|공부/iu, "study"], [/서고|도서|library/iu, "library"], [/침실|bedroom|침방/iu, "bedroom"], [/객실|inn.?room/iu, "inn_room"],
-  [/부엌|주방|kitchen/iu, "kitchen"], [/거실|living|응접/iu, "living"], [/식당|dining/iu, "dining"], [/선술집|주점|tavern|여관 홀/iu, "tavern"],
-  [/창고|storeroom/iu, "storeroom"], [/연금|alchemy/iu, "alchemy"], [/대장간|forge/iu, "forge"], [/작업|workshop/iu, "workshop"], [/예배|chapel|성당/iu, "chapel"],
-];
-/** 어느 방에나 쓰는 일반 가구(의자 네 방향·안락의자·탁자·등·화분·상자·시계). */
-const COMMON = /^(chair [NSEW]|stool|armchair|sofa|roundtable|dining 1x1|dining 2x1|potted|plant|floor lamp|lamp|candelabra|chest|clock|globe|fireplace|window|curtained window|picture|wall map|book pile|crate)\b/iu;
+const ROOM_KINDS = new Set([
+  "study", "library", "bedroom", "inn_room", "kitchen", "living", "dining",
+  "tavern", "storeroom", "alchemy", "forge", "workshop", "chapel",
+]);
+/** 어느 방에나 쓰는 일반 가구 접두사. */
+const COMMON_PREFIXES = [
+  "chair n", "chair s", "chair e", "chair w", "stool", "armchair", "sofa", "roundtable",
+  "dining 1x1", "dining 2x1", "potted", "plant", "floor lamp", "lamp", "candelabra",
+  "chest", "clock", "globe", "fireplace", "window", "curtained window", "picture",
+  "wall map", "book pile", "crate",
+] as const;
 
-export function roomKindOf(purpose: string): string { return KIND_WORDS.find(([re]) => re.test(purpose))?.[1] ?? "study"; }
+const isCommonPiece = (id: string): boolean => {
+  const low = id.toLowerCase();
+  return COMMON_PREFIXES.some((p) => low === p || low.startsWith(`${p} `) || low.startsWith(`${p}:`));
+};
+
+export function roomKindOf(purpose: string): string {
+  const tokens = purpose.trim().toLowerCase().split(/[\s,·/]+/u).filter(Boolean);
+  for (const tok of tokens) {
+    const norm = tok.replaceAll("-", "_");
+    if (ROOM_KINDS.has(norm)) return norm;
+  }
+  return "study";
+}
 
 interface RoomPartsOut {
   readonly tileset: string;
@@ -97,7 +113,7 @@ export function roomParts(project: Project, purpose: string, query?: string, til
     let score = (fromTemplates.get(id) ?? 0) * 3;
     if (words.some((w) => hay.includes(w))) score += 4;
     if (hay.includes(kind)) score += 2;
-    if (COMMON.test(id)) score += 1.5;
+    if (isCommonPiece(id)) score += 1.5;
     if (score > 0) scored.push([id, score]);
   }
   scored.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));

@@ -1,6 +1,6 @@
 // 이벤트 명령 스키마 카탈로그 — 잔여 23종.
 //
-// catalog.ts 와 함께 COMMAND_KINDS 75종 전부를 덮는다. 파일을 나눈 이유는 분량뿐이며
+// catalog.ts 와 함께 COMMAND_KINDS 전부를 덮는다. 파일을 나눈 이유는 분량뿐이며
 // 등록 순서는 의미가 없다 (kind 별 레지스트리).
 //
 // 여기 있는 명령 중 shop·addLight·spawnFieldEnemy 는 필드 어휘로 표현되지 않는 부분을

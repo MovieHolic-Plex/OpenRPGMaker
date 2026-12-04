@@ -47,6 +47,15 @@ describe("aiChangeSummaryCard", () => {
       expect(changeCountsLine(items)).toBe("맵 1 · 이벤트 2");
     });
 
+    it("does not list maps whose only difference is a property fill or an empty layer", () => {
+      const before = seed();
+      const forest = { ...before.maps.map_east!, id: "map_forest", name: "숲" } as GameMap;
+      const base = { ...before, maps: { ...before.maps, map_forest: forest } } as Project;
+      const filled = withMap(base, "map_forest", { battleBackground: "battle-scenery-forest", encounterRate: 10, lowerOverlayTiles: new Array(forest.width * forest.height).fill(-1) });
+      const after = withMap(filled, "map_east", { events: [npc("ev_a", 1, 1, "촌장"), npc("ev_b", 2, 2, "약장수")] });
+      expect(listChangeItems(base, after).map((item) => `${item.kind}:${item.change}:${item.id}`)).toEqual(["event:added:ev_b"]);
+    });
+
     it("reports a new map once and its events", () => {
       const before = seed();
       const after = { ...before, maps: { ...before.maps, map_new: { ...before.maps.map_east!, id: "map_new", name: "숲속 마을" } } } as Project;
@@ -426,19 +435,27 @@ describe("aiChatPanel", () => {
         expect(offenders).toEqual([]);
       });
 
-      it("메뉴 토글과 유일 항목이 패널에 있다", () => {
+      it("메뉴 토글과 핵심 항목만 패널에 있다", () => {
         const panel = renderPanel();
         expect(findByTestId(panel, "ai-command-menu-toggle")).toBeTruthy();
         for (const testid of [
-          "ai-command-menu-export",
-          "ai-command-menu-tools",
-          "ai-command-menu-compact",
-          "ai-command-menu-instructions",
+          "ai-new-chat",
+          "ai-command-menu-settings",
         ]) {
           expect(findByTestId(panel, testid), testid).toBeTruthy();
         }
-        expect(findByTestId(panel, "ai-command-menu-dock")).toBeNull();
-        expect(findByTestId(panel, "ai-command-menu-settings")).toBeTruthy();
+        for (const removed of [
+          "ai-command-menu-dock",
+          "ai-command-menu-instructions",
+          "ai-command-menu-export",
+          "ai-command-menu-tools",
+          "ai-command-menu-compact",
+          "ai-command-menu-logs",
+          "ai-assistant-settings-sheet",
+          "ai-job-entry-dock",
+        ]) {
+          expect(findByTestId(panel, removed), removed).toBeNull();
+        }
       });
     });
     describe("설정 진입점", () => {
@@ -450,16 +467,12 @@ describe("aiChatPanel", () => {
         expect(findByTestId(panel, "ai-settings-command-bar")).toBeNull();
       });
 
-      it("⋯ 의 설정은 시트를 열고, 맨 위 모델 줄이 설정 모달을 연다", () => {
+      it("⋯ 의 설정이 설정 모달을 바로 연다", () => {
         const panel = renderPanel();
         const settings = findByTestId(panel, "ai-command-menu-settings") as unknown as FakeElement;
-        expect(settings.getAttribute("aria-label")).toBe("설정");
+        expect(settings.getAttribute("aria-label")).toBe("AI 설정 열기");
         settings.click();
-        const sheet = findByTestId(panel, "ai-assistant-settings-sheet") as unknown as FakeElement;
-        expect(sheet.hidden).toBe(false);
-        const model = findByTestId(panel, "ai-assistant-settings-model") as unknown as FakeElement;
-        expect(model.getAttribute("aria-label")).toBe("AI 설정 열기");
-        model.click();
+        expect(findByTestId(panel, "ai-assistant-settings-sheet")).toBeNull();
         expect(findByTestId(document.body as unknown as FakeElement, "ai-settings-modal")).toBeTruthy();
       });
     });

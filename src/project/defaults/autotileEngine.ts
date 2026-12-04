@@ -210,7 +210,43 @@ export function canonicalAutotileMask8(mask: number): number {
   return c;
 }
 
-/** 마스크 → 변형 칸. 칸 좌표(x,y)를 주면 위치 위상 변형(phaseVariants)을 먼저 본다. */
+const clockwiseGroupCache = new WeakMap<AutotileGroup, boolean>();
+
+/**
+ * 일부 47-blob 칩셋(farm_valley · hunter_gate · occult_zombie)은 variantMap 키가 시계방향 8비트
+ * (N=1, NE=2, E=4, SE=8, S=16, SW=32, W=64, NW=128)로 구워져 있다.
+ * 기본 엔진 비트(N=1, E=2, S=4, W=8, NE=16, SE=32, SW=64, NW=128)와 자동 구별한다.
+ */
+function isClockwiseVariantMap(group: AutotileGroup): boolean {
+  if ((group.neighborhood ?? 4) !== 8) return false;
+  const cached = clockwiseGroupCache.get(group);
+  if (cached !== undefined) return cached;
+  const vm = group.variantMap;
+  const m0 = vm["0"];
+  const cw = m0 !== undefined && vm["2"] === m0 && vm["8"] === m0 && vm["16"] !== m0 && vm["64"] !== m0;
+  clockwiseGroupCache.set(group, cw);
+  return cw;
+}
+
+function engineMaskToClockwise(mask: number): number {
+  const { N, E, S, W, NE, SE, SW, NW } = AUTOTILE_DIR;
+  const n = (mask & N) !== 0;
+  const e = (mask & E) !== 0;
+  const s = (mask & S) !== 0;
+  const w = (mask & W) !== 0;
+  let out = 0;
+  if (n) out |= 1;
+  if (n && e && (mask & NE) !== 0) out |= 2;
+  if (e) out |= 4;
+  if (s && e && (mask & SE) !== 0) out |= 8;
+  if (s) out |= 16;
+  if (s && w && (mask & SW) !== 0) out |= 32;
+  if (w) out |= 64;
+  if (n && w && (mask & NW) !== 0) out |= 128;
+  return out;
+}
+
+/** 마스크 → 변형 칸. 칸 좌표(x,y)를 주면 위치 위상 변형(phaseVariants) · 4×4 속 타일(interiorVariants)을 함께 반영한다. */
 export function autotileVariantForMask(group: AutotileGroup, mask: number, x?: number, y?: number): number | undefined {
   const phase = group.phaseVariants;
   if (phase && x !== undefined && y !== undefined && phase.w > 0 && phase.h > 0) {
@@ -219,26 +255,65 @@ export function autotileVariantForMask(group: AutotileGroup, mask: number, x?: n
     const hit = table?.[String(mask)] ?? table?.[String(canonicalAutotileMask8(mask))];
     if (typeof hit === "number") return hit;
   }
-  const value = group.variantMap[String(mask)];
+  const lookupMask = isClockwiseVariantMap(group) ? engineMaskToClockwise(mask) : mask;
+  if (lookupMask === 255 && x !== undefined && y !== undefined) {
+    const int0 = group.interiorVariants?.[0];
+    if (int0 && int0.length === 16) {
+      const px = ((x % 4) + 4) % 4;
+      const py = ((y % 4) + 4) % 4;
+      const hit = int0[py * 4 + px];
+      if (typeof hit === "number") return hit;
+    }
+  }
+  const value = group.variantMap[String(lookupMask)];
   return typeof value === "number" ? value : undefined;
 }
 
+const cachedTileIdSets = new WeakMap<readonly number[], { readonly length: number; readonly set: ReadonlySet<number> }>();
+
+function tileIdSet(ids: readonly number[]): ReadonlySet<number> {
+  const cached = cachedTileIdSets.get(ids);
+  if (cached && cached.length === ids.length) return cached.set;
+  const set = new Set<number>(ids);
+  cachedTileIdSets.set(ids, { length: ids.length, set });
+  return set;
+}
+
+function memberSet(group: AutotileGroup): ReadonlySet<number> {
+  return tileIdSet(group.memberTileIds);
+}
+
 function connectSet(group: AutotileGroup): ReadonlySet<number> {
-  return new Set<number>(group.connectTileIds ?? group.memberTileIds);
+  return tileIdSet(group.connectTileIds ?? group.memberTileIds);
+}
+
+function borderSet(group: AutotileGroup): ReadonlySet<number> | undefined {
+  return group.borderTileIds?.length ? tileIdSet(group.borderTileIds) : undefined;
+}
+
+function isNeighborConnected(group: AutotileGroup): (tile: number) => boolean {
+  const border = borderSet(group);
+  if (border) return (tile: number): boolean => !border.has(tile);
+  const connect = connectSet(group);
+  return (tile: number): boolean => connect.has(tile);
 }
 
 function triggerSet(group: AutotileGroup): ReadonlySet<number> {
-  return new Set<number>(group.triggerTileIds ?? group.connectTileIds ?? group.memberTileIds);
+  const base = group.triggerTileIds ?? group.connectTileIds ?? group.memberTileIds;
+  if (!group.borderTileIds?.length) return tileIdSet(base);
+  const combined = new Set<number>(base);
+  for (const id of group.borderTileIds) combined.add(id);
+  return combined;
 }
 
 // (x,y) 가 그룹 멤버 타일일 때 이웃 기반으로 결정된 변형 타일. 아니면 undefined.
 export function autotileVariantForCell(map: AutotileMapView, group: AutotileGroup, x: number, y: number): number | undefined {
   const current = tileAt(map, x, y);
   if (typeof current !== "number") return undefined;
-  const members = new Set<number>(group.memberTileIds);
+  const members = memberSet(group);
   if (!members.has(current)) return undefined;
-  const connect = connectSet(group);
-  const mask = autotileNeighborMask(map, x, y, (tile) => connect.has(tile), group.neighborhood ?? 4, group.edgeConnects === true || group.outsideConnects === true);
+  const isConnected = isNeighborConnected(group);
+  const mask = autotileNeighborMask(map, x, y, isConnected, group.neighborhood ?? 4, group.edgeConnects === true || group.outsideConnects === true);
   return autotileVariantForMask(group, mask, x, y);
 }
 
@@ -258,8 +333,7 @@ export function shapeAutotileGroupAround(
   canWrite?: (x: number, y: number) => boolean
 ): void {
   const members = new Set<number>(group.memberTileIds);
-  const connect = connectSet(group);
-  const isConnected = (tile: number): boolean => connect.has(tile);
+  const isConnected = isNeighborConnected(group);
   const neighborhood = group.neighborhood ?? 4;
   const edgeConnects = group.edgeConnects === true || group.outsideConnects === true;
   const offsets = neighborhood === 8 ? RECHECK_OFFSETS_8 : RECHECK_OFFSETS;

@@ -1,0 +1,1118 @@
+{
+  "schema": "oprn-building-gen-kit/1",
+  "kitId": "ref34-modular-kit",
+  "title": "3/4 평옥상 맨사드 & ╱╲ 교차박공·베란다 고밀도 모듈형 빌딩 킷 (v2)",
+  "palette": "../../harness/building-gen/palettes/fable-city.json",
+  "partsDir": "parts",
+  "assembledDir": "assembled",
+  "parts": [
+    {
+      "id": "m_deck_nw",
+      "file": "m_deck_nw.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "m_deck_n_a",
+      "file": "m_deck_n_a.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "m_deck_n_b",
+      "file": "m_deck_n_b.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "m_deck_ne",
+      "file": "m_deck_ne.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "m_deck_w",
+      "file": "m_deck_w.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "m_deck_c_a",
+      "file": "m_deck_c_a.png",
+      "role": "deck_fill",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "m_deck_c_b",
+      "file": "m_deck_c_b.png",
+      "role": "deck_fill",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "m_deck_e",
+      "file": "m_deck_e.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "m_deck_sw",
+      "file": "m_deck_sw.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "m_deck_s",
+      "file": "m_deck_s.png",
+      "role": "deck_edge",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "m_deck_se",
+      "file": "m_deck_se.png",
+      "role": "deck_corner",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "m_skirt_l",
+      "file": "m_skirt_l.png",
+      "role": "mansard_left",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "m_skirt_m_a",
+      "file": "m_skirt_m_a.png",
+      "role": "mansard_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "m_skirt_m_b",
+      "file": "m_skirt_m_b.png",
+      "role": "mansard_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "m_skirt_r",
+      "file": "m_skirt_r.png",
+      "role": "mansard_right",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "m_turret_top",
+      "file": "m_turret_top.png",
+      "role": "tower_top",
+      "w": 3,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 12
+    },
+    {
+      "id": "m_gable_cap",
+      "file": "m_gable_cap.png",
+      "role": "gable_valley",
+      "w": 3,
+      "h": 2
+    },
+    {
+      "id": "m_gable_slope",
+      "file": "m_gable_slope.png",
+      "role": "gable_slope",
+      "w": 3,
+      "h": 1
+    },
+    {
+      "id": "m_gable_front",
+      "file": "m_gable_front.png",
+      "role": "gable_front",
+      "w": 3,
+      "h": 2
+    },
+    {
+      "id": "m_wall_quoin_l",
+      "file": "m_wall_quoin_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "m_wall_brick_m_a",
+      "file": "m_wall_brick_m_a.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "m_wall_brick_m_b",
+      "file": "m_wall_brick_m_b.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "m_wall_win_m_a",
+      "file": "m_wall_win_m_a.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "m_wall_win_m_b",
+      "file": "m_wall_win_m_b.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "m_wall_quoin_r",
+      "file": "m_wall_quoin_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "m_door_portal_4w",
+      "file": "m_door_portal_4w.png",
+      "role": "portal",
+      "w": 4,
+      "h": 2
+    },
+    {
+      "id": "m_plinth_l",
+      "file": "m_plinth_l.png",
+      "role": "band_left",
+      "w": 1,
+      "h": 1,
+      "grounded": true
+    },
+    {
+      "id": "m_plinth_m_a",
+      "file": "m_plinth_m_a.png",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "grounded": true
+    },
+    {
+      "id": "m_plinth_m_b",
+      "file": "m_plinth_m_b.png",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "grounded": true
+    },
+    {
+      "id": "m_plinth_grille",
+      "file": "m_plinth_grille.png",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "grounded": true
+    },
+    {
+      "id": "m_plinth_r",
+      "file": "m_plinth_r.png",
+      "role": "band_right",
+      "w": 1,
+      "h": 1,
+      "grounded": true
+    },
+    {
+      "id": "m_side_stair",
+      "file": "m_side_stair.png",
+      "role": "terrace_stair",
+      "w": 2,
+      "h": 5,
+      "grounded": true
+    },
+    {
+      "id": "m_portal_stair_2w",
+      "file": "m_portal_stair_2w.png",
+      "role": "terrace_stair",
+      "w": 2,
+      "h": 1,
+      "grounded": true
+    },
+    {
+      "id": "addon_chimney_brick",
+      "file": "addon_chimney_brick.png",
+      "role": "chimney_topdown",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "l_roof_l",
+      "file": "l_roof_l.png",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 26
+    },
+    {
+      "id": "l_roof_m_a",
+      "file": "l_roof_m_a.png",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3
+    },
+    {
+      "id": "l_roof_m_b",
+      "file": "l_roof_m_b.png",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3
+    },
+    {
+      "id": "l_roof_r",
+      "file": "l_roof_r.png",
+      "role": "roof_right",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 26
+    },
+    {
+      "id": "l_gable_valley",
+      "file": "l_gable_valley.png",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 2
+    },
+    {
+      "id": "l_gable_slope",
+      "file": "l_gable_slope.png",
+      "role": "gable_slope",
+      "w": 4,
+      "h": 1
+    },
+    {
+      "id": "l_gable_truss",
+      "file": "l_gable_truss.png",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2
+    },
+    {
+      "id": "l_wall_l",
+      "file": "l_wall_l.png",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "l_wall_r",
+      "file": "l_wall_r.png",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "l_wall_log_m",
+      "file": "l_wall_log_m.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "l_wall_win_m",
+      "file": "l_wall_win_m.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "l_wall_lantern_m",
+      "file": "l_wall_lantern_m.png",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "l_door_portal",
+      "file": "l_door_portal.png",
+      "role": "portal",
+      "w": 4,
+      "h": 2
+    },
+    {
+      "id": "l_porch_l",
+      "file": "l_porch_l.png",
+      "role": "porch_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "l_porch_m_a",
+      "file": "l_porch_m_a.png",
+      "role": "porch_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "l_porch_m_b",
+      "file": "l_porch_m_b.png",
+      "role": "porch_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "l_porch_r",
+      "file": "l_porch_r.png",
+      "role": "porch_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "l_porch_shaded_l",
+      "file": "l_porch_shaded_l.png",
+      "role": "porch_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "l_porch_shaded_a",
+      "file": "l_porch_shaded_a.png",
+      "role": "porch_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "l_porch_shaded_b",
+      "file": "l_porch_shaded_b.png",
+      "role": "porch_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "l_porch_shaded_r",
+      "file": "l_porch_shaded_r.png",
+      "role": "porch_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "l_portico_col_l",
+      "file": "l_portico_col_l.png",
+      "role": "porch_column",
+      "w": 1,
+      "h": 4,
+      "minShaftPx": 44
+    },
+    {
+      "id": "l_portico_col_r",
+      "file": "l_portico_col_r.png",
+      "role": "porch_column",
+      "w": 1,
+      "h": 4,
+      "minShaftPx": 44
+    },
+    {
+      "id": "l_veranda_col_l",
+      "file": "l_veranda_col_l.png",
+      "role": "porch_column",
+      "w": 1,
+      "h": 4,
+      "minShaftPx": 50
+    },
+    {
+      "id": "l_veranda_beam_m",
+      "file": "l_veranda_beam_m.png",
+      "role": "prop_addon",
+      "w": 1,
+      "h": 1
+    },
+    {
+      "id": "l_veranda_col_r",
+      "file": "l_veranda_col_r.png",
+      "role": "porch_column",
+      "w": 1,
+      "h": 4,
+      "minShaftPx": 50
+    },
+    {
+      "id": "l_porch_stair",
+      "file": "l_porch_stair.png",
+      "role": "terrace_stair",
+      "w": 4,
+      "h": 2,
+      "grounded": true
+    },
+    {
+      "id": "addon_chimney_stone",
+      "file": "addon_chimney_stone.png",
+      "role": "chimney_topdown",
+      "w": 1,
+      "h": 2
+    },
+    {
+      "id": "addon_dormer_34",
+      "file": "addon_dormer_34.png",
+      "role": "dormer_34",
+      "w": 2,
+      "h": 2
+    },
+    {
+      "id": "l_plinth_l",
+      "file": "l_plinth_l.png",
+      "role": "band_left",
+      "w": 1,
+      "h": 1,
+      "grounded": true
+    },
+    {
+      "id": "l_plinth_m",
+      "file": "l_plinth_m.png",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "grounded": true
+    },
+    {
+      "id": "l_plinth_r",
+      "file": "l_plinth_r.png",
+      "role": "band_right",
+      "w": 1,
+      "h": 1,
+      "grounded": true
+    }
+  ],
+  "compounds": [
+    {
+      "id": "mansion-grand-l",
+      "name": "평옥상 맨사드 대저택 (ㄱ자 조립)",
+      "topology": "asymmetric_tower_l",
+      "tier": "large",
+      "w": 11,
+      "h": 10,
+      "door": {
+        "dx": 0,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "stamps": [
+        {
+          "part": "m_turret_top",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "macro": "deck_9slice",
+          "x": 5,
+          "y": 1,
+          "w": 6,
+          "h": 3,
+          "nw": "m_deck_nw",
+          "n": [
+            "m_deck_n_a",
+            "m_deck_n_b"
+          ],
+          "ne": "m_deck_ne",
+          "w_edge": [
+            "m_deck_w"
+          ],
+          "center": [
+            "m_deck_c_a",
+            "m_deck_c_b"
+          ],
+          "e_edge": [
+            "m_deck_e"
+          ],
+          "sw": "m_deck_sw",
+          "s": [
+            "m_deck_s"
+          ],
+          "se": "m_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 4,
+          "w": 6,
+          "left": "m_skirt_l",
+          "mids": [
+            "m_skirt_m_a",
+            "m_skirt_m_b",
+            "m_skirt_m_a"
+          ],
+          "right": "m_skirt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 5,
+          "y": 6,
+          "w": 6,
+          "left": "m_wall_win_m_a",
+          "mids": [
+            "m_wall_brick_m_a",
+            "m_wall_win_m_b",
+            "m_wall_brick_m_b",
+            "m_wall_win_m_a"
+          ],
+          "right": "m_wall_quoin_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 5,
+          "y": 8,
+          "w": 6,
+          "left": "m_plinth_m_a",
+          "mids": [
+            "m_plinth_m_b",
+            "m_plinth_grille",
+            "m_plinth_m_a",
+            "m_plinth_m_b"
+          ],
+          "right": "m_plinth_r"
+        },
+        {
+          "part": "addon_chimney_brick",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "part": "addon_chimney_brick",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "part": "m_side_stair",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "macro": "gable_wing",
+          "x": 2,
+          "y": 1,
+          "valley": "m_gable_cap",
+          "slope": "m_gable_slope",
+          "slopeRows": 1,
+          "front": "m_gable_front"
+        },
+        {
+          "part": "addon_chimney_brick",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 3,
+          "left": "m_wall_quoin_l",
+          "mids": [
+            "m_wall_win_m_a"
+          ],
+          "right": "m_wall_quoin_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 3,
+          "left": "m_wall_quoin_l",
+          "mids": [
+            "m_wall_win_m_b"
+          ],
+          "right": "m_wall_quoin_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 2,
+          "y": 9,
+          "w": 3,
+          "left": "m_plinth_l",
+          "mids": [
+            "m_plinth_grille"
+          ],
+          "right": "m_plinth_r"
+        },
+        {
+          "part": "m_gable_front",
+          "x": 2,
+          "y": 3
+        }
+      ]
+    },
+    {
+      "id": "townhouse-twin-u",
+      "name": "쌍박공 중정 맨사드 연립관 (ㄷ자 조립)",
+      "topology": "courtyard_u",
+      "tier": "large",
+      "w": 10,
+      "h": 9,
+      "door": {
+        "dx": 4,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "passableCells": [
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ]
+      ],
+      "stamps": [
+        {
+          "macro": "deck_9slice",
+          "x": 3,
+          "y": 1,
+          "w": 4,
+          "h": 2,
+          "nw": "m_deck_nw",
+          "n": [
+            "m_deck_n_a",
+            "m_deck_n_b"
+          ],
+          "ne": "m_deck_ne",
+          "w_edge": [
+            "m_deck_w"
+          ],
+          "center": [
+            "m_deck_c_a",
+            "m_deck_c_b"
+          ],
+          "e_edge": [
+            "m_deck_e"
+          ],
+          "sw": "m_deck_sw",
+          "s": [
+            "m_deck_s"
+          ],
+          "se": "m_deck_se"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 3,
+          "w": 4,
+          "left": "m_skirt_l",
+          "mids": [
+            "m_skirt_m_a",
+            "m_skirt_m_b"
+          ],
+          "right": "m_skirt_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 3,
+          "y": 7,
+          "w": 4,
+          "left": "m_plinth_m_a",
+          "mids": [
+            "m_plinth_m_b",
+            "m_plinth_m_a"
+          ],
+          "right": "m_plinth_r"
+        },
+        {
+          "part": "m_door_portal_4w",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "m_portal_stair_2w",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "macro": "gable_wing",
+          "x": 0,
+          "y": 1,
+          "valley": "m_gable_cap",
+          "slope": "m_gable_slope",
+          "slopeRows": 1,
+          "front": "m_gable_front"
+        },
+        {
+          "part": "addon_chimney_brick",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 3,
+          "left": "m_wall_quoin_l",
+          "mids": [
+            "m_wall_win_m_b"
+          ],
+          "right": "m_wall_quoin_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 8,
+          "w": 3,
+          "left": "m_plinth_l",
+          "mids": [
+            "m_plinth_grille"
+          ],
+          "right": "m_plinth_r"
+        },
+        {
+          "macro": "gable_wing",
+          "x": 7,
+          "y": 1,
+          "valley": "m_gable_cap",
+          "slope": "m_gable_slope",
+          "slopeRows": 1,
+          "front": "m_gable_front"
+        },
+        {
+          "part": "addon_chimney_brick",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 7,
+          "y": 6,
+          "w": 3,
+          "left": "m_wall_quoin_l",
+          "mids": [
+            "m_wall_win_m_a"
+          ],
+          "right": "m_wall_quoin_r"
+        },
+        {
+          "macro": "band_span",
+          "x": 7,
+          "y": 8,
+          "w": 3,
+          "left": "m_plinth_l",
+          "mids": [
+            "m_plinth_grille"
+          ],
+          "right": "m_plinth_r"
+        }
+      ]
+    },
+    {
+      "id": "lodge-porch-cruciform",
+      "name": "교차박공 깊은 베란다 산장 (ㅜ자 조립)",
+      "topology": "cruciform_portico",
+      "tier": "large",
+      "w": 12,
+      "h": 9,
+      "door": {
+        "dx": 5,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "stamps": [
+        {
+          "part": "addon_chimney_stone",
+          "x": 9,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "left": "l_roof_l",
+          "mids": [
+            "l_roof_m_a",
+            "l_roof_m_b"
+          ],
+          "right": "l_roof_r"
+        },
+        {
+          "part": "addon_dormer_34",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "addon_dormer_34",
+          "x": 8,
+          "y": 2
+        },
+        {
+          "part": "l_wall_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "l_wall_win_m",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "l_wall_win_m",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "l_wall_lantern_m",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "l_door_portal",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "l_wall_lantern_m",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "part": "l_wall_win_m",
+          "x": 9,
+          "y": 4
+        },
+        {
+          "part": "l_wall_win_m",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "l_wall_r",
+          "x": 11,
+          "y": 4
+        },
+        {
+          "macro": "porch_span",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "left": "l_porch_l",
+          "mids": [
+            "l_porch_m_a",
+            "l_porch_m_b",
+            "l_porch_m_a",
+            "l_porch_m_b",
+            "l_porch_shaded_b",
+            "l_porch_shaded_a",
+            "l_porch_shaded_b",
+            "l_porch_m_b",
+            "l_porch_m_a",
+            "l_porch_m_b"
+          ],
+          "right": "l_porch_r",
+          "stairPart": "l_porch_stair",
+          "stairDx": 4,
+          "stairDy": 1
+        },
+        {
+          "macro": "gable_wing",
+          "x": 4,
+          "y": 1,
+          "valley": "l_gable_valley",
+          "slope": "l_gable_slope",
+          "slopeRows": 0,
+          "front": "l_gable_truss"
+        },
+        {
+          "part": "l_portico_col_l",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "l_portico_col_r",
+          "x": 7,
+          "y": 4
+        }
+      ]
+    },
+    {
+      "id": "inn-corner-annex",
+      "name": "길목 ㄱ자 베란다 여관 (ㄱ자 조립)",
+      "topology": "canopy_annex",
+      "tier": "large",
+      "w": 10,
+      "h": 9,
+      "door": {
+        "dx": 2,
+        "dy": 5,
+        "w": 2,
+        "h": 1
+      },
+      "stamps": [
+        {
+          "part": "addon_chimney_stone",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 10,
+          "left": "l_roof_l",
+          "mids": [
+            "l_roof_m_a",
+            "l_roof_m_b"
+          ],
+          "right": "l_roof_r"
+        },
+        {
+          "part": "addon_dormer_34",
+          "x": 2,
+          "y": 2
+        },
+        {
+          "part": "l_wall_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "l_door_portal",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "l_wall_log_m",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "macro": "porch_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "l_porch_l",
+          "mids": [
+            "l_porch_shaded_a",
+            "l_porch_shaded_b",
+            "l_porch_shaded_a",
+            "l_porch_shaded_b"
+          ],
+          "right": "l_porch_shaded_r",
+          "stairPart": "l_porch_stair",
+          "stairDx": 1,
+          "stairDy": 1
+        },
+        {
+          "part": "l_veranda_col_l",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "l_veranda_beam_m",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "l_veranda_beam_m",
+          "x": 2,
+          "y": 4
+        },
+        {
+          "part": "l_veranda_beam_m",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "l_veranda_beam_m",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "l_veranda_col_r",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "part": "l_wall_l",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "l_wall_log_m",
+          "x": 7,
+          "y": 5
+        },
+        {
+          "part": "l_wall_log_m",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "part": "l_wall_r",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "l_wall_l",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "l_wall_win_m",
+          "x": 7,
+          "y": 6
+        },
+        {
+          "part": "l_wall_lantern_m",
+          "x": 8,
+          "y": 6
+        },
+        {
+          "part": "l_wall_r",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "macro": "band_span",
+          "x": 6,
+          "y": 8,
+          "w": 4,
+          "left": "l_plinth_l",
+          "mids": [
+            "l_plinth_m"
+          ],
+          "right": "l_plinth_r"
+        },
+        {
+          "macro": "gable_wing",
+          "x": 6,
+          "y": 1,
+          "valley": "l_gable_valley",
+          "slope": "l_gable_slope",
+          "slopeRows": 1,
+          "front": "l_gable_truss"
+        }
+      ]
+    }
+  ]
+}

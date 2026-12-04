@@ -226,6 +226,56 @@ describe("projectReliefSuite", () => {
         expect(cellLift(f, 16, 6)).toBe(9);
         expect(cellLift(f, 0, 12)).toBe(3);
         expect(f.maxLift).toBe(9);
+        // 0단 하늘이 남쪽 끝에 닿아 있으면 bottomInset 은 0이다
+        expect(f.bottomInset).toBe(0);
+      });
+
+      it("trims bottomInset only when sheer south edge is lifted everywhere, and fills sheer south extension with forward-tiled base ground (sampleBase)", () => {
+        // 남쪽 끝까지 모두 1단 이상인 깎아지른 숲 → bottomInset = 3단(48px)
+        const forest = scene();
+        for (let i = 0; i < forest.levels.length; i++) forest.levels[i] = Math.max(1, forest.levels[i]!);
+        expect(reliefLiftField(forest).bottomInset).toBe(3);
+        // 일반 지형(K=1)은 남쪽 끝이 모두 1단이어도 절벽 앞면이 아래를 채우므로 bottomInset = 0
+        expect(reliefLiftField({ ...forest, style: undefined }).bottomInset).toBe(0);
+
+        // sample 은 2층 그림자 색(어두운 빨강 40,10,10), sampleBase 는 1층 지면(줄 번호별 고유 녹색 100+y)을 반환
+        const ground = {
+          cells: new Int32Array(W * H),
+          signature: 1,
+          sample(_px: number, py: number, out: Uint8ClampedArray, o: number) {
+            out[o] = 40; out[o + 1] = 10 + (Math.floor(py) % 16); out[o + 2] = 10; out[o + 3] = 255;
+            return true;
+          },
+          sampleBase(_px: number, py: number, out: Uint8ClampedArray, o: number) {
+            out[o] = 80; out[o + 1] = 120 + (Math.floor(py) % 16) * 4; out[o + 2] = 70; out[o + 3] = 255;
+            return true;
+          },
+        };
+        const g = reliefGrids(forest);
+        const opts = reliefRenderOptions(forest, ground);
+        const full = renderRelief(g.eff, opts);
+        const lastRowTop = (H - 1) * 16 + full.pad - 3 * 16;
+        const sx = 4 * 16 + 8;
+        // 실제 마지막 행 안쪽은 2층 오버레이 포함 sample() 을 쓴다
+        const insideIdx = (lastRowTop + 8) * full.PW + sx;
+        expect(full.rgba[insideIdx * 4 + 1]!).toBeLessThan(80);
+        // 남쪽 연장 띠(southFill)는 sampleBase() 를 쓰고 16px 정방향 타일링(k%16)이어야 한다
+        const ext0 = (lastRowTop + 16) * full.PW + sx;
+        const ext1 = (lastRowTop + 17) * full.PW + sx;
+        const ext16 = (lastRowTop + 32) * full.PW + sx;
+        expect(full.rgba[ext0 * 4 + 1]!).toBeGreaterThan(100);
+        expect(full.rgba[ext1 * 4 + 1]!).toBeGreaterThan(full.rgba[ext0 * 4 + 1]!);
+        expect(full.rgba[ext16 * 4 + 1]!).toBe(full.rgba[ext0 * 4 + 1]!);
+        // 부분 굽기(window)도 ground/sampleBase 포함해 전체 굽기와 화소 단위 일치
+        const PW = W * 16, SH = full.SH, pad = full.pad;
+        const win = reliefWindowFor(0, 192, PW, SH, W, H, pad, SHEER_REACH);
+        const part = renderRelief(cropReliefGrid(g.eff, win), { ...opts, window: { cx: win.cx, cy: win.cy, pad, PW, SH, pruned: cropReliefGrid(g.pruned, win) } });
+        let diff = 0;
+        for (let y = 192; y < SH; y++) for (let x = 0; x < PW; x++) {
+          const i = y * PW + x, j = (y - win.cy * 16) * part.PW + (x - win.cx * 16);
+          for (let c = 0; c < 4; c++) if (full.rgba[i * 4 + c] !== part.rgba[j * 4 + c]) { diff++; break; }
+        }
+        expect(diff).toBe(0);
       });
     });
     describe("sheer void and climbing cells (engine)", () => {

@@ -99,6 +99,12 @@ export interface HunterGatePalette {
 }
 
 const BUILDING_KO: Readonly<Record<string, string>> = {
+  "hg-bgen-awakener-association-hq": "각성자협회 중앙본부 타워",
+  "hg-bgen-srank-gate-bunker": "S급 차원게이트 봉쇄 방벽기지",
+  "hg-bgen-manacore-skybridge-labs": "마정석 제련·연금 연구동",
+  "hg-bgen-raid-guild-canopy-hall": "대형 레이드 길드 청사",
+  "hg-bgen-hunter-training-courtyard": "각성자 전술훈련원 중정",
+  "hg-bgen-artifact-auction-arcade": "마도구·아티팩트 경매 거래소",
   "hg-bld-hunter-assoc-hq": "대한헌터협회 본부 청사",
   "hg-bld-top-guild-tower": "성진길드 사옥",
   "hg-bld-mana-crystal-exchange": "마석거래소",
@@ -345,7 +351,7 @@ class StageBoard {
       }
     }
 
-    const mode = opts?.recordAs ?? (full.startsWith("hg-bld-") ? "building" : "prop");
+    const mode = opts?.recordAs ?? (full.startsWith("hg-bld-") || full.startsWith("hg-bgen-") ? "building" : "prop");
     if (mode === "building") {
       const ent = (kit.parts ?? []).find((p) => p.kind === "entrance") as
         | { dx?: number; dy?: number; w?: number }
@@ -494,17 +500,25 @@ function composeRedGateOutbreak(
   b.reserveRect(centerEntryX, skyFootY + 1, 3, mainRoadEndY - skyFootY + 2);
   b.reserveRect(centerEntryX, plazaBotY, 3, H - plazaBotY);
 
-  // 2. North Skyline: 5 Iconic Korean Hunter Buildings flush at y = skyFootY (9)
-  const skyline: readonly { kit: string; x: number; h: number }[] = [
-    { kit: "hg-bld-awakening-clinic", x: ox(4), h: 7 },
-    { kit: "hg-bld-mana-crystal-exchange", x: ox(12), h: 7 },
-    { kit: "hg-bld-hunter-assoc-hq", x: ox(21), h: 9 },
-    { kit: "hg-bld-top-guild-tower", x: ox(32), h: 9 },
-    { kit: "hg-bld-artifact-armory-shop", x: ox(42), h: 6 },
-  ];
-  for (const item of skyline) {
-    b.stampKit(item.kit, item.x, skyFootY + 1 - item.h, { recordAs: "building" });
-  }
+  // 2. North Skyline: Iconic Korean Hunter Buildings (prioritize building-gen modular headquarters & guild halls)
+  const placeSkylineSlot = (cands: readonly string[], baseX: number) => {
+    for (const cid of cands) {
+      const k = b.pal.kit(cid);
+      if (!k) continue;
+      for (const dy of [0, 1, 2]) {
+        const y = Math.max(0, skyFootY + 1 - k.height + dy);
+        for (const dx of [0, -1, 1, -2, 2]) {
+          if (b.stampKit(cid, baseX + dx, y, { recordAs: "building" })) return cid;
+        }
+      }
+    }
+    return undefined;
+  };
+  placeSkylineSlot(["hg-bgen-manacore-skybridge-labs", "hg-bld-awakening-clinic"], ox(2));
+  placeSkylineSlot(["hg-bgen-awakener-association-hq", "hg-bld-hunter-assoc-hq"], ox(18));
+  placeSkylineSlot(["hg-bgen-raid-guild-canopy-hall", "hg-bgen-artifact-auction-arcade", "hg-bld-top-guild-tower"], ox(34));
+  placeSkylineSlot(["hg-bld-mana-crystal-exchange"], ox(12));
+  placeSkylineSlot(["hg-bld-artifact-armory-shop"], ox(42));
 
   // Boulevard Golden Ginkgo Trees & Hunter Rank Leaderboard Kiosks on North Promenade
   const northDecor: readonly { kit: string; x: number; y: number }[] = [
@@ -534,18 +548,22 @@ function composeRedGateOutbreak(
   }
 
   // 4. Central & Southern Rift Outbreak Containment Zone
-  // 4a. West Tactical Raid Command Outpost Bunker + Supply Pallet Depot
-  const bunkerX = plazaLeftX + 1;
-  const bunkerY = plazaTopY + 1;
-  b.stampKit("hg-bld-raid-outpost-bunker", bunkerX, bunkerY, { recordAs: "building" });
-  b.stampKit("hg-prop-supply-crate-pallet", bunkerX, bunkerY + 7);
-  b.stampKit("hg-prop-supply-crate-pallet", bunkerX + 4, bunkerY + 7);
-  b.stampKit("hg-prop-rank-board-kiosk", bunkerX + 1, bunkerY + 10);
-
-  // 4b. Epicenter S-Rank Crimson Red Gate (`6x6`) + 4-Corner Mana Suppression Pylons + Floodlights
+  // 4a. Epicenter S-Rank Crimson Red Gate (`6x6`) placed first so it never drops out
   const redGateX = ox(22);
   const redGateY = plazaTopY + 5; // y = 26
   b.stampKit("hg-str-red-gate-srank", redGateX, redGateY);
+
+  // 4b. West Tactical Raid Command Outpost Bunker + Supply Pallet Depot
+  const bunkerX = plazaLeftX + 1;
+  const bunkerY = plazaTopY + 1;
+  const bgenBunkerW = b.pal.kit("hg-bgen-srank-gate-bunker")?.width ?? 15;
+  const bgenBunkerX = Math.max(2, Math.min(bunkerX, redGateX - bgenBunkerW - 1));
+  if (!b.stampKit("hg-bgen-srank-gate-bunker", bgenBunkerX, bunkerY, { recordAs: "building" })) {
+    b.stampKit("hg-bld-raid-outpost-bunker", bunkerX, bunkerY, { recordAs: "building" });
+  }
+  b.stampKit("hg-prop-supply-crate-pallet", bunkerX, bunkerY + 7);
+  b.stampKit("hg-prop-supply-crate-pallet", bunkerX + 4, bunkerY + 7);
+  b.stampKit("hg-prop-rank-board-kiosk", bunkerX + 1, bunkerY + 10);
 
   const pylonCoords: readonly [number, number][] = [
     [redGateX - 4, redGateY - 2],

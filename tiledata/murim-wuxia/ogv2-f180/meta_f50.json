@@ -1,0 +1,111 @@
+[
+  {
+    "id": "mu-f18-prop-steamed-bun-noodle-stall",
+    "name": "강호 죽첨 만두·육수국수 노점",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "prop",
+      "market",
+      "stall",
+      "dim-sum",
+      "noodle",
+      "bamboo-steamer",
+      "cauldron"
+    ],
+    "description": "쪼갠 대나무 차양과 황금 호리병 문양 깃발 아래 김이 모락모락 피어오르는 3단 대나무 만두 증롱, 황금 육수가 끓는 무쇠 가마솥, 청자 국수 사발을 진열한 강호 거리 음식 노점."
+  },
+  {
+    "id": "mu-f18-prop-jade-curio-peddler-stall",
+    "name": "강호 진홍 비단 고동옥기·보검 노점",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "prop",
+      "market",
+      "stall",
+      "jade",
+      "curio",
+      "incense-burner",
+      "folding-fan",
+      "sword"
+    ],
+    "description": "금실 테두리 진홍 비단보를 두른 자단 진열대 위에 청백옥 벽(璧) 원판, 녹청 고동 삼족 향로, 연꽃 그림 접선, 붉은 검수가 드리워진 보검과 황동 자단 궤짝을 갖춘 고동옥기 노점."
+  },
+  {
+    "id": "mu-f18-prop-sect-dragon-banner-pair",
+    "name": "무림 비무대회 주칠 쌍룡 운문 대기가 한 쌍",
+    "type": "prop",
+    "w": 3,
+    "h": 5,
+    "tags": [
+      "murim-wuxia",
+      "prop",
+      "arena",
+      "courtyard",
+      "banner",
+      "flagpole",
+      "dragon",
+      "vermilion"
+    ],
+    "description": "연화 조각 청석 협석 기단에 우뚝 솟은 한 쌍의 주칠 장대 끝에서 황금 승천룡·여의주·청운 문양이 수놓인 진홍 비단 대기가 바람에 힘차게 나부끼는 무림 연무장 기치."
+  },
+  {
+    "id": "mu-f18-prop-bronze-tripod-censer",
+    "name": "문파 대원 청동 쌍룡이 삼족 대형 정(鼎) 향로",
+    "type": "prop",
+    "w": 3,
+    "h": 4,
+    "tags": [
+      "murim-wuxia",
+      "prop",
+      "courtyard",
+      "censer",
+      "bronze",
+      "tripod",
+      "ding",
+      "incense"
+    ],
+    "description": "팔각 연화 청석 대좌 위에 세 개의 수면문 청동 다리로 당당히 서서 쌍룡 귀 손잡이와 투각 연꽃 뚜껑 사이로 그윽한 백옥빛 향연을 피워 올리는 대형 청동 정 향로."
+  },
+  {
+    "id": "mu-f18-prop-stone-chess-pavilion-set",
+    "name": "강남 원림 조각 청석 바둑 석탁·석고돈 4좌 세트",
+    "type": "prop",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "murim-wuxia",
+      "prop",
+      "garden",
+      "pavilion",
+      "weiqi",
+      "go-board",
+      "stone-table",
+      "celadon-teapot"
+    ],
+    "description": "대국 중인 흑백 바둑알과 대추나무·자단 바둑통, 청자 다관과 찻잔이 놓인 연화 조각 청석 원형 석탁 둘레에 투각 북 모양 석고돈 의자 네 개를 배치한 정원 바둑 세트."
+  },
+  {
+    "id": "mu-f18-prop-jianghu-bounty-board",
+    "name": "청기와 자단 강호 수배·방문 게시판과 청동 징",
+    "type": "prop",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "murim-wuxia",
+      "prop",
+      "market",
+      "courtyard",
+      "bounty-board",
+      "notice-board",
+      "scroll",
+      "bronze-gong"
+    ],
+    "description": "비첨 청기와 지붕을 얹은 자단목 게시판에 삿갓 자객 초상화, 쌍검 문장 주칠 인장 두루마리, 비수로 꽂은 밀서들이 붙어 있고 옆 걸이에 황금빛 청동 징과 채가 매달린 강호 방문판."
+  }
+]

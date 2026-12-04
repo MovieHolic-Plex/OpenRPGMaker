@@ -16,19 +16,76 @@ import type { GameEvent, GameMap, Project } from "@/project/types";
 import { isDoorEvent, reachableCells, unreachableEvents } from "../judge/eventReach";
 import { repairEventReach } from "./reachRepairs";
 import type { BuildRun } from "../shared/types";
-import { CODE_STEP_WORDS } from "../shared/stepWords";
 import { isEscapeBlueprint } from "../request/scope";
 
 export type Cell = { x: number; y: number };
 export type Layer = 1 | 2 | 3 | 4;
 
-function hasTransfer(node: unknown): boolean {
-  if (Array.isArray(node)) return node.some(hasTransfer);
+function hasCommandKind(node: unknown, kind: string): boolean {
+  if (Array.isArray(node)) return node.some((n) => hasCommandKind(n, kind));
   if (!node || typeof node !== "object") return false;
   const r = node as Record<string, unknown>;
-  if (r.kind === "transfer") return true;
-  return Object.values(r).some((v) => v && typeof v === "object" && hasTransfer(v));
+  if (r.kind === kind) return true;
+  return Object.values(r).some((v) => v && typeof v === "object" && hasCommandKind(v, kind));
 }
+
+const hasTransfer = (node: unknown): boolean => hasCommandKind(node, "transfer");
+
+const stripParenSuffix = (s: string): string => {
+  const trimmed = s.trimEnd();
+  if (!trimmed.endsWith(")")) return trimmed;
+  const open = trimmed.lastIndexOf("(");
+  return open >= 0 ? trimmed.slice(0, open).trimEnd() : trimmed;
+};
+
+const SKIP_DOOR_TOKENS = ["side", "train", "elev", "psd", "gate", "mat", "round", "toilet", "security", "ticket"] as const;
+const hasDoorWord = (id: string): boolean => {
+  const low = id.toLowerCase();
+  const idx = low.indexOf("door");
+  if (idx < 0) return false;
+  const before = idx > 0 ? low[idx - 1]! : "";
+  const after = idx + 4 < low.length ? low[idx + 4]! : "";
+  const isAlpha = (c: string) => c >= "a" && c <= "z";
+  return !isAlpha(before) && !isAlpha(after);
+};
+const isDoorPieceId = (id: string, locked: boolean): number => {
+  const low = id.toLowerCase();
+  const isOpenGate = low === "iron gate open";
+  if (!isOpenGate && SKIP_DOOR_TOKENS.some((tok) => low.includes(tok))) return -1;
+  if (locked) {
+    if (low.includes("locked door")) return 0;
+    if (low.includes("door-steel") || low.includes("vault-door")) return 1;
+    if (low.includes("door-wood") || low.includes("classroom-door") || low.includes("door-open-western") || low.includes("fusuma")) return 2;
+    if (low.includes("door")) return 3;
+    return -1;
+  }
+  if (low.includes("door-wood") || low.includes("classroom-door") || low.includes("door-open-western") || low.includes("fusuma")) return 0;
+  if (!low.includes("locked") && hasDoorWord(low)) return 1;
+  if (isOpenGate) return 2;
+  if (low.includes("locked door")) return 3;
+  return -1;
+};
+
+const doorTileIdsOf = (S: HandInteriorSpec): Set<number> => {
+  const out = new Set<number>();
+  for (const [id, d] of Object.entries(S.objects)) {
+    const low = id.toLowerCase();
+    if (d.kind === "door" || low === "iron gate open" || low.includes("locked door") || hasDoorWord(low)) {
+      for (const cell of d.cells) if (typeof cell[2] === "number" && cell[2] >= 0) out.add(cell[2]);
+    }
+  }
+  return out;
+};
+
+const archTileIdsOf = (S: HandInteriorSpec): Set<number> => {
+  const out = new Set<number>();
+  for (const [id, d] of Object.entries(S.objects)) {
+    if (id.toLowerCase().includes("arch")) {
+      for (const cell of d.cells) if (typeof cell[2] === "number" && cell[2] >= 0) out.add(cell[2]);
+    }
+  }
+  return out;
+};
 
 interface Kit {
   readonly S: HandInteriorSpec;
@@ -123,14 +180,9 @@ function southGaps(k: Kit, map: GameMap): Cell[] {
 /** 칩셋의 «벽에 난 문» 그림: 바닥에 서는 문(위로 한 칸 솟음) 또는 벽면 두 줄 + 문턱 칸(door). 잠긴 방이면 잠긴 문을 먼저. */
 export function doorPiece(S: HandInteriorSpec, locked: boolean): { id: string; cells: readonly (readonly number[])[]; anchorDy: number } | undefined {
   const entries = Object.entries(S.objects);
-  // 잠기지 않은 출구는 자물쇠 문을 맨 뒤로 — 그 앞에 열린 쇠창살 문(「iron gate open」, 같은 1×2 모양)을 쓴다. 손 도트 실내 칩셋에는 사람이 드나드는 1칸 나무 문이
-  // 없어 던전 보스 방 「→ 지하 던전」 출구가 큰 자물쇠 문으로 서서 잠긴 문으로 읽혔다(2026-10-30 씬 벤치 boss-room 재생).
-  // 「door」는 낱말로만(「indoor well」 우물·「trapdoor」·「doormat」 제외).
-  const OPEN_GATE = /^iron gate open$/u;
-  const pref = locked ? [/locked door/u, /door-steel|vault-door/u, /door-wood|classroom-door|door-open-western|fusuma/u, /door/u] : [/door-wood|classroom-door|door-open-western|fusuma/u, /^(?!.*locked)(?:.*[^a-z])?door(?![a-z])/u, OPEN_GATE, /locked door/u];
-  for (const re of pref) {
+  for (let tier = 0; tier <= 3; tier += 1) {
     for (const [id, d] of entries) {
-      if (!re.test(id) || (!OPEN_GATE.test(id) && /side|train|elev|psd|gate|mat|round|toilet|security|ticket/u.test(id))) continue;
+      if (isDoorPieceId(id, locked) !== tier) continue;
       const dys = d.cells.map((c) => c[1]!);
       if (d.kind === "door" && (d.w === 1 || d.w === 2) && Math.min(...dys) === 0 && Math.max(...dys) === 2) return { id, cells: d.cells, anchorDy: -2 };
       if (d.kind === "floor" && d.w === 1 && Math.min(...dys) === -1 && Math.max(...dys) === 0) return { id, cells: d.cells, anchorDy: 0 };
@@ -249,20 +301,21 @@ interface ExitDressResult { readonly notes: string[] }
 function clearDecoyDoorArt(project: Project, map: GameMap, k: Kit): string[] {
   const w = map.width;
   const meta = (project.tilesets[map.tilesetId]?.tileMeta ?? []) as unknown as ({ label?: string } | undefined)[];
-  const base = (t: number) => (t >= 0 ? String(meta[t]?.label ?? "").replace(/\s*\([^)]*\)\s*$/u, "").trim() : "");
-  const doorish = (name: string) => /문|door/iu.test(name) && !/문틀|문패|문양|창문|문서|arch|frame/iu.test(name);
+  const base = (t: number) => (t >= 0 ? stripParenSuffix(String(meta[t]?.label ?? "")).trim() : "");
+  const doorTiles = doorTileIdsOf(k.S);
+  const archTiles = archTileIdsOf(k.S);
   const events = map.events ?? [];
   const doors = events.filter((e) => isDoorEvent(project, e) && !hasTransfer(e.pages ?? e.commands));
   if (doors.length !== 1) return [];
   const door = doors[0]!;
-  const artName = base(layerTileAt(map, 3, door.y * w + door.x));
-  if (!doorish(artName) || k.faces.has(map.lowerTiles[door.y * w + door.x]!)) return [];
+  const doorTile = layerTileAt(map, 3, door.y * w + door.x);
+  const artName = base(doorTile);
+  if (!doorTiles.has(doorTile) || !artName || k.faces.has(map.lowerTiles[door.y * w + door.x]!)) return [];
   const notes: string[] = [];
   for (let i = 0; i < w * map.height; i += 1) {
     const x = i % w, y = Math.floor(i / w);
     if (i === door.y * w + door.x || base(layerTileAt(map, 3, i)) !== artName || k.faces.has(map.lowerTiles[i]!)) continue;
     if (events.some((e) => e.x === x && e.y === y)) continue;
-    // 문 칸과 그 위로 이어진 같은 문 조각, 둘레(좌우 한 칸·위 세 칸)의 문틀을 걷는다.
     const cleared: number[] = [];
     for (let yy = y; yy >= Math.max(0, y - 2); yy -= 1) {
       const j = yy * w + x;
@@ -271,7 +324,7 @@ function clearDecoyDoorArt(project: Project, map: GameMap, k: Kit): string[] {
     }
     for (let yy = Math.max(0, y - 3); yy < y; yy += 1) for (let xx = Math.max(0, x - 1); xx <= Math.min(w - 1, x + 1); xx += 1) {
       const j = yy * w + xx;
-      for (const L of [3, 4] as const) if (/문틀|arch/iu.test(base(layerTileAt(map, L, j)))) { setLayerTileAt(map, L, j, -1); cleared.push(j); }
+      for (const L of [3, 4] as const) if (archTiles.has(layerTileAt(map, L, j))) { setLayerTileAt(map, L, j, -1); cleared.push(j); }
     }
     if (cleared.length) notes.push(`이벤트 없는 같은 문 그림 「${artName}」 (${x},${y})(문틀 포함 ${cleared.length}칸)을 걷음 — 진짜 문 「${String((door as { name?: string }).name ?? door.id)}」은 (${door.x},${door.y})`);
   }
@@ -317,10 +370,8 @@ export function dressInteriorExits(run: BuildRun, mapId: string, laid?: Laid): E
   const dead = gaps.length > 0 && !gaps.some(usedGap);
   // 문 노릇을 할 이벤트: 이름이 문인 것, 없으면 이 맵에서 엔딩을 부르는 그림 없는 장치(방탈출의 «비밀번호 입력» — 잠긴 문 그림 위로 옮기면 그 문이 자물쇠가 된다).
   const visible = (e: GameEvent) => (e.pages ?? []).some((p) => { const g = p.graphic; return Boolean(g && !g.transparent && (g.sprite || g.appearanceId)); });
-  const endsGame = (e: GameEvent) => JSON.stringify(e.pages ?? []).includes('"triggerEnding"');
-  // 엔딩 장치를 문으로 쓰는 것은 갇힌 방 게임(청사진이 방탈출·밀실류)이거나 이름이 자물쇠·번호 장치일 때만 — 아니면 그 장치는 문이 아니다
-  // (2026-10-29 standin memory: 할머니 집 «장롱 편지»(엔딩을 부르는 투명 조사 칸)를 잠긴 문 그림 위로 옮겼다).
-  const lockish = (e: GameEvent) => CODE_STEP_WORDS.test(String((e as { name?: string }).name ?? "")) || /자물쇠|잠금|lock/iu.test(String((e as { name?: string }).name ?? ""));
+  const endsGame = (e: GameEvent) => hasCommandKind(e.pages ?? [], "triggerEnding");
+  const lockish = (e: GameEvent) => (e.pages ?? []).length > 1 || (e.pages ?? []).some((p) => (p.conditions ?? []).length > 0);
   const escapeGame = project0.gameBlueprint ? isEscapeBlueprint(project0.gameBlueprint) : false;
   const door = events.find((e) => isDoorEvent(project0, e) && !hasTransfer(e.pages ?? e.commands))
     ?? events.find((e) => endsGame(e) && !visible(e) && !hasTransfer(e.pages ?? e.commands) && (escapeGame || lockish(e)));
@@ -343,7 +394,7 @@ export function dressInteriorExits(run: BuildRun, mapId: string, laid?: Laid): E
       const i = g.y * w + g.x, up = i - w;
       const below = layerTileAt(map0, 3, i);
       for (const L of [2, 3, 4] as const) setLayerTileAt(map, L, i, -1);
-      const base = (t: number) => tileLabel(t).replace(/\s*\([^)]*\)\s*$/u, "");
+      const base = (t: number) => stripParenSuffix(tileLabel(t));
       if (below >= 0 && layerTileAt(map, 3, up) >= 0 && base(layerTileAt(map, 3, up)) === base(below)) setLayerTileAt(map, 3, up, -1);
       map.lowerTiles[i] = k.S.void;
     }
@@ -433,7 +484,8 @@ export function dressInteriorExits(run: BuildRun, mapId: string, laid?: Laid): E
   };
   // 방탈출의 출구가 안 보이면(그림 없는 «잠긴 출구» 조사 칸, 또는 벽이 아닌 바닥 가운데 선 문 그림) 남쪽 틈이 없어도 북벽 발치에 문을 세운다
   // (2026-10-29 VQA 트리아지 B: VM terra 「멈춘 시계의 방」 네 벽 어디에도 문이 없음, mt3 terra 잠긴 나무 문이 선반 아래 바닥에 서서 수납장처럼 읽힘).
-  const onDoorArt = door ? (() => { const t = layerTileAt(map, 3, door.y * w + door.x); return t >= 0 && /문/u.test(tileLabel(t)) && door.y < map.height - 2; })() : false;
+  const doorTiles = doorTileIdsOf(k.S);
+  const onDoorArt = door ? (() => { const t = layerTileAt(map, 3, door.y * w + door.x); return t >= 0 && doorTiles.has(t) && door.y < map.height - 2; })() : false;
   const artAtWall = door ? onDoorArt && k.faces.has(map.lowerTiles[(door.y - 1) * w + door.x]!) : false;
   // 칩 그림(철창·나무 문 칩) 문도 벽에 붙어야(위 칸이 벽면이거나 남쪽 틈 줄) 문으로 읽힌다 — 방 한가운데 양탄자 위에 선 철창 칩은
   // 「떠 있는 물체·감옥 창살」로 읽혔다(2026-10-29 vm5 flash escape major 넷). 그런 문은 보이지 않는 문으로 보고 벽으로 옮긴다.
@@ -456,7 +508,7 @@ export function dressInteriorExits(run: BuildRun, mapId: string, laid?: Laid): E
       // 그림 없는 조사 칸(청사진·퍼즐 고리의 반짝이 자리)은 옮길 수 있다 — 문 자리가 모자라면 비켜 세운다(mt3 flash 밀실: 북벽 발치 빈 두 칸 중
       // 한 칸에 «조사 시작»이 있어 남은 칸에 문을 세우면 그 칸이 막혔다).
       const movable = new Set(others.filter((e) => !silent(e) && !visible(e) && !hasTransfer(e.pages ?? e.commands)).map((e) => e.id));
-      const base = (t: number) => (t >= 0 ? tileLabel(t).replace(/\s*\([^)]*\)\s*$/u, "") : "");
+      const base = (t: number) => (t >= 0 ? stripParenSuffix(tileLabel(t)) : "");
       const decor = (i: number) => wallDecorCells(probe, k, base, i);
       const near = (a: Cell, b: Cell) => (Math.abs(a.x - door.x) + Math.abs(a.y - door.y)) - (Math.abs(b.x - door.x) + Math.abs(b.y - door.y)) || a.y - b.y || a.x - b.x;
       const order = (list: (Cell & { clear?: number[] })[]) => list.sort((a, b) => Number(!!a.clear) - Number(!!b.clear) || near(a, b));
@@ -523,7 +575,7 @@ export function dressInteriorExits(run: BuildRun, mapId: string, laid?: Laid): E
       const mapBeforeDoor = structuredClone(map);
       // 벽이 아닌 자리에 선 옛 문 그림(바닥 가운데 «잠긴 나무 문»)은 걷는다 — 문이 둘로 보이지 않게.
       if (onDoorArt && !artAtWall) {
-        const base = (t: number) => tileLabel(t).replace(/\s*\([^)]*\)\s*$/u, "");
+        const base = (t: number) => stripParenSuffix(tileLabel(t));
         const name = base(layerTileAt(map, 3, door.y * w + door.x));
         for (let y = door.y; y >= Math.max(0, door.y - 2); y--) {
           const t = layerTileAt(map, 3, y * w + door.x);
@@ -539,7 +591,7 @@ export function dressInteriorExits(run: BuildRun, mapId: string, laid?: Laid): E
       }
       // 걸이(창·액자)를 걷어 낸 자리에 문을 세운다.
       const cleared = at.clear ?? [];
-      const clearedName = cleared.length ? tileLabel(layerTileAt(map, 3, cleared[0]!)).replace(/\s*\([^)]*\)\s*$/u, "") : "";
+      const clearedName = cleared.length ? stripParenSuffix(tileLabel(layerTileAt(map, 3, cleared[0]!))) : "";
       for (const i of cleared) setLayerTileAt(map, 3, i, -1);
       if (cleared.length) notes.push(`북벽 발치가 가구로 차서 벽 걸이 「${clearedName}」 ${cleared.length}칸을 걷고 그 자리에 문을 세움`);
       for (const [dx, dy, tile, layer] of piece.cells) setLayerTileAt(map, (layer === 2 ? 2 : 3) as Layer, (at.y + piece.anchorDy + dy!) * w + at.x + dx!, tile!);
@@ -575,7 +627,8 @@ export function dressInteriorExits(run: BuildRun, mapId: string, laid?: Laid): E
           // 유일한 칸 (2,3)에 서고, 옮길 빈 칸이 없어 자동 플레이가 막혔다). 틈 메우기는 남긴다.
           if (fixed.stuck.length) {
             run.ctx.project = { ...project0, maps: { ...project0.maps, [mapId]: dead && !keepArt && !closable ? map0 : mapBeforeDoor } } as Project;
-            const kept = notes.filter((note) => !/^문 「|^문 자리 때문에|^벽이 아닌 바닥에|^북벽 발치/u.test(note) && !(dead && !keepArt && !closable && /^막다른 남쪽/u.test(note)));
+            const DROP_PREFIXES = ["문 「", "문 자리 때문에", "벽이 아닌 바닥에", "북벽 발치"] as const;
+            const kept = notes.filter((note) => !DROP_PREFIXES.some((p) => note.startsWith(p)) && !(dead && !keepArt && !closable && note.startsWith("막다른 남쪽")));
             notes.length = 0;
             notes.push(...kept);
             notes.push(`문 「${door.name ?? door.id}」: 북벽 발치 (${at.x},${at.y})에 세우면 조사 칸(${fixed.stuck.join(", ")})으로 가는 길이 막혀 문을 세우지 않음`);

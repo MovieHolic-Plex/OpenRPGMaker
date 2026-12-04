@@ -18,6 +18,11 @@ import { isAutomaticCharacterScale } from "@/project/characterScale";
 import { resolveEventAppearanceGraphic } from "@/project/characterAppearances";
 import { findGiantBossCharsetAsset } from "@/assets/giantBossCharsets";
 import { findGiantAirshipCharsetAsset } from "@/assets/giantAirshipCharsets";
+import { transitVehicleFromSpriteId } from "@/project/transitVehicleSprites";
+import { isTilesetEventSpriteId } from "@/project/tilesetEventSprites";
+import { interactivePropFromSpriteId } from "@/project/interactiveProps";
+import { beodeulPlaceableObjectForTexture } from "@/assets/beodeulPlaceableObjects";
+import { FARMING_CROP_SPRITE_ASSETS } from "@/assets/farmingSprites";
 import { BLEND_MODE_LABELS, BLEND_MODE_NAMES, normalizeBlendMode } from "@/project/blendMode";
 import { mapTileSize } from "@/project/tileGeometry";
 import { store } from "@/project/store";
@@ -35,6 +40,13 @@ import type { CharacterFootprint, EventPage, MapId } from "@/project/types";
  */
 export function derivedScaleForBody(footprint: CharacterFootprint, graphic?: EventPage["graphic"]): number {
   const effective = graphic ? resolveEventAppearanceGraphic(store.getCurrent(), graphic) : undefined;
+  const sid = effective?.sprite?.id;
+  if (
+    transitVehicleFromSpriteId(sid)
+    || isTilesetEventSpriteId(sid)
+    || interactivePropFromSpriteId(sid, store.getCurrent())
+    || (sid ? beodeulPlaceableObjectForTexture(sid) !== undefined || FARMING_CROP_SPRITE_ASSETS.some((c) => c.id === sid) : false)
+  ) return 1;
   const giant = findGiantBossCharsetAsset(effective?.sprite?.id) ?? findGiantAirshipCharsetAsset(effective?.sprite?.id);
   if (giant) {
     const ratio = Math.max(

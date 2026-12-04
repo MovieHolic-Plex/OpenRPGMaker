@@ -14,7 +14,48 @@ import {
 import { updateEventPage } from "@/editor/eventPages";
 import { el } from "@/util/dom";
 import { store } from "@/project/store";
-import { interactivePropFrameIndex, interactivePropFromSpriteId } from "@/project/interactiveProps";
+import {
+  interactivePropFootprint,
+  interactivePropFrameIndex,
+  interactivePropFromSpriteId,
+  interactivePropPassRows,
+} from "@/project/interactiveProps";
+import {
+  allTransitVehicleSprites,
+  transitVehicleAvailableDirections,
+  transitVehicleFootprint,
+  transitVehicleFrameForDirection,
+  transitVehicleFromSpriteId,
+  transitVehicleImageUrl,
+  transitVehiclePassRows,
+  transitVehicleSpriteId,
+} from "@/project/transitVehicleSprites";
+import {
+  isTilesetEventSpriteId,
+  resolveTilesetKitSprite,
+  resolveTilesetTileSprite,
+  tilesetKitFootprint,
+  tilesetKitPassRows,
+} from "@/project/tilesetEventSprites";
+import {
+  beodeulObjectFootprint,
+  beodeulObjectPassRows,
+  beodeulPlaceableObjectForTexture,
+} from "@/assets/beodeulPlaceableObjects";
+import { resolveCc0IconAssetUrl } from "@/assets/cc0IconAssets";
+import { FARMING_CROP_SPRITE_ASSETS } from "@/assets/farmingSprites";
+import {
+  createInteractivePropTabPane,
+  createTilesetObjectTabPane,
+  createVisualCard,
+  setInspectorMeta,
+} from "./npcGraphicObjectTabs";
+import {
+  createBeodeulObjectSubPane,
+  createFarmingCropSubPane,
+  createUploadedSpriteSubPane,
+} from "./npcGraphicExtraTabs";
+import type { TransitDir, TransitVehicleDef } from "@/project/mapTransit";
 import { sharedCharacterIndices, HARNESS_CHARACTER_PREFIX } from '@/project/sharedCharacters';
 import type { EventPage, EventPageGraphic, MapId } from "@/project/types";
 import {
@@ -78,8 +119,29 @@ export function renderNpcGraphicPicker(
     root.append(recovery, footer);
     return root;
   }
+  const currentProject = store.getCurrent();
   let selection = initialSelection(page, assets, first);
   let directSpriteId = page.graphic.sprite?.id ?? selection.asset.textureKey;
+  const initialSpriteId = page.graphic.sprite?.id;
+  const vehicles = allTransitVehicleSprites();
+  const initialVehicle = transitVehicleFromSpriteId(initialSpriteId);
+  const initialProp = interactivePropFromSpriteId(initialSpriteId, currentProject);
+  const initialBeodeulObj = initialSpriteId ? beodeulPlaceableObjectForTexture(initialSpriteId) : undefined;
+  const initialTilesetObj = isTilesetEventSpriteId(initialSpriteId);
+  const initialCrop = initialSpriteId ? FARMING_CROP_SPRITE_ASSETS.some((c) => c.id === initialSpriteId) : false;
+  const initialUploadKind = initialSpriteId ? currentProject.assets.uploaded[initialSpriteId]?.kind : undefined;
+  const initialUploadedSprite = initialUploadKind === "sprite";
+  type PickerMode = "charset" | "prop" | "tileset" | "vehicle";
+  let activeMode: PickerMode = initialVehicle
+    ? "vehicle"
+    : initialProp || initialBeodeulObj || initialCrop || initialUploadedSprite
+      ? "prop"
+      : initialTilesetObj
+        ? "tileset"
+        : "charset";
+  let selectedVehicle: TransitVehicleDef = initialVehicle ?? vehicles[0]!;
+  let selectedVehicleDir: TransitDir = pickVehicleDirection(selectedVehicle, page.graphic.direction);
+
   const resourceList = renderGraphicResourceList(assets, (asset) => {
     applySelection({ ...selection, asset });
   });
@@ -163,11 +225,264 @@ export function renderNpcGraphicPicker(
   pickerFrame.className = "event-graphic-picker-frame";
   pickerFrame.append(resourceList.root, rightPane);
 
+  // 차량(4방향 jpCityVehicles 29종) 선택 패널 — 도로 노선(Transit)용 차량 스프라이트를 시각 카드 그리드로 고른다.
+  let vehicleQuery = "";
+  const vehicleSearchInput = el("input", {
+    class: "npc-object-search",
+    attrs: { type: "search", placeholder: "택시, 경찰차, 버스, 트럭, 구급차, 전철 검색…", "aria-label": "차량 검색" },
+    dataset: { testid: "event-graphic-vehicle-search" },
+  }) as HTMLInputElement;
+  const vehicleCatalogPane = document.createElement("div");
+  vehicleCatalogPane.className = "npc-tileset-catalog-pane";
+  const vehicleGrid = el("div", {
+    class: "npc-visual-grid npc-visual-grid--wide",
+    attrs: { role: "listbox", "aria-label": "차량" },
+    dataset: { testid: "event-graphic-vehicle-list" },
+  });
+  vehicleCatalogPane.append(vehicleGrid);
+
+  const vehicleRowButtons: HTMLButtonElement[] = vehicles.map((vehicle) => {
+    const fp = transitVehicleFootprint(vehicle, "right");
+    const sprite = document.createElement("span");
+    applyVehicleFrameCrop(sprite, vehicle, "right", 128, 42);
+    const button = createVisualCard({
+      testid: `event-graphic-vehicle-${vehicle.id}`,
+      label: vehicle.name,
+      badge: `${fp.width}×${fp.height}`,
+      active: vehicle.id === selectedVehicle.id,
+      dataset: { vehicleId: vehicle.id },
+      sprite,
+      onSelect: () => {
+        selectedVehicle = vehicle;
+        selectedVehicleDir = pickVehicleDirection(vehicle, selectedVehicleDir);
+        refreshVehiclePane();
+      },
+      onCommit: () => commitSelection(),
+    });
+    vehicleGrid.append(button);
+    return button;
+  });
+
+  vehicleSearchInput.addEventListener("input", () => {
+    vehicleQuery = vehicleSearchInput.value.trim().toLowerCase();
+    for (let i = 0; i < vehicles.length; i += 1) {
+      const v = vehicles[i]!;
+      const btn = vehicleRowButtons[i]!;
+      const match = !vehicleQuery || `${v.name} ${v.id}`.toLowerCase().includes(vehicleQuery);
+      btn.hidden = !match;
+    }
+  });
+
+  const vehicleTitle = el("div", { class: "npc-vehicle-title", dataset: { testid: "event-graphic-vehicle-title" } });
+  const vehicleMeta = el("div", { class: "npc-vehicle-meta", dataset: { testid: "event-graphic-vehicle-meta" } });
+  const vehicleInspectorHeader = el("div", { class: "npc-inspector-header", children: [vehicleTitle, vehicleMeta] });
+  const vehiclePreviewStage = el("div", { class: "npc-vehicle-preview-stage" });
+  const vehiclePreviewSprite = el("div", {
+    class: "npc-card-sprite",
+    dataset: { testid: "event-graphic-vehicle-preview" },
+  });
+  vehiclePreviewStage.append(vehiclePreviewSprite);
+
+  const vehicleDirRow = el("div", {
+    class: "npc-vehicle-dir-grid",
+    dataset: { testid: "event-graphic-vehicle-dirs" },
+  });
+  const vehicleDirButtons: Record<TransitDir, HTMLButtonElement> = {
+    right: createVehicleDirButton("right", "→ 오른쪽"),
+    left: createVehicleDirButton("left", "← 왼쪽"),
+    up: createVehicleDirButton("up", "↑ 위"),
+    down: createVehicleDirButton("down", "↓ 아래"),
+  };
+  for (const dir of ["right", "left", "up", "down"] as const) {
+    vehicleDirButtons[dir].addEventListener("click", () => {
+      selectedVehicleDir = dir;
+      refreshVehiclePane();
+    });
+    vehicleDirRow.append(vehicleDirButtons[dir]);
+  }
+  const vehicleIdCaption = el("p", { class: "npc-inspector-id" });
+  const vehicleHint = el("p", {
+    class: "npc-inspector-hint",
+    text: "방향·차체 크기에 맞춰 발자국과 통행이 자동 적용되며 더블클릭으로 바로 적용됩니다.",
+  });
+
+  const vehicleRightPane = el("div", {
+    class: "npc-vehicle-right-pane",
+    children: [vehicleInspectorHeader, vehiclePreviewStage, vehicleDirRow, vehicleIdCaption, vehicleHint],
+  });
+  const vehicleBody = el("div", {
+    class: "npc-visual-picker-frame",
+    children: [vehicleCatalogPane, vehicleRightPane],
+  });
+  const vehicleFrame = el("div", {
+    class: "npc-object-tab-panel",
+    dataset: { testid: "event-graphic-vehicle-panel" },
+    children: [el("div", { class: "npc-picker-topbar", children: [vehicleSearchInput] }), vehicleBody],
+  });
+
+  const interactivePropPane = createInteractivePropTabPane(currentProject, page.graphic, () => commitSelection(), true);
+  const beodeulObjectPane = createBeodeulObjectSubPane(page.graphic, () => commitSelection(), true);
+  const farmingCropPane = createFarmingCropSubPane(page.graphic, () => commitSelection(), true);
+  const uploadedSpritePane = createUploadedSpriteSubPane(currentProject, page.graphic, () => commitSelection(), true);
+  type PropSubMode = "interactive" | "beodeul" | "crop" | "upload";
+  let propSubMode: PropSubMode = initialBeodeulObj
+    ? "beodeul"
+    : initialCrop
+      ? "crop"
+      : initialUploadedSprite
+        ? "upload"
+        : "interactive";
+  const propHub = el("div", { class: "npc-object-tab-panel", dataset: { testid: "event-graphic-prop-hub" } });
+  const interactiveSubBtn = el("button", {
+    class: "npc-sub-seg-btn",
+    text: `상호작용 (${interactivePropPane.count})`,
+    attrs: { type: "button" },
+    dataset: { testid: "event-graphic-prop-sub-interactive" },
+    on: { click: () => { propSubMode = "interactive"; syncPropSubMode(); } },
+  }) as HTMLButtonElement;
+  const beodeulSubBtn = el("button", {
+    class: "npc-sub-seg-btn",
+    text: `버들항 기물 (${beodeulObjectPane.count.toLocaleString()})`,
+    attrs: { type: "button" },
+    dataset: { testid: "event-graphic-prop-sub-beodeul" },
+    on: { click: () => { propSubMode = "beodeul"; syncPropSubMode(); } },
+  }) as HTMLButtonElement;
+  const cropSubBtn = el("button", {
+    class: "npc-sub-seg-btn",
+    text: `작물 (${farmingCropPane.count})`,
+    attrs: { type: "button" },
+    dataset: { testid: "event-graphic-prop-sub-crop" },
+    on: { click: () => { propSubMode = "crop"; syncPropSubMode(); } },
+  }) as HTMLButtonElement;
+  const uploadSubBtn = el("button", {
+    class: "npc-sub-seg-btn",
+    text: `내 스프라이트 (${uploadedSpritePane.count})`,
+    attrs: { type: "button" },
+    dataset: { testid: "event-graphic-prop-sub-upload" },
+    on: { click: () => { propSubMode = "upload"; syncPropSubMode(); } },
+  }) as HTMLButtonElement;
+  const propSegWrap = el("div", {
+    class: "npc-sub-segmented",
+    children: uploadedSpritePane.count > 0
+      ? [interactiveSubBtn, beodeulSubBtn, cropSubBtn, uploadSubBtn]
+      : [interactiveSubBtn, beodeulSubBtn, cropSubBtn],
+  });
+  const propTopBarChildren: HTMLElement[] = [propSegWrap];
+  for (const p of [interactivePropPane, beodeulObjectPane, farmingCropPane, uploadedSpritePane]) {
+    if (p.searchInput) propTopBarChildren.push(p.searchInput);
+  }
+  propHub.append(
+    el("div", { class: "npc-picker-topbar", children: propTopBarChildren }),
+    interactivePropPane.root,
+    beodeulObjectPane.root,
+    farmingCropPane.root,
+    uploadedSpritePane.root,
+  );
+  function syncPropSubMode(): void {
+    const entries: readonly [PropSubMode, typeof interactivePropPane, HTMLButtonElement][] = [
+      ["interactive", interactivePropPane, interactiveSubBtn],
+      ["beodeul", beodeulObjectPane, beodeulSubBtn],
+      ["crop", farmingCropPane, cropSubBtn],
+      ["upload", uploadedSpritePane, uploadSubBtn],
+    ];
+    for (const [mode, pane, btn] of entries) {
+      const active = propSubMode === mode;
+      pane.root.hidden = !active;
+      if (pane.searchInput) pane.searchInput.hidden = !active;
+      setClass(btn, "active", active);
+    }
+  }
+  syncPropSubMode();
+
+  const tilesetPane = createTilesetObjectTabPane(currentProject, mapId, page.graphic, () => commitSelection());
+
+  const tabBar = el("div", {
+    class: "npc-graphic-mode-tabs",
+    attrs: { role: "tablist", "aria-label": "그래픽 종류" },
+  });
+  const makeModeTab = (
+    label: string,
+    testid: string,
+    mode: PickerMode,
+    count?: number,
+  ): HTMLButtonElement => {
+    const btn = el("button", {
+      class: "npc-graphic-mode-tab",
+      attrs: { type: "button", role: "tab" },
+      dataset: { testid },
+      on: { click: () => setMode(mode) },
+    }) as HTMLButtonElement;
+    btn.append(document.createTextNode(label));
+    if (typeof count === "number") {
+      btn.append(el("span", { class: "npc-tab-count", text: count.toLocaleString() }));
+    }
+    return btn;
+  };
+  const propTotalCount = interactivePropPane.count + beodeulObjectPane.count + farmingCropPane.count + uploadedSpritePane.count;
+  const charsetTab = makeModeTab("캐릭터", "event-graphic-tab-charset", "charset");
+  const propTab = makeModeTab("기물·오브젝트", "event-graphic-tab-prop", "prop", propTotalCount);
+  const tilesetTab = makeModeTab("타일셋", "event-graphic-tab-tileset", "tileset");
+  const vehicleTab = makeModeTab("차량", "event-graphic-tab-vehicle", "vehicle", vehicles.length);
+  tabBar.append(charsetTab, propTab, tilesetTab, vehicleTab);
+
   const footer = renderNpcGraphicPickerFooter(commitSelection, close);
   footer.append(placeholder);
-  root.append(pickerFrame, footer);
+  root.append(tabBar, pickerFrame, propHub, tilesetPane.root, vehicleFrame, footer);
   refresh();
+  refreshVehiclePane();
+  syncModeVisibility();
   return root;
+
+  function setMode(nextMode: PickerMode): void {
+    activeMode = nextMode;
+    syncModeVisibility();
+  }
+
+  function syncModeVisibility(): void {
+    pickerFrame.hidden = activeMode !== "charset";
+    propHub.hidden = activeMode !== "prop";
+    tilesetPane.root.hidden = activeMode !== "tileset";
+    vehicleFrame.hidden = activeMode !== "vehicle";
+    const tabs: readonly [HTMLButtonElement, PickerMode][] = [
+      [charsetTab, "charset"],
+      [propTab, "prop"],
+      [tilesetTab, "tileset"],
+      [vehicleTab, "vehicle"],
+    ];
+    for (const [btn, mode] of tabs) {
+      const active = activeMode === mode;
+      setClass(btn, "active", active);
+      btn.setAttribute("aria-selected", String(active));
+    }
+  }
+
+  function refreshVehiclePane(): void {
+    const availableDirs = transitVehicleAvailableDirections(selectedVehicle);
+    if (!availableDirs.includes(selectedVehicleDir)) {
+      selectedVehicleDir = availableDirs[0] ?? "right";
+    }
+    for (const button of vehicleRowButtons) {
+      const active = button.dataset.vehicleId === selectedVehicle.id;
+      setClass(button, "active", active);
+      button.setAttribute("aria-selected", String(active));
+    }
+    const footprint = transitVehicleFootprint(selectedVehicle, selectedVehicleDir);
+    const id = transitVehicleSpriteId(selectedVehicle.id);
+    vehicleTitle.textContent = selectedVehicle.name;
+    vehicleTitle.title = selectedVehicle.name;
+    setInspectorMeta(vehicleMeta, [`${footprint.width}×${footprint.height}칸`, `${availableDirs.length}방향`]);
+    vehicleIdCaption.textContent = id;
+    vehicleIdCaption.title = id;
+    applyVehicleFrameCrop(vehiclePreviewSprite, selectedVehicle, selectedVehicleDir, 208, 128);
+    for (const dir of ["right", "left", "up", "down"] as const) {
+      const btn = vehicleDirButtons[dir];
+      const supported = availableDirs.includes(dir);
+      btn.hidden = !supported;
+      btn.disabled = !supported;
+      setClass(btn, "active", supported && selectedVehicleDir === dir);
+      btn.setAttribute("aria-pressed", String(supported && selectedVehicleDir === dir));
+    }
+  }
 
   function applySelection(next: NpcGraphicSelection): void {
     const indices = occupiedSlotsFor(next.asset.textureKey);
@@ -184,6 +499,46 @@ export function renderNpcGraphicPicker(
   }
 
   function commitSelection(): void {
+    if (activeMode === "prop") {
+      const pane = propSubMode === "beodeul"
+        ? beodeulObjectPane
+        : propSubMode === "crop"
+          ? farmingCropPane
+          : propSubMode === "upload"
+            ? uploadedSpritePane
+            : interactivePropPane;
+      const committed = pane.commit(page.graphic);
+      if (!committed) return;
+      updateEventPage(mapId, eventId, page.id, committed);
+      close();
+      return;
+    }
+    if (activeMode === "tileset") {
+      const committed = tilesetPane.commit(page.graphic);
+      if (!committed) return;
+      updateEventPage(mapId, eventId, page.id, committed);
+      close();
+      return;
+    }
+    if (activeMode === "vehicle") {
+      const footprint = transitVehicleFootprint(selectedVehicle, selectedVehicleDir);
+      const nextGraphic: EventPageGraphic = {
+        ...page.graphic,
+        sprite: { type: "bundled", id: transitVehicleSpriteId(selectedVehicle.id) },
+        direction: selectedVehicleDir,
+        scale: 1,
+        scaleMode: "auto",
+      };
+      delete nextGraphic.appearanceId;
+      delete nextGraphic.pattern;
+      updateEventPage(mapId, eventId, page.id, {
+        graphic: nextGraphic,
+        footprint,
+        passRows: transitVehiclePassRows(footprint),
+      });
+      close();
+      return;
+    }
     const result = graphicForConfirmedSelection(page.graphic, selection, directSpriteId);
     if (result.status === "no-match") {
       recovery.dataset.code = "graphic-not-found";
@@ -191,6 +546,58 @@ export function renderNpcGraphicPicker(
       advancedDetails.open = true;
       directInput.setAttribute("aria-invalid", "true");
       directInput.focus();
+      return;
+    }
+    const confirmedId = result.graphic.sprite?.id;
+    const confirmedProp = interactivePropFromSpriteId(confirmedId, store.getCurrent());
+    if (confirmedProp) {
+      updateEventPage(mapId, eventId, page.id, {
+        graphic: { ...result.graphic, scale: 1, scaleMode: "auto" },
+        footprint: interactivePropFootprint(confirmedProp),
+        passRows: interactivePropPassRows(confirmedProp),
+      });
+      close();
+      return;
+    }
+    const confirmedKit = resolveTilesetKitSprite(store.getCurrent(), confirmedId);
+    if (confirmedKit) {
+      updateEventPage(mapId, eventId, page.id, {
+        graphic: { ...result.graphic, scale: 1, scaleMode: "auto" },
+        footprint: tilesetKitFootprint(confirmedKit.kit),
+        passRows: tilesetKitPassRows(confirmedKit.kit),
+      });
+      close();
+      return;
+    }
+    if (resolveTilesetTileSprite(store.getCurrent(), confirmedId)) {
+      updateEventPage(mapId, eventId, page.id, {
+        graphic: { ...result.graphic, scale: 1, scaleMode: "auto" },
+        footprint: { width: 1, height: 1 },
+        passRows: 1,
+      });
+      close();
+      return;
+    }
+    const confirmedBeodeul = confirmedId ? beodeulPlaceableObjectForTexture(confirmedId) : undefined;
+    if (confirmedBeodeul) {
+      updateEventPage(mapId, eventId, page.id, {
+        graphic: { ...result.graphic, scale: 1, scaleMode: "auto" },
+        footprint: beodeulObjectFootprint(confirmedBeodeul),
+        passRows: beodeulObjectPassRows(confirmedBeodeul),
+      });
+      close();
+      return;
+    }
+    const vehicle = transitVehicleFromSpriteId(confirmedId);
+    if (vehicle) {
+      const dir = pickVehicleDirection(vehicle, result.graphic.direction);
+      const footprint = transitVehicleFootprint(vehicle, dir);
+      updateEventPage(mapId, eventId, page.id, {
+        graphic: { ...result.graphic, direction: dir, scale: 1, scaleMode: "auto" },
+        footprint,
+        passRows: transitVehiclePassRows(footprint),
+      });
+      close();
       return;
     }
     const giant = findGiantBossCharsetAsset(result.graphic.sprite?.id) ?? findGiantAirshipCharsetAsset(result.graphic.sprite?.id);
@@ -231,6 +638,42 @@ function occupiedSlotsFor(textureKey: string): readonly number[] | undefined {
   return sharedCharacterIndices(textureKey)
     ?? giantBossOccupiedSlots(textureKey)
     ?? giantAirshipOccupiedSlots(textureKey);
+}
+
+function pickVehicleDirection(vehicle: TransitVehicleDef, preferred?: string): TransitDir {
+  const available = transitVehicleAvailableDirections(vehicle);
+  if (preferred && (available as readonly string[]).includes(preferred)) {
+    return preferred as TransitDir;
+  }
+  return available[0] ?? "right";
+}
+
+function createVehicleDirButton(dir: TransitDir, label: string): HTMLButtonElement {
+  return el("button", {
+    class: "npc-vehicle-dir-btn",
+    text: label,
+    attrs: { type: "button" },
+    dataset: { testid: `event-graphic-vehicle-dir-${dir}`, direction: dir },
+  }) as HTMLButtonElement;
+}
+
+function applyVehicleFrameCrop(
+  target: HTMLElement,
+  vehicle: TransitVehicleDef,
+  dir: TransitDir,
+  maxWidth: number,
+  maxHeight: number,
+): void {
+  const { rect } = transitVehicleFrameForDirection(vehicle, dir);
+  const rawScale = Math.min(maxWidth / rect.w, maxHeight / rect.h);
+  const scale = rawScale >= 1 ? Math.min(2, Math.floor(rawScale * 2) / 2) : rawScale;
+  target.style.width = `${Math.max(1, Math.round(rect.w * scale))}px`;
+  target.style.height = `${Math.max(1, Math.round(rect.h * scale))}px`;
+  target.style.backgroundImage = `url("${transitVehicleImageUrl(vehicle)}")`;
+  target.style.backgroundRepeat = "no-repeat";
+  target.style.backgroundSize = `${Math.round(vehicle.width * scale)}px ${Math.round(vehicle.height * scale)}px`;
+  target.style.backgroundPosition = `-${Math.round(rect.x * scale)}px -${Math.round(rect.y * scale)}px`;
+  target.style.imageRendering = "pixelated";
 }
 
 function initialSelection(page: EventPage, assets: readonly CharsetPickerAsset[], first: CharsetPickerAsset): NpcGraphicSelection {
@@ -290,6 +733,57 @@ function graphicForConfirmedSelection(
       ...graphic,
       sprite: { type: "bundled", id },
       pattern: interactivePropFrameIndex(interactiveProp, graphic.pattern),
+    };
+    delete nextGraphic.appearanceId;
+    return { status: "matched", graphic: nextGraphic };
+  }
+  const vehicle = transitVehicleFromSpriteId(id);
+  if (vehicle) {
+    const dir = pickVehicleDirection(vehicle, graphic.direction);
+    const nextGraphic: EventPageGraphic = {
+      ...graphic,
+      sprite: { type: "bundled", id },
+      direction: dir,
+    };
+    delete nextGraphic.appearanceId;
+    delete nextGraphic.pattern;
+    return { status: "matched", graphic: nextGraphic };
+  }
+  const project = store.getCurrent();
+  if (resolveTilesetTileSprite(project, id) || resolveTilesetKitSprite(project, id) || beodeulPlaceableObjectForTexture(id)) {
+    const nextGraphic: EventPageGraphic = {
+      ...graphic,
+      sprite: { type: "bundled", id },
+    };
+    delete nextGraphic.appearanceId;
+    delete nextGraphic.pattern;
+    return { status: "matched", graphic: nextGraphic };
+  }
+  const crop = FARMING_CROP_SPRITE_ASSETS.find((c) => c.id === id);
+  if (crop) {
+    const nextGraphic: EventPageGraphic = {
+      ...graphic,
+      sprite: { type: "bundled", id },
+      pattern: Math.max(0, Math.min(crop.frameCount - 1, Math.trunc(graphic.pattern ?? 0))),
+    };
+    delete nextGraphic.appearanceId;
+    return { status: "matched", graphic: nextGraphic };
+  }
+  if (resolveCc0IconAssetUrl(id)) {
+    const nextGraphic: EventPageGraphic = {
+      ...graphic,
+      sprite: { type: "bundled", id },
+    };
+    delete nextGraphic.appearanceId;
+    delete nextGraphic.pattern;
+    return { status: "matched", graphic: nextGraphic };
+  }
+  const uploaded = project.assets.uploaded[id];
+  if (uploaded?.kind === "sprite") {
+    const nextGraphic: EventPageGraphic = {
+      ...graphic,
+      sprite: { type: "uploaded", id },
+      pattern: Math.max(0, Math.trunc(graphic.pattern ?? 0)),
     };
     delete nextGraphic.appearanceId;
     return { status: "matched", graphic: nextGraphic };

@@ -32,68 +32,68 @@ export function avoidGrammars(spec: PlaceSpec): string[] {
 /** 게임 열쇠(variety 의 첫 칸) — 같은 게임 안 같은 낱말은 같은 문법, 다른 게임은 다른 문법이 되게 해시에 섞는다. */
 const gameKeyOf = (spec: PlaceSpec): string => (spec.variety ?? "").split("|")[0] ?? "";
 
-interface GrammarRule { readonly id: string; readonly words: RegExp; readonly hashable: boolean }
+interface GrammarRule { readonly id: string; readonly hashable: boolean }
 
-/** 문법별 낱말. 장소 이름 낱말이 요청 글 낱말보다 먼저다(«지하 호수 동굴» 이름이면 그 굴이 호수 굴). */
+const VALID_SIDES: ReadonlySet<Side> = new Set(["north", "west", "east", "south"]);
+
+/** 종류별 문법 목록 — 명시적 hints.grammar 또는 결정론 해시로 선택한다. */
 export const GRAMMARS: Readonly<Record<PlaceGrammarKind, readonly GrammarRule[]>> = {
   cave: [
-    { id: "lake", words: /지하\s*호수|호수|물웅덩이|샘|underground lake|lake|pool/u, hashable: true },
-    { id: "branch", words: /갈래|갈림|분기|미로|미궁|여러\s*갈|branch|fork|maze|labyrinth/u, hashable: true },
-    { id: "corridor", words: /갱도|폐광|땅굴|굴길|일자|긴\s*굴|터널|tunnel|mine|shaft/u, hashable: true },
-    { id: "descent", words: /깊은|아래로|내려가|밑바닥|지하\s*깊|낭떠러지|deep|descent|abyss/u, hashable: true },
-    { id: "den", words: /소굴|둥지|굴\s*집|은신|도적|늑대\s*굴|lair|den|hideout|nest/u, hashable: true },
+    { id: "lake", hashable: true },
+    { id: "branch", hashable: true },
+    { id: "corridor", hashable: true },
+    { id: "descent", hashable: true },
+    { id: "den", hashable: true },
   ],
   forest: [
-    { id: "creek", words: /개울|시내|냇물|냇가|물안개|강|creek|stream|brook|river/u, hashable: true },
-    { id: "clearing", words: /공터|빈터|꽃밭|꽃\s*공터|들판|clearing|glade|meadow/u, hashable: true },
-    { id: "cliff", words: /절벽|벼랑|언덕|산길|비탈|고개|cliff|ridge|hill|slope/u, hashable: true },
-    { id: "trail", words: /오솔길|숲길|외길|산책|길을\s*따라|trail|path|road/u, hashable: true },
-    { id: "thicket", words: /울창|깊은\s*숲|빽빽|정령|덩굴|미로|thicket|dense|tangled/u, hashable: true },
+    { id: "creek", hashable: true },
+    { id: "clearing", hashable: true },
+    { id: "cliff", hashable: true },
+    { id: "trail", hashable: true },
+    { id: "thicket", hashable: true },
   ],
   village: [
-    { id: "harbor", words: /바닷가|바다|항구|포구|어촌|해안|부두|harbou?r|coast|port|seaside/u, hashable: false },
-    { id: "riverline", words: /강가|강변|방앗간|나루|다리|물레|riverbank|mill|ferry/u, hashable: true },
-    { id: "terraced", words: /언덕|비탈|계단식|포도밭|다랑|산마을|hill|terrace|vineyard|slope/u, hashable: false },
-    { id: "plaza", words: /광장|장터|시장|교역|상인|우물|plaza|square|market|trade/u, hashable: true },
-    { id: "crossroads", words: /교차로|네거리|사거리|갈림길|여관|여행자|crossroads|junction|inn/u, hashable: true },
-    { id: "scatter", words: /흩어진|농가|농장|산골|목장|외딴|scatter|farmstead|farm|hamlet/u, hashable: true },
-    { id: "glade", words: /숲속|나무꾼|숲\s*마을|빈터|울창|woodcutter|forest village|glade/u, hashable: true },
+    { id: "harbor", hashable: false },
+    { id: "riverline", hashable: true },
+    { id: "terraced", hashable: false },
+    { id: "plaza", hashable: true },
+    { id: "crossroads", hashable: true },
+    { id: "scatter", hashable: true },
+    { id: "glade", hashable: true },
   ],
 };
 
-const SIDE_WORDS: readonly [Side, RegExp][] = [["north", /북쪽|북문|north/u], ["west", /서쪽|서문|west/u], ["east", /동쪽|동문|east/u], ["south", /남쪽|남문|south/u]];
+const SPECIAL_CAVE_THEMES = ["volcano", "ice", "swamp", "otherworld"] as const;
 
 /** 장소 종류: 명세가 그 문법을 쓰는 종류인가(동굴·숲·바깥 마을만). */
 export function grammarKindOf(spec: PlaceSpec): PlaceGrammarKind | undefined {
   const theme = `${spec.theme ?? ""} ${String(spec.hints?.type ?? "")}`.toLowerCase();
-  if (spec.type === "cave" && !/volcano|ice|swamp|otherworld/u.test(theme)) return "cave";
-  if (spec.type === "dungeon" && /\bcave\b/u.test(theme)) return "cave";
-  if (spec.type === "dungeon" && /forest/u.test(theme)) return "forest";
+  const tokens = theme.split(" ").filter(Boolean);
+  if (spec.type === "cave" && !SPECIAL_CAVE_THEMES.some((t) => theme.includes(t))) return "cave";
+  if (spec.type === "dungeon" && tokens.includes("cave")) return "cave";
+  if (spec.type === "dungeon" && theme.includes("forest")) return "forest";
   if (spec.type === "village" && !spec.style) return "village";
   return undefined;
 }
 
 /**
- * 문법 고르기: (1) 모델이 hints.grammar 로 준 문법 (2) 장소 이름 낱말 (3) 사용자 글 낱말 (4) 해시.
- * avoid: 같은 게임에서 이미 쓴 문법(유사도 관문이 넘긴다) — 낱말로 고른 것도 그 목록에 있으면 다음 후보로 간다.
+ * 문법 고르기: (1) 모델이 hints.grammar 로 준 명시 문법 (2) 결정론 해시.
+ * avoid: 같은 게임에서 이미 쓴 문법(유사도 관문이 넘긴다).
  */
 export function pickGrammar(spec: PlaceSpec, kind: PlaceGrammarKind, avoid: readonly string[] = []): GrammarPick {
   const rules = GRAMMARS[kind];
-  const name = `${spec.name ?? ""} ${spec.theme ?? ""} ${(spec.features ?? []).join(" ")}`.toLowerCase();
-  const user = userWordsOf(spec).toLowerCase();
   const seed = (hash(`${gameKeyOf(spec)}|${spec.name ?? ""}|${kind}`) ^ (spec.salt ?? 0)) >>> 0;
-  const said = SIDE_WORDS.find(([, re]) => re.test(name))?.[0];
-  const side: Side = said ?? (["south", "west", "east", "north"] as const)[(seed >>> 3) % (kind === "village" ? 1 : 4)]!;
+  const rawSide = typeof spec.hints?.side === "string"
+    ? spec.hints.side.trim().toLowerCase()
+    : typeof spec.hints?.entrance === "string"
+      ? spec.hints.entrance.trim().toLowerCase()
+      : "";
+  const side: Side = VALID_SIDES.has(rawSide as Side)
+    ? (rawSide as Side)
+    : (["south", "west", "east", "north"] as const)[(seed >>> 3) % (kind === "village" ? 1 : 4)]!;
   const asked = typeof spec.hints?.grammar === "string" ? spec.hints.grammar.trim() : "";
   if (asked && rules.some((r) => r.id === asked)) return { kind, grammar: asked, why: "plan", side, seed };
   const ok = (r: GrammarRule) => !avoid.includes(r.id);
-  for (const text of [name, user]) {
-    const hit = rules.filter((r) => r.words.test(text));
-    // 낱말이 여럿 맞으면 이름·글에서 먼저 나온 낱말의 문법(«숲 너머 동굴의 호수» 는 호수)
-    hit.sort((a, b) => (text.search(a.words) - text.search(b.words)));
-    const first = hit.find(ok);
-    if (first) return { kind, grammar: first.id, why: "words", side, seed };
-  }
   const pool = rules.filter((r) => r.hashable && ok(r));
   const from = pool.length ? pool : rules.filter((r) => r.hashable);
   return { kind, grammar: from[seed % from.length]!.id, why: "hash", side, seed };

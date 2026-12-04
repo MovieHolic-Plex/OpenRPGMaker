@@ -10,7 +10,7 @@ import { assetsJsonPieces, sharedDictionaryJsonPieces, stringifyAssets, stringif
 import { pendingLazyBundledTilesetIds, preloadPendingLazyBundledTilesets } from "@/project/bundledTilesetDiff";
 import { isPendingLazyTileset } from "@/project/bundledTilesetLazy";
 import { hasPendingDefaultTilesets, pendingDefaultTilesetBuilder } from "@/project/defaults/lazyDefaultTilesets";
-import { jsonContentDigest, primeSharedEntryDigests, trustSharedProjectEntries, withTrustedSharedEntries } from "@/project/persistence/core/contentDigest";
+import { isTrustedSharedEntry, jsonContentDigest, trustSharedProjectEntries, withTrustedSharedEntries } from "@/project/persistence/core/contentDigest";
 import { seedBundledTilesetDigests } from "@/project/bundledTilesetDigests";
 import { sha256HexPiecesSliced } from "@/util/sha256";
 import { yieldToTask } from "@/util/yieldToTask";
@@ -61,14 +61,99 @@ async function sha256Hex(text: string | Iterable<string>): Promise<string> {
  * 409 때 다시 만드는 글은 항목 글 기억으로 조립돼 싸다(sharedDictionaryJson).
  */
 const hashMemo = new WeakMap<object, string>();
+/** `heavyJsonPieces(key, value)` / `heavyJson(key, value)` 에서 직접 계산해 키 순서까지 일치함이 보장된 해시. */
+const exactHashMemo = new WeakMap<object, string>();
 /**
  * 키마다 최근 해시와 그 내용 요약(작은 LRU). 사전 객체는 적용마다 새로 만들어져(스토어 복제) 위 기억이 빗나가도,
  * 내용 요약(`jsonContentDigest`: 노드 기억 — 공유 항목은 대조도 건너뛴다)이 같으면 해시를 다시 만들지 않는다.
  * 요약이 같다 ⇔ 키 순서만 다를 수 있는 같은 내용이다. 순서가 달라 글의 해시가 달라졌으면 보낼 때 알아채 새 해시로 보낸다(withHeavyBlobs).
  * 한 칸만 두면 내용이 두 판 사이를 오갈 때(되돌리기·체크포인트 거절) 매번 전체 글을 다시 만들었다 — 몇 판을 기억한다.
  */
-const RECENT_PER_KEY = 4;
+const RECENT_PER_KEY = 8;
 const recentByKey = new Map<PiHeavyProjectKey, Map<string, string>>();
+
+const PENDING_DEFAULT_REF = Symbol("pending-default-tileset");
+interface EntryRefSnapshot {
+  readonly keys: readonly string[];
+  readonly refs: readonly unknown[];
+  readonly hash: string;
+}
+const recentRefsByKey = new Map<PiHeavyProjectKey, EntryRefSnapshot[]>();
+
+function captureEntryRefs(key: PiHeavyProjectKey, value: object): { readonly keys: readonly string[]; readonly refs: readonly unknown[] } | null {
+  if (key === "tilesets") {
+    const dict = value as Record<string, unknown>;
+    const keys = Object.keys(dict);
+    const hasPending = hasPendingDefaultTilesets(dict);
+    const refs: unknown[] = new Array(keys.length);
+    for (let i = 0; i < keys.length; i += 1) {
+      const id = keys[i]!;
+      refs[i] = hasPending && pendingDefaultTilesetBuilder(dict, id) ? PENDING_DEFAULT_REF : dict[id];
+    }
+    return { keys, refs };
+  }
+  if (key === "assets") {
+    const record = value as Record<string, unknown>;
+    const topKeys = Object.keys(record);
+    const uploaded = record.uploaded;
+    if (!uploaded || typeof uploaded !== "object" || Array.isArray(uploaded)) return null;
+    const upDict = uploaded as Record<string, unknown>;
+    const upKeys = Object.keys(upDict);
+    const keys: string[] = [];
+    const refs: unknown[] = [];
+    for (const k of topKeys) {
+      if (k === "uploaded") {
+        keys.push("__uploaded__");
+        refs.push(upKeys.length);
+        for (const uk of upKeys) {
+          keys.push(`u:${uk}`);
+          refs.push(upDict[uk]);
+        }
+      } else {
+        keys.push(`t:${k}`);
+        refs.push(record[k]);
+      }
+    }
+    return { keys, refs };
+  }
+  return null;
+}
+
+function recallHashByRefs(key: PiHeavyProjectKey, snap: { readonly keys: readonly string[]; readonly refs: readonly unknown[] } | null): string | undefined {
+  if (!snap) return undefined;
+  const list = recentRefsByKey.get(key);
+  if (!list) return undefined;
+  for (let idx = list.length - 1; idx >= 0; idx -= 1) {
+    const cand = list[idx]!;
+    if (cand.keys.length !== snap.keys.length) continue;
+    let same = true;
+    for (let i = 0; i < snap.keys.length; i += 1) {
+      if (cand.keys[i] !== snap.keys[i] || cand.refs[i] !== snap.refs[i]) { same = false; break; }
+    }
+    if (same) return cand.hash;
+  }
+  return undefined;
+}
+
+function sameSnap(
+  a: { readonly keys: readonly string[]; readonly refs: readonly unknown[] },
+  b: { readonly keys: readonly string[]; readonly refs: readonly unknown[] },
+): boolean {
+  if (a.keys.length !== b.keys.length) return false;
+  for (let i = 0; i < a.keys.length; i += 1) {
+    if (a.keys[i] !== b.keys[i] || a.refs[i] !== b.refs[i]) return false;
+  }
+  return true;
+}
+
+function rememberHashByRefs(key: PiHeavyProjectKey, snap: { readonly keys: readonly string[]; readonly refs: readonly unknown[] } | null, hash: string): void {
+  if (!snap) return;
+  const list = recentRefsByKey.get(key) ?? [];
+  const next = list.filter((item) => !sameSnap(item, snap));
+  next.push({ keys: snap.keys, refs: snap.refs, hash });
+  while (next.length > RECENT_PER_KEY) next.shift();
+  recentRefsByKey.set(key, next);
+}
 
 function recallHash(key: PiHeavyProjectKey, digest: string): string | undefined {
   const recent = recentByKey.get(key);
@@ -105,8 +190,8 @@ function heavyJson(key: PiHeavyProjectKey, value: object): string {
 
 /** heavyJson 과 같은 글을 이어 붙이면 되는 조각 — 타일셋·자산은 항목 하나씩 만들어 해시가 사이사이 양보할 수 있다. */
 function heavyJsonPieces(key: PiHeavyProjectKey, value: object): Iterable<string> {
-  if (key === "tilesets") return sharedDictionaryJsonPieces(value);
-  if (key === "assets") return assetsJsonPieces(value);
+  if (key === "tilesets") return { [Symbol.iterator]: () => sharedDictionaryJsonPieces(value) };
+  if (key === "assets") return { [Symbol.iterator]: () => assetsJsonPieces(value) };
   return [JSON.stringify(value)];
 }
 
@@ -151,32 +236,64 @@ async function seedBundledTilesetsSliced(
   }
 }
 
+function allSharedEntriesTrusted(key: PiHeavyProjectKey, value: object): boolean {
+  const dict = key === "tilesets"
+    ? (value as Record<string, unknown>)
+    : key === "assets"
+      ? ((value as { uploaded?: unknown }).uploaded as Record<string, unknown> | undefined)
+      : undefined;
+  if (!dict || typeof dict !== "object") return true;
+  const hasPending = hasPendingDefaultTilesets(dict);
+  for (const id of Object.keys(dict)) {
+    if (hasPending && pendingDefaultTilesetBuilder(dict, id)) continue;
+    const entry = dict[id];
+    if (!entry || typeof entry !== "object" || isPendingLazyTileset(entry)) continue;
+    if (!isTrustedSharedEntry(entry)) return false;
+  }
+  return true;
+}
+
 async function computeHeavyHash(
   key: PiHeavyProjectKey,
   value: object,
   yieldNow: () => Promise<void> = yieldToTask,
   options?: { readonly skipBundledSeed?: boolean },
 ): Promise<string | null> {
-  // 타일셋·업로드 자산 항목은 제자리에서 고치지 않는다(projectClone 계약) — 공유 항목을 믿고 요약한다.
-  // 포그라운드 전송(planHeavyWire)에서는 구운 번들 요약을 primeSharedEntryDigests 보다 **먼저** 심어 총 대기 시간을 줄인다.
-  // 반면 추측성 백그라운드 예열(warmHeavyWire, skipBundledSeed: true)에서는 분할 불가능한 bundledTilesetById() 동기 생성(400~600ms)을
-  // 피하고 primeSharedEntryDigests 의 6ms 슬라이스만으로 같은 요약을 계산해 프레임 드롭·입력 렉을 없앤다.
-  if (key === "tilesets" && !options?.skipBundledSeed) await seedBundledTilesetsSliced(value as Record<string, unknown>, yieldNow);
-  if (key === "tilesets") await primeSharedEntryDigests({ tilesets: value }, yieldNow);
-  if (key === "assets") await primeSharedEntryDigests({ assets: value }, yieldNow);
-  const digest = withTrustedSharedEntries(() => {
-    const token = jsonContentDigest(value);
-    if (key === "tilesets") trustSharedProjectEntries({ tilesets: value });
-    if (key === "assets") trustSharedProjectEntries({ assets: value });
-    return token;
-  });
-  if (digest !== undefined) {
-    const known = recallHash(key, digest);
-    if (known !== undefined) return known;
+  // O(keys) reference check for immutable shared dictionaries (tilesets / assets.uploaded):
+  // skips both primeSharedEntryDigests (~2.4s) and JSON serialization/hashing when entries are unchanged.
+  const refSnap = captureEntryRefs(key, value);
+  const refHit = recallHashByRefs(key, refSnap);
+  if (refHit !== undefined) return refHit;
+
+  // Only run contentDigest lookup when recentByKey has cached entries AND all shared entries are already trusted (O(1)).
+  // Hashing directly via the off-thread SHA-256 worker is far faster than priming untrusted multi-MB entries just to check a cache.
+  let digest: string | undefined;
+  if ((recentByKey.get(key)?.size ?? 0) > 0) {
+    if (key === "tilesets" && !options?.skipBundledSeed) await seedBundledTilesetsSliced(value as Record<string, unknown>, yieldNow);
+    if (allSharedEntriesTrusted(key, value)) {
+      digest = withTrustedSharedEntries(() => {
+        const token = jsonContentDigest(value);
+        if (key === "tilesets") trustSharedProjectEntries({ tilesets: value });
+        if (key === "assets") trustSharedProjectEntries({ assets: value });
+        return token;
+      });
+      if (digest !== undefined) {
+        const known = recallHash(key, digest);
+        if (known !== undefined) {
+          rememberHashByRefs(key, refSnap, known);
+          return known;
+        }
+      }
+    }
   }
   const { hex: hash, length } = await sha256HexPiecesSliced(heavyJsonPieces(key, value), yieldNow);
   if (length < MIN_HEAVY_BYTES) return null;
+  exactHashMemo.set(value, hash);
   if (digest !== undefined) rememberHash(key, digest, hash);
+  // Capture both pre-materialization and post-materialization refs so lazy-getter clones also hit O(keys).
+  if (refSnap) rememberHashByRefs(key, refSnap, hash);
+  const postSnap = captureEntryRefs(key, value);
+  if (postSnap) rememberHashByRefs(key, postSnap, hash);
   return hash;
 }
 
@@ -254,11 +371,15 @@ export async function withHeavyBlobs(plan: HeavyWirePlan, origin: string, force?
   for (const [hash, source] of plan.blobs) {
     if (!(force ? force.includes(hash) : !sent.has(hash))) continue;
     const json = heavyJson(source.key, source.value);
-    const actual = await sha256Hex(json);
+    const actual = exactHashMemo.get(source.value) === hash ? hash : await sha256Hex(json);
     if (actual !== hash) {
       heavy = { ...heavy, [source.key]: actual };
       hashMemo.set(source.value, actual);
+      exactHashMemo.set(source.value, actual);
       recentByKey.delete(source.key);
+      recentRefsByKey.delete(source.key);
+    } else {
+      exactHashMemo.set(source.value, hash);
     }
     heavyBlobs[actual] = json;
   }
@@ -284,5 +405,6 @@ export function forgetHeavySent(origin: string, hashes: readonly string[]): void
 export function resetHeavyWireForTests(): void {
   sentByOrigin.clear();
   recentByKey.clear();
+  recentRefsByKey.clear();
   queueByKey.clear();
 }

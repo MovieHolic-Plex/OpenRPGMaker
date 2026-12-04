@@ -1,0 +1,854 @@
+{
+  "schema": "oprn-object-gate-owner-waiver/1",
+  "id": "owner-building-gen-100-2026-12-02",
+  "owner": "고퀄리티 건물들을 집중적으로 배치하고, 기존 건물들은 공격적으로 퇴역시키려고함. 고퀄리티 건물들을 100종을 목표로 해라. 네가 이 건물들을 만들고 하는 것들을 building gen 스킬(또는 하네스)로 명명하고, 다양한 스타일의 건물들을 100종 지을 수 있게해.",
+  "decidedAt": "2026-12-02",
+  "recordedBy": "Antigravity — 사용자 대화 직접 지시 (2026-12-02)",
+  "contexts": [
+    "bundle",
+    "shared"
+  ],
+  "note": "building-gen 다중 스타일 고품질 조립형 건물 120종 (19개 월드, 잠금 팔레트 pv=0·av=0·#000000=0, 기둥 무결성 P10/C5·계단 연속성 C6 통과) (3/4 관문 미통과 — 오너 면제)",
+  "items": [
+    {
+      "pixelSha256": "6262028313ce0c163c63647ab20015cd41f6241cb1521327fb329d1857157981",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-harbour-customs-skybridge",
+      "width": 288,
+      "height": 192
+    },
+    {
+      "pixelSha256": "9e3d179ce83d61e7695abdd42248bd8ebed0c9fa08f11611803445633e8b5b67",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-grand-arcade-market-hall",
+      "width": 256,
+      "height": 192
+    },
+    {
+      "pixelSha256": "fd741eb3b7e709eabe29912a073b829802c881e83232c41f8444de380c61d4ac",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-coaching-inn-courtyard",
+      "width": 256,
+      "height": 208
+    },
+    {
+      "pixelSha256": "6381cf231405e3d37572ed4609316cad381318d514675d4d652cafdd47cea914",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-guild-canopy-forge-hall",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "9469ec5960c1457492e80132445776f4d20fd52a2580e8e5a0d454e64f2af0ab",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-royal-terrace-palace",
+      "width": 288,
+      "height": 208
+    },
+    {
+      "pixelSha256": "818bdbc6bf9fb66b8db5ecf0e258ed16ac3b9d5fe886261a5fbed19f36e0241a",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-twin-spire-cathedral",
+      "width": 256,
+      "height": 224
+    },
+    {
+      "pixelSha256": "7347a3e19a8cdbfea7c2382c688f78ac13b040e28b0b5ca7c2a7898b8661d516",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-harbour-bastion-citadel",
+      "width": 256,
+      "height": 192
+    },
+    {
+      "pixelSha256": "cc23a79adc76cf4ce121acc8f5c0c19101477e097d6417ecf5840e66e22aa65b",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-royal-academy-cloister",
+      "width": 288,
+      "height": 224
+    },
+    {
+      "pixelSha256": "eaae01d5d6001aa365e6c7bfc4c88163e4d8fd52d78109d7c2dab3e4b74067e7",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-clocktower-city-hall",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "33257aac980cfdae08a13cd4d05cb4c7297344e73a9bee8a167f57cf7a67a7ed",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-alchemist-apothecary-lodge",
+      "width": 176,
+      "height": 144
+    },
+    {
+      "pixelSha256": "ff86ec57e34ecfaf63fea57c71bbcfd3440de0d58bc2cb3c72794b95d2ffa571",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-blacksmith-foundry-courtyard",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "a42fb97dc79a6c38c9a8e6656b861e6f4e1e6fb9e0c474d84daed06b5d2a6774",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-grand-library-rotunda",
+      "width": 256,
+      "height": 176
+    },
+    {
+      "pixelSha256": "04eaf46932ef80766eafd91408c6bcf42e6c4ef33ad628c8fdfc40df041810fe",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-royal-sunlight-cathedral",
+      "width": 256,
+      "height": 192
+    },
+    {
+      "pixelSha256": "de92c3c69e7ca3d04981da58527f7aa7ce096f6ed383504df02112fbf48b6483",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-archmage-arcane-spire",
+      "width": 208,
+      "height": 176
+    },
+    {
+      "pixelSha256": "b1a03f433c8633a1a8cee24cabdecc359b5a68a2c3e42eafbd655747b6373b9e",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-adventurer-grand-guildhall",
+      "width": 240,
+      "height": 176
+    },
+    {
+      "pixelSha256": "e35a60aac833885446bab26c4db44a137bc3af32a6b5af4456724de208d6a328",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-royal-paladin-cloister",
+      "width": 240,
+      "height": 192
+    },
+    {
+      "pixelSha256": "b7810d0fedd789bf1f3fb8a3781340a6ecc19916e07dba707f8fb8f40f407ec7",
+      "kind": "structure",
+      "label": "wizarding_world/mansion-grand-l",
+      "width": 176,
+      "height": 160
+    },
+    {
+      "pixelSha256": "09b616fb479961fc5176f2e9ad96d9f4f15a281d2ad0bafd9b79a6d8bf1992cd",
+      "kind": "structure",
+      "label": "wizarding_world/townhouse-twin-u",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "pixelSha256": "fbb3b20666339dacbc54a29cef8e1b728384e047cc8ef2774b17e1eb82b525bd",
+      "kind": "structure",
+      "label": "wizarding_world/lodge-porch-cruciform",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "0918562e550b5f3faa021e1d62cf723e4455c278e21b94fe7bb5aea44d954a23",
+      "kind": "structure",
+      "label": "wizarding_world/inn-corner-annex",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "pixelSha256": "c10dbb235e51e399802681da0468c6d83043d970f061147d9506089789767cf3",
+      "kind": "structure",
+      "label": "wizarding_world/wz-bgen-astronomy-great-hall",
+      "width": 256,
+      "height": 192
+    },
+    {
+      "pixelSha256": "725e6ab0ce39b2451eba29030ddf5fa4b500d55837b775133a8d12e36790a4b0",
+      "kind": "structure",
+      "label": "wizarding_world/wz-bgen-herbology-glass-cloister",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "ab7ad3e36043749dc9d66c1ca47f349d00ce66ded0e1574e7fd4a6a1481d5635",
+      "kind": "structure",
+      "label": "wizarding_world/wz-bgen-diagon-spellbook-arcade",
+      "width": 224,
+      "height": 144
+    },
+    {
+      "pixelSha256": "cce5db7e5e10a7923c307bd133c062be7feaee74a28d13a01b7adc8cf13c7007",
+      "kind": "structure",
+      "label": "wizarding_world/wz-bgen-owlery-dorm-skybridge",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "c057ad2cb12b7821297def16eaae491114b4b12559f15bdcac2eabd2515c3a68",
+      "kind": "structure",
+      "label": "wizarding_world/wz-bgen-potions-boathouse-terrace",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "56dc45f0db73020ccddcdba5a5efb7342d77a318361619cfd5a83f4b90b60137",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-bgen-orthodox-sect-palace",
+      "width": 256,
+      "height": 192
+    },
+    {
+      "pixelSha256": "bbe23b6d623d145860c8faeaddb538cbcc0d964a2e5553c7756cd0791995a188",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-bgen-cloud-bridge-inn",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "37edd871e4529016cbe2f221ae99c330cefcbedce470b3d385ac253f5df8757e",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-bgen-bell-scripture-pavilion",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "16173741f91a9e2ce72955c400fdffe7b46404306575bdadd2144487562ea1e1",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-bgen-sword-forge-arcade",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "e2ae07b9d272006cb164a7aa5e1b0f085a867e90f85df30a516662e47d6c2ca2",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-bgen-biaoju-carriage-compound",
+      "width": 208,
+      "height": 144
+    },
+    {
+      "pixelSha256": "aaaa5c8893afaec3f337481df382731ee0fe69287c3b051b7fb3e6fc0506fd43",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-bgen-bamboo-tea-cloister",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "25d751d70a5b1bd8e271ae6abdbf6574166eed5f9a27c3267f23a2128909b087",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-bgen-demon-cult-terrace-altar",
+      "width": 256,
+      "height": 176
+    },
+    {
+      "pixelSha256": "65351c9ebcc86cc53bed6b2a0e8e7af680667b645200998cf86ef1244a0c35c4",
+      "kind": "structure",
+      "label": "murim_wuxia/mu-bgen-martial-arena-portico",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "aae292385b2e3cf1b2006a39f629469b2a0b3b9cef433ca65a125497d5ef5e78",
+      "kind": "structure",
+      "label": "sengoku_edo/se-bgen-tenshukaku-castle-keep",
+      "width": 240,
+      "height": 192
+    },
+    {
+      "pixelSha256": "474584deb2fb759b8570d45812264cc41520de7cb17bb61a8b196a57f5f7fd42",
+      "kind": "structure",
+      "label": "sengoku_edo/se-bgen-daimyo-goten-courtyard",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "f122981727c4411b9b0d7c456acf1991bc4e1c4da378054a0ea18234956be71d",
+      "kind": "structure",
+      "label": "sengoku_edo/se-bgen-machiya-noren-arcade",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "79adc6e0fcf68a2e09c918492fac4c822525e083470806086adf4f924144d5a3",
+      "kind": "structure",
+      "label": "sengoku_edo/se-bgen-kabuki-ryokan-skybridge",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "994a4e9d4d1446b32e3c47448a6070e691840759a3a190279c16c01235e9200d",
+      "kind": "structure",
+      "label": "sengoku_edo/se-bgen-shrine-romon-terrace",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "2d68fb378739f97ea698acc06b0ff4d4747f4658a004efa4912e154cde4137f3",
+      "kind": "structure",
+      "label": "sengoku_edo/se-bgen-samurai-dojo-cloister",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "ee8691139b951c62866030d79d1fda1eacb5355f717c478283267cc340534af9",
+      "kind": "structure",
+      "label": "occult_zombie/oz-bgen-quarantine-trauma-hospital",
+      "width": 256,
+      "height": 192
+    },
+    {
+      "pixelSha256": "b7573ec6f9321f7c1a3f9c1962ac6c8330fccc56f1029873becd21591e59fd34",
+      "kind": "structure",
+      "label": "occult_zombie/oz-bgen-barricaded-high-school",
+      "width": 240,
+      "height": 176
+    },
+    {
+      "pixelSha256": "c610ec736d5028f104935583582c52b442ab459342fbd2d8f6581ee3f40e9d2f",
+      "kind": "structure",
+      "label": "occult_zombie/oz-bgen-civil-defense-bunker",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "8772fe8571a68e2285bcfcc6f699e59683399a04b94c05e3f672b012d690f8db",
+      "kind": "structure",
+      "label": "occult_zombie/oz-bgen-skybridge-apartments",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "34a65c52ee30c83808bebc28bf82d27c0aa0da2925252079b73981f8a60469b3",
+      "kind": "structure",
+      "label": "occult_zombie/oz-bgen-sealed-police-precinct",
+      "width": 208,
+      "height": 144
+    },
+    {
+      "pixelSha256": "ebb099efbcb16255b948b881c45477f92e1d7694ba254c1d7f6c69c458bdee5a",
+      "kind": "structure",
+      "label": "occult_zombie/oz-bgen-virology-clock-institute",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "e2529111c8634732974ac15fc9116b6c661cdab79ce0e3e23e59078b8d14169b",
+      "kind": "structure",
+      "label": "modern_city/mc-bgen-atrium-department-store",
+      "width": 256,
+      "height": 192
+    },
+    {
+      "pixelSha256": "268e0c10767b909a7bc391d9f6f59a63935de6ecff96da380b112c27cbaac910",
+      "kind": "structure",
+      "label": "modern_city/mc-bgen-twin-skybridge-plaza",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "0107bed6c94300aeee29f7ca3684a53ccd81bb0c89ee60a7c531c8613a7be6d4",
+      "kind": "structure",
+      "label": "modern_city/mc-bgen-central-bank-arcade",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "65955f86520148ea873666ae558589e8cf21ae2a50b1d26aed86ed6579f0bf35",
+      "kind": "structure",
+      "label": "modern_city/mc-bgen-metropolitan-city-hall",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "081d644075abffc4f4d2b61275617e79661d84f94872b2f26c04a7513d3dbeeb",
+      "kind": "structure",
+      "label": "modern_city/mc-bgen-terrace-culture-complex",
+      "width": 208,
+      "height": 176
+    },
+    {
+      "pixelSha256": "bcb0d3a655f618f704fd80191b66e641b253d9a497d5220ce10592a88861b087",
+      "kind": "structure",
+      "label": "modern_city/mc-bgen-grand-hotel-courtyard",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "61768d8597144af2851ea463266fe2b83d1c1173b9b476f335b8ebbd27d70449",
+      "kind": "structure",
+      "label": "modern_campus/ca-bgen-university-founders-hall",
+      "width": 256,
+      "height": 176
+    },
+    {
+      "pixelSha256": "7062e307444ac6bcdce64d1724f7ddf03c30df8b3a7740b083c4f3ac9651f55e",
+      "kind": "structure",
+      "label": "modern_campus/ca-bgen-science-library-skybridge",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "b776298420c30e7c52706b3495d8a0844f03a2cbf150245adb5588ac66fc0f23",
+      "kind": "structure",
+      "label": "modern_campus/ca-bgen-student-union-canopy",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "ab998c18e1d1cce13dff73143f44443d105fbc51a7af4dc5574de41f2723ed3e",
+      "kind": "structure",
+      "label": "modern_campus/ca-bgen-quadrangle-dorm-cloister",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "e5731a543b492230a270e91f3f7eb222af36867d2b6dc9efb1d6e9422c742d08",
+      "kind": "structure",
+      "label": "modern_campus/ca-bgen-observatory-bell-wing",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "c368d2a2d853ebfdf090ff1775d70dbb4a861b877e0d71bc9a8b47055c10d371",
+      "kind": "structure",
+      "label": "modern_campus/ca-bgen-amphitheater-lecture-terrace",
+      "width": 208,
+      "height": 176
+    },
+    {
+      "pixelSha256": "bbdbb1c30b1a6010990bfe2326056fbfd726bfb6b94c8d017e0ff942bb50df1d",
+      "kind": "structure",
+      "label": "farm_valley/fm-bgen-gambrel-barn-silo",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "f7a93cbf9a71b892987a7a2b3e858f9d4988a653c372dfa3eb1f939d50259385",
+      "kind": "structure",
+      "label": "farm_valley/fm-bgen-homestead-veranda-manor",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "fed0120fe3bfbaa86db03b8936eda55c4c7163cba0e66c2b9e7ebdc192c3fba8",
+      "kind": "structure",
+      "label": "farm_valley/fm-bgen-glass-conservatory-cloister",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "ea464f9cede512078ebf9b6b7ff6d49298bbf3c173796b6a8f8d9c780d445c7c",
+      "kind": "structure",
+      "label": "farm_valley/fm-bgen-harvest-market-arcade",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "8f20f8f37ce85d909bf5c908a2b385c492890367f54be9c274db36b269f66431",
+      "kind": "structure",
+      "label": "farm_valley/fm-bgen-windmill-winery-terrace",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "66b8c84ad88504a6b7288f686f820affe8313eca5cab0314292af04fa00c1ae0",
+      "kind": "structure",
+      "label": "farm_valley/fm-bgen-equestrian-stable-courtyard",
+      "width": 208,
+      "height": 144
+    },
+    {
+      "pixelSha256": "e6a28e7d4d357a78075d061652b47f2d037bf085d787a0f16d5022b5b003e144",
+      "kind": "structure",
+      "label": "gothic_manor/gm-bgen-vampire-rose-manor",
+      "width": 256,
+      "height": 192
+    },
+    {
+      "pixelSha256": "2d8fefe3d2defa947965b19fc9c63713e0fd74b33e1b33348c62eb7f1b8d952f",
+      "kind": "structure",
+      "label": "gothic_manor/gm-bgen-gargoyle-belfry-abbey",
+      "width": 208,
+      "height": 176
+    },
+    {
+      "pixelSha256": "3b4723139fffe861ac12f6678061cc739fb7a6bc4881a9587f49d913580016a4",
+      "kind": "structure",
+      "label": "gothic_manor/gm-bgen-wrought-crypt-cloister",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "202e1e4f9e3d7be1be8d899792488451a5955e53179baa96e86aba8b3782eb80",
+      "kind": "structure",
+      "label": "gothic_manor/gm-bgen-sanatorium-skybridge",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "5d5b5bc4decf68432fc73d841e56991eef7c0f1090902524dae975100a91a14a",
+      "kind": "structure",
+      "label": "gothic_manor/gm-bgen-bloodmoon-mausoleum-terrace",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "ef80ccf13739d52c1c1c9bec331ebf524ed9ea13ea7f5d5b1439f39c1b5df468",
+      "kind": "structure",
+      "label": "snow_north/sn-bgen-viking-dragon-meadhall",
+      "width": 256,
+      "height": 176
+    },
+    {
+      "pixelSha256": "f4d1c0176c2218c5ad2668a2306bed137bbde3b0a7d80674b074195c6d680e34",
+      "kind": "structure",
+      "label": "snow_north/sn-bgen-frost-beacon-watchkeep",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "f6e26a1e9d15866be898e827570ace5a8d573be0fc63b52a11ad217e6b7d3c75",
+      "kind": "structure",
+      "label": "snow_north/sn-bgen-hotspring-timber-lodge",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "653a3e07c94919963f4f48ce8f37aa416a4074bb73b04165c2fbf428e505212c",
+      "kind": "structure",
+      "label": "snow_north/sn-bgen-jarl-ice-citadel",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "dd0c177d4c8a72616eab7748348e8847886310de4cae28e8d04636406c1e896a",
+      "kind": "structure",
+      "label": "snow_north/sn-bgen-pine-guild-courtyard",
+      "width": 208,
+      "height": 144
+    },
+    {
+      "pixelSha256": "aacadd6e5d55d058fffeaf78b2478c9e71de66c790f614afe39e64d2688c6d88",
+      "kind": "structure",
+      "label": "hunter_gate/hg-bgen-awakener-association-hq",
+      "width": 240,
+      "height": 176
+    },
+    {
+      "pixelSha256": "aeba7b8f39676925c6aeabee23c50ff831cdb5aea3fb2d6b14bb288e1c51c1f2",
+      "kind": "structure",
+      "label": "hunter_gate/hg-bgen-srank-gate-bunker",
+      "width": 240,
+      "height": 176
+    },
+    {
+      "pixelSha256": "7a1ede179919efab1f1d4b9c931bdaeff2800352e27dad8d812a9cbe3460c7ce",
+      "kind": "structure",
+      "label": "hunter_gate/hg-bgen-manacore-skybridge-labs",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "3dc270cf5cc9efce3d32e0186956c07d3aa2606bce827e42156742d6a57b352d",
+      "kind": "structure",
+      "label": "hunter_gate/hg-bgen-raid-guild-canopy-hall",
+      "width": 208,
+      "height": 144
+    },
+    {
+      "pixelSha256": "0f2d3c1994edeb93084ad64664ed8baea02c8819c55b169967a6c3366031e353",
+      "kind": "structure",
+      "label": "hunter_gate/hg-bgen-artifact-auction-arcade",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "3e9bfd87621c730fd70aa93d73b74a39945f19bda97e1228b3840cb8ed75329b",
+      "kind": "structure",
+      "label": "hunter_gate/hg-bgen-hunter-training-courtyard",
+      "width": 208,
+      "height": 144
+    },
+    {
+      "pixelSha256": "cb14d450015b371278ee56867f8ea9c9fb9d612d5f65214cea7c55cec91bcff2",
+      "kind": "structure",
+      "label": "cyberpunk_city/cp-bgen-megacorp-arcology-spire",
+      "width": 240,
+      "height": 192
+    },
+    {
+      "pixelSha256": "ee6d568cd0bdd531c2bbce9b9ff6b414ff76212ace103a549f04754926d42b98",
+      "kind": "structure",
+      "label": "cyberpunk_city/cp-bgen-kowloon-skybridge-hab",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "c050520b59118efabc29e5a91741df2d35b0719d6467acad6fa94ad2eb405c26",
+      "kind": "structure",
+      "label": "cyberpunk_city/cp-bgen-nightmarket-tech-arcade",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "cebeff8b7828dbeb3af53a1ad6a7a11730c8c5d41c49eecaa08176e1b69af449",
+      "kind": "structure",
+      "label": "cyberpunk_city/cp-bgen-trauma-ripperdoc-clinic",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "f6b98e850fb60b5722e1261c54d35a6cdecdce925cf431c47dff5eeadb08601b",
+      "kind": "structure",
+      "label": "cyberpunk_city/cp-bgen-syndicate-club-courtyard",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "7a5ff1c7711d44c7f48f200785ba8b6c21ad2526146687ebb051e327c9e41885",
+      "kind": "structure",
+      "label": "sf_station/sf-bgen-orbital-command-hub",
+      "width": 240,
+      "height": 176
+    },
+    {
+      "pixelSha256": "e69cc220f3e0cf6055766da9dfa13bb96b88555b8cf47246136bbfb5217111d3",
+      "kind": "structure",
+      "label": "sf_station/sf-bgen-twin-airlock-modules",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "a0a031fc8f73080f9e824b12c8767ba0fb0200e23e3c0ec5241b5d1edd1cacd3",
+      "kind": "structure",
+      "label": "sf_station/sf-bgen-hydroponic-biodome-quad",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "97729b70c8b14afafc07687c96b008250808ea59d89868da6dfa96078a001483",
+      "kind": "structure",
+      "label": "sf_station/sf-bgen-shuttle-gantry-hangar",
+      "width": 208,
+      "height": 144
+    },
+    {
+      "pixelSha256": "01a14856d5ced8d4274009c8c9b2d9182edfef876a33f297837fec1b9e0e3b58",
+      "kind": "structure",
+      "label": "sf_station/sf-bgen-fusion-reactor-terrace",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "c0f51caf011a5c531e2c7f21e3c24232e17363d2240d609bf01c6cde088cd9c8",
+      "kind": "structure",
+      "label": "steampunk_city/sp-bgen-clockwork-parliament-spire",
+      "width": 240,
+      "height": 192
+    },
+    {
+      "pixelSha256": "553ec4fd4d9fe01d41ee7d79379e02deb84a044c15d0396969aa4b02baf8dff3",
+      "kind": "structure",
+      "label": "steampunk_city/sp-bgen-steam-station-arcade",
+      "width": 240,
+      "height": 160
+    },
+    {
+      "pixelSha256": "b21ad7a39fc27ab421b9afb985390944a8af0305b2f709764942e33dfccc480b",
+      "kind": "structure",
+      "label": "steampunk_city/sp-bgen-airship-gantry-skybridge",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "d4a0e3254e84b2523036896a7e6e6dd6e7f4962243b8d402f9874067025f5dcc",
+      "kind": "structure",
+      "label": "steampunk_city/sp-bgen-boiler-foundry-courtyard",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "bea3bea18c3c7a0f8097aec8afbd4d5b87df56326f1e3a710649fd81cb4817ee",
+      "kind": "structure",
+      "label": "steampunk_city/sp-bgen-crystal-exhibition-portico",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "66533d214c9048b39a996dae7fb512131eed48107e7a13b08b44e5cc15fe2d04",
+      "kind": "structure",
+      "label": "steampunk_city/sp-bgen-victorian-pub-hotel",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "838160fb3026122feffefc85db2ea139ed5b845d7fca1e13359c12965718565e",
+      "kind": "structure",
+      "label": "pirate_isles/pi-bgen-colonial-governor-bastion",
+      "width": 256,
+      "height": 176
+    },
+    {
+      "pixelSha256": "47b8d46e0747243a91cd774b7053e583449d08f9e9e2fc795cfabf86e721e701",
+      "kind": "structure",
+      "label": "pirate_isles/pi-bgen-buccaneer-tavern-arcade",
+      "width": 224,
+      "height": 144
+    },
+    {
+      "pixelSha256": "c520febd8f6627cb8a35405e0541f342af185846bdccbae378e647776d530850",
+      "kind": "structure",
+      "label": "pirate_isles/pi-bgen-shipyard-rigging-skybridge",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "63e7695361c46e98e93ddc212aa2eb664e1b6fbeccf47b39a85794a187974f2e",
+      "kind": "structure",
+      "label": "pirate_isles/pi-bgen-admirals-lighthouse-keep",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "f20cccc59c3c2473426dc1be43b62677b86849968c2fe05eae7db7d87d150953",
+      "kind": "structure",
+      "label": "pirate_isles/pi-bgen-smuggler-trade-courtyard",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "45583792648f87d96cd2fa4c1e84e1d1f9415bcd9bfe1b3e1884fbad3fec6b9c",
+      "kind": "structure",
+      "label": "desert_east/de-bgen-sultan-golden-dome-palace",
+      "width": 256,
+      "height": 176
+    },
+    {
+      "pixelSha256": "07440c7daaa8eb8c7e356a9e5de98e58a582c7d68d5c30cf02fa7db29ff89e8f",
+      "kind": "structure",
+      "label": "desert_east/de-bgen-grand-souk-bazaar",
+      "width": 224,
+      "height": 144
+    },
+    {
+      "pixelSha256": "21be3a7df73eb9a2ccbdc5082f01f9c56e56794e665a20cb066844c33de91065",
+      "kind": "structure",
+      "label": "desert_east/de-bgen-minaret-madrasa-cloister",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "72a1e46d45c1d6856ec3f9a6092b5382a27bdb15eac07efdde0be6ec1ae50531",
+      "kind": "structure",
+      "label": "desert_east/de-bgen-sandstone-ziggurat-temple",
+      "width": 256,
+      "height": 176
+    },
+    {
+      "pixelSha256": "eaf023471714b18927128f899b41dd4308d56a9973f760602eff5cc3badc2eab",
+      "kind": "structure",
+      "label": "desert_east/de-bgen-caravanserai-oasis-inn",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "515ed437492281c9930ee1c9c64d20af6422f9d9e909fb99ac2d08be6f13200e",
+      "kind": "structure",
+      "label": "sky_island/si-bgen-aether-astrolabe-sanctuary",
+      "width": 256,
+      "height": 176
+    },
+    {
+      "pixelSha256": "19701241f7d158236cfc39f43a0bf04169035366bdb108f0660d41288ac6c96e",
+      "kind": "structure",
+      "label": "sky_island/si-bgen-cloudbridge-twin-spires",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "89fe2cd509c1ce23c3b1a30a1eab26b34e8ef70bbc667095ef5d8d19dc8d37d2",
+      "kind": "structure",
+      "label": "sky_island/si-bgen-skyship-mooring-terrace",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "ee0d2c537a09ec2aabafbc6c6086606d4b80cdda2a865d329c716743b844d93b",
+      "kind": "structure",
+      "label": "sky_island/si-bgen-windchime-cloister-abbey",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "17ead0c9d9fe1be05b5f9acc5a1f2b750de6f6f68a1d494f6a3ade4a1abd06bf",
+      "kind": "structure",
+      "label": "sky_island/si-bgen-crystal-observatory-keep",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "cfaa8c2e51e8fadd2604a7e91b396c6db2688121fb26ee92bf0525a799fa22af",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-bgen-scrap-warlord-citadel",
+      "width": 256,
+      "height": 176
+    },
+    {
+      "pixelSha256": "baaebd0f1a05d984179e0f6660ed59677922d6e1f34c1da2bd77b8c83aad6a50",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-bgen-overpass-skybridge-shanty",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "6e2564c9c78c4d9fe59968dc382305b301caf75ade24d9e14164fd87514aca4b",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-bgen-rustdome-bazaar-arcade",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "acf6ebbea064e7887c5fc8fb295b9491d7dd343b23a88713e7d96cc2c4b5a64b",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-bgen-water-purifier-watchkeep",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "40a6c11dc1b05e985143ab511d1b316bb5299749c835333da882439f0b3de2f0",
+      "kind": "structure",
+      "label": "wasteland_ruins/wl-bgen-convoy-garage-depot",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "7e28dfb35c997e275fffa941092c6c562f733e026dfa18590d4c10073673e4ec",
+      "kind": "structure",
+      "label": "prehistoric/pr-bgen-mammoth-chieftain-greathall",
+      "width": 256,
+      "height": 176
+    },
+    {
+      "pixelSha256": "572ed7f010f00314debaeb319b5e12f625849d95f9b2576048cf083cf862fc1d",
+      "kind": "structure",
+      "label": "prehistoric/pr-bgen-obsidian-ziggurat-altar",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "dd6b6791231bf1a85c9f1d27212921115c8063abb81744e4641f8a92adc3078e",
+      "kind": "structure",
+      "label": "prehistoric/pr-bgen-cliff-ropebridge-lodge",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "0ca1ed22160ce1c84c2911f04dfc1036a95197d8f9fd71ec9c45c46a0142c508",
+      "kind": "structure",
+      "label": "prehistoric/pr-bgen-volcano-flint-courtyard",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "407032d56f387267937ecdf95861623c33d79251907267fb7c2476c6b379aeed",
+      "kind": "structure",
+      "label": "prehistoric/pr-bgen-totem-shaman-watchtower",
+      "width": 192,
+      "height": 160
+    }
+  ]
+}

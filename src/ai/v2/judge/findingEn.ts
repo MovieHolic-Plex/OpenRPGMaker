@@ -98,7 +98,7 @@ const SHIP: Readonly<Record<string, string>> = {
   "art-generation/ending": "[ship art-generation] An ending picture is an in-game map view. Make one with generate_art{target:\"ending\", prompt:<the ending scene>}. A map view is accepted only after generation failed with an error.",
   "requested-feature-missing/chaser": "[ship requested-feature-missing] The request asks for a chaser, but the game has none. Use make_chase_scene to add a chaser that patrols and chases on sight (pursuit, hidingSpots, killOnTouch).",
   "requested-feature-missing/darkness": "[ship requested-feature-missing] The request asks for darkness (lighting), but no map is dark. Darken the stage map with set_lighting_volume{mapId, ambient:0.8-0.9, sources:[{at:{kind:'player'}, radius:3-4}]}.",
-  "requested-feature-missing/hiding": "[ship requested-feature-missing] The request asks for hiding spots, but the game has none. Put visible furniture (locker, wardrobe, closet) on a cell with place_object or draw_object and make that cell a hiding spot with configure_object_behavior{kind:'hiding'} or make_chase_scene hidingSpots. An invisible spot on bare floor does not count.",
+  "requested-feature-missing/hiding": "[ship requested-feature-missing] The request asks for hiding spots, but the game has none. Put visible furniture (locker, wardrobe, closet) on a cell with place_object and make that cell a hiding spot with configure_object_behavior{kind:'hiding'} or make_chase_scene hidingSpots. An invisible spot on bare floor does not count.",
   "requested-feature-missing": "[ship requested-feature-missing] A feature the request asks for is missing from the game. Build it now with the matching tool (chaser: make_chase_scene; darkness: set_lighting_volume; hiding spots: configure_object_behavior{kind:'hiding'}).",
   "chaser-no-hiding": "[ship chaser-no-hiding] A map has a chaser but no hiding spot, so the player cannot escape. Make wardrobe, locker, bed or curtain cells hiding spots with make_chase_scene hidingSpots or configure_object_behavior{kind:'hiding'} (2-14 steps from the patrol route); if there is no such furniture, add one with place_object.",
   "blueprint-missing": "[ship blueprint-missing] This game has no blueprint. Write it with write_blueprint: the new player's goal in one line, the core path from start to ending (places, events, conditions) and the ending, using the names as built.",
@@ -174,10 +174,54 @@ const PLAY_HONEST: Readonly<Record<string, string>> = {
 };
 
 const NON_ASCII = /[^\x20-\x7e]/u;
-/** 줄·증거에서 뽑는 대상 — 프로젝트 id(map_… · ev_… · sw_… …)와 칸 좌표. */
-const REF = /\b(?:map|ev|sw|var|actor|troop|enemy|skill|item|state|equip|ending|quest|class)_[A-Za-z0-9][\w-]*|\bmap-view:[\w-]+|\(\d+,\s?\d+\)/gu;
+const REF_PREFIXES = ["map_", "ev_", "sw_", "var_", "actor_", "troop_", "enemy_", "skill_", "item_", "state_", "equip_", "ending_", "quest_", "class_"] as const;
 const isId = (ref: string): boolean => !ref.startsWith("(") && !ref.startsWith("map-view:");
 const MAX_REFS = 6;
+const isAlnum = (c: string | undefined): boolean => !!c && ((c >= "a" && c <= "z") || (c >= "A" && c <= "Z") || (c >= "0" && c <= "9"));
+const isIdBody = (c: string | undefined): boolean => isAlnum(c) || c === "_" || c === "-";
+
+function extractRefs(text: string): string[] {
+  const out: string[] = [];
+  let i = 0;
+  while (i < text.length) {
+    const ch = text[i]!;
+    if (ch === "(") {
+      let j = i + 1;
+      while (j < text.length && text[j]! >= "0" && text[j]! <= "9") j++;
+      if (j > i + 1 && text[j] === ",") {
+        j++;
+        if (text[j] === " ") j++;
+        const y0 = j;
+        while (j < text.length && text[j]! >= "0" && text[j]! <= "9") j++;
+        if (j > y0 && text[j] === ")") { out.push(text.slice(i, j + 1)); i = j + 1; continue; }
+      }
+    }
+    if (!isAlnum(text[i - 1]) && text[i - 1] !== "_") {
+      if (text.startsWith("map-view:", i)) {
+        let j = i + 9;
+        while (j < text.length && isIdBody(text[j])) j++;
+        if (j > i + 9) { out.push(text.slice(i, j)); i = j; continue; }
+      }
+      const pref = REF_PREFIXES.find((p) => text.startsWith(p, i));
+      if (pref && isAlnum(text[i + pref.length])) {
+        let j = i + pref.length + 1;
+        while (j < text.length && isIdBody(text[j])) j++;
+        out.push(text.slice(i, j));
+        i = j;
+        continue;
+      }
+    }
+    i++;
+  }
+  return out;
+}
+
+function replaceRefs(text: string, fn: (ref: string) => string): string {
+  let out = text;
+  const refs = [...new Set(extractRefs(text))].sort((a, b) => b.length - a.length);
+  for (const ref of refs) out = out.split(ref).join(fn(ref));
+  return out;
+}
 
 /** 프로젝트의 이름표 — id 로 저장된 이름(이벤트는 맵·칸까지)을 찾는다. */
 export interface RefNames {
@@ -220,28 +264,44 @@ function refsOf(f: Finding, body: string, names: RefNames | undefined): string {
   const out: string[] = [];
   const seen = (ref: string): boolean => body.includes(ref) || out.some((o) => o.includes(ref));
   const t = f.target, evidence = f.evidence?.trim() ?? "", text = `${f.ko} ${evidence}`;
+  const foundRefs = extractRefs(text);
   // 이벤트가 어느 맵 것인지 — 대상이 말하면 그 맵, 아니면 줄에 처음 나온 맵.
-  const mapId = t?.mapId ?? [...text.matchAll(REF)].map((m) => m[0]).find((ref) => ref.startsWith("map_"));
+  const mapId = t?.mapId ?? foundRefs.find((ref) => ref.startsWith("map_"));
   const addId = (id: string | undefined) => { if (id && !NON_ASCII.test(id) && !seen(id)) out.push(named(id, names, mapId)); };
   addId(t?.eventId); addId(t?.mapId);
   // ref 가 id 가 아니라 이름(자동 플레이의 막힌 단계)이면 이름으로.
   if (t?.ref && NON_ASCII.test(t.ref)) out.push(quoted(t.ref).trim()); else addId(t?.ref);
   if (t?.x !== undefined && t.y !== undefined && !seen(`(${t.x},${t.y})`)) out.push(`(${t.x},${t.y})`);
   // 증거가 ASCII 이고 id 말고도 뜻이 있으면(「counted=1 need=4」) 통째로 — 그 안의 id 에도 이름을 붙인다.
-  if (evidence && evidence.length <= 120 && !NON_ASCII.test(evidence) && /[A-Za-z0-9]/u.test(evidence.replace(REF, "")) && !seen(evidence)) {
-    out.push(evidence.replace(REF, (ref) => (isId(ref) && !seen(ref) ? named(ref, names, mapId) : ref)));
+  if (evidence && evidence.length <= 120 && !NON_ASCII.test(evidence) && /[A-Za-z0-9]/u.test(replaceRefs(evidence, () => "")) && !seen(evidence)) {
+    out.push(replaceRefs(evidence, (ref) => (isId(ref) && !seen(ref) ? named(ref, names, mapId) : ref)));
   }
-  for (const m of text.matchAll(REF)) {
+  for (const ref of foundRefs) {
     if (out.length >= MAX_REFS) break;
-    if (!seen(m[0])) out.push(isId(m[0]) ? named(m[0], names, mapId) : m[0]);
+    if (!seen(ref)) out.push(isId(ref) ? named(ref, names, mapId) : ref);
   }
   return out.slice(0, MAX_REFS).join(", ");
 }
 
 /** 규칙 하나가 여러 검사를 묶은 것(연애 완성도)은 표가 고치는 도구를 알 수 없다 — 한국어 줄이 이르는 도구 이름을 그대로 싣는다. */
-const TOOL_NAME = /(?<![\w-])[a-z]+(?:_[a-z]+)+(?![\w-])/gu;
 function namedTools(ko: string): string {
-  const names = [...new Set([...ko.matchAll(TOOL_NAME)].map((m) => m[0]).filter((n) => !n.match(REF)))].slice(0, 8);
+  const names: string[] = [];
+  const seen = new Set<string>();
+  const isLower = (c: string | undefined) => !!c && c >= "a" && c <= "z";
+  const isIdent = (c: string | undefined) => isLower(c) || c === "_";
+  let i = 0;
+  while (i < ko.length) {
+    if (!isLower(ko[i]) || isIdBody(ko[i - 1])) { i++; continue; }
+    let j = i;
+    while (j < ko.length && isIdent(ko[j])) j++;
+    const tok = ko.slice(i, j);
+    if (!isIdBody(ko[j]) && tok.includes("_") && !tok.endsWith("_") && !tok.includes("__") && !REF_PREFIXES.some((p) => tok.startsWith(p)) && !seen.has(tok)) {
+      seen.add(tok);
+      names.push(tok);
+      if (names.length >= 8) break;
+    }
+    i = j;
+  }
   return names.length ? names.join(", ") : "the tool that owns that part (set_title_screen, define_ending, plan_opening/set_opening)";
 }
 
@@ -251,10 +311,12 @@ function textOf(f: Finding): string | undefined {
   const table = f.judge === "game" ? GAME : f.judge === "ship" ? SHIP : undefined;
   if (!table) return undefined;
   // 출하 차단은 갈래를 증거 머리에서 읽는다(ShipBlocker 에는 갈래 칸이 없다): 요청 기능 = 「chaser: …」, 번들 그림 = 「titleScreen.…」 · 「endings[…]…」.
+  const ev = f.evidence ?? "";
+  const reqVariant = f.id === "requested-feature-missing" ? ev.split(":")[0]?.trim() || undefined : undefined;
   const variant = f.variant
-    ?? (f.id === "requested-feature-missing" ? /^[a-z]+/u.exec(f.evidence ?? "")?.[0] : undefined)
-    ?? (f.id === "bundled-picture" ? ((f.evidence ?? "").startsWith("titleScreen") ? "title" : "ending") : undefined)
-    ?? (f.id === "act-depth-min" && (f.evidence ?? "").startsWith("small") ? "small" : undefined);
+    ?? reqVariant
+    ?? (f.id === "bundled-picture" ? (ev.startsWith("titleScreen") ? "title" : "ending") : undefined)
+    ?? (f.id === "act-depth-min" && ev.startsWith("small") ? "small" : undefined);
   return (variant ? table[`${f.id}/${variant}`] : undefined) ?? table[f.id];
 }
 

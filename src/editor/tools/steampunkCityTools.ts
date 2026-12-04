@@ -2,6 +2,7 @@
 // 배치는 구성기 src/project/steampunkCityComposer.ts 가 짠다(계획 → 블록 → 소품, 씨앗마다 다른 배치, 소품마다 BFS 연결 검사). 이 도구는 그 결과를 맵에 쓰고,
 // 문 칸은 막힘·접근칸은 걸을 수 있음·시작 칸에서 모든 접근칸(실내는 출구)에 닿는지를 엔진 통행(isPassable)으로 다시 확인한다. 실패하면 맵을 바꾸지 않는다.
 import { isSteampunkTilesetDef, STEAMPUNK_TILESET_ID } from "@/ai/steampunkCityPolicy";
+import { applyComposerPlacements } from "@/project/composerPlacements";
 import { isPassable } from "@/project/collision";
 import { setLayerTileAt } from "@/project/mapLayers";
 import { clearTileStack } from "@/project/mapOverlayTiles";
@@ -20,7 +21,7 @@ type Cell = { readonly x: number; readonly y: number };
 const ALL_STYLES: readonly string[] = [...STEAMPUNK_OUTDOOR_STYLES, ...STEAMPUNK_ROOM_STYLES];
 /** newMap 기본 크기(최소 크기보다 조금 넉넉하게). */
 const DEFAULT_SIZE: Readonly<Record<SteampunkStyle, { w: number; h: number }>> = {
-  street: { w: 48, h: 34 }, industrial: { w: 52, h: 40 }, dock: { w: 48, h: 34 },
+  street: { w: 52, h: 40 }, industrial: { w: 54, h: 46 }, dock: { w: 50, h: 38 },
   "boiler-room": { w: 15, h: 11 }, "engine-room": { w: 17, h: 12 }, workshop: { w: 16, h: 11 }, lab: { w: 15, h: 11 }, inn: { w: 18, h: 13 }, tavern: { w: 18, h: 13 },
 };
 const STYLE_KO: Readonly<Record<SteampunkStyle, string>> = {
@@ -111,6 +112,7 @@ export const COMPOSE_STEAMPUNK_CITY_MAP_TOOL: ToolDefinition = {
     for (let i = 0; i < target.lowerTiles.length; i++) { setLayerTileAt(target, 3, i, -1); setLayerTileAt(target, 4, i, -1); clearTileStack(target, "upper", i); }
     target.lowerTiles = [...r.lower];
     target.upperTiles = [...r.upper];
+    applyComposerPlacements(target, tileset, r.placements);
     const errs: string[] = [];
     const W = target.width;
     if (!walkable(next, target, r.start.x, r.start.y)) errs.push(`시작 칸 (${r.start.x},${r.start.y}) 이 막혔다`);

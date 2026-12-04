@@ -278,9 +278,9 @@ function placeTeleporter(c: Ctx): string {
   const A = near.find((r) => r.kind !== "entrance") ?? near[0];
   const B = deep.find((r) => r.id !== A?.id && (on.has(r.id) || deep.length < 3)) ?? deep.find((r) => r.id !== A?.id);
   if (!A || !B) return "";
-  const art = c.type === "forest" || c.type === "swamp" ? [TK("mushroom-ring"), TK("teleport-circle"), "bd-pick-temple-ruins-mosaic-medallion-5x5"]
-    : c.type === "otherworld" ? [TK("portal-gate-floor"), TK("teleport-circle"), TK("arcane-circle"), "bd-pick-temple-ruins-mosaic-medallion-5x5"]
-    : [TK("teleport-circle"), TK("arcane-circle"), "bd-pick-temple-ruins-mosaic-medallion-5x5"];
+  const art = c.type === "forest" || c.type === "swamp" ? [TK("mushroom-ring"), "bd-v8-dng-arcane-teleport-circle-cyan", TK("teleport-circle"), "bd-pick-temple-ruins-mosaic-medallion-5x5"]
+    : c.type === "otherworld" ? ["bd-v8-dng-crimson-summon-pentagram", TK("portal-gate-floor"), TK("teleport-circle"), TK("arcane-circle"), "bd-pick-temple-ruins-mosaic-medallion-5x5"]
+    : ["bd-v8-dng-arcane-teleport-circle-cyan", TK("teleport-circle"), TK("arcane-circle"), "bd-pick-temple-ruins-mosaic-medallion-5x5"];
   const kitId = firstKit(c.ts, art);
   if (!kitId) return "";
   const pa = stampFlat(c, kitId, centerSpots(A), { needPassable: true });

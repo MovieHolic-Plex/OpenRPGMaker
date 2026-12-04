@@ -1735,4 +1735,4 @@ body.has-window-chrome .fr-top {
   -webkit-app-region: drag;
 }
 body.has-window-chrome .fr-top button { -webkit-app-region: no-drag; }
-body.has-window-chrome:has([aria-modal="true"]:not([aria-hidden="true"] *), dialog[open]) .fr-top { -webkit-app-region: no-drag; }
+body.has-window-chrome.has-open-modal .fr-top { -webkit-app-region: no-drag; }

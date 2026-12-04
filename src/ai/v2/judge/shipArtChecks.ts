@@ -10,10 +10,17 @@ import { Obj, ShipBlocker } from "./shipCheckReads";
  * 하늘만 있는 일반 배경 층(oprn-pano-*·편집기 기본 타이틀) — 장소가 아니다. 밤하늘·별·노을·맑은 하늘·구름·바다 수면뿐이다.
  * 도시 실루엣 층(skyline·city)은 장소로 친다.
  */
-const SKY_ONLY = /^oprn-pano-(night|sky-day(?!-city)|sunset(?!-skyline)|clouds|sea)/u;
+const SKY_ONLY_PREFIXES = [
+  "oprn-pano-night",
+  "oprn-pano-sky-day",
+  "oprn-pano-sunset",
+  "oprn-pano-clouds",
+  "oprn-pano-sea",
+] as const;
 
 export function isSkyOnlyImage(id: string | undefined): boolean {
-  return !!id && SKY_ONLY.test(id) && !/city|skyline/u.test(id);
+  if (!id || id.includes("city") || id.includes("skyline")) return false;
+  return SKY_ONLY_PREFIXES.some((prefix) => id.startsWith(prefix));
 }
 
 /** 오프닝 장면 하나가 «장소»를 보이는가: 맵 그대로(map-view)·장소 스틸·올린 그림이면 그렇다, 하늘 층·글 장면뿐이면 아니다. */

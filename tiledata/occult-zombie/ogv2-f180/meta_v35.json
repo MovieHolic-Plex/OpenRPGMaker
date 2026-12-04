@@ -1,0 +1,205 @@
+[
+  {
+    "id": "oz-f18-veh-quarantine-bus",
+    "name": "바리케이드 전복·봉쇄 시내버스",
+    "type": "vehicle",
+    "w": 6,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "vehicle",
+      "bus",
+      "quarantine",
+      "barricade",
+      "blockade",
+      "abandoned"
+    ],
+    "description": "옥상 에어컨·CNG 유닛과 비상 해치, 합판으로 못 박아 막은 승객석 창문, 펑크 난 타이어, 무문자 황흑 방역 폴리스라인 테이프가 얽힌 도로 봉쇄용 한국형 초록·파랑 시내버스."
+  },
+  {
+    "id": "oz-f18-veh-police-cruiser-wreck",
+    "name": "파손된 순찰차",
+    "type": "vehicle",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "vehicle",
+      "police",
+      "cruiser",
+      "sedan",
+      "wreck",
+      "quarantine"
+    ],
+    "description": "적청 루프 경광등과 거미줄처럼 금 간 앞유리, 들려 열린 보닛 아래 노출된 엔진룸, 범퍼 옆 주황 라바콘을 갖춘 무문자 백색·네이비 한국형 파손 순찰차."
+  },
+  {
+    "id": "oz-f18-veh-quarantine-ambulance",
+    "name": "방역 통제 구급차",
+    "type": "vehicle",
+    "w": 5,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "vehicle",
+      "ambulance",
+      "quarantine",
+      "medical",
+      "emerald-cross",
+      "biohazard"
+    ],
+    "description": "화이트·민트 박스형 차체에 적색 화소 없이 순수 에메랄드·틸 녹십자(green[4]/teal[4]) 엠블럼과 음압 루프 유닛, 열린 후방 도어·발판 및 검체 아이스박스를 갖춘 방역 통제 구급차."
+  },
+  {
+    "id": "oz-f18-veh-military-decon-truck",
+    "name": "군용 제독·방역 트럭",
+    "type": "vehicle",
+    "w": 5,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "vehicle",
+      "military",
+      "truck",
+      "decontamination",
+      "cbrn",
+      "quarantine"
+    ],
+    "description": "국방색·다크슬레이트 위장 6륜 차체에 늑골형 방수포 호로 캐노피, 가압 화학 제독제 탱크 2기와 후방 분사 노즐 바, 전조등을 갖춘 한국군 화학 제독·방역 트럭."
+  },
+  {
+    "id": "oz-f18-veh-delivery-scooter-duo",
+    "name": "방치된 배달 오토바이 한 쌍",
+    "type": "vehicle",
+    "w": 2,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "vehicle",
+      "scooter",
+      "delivery",
+      "motorcycle",
+      "abandoned",
+      "street"
+    ],
+    "description": "후방 보온 배달통을 얹고 서 있는 민트색 스쿠터 1대와 킥스탠드로 비스듬히 기울어진 적색 배달 스쿠터·떨어진 헬멧으로 구성된 방치 배달 오토바이 한 쌍."
+  },
+  {
+    "id": "oz-f18-veh-burned-taxi-sedan",
+    "name": "그을린 방치 택시",
+    "type": "vehicle",
+    "w": 4,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "vehicle",
+      "taxi",
+      "sedan",
+      "burned",
+      "wreck",
+      "seoul"
+    ],
+    "description": "무문자 조형 택시 갓등과 검게 그을려 녹슨 전면 보닛, 깨진 유리창, 앞바퀴가 빠져 시멘트 벽돌 위에 녹슨 브레이크 디스크로 주저앉은 서울형 주황·은색 방치 택시."
+  },
+  {
+    "id": "oz-f18-str-razorwire-sandbag-h",
+    "name": "윤형철조망 모래주머니 가로 진지",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "structure",
+      "barricade",
+      "sandbag",
+      "razorwire",
+      "military",
+      "horizontal"
+    ],
+    "description": "국방색·황갈색 마대 모래주머니를 3단 교차 적재하고 상단에 X자 목재 말뚝과 강철 윤형 철조망 코일을 가설한 3/4 가로형 방어 진지."
+  },
+  {
+    "id": "oz-f18-str-razorwire-sandbag-v",
+    "name": "윤형철조망 모래주머니 세로 진지",
+    "type": "structure",
+    "w": 1,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "structure",
+      "barricade",
+      "sandbag",
+      "razorwire",
+      "military",
+      "vertical"
+    ],
+    "description": "남북 방향으로 적재한 국방색·황갈색 모래주머니 상부면과 남측 3단 단면 위로 목재 말뚝과 윤형 철조망을 두른 1x3 세로형 방어 진지."
+  },
+  {
+    "id": "oz-f18-str-quarantine-fence-h",
+    "name": "방역 통제 철망 펜스 가로",
+    "type": "structure",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "occult-zombie",
+      "structure",
+      "fence",
+      "quarantine",
+      "chain-link",
+      "barricade",
+      "horizontal"
+    ],
+    "description": "무문자 황흑 셰브론 경고 띠를 두른 콘크리트 저지 블록 기초 위에 다이아몬드 체인링크 철망과 중앙 지주 회전 경광등을 설치한 가로형 방역 통제 펜스."
+  },
+  {
+    "id": "oz-f18-str-quarantine-fence-gate",
+    "name": "방역 검문 철망 게이트",
+    "type": "structure",
+    "w": 4,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "structure",
+      "gate",
+      "checkpoint",
+      "quarantine",
+      "chain-link",
+      "floodlight"
+    ],
+    "description": "좌우 콘크리트 저지 블록(dx=0, dx=3)과 상부 투광기 트러스 바 아래 양개형 체인링크 철망 문짝이 안쪽으로 열려 중앙 하단 검문 통로(dx=1..2)를 투명하게 비운 방역 검문 게이트."
+  },
+  {
+    "id": "oz-f18-prop-decon-spray-arch",
+    "name": "방역 소독 분사 게이트",
+    "type": "structure",
+    "w": 3,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "structure",
+      "decontamination",
+      "spray-arch",
+      "quarantine",
+      "gate"
+    ],
+    "description": "양측 소독 약품 드럼통과 요철 고무 발판 매트 위에 세운 황색·스틸 워크스루 분사 아치 프레임으로 중앙 통로(dx=1)를 투명하게 비운 방역 소독 분사 게이트."
+  },
+  {
+    "id": "oz-f18-prop-floodlight-generator",
+    "name": "야간 투광기 디젤 발전기",
+    "type": "tall_furniture",
+    "w": 2,
+    "h": 3,
+    "tags": [
+      "occult-zombie",
+      "tall_furniture",
+      "floodlight",
+      "generator",
+      "diesel",
+      "quarantine",
+      "lighting"
+    ],
+    "description": "바퀴 달린 산업용 황색 디젤 발전기 카트 위로 텔레스코픽 마스트와 고휘도 듀얼 할로겐 투광기 헤드를 세운 야간 검문소 조명 발전기."
+  }
+]

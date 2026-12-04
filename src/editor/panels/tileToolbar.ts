@@ -8,6 +8,8 @@ import { isTileToolbarItemActive, selectMapModeTool, selectTileTool } from "@/ed
 import type { TileToolId } from "@/editor/panels/tileToolbarActions";
 import { makeInspectionControls, RULE_AUDIT_UPDATED_EVENT, type TileToolbarModel } from "@/editor/panels/tileToolbarMenus";
 import { installPointerStrokeGate, runWhenPointerReleased } from "@/editor/pointerStrokeGate";
+import { isBrushSettingsOpen, onBrushSettingsOpen } from "@/editor/panels/brushSettingsDisclosure";
+import { isAiBackgroundActivityActive, onAiBackgroundActivityIdle } from "@/project/projectCommitLog";
 import { store } from "@/project/store";
 
 export {
@@ -143,6 +145,35 @@ function makeMapModeGroup(model: TileToolbarModel): HTMLElement {
   return group;
 }
 
+let toolbarDeferredDirty = false;
+let toolbarAiIdleHooked = false;
+
+function isToolbarInsideCollapsedBrushSettings(): boolean {
+  if (typeof document === "undefined" || isBrushSettingsOpen()) return false;
+  const body = document.querySelector<HTMLElement>('[data-testid="palette-brush-settings"]');
+  return Boolean(body && body.hidden && body.querySelector('[data-testid="oprn-tile-toolbar"]'));
+}
+
+function waitForAiIdleFlush(): void {
+  if (toolbarAiIdleHooked) return;
+  toolbarAiIdleHooked = true;
+  onAiBackgroundActivityIdle(() => {
+    toolbarAiIdleHooked = false;
+    flushDeferredToolbar();
+  });
+}
+
+function flushDeferredToolbar(): void {
+  if (!toolbarDeferredDirty) return;
+  if (isToolbarInsideCollapsedBrushSettings()) return;
+  if (isAiBackgroundActivityActive()) {
+    waitForAiIdleFlush();
+    return;
+  }
+  toolbarDeferredDirty = false;
+  runWhenPointerReleased(rerenderLatestToolbar);
+}
+
 function installToolbarBadgeRefresh(rerender: () => void): void {
   latestToolbarRerender = rerender;
   if (toolbarBadgeRefreshInstalled) return;
@@ -151,6 +182,7 @@ function installToolbarBadgeRefresh(rerender: () => void): void {
   // 스트로크 도중에는 팔레트에 바뀔 것이 없으므로(배지·되돌리기 단추는 끝난 뒤 맞으면 된다)
   // 누르고 있는 동안은 미루고 손을 뗄 때 한 번 짓는다 — pointerStrokeGate 참고.
   installPointerStrokeGate();
+  onBrushSettingsOpen(() => flushDeferredToolbar());
   if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
     window.addEventListener(MAP_EDIT_HISTORY_EVENT, () => runWhenPointerReleased(rerenderLatestToolbar));
     window.addEventListener(RULE_AUDIT_UPDATED_EVENT, () => runWhenPointerReleased(rerenderLatestToolbar));
@@ -172,6 +204,16 @@ function rerenderLatestToolbar(): void {
   // 타이머·미룬 작업은 구독 시점보다 오래 산다 — 문서가 사라진 뒤(테스트 환경 해체, 창 종료)
   // 그리면 renderCurrentPalette 가 document 를 만지다 터진다.
   if (typeof document === "undefined") return;
+  if (isToolbarInsideCollapsedBrushSettings()) {
+    toolbarDeferredDirty = true;
+    return;
+  }
+  if (isAiBackgroundActivityActive()) {
+    toolbarDeferredDirty = true;
+    waitForAiIdleFlush();
+    return;
+  }
+  toolbarDeferredDirty = false;
   latestToolbarRerender?.();
 }
 

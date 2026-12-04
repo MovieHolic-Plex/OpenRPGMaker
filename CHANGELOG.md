@@ -6,6 +6,402 @@
 
 <!-- releases -->
 
+## 0.527.0 — 2026-12-04
+
+### 주요 변경
+
+- **interior,catalog** — visual overlap guard, universal indoor catalog auto-sync, chair auto-facing & 84 passability fixes (#5759) (`c86dc14`)
+
+### 기능
+
+- **interior,catalog** — visual overlap guard, universal indoor catalog auto-sync, chair auto-facing & 84 passability fixes (#5759) (`c86dc14`)
+
+## 0.526.0 — 2026-12-04
+
+### 주요 변경
+
+- **ai-v2,village-canvas** — Track C universal outdoor canvas, Beodeul blending, and multi-chipset terrain audit fixes (#5758) (`a0740d5`)
+
+### 기능
+
+- **ai-v2,village-canvas** — Track C universal outdoor canvas, Beodeul blending, and multi-chipset terrain audit fixes (#5758) (`a0740d5`)
+
+## 0.525.0 — 2026-12-04
+
+### 주요 변경
+
+- **map** — universal 4-layer outdoor canvas, dense buildingRows, and 47-blob ground autotiles across all outdoor tilesets (#5757) (`4c0d707`)
+
+### 기능
+
+- **map** — universal 4-layer outdoor canvas, dense buildingRows, and 47-blob ground autotiles across all outdoor tilesets (#5757) (`4c0d707`)
+
+## 0.524.2 — 2026-12-04
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **beodeul-city** — raise B1-B3 arches and add 10 B5/B6 castle & European XL landmarks (#5756) (`007b2ba`)
+
+</details>
+
+## 0.524.1 — 2026-12-04
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **building-gen** — add C7/C8 seam gates and remake Beodeul B4 landmarks (#5755) (`2e2cfc0`)
+
+</details>
+
+## 0.524.0 — 2026-12-03
+
+### 주요 변경
+
+- **fantasy-all** — 판타지 3/4 기물 +340종 · 5프레임 작동 스트립 +24종 · 중대형 건축물 +4동 대확장 (#5752) (`6d844db`)
+
+### 기능
+
+- **fantasy-all** — 판타지 3/4 기물 +340종 · 5프레임 작동 스트립 +24종 · 중대형 건축물 +4동 대확장 (#5752) (`6d844db`)
+
+## 0.523.0 — 2026-12-03
+
+### 주요 변경
+
+- **assets,object-gen-v2** — JP RPG 3-tileset audit overhaul — 539 Carbon Medium remakes & 539 legacy objects retired (#5754) (`dd7a332`)
+
+### 기능
+
+- **assets,object-gen-v2** — JP RPG 3-tileset audit overhaul — 539 Carbon Medium remakes & 539 legacy objects retired (#5754) (`dd7a332`)
+
+## 0.522.2 — 2026-12-03
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-v2** — remove 1,552 legacy NL/keyword regex heuristics and upgrade map VQA to structured JSON (#5751) (`21d7ace`)
+
+</details>
+
+## 0.522.1 — 2026-12-03
+
+### 주요 변경
+
+- **editor,beodeul-city** — remove default dim tint & mood preview, neutral-limestone Beodeul paving & plaster (#5750) (`d459668`)
+
+### 수정
+
+- **editor,beodeul-city** — remove default dim tint & mood preview, neutral-limestone Beodeul paving & plaster (#5750) (`d459668`)
+
+## 0.522.0 — 2026-12-03
+
+### 주요 변경
+
+- **assistant** — wire building-gen & object-gen-v2 kits across Beodeul, 18 world composers, and indoor catalogs (#5746) (`fc2b6c6`)
+
+### 기능
+
+- **assistant** — wire building-gen & object-gen-v2 kits across Beodeul, 18 world composers, and indoor catalogs (#5746) (`fc2b6c6`)
+
+## 0.521.0 — 2026-12-03
+
+### 주요 변경
+
+- **event-editor,player** — support field object graphics & redesign event graphic picker UI (#5749) (`b4950d5`)
+
+### 기능
+
+- **event-editor,player** — support field object graphics & redesign event graphic picker UI (#5749) (`b4950d5`)
+
+## 0.520.2 — 2026-12-03
+
+### 주요 변경
+
+- **project** — preserve lazy bundled tileset mutations and isolate cloned baselines on reload (#5748) (`b9a44ab`)
+
+### 수정
+
+- **project** — preserve lazy bundled tileset mutations and isolate cloned baselines on reload (#5748) (`b9a44ab`)
+
+## 0.520.1 — 2026-12-03
+
+### 주요 변경
+
+- **player** — prevent adaptive viewport from halving and over-zooming high-res or zoomed projects (#5747) (`073eebe`)
+
+### 수정
+
+- **player** — prevent adaptive viewport from halving and over-zooming high-res or zoomed projects (#5747) (`073eebe`)
+
+## 0.520.0 — 2026-12-03
+
+### 주요 변경
+
+- **editor** — record AI & assembled buildings as movable objects with polygonal selection and 15 Beodeul styles (#5669) (`bfa6e11`)
+
+### 기능
+
+- **editor** — record AI & assembled buildings as movable objects with polygonal selection and 15 Beodeul styles (#5669) (`bfa6e11`)
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- v2: auto-build place kind only from model facts — no name/genre guessing (§10 item 6d, AUDIT 6.14) (#5611) (`61a7c2f`)
+
+</details>
+
+## 0.519.0 — 2026-12-03
+
+### 주요 변경
+
+- **events** — add general 확률 event command (#5503) (`a8198d7`)
+
+### 기능
+
+- **events** — add general 확률 event command (#5503) (`a8198d7`)
+
+## 0.518.1 — 2026-12-03
+
+### 주요 변경
+
+- **editor** — 이벤트 모습 칸 연결 안내 세로 쌓임 · 조수 「바뀐 것」 카드가 손대지 않은 맵을 올리던 것 (#4933) (`ed24954`)
+
+### 수정
+
+- **editor** — 이벤트 모습 칸 연결 안내 세로 쌓임 · 조수 「바뀐 것」 카드가 손대지 않은 맵을 올리던 것 (#4933) (`ed24954`)
+
+## 0.518.0 — 2026-12-03
+
+### 주요 변경
+
+- **building-gen,editor,tilesets** — deploy 116 multi-style modular buildings, retire 775 legacy buildings, remove editor workshop & add 4-locale signboard engine (#5696) (`1830af4`)
+- **release** — trigger auto-release on perf/revert/breaking and shipped app path changes (#5725) (`e987367`)
+- **release** — auto-retry desktop-release once on runner communication loss (#5721) (`4236420`)
+
+### 기능
+
+- **building-gen,editor,tilesets** — deploy 116 multi-style modular buildings, retire 775 legacy buildings, remove editor workshop & add 4-locale signboard engine (#5696) (`1830af4`)
+
+### 수정
+
+- **release** — trigger auto-release on perf/revert/breaking and shipped app path changes (#5725) (`e987367`)
+- **release** — auto-retry desktop-release once on runner communication loss (#5721) (`4236420`)
+
+## 0.517.2 — 2026-12-03
+
+### 주요 변경
+
+- **player** — trim sheer relief south inset, strip southFill overlay clones, and clip water reflections (#5743) (`6e1a601`)
+- **editor** — eliminate multi-map and 3,800-object bottlenecks + adversarial hardening (#5739) (`1d410dc`)
+
+### 수정
+
+- **player** — trim sheer relief south inset, strip southFill overlay clones, and clip water reflections (#5743) (`6e1a601`)
+
+### 성능
+
+- **editor** — eliminate multi-map and 3,800-object bottlenecks + adversarial hardening (#5739) (`1d410dc`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-ui** — simplify assistant top rail and trim overflow menu (#5742) (`f3909d6`)
+
+</details>
+
+## 0.517.1 — 2026-12-02
+
+### 주요 변경
+
+- **ai** — prevent worker wait-refusal, assistantTodo spill crash, and no-op false pass (#5741) (`dcb392c`)
+
+### 수정
+
+- **ai** — prevent worker wait-refusal, assistantTodo spill crash, and no-op false pass (#5741) (`dcb392c`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **editor** — remove redundant game-wide row from map tree (#5740) (`5c34a80`)
+
+</details>
+
+## 0.517.0 — 2026-12-02
+
+### 주요 변경
+
+- **battle** — 심리스 현장 커맨드 전투, 100% 4방향 적·3×3 보스 칩셋, 『폭풍의 수문 요새』 데모 및 시작 화면 전투 선택기 (#5736) (`5420280`)
+
+### 기능
+
+- **battle** — 심리스 현장 커맨드 전투, 100% 4방향 적·3×3 보스 칩셋, 『폭풍의 수문 요새』 데모 및 시작 화면 전투 선택기 (#5736) (`5420280`)
+
+## 0.516.1 — 2026-12-02
+
+### 주요 변경
+
+- **editor** — eliminate tile/object click and heavy placement lag (#5738) (`6425b54`)
+
+### 성능
+
+- **editor** — eliminate tile/object click and heavy placement lag (#5738) (`6425b54`)
+
+## 0.516.0 — 2026-12-02
+
+### 주요 변경
+
+- **ai-v2** — add map screenshot VQA with overlap tiling and exclude auto-template crutches (#5735) (`a30be1f`)
+
+### 기능
+
+- **ai-v2** — add map screenshot VQA with overlap tiling and exclude auto-template crutches (#5735) (`a30be1f`)
+
+## 0.515.0 — 2026-12-02
+
+### 주요 변경
+
+- **ai-v2** — inject compact asset catalogs and direct ID selection across all domains (#5731) (`d77645f`)
+- **joseon,monsters** — add flat village canvas builder, OGv2 chipset, Joseon/Baram charsets & 9 5x4 battle sheets (#5730) (`66629c1`)
+
+### 기능
+
+- **ai-v2** — inject compact asset catalogs and direct ID selection across all domains (#5731) (`d77645f`)
+- **joseon,monsters** — add flat village canvas builder, OGv2 chipset, Joseon/Baram charsets & 9 5x4 battle sheets (#5730) (`66629c1`)
+
+## 0.514.0 — 2026-12-02
+
+### 주요 변경
+
+- **ai-terrain** — add deterministic terrain audit/repair engine and v2 assistant integration (#5729) (`467ab12`)
+
+### 기능
+
+- **ai-terrain** — add deterministic terrain audit/repair engine and v2 assistant integration (#5729) (`467ab12`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-ui** — simplify Lead Orchestration surface and remove redundant stream/work cards (#5732) (`bed9646`)
+
+</details>
+
+## 0.513.0 — 2026-12-02
+
+### 주요 변경
+
+- **ai,terrain** — de-hardcode v2 assistant, add ground shadows & multi-biome flat-grid hills (#5728) (`53d0526`)
+
+### 기능
+
+- **ai,terrain** — de-hardcode v2 assistant, add ground shadows & multi-biome flat-grid hills (#5728) (`53d0526`)
+
+## 0.512.0 — 2026-12-02
+
+### 주요 변경
+
+- **player** — add subtle 1-2px pixel micro-details per liquid surface kind (#5727) (`35f40dc`)
+
+### 기능
+
+- **player** — add subtle 1-2px pixel micro-details per liquid surface kind (#5727) (`35f40dc`)
+
+## 0.511.1 — 2026-12-02
+
+### 주요 변경
+
+- **beodeul,object-gen-v2** — synchronize 14 animated liquids & add temporal sequence VQA gate (#5723) (`f683958`)
+
+### 수정
+
+- **beodeul,object-gen-v2** — synchronize 14 animated liquids & add temporal sequence VQA gate (#5723) (`f683958`)
+
+## 0.511.0 — 2026-12-02
+
+### 주요 변경
+
+- **building-gen** — unify building harness, skill references, Archetype×Kit combinator, and pack compiler (building-kit alias) (#5724) (`36a078d`)
+- **ai,editor** — pass 4+ lag reduction (:has() recalcs, off-thread SHA-256, relief paging, DOM throttling) (#5719) (`d23f8cb`)
+
+### 기능
+
+- **building-gen** — unify building harness, skill references, Archetype×Kit combinator, and pack compiler (building-kit alias) (#5724) (`36a078d`)
+
+### 성능
+
+- **ai,editor** — pass 4+ lag reduction (:has() recalcs, off-thread SHA-256, relief paging, DOM throttling) (#5719) (`d23f8cb`)
+
+<details>
+<summary>개발</summary>
+
+### 정리
+
+- **ai-ui** — remove redundant canvas overlays, restore map numeric AI badge, and streamline foreground Lead inline rows (#5722) (`c9ee5ac`)
+
+</details>
+
+## 0.510.1 — 2026-12-02
+
+### 주요 변경
+
+- **editor** — 드래그 선택 직후 프롬프트 즉시 포커스 및 캔버스 배율·경계 동기화 (#5720) (`c9d214a`)
+- **event-editor** — 전면 적대적 UI VQA 잘림·겹침·반응형·도구 팝오버·조건 모달 결함 수정 (#5718) (`5e1d182`)
+
+### 수정
+
+- **editor** — 드래그 선택 직후 프롬프트 즉시 포커스 및 캔버스 배율·경계 동기화 (#5720) (`c9d214a`)
+- **event-editor** — 전면 적대적 UI VQA 잘림·겹침·반응형·도구 팝오버·조건 모달 결함 수정 (#5718) (`5e1d182`)
+
+## 0.510.0 — 2026-12-02
+
+### 주요 변경
+
+- **assets,object-gen-v2** — full-catalog P0 audit overhaul — 380 Carbon Medium remakes across 23 tilesets & 422 legacy P0s retired (#5715) (`79ea0e2`)
+- **ai,editor** — cut AI assistant send latency, stream/team input stalls, and pan P95 (#5714) (`70139cd`)
+
+### 기능
+
+- **assets,object-gen-v2** — full-catalog P0 audit overhaul — 380 Carbon Medium remakes across 23 tilesets & 422 legacy P0s retired (#5715) (`79ea0e2`)
+
+### 성능
+
+- **ai,editor** — cut AI assistant send latency, stream/team input stalls, and pan P95 (#5714) (`70139cd`)
+
+## 0.509.0 — 2026-12-02
+
+### 주요 변경
+
+- **building-kit** — expand 71 architectural kit parts & 64-building assembler (64/64 Opus VQA) (#5717) (`4f32a1b`)
+- **beodeul** — strengthen solid 2-tone tree & bush shadows to match house/campfire lighting (#5716) (`2763b10`)
+
+### 기능
+
+- **building-kit** — expand 71 architectural kit parts & 64-building assembler (64/64 Opus VQA) (#5717) (`4f32a1b`)
+- **beodeul** — strengthen solid 2-tone tree & bush shadows to match house/campfire lighting (#5716) (`2763b10`)
+
+## 0.508.1 — 2026-12-02
+
+### 주요 변경
+
+- **forest** — 버들항 숲 남쪽 forestShade 점묘 얼룩·낙엽 잡티 제거 (#5713) (`88e740b`)
+
+### 수정
+
+- **forest** — 버들항 숲 남쪽 forestShade 점묘 얼룩·낙엽 잡티 제거 (#5713) (`88e740b`)
+
 ## 0.508.0 — 2026-12-02
 
 ### 주요 변경

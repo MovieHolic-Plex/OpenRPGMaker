@@ -3,7 +3,7 @@ import { blueprintPlaceName } from "@/project/blueprintAssembly";
 import { endingClosing } from "@/project/gameBlueprint";
 import type { Project } from "@/project/types";
 import { editorDefaultsLeft, endingClosureProblems, endingConditionsUnset, emptySparkles, selfLoopTransfers, silentLockedExits, writtenStateIds } from "../judge/shipChecks";
-import { defaultPlaceLeaks } from "../judge/shipArtChecks";
+import { uiLookFacts } from "@/project/uiLook";
 import { strayStepCopies } from "./blueprint";
 import { offArtEntrances } from "../judge/discoverability";
 import { lateStartObjective, repeatingStartObjectives } from "../judge/objectivePlan";
@@ -17,12 +17,12 @@ import { equipMonsterCampaign } from "./monsterCampaignGifts";
 import { beginFitBudget, enterFastFit, FitBudgetExceeded, rememberFitCache, restoreFitState, snapshotFitState } from "./monsterFitBudget";
 import { redressHeroTwins } from "./heroTwins";
 import { fillBattleSeCues } from "./shipBattleSe";
-import { Obj, reconcileFieldHud, premiseOf, fillBattleBgm, fillBattleBackgrounds, fillEnemyHpLook, fillPartyLooks, fillPartyNames, fillUiLook, fillDialogueContainer } from "./shipLookDefaults";
+import { Obj, reconcileFieldHud, fillBattleBgm, fillBattleBackgrounds, fillEnemyHpLook, fillPartyLooks, fillPartyNames, fillUiLook, fillDialogueContainer } from "./shipLookDefaults";
 import { moveEntrancesOntoArt, fillStaleObjectives, moveRepeatingStartObjective, pullBackStartObjective, fillGymArrivalObjectives, hasFinal, quietFieldGuides } from "./shipObjectiveDefaults";
 import { endsAtMvp, MVP_REACHED_SWITCH } from "../judge/blueprintScale";
 
 /** 출하 기본값을 채운다. 바꾼 항목 설명을 돌려준다(없으면 빈 배열). task 는 실행 지시문(앞선 요청 메모 포함). */
-export function applyShipDefaults(project: Project, task = project.gameBlueprint?.request ?? "", lookSeed = ""): string[] {
+export function applyShipDefaults(project: Project, _task = project.gameBlueprint?.request ?? "", lookSeed = ""): string[] {
   const applied = applyLookDefaults(project, "", lookSeed);
   if (offArtEntrances(project).length) applied.push(...moveEntrancesOntoArt(project));
   if (repeatingStartObjectives(project).length) applied.push(...moveRepeatingStartObjective(project));
@@ -79,8 +79,6 @@ export function applyShipDefaults(project: Project, task = project.gameBlueprint
   }
   applied.push(...forkStackedEndingCalls(project));
   if (endingClosureProblems(project).length) applied.push(...fillEndingClosure(project));
-  // 기본 지명 걷어내기는 엔딩 글을 채운 뒤에 — 채운 글(청사진 느낌 칸)에도 그 지명이 들 수 있다.
-  applied.push(...removeDefaultPlaceWords(project, task));
   // 다음 끝맺음(체크포인트로 바뀜 새 프로젝트 객체)이 내용이 같으면 이 모의전 결과를 이어 쓴다 — 열쇠는 이 끝맺음을 마친 내용이다.
   rememberFitCache(project);
   return applied;
@@ -287,10 +285,10 @@ function clearCombatLeftovers(project: Project): string[] {
 /**
  * 죽거나 질 수 있는데 게임 오버 화면이 기본이다 — 공포는 공포 연출(잡혔다), 그 밖은 고전(쓰러졌다). 글은 주인공 이름으로 짧게, 다시 하기·타이틀 단추는 기본.
  */
-function fillGameOver(project: Project, story: string): string[] {
-  const premise = premiseOf(project, story);
+function fillGameOver(project: Project, _story: string): string[] {
+  const facts = uiLookFacts(project);
   const hero = project.database.actors.find((a) => a.id === project.system.startActorIds?.[0])?.name?.trim() ?? "";
-  const horror = /공포|호러|귀신|유령|괴담|좀비|horror/iu.test(premise);
+  const horror = facts.era === "gothic" || (facts.tones ?? []).some((t) => t === "horror" || t === "gothic");
   const settings = horror
     ? { presentation: "horror" as const, title: "붙잡혔다", message: hero ? `${topic(hero)} 어둠 속에서 더는 도망칠 곳이 없었다.` : "어둠 속에서 더는 도망칠 곳이 없었다." }
     : { presentation: "classic" as const, title: "쓰러졌다", message: hero ? `${topic(hero)} 힘이 다해 쓰러지고 말았다. 다시 일어나 도전하자.` : "힘이 다해 쓰러지고 말았다. 다시 일어나 도전하자." };
@@ -330,10 +328,7 @@ function dropDeadEndingConditions(project: Project): string[] {
   return out;
 }
 const topic = (word: string): string => `${word}${hasFinal(word) ? "은" : "는"}`;
-const subject = (word: string): string => `${word}${hasFinal(word) ? "이" : "가"}`;
 const sentence = (text: string): string => { const t = text.trim().replace(/[.。!?]+$/u, ""); return t ? `${t}.` : ""; };
-/** 「…다」로 끝나는 말(문장)인가 — 아니면 명사구(「평화가 찾아온 마을의 안도감」). */
-const isClause = (text: string): boolean => /다[.!?]?$/u.test(text.trim());
 
 /**
  * 장면으로 맺지 않는 엔딩(endingClosureProblems)에 청사진의 맺음 글(ending.closing)·feeling 과 주인공 이름으로 짧은 맺음 글을 덧붙이고,
@@ -364,57 +359,11 @@ function fillEndingClosure(project: Project): string[] {
     if (needLines) for (const line of endingClosing(blueprint)) add(sentence(line));
     if ((needLines || needPerson) && heroName) add(`${topic(heroName)} ${place ? `${place}에서 시작한 ` : ""}이 여정을 끝까지 걸어냈다.`);
     const feeling = blueprint.ending.feeling.trim();
-    if (feeling && !enough()) add(isClause(feeling) ? sentence(feeling) : `${subject(feeling)} 오래도록 남았다.`);
+    if (feeling && !enough()) add(sentence(feeling));
     if (!enough() && heroName) add(`${heroName}의 이야기는 여기서 한 매듭을 짓는다.`);
     (ending as unknown as Obj).epilogue = beats;
     const added = said().length - before;
     if (added) out.push(`엔딩 「${ending.name}」 맺음 글 ${added}줄`);
-  }
-  return out;
-}
-
-// ── 기본 지명 걷어내기 ───────────────────────────────────────────────────
-
-const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
-const GENERIC_PLACE = /^(마을|도시|항구|동굴|이곳|곳)$/u;
-
-/**
- * 제목·엔딩이 기본 시작 칩셋 지명(「버들항」)을 게임 주제로 삼았다(defaultPlaceLeaks) — 그 지명을 이야기 장소의 보통 이름으로 바꾼다:
- * 「버들항 마을」 → 「마을」, 「버들항의 평화」 → 「마을의 평화」. 보통 이름은 청사진 첫 장소에서 지명을 뺀 말(없으면 「마을」).
- * 제목이 보통 이름 하나만 남으면 고친 엔딩 이름(그것도 없으면 장르)을 제목으로 쓴다. 맵 이름은 건드리지 않는다(검사 대상이 아니다).
- */
-function removeDefaultPlaceWords(project: Project, task: string): string[] {
-  const out: string[] = [];
-  for (const leak of defaultPlaceLeaks(project, task)) {
-    const word = leak.evidence.split(":")[0]!.trim();
-    if (!word) continue;
-    const firstPlace = project.gameBlueprint ? blueprintPlaceName(project, project.gameBlueprint) : "";
-    const noun = firstPlace.replace(new RegExp(escapeRe(word), "gu"), "").replace(/^[\s의]+|\s+$/gu, "").trim() || "마을";
-    const strip = (text: string): string => text
-      .replace(new RegExp(`${escapeRe(word)}\\s*${escapeRe(noun)}`, "gu"), noun)
-      .replace(new RegExp(escapeRe(word), "gu"), noun)
-      .replace(new RegExp(`${escapeRe(noun)}\\s+${escapeRe(noun)}`, "gu"), noun);
-    const touched: string[] = [];
-    for (const ending of project.endings ?? []) {
-      const name = strip(ending.name);
-      if (name !== ending.name) { touched.push(`엔딩 「${ending.name}」→「${name}」`); ending.name = name; }
-      const pres = ending.presentation as Obj | undefined;
-      if (pres && typeof pres.finalTitle === "string") pres.finalTitle = strip(pres.finalTitle);
-      for (const beat of ((ending.epilogue ?? []) as unknown as Obj[])) {
-        if (typeof beat.text === "string") beat.text = strip(beat.text);
-        if (Array.isArray(beat.lines)) beat.lines = (beat.lines as unknown[]).map((l) => typeof l === "string" ? strip(l) : l);
-      }
-    }
-    const title = project.system.titleScreen;
-    const retitle = (current: string): string => {
-      const next = strip(current);
-      if (next === current) return current;
-      if (!GENERIC_PLACE.test(next.trim())) return next;
-      return (project.endings ?? []).map((e) => e.name).find((n) => n && !n.includes(word)) ?? project.gameBlueprint?.genre ?? next;
-    };
-    if (title?.title?.includes(word)) { const next = retitle(title.title); touched.push(`타이틀 「${title.title}」→「${next}」`); title.title = next; }
-    if (String(project.meta.title ?? "").includes(word)) project.meta = { ...project.meta, title: retitle(project.meta.title) };
-    if (touched.length) out.push(`기본 지명 「${word}」 걷어냄: ${touched.slice(0, 4).join(" · ")}`);
   }
   return out;
 }
@@ -485,9 +434,16 @@ function explainLockedExits(project: Project): string[] {
     if (r.kind === "setSwitch" && r.switchId === switchId && r.value !== false) return true;
     return Object.values(r).some((v) => sets(v, switchId));
   };
+  const hasTransfer = (value: unknown): boolean => {
+    if (Array.isArray(value)) return value.some(hasTransfer);
+    if (!value || typeof value !== "object") return false;
+    const r = value as Record<string, unknown>;
+    if (r.kind === "transfer") return true;
+    return Object.values(r).some(hasTransfer);
+  };
   const setterName = (switchId: string): string | undefined => {
     for (const map of Object.values(project.maps)) for (const ev of map.events ?? []) {
-      if (ev.name && !/^ev_objective/u.test(ev.id) && sets(ev.pages ?? [], switchId)) return ev.name;
+      if (ev.name && !ev.id.startsWith("ev_objective") && sets(ev.pages ?? [], switchId)) return ev.name;
     }
     return undefined;
   };
@@ -496,7 +452,7 @@ function explainLockedExits(project: Project): string[] {
     const ev = map?.events.find((e) => e.id === hit.eventId);
     if (!map || !ev) continue;
     const pages = ev.pages as unknown as Record<string, unknown>[];
-    const lockedPage = pages.find((p) => JSON.stringify(p.commands ?? []).includes('"kind":"transfer"'))!;
+    const lockedPage = pages.find((p) => hasTransfer(p.commands ?? []))!;
     const cond = ((lockedPage.conditions as Record<string, unknown>[] | undefined) ?? [])[0] ?? {};
     let line = "아직 이쪽으로는 갈 수 없다.";
     if (cond.kind === "item" && typeof cond.itemId === "string") {

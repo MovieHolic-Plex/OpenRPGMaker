@@ -1,0 +1,1354 @@
+{
+  "kitId": "steampunk-city-bgen-v1",
+  "title": "스팀펑크 시티(steampunk_city) 조립형 중·대형(L·XL) 6종 시공 건축 키트 v1",
+  "summary": "빅토리아 적벽돌·주철·황동 태엽·수정궁 유리 볼트 조립 부품 30종 및 다중 토폴로지 랜드마크 6종",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/building-gen/palettes/fable-city.json",
+  "partsDir": "parts",
+  "assembledDir": "assembled",
+  "tags": [
+    "steampunk",
+    "victorian",
+    "buildings",
+    "modular",
+    "3/4",
+    "building-gen"
+  ],
+  "parts": [
+    {
+      "id": "sp_roof_mansard_l",
+      "name": "스팀펑크 슬레이트·황동 맨사드 우진각 좌측",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 26,
+      "file": "sp_roof_mansard_l.png"
+    },
+    {
+      "id": "sp_roof_mansard_mA",
+      "name": "스팀펑크 슬레이트 맨사드 중앙 A",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "sp_roof_mansard_mA.png"
+    },
+    {
+      "id": "sp_roof_mansard_mB",
+      "name": "스팀펑크 슬레이트 맨사드 중앙 B",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "sp_roof_mansard_mB.png"
+    },
+    {
+      "id": "sp_roof_mansard_r",
+      "name": "스팀펑크 슬레이트·황동 맨사드 우진각 우측",
+      "role": "roof_right",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 26,
+      "file": "sp_roof_mansard_r.png"
+    },
+    {
+      "id": "sp_roof_crystal_l",
+      "name": "수정궁 주철·유리 볼트지붕 좌측",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 26,
+      "file": "sp_roof_crystal_l.png"
+    },
+    {
+      "id": "sp_roof_crystal_mA",
+      "name": "수정궁 주철·유리 볼트지붕 중앙",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "sp_roof_crystal_mA.png"
+    },
+    {
+      "id": "sp_roof_crystal_r",
+      "name": "수정궁 주철·유리 볼트지붕 우측",
+      "role": "roof_right",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 26,
+      "file": "sp_roof_crystal_r.png"
+    },
+    {
+      "id": "sp_gable_valley_4w",
+      "name": "스팀펑크 4칸 박공 골(^) 결합",
+      "role": "gable_valley",
+      "w": 4,
+      "h": 2,
+      "file": "sp_gable_valley_4w.png"
+    },
+    {
+      "id": "sp_gable_slope_4w",
+      "name": "스팀펑크 4칸 박공 사선 슬레이트 사면",
+      "role": "gable_slope",
+      "w": 4,
+      "h": 1,
+      "file": "sp_gable_slope_4w.png"
+    },
+    {
+      "id": "sp_gable_clock_4w",
+      "name": "스팀펑크 4칸 황동 시계·태엽 박공 정면",
+      "role": "gable_front",
+      "w": 4,
+      "h": 2,
+      "file": "sp_gable_clock_4w.png"
+    },
+    {
+      "id": "sp_wall_brick_l",
+      "name": "빅토리아 적벽돌 2층 외벽 (l)",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "file": "sp_wall_brick_l.png"
+    },
+    {
+      "id": "sp_wall_brick_mA",
+      "name": "빅토리아 적벽돌 2층 외벽 (mA)",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "sp_wall_brick_mA.png"
+    },
+    {
+      "id": "sp_wall_brick_mB",
+      "name": "빅토리아 적벽돌 2층 외벽 (mB)",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "sp_wall_brick_mB.png"
+    },
+    {
+      "id": "sp_wall_brick_r",
+      "name": "빅토리아 적벽돌 2층 외벽 (r)",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "file": "sp_wall_brick_r.png"
+    },
+    {
+      "id": "sp_wall_plinth_l",
+      "name": "빅토리아 주철·현무암 주초석 1층 외벽 (l)",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "sp_wall_plinth_l.png"
+    },
+    {
+      "id": "sp_wall_plinth_mA",
+      "name": "빅토리아 주철·현무암 주초석 1층 외벽 (mA)",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "sp_wall_plinth_mA.png"
+    },
+    {
+      "id": "sp_wall_plinth_r",
+      "name": "빅토리아 주철·현무암 주초석 1층 외벽 (r)",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "sp_wall_plinth_r.png"
+    },
+    {
+      "id": "sp_band_rivet_l",
+      "name": "리벳 주철·황동 층간 거더 코니스 (l)",
+      "role": "band_left",
+      "w": 1,
+      "h": 1,
+      "file": "sp_band_rivet_l.png"
+    },
+    {
+      "id": "sp_band_rivet_m",
+      "name": "리벳 주철·황동 층간 거더 코니스 (m)",
+      "role": "band_mid",
+      "w": 1,
+      "h": 1,
+      "file": "sp_band_rivet_m.png"
+    },
+    {
+      "id": "sp_band_rivet_r",
+      "name": "리벳 주철·황동 층간 거더 코니스 (r)",
+      "role": "band_right",
+      "w": 1,
+      "h": 1,
+      "file": "sp_band_rivet_r.png"
+    },
+    {
+      "id": "sp_win_arch_brass",
+      "name": "빅토리아 쌍아치 황동창살 가스등 창문",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "sp_win_arch_brass.png"
+    },
+    {
+      "id": "sp_portal_brass_arch",
+      "name": "스팀펑크 태엽 장미창·황동 대아치 정문",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "sp_portal_brass_arch.png"
+    },
+    {
+      "id": "sp_canopy_mahogany",
+      "name": "빅토리아 마호가니·청동 돌출 캐노피 현관",
+      "role": "canopy_portal",
+      "w": 4,
+      "h": 3,
+      "grounded": true,
+      "file": "sp_canopy_mahogany.png"
+    },
+    {
+      "id": "sp_arcade_concourse",
+      "name": "스팀펑크 1층 개방 주철 아케이드·보일러 홀",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "sp_arcade_concourse.png"
+    },
+    {
+      "id": "sp_skybridge_gantry",
+      "name": "스팀펑크 2층 리벳 철골·증기배관 구름다리",
+      "role": "skybridge",
+      "w": 4,
+      "h": 3,
+      "file": "sp_skybridge_gantry.png"
+    },
+    {
+      "id": "sp_tower_bigben_top",
+      "name": "스팀펑크 빅벤 4면 황동 시계탑 첨탑",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 14,
+      "file": "sp_tower_bigben_top.png"
+    },
+    {
+      "id": "sp_crown_mooring_dome",
+      "name": "스팀펑크 비행정 계류 황동·청동 3/4 돔",
+      "role": "crown",
+      "w": 4,
+      "h": 3,
+      "projection": "radial_34",
+      "file": "sp_crown_mooring_dome.png"
+    },
+    {
+      "id": "sp_chimney_steam_dual",
+      "name": "스팀펑크 쌍둥이 황동테 증기 연통",
+      "role": "chimney_topdown",
+      "w": 2,
+      "h": 2,
+      "file": "sp_chimney_steam_dual.png"
+    },
+    {
+      "id": "sp_col_castiron_3h",
+      "name": "빅토리아 주철·황동 전경 통기둥 3h",
+      "role": "porch_column",
+      "w": 1,
+      "h": 3,
+      "minShaftPx": 42,
+      "file": "sp_col_castiron_3h.png"
+    },
+    {
+      "id": "sp_stair_overbite_2w",
+      "name": "스팀펑크 황동난간 오버바이트 석계단 2w",
+      "role": "terrace_stair",
+      "w": 2,
+      "h": 2,
+      "grounded": true,
+      "file": "sp_stair_overbite_2w.png"
+    }
+  ],
+  "compounds": [
+    {
+      "id": "sp-bgen-clockwork-parliament-spire",
+      "name": "황동 태엽 빅벤 의사당",
+      "topology": "asymmetric_tower_l",
+      "tier": "xlarge",
+      "w": 15,
+      "h": 12,
+      "door": {
+        "dx": 5,
+        "dy": 10,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 7,
+        "dy": 8,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "태엽 의사당",
+        "en": "PARLIAMENT",
+        "ja": "歯車議事堂",
+        "zh": "发条议事堂"
+      },
+      "tags": [
+        "steampunk",
+        "civic",
+        "parliament",
+        "clock-tower",
+        "mansard"
+      ],
+      "description": "4면 발광 시계판과 청동 사모첨탑이 솟은 우측 5층 빅벤 시계탑과 슬레이트 맨사드 적벽돌 의사당 본관, 황동 대아치 현관과 증기 연통군이 결합된 스팀펑크 의사당.",
+      "stamps": [
+        {
+          "part": "sp_chimney_steam_dual",
+          "x": 2,
+          "y": 1
+        },
+        {
+          "part": "sp_chimney_steam_dual",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 12,
+          "left": "sp_roof_mansard_l",
+          "mids": [
+            "sp_roof_mansard_mA",
+            "sp_roof_mansard_mB"
+          ],
+          "right": "sp_roof_mansard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 11,
+          "left": "sp_wall_brick_l",
+          "mids": [
+            "sp_wall_brick_mA",
+            "sp_wall_brick_mB"
+          ],
+          "right": "sp_wall_brick_mA"
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 8,
+          "y": 5
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 7,
+          "w": 11,
+          "left": "sp_band_rivet_l",
+          "mids": [
+            "sp_band_rivet_m"
+          ],
+          "right": "sp_band_rivet_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 12,
+          "left": "sp_wall_brick_l",
+          "mids": [
+            "sp_wall_brick_mA",
+            "sp_wall_brick_mB"
+          ],
+          "right": "sp_wall_brick_mA"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 9,
+          "w": 12,
+          "left": "sp_wall_plinth_l",
+          "mids": [
+            "sp_wall_plinth_mA"
+          ],
+          "right": "sp_wall_plinth_mA"
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "macro": "gable_wing",
+          "x": 0,
+          "y": 3,
+          "valley": "sp_gable_valley_4w",
+          "slope": "sp_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "sp_gable_clock_4w"
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "sp_portal_brass_arch",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "sp_stair_overbite_2w",
+          "x": 5,
+          "y": 10
+        },
+        {
+          "part": "sp_tower_bigben_top",
+          "x": 11,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 4,
+          "w": 4,
+          "left": "sp_wall_brick_mA",
+          "mids": [
+            "sp_wall_brick_mA",
+            "sp_wall_brick_mB"
+          ],
+          "right": "sp_wall_brick_r"
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 11,
+          "y": 6,
+          "w": 4,
+          "left": "sp_band_rivet_m",
+          "mids": [
+            "sp_band_rivet_m"
+          ],
+          "right": "sp_band_rivet_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 7,
+          "w": 4,
+          "left": "sp_wall_brick_mA",
+          "mids": [
+            "sp_wall_brick_mA",
+            "sp_wall_brick_mB"
+          ],
+          "right": "sp_wall_brick_r"
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "macro": "band_span",
+          "x": 11,
+          "y": 9,
+          "w": 4,
+          "left": "sp_band_rivet_m",
+          "mids": [
+            "sp_band_rivet_m"
+          ],
+          "right": "sp_band_rivet_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 10,
+          "w": 4,
+          "left": "sp_wall_plinth_l",
+          "mids": [
+            "sp_wall_plinth_mA"
+          ],
+          "right": "sp_wall_plinth_r"
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 12,
+          "y": 10
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-steam-station-arcade",
+      "name": "중앙 증기기관차 종착역 아케이드",
+      "topology": "arcade_hall",
+      "tier": "xlarge",
+      "w": 15,
+      "h": 10,
+      "door": {
+        "dx": 6,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 8,
+        "dy": 7,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "중앙 증기역",
+        "en": "STEAM STATION",
+        "ja": "中央蒸気駅",
+        "zh": "中央蒸汽站"
+      },
+      "tags": [
+        "steampunk",
+        "station",
+        "train",
+        "arcade",
+        "glass-roof"
+      ],
+      "description": "유리·주철 볼트 지붕 아래 양익 1층 개방 주철 기둥 승강장 아케이드가 열리고 중앙에 황동 시계 박공 대합실 현관이 남향 돌출된 증기기관차 종착역.",
+      "stamps": [
+        {
+          "part": "sp_chimney_steam_dual",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "part": "sp_chimney_steam_dual",
+          "x": 12,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 15,
+          "left": "sp_roof_crystal_l",
+          "mids": [
+            "sp_roof_crystal_mA"
+          ],
+          "right": "sp_roof_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 15,
+          "left": "sp_wall_brick_l",
+          "mids": [
+            "sp_wall_brick_mA",
+            "sp_wall_brick_mB"
+          ],
+          "right": "sp_wall_brick_r"
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 10,
+          "y": 4
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 15,
+          "left": "sp_band_rivet_l",
+          "mids": [
+            "sp_band_rivet_m"
+          ],
+          "right": "sp_band_rivet_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 15,
+          "left": "sp_wall_plinth_l",
+          "mids": [
+            "sp_wall_plinth_mA"
+          ],
+          "right": "sp_wall_plinth_r"
+        },
+        {
+          "part": "sp_arcade_concourse",
+          "x": 1,
+          "y": 7
+        },
+        {
+          "part": "sp_arcade_concourse",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "macro": "gable_wing",
+          "x": 5,
+          "y": 2,
+          "valley": "sp_gable_valley_4w",
+          "slope": "sp_gable_slope_4w",
+          "slopeRows": 1,
+          "front": "sp_gable_clock_4w"
+        },
+        {
+          "part": "sp_portal_brass_arch",
+          "x": 5,
+          "y": 7
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-airship-gantry-skybridge",
+      "name": "비행정 정박 갠트리 쌍둥이 타워",
+      "topology": "skybridge_twin",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 1,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 3,
+        "dy": 7,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "비행정 정박탑",
+        "en": "AIRSHIP DOCK",
+        "ja": "飛行船係留塔",
+        "zh": "飞艇停泊塔"
+      },
+      "passableCells": [
+        [
+          4,
+          6
+        ],
+        [
+          5,
+          6
+        ],
+        [
+          6,
+          6
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ]
+      ],
+      "tags": [
+        "steampunk",
+        "airship",
+        "gantry",
+        "skybridge",
+        "dome"
+      ],
+      "description": "3/4 황동·청동 계류 돔이 얹힌 좌측 관제탑과 우측 수소 보일러 타워를 1층 관통 증기 가도 위 2층 리벳 철골 구름다리로 연결한 비행정 정박소.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 4,
+          "left": "sp_roof_mansard_l",
+          "mids": [
+            "sp_roof_mansard_mA"
+          ],
+          "right": "sp_roof_mansard_r"
+        },
+        {
+          "part": "sp_crown_mooring_dome",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 4,
+          "left": "sp_wall_brick_l",
+          "mids": [
+            "sp_wall_brick_mA",
+            "sp_wall_brick_mB"
+          ],
+          "right": "sp_wall_brick_r"
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 7,
+          "w": 4,
+          "left": "sp_band_rivet_l",
+          "mids": [
+            "sp_band_rivet_m"
+          ],
+          "right": "sp_band_rivet_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "sp_wall_plinth_l",
+          "mids": [
+            "sp_wall_plinth_mA"
+          ],
+          "right": "sp_wall_plinth_r"
+        },
+        {
+          "part": "sp_portal_brass_arch",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "sp_skybridge_gantry",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_chimney_steam_dual",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "macro": "ridge_span",
+          "x": 8,
+          "y": 2,
+          "w": 6,
+          "left": "sp_roof_crystal_l",
+          "mids": [
+            "sp_roof_crystal_mA"
+          ],
+          "right": "sp_roof_crystal_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 5,
+          "w": 6,
+          "left": "sp_wall_brick_l",
+          "mids": [
+            "sp_wall_brick_mA",
+            "sp_wall_brick_mB"
+          ],
+          "right": "sp_wall_brick_r"
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "macro": "band_span",
+          "x": 8,
+          "y": 7,
+          "w": 6,
+          "left": "sp_band_rivet_l",
+          "mids": [
+            "sp_band_rivet_m"
+          ],
+          "right": "sp_band_rivet_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 8,
+          "w": 6,
+          "left": "sp_wall_plinth_l",
+          "mids": [
+            "sp_wall_plinth_mA"
+          ],
+          "right": "sp_wall_plinth_r"
+        },
+        {
+          "part": "sp_arcade_concourse",
+          "x": 9,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-boiler-foundry-courtyard",
+      "name": "왕립 증기 보일러 주물공장",
+      "topology": "courtyard_u",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 6,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 8,
+        "dy": 5,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "증기 주물창",
+        "en": "STEAM FOUNDRY",
+        "ja": "蒸気鋳造廠",
+        "zh": "蒸汽铸造厂"
+      },
+      "passableCells": [
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          9
+        ]
+      ],
+      "tags": [
+        "steampunk",
+        "foundry",
+        "factory",
+        "boiler",
+        "courtyard"
+      ],
+      "description": "3기 쌍둥이 증기 연통군이 솟은 북측 주보일러실과 좌·우 4칸 박공 공작창 날개가 개방 작업 중정과 주철 대문을 ㄷ자로 감싸는 왕립 주물공장.",
+      "stamps": [
+        {
+          "part": "sp_chimney_steam_dual",
+          "x": 2,
+          "y": 0
+        },
+        {
+          "part": "sp_chimney_steam_dual",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "sp_chimney_steam_dual",
+          "x": 10,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 14,
+          "left": "sp_roof_mansard_l",
+          "mids": [
+            "sp_roof_mansard_mA",
+            "sp_roof_mansard_mB"
+          ],
+          "right": "sp_roof_mansard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 14,
+          "left": "sp_wall_brick_l",
+          "mids": [
+            "sp_wall_brick_mA",
+            "sp_wall_brick_mB"
+          ],
+          "right": "sp_wall_brick_r"
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 8,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "sp_band_rivet_l",
+          "mids": [
+            "sp_band_rivet_m"
+          ],
+          "right": "sp_band_rivet_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "sp_wall_plinth_l",
+          "mids": [
+            "sp_wall_plinth_mA"
+          ],
+          "right": "sp_wall_plinth_r"
+        },
+        {
+          "part": "sp_portal_brass_arch",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp_stair_overbite_2w",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "macro": "gable_wing",
+          "x": 0,
+          "y": 2,
+          "valley": "sp_gable_valley_4w",
+          "slope": "sp_gable_slope_4w",
+          "slopeRows": 2,
+          "front": "sp_gable_clock_4w"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "left": "sp_wall_plinth_l",
+          "mids": [
+            "sp_wall_plinth_mA"
+          ],
+          "right": "sp_wall_plinth_r"
+        },
+        {
+          "part": "sp_arcade_concourse",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "macro": "gable_wing",
+          "x": 10,
+          "y": 2,
+          "valley": "sp_gable_valley_4w",
+          "slope": "sp_gable_slope_4w",
+          "slopeRows": 2,
+          "front": "sp_gable_clock_4w"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 4,
+          "left": "sp_wall_plinth_l",
+          "mids": [
+            "sp_wall_plinth_mA"
+          ],
+          "right": "sp_wall_plinth_r"
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 11,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-crystal-exhibition-portico",
+      "name": "만국박람회 수정궁 전시관",
+      "topology": "cruciform_portico",
+      "tier": "large",
+      "w": 14,
+      "h": 10,
+      "door": {
+        "dx": 6,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 8,
+        "dy": 6,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "수정궁 박람관",
+        "en": "CRYSTAL HALL",
+        "ja": "水晶博覧館",
+        "zh": "水晶博览馆"
+      },
+      "tags": [
+        "steampunk",
+        "exhibition",
+        "crystal-palace",
+        "portico",
+        "museum"
+      ],
+      "description": "청록·황동 3/4 중앙 돔과 철골 유리 볼트 지붕 아래 남향 돌출 황동 시계 포티코와 오버바이트 석계단이 凸자로 펼쳐지는 만국박람회 수정궁 전시관.",
+      "stamps": [
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 2,
+          "w": 14,
+          "left": "sp_roof_crystal_l",
+          "mids": [
+            "sp_roof_crystal_mA"
+          ],
+          "right": "sp_roof_crystal_r"
+        },
+        {
+          "part": "sp_crown_mooring_dome",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 14,
+          "left": "sp_wall_brick_l",
+          "mids": [
+            "sp_wall_brick_mA",
+            "sp_wall_brick_mB"
+          ],
+          "right": "sp_wall_brick_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 14,
+          "left": "sp_wall_plinth_l",
+          "mids": [
+            "sp_wall_plinth_mA"
+          ],
+          "right": "sp_wall_plinth_r"
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 9,
+          "y": 5
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 11,
+          "y": 5
+        },
+        {
+          "macro": "gable_wing",
+          "x": 5,
+          "y": 3,
+          "valley": "sp_gable_valley_4w",
+          "slope": "sp_gable_slope_4w",
+          "slopeRows": 0,
+          "front": "sp_gable_clock_4w"
+        },
+        {
+          "part": "sp_portal_brass_arch",
+          "x": 5,
+          "y": 6
+        },
+        {
+          "part": "sp_stair_overbite_2w",
+          "x": 6,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "sp-bgen-victorian-pub-hotel",
+      "name": "빅토리아 가스등 호텔·탭룸",
+      "topology": "canopy_annex",
+      "tier": "large",
+      "w": 12,
+      "h": 9,
+      "door": {
+        "dx": 3,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 5,
+        "dy": 6,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "가스등 호텔",
+        "en": "GASLAMP HOTEL",
+        "ja": "ガス灯ホテル",
+        "zh": "煤气灯旅馆"
+      },
+      "tags": [
+        "steampunk",
+        "hotel",
+        "pub",
+        "tavern",
+        "canopy"
+      ],
+      "description": "마호가니·청동 돌출 캐노피와 전고 주철 통기둥, 오버바이트 석계단을 갖춘 3층 호텔 본관에 우측 증기 양조 탭룸 별관을 결합한 빅토리아 가스등 호텔.",
+      "stamps": [
+        {
+          "part": "sp_chimney_steam_dual",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "macro": "ridge_span",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "left": "sp_roof_mansard_l",
+          "mids": [
+            "sp_roof_mansard_mA",
+            "sp_roof_mansard_mB"
+          ],
+          "right": "sp_roof_mansard_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 8,
+          "left": "sp_wall_brick_l",
+          "mids": [
+            "sp_wall_brick_mA",
+            "sp_wall_brick_mB"
+          ],
+          "right": "sp_wall_brick_mA"
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 5,
+          "y": 4
+        },
+        {
+          "macro": "band_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "sp_band_rivet_l",
+          "mids": [
+            "sp_band_rivet_m"
+          ],
+          "right": "sp_band_rivet_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "left": "sp_wall_plinth_l",
+          "mids": [
+            "sp_wall_plinth_mA"
+          ],
+          "right": "sp_wall_plinth_mA"
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "sp_win_arch_brass",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "sp_canopy_mahogany",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sp_col_castiron_3h",
+          "x": 2,
+          "y": 5
+        },
+        {
+          "part": "sp_col_castiron_3h",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "sp_stair_overbite_2w",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sp_chimney_steam_dual",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "part": "sp_roof_mansard_mA",
+          "x": 8,
+          "y": 3
+        },
+        {
+          "part": "sp_roof_mansard_mB",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "part": "sp_roof_mansard_r",
+          "x": 10,
+          "y": 3
+        },
+        {
+          "macro": "wall_span",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "left": "sp_wall_plinth_mA",
+          "mids": [
+            "sp_wall_plinth_mA"
+          ],
+          "right": "sp_wall_plinth_r"
+        },
+        {
+          "part": "sp_arcade_concourse",
+          "x": 8,
+          "y": 6
+        }
+      ]
+    }
+  ]
+}

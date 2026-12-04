@@ -1,0 +1,101 @@
+[
+  {
+    "id": "fm-f18-tree-cherry-orchard",
+    "name": "체리 과수원 나무",
+    "type": "organic",
+    "w": 3,
+    "h": 4,
+    "urbanClass": "tree-boulevard",
+    "tags": [
+      "farm-valley",
+      "farm",
+      "orchard",
+      "tree",
+      "cherry",
+      "fruit"
+    ],
+    "description": "다층으로 뭉친 짙은 청록 잎주머니 수관 사이로 루비빛 쌍둥이 체리 송이가 주렁주렁 열린 체리 과수원 나무."
+  },
+  {
+    "id": "fm-f18-tree-orange-citrus",
+    "name": "감귤 오렌지 나무",
+    "type": "organic",
+    "w": 3,
+    "h": 4,
+    "urbanClass": "tree-boulevard",
+    "tags": [
+      "farm-valley",
+      "farm",
+      "orchard",
+      "tree",
+      "orange",
+      "citrus"
+    ],
+    "description": "윤기 나는 진초록 감귤 잎사귀 군락에 따스한 주황빛 오렌지가 탐스럽게 매달리고 뿌리 옆에 수확 바구니가 놓인 감귤 오렌지 나무."
+  },
+  {
+    "id": "fm-f18-tree-golden-pear",
+    "name": "황금배 과수원 나무",
+    "type": "organic",
+    "w": 3,
+    "h": 4,
+    "urbanClass": "tree-boulevard",
+    "tags": [
+      "farm-valley",
+      "farm",
+      "orchard",
+      "tree",
+      "pear",
+      "fruit"
+    ],
+    "description": "층층이 다듬은 과수원 수관에 황금빛 배가 풍성하게 열리고 나무 지지목이 무거운 가지를 받쳐 주는 황금배 과수원 나무."
+  },
+  {
+    "id": "fm-f18-crop-blueberry-row",
+    "name": "블루베리 관목 이랑",
+    "type": "organic",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "farm",
+      "crop",
+      "blueberry",
+      "berry",
+      "shrub"
+    ],
+    "description": "수피 멀칭을 깐 밭두둑 위로 분가루가 내려앉은 남보라·청색 블루베리 송이가 가득 열린 3그루 블루베리 관목 이랑."
+  },
+  {
+    "id": "fm-f18-crop-hop-trellis",
+    "name": "양조용 홉 덩굴 시렁",
+    "type": "organic",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "farm",
+      "crop",
+      "hop",
+      "trellis",
+      "brewing"
+    ],
+    "description": "목재 A자 지주대와 철선 시렁을 타고 오른 덩굴마다 연두빛 양조용 홉 구과가 주렁주렁 매달린 홉 덩굴 시렁."
+  },
+  {
+    "id": "fm-f18-crop-lavender-rows",
+    "name": "라벤더 허브 꽃밭",
+    "type": "organic",
+    "w": 3,
+    "h": 2,
+    "tags": [
+      "farm-valley",
+      "farm",
+      "crop",
+      "lavender",
+      "herb",
+      "flower"
+    ],
+    "description": "강돌 연석으로 두른 3/4 돋움 화단 위로 은회색 허브 잎과 보라·연분홍 라벤더 꽃이삭이 세 줄로 피어난 라벤더 허브 꽃밭."
+  }
+]

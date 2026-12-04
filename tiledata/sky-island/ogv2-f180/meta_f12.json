@@ -1,0 +1,112 @@
+[
+  {
+    "id": "si-f18-in-cloud-canopy-bed",
+    "name": "하늘섬 셀레스트 실크 천개 4주 침대",
+    "type": "furniture",
+    "w": 3,
+    "h": 4,
+    "hang": false,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "bedroom",
+      "bed",
+      "canopy-bed",
+      "celeste-silk",
+      "four-poster"
+    ],
+    "description": "조각된 백물푸레나무 4기둥과 황금 깃털 장식봉, 셀레스트 실크 천개 커튼 및 폭신한 구름 퀼트 이불을 갖춘 하늘섬 4주 침대."
+  },
+  {
+    "id": "si-f18-in-crew-hammock-bunk",
+    "name": "비공정 선원 티크 이층 침대",
+    "type": "furniture",
+    "w": 3,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "airship",
+      "bunk-bed",
+      "hammock",
+      "crew-quarters",
+      "sea-chest"
+    ],
+    "description": "황동 현창 안전 난간과 접힌 청색 담요, 등선 사다리 및 하단 선원 궤짝·밧줄이 수납된 비공정 선원용 티크 이층 침대."
+  },
+  {
+    "id": "si-f18-in-scroll-bookshelf",
+    "name": "천공 아카데미 아치형 두루마리 서가",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "library",
+      "bookshelf",
+      "scrolls",
+      "planetarium",
+      "academy"
+    ],
+    "description": "청색·진홍 가죽 고서적과 중앙 두루마리 격자함, 상판 위 소형 황동 천구의(플라네타리움)·천문도첩이 놓인 아치형 서가."
+  },
+  {
+    "id": "si-f18-in-alchemist-crystal-bench",
+    "name": "에테르 결정 세공·연금 작업대",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "alchemy",
+      "artificer",
+      "workbench",
+      "crystal",
+      "retort"
+    ],
+    "description": "유리 증류 레토르트와 시안색 발광 에테르 결정을 물린 바이스, 관절형 황동 확대경 루페 및 공구 걸이를 갖춘 세공 작업대."
+  },
+  {
+    "id": "si-f18-in-guild-reception-desk",
+    "name": "천공 항해사 길드 대리석 접수 카운터",
+    "type": "furniture",
+    "w": 5,
+    "h": 3,
+    "hang": false,
+    "tags": [
+      "sky-island",
+      "indoor",
+      "guild",
+      "reception-desk",
+      "counter",
+      "marble",
+      "mahogany"
+    ],
+    "description": "백대리석 곡선 상판과 날개 나침반 문장 마호가니 전면부, 길드 장부·황동 호출종·깃펜·에테르 수정 램프를 갖춘 접수 카운터."
+  },
+  {
+    "id": "si-f18-in-celestial-rug",
+    "name": "로열 사파이어 태양·나침반 메달리온 융단",
+    "type": "furniture",
+    "w": 4,
+    "h": 3,
+    "hang": false,
+    "place": "decal",
+    "passage": "walkable",
+    "tags": [
+      "sky-island",
+      "indoor",
+      "rug",
+      "carpet",
+      "compass",
+      "celestial",
+      "sapphire"
+    ],
+    "description": "양끝 술 장식과 금장 테두리, 중앙 태양·팔방 나침반 메달리온이 직조된 로열 사파이어 실내 바닥 융단."
+  }
+]

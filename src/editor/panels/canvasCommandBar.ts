@@ -21,10 +21,20 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 export const OPEN_CANVAS_QUICK_PROMPT_EVENT = "oprn:open-canvas-quick-prompt";
 
 let selectionSlot: HTMLElement | null = null;
+let syncSelectionSlot: (() => void) | null = null;
 
 /** 영역 선택 막대가 들어갈 자리. 바가 없으면(AI 스튜디오·테스트 DOM) null — 그때 막대는 예전처럼 영역 옆에 뜬다. */
 export function commandBarSelectionSlot(): HTMLElement | null {
   return selectionSlot?.isConnected ? selectionSlot : null;
+}
+
+/**
+ * 슬롯 도킹/해제 직후 `.has-selection` 을 동기 반영한다.
+ * MutationObserver 마이크로태스크만 기다리면 `.is-slim` 이 `display:none` 인 채로
+ * 직후 `focusSelectionActionPrompt` 의 `.focus()` 가 브라우저에서 무시된다.
+ */
+export function syncCommandBarSelection(): void {
+  syncSelectionSlot?.();
 }
 
 /** 하단 퀵 지시 스포트라이트를 연다(영역 선택 중이면 그 영역의 직접 지시 입력을 펼친다). */
@@ -130,9 +140,16 @@ export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElemen
     input.style.height = `${Math.min(96, Math.max(22, input.scrollHeight))}px`;
   };
   const isSlim = !tools;
+  const syncLiveHostClasses = (): void => {
+    const hasSelection = root.classList.contains("has-selection");
+    const isQuickOpen = root.classList.contains("is-quick-open");
+    live.classList.toggle("is-command-bar-slim-idle", isSlim && !hasSelection && !isQuickOpen);
+    live.classList.toggle("is-command-bar-slim-selection", isSlim && hasSelection);
+  };
   const setQuickOpen = (open: boolean): void => {
     if (!isSlim) return;
     root.classList.toggle("is-quick-open", open);
+    syncLiveHostClasses();
     if (open) {
       input.focus({ preventScroll: true });
     } else if (document.activeElement === input) {
@@ -188,6 +205,7 @@ export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElemen
     if (docked && root.classList.contains("is-quick-open")) {
       root.classList.remove("is-quick-open");
     }
+    syncLiveHostClasses();
   };
   const onOpenQuickPrompt = (): void => {
     const dockedChips = slot.firstElementChild as HTMLElement | null;
@@ -233,7 +251,11 @@ export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElemen
   syncSend();
   syncSelection();
   canvasArea.append(live, root);
+  if (typeof document !== "undefined" && document.body) {
+    document.body.classList.add("has-canvas-command-bar");
+  }
   selectionSlot = slot;
+  syncSelectionSlot = syncSelection;
   return {
     root,
     dispose: () => {
@@ -247,9 +269,15 @@ export function mountCanvasCommandBar(canvasArea: HTMLElement, tools: HTMLElemen
         document.removeEventListener("keydown", onQuickHotkey);
         document.removeEventListener("pointerdown", onOutsidePointerDown, true);
       }
-      if (selectionSlot === slot) selectionSlot = null;
+      if (selectionSlot === slot) {
+        selectionSlot = null;
+        syncSelectionSlot = null;
+      }
       root.remove();
       live.remove();
+      if (typeof document !== "undefined" && document.body && !document.querySelector(".canvas-command-bar")) {
+        document.body.classList.remove("has-canvas-command-bar");
+      }
     },
   };
 }

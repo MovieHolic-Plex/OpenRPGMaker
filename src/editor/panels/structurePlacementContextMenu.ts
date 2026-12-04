@@ -86,12 +86,13 @@ export function structurePlacementMenuItems(
   const project = store.getCurrent();
   const map = project.maps[request.mapId];
   const kit = kitFor(request.mapId, placement);
-  const orphan = kit === undefined;
-  const kitLabel = kit?.name ?? placement.kitId;
+  const assembled = placement.tiles !== undefined;
+  const orphan = kit === undefined && !assembled;
+  const kitLabel = placement.label ?? kit?.name ?? placement.kitId;
   const placements = map ? structurePlacementsOf(map) : [];
   const canFront = !orphan && structureReorderPlan(placements, placement.id, "front") !== null;
   const canBack = !orphan && structureReorderPlan(placements, placement.id, "back") !== null;
-  const needsRestamp = Boolean(map && kit && structurePlacementNeedsRestamp(map, placement, kit));
+  const needsRestamp = !assembled && Boolean(map && kit && structurePlacementNeedsRestamp(map, placement, kit));
   const eventAnchor = map
     ? resolvePlacementEventAnchor(map, placement, kit, { x: request.x, y: request.y })
     : null;
@@ -148,22 +149,13 @@ export function structurePlacementMenuItems(
   // 2) 현대 기물 편집 · AI 변형 · 상호작용 이벤트
   items.push({
     action: () => void openObjectEditor(request.mapId, placement, { x: request.x, y: request.y }),
-    disabled: orphan,
+    disabled: orphan || assembled,
     icon: "database",
     id: "structure-edit-kit",
-    label: orphan ? `기물 편집 (삭제됨: ${kitLabel})` : `기물 편집 — ${kitLabel}`,
+    label: assembled ? `조립 기물 — ${kitLabel}` : orphan ? `기물 편집 (삭제됨: ${kitLabel})` : `기물 편집 — ${kitLabel}`,
     separatorBefore: true,
     testId: "structure-placement-edit-kit",
   });
-  if (!orphan && kit) {
-    items.push({
-      action: () => void runAiWorkshopVariant(request.mapId, kit),
-      icon: "spark",
-      id: "structure-ai-variant",
-      label: "AI로 변형 / 다시 그리기...",
-      testId: "structure-placement-ai-variant",
-    });
-  }
   if (eventAnchor) {
     items.push({
       action: () => void runPlacementEvent(request.mapId, placement.id, { x: request.x, y: request.y }),
@@ -355,13 +347,6 @@ async function openObjectEditor(
   const { openDatabaseModal } = await import("@/editor/panels/databaseModal");
   openDatabaseModal("structureKits");
   toast("내장 기물은 직접 편집할 수 없습니다 — [부품 보관함] 탭에서 복제해 쓰세요.", "info");
-}
-
-async function runAiWorkshopVariant(mapId: MapId, kit: SectionStructureKitDef): Promise<void> {
-  const map = store.getCurrent().maps[mapId];
-  if (!map) return;
-  const { openWorkshopForKitVariant } = await import("@/editor/panels/structureObjectEditorDialog");
-  await openWorkshopForKitVariant(map.tilesetId, kit);
 }
 
 async function runPlacementEvent(

@@ -24,6 +24,7 @@ const LORE: Record<string, () => Promise<Apply>> = {
   "shitamachi-fourth-season": async () => (await import("@/project/flagship/shitamachiLore")).applyShitamachiLore,
   "first-love": async () => (await import("@/project/flagship/firstLoveLore")).applyFirstLoveLore,
   "maou-konbini": async () => (await import("@/project/flagship/maouKonbiniLore")).applyMaouKonbiniLore,
+  "storm-bastion": async () => (await import("@/project/flagship/stormBastion")).applyStormBastionLore,
 };
 
 const demo = argOf("demo");
