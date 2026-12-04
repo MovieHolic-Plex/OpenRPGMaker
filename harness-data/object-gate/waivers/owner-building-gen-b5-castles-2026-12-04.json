@@ -1,0 +1,196 @@
+{
+  "schema": "oprn-object-gate-owner-waiver/1",
+  "id": "owner-building-gen-b5-castles-2026-12-04",
+  "owner": "왕립 학술원·기존 아치 상향 및 성벽 질감 성곽 추가 제작 지시(\"왕립 학술원은 왜 여전히 아치가 낮네... 그리고 다른 질감의 벽(성벽 느낌으로) 성들도 만들어야할거같고\") + 적대적 VQA 검수 지시(\"적대적 VQA 한번씩은 돌려야겠군\") + 유럽 건축양식 다변화 지시(\"더 다양한 건축양식을 생각해보아라. 아이디어가 고갈났으면 유럽 쪽을 생각해봐라.\") + 2026-11-12 상시 오너 면제.",
+  "decidedAt": "2026-12-04",
+  "recordedBy": "Antigravity — 사용자 대화 직접 지시 (2026-12-04)",
+  "contexts": [
+    "bundle",
+    "shared"
+  ],
+  "note": "버들항 기존 랜드마크 아치·처마 보정분(#1·#5·#6·#7·#8·#12) + 4대 성곽(#17~#20) + 유럽 6대 건축양식 신규 XL 랜드마크(#21 베네치아 고딕·#22 한자/플랑드르 연립관·#23 네오바로크 오페라·#24 안달루시아 무데하르·#25 비잔틴 다중돔 대성전·#26 노르딕 스타브 회당) 적대적 VQA 통과분 (pv=0·av=0·#000000=0, flat_6x6=0, slits=0, pinholes=0, P1~P10·C1~C8 통과) (3/4 관문 미통과 — 오너 면제)",
+  "items": [
+    {
+      "pixelSha256": "fc7675d328dcbc468914d61f048c893ffb90940a35bb743ddd395fa84fc8d4b9",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-harbour-customs-skybridge",
+      "width": 288,
+      "height": 192
+    },
+    {
+      "pixelSha256": "9e3d179ce83d61e7695abdd42248bd8ebed0c9fa08f11611803445633e8b5b67",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-grand-arcade-market-hall",
+      "width": 256,
+      "height": 192
+    },
+    {
+      "pixelSha256": "fd741eb3b7e709eabe29912a073b829802c881e83232c41f8444de380c61d4ac",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-coaching-inn-courtyard",
+      "width": 256,
+      "height": 208
+    },
+    {
+      "pixelSha256": "6381cf231405e3d37572ed4609316cad381318d514675d4d652cafdd47cea914",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-guild-canopy-forge-hall",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "1088c5d77e1dfffbda48a00f45747ae435be1fff36c7a65d48deed2a25f0f6f3",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-royal-terrace-palace",
+      "width": 288,
+      "height": 208
+    },
+    {
+      "pixelSha256": "496f4cd3ed3b4ddc379482f302c5cf02db8d92faa8e83a15a161d387d0903f89",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-twin-spire-cathedral",
+      "width": 256,
+      "height": 224
+    },
+    {
+      "pixelSha256": "7268614f913dc1fbda3eb51f06e12594a4f59e450df10e6988a6bcaa001d50b9",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-harbour-bastion-citadel",
+      "width": 256,
+      "height": 192
+    },
+    {
+      "pixelSha256": "9bfe7501d55ed0da0c196ae8eb1b94acafbd34b70de97ced1a2e68c60255b3ae",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-royal-academy-cloister",
+      "width": 288,
+      "height": 240
+    },
+    {
+      "pixelSha256": "eaae01d5d6001aa365e6c7bfc4c88163e4d8fd52d78109d7c2dab3e4b74067e7",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-clocktower-city-hall",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "33257aac980cfdae08a13cd4d05cb4c7297344e73a9bee8a167f57cf7a67a7ed",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-alchemist-apothecary-lodge",
+      "width": 176,
+      "height": 144
+    },
+    {
+      "pixelSha256": "ff86ec57e34ecfaf63fea57c71bbcfd3440de0d58bc2cb3c72794b95d2ffa571",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-blacksmith-foundry-courtyard",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "cd7e262832822670875c6a538057d09b01baaca4a1ce68877885cf691f8ed6a7",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-grand-library-rotunda",
+      "width": 256,
+      "height": 192
+    },
+    {
+      "pixelSha256": "08993fd5c38051f6133a934ba9cbefb49fafaaf8c6c8a8e576cd3ba2115d5e49",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-royal-sunlight-cathedral",
+      "width": 256,
+      "height": 192
+    },
+    {
+      "pixelSha256": "4eea662997c6eee02d5d2188a2618c81e7f432559100ce2f7c53a6f6cc8c723c",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-archmage-arcane-spire",
+      "width": 208,
+      "height": 176
+    },
+    {
+      "pixelSha256": "b4d29d45dc0fdd717dd7eb01871b4a882651f208dcae8b5ee4000820ac901d3b",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-adventurer-grand-guildhall",
+      "width": 240,
+      "height": 192
+    },
+    {
+      "pixelSha256": "d412a1f897f08fd0e6cfa6a28c46cd45d99097c753deec5feb9d45477a668e38",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-royal-paladin-cloister",
+      "width": 240,
+      "height": 208
+    },
+    {
+      "pixelSha256": "c45db9e0a99c27d2d60690c75589568842f2dc36f366550d354b10a9f5451988",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-granite-royal-citadel",
+      "width": 288,
+      "height": 224
+    },
+    {
+      "pixelSha256": "2d144429f9a7f9b8dc2ccca3630e06a801125ee950dbfca708dfd97d1f3d6bf9",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-basalt-ironclad-keep",
+      "width": 256,
+      "height": 208
+    },
+    {
+      "pixelSha256": "9636bdd0794ac57761c8ec0f543791236b33e37b3c88faac6c170e94e774d44f",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-sandstone-frontier-bastion",
+      "width": 256,
+      "height": 208
+    },
+    {
+      "pixelSha256": "e3ea464d2cfc1cc0a823c5a75815d78ea2b4cef63a4e795d05d1325434afc493",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-crimson-garrison-castle",
+      "width": 256,
+      "height": 208
+    },
+    {
+      "pixelSha256": "5d6bdcf0ba1e30f054e13c7f10f4ba4de8146dd9b53c5e46ca65c2a91137622c",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-venetian-doge-palazzo",
+      "width": 256,
+      "height": 208
+    },
+    {
+      "pixelSha256": "57c7a3056025cf7f56a8a1f31e13a63f926047f8291a95ada8602ad8571c1b45",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-hanseatic-stepped-guildrow",
+      "width": 256,
+      "height": 208
+    },
+    {
+      "pixelSha256": "af5f247e2d4a9f3e04b536073d0b8208ddb59081722d97d5947442f2ed47cdf9",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-baroque-verdigris-opera",
+      "width": 288,
+      "height": 224
+    },
+    {
+      "pixelSha256": "4b8f9fab1ac1a82e6eac3dd87052be01150c413adf6c03153dea251f5b7e4bd7",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-andalusian-mudejar-alcazar",
+      "width": 256,
+      "height": 224
+    },
+    {
+      "pixelSha256": "9183b9be099c221d062f5f337a9752b20b5f395a9c3e3278c07e3c3bb6864167",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-byzantine-polychrome-basilica",
+      "width": 256,
+      "height": 224
+    },
+    {
+      "pixelSha256": "4d2ee0bda6580a1509219df656d27f862ae3f74aca3b27634b1eb482dba468d9",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-nordic-dragon-stave-hall",
+      "width": 240,
+      "height": 192
+    }
+  ]
+}

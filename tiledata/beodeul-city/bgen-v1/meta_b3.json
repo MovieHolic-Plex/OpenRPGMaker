@@ -232,7 +232,7 @@
       "name": "버들 대도서관 6열주 코린트 대포티코",
       "role": "grand_portal",
       "w": 6,
-      "h": 3,
+      "h": 4,
       "file": "cg_portal_library_colonnade_6w.png"
     },
     {
@@ -246,10 +246,10 @@
     },
     {
       "id": "cg_piloti_library_loggia_4w",
-      "name": "버들 대도서관 1층 개방 아치 필로티 회랑",
-      "role": "piloti_bay",
+      "name": "버들 대도서관 1층 궁륭 열람 회랑 아케이드",
+      "role": "arcade_bay",
       "w": 4,
-      "h": 2,
+      "h": 3,
       "grounded": true,
       "file": "cg_piloti_library_loggia_4w.png"
     }
@@ -717,10 +717,10 @@
       "topology": "cruciform_portico",
       "tier": "xlarge",
       "w": 16,
-      "h": 11,
+      "h": 12,
       "door": {
         "dx": 7,
-        "dy": 9,
+        "dy": 10,
         "w": 2,
         "h": 1
       },
@@ -917,9 +917,14 @@
           "y": 5
         },
         {
-          "part": "sl_wall_plinth_l",
+          "part": "sl_wall_ashlar_l",
           "x": 0,
           "y": 7
+        },
+        {
+          "part": "sl_wall_plinth_l",
+          "x": 0,
+          "y": 8
         },
         {
           "part": "cg_piloti_library_loggia_4w",
@@ -932,9 +937,14 @@
           "y": 7
         },
         {
-          "part": "sl_wall_plinth_r",
+          "part": "sl_wall_ashlar_r",
           "x": 15,
           "y": 7
+        },
+        {
+          "part": "sl_wall_plinth_r",
+          "x": 15,
+          "y": 8
         },
         {
           "part": "cg_gable_valley_6w",
@@ -959,7 +969,7 @@
         {
           "part": "cg_stair_library_6w",
           "x": 5,
-          "y": 10
+          "y": 11
         }
       ]
     }
