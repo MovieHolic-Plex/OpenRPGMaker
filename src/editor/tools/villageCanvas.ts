@@ -2026,6 +2026,7 @@ export function layVillageCanvasInDraft(
   }
 
   // 6. Stamps (trees, stalls, props, vehicles, signs, rocks, caves, docks, boats)
+  const AQUATIC_STAMP_RE = /(?:bridge|dock|pier|boat|ship|raft|buoy|lily|lotus|reed|waterwheel|stepping|fountain|canal|bank|다리|부두|잔교|배|선박|부표|연꽃|연잎|갈대|물레방아|징검돌|분수|수문)/i;
   const defaultAvoid = mode === "patch";
   for (const st of layout.stamps ?? []) {
     const kid = normKitId(tilesetId, st.kitId);
@@ -2037,6 +2038,15 @@ export function layVillageCanvasInDraft(
     if (st.x < 0 || st.y < 0 || st.x + kit.width > W || st.y + kit.height > H) {
       warnings.push(`out-of-bounds stamp ${kid}@(${st.x},${st.y}) skipped`);
       continue;
+    }
+    // 육상 나무·소품의 발자국이 물 칸 위에 직접 찍히는 것을 자동 방지한다(부두·배·다리·연꽃·징검돌 등은 허용).
+    if (!st.wallMount && !AQUATIC_STAMP_RE.test(`${kid} ${kit.name ?? ""}`)) {
+      const foot = kitFootCells(ts, kit, st.x, st.y, W, H, false);
+      if (foot.some((f) => isWaterTile(ts, map.lowerTiles[f.idx] ?? -1))) {
+        warnings.push(`stamp ${kid}@(${st.x},${st.y}) foot on water skipped`);
+        skippedOverlaps += 1;
+        continue;
+      }
     }
     const avoid = st.avoidOverlap ?? defaultAvoid;
     if (avoid && !composer.canStamp(kit, st.x, st.y, { allowOverlap: true, wallMount: st.wallMount })) {
