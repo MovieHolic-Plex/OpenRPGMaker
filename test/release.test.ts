@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkDesktopAssets, highestReleaseTag, requiredDesktopAssets, requiredUpdateAssets } from "../scripts/lib/releaseAssets.mjs";
+import { checkDesktopAssets, highestReleaseTag, mergeGraphqlDraftReleases, requiredDesktopAssets, requiredUpdateAssets } from "../scripts/lib/releaseAssets.mjs";
 import { appVersionLabel, parseDescribe } from "../scripts/lib/appVersion.mjs";
 import { DEV_GROUP_TITLE, HIGHLIGHTS_TITLE, SECTION_TITLES, buildReleaseSections, bumpVersion, collectReleaseItems, decideReleaseKind, enrichReleaseItems, extractPrNumber, extractReleaseNotesFromPrBody, parseCommitSubject, pickHighlights, renderReleaseNotes } from "../scripts/lib/releaseNotes.mjs";
 import { changelogEntryFor, ghReleaseCreateArgs, gitAnnotateTagArgs, writeReleaseNotesFile } from "../scripts/lib/releaseFiles.mjs";
@@ -141,6 +141,33 @@ describe("releaseAssets", () => {
     it("그 전 판은 요구하지 않는다 — 옛 초안을 다시 채울 때 만들 수 없는 파일로 영영 걸리지 않게", () => {
       expect(requiredUpdateAssets("0.419.0")).toEqual([]);
       expect(checkDesktopAssets("0.419.0", requiredDesktopAssets("0.419.0").map((name) => ({ name, size: 1 }))).ok).toBe(true);
+    });
+  });
+  describe("mergeGraphqlDraftReleases", () => {
+    it("REST /releases 목록에서 지연 누락된 GraphQL 초안 릴리스를 앞쪽에 합친다", () => {
+      const rest = [
+        { id: 466561328, tag_name: "v0.513.0", draft: false, created_at: "2026-12-02T16:04:50Z", published_at: "2026-12-02T16:15:36Z" },
+      ];
+      const gql = [
+        { databaseId: 466668811, tagName: "v0.514.0", isDraft: true, createdAt: "2026-12-02T17:40:26Z", publishedAt: null },
+        { databaseId: 466561328, tagName: "v0.513.0", isDraft: false, createdAt: "2026-12-02T16:04:50Z", publishedAt: "2026-12-02T16:15:36Z" },
+      ];
+      expect(mergeGraphqlDraftReleases(rest, gql)).toEqual([
+        { id: 466668811, tag_name: "v0.514.0", draft: true, created_at: "2026-12-02T17:40:26Z", published_at: null },
+        rest[0],
+      ]);
+    });
+
+    it("태그 없는 초안이나 중복 id·tag_name 은 건너뛰고 REST 원본 필드를 유지한다", () => {
+      const rest = [
+        { id: 100, tag_name: "v0.514.0", draft: true, assets: [{ name: "a", size: 1 }] },
+      ];
+      const gql = [
+        { databaseId: 100, tagName: "v0.514.0", isDraft: true, createdAt: "2026-12-02T17:40:26Z", publishedAt: null },
+        { databaseId: 101, tagName: null, isDraft: true, createdAt: "2026-12-02T17:41:00Z", publishedAt: null },
+        { databaseId: 102, tagName: "  ", isDraft: true, createdAt: "2026-12-02T17:42:00Z", publishedAt: null },
+      ];
+      expect(mergeGraphqlDraftReleases(rest, gql)).toEqual(rest);
     });
   });
 });
