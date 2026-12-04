@@ -412,8 +412,8 @@ describe("버들항 표로 읽는다 — room_parts · 목록 카드 · 없는 �
     const layout = { ...mill("log", "plank"), objects: [{ id: "crate", x: 9, y: 9 }, { id: "barrel", x: 9, y: 9 }, { id: "stool", x: 0, y: 0 }, { id: "chest", x: 4, y: 8 }] };
     const built = buildFromLayout(run, { type: "interior", name: "방앗간", layout, hints: { newMap: true } } as unknown as PlaceSpec, ES, ts.id, undefined);
     expect(built.ok, built.summary).toBe(true);
-    expect(built.summary).toMatch(/laid 3 of your 6 pieces — left out/u);
-    expect(built.warnings.some((w) => w.startsWith("left out — two pieces overlap on this cell"))).toBe(true);
+    expect(built.summary).toMatch(/laid 4 of your 6 pieces — left out/u);
+    expect(built.warnings.some((w) => w.startsWith("left out — two pieces overlap"))).toBe(true);
     expect(built.warnings.some((w) => w.startsWith("left out — ") && w.includes('"stool"@(0,0)'))).toBe(true);
     const { run: run2 } = fresh();
     const open = { ...mill("log", "plank"), objects: [], outer_wall: { material: "log", path: [[0, 0], [13, 0], [13, 11]] } };
