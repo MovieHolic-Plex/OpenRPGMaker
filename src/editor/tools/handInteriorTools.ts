@@ -1116,8 +1116,8 @@ export const BUILD_HAND_INTERIOR_ROOM_TOOL: ToolDefinition = {
     } as GameMap;
     if (!built.structurePlacements?.length) delete (map as Partial<GameMap>).structurePlacements;
     delete (map as Partial<GameMap>).lowerTileStacks; delete (map as Partial<GameMap>).upperTileStacks; delete (map as Partial<GameMap>).shadowBits; delete (map as Partial<GameMap>).relief; delete (map as Partial<GameMap>).doors;
-    // 실내 분위기 조명 + 놓인 발광 기물(벽난로·촛대·등롱·화로·네온·창문) 포인트 라이트 + PostFX 자동 부착
-    if (!existing?.defaultLighting || existingUntouched || args.noAutoDoormat === true) {
+    // 새 실내 맵(또는 미작성 시드 맵)에 테마 분위기 조명 · 발광 기물 포인트 라이트 · PostFX 자동 초기화(기존 저작 조명은 보존)
+    if (!existing?.defaultLighting || existingUntouched) {
       const floorCoords: { x: number; y: number }[] = [];
       for (let fy = 0; fy < shape.height; fy++) {
         for (let fx = 0; fx < shape.width; fx++) {
