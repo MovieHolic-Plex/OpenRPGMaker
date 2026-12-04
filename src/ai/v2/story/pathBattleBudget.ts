@@ -162,7 +162,7 @@ function dropLingeringStates(project: Project, copyId: string): string[] {
   const copyOf = (skillId: string): string => {
     const skill = project.database.skills.find((k) => k.id === skillId);
     if (!skill || !(skill.stateEffects ?? []).some((effect) => effect.operation === "add" && linger.has(effect.stateId))) return skillId;
-    const id = skillId.startsWith(PATH_SKILL_PREFIX) ? skillId : `${prefix}${skillId.replace(/^skill_/u, "")}`;
+    const id = skillId.startsWith(PATH_SKILL_PREFIX) ? skillId : `${prefix}${skillId.startsWith("skill_") ? skillId.slice(6) : skillId}`;
     if (!project.database.skills.some((k) => k.id === id)) project.database.skills.push({ ...structuredClone(skill), id } as SkillRecord);
     const copy = project.database.skills.find((k) => k.id === id)!;
     copy.stateEffects = (copy.stateEffects ?? []).filter((effect) => !(effect.operation === "add" && linger.has(effect.stateId)));
@@ -216,12 +216,14 @@ export function repairPathTroop(project: Project, troop: Project["database"]["tr
   remapEnemyRefs(troop.afterBattle, made);
 }
 
+const stripIdPrefix = (id: string, prefix: string): string => (id.startsWith(prefix) ? id.slice(prefix.length) : id);
+
 /** 무리를 길 사본으로(이미 사본이면 그대로). 사본 적은 무리마다 따로 — 같은 적이 다른 몫의 무리에 있어도 서로 안 건드린다. */
 export function pathCopy(project: Project, troopId: string): string | undefined {
   if (troopId.startsWith(PATH_TROOP_PREFIX)) return troopId;
   const source = project.database.troops.find((t) => t.id === troopId);
   if (!source) return undefined;
-  const id = `${PATH_TROOP_PREFIX}${troopId.replace(/^troop_/u, "")}`;
+  const id = `${PATH_TROOP_PREFIX}${stripIdPrefix(troopId, "troop_")}`;
   if (project.database.troops.some((t) => t.id === id)) return id;
   const memberIds = (source.members?.length ? source.members.map((m) => m.enemyId) : source.enemyIds) ?? [];
   if (!memberIds.length) return undefined;
@@ -229,7 +231,7 @@ export function pathCopy(project: Project, troopId: string): string | undefined 
   for (const enemyId of new Set(memberIds)) {
     const enemy = project.database.enemies.find((e) => e.id === enemyId);
     if (!enemy) return undefined;
-    const copyId = `enemy_path_${id.slice(PATH_TROOP_PREFIX.length)}_${enemyId.replace(/^enemy_/u, "")}`;
+    const copyId = `enemy_path_${id.slice(PATH_TROOP_PREFIX.length)}_${stripIdPrefix(enemyId, "enemy_")}`;
     if (!project.database.enemies.some((e) => e.id === copyId)) project.database.enemies.push({ ...structuredClone(enemy), id: copyId } as EnemyRecord);
     copies.set(enemyId, copyId);
   }
@@ -255,7 +257,7 @@ function pathSkillCopies(project: Project, copyId: string): string {
     // 기본 공격(skill_attack)은 사본을 만들지 않는다 — 런타임은 그 id 일 때만 위력을 공격력에서 꺼낸다(사본은 고정 위력 10 이 되어 평타가 거의 0 이 됐다).
     // 평타의 세기는 적 사본의 공격력으로 맞춘다.
     if (!skill || skillId === DEFAULT_SKILL_ID || skill.effect.kind !== "damage" || !(skill.power > 0) || skillId.startsWith(PATH_SKILL_PREFIX)) return skillId;
-    const id = `${prefix}${skillId.replace(/^skill_/u, "")}`;
+    const id = `${prefix}${stripIdPrefix(skillId, "skill_")}`;
     if (!project.database.skills.some((k) => k.id === id)) project.database.skills.push({ ...structuredClone(skill), id } as SkillRecord);
     return id;
   };

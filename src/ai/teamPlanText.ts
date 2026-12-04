@@ -8,8 +8,21 @@ export function routeName(route: TeamRoute): string {
   return route.label;
 }
 
+function stripVendorPrefix(label: string): string {
+  const parts = label.trim().split(" ");
+  if (parts.length <= 1) return label;
+  const first = parts[0]!;
+  if (first === "Claude" || first === "DeepSeek" || first.startsWith("GPT-")) {
+    return parts.slice(1).join(" ").trimStart();
+  }
+  if (first === "Gemini" && parts.length >= 2 && parts[1]![0]! >= "0" && parts[1]![0]! <= "9") {
+    return parts.slice(2).join(" ").trimStart();
+  }
+  return label;
+}
+
 export function slotName(slot: TeamSlot): string {
-  return `${SERVICE_NAME[slot.model.family]} ${slot.model.label.replace(/^(Claude|GPT-6(?:\.\d+)?|Gemini 4|Gemini 3\.8|DeepSeek)\s*/u, "")}`.trim();
+  return `${SERVICE_NAME[slot.model.family]} ${stripVendorPrefix(slot.model.label)}`.trim();
 }
 
 export function planTitle(plan: TeamPlan): string {

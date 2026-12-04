@@ -60,15 +60,30 @@ export function placeSpecCards(kind: PlaceSpecKind, project?: Project, currentMa
     case "village": return [PLACE_STYLE_CARD, villageCard(key, task)];
     case "dungeon": return [PLACE_STYLE_CARD, DUNGEON_CARD];
     case "street": return [PLACE_STYLE_CARD, JP_CITY_CARD, JP_CITY_PRESETS_CARD, MODERN_KR_CARD, MODERN_KR_PRESETS_CARD];
-    case "kr-modern": return [MODERN_KR_PRESETS_CARD];
-    case "jp-modern": return [JP_CITY_PRESETS_CARD];
+    case "kr-modern": {
+      const ts = project?.tilesets.modern_city;
+      return ts ? [MODERN_KR_PRESETS_CARD, villageCanvasCatalog(ts)] : [MODERN_KR_PRESETS_CARD];
+    }
+    case "jp-modern": {
+      const ts = project?.tilesets.jp_city;
+      return ts ? [JP_CITY_PRESETS_CARD, villageCanvasCatalog(ts)] : [JP_CITY_PRESETS_CARD];
+    }
     case "joseon": {
       const ts = project?.tilesets[JOSEON_TILESET_ID];
       return ts ? [JOSEON_CARD, villageCanvasCatalog(ts)] : [JOSEON_CARD];
     }
-    case "wizarding": return [WIZARDING_CARD];
-    case "steampunk": return [STEAMPUNK_CARD];
-    case "cyberpunk": return [CYBERPUNK_CARD];
+    case "wizarding": {
+      const ts = project?.tilesets.wizarding_world;
+      return ts ? [WIZARDING_CARD, villageCanvasCatalog(ts)] : [WIZARDING_CARD];
+    }
+    case "steampunk": {
+      const ts = project?.tilesets.steampunk_city;
+      return ts ? [STEAMPUNK_CARD, villageCanvasCatalog(ts)] : [STEAMPUNK_CARD];
+    }
+    case "cyberpunk": {
+      const ts = project?.tilesets.cyberpunk_city;
+      return ts ? [CYBERPUNK_CARD, villageCanvasCatalog(ts)] : [CYBERPUNK_CARD];
+    }
     case "people": return [peopleCardFor(project, currentMapId)];
     case "scene": return [SCENE_CARD];
     case "world_map": return [WORLD_MAP_CONCEPT];

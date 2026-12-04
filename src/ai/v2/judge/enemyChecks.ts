@@ -7,7 +7,7 @@ import type { Project } from "@/project/types";
 import { allCommands } from "./combatChecks";
 import { tagged, type Finding } from "./finding";
 
-const isBasicAttack = (skillId: string, name: string): boolean => skillId === "skill_attack" || /_attack$/u.test(skillId) || name === "공격";
+const isBasicAttack = (skillId: string, name: string): boolean => skillId === "skill_attack" || skillId.endsWith("_attack") || name === "공격";
 
 /** 그 적의 기술 이름(기본 공격 제외) — 적 개성을 재는 단위. 적을 고르는 쪽(place/placeTheme)도 같은 값으로 고른다. */
 export function foeSkillNames(project: Project, enemyId: string | undefined): Set<string> {

@@ -274,10 +274,10 @@ export async function newEditor(browser, url, projectDir, config, captureOptions
 // 오른쪽 인스펙터가 접힌 조수 띠를 덮으면(2026-11-04 #4214) 클릭이 막힌다 — 톱바 「조수」 버튼이 같은 창을 연다.
 async function openAssistant(page){
   if(await page.getByTestId('ai-input').isVisible().catch(()=>false))return;
-  const top=page.getByTestId('topbar-assistant');
-  if(await top.isVisible().catch(()=>false)){await top.click();return;}
-  const restore=page.getByTestId('ai-collapsed-restore');
-  if(await restore.isVisible().catch(()=>false))await restore.click();
+  for(const id of ['floating-ai-pill','canvas-command-open-assistant','topbar-assistant','ai-collapsed-restore']){
+    const btn=page.getByTestId(id);
+    if(await btn.isVisible().catch(()=>false)){await btn.click();return;}
+  }
 }
 // 2026-11-07 (#4354): the assistant dock now carries a 「조수 | 에이전트」 tab row, and it defaults to the AGENT tab once a
 // coding agent is installed on the box (Claude Code is, on every harness host). The agent tab replaces ai-input, so the

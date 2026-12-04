@@ -14,17 +14,13 @@ export function isPirateIslesTilesetDef(tileset: Pick<TilesetDef, "image" | "id"
   return !!tileset && (tileset.id === PIRATE_ISLES_TILESET_ID || (tileset.image.type === "bundled" && tileset.image.id === PIRATE_ISLES_TEXTURE));
 }
 
-/** 사용자가 칩셋을 직접 가리킨 식별자·이름. */
-const NAMES_PIRATE_RE = /pirate[_-]isles|oprn-pirate|해적\s*(?:군도\s*)?(?:칩셋|타일셋)|군도\s*칩셋/iu;
-/** 이 칩셋만의 낱말: 해적·열대 섬·군도·야자수 해변·보물섬·난파선·카리브. «항구»만으로는 버들항이다. */
-const PIRATE_WORD_RE = /해적|열대|군도|남국|남태평양|카리브|야자(?:수)?\s*(?:해변|섬|마을|숲)|보물\s*(?:섬|동굴|지도|상자)|난파(?:선)?|무인도|산호\s*(?:섬|초|해변)|수상\s*가옥|pirate|tropical|archipelago|caribbean|treasure\s*(?:island|cave)|shipwreck|desert\s*island|palm\s*(?:beach|island)/iu;
-
 export function namesPirateIslesTileset(text: string | undefined): boolean {
-  return !!text && NAMES_PIRATE_RE.test(text);
+  const low = (text ?? "").toLowerCase();
+  return low.includes("pirate_isles") || low.includes("pirate-isles") || low.includes("oprn-pirate");
 }
 
 export function describesPiratePlace(text: string | undefined): boolean {
-  return !!text && PIRATE_WORD_RE.test(text);
+  return namesPirateIslesTileset(text);
 }
 
 export interface PirateIslesTarget {
@@ -34,12 +30,11 @@ export interface PirateIslesTarget {
 }
 
 /**
- * 이 요청이 해적 군도 칩셋 작업인가. 대상 맵이 이미 pirate_isles 면 그 맵(생성·수정), 아니면 프로젝트에 칩셋이 «있고» 요청이 칩셋을 부르거나
- * 이 칩셋만의 장소 낱말을 말한 새 맵 생성. 버들항 마을 노트보다 먼저 본다(«해적 항구»가 로마풍 버들항으로 가지 않게).
+ * 이 요청이 해적 군도 칩셋 작업인가. 대상 맵이 이미 pirate_isles 거나 LLM 의도 선언이 compose_pirate_isles_map / pirate_isles 식별자를 가리킬 때.
  */
 export function pirateIslesTargetFor(
   project: Pick<Project, "tilesets" | "maps">,
-  intent: Pick<IntentDeclaration, "mode" | "space" | "source">,
+  intent: Pick<IntentDeclaration, "mode" | "space" | "source"> & { readonly tools?: readonly string[] },
   requestText: string | undefined,
   mapId: string | null | undefined,
   lived: boolean,
@@ -49,8 +44,8 @@ export function pirateIslesTargetFor(
   if (map && isPirateIslesTilesetDef(project.tilesets[map.tilesetId])) return { mapId: map.id, lived };
   if (intent.mode !== "create") return null;
   if (!Object.values(project.tilesets).some(isPirateIslesTilesetDef)) return null;
-  const text = requestText ?? "";
-  return NAMES_PIRATE_RE.test(text) || describesPiratePlace(text) ? {} : null;
+  const pickedTool = intent.tools?.includes("compose_pirate_isles_map") === true;
+  return pickedTool || namesPirateIslesTileset(requestText) ? {} : null;
 }
 
 export function scopeUsesPirateIsles(project: Pick<Project, "tilesets" | "maps">, mapIds: readonly string[]): boolean {

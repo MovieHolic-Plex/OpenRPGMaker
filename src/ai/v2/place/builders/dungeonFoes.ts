@@ -80,7 +80,7 @@ export function ensureFoeTroop(run: BuildRun, enemyId: string, role: "field" | "
   const project = run.ctx.project;
   const source = project.database.enemies.find((e) => e.id === enemyId);
   if (!source) return undefined;
-  const short = enemyId.replace(/^enemy_/, "");
+  const short = enemyId.startsWith("enemy_") ? enemyId.slice(6) : enemyId;
   const troopId = `troop_v2_${role}_${short}`;
   if (project.database.troops.some((t) => t.id === troopId)) return troopId;
   let count = role === "field" ? Math.max(1, Math.min(3, project.database.troops.find((t) => t.id === like)?.members?.length ?? 2)) : 1;

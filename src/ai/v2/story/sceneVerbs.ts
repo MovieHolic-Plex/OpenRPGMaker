@@ -101,7 +101,7 @@ function bossTroop(run: BuildRun, spec: BossEncounterSpec["boss"], warnings: str
       }
     }
   }
-  const named = project.database.enemies.find((e) => nameScore(spec.name, String(e.name ?? "")) >= 3) ?? project.database.enemies.find((e) => nameScore(spec.enemy ?? spec.name, String(e.name ?? "")) > 0 && /^enemy_v2_boss_|^enemy_boss/.test(e.id));
+  const named = project.database.enemies.find((e) => nameScore(spec.name, String(e.name ?? "")) >= 3) ?? project.database.enemies.find((e) => nameScore(spec.enemy ?? spec.name, String(e.name ?? "")) > 0 && (e.id.startsWith("enemy_v2_boss_") || e.id.startsWith("enemy_boss")));
   if (named) {
     const own = project.database.troops.find((t) => { const ids = [...(t.enemyIds ?? []), ...(t.members ?? []).map((m) => m.enemyId)]; return ids.length === 1 && ids[0] === named.id; });
     if (own) return own.id;
@@ -361,13 +361,20 @@ function adoptExistingBoss(run: BuildRun, mapId: string, spec: BossEncounterSpec
       }
       const win = cmd.kind === "fork" && (cmd.condition as Obj | undefined)?.kind === "battleResult" && (cmd.condition as Obj).result === "victory";
       if (win && Array.isArray(cmd.then)) { cmd.then = [...structuredClone(won), ...said(cmd.then)]; sw ??= (cmd.then as Obj[]).find((c) => c.kind === "setSwitch")?.switchId as string | undefined; }
-      for (const [k, v] of Object.entries(cmd)) if (Array.isArray(v) && !(win && k === "then") && k !== "victoryBranch" && /^(then|else|commands)$|Branch$/u.test(k)) cmd[k] = dress(v);
+      for (const [k, v] of Object.entries(cmd)) if (Array.isArray(v) && !(win && k === "then") && k !== "victoryBranch" && (k === "then" || k === "else" || k === "commands" || k.endsWith("Branch"))) cmd[k] = dress(v);
       out.push(cmd);
     }
     return out;
   };
+  const hasBattle = (node: unknown): boolean => {
+    if (Array.isArray(node)) return node.some(hasBattle);
+    if (!node || typeof node !== "object") return false;
+    const obj = node as Obj;
+    if (obj.kind === "battleProcessing") return true;
+    return Object.values(obj).some((v) => v && typeof v === "object" && hasBattle(v));
+  };
   const dressedPages = (ev.pages ?? []).map((p) => {
-    if (!JSON.stringify(p.commands ?? []).includes('"battleProcessing"')) {
+    if (!hasBattle(p.commands ?? [])) {
       return { ...p, battlePage: false as const, pageDressedBoss: false, pageTroop: undefined };
     }
     currentPageTroop = undefined;
@@ -474,7 +481,9 @@ function pickAfterSwitch(project: Project, spec: EndingSceneSpec): string | unde
     const hit = beaten.find((s) => nameScore(spec.after!, String(s.name ?? "")) > 0) ?? switches.find((s) => nameScore(spec.after!, String(s.name ?? "")) > 0);
     if (hit) return hit.id;
     const scored = beaten.map((s) => {
-      const evId = /^sw_(.+)_(?:clear|beaten)$/u.exec(s.id)?.[1];
+      const evId = s.id.startsWith("sw_")
+        ? (s.id.endsWith("_clear") ? s.id.slice(3, -6) : s.id.endsWith("_beaten") ? s.id.slice(3, -7) : undefined)
+        : undefined;
       for (const m of Object.values(project.maps)) {
         const ev = (m.events ?? []).find((e) => e.id === evId);
         if (!ev) continue;
@@ -547,7 +556,12 @@ export function buildEndingScene(run: BuildRun, spec: EndingSceneSpec): ContentB
       ? { ...structuredClone(pg), conditions: [...(pg.conditions ?? []), ...cond] as typeof pg.conditions, commands: [...(pg.commands ?? []), { kind: "triggerEnding", endingId }] as typeof pg.commands }
       : structuredClone(pg));
     run.ctx.project = replaceEvent(run.ctx.project, mapId, { ...host, pages } as GameEvent);
-    return result(true, run, first, `엔딩 「${title}」 [${endingId}] — ${afterSw ? `${afterSw} 켜진 뒤 ` : ""}${map.name} 에 들어오면 무대 장면(비트 ${beats.length}, ${built.summary.replace(/^컷신 '[^']*' /u, "").slice(0, 120)}) 뒤 엔딩(${host.id})${epilogue.length ? `, 에필로그 ${epilogue.length}줄` : ""}.`,
+    const summaryTail = (() => {
+      if (!built.summary.startsWith("컷신 '")) return built.summary;
+      const end = built.summary.indexOf("' ", 4);
+      return end >= 0 ? built.summary.slice(end + 2) : built.summary;
+    })();
+    return result(true, run, first, `엔딩 「${title}」 [${endingId}] — ${afterSw ? `${afterSw} 켜진 뒤 ` : ""}${map.name} 에 들어오면 무대 장면(비트 ${beats.length}, ${summaryTail.slice(0, 120)}) 뒤 엔딩(${host.id})${epilogue.length ? `, 에필로그 ${epilogue.length}줄` : ""}.`,
       warnings, [mapId], [...(built.eventIds ?? [{ mapId, eventId: host.id }])]);
   }
   if (talker) {

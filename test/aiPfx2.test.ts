@@ -59,7 +59,8 @@ describe("aiV2SengokuRooms", () => {
       expect(indoor.map((k) => k.id)).toEqual([...ROOMS]);
       for (const k of indoor) {
         expect(k.compose?.tool).toBe(ROOM_PROGRAM_TOOL);
-        expect(k.door).toBeInstanceOf(RegExp);
+        expect(typeof k.door?.test).toBe("function");
+        expect(k.door?.kits.length).toBeGreaterThan(0);
         expect(k.danger).toBeUndefined();
       }
       expect(indoor.filter((k) => k.home).map((k) => k.id)).toEqual(["farmhouse"]);
@@ -158,7 +159,7 @@ describe("aiV2SengokuRooms", () => {
   });
   describe("build_places — 전국·에도 게임의 바깥과 방", () => {
     it("바깥 다섯과 방 여섯이 한 칩셋으로 서고, 시작에서 왕복으로 닿고, 방은 제 건물 문에 달린다", async () => {
-      const t = turn(wholeGame("전국시대 일본에서 벌어지는 게임 하나 만들어 줘."), '["project","p1"]', false);
+      const t = turn(declared("전국시대 일본에서 벌어지는 게임 하나 만들어 줘.", { scope: "wholeGame", world: "sengoku_edo" }), '["project","p1"]', false);
       const places = [
         { name: "논두렁 마을", kind: "village" }, { name: "촌장 집", kind: "farmhouse" }, { name: "성 아랫마을", kind: "castle-town" }, { name: "쌀가게 안채", kind: "townhouse" },
         { name: "역참 거리", kind: "inn-street" }, { name: "달맞이 여관", kind: "inn" }, { name: "무가 저택 뜰", kind: "samurai" }, { name: "저택 안채", kind: "samurai-house" },
@@ -312,17 +313,17 @@ describe("aiV2StoryCoherence", () => {
       expect(dropWrongPrerequisiteLinesIn(project)).toEqual([]);
     });
   });
-  describe("목표의 대상은 글이 이름을 댄 것이다", () => {
-    const chip = (message: string) => ({ kind: "m2Command", commandId: "m2-214-ui-command", fields: { surface: "objectiveChip", message, durationMs: 0 } });
+  describe("목표의 대상은 구조화된 target 이 가리킨 것이다", () => {
+    const chip = (message: string, target?: { mapId: string; eventId: string }) => ({ kind: "m2Command", commandId: "m2-214-ui-command", fields: { surface: "objectiveChip", message, durationMs: 0, ...(target ? { targetMapId: target.mapId, targetEventId: target.eventId } : {}) } });
     const page = (commands: unknown[], extra: object = {}) => ({ id: `p${Math.random()}`, trigger: { kind: "action" }, priority: "same", graphic: {}, conditions: [], commands, ...extra });
 
-    it("꼬리를 다시 쓸 때 다음 청사진 단계가 아니라 글이 «…를» 로 부른 이벤트를 가리킨다", () => {
+    it("꼬리를 다시 쓸 때 다음 청사진 단계가 아니라 구조화된 target 이벤트를 가리킨다", () => {
       const project = createBlankProject() as Project;
       const first = project.maps[project.startMapId]!;
       const room = { ...structuredClone(first), id: "map_b", name: "별의 방", events: [] as GameEvent[] };
       project.maps[room.id] = room as never;
       first.events.push({ id: "ev_door", name: "문", x: 5, y: 5, pages: [page([{ kind: "transfer", mapId: "map_b", x: 3, y: 3 }])] } as never);
-      first.events.push({ id: "ev_guard", name: "모래 수호자", x: 8, y: 8, pages: [page([{ kind: "setSwitch", switchId: "sw_a", value: true }, chip("번호 쪽지를 살펴보자 (별의 방 입구: 동쪽 → 별의 봉인)")])] } as never);
+      first.events.push({ id: "ev_guard", name: "모래 수호자", x: 8, y: 8, pages: [page([{ kind: "setSwitch", switchId: "sw_a", value: true }, chip("번호 쪽지를 살펴보자 (별의 방 입구: 동쪽 → 별의 봉인)", { mapId: "map_b", eventId: "ev_note" })])] } as never);
       room.events.push({ id: "ev_note", name: "번호 쪽지", x: 4, y: 4, pages: [page([{ kind: "text", body: "4826" }])] } as never);
       room.events.push({ id: "ev_seal", name: "별의 봉인", x: 6, y: 4, pages: [page([{ kind: "text", body: "봉인" }])] } as never);
       project.gameBlueprint = normalizeGameBlueprint({ title: "t", genre: "모험", playerGoal: "g", ending: { name: "끝", how: "끝", feeling: "f" }, steps: [
@@ -422,19 +423,22 @@ describe("aiV2StoryOnPlace", () => {
     it("낱말이 키트 이름의 괄호 속 부품 설명에만 있으면 약하게 맞는다", () => {
       expect(thingMatch("대심장 정지 레버", terminal)).toBe(1);
     });
-    it("조사(find) 단계가 세운 이벤트는 이름에 「문」이 있어도 문이 아니다 — 단계의 종류가 말한다(낱말 표에 낱말을 더하지 않는다)", () => {
+    it("문 이벤트 판별은 자연어 이름(«문»)이 아니라 구조적 메타데이터(role/kind/id 접두사)와 청사진 단계 종류로만 본다", () => {
       const project = createBlankProject();
-      const ev = { id: "ev_chain_x_4", name: "태양의 비문", x: 1, y: 1, pages: [] } as unknown as GameEvent;
-      // 청사진 밖의 이벤트는 전처럼 이름으로 읽는다.
-      expect(isDoorEvent(project, ev)).toBe(true);
-      // 사슬을 짓는 중(아직 청사진에 적히기 전)에는 부르는 쪽이 조사 단계의 id 를 넘긴다.
-      expect(isDoorEvent(project, ev, new Set([ev.id]))).toBe(false);
-      // 지은 뒤에는 청사진 단계의 종류로.
-      project.gameBlueprint = { title: "t", genre: "g", playerGoal: "p", steps: [{ id: "s4", kind: "find", place: "p", event: "태양의 비문", action: "a", gives: "g", feeling: "f", built: { mapId: project.startMapId, eventId: ev.id } }], ending: { name: "e", how: "h", feeling: "f" } } as unknown as Project["gameBlueprint"];
-      expect(isDoorEvent(project, ev)).toBe(false);
-      // 번호 자물쇠가 달린 문(puzzle 단계)은 전처럼 문이다.
+      const inscription = { id: "ev_chain_x_4", name: "태양의 비문", x: 1, y: 1, pages: [] } as unknown as GameEvent;
+      // 이름에 «문» 이 들어가도 구조적 문 메타데이터가 없으면 문이 아니다.
+      expect(isDoorEvent(project, inscription)).toBe(false);
+      // 구조적 문 이벤트(ev_door_* / role:"door")는 문이다.
+      const doorEv = { id: "ev_door_iron", name: "굳게 닫힌 철문", x: 1, y: 1, pages: [] } as unknown as GameEvent;
+      expect(isDoorEvent(project, doorEv)).toBe(true);
+      // 사슬을 짓는 중(아직 청사진에 적히기 전)에는 부르는 쪽이 조사 단계의 id 를 넘기면 제외된다.
+      expect(isDoorEvent(project, doorEv, new Set([doorEv.id]))).toBe(false);
+      // 지은 뒤에는 청사진 find 단계이면 문이 아니다.
+      project.gameBlueprint = { title: "t", genre: "g", playerGoal: "p", steps: [{ id: "s4", kind: "find", place: "p", event: "굳게 닫힌 철문", action: "a", gives: "g", feeling: "f", built: { mapId: project.startMapId, eventId: doorEv.id } }], ending: { name: "e", how: "h", feeling: "f" } } as unknown as Project["gameBlueprint"];
+      expect(isDoorEvent(project, doorEv)).toBe(false);
+      // 번호 자물쇠가 달린 문(puzzle 단계)은 구조적 문이면 그대로 문이다.
       project.gameBlueprint!.steps[0]!.kind = "puzzle";
-      expect(isDoorEvent(project, { ...ev, name: "굳게 닫힌 철문" } as GameEvent)).toBe(true);
+      expect(isDoorEvent(project, doorEv)).toBe(true);
     });
     it("낱말이 없으면 아니다 — 글자 포함으로 읽지 않는다", () => {
       expect(thingMatch("감시탑 일지", valve)).toBe(0);
@@ -654,7 +658,7 @@ describe("aiV2ThinBlueprint", () => {
     it("hangs a six-step draft whose steps are all examine and names the missing kinds in the notice", async () => {
       const project = createBlankProject() as Project; const session = new V2Session();
       const flat = args(["성 앞", "지하 통로", "천수각"], 6, false);
-      const res = summaryOf(await write(project, session, flat));
+      const res = summaryOf(await write(project, session, flat, declared(WHOLE, { scope: "wholeGame", genre: "adventure" })));
       expect(project.gameBlueprint?.steps.length).toBe(6);
       expect(res).toContain("named");
       expect(res).toContain("no battle step");
@@ -678,9 +682,9 @@ describe("aiV2ThinBlueprint", () => {
       expect(project.gameBlueprint?.steps.length).toBe(3);
       expect(res).not.toContain("Notice — saved as written");
     });
-    it("gives no notice when only the request sentence says escape room", async () => {
+    it("gives no notice when declare_turn marks oneRoom:true for an escape room", async () => {
       const project = createBlankProject() as Project; const session = new V2Session();
-      const res = summaryOf(await write(project, session, args(["작은 방"], 3), "밀실 탈출 게임 만들어 줘"));
+      const res = summaryOf(await write(project, session, args(["작은 방"], 3), declared("밀실 탈출 게임 만들어 줘", { scope: "wholeGame", oneRoom: true })));
       expect(project.gameBlueprint?.steps.length).toBe(3);
       expect(res).not.toContain("Notice — saved as written");
     });

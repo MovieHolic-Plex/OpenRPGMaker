@@ -38,7 +38,7 @@ export function oversizedSprites(before: Project, after: Project): Finding[] {
     for (const ev of map.events ?? []) {
       if (old.get(`${map.id}/${ev.id}`) === JSON.stringify(ev.pages ?? [])) continue;
       const evMeta = ev as unknown as Obj;
-      if (/_boss$/u.test(ev.id) || evMeta.isBoss === true || evMeta.role === "boss") continue;
+      if (evMeta.isBoss === true || evMeta.role === "boss" || ev.id.endsWith("_boss")) continue;
       for (const [pageIndex, page] of (ev.pages ?? []).entries()) {
         const graphic = page.graphic;
         const width = frameWidthOf(after, graphic?.sprite?.id);
@@ -77,7 +77,8 @@ export function pristineFantasyHero(project: Project): Finding[] {
     const tileset = project.tilesets[map.tilesetId ?? ""] as ({ family?: string; era?: string } | undefined);
     const fam = (tileset?.family ?? "").toLowerCase();
     const isModernFamily = tileset?.era === "modern" || fam.includes("modern") || fam.includes("jp") || fam.includes("kr-") || fam.includes("city");
-    return isModernFamily || /^(jp_city|modern|kr_)/u.test(map.tilesetId ?? "");
+    const tid = map.tilesetId ?? "";
+    return isModernFamily || tid.startsWith("jp_city") || tid.startsWith("modern") || tid.startsWith("kr_");
   });
   if (!modernMaps.length) return [];
   const where = `현대 맵 ${modernMaps.slice(0, 2).map((m) => m.name).join("·")}`;

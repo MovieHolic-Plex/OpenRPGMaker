@@ -7,14 +7,30 @@ import { tileLabel } from "../place/cells";
 import type { BuildRun } from "../shared/types";
 import { Obj, nameOf, visiblePerson, walkCommands, jo, KEY_ITEM, say, narrate, evidenceSpot, thingWords, resolveSteps } from "./mysteryCaseRead";
 
-/** 맵·청사진 안의 이벤트 id 참조를 바꾼다(따옴표로 감싼 정확한 id 만 — 페이지 id `…_p0` 같은 앞부분 일치는 건드리지 않는다). */
+/** 맵·청사진 안의 이벤트 id 참조를 바꾼다(정확히 oldId 와 일치하는 문자열 필드만 — 페이지 id `…_p0` 같은 앞부분 일치는 건드리지 않는다). */
 function renameEventId(project: Project, oldId: string, newId: string): Project {
-  const escaped = oldId.replace(/[.*+?^$()|[\]\\{}]/gu, "\\$&");
-  const quoted = new RegExp(`"${escaped}"`, "gu");
+  const visit = (node: unknown): unknown => {
+    if (node === oldId) return newId;
+    if (Array.isArray(node)) {
+      const mapped = node.map(visit);
+      return mapped.some((v, i) => v !== node[i]) ? mapped : node;
+    }
+    if (!node || typeof node !== "object") return node;
+    const obj = node as Obj;
+    let dirty = false;
+    const out: Obj = {};
+    for (const [k, v] of Object.entries(obj)) {
+      const nv = visit(v);
+      out[k] = nv;
+      if (nv !== v) dirty = true;
+    }
+    return dirty ? out : obj;
+  };
   const maps = { ...project.maps };
   for (const [mapId, map] of Object.entries(project.maps)) {
-    const text = JSON.stringify(map.events ?? []);
-    if (text.includes(`"${oldId}"`)) maps[mapId] = { ...map, events: JSON.parse(text.replace(quoted, `"${newId}"`)) as GameEvent[] };
+    const evs = map.events ?? [];
+    const next = visit(evs) as GameEvent[];
+    if (next !== evs) maps[mapId] = { ...map, events: next };
   }
   const bp = project.gameBlueprint;
   return { ...project, maps, ...(bp ? { gameBlueprint: { ...bp, steps: bp.steps.map((st) => (st.event === oldId ? { ...st, event: newId } : st)) } } : {}) };
@@ -111,7 +127,7 @@ export function dropDanglingEvidenceHints(run: BuildRun): string[] {
   const notes: string[] = [];
   for (const map of Object.values(run.ctx.project.maps)) for (const ev of [...(map.events ?? [])]) {
     if (!ev.id.endsWith("_evidence") || !visiblePerson(ev)) continue;
-    const next = `${ev.id.replace(/_evidence$/u, "")}_person`;
+    const next = `${ev.id.slice(0, -"_evidence".length)}_person`;
     if (Object.values(run.ctx.project.maps).some((m) => (m.events ?? []).some((e) => e.id === next))) continue;
     run.ctx.project = renameEventId(run.ctx.project, ev.id, next);
     notes.push(`사람 「${nameOf(ev)}」이 증거 조사 칸 id(${ev.id})를 쥐고 있어 ${next} 로 바꿈`);

@@ -797,37 +797,35 @@ describe("scarloxyPokemonDemoGame", () => {
 describe("sengokuEdoPolicy", () => {
   isolateTimers();
   const create = declaredIntent({ mode: "create", space: "outdoor" });
-  describe("낱말", () => {
-    it.each(["전국시대 성하마을 만들어줘", "에도 시대 여관 거리", "사무라이 저택과 다실", "일본 전통 마을", "일본 신사 경내", "다이묘의 성", "feudal japan castle town"])("%s", (text) => {
-      expect(describesSengoku(text)).toBe(true);
-    });
-    it.each(["여기에도 마을 만들어줘", "무사히 도착한 마을", "신사 숙녀 여러분", "일본 도시 번화가 거리", "조선 시대 한옥 마을", "편의점 있는 일본 주택가", "도쿄 지하철역", "무림 객잔"])("%s 는 아니다", (text) => {
+  describe("명시적 칩셋 ID · 용도 ID (정규식 NL 추정 없음)", () => {
+    it.each(["전국시대 성하마을 만들어줘", "에도 시대 여관 거리", "여기에도 마을 만들어줘", "일본 도시 번화가 거리", "무림 객잔"])("%s 는 자유 문장 정규식으로 추정하지 않는다", (text) => {
       expect(describesSengoku(text)).toBe(false);
     });
     it("칩셋 이름", () => {
       expect(namesSengokuTileset("sengoku_edo 로 맵 만들어줘")).toBe(true);
       expect(namesSengokuTileset("성하마을 만들어줘")).toBe(false);
     });
-    it("용도 고르기", () => {
-      expect(sengokuStyleFor("전국시대 성하마을")).toBe("castle_town");
-      expect(sengokuStyleFor("에도 시대 여관 거리")).toBe("inn_street");
-      expect(sengokuStyleFor("사무라이 저택과 다실")).toBe("samurai");
-      expect(sengokuStyleFor("일본 신사와 절")).toBe("temple");
-      expect(sengokuStyleFor("에도 시대 농촌 논")).toBe("village");
-      expect(sengokuStyleFor("천수각이 있는 성")).toBe("castle");
+    it("명시적 용도 ID 고르기", () => {
+      expect(sengokuStyleFor("sengoku_edo castle_town")).toBe("castle_town");
+      expect(sengokuStyleFor("sengoku_edo inn_street")).toBe("inn_street");
+      expect(sengokuStyleFor("sengoku_edo samurai")).toBe("samurai");
+      expect(sengokuStyleFor("sengoku_edo temple")).toBe("temple");
+      expect(sengokuStyleFor("sengoku_edo village")).toBe("village");
+      expect(sengokuStyleFor("sengoku_edo castle")).toBe("castle");
+      expect(sengokuStyleFor("sengoku_edo")).toBe("castle_town");
     });
   });
   describe("대상", () => {
     it("새 프로젝트는 칩셋을 가진다", () => {
       expect(hasSengokuTileset(createBlankProject())).toBe(true);
     });
-    it("시대 낱말 + 생성 → 야외 대상(용도 포함)", () => {
+    it("명시적 칩셋 ID + 생성 → 야외 대상(용도 포함)", () => {
       const p = createBlankProject();
-      const t = sengokuTargetFor(p, create, "에도 시대 여관 거리", p.startMapId, false);
+      const t = sengokuTargetFor(p, create, "sengoku_edo inn_street", p.startMapId, false);
       expect(t?.style).toBe("inn_street");
       expect(formatSengokuNote(t!, null)).toContain("compose_sengoku_edo_map");
     });
-    it("현대 일본 거리는 잡지 않는다", () => {
+    it("자유 문장(현대 일본 거리 등)은 잡지 않는다", () => {
       const p = createBlankProject();
       expect(sengokuTargetFor(p, create, "일본 도시 번화가 거리 만들어 줘", p.startMapId, false)).toBeNull();
     });

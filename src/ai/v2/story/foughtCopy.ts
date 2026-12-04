@@ -20,12 +20,14 @@ const membersOf = (troop: Project["database"]["troops"][number]): string[] => [.
 /**
  * 도구 호출 하나 뒤에 부른다(upsert_enemy · tune_enemy · upsert_troop · simulate_battle). 바꾼 프로젝트와 모델에게 줄 한 줄 — 할 일이 없으면 undefined.
  */
+const stripPrefix = (s: string, prefix: string): string => (s.startsWith(prefix) ? s.slice(prefix.length) : s);
+
 export function settleFoughtCopy(project: Project, tool: string, params: unknown): { project: Project; note: string } | undefined {
   const p = obj(params) ?? {};
   if (tool === "simulate_battle") {
     const troopId = str(p.troopId);
     if (!troopId || troopId.startsWith(PATH_TROOP_PREFIX)) return undefined;
-    const copy = `${PATH_TROOP_PREFIX}${troopId.replace(/^troop_/u, "")}`;
+    const copy = `${PATH_TROOP_PREFIX}${stripPrefix(troopId, "troop_")}`;
     const troop = project.database.troops.find((t) => t.id === copy);
     if (!troop || !fought(project, copy) || fought(project, troopId)) return undefined;
     const lead = project.database.enemies.find((e) => e.id === membersOf(troop)[0]);
@@ -37,7 +39,7 @@ export function settleFoughtCopy(project: Project, tool: string, params: unknown
     if (!t.id.startsWith(PATH_TROOP_PREFIX)) return false;
     const tail = t.id.slice(PATH_TROOP_PREFIX.length);
     if (troopId && !troopId.startsWith(PATH_TROOP_PREFIX)) return troopId === `troop_${tail}` || troopId === tail;
-    return !!enemyId && !enemyId.startsWith("enemy_path_") && membersOf(t).includes(`enemy_path_${tail}_${enemyId.replace(/^enemy_/u, "")}`);
+    return !!enemyId && !enemyId.startsWith("enemy_path_") && membersOf(t).includes(`enemy_path_${tail}_${stripPrefix(enemyId, "enemy_")}`);
   }).flatMap((t) => { const source = sourceOf(project, t.id); return source ? [{ copy: t.id, source, enemies: membersOf(t).filter((id) => id.startsWith(`enemy_path_${t.id.slice(PATH_TROOP_PREFIX.length)}_`)) }] : []; });
   if (!stale.length) return undefined;
   let maps = JSON.stringify(project.maps);

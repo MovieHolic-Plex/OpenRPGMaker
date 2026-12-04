@@ -53,6 +53,7 @@ import { LINK_SIDES, repairCap, text, see, seenPayload, withImages, recordWrite,
 import { keepRelaidMapId, renameIdIn } from "../place/keepMapId";
 import { chipsetCatalog, chipsetCatalogForSpec, effectiveSpec, interiorTilesetFor } from "../place/interiorCatalog";
 import { HAND_INTERIOR_SPECS, HAND_INTERIOR_TILESET_ID } from "@/editor/handInterior/builder";
+import { hasVillageCanvas } from "../place/builders/villageCanvas";
 
 /** createV2Tools 에서 뗀 것 — task · run · localizeNewPlace · requestWorld · freshStart · lean · epoch · specShown …. (makeVerbContext) */
 export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
@@ -63,7 +64,8 @@ export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
   const localizeNewPlace = (spec: PlaceSpec): PlaceSpec => {
     const taskText = String(task ?? "");
     const style = placeStyleOf(spec);
-    const keyed = style === "joseon" || style === "wizarding" || style === "steampunk" || style === "cyberpunk" ? { ...spec, hints: { ...(spec.hints ?? {}), requestKey: stableHash(taskText || spec.name) } } : spec;
+    const seedBasis = `${env.request.projectKey ?? ""}|${taskText || spec.name}|${spec.salt ?? 0}`;
+    const keyed = style === "joseon" || style === "wizarding" || style === "steampunk" || style === "cyberpunk" ? { ...spec, hints: { ...(spec.hints ?? {}), requestKey: stableHash(seedBasis) } } : spec;
     if (keyed.type !== "village") return keyed;
     // 한국 현대 화풍 마을은 버들항 종류 표를 쓰지 않는다(마을 빌더가 받아도 버들항 종류 이름을 붙이지 않는다).
     const beodeul = builderFor(keyed)?.id === "village" && style !== "kr-modern";
@@ -117,12 +119,12 @@ export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
   const promptStyles = stylePromptCards(env.ctx.project, env.ctx.currentMapId);
   const styleGate = (verb: string, style: string | undefined, spec?: Partial<PlaceSpec>) => {
     const kind = STYLE_SPEC_KINDS.find((k) => k === style);
-    // 이미 spec.layout 을 작성해 보냈으면(또는 kr-modern interior 를 직접 설계하려는 경우) 프리셋 목록으로 되돌려 보내지 않는다.
-    if (spec && (layoutGiven(spec.layout) || (kind === "kr-modern" && spec.type === "interior" && !spec.preset))) return undefined;
+    // 이미 spec.layout 이나 spec.villageCanvas 를 작성해 보냈으면(또는 kr-modern interior 를 직접 설계하려는 경우) 프리셋 목록으로 되돌려 보내지 않는다.
+    if (spec && (layoutGiven(spec.layout) || hasVillageCanvas(spec) || (kind === "kr-modern" && spec.type === "interior" && !spec.preset))) return undefined;
     // 한국·일본 현대 판 목록은 street 카드(read_specs·specGate)에도 들어 있다 — 그걸 받았으면 준 것으로 센다.
     const viaStreet = (kind === "kr-modern" || kind === "jp-modern") && session.specsShown.get("street") === epoch();
     if (!kind || !env.contextEpoch || (promptStyles as ReadonlySet<string>).has(kind) || viaStreet || session.specsShown.get(kind) === epoch()) return undefined;
-    return withSpecText({ ok: false, notFailure: true, summary: `Not done yet (not a failure): this is your first ${verb} with style «${kind}» in this conversation, so its presets follow. If a preset fits, pick spec.preset (and optional zones[].kind) and call ${verb} again WITHOUT spec.layout — one call builds the full place. Only if no preset fits, call find_pieces({style:"${kind}"}) for that chipset's floors/walls/objects and pass spec.layout.` }, showSpecs([kind]));
+    return withSpecText({ ok: false, notFailure: true, summary: `Not done yet (not a failure): this is your first ${verb} with style «${kind}» in this conversation, so its catalog and presets follow. For outdoor village/street maps, author a bespoke layout in spec.villageCanvas using the chipset's terrain & kit catalog below so every map is genuinely distinct (use spec.preset ONLY if the user explicitly asked for a built-in static reference map). For interiors, call find_pieces({style:"${kind}"}) and pass spec.layout.` }, showSpecs([kind]));
   };
   const problemCount = (seen: Seen | undefined, mapIds: readonly string[], reviewLayoutSpace: boolean) => !seen ? Infinity
     : seen.checks.filter((c) => !c.ok && mapIds.includes(c.mapId) && (!reviewLayoutSpace || c.id !== "bare-floor")).length
@@ -366,7 +368,7 @@ export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
   };
   // 청사진 경로 짓기(2026-10-28 mt2): 단계(place·event·needs·gives)와 엔딩에서 이벤트·조건·스위치·아이템·엔딩 호출을 함수가 짓는다.
   /** 싸움이 있어야 하는 게임인가 — declare_turn 의 전투 선언·장르 명시 필드만 본다(키워드 정규식 제거). */
-  const BATTLE_GENRES = new Set(["adventure", "monster"]);
+  const BATTLE_GENRES = new Set(["adventure", "monster", "모험"]);
   const wantsBattle = (genre: string): boolean => {
     const intent = classifyRequest(String(task ?? ""), env.ctx.project);
     if (intent.combat.mentioned) return true;
@@ -412,8 +414,8 @@ export function makeVerbContext(env: PiAssistantV2Env, session: V2Session) {
             const byStairs = roomParent && (!!way || !kitOf(env.ctx.project, env.ctx.project.maps[parentMap]!));
             const spot = pickTransferSpot(run, parentMap, { side: side ?? "north", outdoor: !!parentSpec && isOutdoor(parentSpec), otherName: cName, buildingDoor: isInside(spec), ...(byStairs ? { vertical: true } : {}) });
             const before = env.ctx.project;
-            // 벽 문 조각이 없는 방(구성기 방)끼리만 — 손 도트 실내는 끝맺음이 방 키트의 문을 낸다.
-            const wallDoor = !spot && roomParent && !kitOf(env.ctx.project, env.ctx.project.maps[parentMap]!) ? hangWallDoor(run, parentMap) : undefined;
+            // 칩셋에 벽 문 키트(place/wallDoors — 예: sp-room-door)가 있으면 뒷벽에 걸고, 없으면 손 도트 실내는 끝맺음이 방 키트의 문을 낸다.
+            const wallDoor = !spot && roomParent ? hangWallDoor(run, parentMap) : undefined;
             if (wallDoor) {
               const { note, ...a } = wallDoor;
               const r = run.call("create_transfer_pair", { a: { mapId: parentMap, ...a }, b: { mapId: childMap, x: result.entrance.x, y: result.entrance.y } });

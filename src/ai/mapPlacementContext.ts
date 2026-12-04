@@ -124,7 +124,10 @@ function eventCommands(event: GameEvent): readonly Command[] {
 }
 
 function eventLabel(event: GameEvent): string {
-  return (event.name ?? event.pages?.[0]?.name ?? event.id).replace(/\((닫힘|열림)\)$/u, "").trim();
+  const raw = event.name ?? event.pages?.[0]?.name ?? event.id;
+  if (raw.endsWith("(닫힘)")) return raw.slice(0, -"(닫힘)".length).trim();
+  if (raw.endsWith("(열림)")) return raw.slice(0, -"(열림)".length).trim();
+  return raw.trim();
 }
 
 /** place_chest 가 만든 상자: 닫힘 페이지가 selfSwitch A=false 이고 명령에 changeGold/changeItem 이 있다. */
@@ -263,9 +266,29 @@ function goldBasis(facts: MapFacts, scope: RewardScope, where: string): ChestRew
   return { min, max, scope, reason: reasons.join(" · ") };
 }
 
-const TOWN_WORDS = /마을|촌|town|village|거리|시장|항구|광장|성읍|도시|city|harbor|market|plaza|hamlet/i;
-const DUNGEON_WORDS = /동굴|던전|dungeon|cave|탑|tower|폐허|ruin|지하|숲속 깊|미궁|labyrinth|요새|fortress|성채/i;
-const INTERIOR_WORDS = /집|방(?!어|패|향|위|랑|해|벽|금|침|송|문|식)|여관|상점 안|가게|교회|성당|inn|house|room|shop interior|church|interior|실내/i;
+const TOWN_LAYOUT_TOKENS = ["village", "town", "houses", "civic", "avenue", "market"] as const;
+const TOWN_TOKENS = ["마을", "촌", "town", "village", "거리", "시장", "항구", "광장", "성읍", "도시", "city", "harbor", "market", "plaza", "hamlet"] as const;
+const DUNGEON_TOKENS = ["동굴", "던전", "dungeon", "cave", "탑", "tower", "폐허", "ruin", "지하", "숲속 깊", "미궁", "labyrinth", "요새", "fortress", "성채"] as const;
+const INTERIOR_TOKENS = ["집", "여관", "상점 안", "가게", "교회", "성당", "inn", "house", "room", "shop interior", "church", "interior", "실내"] as const;
+const BANG_EXCLUDED_NEXT = new Set(["어", "패", "향", "위", "랑", "해", "벽", "금", "침", "송", "문", "식"]);
+
+function hasAnyWord(text: string, tokens: readonly string[]): boolean {
+  const lower = text.toLowerCase();
+  return tokens.some((t) => lower.includes(t));
+}
+
+function hasInteriorWord(name: string): boolean {
+  if (hasAnyWord(name, INTERIOR_TOKENS)) return true;
+  let from = 0;
+  while (from < name.length) {
+    const at = name.indexOf("방", from);
+    if (at < 0) return false;
+    const next = name[at + 1];
+    if (!next || !BANG_EXCLUDED_NEXT.has(next)) return true;
+    from = at + 1;
+  }
+  return false;
+}
 
 /**
  * 맵 성격 추정. 적 조우는 "위험한 곳"의 가장 강한 신호, 그다음 레이아웃 종류·이름·상점/여관/주민 수.
@@ -283,16 +306,16 @@ export function guessMapRole(project: Project, map: GameMap): MapRoleGuess {
   const layout = map.layoutPlan?.kind ?? "";
   const indoor = map.climate?.mode === "indoor";
   if (hostile) {
-    if (DUNGEON_WORDS.test(map.name) || indoor) return { role: "dungeon", reason: "적이 나오고 이름·실내 설정이 던전" };
-    return { role: DUNGEON_WORDS.test(map.name) ? "dungeon" : "field", reason: "이 맵에서 적이 나온다" };
+    if (hasAnyWord(map.name, DUNGEON_TOKENS) || indoor) return { role: "dungeon", reason: "적이 나오고 이름·실내 설정이 던전" };
+    return { role: "field", reason: "이 맵에서 적이 나온다" };
   }
-  if (/village|town|houses|civic|avenue|market/i.test(layout)) return { role: "town", reason: `레이아웃 종류 ${layout}` };
-  if (TOWN_WORDS.test(map.name)) return { role: "town", reason: `이름 「${map.name}」` };
-  if (indoor || INTERIOR_WORDS.test(map.name)) return { role: "interior", reason: indoor ? "실내 설정" : `이름 「${map.name}」` };
+  if (hasAnyWord(layout, TOWN_LAYOUT_TOKENS)) return { role: "town", reason: `레이아웃 종류 ${layout}` };
+  if (hasAnyWord(map.name, TOWN_TOKENS)) return { role: "town", reason: `이름 「${map.name}」` };
+  if (indoor || hasInteriorWord(map.name)) return { role: "interior", reason: indoor ? "실내 설정" : `이름 「${map.name}」` };
   if (shops + inns > 0 || npcs >= 3 || (map.safeZones?.length ?? 0) > 0) {
     return { role: "town", reason: `적이 없고 상점·여관 ${shops + inns}곳, 주민 ${npcs}명` };
   }
-  if (DUNGEON_WORDS.test(map.name)) return { role: "dungeon", reason: `이름 「${map.name}」` };
+  if (hasAnyWord(map.name, DUNGEON_TOKENS)) return { role: "dungeon", reason: `이름 「${map.name}」` };
   void project;
   return { role: "unknown", reason: "성격을 가를 신호가 없다" };
 }

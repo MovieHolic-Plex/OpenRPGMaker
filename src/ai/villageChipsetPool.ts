@@ -38,17 +38,45 @@ export const VILLAGE_POOL: readonly VillagePoolEntry[] = [
     tools: ["import_region_reference", "list_spatial_designs", "check_reachability", "show_map_region", "set_start_position"] },
 ];
 
-/** 칩셋·시대·지형·기후 낱말 — 하나라도 있으면 «테마 있는 요청»이라 풀을 끼지 않는다(정책·마을 종류 표·버들항 theme 인자가 맡는다). */
-const THEME_WORD_RE = new RegExp([
-  "버들\\s*항|beodeul", "조선|한양|사극|한옥|고려|삼국|일본|도쿄|에도|전국\\s*시대|사무라이|닌자|중국|무협|무림|로마|그리스|바이킹|북방|서양|중세|고딕|뱀파이어|드라큘라|해적|마법|호그와트|엘프|드워프|우주|사이버|스팀|SF|좀비|포스트|폐허|선사|원시|공룡|하늘\\s*섬|수중|해저",
-  "눈|설원|겨울|얼음|빙|사막|오아시스|열대|늪|습지|화산|용암|정글|초원|숲|산골|산촌|산속|고원|언덕|절벽|계단식|다랑|협곡|섬|항구|포구|해안|바닷가|바다|어촌|강가|강변|하천|호수|호숫가|물가|강을|농촌|농가|시골|광산|포도|성벽|요새|성곽|도시|거리|상점가|캠퍼스|학교|역\\s*앞",
-  "몬스터|포켓몬|체육관|연애|로맨스|호러|공포|추리|방탈출|\\b(?:snow|desert|island|harbou?r|port|river|forest|mountain|city|castle|japan|joseon|pirate|viking|medieval|roman|cyber|space)\\b",
-].join("|"), "iu");
-const VILLAGE_WORD_RE = /마을|촌락|부락|village|hamlet/iu;
+const THEME_TOKENS_KO = [
+  "버들항", "버들 항", "beodeul", "조선", "한양", "사극", "한옥", "고려", "삼국", "일본", "도쿄", "에도",
+  "전국시대", "전국 시대", "사무라이", "닌자", "중국", "무협", "무림", "로마", "그리스", "바이킹", "북방",
+  "서양", "중세", "고딕", "뱀파이어", "드라큘라", "해적", "마법", "호그와트", "엘프", "드워프", "우주",
+  "사이버", "스팀", "sf", "좀비", "포스트", "폐허", "선사", "원시", "공룡", "하늘섬", "하늘 섬", "수중", "해저",
+  "눈", "설원", "겨울", "얼음", "빙", "사막", "오아시스", "열대", "늪", "습지", "화산", "용암", "정글", "초원",
+  "숲", "산골", "산촌", "산속", "고원", "언덕", "절벽", "계단식", "다랑", "협곡", "섬", "항구", "포구", "해안",
+  "바닷가", "바다", "어촌", "강가", "강변", "하천", "호수", "호숫가", "물가", "강을", "농촌", "농가", "시골",
+  "광산", "포도", "성벽", "요새", "성곽", "도시", "거리", "상점가", "캠퍼스", "학교", "역앞", "역 앞",
+  "몬스터", "포켓몬", "체육관", "연애", "로맨스", "호러", "공포", "추리", "방탈출",
+] as const;
 
-/** 요청에 칩셋·시대·지형·기후·장르 낱말이 하나라도 있나 — 게임 세계 고르기(v2/world.ts)도 같은 낱말 표를 쓴다. */
+const THEME_WORDS_EN = new Set([
+  "snow", "desert", "island", "harbor", "harbour", "port", "river", "forest", "mountain", "city",
+  "castle", "japan", "joseon", "pirate", "viking", "medieval", "roman", "cyber", "space",
+]);
+
+const VILLAGE_TOKENS = ["마을", "촌락", "부락", "village", "hamlet"] as const;
+
+function hasEnWord(lower: string, words: ReadonlySet<string>): boolean {
+  let start = -1;
+  for (let i = 0; i <= lower.length; i += 1) {
+    const ch = i < lower.length ? lower[i]! : " ";
+    const isAscii = (ch >= "a" && ch <= "z") || (ch >= "0" && ch <= "9") || ch === "_";
+    if (isAscii) {
+      if (start < 0) start = i;
+    } else if (start >= 0) {
+      if (words.has(lower.slice(start, i))) return true;
+      start = -1;
+    }
+  }
+  return false;
+}
+
+/** 요청에 칩셋·시대·지형·기후·장르 표지가 있나(v1 레거시 마을 칩셋 풀 전용 — v2 는 declare_turn.world 사용). */
 export function hasThemeWord(text: string | undefined): boolean {
-  return !!text && THEME_WORD_RE.test(text);
+  if (!text) return false;
+  const low = text.toLowerCase();
+  return THEME_TOKENS_KO.some((tok) => low.includes(tok)) || hasEnWord(low, THEME_WORDS_EN);
 }
 /** 프로젝트 열쇠 해시 — 같은 게임은 늘 같은 값(마을 칩셋 풀·게임 세계 고르기가 같이 쓴다). */
 export function projectKeyHash(projectKey: string): number {
@@ -57,7 +85,9 @@ export function projectKeyHash(projectKey: string): number {
 
 /** 「마을 하나 만들어 줘」처럼 마을만 말하고 테마가 없는 요청인가. */
 export function isBareVillageRequest(text: string | undefined): boolean {
-  return !!text && VILLAGE_WORD_RE.test(text) && !THEME_WORD_RE.test(text);
+  if (!text) return false;
+  const low = text.toLowerCase();
+  return VILLAGE_TOKENS.some((tok) => low.includes(tok)) && !hasThemeWord(text);
 }
 
 function fnv1a(text: string): number {
@@ -127,7 +157,7 @@ export function localizeVillagePoolSpec<T extends { readonly type: string; reado
 
 /** 의도 노트 — 버들항 마을 노트 자리를 대신한다. */
 export function formatVillagePoolNote(pick: VillagePoolPick, mapName = "마을"): string {
-  const recipe = pick.entry.recipe.replace(/\{name\}/g, mapName).replace(/\{seed\}/g, String(pick.seed));
+  const recipe = pick.entry.recipe.replaceAll("{name}", mapName).replaceAll("{seed}", String(pick.seed));
   return [
     `[마을 시공 — ${pick.entry.ko}] 테마를 말하지 않은 마을 요청이라 이 게임의 마을 칩셋은 ${pick.entry.tilesetId} 로 정해졌다(프로젝트마다 다르게 고른다). author_beodeul_town·author_village 는 이 요청에 쓰지 않는다.`,
     `시공: ${recipe}. 집·길·소품은 도구가 놓으니 손으로 다시 깔지 않는다. 지은 뒤 결과의 시작 칸을 set_start_position 으로 시작 위치에 쓰고(이미 지정했다고 나오면 생략), 빈 시작 맵은 도구가 정리한다.`,

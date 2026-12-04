@@ -54,8 +54,32 @@ const IB_KEYWORDS = [
   "item-gate",
 ] as const;
 
+function isAsciiAlphaNum(ch: string | undefined): boolean {
+  if (!ch) return false;
+  const code = ch.charCodeAt(0);
+  return (code >= 48 && code <= 57) || (code >= 97 && code <= 122);
+}
+
+function isAsciiKeyword(s: string): boolean {
+  for (let i = 0; i < s.length; i += 1) {
+    const ch = s[i]!;
+    if (!isAsciiAlphaNum(ch) && ch !== " " && ch !== "-") return false;
+  }
+  return s.length > 0;
+}
+
 function normalize(text: string): string {
-  return text.toLowerCase().replace(/\s+/g, " ").trim();
+  let out = "";
+  let inSpace = true;
+  for (const ch of text.toLowerCase()) {
+    if (ch <= " " || ch === "\u00a0" || ch === "\u3000") {
+      if (!inSpace) { out += " "; inSpace = true; }
+    } else {
+      out += ch;
+      inSpace = false;
+    }
+  }
+  return out.endsWith(" ") ? out.slice(0, -1) : out;
 }
 
 /**
@@ -65,9 +89,17 @@ function normalize(text: string): string {
  */
 function containsKeyword(text: string, keyword: string): boolean {
   const normalizedKeyword = keyword.toLowerCase();
-  if (!/^[a-z0-9 -]+$/u.test(normalizedKeyword)) return text.includes(normalizedKeyword);
-  const escaped = normalizedKeyword.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(^|[^a-z0-9])${escaped}(?=$|[^a-z0-9])`, "u").test(text);
+  if (!isAsciiKeyword(normalizedKeyword)) return text.includes(normalizedKeyword);
+  let from = 0;
+  while (from <= text.length - normalizedKeyword.length) {
+    const at = text.indexOf(normalizedKeyword, from);
+    if (at < 0) return false;
+    const before = at > 0 ? text[at - 1] : undefined;
+    const after = text[at + normalizedKeyword.length];
+    if (!isAsciiAlphaNum(before) && !isAsciiAlphaNum(after)) return true;
+    from = at + 1;
+  }
+  return false;
 }
 
 /** Detect primary narrative/horror genre from free text (first match by priority: ib > witch > moon for overlapping horror words). */

@@ -37,10 +37,10 @@ export function polishCaseNames(run: BuildRun): string[] {
   for (const map of Object.values(run.ctx.project.maps)) for (const ev of map.events ?? []) for (const pg of ev.pages ?? []) walkCommands(pg.commands, (c) => { if (!gate && c.kind === "choices" && c.prompt === ACCUSE_PROMPT) gate = { mapId: map.id, ev }; });
   if (!gate) return [];
   const old = nameOf(gate.ev);
-  let gateName = old && !/^ev_/u.test(old) ? old : "범인 지목";
+  let gateName = old && !old.startsWith("ev_") ? old : "범인 지목";
   const taken = new Set(Object.values(run.ctx.project.maps).flatMap((m) => (m.events ?? []).filter((e) => e.id !== gate!.ev.id).map(nameOf)));
   const swaps: [string, string][] = [];
-  if (!visiblePerson(gate.ev) && (!old || /^ev_/u.test(old)) && gateName !== "범인 지목" && !taken.has("범인 지목")) {
+  if (!visiblePerson(gate.ev) && (!old || old.startsWith("ev_")) && gateName !== "범인 지목" && !taken.has("범인 지목")) {
     if (old) swaps.push([old, "범인 지목"]);
     gateName = "범인 지목";
     run.call("upsert_event", { mapId: gate.mapId, event: { id: gate.ev.id, name: gateName } });
@@ -62,18 +62,51 @@ export function polishCaseNames(run: BuildRun): string[] {
     notes.push(`지름길을 닫고 남은 빈 칸 「${nameOf(ev) || ev.id}」 지움`);
   }
   let n = 0;
+  const rewriteEvents = (mapId: string, events: GameEvent[]): { changed: boolean; events: GameEvent[] } => {
+    let changed = false;
+    const visit = (node: unknown): unknown => {
+      if (typeof node === "string") {
+        let next = node;
+        for (const [from, to] of swaps) if (next.includes(`「${from}」`)) next = next.split(`「${from}」`).join(`「${to}」`);
+        if (next !== node) changed = true;
+        return next;
+      }
+      if (Array.isArray(node)) {
+        const mapped = node.map(visit);
+        return mapped.some((v, i) => v !== node[i]) ? mapped : node;
+      }
+      if (!node || typeof node !== "object") return node;
+      const obj = node as Obj;
+      let dirty = false;
+      const out: Obj = {};
+      for (const [k, v] of Object.entries(obj)) {
+        if (k === "message" && typeof v === "string") {
+          let cur = v;
+          for (const [from, to] of swaps) if (cur.includes(`「${from}」`)) cur = cur.split(`「${from}」`).join(`「${to}」`);
+          const stale = swaps.some(([from]) => cur.includes(from) && from !== gateName);
+          if (stale) {
+            n += 1;
+            const next = withWhere(run.ctx.project, mapId, `용의자들의 이야기를 듣고 「${gateName}」에서 증거를 내밀어 범인을 지목하자.`, gate!.ev.id);
+            out[k] = next;
+            if (next !== v) { dirty = true; changed = true; }
+            continue;
+          }
+          out[k] = cur;
+          if (cur !== v) { dirty = true; changed = true; }
+          continue;
+        }
+        const nv = visit(v);
+        out[k] = nv;
+        if (nv !== v) dirty = true;
+      }
+      return dirty ? out : obj;
+    };
+    const nextEvents = visit(events) as GameEvent[];
+    return { changed, events: nextEvents };
+  };
   const maps = Object.fromEntries(Object.entries(run.ctx.project.maps).map(([id, m]) => {
-    let json = JSON.stringify(m.events ?? []);
-    const before = json;
-    for (const [from, to] of swaps) json = json.split(`「${from}」`).join(`「${to}」`);
-    json = json.replace(/"message":"([^"]*?)"/gu, (all, msg: string) => {
-      const stale = swaps.some(([from]) => msg.includes(from) && from !== gateName);
-      if (!stale) return all;
-      n += 1;
-      const text = withWhere(run.ctx.project, id, `용의자들의 이야기를 듣고 「${gateName}」에서 증거를 내밀어 범인을 지목하자.`, gate!.ev.id);
-      return `"message":${JSON.stringify(text)}`;
-    });
-    return [id, json === before ? m : { ...m, events: JSON.parse(json) }];
+    const res = rewriteEvents(id, m.events ?? []);
+    return [id, res.changed ? { ...m, events: res.events } : m];
   }));
   run.ctx.project = { ...run.ctx.project, maps } as Project;
   if (bp) {

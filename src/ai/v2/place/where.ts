@@ -124,22 +124,31 @@ const EXPLICIT_WALLS: Readonly<Record<string, Side>> = {
   "west wall": "west",
 };
 
+const DOOR_SUFFIXES = [" 문 앞", " 문앞", "문 앞", "문앞", " door front", " front door", " door", " 입구"] as const;
+
 function parseWhere(map: GameMap, word: string | undefined): WhereIntent {
-  const w = (word ?? "").trim().toLowerCase();
+  const raw = (word ?? "").trim();
+  const w = raw.toLowerCase();
   if (!w) return { kind: "default" };
   if (w === "entrance" || w === "gate") return { kind: "entrance" };
   if (w === "plaza") return { kind: "plaza" };
-  if (w === "door") return { kind: "door" };
+  if (w === "door" || w === "문 앞" || w === "문앞") return { kind: "door" };
   if (w === "side") return { kind: "side" };
   if (w === "corner") return { kind: "corner" };
   if (w === "window") return { kind: "window" };
   if (w === "center" || w === "centre" || w === "middle") return { kind: "center" };
   const wall = EXPLICIT_WALLS[w];
   if (wall) return { kind: "wall", wall };
+  for (const suf of DOOR_SUFFIXES) {
+    if (w.endsWith(suf)) {
+      const prefix = raw.slice(0, raw.length - suf.length).trim();
+      return prefix ? { kind: "door", building: prefix } : { kind: "door" };
+    }
+  }
   const rooms = roomsOf(map);
   const exactRoom = rooms.find((r) => r.name.trim().toLowerCase() === w);
   if (exactRoom) return { kind: "center", room: exactRoom, roomWord: exactRoom.name };
-  if (namedBuildingDoor(map, w)) return { kind: "door", building: w };
+  if (namedBuildingDoor(map, w)) return { kind: "door", building: raw };
   return { kind: "near", object: w, relation: "near" };
 }
 

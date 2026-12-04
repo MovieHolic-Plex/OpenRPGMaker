@@ -4,6 +4,7 @@
 //   - 자동 묶기: 쓰기 동사 전후 차이를 그때 진행 중인 항목(또는 인자 todoId 의 항목)의 refs 에 붙인다. 모델 기억에 기대지 않는다.
 //     항목의 「주 대상」만: 장소·실내 구역(room_zones)=맵, 인물·대사·엔딩·목표·증거 내밀기=이벤트, 전투=이벤트·적 그룹, 아이템=아이템. link·reachable 은 이름으로 찾는다.
 import type { GameEvent, GameMap, Project } from "@/project/types";
+import { getTool } from "@/editor/tools/toolRegistry";
 import { runTodoItemCheck } from "../judge/todoChecks";
 import type { CheckResult, TodoChanged, TodoItem, TodoRefs } from "../todo/types";
 import type { TodoStore } from "./todoStore";
@@ -46,7 +47,17 @@ export function changedSince(before: ProjectIndex, after: ProjectIndex): TodoCha
 
 const EVENT_KINDS = new Set(["person", "talk", "ending", "objective", "present_evidence", "battle", "party_join"]);
 /** 맵을 짓고 꾸미는 동사 — 이벤트 항목에는 이 동사가 만든 이벤트(문·계단·자동 마감)를 묶지 않는다. */
-const MAP_VERB = /^(make_place|edit_place|dress_room|stamp_object|fill_region|move_object|place_object|create_transfer_pair|link_|draw_|paint|tile_|erase_)/u;
+const V2_MAP_VERBS: ReadonlySet<string> = new Set([
+  "make_place", "edit_place", "build_places", "dress_room", "move_object", "place_object",
+  "stamp_object", "fill_region", "create_transfer_pair",
+]);
+function isMapVerb(verb: string): boolean {
+  if (V2_MAP_VERBS.has(verb)) return true;
+  const domains = getTool(verb)?.domains;
+  if (!domains?.length) return false;
+  return (domains.includes("tile") || domains.includes("map"))
+    && !domains.includes("event") && !domains.includes("quest") && !domains.includes("battle");
+}
 const kindsOf = (e: GameEvent) => (e.pages ?? []).flatMap((p) => (p.commands ?? []).map((c) => String((c as { kind?: string }).kind)));
 const transferOnly = (e: GameEvent) => { const k = kindsOf(e); return k.length > 0 && k.every((x) => x === "transfer"); };
 
@@ -58,7 +69,7 @@ export function refsFromDiff(item: Pick<TodoItem, "check">, verb: string, diff: 
   if (kind === "item") return diff.itemIds.size ? { itemIds: [...diff.itemIds] } : undefined;
   if (!EVENT_KINDS.has(kind)) return undefined;
   const refs: TodoRefs = {};
-  if (!MAP_VERB.test(verb)) {
+  if (!isMapVerb(verb)) {
     const eventIds = [...diff.eventKeys].filter((key) => {
       const [mapId, ...rest] = key.split(":");
       const ev = project.maps[mapId!]?.events?.find((e) => e.id === rest.join(":"));

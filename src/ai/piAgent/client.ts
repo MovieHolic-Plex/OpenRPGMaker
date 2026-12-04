@@ -238,7 +238,8 @@ export async function runPiAgentViaCompanion(request: PiAgentRequest, options: R
             : event.toolName === 'show_opening_image'
             ? await (await import('../../editor/openingImageGeneration')).renderOpeningImage(draft, event.data, options.signal)
             : await (await import('../toolImageRenderer')).renderPiToolImage(draft, event.toolName, event.data);
-          png = url.replace(/^data:image\/png;base64,/, '');
+          const pngPrefix = 'data:image/png;base64,';
+          png = url.startsWith(pngPrefix) ? url.slice(pngPrefix.length) : url;
           // 워커는 512×512 를 넘는 PNG 를 거절하고(409) 그 거절은 턴 전체를 끊는다 — 큰 그림은 보내지 않고 그 도구만 실패로 알린다.
           const tooBig = pngLargerThan(png, 512);
           if (tooBig) { issue = `render is ${tooBig} — larger than 512×512, not sent`; png = undefined; }

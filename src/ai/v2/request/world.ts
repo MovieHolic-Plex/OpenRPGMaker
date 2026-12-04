@@ -8,9 +8,9 @@ import { declaredTurn } from "./declaration";
 import { WORLDS, pickWorld, worldById, worldOf, type WorldSetting } from "../place/world";
 import { isComposedWorld } from "../place/world";
 import { isLivedMap } from "@/editor/tools/livedMap";
-import { hasThemeWord } from "@/ai/villageChipsetPool";
 import { isGenrePresetBriefRequest } from "@/ai/genrePresetBrief";
-import { pickVariation, type Variation } from "@/ai/variation/pick";
+import { isDeckId, type DeckId } from "@/ai/variation/decks";
+import { deckFromHeader, pickVariation, type Variation } from "@/ai/variation/pick";
 import { fitsAnyWorld, MONSTER_WORDS } from "./genre";
 import { isFreshProject } from "./scope";
 
@@ -23,10 +23,22 @@ function declaredWorldFor(project: Pick<Project, "tilesets">, task: string | und
   return world && project.tilesets[world.tilesetId] ? { decided: true, world } : { decided: false };
 }
 
+/** 구조화 선언(declare_turn.genre) · 앱 정본 헤더 · 프로젝트 시스템 장르에서 변주 데크 id 를 결정한다. */
+function resolvedDeckId(project: Project, text: string, presetAllowed: boolean): DeckId | undefined {
+  const declaredGenre = declaredTurn(text)?.genre;
+  if (isDeckId(declaredGenre)) return declaredGenre;
+  const fromHeader = deckFromHeader(text);
+  if (fromHeader) return fromHeader;
+  const sysGenre = project.system?.genre;
+  if (sysGenre === "horror-chase") return "horror";
+  if (sysGenre === "adventure-jrpg" && presetAllowed) return "adventure";
+  return undefined;
+}
+
 /**
- * 이 게임의 변주(장르 데크에서 씨앗으로 뽑은 장소·사건·분위기·구조) — 첫 게임 하나를 짓는 요청에만. 세계(칩셋)는 모델 선언(declare_turn.world) · 사용자 글이 정한 것이 이기고(«세계는 사용자 글로만», #4955),
- * 아무것도 정해지지 않았을 때 변주의 첫 장소가 세계에 묶여 있으면 그 세계를 고른다(세계 고르기가 모험 낱말에만 열려 있어 회상·추리·감동이 100/100 세계 없음이던 것).
- * v1(v1: true) 은 세계 카드가 없으니 사용자가 «말한» 세계만 장소 축을 거둔다(열쇠 풀로 고른 세계는 v1 지시문에 없다). preset: 장르 프리셋 첫 생성 요청도 게임 하나로 본다(팀장 지시문).
+ * 이 게임의 변주(장르 데크에서 씨앗으로 뽑은 장소·사건·분위기·구조) — 첫 게임 하나를 짓는 요청에만. 세계(칩셋)는 모델 선언(declare_turn.world) · 명시적 세계 id 가 이기고,
+ * 아무것도 정해지지 않았을 때 변주의 첫 장소가 세계에 묶여 있으면 그 세계를 고른다.
+ * v1(v1: true) 은 세계 카드가 없으니 명시적 세계 id 만 장소 축을 거둔다. preset: 장르 프리셋 첫 생성 요청도 게임 하나로 본다(팀장 지시문).
  */
 export function gameVariation(project: Project, projectKey: string | undefined, task: string | undefined, options: { readonly v1?: boolean; readonly preset?: boolean } = {}): { readonly variation?: Variation; readonly world?: WorldSetting } {
   const text = String(task ?? "");
@@ -35,15 +47,22 @@ export function gameVariation(project: Project, projectKey: string | undefined, 
   if (preset && !options.preset) return {};
   if (!(buildsWholeGame(project, text) || (options.preset && preset)) || oneProjectGame(project, text) || blueprintDesignerFromEnv()) return {};
   // 몬스터 수집 게임은 정해진 길(몬스터 마을 빌더)이 있다 — 변주를 얹지 않는다.
-  if (MONSTER_WORDS.test(text)) return {};
+  if (project.system?.genre === "monster-collect" || MONSTER_WORDS.test(text)) return {};
   const words = worldRequestWords(text);
   const have = WORLDS.filter((w) => project.tilesets[w.tilesetId]);
   const lived = Object.values(project.maps).some((m) => isLivedMap(m));
   const declared = options.v1 ? ({ decided: false } as const) : declaredWorldFor(project, task);
   const settled = declared.decided ? declared.world : options.v1 ? have.find((w) => w.named(words)) : pickWorld(project, projectKey, words, text);
+  const deck = resolvedDeckId(project, text, options.preset === true);
   const variation = pickVariation({
-    text: words, key: projectKey, allowedWorlds: declared.decided || settled || lived ? [] : have.map((w) => w.id),
-    worldFixed: !!settled, placeStated: (residual) => hasThemeWord(residual) || have.some((w) => w.named(words)), adventureOk: fitsAnyWorld(text),
+    ...(deck ? { deck } : {}),
+    text: words,
+    key: projectKey,
+    allowedWorlds: declared.decided || settled || lived ? [] : have.map((w) => w.id),
+    worldFixed: !!settled,
+    placeStated: have.some((w) => w.named(words)),
+    confined: declaredTurn(text)?.oneRoom === true,
+    adventureOk: fitsAnyWorld(text),
   });
   const world = !declared.decided && !settled && variation?.world ? have.find((w) => w.id === variation.world) : undefined;
   return { ...(variation ? { variation } : {}), ...(world ? { world } : {}) };

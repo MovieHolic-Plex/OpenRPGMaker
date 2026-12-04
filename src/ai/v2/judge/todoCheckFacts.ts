@@ -77,7 +77,7 @@ export function liveFacts(project: Project): Live {
     for (const v of Object.values(o)) if (v && typeof v === "object") collectItemIds(v);
   };
   // 얻는 길: 아이템 넣기 명령, 상점 품목, 적 드롭.
-  const gives = (c: Cmd) => { if (c.kind === "changeItem" && (c.op === "+=" || c.op === "=") && typeof c.itemId === "string") given.add(c.itemId); else if (/shop/iu.test(c.kind)) collectItemIds(c); };
+  const gives = (c: Cmd) => { if (c.kind === "changeItem" && (c.op === "+=" || c.op === "=") && typeof c.itemId === "string") given.add(c.itemId); else if (c.kind.toLowerCase().includes("shop")) collectItemIds(c); };
   for (const map of Object.values(project.maps)) for (const ev of map.events ?? []) eventCmds(ev).forEach(gives);
   for (const ce of (project.commonEvents ?? []) as unknown as Obj[]) walk(ce.commands, gives);
   for (const [id, n] of Object.entries(((project.session as unknown as Obj | undefined)?.items as Record<string, number> | undefined) ?? {})) if (n > 0) given.add(id);

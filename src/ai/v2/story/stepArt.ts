@@ -3,7 +3,7 @@ import { onDrawnThing } from "../place/fixtures";
 import { isPassable } from "@/project/collision";
 import type { GameMap, Project } from "@/project/types";
 import { isDoorEvent, reachableCells, unreachableEvents } from "../judge/eventReach";
-import { isMysteryBlueprint, isProgressWord, resolveSteps } from "./mysteryCaseRead";
+import { isMysteryBlueprint, isProgressWord, resolveSteps, walkCommands } from "./mysteryCaseRead";
 import { resolveGraphic } from "@/editor/tools/eventCompile";
 import { chestOpenCommands, chestOpenedGraphic } from "@/editor/lootFeedback";
 import type { ArtGap } from "@/project/artGap";
@@ -96,11 +96,30 @@ export function dressPickupSteps(run: BuildRun, mapId: string): string[] {
     const ev = map.events.find((e) => e.id === r.ev.id);
     if (!ev || isDoorEvent(project, ev) || !allTransparent(ev)) continue;
     if (onDrawnThing(project, map, ev)) continue;
-    const text = JSON.stringify(ev.pages ?? []);
-    if (/"kind":"(?:transfer|battleProcessing|showChoices|choices|presentItem|shop)"/u.test(text) || /"speaker"/u.test(text)) continue;
     const pages = ev.pages ?? [];
-    const sets = (p: typeof pages[number]) => (JSON.stringify(p.commands ?? []).match(/"kind":"setSwitch","switchId":"([^"]+)","value":true/gu) ?? []).map((s) => s.replace(/^.*"switchId":"([^"]+)".*$/u, "$1"));
-    const opener = pages.findIndex((p) => sets(p).length > 0 || JSON.stringify(p.commands ?? []).includes('"changeItem"'));
+    const INTERACTIVE_KINDS = new Set(["transfer", "battleProcessing", "showChoices", "choices", "presentItem", "shop"]);
+    let hasInteractiveOrSpeaker = false;
+    for (const p of pages) {
+      walkCommands(p.commands, (cmd) => {
+        if (INTERACTIVE_KINDS.has(String(cmd.kind ?? "")) || (typeof cmd.speaker === "string" && cmd.speaker.length > 0)) {
+          hasInteractiveOrSpeaker = true;
+        }
+      });
+    }
+    if (hasInteractiveOrSpeaker) continue;
+    const sets = (p: typeof pages[number]): string[] => {
+      const ids: string[] = [];
+      walkCommands(p.commands, (cmd) => {
+        if (cmd.kind === "setSwitch" && cmd.value === true && typeof cmd.switchId === "string" && cmd.switchId) ids.push(cmd.switchId);
+      });
+      return ids;
+    };
+    const hasChangeItem = (p: typeof pages[number]): boolean => {
+      let found = false;
+      walkCommands(p.commands, (cmd) => { if (cmd.kind === "changeItem") found = true; });
+      return found;
+    };
+    const opener = pages.findIndex((p) => sets(p).length > 0 || hasChangeItem(p));
     if (opener < 0) continue;
     const opened = new Set(sets(pages[opener]!));
     const closed = resolveGraphic({ query: "보물상자" }, { overrides: project.charsetLabels });

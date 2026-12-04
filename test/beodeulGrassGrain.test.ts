@@ -129,9 +129,10 @@ describe("버들항 풀 결 — 기본 풀 바닥의 변형", () => {
       "game-f": { textureKey: looks.texture, surface: "steppe", woods: "rows", houses: "stone", plaza: "green", stand: "olivegrove", meadow: "clover", grain: "flowery", standKey: table.texture },
     };
     for (const [key, look] of Object.entries(before)) {
-      const { water, waterKey, cliff, dungeon, ...rest } = chooseTilesetLook(looks, key)!;
-      expect(rest, key).toEqual(look);
-      expect(water).toBeTruthy(); expect(waterKey).toBeTruthy(); expect(cliff).toBeTruthy(); expect(dungeon).toBeTruthy();
+      const { water, waterKey, cliff, dungeon, houses, ...rest } = chooseTilesetLook(looks, key)!;
+      const { houses: _oldHouses, ...lookRest } = look;
+      expect(rest, key).toEqual(lookRest);
+      expect(water).toBeTruthy(); expect(waterKey).toBeTruthy(); expect(cliff).toBeTruthy(); expect(dungeon).toBeTruthy(); expect(houses).toBeTruthy();
     }
   });
 

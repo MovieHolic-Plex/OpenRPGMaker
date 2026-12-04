@@ -167,13 +167,33 @@ export function resolveAssistantRoles(available: readonly AvailableRoute[], over
   return result;
 }
 
-/** 사용자 지정 엔드포인트의 계열 — 모델 이름으로 가른다. 모르면 undefined(표에 칸이 없으니 배정하지 않는다). */
+/** Vision 검수에서 high 강도만 그림을 보는 Argon 모델군인지 판별한다(모델 이름 정규식 제거). */
+export const ARGON_VISION_MODELS: ReadonlySet<string> = new Set([
+  "gemini-4-argon",
+  "gemini-4-argon-low",
+  "gemini-4-argon-medium",
+  "gemini-4-argon-high",
+]);
+export function isArgonVisionModel(model: string): boolean {
+  const normalized = model.trim().toLowerCase();
+  return ARGON_VISION_MODELS.has(normalized) || normalized.startsWith("gemini-4-argon");
+}
+
+const CLAUDE_FAMILY_TOKENS = ["claude", "sonnet", "opus", "haiku"] as const;
+const isOpenAiReasoningId = (token: string): boolean =>
+  token.length >= 3 && token[0] === "o" && token[1]! >= "0" && token[1]! <= "9" && token[2] === "-";
+
+/** 사용자 지정 엔드포인트의 계열 — 모델 식별자 토큰으로 가른다. 모르면 undefined(표에 칸이 없으니 배정하지 않는다). */
 export function familyOfModels(models: readonly string[]): ModelFamily | undefined {
-  const text = models.join(" ").toLowerCase();
-  if (/deepseek/u.test(text)) return "deepseek";
-  if (/gemini/u.test(text)) return "gemini";
-  if (/claude|sonnet|opus|haiku/u.test(text)) return "claude";
-  if (/\bgpt|o\d-|codex/u.test(text)) return "gpt";
+  const lower = models.map((m) => m.trim().toLowerCase());
+  const joined = lower.join(" ");
+  if (joined.includes("deepseek")) return "deepseek";
+  if (joined.includes("gemini")) return "gemini";
+  if (CLAUDE_FAMILY_TOKENS.some((tok) => joined.includes(tok))) return "claude";
+  for (const model of lower) {
+    const bare = model.includes("/") ? model.slice(model.lastIndexOf("/") + 1) : model;
+    if (bare.startsWith("gpt") || bare.includes("codex") || isOpenAiReasoningId(bare)) return "gpt";
+  }
   return undefined;
 }
 

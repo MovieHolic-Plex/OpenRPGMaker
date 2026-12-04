@@ -144,23 +144,29 @@ async function cards(selector = CARD_SELECTOR) {
   })), selector).catch(() => []);
 }
 async function waitSettle(mark, startedAt, graceMs = 20000) {
-  // A turn is over when the stream closed after the mark and the bridge is idle, or a card waits for an answer.
+  // A turn is over when every agent stream (including delegated Lead workers) closed and the bridge is idle, or a card waits for an answer.
   for (;;) {
     if (Date.now() - startedAt > turnTimeoutMs || pastDeadline()) return 'timeout';
-    const value = await page.evaluate(m => ({ events: (window.__capEvents ?? []).slice(m), busy: Boolean(window.__oprnAiBridge?.status().turnBusy) }), mark).catch(() => null);
+    const value = await page.evaluate(m => ({
+      events: (window.__capEvents ?? []).slice(m),
+      busy: Boolean(window.__oprnAiBridge?.status().turnBusy),
+      activeWorkers: [...document.querySelectorAll('[data-testid="ai-lead-worker-card"]')].filter(n => n.dataset.state === 'queued' || n.dataset.state === 'running').length,
+    }), mark).catch(() => null);
     if (value) {
-      const closed = value.events.some(e => ['stream_closed', 'error', 'stream_error'].includes(e.type));
-      if (!value.busy && (closed || Date.now() - startedAt > graceMs)) return 'settled';
-      // 답한 카드(단추가 모두 꺼진 카드)는 남아 있어도 기다리는 질문이 아니다 — 그 답의 후속 턴이 도는 중일 수 있다.
-      const open = async () => (await cards()).filter(card => card.buttons.length > 0).length;
-      if (await open() && value.busy) {
-        // A pending question card holds the turn. Give the operator the decision.
-        await sleep(5000);
-        if (await open() && await busy()) return 'awaiting-answer';
-      }
       const streams = streamCounts(value.events);
       livePeak = Math.max(livePeak, streams.live);
-      writeState({ phase: 'turn', elapsedMs: Date.now() - startedAt, events: value.events.length,
+      const closed = value.events.some(e => ['stream_closed', 'error', 'stream_error'].includes(e.type));
+      const working = value.busy || value.activeWorkers > 0 || streams.live > 0;
+      if (!working && (closed || Date.now() - startedAt > graceMs)) return 'settled';
+      // 답한 카드(단추가 모두 꺼진 카드)는 남아 있어도 기다리는 질문이 아니다 — 그 답의 후속 턴이 도는 중일 수 있다.
+      const open = async () => (await cards()).filter(card => card.buttons.length > 0).length;
+      if (await open() && working) {
+        // A pending question card holds the turn. Give the operator the decision.
+        await sleep(5000);
+        const stillWorking = await page.evaluate(() => Boolean(window.__oprnAiBridge?.status().turnBusy) || [...document.querySelectorAll('[data-testid="ai-lead-worker-card"]')].some(n => n.dataset.state === 'queued' || n.dataset.state === 'running')).catch(() => true);
+        if (await open() && stillWorking) return 'awaiting-answer';
+      }
+      writeState({ phase: 'turn', elapsedMs: Date.now() - startedAt, events: value.events.length, activeWorkers: value.activeWorkers,
         lastTool: value.events.filter(e => e.type === 'tool_start').at(-1)?.name ?? null, streams, hostSockets: sampleSockets() });
     }
     await sleep(3000);

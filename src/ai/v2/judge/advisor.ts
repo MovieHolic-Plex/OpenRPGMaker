@@ -358,8 +358,14 @@ function advisorPrompt(input: AdvisorInput): string {
 }
 
 /** 삭제 메모가 자리표시 시작 맵(map_blank_start) 정리인지 구조화 필드·고정 ID 로만 판별한다. */
-const isPlaceholderRemoval = (r: Obj, what: string): boolean =>
-  r.isPlaceholderCleanup === true || r.mapId === "map_blank_start" || /map_blank_start/u.test(what);
+const isPlaceholderRemoval = (r: Obj, what: string): boolean => {
+  if (r.isPlaceholderCleanup === true || r.mapId === "map_blank_start") return true;
+  const trimmed = what.trim();
+  const mentionsBlank = trimmed.includes("map_blank_start") || trimmed.includes("빈 맵");
+  if (!mentionsBlank) return false;
+  const insideContent = trimmed.includes("있던") || trimmed.includes("안의") || trimmed.includes("내 ") || trimmed.includes("이벤트") || trimmed.includes("NPC");
+  return !insideContent;
+};
 
 /**
  * 응답을 메모로 바꾼다. 등급은 모델이 아니라 여기서 정한다 — 모델에게 「막음/우려」를 고르게 하면(2026-10-25 재생 1판) 시키지 않은 삭제와

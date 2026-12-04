@@ -4,6 +4,7 @@
 // 한 판 = 찍기(맵마다 1배 전체 · 타이틀 그림 · 오프닝 그림/애니메틱 틀) → 검수자(역할표의 «눈» 또는 «검토자», 주 모델과 다른 계열을 먼저)
 // → 결함 목록(어디·무엇·왜) → 조수가 고침 → 다음 판. 결함 판정은 모델이 하되, 판 수·끝내기·보고 문구는 코드가 정한다.
 // 이 파일은 순수하다(찍기·호출은 넘겨받는다). 실행기 연결은 scripts/lib/assistantV2Runtime.ts.
+import { ARGON_VISION_MODELS } from "../../assistantRoles";
 import { ASSISTANT_CHATGPT_EFFORT, ASSISTANT_CHATGPT_MODEL } from "../../chatgptDefault";
 import { ASSISTANT_CLAUDE_EFFORT, ASSISTANT_CLAUDE_MODEL } from "../../claudeDefault";
 import { BLUEPRINT_OPENING_SHOT_PREFIX } from "@/editor/tools/blueprintOpening";
@@ -470,8 +471,7 @@ export interface VqaReviewerPick { readonly provider: string; readonly model: st
  * gemini-4-argon-high), 이름에 강도가 박힌 사용자 지정 엔드포인트(openai-compat:*)는 모델 ID 자체를 -high 로.
  */
 function vqaVisionModel(pick: { readonly provider: string; readonly model: string; readonly effort?: "medium" | "high" }): { provider: string; model: string; effort?: "medium" | "high" } {
-  const argon = /^gemini-4-argon(?:-(?:low|medium|high))?$/u.exec(pick.model);
-  if (!argon) return { provider: pick.provider, model: pick.model, ...(pick.effort ? { effort: pick.effort } : {}) };
+  if (!ARGON_VISION_MODELS.has(pick.model)) return { provider: pick.provider, model: pick.model, ...(pick.effort ? { effort: pick.effort } : {}) };
   if (pick.provider.startsWith("openai-compat:")) return { provider: pick.provider, model: "gemini-4-argon-high" };
   return { provider: pick.provider, model: "gemini-4-argon", effort: "high" };
 }
@@ -508,7 +508,7 @@ interface VqaReviewerInput {
 export function vqaReviewerCandidates(input: VqaReviewerInput): VqaReviewerPick[] {
   const mainFamily = input.familyOf(input.main.provider);
   const differs = (provider: string) => { const f = input.familyOf(provider); return Boolean(f && f !== mainFamily); };
-  const seesImages = (provider: string) => !/deepseek/iu.test(provider) && input.familyOf(provider) !== "deepseek";
+  const seesImages = (provider: string) => input.familyOf(provider) !== "deepseek" && !provider.toLowerCase().includes("deepseek");
   const usable = (provider: string) =>
     input.keyed.has(provider) || provider === "local-cli:codex" || (provider.startsWith("local-cli:") && !differs(provider));
   const out: VqaReviewerPick[] = [];

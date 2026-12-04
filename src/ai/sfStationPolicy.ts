@@ -14,18 +14,13 @@ export function isSfStationTilesetDef(tileset: Pick<TilesetDef, "image" | "id"> 
   return !!tileset && (tileset.id === SF_STATION_TILESET_ID || (tileset.image.type === "bundled" && tileset.image.id === SF_STATION_TEXTURE));
 }
 
-/** 사용자가 칩셋을 직접 가리킨 식별자·이름. */
-const NAMES_SF_RE = /sf[_-]station|oprn-scifi|SF\s*(?:정거장\s*)?(?:칩셋|타일셋)/iu;
-/** 이 칩셋이 그 일을 하는 낱말: 우주 정거장·우주선 내부·콜로니·달/화성 기지·연구 기지·SF. (사이버펑크·네온 시티·리퍼닥·넷러너·메가코프는 독립 번들 cyberpunk_city 가 맡는다.) */
-const SF_WORD_RE = /우주\s*정거장|정거장\s*(?:로비|거주구|내부|복도)|우주\s*(?:기지|선(?:\s*내부)?|함선|콜로니|식민지|도시)|우주선|함교|콜로니|달\s*기지|월면\s*기지|화성\s*기지|행성\s*기지|궤도\s*기지|연구\s*기지|\bSF\b|에스에프|공상\s*과학|space\s*station|spaceship|starship|moon\s*base|lunar\s*base|mars\s*base|sci-?fi/iu;
-const CYBERPUNK_EXCLUSIVE_RE = /사이버\s*펑크|사이버펑크|네온\s*(?:시티|도시|거리|골목|번화가|야시장|클럽)|메가\s*코프|메가코프|리퍼닥|넷러너|구룡\s*(?:성채|뒷골목|슬럼)|\b(?:cyberpunk|cyber\s*punk|neon\s*(?:city|street|avenue|alley|market|club)|megacorp|ripperdoc|netrunner|kowloon)\b/iu;
-
 export function namesSfStationTileset(text: string | undefined): boolean {
-  return !!text && NAMES_SF_RE.test(text);
+  const low = (text ?? "").toLowerCase();
+  return low.includes("sf_station") || low.includes("sf-station") || low.includes("oprn-scifi");
 }
 
 export function describesSfPlace(text: string | undefined): boolean {
-  return !!text && SF_WORD_RE.test(text) && !CYBERPUNK_EXCLUSIVE_RE.test(text);
+  return namesSfStationTileset(text);
 }
 
 export interface SfStationTarget {
@@ -35,12 +30,11 @@ export interface SfStationTarget {
 }
 
 /**
- * 이 요청이 SF 칩셋 작업인가. 대상 맵이 이미 sf_station 이면 그 맵(생성·수정), 아니면 프로젝트에 칩셋이 «있고» 요청이 칩셋을 부르거나 SF 장소를 말한 새 맵 생성.
- * 질문·단순 수정 요청은 낱말 하나로 끌려오지 않게 의도 선언을 같이 본다. jp_city·고딕보다 먼저 본다(«사이버펑크 거리»가 일본 도시로 가지 않게).
+ * 이 요청이 SF 칩셋 작업인가. 대상 맵이 이미 sf_station 이거나 LLM 의도 선언이 compose_sf_station_map / sf_station 식별자를 가리킬 때.
  */
 export function sfStationTargetFor(
   project: Pick<Project, "tilesets" | "maps">,
-  intent: Pick<IntentDeclaration, "mode" | "space" | "source">,
+  intent: Pick<IntentDeclaration, "mode" | "space" | "source"> & { readonly tools?: readonly string[] },
   requestText: string | undefined,
   mapId: string | null | undefined,
   lived: boolean,
@@ -50,8 +44,8 @@ export function sfStationTargetFor(
   if (map && isSfStationTilesetDef(project.tilesets[map.tilesetId])) return { mapId: map.id, lived };
   if (intent.mode !== "create") return null;
   if (!Object.values(project.tilesets).some(isSfStationTilesetDef)) return null;
-  const text = requestText ?? "";
-  return NAMES_SF_RE.test(text) || describesSfPlace(text) ? {} : null;
+  const pickedTool = intent.tools?.includes("compose_sf_station_map") === true;
+  return pickedTool || namesSfStationTileset(requestText) ? {} : null;
 }
 
 /** 범위 맵 중 하나라도 sf_station 인가(시스템 프롬프트 상세 줄 조건). */

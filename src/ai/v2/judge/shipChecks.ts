@@ -22,7 +22,7 @@ import { endsAtMvp } from "./blueprintScale";
 import { assemblyTimeMismatches } from "@/project/blueprintAssembly";
 import { battleSites, healingSources } from "./combatChecks";
 import { buildsWholeGame } from "../request/readers";
-import { Obj, ShipBlocker, allCommands, textOf } from "./shipCheckReads";
+import { Obj, ShipBlocker, allCommands, textOf, walk } from "./shipCheckReads";
 import { openingWithoutPlace, endingsOnDefaultTitleArt, defaultPlaceLeaks, titleMismatch, openingMissing, bundledPictureLeft } from "./shipArtChecks";
 import { chaserWithoutHiding, requestedFeatureGaps } from "./requestedFeatures";
 import { NO_ASKS, type TodoAsk } from "../todo/types";
@@ -32,14 +32,19 @@ import { NO_ASKS, type TodoAsk } from "../todo/types";
  * 2026-10-29 감독 지시(vm3 flash 추리 BLOCKER 「출구에서 막혔는데 안내 문구가 전혀 없다」): 조건부 출구는 막힐 때 이유 한 줄이 필수다.
  */
 export function silentLockedExits(project: Project): { mapId: string; eventId: string; x: number; y: number }[] {
+  const hasCmdKind = (commands: unknown, kind: string): boolean => {
+    let found = false;
+    walk(commands, (c) => { if (c.kind === kind) found = true; });
+    return found;
+  };
   const out: { mapId: string; eventId: string; x: number; y: number }[] = [];
   for (const map of Object.values(project.maps)) for (const ev of map.events ?? []) {
     const pages = (ev.pages ?? []) as unknown as Obj[];
-    const moving = pages.filter((p) => JSON.stringify(p.commands ?? []).includes('"kind":"transfer"'));
+    const moving = pages.filter((p) => hasCmdKind(p.commands, "transfer"));
     if (!moving.length || moving.some((p) => !(p.conditions as unknown[] | undefined)?.length)) continue;
     // 저절로 도는 페이지(엔진 무대 오프닝 컷신 등)는 걸어 들어가는 출구가 아니다 — 여기에 «막힘 한 줄» 을 붙이면 조건 없는 자동 페이지가 되어, 그 맵에 들어올 때마다 «갈 수 없다» 가 저절로 뜬다.
-    if (moving.every((p) => /^(auto|parallel)$/u.test(String((p.trigger as Obj | undefined)?.kind ?? "")))) continue;
-    const told = pages.some((p) => !(p.conditions as unknown[] | undefined)?.length && JSON.stringify(p.commands ?? []).includes('"kind":"text"'));
+    if (moving.every((p) => { const k = String((p.trigger as Obj | undefined)?.kind ?? ""); return k === "auto" || k === "parallel"; })) continue;
+    const told = pages.some((p) => !(p.conditions as unknown[] | undefined)?.length && hasCmdKind(p.commands, "text"));
     if (!told) out.push({ mapId: map.id, eventId: ev.id, x: ev.x, y: ev.y });
   }
   return out;
@@ -343,5 +348,5 @@ export function shipBlockers(project: Project, task: string, asked: ReadonlySet<
   }] : [];
   const all: ShipBlocker[] = [...reloadBlock, ...blueprint, ...noHealing, ...hidden, ...unlit, ...invisible, ...offArt, ...repeats, ...tints, ...objectives, ...romance, ...editorDefaultsLeft(project), ...bundledPictureLeft(project), ...openingMissing(project), ...endingClosureProblems(project), ...endingConditionsUnset(project), ...openingWithoutPlace(project), ...endingsOnDefaultTitleArt(project), ...defaultPlaceLeaks(project, task), ...titleMismatch(project), ...assemblyTimeMismatches(project).map((m): ShipBlocker => ({ id: "assembly-time-mismatch", message: m.message, evidence: m.evidence })), ...requestedFeatureGaps(project, asked), ...chaserWithoutHiding(project), ...selfLoops, ...silentExits, ...bossTalk, ...strays, ...sparkles, ...unreachable, ...spoilers];
   // 첫 판 MVP 는 엔딩·결말을 만들지 않는다(2026-11-23 오너) — 엔딩 그림·맺음 글·엔딩 호출을 묻는 항목은 일감이 아니다.
-  return endsAtMvp(project) ? all.filter((b) => !/ending/u.test(b.id)) : all;
+  return endsAtMvp(project) ? all.filter((b) => !b.id.includes("ending")) : all;
 }

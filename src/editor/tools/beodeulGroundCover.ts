@@ -43,6 +43,8 @@ export interface BeodeulGroundCoverOptions {
   readonly grain?: boolean;
   /** 이벤트가 선 칸에도 깐다 — 던전은 적·상자를 놓은 뒤에 덧그림을 깔아서, 비우면 적이 걸어 나간 자리에 풀빛 구멍이 남는다. 기본은 비운다(마을·도로). */
   readonly underEvents?: boolean;
+  /** true 면 길·광장 바로 곁 풀밭/흙 바닥에 겉모습과 어울리는 유기적 1~2칸 길섶 덧그림을 더 촘촘히 깔아 사각형 직선 경계를 부드럽게 푼다(villageCanvas). */
+  readonly softRoadVerge?: boolean;
 }
 
 export interface BeodeulGroundCoverReport { floorCells: number; patchCells: number; textures: string[]; /** 풀 결(look.grain — beodeulGrassGrain.ts)로 깐 칸 수. */ grainCells?: number }
@@ -261,6 +263,22 @@ export function layBeodeulGroundCover(project: Project, map: GameMap, look: Tile
     for (let c = 0; c < n; c += 1) if (floorR[c] || forest[c]) { const x = c % W, y = (c - x) / W; for (let dy = -1; dy <= 1; dy += 1) for (let dx = -1; dx <= 1; dx += 1) if (inMap(x + dx, y + dy)) nearFloor[(y + dy) * W + x + dx] = 1; }
     const ok = (c: number): boolean => base[c] === 1 && L2[c]! < 0 && !nearFloor[c];
     const pick = new Int8Array(n).fill(-1);
+    const near = (c: number, test: (p: number) => boolean, d: number): boolean => {
+      const x = c % W, y = (c - x) / W;
+      for (let dy = -d; dy <= d; dy += 1) for (let dx = -d; dx <= d; dx += 1) if (inMap(x + dx, y + dy) && test((y + dy) * W + x + dx)) return true;
+      return false;
+    };
+    // softRoadVerge 모드에서는 길섶(roadKind)을 최우선으로 등록하고, ground-clover/ground-terra 등 ground-dry 금지 바닥에서도 어울리는 흙·이끼 길섶으로 폴백한다.
+    const resolveRoadVergeKind = (): number => {
+      const primary = kindIndex(table.verge.road);
+      if (primary >= 0 || !options.softRoadVerge) return primary;
+      for (const fallback of ["ground-earth", "floor-moss", "meadow-tall", "ground-dry"] as const) {
+        const idx = kindIndex(fallback);
+        if (idx >= 0) return idx;
+      }
+      return -1;
+    };
+    const roadKindEarly = options.softRoadVerge ? resolveRoadVergeKind() : -1;
     // 1) 얼룩: 재질마다 다른 잡음 — 9칸 물결 위에 4칸 잔물결. 덩이는 드물고 크게(여섯 칸 물결·문턱 0.6 일 때는 맵마다 비슷한 크기의 얼룩이 잡음처럼 흩어졌다)
     const patchKinds = meadow.patches.map((id) => kindIndex(id)).filter((i) => i >= 0);
     for (let c = 0; c < n; c += 1) {
@@ -272,14 +290,20 @@ export function layBeodeulGroundCover(project: Project, map: GameMap, look: Tile
       }
     }
     // 2) 길가·물가 띠 · 닳은 땅(얼룩을 덮어쓴다)
-    const near = (c: number, test: (p: number) => boolean, d: number): boolean => {
-      const x = c % W, y = (c - x) / W;
-      for (let dy = -d; dy <= d; dy += 1) for (let dx = -d; dx <= d; dx += 1) if (inMap(x + dx, y + dy) && test((y + dy) * W + x + dx)) return true;
-      return false;
-    };
-    const waterKind = kindIndex(table.verge.water), roadKind = kindIndex(table.verge.road), wornKind = kindIndex(table.worn);
+    const waterKind = kindIndex(table.verge.water), roadKind = options.softRoadVerge ? roadKindEarly : kindIndex(table.verge.road), wornKind = kindIndex(table.worn);
     if (options.water && waterKind >= 0) for (let c = 0; c < n; c += 1) if (ok(c) && near(c, options.water, noise(c % W, Math.floor(c / W), 4, seed + 401) > 0.45 ? 2 : 1)) pick[c] = waterKind;
-    if (options.road && roadKind >= 0) for (let c = 0; c < n; c += 1) if (ok(c) && noise(c % W, Math.floor(c / W), 5, seed + 503) > 0.56 && near(c, options.road, 2)) pick[c] = roadKind;
+    if (options.road && roadKind >= 0) {
+      if (options.softRoadVerge) {
+        for (let c = 0; c < n; c += 1) {
+          if (!ok(c) || !near(c, options.road, 2)) continue;
+          const x = c % W, y = (c - x) / W;
+          const w = noise(x, y, 4, seed + 503);
+          if ((near(c, options.road, 1) && w > 0.28) || w > 0.44) pick[c] = roadKind;
+        }
+      } else {
+        for (let c = 0; c < n; c += 1) if (ok(c) && noise(c % W, Math.floor(c / W), 5, seed + 503) > 0.56 && near(c, options.road, 2)) pick[c] = roadKind;
+      }
+    }
     if (wornKind >= 0) for (const s of options.worn ?? []) {
       if (s < 0 || s >= n) continue;
       const x = s % W, y = (s - x) / W;

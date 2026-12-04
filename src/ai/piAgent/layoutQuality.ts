@@ -23,7 +23,11 @@ export const LAYOUT_QUALITY_LIMITS = { empty: 30, square: 5, mirror: 2.2 } as co
  */
 export const OPEN_LAND_LAYOUT_LIMITS = { empty: 45, square: 9, mirror: 2.2 } as const;
 /** 트인 땅 재질 — 칸 이름표·설명(tileMeta.label/description). 길 태그(road) 칸은 세지 않는다(풀밭 마을의 모랫길). */
-const OPEN_GROUND = /모래|사막|sand|desert|눈 ?바닥|고원 ?눈|눈밭|설원|snow/i;
+const OPEN_GROUND_TOKENS = ["모래", "사막", "sand", "desert", "눈바닥", "눈 바닥", "고원눈", "고원 눈", "눈밭", "설원", "snow"] as const;
+const isOpenGroundText = (text: string): boolean => {
+  const low = text.toLowerCase();
+  return OPEN_GROUND_TOKENS.some((tok) => low.includes(tok));
+};
 const OPEN_LAND_SHARE = 0.5;
 
 /** 수리 대상으로 볼 최소 규모 — 몇 칸 고친 편집이나 작은 맵에는 묻지 않는다. */
@@ -61,7 +65,7 @@ function openGroundTile(tileset: TilesetDef, tile: number, cache: Map<number, bo
   let hit = cache.get(tile);
   if (hit === undefined) {
     const meta = tileset.tileMeta?.[tile];
-    hit = !!meta && !(meta.tags ?? []).includes("road") && OPEN_GROUND.test(`${meta.label ?? ""} ${meta.description ?? ""}`);
+    hit = !!meta && !(meta.tags ?? []).includes("road") && isOpenGroundText(`${meta.label ?? ""} ${meta.description ?? ""}`);
     cache.set(tile, hit);
   }
   return hit;

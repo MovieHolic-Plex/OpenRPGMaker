@@ -9,22 +9,13 @@ export function isFarmValleyTilesetDef(tileset: Pick<TilesetDef, "image"> | unde
   return tileset?.image.type === "bundled" && tileset.image.id === FARM_VALLEY_TEXTURE;
 }
 
-const NAMES_FARM_VALLEY_RE = /farm[_-]?valley|oprn-farm|농장\s*·?\s*목장\s*(?:칩셋|타일셋)/iu;
-const FARM_VALLEY_RE = new RegExp([
-  "목장\\s*이야기", "스타듀", "귀농", "힐링\\s*(?:농장|목장|시골|슬로라이프)", "슬로\\s*라이프",
-  "(?:농장|목장)\\s*(?:경영|타이쿤|시뮬레이션|라이프|마을|게임)",
-  "과수원\\s*(?:마을|농장)", "와이너리", "낙농", "치즈\\s*공방", "직판장", "양봉장",
-  "\\b(?:farm\\s+valley|stardew|farming\\s+life|ranch\\s+sim|homestead\\s+farm|orchard\\s+winery)\\b",
-].join("|"), "iu");
-
-const OTHER_RE = /좀비|오컬트|헌터|게이트|사이버펑크|네온|우주\s*정거장|무림|무협|마법\s*학교|호그와트|\b(?:zombie|cyberpunk|hunter\s+gate|murim|wuxia)\b/iu;
-
 export function namesFarmValleyTileset(text: string | undefined): boolean {
-  return !!text && NAMES_FARM_VALLEY_RE.test(text);
+  const low = (text ?? "").toLowerCase();
+  return low.includes("farm_valley") || low.includes("farm-valley") || low.includes("oprn-farm");
 }
 
 export function describesFarmValley(text: string | undefined): boolean {
-  return !!text && FARM_VALLEY_RE.test(text) && !OTHER_RE.test(text);
+  return namesFarmValleyTileset(text);
 }
 
 export function hasFarmValleyTileset(project: Pick<Project, "tilesets">): boolean {
@@ -32,10 +23,13 @@ export function hasFarmValleyTileset(project: Pick<Project, "tilesets">): boolea
   return !!def && isFarmValleyTilesetDef(def);
 }
 
+const FARM_VALLEY_STYLES: ReadonlySet<string> = new Set<FarmValleyStyle>([
+  "homestead_farm", "orchard_winery_market", "cozy_farmhouse_interior",
+]);
+
 export function farmValleyStyleFor(text: string | undefined): FarmValleyStyle {
-  const s = text ?? "";
-  if (/실내|집\s*안|주방|침실|내부/u.test(s)) return "cozy_farmhouse_interior";
-  if (/과수원|포도원|양조장|와이너리|직판장|장터|풍차/u.test(s)) return "orchard_winery_market";
+  const low = (text ?? "").trim().toLowerCase();
+  if (FARM_VALLEY_STYLES.has(low)) return low as FarmValleyStyle;
   return "homestead_farm";
 }
 

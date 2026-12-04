@@ -11,6 +11,7 @@
 // 실행기(scripts/lib/piAgentRuntime.ts)는 env.declareTool 로 실은 도구를 다음 모델 호출부터 선언하고, 이름만 부른 호출은 options.v2.lazyTool 로 이 사본을 찾는다.
 import type { PiToolShape } from "@/ai/piAgent/toolAdapter";
 import { getTool } from "@/editor/tools/toolRegistry";
+import { TILESET_REFERENCE_READ_TOOLS, TILESET_REFERENCE_TILE_CHOOSERS } from "@/editor/tools/tilesetReferenceTools";
 import { DB_UPSERT_TOOLS } from "@/editor/tools/dbUpsertEnvelope";
 import { stripDeep } from "@/ai/piAgent/cliContextBudget";
 import type { Project } from "@/project/types";
@@ -53,7 +54,7 @@ export const V2_UP_FRONT: ReadonlySet<string> = new Set([
  * 필요하면 load_tools 로 싣는다(구성기 세계의 장소 짓기 동사가 이미 그렇게 간다). 재는 법: openwiki/assistant-v2.md 「게임 하나 요청의 처음 목록」.
  */
 const WHOLE_GAME_LATER: ReadonlySet<string> = new Set([
-  "edit_place", "make_place", "set_project_settings", "upsert_event", "set_opening", "upsert_actor",
+  "edit_place", "set_project_settings", "upsert_event", "set_opening", "upsert_actor",
   "add_scene", "place_object", "dungeon_parts", "set_start_position", "place_chest", "furnish_outdoor_area",
   "create_opening_animatic_shot", "place_opening_background", "place_opening_charset_actor",
 ]);
@@ -314,6 +315,12 @@ export function exposeV2Tools(env: PiAssistantV2Env, allTools: readonly PiToolSh
   const hideForOpeningPolicy = (name: string): boolean => !openingPolicy.canGenerateImages && !intent.wholeGame && name === "generate_art";
   const lean = leanPromptFor(env.ctx.project, task);
   const fastRegion = fastApplyTurn(task, env.ctx.project);
+  // 구성기 세계(composedWorld)에서도 야외 캔버스 직접 설계(Track C: make_place + spec.villageCanvas)를 바로 쓸 수 있게 make_place 는 처음부터 싣는다.
+  const isPlaceLazy = (name: string): boolean => {
+    if (!PLACE_BUILD_VERBS.has(name)) return false;
+    if (lean || fastRegion) return true;
+    return composedWorld && name !== "make_place";
+  };
   const placeLazy = lean || composedWorld || fastRegion;
   // 선택 영역 직행 턴: 권장 도구(구조화된 «(권장 도구: …)» 표지)·고정 영역 묶음을 처음부터 싣고 — 요청 낱말로 도구를 고르지 않는다(나머지는 load_tools) — 전체 맵 재작성 동사(make_place·write_blueprint)는 뒤로 뺀다.
   const regionNames = fastRegion
@@ -339,7 +346,7 @@ export function exposeV2Tools(env: PiAssistantV2Env, allTools: readonly PiToolSh
   const offeredSet = new Set([
     ...intent.tools.extra,
     ...(openingPolicy.allowGeneratedOpeningCg && intent.topics.includes("opening") ? ["generate_art"] : []),
-    ...(placeLazy ? PLACE_BUILD_VERBS : []),
+    ...(placeLazy ? [...PLACE_BUILD_VERBS].filter(isPlaceLazy) : []),
     ...(intent.wholeGame ? tools.filter((t) => !getTool(t.name) && later(t.name)).map((t) => t.name) : []),
   ].filter((name) => !hideForOpeningPolicy(name)));
   // 처음부터 = 이 요청 묶음에 들었고(offered) 기록에서 쓴 것(V2_UP_FRONT). 묶음 밖 도구(v2ToolPool 로만 들어온 것)는 늘 필요할 때.
@@ -351,7 +358,7 @@ export function exposeV2Tools(env: PiAssistantV2Env, allTools: readonly PiToolSh
   const pinned = (name: string) => intent.wholeGame && (WHOLE_GAME_ALWAYS.has(name) || structureTools.has(name) || (repairTurn ? WHOLE_GAME_REPAIR.has(name) : WHOLE_GAME_FIRST_BUILD.has(name)));
   const unwanted = (name: string) => DECLARED_VERBS.has(name) && !declaredVerbWanted(name, intent, env.ctx.project, env.request.projectKey ? String(env.request.projectKey) : undefined, task, lean, openingPolicy.allowGeneratedOpeningCg);
   // declare_turn 은 늘 처음부터 — 첫 호출이다.
-  const isLazy = (t: PiToolShape) => t.name === "declare_turn" ? false : hideForOpeningPolicy(t.name) || unwanted(t.name) || !!options.later?.has(t.name) ? true : small ? !small.has(t.name) : pinned(t.name) ? false : later(t.name) || (placeLazy && PLACE_BUILD_VERBS.has(t.name))
+  const isLazy = (t: PiToolShape) => t.name === "declare_turn" ? false : hideForOpeningPolicy(t.name) || unwanted(t.name) || !!options.later?.has(t.name) ? true : small ? !small.has(t.name) : pinned(t.name) ? false : later(t.name) || isPlaceLazy(t.name)
     // v1 도구는 V2_UP_FRONT 또는 명시 선언 킷 ∩ 이 요청 묶음만 처음부터 싣는다 — 나머지는 load_tools·이름 호출·선언 뒤 싣기(turn/declare.ts)로 온다.
     || (!!getTool(t.name) && ((!V2_UP_FRONT.has(t.name) && !explicitKitSet.has(t.name)) || !offeredSet.has(t.name)));
   const seen: ShapeIndex = new Map();
@@ -386,6 +393,17 @@ export function exposeV2Tools(env: PiAssistantV2Env, allTools: readonly PiToolSh
         loaded.add(name);
         env.declareTool?.(tool);
         got.push(tool);
+      }
+      // 타일 직접 선택 도구를 실을 때 참고문서 읽기 도구도 함께 실어 선행 읽기 차단에 갇히지 않게 한다.
+      if (got.some((t) => TILESET_REFERENCE_TILE_CHOOSERS.has(t.name))) {
+        for (const refName of TILESET_REFERENCE_READ_TOOLS) {
+          if (upFront.some((t) => t.name === refName) || (loaded.has(refName) && env.lazyToolsVia !== "call_tool")) continue;
+          const refTool = lazy.get(refName);
+          if (!refTool) continue;
+          loaded.add(refName);
+          env.declareTool?.(refTool);
+          got.push(refTool);
+        }
       }
       const viaCall = env.lazyToolsVia === "call_tool";
       const lines = [

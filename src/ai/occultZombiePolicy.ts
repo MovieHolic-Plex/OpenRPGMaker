@@ -9,22 +9,13 @@ export function isOccultZombieTilesetDef(tileset: Pick<TilesetDef, "image"> | un
   return tileset?.image.type === "bundled" && tileset.image.id === OCCULT_ZOMBIE_TEXTURE;
 }
 
-const NAMES_OCCULT_ZOMBIE_RE = /occult[_-]?zombie|oprn-occult|오컬트\s*·?\s*좀비\s*(?:칩셋|타일셋)/iu;
-const OCCULT_ZOMBIE_RE = new RegExp([
-  "K-?오컬트", "한국\\s*(?:오컬트|괴담|좀비|공포)", "퇴마", "무당\\s*(?:신당|굿판|점집|마을)", "천지신당", "당산나무\\s*굿",
-  "장승", "부적\\s*봉인", "좀비\\s*(?:사태|아포칼립스|격리|생존|학교|병원|도시)", "감염\\s*격리구역", "폐병원",
-  "지하철\\s*대피소",
-  "\\b(?:k-occult|korean\\s+occult|zombie\\s+quarantine|zombie\\s+outbreak|shaman\\s+exorcism|abandoned\\s+hospital)\\b",
-].join("|"), "iu");
-
-const OTHER_RE = /드라큘라|뱀파이어|악마성|호그와트|마법\s*학교|무림|무협|\b(?:dracula|castlevania|hogwarts|wuxia)\b/iu;
-
 export function namesOccultZombieTileset(text: string | undefined): boolean {
-  return !!text && NAMES_OCCULT_ZOMBIE_RE.test(text);
+  const low = (text ?? "").toLowerCase();
+  return low.includes("occult_zombie") || low.includes("occult-zombie") || low.includes("oprn-occult");
 }
 
 export function describesOccultZombie(text: string | undefined): boolean {
-  return !!text && OCCULT_ZOMBIE_RE.test(text) && !OTHER_RE.test(text);
+  return namesOccultZombieTileset(text);
 }
 
 export function hasOccultZombieTileset(project: Pick<Project, "tilesets">): boolean {
@@ -32,10 +23,13 @@ export function hasOccultZombieTileset(project: Pick<Project, "tilesets">): bool
   return !!def && isOccultZombieTilesetDef(def);
 }
 
+const OCCULT_ZOMBIE_STYLES: ReadonlySet<string> = new Set<OccultZombieStyle>([
+  "quarantine_district", "shaman_cursed_village", "hospital_shrine_interior",
+]);
+
 export function occultZombieStyleFor(text: string | undefined): OccultZombieStyle {
-  const s = text ?? "";
-  if (/수술실|영안실|병원\s*안|실내|대피소\s*안/u.test(s)) return "hospital_shrine_interior";
-  if (/무당|신당|당산|굿판|장승|폐사당|산속/u.test(s)) return "shaman_cursed_village";
+  const low = (text ?? "").trim().toLowerCase();
+  if (OCCULT_ZOMBIE_STYLES.has(low)) return low as OccultZombieStyle;
   return "quarantine_district";
 }
 

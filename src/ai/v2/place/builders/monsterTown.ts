@@ -17,7 +17,13 @@ export const MONSTER_TOWN_CARD =
 
 const THEMES = ["desert", "snow", "coast", "volcano"] as const;
 /** 생성기의 기본 주민(안내원·주민·떠도는 주민) — 요청한 마을 사람만 서게 뺀다. 표지판·오프닝·문은 그대로. */
-const DEFAULT_RESIDENT = /_(guide|local|ambient_resident_\d+)$/u;
+function isDefaultResidentId(id: string): boolean {
+  if (id.endsWith("_guide") || id.endsWith("_local")) return true;
+  const idx = id.lastIndexOf("_ambient_resident_");
+  if (idx < 0) return false;
+  const tail = id.slice(idx + "_ambient_resident_".length);
+  return tail.length > 0 && [...tail].every((c) => c >= "0" && c <= "9");
+}
 
 /** 문 이벤트가 가는 맵 — 조건 분기·선택지 안의 이동까지(1번길 문은 동료를 받은 뒤에만 열리는 분기 안에 있다). */
 function transferTargets(map: GameMap): { event: GameEvent; mapId: string }[] {
@@ -102,7 +108,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
     if (next !== m.name) run.call("set_map_properties", { mapId: id, name: next });
   }
   // 기본 주민을 뺀다 — 마을 사람은 add_people 로 요청한 수만큼.
-  const residents = (run.ctx.project.maps[townId]?.events ?? []).filter((e) => DEFAULT_RESIDENT.test(e.id)).map((e) => e.id);
+  const residents = (run.ctx.project.maps[townId]?.events ?? []).filter((e) => isDefaultResidentId(e.id)).map((e) => e.id);
   for (const eventId of residents) run.call("remove_event", { mapId: townId, eventId });
 
   const after = run.ctx.project;

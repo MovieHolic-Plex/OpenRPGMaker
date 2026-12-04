@@ -154,7 +154,13 @@ export function gateOpenSteps(project: Project): string[] {
     // 앞 단계 결과 — 대화만 하는 앞 단계면 「마침」 스위치를 만들어 켜게 한다.
     let prevEv = prev.ev!;
     const g = eventSetter(project, prevEv);
-    const sw = [...g.switches].find((id) => !/_taken_\d+$/u.test(id)) ?? [...g.switches][0];
+    const isTakenSwitch = (id: string): boolean => {
+      const idx = id.lastIndexOf("_taken_");
+      if (idx < 0) return false;
+      const tail = id.slice(idx + "_taken_".length);
+      return tail.length > 0 && [...tail].every((c) => c >= "0" && c <= "9");
+    };
+    const sw = [...g.switches].find((id) => !isTakenSwitch(id)) ?? [...g.switches][0];
     let cond: Obj | undefined = sw ? { kind: "switch", switchId: sw, value: true } : g.items.size ? { kind: "item", itemId: [...g.items][0], present: true } : undefined;
     if (!cond) {
       if (special(prevEv)) continue;

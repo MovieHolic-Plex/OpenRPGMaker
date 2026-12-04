@@ -40,6 +40,7 @@ export const ACTIVITY_APPLIED_SUMMARY = "맵에 반영됨";
 export const ACTIVITY_BYTE_LIMIT = 4_000_000;
 const PAYLOAD_LIMIT = 24_000;
 const PAYLOAD_EXPANSION_LIMIT = 5_000;
+const OMITTED_TRACE_KEYS = new Set(["base64", "imagedata", "project", "systemprompt"]);
 const SECRET_KEY = /(?:authorization|cookie|password|secret|api[_-]?key|access[_-]?token|refresh[_-]?token|credential|^token$)/i;
 function redact(text: string): string {
   return text.replace(/\bBearer\s+[^\s"']+/gi, "Bearer [가림]")
@@ -79,7 +80,7 @@ export function activityPayload(value: unknown): unknown {
     for (const [key, item] of pairs.slice(0, 100)) {
       budget -= key.length + 8;
       if (SECRET_KEY.test(key)) out[key] = "[인증 정보 가림]";
-      else if (/^(?:base64|imageData|project|systemPrompt)$/i.test(key)) out[key] = "[대용량 또는 내부 데이터 제외]";
+      else if (OMITTED_TRACE_KEYS.has(key.toLowerCase())) out[key] = "[대용량 또는 내부 데이터 제외]";
       else out[key] = visit(item, depth + 1);
       if (budget <= 0) { out._omitted = "크기 상한으로 나머지 필드 생략"; break; }
     }

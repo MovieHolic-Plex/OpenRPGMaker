@@ -61,10 +61,21 @@ function linesOf(cmds: readonly Obj[], pageIndex: number): Line[] {
 
 /** 컷신 페이지인가 — 장면 동사가 지은 이벤트(id) 또는 컷신 제어·레터박스가 든 페이지. 트리거만으로는 보지 않는다:
  * 밟으면 뜨는 막힌 길 안내(ev_world_gate_*)는 장면이 아니다 — 그걸 «얇은 장면»으로 짚었더니 terra 가 안내 글에 힌트 넷을 덧붙였다(2026-10-31 sc-narr-a1, 여덟 판 모두). */
+const isDigits = (s: string): boolean => s.length > 0 && [...s].every((ch) => ch >= "0" && ch <= "9");
+const isCutsceneActorTail = (id: string): boolean => {
+  const idx = id.lastIndexOf("_a_");
+  return idx >= 0 && isDigits(id.slice(idx + 3));
+};
+const isFoeEventId = (id: string): boolean => {
+  const low = id.toLowerCase();
+  if (low.includes("_enemy") || low.includes("chaser")) return true;
+  const idx = low.lastIndexOf("foe");
+  return idx >= 0 && (idx + 3 === low.length || isDigits(low.slice(idx + 3)));
+};
 function isCutscenePage(_page: Obj, cmds: readonly Obj[], eventId: string): boolean {
-  if (/^ev_world_gate|^ev_chain_|_gate_/u.test(eventId)) return false;
-  if (/^ev_(v2cut|cutscene|ending_)/u.test(eventId) && !/_a_\d+$/u.test(eventId)) return true; // _a_N = 장면이 세운 사람의 뒤 대화
-  return cmds.some((c) => c.kind === "cutsceneControl" || (c.kind === "m2Command" && /screen-effect/u.test(String(c.commandId)) && obj(c.fields)?.effect === "letterbox"));
+  if (eventId.startsWith("ev_world_gate") || eventId.startsWith("ev_chain_") || eventId.includes("_gate_")) return false;
+  if ((eventId.startsWith("ev_v2cut") || eventId.startsWith("ev_cutscene") || eventId.startsWith("ev_ending_")) && !isCutsceneActorTail(eventId)) return true; // _a_N = 장면이 세운 사람의 뒤 대화
+  return cmds.some((c) => c.kind === "cutsceneControl" || (c.kind === "m2Command" && String(c.commandId ?? "").includes("screen-effect") && obj(c.fields)?.effect === "letterbox"));
 }
 
 /** 장면을 살리는 연출 명령(레터박스·페이드·기다림은 함수가 자동으로 넣으니 세지 않는다). */
@@ -81,10 +92,10 @@ function stagingKinds(cmds: readonly Obj[]): string[] {
     else if (k === "playAudio" || k === "stopAudio" || k === "fadeOutBgm" || k === "playBgm" || k === "playSe") out.add("sound");
     else if (k === "setWeather" || k === "tint" || k === "tintScreen" || k === "showAnimation" || k === "showPicture" || k === "cameraPan" || k === "cameraMove" || k === "changeTile") out.add("effect");
     else if (k === "m2Command") {
-      const id = String(c.commandId);
+      const id = String(c.commandId ?? "");
       const f = obj(c.fields);
-      if (/screen-effect/u.test(id) && f?.effect === "letterbox") continue;
-      if (/sprite-look/u.test(id) && String(f?.opacity ?? "") === "0") continue; // 장면 전 숨김
+      if (id.includes("screen-effect") && f?.effect === "letterbox") continue;
+      if (id.includes("sprite-look") && String(f?.opacity ?? "") === "0") continue; // 장면 전 숨김
       out.add("effect");
     }
   }
@@ -122,7 +133,7 @@ function standingPeople(before: Project, mapId: string): Map<string, string> {
     const pages = (e.pages ?? []) as unknown as Obj[];
     const drawn = pages.some((pg) => { const g = obj(pg.graphic); return !!(g && (g.sprite || g.appearanceId || g.characterName)); });
     const talks = pages.some((pg) => obj(pg.trigger)?.kind === "action" && flatten(pg.commands).some((c) => c.kind === "text"));
-    if (drawn && talks && !/foe\d*$|_enemy|chaser/iu.test(e.id)) out.set(e.id, e.name || e.id);
+    if (drawn && talks && !isFoeEventId(e.id)) out.set(e.id, e.name || e.id);
   }
   return out;
 }
@@ -158,7 +169,7 @@ function strayAfterScene(project: Project, p: ScenePage, id: string): number | u
         at = { x: cell.x, y: cell.y };
         continue;
       }
-      if (/^turn|^face|^wait$/u.test(kind)) continue;
+      if (kind.startsWith("turn") || kind.startsWith("face") || kind === "wait") continue;
       return undefined;
     }
   }
@@ -170,15 +181,35 @@ function strayAfterScene(project: Project, p: ScenePage, id: string): number | u
  * 보스 앞 쉼터 결정(ensureBossRest `ev_<맵>_rest`)도 맵마다 같은 글이다 — 보스가 둘인 게임에서 «같은 줄이 두 번» 으로 모델에게 돌아갔다(2026-11-13 r2s-fun).
  * 레버로 치우는 막이(`ev_<맵>_lever_gate[_x_y]`)도 길 폭만큼의 칸이 한 막이다 — 세 칸짜리 «막힌 바위» 가 «같은 줄이 두 번» 으로 돌아갔다(2026-11-15 r5a 재생).
  */
-const BUILT_SIGN_EVENT = /^ev_(?:world_)?gate_|^ev_locked_door_|^ev_dead_end_|^ev_.+_rest$|^ev_.+_lever_gate(?:_\d+_\d+)?$/u;
-/** 전투 패배·도망 갈래의 줄(«눈앞이 캄캄해졌다…» «다시 준비해서 돌아오자.») — 트레이너마다 같은 관례 문구다. */
-const BATTLE_OUTCOME_PATH = /\.(?:defeatBranch|escapeBranch|loseBranch)(?:\/|$)/u;
-/**
- * 같은 문·같은 역할의 이벤트인가 — 맵 id 접두와 길 폭 사본 꼬리(`_edge_<x>_<y>` 뒤)를 떼면 같은 이름.
- * 몬스터 빌더는 출구를 길 폭만큼 복제하고(exitEdges.ts), 마을마다 회복 도우미·상인을 같은 글로 둔다(`<맵>_mvp_nurse`).
- * 2026-11-24 draft-10min: 첫 MVP 몬스터 판의 관문 고리 9바퀴 대부분이 이 «같은 줄 두 번» 이었고, 모델이 사본마다 patch_event_page 로 고치느라 20분 넘게 돌았다.
- */
-const roleKey = (p: Pick<ScenePage, "mapId" | "eventId">): string => (p.eventId.startsWith(`${p.mapId}_`) ? p.eventId.slice(p.mapId.length + 1) : p.eventId).replace(/_edge_\d+_\d+(?:_.*)?$/u, "");
+const isBuiltSignEvent = (eventId: string): boolean => {
+  if (eventId.startsWith("ev_gate_") || eventId.startsWith("ev_world_gate_") || eventId.startsWith("ev_locked_door_") || eventId.startsWith("ev_dead_end_")) return true;
+  if (eventId.startsWith("ev_") && eventId.endsWith("_rest") && eventId.length > "ev__rest".length) return true;
+  if (eventId.startsWith("ev_")) {
+    const idx = eventId.indexOf("_lever_gate");
+    if (idx > 3) {
+      const tail = eventId.slice(idx + "_lever_gate".length);
+      if (!tail) return true;
+      const parts = tail.split("_");
+      if (parts.length === 3 && parts[0] === "" && isDigits(parts[1]!) && isDigits(parts[2]!)) return true;
+    }
+  }
+  return false;
+};
+const BATTLE_OUTCOME_SEGMENTS = [".defeatBranch", ".escapeBranch", ".loseBranch"] as const;
+const isBattleOutcomePath = (path: string): boolean =>
+  BATTLE_OUTCOME_SEGMENTS.some((seg) => {
+    const idx = path.indexOf(seg);
+    if (idx < 0) return false;
+    const after = path[idx + seg.length];
+    return after === undefined || after === "/";
+  });
+const roleKey = (p: Pick<ScenePage, "mapId" | "eventId">): string => {
+  const base = p.eventId.startsWith(`${p.mapId}_`) ? p.eventId.slice(p.mapId.length + 1) : p.eventId;
+  const idx = base.indexOf("_edge_");
+  if (idx < 0) return base;
+  const parts = base.slice(idx + "_edge_".length).split("_");
+  return parts.length >= 2 && isDigits(parts[0]!) && isDigits(parts[1]!) ? base.slice(0, idx) : base;
+};
 
 export function sceneCraftFindings(before: Project, after: Project, task: string): Finding[] {
   const pages = scenePages(before, after);
@@ -197,7 +228,7 @@ export function sceneCraftFindings(before: Project, after: Project, task: string
     // 함수가 일부러 같은 글로 지은 것은 반복으로 세지 않는다 — 모델에게 «고쳐라» 로 돌려보내면 함수가 다시 같은 글로 짓는다:
     // 다시 읽기 쪽(rereadPage.ts), 길목·잠긴 문·막힌 길 표지(같은 관문의 여러 칸), 남은 단서 목록 줄(«· 아직 …»), 길 안내 줄(«「X」은 … 에 있다.»).
     // 보스 앞 회복 줄(story/restLine)도 함수가 보스마다 같은 글로 짓는다.
-    if (isRereadMarker(p.lines[0]?.body) || BUILT_SIGN_EVENT.test(p.eventId) || line.source === "auto_hint" || line.body.trim().startsWith("· ") || line.body.trim() === REST_LINE || BATTLE_OUTCOME_PATH.test(line.path)) continue;
+    if (isRereadMarker(p.lines[0]?.body) || isBuiltSignEvent(p.eventId) || line.source === "auto_hint" || line.body.trim().startsWith("· ") || line.body.trim() === REST_LINE || isBattleOutcomePath(line.path)) continue;
     const k = norm(line.body);
     if (k.length < 8 || oldLines.has(k)) continue;
     const first = seen.get(k);
@@ -250,7 +281,7 @@ export function sceneCraftFindings(before: Project, after: Project, task: string
       }
       if (c.kind === "setEventLocation" || c.kind === "setEventPosition") walked.delete(id);
     });
-    const vanished = new Set(p.cmds.filter((c) => c.kind === "eraseEvent" || (c.kind === "m2Command" && /sprite-look/u.test(String(c.commandId)) && String(obj(c.fields)?.opacity ?? "") === "0")).map((c) => String(c.eventId ?? obj(c.fields)?.eventId ?? "")));
+    const vanished = new Set(p.cmds.filter((c) => c.kind === "eraseEvent" || (c.kind === "m2Command" && String(c.commandId ?? "").includes("sprite-look") && String(obj(c.fields)?.opacity ?? "") === "0")).map((c) => String(c.eventId ?? obj(c.fields)?.eventId ?? "")));
     for (const [id] of walked) {
       if (vanished.has(id)) continue;
       // 곁에 서 있던 사람이 한두 걸음 다가선 것은 자리를 떠난 것이 아니다 — 돌려보내라고 하면 «걸어왔다가 돌아가는» 장면이 되거나

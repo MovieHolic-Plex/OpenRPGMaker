@@ -72,7 +72,8 @@ export function blueprintVerbs(c: VerbContext) {
       parsed.blueprint = carryBuilt(prior, parsed.blueprint);
       // 갇힌 방 게임(방탈출·밀실)은 세계를 쓰지 않는다 — 방 하나를 설계해 짓는 종전 길이 맡는다(세계의 장소 종류에는 그 방이 없다).
       const oneRoomGame = oneProjectGame(env.ctx.project, String(task ?? "")) || isEscapeBlueprint(parsed.blueprint);
-      const world = prior ? worldById(prior.setting) : designed || oneRoomGame ? undefined : requestWorld();
+      const explicitWorld = parsed.blueprint.setting ? worldById(parsed.blueprint.setting) : undefined;
+      const world = prior ? worldById(prior.setting) : designed || oneRoomGame ? undefined : (explicitWorld && env.ctx.project.tilesets[explicitWorld.tilesetId] ? explicitWorld : requestWorld());
       // 세계 없는 게임의 청사진에는 장소 목록을 남기지 않는다 — 남으면 끝맺음 장소 짓기가 이름이 똑같은 맵만 «이미 지었다»로 보아 같은 장소를 한 번 더 짓는다.
       // 모델이 적은 종류·앞 장소는 이 실행의 사실로 남긴다 — 끝맺음이 그 장소를 대신 지을 때 이름으로 추측하지 않는다(place/placeGuess.placeSpecFor).
       if (!world && parsed.blueprint.places) {

@@ -34,8 +34,12 @@ import { piVariation, type PiVariationInput } from "./variationNote";
  * 매번 약 1,100토큰이 실렸다(assistant-prompt-review F8, 2026-11-23). 낱말은 사용자 글만 본다(withoutIntentNote) — 우리가 붙인 지침의 낱말로 켜지지 않게.
  * 낱말은 넓게 잡는다: 빠뜨리는 쪽이 더 나쁘다(줄이 없으면 run_lint 의 hazard-*·shrine-sword-* 경고를 고치는 법을 모른다).
  */
-const HAZARD_WORDS = /열풍|독안개|독가스|독늪|맹독|방독면|안개|용암|화산|위험|함정|사망|죽|게임\s*오버|붕괴|무너|다리|생존|무사|통과|반지|hazard|lava|poison|trap|game\s*over/iu;
-const SWORD_WORDS = /성검|검을?\s*뽑|칼을?\s*뽑|무기를?\s*뽑|뽑아|뽑는|sword/iu;
+const HAZARD_TOKENS = [
+  "열풍", "독안개", "독가스", "독늪", "맹독", "방독면", "안개", "용암", "화산", "위험", "함정",
+  "사망", "죽", "게임오버", "게임 오버", "붕괴", "무너", "다리", "생존", "무사", "통과", "반지",
+  "hazard", "lava", "poison", "trap", "game over",
+] as const;
+const SWORD_TOKENS = ["성검", "검을뽑", "검뽑", "칼을뽑", "칼뽑", "무기를뽑", "무기뽑", "뽑아", "뽑는", "sword"] as const;
 
 const HAZARD_CHECK_LINE = "위험지대 연출 검수: 열풍·독안개 같은 사망 이벤트를 만든 뒤 run_lint 를 부르고 authoring:hazard-* warning 이 있으면 고친 뒤 완료한다 — hazard-no-particles/hazard-weak-particles 는 particles(fire|smoke)를 durationMs 1000 이상으로 늘리거나 서로 다른 칸 2곳 이상에 쏘고, hazard-no-fog 는 weather fog 를 함께 깔았다가 장면 끝에 none 으로 되돌리고, hazard-survival-static 은 생존 분기에 주인공 걷기를(생존 분기가 아예 없으면 조건 페이지를 하나 더 만들어 위험 연출 → 버팀 대사 → 걷기를 넣는다), hazard-missing-gameover 는 실패 분기에 쓰러짐+게임오버를, hazard-collapse-missing-tile-change 와 shrine-sword-not-pulled 는 data.collapse·data.swordPull 의 changeTile 을, shrine-sword-not-raised 는 data.swordPull.raise 의 changeTile 을 넣는다. 다리·검 장면도 사망 이벤트가 아니어도 run_lint 를 부른다.";
 const SURVIVAL_LINE = "조건부 생존·사망 함정(방독면·반지·동료가 있으면 무사 통과): 사망 분기는 위험 색조 + 입자·안개·흔들림·효과음 → 비명 → look pose:'fallen' → 게임오버. 생존 분기는 주인공을 한 칸에 세워 두고 대사만 치지 않는다 — 위험 색조(독=보라, 열풍·용암=붉은/황금빛)·weather{weather:'fog'}·위험 입자(fire/smoke 2곳 이상, durationMs 4500)와 방어 입자(particles sparkle·magic target:'player' durationMs 4500)를 켜 둔 채로 버팀 대사를 치고, 색조·안개를 끄지 않은 상태에서 moveActor{target:'player',moves:3~5걸음,wait:true}(이벤트 명령이면 moveEvent eventId:'@player' wait:true)로 이벤트 칸을 지나 위험 구역을 먼저 다 걸어서 건넌 뒤에야 마지막에 tint neutral, weather none 으로 거둔다(걷기와 동시에 parallel 로 색조·안개를 끄면 통과 장면에 위험·방어 효과가 사라져 감점된다). build_scene_setting 을 썼으면 결과 data.survivalWalk.moves 를 그대로 쓴다(막힌 칸이 없다).";
@@ -46,8 +50,10 @@ export const PI_PRIORITY_LINE = "지시가 서로 어긋나면 사용자 원문 
 /** 요청 글에 맞는 데모 연출 줄. request 를 모르는 호출(팀원·하네스 덤프)은 예전처럼 셋 다 싣는다. */
 export function demoSceneLines(request: string | undefined): string[] {
   const own = request === undefined ? undefined : withoutIntentNote(request);
-  const hazard = own === undefined || HAZARD_WORDS.test(own);
-  const sword = own === undefined || SWORD_WORDS.test(own);
+  const low = own?.toLowerCase() ?? "";
+  const compact = low.replaceAll(" ", "");
+  const hazard = own === undefined || HAZARD_TOKENS.some((tok) => low.includes(tok));
+  const sword = own === undefined || SWORD_TOKENS.some((tok) => compact.includes(tok));
   return [...(hazard || sword ? [HAZARD_CHECK_LINE] : []), ...(hazard ? [SURVIVAL_LINE] : []), ...(sword ? [SWORD_PULL_LINE] : [])];
 }
 
@@ -205,24 +211,33 @@ function declaresFourLayers(project: Project, tileset: TilesetDef | undefined): 
  * 무한 순환 맵」「효과를 얻으면 주인공 그래픽 변경」이라 적었는데 시공 모델은 가장자리 네 칸 이동 이벤트와 대사 한 줄로
  * 흉내 냈다. 기획에 그 낱말이 있을 때만 한 줄씩 붙인다.
  */
+function collectStrings(node: unknown, out: string[]): void {
+  if (typeof node === "string") { if (node.trim()) out.push(node); return; }
+  if (Array.isArray(node)) { for (const item of node) collectStrings(item, out); return; }
+  if (node && typeof node === "object") { for (const val of Object.values(node as Record<string, unknown>)) collectStrings(val, out); }
+}
+
 function genreMechanicLines(project: Project): string[] {
   const brief = project.gameDesignBrief;
-  const text = brief ? JSON.stringify(brief) : "";
+  if (!brief) return [];
+  const parts: string[] = [];
+  collectStrings(brief, parts);
+  const low = parts.join(" ").toLowerCase();
+  const compact = low.replaceAll(" ", "");
   const lines: string[] = [];
-  if (/반대편으로\s*이어|반복\s*맵|끝없는|무한\s*(?:숲|복도|순환)|루프/u.test(text)) {
+  if (["반대편으로이어", "반복맵", "끝없는", "무한숲", "무한복도", "무한순환", "루프"].some((tok) => compact.includes(tok))) {
     lines.push("가장자리가 반대편으로 이어지는 맵(끝없는 숲·반복 복도)은 set_map_properties loop:\"both\"(또는 horizontal/vertical)로 만든다 — 가장자리 이동 이벤트로 흉내 내지 않는다. create_map 이 두른 테두리 벽은 통행 가능한 바닥으로 다시 칠한다.");
     lines.push("그 맵을 포함한 각 세계는 fill_region 한 장으로 끝내지 않는다. 각 세계 맵에 place_props(material:그 장소의 사물 타일 라벨, density:\"sparse\"|\"normal\"|\"dense\") 를 최소 1회 호출해 위층 장식을 맵 칸의 3% 이상(20×20이면 12칸 이상) 깔고, 조사 이벤트는 그 사물 타일 위에 둔다 — paint_tiles 몇 칸으로는 빈 판 기준(위층 3%)을 넘기 어렵다.");
     lines.push("장식 재료는 기본 칩셋 라벨(침엽수·촛대·바위·시계·돌 계단 등)로 고른다 — forest_harmony 계열은 참고문서를 선행으로 읽지 않으면 여러 차례 거절되므로 야외 마을 맵이 아닌 꿈 세계 장식에는 쓰지 않는다.");
     lines.push("조사 지점은 place_examine_hotspots 로 모으고, 그 칸에 먼저 place_props·paint_tiles 로 그 물건의 타일(제단·석상·촛대 …)을 깔거나 이름에 맞는 graphic 을 준다 — graphic 을 생략하면 투명이라 맨바닥에서는 플레이어가 찾을 수 없다.");
   }
-  if (/외형|모습|변신|옷을?\s*갈아|effect|이펙트/iu.test(text)) {
+  if (["외형", "모습", "변신", "옷을갈아", "옷갈아", "effect", "이펙트"].some((tok) => compact.includes(tok))) {
     lines.push("주인공 외형 바꾸기(변신·효과·옷)는 m2Command commandId:\"m2-024-change-actor-graphic\" fields:{target:actorId, value:\"charset:<텍스처>:<칸>\"} 로 실제 스프라이트를 바꾼다(대사로만 알리지 않는다). 그림은 list_resources kind:\"charset\" 로 고른다.");
   }
-  if (/꼬집|깨어/u.test(text)) {
+  if (compact.includes("꼬집") || compact.includes("깨어")) {
     lines.push("꿈에서 깨는 행동(볼 꼬집기)은 type:\"switch\" 인 아이템의 switchId 로 스위치를 켜고, trigger:\"auto\" 공통 이벤트가 그 스위치일 때 시작 방으로 transfer 하게 만든다. type:\"special\" 에 switchId 만 넣으면 사용해도 스위치가 켜지지 않는다. 세계 맵에 돌아가는 문이 없으면 이 아이템이 유일한 출구다.");
   }
-  // 2026-09-24 추리 도그푸딩: 계획은 증거 스위치, 시공은 빈 맵 나무 바닥이었다. 낱말이 있을 때만.
-  if (/추리|탐정|용의자|지목|독살|살인사건/u.test(text)) {
+  if (["추리", "탐정", "용의자", "지목", "독살", "살인사건"].some((tok) => compact.includes(tok))) {
     lines.push("추리 기획은 실내를 먼저 짓는다. 실행 순서: build_hand_interior_room(plan, 새 mapId) 로 벽·가구가 있는 방, 그 좌표에 author_mystery_case. fill_region 바닥 사각형으로 저택을 흉내 내지 않는다. author_mystery_case 요약이 맨땅이면 run_scene_test 를 호출하지 말고 방을 지은 뒤 같은 caseId 로 다시 부른다.");
   }
   return lines;

@@ -20,7 +20,7 @@ import { exposeV2Tools } from "@/ai/v2/tools/toolExposure";
 import { isRegistryTool } from "@/ai/v2/loop/argGuard";
 import type { PiAssistantV2Env } from "@/ai/v2/shared/env";
 import type { ToolContext } from "@/editor/tools/types";
-import { wholeGame } from "./support/declare";
+import { declared, wholeGame } from "./support/declare";
 
 // 2026-11-10 오너 「자꾸 '비슷한' 맵을 만들어내는 조수도 문제」: 게임 하나를 만드는 요청이 요청과 상관없이 버들항 마을 + 동굴 + 숲길 4장이었다.
 // 게임마다 세계(칩셋 한 벌)를 고르고, 장소를 그 세계의 서로 다른 종류로 build_places 가 짓는다(src/ai/v2/place/world.ts).
@@ -42,28 +42,29 @@ const STEP_TEXT = [
 ];
 
 describe("세계 고르기", () => {
-  it("요청이 세계를 말하면 그 세계다", () => {
+  it("declare_turn.world 또는 명시적 세계 id 로 그 세계를 고른다", () => {
     const project = createBlankProject();
-    expect(pickWorld(project, key(1), "해적 게임 하나 만들어 줘")?.id).toBe("pirate_isles");
-    expect(pickWorld(project, key(1), "사막 오아시스 모험 게임을 만들어 줘")?.id).toBe("desert_east");
-    expect(pickWorld(project, key(1), "좀비 아포칼립스 게임 만들어 줘")?.id).toBe("wasteland");
-    expect(pickWorld(project, key(1), "조선 시대 게임 하나 만들어 줘")?.id).toBe("joseon_baram");
-    expect(pickWorld(project, key(1), "호그와트 같은 마법 학교 RPG 게임 만들어 줘")?.id).toBe("wizarding_world");
+    expect(pickWorld(project, key(1), wholeGame("해적 게임 하나 만들어 줘", { world: "pirate_isles" }))?.id).toBe("pirate_isles");
+    expect(pickWorld(project, key(1), wholeGame("사막 오아시스 모험 게임을 만들어 줘", { world: "desert_east" }))?.id).toBe("desert_east");
+    expect(pickWorld(project, key(1), wholeGame("좀비 아포칼립스 게임 만들어 줘", { world: "wasteland" }))?.id).toBe("wasteland");
+    expect(pickWorld(project, key(1), wholeGame("조선 시대 게임 하나 만들어 줘", { world: "joseon_baram" }))?.id).toBe("joseon_baram");
+    expect(pickWorld(project, key(1), wholeGame("호그와트 같은 마법 학교 RPG 게임 만들어 줘", { world: "wizarding_world" }))?.id).toBe("wizarding_world");
     expect(pickWorld(project, key(1), "wizarding_world 칩셋으로 게임 만들어 줘")?.id).toBe("wizarding_world");
-    expect(pickWorld(project, key(1), "고딕 호러 저택과 공동묘지 게임 만들어 줘")?.id).toBe("gothic_manor");
-    expect(pickWorld(project, key(1), "무림 강호 무협 RPG 게임 만들어 줘")?.id).toBe("murim_wuxia");
-    expect(pickWorld(project, key(1), "무림 무관 수련 게임 만들어 줘")?.id).toBe("murim_wuxia");
+    expect(pickWorld(project, key(1), wholeGame("고딕 호러 저택과 공동묘지 게임 만들어 줘", { world: "gothic_manor" }))?.id).toBe("gothic_manor");
+    expect(pickWorld(project, key(1), wholeGame("무림 강호 무협 RPG 게임 만들어 줘", { world: "murim_wuxia" }))?.id).toBe("murim_wuxia");
     expect(pickWorld(project, key(1), "murim_wuxia 칩셋으로 게임 만들어 줘")?.id).toBe("murim_wuxia");
   });
 
-  it("다른 테마·장르 낱말이 있으면 고르지 않는다(종전 길)", () => {
+  it("world:none 선언 또는 선언 없는 요청은 세계를 강제하지 않는다", () => {
     const project = createBlankProject();
-    for (const request of ["학교 연애 게임 만들어 줘", "숲 속 모험 게임을 만들어 줘", "전투와 무관한 추리 게임 만들어 줘"]) expect(pickWorld(project, key(2), request)).toBeUndefined();
+    for (const request of [wholeGame("학교 연애 게임 만들어 줘", { world: "none" }), "숲 속 모험 게임을 만들어 줘", "전투와 무관한 추리 게임 만들어 줘"]) {
+      expect(pickWorld(project, key(2), request)).toBeUndefined();
+    }
   });
 
-  it("낱말이 없으면 프로젝트 열쇠로 고른다 — 같은 열쇠는 같은 세계, 열쇠가 다르면 여러 세계", () => {
+  it("world 를 비운 wholeGame 선언은 프로젝트 열쇠로 고른다 — 같은 열쇠는 같은 세계, 열쇠가 다르면 여러 세계", () => {
     const project = createBlankProject();
-    const request = "재밌는 게임 만들어 줘.";
+    const request = wholeGame("재밌는 게임 만들어 줘.");
     expect(pickWorld(project, key(7), request)?.id).toBe(pickWorld(project, key(7), request)?.id);
     const picked = new Set(Array.from({ length: 80 }, (_, i) => pickWorld(project, key(i), request)?.id));
     expect(picked.size).toBeGreaterThanOrEqual(6);
@@ -71,9 +72,9 @@ describe("세계 고르기", () => {
     expect(picked.has("wasteland")).toBe(false);   // 황무지는 요청이 말했을 때만
   });
 
-  it("판타지 요청은 판타지 풀에서만, 열쇠가 없으면 고르지 않는다", () => {
+  it("adventure 장르 선언은 판타지 풀에서만, 열쇠가 없으면 고르지 않는다", () => {
     const project = createBlankProject();
-    const request = "판타지 RPG 게임 하나 만들어 줘.";
+    const request = wholeGame("판타지 RPG 게임 하나 만들어 줘.", { genre: "adventure" });
     const picked = new Set(Array.from({ length: 80 }, (_, i) => pickWorld(project, key(i), request)!.id));
     for (const id of picked) expect(worldById(id)!.pool).toBe("fantasy");
     expect(picked.size).toBeGreaterThanOrEqual(4);
@@ -105,7 +106,7 @@ describe("세계 표", () => {
           // 세는 맵은 100칸 이상이다 — 표의 방은 모두 넘는다.
           expect(kind.compose.size[0] * kind.compose.size[1]).toBeGreaterThanOrEqual(100);
         }
-        if (kind.indoor && world.composer) expect(kind.door).toBeInstanceOf(RegExp);
+        if (kind.indoor && world.composer) expect(typeof kind.door?.test).toBe("function");
       }
     }
   });
@@ -176,7 +177,7 @@ describe("build_places — 한 세계의 장소를 짓고 잇는다", () => {
     return { ctx, env, tools, call };
   }
   // 게임 하나인지는 모델의 선언이 정한다(§10 1번) — 세계는 선언한 게임 하나에서만 고른다.
-  const task = wholeGame("북방 설원에서 벌어지는 게임 하나 만들어 줘.");
+  const task = wholeGame("북방 설원에서 벌어지는 게임 하나 만들어 줘.", { world: "snow_north" });
   const places = [{ name: "눈마을", kind: "village" }, { name: "겨울 장터", kind: "market" }, { name: "얼어붙은 호수", kind: "lake" }, { name: "얼음 절벽", kind: "ice-cliff" }, { name: "촌장 회관", kind: "longhall" }, { name: "얼음 동굴", kind: "ice-cave" }];
   const blueprint = { title: "설원 시험", genre: "모험", playerGoal: "단서를 따라 얼음 동굴까지 가자.", places, steps: mixed(["눈마을", "촌장 회관", "겨울 장터", "얼어붙은 호수", "얼음 절벽", "얼음 동굴"]), ending: { name: "끝", how: "끝났다.", feeling: "안도" } };
 
@@ -381,14 +382,16 @@ describe("단계 종류 — 청사진 경로가 종류마다 다른 이벤트를
 });
 
 describe("함수가 지은 것을 검사가 다시 모델에게 돌려보내지 않는다", () => {
-  it("모델이 분위기로 쓴 «미스터리» 는 추리 사건이 아니다 — 요청이 말했거나 범인·추리가 있을 때만", () => {
+  it("모델이 분위기로 쓴 «미스터리» 는 추리 사건이 아니다 — 구조화 장르(추리/mystery) 또는 world.tones:['mystery'] 일 때만", () => {
     const project = createBlankProject();
-    const bp = (genre: string, request: string, goal = "기관을 멈추자.") => normalizeGameBlueprint({ title: "t", genre, playerGoal: goal, request, steps: steps(["가", "나"]), ending: { name: "e", how: "h", feeling: "f" } });
+    const bp = (genre: string, request: string, tones?: string[]) => normalizeGameBlueprint({ title: "t", genre, playerGoal: "기관을 멈추자.", request, ...(tones ? { world: { tones } } : {}), steps: steps(["가", "나"]), ending: { name: "e", how: "h", feeling: "f" } });
     project.gameBlueprint = bp("증기 도시 미스터리", "재밌는 게임 만들어 줘.");
     expect(isMysteryBlueprint(project)).toBe(false);
     project.gameBlueprint = bp("모험", "미스터리 게임 만들어 줘.");
+    expect(isMysteryBlueprint(project)).toBe(false);
+    project.gameBlueprint = bp("추리", "미스터리 게임 만들어 줘.");
     expect(isMysteryBlueprint(project)).toBe(true);
-    project.gameBlueprint = bp("모험", "재밌는 게임 만들어 줘.", "여관에서 범인을 찾아내자.");
+    project.gameBlueprint = bp("모험", "재밌는 게임 만들어 줘.", ["mystery"]);
     expect(isMysteryBlueprint(project)).toBe(true);
   });
 
@@ -401,18 +404,28 @@ describe("함수가 지은 것을 검사가 다시 모델에게 돌려보내지 
     expect(level("여관 주인 이벤트 삭제")).toBe("blocker");
   });
 
-  it("세계를 고르는 요청은 무엇이든 좋다는 요청과 모험·RPG 요청뿐이다", () => {
-    for (const ok of ["재밌는 게임 만들어 줘.", "게임 하나 만들어 줘", "판타지 RPG 게임 하나 만들어 줘.", "용사가 마왕을 물리치는 게임", "make me a fun game"]) expect(fitsAnyWorld(ok)).toBe(true);
-    for (const no of ["저택에서 탈출하는 게임 만들어 줘", "탐정 게임 하나 만들어 줘", "카페 경영 게임 만들어 줘", "농장 게임"]) expect(fitsAnyWorld(no)).toBe(false);
+  it("세계를 고르는 요청은 declare_turn 의 열린 wholeGame·adventure 선언뿐이다", () => {
+    for (const ok of [declared("열린 재미 게임 만들어 줘.", { scope: "wholeGame" }), declared("열린 판타지 RPG 게임 만들어 줘.", { scope: "wholeGame", genre: "adventure" })]) expect(fitsAnyWorld(ok)).toBe(true);
+    for (const no of [
+      "선언 없는 일반 요청 만들어 줘.",
+      declared("저택에서 탈출하는 게임 만들어 줘", { scope: "wholeGame", oneRoom: true }),
+      declared("탐정 게임 하나 만들어 줘", { scope: "wholeGame", genre: "mystery" }),
+      declared("카페 경영 게임 만들어 줘", { scope: "wholeGame", genre: "warm" }),
+      declared("사막 게임", { scope: "wholeGame", world: "desert_east" }),
+    ]) expect(fitsAnyWorld(no)).toBe(false);
     const project = createBlankProject();
-    for (let i = 0; i < 20; i++) for (const no of ["저택에서 탈출하는 게임 만들어 줘", "탐정 게임 하나 만들어 줘", "카페 경영 게임 만들어 줘"]) expect(pickWorld(project, key(i), no)).toBeUndefined();
+    for (let i = 0; i < 20; i++) for (const no of [
+      declared("저택에서 탈출하는 게임 만들어 줘", { scope: "wholeGame", oneRoom: true }),
+      declared("탐정 게임 하나 만들어 줘", { scope: "wholeGame", genre: "mystery" }),
+      declared("카페 경영 게임 만들어 줘", { scope: "wholeGame", genre: "warm" }),
+    ]) expect(pickWorld(project, key(i), no)).toBeUndefined();
   });
 
-  it("버들항 세계는 집·여관을 실내 종류로 받고, 메우기는 실내 이름을 실내 종류로 메운다", () => {
+  it("버들항 세계는 집·여관을 실내 종류로 받고, 메우기는 명시적 실내 종류(interior/indoor)를 실내 종류로 메운다", () => {
     const beodeul = worldById("beodeul")!;
     expect(worldKind(beodeul, "inn")?.indoor).toBe(true);
-    const fixed = repairWorldPlaces({ places: [{ name: "강가 마을", kind: "village" }, { name: "촌장의 집", kind: "interior" }, { name: "여관", kind: "tavern-room" }], steps: steps(["강가 마을", "대장간 안"]) }, beodeul);
-    for (const name of ["촌장의 집", "여관", "대장간 안"]) expect(worldKind(beodeul, fixed.places.find((p) => p.name === name)!.kind)?.indoor).toBe(true);
+    const fixed = repairWorldPlaces({ places: [{ name: "강가 마을", kind: "village" }, { name: "촌장의 집", kind: "interior" }, { name: "여관", kind: "indoor" }], steps: steps(["강가 마을", "여관"]) }, beodeul);
+    for (const name of ["촌장의 집", "여관"]) expect(worldKind(beodeul, fixed.places.find((p) => p.name === name)!.kind)?.indoor).toBe(true);
   });
 
   it("planPrograms 는 다른 실내(from)에 달리는 방을 바깥 랜드마크 건물로 가로채지 않는다", () => {

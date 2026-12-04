@@ -15,6 +15,7 @@ import { callKey, effectFingerprint, maskVolatile, type TodoLoop } from "./conti
 import { bindRefs, changedSince, checkItem, indexProject, isAmbiguous, refsFromDiff, refsLabel } from "./refs";
 import { HookStats } from "./hookStats";
 import { closeBuilderCovered } from "./builderCover";
+import { getTool } from "@/editor/tools/toolRegistry";
 import { withActiveToolLockRegion } from "@/editor/tools/types";
 import { isRegistryTool, preCheck } from "./argGuard";
 import { correctionFor, englishFailureLine, englishVerbFailureHead, formatV2Failure, formatV2VerbFailure } from "./failureText";
@@ -24,11 +25,15 @@ import { isWriteRequest } from "../request/readers";
 const text = (value: unknown): PiToolExecResult => ({ content: [{ type: "text", text: typeof value === "string" ? value : JSON.stringify(value) }] });
 
 /**
- * 프로젝트를 바꾸지 않는 동사·도구 — 할 일 목록 없이도 부를 수 있고, 실패해도 항목 실패로 세지 않는다.
- * run_scene_test·simulate_battle 도 여기다: 장면·전투를 돌려 보기만 한다. 쓰기로 세면 «기대와 다름»이 항목 실패로 쌓여 고치는 중인 항목이 막힘으로 닫혔다.
+ * 프로젝트를 바꾸지 않는 동사·도구 — 레지스트리 도구는 선언된 `mode === "read"` / `concurrency === "shared"` 를 읽고,
+ * v2 전용 비쓰기 동사만 명시 집합으로 둔다(도구 이름 정규식 추측 제거).
  */
-const READ_VERB = /^(todo|inspect|ask_user|ask_helpers|room_parts|dungeon_parts|run_scene_test|simulate_battle)$|^(get|list|find|read|show|preview|search|lint|check|validate|probe|describe|view|inspect)_|^store_(find|read|list|get)/u;
-const isReadVerb = (name: string): boolean => READ_VERB.test(name);
+const V2_NON_WRITE_VERBS: ReadonlySet<string> = new Set([
+  "todo", "declare_turn", "load_tools",
+  "inspect", "ask_user", "ask_helpers", "room_parts", "dungeon_parts", "read_specs", "find_pieces",
+]);
+const isReadVerb = (tool: Pick<PiToolShape, "name" | "concurrency">): boolean =>
+  tool.concurrency === "shared" || V2_NON_WRITE_VERBS.has(tool.name) || getTool(tool.name)?.mode === "read";
 
 /** 도구 결과의 첫 글과 ok:false 여부. */
 function readResult(result: PiToolExecResult | undefined): { text: string; failed: boolean } {
@@ -377,10 +382,10 @@ export function withTodoLoop(env: PiAssistantV2Env, store: TodoStore, loop: Todo
     return line;
   };
   const wrap = (tool: PiToolShape): PiToolShape => Object.assign(Object.create(Object.getPrototypeOf(tool)) as PiToolShape, tool, {
-    ...(isReadVerb(tool.name) || skipTodo ? {} : { parameters: withTodoId(tool.parameters), prepareArguments: undefined }),
+    ...(isReadVerb(tool) || skipTodo ? {} : { parameters: withTodoId(tool.parameters), prepareArguments: undefined }),
     execute: async (id: string, rawParams: unknown, signal?: AbortSignal): Promise<PiToolExecResult> => {
       state.callNo += 1;
-      const write = !isReadVerb(tool.name);
+      const write = !isReadVerb(tool);
       if (write && tool.name !== "load_tools") { loop.writeCalls += 1; loop.writeTools.add(tool.name); }
       // todoId 는 감싸개 몫이다 — 동사에는 넘기지 않는다.
       const { params, todoId } = splitTodoId(rawParams);

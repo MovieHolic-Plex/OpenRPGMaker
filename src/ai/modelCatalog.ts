@@ -220,6 +220,6 @@ export function isModelValidForAuthMode(
   if (allowed.some((id) => id.toLowerCase() === wanted)) return true;
   if (liveOnlyModels(provider).some((id) => id.toLowerCase() === wanted)) return true;
   if (provider !== ANTIGRAVITY_PROVIDER_ID) return false;
-  if (/-(?:high|medium|low)$/u.test(wanted)) return false;
+  if (wanted.endsWith("-high") || wanted.endsWith("-medium") || wanted.endsWith("-low")) return false;
   return wanted.startsWith("gemini");
 }

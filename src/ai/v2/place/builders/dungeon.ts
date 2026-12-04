@@ -162,9 +162,15 @@ function walkDistance(project: Project, map: GameMap, start: Pt): Int32Array {
   return dist;
 }
 
-const isFoe = (id: string): boolean => /_foe\d|_v2foe\d/.test(id);
-const isChest = (id: string): boolean => /_chest\d|_v2chest/.test(id);
-const isBoss = (id: string): boolean => /_boss$|_guardian$/.test(id);
+const hasNumberedMarker = (id: string, marker: string): boolean => {
+  const idx = id.indexOf(marker);
+  if (idx < 0) return false;
+  const next = id[idx + marker.length];
+  return next !== undefined && next >= "0" && next <= "9";
+};
+const isFoe = (id: string): boolean => hasNumberedMarker(id, "_foe") || hasNumberedMarker(id, "_v2foe");
+const isChest = (id: string): boolean => hasNumberedMarker(id, "_chest") || id.includes("_v2chest");
+const isBoss = (id: string): boolean => id.endsWith("_boss") || id.endsWith("_guardian");
 
 /** 이벤트 pages/commands 구조체를 직접 순회해 첫 troop_* ID 를 추출한다. */
 function firstTroopId(node: unknown): string | undefined {
@@ -195,10 +201,11 @@ function transferMapIds(node: unknown, out: string[] = []): string[] {
  * 큰 몸이 벽을 뚫고 보이거나 플레이어가 몸 위를 걸어 지나가지 않게 한다. 몸 여섯 칸이 모두 걸을 수 있는 바닥이고 다른 이벤트가 없으며
  * 발밑 줄을 막아도 전에 닿던 칸이 모두 닿는 자리여야 한다 — 지금 자리가 안 되면 같은 방(없으면 4칸 안)에서 가장 가까운 자리로 옮긴다.
  */
-export function enlargeBoss(run: BuildRun, mapId: string, d: Record<string, unknown> | undefined, eventRe: RegExp, scale: number, warnings: string[], allowMove = true, bossHint?: string): string | undefined {
+export function enlargeBoss(run: BuildRun, mapId: string, d: Record<string, unknown> | undefined, eventMatch: RegExp | ((id: string) => boolean), scale: number, warnings: string[], allowMove = true, bossHint?: string): string | undefined {
   const project = run.ctx.project;
   const map = project.maps[mapId];
-  const ev = map?.events.find((e) => eventRe.test(e.id));
+  const matches = typeof eventMatch === "function" ? eventMatch : (id: string) => eventMatch.test(id);
+  const ev = map?.events.find((e) => matches(e.id));
   if (!map || !ev || !(ev.pages ?? []).some((pg) => pg.graphic?.sprite)) return undefined;
   const front = (d?.entryStair as { front?: Pt } | null | undefined)?.front ?? (d?.entrance as Pt | undefined);
   const bossTroopId = firstTroopId(ev.pages);
@@ -561,7 +568,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
     const bTroop = run.ctx.project.database.troops.find((t) => t.id === bTroopId);
     const bLead = bTroop?.members?.[0]?.enemyId ?? bTroop?.enemyIds?.[0];
     const bEnemy = run.ctx.project.database.enemies.find((e) => e.id === bLead);
-    const reqShort = plan.boss?.[0]?.replace(/^enemy_/, "");
+    const reqShort = plan.boss?.[0]?.startsWith("enemy_") ? plan.boss[0].slice(6) : plan.boss?.[0];
     const rawHint = plan.boss && bLead && (bLead === plan.boss[0] || bLead === `enemy_v2_boss_${reqShort}`)
       ? plan.boss[1]
       : (bEnemy?.name ?? bTroop?.name);
@@ -569,7 +576,7 @@ function build(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): PlaceBui
     const hint = hintGiant && bEnemy && !giantBossMatchesEnemy(hintGiant.characterIndex, bEnemy)
       ? undefined
       : rawHint;
-    const big = enlargeBoss(run, floors[lastIdx]!, floorData[lastIdx], /_boss$/, 2.5, warnings, true, hint);
+    const big = enlargeBoss(run, floors[lastIdx]!, floorData[lastIdx], (id) => id.endsWith("_boss"), 2.5, warnings, true, hint);
     if (big) warnings.push(`보스를 크게: ${big}`);
   }
   // 보스 그림 확인: 보스가 잡몹·수문장과 같은 그림이면 보고한다.

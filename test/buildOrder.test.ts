@@ -961,16 +961,14 @@ describe("gothicPolicy", () => {
     for (const [id, tileset] of Object.entries(project.tilesets)) if (isGothicManorTilesetDef(tileset)) delete project.tilesets[id];
     return project;
   }
-  describe("고딕 낱말", () => {
-    it.each(["저택 호러 게임", "폐성 탐험", "미술관 추리", "고아원 괴담", "정신병원 탈출", "묘지 마을", "haunted mansion", "흉가 저택과 정원 만들어줘", "공동묘지와 예배당", "미술관 호러 갤러리"])("%s", (t) => expect(describesGothicPlace(t)).toBe(true));
-    it.each(["판타지 성 하나 만들어줘", "중세 왕국 마을", "마왕성 던전", "숲속 마을", "일본 상가 거리"])("%s 는 아니다", (t) => expect(describesGothicPlace(t)).toBe(false));
-    it("판타지 성이어도 호러·폐성이면 고딕", () => expect(describesGothicPlace("판타지 호러 저택")).toBe(true));
+  describe("명시적 칩셋 ID (자유 문장 정규식 없음)", () => {
+    it.each(["저택 호러 게임", "판타지 성 하나 만들어줘", "중세 왕국 마을", "haunted mansion"])("%s 는 자유 문장 정규식으로 추정하지 않는다", (t) => expect(describesGothicPlace(t)).toBe(false));
   });
   describe("gothicTargetFor", () => {
-    it("칩셋이 있으면 고딕 장소 새 맵 요청이 간다", () => expect(gothicTargetFor(withGothic(), create, "저택 호러 맵 만들어줘", START, false)).toEqual({}));
-    it("칩셋이 없으면 가지 않는다", () => expect(gothicTargetFor(withoutGothic(), create, "저택 호러 맵 만들어줘", START, false)).toBeNull());
-    it("판타지 성 요청은 칩셋이 있어도 가지 않는다", () => expect(gothicTargetFor(withGothic(), create, "판타지 성 만들어줘", START, false)).toBeNull());
-    it("질문은 제외", () => expect(gothicTargetFor(withGothic(), declaredIntent({ mode: "question", space: "outdoor" }), "저택이 뭐야", START, false)).toBeNull());
+    it("칩셋이 있고 gothic_manor 를 명시하면 새 맵 요청이 간다", () => expect(gothicTargetFor(withGothic(), create, "gothic_manor 맵 만들어줘", START, false)).toEqual({}));
+    it("칩셋이 없으면 가지 않는다", () => expect(gothicTargetFor(withoutGothic(), create, "gothic_manor 맵 만들어줘", START, false)).toBeNull());
+    it("자유 문장 요청은 칩셋이 있어도 가지 않는다", () => expect(gothicTargetFor(withGothic(), create, "판타지 성 만들어줘", START, false)).toBeNull());
+    it("질문은 제외", () => expect(gothicTargetFor(withGothic(), declaredIntent({ mode: "question", space: "outdoor" }), "gothic_manor 가 뭐야", START, false)).toBeNull());
     it("칩셋 이름을 직접 부르면 간다", () => expect(gothicTargetFor(withGothic(), create, "gothic_manor 로 맵 하나", START, false)).toEqual({}));
     it("대상 맵이 gothic_manor 면 수정도 그 맵", () => {
       const p = withGothic(); p.maps[START]!.tilesetId = "gothic_manor";

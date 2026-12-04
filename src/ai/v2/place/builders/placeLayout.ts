@@ -130,7 +130,7 @@ function buildDungeon(run: BuildRun, spec: PlaceSpec, previous?: PlaceRecord): P
   if (data.boss && troops.boss) {
     const r = run.call("place_field_enemy", { mapId: floor, x: data.boss.x, y: data.boss.y, troopId: troops.boss, behavior: "stationary", canEscape: false, alert: "anger", id: `ev_${floor}_boss` });
     if (r.ok) {
-      const big = enlargeBoss(run, floor, { entryStair: data.entryStair }, /_boss$/, 2.5, warnings, false);
+      const big = enlargeBoss(run, floor, { entryStair: data.entryStair }, (id) => id.endsWith("_boss"), 2.5, warnings, false);
       bossNote = ` · boss at (${data.boss.x},${data.boss.y})${big ? " (drawn large)" : ""}`;
     } else warnings.push(`boss at (${data.boss.x},${data.boss.y}) was not placed: ${String(r.summary).slice(0, 160)}`);
   }
@@ -494,11 +494,15 @@ export function placeLayoutProblems(project: Project, session: object, fixable: 
     if (!decl) { add("items", `the layout declaration is gone from the map — re-lay the place with edit_place {patch:{mapId:"${mapId}", set:{${field}: <full layout>}}}.`); continue; }
     if (st.kind === "dungeon") {
       const d = decl.decl as { boss?: { x: number; y: number } | null; enemies?: { x: number; y: number }[]; chests?: { x: number; y: number }[]; pieces?: [string, number, number, string][]; stairsUp?: { front: { x: number; y: number } }; rooms?: { id: string; purpose: string; x: number; y: number; w: number; h: number }[] };
-      const evAt = (x: number, y: number, re: RegExp) => map.events.some((e) => re.test(e.id) && Math.abs(e.x - x) + Math.abs(e.y - y) <= 2);
+      const evAt = (x: number, y: number, match: (id: string) => boolean) => map.events.some((e) => match(e.id) && Math.abs(e.x - x) + Math.abs(e.y - y) <= 2);
       const missing: string[] = [];
-      if (d.boss && !evAt(d.boss.x, d.boss.y, /_boss$/)) missing.push(`boss at (${d.boss.x},${d.boss.y})`);
+      if (d.boss && !evAt(d.boss.x, d.boss.y, (id) => id.endsWith("_boss"))) missing.push(`boss at (${d.boss.x},${d.boss.y})`);
       for (const c of d.chests ?? []) if (!map.events.some((e) => e.id.includes("chest") && e.x === c.x && e.y === c.y)) missing.push(`chest at (${c.x},${c.y})`);
-      const foes = map.events.filter((e) => /_v2foe\d/.test(e.id)).length;
+      const foes = map.events.filter((e) => {
+        const idx = e.id.indexOf("_v2foe");
+        const next = idx >= 0 ? e.id[idx + "_v2foe".length] : undefined;
+        return next !== undefined && next >= "0" && next <= "9";
+      }).length;
       if (foes < (d.enemies ?? []).length) missing.push(`${(d.enemies ?? []).length - foes} enemy(ies)`);
       if (missing.length) add("items", `layout items missing on the map: ${missing.slice(0, 6).join(", ")} — move them to free walkable cells in your layout and re-lay with edit_place set.${field}.`);
       // 이어짐·보스 앞방: 입구 착지에서 걸어 닿는지(지금 맵 기준 — 뒤에 놓인 이벤트·물건이 길을 막았나).

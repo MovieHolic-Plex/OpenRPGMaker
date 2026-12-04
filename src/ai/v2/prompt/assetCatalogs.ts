@@ -322,10 +322,16 @@ export function allyBattlerCatalogCard(project: Project): string {
     if (m) {
       let arr = bySheet.get(m[1]!);
       if (!arr) { arr = []; bySheet.set(m[1]!, arr); }
-      arr.push(`${m[2]}:${o.name.replace(/^걷기 칩 전투 · /u, "")}`);
+      const shortName = o.name.startsWith("걷기 칩 전투 · ") ? o.name.slice("걷기 칩 전투 · ".length) : o.name;
+      arr.push(`${m[2]}:${shortName}`);
       continue;
     }
-    dedicated.push(`${o.id}:${o.name.replace(/^(?:걷기 칩|손 도트) 전투 · /u, "")}`);
+    const cleanName = o.name.startsWith("걷기 칩 전투 · ")
+      ? o.name.slice("걷기 칩 전투 · ".length)
+      : o.name.startsWith("손 도트 전투 · ")
+        ? o.name.slice("손 도트 전투 · ".length)
+        : o.name;
+    dedicated.push(`${o.id}:${cleanName}`);
   }
   const lines: string[] = [
     `[Available ally side-view battle sheets (${opts.length}) — pass exact battleCharacterResourceId in upsert_actor (e.g. "charset-battler-actor1-2" or exact dedicated/uploaded id; pass "" to use the actor's walking chip instead).]`,

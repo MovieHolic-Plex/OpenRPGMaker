@@ -13,30 +13,21 @@ import type { BuildingNeed } from "@/project/kitTier";
 import type { GameBlueprint, GameBlueprintPlace } from "@/project/gameBlueprint";
 import type { Project } from "@/project/types";
 import { isLivedMap } from "@/editor/tools/livedMap";
-import { describesDesertEast } from "@/ai/desertEastPolicy";
 import { DESERT_SETTLEMENT, desertProgramSize, type DesertKind } from "@/project/desertEastComposer";
 import type { SettlementDecl, SettlementProgram } from "@/project/settlementProgram";
-import { describesPiratePlace } from "@/ai/pirateIslesPolicy";
-import { describesPrehistoric } from "@/ai/prehistoricPolicy";
-import { describesSengoku } from "@/ai/sengokuEdoPolicy";
-import { describesMurim, namesMurimTileset } from "@/ai/murimWuxiaPolicy";
-import { describesFarmValley, namesFarmValleyTileset } from "@/ai/farmValleyPolicy";
-import { describesHunterGate, namesHunterGateTileset } from "@/ai/hunterGatePolicy";
-import { describesOccultZombie, namesOccultZombieTileset } from "@/ai/occultZombiePolicy";
-import { describesSfPlace } from "@/ai/sfStationPolicy";
-import { describesCyberpunk, namesCyberpunkTileset } from "@/ai/cyberpunkCityPolicy";
-import { describesSkyIsland } from "@/ai/skyIslandPolicy";
-import { describesSnowNorth } from "@/ai/snowNorthPolicy";
-import { describesSteampunk } from "@/ai/steampunkCityPolicy";
-import { hasThemeWord, projectKeyHash } from "@/ai/villageChipsetPool";
+import { projectKeyHash } from "@/ai/villageChipsetPool";
 import type { PlaceSpec } from "../shared/types";
-import { WASTELAND_WORDS, BEODEUL_WORDS, FANTASY_WORDS, JOSEON_WORLD_WORDS, fitsAnyWorld } from "../request/genre";
+import { declaredTurn } from "../request/declaration";
+import { FANTASY_WORDS, fitsAnyWorld } from "../request/genre";
 import { MVP_PLACES } from "../judge/blueprintScale";
 
 const matchesExplicitWorldId = (text: string, id: string): boolean => {
   const low = text.trim().toLowerCase();
   return low === id || low.includes(id);
 };
+
+const worldNamed = (id: string) => (text: string): boolean =>
+  declaredTurn(text)?.world === id || matchesExplicitWorldId(text, id);
 
 export interface DoorMatcher {
   readonly kits: readonly string[];
@@ -133,7 +124,7 @@ const classic = (id: string, ko: string, about: string, spec: WorldKind["spec"],
 /** 세계 표. 방 크기는 구성기가 짜는 크기 그대로(100칸 미만 방은 세는 맵이 못 되어 싣지 않는다: 사우나 11×9·사막 가게 10×8). 찻집은 13×9 에서만 짜진다(12×9 는 문에서 안 닿는 바닥이 남는다 — scripts/qa/assistant-v2/worldProbe.mts 로 잰다). */
 export const WORLDS: readonly WorldSetting[] = [
   {
-    id: "beodeul", tilesetId: "beodeul_city", name: "Beodeul — green medieval countryside", ko: "버들항", pool: "fantasy", named: (t) => BEODEUL_WORDS.test(t),
+    id: "beodeul", tilesetId: "beodeul_city", name: "Beodeul — green medieval countryside", ko: "버들항", pool: "fantasy", named: worldNamed("beodeul"),
     pitch: "Rivers, farms and old stone under a mild sky; trouble comes up from below — mines, catacombs, forgotten temples.",
     kinds: [
       classic("village", "강가 마을", "farm village by a river (houses, plaza)", { type: "village", theme: "river", size: "small" }),
@@ -156,7 +147,7 @@ export const WORLDS: readonly WorldSetting[] = [
     ],
   },
   {
-    id: "snow_north", tilesetId: "snow_north", name: "Snowbound North", ko: "북방 설원", pool: "fantasy", named: (t) => describesSnowNorth(t),
+    id: "snow_north", tilesetId: "snow_north", name: "Snowbound North", ko: "북방 설원", pool: "fantasy", named: worldNamed("snow_north"),
     pitch: "Log villages behind palisades, frozen lakes and ice caves; long winters, hearth stories, things sleeping under the ice.",
     composer: { tool: "compose_snow_north_map", param: "style", newMap: true, exits: true },
     kinds: [
@@ -171,7 +162,7 @@ export const WORLDS: readonly WorldSetting[] = [
     ],
   },
   {
-    id: "desert_east", tilesetId: "desert_east", name: "Desert of the East", ko: "사막 동방", pool: "fantasy", named: (t) => describesDesertEast(t), dress: "이국적",
+    id: "desert_east", tilesetId: "desert_east", name: "Desert of the East", ko: "사막 동방", pool: "fantasy", named: worldNamed("desert_east"), dress: "이국적",
     pitch: "Oasis towns, bazaars and a sultan's palace on the sand, with pyramids and sealed tombs beyond; caravans, bargains, curses.",
     composer: { tool: "compose_desert_east_map", param: "kind", exits: true },
     program: { decl: DESERT_SETTLEMENT, size: (kind, program) => desertProgramSize(kind as DesertKind, program), roomTool: "compose_desert_east_room", rooms: { shop: [10, 8] } },
@@ -189,7 +180,7 @@ export const WORLDS: readonly WorldSetting[] = [
     ],
   },
   {
-    id: "pirate_isles", tilesetId: "pirate_isles", name: "Pirate Isles", ko: "해적 군도", pool: "fantasy", named: (t) => describesPiratePlace(t),
+    id: "pirate_isles", tilesetId: "pirate_isles", name: "Pirate Isles", ko: "해적 군도", pool: "fantasy", named: worldNamed("pirate_isles"),
     pitch: "Tropical islands, a rowdy harbor, a fort and wrecks on the reef; maps, mutiny and buried things.",
     composer: { tool: "compose_pirate_isles_map", param: "kind", exits: true },
     kinds: [
@@ -206,7 +197,7 @@ export const WORLDS: readonly WorldSetting[] = [
     ],
   },
   {
-    id: "sky_island", tilesetId: "sky_island", name: "Sky Islands", ko: "하늘섬", pool: "fantasy", named: (t) => describesSkyIsland(t),
+    id: "sky_island", tilesetId: "sky_island", name: "Sky Islands", ko: "하늘섬", pool: "fantasy", named: worldNamed("sky_island"),
     pitch: "Islands floating over a sea of clouds, joined by rope bridges and airships; old shrines, wind, things falling from above.",
     composer: { tool: "compose_sky_island_map", param: "style" },
     kinds: [
@@ -221,7 +212,7 @@ export const WORLDS: readonly WorldSetting[] = [
     ],
   },
   {
-    id: "steampunk_city", tilesetId: "steampunk_city", name: "Steam City", ko: "증기 도시", pool: "open", named: (t) => describesSteampunk(t),
+    id: "steampunk_city", tilesetId: "steampunk_city", name: "Steam City", ko: "증기 도시", pool: "open", named: worldNamed("steampunk_city"),
     pitch: "Brick streets under smoke, factories, canals and airship moorings; inventors, strikes, machines that should not run.",
     composer: { tool: "compose_steampunk_city_map", param: "style", newMap: true },
     kinds: [
@@ -238,7 +229,7 @@ export const WORLDS: readonly WorldSetting[] = [
     ],
   },
   {
-    id: "prehistoric", tilesetId: "prehistoric", name: "Primeval World", ko: "선사 시대", pool: "open", named: (t) => describesPrehistoric(t),
+    id: "prehistoric", tilesetId: "prehistoric", name: "Primeval World", ko: "선사 시대", pool: "open", named: worldNamed("prehistoric"),
     pitch: "Tribal huts around a fire, swamps, a smoking volcano and a valley of giant bones; hunts, spirits and omens.",
     composer: { tool: "compose_prehistoric_map", param: "style", newMap: true, exits: true },
     kinds: [
@@ -253,7 +244,7 @@ export const WORLDS: readonly WorldSetting[] = [
     ],
   },
   {
-    id: "sengoku_edo", tilesetId: "sengoku_edo", name: "Sengoku · Edo Japan", ko: "전국·에도", pool: "open", named: (t) => describesSengoku(t),
+    id: "sengoku_edo", tilesetId: "sengoku_edo", name: "Sengoku · Edo Japan", ko: "전국·에도", pool: "open", named: worldNamed("sengoku_edo"),
     pitch: "Castle towns, inn streets, samurai estates and temples; duty, rivalry and night visitors.",
     composer: { tool: "compose_sengoku_edo_map", param: "style" },
     kinds: [
@@ -274,7 +265,7 @@ export const WORLDS: readonly WorldSetting[] = [
     ],
   },
   {
-    id: "sf_station", tilesetId: "sf_station", name: "Orbital Station", ko: "우주 정거장", pool: "open", named: (t) => describesSfPlace(t),
+    id: "sf_station", tilesetId: "sf_station", name: "Orbital Station", ko: "우주 정거장", pool: "open", named: worldNamed("sf_station"),
     pitch: "A station lobby, orbital decks, a research lab and a moon base; malfunctions, quarantine, signals from outside.",
     composer: { tool: "compose_sf_station_map", param: "kind" },
     kinds: [
@@ -285,7 +276,7 @@ export const WORLDS: readonly WorldSetting[] = [
     ],
   },
   {
-    id: "cyberpunk_city", tilesetId: "cyberpunk_city", name: "Cyberpunk Neon Megacity", ko: "사이버펑크 시티", pool: "open", named: (t) => describesCyberpunk(t) || namesCyberpunkTileset(t),
+    id: "cyberpunk_city", tilesetId: "cyberpunk_city", name: "Cyberpunk Neon Megacity", ko: "사이버펑크 시티", pool: "open", named: worldNamed("cyberpunk_city"),
     pitch: "Rain-slicked neon avenues, street-food night markets, tangled Kowloon alleys, megacorp towers, ripperdoc clinics and netrunner bunkers; chrome implants, data heists and corporate enforcers.",
     composer: { tool: "compose_cyberpunk_city_map", param: "style" },
     kinds: [
@@ -304,7 +295,7 @@ export const WORLDS: readonly WorldSetting[] = [
     ],
   },
   {
-    id: "wasteland", tilesetId: "wasteland_ruins", name: "Wasteland", ko: "황무지", pool: "named", named: (t) => WASTELAND_WORDS.test(t),
+    id: "wasteland", tilesetId: "wasteland_ruins", name: "Wasteland", ko: "황무지", pool: "named", named: worldNamed("wasteland"),
     pitch: "A survivors' settlement, a shanty town and a ruined city; scarcity, barricades, what is left of the old world.",
     composer: { tool: "compose_wasteland_map", param: "kind" },
     kinds: [
@@ -314,7 +305,7 @@ export const WORLDS: readonly WorldSetting[] = [
     ],
   },
   {
-    id: "wizarding_world", tilesetId: "wizarding_world", name: "School of Witchcraft & Wizardry", ko: "마법 학교", pool: "fantasy", named: (t) => matchesExplicitWorldId(t, "wizarding_world"),
+    id: "wizarding_world", tilesetId: "wizarding_world", name: "School of Witchcraft & Wizardry", ko: "마법 학교", pool: "fantasy", named: worldNamed("wizarding_world"),
     pitch: "A gothic stone castle courtyard, snow-dusted Hogsmeade shops, an outdoor Quidditch pitch, Black Lake boathouse, house dormitories and potion dungeons; classes, rivalries and vanished professors.",
     composer: { tool: "compose_wizarding_world_map", param: "style" },
     kinds: [
@@ -338,7 +329,7 @@ export const WORLDS: readonly WorldSetting[] = [
     ],
   },
   {
-    id: "gothic_manor", tilesetId: "gothic_manor", name: "Gothic Manor & Graveyard", ko: "고딕 저택", pool: "named", named: (t) => matchesExplicitWorldId(t, "gothic_manor"),
+    id: "gothic_manor", tilesetId: "gothic_manor", name: "Gothic Manor & Graveyard", ko: "고딕 저택", pool: "named", named: worldNamed("gothic_manor"),
     pitch: "An iron-fenced manor in the fog, a chapel graveyard and a cursed gallery; family secrets, candlelight and things stirring in the crypt.",
     composer: { tool: "build_gothic_place", param: "place", newMap: true },
     kinds: [
@@ -357,7 +348,7 @@ export const WORLDS: readonly WorldSetting[] = [
     ],
   },
   {
-    id: "joseon_baram", tilesetId: "joseon_baram", name: "Joseon Dynasty", ko: "조선 시대", pool: "open", named: (t) => JOSEON_WORLD_WORDS.test(t),
+    id: "joseon_baram", tilesetId: "joseon_baram", name: "Joseon Dynasty", ko: "조선 시대", pool: "open", named: worldNamed("joseon_baram"),
     pitch: "Thatched and tiled hanok villages, a walled capital, taverns, magistrates and mountain hunting grounds; secret royal inspectors, conspiracies and tiger passes.",
     composer: { tool: "import_region_reference", param: "id", newMap: true },
     kinds: [
@@ -376,7 +367,7 @@ export const WORLDS: readonly WorldSetting[] = [
     ],
   },
   {
-    id: "murim_wuxia", tilesetId: "murim_wuxia", name: "Jianghu · Wuxia Martial World", ko: "무림 강호", pool: "open", named: (t) => describesMurim(t) || namesMurimTileset(t),
+    id: "murim_wuxia", tilesetId: "murim_wuxia", name: "Jianghu · Wuxia Martial World", ko: "무림 강호", pool: "open", named: worldNamed("murim_wuxia"),
     pitch: "Mountain martial-arts sects, bustling jianghu inns, armed escort agencies, bamboo hermitages and a blood-cult fortress; secret manuals, duels on the leitai and sworn brotherhoods.",
     composer: { tool: "compose_murim_wuxia_map", param: "style" },
     kinds: [
@@ -395,7 +386,7 @@ export const WORLDS: readonly WorldSetting[] = [
     ],
   },
   {
-    id: "farm_valley", tilesetId: "farm_valley", name: "Cozy Farm & Orchard Valley", ko: "농장·목장 계곡", pool: "open", named: (t) => describesFarmValley(t) || namesFarmValleyTileset(t),
+    id: "farm_valley", tilesetId: "farm_valley", name: "Cozy Farm & Orchard Valley", ko: "농장·목장 계곡", pool: "open", named: worldNamed("farm_valley"),
     pitch: "Sunlit homestead pastures, red barns, apple orchards, a farmers' market and a riverside mill; seasonal harvests, livestock, artisan goods and village festivals.",
     composer: { tool: "compose_farm_valley_map", param: "style" },
     kinds: [
@@ -410,7 +401,7 @@ export const WORLDS: readonly WorldSetting[] = [
     ],
   },
   {
-    id: "hunter_gate", tilesetId: "hunter_gate", name: "Modern Hunter & Dimensional Gate", ko: "헌터·던전 게이트", pool: "open", named: (t) => describesHunterGate(t) || namesHunterGateTileset(t),
+    id: "hunter_gate", tilesetId: "hunter_gate", name: "Modern Hunter & Dimensional Gate", ko: "헌터·던전 게이트", pool: "open", named: worldNamed("hunter_gate"),
     pitch: "Cordoned S-Rank dimensional gates in modern city plazas, hunter guild towers, mana-crystal exchanges and abyssal boss raids; awakening evaluations, rune weapons and dungeon breaks.",
     composer: { tool: "compose_hunter_gate_map", param: "style" },
     kinds: [
@@ -426,7 +417,7 @@ export const WORLDS: readonly WorldSetting[] = [
     ],
   },
   {
-    id: "occult_zombie", tilesetId: "occult_zombie", name: "K-Occult Exorcism & Quarantine", ko: "K-오컬트·도심 격리", pool: "named", named: (t) => describesOccultZombie(t) || namesOccultZombieTileset(t),
+    id: "occult_zombie", tilesetId: "occult_zombie", name: "K-Occult Exorcism & Quarantine", ko: "K-오컬트·도심 격리", pool: "named", named: worldNamed("occult_zombie"),
     pitch: "Barricaded Korean quarantine blocks, an abandoned hospital, looted marts, subway shelters and a mountain shaman village under talisman seals; curses, gut rituals and outbreak survivors.",
     composer: { tool: "compose_occult_zombie_map", param: "style" },
     kinds: [
@@ -480,9 +471,12 @@ export function pickWorld(project: Pick<Project, "tilesets" | "maps">, projectKe
   const have = WORLDS.filter((w) => project.tilesets[w.tilesetId]);
   const lived = Object.values(project.maps).filter((m) => isLivedMap(m));
   if (lived.length) return have.find((w) => w.composer && lived.some((m) => m.tilesetId === w.tilesetId));
-  const named = have.find((w) => w.named(request));
+  const declared = declaredTurn(task)?.world;
+  if (declared === "none") return undefined;
+  const named = (declared ? have.find((w) => w.id === declared) : undefined)
+    ?? have.find((w) => w.named(request) || (task !== request && w.named(task)));
   if (named) return named;
-  if (hasThemeWord(request) || !projectKey?.trim() || !fitsAnyWorld(task)) return undefined;
+  if (!projectKey?.trim() || !fitsAnyWorld(task)) return undefined;
   const pool = have.filter((w) => w.pool === "fantasy" || (w.pool === "open" && !FANTASY_WORDS.test(task)));
   return pool.length >= 2 ? pool[projectKeyHash(`world|${projectKey}`) % pool.length] : undefined;
 }
@@ -599,7 +593,8 @@ export function worldCard(world: WorldSetting): string {
     "(★ = fits fights and a boss — code puts visible enemies and a treasure chest in every ★ place; put the battle steps there.)",
     `- Size: a new game is a first playable version (scale:"mvp", the default) — ${MVP_PLACES.min} to ${MVP_PLACES.max} places, one core loop, 5-10 minutes to the last step and no ending event; the user grows it later («다음 지역 만들어 줘» → build_places{add}). Only when the user explicitly asks for a big, long or full game send scale:"full" and list ${Math.min(MIN_WORLD_PLACES, world.kinds.length * MAX_SAME_KIND)} to 8 places.`,
     `- In write_blueprint list places:[{name, kind, from?}] — ${MVP_PLACES.min} to ${MVP_PLACES.max} places (mvp) or ${Math.min(MIN_WORLD_PLACES, world.kinds.length * MAX_SAME_KIND)} to 8 (full), at least ${Math.min(MVP_PLACES.min, minDistinct)} (mvp) or ${minDistinct} (full) different kinds, no kind more than ${MAX_SAME_KIND} times. The first place is where the game starts; each later place is entered from «from» (default: the place listed before it); an indoor place hangs off a door of its «from» place. Spread the steps over at least ${MVP_PLACES.min} places (mvp) or ${MIN_STEP_PLACES} (full).`,
-    `- Then call build_places once: code builds every listed place and links the doors and roads between them${world.composer ? " (no make_place, no layouts to design, no author_forest_route)" : " (to design a village, dungeon or interior yourself, call make_place with the same name first — build_places builds whatever is still missing)"}. To add a place later: build_places{add:[{name, kind, from}]}.`,
+    `- For unique, prompt-tailored outdoor maps in this world (recommended — avoids repetitive fixed templates): call make_place({spec:{type:"village"|"street", name, style:"${world.id}"}}) to receive this chipset's exact terrain/kit catalog, then call make_place again with spec.villageCanvas to author your own curved roads, water, plazas, walls and buildings directly!`,
+    `- Or call build_places once to scaffold remaining blueprint places and auto-link doors/roads${world.composer ? " (any outdoor place you already authored with make_place + spec.villageCanvas is kept as-is, and indoor rooms hang off its doors)" : " (to design a village, dungeon or interior yourself, call make_place with the same name first — build_places builds whatever is still missing)"}. To add a place later: build_places{add:[{name, kind, from}]} or make_place with style:"${world.id}" + spec.villageCanvas.`,
     "- After build_places: build_blueprint_path with steps:[{id, lines…}] (the words of every talk, choice and battle step), then more people and events per place (add_people, add_event…).",
   ].join("\n");
 }

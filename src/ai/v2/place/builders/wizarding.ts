@@ -276,5 +276,6 @@ export const WIZARDING_BUILDER: PlaceBuilder = {
 };
 
 export const WIZARDING_CARD = "[Magic school style:wizarding] Put style:\"wizarding\" for magic school / dormitory / Hogsmeade / Hogwarts-like places (the code does not read names for this). " +
+  "★ Outdoor (type:\"village\"|\"street\"): DO NOT default to a static preset — omit spec.preset and author a unique layout in spec.villageCanvas using the wizarding_world terrain & kit catalog below (stone courtyards, snow-cobble streets, lake shores, forest paths, greenhouses). " +
   "★ Interiors (type:\"interior\"): automatic room-template copying is disabled — ALWAYS call find_pieces({style:\"wizarding\", tags:[…]}) to inspect wizarding_world floors, walls and object ids, then pass spec.layout to make_place and refine with review_layout. " +
-  `Outdoor (type:village, spec.preset): ${presetLine(WIZARDING_OUTDOOR_PRESETS)} (default courtyard).`;
+  `Built-in static presets (use ONLY if explicitly requested): ${presetLine(WIZARDING_OUTDOOR_PRESETS)}.`;

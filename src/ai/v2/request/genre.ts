@@ -27,6 +27,7 @@ export const FANTASY_WORDS = {
 /** declare_turn.world 를 비워 둔 열린 전체 게임 또는 모험 장르 선언일 때만 임의 세계 허용. */
 export function fitsAnyWorld(request: string): boolean {
   const d = declaredTurn(request);
-  if (!d || d.world) return false;
+  if (!d || d.world || d.oneRoom) return false;
+  if (d.genre && d.genre !== "adventure") return false;
   return d.scope === "wholeGame" || d.genre === "adventure";
 }

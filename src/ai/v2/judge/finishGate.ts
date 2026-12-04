@@ -23,8 +23,13 @@ import { findingEn, refNames, type RefNames } from "./findingEn";
 import { endsAtMvp } from "./blueprintScale";
 import { jsonEqual } from "@/util/structuralJson";
 
-/** 안 바뀌어도 정상인 쓰기 도구 — 설정(이미 기본값일 수 있다)·스토어 평가/답글/소식 카드. */
-const NO_CHANGE_OK = (name: string): boolean => name === "set_project_settings" || /^store_(game|review)_/u.test(name);
+/** 안 바뀌어도 정상인 도구 — 설정(이미 기본값일 수 있다) 및 프로젝트 파일을 바꾸지 않는 스토어 조회·제안 카드 도구. */
+const NO_CHANGE_OK_TOOLS: ReadonlySet<string> = new Set([
+  "set_project_settings",
+  "store_search", "store_my_items", "store_game_reviews", "store_game_changes",
+  "store_game_post", "store_review_reply", "store_publish", "store_set_visibility",
+]);
+const NO_CHANGE_OK = (name: string): boolean => NO_CHANGE_OK_TOOLS.has(name);
 
 /** 음악 요청의 일감인 게임 검사 — 나머지(이미 있던 위협·출하 차단 등)는 음악만 바라는 요청에서 참고다. */
 const MUSIC_WORK: ReadonlySet<string> = new Set(["음악", "효과음", "실행", "부작용"]);

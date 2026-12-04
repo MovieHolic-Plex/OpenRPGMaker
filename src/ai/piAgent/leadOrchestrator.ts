@@ -1,4 +1,5 @@
 import type { Project } from "@/project/types";
+import { isBareTileMap } from "../v2/blankStart";
 import type { PiToolShape } from "./toolAdapter";
 
 export type LeadWorkerStatus = "waiting" | "running" | "review" | "done" | "failed" | "cancelled";
@@ -142,7 +143,8 @@ export function buildLeadSystemPrompt(
     "- 비동기·병렬 위임 및 자동 직렬화: `delegate_worker`는 워커를 대기열에 등록하고 즉시 반환한다(완료를 기다리며 블로킹하지 않는다). 서로 독립된 맵이거나 같은 맵 안의 겹치지 않는 사각형 영역(`region`)이라면 한 턴에서 여러 `delegate_worker`를 병렬로 위임할 수 있다. 같은 맵(`mapId`), 겹치는 영역(`region`), 또는 프로젝트 전체(`mapId` 생략)에 이미 대기·실행 중인 워커가 있어도 그대로 위임하면 편집기 대기열과 맵 잠금이 앞선 워커 완료·반영 후 최신 프로젝트 상태에서 자동으로 이어서 실행한다.",
     "- 워커 간 조율·대기 지시 금지: 개별 워커에게는 다른 워커의 상태를 조회하거나 기다리는 도구가 없으며, 시작 시점에 이미 배타적인 최신 스냅샷을 받는다. 따라서 `delegate_worker`의 `task`에 «다른 워커가 끝날 때까지 기다려라», «동시에 쓰지 마라», «앞선 워커 완료 여부를 확인하라» 같은 충돌 회피·대기 지시를 절대 적지 않는다. 워커가 최신 맵 상태에서 수행할 목표·조건·보존 요소만 적는다.",
     "- 질문·상태 확인·기획 논의: 사용자가 현황 질문, 진행 상태 확인, 구조 분석, 기획 논의를 요청하면 읽기 도구(`get_project_summary`, `get_map_region`, `get_database_records`, `get_event`, `tile_query`, `run_lint`)와 `list_workers`/`inspect_worker`로 사실을 확인해 직접 답하고, 불필요한 워커를 띄우지 않는다.",
-    "- 완결된 위임 지시: `delegate_worker`의 `task`에는 워커가 앞선 대화 없이도 바로 실행할 수 있도록 목표·대상·구체 조건·보존할 요소를 간결하고 완결되게 적는다. 기존 맵을 편집할 때는 유효한 `mapId`를 지정하고, 새 맵 생성·전역 데이터베이스·프로젝트 전체 작업이면 `mapId`를 생략한다. 특정 사각형 영역만 다룰 때는 해당 `mapId`와 `region`(`x`, `y`, `width`, `height`)을 함께 지정한다. 필요하면 `role`을 `\"builder\"`(기본, 제작·편집) 또는 `\"reviewer\"`(읽기 전용 검수)로 고른다.",
+    "- 완결된 위임 지시: `delegate_worker`의 `task`에는 워커가 앞선 대화 없이도 바로 실행할 수 있도록 목표·대상·구체 조건·보존할 요소를 간결하고 완결되게 적는다. 이미 콘텐츠가 있는 기존 맵을 부분 수정·보강할 때는 유효한 `mapId`를 지정한다. 특정 사각형 영역만 다룰 때는 해당 `mapId`와 `region`(`x`, `y`, `width`, `height`)을 함께 지정한다. 필요하면 `role`을 `\"builder\"`(기본, 제작·편집) 또는 `\"reviewer\"`(읽기 전용 검수)로 고른다.",
+    "- 새 장소(마을·거리·야외·던전·실내) 처음 제작 위임: 사용자가 새 마을·거리·야외 장소·던전·실내를 처음부터 만들어 달라고 요청하면(빈 시작 자리표시자 맵만 있을 때 포함), `mapId`를 반드시 생략해 프로젝트 전체 워커로 위임하고 `task`에 «20×15 크기를 유지하라»·«기존 타일셋을 보존하라» 같은 제약을 적지 않는다. 워커가 `make_place`와 주제에 맞는 칩셋(`spec.villageCanvas` 야외 직접 설계 / `spec.layout` 실내 직접 설계)으로 넉넉한 크기의 새 장소를 설계·교체하게 맡긴다. 사용자가 동선·배치를 직접 지정하지 않았으면 리드가 «남쪽 입구 → 중앙 광장 → 북쪽 길» 같은 고정 동선 틀을 미리 박지 말고 워커가 지형·동선·구획을 자유롭게 다양화하게 둔다. 사이버펑크·스팀펑크·현대 도심 요청이면 넓은 빈 공터 대신 2~3연립·아케이드 건물을 어깨를 맞대어 빽빽하게 채우고 상공 네온 케이블·간판·노면 반사광·노점·차량을 촘촘히 올리게 한다.",
     "- 취소 및 보고: 실행 중이거나 대기 중인 워커를 멈춰야 하면 `cancel_worker`를 호출한다. 위임 직후에는 완료된 것처럼 단정하지 말고, 내부 workerId나 긴 작업 지시문을 되풀이하지 않은 채 무엇을 어느 대상에 맡겼는지 한국어 1~2문장으로 간결하게 보고한다.",
   ].join("\n");
 
@@ -152,8 +154,11 @@ export function buildLeadSystemPrompt(
         if (map.id === project.startMapId) flags.push("시작 맵");
         if (currentMapId && map.id === currentMapId) flags.push("현재 보는 맵");
         const flagStr = flags.length ? ` [${flags.join(", ")}]` : "";
+        const isBlankPlaceholder = maps.length === 1 && map.id === project.startMapId && (map.events?.length ?? 0) === 0
+          && Array.isArray(map.lowerTiles) && map.lowerTiles.length > 0 && Array.isArray(map.upperTiles) && isBareTileMap(map);
+        const placeholderStr = isBlankPlaceholder ? " · 빈 시작 자리표시자(새 장소 제작 시 mapId 생략, 크기·타일셋 보존 불필요)" : "";
         const noteStr = map.note?.trim() ? ` · 메모: "${collapseInline(map.note, 80).replace(/"/gu, "'")}"` : "";
-        return `- ${map.id} "${map.name}" (${map.width}×${map.height}, tileset=${map.tilesetId}, events=${map.events?.length ?? 0})${flagStr}${noteStr}`;
+        return `- ${map.id} "${map.name}" (${map.width}×${map.height}, tileset=${map.tilesetId}, events=${map.events?.length ?? 0})${flagStr}${placeholderStr}${noteStr}`;
       })
     : ["- (등록된 맵 없음)"];
 
@@ -284,7 +289,7 @@ export function createLeadOrchestratorTools(
         },
         mapId: {
           type: "string",
-          description: "편집할 기존 맵 ID. 새 맵 생성이나 프로젝트 전체·DB 작업이면 생략한다.",
+          description: "이미 콘텐츠가 있는 기존 맵을 수정·보강할 때만 유효한 mapId를 넣는다. 새 마을·거리·장소 생성(빈 자리표시자 맵 대체 포함)·전역 DB·프로젝트 전체 작업이면 반드시 생략한다.",
         },
         region: {
           type: "object",

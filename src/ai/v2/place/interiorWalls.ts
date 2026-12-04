@@ -457,7 +457,10 @@ export function checkWallLayout(raw: unknown, S: HandInteriorSpec, tileset: Tile
   for (const i of built.issues) {
     const at = i.x !== undefined ? ` at ${P(i.x, i.y!)}` : "";
     if (i.severity === "error") { errors.push((EN[i.code] ?? i.code) + at + who(i.x, i.y)); for (const p of hits(i.x, i.y)) if (p.src >= 0) badObjects.add(p.src); }
-    else if (i.code === "unreachable-piece") { const m = /\(([^()]+)\) @\((\d+),(\d+)\)/u.exec(i.message) ?? /@\((\d+),(\d+)\)/u.exec(i.message); stuck.push(m ? (m.length === 4 ? `"${m[1]}"@(${m[2]},${m[3]})` : `a table @(${m[1]},${m[2]})`) : `a piece${at}${who(i.x, i.y)}`); }
+    else if (i.code === "unreachable-piece") {
+      const piece = hits(i.x, i.y)[0];
+      stuck.push(piece ? `"${piece.id}"@${P(piece.x, piece.y)}` : i.x !== undefined && i.y !== undefined ? `a table @${P(i.x, i.y)}` : `a piece${at}${who(i.x, i.y)}`);
+    }
     else if (i.code === "too-many-layers") warnings.push(`too many stacked pieces${at}${who(i.x, i.y)}`);
   }
   if (stuck.length) warnings.push(`${stuck.length} piece${stuck.length === 1 ? " has" : "s have"} no free side you can walk up to (each needs one reachable floor cell beside it — a seat beside it counts): ${stuck.slice(0, 12).join(", ")}${stuck.length > 12 ? ", …" : ""}.`);

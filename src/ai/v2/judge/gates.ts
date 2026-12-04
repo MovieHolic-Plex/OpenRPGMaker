@@ -9,7 +9,8 @@ import type { ProjectIndex } from "../loop/refs";
 const SHIP_DEFAULT_LEAK: ReadonlySet<string> = new Set(["ending-bg", "ending-screen", "title-image", "title-name", "bundled-picture", "art-generation", "opening", "opening-music", "opening-missing", "maps-min", "quests-min", "act-depth-min"]);
 
 /** 관문이 낸 항목의 열쇠인가 — 판정 묶음(game·ship·scene·play)이나 장소 고치기(place). 검토자(adv·lead)·화면 검수(vqa) 열쇠는 아니다. */
-const isGateKey = (key: string): boolean => /^(?:game|ship|scene|play|place):/u.test(key);
+const GATE_KEY_PREFIXES = ["game:", "ship:", "scene:", "play:", "place:"] as const;
+const isGateKey = (key: string): boolean => GATE_KEY_PREFIXES.some((p) => key.startsWith(p));
 
 const keyOf = (store: TodoStore, item: TodoItem): string | undefined => store.meta.get(item.id)?.key;
 
@@ -26,7 +27,7 @@ function capReopened(store: TodoStore, items: readonly TodoItem[], what: string)
  * 끝맺음 관문 문제(v2GateProblems)를 gate·critic 항목으로. capMapIds = 고치기 상한에 닿은 장소 맵 — 그 맵의 장소 항목이 문제 목록에서 사라져도
  * «고쳐짐»이 아니라 «상한»이다(막힘으로 닫는다).
  */
-const ID_PREFIX = /^(?:sw|var|ev|map|item|troop|enemy|actor|skill|state|class|armor|weapon|chest|npc|tex)_/u;
+const ID_PREFIXES = ["sw_", "var_", "ev_", "map_", "item_", "troop_", "enemy_", "actor_", "skill_", "state_", "class_", "armor_", "weapon_", "chest_", "npc_", "tex_"] as const;
 const isWordChar = (c: string | undefined): boolean => !!c && ((c >= "a" && c <= "z") || (c >= "A" && c <= "Z") || (c >= "0" && c <= "9") || c === "_");
 const isLowerIdent = (s: string): boolean => {
   if (!s.includes("_") || s.startsWith("_") || s.endsWith("_") || s.includes("__")) return false;
@@ -35,7 +36,7 @@ const isLowerIdent = (s: string): boolean => {
     const c = s[i]!;
     if (!((c >= "a" && c <= "z") || (c >= "0" && c <= "9") || c === "_")) return false;
   }
-  return !ID_PREFIX.test(s);
+  return !ID_PREFIXES.some((p) => s.startsWith(p));
 };
 
 function scanTools(text: string): { named: string[]; mentioned: string[] } {

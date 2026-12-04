@@ -170,13 +170,13 @@ export function tilesetLookReliefStyle(tilesetId: string, look: TilesetLook | un
   return reliefStyleForGround(cliff ?? style, tilesetLookGround(tilesetId, look));
 }
 
-/** 겉모습 갈래의 선택지 이름(표 순서). 맨 앞 "" 는 «원래 그림» — 물빛(water)과 절벽 모습(cliff)에는 없다. */
+/** 겉모습 갈래의 선택지 이름(표 순서). 맨 앞 "" 는 «원래 그림» — 물빛(water)·절벽 모습(cliff)·풀 결(grain)·던전(dungeon)·집 벌(houses)에는 없다. */
 export function tilesetLookOptions(table: TilesetLookTable, part: TilesetLookPart): string[] {
   // 절벽 모습에는 «원래 그림»(되풀이 무늬 풀 둑) 선택지가 없다 — 새 게임은 모두 자연 면 절벽을 받는다(2026-11-14 오너 「벽이 타일 하나를 복사한 느낌은 싫다」). 표에 없으면 비어 있다.
   const names = Object.keys(partOptions(table, part));
   if (part === "water") return names;
-  // 풀 결에도 «원래 그림»(한 칸 풀밭) 선택지가 없다 — 새 게임은 모두 결이 있는 풀밭을 받는다(2026-11-14 오너). 표에 결이 없으면 비어 있다.
-  return (part === "cliff" || part === "grain" || part === "dungeon") && names.length ? names : ["", ...names];
+  // 풀 결·던전·집 벌에도 «원래 그림» 선택지가 없다 — 새 게임은 늘 결이 있는 풀밭·던전 겉가죽·개정 집 벌(white/stone/timber/brick)을 받는다.
+  return (part === "cliff" || part === "grain" || part === "dungeon" || part === "houses") && names.length ? names : ["", ...names];
 }
 
 /** 그 겉모습의 절벽 모습(표의 cliff 선택지) — 절벽 면 양식과 단 높이 습관. 고르지 않은 게임(옛 게임·열쇠 없는 편집)은 undefined. */
