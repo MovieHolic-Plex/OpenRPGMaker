@@ -242,6 +242,7 @@ def bake_seed_to_bundles(
     *,
     retire_legacy: bool = True,
     waiver_id: str = "owner-building-gen-100-2026-12-02",
+    only_tileset: str | None = None,
 ) -> dict[str, Any]:
     """Verify, pack (Track 1), bake into bundled tilesets (Track 2), and retire legacy buildings."""
     import sys as _sys
@@ -265,13 +266,15 @@ def bake_seed_to_bundles(
         if tid not in WORLD_BUNDLES:
             raise ValueError(f"seed kit '{entry['id']}' has unknown bundled tilesetId '{tid}'")
         kit_path = repo_root / str(entry["kitSpec"])
-        spec, part_images, compounds, errors, _warnings = load_and_assemble_kit(kit_path, write_assembled=True)
+        is_target_kit = only_tileset is None or tid == only_tileset
+        spec, part_images, compounds, errors, _warnings = load_and_assemble_kit(kit_path, write_assembled=is_target_kit)
         if errors:
             raise RuntimeError(f"Gate failure in {entry['id']} ({kit_path}):\n  " + "\n  ".join(errors[:12]))
 
         # Track 1: QA sheets + deduplicated oprn-store-pack/1
-        render_qa_sheets(spec, part_images, compounds, kit_path.parent / "qa")
-        build_modular_store_pack(kit_path, kit_path.parent / "dist-pack")
+        if is_target_kit:
+            render_qa_sheets(spec, part_images, compounds, kit_path.parent / "qa")
+            build_modular_store_pack(kit_path, kit_path.parent / "dist-pack")
 
         total_parts += len(part_images)
         total_compounds += len(compounds)
@@ -318,8 +321,13 @@ def bake_seed_to_bundles(
     world_reports: dict[str, Any] = {}
     all_retired_ids: set[str] = set()
 
-    # Retire across ALL 19 WORLD_BUNDLES when retire_legacy=True, and append new compounds where present
-    target_worlds = list(WORLD_BUNDLES.keys()) if retire_legacy else list(grouped_compounds.keys())
+    # Retire across ALL 19 WORLD_BUNDLES when retire_legacy=True (unless restricted via only_tileset)
+    if only_tileset is not None:
+        if only_tileset not in WORLD_BUNDLES:
+            raise ValueError(f"Unknown --tileset '{only_tileset}'")
+        target_worlds = [only_tileset]
+    else:
+        target_worlds = list(WORLD_BUNDLES.keys()) if retire_legacy else list(grouped_compounds.keys())
 
     for tid in target_worlds:
         stem, slug, pfx, themes_ko, _default_sign = WORLD_BUNDLES[tid]
@@ -540,14 +548,24 @@ def bake_seed_to_bundles(
         ] + new_sb_entries
         sb_path.write_text(json.dumps(sb_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # Write retirement ledger receipt
+    # Write retirement ledger receipt (merge when only_tileset is set so other worlds stay intact)
     ret_path = repo_root / "harness-data" / "building-gen" / "retired-legacy-buildings.json"
+    prev_by_ts: dict[str, Any] = {}
+    if only_tileset is not None and ret_path.is_file():
+        prev_by_ts = dict((json.loads(ret_path.read_text(encoding="utf-8")).get("byTileset") or {}))
+    merged_by_ts = {
+        **prev_by_ts,
+        **{k: {"count": len(v), "ids": v} for k, v in retired_by_world.items() if v},
+    }
+    if only_tileset is not None and only_tileset not in retired_by_world and only_tileset in merged_by_ts:
+        pass
+    total_retired_count = sum(int(v.get("count", 0)) for v in merged_by_ts.values())
     ret_doc = {
         "schema": "oprn-building-gen-retirement/1",
         "updatedAt": "2026-12-02",
-        "totalRetiredBuildings": len(all_retired_ids),
+        "totalRetiredBuildings": total_retired_count,
         "totalAddedBuildingGenCompounds": total_compounds,
-        "byTileset": {k: {"count": len(v), "ids": v} for k, v in retired_by_world.items() if v},
+        "byTileset": merged_by_ts,
     }
     ret_path.write_text(json.dumps(ret_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 

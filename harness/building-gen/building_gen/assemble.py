@@ -1,4 +1,4 @@
-"""Deterministic 16px-Grid Modular Building Assembler & Compound Gate Validator (C1-C4)."""
+"""Deterministic 16px-Grid Modular Building Assembler & Compound Gate Validator (C1-C8)."""
 from __future__ import annotations
 
 import dataclasses
@@ -342,6 +342,88 @@ def assemble_compound(
                             f"severs stair at y={y_cut}px; use Stair Overbite (`stairDy=1` 2-tile stair or unshadowed threshold landing)"
                         )
                         break
+
+    # C7: Under-Eave & Mid-Wall Vertical Seam Slit Gate — forbid hollow vertical grass slits
+    #     (`>= 24px` tall) under an opaque roof eave between flanking building walls/towers
+    #     (e.g., forgetting to extend `wall_mid` behind a narrow cylindrical tower margin).
+    H_px, W_px = arr_full.shape[:2]
+    alpha_full = arr_full[:, :, 3] > 0
+    open_arch_mask = np.zeros((H_px, W_px), dtype=bool)
+    for ry in range(th):
+        for rx in range(tw):
+            if cell_role[ry][rx] in ("B", "O", "."):
+                open_arch_mask[ry * TILE_SIZE : (ry + 1) * TILE_SIZE, rx * TILE_SIZE : (rx + 1) * TILE_SIZE] = True
+    eave_rows: dict[int, int] = {}
+    for st in expanded:
+        pid = str(st["part"])
+        pdef = part_defs.get(pid)
+        if not pdef:
+            continue
+        role = str(pdef.get("role", ""))
+        sx, sy = int(st["x"]), int(st["y"])
+        pw, ph = int(pdef.get("w", 1)), int(pdef.get("h", 1))
+        if role in {"piloti_bay", "skybridge", "arcade_bay", "porch_column", "awning"}:
+            open_arch_mask[sy * TILE_SIZE : (sy + ph) * TILE_SIZE, sx * TILE_SIZE : (sx + pw) * TILE_SIZE] = True
+        if role in {"roof_left", "roof_mid", "roof_right"}:
+            y_eave = (sy + ph) * TILE_SIZE
+            for xx in range(sx * TILE_SIZE + 2, (sx + pw) * TILE_SIZE - 2):
+                if 0 <= xx < W_px and 0 < y_eave < H_px and alpha_full[y_eave - 1, xx]:
+                    eave_rows[xx] = max(eave_rows.get(xx, 0), y_eave)
+
+    slit_cols: list[tuple[int, int, int]] = []
+    for xx, y_eave in sorted(eave_rows.items()):
+        y_end = min(H_px, y_eave + 3 * TILE_SIZE)
+        if y_end - y_eave < 24:
+            continue
+        has_left = bool(alpha_full[y_eave:y_end, : max(0, xx - 12)].any())
+        has_right = bool(alpha_full[y_eave:y_end, min(W_px, xx + 13) :].any())
+        if not (has_left and has_right):
+            continue
+        col_empty = (~alpha_full[y_eave:y_end, xx]) & (~open_arch_mask[y_eave:y_end, xx])
+        cur_run = 0
+        best_run = 0
+        for v in col_empty:
+            if bool(v):
+                cur_run += 1
+                if cur_run > best_run:
+                    best_run = cur_run
+            else:
+                cur_run = 0
+        if best_run >= 24:
+            slit_cols.append((xx, y_eave, best_run))
+    if slit_cols:
+        x_first, y_first, h_first = slit_cols[0]
+        x_last = slit_cols[-1][0]
+        errs.append(
+            f"{cid}: vertical wall-seam slit C7 failed — {len(slit_cols)}px wide x {h_first}px tall hollow gap "
+            f"(x={x_first}..{x_last}, y>={y_first}) directly under roof eave between flanking walls/towers; "
+            f"extend `wall_mid`/`band_mid` behind overlapping tower/wing margins"
+        )
+
+    # C8: Foreground Terrace / Balustrade Contiguity Gate — forbid floating `wall_fence` stamps
+    #     that leave a full-width horizontal grass band (`>= 7px` tall across `>= 75%` of width)
+    #     between the upper building plinth and the balustrade rail.
+    for st in expanded:
+        pid = str(st["part"])
+        pdef = part_defs.get(pid)
+        if not pdef or pdef.get("role") != "wall_fence":
+            continue
+        sx, sy = int(st["x"]), int(st["y"])
+        pw, ph = int(pdef.get("w", 1)), int(pdef.get("h", 1))
+        if sy <= 0:
+            continue
+        x0, x1 = sx * TILE_SIZE, min(W_px, (sx + pw) * TILE_SIZE)
+        y0, y1 = sy * TILE_SIZE, min(H_px, (sy + ph) * TILE_SIZE)
+        if x1 > x0 and y0 > 0 and float(alpha_full[y0 - 1, x0:x1].mean()) >= 0.75:
+            gap_rows = 0
+            for yy in range(y0, y1):
+                if float((~alpha_full[yy, x0:x1]).mean()) >= 0.75 and bool(alpha_full[yy + 1 : y1, x0:x1].any()):
+                    gap_rows += 1
+            if gap_rows >= 7:
+                errs.append(
+                    f"{cid}: floating balustrade/fence C8 failed — '{pid}' at ({sx},{sy}) leaves {gap_rows}px tall "
+                    f"horizontal transparent gap below building plinth; pave terrace deck or align fence flush with wall"
+                )
 
     sign_slot = comp_spec.get("signSlot")
     labels = comp_spec.get("labels")

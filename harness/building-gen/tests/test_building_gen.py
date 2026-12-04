@@ -145,6 +145,69 @@ class BuildingGenTests(unittest.TestCase):
             manifest = json.loads((root / "dist" / "manifest.json").read_text(encoding="utf-8"))
             self.assertEqual(manifest["schema"], "oprn-store-pack/1")
 
+    def test_c7_wall_slit_and_c8_floating_balustrade_rejected(self) -> None:
+        pal = load_palette(PAL_PATH)
+        c_roof = pal.ramps["kawara"][4]
+        c_wall = pal.ramps["stone"][3]
+        c_door = pal.ramps["aka"][3]
+
+        part_defs = {
+            "rl": {"id": "rl", "role": "roof_left", "w": 2, "h": 2},
+            "rm": {"id": "rm", "role": "roof_mid", "w": 1, "h": 2},
+            "rr": {"id": "rr", "role": "roof_right", "w": 2, "h": 2},
+            "wl": {"id": "wl", "role": "wall_left", "w": 1, "h": 2},
+            "wm": {"id": "wm", "role": "wall_mid", "w": 1, "h": 2},
+            "wr": {"id": "wr", "role": "wall_right", "w": 1, "h": 2},
+            "gate": {"id": "gate", "role": "grand_portal", "w": 4, "h": 2},
+            "tower": {"id": "tower", "role": "tower_shaft", "w": 4, "h": 4},
+            "fence": {"id": "fence", "role": "wall_fence", "w": 4, "h": 2},
+        }
+        # Cylinder tower leaving dx=0..6 transparent on left edge
+        tw_im = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+        for y in range(64):
+            for x in range(7, 57):
+                tw_im.putpixel((x, y), (*c_wall, 255))
+        # Floating balustrade leaving dy=0..8 transparent at top
+        fn_im = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
+        for y in range(9, 28):
+            for x in range(64):
+                fn_im.putpixel((x, y), (*c_wall, 255))
+
+        part_images = {
+            "rl": _solid_part(2, 2, c_roof),
+            "rm": _solid_part(1, 2, c_roof),
+            "rr": _solid_part(2, 2, c_roof),
+            "wl": _solid_part(1, 2, c_wall),
+            "wm": _solid_part(1, 2, c_wall),
+            "wr": _solid_part(1, 2, c_wall),
+            "gate": _solid_part(4, 2, c_door),
+            "tower": tw_im,
+            "fence": fn_im,
+        }
+        from building_gen.assemble import assemble_compound
+
+        bad_spec = {
+            "id": "bad-arcane-spire",
+            "name": "Bad Spire With Slit And Floating Fence",
+            "topology": "asymmetric_tower_l",
+            "tier": "large",
+            "w": 13,
+            "h": 9,
+            "door": {"dx": 4, "dy": 5, "w": 2, "h": 1},
+            "stamps": [
+                {"macro": "ridge_span", "x": 0, "y": 1, "w": 11, "left": "rl", "mids": ["rm"], "right": "rr"},
+                # Stopped wall at w=9 (x=0..8), leaving x=9 (px 144..150) empty under roof next to cylinder at x=9..12!
+                {"macro": "wall_span", "x": 0, "y": 3, "w": 9, "left": "wl", "mids": ["wm"], "right": "wr"},
+                {"macro": "wall_span", "x": 0, "y": 5, "w": 9, "left": "wl", "mids": ["wm"], "right": "wr"},
+                {"part": "gate", "x": 4, "y": 5},
+                {"part": "fence", "x": 0, "y": 7},
+                {"part": "tower", "x": 9, "y": 3},
+            ],
+        }
+        _comp, errs = assemble_compound(bad_spec, part_defs, part_images)
+        self.assertTrue(any("C7 failed" in e for e in errs), f"Expected C7 error, got {errs}")
+        self.assertTrue(any("C8 failed" in e for e in errs), f"Expected C8 error, got {errs}")
+
 
 if __name__ == "__main__":
     unittest.main()

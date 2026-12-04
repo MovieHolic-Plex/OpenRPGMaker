@@ -16,13 +16,13 @@
       "room_spec_objects": 763
     },
     "beodeul_city": {
-      "count_before": 68195,
-      "count_after": 68854,
+      "count_before": 68351,
+      "count_after": 69010,
       "kits_added": 110,
       "cells_added": 659,
       "sheet_size": [
         2048,
-        8608
+        8640
       ],
       "room_spec_objects": null
     },
