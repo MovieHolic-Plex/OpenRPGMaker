@@ -477,7 +477,7 @@ const DEFAULT_BASE_MATERIAL: Readonly<Record<string, string>> = {
   desert_east: "de:de-sand",
   pirate_isles: "pi:floor:sand",
   sky_island: "si:si-grass",
-  steampunk_city: "sp:sp-v2-ter-soot-turf",
+  steampunk_city: "sp:sp-v2-ter-cinder-yard",
   prehistoric: "ph:ph-grass",
   sengoku_edo: "se:se-grass",
   sf_station: "sf:floor:deck-plate",
@@ -1965,7 +1965,8 @@ function genericCanvasCatalog(ts: TilesetDef): string {
   const nature = take((k) => hasToken(keyText(k), NATURE_KIT_TOKENS), 22);
   const props = take(() => true, 16);
 
-  const sampleRoad = autotiles.find((m) => m.tag.includes("autotile") && hasToken(`${m.id} ${m.name}`, ROAD_TOKENS))?.id
+  const sampleRoad = (ts.id === "steampunk_city" ? autotiles.find((m) => m.id === "sp-v2-at-cobble-on-cinder")?.id : undefined)
+    ?? autotiles.find((m) => m.tag.includes("autotile") && hasToken(`${m.id} ${m.name}`, ROAD_TOKENS))?.id
     ?? autotiles.find((m) => m.tag.includes("autotile"))?.id
     ?? groundGroups.find((m) => m.tag !== "water, blocked" && hasToken(`${m.id} ${m.name}`, ROAD_TOKENS))?.id
     ?? groundGroups[0]?.id
@@ -2050,7 +2051,7 @@ function genericCanvasCatalog(ts: TilesetDef): string {
       ? "- Pack buildings tightly along both sides of streets & alleys (use `buildingRows[]` with `gap: 0` and optional `background: true` skyline row, 10–18 buildings total) and dress streets richly with overhead cables/pipes, lamps (`lines[]`), stalls, wall-mounts (`wallMount: true`), and vehicles."
       : "- Cluster buildings tightly along streets/squares (`buildingRows[]` or `vignettes[]`, 0–2 tile side gaps, staggered 3/4 depth rows — the 4-layer engine auto Y-sorts buildings/trees north-to-south and composites front roofs & canopies onto Layer 4 cleanly) and frame perimeters with `scatter:[{region:'border', overlap:true, kitIds:[...]}]`.",
     "- Never overlap solid building walls or place dry buildings on water (put bridges, piers, and ships/boats in `bridges[]` or `stamps[]` — water-borne kits are auto-registered & protected). Every building's door front `(x+dx, y+H)` must touch walkable ground/road and be reachable on foot from a map-edge road.",
-    "- Once `make_place` succeeds with 0 errors, DO NOT run `fill_region`, `tile_erase`, or `repair_terrain` to repaint floors — autotile seams and structure registrations are finalized automatically!",
+    "- Once `make_place` succeeds with 0 errors, DO NOT run `fill_region`, `tile_erase`, or `repair_terrain` to repaint floors — autotile seams and structure registrations are finalized automatically! Stay 100% within `" + ts.id + "`'s native art style (do NOT import mismatched neon/modern props from other chipsets via `store_search`/`stamp_object`).",
     `- JSON shape example for ${ts.id}: ${JSON.stringify(exampleObj)}`,
   ];
   return lines.join("\n");
