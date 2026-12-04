@@ -62,7 +62,7 @@ import {
   quickBeodeulHouse,
   type BeodeulHouseStyle,
 } from "@/editor/beodeulQuickHouse";
-import { appendAssembledStructurePlacement, captureStructureTiles } from "@/project/structurePlacements";
+import { appendAssembledStructurePlacement, captureStructureTiles, structureRectFitsMap } from "@/project/structurePlacements";
 import { resizedTileStacks } from "@/project/mapOverlayTiles";
 import { EXTRA_LAYER_KEYS, compactMapLayers, cropExtraLayers, layerTileAt, setLayerTileAt, setShadowAt, shadowAt, type TileLayerNo } from "@/project/mapLayers";
 import { extendMapLower, refitExtendedMapEdges } from "@/project/mapGroundFill";
@@ -1542,15 +1542,31 @@ const setStartPosition: ToolDefinition = {
     const x = args.x as number;
     const y = args.y as number;
     if (!inMapBounds(map, x, y)) throw new ToolError(`시작 위치가 맵 밖입니다: (${x}, ${y})`, { code: "start-out-of-bounds", mapId: map.id, x, y });
-    if (!isPassable(draft, map, x, y)) {
-      // 가까운 걸을 수 있는 칸을 같이 알려 준다 — 모델이 칸을 짐작해 다시 부르던 왕복을 줄인다(2026-10-31 asst-parity 원룸 시작 (5,4)).
-      let near: { x: number; y: number } | undefined;
-      for (let r = 1; r <= 4 && !near; r++) for (let dy = -r; dy <= r && !near; dy++) for (let dx = -r; dx <= r && !near; dx++) {
+    /** 3/4 시점 가구 상단 솟음 칸(upper/upperOverlay 에 가구가 그려져 있고 바로 아래 칸이 막힌 칸)은 책상/카운터 상판 위이므로 시작점으로 쓰지 않는다. */
+    const isPropOverhang = (cx: number, cy: number): boolean => {
+      if (!inMapBounds(map, cx, cy) || !inMapBounds(map, cx, cy + 1)) return false;
+      const ci = cy * map.width + cx;
+      const hasUpper = (map.upperTiles[ci] ?? -1) >= 0 || (map.upperOverlayTiles?.[ci] ?? -1) >= 0;
+      if (!hasUpper) return false;
+      return !isPassable(draft, map, cx, cy + 1);
+    };
+    const isCleanSpawn = (cx: number, cy: number): boolean => inMapBounds(map, cx, cy) && isPassable(draft, map, cx, cy) && !isPropOverhang(cx, cy);
+    const findNearestCleanSpawn = (): { x: number; y: number } | undefined => {
+      for (let r = 1; r <= 4; r++) for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
         if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
         const nx = x + dx, ny = y + dy;
-        if (inMapBounds(map, nx, ny) && isPassable(draft, map, nx, ny)) near = { x: nx, y: ny };
+        if (isCleanSpawn(nx, ny)) return { x: nx, y: ny };
       }
+      return undefined;
+    };
+    if (!isPassable(draft, map, x, y)) {
+      // 가까운 걸을 수 있는 칸을 같이 알려 준다 — 모델이 칸을 짐작해 다시 부르던 왕복을 줄인다(2026-10-31 asst-parity 원룸 시작 (5,4)).
+      const near = findNearestCleanSpawn();
       throw new ToolError(`시작 위치가 통행 불가 타일입니다: (${x}, ${y})${near ? ` — 가까운 걸을 수 있는 칸: (${near.x}, ${near.y})` : ""}`, { code: "start-impassable", mapId: map.id, x, y });
+    }
+    if (isPropOverhang(x, y)) {
+      const near = findNearestCleanSpawn();
+      throw new ToolError(`시작 위치 (${x}, ${y}) 가 가구·책상 상단(윗면 솟음 칸) 위입니다 — 플레이어가 가구 위에 끼어 보입니다.${near ? ` 가까운 빈 바닥 칸: (${near.x}, ${near.y})` : ""}`, { code: "start-on-prop", mapId: map.id, x, y });
     }
     const previous = draft.maps[draft.startMapId];
     draft.startMapId = map.id;
@@ -3086,6 +3102,11 @@ const resizeMapTool: ToolDefinition = {
     else delete map.upperTileStacks;
     refitExtendedMapEdges(map, draft.tilesets, 0, 0, oldW, oldH);
     clampMapDoorsToMapSize(map, width, height);
+    if (map.structurePlacements?.length) {
+      const kept = map.structurePlacements.filter((placement) => structureRectFitsMap(placement, map));
+      if (kept.length > 0) map.structurePlacements = kept;
+      else delete map.structurePlacements;
+    }
     return { summary: `${map.name} 크기 변경 ${oldW}×${oldH} → ${width}×${height}`, data: { mapId: map.id, width, height } };
   },
 };

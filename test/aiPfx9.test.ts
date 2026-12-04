@@ -107,7 +107,7 @@ describe("aiV2LayRefusals", () => {
     outer_wall: { material: "log", path: [[0, 0], [11, 0], [11, 9], [0, 9], [0, 0]] }, walls: [], doors: [],
     rooms: [{ id: "hall", at: [5, 7], floor: "boards", purpose: "모험가들이 모여 술을 마시는 작은 선술집", role: "main", landmark: "counter 4x1", stairs: "none", repeat: false, jo: 0 }],
     wall_items: [{ id: "keg rack", x: 1, y: 3, repeat: one, purpose: "술통 보관대", wall: "outer" }, { id: "window", x: 4, y: 1, repeat: one, purpose: "창", wall: "outer" },
-      { id: "quest board", x: 7, y: 1, repeat: one, purpose: "의뢰 게시판", wall: "outer" }, { id: "cabinet:bottle+bottler+bottley", x: 8, y: 3, repeat: one, purpose: "술병 보관장", wall: "outer" }],
+      { id: "quest board", x: 6, y: 1, repeat: one, purpose: "의뢰 게시판", wall: "outer" }, { id: "cabinet:bottle+bottler+bottley", x: 8, y: 3, repeat: one, purpose: "술병 보관장", wall: "outer" }],
     rails: [], regions: [], openings: [], entrance: { x: 5, y: 9 }, carpets: [], daises: [], floor_zones: [],
     objects: [{ id: "roundtable", x: 2, y: 7, repeat: one, purpose: "둥근 탁자" }, { id: "chair E", x: 1, y: 7, repeat: one, purpose: "탁자 의자" }, { id: "chair W", x: 3, y: 7, repeat: one, purpose: "탁자 의자" },
       { id: "barrel", x: 9, y: 5, repeat: one, purpose: "술통" }, { id: "bar stool", x: 6, y: 7, repeat: one, purpose: "바 의자" }, { id: "barrel", x: 9, y: 7, repeat: one, purpose: "술통" },

@@ -23,7 +23,8 @@ import { createWizardingWorldTileset, ensureWizardingWorldTileset } from "@/proj
 import { createModernCityTileset, ensureModernCityTileset } from "@/project/defaults/modernCity";
 import { createModernCampusTileset, ensureModernCampusTileset } from "@/project/defaults/modernCampus";
 import { createGothicManorTileset, ensureGothicManorTileset } from "@/project/defaults/gothicManor";
-import { indoorKitHandObjects } from "@/project/roomKit";
+import { indoorKitHandObjects, normalizeIndoorSpecObjects } from "@/project/roomKit";
+import { applyInteriorAtmosphere } from "@/editor/handInterior/interiorAtmosphere";
 import { passabilityOf } from "@/project/collision";
 import { readMap, readTileset } from "@/project/lazyTilesetRead";
 import { isEntranceArt } from "@/ai/v2/place/entrances";
@@ -201,14 +202,25 @@ export function ensureInteriorTileset(draft: Project, id: string): TilesetDef | 
  * 칩셋 역할표 + 사용자가 공방에서 그려 이 칩셋에 구운 기물(id workshop:…).
  * 역할표에 가구 표가 없으면(마법 학교·「방 짓기」 탭에서 만든 역할표) 칩셋의 조립 부품을 가구로 쓴다(kitHandObjects).
  */
-let bundledWizarding: TilesetDef | undefined;
+const bundledInteriorTilesets = new Map<string, TilesetDef>();
 function specFor(project: Project, tilesetId: string): HandInteriorSpec {
-  // 프로젝트에 아직 마법 학교 칩셋이 없으면(짓기 전 목록 보기) 번들 정의의 조립 부품을 읽는다.
-  const tileset = readTileset(project.tilesets, tilesetId) ?? (tilesetId === WIZARDING_INTERIOR_TILESET_ID ? (bundledWizarding ??= createWizardingWorldTileset()) : undefined);
+  // 프로젝트에 아직 번들 칩셋이 없으면(짓기 전 목록 보기) 번들 정의의 조립 부품을 읽는다.
+  let tileset = readTileset(project.tilesets, tilesetId);
+  if (!tileset && HAND_INTERIOR_SPECS[tilesetId]) {
+    tileset = bundledInteriorTilesets.get(tilesetId);
+    if (!tileset) {
+      try {
+        const tmp = { tilesets: {} as Record<string, TilesetDef> } as Project;
+        const created = ensureInteriorTileset(tmp, tilesetId);
+        if (created) { bundledInteriorTilesets.set(tilesetId, created); tileset = created; }
+      } catch { /* bundled JSON not preloaded yet */ }
+    }
+  }
   const base = roomSpecOf(tileset) ?? HAND_INTERIOR_SPECS[tilesetId]!;
-  const kits = indoorKitHandObjects(tileset, base.objects);
+  const normBase = Object.keys(base.objects).length ? normalizeIndoorSpecObjects(tileset, base.objects) : base.objects;
+  const kits = indoorKitHandObjects(tileset, normBase);
   const workshop = workshopHandObjects(tileset);
-  return Object.keys(kits).length || Object.keys(workshop).length ? { ...base, objects: { ...kits, ...base.objects, ...workshop } as HandInteriorSpec["objects"] } : base;
+  return { ...base, objects: { ...kits, ...normBase, ...workshop } as HandInteriorSpec["objects"] };
 }
 const PAIR = { type: "object", properties: { a: { type: "string" }, b: { type: "string" } }, required: ["a", "b"], additionalProperties: false } as const;
 const XY = { type: "object", properties: { x: { type: "integer" }, y: { type: "integer" } }, required: ["x", "y"], additionalProperties: false } as const;
@@ -1019,9 +1031,9 @@ export const BUILD_HAND_INTERIOR_ROOM_TOOL: ToolDefinition = {
       throw error;
     }
     if (!Array.isArray(args.plan) || !args.plan.length) throw new ToolError("plan(평면 글자) 또는 rooms(방 사각형 목록) 중 하나를 준다", { code: "plan-missing" });
-    const exitWidth = (args.exitWidth as number | undefined) ?? (picked?.c.exit.width === 0 ? 0 : 1);
     const exits = Array.isArray(args.plan) && args.plan.every(row => typeof row === 'string')
       ? handInteriorPlanExits(args.plan as string[]) : [];
+    const exitWidth = (args.exitWidth as number | undefined) ?? (picked?.c.exit.width === 0 ? 0 : (args.noAutoDoormat === true && exits.length === 0 ? 0 : 1));
     const mismatch = exitWidth === 0 ? undefined : exits.find(exit => exit.width !== exitWidth);
     if (mismatch) throw new ToolError(`남쪽 출구 (${mismatch.x},${mismatch.y})가 가로 ${mismatch.width}칸으로 열려 있지만 문 폭은 ${exitWidth}칸입니다. 마지막 줄의 '.' 틈을 ${exitWidth}칸으로 고치세요. start는 통행 검사 출발점이며 출구 폭을 정하지 않습니다. 한 칸 문을 두 칸 출구에 연결하지 않습니다.`, { code: 'interior-exit-width', x: mismatch.x, y: mismatch.y });
     const tileset = ensureInteriorTileset(draft, tilesetId);
@@ -1104,6 +1116,16 @@ export const BUILD_HAND_INTERIOR_ROOM_TOOL: ToolDefinition = {
     } as GameMap;
     if (!built.structurePlacements?.length) delete (map as Partial<GameMap>).structurePlacements;
     delete (map as Partial<GameMap>).lowerTileStacks; delete (map as Partial<GameMap>).upperTileStacks; delete (map as Partial<GameMap>).shadowBits; delete (map as Partial<GameMap>).relief; delete (map as Partial<GameMap>).doors;
+    // 새 실내 맵(또는 미작성 시드 맵)에 테마 분위기 조명 · 발광 기물 포인트 라이트 · PostFX 자동 초기화(기존 저작 조명은 보존)
+    if (!existing?.defaultLighting || existingUntouched) {
+      const floorCoords: { x: number; y: number }[] = [];
+      for (let fy = 0; fy < shape.height; fy++) {
+        for (let fx = 0; fx < shape.width; fx++) {
+          if (shape.isFloor(fx, fy)) floorCoords.push({ x: fx, y: fy });
+        }
+      }
+      applyInteriorAtmosphere(map, tilesetId, input, spec, floorCoords);
+    }
     // layout(program·rooms)으로 짠 방은 방마다 제작자 예제 가구 한 벌을 심은 배치다 — 방 이름표(composed-layout)를 달아 배치 품질 권고(빈 바닥 → 줄여라)가
     // 이 배치를 손으로 다시 짜게 하지 않는다. 2026-10-14 gemini-4-argon 실조수: 「학교 복도와 신발장」을 school-1f 로 잘 지은 뒤 권고를 받고
     // 35×16 → 22×16 손 평면·손 가구로 다시 지어 견본 배치를 버렸다(복도는 원래 비어 있는 동선이다).

@@ -83,6 +83,7 @@ export function buildFromLayout(run: BuildRun, spec: PlaceSpec, S: HandInteriorS
   const input = check.input;
   const args: Record<string, unknown> = { tileset: tilesetId, mapId, name: spec.name, replace: mapId ? true : undefined,
     plan: input.plan, floor: input.floor, wall: exteriorWall(S, outside, input.wall), zones: outside ? input.zones?.map((z) => (z.wall ? { ...z, wall: exteriorWall(S, outside, z.wall) } : z)) : input.zones, objects: input.objects, lines: input.lines, daises: input.daises, start: input.start, passages: input.passages,
+    ...(input.exitWidth !== undefined ? { exitWidth: input.exitWidth } : {}),
     noAutoDoormat: true,
     ...(ceiling ? { ceiling } : {}) };
   const clean = (a: Record<string, unknown>) => Object.fromEntries(Object.entries(a).filter(([, v]) => v !== undefined));
