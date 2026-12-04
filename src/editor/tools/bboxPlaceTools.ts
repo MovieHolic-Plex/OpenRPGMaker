@@ -242,8 +242,8 @@ export const LAY_VILLAGE_CANVAS_TOOL: ToolDefinition = {
     if (!canvas || typeof canvas !== "object") {
       throw new ToolError("canvas must be an object.", { code: "invalid-args" });
     }
-    if (mode === "replace" && (!Array.isArray(canvas.surfaces) || !Array.isArray(canvas.buildings))) {
-      throw new ToolError("replace mode canvas must include width, height, surfaces[] and buildings[].", { code: "invalid-args" });
+    if (mode === "replace" && (!Array.isArray(canvas.surfaces) || (!Array.isArray(canvas.buildings) && !Array.isArray(canvas.vignettes)))) {
+      throw new ToolError("replace mode canvas must include width, height, surfaces[] and buildings[] (or vignettes[]).", { code: "invalid-args" });
     }
     const existingMap = typeof args.mapId === "string" && args.mapId.trim() ? draft.maps[args.mapId.trim()] : undefined;
     if (mode === "patch" && !existingMap) {

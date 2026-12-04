@@ -210,7 +210,43 @@ export function canonicalAutotileMask8(mask: number): number {
   return c;
 }
 
-/** 마스크 → 변형 칸. 칸 좌표(x,y)를 주면 위치 위상 변형(phaseVariants)을 먼저 본다. */
+const clockwiseGroupCache = new WeakMap<AutotileGroup, boolean>();
+
+/**
+ * 일부 47-blob 칩셋(farm_valley · hunter_gate · occult_zombie)은 variantMap 키가 시계방향 8비트
+ * (N=1, NE=2, E=4, SE=8, S=16, SW=32, W=64, NW=128)로 구워져 있다.
+ * 기본 엔진 비트(N=1, E=2, S=4, W=8, NE=16, SE=32, SW=64, NW=128)와 자동 구별한다.
+ */
+function isClockwiseVariantMap(group: AutotileGroup): boolean {
+  if ((group.neighborhood ?? 4) !== 8) return false;
+  const cached = clockwiseGroupCache.get(group);
+  if (cached !== undefined) return cached;
+  const vm = group.variantMap;
+  const m0 = vm["0"];
+  const cw = m0 !== undefined && vm["2"] === m0 && vm["8"] === m0 && vm["16"] !== m0 && vm["64"] !== m0;
+  clockwiseGroupCache.set(group, cw);
+  return cw;
+}
+
+function engineMaskToClockwise(mask: number): number {
+  const { N, E, S, W, NE, SE, SW, NW } = AUTOTILE_DIR;
+  const n = (mask & N) !== 0;
+  const e = (mask & E) !== 0;
+  const s = (mask & S) !== 0;
+  const w = (mask & W) !== 0;
+  let out = 0;
+  if (n) out |= 1;
+  if (n && e && (mask & NE) !== 0) out |= 2;
+  if (e) out |= 4;
+  if (s && e && (mask & SE) !== 0) out |= 8;
+  if (s) out |= 16;
+  if (s && w && (mask & SW) !== 0) out |= 32;
+  if (w) out |= 64;
+  if (n && w && (mask & NW) !== 0) out |= 128;
+  return out;
+}
+
+/** 마스크 → 변형 칸. 칸 좌표(x,y)를 주면 위치 위상 변형(phaseVariants) · 4×4 속 타일(interiorVariants)을 함께 반영한다. */
 export function autotileVariantForMask(group: AutotileGroup, mask: number, x?: number, y?: number): number | undefined {
   const phase = group.phaseVariants;
   if (phase && x !== undefined && y !== undefined && phase.w > 0 && phase.h > 0) {
@@ -219,7 +255,17 @@ export function autotileVariantForMask(group: AutotileGroup, mask: number, x?: n
     const hit = table?.[String(mask)] ?? table?.[String(canonicalAutotileMask8(mask))];
     if (typeof hit === "number") return hit;
   }
-  const value = group.variantMap[String(mask)];
+  const lookupMask = isClockwiseVariantMap(group) ? engineMaskToClockwise(mask) : mask;
+  if (lookupMask === 255 && x !== undefined && y !== undefined) {
+    const int0 = group.interiorVariants?.[0];
+    if (int0 && int0.length === 16) {
+      const px = ((x % 4) + 4) % 4;
+      const py = ((y % 4) + 4) % 4;
+      const hit = int0[py * 4 + px];
+      if (typeof hit === "number") return hit;
+    }
+  }
+  const value = group.variantMap[String(lookupMask)];
   return typeof value === "number" ? value : undefined;
 }
 
