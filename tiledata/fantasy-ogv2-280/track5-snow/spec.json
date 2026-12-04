@@ -1,0 +1,695 @@
+{
+  "packId": "fantasy-340-t5-snow",
+  "title": "북방 설원·바이킹 연회장·드워프 서리 대장간 기물 20종",
+  "summary": "Carbon Medium 1-Pass 3/4 북방 설원·바이킹 연회장·드워프 서리 대장간 기물 20종 (20종, snow-north.json)",
+  "model": "gemini-4-carbon (thought_level: medium)",
+  "license": "CC0",
+  "palette": "../../../harness/object-gen-v2/palettes/snow-north.json",
+  "piecesDir": "pieces",
+  "items": [
+    {
+      "id": "sn-ogv2-frost-rune-standing-menhir",
+      "name": "서리 룬 문양 북방 거석 비석",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "snow_north",
+        "object-gen-v2",
+        "설원",
+        "거석비석",
+        "서리룬",
+        "북방유적",
+        "마력비석"
+      ],
+      "words": [
+        "서리 룬 문양 북방 거석 비석",
+        "sn-ogv2-frost-rune-standing-menhir"
+      ],
+      "description": "서리 룬 문양이 푸르게 빛나는 눈 덮인 북방 거석 비석",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-ogv2-viking-dragon-prow-shrine",
+      "name": "용머리 뱃머리 북방 전사 제단",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "snow_north",
+        "object-gen-v2",
+        "설원",
+        "북방제단",
+        "용머리뱃머리",
+        "방패장식",
+        "전사성소"
+      ],
+      "words": [
+        "용머리 뱃머리 북방 전사 제단",
+        "sn-ogv2-viking-dragon-prow-shrine"
+      ],
+      "description": "눈 쌓인 목조 기단 위 붉은 방패와 용머리 뱃머리를 세운 북방 제단",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-ogv2-dwarven-coal-brazier-tripod",
+      "name": "석탄 불꽃 드워프 무쇠 삼각 화로",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "snow_north",
+        "object-gen-v2",
+        "설원",
+        "삼각화로",
+        "무쇠화로",
+        "석탄불꽃",
+        "드워프조명"
+      ],
+      "words": [
+        "석탄 불꽃 드워프 무쇠 삼각 화로",
+        "sn-ogv2-dwarven-coal-brazier-tripod"
+      ],
+      "description": "주홍빛 석탄 불꽃이 타오르는 눈 덮인 드워프 무쇠 삼각 화로",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-ogv2-mammoth-ivory-horn-rack",
+      "name": "거대 상아 뿔피리 참나무 무구 거치대",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "snow_north",
+        "object-gen-v2",
+        "설원",
+        "무구거치대",
+        "뿔피리",
+        "서리도끼",
+        "모피망토"
+      ],
+      "words": [
+        "거대 상아 뿔피리 참나무 무구 거치대",
+        "sn-ogv2-mammoth-ivory-horn-rack"
+      ],
+      "description": "거대 뿔피리와 서리 도끼 모피 망토를 건 참나무 무구 거치대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-ogv2-mead-oak-barrel-tap-sled",
+      "name": "벌꿀술 오크통 눈썰매 주류 수레",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "snow_north",
+        "object-gen-v2",
+        "설원",
+        "벌꿀술통",
+        "눈썰매",
+        "주류수레",
+        "놋쇠꼭지"
+      ],
+      "words": [
+        "벌꿀술 오크통 눈썰매 주류 수레",
+        "sn-ogv2-mead-oak-barrel-tap-sled"
+      ],
+      "description": "눈썰매 나무 틀 위에 놋쇠 꼭지 벌꿀술 오크통 세 개를 얹은 주류 수레",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-ogv2-ice-fishing-auger-hole-camp",
+      "name": "얼음 구멍과 어망 통나무 낚시터",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "snow_north",
+        "object-gen-v2",
+        "설원",
+        "얼음낚시",
+        "생선바구니",
+        "나무의자",
+        "낚시구멍"
+      ],
+      "words": [
+        "얼음 구멍과 어망 통나무 낚시터",
+        "sn-ogv2-ice-fishing-auger-hole-camp"
+      ],
+      "description": "둥근 얼음 낚시 구멍 옆에 나무 의자와 어망 생선 바구니를 둔 낚시터",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-ogv2-smoked-salmon-drying-rack",
+      "name": "붉은 연어 통나무 북방 훈제 덕장",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "snow_north",
+        "object-gen-v2",
+        "설원",
+        "훈제덕장",
+        "붉은연어",
+        "건어물",
+        "통나무걸이"
+      ],
+      "words": [
+        "붉은 연어 통나무 북방 훈제 덕장",
+        "sn-ogv2-smoked-salmon-drying-rack"
+      ],
+      "description": "눈 쌓인 통나무 가로대에 붉은 연어와 북방 건어물을 매단 훈제 덕장",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-ogv2-arctic-expedition-pack-sled",
+      "name": "방수 천막과 곡괭이 설원 탐사 짐썰매",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "snow_north",
+        "object-gen-v2",
+        "설원",
+        "탐사짐썰매",
+        "방수천막",
+        "곡괭이",
+        "보급썰매"
+      ],
+      "words": [
+        "방수 천막과 곡괭이 설원 탐사 짐썰매",
+        "sn-ogv2-arctic-expedition-pack-sled"
+      ],
+      "description": "방수 천막과 밧줄 등잔 곡괭이를 단단히 묶은 설원 탐사 짐썰매",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-ogv2-frozen-hero-shield-statue",
+      "name": "빙결 수정 고대 전사 검방패 동상",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "snow_north",
+        "object-gen-v2",
+        "설원",
+        "빙결동상",
+        "고대전사",
+        "얼음수정",
+        "검과방패"
+      ],
+      "words": [
+        "빙결 수정 고대 전사 검방패 동상",
+        "sn-ogv2-frozen-hero-shield-statue"
+      ],
+      "description": "투명한 푸른 빙결 수정 속에 고대 전사의 검과 방패가 얼어붙은 동상",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-ogv2-hot-spring-cedar-footbath",
+      "name": "옥빛 온천수 삼나무 설원 족욕 수조",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "snow_north",
+        "object-gen-v2",
+        "설원",
+        "온천수조",
+        "삼나무족욕탕",
+        "옥빛온천",
+        "노천온천"
+      ],
+      "words": [
+        "옥빛 온천수 삼나무 설원 족욕 수조",
+        "sn-ogv2-hot-spring-cedar-footbath"
+      ],
+      "description": "하얀 김이 피어오르는 옥빛 온천수와 눈 쌓인 삼나무 족욕 수조",
+      "block": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-ogv2-snow-pine-lantern-waypost",
+      "name": "눈 덮인 가문비 기둥 철제 등불 이정표",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "snow_north",
+        "object-gen-v2",
+        "설원",
+        "설원이정표",
+        "철제등불",
+        "가문비기둥",
+        "길잡이등"
+      ],
+      "words": [
+        "눈 덮인 가문비 기둥 철제 등불 이정표",
+        "sn-ogv2-snow-pine-lantern-waypost"
+      ],
+      "description": "흰 눈이 소복한 가문비나무 기둥에 주황빛 철제 등불을 매단 설원 이정표",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-ogv2-dwarven-frost-anvil-forge",
+      "name": "청록 룬 모루 북방 드워프 야외 단조대",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "snow_north",
+        "object-gen-v2",
+        "설원",
+        "드워프모루",
+        "야외단조대",
+        "청록룬",
+        "대장간기물"
+      ],
+      "words": [
+        "청록 룬 모루 북방 드워프 야외 단조대",
+        "sn-ogv2-dwarven-frost-anvil-forge"
+      ],
+      "description": "청록 룬 문양 모루와 달궈진 강철괴 나무 물통을 갖춘 북방 야외 단조대",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-ogv2-polar-bear-pelt-chieftain-seat",
+      "name": "흰 곰 모피 사슴뿔 북방 족장 의자",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "snow_north",
+        "object-gen-v2",
+        "설원",
+        "족장의자",
+        "흰곰모피",
+        "사슴뿔장식",
+        "북방가구"
+      ],
+      "words": [
+        "흰 곰 모피 사슴뿔 북방 족장 의자",
+        "sn-ogv2-polar-bear-pelt-chieftain-seat"
+      ],
+      "description": "흰 곰 모피와 사슴 뿔 등받이를 장식한 북방 족장 통나무 의자",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-ogv2-snowbound-firewood-axe-shed",
+      "name": "눈 덮인 자작나무 장작더미와 도끼 장작간",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "snow_north",
+        "object-gen-v2",
+        "설원",
+        "장작간",
+        "자작나무장작",
+        "도끼그루터기",
+        "경사지붕"
+      ],
+      "words": [
+        "눈 덮인 자작나무 장작더미와 도끼 장작간",
+        "sn-ogv2-snowbound-firewood-axe-shed"
+      ],
+      "description": "눈 덮인 경사 지붕 아래 자작나무 장작더미와 도끼 그루터기를 둔 장작간",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-ogv2-aurora-mana-prism-cluster",
+      "name": "청록 보랏빛 오로라 설원 마석 군락",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "snow_north",
+        "object-gen-v2",
+        "설원",
+        "마석군락",
+        "오로라광채",
+        "빙하수정",
+        "마력광석"
+      ],
+      "words": [
+        "청록 보랏빛 오로라 설원 마석 군락",
+        "sn-ogv2-aurora-mana-prism-cluster"
+      ],
+      "description": "눈밭 바위 위로 청록과 보랏빛 오로라 광채가 솟아난 마석 군락",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-ogv2-reindeer-fodder-hay-manger",
+      "name": "통나무 지붕 건초와 물통 순록 여물통",
+      "type": "prop",
+      "w": 3,
+      "h": 2,
+      "tags": [
+        "snow_north",
+        "object-gen-v2",
+        "설원",
+        "순록여물통",
+        "건초구유",
+        "통나무지붕",
+        "축사기물"
+      ],
+      "words": [
+        "통나무 지붕 건초와 물통 순록 여물통",
+        "sn-ogv2-reindeer-fodder-hay-manger"
+      ],
+      "description": "눈 쌓인 통나무 지붕 아래 노란 건초와 물통을 채운 순록 여물통",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-ogv2-ironbound-frost-supply-chest",
+      "name": "고드름 무쇠 징 북방 보급 보물상자",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "snow_north",
+        "object-gen-v2",
+        "설원",
+        "보급상자",
+        "보물상자",
+        "무쇠징장식",
+        "고드름상자"
+      ],
+      "words": [
+        "고드름 무쇠 징 북방 보급 보물상자",
+        "sn-ogv2-ironbound-frost-supply-chest"
+      ],
+      "description": "고드름과 흰 눈이 얹힌 무쇠 징 장식 북방 보급 보물상자",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    {
+      "id": "sn-ogv2-ice-carved-griffin-pedestal",
+      "name": "통얼음 조각 날개 편 그리핀 빙하 석대",
+      "type": "prop",
+      "w": 2,
+      "h": 3,
+      "tags": [
+        "snow_north",
+        "object-gen-v2",
+        "설원",
+        "얼음조각상",
+        "그리핀석대",
+        "빙하조각",
+        "통얼음동상"
+      ],
+      "words": [
+        "통얼음 조각 날개 편 그리핀 빙하 석대",
+        "sn-ogv2-ice-carved-griffin-pedestal"
+      ],
+      "description": "반투명 하늘빛 통얼음을 깎아 날개 편 그리핀을 조각한 빙하 석대",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-ogv2-viking-carved-oath-arch",
+      "name": "붉은 매듭 문양 통나무 북방 맹세 아치문",
+      "type": "prop",
+      "w": 3,
+      "h": 3,
+      "tags": [
+        "snow_north",
+        "object-gen-v2",
+        "설원",
+        "맹세아치문",
+        "통나무기둥",
+        "매듭문양",
+        "북방관문"
+      ],
+      "words": [
+        "붉은 매듭 문양 통나무 북방 맹세 아치문",
+        "sn-ogv2-viking-carved-oath-arch"
+      ],
+      "description": "붉은 매듭 문양 통나무 기둥과 눈 덮인 들보를 얹은 북방 맹세 아치문",
+      "block": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "sn-ogv2-boiling-stew-iron-cauldron",
+      "name": "돌 화덕 삼각대 끓는 스튜 무쇠 가마솥",
+      "type": "prop",
+      "w": 2,
+      "h": 2,
+      "tags": [
+        "snow_north",
+        "object-gen-v2",
+        "설원",
+        "무쇠가마솥",
+        "고기스튜",
+        "삼각대화덕",
+        "야영요리"
+      ],
+      "words": [
+        "돌 화덕 삼각대 끓는 스튜 무쇠 가마솥",
+        "sn-ogv2-boiling-stew-iron-cauldron"
+      ],
+      "description": "눈밭 돌 화덕 위 삼각대에 걸려 진한 고기 스튜가 끓는 무쇠 가마솥",
+      "block": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  ]
+}

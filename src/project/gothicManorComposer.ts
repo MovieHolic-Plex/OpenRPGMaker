@@ -794,6 +794,8 @@ function buildCrimsonChapelGraveyard(b: ManorBoard, rng: () => number): GothicMa
   if (rng() >= 0) {
     b.placeProp("gm-tomb-cross", westX + 2, 11, { margin: 0 });
     b.placeProp("gm-tomb-cross", eastX - 2, 11, { margin: 0 });
+    b.placeProp("gm-ogv2-weeping-angel-grave-monument", westX + 16, 17, { ignoreRoadReserve: false });
+    b.placeProp("gm-ogv2-celtic-cross-tombstone-trio", gateX + 7, 16, { ignoreRoadReserve: false });
   }
 
   b.notes.push("crimson_chapel_graveyard: 개방형 주철 정문·밀봉 석조 철책·핏빛 예배당·쌍둥이 귀족 영묘·천사상·파헤친 무덤 배치 완료");

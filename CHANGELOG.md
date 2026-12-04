@@ -6,6 +6,58 @@
 
 <!-- releases -->
 
+## 0.525.0 — 2026-12-04
+
+### 주요 변경
+
+- **map** — universal 4-layer outdoor canvas, dense buildingRows, and 47-blob ground autotiles across all outdoor tilesets (#5757) (`4c0d707`)
+
+### 기능
+
+- **map** — universal 4-layer outdoor canvas, dense buildingRows, and 47-blob ground autotiles across all outdoor tilesets (#5757) (`4c0d707`)
+
+## 0.524.2 — 2026-12-04
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **beodeul-city** — raise B1-B3 arches and add 10 B5/B6 castle & European XL landmarks (#5756) (`007b2ba`)
+
+</details>
+
+## 0.524.1 — 2026-12-04
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **building-gen** — add C7/C8 seam gates and remake Beodeul B4 landmarks (#5755) (`2e2cfc0`)
+
+</details>
+
+## 0.524.0 — 2026-12-03
+
+### 주요 변경
+
+- **fantasy-all** — 판타지 3/4 기물 +340종 · 5프레임 작동 스트립 +24종 · 중대형 건축물 +4동 대확장 (#5752) (`6d844db`)
+
+### 기능
+
+- **fantasy-all** — 판타지 3/4 기물 +340종 · 5프레임 작동 스트립 +24종 · 중대형 건축물 +4동 대확장 (#5752) (`6d844db`)
+
+## 0.523.0 — 2026-12-03
+
+### 주요 변경
+
+- **assets,object-gen-v2** — JP RPG 3-tileset audit overhaul — 539 Carbon Medium remakes & 539 legacy objects retired (#5754) (`dd7a332`)
+
+### 기능
+
+- **assets,object-gen-v2** — JP RPG 3-tileset audit overhaul — 539 Carbon Medium remakes & 539 legacy objects retired (#5754) (`dd7a332`)
+
 ## 0.522.2 — 2026-12-03
 
 <details>

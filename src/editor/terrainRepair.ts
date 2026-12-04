@@ -250,7 +250,7 @@ function smoothWaterPass(
           const nl1 = layerTileAt(work, 1, ni);
           if (isWaterCellAt(work, waterSet, ni, tileset) || isBridgeDeckTile(spec, nl1) || waterUnderStructures.has(ni)) {
             waterNbrs += 1;
-          } else if (nl1 >= 0 && (!spec || !spec.borderAndStairSet.has(nl1))) {
+          } else if (nl1 >= 0 && (!spec || !spec.hasDedicatedCliffSpec || !spec.borderAndStairSet.has(nl1))) {
             landTile = nl1;
           }
         }
@@ -453,8 +453,8 @@ function cleanConflictsPass(
         continue;
       }
 
-      // 절벽 테두리·남쪽 벽면 위 상층 기물/나무 제거
-      if (spec && (spec.rimSet.has(l1) || spec.southUpperSet.has(l1) || spec.southLowerSet.has(l1))) {
+      // 절벽 테두리·남쪽 벽면 위 상층 기물/나무 제거 (전용 절벽 규격이 있는 칩셋에서만)
+      if (spec && spec.hasDedicatedCliffSpec && (spec.rimSet.has(l1) || spec.southUpperSet.has(l1) || spec.southLowerSet.has(l1))) {
         if (l3 >= 0) {
           setLayerTileAt(work, 3, i, TILE.EMPTY);
           cleaned += 1;

@@ -72,7 +72,7 @@ describe("구운 새 번들 타일셋으로 짓는 빈 프로젝트", () => {
   it("지연 새 타일셋에 look 등 새 필드를 추가하거나 값을 바꾸면 새 항목 표지를 풀고 저장·기준본 비교에 반영한다", async () => {
     const fresh = await createFreshStarterBlankProject();
     const baseline = cloneProjectSharingReferenceDocuments(fresh);
-    expect(baseline.tilesets.beodeul_city).not.toBe(fresh.tilesets.beodeul_city);
+    expect(Object.is(baseline.tilesets.beodeul_city, fresh.tilesets.beodeul_city)).toBe(false);
     expect(isPendingLazyTileset(fresh.tilesets.beodeul_city)).toBe(true);
     expect(isPendingLazyTileset(baseline.tilesets.beodeul_city)).toBe(true);
 

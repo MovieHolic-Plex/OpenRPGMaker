@@ -56,6 +56,8 @@ export interface FlatCliffSpec {
   readonly stairBottom: { readonly single: number; readonly left: number; readonly mid: number; readonly right: number };
   readonly rimStepTile: number;
   readonly bridgeDeck: readonly number[];
+  /** 전용 다리 판자 타일에서 유도됐는지 여부(일반 도로 타일 폴백이면 false — 마른 도로를 고아 다리로 오탐 방지). */
+  readonly hasDedicatedBridgeDeck: boolean;
   /** 전용 절벽 키트 또는 명시적 절벽 메타 타일에서 유도됐는지 여부(임의 벽/고체 타일 폴백이면 false). */
   readonly hasDedicatedCliffSpec: boolean;
   readonly hillSignatureSet: ReadonlySet<number>;
@@ -199,6 +201,7 @@ function buildKitCliffSpec(
     stairBottom,
     rimStepTile: terrainRoadTile(tileset) ?? stairSingle,
     bridgeDeck,
+    hasDedicatedBridgeDeck: isBeodeul,
     hasDedicatedCliffSpec: true,
   });
 }
@@ -279,6 +282,7 @@ export function resolveFlatCliffSpec(
         stairBottom: { single: 5256, left: 2019, mid: 2021, right: 2022 },
         rimStepTile: 5125,
         bridgeDeck: [24121, 24122, 24123],
+        hasDedicatedBridgeDeck: true,
         hasDedicatedCliffSpec: true,
       });
     }
@@ -309,6 +313,7 @@ export function resolveFlatCliffSpec(
       stairBottom: { single: 5256, left: 2019, mid: 2021, right: 2022 },
       rimStepTile: 5125,
       bridgeDeck: [24121, 24122, 24123],
+      hasDedicatedBridgeDeck: true,
       hasDedicatedCliffSpec: true,
     });
     cached[mode] = spec;
@@ -361,6 +366,7 @@ export function resolveFlatCliffSpec(
       stairBottom,
       rimStepTile: terrainRoadTile(tileset) ?? stairSingle,
       bridgeDeck,
+      hasDedicatedBridgeDeck: tileset.id === "beodeul_city",
       hasDedicatedCliffSpec: true,
     });
     cached[mode] = spec;
@@ -427,6 +433,7 @@ export function resolveFlatCliffSpec(
     stairBottom: { single: resolvedStair, left: resolvedStair, mid: resolvedStair, right: resolvedStair },
     rimStepTile: roadFallback,
     bridgeDeck: [resolvedBridge],
+    hasDedicatedBridgeDeck: bridgeTile >= 0,
     hasDedicatedCliffSpec: explicitCliffTile >= 0 && distinctPlateauTile >= 0,
   });
   cached[mode] = spec;

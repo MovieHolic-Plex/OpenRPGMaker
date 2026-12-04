@@ -94,7 +94,7 @@ describe("assistant wiring for building-gen (bgen) & object-gen-v2 (ogv2) kits",
     expect(cath[0]).toBe("bd-bgen-twin-spire-cathedral");
     expect(cath).toContain("bd-house-cathedral");
 
-    const menu = askedBuildingMenu(kits, 12);
+    const menu = askedBuildingMenu(kits, 16);
     expect(menu).toContain("bd-bgen-");
     expect(menu).toContain("bd-house-cathedral (");
 

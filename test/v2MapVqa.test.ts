@@ -206,7 +206,7 @@ describe("v2 map screenshot VQA (mapsOnly · direct · fastRegion · declared wh
     // Round 1 afterMain: takes photo → VQA finds blocker → returns repair prompt
     const repairPrompt = await turn.hooks.afterMain!(env, 1);
     expect(typeof repairPrompt).toBe("string");
-    expect(repairPrompt).toContain("Map visual QA round 1/2");
+    expect(repairPrompt).toContain("Map visual QA round 1/3");
     expect(repairPrompt).toContain("연못 가장자리 타일이 끊겨");
     expect(capturedOpts).toHaveLength(1);
     expect(capturedOpts[0]?.scope).toBe("mapsOnly");

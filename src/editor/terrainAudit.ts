@@ -127,7 +127,7 @@ export function isWaterCellAt(
 }
 
 export function isBridgeDeckTile(spec: FlatCliffSpec | null, tile: number): boolean {
-  if (!spec || tile < 0) return false;
+  if (!spec || !spec.hasDedicatedBridgeDeck || tile < 0) return false;
   return spec.bridgeDeck.includes(tile);
 }
 
@@ -533,8 +533,8 @@ export function auditMapTerrain(
           }
         }
       } else {
-        // 절벽 테두리/벽면 위에 얹힌 상층 기물/나무
-        if (hasUpper && spec && (spec.rimSet.has(l1) || spec.southUpperSet.has(l1) || spec.southLowerSet.has(l1))) {
+        // 절벽 테두리/벽면 위에 얹힌 상층 기물/나무 (전용 절벽 규격이 있는 칩셋에서만 검사)
+        if (hasUpper && spec && spec.hasDedicatedCliffSpec && (spec.rimSet.has(l1) || spec.southUpperSet.has(l1) || spec.southLowerSet.has(l1))) {
           cliffProps.push({ x, y });
         }
       }
@@ -652,7 +652,7 @@ export function auditMapTerrain(
           if (x < 0 || y < 0 || x >= w || y >= h) continue;
           const idx = y * w + x;
           lvls.add(legacy ? (map.relief?.levels[idx] ?? 0) : (flatLevels?.[idx] ?? 0));
-          if (spec && spec.borderAndStairSet.has(layerTileAt(map, 1, idx))) rimClip = true;
+          if (spec && spec.hasDedicatedCliffSpec && spec.borderAndStairSet.has(layerTileAt(map, 1, idx))) rimClip = true;
         }
       }
       let doorBlocked = false;

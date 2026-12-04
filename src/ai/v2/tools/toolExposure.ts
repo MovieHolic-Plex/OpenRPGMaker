@@ -34,6 +34,7 @@ import { fastApplyTurn } from "../turn/fastApply";
 export const V2_UP_FRONT: ReadonlySet<string> = new Set([
   "get_event", "find_events", "get_database_records", "get_story_state", "find_switch_usage", "list_endings", "read_npc_layout",
   "list_npc_graphics", "list_resources", "list_spatial_designs", "stamp_object", "find_empty_ground", "furnish_outdoor_area",
+  "read_village_canvas_catalog", "lay_village_canvas",
   "move_event", "remove_event", "patch_event_page", "add_event_page", "upsert_event", "run_scene_test",
   "create_transfer_pair", "place_chest", "declare_story_flag", "set_start_position", "set_field_hud",
   "simulate_battle", "upsert_actor", "generate_character_appearance", "upsert_troop", "set_encounter_table", "place_field_enemy", "define_ending", "set_project_settings",

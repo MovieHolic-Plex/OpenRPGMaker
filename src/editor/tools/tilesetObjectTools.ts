@@ -32,8 +32,12 @@ import { OBJECT_FILTER_PROPERTIES, collapseVariants, describeObjectFilter, match
 const KIND_TAGS = new Set(["decal", "prop", "tall", "wallmount", "door", "overhead"]);
 
 function packObjects(tileset: TilesetDef | undefined): SectionStructureKitDef[] {
+  const isBeodeul = tileset?.id === "beodeul_city" || tileset?.family === "oprn-atlas";
   return (tileset?.structureKits ?? []).filter(
-    (kit) => kit.learnedFrom === "pack-preset" || kit.learnedFrom === "workshop" || (kit.learnedFrom === "db-authored" && kit.id.startsWith("mc-")),
+    (kit) =>
+      kit.learnedFrom === "pack-preset"
+      || kit.learnedFrom === "workshop"
+      || (!isBeodeul && (kit.learnedFrom === "db-authored" || String(kit.learnedFrom) === "ogv2-carbon-medium")),
   );
 }
 

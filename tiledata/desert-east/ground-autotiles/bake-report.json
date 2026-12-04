@@ -1,0 +1,17 @@
+{
+  "id": "desert_east",
+  "count_before": 2925,
+  "count_after": 2925,
+  "added_cells": 0,
+  "sheet": [
+    768,
+    976
+  ],
+  "autotiles": [
+    "de-at-road-on-sand",
+    "de-at-flag-on-sand",
+    "de-at-grass-on-sand",
+    "de-at-water-on-grass"
+  ],
+  "total_autotiles": 4
+}

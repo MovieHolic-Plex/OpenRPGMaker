@@ -23,7 +23,7 @@
 | `status` | `npm run harness -- building-gen status` | 서브레포 팔레트(12종), 골드 레퍼런스, 등록된 조립 키트 현황 확인 |
 | `topologies` | `npm run harness -- building-gen topologies` | 8종 표준 시공 토폴로지(`courtyard_u`, `skybridge_twin`, `asymmetric_tower_l`, `cruciform_portico`, `terrace_acropolis`, `canopy_annex`, `arcade_hall`, `cloister_quad`) 및 24종 부품 역할 출력 |
 | `init-kit` | `npm run harness -- building-gen init-kit <폴더>` | `kit.json` + `parts/` + `assembled/` 스캐폴드 생성 |
-| `verify` | `npm run harness -- building-gen verify <kit.json>` | 부품 기계 관문(`P1~P7`) + 단지 기계 관문(`C1~C4`) 일괄 검증 |
+| `verify` | `npm run harness -- building-gen verify <kit.json>` | 부품 기계 관문(`P1~P10`) + 단지 기계 관문(`C1~C8`) 일괄 검증 |
 | `assemble` | `npm run harness -- building-gen assemble <kit.json>` | 스팬 매크로(`ridge_span`, `wall_span`, `band_span`, `gable_wing`) 및 부품 스탬프를 합성해 `assembled/*.png` 생성 |
 | `sheet` | `npm run harness -- building-gen sheet <kit.json>` | 3× 부품 도감(`parts-qa.png`) + 2× 인월드 접지·인물 스케일 검수판(`compounds-qa.png`) 생성 |
 | `pack` | `npm run harness -- building-gen pack <kit.json>` | Track 1: 타일 해시 중복 제거 `oprn-store-pack/1` 패키지(`dist-pack/`) 컴파일 |
@@ -32,7 +32,7 @@
 | `test` | `npm run harness -- building-gen test` | 파이썬 단위 시험 실행 |
 | `sync` | `npm run building-gen:sync -- status\|export\|import` | `harness/building-gen/` ↔ 외부 `~/building-gen` 바이트 동기화 |
 
-## 3. 기계 관문 요약 (`P1~P7` · `C1~C4`)
+## 3. 기계 관문 요약 (`P1~P10` · `C1~C8`)
 
 - **`P1` 격자·팔레트·이진 알파:** 모든 부품은 16px 배수, 해당 장르 팔레트 위반 `0`, 반투명 `0`, `#000000` `0px`.
 - **`P2` 무먹테 재질 명암:** 내부 불투명 화소 중 최암부(`ink[0]`/`kuro[0]`) 비율 `<= 0.28` — 기와·벽돌·석축 위 검은 격자선 도배 차단.
@@ -42,7 +42,7 @@
 - **`P6` 스카이브리지·필로티 하부 개방:** `skybridge` 최하단 투명 통로 폭 `>= 24px`, `piloti_bay` 기둥 사이 개방 폭 `>= 16px`.
 - **`P7` 3/4 오블리크 지붕·망루·첨탑 투영 (`radial_34` · `pavilion_34` · `hip_34`):** `radial_34`(원형 타원비 `ry/rx >= 0.42`, 처마 오버행 `>= 8px`, 360° 방사형 성가퀴·벽돌 옥상 노출), `pavilion_34`(사모지붕·큐폴라 좌우 수직 옆처마 `>= 8px` 및 오버행 `>= 8px`), `hip_34`(우진각 좌·우 끝 지붕 외곽 수직 옆처마 `>= 20px` 및 동·서 옆지붕 삼각면 노출) 검증으로 `0°` 정면 입면도 착시를 차단.
 - **`P8~P10` 접지 기단 · 윗구멍 굴뚝 · 통기둥 무결성:** 1층 접지 석재 기단(`grounded: true`, `botLum <= 95`), 굴뚝 상단 테두리+연기구멍 노출(`P9`), 포치·캐노피 전경 통기둥(`P10 porch_column`: `th >= 3`, 연속 기둥줄기 `>= 38px`).
-- **`C1~C6` 단지 조립 관문:** `kitTier.ts` 면적 일치, 열린 중정·하늘·보행 통로 확보(`C2`), 남향 문 접근성(`C3`), 3종 이상 이질 토폴로지(`C4`), 기둥 상하단 처마·기단 직결(`C5`), 현관-계단 경계 그림자 단절 금지(`C6` Stair Overbite).
+- **`C1~C8` 단지 조립 관문:** `kitTier.ts` 면적 일치(`C1`), 열린 중정·하늘·보행 통로 확보(`C2`), 남향 문 접근성(`C3`), 3종 이상 이질 토폴로지(`C4`), 기둥 상하단 처마·기단 직결(`C5`), 현관-계단 경계 그림자 단절 금지(`C6` Stair Overbite), 처마 아래 본관-첨탑/익랑 사이 수직 잔디 빈틈 차단(`C7` Vertical Wall-Seam Slit Gate), 기단 아래 전면 테라스·난간 공중 부양 가로 빈틈 차단(`C8` Terrace/Balustrade Contiguity Gate).
 
 ## 4. 번들·스토어 출구 규칙 (Track 1 & Track 2 전용)
 

@@ -1,0 +1,326 @@
+[
+  {
+    "id": "bd-v8-out-castle-heavy-ballista",
+    "name": "성벽 방어 강철활대 회전식 발리스타",
+    "desc": "석조 회전판과 참나무 틀 위에 꼬임 밧줄 강철 활대와 대형 철촉 화살을 장전한 중형 노포",
+    "w": 3,
+    "h": 3,
+    "foot_h": 2,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "성벽",
+      "방어",
+      "발리스타",
+      "노포",
+      "공성무기",
+      "초소"
+    ]
+  },
+  {
+    "id": "bd-v8-out-counterweight-trebuchet",
+    "name": "돌추 매단 참나무 공성 투석기",
+    "desc": "참나무 삼각 골조에 무거운 철띠 석재 무게추 상자와 투석 밧줄 주머니를 단 대형 투석기",
+    "w": 3,
+    "h": 4,
+    "foot_h": 2,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "공성",
+      "투석기",
+      "성벽",
+      "전장",
+      "군사",
+      "목재기계"
+    ]
+  },
+  {
+    "id": "bd-v8-out-guard-sentry-watchbox",
+    "name": "왕국 방패와 할버드 병사 경비초소",
+    "desc": "청백 줄무늬 뾰족지붕 초소 옆에 사자 문장 방패와 미늘창, 등불을 갖춘 성문 보초대",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "경비초소",
+      "보초",
+      "성문",
+      "방패",
+      "할버드",
+      "병영"
+    ]
+  },
+  {
+    "id": "bd-v8-out-training-straw-dummy-pair",
+    "name": "투구와 방패 씌운 검술 훈련 허수아비",
+    "desc": "찌그러진 강철 투구와 둥근 나무 방패를 걸친 짚단 몸통과 보조 기둥으로 이루어진 훈련대",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "훈련장",
+      "허수아비",
+      "검술",
+      "병영",
+      "투구",
+      "방패"
+    ]
+  },
+  {
+    "id": "bd-v8-out-archery-straw-target-stand",
+    "name": "화살 꽂힌 동심원 삼각대 궁술 과녁",
+    "desc": "삼각 목재 받침대 위 청홍황 동심원 짚단 과녁에 화살 세 발이 꽂히고 화살통이 놓인 사대",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "궁술",
+      "과녁",
+      "화살",
+      "훈련장",
+      "병영",
+      "사격"
+    ]
+  },
+  {
+    "id": "bd-v8-out-wooden-spike-barricade",
+    "name": "사선 통나무 말뚝 방어 바리케이드",
+    "desc": "모래주머니와 쇠사슬로 단단히 묶어 뾰족하게 깎은 통나무 말뚝을 엇갈려 세운 방어벽",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "바리케이드",
+      "목책",
+      "방어선",
+      "말뚝",
+      "검문소",
+      "전장"
+    ]
+  },
+  {
+    "id": "bd-v8-out-portcullis-winch-frame",
+    "name": "쇠사슬 감는 성문 톱니 권양기",
+    "desc": "참나무 기둥과 주철 톱니바퀴 손잡이 바퀴로 굵은 성문 쇠사슬을 감아 올리는 권양 장치",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "tags": [
+      "성문",
+      "권양기",
+      "쇠사슬",
+      "기계장치",
+      "성벽",
+      "도개교"
+    ]
+  },
+  {
+    "id": "bd-v8-out-signal-beacon-brazier",
+    "name": "석조 기단 치솟는 불꽃 성벽 봉수대",
+    "desc": "계단식 다듬돌 기단 위 무쇠 화로 바구니에서 송진 장작과 붉은 신호 불길이 타오르는 봉수대",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "봉수대",
+      "화톳불",
+      "성벽",
+      "신호",
+      "화로",
+      "초소"
+    ]
+  },
+  {
+    "id": "bd-v8-out-cannon-iron-battery",
+    "name": "포탄 피라미드 청동 성벽 화포대",
+    "desc": "바퀴 달린 계단식 참나무 포가 위 청동 화포와 무쇠 포탄 더미, 장전봉을 갖춘 성벽 포대",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "tags": [
+      "화포",
+      "대포",
+      "성벽",
+      "포탄",
+      "방어",
+      "요새"
+    ]
+  },
+  {
+    "id": "bd-v8-out-knight-tournament-lance-rack",
+    "name": "적청 줄무늬 마상시합 랜스 거치대",
+    "desc": "나선 줄무늬 마상창 네 자루와 깃발, 붉은 깃털 장식 투구와 방패를 세워 둔 시합장 거치대",
+    "w": 3,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "마상시합",
+      "기사",
+      "랜스",
+      "거치대",
+      "연병장",
+      "투구"
+    ]
+  },
+  {
+    "id": "bd-v8-out-waypoint-azure-runestone",
+    "name": "푸른 마력 문양 고대 웨이포인트 비석",
+    "desc": "이끼 낀 원형 돌단 위 청록빛 고대 전이 문양이 밝게 빛나는 길잡이 마력 선돌",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "웨이포인트",
+      "비석",
+      "마력",
+      "고대유적",
+      "이정표",
+      "순간이동"
+    ]
+  },
+  {
+    "id": "bd-v8-out-wayside-traveler-shrine",
+    "name": "촛불과 들꽃 공물 길가 석조 소사당",
+    "desc": "이끼 내려앉은 박공 돌지붕 감실 안에 황금 수호상과 촛불, 들꽃 공물을 모신 길가 사당",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "structure",
+    "tags": [
+      "소사당",
+      "길가",
+      "이정표",
+      "촛불",
+      "들꽃",
+      "성소"
+    ]
+  },
+  {
+    "id": "bd-v8-out-ancient-elven-moon-arch",
+    "name": "초승달 보석 고대 엘프 백석 유적아치",
+    "desc": "푸른 덩굴이 감긴 은백색 대리석 기둥 위로 청록빛 초승달 보석이 박힌 고대 엘프 아치문",
+    "w": 3,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "arch",
+    "gate_kind": "structure",
+    "tags": [
+      "엘프",
+      "유적",
+      "아치문",
+      "초승달",
+      "백석",
+      "고대문"
+    ]
+  },
+  {
+    "id": "bd-v8-out-mossy-sword-memorial",
+    "name": "대검과 흰꽃 꽂힌 전사자 추모 돌무덤",
+    "desc": "이끼 낀 강돌 무더기 정상에 낡은 대검과 붉은 망토를 걸치고 흰 백합을 바친 추모비",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "tags": [
+      "돌무덤",
+      "추모비",
+      "대검",
+      "전사자",
+      "성지",
+      "백합"
+    ]
+  },
+  {
+    "id": "bd-v8-out-stone-bridge-lantern-pillar",
+    "name": "연꽃 조각 다리 어귀 석조 등불기둥",
+    "desc": "연꽃잎 받침과 지붕을 조각한 돌기둥 화사창 안에서 따뜻한 호박색 불빛이 새어 나오는 석등",
+    "w": 1,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "석등",
+      "다리",
+      "등불기둥",
+      "연꽃조각",
+      "가로등",
+      "이정표"
+    ]
+  },
+  {
+    "id": "bd-v8-out-royal-coat-arms-stele",
+    "name": "쌍사자 부조 금관 왕도 경계 석비",
+    "desc": "삼각 박공 석회암 비신 중앙에 황금 왕관과 마주 선 쌍사자 문장을 양각한 왕도 경계비",
+    "w": 2,
+    "h": 3,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "tall_furniture",
+    "tags": [
+      "석비",
+      "경계비",
+      "왕도",
+      "쌍사자",
+      "금관",
+      "이정표"
+    ]
+  },
+  {
+    "id": "bd-v8-out-quarry-stone-block-sled",
+    "name": "다듬은 성벽 석재 블록과 운반 썰매",
+    "desc": "튼튼한 통나무 썰매 위에 밧줄로 묶은 석회암 사각 벽돌과 석공 망치, 정을 실은 운반구",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "container",
+    "tags": [
+      "석재",
+      "운반썰매",
+      "채석장",
+      "성벽공사",
+      "벽돌",
+      "석공"
+    ]
+  },
+  {
+    "id": "bd-v8-out-harbor-capstan-anchor",
+    "name": "마닐라 밧줄 감긴 부두 캡스턴과 쇠닻",
+    "desc": "손잡이 막대가 꽂힌 목재 부두 물레에 굵은 삼밧줄을 감고 무쇠 선박 닻을 곁들인 계류구",
+    "w": 2,
+    "h": 2,
+    "foot_h": 1,
+    "mode": "prop",
+    "gate_kind": "low_furniture",
+    "tags": [
+      "부두",
+      "항구",
+      "캡스턴",
+      "쇠닻",
+      "밧줄",
+      "선박"
+    ]
+  }
+]

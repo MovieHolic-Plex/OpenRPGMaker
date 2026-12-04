@@ -7,7 +7,7 @@
   "version": 2,
   "family": "oprn-atlas",
   "tileSize": 16,
-  "summary": "Unified 3/4 modular architectural generator (18 worlds · 20 kits · 116 high-craft compounds via harness/building-gen + legacy building-kit Archetype x Kit combinator).",
+  "summary": "Unified 3/4 modular architectural generator (18 worlds · 20 kits · 120 high-craft compounds via harness/building-gen + legacy building-kit Archetype x Kit combinator).",
   "concepts": {
     "Kit": "Locked world palette + reusable 16px modular parts (roof, gable_valley ^, wall, band, 4x3+ grand portals, unbroken porch_column, skybridge, terrace_stair).",
     "Topology": "8 non-boxy compound layouts (courtyard_u, skybridge_twin, asymmetric_tower_l, cruciform_portico, terrace_acropolis, canopy_annex, arcade_hall, cloister_quad).",
@@ -63,7 +63,7 @@
     "groups": 8,
     "defaultCombinatorTarget": 240,
     "multiWorldKits": 20,
-    "multiWorldCompounds": 116
+    "multiWorldCompounds": 120
   },
   "skill": "assistant-skills/building-gen/SKILL.md",
   "doc": "openwiki/harnesses/building-gen.md",
@@ -73,8 +73,8 @@
       "tilesetId": "beodeul_city",
       "kitSpec": "tiledata/beodeul-city/bgen-v1/kit.json",
       "palette": "harness/building-gen/palettes/beodeul-city.json",
-      "generatorScript": "scripts/content/beodeul-bgen-v1/{b1_beodeul_harbour_civic,b2_beodeul_noble_citadel,b3_beodeul_civic_guilds}.py",
-      "summary": "버들항 실화소 100색 잠금 · 95종 조립 부품 + 항구·왕성·시청사·연금술관·대장간·대도서관 로툰다 L·XL 12동"
+      "generatorScript": "scripts/content/beodeul-bgen-v1/{b1_beodeul_harbour_civic,b2_beodeul_noble_citadel,b3_beodeul_civic_guilds,b4_beodeul_royal_sanctuary,b5_beodeul_castle_fortresses,b6_beodeul_european_styles}.py",
+      "summary": "버들항 실화소 100색 잠금 · 289종 조립 부품(테라코타·반목조 + 청석·백회석 + 성당·비전탑·대길드·수도원 + 화강암·현무암·황토사암·적벽돌 4대 성곽 + 베네치아·한자플랑드르·네오바로크·안달루시아·비잔틴·노르딕 6대 유럽 양식) + 8종 표준 토폴로지 전수 구현 L·XL 26동"
     },
     {
       "id": "ref34-modular-kit",

@@ -603,7 +603,7 @@ describe("Track C: v2 routing, make_place bounce, and map diversity", () => {
 
   it("audits clean (0 false water/cliff/autotile defects) across non-Beodeul outdoor chipsets", () => {
     const project = createBlankProject();
-    for (const tid of ["snow_north", "cyberpunk_city", "steampunk_city", "sengoku_edo"] as const) {
+    for (const tid of ["snow_north", "desert_east", "cyberpunk_city", "steampunk_city", "sengoku_edo"] as const) {
       const ts = project.tilesets[tid]!;
       const cat = villageCanvasCatalog(ts);
       const match = cat.match(/JSON shape example for [^:]+: (\{.*\})/);

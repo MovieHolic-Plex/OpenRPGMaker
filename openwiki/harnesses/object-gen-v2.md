@@ -25,7 +25,7 @@
 4. **4배율 검수판 (`sheet`):** `npm run harness -- object-gen-v2 sheet tiledata/<테마>/<배치명>/pieces --out tiledata/<테마>/<배치명>/qa --html` — 4배율 라벨 시트에서 시각 결함이 있는 항목만 선별 재실행.
 5. **패키지 컴파일 (`pack`) · 이력 원장 (`ledger`) · 번들 굽기:** `npm run harness -- object-gen-v2 pack tiledata/<테마>/<배치명>/spec.json --out <dist>` 로 `oprn-store-pack/1` 생성 후 `npm run harness -- object-gen-v2 ledger` 로 `harness-data/object-gen-v2/ledger.json` 에 화소 해시·생성 스크립트·사양 원문을 기록한다. 번들 시트(`public/assets/...`)에 구울 때는 `object-gate` 출구 규칙(`Opus 최종 판정` / `사람 허용` / 오너 명시 시 `owner-waive`)을 거치며, `bake_wz.py`·`bake_gm.py`·`bake_se.py` 재굽기 시에도 각 테마의 `object-gen-v2` 오버레이(`RoomSpec` 포함)가 자동 연쇄 적용된다.
 
-## 3. 수록 배치 현황 (`harness-data/object-gen-v2/seed.json`, 총 17배치 · 565종)
+## 3. 수록 배치 현황 (`harness-data/object-gen-v2/seed.json`, 총 61배치 · 2,962종 — 주요 수록 발췌)
 
 | 배치 ID | 경로 | 수량 | 번들 / 패키징 상태 |
 |---|---|---:|---|
@@ -46,3 +46,13 @@
 | `murim-ogv2-p5` | `tiledata/murim-ogv2-p5/` | 12 | `oprn-store-pack/1` 전용 컴파일 (무림 문파·객잔·장경각·연단로 12종, 번들 미반영) |
 | `scifi-ogv2-phase6` | `tiledata/scifi-ogv2-phase6/` | 60 | `oprn-store-pack/1` + `wasteland_ruins` 20·`steampunk_city` 20·`sf_station` 20 (3/4 관문 미통과 — 오너 면제) |
 | `fantasy-ogv2-phase7` | `tiledata/fantasy-ogv2-phase7/` | 60 | `oprn-store-pack/1` + `wizarding_world` 15(`RoomSpec` 개통)·`gothic_manor` 15(`RoomSpec` 개통)·4대 모험 바이옴 30 (3/4 관문 미통과 — 오너 면제) |
+| `fantasy-280-track1-interior` | `tiledata/fantasy-ogv2-280/track1-interior/` | 90 | `oprn-store-pack/1` + `atlas_biome_interior`·`handInteriorSpec.json` 왕궁·길드·주점·연금서재·대장간·대성당 90종 (3/4 관문 미통과 — 오너 면제) |
+| `fantasy-280-track2-beodeul-outdoor` | `tiledata/fantasy-ogv2-280/track2-beodeul-outdoor/` | 70 | `oprn-store-pack/1` + `beodeul_city` 야외 광장·노점 6종·성곽 방어물·야영지/성소(`bd-v8-out-*`) 70종 (3/4 관문 미통과 — 오너 면제) |
+| `fantasy-280-track3-desert` | `tiledata/fantasy-ogv2-280/track3-desert/` | 20 | `oprn-store-pack/1` + `desert_east` 바자르·궁전·사막 유적(`de-ogv2-*`) 20종 (3/4 관문 미통과 — 오너 면제) |
+| `fantasy-280-track3-wizarding` | `tiledata/fantasy-ogv2-280/track3-wizarding/` | 20 | `oprn-store-pack/1` + `wizarding_world` 마법학교 실내 12(`RoomSpec` +12)·야외 8(`wz-ogv2-*`) 20종 (3/4 관문 미통과 — 오너 면제) |
+| `fantasy-280-track3-pirate` | `tiledata/fantasy-ogv2-280/track3-pirate/` | 20 | `oprn-store-pack/1` + `pirate_isles`(`pirate-isles.json`) 해적 부두·보물동굴(`pi-ogv2-*`) 20종 (3/4 관문 미통과 — 오너 면제) |
+| `fantasy-280-track3-gothic` | `tiledata/fantasy-ogv2-280/track3-gothic/` | 20 | `oprn-store-pack/1` + `gothic_manor`(`gothic-manor.json`) 대저택 실내 10(`RoomSpec` +10)·묘지 10(`gm-ogv2-*`) 20종 (3/4 관문 미통과 — 오너 면제) |
+| `fantasy-280-track4-dungeon` | `tiledata/fantasy-ogv2-280/track4-dungeon/` | 40 | `oprn-store-pack/1` + `beodeul_city` 던전·보스 봉인·유물·함정/기믹(`bd-v8-dng-*`, 이벤트 피커 호환) 40종 (3/4 관문 미통과 — 오너 면제) |
+| `fantasy-340-t5-snow` | `tiledata/fantasy-ogv2-280/track5-snow/` | 20 | `oprn-store-pack/1` + `snow_north`(`snow-north.json`) 북방 설원·바이킹·드워프 서리 대장간(`sn-ogv2-*`) 20종 (3/4 관문 미통과 — 오너 면제) |
+| `fantasy-340-t6-sky` | `tiledata/fantasy-ogv2-280/track6-sky/` | 20 | `oprn-store-pack/1` + `sky_island`(`sky-island.json`) 천공 부유섬·구름 성소·비공정(`si-ogv2-*`) 20종 (3/4 관문 미통과 — 오너 면제) |
+| `fantasy-340-t7-prehistoric` | `tiledata/fantasy-ogv2-280/track7-prehistoric/` | 20 | `oprn-store-pack/1` + `prehistoric`(`prehistoric.json`) 원시 거석·매머드 부족·공룡 밀림(`ph-ogv2-*`) 20종 (3/4 관문 미통과 — 오너 면제) |

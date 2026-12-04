@@ -1,0 +1,15 @@
+{
+  "id": "prehistoric",
+  "count_before": 2760,
+  "count_after": 2760,
+  "added_cells": 0,
+  "sheet": [
+    768,
+    928
+  ],
+  "autotiles": [
+    "ph-at-dirt-on-grass",
+    "ph-at-water-on-grass"
+  ],
+  "total_autotiles": 2
+}

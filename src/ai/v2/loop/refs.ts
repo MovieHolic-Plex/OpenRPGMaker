@@ -50,6 +50,7 @@ const EVENT_KINDS = new Set(["person", "talk", "ending", "objective", "present_e
 const V2_MAP_VERBS: ReadonlySet<string> = new Set([
   "make_place", "edit_place", "build_places", "dress_room", "move_object", "place_object",
   "stamp_object", "fill_region", "create_transfer_pair",
+  "lay_village_canvas", "lay_village_layout", "lay_dungeon_layout",
 ]);
 function isMapVerb(verb: string): boolean {
   if (V2_MAP_VERBS.has(verb)) return true;

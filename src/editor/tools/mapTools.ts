@@ -2498,6 +2498,20 @@ const setMapProperties: ToolDefinition = {
           map.lowerTiles = map.lowerTiles.map((t) => (t === prevBlank ? nextBlank : t));
           changed.push(`빈 바닥=${nextBlank}`);
         }
+        // 타일셋이 바뀌면 이전 칩셋 구성기/캔버스가 남긴 유령 건물·배치 로케이션을 정리한다(사람이 직접 단 일반 이름표는 보존).
+        if (map.locations?.length) {
+          const isStaleComposedLocation = (loc: { readonly tags?: readonly string[]; readonly note?: string }): boolean => {
+            const tags = loc.tags ?? [];
+            if (tags.some((t) => t === "composed-layout" || t === "bbox-layout-decl" || t === "canvas-building" || t.endsWith("-building"))) return true;
+            return Boolean(loc.note && prevTilesetId && loc.note.includes(`tileset:${prevTilesetId}`));
+          };
+          const kept = map.locations.filter((loc) => !isStaleComposedLocation(loc));
+          const removed = map.locations.length - kept.length;
+          if (removed > 0) {
+            map.locations = kept;
+            changed.push(`구 칩셋 로케이션 ${removed}건 정리`);
+          }
+        }
       }
     }
     if (typeof args.encounterRate === "number") {

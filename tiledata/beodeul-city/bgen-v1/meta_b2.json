@@ -206,7 +206,7 @@
       "file": "sl_piloti_cloister_walk.png",
       "role": "piloti_bay",
       "w": 4,
-      "h": 2,
+      "h": 3,
       "grounded": true
     },
     {
@@ -215,7 +215,7 @@
       "file": "sl_arch_cloister_gate.png",
       "role": "arcade_bay",
       "w": 2,
-      "h": 3,
+      "h": 4,
       "grounded": true
     },
     {
@@ -1409,6 +1409,11 @@
         },
         {
           "part": "sl_wall_ashlar_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
           "x": 4,
           "y": 5
         },
@@ -1454,6 +1459,11 @@
         },
         {
           "part": "sl_wall_ashlar_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
           "x": 4,
           "y": 7
         },
@@ -1499,48 +1509,53 @@
         },
         {
           "part": "sl_wall_plinth_m",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
           "x": 4,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 5,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 6,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 7,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 8,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 9,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 10,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 11,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 12,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_win_lancet_stained",
@@ -1583,7 +1598,7 @@
           "y": 7
         },
         {
-          "part": "sl_wall_ashlar_mA",
+          "part": "sl_wall_ashlar_r",
           "x": 3,
           "y": 7
         },
@@ -1608,7 +1623,7 @@
           "y": 9
         },
         {
-          "part": "sl_band_cornice_m",
+          "part": "sl_band_cornice_r",
           "x": 3,
           "y": 9
         },
@@ -1628,7 +1643,7 @@
           "y": 10
         },
         {
-          "part": "sl_wall_plinth_m",
+          "part": "sl_wall_plinth_r",
           "x": 3,
           "y": 10
         },
@@ -1643,12 +1658,12 @@
           "y": 10
         },
         {
-          "part": "sl_wall_cylinder_shutter_4w",
+          "part": "sl_wall_cylinder_lancet_4w",
           "x": 12,
           "y": 8
         },
         {
-          "part": "sl_wall_cylinder_shutter_4w",
+          "part": "sl_wall_cylinder_lancet_4w",
           "x": 12,
           "y": 6
         },
@@ -1670,10 +1685,10 @@
       "topology": "cloister_quad",
       "tier": "xlarge",
       "w": 18,
-      "h": 14,
+      "h": 15,
       "door": {
         "dx": 8,
-        "dy": 13,
+        "dy": 14,
         "w": 2,
         "h": 1
       },
@@ -1792,11 +1807,27 @@
         ],
         [
           8,
+          11
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          8,
           12
         ],
         [
           9,
           12
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          9,
+          13
         ]
       ],
       "tags": [
@@ -1806,7 +1837,7 @@
         "courtyard",
         "quadrangle"
       ],
-      "description": "삼중 아치 중앙 도서관 포털이 열린 북측 3층 본관과 동·서 2층 강의동, 남측 1층 개방 아치 열주 회랑이 10×3 잔디·판석 중정 안뜰을 ㅁ자로 감싸는 왕립 학술원",
+      "description": "삼중 아치 중앙 도서관 포털이 열린 북측 3층 본관과 동·서 2층 강의동, 남측 고층 아치 열주 회랑이 10×3 잔디·판석 중정 안뜰을 ㅁ자로 감싸는 왕립 학술원",
       "stamps": [
         {
           "part": "sl_roof_hip_l",
@@ -2129,59 +2160,64 @@
           "y": 7
         },
         {
-          "part": "sl_gable_front_4w",
+          "part": "sl_gable_slope_4w",
           "x": 0,
           "y": 8
         },
         {
+          "part": "sl_gable_front_4w",
+          "x": 0,
+          "y": 9
+        },
+        {
           "part": "sl_wall_ashlar_l",
           "x": 0,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_wall_ashlar_mA",
           "x": 1,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_wall_ashlar_mA",
           "x": 2,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_wall_ashlar_mA",
           "x": 3,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_wall_plinth_l",
           "x": 0,
-          "y": 12
+          "y": 13
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 1,
-          "y": 12
+          "y": 13
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 2,
-          "y": 12
+          "y": 13
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 3,
-          "y": 12
+          "y": 13
         },
         {
           "part": "sl_win_noble_shutter",
           "x": 1,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_win_noble_shutter",
           "x": 1,
-          "y": 12
+          "y": 13
         },
         {
           "part": "sl_gable_valley_4w",
@@ -2209,69 +2245,64 @@
           "y": 7
         },
         {
-          "part": "sl_gable_front_4w",
+          "part": "sl_gable_slope_4w",
           "x": 14,
           "y": 8
         },
         {
+          "part": "sl_gable_front_4w",
+          "x": 14,
+          "y": 9
+        },
+        {
           "part": "sl_wall_ashlar_mA",
           "x": 14,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_wall_ashlar_mA",
           "x": 15,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_wall_ashlar_mA",
           "x": 16,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_wall_ashlar_r",
           "x": 17,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 14,
-          "y": 12
+          "y": 13
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 15,
-          "y": 12
+          "y": 13
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 16,
-          "y": 12
+          "y": 13
         },
         {
           "part": "sl_wall_plinth_r",
           "x": 17,
-          "y": 12
+          "y": 13
         },
         {
           "part": "sl_win_noble_shutter",
           "x": 15,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_win_noble_shutter",
           "x": 15,
-          "y": 12
-        },
-        {
-          "part": "sl_pilaster_buttress_4h",
-          "x": 3,
-          "y": 10
-        },
-        {
-          "part": "sl_pilaster_buttress_4h",
-          "x": 14,
-          "y": 10
+          "y": 13
         },
         {
           "part": "sl_band_cloister_eave",
@@ -2336,6 +2367,16 @@
         {
           "part": "sl_arch_cloister_gate",
           "x": 8,
+          "y": 11
+        },
+        {
+          "part": "sl_pilaster_buttress_4h",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "sl_pilaster_buttress_4h",
+          "x": 14,
           "y": 11
         }
       ]

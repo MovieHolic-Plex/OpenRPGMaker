@@ -44,10 +44,32 @@ export const SURFACES: Readonly<Record<string, SurfaceDecl>> = {
     lay: [{ group: "beodeul_road_autotile", material: "버들항 · 길 포석 오토타일" }, { group: "beodeul_sand_autotile", material: "버들항 · 모랫길 오토타일" }],
   },
   snow_north: { road: { tags: ["길", "눈길", "다진 눈길", "판석"] }, lay: [{ group: "sn-at-pack", material: "다진 눈길 (모양 0)" }] },
-  desert_east: { road: { tags: ["흙길", "포석"] }, notRoad: { tags: ["de-interior"] } },
-  prehistoric: { road: { tags: ["흙길", "다리"] } },
-  sengoku_edo: { road: { tags: ["흙길", "돌길"] } },
-  murim_wuxia: { road: { tags: ["흙길", "돌길", "산길", "청석"] } },
+  desert_east: {
+    road: { tags: ["흙길", "포석", "길"] },
+    notRoad: { tags: ["de-interior"] },
+    lay: [
+      { group: "de-at-road-on-sand", material: "사막 다진 흙길 (모래 위 8방 오토타일)" },
+      { group: "de-at-flag-on-sand", material: "사암 포석 마당 (모래 위 8방 오토타일)" },
+    ],
+  },
+  prehistoric: {
+    road: { tags: ["흙길", "다리", "길"] },
+    lay: [{ group: "ph-at-dirt-on-grass", material: "원시 밟힌 흙길 (풀밭 위 8방 오토타일)" }],
+  },
+  sengoku_edo: {
+    road: { tags: ["흙길", "돌길", "길"] },
+    lay: [
+      { group: "se-at-dirt-on-grass", material: "에도 다진 흙길 (풀밭 위 8방 오토타일)" },
+      { group: "se-at-stone-on-grass", material: "이시다타미 돌길 (풀밭 위 8방 오토타일)" },
+    ],
+  },
+  murim_wuxia: {
+    road: { tags: ["흙길", "돌길", "산길", "청석"] },
+    lay: [
+      { group: "mu-at-dirt-on-grass", material: "강호 황토 산길 (풀밭 위 8방 오토타일)" },
+      { group: "mu-at-stone-on-grass", material: "연무장 청석 박석 (풀밭 위 8방 오토타일)" },
+    ],
+  },
   gothic_manor: { road: { tags: ["길", "포석", "판석", "흙길", "묘지 다진 흙바닥", "젖은 밤안개 성채 판석 바닥"] } },
   farm_valley: {
     road: { tags: ["길", "흙길", "포석", "농장 다진 흙길 오토타일 (목초지 잔디 위)", "농장 돌포석 마당 오토타일 (목초지 잔디 위)", "다진 농장 황토 흙길", "농장 마당 둥근 돌포석"] },
@@ -114,12 +136,25 @@ export const SURFACES: Readonly<Record<string, SurfaceDecl>> = {
     road: { tags: ["길", "포석", "부두", "방파제"] },
     lay: [{ group: "pi-at-sandpath", material: "packed sand village path autotile sheet over grass, 47 varia" }, { group: "pi-at-path", material: "packed dirt jungle path autotile sheet over grass, 47 varian" }],
   },
-  sky_island: { road: { tags: ["길", "광장", "다리", "잔교"] } },
+  sky_island: {
+    road: { tags: ["길", "광장", "다리", "잔교", "포석", "디딤돌"] },
+    lay: [
+      { group: "si-at-plaza-on-grass", material: "하늘섬 자갈 포석 (풀밭 위 8방 오토타일)" },
+      { group: "si-at-stepstone-on-grass", material: "하늘섬 디딤돌 길 (풀밭 위 8방 오토타일)" },
+    ],
+  },
   sf_station: {
     road: { tags: ["도로", "길", "보도", "차선", "횡단보도"] },
     lay: [{ group: "sf-at-road", material: "night city asphalt road autotile with concrete curb on open sides, 16 variants" }, { group: "sf-at-regolith-path", material: "compacted moon regolith road autotile with wheel ruts and berm edges, 16 variants" }],
   },
-  wasteland_ruins: { road: { tags: ["도로", "보도"] }, lay: [{ group: "wl-asphalt", material: "금 간 아스팔트" }] },
+  wasteland_ruins: {
+    road: { tags: ["도로", "보도", "길", "포석", "콘크리트", "아스팔트", "갈라진 황무지 아스팔트 바닥"] },
+    lay: [
+      { group: "wl-asphalt", material: "금 간 아스팔트" },
+      { group: "wl-at-tarmac-on-dirt", material: "갈라진 황무지 아스팔트 (황무지 흙 위 8방 오토타일)" },
+      { group: "wl-at-slab-on-dirt", material: "금 간 콘크리트 판 (황무지 흙 위 8방 오토타일)" },
+    ],
+  },
   // 굽기가 «surfaces» 로 묶은 칸은 성채·도서관·탑 바닥 포석이다(맵 바탕). 같은 «포석» 꼬리표라도 길이 아니다.
   wizarding_world: {
     road: { tags: ["흙길", "골목", "포석", "돌길", "눈길", "오솔길"] },
@@ -146,8 +181,21 @@ export const SURFACES: Readonly<Record<string, SurfaceDecl>> = {
       { group: "jp-gravel-lawn", material: "자갈 참배길" }, { group: "jp-inaka-at-dirt", material: "시골 흙길" },
     ],
   },
-  modern_city: { road: { tags: ["walk", "sidewalk", "path", "crosswalk"] }, lay: [{ group: "mc-sidewalk-curb", material: "보도 포석" }] },
-  modern_campus: { road: { tags: ["길", "보도", "포석", "횡단보도"] } },
+  modern_city: {
+    road: { tags: ["walk", "sidewalk", "path", "crosswalk", "흙길", "판석", "보도"] },
+    lay: [
+      { group: "mc-sidewalk-curb", material: "보도 포석" },
+      { group: "mc-at-dirt-on-grass", material: "시골 흙길·마당 (잔디 위 8방 오토타일)" },
+      { group: "mc-at-pave-on-grass", material: "읍내 판석 보도 (잔디 위 8방 오토타일)" },
+    ],
+  },
+  modern_campus: {
+    road: { tags: ["길", "보도", "포석", "횡단보도", "판석", "벽돌", "흙길"] },
+    lay: [
+      { group: "mcmp-at-brick-on-grass", material: "캠퍼스 붉은 벽돌 보도 (잔디 위 8방 오토타일)" },
+      { group: "mcmp-at-pave-on-grass", material: "캠퍼스 화강암 판석 광장 (잔디 위 8방 오토타일)" },
+    ],
+  },
 };
 
 /** 선언 없는 칩셋(사용자가 올린 것·옛 시트) — 꼬리표·이름표의 흔한 길 낱말로 읽는다. 물·벽·지붕·풀·표지 이름표는 뺀다. */

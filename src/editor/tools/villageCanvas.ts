@@ -1,29 +1,27 @@
-// 칩셋 공용 얇은 평면 마을·야외 캔버스 시공기(탈빌더 Track C — 전 야외 칩셋 확장).
-// 절차적 배치 공식은 0%다 — 모델이 좌표·곡선 길·강·연못·건물·담장·소품을 직접 JSON 으로 쓰고,
-// 이 모듈은 단일 draft 위에서 오토타일/지형 그룹 재계산·스탬프·구조물 배치 기록·겹침/물위/문앞 도달성 검사만 즉시 수행한다.
-// joseon_baram 뿐만 아니라 snow_north·desert_east·steampunk_city·cyberpunk_city·wizarding_world·farm_valley·
-// murim_wuxia·sengoku_edo·pirate_isles·gothic_manor·sf_station·prehistoric·sky_island·hunter_gate·occult_zombie·
-// wasteland_ruins·jp_city·modern_city·modern_campus·beodeul_city 등 모든 야외 칩셋을 공용 계약으로 지원한다.
+// 칩셋 공용 얇은 평면 야외 캔버스 시공기(탈빌더 Track C 전 야외 칩셋 + #5757 4층 합성기·buildingRows·vignettes·lines·scatter·patch 모드 통합).
+// 절차적 배치 공식은 0%다 — 모델이 좌표·곡선 길·강·연못·건물·담장·가로수 열·소품을 직접 JSON 으로 쓰고,
+// 이 모듈은 단일 draft 위에서 오토타일/왕 타일 재계산·4층 깊이 정렬 합성·구조물 배치 기록·겹침/물위/문앞 도달성·밀도 검사만 즉시 수행한다.
+// 신규 생성(mode:"replace", 기본)과 기존 맵 배치 꾸미기(mode:"patch")를 모두 지원하며 전 평면 야외 칩셋에 공통 적용된다.
 import { isPassable } from "@/project/collision";
 import { autotileGroupsForTileset } from "@/project/defaults/autotileGroups";
-import { autotileLayerView, shapeAutotileGroupAround } from "@/project/defaults/autotileEngine";
-import { layerTileAt, setLayerTileAt } from "@/project/mapLayers";
+import { autotileEditTriggersGroup, autotileLayerView, shapeAutotileGroupAround } from "@/project/defaults/autotileEngine";
+import { activeTilesetLook, lookKit } from "@/project/kitLook";
+import { compactMapLayers, layerTileAt, setLayerTileAt } from "@/project/mapLayers";
 import { addMapLocation } from "@/project/mapNamedLocations";
 import { captureStructureTiles, makeStructurePlacement, structureRectFitsMap } from "@/project/structurePlacements";
-import { activeTilesetLook, lookKit } from "@/project/kitLook";
 import { projectTilesetLook } from "@/project/tilesetLook";
 import type { AutotileGroup, GameMap, Project, StructureKitDef, StructurePlacement, TilesetDef, TilesetLook } from "@/project/types";
-
-type TilesetGroup = NonNullable<TilesetDef["tileGroups"]>[number];
-import { cellsAlongPath, cellsInFillShape, CONSTRUCTION_TOOLS_V3 } from "./v3/constructionTools";
-import { resolveAutotile } from "./v3/rmTypeExpander";
-import { polishMapTerrain } from "./v3/terrainPolish";
-import { stampTownWall, townWallAvailable, type TownWallPlan, type WallGap, type WallGate, type WallTower } from "./beodeulTownWall";
 import { dressBeodeulGround } from "./beodeulGroundTools";
 import { layBeodeulGroundCover } from "./beodeulGroundCover";
 import { layBeodeulGrassGrain } from "./beodeulGrassGrain";
+import { stampTownWall, townWallAvailable, type TownWallPlan, type WallGap, type WallGate, type WallTower } from "./beodeulTownWall";
 import { layBeodeulWaterSurface } from "./beodeulWater";
+import { cellsAlongPath, cellsInFillShape, CONSTRUCTION_TOOLS_V3 } from "./v3/constructionTools";
+import { resolveAutotile } from "./v3/rmTypeExpander";
+import { polishMapTerrain } from "./v3/terrainPolish";
 import { ToolError, type ToolExecResult } from "./types";
+
+type TilesetGroup = NonNullable<TilesetDef["tileGroups"]>[number];
 
 export interface CanvasRect {
   readonly x: number;
@@ -42,6 +40,66 @@ export interface CanvasSurface {
   readonly rects?: readonly CanvasRect[];
   readonly ellipses?: readonly CanvasRect[];
   readonly paths?: readonly CanvasPath[];
+  /** true 면 직각 모서리와 직선 경로에 결정론적 유기 노이즈(둥근 모서리·살짝 굽은 경계)를 적용해 사각형 티를 없앤다. */
+  readonly organic?: boolean;
+  /** 가장자리 페더링 강도(0~3). >0 이면 바깥 1~2칸에 자연스러운 들쭉날쭉 경계를 넣는다. */
+  readonly feather?: number;
+}
+
+export interface CanvasVignettePart {
+  readonly kitId: string;
+  readonly dx: number;
+  readonly dy: number;
+  readonly isBuilding?: boolean;
+  /** true 면 성벽·건물·폐허 벽면 위에 바로 얹히는 4층 부착 장식(덩굴·이끼·벽등·횃불·깃발·현수막). */
+  readonly wallMount?: boolean;
+  readonly label?: string;
+}
+
+export interface CanvasVignette {
+  readonly x: number;
+  readonly y: number;
+  readonly label?: string;
+  /** 초점 아래에만 살짝 깔리는 유기적 마당/바닥(사각형 블록 금지 — 기본 organic:true 타원). */
+  readonly apron?: {
+    readonly material: string;
+    readonly dx?: number;
+    readonly dy?: number;
+    readonly w: number;
+    readonly h: number;
+    readonly organic?: boolean;
+  };
+  /** 초점 건물(선택). 찍고 placedBuildings·문 도달성에 자동 등록된다. */
+  readonly building?: { readonly kitId: string; readonly label?: string };
+  /** 초점 주변에 밀착 배치할 소품·나무·간판·평상 등 상대 좌표 목록(자동 Y정렬). */
+  readonly parts?: readonly CanvasVignettePart[];
+  /** 기존 위층 물체와 겹치는 파츠는 건너뛴다(기본 true). */
+  readonly avoidOverlap?: boolean;
+}
+
+export interface CanvasScatter {
+  /** 섞어 놓을 나무·덤불·꽃·바위 키트 id 목록. */
+  readonly kitIds: readonly string[];
+  /** 'border'=맵 외곽 방풍림/수풀 마감 · 'rects'=지정 영역 · 'all'=맵 전체 빈 잔디. */
+  readonly region?: "border" | "rects" | "all";
+  /** region:'border' 일 때 외곽 깊이(칸, 기본 4). */
+  readonly borderDepth?: number;
+  /** region:'border' 일 때 적용할 변 목록(생략 시 N/S/E/W 전체). */
+  readonly sides?: readonly ("N" | "S" | "E" | "W")[];
+  /** region:'rects' 일 때 대상 사각형 목록. */
+  readonly rects?: readonly CanvasRect[];
+  /** 채움 밀도 0.05~0.85 (기본 0.28). */
+  readonly density?: number;
+  /** 중심/밑동 간 최소 간격(칸, 소수 허용. 생략 시 겹침 모드에 맞춰 자동). */
+  readonly minSpacing?: number;
+  /** 군락화 강도 0~1 (기본 0.65 — 등간격 대신 2~4그루 자연 무리 형성). */
+  readonly clump?: number;
+  /** true(기본)면 나무 수관·덤불이 3·4층(upperTiles/upperOverlayTiles)에 자연스럽게 겹쳐 울창한 숲·덤불 덩어리를 만든다. */
+  readonly overlap?: boolean;
+  /** true(기본)면 기본 잔디 위에만 밑동이 놓여 도로·물·마당을 침범하지 않는다(수관은 가장자리에 살짝 걸칠 수 있음). */
+  readonly grassOnly?: boolean;
+  /** 결정론적 씨앗(기본 1). */
+  readonly seed?: number;
 }
 
 export interface CanvasWallRing {
@@ -61,19 +119,84 @@ export interface CanvasStamp {
   readonly x: number;
   readonly y: number;
   readonly label?: string;
+  /** true 면 이미 위층 타일이 있는 칸과 겹칠 때 건너뛴다(patch 모드 기본 true). */
+  readonly avoidOverlap?: boolean;
+  /** true 면 앞줄 건물 뒤에 빽빽하게 겹쳐 서는 도시 스카이라인/배경 동(남쪽 문 도달성 검사 제외). */
+  readonly background?: boolean;
+  /** true 면 성벽·건물·폐허 벽면 위에 바로 얹히는 4층 부착 장식(덩굴·이끼·벽등·횃불·깃발·현수막). */
+  readonly wallMount?: boolean;
+}
+
+export interface CanvasBuildingRowItem {
+  readonly kitId: string;
+  readonly label?: string;
+  /** 이전 건물과의 가로 간격(칸, 생략 시 row.gap, 기본 0 = 도시 벽-맞댐 밀집 상가). */
+  readonly gap?: number;
+  /** 기준선(baselineY) 대비 앞뒤 들쑥날쑥 오프셋(칸, 예: -1 후퇴, +1 돌출). */
+  readonly dy?: number;
+  /** true 면 앞줄 건물 뒤 스카이라인/배경 동(남쪽 문 도달성 검사 제외). */
+  readonly background?: boolean;
+  /** 건물 앞·옆에 밀착시킬 소품·간판·자판기·화분·가로등(건물 원점 기준 dx, dy). */
+  readonly props?: readonly CanvasVignettePart[];
+}
+
+export interface CanvasBuildingRow {
+  /** 첫 건물 왼쪽 시작 x. */
+  readonly x: number;
+  /** 모든 건물의 앞벽 바닥선이 맞춰지는 기준 y (bottomY = y + h). 건물 높이가 달라도 앞벽이 자동 정렬된다. */
+  readonly baselineY: number;
+  /** 건물 사이 기본 가로 간격(칸, 기본 0 = 벽 맞댐 밀집 상가!). */
+  readonly gap?: number;
+  /** true 면 이 열 전체가 뒤편 스카이라인/배경 동(앞줄 건물 지붕이 아래 1~3줄 겹쳐도 정상 3/4 원근 처리). */
+  readonly background?: boolean;
+  /** 열 전체 아래·앞 보도/포장을 건물 폭에 맞춰 자동으로 깔아 준다(건물↔보도 어긋남 0). */
+  readonly sidewalk?: {
+    readonly material: string;
+    /** 앞쪽 보도 깊이(칸, 기본 3). */
+    readonly depth?: number;
+    /** 좌우 추가 여유(칸, 기본 1). */
+    readonly padX?: number;
+    /** true(기본)면 건물 바닥 아래 2줄까지 함께 포장해 틈새 잔디를 없앤다. */
+    readonly underBuildings?: boolean;
+  };
+  /** 왼쪽→오른쪽 순서대로 빽빽하게 채울 건물 목록. */
+  readonly items: readonly CanvasBuildingRowItem[];
+}
+
+export interface CanvasLine {
+  readonly kitId: string;
+  readonly from: { readonly x: number; readonly y: number };
+  readonly to: { readonly x: number; readonly y: number };
+  /** 축 방향 간격(칸). 생략 시 가로/세로 방향 키트 크기 + gap. */
+  readonly step?: number;
+  /** 연속 배치 사이 추가 빈칸 수(기본 0). */
+  readonly gap?: number;
+  /** true 면 기존 위층 물체와 겹치는 칸은 건너뛴다(patch 모드 기본 true). */
+  readonly avoidOverlap?: boolean;
 }
 
 export interface VillageCanvasLayout {
+  readonly mode?: "replace" | "patch";
   readonly name?: string;
   readonly tilesetId?: string;
-  readonly width: number;
-  readonly height: number;
+  readonly width?: number;
+  readonly height?: number;
   readonly baseMaterial?: string;
-  readonly surfaces: readonly CanvasSurface[];
+  /** patch 모드에서 깨진/중복 상층 타일을 먼저 비울 사각형 목록. */
+  readonly clearUpperRects?: readonly CanvasRect[];
+  readonly surfaces?: readonly CanvasSurface[];
   readonly wallRings?: readonly CanvasWallRing[];
+  /** 담장·생울타리·가로수·전봇대·2차선 도로 단면 등을 두 점 사이로 한 번에 반복 배치. */
+  readonly lines?: readonly CanvasLine[];
   readonly bridges?: readonly CanvasStamp[];
-  readonly buildings: readonly CanvasStamp[];
+  readonly buildings?: readonly CanvasStamp[];
+  /** 도시·번화가용 벽-맞댐 밀집 상가/스카이라인 열(높이가 달라도 baselineY 기준 앞벽 자동 정렬 + 앞뒤 3/4 지붕 겹침 허용). */
+  readonly buildingRows?: readonly CanvasBuildingRow[];
+  /** 투명 비정형 비네트(건물+주변 소품/나무 묶음 + 선택적 유기적 마당). 사각형 블록 경계를 없앤다. */
+  readonly vignettes?: readonly CanvasVignette[];
   readonly stamps?: readonly CanvasStamp[];
+  /** 외곽 방풍림·군락 덤불·들꽃 등 유기적 포아송+군락 흩뿌리기(도로·물·건물·문 앞 자동 회피, Y깊이 정렬). */
+  readonly scatter?: readonly CanvasScatter[];
 }
 
 export interface CanvasDoorRecord {
@@ -84,10 +207,22 @@ export interface CanvasDoorRecord {
   readonly front: readonly [number, number];
 }
 
+export interface CanvasPlacedBuilding {
+  readonly kitId: string;
+  readonly name: string;
+  readonly x: number;
+  readonly y: number;
+  readonly w: number;
+  readonly h: number;
+  readonly door?: readonly [number, number];
+  readonly front?: readonly [number, number];
+}
+
 export interface VillageCanvasStats {
   readonly width: number;
   readonly height: number;
   readonly bareGrassPct: number;
+  readonly upperCoveragePct: number;
   readonly waterCells: number;
   readonly roadCells: number;
   readonly passableCells: number;
@@ -95,16 +230,20 @@ export interface VillageCanvasStats {
   readonly reachRatioPct: number;
   readonly edgeRoadCount: number;
   readonly buildingsCount: number;
+  readonly duplicateBuildingMax: number;
   readonly buildingOverlaps: number;
   readonly buildingsOnWater: number;
   readonly doorsTotal: number;
   readonly doorsReachable: number;
   readonly doorsOnRoad: number;
   readonly stampedProps: number;
+  readonly skippedOverlaps: number;
+  readonly layeredCells: number;
+  readonly threeDeepCells: number;
 }
 
 export const VILLAGE_CANVAS_FORMAT =
-  `{"width":48,"height":40,"surfaces":[{"material":"조선 강·연못","paths":[{"points":[{"x":24,"y":0},{"x":26,"y":18},{"x":22,"y":39}],"width":3}],"ellipses":[{"x":34,"y":8,"w":8,"h":6}]},{"material":"조선 흙길 (4변형)","paths":[{"points":[{"x":0,"y":20},{"x":47,"y":20}],"width":2}],"rects":[{"x":12,"y":20,"w":2,"h":20}]}],"wallRings":[{"x":4,"y":3,"w":16,"h":13,"style":"mud","gate":{"x":7,"kitId":"jb-gate_solseul"}}],"bridges":[{"kitId":"jb-bridge","x":23,"y":19}],"buildings":[{"kitId":"jb-giwa_house_6","x":8,"y":5,"label":"양반댁"}],"stamps":[{"kitId":"jb-zelkova_a","x":2,"y":22}]}`;
+  `{"mode":"replace","width":48,"height":40,"surfaces":[{"material":"<autotile/tileGroup/kit:id/tile:N>","paths":[{"points":[{"x":0,"y":20},{"x":47,"y":20}],"width":3}],"rects":[{"x":10,"y":12,"w":12,"h":8}]}],"lines":[{"kitId":"<fence/tree/road-kit>","from":{"x":2,"y":2},"to":{"x":44,"y":2},"gap":2}],"buildings":[{"kitId":"<building-kit>","x":8,"y":5,"label":"마을회관"}],"stamps":[{"kitId":"<prop-kit>","x":14,"y":12}]}`;
 
 const RECT_ITEM = {
   type: "object",
@@ -112,29 +251,60 @@ const RECT_ITEM = {
   required: ["x", "y", "w", "h"],
 } as const;
 
+const POINT_ITEM = {
+  type: "object",
+  properties: { x: { type: "integer" }, y: { type: "integer" } },
+  required: ["x", "y"],
+} as const;
+
 const STAMP_ITEM = {
   type: "object",
-  properties: { kitId: { type: "string" }, x: { type: "integer" }, y: { type: "integer" }, label: { type: "string" } },
+  properties: {
+    kitId: { type: "string" },
+    x: { type: "integer" },
+    y: { type: "integer" },
+    label: { type: "string" },
+    avoidOverlap: { type: "boolean", description: "skip if upper footprint overlaps an existing object (default true in patch mode)" },
+    background: { type: "boolean", description: "true for rear skyline/backdrop building behind front row (skips door reachability check)" },
+    wallMount: { type: "boolean", description: "true for wall-mounted decor (vines, ivy, moss, banners, wall-lanterns, torches) layered on Layer 4 over buildings/walls" },
+  },
   required: ["kitId", "x", "y"],
+} as const;
+
+const LINE_ITEM = {
+  type: "object",
+  properties: {
+    kitId: { type: "string", description: "fence, hedge, street tree, utility pole, or repeating road/paving kit id" },
+    from: POINT_ITEM,
+    to: POINT_ITEM,
+    step: { type: "integer", description: "optional center-to-center cell step (defaults to kit width/height + gap)" },
+    gap: { type: "integer", description: "optional extra empty cells between stamps (default 0)" },
+    avoidOverlap: { type: "boolean", description: "skip individual stamps that collide with existing upperTiles (default true in patch mode)" },
+  },
+  required: ["kitId", "from", "to"],
 } as const;
 
 export const VILLAGE_CANVAS_SCHEMA = {
   type: "object",
   description:
-    "(outdoor chipset — works on ALL world/theme chipsets: joseon_baram, snow_north, desert_east, steampunk_city, cyberpunk_city, wizarding_world, farm_valley, murim_wuxia, sengoku_edo, pirate_isles, gothic_manor, sf_station, prehistoric, sky_island, hunter_gate, occult_zombie, wasteland_ruins, jp_city, modern_city, modern_campus, beodeul_city) exact cell-by-cell outdoor canvas you author directly — zero procedural layout; code paints surfaces (autotiles auto-shape), stamps wallRings/bridges/buildings/stamps, records structure placements, and checks overlaps & door reachability.",
+    "(outdoor chipset — works on ALL world/theme chipsets: beodeul_city, joseon_baram, snow_north, desert_east, steampunk_city, cyberpunk_city, wizarding_world, farm_valley, murim_wuxia, sengoku_edo, pirate_isles, gothic_manor, sf_station, prehistoric, sky_island, hunter_gate, occult_zombie, wasteland_ruins, jp_city, modern_city, modern_campus) batch outdoor canvas authored directly in one call: paints surfaces (autotiles, Wang/4x4 tileGroups, kit:<terrain-kit>, or tile:<id>), repeats lines (fences, hedges, tree rows, road lanes), stamps wallRings/bridges/buildings/buildingRows/vignettes/stamps/scatter, records structure placements, and verifies overlaps & door reachability. Use mode:'replace' (default) to author a fresh map or mode:'patch' to enrich an existing map while preserving events.",
   properties: {
+    mode: { type: "string", enum: ["replace", "patch"], description: "replace (default): build fresh map; patch: preserve existing map & events and layer surfaces/lines/buildings/stamps on top" },
     name: { type: "string" },
-    tilesetId: { type: "string", description: "chipset id (inferred from spec.style if omitted)" },
-    width: { type: "integer", description: "map width in tiles (20–80; typical 44–54 villages, 60–76 large walled towns/capitals/port cities)" },
-    height: { type: "integer", description: "map height in tiles (18–80; typical 34–42 villages, 46–58 large towns/cities)" },
-    baseMaterial: { type: "string", description: "optional base fill material id/name from catalog replacing default ground" },
+    tilesetId: { type: "string", description: "chipset id (inferred from spec.style or target map if omitted)" },
+    width: { type: "integer", description: "map width in tiles (20–80; typical 44–54 villages, 56–64 large walled capitals/ports; optional in patch mode)" },
+    height: { type: "integer", description: "map height in tiles (16–80; typical 34–42 villages, 44–50 large towns/cities; optional in patch mode)" },
+    baseMaterial: { type: "string", description: "optional base fill material id/name from catalog replacing default ground (replace mode only)" },
+    clearUpperRects: { type: "array", items: RECT_ITEM, description: "optional upper-layer cleanup rectangles (useful in patch mode)" },
     surfaces: {
       type: "array",
-      description: "ground/water/road/yard/plaza/paddy/forest/canal surfaces painted IN ORDER. Use exact material id or name from the chipset catalog. Prefer curved paths & ellipses for organic rivers, ponds, plazas and winding streets!",
+      description: "ground/water/road/sidewalk/yard/plaza/paddy/forest/canal surfaces painted IN ORDER. Accepts autotile ids/names, tileGroup ids/names, 'kit:<terrainKitId>', or 'tile:<id>'.",
       items: {
         type: "object",
         properties: {
           material: { type: "string", description: "exact material id or name from the catalog" },
+          organic: { type: "boolean", description: "round corners & add subtle natural wobble to autotile rects/ellipses/paths" },
+          feather: { type: "integer", description: "edge feathering strength (0–3) for organic autotiles" },
           rects: { type: "array", items: RECT_ITEM },
           ellipses: { type: "array", items: RECT_ITEM, description: "organic rounded ponds, groves, hills, plazas" },
           paths: {
@@ -143,8 +313,8 @@ export const VILLAGE_CANVAS_SCHEMA = {
             items: {
               type: "object",
               properties: {
-                points: { type: "array", items: { type: "object", properties: { x: { type: "integer" }, y: { type: "integer" } }, required: ["x", "y"] } },
-                width: { type: "integer", description: "path width in cells (2–5)" },
+                points: { type: "array", items: POINT_ITEM },
+                width: { type: "integer", description: "path width in cells (1–8)" },
               },
               required: ["points"],
             },
@@ -155,7 +325,7 @@ export const VILLAGE_CANVAS_SCHEMA = {
     },
     wallRings: {
       type: "array",
-      description: "optional rectangular walled/fenced compounds with optional south gate. Pass wallKitH/wallKitV or upper wall material id for non-Joseon chipsets (or omit to auto-pick the chipset's wall/fence kits).",
+      description: "optional rectangular walled/fenced compounds with optional south gate (beodeul_city auto-builds 3/4 ashlar battlements + towers + arched gatehouse; Joseon supports mud|palace|fort; other chipsets support wallKitH/wallKitV or upper material).",
       items: {
         type: "object",
         properties: {
@@ -163,17 +333,140 @@ export const VILLAGE_CANVAS_SCHEMA = {
           style: { type: "string", enum: ["mud", "palace", "fort"] },
           wallKitH: { type: "string", description: "optional horizontal wall/fence kit id" },
           wallKitV: { type: "string", description: "optional vertical wall/fence kit id" },
-          material: { type: "string", description: "optional upper-layer fence/wall autotile id (e.g. gm-fence-iron, jp-wall-block)" },
+          material: { type: "string", description: "optional upper-layer fence/wall autotile id" },
           gate: { type: "object", properties: { x: { type: "integer" }, kitId: { type: "string" } }, required: ["x"] },
         },
         required: ["x", "y", "w", "h"],
       },
     },
-    bridges: { type: "array", items: STAMP_ITEM, description: "bridges/catwalks stamped over water or canals" },
-    buildings: { type: "array", items: STAMP_ITEM, description: "buildings & gates stamped on dry land (each door front must be reachable)" },
-    stamps: { type: "array", items: STAMP_ITEM, description: "trees, bushes, stalls, rocks, caves, wells, lamps, benches, vehicles, props" },
+    lines: {
+      type: "array",
+      items: LINE_ITEM,
+      description: "repeating rows/columns of fences, hedges, trees, street lamps, utility poles, pavers, or road lane kits",
+    },
+    bridges: { type: "array", items: STAMP_ITEM, description: "bridges/piers/catwalks stamped over water or canals (auto-registered in structurePlacements)" },
+    buildings: { type: "array", items: STAMP_ITEM, description: "distinct buildings & gates stamped on dry land (each door front must be reachable)" },
+    buildingRows: {
+      type: "array",
+      description: "dense urban shoulder-to-shoulder building rows (gap:0 default, auto-aligns mixed building heights to baselineY, optional auto-sidewalk, supports 3/4 back-to-front skyline roof stacking with background:true)",
+      items: {
+        type: "object",
+        properties: {
+          x: { type: "integer" },
+          baselineY: { type: "integer", description: "shared bottom Y facade line (y + height)" },
+          gap: { type: "integer", description: "default horizontal gap between buildings in tiles (0 = wall-to-wall)" },
+          background: { type: "boolean", description: "true for rear skyline/backdrop row packed behind front-row shops" },
+          sidewalk: {
+            type: "object",
+            properties: {
+              material: { type: "string" },
+              depth: { type: "integer" },
+              padX: { type: "integer" },
+              underBuildings: { type: "boolean" },
+            },
+            required: ["material"],
+          },
+          items: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                kitId: { type: "string" },
+                label: { type: "string" },
+                gap: { type: "integer" },
+                dy: { type: "integer" },
+                background: { type: "boolean" },
+                props: {
+                  type: "array",
+                  items: {
+                    type: "object",
+                    properties: {
+                      kitId: { type: "string" },
+                      dx: { type: "integer" },
+                      dy: { type: "integer" },
+                      wallMount: { type: "boolean" },
+                      label: { type: "string" },
+                    },
+                    required: ["kitId", "dx", "dy"],
+                  },
+                },
+              },
+              required: ["kitId"],
+            },
+          },
+        },
+        required: ["x", "baselineY", "items"],
+      },
+    },
+    vignettes: {
+      type: "array",
+      description: "transparent irregular focal clusters (optional feathered apron + focal building + tightly coupled relative props/trees/signs)",
+      items: {
+        type: "object",
+        properties: {
+          x: { type: "integer" },
+          y: { type: "integer" },
+          label: { type: "string" },
+          apron: {
+            type: "object",
+            properties: {
+              material: { type: "string" },
+              dx: { type: "integer" },
+              dy: { type: "integer" },
+              w: { type: "integer" },
+              h: { type: "integer" },
+              organic: { type: "boolean" },
+            },
+            required: ["material", "w", "h"],
+          },
+          building: {
+            type: "object",
+            properties: { kitId: { type: "string" }, label: { type: "string" } },
+            required: ["kitId"],
+          },
+          parts: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                kitId: { type: "string" },
+                dx: { type: "integer" },
+                dy: { type: "integer" },
+                isBuilding: { type: "boolean" },
+                wallMount: { type: "boolean" },
+                label: { type: "string" },
+              },
+              required: ["kitId", "dx", "dy"],
+            },
+          },
+          avoidOverlap: { type: "boolean" },
+        },
+        required: ["x", "y"],
+      },
+    },
+    stamps: { type: "array", items: STAMP_ITEM, description: "trees, bushes, stalls, vehicles, benches, signs, rocks, docks, boats, ships, props" },
+    scatter: {
+      type: "array",
+      description: "organic clustered tree groves, perimeter forest framing, and undergrowth clumps (auto-avoids roads, water, buildings, door fronts; Y-sorted)",
+      items: {
+        type: "object",
+        properties: {
+          kitIds: { type: "array", items: { type: "string" } },
+          region: { type: "string", enum: ["border", "rects", "all"] },
+          borderDepth: { type: "integer" },
+          sides: { type: "array", items: { type: "string", enum: ["N", "S", "E", "W"] } },
+          rects: { type: "array", items: RECT_ITEM },
+          density: { type: "number" },
+          minSpacing: { type: "number" },
+          clump: { type: "number" },
+          overlap: { type: "boolean" },
+          grassOnly: { type: "boolean" },
+          seed: { type: "integer" },
+        },
+        required: ["kitIds"],
+      },
+    },
   },
-  required: ["width", "height", "surfaces", "buildings"],
 } as const;
 
 const fillRegionTool = CONSTRUCTION_TOOLS_V3.find((t) => t.name === "fill_region")!;
@@ -219,6 +512,7 @@ const ROAD_TOKENS = [
   "cobble", "pave", "sidewalk", "alley", "catwalk", "boardwalk", "quay",
   "flagstone", "flag", "slate", "lane", "dirt", "earth", "gravel", "asphalt",
   "tarmac", "deck", "regolith", "brick", "court", "sandpath", "stone", "curb",
+  "street", "crosswalk",
   "흙길", "마당", "포석", "광장", "보도", "도로", "판석", "골목", "눈길", "아스팔트", "참배길", "박석",
 ] as const;
 
@@ -254,6 +548,15 @@ const NATURE_KIT_TOKENS = [
   "나무", "소나무", "덤불", "바위", "꽃", "갈대",
 ] as const;
 
+const TALL_TREE_RE = /(?:tree|zelkova|ginkgo|pine|oak|apple|peach|cherry|pear|citrus|persimmon|bamboo|palm|cedar|willow|cypress|maple|birch|sakura|나무|가로수|느티|소나무|은행|벚꽃|대나무|오크)/i;
+const FOLIAGE_OVERLAP_RE = /(?:tree|bush|hedge|azalea|shrub|zelkova|ginkgo|pine|oak|apple|peach|cherry|pear|citrus|persimmon|bamboo|palm|cedar|willow|cypress|maple|birch|sakura|flower|plant|grass|weed|fern|moss|reed|나무|가로수|덤불|관목|꽃|수풀|갈대|잡초|화단)/i;
+const WALL_MOUNT_RE = /(?:out-ivy|ivy-wall|ivy-corner|vine-wall|sconce|wall-lamp|wall_lamp|lantern-wall|torch-wall|cav_torch|cav_moss|banner-hang|banner-aurora|furn-banner|crack-patch|벽\s*횃불|벽등|담쟁이|현수막)/i;
+const INDOOR_KIT_RE = /(?:^mc-in-|^mc-c-|-in-|실내|interior|bedroom|bathroom|kitchen|classroom|office-desk)/i;
+const TREE_KIT_RE = /(?:tree|bush|hedge|azalea|shrub|zelkova|ginkgo|pine|sakura|cherry|willow|flower|plant|나무|가로수|덤불|관목|꽃|수풀)/i;
+const FENCE_KIT_RE = /(?:fence|wall|hedge|railing|guardrail|barrier|gate|담장|울타리|생울타리|난간|옹벽|돌담)/i;
+const VARIANT_SUFFIX_RE = /(?:-(?:cream|gray|rose|blue|green|red|beige|brown|white|dark|light|warm|cool|roof-[a-z0-9]+)|-[BC])$/i;
+const AQUATIC_STAMP_RE = /(?:bridge|dock|pier|jetty|boat|ship|barge|longship|raft|buoy|lily|lotus|reed|waterwheel|sluice|stepping|fountain|canal|bank|다리|부두|잔교|배|선박|범선|부표|연꽃|연잎|갈대|물레방아|징검돌|분수|수문)/i;
+
 function hasToken(text: string, tokens: readonly string[]): boolean {
   const low = text.toLowerCase();
   return tokens.some((tok) => low.includes(tok));
@@ -283,46 +586,10 @@ function spatialHash(x: number, y: number): number {
   return (h ^ (h >>> 16)) >>> 0;
 }
 
-/** 같은 칩셋의 structureKit 을 맵의 lower/upper 타일에 직접 찍는다(-1 칸은 기존 땅을 보존).
- * overlayUpper=true(소품·상공 네온 케이블·간판·반사광 데칼)이면 기존 upperTiles 를 지우지 않고 4층(upperOverlayTiles)에 겹친다.
- * ts 를 주면 lookKit(집 벌 beodeulHouseSets · 숲 수종 standVariantKit · 변형 가족)을 적용해 신형 외관으로 찍는다. */
-function stampKitDirect(
-  map: GameMap,
-  kit: StructureKitDef,
-  x: number,
-  y: number,
-  overlayUpper = false,
-  ts?: TilesetDef,
-  lookKey?: string,
-): void {
-  const effectiveKit = ts
-    ? lookKit(ts, kit, lookKey ?? (ts.look ? (map.name || map.id) : undefined), `${x},${y}`)
-    : kit;
-  const W = map.width;
-  const H = map.height;
-  for (let dy = 0; dy < effectiveKit.rows.length; dy++) {
-    const gy = y + dy;
-    if (gy < 0 || gy >= H) continue;
-    const row = effectiveKit.rows[dy]!;
-    const lower = row.tiles;
-    const upper = row.upperTiles;
-    const cols = Math.max(lower.length, upper?.length ?? 0);
-    for (let dx = 0; dx < cols; dx++) {
-      const gx = x + dx;
-      if (gx < 0 || gx >= W) continue;
-      const idx = gy * W + gx;
-      const lo = lower[dx] ?? -1;
-      const up = upper?.[dx] ?? -1;
-      if (lo >= 0) map.lowerTiles[idx] = lo;
-      if (up >= 0) {
-        if (overlayUpper && (map.upperTiles[idx] ?? -1) >= 0 && map.upperTiles[idx] !== up) {
-          setLayerTileAt(map, 4, idx, up);
-        } else {
-          map.upperTiles[idx] = up;
-        }
-      }
-    }
-  }
+function cellHash(x: number, y: number): number {
+  let h = (x * 374761393 + y * 668265263) >>> 0;
+  h = ((h ^ (h >>> 13)) * 1274126177) >>> 0;
+  return (h ^ (h >>> 16)) >>> 0;
 }
 
 function normKitId(tilesetId: string, raw: string): string {
@@ -331,52 +598,64 @@ function normKitId(tilesetId: string, raw: string): string {
   if (s.startsWith(prefix)) return s.slice(prefix.length);
   if (s.startsWith("kit:")) {
     const slash = s.indexOf("/");
-    return slash >= 0 ? s.slice(slash + 1) : s;
+    return slash >= 0 ? s.slice(slash + 1) : s.slice(4);
   }
   return s;
 }
 
-function isWaterTile(ts: TilesetDef, tile: number): boolean {
-  if (tile < 0) return false;
-  const meta = ts.tileMeta?.[tile];
-  if (meta?.role === "water") return true;
-  const pass = ts.passability?.[tile];
-  if (pass && pass.up && pass.down && pass.left && pass.right) return false;
-  for (const ag of autotileGroupsForTileset(ts)) {
-    if (!ag.memberTileIds.includes(tile)) continue;
-    const text = `${ag.id} ${ag.name ?? ""}`;
-    if (hasWaterToken(text) && !ag.id.includes("ice")) return true;
-  }
-  for (const tg of ts.tileGroups ?? []) {
-    if (!tg.tileIds.includes(tile)) continue;
-    if (tg.role === "water") return true;
-    const wTable = wangMaskTable(ts, tg);
-    if (wTable && hasWaterToken(`${tg.id} ${tg.name ?? ""}`) && tile !== wTable[0]) return true;
-  }
+function isRetiredKit(k: StructureKitDef): boolean {
+  return Boolean((k as { ai?: { supersededBy?: string } }).ai?.supersededBy);
+}
+
+function isIndoorKit(k: StructureKitDef): boolean {
+  const tags = (k.ai?.tags ?? []).join(" ");
+  if (INDOOR_KIT_RE.test(`${k.id} ${tags} ${k.name ?? ""}`)) return true;
+  if (hasToken(`${k.id} ${tags}`, INDOOR_KIT_TOKENS)) return true;
   return false;
 }
 
-function isRoadOrYardTile(ts: TilesetDef, tile: number): boolean {
-  if (tile < 0) return false;
-  if (isWaterTile(ts, tile)) return false;
-  if (ts.id === "beodeul_city" && tile === BEODEUL_STONE_COURT_TILE) return true;
-  for (const ag of autotileGroupsForTileset(ts)) {
-    if (ag.layer === "upper") continue;
-    if (ag.memberTileIds.includes(tile) && hasToken(`${ag.id} ${ag.name ?? ""}`, ROAD_TOKENS)) return true;
-  }
-  for (const tg of ts.tileGroups ?? []) {
-    if (tg.role === "wall" || tg.role === "prop" || tg.role === "building" || tg.role === "water") continue;
-    if (tg.tileIds.includes(tile) && hasToken(`${tg.id} ${tg.name ?? ""}`, ROAD_TOKENS)) return true;
-  }
-  return ts.id === "joseon_baram" && tile >= 4 && tile <= 7;
+function isBuildingKit(k: StructureKitDef): boolean {
+  const role = String(k.ai?.role ?? "");
+  const tags = k.ai?.tags ?? [];
+  return role === "building" || tags.includes("building") || /(?:^|-)bld-|^bd-house-|^bd-bgen-/i.test(k.id);
 }
 
-function isBaseGrassTile(ts: TilesetDef, tile: number, baseTiles?: ReadonlySet<number>): boolean {
+function isBlockedTileInTileset(ts: TilesetDef, tile: number): boolean {
   if (tile < 0) return false;
-  if (baseTiles && baseTiles.size > 0) return baseTiles.has(tile);
-  if (ts.id === "joseon_baram") return tile >= 0 && tile <= 3;
-  const meta = ts.tileMeta?.[tile];
-  return !!meta?.tags?.some((t: string) => t === "grass" || t === "meadow");
+  const p = ts.passability?.[tile];
+  return !!p && !p.up && !p.down && !p.left && !p.right;
+}
+
+function isWallMountKit(kit: StructureKitDef): boolean {
+  if (kit.width > 4 || kit.height > 3 || isBuildingKit(kit)) return false;
+  return WALL_MOUNT_RE.test(`${kit.id} ${kit.name ?? ""}`);
+}
+
+function isTallTreeKit(kit: StructureKitDef): boolean {
+  if (kit.height < 3 || isBuildingKit(kit)) return false;
+  return TALL_TREE_RE.test(`${kit.id} ${kit.name ?? ""}`);
+}
+
+function isFoliageOverlapKit(kit: StructureKitDef): boolean {
+  if (isBuildingKit(kit)) return false;
+  return FOLIAGE_OVERLAP_RE.test(`${kit.id} ${kit.name ?? ""}`);
+}
+
+function isGroundDecalKit(ts: TilesetDef, kit: StructureKitDef): boolean {
+  if (kit.height !== 1 || kit.width > 2 || isBuildingKit(kit)) return false;
+  if (/(?:fence|wall|gate|bridge|bench|sign|vehicle|car|truck|bus|pole|lamp|post|stall|crate|barrel|table|chair|울타리|담장|다리|벤치|표지|차량|기둥|가로등|상자|통)/i.test(`${kit.id} ${kit.name ?? ""}`)) {
+    return false;
+  }
+  let hasUpper = false;
+  for (const row of kit.rows) {
+    if (row.tiles.some((t) => t >= 0)) return false;
+    for (const u of row.upperTiles ?? []) {
+      if (u < 0) continue;
+      hasUpper = true;
+      if (isBlockedTileInTileset(ts, u)) return false;
+    }
+  }
+  return hasUpper;
 }
 
 function kitsOfTileset(ts: TilesetDef): Map<string, StructureKitDef> {
@@ -388,6 +667,11 @@ type KitEntrancePart = { id?: string; kind: string; dx: number; dy: number; w?: 
 function entrancePartsOf(k: StructureKitDef): KitEntrancePart[] {
   const parts = (k as unknown as { parts?: KitEntrancePart[] }).parts ?? [];
   return parts.filter((p) => p.kind === "entrance");
+}
+
+function entrancePartOf(k: StructureKitDef): KitEntrancePart | undefined {
+  const ents = entrancePartsOf(k);
+  return ents.find((p) => p.id === "door") ?? ents[0];
 }
 
 /** 2칸 높이 문(bd-house-rv-* · bd-house-mk-* · bd-bld-ref-*)의 아랫칸(문턱) 상대 y. */
@@ -431,66 +715,481 @@ function buildingDoorCells(kit: StructureKitDef, bx: number, by: number): { x: n
   return out;
 }
 
-/**
- * 두 건물 배치의 실제 충돌 판정(3/4 원근 겹침 지원):
- * - 빈 투명 모서리(-1 칸)끼리의 바운딩박스 겹침은 허용(L자 집·첨탑·중정 건물 밀착 배치).
- * - 남쪽 앞 건물(baseline 이 2칸 이상 아래)의 상단 지붕(1~2행)만 북쪽 뒤 건물에 겹치고, 뒤 건물의 문/문앞 통로를 막지 않으면
- *   깔끔한 3/4 깊이 겹침(Layer 4 합성)으로 허용한다.
- * - 그 외 실체 벽·본체 충돌 또는 문/문앞 침범은 충돌(true)로 판정한다.
- */
 function buildingsCollide(
-  p1: { kit: StructureKitDef; x: number; y: number },
-  p2: { kit: StructureKitDef; x: number; y: number },
+  p1: { kit: StructureKitDef; x: number; y: number; background?: boolean },
+  p2: { kit: StructureKitDef; x: number; y: number; background?: boolean },
 ): boolean {
-  const back = p1.y + p1.kit.height <= p2.y + p2.kit.height ? p1 : p2;
-  const front = back === p1 ? p2 : p1;
-  // 앞 건물의 실제 채워진 칸이 뒤 건물의 문·문앞 접근칸을 덮으면 무조건 충돌
-  for (const dc of buildingDoorCells(back.kit, back.x, back.y)) {
-    const fdx = dc.x - front.x;
-    const fdy = dc.y - front.y;
-    if (fdx >= 0 && fdy >= 0 && fdx < front.kit.width && fdy < front.kit.height && kitHasCell(front.kit, fdx, fdy)) {
+  const ox = Math.min(p1.x + p1.kit.width, p2.x + p2.kit.width) - Math.max(p1.x, p2.x);
+  const oy = Math.min(p1.y + p1.kit.height, p2.y + p2.kit.height) - Math.max(p1.y, p2.y);
+  if (ox <= 0 || oy <= 0) return false;
+  const b1 = p1.y + p1.kit.height;
+  const b2 = p2.y + p2.kit.height;
+  // 앞뒤 스카이라인 배경 동 적층(background:true, baselineGap>=3)은 허용한다.
+  if ((p1.background || p2.background) && Math.abs(b1 - b2) >= 3) {
+    const maxSkyline = Math.max(0, Math.min(p1.kit.height, p2.kit.height) - 3);
+    if (oy <= maxSkyline) return false;
+  }
+  const front = b1 > b2 ? p1 : b2 > b1 ? p2 : null;
+  const rear = front === p1 ? p2 : front === p2 ? p1 : null;
+  const allowRoofRows = front && rear && Math.abs(b1 - b2) >= 2 ? kitRoofOverhangRows(front.kit) : 0;
+  const rearDoors = rear ? new Set(buildingDoorCells(rear.kit, rear.x, rear.y).map((c) => `${c.x},${c.y}`)) : null;
+  const frontDoors = front ? new Set(buildingDoorCells(front.kit, front.x, front.y).map((c) => `${c.x},${c.y}`)) : null;
+
+  const x0 = Math.max(p1.x, p2.x), x1 = Math.min(p1.x + p1.kit.width, p2.x + p2.kit.width);
+  const y0 = Math.max(p1.y, p2.y), y1 = Math.min(p1.y + p1.kit.height, p2.y + p2.kit.height);
+  for (let gy = y0; gy < y1; gy++) {
+    for (let gx = x0; gx < x1; gx++) {
+      const h1 = kitHasCell(p1.kit, gx - p1.x, gy - p1.y);
+      const h2 = kitHasCell(p2.kit, gx - p2.x, gy - p2.y);
+      if (!h1 || !h2) continue;
+      if (front && rear && allowRoofRows > 0) {
+        const fdy = gy - front.y;
+        const k = `${gx},${gy}`;
+        if (fdy < allowRoofRows && !rearDoors?.has(k) && !frontDoors?.has(k)) continue;
+      }
       return true;
     }
   }
-  const ix0 = Math.max(back.x, front.x);
-  const iy0 = Math.max(back.y, front.y);
-  const ix1 = Math.min(back.x + back.kit.width, front.x + front.kit.width);
-  const iy1 = Math.min(back.y + back.kit.height, front.y + front.kit.height);
-  if (ix0 >= ix1 || iy0 >= iy1) return false;
-  const frontDepthDelta = (front.y + front.kit.height) - (back.y + back.kit.height);
-  const roofRows = kitRoofOverhangRows(front.kit);
-  for (let gy = iy0; gy < iy1; gy++) {
-    for (let gx = ix0; gx < ix1; gx++) {
-      const bHas = kitHasCell(back.kit, gx - back.x, gy - back.y);
-      const fHas = kitHasCell(front.kit, gx - front.x, gy - front.y);
-      if (!bHas || !fHas) continue;
-      const frontDy = gy - front.y;
-      if (frontDepthDelta >= 2 && frontDy < roofRows) continue;
-      return true;
+  if (rear && front && rearDoors) {
+    for (const c of buildingDoorCells(rear.kit, rear.x, rear.y)) {
+      if (c.x >= front.x && c.x < front.x + front.kit.width && c.y >= front.y && c.y < front.y + front.kit.height) {
+        if (kitHasCell(front.kit, c.x - front.x, c.y - front.y)) return true;
+      }
     }
   }
   return false;
 }
 
-function entrancePartOf(k: StructureKitDef): KitEntrancePart | undefined {
-  const ents = entrancePartsOf(k);
-  if (!ents.length) return undefined;
-  const named = ents.find((p) => p.id === "door");
-  if (named) return named;
-  // 다문 시가지 블록(bd-block-*)은 안쪽 골목 문보다 남쪽 대로변(dy 최대, 중앙 근접) 문을 대표 출입구로 잡는다.
-  const cx = (k.width - 1) / 2;
-  return [...ents].sort((a, b) => (b.dy - a.dy) || (Math.abs(a.dx - cx) - Math.abs(b.dx - cx)))[0];
+/** 키트의 "지면 접촉 발자국(밑동·받침)" 칸 목록을 돌려준다 — 나무는 수관(위층)을 제외하고 맨 아래 줄기 칸만 발자국으로 본다. */
+function kitFootCells(
+  ts: TilesetDef,
+  kit: StructureKitDef,
+  x: number,
+  y: number,
+  W: number,
+  H: number,
+  isBuilding = false,
+): { gx: number; gy: number; idx: number }[] {
+  const out: { gx: number; gy: number; idx: number }[] = [];
+  const add = (dx: number, dy: number) => {
+    const gx = x + dx;
+    const gy = y + dy;
+    if (gx >= 0 && gy >= 0 && gx < W && gy < H) out.push({ gx, gy, idx: gy * W + gx });
+  };
+
+  if (isBuilding) {
+    for (let dy = 0; dy < kit.rows.length; dy++) {
+      const row = kit.rows[dy]!;
+      const cols = Math.max(row.tiles.length, row.upperTiles?.length ?? 0);
+      for (let dx = 0; dx < cols; dx++) {
+        if ((row.tiles[dx] ?? -1) >= 0 || (row.upperTiles?.[dx] ?? -1) >= 0) add(dx, dy);
+      }
+    }
+    return out;
+  }
+
+  if (isTallTreeKit(kit)) {
+    const dy = kit.rows.length - 1;
+    const row = kit.rows[dy];
+    if (!row) return out;
+    const cols = Math.max(row.tiles.length, row.upperTiles?.length ?? 0);
+    const xStart = cols >= 3 ? 1 : 0;
+    const xEnd = cols >= 3 ? cols - 2 : cols - 1;
+    for (let dx = xStart; dx <= xEnd; dx++) {
+      if ((row.upperTiles?.[dx] ?? -1) >= 0 || (row.tiles[dx] ?? -1) >= 0) add(dx, dy);
+    }
+    if (!out.length) {
+      for (let dx = 0; dx < cols; dx++) {
+        if ((row.upperTiles?.[dx] ?? -1) >= 0 || (row.tiles[dx] ?? -1) >= 0) add(dx, dy);
+      }
+    }
+    return out;
+  }
+
+  const drawn: { dx: number; dy: number; blocked: boolean }[] = [];
+  for (let dy = 0; dy < kit.rows.length; dy++) {
+    const row = kit.rows[dy]!;
+    const cols = Math.max(row.tiles.length, row.upperTiles?.length ?? 0);
+    for (let dx = 0; dx < cols; dx++) {
+      const up = row.upperTiles?.[dx] ?? -1;
+      const lo = row.tiles[dx] ?? -1;
+      if (up < 0 && lo < 0) continue;
+      drawn.push({ dx, dy, blocked: (up >= 0 && isBlockedTileInTileset(ts, up)) || (lo >= 0 && isBlockedTileInTileset(ts, lo)) });
+    }
+  }
+  if (!drawn.length) return out;
+  const maxDy = Math.max(...drawn.map((c) => c.dy));
+  const blockedCells = drawn.filter((c) => c.blocked);
+  const partialBlocked = blockedCells.length > 0 && blockedCells.length < drawn.length && blockedCells.some((c) => c.dy === maxDy);
+  const footList = partialBlocked ? blockedCells : drawn.filter((c) => c.dy === maxDy);
+  for (const c of footList) add(c.dx, c.dy);
+  return out;
 }
 
-function isIndoorKit(k: StructureKitDef): boolean {
-  const low = `${k.id} ${k.name ?? ""}`.toLowerCase();
-  if (INDOOR_KIT_TOKENS.some((tok) => low.includes(tok))) return true;
-  if (low.includes("실내") && !entrancePartOf(k)) return true;
+function stampKitDirect(
+  map: GameMap,
+  kit: StructureKitDef,
+  x: number,
+  y: number,
+  overlayUpper = false,
+  ts?: TilesetDef,
+  lookKey?: string,
+): void {
+  const effectiveKit = ts
+    ? lookKit(ts, kit, lookKey ?? (ts.look ? (map.name || map.id) : undefined), `${x},${y}`)
+    : kit;
+  const W = map.width;
+  const H = map.height;
+  for (let dy = 0; dy < effectiveKit.rows.length; dy++) {
+    const gy = y + dy;
+    if (gy < 0 || gy >= H) continue;
+    const row = effectiveKit.rows[dy]!;
+    const lower = row.tiles;
+    const upper = row.upperTiles;
+    const cols = Math.max(lower.length, upper?.length ?? 0);
+    for (let dx = 0; dx < cols; dx++) {
+      const gx = x + dx;
+      if (gx < 0 || gx >= W) continue;
+      const idx = gy * W + gx;
+      const lo = lower[dx] ?? -1;
+      const up = upper?.[dx] ?? -1;
+      if (lo >= 0) map.lowerTiles[idx] = lo;
+      if (up >= 0) {
+        if (overlayUpper && (map.upperTiles[idx] ?? -1) >= 0 && map.upperTiles[idx] !== up) {
+          setLayerTileAt(map, 4, idx, up);
+        } else {
+          map.upperTiles[idx] = up;
+        }
+      }
+    }
+  }
+}
+
+interface UpperStackEntry {
+  readonly z: number;
+  readonly tile: number;
+  readonly solid: boolean;
+  readonly foliage: boolean;
+}
+
+interface StampLayeredOptions {
+  readonly isBuilding?: boolean;
+  readonly isBridge?: boolean;
+  readonly allowOverlap?: boolean;
+  readonly wallMount?: boolean;
+  readonly zBias?: number;
+}
+
+/**
+ * 4층(1층 바닥 · 2층 바닥덧그림 · 3층 상위 · 4층 상위덧그림) 깊이 정렬 합성기.
+ * 나무 수관·덤불·건물 처마 앞뒤 소품·벽면 부착물·beodeulHouseSets 겉모습 치환을 Y-sort 로 조립한 뒤 한 번에 플러시한다.
+ */
+class CanvasLayerComposer {
+  readonly stacks = new Map<number, UpperStackEntry[]>();
+  readonly solidFoot = new Set<number>();
+  readonly nonFoliageUpper = new Set<number>();
+  readonly buildingFoot = new Set<number>();
+  readonly buildingCore = new Set<number>();
+  readonly buildingLowerWall = new Set<number>();
+  readonly bridgeCells = new Set<number>();
+  private seq = 0;
+
+  constructor(
+    private readonly map: GameMap,
+    private readonly ts: TilesetDef,
+    seedExisting: boolean,
+    private readonly lookKey?: string,
+  ) {
+    if (!seedExisting) return;
+    const W = map.width;
+    const H = map.height;
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const idx = y * W + x;
+        const u3 = map.upperTiles[idx] ?? -1;
+        const u4 = map.upperOverlayTiles?.[idx] ?? -1;
+        if (u3 < 0 && u4 < 0) continue;
+        const list: UpperStackEntry[] = [];
+        const baseZ = y * 1024 - 200;
+        if (u3 >= 0) {
+          const solid = isBlockedTileInTileset(ts, u3);
+          list.push({ z: baseZ, tile: u3, solid, foliage: false });
+          if (solid) this.solidFoot.add(idx);
+        }
+        if (u4 >= 0) {
+          const solid = isBlockedTileInTileset(ts, u4);
+          list.push({ z: baseZ + 1, tile: u4, solid, foliage: false });
+          if (solid) this.solidFoot.add(idx);
+        }
+        if (list.length) this.stacks.set(idx, list);
+      }
+    }
+  }
+
+  canStamp(kit: StructureKitDef, x: number, y: number, opts: StampLayeredOptions = {}): boolean {
+    const W = this.map.width;
+    const H = this.map.height;
+    if (x < 0 || y < 0 || x + kit.width > W || y + kit.height > H) return false;
+
+    if (!opts.isBuilding && !opts.isBridge && isGroundDecalKit(this.ts, kit)) {
+      for (let dy = 0; dy < kit.rows.length; dy++) {
+        const upper = kit.rows[dy]!.upperTiles;
+        if (!upper) continue;
+        for (let dx = 0; dx < upper.length; dx++) {
+          if ((upper[dx] ?? -1) < 0) continue;
+          const idx = (y + dy) * W + (x + dx);
+          if (this.buildingFoot.has(idx) || this.bridgeCells.has(idx)) return false;
+          if ((this.map.lowerOverlayTiles?.[idx] ?? -1) >= 0) return false;
+          if (isWaterTile(this.ts, this.map.lowerTiles[idx] ?? -1)) return false;
+        }
+      }
+      return true;
+    }
+
+    const isWallMount = opts.wallMount === true || (!opts.isBuilding && !opts.isBridge && isWallMountKit(kit));
+    if (isWallMount) {
+      for (let dy = 0; dy < kit.rows.length; dy++) {
+        const upper = kit.rows[dy]!.upperTiles;
+        if (!upper) continue;
+        for (let dx = 0; dx < upper.length; dx++) {
+          if ((upper[dx] ?? -1) < 0) continue;
+          const idx = (y + dy) * W + (x + dx);
+          if (this.bridgeCells.has(idx)) return false;
+          const existing = this.stacks.get(idx);
+          if (existing && existing.length >= 2) return false;
+        }
+      }
+      return true;
+    }
+
+    const foot = kitFootCells(this.ts, kit, x, y, W, H, opts.isBuilding);
+    for (const f of foot) {
+      if (this.solidFoot.has(f.idx) || this.buildingFoot.has(f.idx) || this.bridgeCells.has(f.idx)) return false;
+    }
+
+    const allowOverlap = opts.allowOverlap !== false;
+    const foliage = isFoliageOverlapKit(kit);
+    const slenderStreetFixture = !foliage && !opts.isBuilding && kit.width === 1 && kit.height <= 3;
+    for (let dy = 0; dy < kit.rows.length; dy++) {
+      const upper = kit.rows[dy]!.upperTiles;
+      if (!upper) continue;
+      for (let dx = 0; dx < upper.length; dx++) {
+        const up = upper[dx] ?? -1;
+        if (up < 0) continue;
+        const idx = (y + dy) * W + (x + dx);
+        if (this.bridgeCells.has(idx)) return false;
+        if (!opts.isBuilding && this.buildingCore.has(idx)) {
+          if (!(slenderStreetFixture && this.buildingLowerWall.has(idx))) return false;
+        }
+        if (foliage && this.nonFoliageUpper.has(idx)) return false;
+        const existing = this.stacks.get(idx);
+        if (!existing?.length) continue;
+        if (!allowOverlap) return false;
+        const hasSolid = isBlockedTileInTileset(this.ts, up) || existing.some((e) => e.solid);
+        const canUseL2 = foliage && existing.every((e) => e.foliage) && (this.map.lowerOverlayTiles?.[idx] ?? -1) < 0 && hasSolid;
+        const maxDepth = canUseL2 ? 3 : 2;
+        if (existing.length >= maxDepth) return false;
+      }
+    }
+    return true;
+  }
+
+  stamp(rawKit: StructureKitDef, x: number, y: number, opts: StampLayeredOptions = {}): void {
+    const kit = lookKit(
+      this.ts,
+      rawKit,
+      this.lookKey ?? (this.ts.look ? (this.map.name || this.map.id) : undefined),
+      `${x},${y}`,
+    );
+    const W = this.map.width;
+    const H = this.map.height;
+    const isBuilding = opts.isBuilding === true;
+    const isBridge = opts.isBridge === true;
+
+    if (!isBuilding && !isBridge && isGroundDecalKit(this.ts, kit)) {
+      for (let dy = 0; dy < kit.rows.length; dy++) {
+        const gy = y + dy;
+        if (gy < 0 || gy >= H) continue;
+        const upper = kit.rows[dy]!.upperTiles;
+        if (!upper) continue;
+        for (let dx = 0; dx < upper.length; dx++) {
+          const up = upper[dx] ?? -1;
+          const gx = x + dx;
+          if (up < 0 || gx < 0 || gx >= W) continue;
+          const idx = gy * W + gx;
+          if ((this.map.lowerOverlayTiles?.[idx] ?? -1) < 0) setLayerTileAt(this.map, 2, idx, up);
+        }
+      }
+      return;
+    }
+
+    const isWallMount = opts.wallMount === true || (!isBuilding && !isBridge && isWallMountKit(kit));
+    const bottomY = y + Math.max(1, kit.rows.length) - 1;
+    let maxOverlapZ = -Infinity;
+    if (isWallMount) {
+      for (let dy = 0; dy < kit.rows.length; dy++) {
+        const gy = y + dy;
+        if (gy < 0 || gy >= H) continue;
+        const upper = kit.rows[dy]!.upperTiles;
+        if (!upper) continue;
+        for (let dx = 0; dx < upper.length; dx++) {
+          const gx = x + dx;
+          if ((upper[dx] ?? -1) < 0 || gx < 0 || gx >= W) continue;
+          const list = this.stacks.get(gy * W + gx);
+          if (list) for (const e of list) if (e.z > maxOverlapZ) maxOverlapZ = e.z;
+        }
+      }
+    }
+    const baseZ = isBridge
+      ? bottomY * 1024 - 512
+      : bottomY * 1024 + (opts.zBias ?? 0) + ((this.seq++ & 255));
+    const z = isWallMount && maxOverlapZ > -Infinity ? Math.max(baseZ, maxOverlapZ + 64) : baseZ;
+    const foliage = isFoliageOverlapKit(kit);
+    const ent = isBuilding ? entrancePartOf(kit) : undefined;
+
+    for (let dy = 0; dy < kit.rows.length; dy++) {
+      const gy = y + dy;
+      if (gy < 0 || gy >= H) continue;
+      const row = kit.rows[dy]!;
+      const lower = row.tiles;
+      const upper = row.upperTiles;
+      const cols = Math.max(lower.length, upper?.length ?? 0);
+      for (let dx = 0; dx < cols; dx++) {
+        const gx = x + dx;
+        if (gx < 0 || gx >= W) continue;
+        const idx = gy * W + gx;
+        const lo = lower[dx] ?? -1;
+        const up = upper?.[dx] ?? -1;
+        if (lo >= 0) this.map.lowerTiles[idx] = lo;
+        if (up >= 0) {
+          const entry: UpperStackEntry = {
+            z,
+            tile: up,
+            solid: isBlockedTileInTileset(this.ts, up),
+            foliage,
+          };
+          const list = this.stacks.get(idx);
+          if (list) list.push(entry);
+          else this.stacks.set(idx, [entry]);
+          if (!foliage && !isBuilding && !isBridge) this.nonFoliageUpper.add(idx);
+        }
+        if (isBridge && (lo >= 0 || up >= 0)) this.bridgeCells.add(idx);
+        if (isBuilding && (lo >= 0 || up >= 0)) {
+          this.buildingFoot.add(idx);
+          const isTopEave = dy === 0;
+          const isBottomTrim = dy === kit.rows.length - 1 && kit.rows.length >= 4 && (!ent || Math.abs(dx - ent.dx) > 1);
+          const isLowerWall = dy === kit.rows.length - 2 && kit.rows.length >= 5 && (!ent || Math.abs(dx - ent.dx) > 1);
+          if (!isTopEave && !isBottomTrim) this.buildingCore.add(idx);
+          if (isLowerWall) this.buildingLowerWall.add(idx);
+        }
+      }
+    }
+
+    if (!isBridge && !isWallMount) {
+      for (const f of kitFootCells(this.ts, kit, x, y, W, H, isBuilding)) {
+        this.solidFoot.add(f.idx);
+      }
+    }
+  }
+
+  flush(): { layeredCells: number; threeDeepCells: number } {
+    let layeredCells = 0;
+    let threeDeepCells = 0;
+    for (const [idx, raw] of this.stacks) {
+      if (!raw.length) continue;
+      raw.sort((a, b) => a.z - b.z);
+      const dedup: UpperStackEntry[] = [];
+      for (const e of raw) {
+        if (!dedup.length || dedup[dedup.length - 1]!.tile !== e.tile) dedup.push(e);
+      }
+      if (dedup.length === 1) {
+        this.map.upperTiles[idx] = dedup[0]!.tile;
+        if (this.map.upperOverlayTiles) this.map.upperOverlayTiles[idx] = -1;
+      } else if (dedup.length === 2) {
+        this.map.upperTiles[idx] = dedup[0]!.tile;
+        setLayerTileAt(this.map, 4, idx, dedup[1]!.tile);
+        layeredCells += 1;
+      } else {
+        const n = dedup.length;
+        const a = dedup[n - 3]!;
+        const b = dedup[n - 2]!;
+        const c = dedup[n - 1]!;
+        if ((this.map.lowerOverlayTiles?.[idx] ?? -1) < 0 && (a.solid || b.solid || c.solid)) {
+          setLayerTileAt(this.map, 2, idx, a.tile);
+          this.map.upperTiles[idx] = b.tile;
+          setLayerTileAt(this.map, 4, idx, c.tile);
+          threeDeepCells += 1;
+        } else {
+          this.map.upperTiles[idx] = b.tile;
+          setLayerTileAt(this.map, 4, idx, c.tile);
+        }
+        layeredCells += 1;
+      }
+    }
+    compactMapLayers(this.map);
+    return { layeredCells, threeDeepCells };
+  }
+}
+
+function isWaterTile(ts: TilesetDef, tile: number): boolean {
+  if (tile < 0) return false;
+  if (ts.id === "modern_city" && tile === 23) return true;
+  const meta = ts.tileMeta?.[tile];
+  if (meta?.role === "water") return true;
+  const pass = ts.passability?.[tile];
+  if (pass && pass.up && pass.down && pass.left && pass.right) return false;
+  for (const ag of autotileGroupsForTileset(ts)) {
+    if (!ag.memberTileIds.includes(tile)) continue;
+    const text = `${ag.id} ${ag.name ?? ""}`;
+    if (hasWaterToken(text) && !ag.id.includes("ice")) return true;
+  }
+  for (const tg of ts.tileGroups ?? []) {
+    if (!tg.tileIds.includes(tile)) continue;
+    if (tg.role === "water") return true;
+    const wTable = wangMaskTable(ts, tg);
+    if (wTable && hasWaterToken(`${tg.id} ${tg.name ?? ""}`) && tile !== wTable[0]) return true;
+  }
+  return false;
+}
+
+function isRoadOrYardTile(ts: TilesetDef, tile: number): boolean {
+  if (tile < 0) return false;
+  if (isWaterTile(ts, tile)) return false;
+  if (ts.id === "beodeul_city" && tile === BEODEUL_STONE_COURT_TILE) return true;
+  if (ts.id === "joseon_baram" && tile >= 4 && tile <= 7) return true;
+  if (ts.id === "modern_city" && ((tile >= 1 && tile <= 16) || (tile >= 20 && tile <= 22) || (tile >= 77 && tile <= 92))) return true;
+  for (const ag of autotileGroupsForTileset(ts)) {
+    if (ag.layer === "upper") continue;
+    if (ag.memberTileIds.includes(tile) && hasToken(`${ag.id} ${ag.name ?? ""}`, ROAD_TOKENS)) return true;
+  }
+  for (const tg of ts.tileGroups ?? []) {
+    if (tg.role === "wall" || tg.role === "prop" || tg.role === "building" || tg.role === "water") continue;
+    if (tg.tileIds.includes(tile) && hasToken(`${tg.id} ${tg.name ?? ""}`, ROAD_TOKENS)) return true;
+  }
+  const meta = ts.tileMeta?.[tile];
+  return meta?.role === "road" || !!meta?.tags?.some((t: string) => hasToken(t, ROAD_TOKENS));
+}
+
+function isBaseGrassTile(ts: TilesetDef, tile: number, baseTiles?: ReadonlySet<number>): boolean {
+  if (tile < 0) return false;
+  if (baseTiles && baseTiles.size > 0) return baseTiles.has(tile);
+  if (ts.id === "joseon_baram") return tile >= 0 && tile <= 3;
+  if (ts.id === "modern_city") {
+    if (tile === 17 || tile === 18 || tile === 10743) return true;
+    for (const tg of ts.tileGroups ?? []) {
+      if (tg.id === "mc:lawn" && tg.tileIds.includes(tile)) return true;
+    }
+    return false;
+  }
+  if (isWaterTile(ts, tile) || isRoadOrYardTile(ts, tile)) return false;
+  const meta = ts.tileMeta?.[tile];
+  if (meta?.tags?.some((t: string) => /^(?:grass|meadow|lawn|snow|sand|desert|tundra|moss|잔디|풀|눈|눈밭|모래|설원|사막|초원)$/i.test(t))) return true;
+  if (meta?.role === "terrain" && meta?.passage === "passable") return true;
   return false;
 }
 
 function normMatKey(s: string): string {
-  return s.trim().toLowerCase().replaceAll("(오토타일)", "").replaceAll("(4변형)", "").trim();
+  return s.trim().toLowerCase().replace(/[\s·\-_/()]+/g, "");
 }
 
 function autotileBodyTile(ag: AutotileGroup): number {
@@ -541,15 +1240,6 @@ function siblingVariantTiles(ts: TilesetDef, tg: TilesetGroup): number[] {
   return out;
 }
 
-function clampRect(map: GameMap, r: CanvasRect): CanvasRect | undefined {
-  const x0 = Math.max(0, Math.floor(r.x));
-  const y0 = Math.max(0, Math.floor(r.y));
-  const x1 = Math.min(map.width, Math.floor(r.x + r.w));
-  const y1 = Math.min(map.height, Math.floor(r.y + r.h));
-  return x1 > x0 && y1 > y0 ? { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } : undefined;
-}
-
-/** 단일 셀 집합에 재료(오토타일 그룹 · 타일 그룹 · fill_region 폴백)를 칠하고 오토타일 경계를 재계산한다. */
 function wangMaskTable(ts: TilesetDef, tg: TilesetGroup): readonly number[] | undefined {
   if (tg.tileIds.length !== 16) return undefined;
   const low = `${tg.id} ${tg.name ?? ""}`.toLowerCase();
@@ -607,7 +1297,6 @@ function paintCellsWithWang(
   const H = map.height;
   const activeTiles = new Set<number>(wangTable.slice(1));
   for (const v of interiorVariants) activeTiles.add(v);
-  // 기존 맵에 이미 같은 왕 재질(내부 칸)이 칠해져 있으면 병합해 T자·십자 교차점도 부드럽게 잇는다.
   const fullTileSet = new Set<number>([wangTable[15]!, ...interiorVariants]);
   const inCell = new Uint8Array(W * H);
   for (let i = 0; i < W * H; i++) {
@@ -649,26 +1338,235 @@ function paintCellsWithWang(
   return [...activeTiles];
 }
 
+function cellsForRect(W: number, H: number, r: CanvasRect): { x: number; y: number }[] {
+  const out: { x: number; y: number }[] = [];
+  const x0 = Math.max(0, Math.floor(r.x));
+  const y0 = Math.max(0, Math.floor(r.y));
+  const x1 = Math.min(W, Math.floor(r.x + r.w));
+  const y1 = Math.min(H, Math.floor(r.y + r.h));
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) out.push({ x, y });
+  return out;
+}
+
+function cellsForEllipse(W: number, H: number, r: CanvasRect): { x: number; y: number }[] {
+  const out: { x: number; y: number }[] = [];
+  const rx = Math.max(0.5, r.w / 2);
+  const ry = Math.max(0.5, r.h / 2);
+  const cx = r.x + rx;
+  const cy = r.y + ry;
+  const x0 = Math.max(0, Math.floor(r.x));
+  const y0 = Math.max(0, Math.floor(r.y));
+  const x1 = Math.min(W, Math.ceil(r.x + r.w));
+  const y1 = Math.min(H, Math.ceil(r.y + r.h));
+  for (let y = y0; y < y1; y++) {
+    for (let x = x0; x < x1; x++) {
+      const dx = (x + 0.5 - cx) / rx;
+      const dy = (y + 0.5 - cy) / ry;
+      if (dx * dx + dy * dy <= 1.0) out.push({ x, y });
+    }
+  }
+  return out;
+}
+
+function cellsForPath(W: number, H: number, p: CanvasPath): { x: number; y: number }[] {
+  const pts = p.points ?? [];
+  if (!pts.length) return [];
+  const width = Math.max(1, Math.min(8, Math.floor(p.width ?? 2)));
+  const halfLo = Math.floor((width - 1) / 2);
+  const halfHi = width - 1 - halfLo;
+  const seen = new Set<number>();
+  const out: { x: number; y: number }[] = [];
+  const mark = (cx: number, cy: number) => {
+    for (let dy = -halfLo; dy <= halfHi; dy++) {
+      for (let dx = -halfLo; dx <= halfHi; dx++) {
+        const gx = cx + dx, gy = cy + dy;
+        if (gx < 0 || gy < 0 || gx >= W || gy >= H) continue;
+        const idx = gy * W + gx;
+        if (seen.has(idx)) continue;
+        seen.add(idx);
+        out.push({ x: gx, y: gy });
+      }
+    }
+  };
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[i]!;
+    const b = pts[i + 1] ?? a;
+    const steps = Math.max(1, Math.abs(b.x - a.x), Math.abs(b.y - a.y));
+    for (let s = 0; s <= steps; s++) {
+      const gx = Math.round(a.x + ((b.x - a.x) * s) / steps);
+      const gy = Math.round(a.y + ((b.y - a.y) * s) / steps);
+      mark(gx, gy);
+    }
+  }
+  return out;
+}
+
+function smoothNoise2D(x: number, y: number, scale = 4, seed = 1): number {
+  const fx = x / scale;
+  const fy = y / scale;
+  const ix = Math.floor(fx);
+  const iy = Math.floor(fy);
+  const tx = fx - ix;
+  const ty = fy - iy;
+  const ux = tx * tx * (3 - 2 * tx);
+  const uy = ty * ty * (3 - 2 * ty);
+  const h = (gx: number, gy: number) => ((cellHash(gx + seed * 97, gy + seed * 193) & 0xffff) / 0xffff);
+  const a = h(ix, iy);
+  const b = h(ix + 1, iy);
+  const c = h(ix, iy + 1);
+  const d = h(ix + 1, iy + 1);
+  return (a * (1 - ux) + b * ux) * (1 - uy) + (c * (1 - ux) + d * ux) * uy;
+}
+
+function cellsForOrganicRect(W: number, H: number, r: CanvasRect, feather: number): { x: number; y: number }[] {
+  const out: { x: number; y: number }[] = [];
+  const f = Math.max(1, Math.min(3, Math.round(feather || 1)));
+  const x0 = Math.max(0, Math.floor(r.x) - 1);
+  const y0 = Math.max(0, Math.floor(r.y) - 1);
+  const x1 = Math.min(W, Math.ceil(r.x + r.w) + 1);
+  const y1 = Math.min(H, Math.ceil(r.y + r.h) + 1);
+  const cx = r.x + r.w / 2;
+  const cy = r.y + r.h / 2;
+  const hw = Math.max(1, r.w / 2);
+  const hh = Math.max(1, r.h / 2);
+  for (let y = y0; y < y1; y++) {
+    for (let x = x0; x < x1; x++) {
+      const nx = Math.abs((x + 0.5 - cx) / hw);
+      const ny = Math.abs((y + 0.5 - cy) / hh);
+      const superDist = Math.pow(Math.pow(nx, 3.2) + Math.pow(ny, 3.2), 1 / 3.2);
+      const n = (smoothNoise2D(x, y, 3.2, 17) - 0.5) * (0.22 * f);
+      if (superDist + n <= 1.0) out.push({ x, y });
+    }
+  }
+  return out;
+}
+
+function cellsForOrganicEllipse(W: number, H: number, r: CanvasRect, feather: number): { x: number; y: number }[] {
+  const out: { x: number; y: number }[] = [];
+  const f = Math.max(1, Math.min(3, Math.round(feather || 1)));
+  const rx = Math.max(0.5, r.w / 2);
+  const ry = Math.max(0.5, r.h / 2);
+  const cx = r.x + rx;
+  const cy = r.y + ry;
+  const x0 = Math.max(0, Math.floor(r.x) - 1);
+  const y0 = Math.max(0, Math.floor(r.y) - 1);
+  const x1 = Math.min(W, Math.ceil(r.x + r.w) + 1);
+  const y1 = Math.min(H, Math.ceil(r.y + r.h) + 1);
+  for (let y = y0; y < y1; y++) {
+    for (let x = x0; x < x1; x++) {
+      const dx = (x + 0.5 - cx) / rx;
+      const dy = (y + 0.5 - cy) / ry;
+      const dist = Math.hypot(dx, dy);
+      const n = (smoothNoise2D(x, y, 3.0, 29) - 0.5) * (0.28 * f);
+      if (dist + n <= 1.0) out.push({ x, y });
+    }
+  }
+  return out;
+}
+
+function cellsForOrganicPath(W: number, H: number, p: CanvasPath): { x: number; y: number }[] {
+  const pts = p.points ?? [];
+  if (pts.length < 2) return cellsForPath(W, H, p);
+  const wobbled: { x: number; y: number }[] = [];
+  for (let i = 0; i < pts.length - 1; i++) {
+    const a = pts[i]!;
+    const b = pts[i + 1]!;
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const len = Math.hypot(dx, dy);
+    const segs = Math.max(1, Math.floor(len / 5));
+    const px = len > 0 ? -dy / len : 0;
+    const py = len > 0 ? dx / len : 0;
+    for (let s = 0; s < segs; s++) {
+      const t = s / segs;
+      const bx = a.x + dx * t;
+      const by = a.y + dy * t;
+      const isEndpoint = (i === 0 && s === 0);
+      const disp = isEndpoint ? 0 : Math.sin(t * Math.PI) * ((smoothNoise2D(bx, by, 4.5, 41) - 0.5) * 3.0);
+      wobbled.push({ x: Math.round(bx + px * disp), y: Math.round(by + py * disp) });
+    }
+  }
+  wobbled.push(pts[pts.length - 1]!);
+  return cellsForPath(W, H, { points: wobbled, width: p.width });
+}
+
 function paintCellsWithMaterial(
   draft: Project,
   map: GameMap,
   ts: TilesetDef,
+  kits: Map<string, StructureKitDef>,
   material: string,
   cells: readonly { x: number; y: number }[],
   fallback?: () => void,
 ): { painted: readonly number[]; ok: boolean; error?: string } {
   if (!cells.length) return { painted: [], ok: true };
-  // 버들항(beodeul_city) 겉모습(tilesetLook) 100% 통합 기준 바닥:
-  // - 풀밭(beodeul_grass)은 737 (bd-garden-formal·dressBeodeulGround·layBeodeulGroundCover 와 완벽히 일치).
-  // - 석조 마당(beodeul_stone_court / beodeul:plaza)은 47-블롭 둥근 연석 + 4×4 변형 판석인 beodeul_plaza_autotile 로
-  //   자동 승격해 풀밭·흙·모랫길 경계에서 사각형 칼날 절단선이 생기지 않게 한다(합성 최소 테스트 타일셋에서는 1509 폴백).
+  const raw = material.trim().replace(/^[`"']+|[`"']+$/g, "").trim();
+  if (!raw) return { painted: [], ok: true };
+  const low = raw.toLowerCase();
+
+  // 1) 직접 타일 번호(tile:N / N) 및 지형 키트(kit:<id>)
+  const tileMatch = /^(?:tile:)?(\d+)$/i.exec(raw);
+  if (tileMatch) {
+    const tid = Number(tileMatch[1]);
+    if (Number.isInteger(tid) && tid >= 0 && tid < ts.count) {
+      const prevs = cells.map((c) => map.lowerTiles[c.y * map.width + c.x] ?? -1);
+      for (const c of cells) map.lowerTiles[c.y * map.width + c.x] = tid;
+      for (const ag of autotileGroupsForTileset(ts)) {
+        if ((ag.layer ?? "lower") !== "lower") continue;
+        if (prevs.some((prev) => autotileEditTriggersGroup(ag, prev, tid))) shapeAutotileGroupAround(map, ag, cells);
+      }
+      return { painted: [tid], ok: true };
+    }
+  }
+  const normKit = normKitId(ts.id, raw);
+  const terrainKit = raw.startsWith("kit:") ? kits.get(normKit) : kits.get(raw);
+  if (terrainKit && terrainKit.rows.some((r) => r.tiles.some((t) => t >= 0))) {
+    const minX = Math.min(...cells.map((c) => c.x));
+    const minY = Math.min(...cells.map((c) => c.y));
+    const prevs: number[] = [];
+    const nexts: number[] = [];
+    const painted = new Set<number>();
+    for (const c of cells) {
+      const idx = c.y * map.width + c.x;
+      const prev = map.lowerTiles[idx] ?? -1;
+      prevs.push(prev);
+      const rx = ((c.x - minX) % terrainKit.width + terrainKit.width) % terrainKit.width;
+      const ry = ((c.y - minY) % terrainKit.height + terrainKit.height) % terrainKit.height;
+      const row = terrainKit.rows[ry];
+      const lo = row?.tiles[rx] ?? -1;
+      const up = row?.upperTiles?.[rx] ?? -1;
+      if (lo >= 0) { map.lowerTiles[idx] = lo; painted.add(lo); }
+      if (up >= 0) map.upperTiles[idx] = up;
+      nexts.push(lo >= 0 ? lo : prev);
+    }
+    for (const ag of autotileGroupsForTileset(ts)) {
+      if ((ag.layer ?? "lower") !== "lower") continue;
+      if (prevs.some((prev, i) => autotileEditTriggersGroup(ag, prev, nexts[i]!))) shapeAutotileGroupAround(map, ag, cells);
+    }
+    return { painted: [...painted], ok: true };
+  }
+
+  // 2) 칩셋별 특수 기준 바닥(modern_city mc:green, beodeul_city beodeul_grass / beodeul_stone_court → 47-blob plaza)
+  if (ts.id === "modern_city" && low === "mc:green") {
+    const ids = [17, 18];
+    const prevs = cells.map((c) => map.lowerTiles[c.y * map.width + c.x] ?? -1);
+    const nexts: number[] = [];
+    for (const c of cells) {
+      const t = ids[cellHash(c.x, c.y) % ids.length]!;
+      map.lowerTiles[c.y * map.width + c.x] = t;
+      nexts.push(t);
+    }
+    for (const ag of autotileGroupsForTileset(ts)) {
+      if ((ag.layer ?? "lower") !== "lower") continue;
+      if (prevs.some((prev, i) => autotileEditTriggersGroup(ag, prev, nexts[i]!))) shapeAutotileGroupAround(map, ag, cells);
+    }
+    return { painted: ids, ok: true };
+  }
+
   if (ts.id === "beodeul_city") {
-    const low = material.trim().toLowerCase();
     if (low === "beodeul_stone_court" || low === "beodeul:plaza") {
       const plazaAg = (ts.autotileGroups ?? []).find((g) => g.id === "beodeul_plaza_autotile");
-      if (plazaAg) {
-        return paintCellsWithMaterial(draft, map, ts, "beodeul_plaza_autotile", cells, fallback);
-      }
+      if (plazaAg) return paintCellsWithMaterial(draft, map, ts, kits, "beodeul_plaza_autotile", cells, fallback);
     }
     const fixedTile = low === "beodeul_grass" || low === "beodeul_meadow_4x4" || low === "beodeul:grass"
       ? BEODEUL_GRASS_TILE
@@ -685,7 +1583,9 @@ function paintCellsWithMaterial(
       return { painted: [fixedTile], ok: true };
     }
   }
-  const ag = findMatchingAutotileGroup(ts, material);
+
+  // 3) 오토타일 그룹 우선(타일 그룹이 같은 이름으로 63개 엣지 변형을 담는 경우 방지)
+  const ag = findMatchingAutotileGroup(ts, raw);
   if (ag) {
     const body = autotileBodyTile(ag);
     if (body < 0) return { painted: [], ok: false, error: `autotile group "${ag.id}" has no tiles` };
@@ -704,18 +1604,22 @@ function paintCellsWithMaterial(
     const view = autotileLayerView(map, layerNo);
     resolveAutotile(ag, cells, view);
     if (!isUpper) {
+      const agMembers = new Set<number>(ag.memberTileIds);
       for (const other of autotileGroupsForTileset(ts)) {
         if (other.id === ag.id || other.layer === "upper") continue;
+        // 내부 몸통 타일을 공유하는 형제 오토타일 그룹(예: cobble-on-turf ↔ cobble-on-cinder)은 방금 칠한 칸을 덮어쓰지 않도록 건너뛴다.
+        if (other.memberTileIds.some((t) => agMembers.has(t))) continue;
         shapeAutotileGroupAround(view, other, cells);
       }
     }
     return { painted: ag.memberTileIds, ok: true };
   }
 
-  const tg = findMatchingTileGroup(ts, material);
+  // 4) 타일 그룹(연결 오토타일 · Wang 16-mask · 4×4 토로이달 · 다변형)
+  const tg = findMatchingTileGroup(ts, raw);
   if (tg && tg.tileIds.length > 0) {
     const linkedAg = autotileForTileGroup(ts, tg);
-    if (linkedAg) return paintCellsWithMaterial(draft, map, ts, linkedAg.id, cells, fallback);
+    if (linkedAg) return paintCellsWithMaterial(draft, map, ts, kits, linkedAg.id, cells, fallback);
     const wang = findCompanionWangGroup(ts, tg);
     if (wang) {
       const isDirectWang = wang.group.id === tg.id;
@@ -763,7 +1667,89 @@ function paintCellsWithMaterial(
   return { painted: [], ok: false, error: `unknown material "${material}" for chipset ${ts.id}` };
 }
 
-/** 칩셋의 야외 재료 목록(카탈로그·예시 생성 공용). */
+function paintSurface(
+  draft: Project,
+  map: GameMap,
+  ts: TilesetDef,
+  kits: Map<string, StructureKitDef>,
+  s: CanvasSurface,
+  errors: string[],
+): void {
+  const mat = String(s.material ?? "").trim().replace(/^[`"']+|[`"']+$/g, "").trim();
+  if (!mat) return;
+  const isAutotileMat = Boolean(findMatchingAutotileGroup(ts, mat))
+    || (ts.id === "beodeul_city" && (mat.toLowerCase() === "beodeul_stone_court" || mat.toLowerCase() === "beodeul:plaza"));
+  const wantsOrganic = Boolean(s.organic) || (typeof s.feather === "number" && s.feather > 0);
+  // 비오토타일 사각 타일에 organic 흔들기를 걸면 16px 레고 계단이 생기므로 실제 오토타일에만 적용한다.
+  const organic = wantsOrganic && isAutotileMat;
+  const feather = organic ? (typeof s.feather === "number" && s.feather > 0 ? s.feather : 1) : 0;
+
+  const normPath = (raw: unknown): CanvasPath | null => {
+    if (!raw || typeof raw !== "object") return null;
+    const obj = raw as { points?: unknown[]; width?: number };
+    const arr = Array.isArray(raw) ? raw : Array.isArray(obj.points) ? obj.points : null;
+    if (!arr?.length) return null;
+    const pts: { x: number; y: number }[] = [];
+    for (const p of arr) {
+      if (Array.isArray(p) && p.length >= 2) pts.push({ x: Number(p[0]), y: Number(p[1]) });
+      else if (p && typeof p === "object" && "x" in p && "y" in p) pts.push({ x: Number((p as { x: number }).x), y: Number((p as { y: number }).y) });
+    }
+    return pts.length ? { points: pts, width: typeof obj.width === "number" ? obj.width : undefined } : null;
+  };
+
+  const runShape = (shape: "rect" | "ellipse" | "path", payload: CanvasRect | CanvasPath) => {
+    const cells = shape === "rect"
+      ? (organic ? cellsForOrganicRect(map.width, map.height, payload as CanvasRect, feather) : cellsForRect(map.width, map.height, payload as CanvasRect))
+      : shape === "ellipse"
+        ? (organic ? cellsForOrganicEllipse(map.width, map.height, payload as CanvasRect, feather) : cellsForEllipse(map.width, map.height, payload as CanvasRect))
+        : (organic ? cellsForOrganicPath(map.width, map.height, payload as CanvasPath) : cellsAlongPath(map, (payload as CanvasPath).points, Math.max(1, Math.min(8, Math.floor((payload as CanvasPath).width ?? 2)))));
+    const res = paintCellsWithMaterial(draft, map, ts, kits, mat, cells, () => {
+      if (shape === "path") {
+        const p = payload as CanvasPath;
+        fillRegionTool.run(draft, { mapId: map.id, path: p.points, width: Math.max(1, Math.min(8, Math.floor(p.width ?? 2))), material: mat });
+      } else {
+        const r = payload as CanvasRect;
+        fillRegionTool.run(draft, { mapId: map.id, rect: { x: r.x, y: r.y, w: r.w, h: r.h }, material: mat, shape });
+      }
+    });
+    if (!res.ok) errors.push(`surface ${mat} ${shape}: ${res.error ?? "failed"}`);
+  };
+
+  const rawAny = s as unknown as {
+    rect?: CanvasRect; ellipse?: CanvasRect; path?: unknown; points?: unknown[]; width?: number;
+    x?: number; y?: number; w?: number; h?: number; shape?: string;
+  };
+  let ranAny = false;
+  for (const r of s.rects ?? (rawAny.rect ? [rawAny.rect] : [])) { runShape("rect", r); ranAny = true; }
+  for (const e of s.ellipses ?? (rawAny.ellipse ? [rawAny.ellipse] : [])) { runShape("ellipse", e); ranAny = true; }
+  const pathList = s.paths ?? (rawAny.path ? [rawAny.path] : rawAny.points ? [{ points: rawAny.points, width: rawAny.width }] : []);
+  for (const p of pathList) {
+    const np = normPath(p);
+    if (np) { runShape("path", np); ranAny = true; }
+  }
+  if (!ranAny && typeof rawAny.x === "number" && typeof rawAny.y === "number" && typeof rawAny.w === "number" && typeof rawAny.h === "number") {
+    runShape(rawAny.shape === "ellipse" ? "ellipse" : "rect", { x: rawAny.x, y: rawAny.y, w: rawAny.w, h: rawAny.h });
+  }
+}
+
+export interface VillageCanvasCatalogOptions {
+  readonly query?: string;
+  readonly tag?: string;
+  readonly maxPerGroup?: number;
+}
+
+function kitMatchesFilter(k: StructureKitDef, queryWords: readonly string[], tagLower: string): number {
+  const tags = (k.ai?.tags ?? []).map((t) => t.toLowerCase());
+  const hay = `${k.id} ${k.name ?? ""} ${k.ai?.description ?? ""} ${tags.join(" ")}`.toLowerCase();
+  if (tagLower && !tags.some((t) => t === tagLower || t.includes(tagLower)) && !hay.includes(tagLower)) return -1;
+  if (queryWords.length && !queryWords.every((w) => hay.includes(w))) return -1;
+  let score = 0;
+  if (tagLower && tags.includes(tagLower)) score += 10;
+  if (tags.includes("country:kr")) score += 3;
+  if (tags.includes("OGV2 감사 재작화") || tags.includes("Carbon 그림")) score += 2;
+  return score;
+}
+
 function catalogMaterials(ts: TilesetDef): {
   readonly autotiles: readonly { id: string; name: string; tag: string }[];
   readonly groundGroups: readonly { id: string; name: string; tag: string }[];
@@ -775,8 +1761,15 @@ function catalogMaterials(ts: TilesetDef): {
     const low = `${g.id} ${g.name ?? ""}`.toLowerCase();
     if (low.includes("wall-ship") || low.includes("wall-tavern") || low.includes("wall-hut") || low.includes("wall-cave") || low.includes("ceiling")) continue;
     const isUpper = g.layer === "upper";
-    const isWater = !isUpper && hasWaterToken(low) && !g.id.includes("ice");
-    const tag = isUpper ? "upper wall/fence" : isWater ? "water, blocked" : "autotile";
+    const body = autotileBodyTile(g);
+    const isWater = !isUpper && body >= 0 && isWaterTile(ts, body);
+    const tag = isUpper
+      ? "upper wall/fence"
+      : isWater
+        ? "water, blocked"
+        : (g.neighborhood ?? 4) === 8
+          ? "47-blob autotile (supports organic:true)"
+          : "autotile";
     const shortName = (g.name ?? g.id).slice(0, 64);
     autotiles.push({ id: g.id, name: shortName, tag });
   }
@@ -799,14 +1792,7 @@ function catalogMaterials(ts: TilesetDef): {
     groundGroups.push({ id: g.id, name: shortName, tag });
     if (groundGroups.length >= 16) break;
   }
-  return { autotiles: autotiles.slice(0, 20), groundGroups };
-}
-
-/** 칩셋의 야외 재료·오토타일·키트 카탈로그(영어 안내 + 정확한 id·크기·문 좌표). */
-export function villageCanvasCatalog(ts: TilesetDef): string {
-  if (ts.id === "joseon_baram") return joseonCanvasCatalog(ts);
-  if (ts.id === "beodeul_city") return beodeulCanvasCatalog(ts);
-  return genericCanvasCatalog(ts);
+  return { autotiles: autotiles.slice(0, 24), groundGroups };
 }
 
 function shortKitName(k: StructureKitDef): string {
@@ -823,8 +1809,125 @@ function fmtKit(k: StructureKitDef): string {
   return `${k.id}(${k.width}x${k.height}${d} · ${shortKitName(k)})`;
 }
 
-function isRetiredKit(k: StructureKitDef): boolean {
-  return Boolean((k as { ai?: { supersededBy?: string } }).ai?.supersededBy);
+/** 칩셋의 야외 재료·오토타일·키트 카탈로그. query/tag 지정 시 필터링된 카탈로그를, 기본은 칩셋별 정선 사전을 돌려준다. */
+export function villageCanvasCatalog(ts: TilesetDef, options?: VillageCanvasCatalogOptions): string {
+  const query = (options?.query ?? "").trim();
+  const tag = (options?.tag ?? "").trim();
+  if (query || tag) return filteredCanvasCatalog(ts, query, tag, options?.maxPerGroup);
+  if (ts.id === "joseon_baram") return joseonCanvasCatalog(ts);
+  if (ts.id === "beodeul_city") return beodeulCanvasCatalog(ts);
+  return genericCanvasCatalog(ts);
+}
+
+function filteredCanvasCatalog(ts: TilesetDef, query: string, tag: string, rawMaxPerGroup?: number): string {
+  const maxPerGroup = Math.max(10, Math.min(80, rawMaxPerGroup ?? 48));
+  const queryWords = query ? query.toLowerCase().split(/\s+/u).filter(Boolean) : [];
+  const tagLower = tag.toLowerCase();
+  const includeIndoor = queryWords.some((w) => /실내|indoor|interior|room/i.test(w));
+
+  const lines: string[] = [
+    `# Outdoor Village Canvas Catalog (chipset: ${ts.id} · ${ts.name ?? ts.id}, 16px flat cells)${tag ? ` [tag: ${tag}]` : ""}${query ? ` [query: "${query}"]` : ""}`,
+    "Author a rich, varied, non-barren outdoor map using exact material IDs and kitIds below. Call read_village_canvas_catalog at most 1–2 times, then IMMEDIATELY call lay_village_canvas in one batch!",
+    "",
+    "## 1. Ground & Surface Materials (pass the exact backticked ID/name to surfaces[].material / baseMaterial)",
+  ];
+
+  const autotileMemberTiles = new Set<number>();
+  for (const g of (ts.autotileGroups ?? []).slice(0, 24)) {
+    for (const t of g.memberTileIds) autotileMemberTiles.add(t);
+    const kindNote = (g.neighborhood ?? 4) === 8
+      ? "47-blob autotile — smooth edges, supports organic:true"
+      : "4-dir autotile";
+    lines.push(`- \`${g.id}\` — ${g.name} (${kindNote})`);
+  }
+  const OUTDOOR_TG_SKIP = /(?:interior|parking|building:|prop:|shadow|marking|floor-|wall-|:at-|curb|roadkit|^mc:green$)/i;
+  for (const tg of (ts.tileGroups ?? []).filter((g) => {
+    if (OUTDOOR_TG_SKIP.test(g.id)) return false;
+    if (g.tileIds.length > 8 && g.tileIds.every((t) => autotileMemberTiles.has(t))) return false;
+    return g.role === "terrain" || g.role === "water" || String(g.role) === "road" || /ground|road|sidewalk|lawn|brick|park|water|grass|dirt|sand|plaza|snow|pack|ice/i.test(g.id);
+  }).slice(0, 20)) {
+    lines.push(`- \`${tg.id}\` — ${tg.name} (${tg.tileIds.length} tile variants)`);
+  }
+
+  const terrainKits: { kit: StructureKitDef; score: number }[] = [];
+  const buildings: { kit: StructureKitDef; score: number }[] = [];
+  const trees: { kit: StructureKitDef; score: number }[] = [];
+  const fences: { kit: StructureKitDef; score: number }[] = [];
+  const props: { kit: StructureKitDef; score: number }[] = [];
+  const includeNicheCourse = queryWords.some((w) => /course|운전|학원/i.test(w));
+
+  for (const k of ts.structureKits ?? []) {
+    if (isRetiredKit(k)) continue;
+    const idAndTags = `${k.id} ${(k.ai?.tags ?? []).join(" ")} ${k.name ?? ""}`;
+    if (!includeIndoor && isIndoorKit(k)) continue;
+    if (!includeNicheCourse && /-course-/i.test(k.id)) continue;
+    let score = kitMatchesFilter(k, queryWords, tagLower);
+    if (score < 0 && tagLower && !queryWords.length && !isBuildingKit(k) && /(?:park-tree|ginkgo|azalea|shrub|hedge|street-tree|shelter|busstop|bench|lamp|vending|mailbox|bike|planter)/i.test(k.id)) {
+      score = 1;
+    }
+    if (score < 0) continue;
+    const role = String(k.ai?.role ?? "");
+    if (role === "terrain" || (k.rows.every((r) => !r.upperTiles || r.upperTiles.every((u) => u < 0)) && k.rows.some((r) => r.tiles.some((t) => t >= 0)))) {
+      terrainKits.push({ kit: k, score });
+    } else if (isBuildingKit(k)) {
+      buildings.push({ kit: k, score });
+    } else if (FENCE_KIT_RE.test(idAndTags) && k.width <= 6 && k.height <= 4) {
+      fences.push({ kit: k, score });
+    } else if (TREE_KIT_RE.test(idAndTags)) {
+      trees.push({ kit: k, score });
+    } else {
+      props.push({ kit: k, score });
+    }
+  }
+
+  const sortScored = (list: { kit: StructureKitDef; score: number }[]) =>
+    list.sort((a, b) => b.score - a.score || a.kit.id.localeCompare(b.kit.id));
+
+  if (terrainKits.length) {
+    sortScored(terrainKits);
+    lines.push("- Repeating Ground/Road Kits (flat non-autotile slabs — straight edges only):");
+    for (const { kit } of terrainKits.slice(0, 24)) {
+      lines.push(`  - kit:${kit.id} (${kit.width}×${kit.height}) — ${kit.name ?? kit.id}`);
+    }
+  }
+  if (ts.id === "modern_city") {
+    lines.push("- Handy Korean urban/rural defaults: `mc-at-dirt-on-grass` (47-blob organic dirt road on grass), `mc-at-pave-on-grass` (47-blob stone paving on grass), `kit:mc-prop-kr-compound-asphalt` (urban road asphalt — pair with `mc-sidewalk-curb` or `mc-prop-kr-road-4lane`/`mc-prop-kr-road-2lane-ns` in lines[]), natural grass trees `mc-prop-park-tree-a` / `mc-prop-ginkgo-big-a` / `mc-ogv2-prop-street-tree-a/b` / `mc-prop-azalea-a/b`.");
+  }
+
+  const seenBldBase = new Set<string>();
+  sortScored(buildings);
+  const dedupBuildings = buildings.filter(({ kit }) => {
+    const base = kit.id.replace(VARIANT_SUFFIX_RE, "");
+    if (seenBldBase.has(base)) return false;
+    seenBldBase.add(base);
+    return true;
+  });
+
+  const fmtLine = (k: StructureKitDef) => {
+    const ent = entrancePartOf(k);
+    const door = ent ? ` door(${ent.dx},${entranceStepDy(k, ent)}) front(x+${ent.dx},y+${k.height})` : "";
+    return `- ${k.id} (${k.width}×${k.height}${door}) — ${k.name ?? k.id}`;
+  };
+
+  lines.push("", `## 2. Buildings (${dedupBuildings.length} distinct families${buildings.length > dedupBuildings.length ? `, ${buildings.length} total variants` : ""})`);
+  for (const { kit } of dedupBuildings.slice(0, maxPerGroup)) lines.push(fmtLine(kit));
+  sortScored(trees);
+  lines.push("", `## 3. Trees, Bushes & Foliage (${trees.length})`);
+  for (const { kit } of trees.slice(0, maxPerGroup)) lines.push(fmtLine(kit));
+  sortScored(fences);
+  lines.push("", `## 4. Fences, Walls, Hedges & Borders (great for lines[]) (${fences.length})`);
+  for (const { kit } of fences.slice(0, maxPerGroup)) lines.push(fmtLine(kit));
+  sortScored(props);
+  lines.push("", `## 5. Street, Village & Theme Props (${props.length})`);
+  for (const { kit } of props.slice(0, maxPerGroup)) lines.push(fmtLine(kit));
+
+  lines.push(
+    "",
+    "## 6. Usage Rules (Build in ONE atomic call!)",
+    "- Use `buildingRows:[{ x, baselineY, gap:0, background?:true, sidewalk?:{material,depth}, items:[{kitId, props?:[{kitId,dx,dy,wallMount?}]}] }]` for dense urban blocks, `vignettes[]` for focal building+prop clusters, `lines[]` for fences/street trees/lamps, and `scatter:[{region:'border', overlap:true, kitIds:[...]}]` for interlocking perimeter groves.",
+    "- Always use 47-blob autotiles (Section 1) with `organic:true` + `feather:1..2` for natural paths/yards/ponds.",
+  );
+  return lines.join("\n");
 }
 
 function genericCanvasCatalog(ts: TilesetDef): string {
@@ -862,8 +1965,8 @@ function genericCanvasCatalog(ts: TilesetDef): string {
   const nature = take((k) => hasToken(keyText(k), NATURE_KIT_TOKENS), 22);
   const props = take(() => true, 16);
 
-  const sampleRoad = autotiles.find((m) => m.tag === "autotile" && hasToken(`${m.id} ${m.name}`, ROAD_TOKENS))?.id
-    ?? autotiles.find((m) => m.tag === "autotile")?.id
+  const sampleRoad = autotiles.find((m) => m.tag.includes("autotile") && hasToken(`${m.id} ${m.name}`, ROAD_TOKENS))?.id
+    ?? autotiles.find((m) => m.tag.includes("autotile"))?.id
     ?? groundGroups.find((m) => m.tag !== "water, blocked" && hasToken(`${m.id} ${m.name}`, ROAD_TOKENS))?.id
     ?? groundGroups[0]?.id
     ?? "";
@@ -919,8 +2022,8 @@ function genericCanvasCatalog(ts: TilesetDef): string {
       ? `# Dense Urban Streetscape Canvas Catalog (chipset ${ts.id}, 16px cells) — direct LLM authoring`
       : `# Outdoor Village Canvas Catalog (chipset ${ts.id}, 16px cells) — direct LLM authoring`,
     isUrban
-      ? "Build a DENSE, WALL-TO-WALL CITY DISTRICT — NOT a sparse village with wavy blobs and empty tarmac voids! Pack 10–18 buildings shoulder-to-shoulder (0–1 tile gap along blocks; combine wide 10–16 tile 2-row/3-row/arcade/megacorp blocks with narrow 5–8 tile alley shops) on crisp orthogonal sidewalk `rects` framing tight 2–4 tile alleys and 4–6 tile avenues (~45–60% building coverage). Layer rich vertical & street-level density: overhead neon cables/holo-ribbons/pipe-arches spanning across streets & alleys (walkable underneath, auto-layered on layer 4), glowing wet-road neon reflections & mirror puddles, standees, lanterns, streetlamps, vending/gachapon/arcade banks, yatai stalls + tables, and vehicles in road lanes. Vary the urban macro layout (Kowloon back-alley canyon, megacorp boulevard + cross-arcade, canal waterfront + twin bridges, stepped terraced shopping district, transit hub + subway plaza) so every district is genuinely distinct."
-      : "Design a genuinely distinct outdoor map tailored to the user's request — DO NOT fall back to a generic centered box + straight vertical main road! Vary the road topology (diagonal avenues, winding riverbanks, split plazas, hillside terraces, alleys, waterfronts, walled compounds, cul-de-sacs), building clusters, focal landmarks, and natural framing.",
+      ? "Build a DENSE, WALL-TO-WALL CITY DISTRICT — NOT a sparse village with wavy blobs and empty tarmac voids! Pack 10–18 buildings shoulder-to-shoulder using `buildingRows[]` (gap: 0, auto-aligned baselineY & sidewalk, optional `background: true` rear skyline row!) or tight `buildings[]` along crisp orthogonal sidewalk `rects` framing 2–4 tile alleys and 4–6 tile avenues (~45–60% building coverage). Layer rich vertical & street-level density: overhead cables/holo-ribbons/pipe-arches spanning across streets & alleys, streetlamps (`lines[]`), vending/stall banks, lanterns, wall-mounted signs/banners (`wallMount: true`), and vehicles in road lanes. Vary the macro layout so every district is genuinely distinct."
+      : "Design a genuinely distinct outdoor map tailored to the user's request — DO NOT fall back to a generic centered box + straight vertical main road! Vary the road topology (winding trails, diagonal avenues, oasis/riverbanks, terraced clusters, walled compounds, cul-de-sacs), use 47-blob autotiles with `organic: true` + `feather: 1..2`, use `vignettes[]` (focal building + tightly grouped props) / `buildingRows[]` / `lines[]` (fences, lanterns, trees) / `scatter[]` (perimeter groves with `overlap: true`), and frame every district richly.",
     "",
     "## 1. Ground & Autotile Materials (pass exact `id` in surfaces[].material or baseMaterial)",
     ...(autotiles.length ? autotiles.map((m) => `- \`${m.id}\` (${m.tag}) — ${m.name}`) : []),
@@ -930,23 +2033,23 @@ function genericCanvasCatalog(ts: TilesetDef): string {
     ...(majorBlds.length ? [`- Major / Row Blocks / Landmarks: ${majorBlds.map(fmtKit).join(", ")}`] : []),
     ...(smallBlds.length ? [`- Shops / Houses / Corner Blocks: ${smallBlds.map(fmtKit).join(", ")}`] : []),
     "",
-    "## 3. Overheads, Signs/Lighting/Decals, Vehicles, Stalls, Walls & Nature (kitId for bridges[] / wallRings[] / stamps[])",
+    "## 3. Overheads, Signs/Lighting/Decals, Vehicles, Stalls, Walls & Nature (kitId for bridges[] / lines[] / wallRings[] / stamps[] / scatter[])",
     ...(bridges.length ? [`- Bridges / Overheads / Arches (walkable underneath!): ${bridges.map(fmtKit).join(", ")}`] : []),
     ...(signsAndLights.length ? [`- Signs / Neon / Lanterns / Streetlamps / Wet Reflections & Decals: ${signsAndLights.map(fmtKit).join(", ")}`] : []),
     ...(vehicles.length ? [`- Vehicles / Transit: ${vehicles.map(fmtKit).join(", ")}`] : []),
     ...(streetLife.length ? [`- Stalls / Seating / Kiosks / Street Life: ${streetLife.map(fmtKit).join(", ")}`] : []),
-    ...(walls.length ? [`- Walls / Fences / Barriers: ${walls.map(fmtKit).join(", ")}`] : []),
-    ...(nature.length ? [`- Trees / Planters / Rocks / Nature: ${nature.map(fmtKit).join(", ")}`] : []),
+    ...(walls.length ? [`- Walls / Fences / Barriers (great for lines[] / wallRings[]): ${walls.map(fmtKit).join(", ")}`] : []),
+    ...(nature.length ? [`- Trees / Planters / Rocks / Nature (great for scatter[]): ${nature.map(fmtKit).join(", ")}`] : []),
     ...(props.length ? [`- Other Props: ${props.map(fmtKit).join(", ")}`] : []),
     "",
     "## 4. Layout Rules (validated automatically)",
     isUrban
-      ? "- Use crisp orthogonal `rects` for city sidewalk blocks, straight/stepped avenues, tight 2–4 tile cross-alleys, and recessed plazas; reserve `paths`/`ellipses` for canals or accent plazas — avoid wavy rural blobs or empty black voids."
-      : "- Use multi-point stepped/curving `paths` (`width: 2–3`, gentle lateral jogs — NOT rigid straight crossbars!) and `ellipses` (ponds, plazas, groves, yards) alongside `rects` so the map feels handcrafted, not boxy.",
+      ? "- Use crisp orthogonal `rects` for city sidewalk blocks, straight/stepped avenues, tight 2–4 tile cross-alleys, and recessed plazas; reserve `paths`/`ellipses` with `organic: true` for canals or parks — avoid wavy rural blobs or empty voids."
+      : "- Use multi-point stepped/curving `paths` (`width: 2–3`, gentle lateral jogs, `organic: true` on 47-blob autotiles — NOT rigid straight crossbars!) and `ellipses` (ponds, oases, plazas, groves, yards) alongside `rects` so the map feels handcrafted, not boxy.",
     isUrban
-      ? "- Pack buildings tightly along both sides of streets & alleys (0–1 tile side gaps between facades, 10–18 buildings total) and dress streets richly with overhead cables/ribbons, wet reflections, standees, lamps, stalls, and vehicles (stamps auto-layer onto layer 4 without erasing decals/roofs beneath)."
-      : "- Cluster buildings tightly along streets/squares (0–2 tile side gaps, staggered 3/4 depth rows — the engine auto Y-sorts buildings north-to-south and composites front roofs onto Layer 4 cleanly) and frame road corners & plazas with lanterns, trees, stalls, carts, benches, or rocks.",
-    "- Never overlap solid building walls or place dry buildings on water (put bridges, piers, and ships/boats in `bridges[]` or `stamps[]` — water-borne kits are protected automatically). Every building's door front `(x+dx, y+H)` must touch walkable ground/road and be reachable on foot from a map-edge road.",
+      ? "- Pack buildings tightly along both sides of streets & alleys (use `buildingRows[]` with `gap: 0` and optional `background: true` skyline row, 10–18 buildings total) and dress streets richly with overhead cables/pipes, lamps (`lines[]`), stalls, wall-mounts (`wallMount: true`), and vehicles."
+      : "- Cluster buildings tightly along streets/squares (`buildingRows[]` or `vignettes[]`, 0–2 tile side gaps, staggered 3/4 depth rows — the 4-layer engine auto Y-sorts buildings/trees north-to-south and composites front roofs & canopies onto Layer 4 cleanly) and frame perimeters with `scatter:[{region:'border', overlap:true, kitIds:[...]}]`.",
+    "- Never overlap solid building walls or place dry buildings on water (put bridges, piers, and ships/boats in `bridges[]` or `stamps[]` — water-borne kits are auto-registered & protected). Every building's door front `(x+dx, y+H)` must touch walkable ground/road and be reachable on foot from a map-edge road.",
     "- Once `make_place` succeeds with 0 errors, DO NOT run `fill_region`, `tile_erase`, or `repair_terrain` to repaint floors — autotile seams and structure registrations are finalized automatically!",
     `- JSON shape example for ${ts.id}: ${JSON.stringify(exampleObj)}`,
   ];
@@ -1016,21 +2119,22 @@ function beodeulCanvasCatalog(ts: TilesetDef): string {
     "",
     "## 1. Organic Ground, Road & Plaza Blending (NEVER make rigid rectangular Lego slabs!)",
     "- **Living Town Ground (`beodeul_grass`)**: default base — engine auto-dresses open grass/earth with look-matched grass grain, organic 1–2 tile road shoulders/verges, roadside wildflowers/pebbles/bushes, tree stands, and foundations! **KEEP living green gardens, courtyard lawns, tree pockets & hedges woven between building rows even inside walled capitals** — NEVER flood 100% of an entire city or open harbour with one giant flat stone rectangle!",
-    "- **Curbed Focal Plazas & Harbour Quays (`beodeul_plaza_autotile`, alias `beodeul_stone_court`)**: 4×4 varied flagstones with rounded 47-blob curbed edges! Use ONLY for genuine gathering squares (royal forecourt, cathedral parvis, market plaza `12×7–18×9`, village well square `6×5–9×6`, and the harbour stone wharf strip along the water) — compose stepped/chamfered shapes (e.g. a main rect + narrower stepped apron) rather than one huge monotonous box! Do NOT pave empty residential backyards or hillsides!",
-    "- **Stepped Medieval Stone Avenues (`beodeul_road_autotile`, width `2`)**: curbed stone streets that seamlessly open into `beodeul_plaza_autotile` squares! **Use `width: 2` (NOT chunky `width: 3–4` highways!) and multi-point stepped/gently-jogging paths** (`1–2` tile lateral jogs around blocks/corners) so avenues read like authentic medieval streets instead of rigid T-shaped rectangular bars! Let `beodeul_road_autotile` border `beodeul_grass` yards/gardens (where its full 3D curb + organic grass verge & roadside shrubs/flowers shine) and merge cleanly into focal `beodeul_plaza_autotile` squares — AVOID slashing bright `beodeul_road_autotile` stripes across giant contrasting stone slabs!",
-    "- **Organic Wavy Dirt/Sand Lanes & Rural Trails (`beodeul_sand_autotile`, width `2`)**: feathered wavy-edged earthen lane that blends organically into every biome ground! **ALWAYS use `beodeul_sand_autotile`** for rural/riverside village lanes, outer countryside exits, hillside trails, residential back-alleys, smithy/service yards, and coastal fringes (and list `beodeul_sand_autotile` BEFORE `beodeul_road_autotile`/`beodeul_plaza_autotile` in `surfaces[]` so side dirt alleys cleanly meet stone avenues without cutting across them!) — NEVER poke a blunt straight `beodeul_road_autotile` concrete slab out into empty rural grass/dirt!",
+    "- **Curbed Focal Plazas & Harbour Quays (`beodeul_plaza_autotile`, alias `beodeul_stone_court`)**: 4×4 varied flagstones with rounded 47-blob curbed edges! Use ONLY for genuine gathering squares (royal forecourt, cathedral parvis, market plaza `12×7–18×9`, village well square `6×5–9×6`, and the harbour stone wharf strip along the water) — compose stepped/chamfered shapes rather than one huge monotonous box!",
+    "- **Stepped Medieval Stone Avenues (`beodeul_road_autotile`, width `2`)**: curbed stone streets that seamlessly open into `beodeul_plaza_autotile` squares! Use `width: 2` and multi-point stepped/gently-jogging paths (`1–2` tile lateral jogs around blocks/corners) so avenues read like authentic medieval streets.",
+    "- **Organic Wavy Dirt/Sand Lanes & Rural Trails (`beodeul_sand_autotile`, width `2`)**: feathered wavy-edged earthen lane that blends organically into every biome ground! ALWAYS use `beodeul_sand_autotile` for rural/riverside village lanes, outer countryside exits, hillside trails, residential back-alleys, smithy/service yards, and coastal fringes (list `beodeul_sand_autotile` BEFORE stone roads/plazas in `surfaces[]`).",
     "- **Water / Harbour / River / Canal (`beodeul_canal_lake_47`, blocked unless bridged)**: ONLY use this water material! Engine auto-renders crisp 3/4 stone quay embankment walls wherever it borders `beodeul_plaza_autotile`/`beodeul_road_autotile`, organic rounded grassy banks wherever it borders `beodeul_grass`, and 3-band shimmering water depth!",
     "- **Rural Farmland & Fields**: `farmland` (tilled brown crop fields), `farmland_watered` (dark watered furrows), `beodeul_farm_lane` (farm dirt path) — dress fields with `bd-c-wheat-patch`, `bd-pick-riverside-mill-haystack`, `bd-pick-riverside-mill-scarecrow`, `bd-pick-riverside-mill-wheat-stooks-a/b`, and paddock rails!",
-    "- **STRICT PALETTE DISCIPLINE**: Use ONLY the materials above! Do NOT mix random unlooked biome floors (no `elven_marble`, `golden_cobble`, `forest_humus`, `grass_moss`, `yard_dirt`, `water_deep_sea`).",
+    "- **STRICT PALETTE DISCIPLINE**: Use ONLY the materials above! Do NOT mix random unlooked biome floors.",
     "",
     "## 2. Official 3/4 Stone Town Walls (`wallRings`) — for Walled Capitals & Citadel Cities",
-    "- Pass `wallRings: [{ x, y, w, h, gate: { x } }]` (no wallKitH/material needed!). Code automatically builds official 3/4 medieval ashlar stone walls with battlements, 4 corner watchtowers, mid-wall watchtowers, north parapet stairs, a 4×8 arched south gatehouse (2-tile walkable tunnel at `gate.x..gate.x+1`), and automatic north/west/east postern gates wherever your `beodeul_road_autotile` avenues cross those walls!",
-    "- Exact wall safe bounds: for a walled capital use `width: 62, height: 50` and `wallRings: [{ x: 2, y: 2, w: 58, h: 46, gate: { x: 30 } }]` → safe interior is `x = 4..57`, `y = 8..40` (**33 full rows**: e.g. north landmarks `y=9..21`, central plaza/avenue `y=22..26`, south townhouse rows `y=27..39`, south inner street `y=40`!). In general, keep EVERY building inside `x + 2 .. x + w - 3` and `y + 6 .. y + h - 8` (`b.y + b.h <= y + h - 7`).",
+    "- Pass `wallRings: [{ x, y, w, h, gate: { x } }]` (no wallKitH/material needed!). Code automatically builds official 3/4 medieval ashlar stone walls with battlements, 4 corner + mid watchtowers, north parapet stairs, a 4×8 arched south gatehouse (auto-snapped to your incoming south road!), and automatic N/W/E postern gates!",
+    "- Exact wall safe bounds: for a walled capital use `width: 62, height: 50` and `wallRings: [{ x: 2, y: 2, w: 58, h: 46, gate: { x: 30 } }]` → safe interior is `x = 4..57`, `y = 8..40` (keep EVERY building inside `x + 2 .. x + w - 3` and `y + 6 .. y + h - 8`).",
     "",
-    "## 3. Grand `building-gen` Compounds & Stone/Blue-Slate Civic Landmarks — pick 3–5 focal landmarks! (100% Unified Hand-Pixelled Medieval Style)",
-    `- Brand-New Modular Grand Compounds (\`bd-bgen-*\`): ${fmt([
+    "## 3. Grand `building-gen` Compounds & Castles (26 Modular XL Landmarks!) + Stone/Blue-Slate Civic Halls",
+    `- Royal Palaces, Cathedrals, Guildhalls & Harbour Compounds (\`bd-bgen-*\`): ${fmt([
       "bd-bgen-royal-terrace-palace",
       "bd-bgen-twin-spire-cathedral",
+      "bd-bgen-royal-sunlight-cathedral",
       "bd-bgen-harbour-bastion-citadel",
       "bd-bgen-royal-academy-cloister",
       "bd-bgen-grand-arcade-market-hall",
@@ -1041,6 +2145,21 @@ function beodeulCanvasCatalog(ts: TilesetDef): string {
       "bd-bgen-grand-library-rotunda",
       "bd-bgen-alchemist-apothecary-lodge",
       "bd-bgen-blacksmith-foundry-courtyard",
+      "bd-bgen-archmage-arcane-spire",
+      "bd-bgen-adventurer-grand-guildhall",
+      "bd-bgen-royal-paladin-cloister",
+    ])}`,
+    `- Castles, Citadels & European Regional XL Landmarks (\`bd-bgen-*\`): ${fmt([
+      "bd-bgen-granite-royal-citadel",
+      "bd-bgen-basalt-ironclad-keep",
+      "bd-bgen-sandstone-frontier-bastion",
+      "bd-bgen-crimson-garrison-castle",
+      "bd-bgen-venetian-doge-palazzo",
+      "bd-bgen-hanseatic-stepped-guildrow",
+      "bd-bgen-baroque-verdigris-opera",
+      "bd-bgen-andalusian-mudejar-alcazar",
+      "bd-bgen-byzantine-polychrome-basilica",
+      "bd-bgen-nordic-dragon-stave-hall",
     ])}`,
     `- Medieval Kingdom Stone & Blue-Slate Halls, Castles, Churches & Manors (\`bd-house-mk-*\` / \`bd-house-rv-*\` / \`bd-bld-ref-*\`): ${fmt([
       "bd-house-mk-town-hall",
@@ -1063,8 +2182,8 @@ function beodeulCanvasCatalog(ts: TilesetDef): string {
       "bd-manor-timber",
     ])}`,
     "",
-    "## 4. Modern Medieval Kingdom Houses (`bd-house-mk-*`), Human-Approved Multi-Story Rowhouses (`bd-house-rv-*`) & Remastered House-Set Townhouses (`beodeulHouseSets`)",
-    `- Medieval Kingdom Houses, Inns, Shops & Harbour Warehouses (\`bd-house-mk-*\`, auto-shadow & foundation; \`warehouse/tower-house/manor/chapel/granary-mill\` also auto-skin in project's \`beodeulHouseSets\`!): ${fmt([
+    "## 4. Modern Medieval Kingdom Houses (`bd-house-mk-*`), Human-Approved Rowhouses (`bd-house-rv-*`) & Remastered Townhouses (`beodeulHouseSets`)",
+    `- Medieval Kingdom Houses, Inns, Shops & Harbour Warehouses (\`bd-house-mk-*\`, auto-shadow & foundation): ${fmt([
       "bd-house-mk-inn",
       "bd-house-mk-cross-house",
       "bd-house-mk-tower-house",
@@ -1082,55 +2201,24 @@ function beodeulCanvasCatalog(ts: TilesetDef): string {
       "bd-house-mk-cottage",
       "bd-house-mk-lighthouse",
     ])}`,
-    `- Human-Approved Multi-Story Slate Mansards, Twin-Gable Rowhouses, Inns & Stone Shops (\`bd-house-rv-*\`, auto-shadow & foundation): ${fmt([
-      "bd-house-rv-r6-02",
-      "bd-house-rv-r7-09",
-      "bd-house-rv-r7-08",
-      "bd-house-rv-r9-05",
-      "bd-house-rv-r9-14",
-      "bd-house-rv-r6-08",
-      "bd-house-rv-r9-16",
-      "bd-house-rv-r9-06",
-      "bd-house-rv-r3-02",
-      "bd-house-rv-r3-06",
-      "bd-house-rv-r3-08",
-      "bd-house-rv-r3-10",
-      "bd-house-rv-r6-03",
-      "bd-house-rv-r6-09",
-      "bd-house-rv-r6-05",
-      "bd-house-rv-r3-05",
-      "bd-house-rv-r2-03",
-      "bd-house-rv-r3-03",
-      "bd-house-rv-r3-04",
-      "bd-house-rv-r8-07",
-      "bd-house-rv-r8-06",
-      "bd-house-rv-r9-15",
-      "bd-house-rv-r6-01",
-      "bd-house-rv-r10-04",
+    `- Human-Approved Multi-Story Slate Mansards, Twin-Gable Rowhouses, Inns & Stone Shops (\`bd-house-rv-*\`): ${fmt([
+      "bd-house-rv-r6-02", "bd-house-rv-r7-09", "bd-house-rv-r7-08", "bd-house-rv-r9-05",
+      "bd-house-rv-r9-14", "bd-house-rv-r6-08", "bd-house-rv-r9-16", "bd-house-rv-r9-06",
+      "bd-house-rv-r3-02", "bd-house-rv-r3-06", "bd-house-rv-r3-08", "bd-house-rv-r3-10",
+      "bd-house-rv-r6-03", "bd-house-rv-r6-09", "bd-house-rv-r6-05", "bd-house-rv-r3-05",
+      "bd-house-rv-r2-03", "bd-house-rv-r3-03", "bd-house-rv-r3-04", "bd-house-rv-r8-07",
+      "bd-house-rv-r8-06", "bd-house-rv-r9-15", "bd-house-rv-r6-01", "bd-house-rv-r10-04",
     ])}`,
-    `- Remastered House-Set Townhouses & Fantasy Specialty Guilds (auto-styled in project's \`beodeulHouseSets\` white-slate / stone-thatch / dark-timber / terracotta-brick skin — great for compact flush row-filling!): ${fmt([
-      "bd-house-inn",
-      "bd-house-h106_1",
-      "bd-house-h107_1",
-      "bd-house-h116_1",
-      "bd-house-h123_1",
-      "bd-house-h131_0",
-      "bd-house-h119_0",
-      "bd-house-h112_0",
-      "bd-house-h104_1",
-      "bd-house-h122_0",
-      "bd-house-h103_0",
-      "bd-house-h134_0",
-      "bd-v5-bld-frontier-inn",
-      "bd-v5-bld-mercenary-guild",
-      "bd-v5-bld-witch-atelier",
-      "bd-v5-bld-mage-sanctum-tower",
-      "bd-v6-bld-magic-association-hq",
-      "bd-v6-bld-noble-ballroom-hall",
+    `- Remastered House-Set Townhouses & Fantasy Specialty Guilds (auto-styled in project's \`beodeulHouseSets\` skin): ${fmt([
+      "bd-house-inn", "bd-house-h106_1", "bd-house-h107_1", "bd-house-h116_1",
+      "bd-house-h123_1", "bd-house-h131_0", "bd-house-h119_0", "bd-house-h112_0",
+      "bd-house-h104_1", "bd-house-h122_0", "bd-house-h103_0", "bd-house-h134_0",
+      "bd-v5-bld-frontier-inn", "bd-v5-bld-mercenary-guild", "bd-v5-bld-witch-atelier",
+      "bd-v5-bld-mage-sanctum-tower", "bd-v6-bld-magic-association-hq", "bd-v6-bld-noble-ballroom-hall",
     ])}`,
     "",
-    "## 5. Bridges, Harbour, Rural/Farm/River, Market Stalls, Royal Plaza & Foliage (`bridges[]` / `stamps[]`)",
-    `- Bridges & Piers (ALWAYS place in \`bridges[]\` over water — auto-registered & protected!): ${fmt(["bd-bridge-arch", "bd-v5-bridge-stone-ew", "bd-pick-riverside-mill-plank-footbridge", "bd-v5-bridge-rope-ns", "bd-v5-wooden-jetty-pier"])} (bd-bridge-arch 4×5, bd-v5-bridge-stone-ew 4×3 & bd-pick-riverside-mill-plank-footbridge 5×4 cross N-S rivers/canals width 3–4 E-W; bd-v5-wooden-jetty-pier 3×2: place \`y\` on the last row of your stone quay so row \`y\` touches the wharf and row \`y+1\` extends into harbour water!)`,
+    "## 5. Bridges, Harbour, Rural/Farm/River, Market Stalls, Royal Plaza & Foliage (`bridges[]` / `lines[]` / `stamps[]` / `scatter[]`)",
+    `- Bridges & Piers (ALWAYS place in \`bridges[]\` over water — auto-registered & protected!): ${fmt(["bd-bridge-arch", "bd-v5-bridge-stone-ew", "bd-pick-riverside-mill-plank-footbridge", "bd-v5-bridge-rope-ns", "bd-v5-wooden-jetty-pier"])} (bd-bridge-arch 4×5, bd-v5-bridge-stone-ew 4×3 & bd-pick-riverside-mill-plank-footbridge 5×4 cross N-S rivers/canals width 3–4 E-W; bd-v5-wooden-jetty-pier 3×2: place \`y\` on the last row of your stone quay so row \`y\` meets the wharf and row \`y+1\` extends into harbour water!)`,
     `- Harbour Ships, Boats & Dockyard (water-borne ships/boats/buoys in \`stamps[]\` are auto-registered & safe over water!): ${fmt(["bd-v4-norse-longship-prow", "bd-v4-boat-bobbing", "bd-obj-canal-barge", "bd-obj-boat-on-rollers", "bd-v5-continent-dock-crane", "bd-obj-dock-crane", "bd-prop-mooring_bollard", "bd-prop-anchor_display", "bd-prop-net_rack", "bd-prop-fish_crates", "bd-obj-harbour-light", "bd-obj-buoy"])} (for trade ports, berth 1–2 large ships \`bd-v4-norse-longship-prow\` 4×5 directly in the harbour water beside your piers & cranes — not just tiny boats!)`,
     `- Rural, Riverside Mill, Farm & Forest Hamlet Kits (buildings + props): ${fmt(["bd-house-mill1", "bd-bld-ref-plankfarm-a", "bd-out-cabin", "bd-out-cabin-small", "bd-v4-waterwheel-mill", "bd-pick-riverside-mill-waterwheel", "bd-pick-riverside-mill-sluice-gate", "bd-c-wheat-patch", "bd-pick-riverside-mill-haystack", "bd-pick-riverside-mill-wheat-stooks-a", "bd-pick-riverside-mill-wheat-stooks-b", "bd-pick-riverside-mill-scarecrow", "bd-pick-riverside-mill-flour-cart", "bd-pick-riverside-mill-laundry-line", "bd-pick-riverside-mill-millstones", "bd-obj-well-pump", "bd-obj-well-sweep", "bd-obj-paddock-rail", "bd-obj-paddock-gate", "bd-obj-picket-fence", "bd-out-woodpile", "bd-v4-campfire-kettle"])}`,
     `- Market Stalls, Carts & Trade Goods: ${fmt(["bd-prop-stall_cheese_meat", "bd-prop-stall_jug_bottle", "bd-prop-stall_herb_flower", "bd-prop-stall_veg", "bd-obj-bread-stall", "bd-obj-spice-stall", "bd-prop-flower_cart", "bd-prop-veg_cart", "bd-obj-loaded-wagon", "bd-prop-table_mugs", "bd-prop-parasol_table", "bd-prop-goods_pile", "bd-obj-barrel-pyramid"])}`,
@@ -1139,8 +2227,7 @@ function beodeulCanvasCatalog(ts: TilesetDef): string {
     "",
     "## 6. Layout Rules (Cohesive Medieval Art Style, Flush Terraced Rows & Clean 3/4 Depth Stacking!)",
     "- **100% Unified Medieval Style**: Use ONLY the hand-pixelled medieval kits listed above (`bd-bgen-*`, `bd-house-mk-*`, `bd-house-rv-*`, `bd-bld-ref-*`, `bd-manor-*`, `beodeulHouseSets` `bd-house-h*`, `bd-v5/v6-bld-*`). Do NOT fetch off-style decorative sprites or retired block kits!",
-    "- **Tight Flush Row-Blocks & Staggered 3/4 Depth Stacking (16–24 buildings!)**: DO NOT scatter isolated houses 4–6 tiles apart like chess pieces! Pack townhouses **FLUSH side-by-side (`x2 = x1 + w1`, 0-tile gap)** along both sides of avenues to build continuous medieval streetscapes, and use **staggered 3/4 depth rows**: the engine automatically Y-sorts buildings back-to-front by baseline (`y + h`) and composites front-building upper roofs (1–2 rows) onto Layer 4 over rear-building backs/yards cleanly! Keep solid walls & every rear building's door front `(x + dx, y + h)` unobstructed on a street or alley.",
-    "- **Dense lively plazas**: keep focal squares `12×8–16×10` and group 8–12 stalls tightly around a central fountain/well + carts, crates, benches, and double lamps so the market bustles!",
+    "- **Tight Flush Row-Blocks & Staggered 3/4 Depth Stacking**: Pack townhouses FLUSH side-by-side (`buildingRows[]` with `gap: 0` or `x2 = x1 + w1`) along both sides of avenues, and use staggered 3/4 depth rows — the 4-layer engine automatically Y-sorts buildings back-to-front by baseline (`y + h`) and composites front-building upper roofs onto Layer 4 cleanly!",
     "- **No post-build floor patchwork**: once `make_place` succeeds with 0 errors, DO NOT run `fill_region`, `move_region`, `tile_erase`, or `repair_terrain` to repaint floors — ground cover, stone quays, water depth, remastered house skins, and shadows/foundations are already finished automatically!",
     `- JSON syntax snippet: ${sampleJson}`,
   ].join("\n");
@@ -1168,8 +2255,8 @@ function joseonCanvasCatalog(ts: TilesetDef): string {
     "- Rural/Village: `조선 풀` (bright grass) · `조선 흙길 (4변형)` (dirt road) · `조선 마당 (4변형)` (courtyard dirt, blends w/ road) · `조선 모 논` (green rice paddy) · `조선 빈 논` (fallow paddy) · `조선 밭이랑` (tilled crops)",
     "- Capital/Palace: `국내성 석판 길` (stone avenue autotile) · `조선 판석` (stone paving) · `궁궐 마당` (palace court) · `국내성 해자·못 (푸른 물)` (blue fortress moat water)",
     "- Water: `조선 강·연못` (natural river/pond water, blocked unless bridged)",
-    "- Mountain/Forest/Wilds: `사냥터 숲 바닥(낙엽)` (deep forest leaf floor — great for mountain/hermit villages!) · `사냥터 키 큰 풀·억새` (tall reeds/grass) · `사냥터 짐승길` (forest trail) · `사냥터 바위산 윗면` (rocky mountain mesa/cliff) · `사냥터 늪` (marsh/bog)",
-    "- Expanded Baram Biomes (47-blob remastered): `숲속 화강암 돌길 (47-Blob)` (stone road on forest, zero green halo) · `숲속 계곡 강물 (47-Blob·애니)` (animated river on forest) · `극지방 설원 눈밭 (47-Blob)` · `극지방 빙판 (47-Blob)` · `용궁 해저 모래바닥 (47-Blob)` · `흉가·유령굴 저주받은 흙 (47-Blob)` · `해골굴·지하묘지 석판 (47-Blob)` · `화산·지옥굴 현무암 (47-Blob)`",
+    "- Mountain/Forest/Wilds: `사냥터 숲 바닥(낙엽)` (deep forest leaf floor) · `사냥터 키 큰 풀·억새` (tall reeds/grass) · `사냥터 짐승길` (forest trail) · `사냥터 바위산 윗면` (rocky mountain mesa/cliff) · `사냥터 늪` (marsh/bog)",
+    "- Expanded Baram Biomes (47-blob remastered): `숲속 화강암 돌길 (47-Blob)` · `숲속 계곡 강물 (47-Blob·애니)` · `극지방 설원 눈밭 (47-Blob)` · `극지방 빙판 (47-Blob)` · `용궁 해저 모래바닥 (47-Blob)` · `흉가·유령굴 저주받은 흙 (47-Blob)` · `해골굴·지하묘지 석판 (47-Blob)` · `화산·지옥굴 현무암 (47-Blob)`",
     "",
     "## 2. Buildings & Landmarks — kitId(WxH door(dx,dy)); door front = (x+dx, y+H) must touch road/yard",
     `- 4 Sinsu Shrines & Class Guilds (OGv2): ${fmt(["jb-ogv2-shrine-cheongryong", "jb-ogv2-shrine-baekho", "jb-ogv2-shrine-jujak", "jb-ogv2-shrine-hyeonmu", "jb-ogv2-guild-martial", "jb-ogv2-guild-arcane"])}`,
@@ -1177,7 +2264,7 @@ function joseonCanvasCatalog(ts: TilesetDef): string {
     `- Baram Biomes & Hunting Dungeon Landmarks (OGv2): ${fmt(["jb-ogv2-biome-seonang-tree", "jb-ogv2-biome-haunted-house", "jb-ogv2-biome-bone-altar", "jb-ogv2-biome-ice-igloo", "jb-ogv2-biome-dragon-gate", "jb-ogv2-biome-dungeon-stairs"])}`,
     `- Commoner Thatch & Guilds: ${fmt(["jb-thatch_jumak", "jb-thatch_smithy", "jb-thatch_bangatgan", "jb-thatch_house_6", "jb-thatch_house_5", "jb-thatch_house_4", "jb-thatch_house_3", "jb-thatch_hut_2", "jb-thatch_porch_5", "jb-thatch_gotgan", "jb-thatch_maguan", "jb-wondumak"])}`,
     `- Noble Giwa & Offices: ${fmt(["jb-giwa_house_6", "jb-giwa_house_5", "jb-giwa_house_4", "jb-giwa_house_3", "jb-giwa_seodang", "jb-giwa_seowon", "jb-giwa_haengnang_7", "jb-giwa_numa", "jb-giwa_sadang", "jb-gwanah_7", "jb-gwanah_5", "jb-pavilion_5", "jb-pavilion_5g", "jb-nugak"])}`,
-    `- L/U/Courtyard Hanok & Multi-Story Inns/Shops (great for varied silhouettes!): ${fmt(["jb-gn_l_giwa_6", "jb-gn_l_brown_5g", "jb-gn_l_teal_7", "jb-gn_l_thatch_5", "jb-gn_u_giwa_7", "jb-gn_u_brown_8g", "jb-gn_u_thatch_6", "jb-gn_g2_nugak_5", "jb-gn_g2_inn_6", "jb-gn_g3_nugak_4t", "jb-gn_g3_inn_7", "jb-gn_shop_smithy", "jb-gn_shop_butcher", "jb-gn_shop_cloth", "jb-gn_shop_armory"])}`,
+    `- L/U/Courtyard Hanok & Multi-Story Inns/Shops: ${fmt(["jb-gn_l_giwa_6", "jb-gn_l_brown_5g", "jb-gn_l_teal_7", "jb-gn_l_thatch_5", "jb-gn_u_giwa_7", "jb-gn_u_brown_8g", "jb-gn_u_thatch_6", "jb-gn_g2_nugak_5", "jb-gn_g2_inn_6", "jb-gn_g3_nugak_4t", "jb-gn_g3_inn_7", "jb-gn_shop_smithy", "jb-gn_shop_butcher", "jb-gn_shop_cloth", "jb-gn_shop_armory"])}`,
     `- Fortress, Palace & Towers: ${fmt(["jb-gate_solseul", "jb-gate_4", "jb-gate_pyeong", "jb-fort_gate", "jb-gungnae_gate_great_8", "jb-gungnae_gate_small_6", "jb-palace_gate_4", "jb-palace_hall_5", "jb-palace_jeongak_a", "jb-tower_sulsa_5", "jb-gungnae_tower_corner_4", "jb-hongsalmun", "jb-deungrong_mun"])}`,
     "",
     "## 3. Bridges, Waterside, Market, Mountain & Rural Props",
@@ -1186,14 +2273,15 @@ function joseonCanvasCatalog(ts: TilesetDef): string {
     `- Farms, Water & Rituals: ${fmt(["jb-waterwheel", "jb-yeonja_mill", "jb-dilbang", "jb-millstone", "jb-laundry", "jb-dock", "jb-boat", "jb-stepping_stones", "jb-bank_stairs", "jb-haystack", "jb-scarecrow", "jb-seonangdang", "jb-geumjul_altar", "jb-jangseung_m", "jb-jangseung_f", "jb-sotdae", "jb-stone_pagoda", "jb-stele"])}`,
     `- Mountain/Wilds/Camps: ${fmt(["jb-fld_cave_a", "jb-fld_cave_b", "jb-fld_boulder_mass", "jb-fld_rock_l_a", "jb-fld_rock_m_a", "jb-fld_rock_s_a", "jb-fld_tent_a", "jb-fld_tent_b", "jb-fld_campfire", "jb-fld_rack", "jb-fld_signpost", "jb-fld_ruin_pagoda", "jb-fld_grave_a", "jb-fld_tombstone", "jb-fld_dead_a", "jb-fld_log_a", "jb-fld_stump_a", "jb-fld_flowers_a"])}`,
     `- Trees & Foliage: ${fmt(["jb-zelkova_a", "jb-zelkova_b", "jb-zelkova_c", "jb-pine_a", "jb-pine_b", "jb-pine_c", "jb-palace_pine_a", "jb-persimmon_a", "jb-persimmon_b", "jb-willow", "jb-bamboo_grove", "jb-bamboo", "jb-bush_l_a", "jb-bush_a", "jb-bush_b", "jb-bush_s_a", "jb-small_z_a", "jb-small_p", "jb-reeds", "jb-rocks"])}`,
-    `- Walls & Fences (or use wallRings): ${fmt(["jb-wall_h", "jb-wall_v", "jb-palace_wall_h", "jb-palace_wall_v", "jb-fort_wall_h", "jb-fence_h", "jb-toldam", "jb-dolmadam", "jb-sarip"])}`,
+    `- Walls & Fences (or use wallRings / lines): ${fmt(["jb-wall_h", "jb-wall_v", "jb-palace_wall_h", "jb-palace_wall_v", "jb-fort_wall_h", "jb-fence_h", "jb-toldam", "jb-dolmadam", "jb-sarip"])}`,
     "",
     "## 4. Layout Rules (validated automatically)",
-    "- Use `paths` (curved roads/rivers) and `ellipses` (ponds/forest clearings/hills) alongside `rects` so the village feels organic, not boxy.",
+    "- Use `paths` (curved roads/rivers) and `ellipses` (ponds/forest clearings/hills) alongside `rects`, `lines[]`, `vignettes[]`, and `scatter[]` so the village feels organic, not boxy.",
     "- Never overlap buildings with each other or with water. Every building's door front `(x+dx, y+H)` must be reachable on foot from a map-edge road.",
     `- JSON shape: ${VILLAGE_CANVAS_FORMAT}`,
   ].join("\n");
 }
+
 
 function autoWallKitsFor(ts: TilesetDef): { h?: StructureKitDef; v?: StructureKitDef; upperAg?: AutotileGroup } {
   const kits = (ts.structureKits ?? []).filter((k) => !isIndoorKit(k));
@@ -1212,10 +2300,26 @@ interface StoneWallBand {
   readonly southTowerXs: readonly number[];
 }
 
+interface PlacedBuildingEntry {
+  readonly kitId: string;
+  readonly kit: StructureKitDef;
+  readonly x: number;
+  readonly y: number;
+  readonly label?: string;
+  readonly background?: boolean;
+  readonly stoodOnWater?: boolean;
+}
+
+interface PendingPlacement {
+  readonly kitId: string;
+  readonly rect: { readonly x: number; readonly y: number; readonly w: number; readonly h: number };
+  readonly before: ReturnType<typeof captureStructureTiles>;
+  readonly label?: string;
+}
+
 function hitsStoneWallBand(band: StoneWallBand, x: number, y: number, w: number, h: number): boolean {
   const bx1 = x + w - 1;
   const by1 = y + h - 1;
-  // 북쪽 성벽 띠 (y0-2..y0+5), 남쪽 성벽·문루 띠 (y1-1..y1+6), 남쪽 망루 솟은 윗면(y1-2, tx..tx+2), 서·동 성벽 띠 (x0..x0+1, x1-1..x1)
   const overlapsRect = (ax0: number, ay0: number, ax1: number, ay1: number) =>
     x <= ax1 && bx1 >= ax0 && y <= ay1 && by1 >= ay0;
   if (
@@ -1234,10 +2338,12 @@ function stampWallRing(
   draft: Project,
   map: GameMap,
   ts: TilesetDef,
+  composer: CanvasLayerComposer,
   kits: Map<string, StructureKitDef>,
   wr: CanvasWallRing,
   errors: string[],
-  placedBuildings: { kitId: string; kit: StructureKitDef; x: number; y: number; label?: string }[],
+  placedBuildings: PlacedBuildingEntry[],
+  pendingPlacements: PendingPlacement[],
   stoneWallBands: StoneWallBand[],
 ): number {
   const tilesetId = ts.id;
@@ -1263,13 +2369,12 @@ function stampWallRing(
       x >= 0 && y >= 0 && x < W && y < H && isRoadOrYardTile(ts, map.lowerTiles[y * W + x] ?? -1);
 
     const gates: WallGate[] = [];
-    // 남쪽 대문: 성벽 안팎을 지나는 주 도로 축을 우선 찾아 2칸 아치 통로(g.x..g.x+1)가 큰길과 정확히 일치하게 맞춘다.
     const southRoadRunNear = (targetX?: number): number => {
       let bestStart = -1, bestDist = 999, bestLen = 0;
       let runStart = -1, runLen = 0;
       const flush = () => {
         if (runStart < 0) return;
-        const leftX = Math.max(x0 + 4, Math.min(x1 - 5, runLen >= 2 ? runStart : runStart));
+        const leftX = Math.max(x0 + 4, Math.min(x1 - 5, runStart));
         const dist = targetX !== undefined ? Math.abs(leftX - targetX) : 0;
         const better = targetX !== undefined
           ? (dist <= 4 && (dist < bestDist || (dist === bestDist && runLen > bestLen)))
@@ -1353,7 +2458,6 @@ function stampWallRing(
       }
     }
 
-    // 망루: 4모서리 망루 + 넓은 성벽(폭 30 이상)에는 중간 망루 2개씩(성문·모서리와 겹치지 않게)
     const towers: WallTower[] = [
       { side: "N", x: x0, corner: true },
       { side: "N", x: x1 - 2, corner: true },
@@ -1374,7 +2478,6 @@ function stampWallRing(
       }
     }
 
-    // 북쪽 성벽 흉벽 계단 1개(망루·북문과 겹치지 않는 첫 자리)
     const stairs: number[] = [];
     const nGates = gates.filter((g) => g.side === "N");
     const nTowers = towers.filter((t) => t.side === "N");
@@ -1412,7 +2515,7 @@ function stampWallRing(
         cells.push({ x: rx, y: wy }, { x: rx + rw - 1, y: wy });
       }
       const inBounds = cells.filter((c) => c.x >= 0 && c.y >= 0 && c.x < map.width && c.y < map.height);
-      const res = paintCellsWithMaterial(draft, map, ts, matName, inBounds);
+      const res = paintCellsWithMaterial(draft, map, ts, kits, matName, inBounds);
       if (!res.ok) errors.push(`wallRing material "${matName}": ${res.error ?? "failed"}`);
       else count += inBounds.length;
     } else {
@@ -1426,24 +2529,28 @@ function stampWallRing(
       const stepV = Math.max(1, kitV?.height ?? 1);
       const topH = Math.max(1, kitH?.height ?? 1);
       if (kitH) {
-        for (let wx = rx; wx < rx + rw; wx += stepH) { stampKitDirect(map, kitH, wx, ry); count++; }
+        for (let wx = rx; wx < rx + rw; wx += stepH) { composer.stamp(kitH, wx, ry); count++; }
         for (let wx = rx; wx < rx + rw; wx += stepH) {
           if (wx + stepH - 1 >= gateX0 && wx <= gateX1) continue;
-          stampKitDirect(map, kitH, wx, ry + rh - topH); count++;
+          composer.stamp(kitH, wx, ry + rh - topH); count++;
         }
       }
       if (kitV) {
         for (let wy = ry + topH; wy < ry + rh - topH; wy += stepV) {
-          stampKitDirect(map, kitV, rx, wy);
-          stampKitDirect(map, kitV, rx + rw - Math.max(1, kitV.width), wy);
+          composer.stamp(kitV, rx, wy);
+          composer.stamp(kitV, rx + rw - Math.max(1, kitV.width), wy);
           count += 2;
         }
       }
     }
     if (gate && gateKit && gateKitId) {
       const gy = ry + rh - gateKit.height;
-      stampKitDirect(map, gateKit, gate.x, gy);
-      placedBuildings.push({ kitId: gateKitId, kit: gateKit, x: gate.x, y: gy, label: gateKit.name });
+      const rect = { x: gate.x, y: gy, w: gateKit.width, h: gateKit.height };
+      const before = structureRectFitsMap(rect, map) ? captureStructureTiles(map, rect) : undefined;
+      const stoodOnWater = before ? before.lower.some((t) => isWaterTile(ts, t)) : false;
+      composer.stamp(gateKit, gate.x, gy, { isBuilding: true });
+      if (before) pendingPlacements.push({ kitId: gateKitId, rect, before, label: gateKit.name });
+      placedBuildings.push({ kitId: gateKitId, kit: gateKit, x: gate.x, y: gy, label: gateKit.name, stoodOnWater });
       count += 1;
     }
     return count;
@@ -1457,7 +2564,7 @@ function stampWallRing(
   const cSW = kits.has(`${prefix}_corner_sw`) ? `${prefix}_corner_sw` : kits.has(`${prefix}_sw`) ? `${prefix}_sw` : "jb-wall_corner_sw";
   const cSE = kits.has(`${prefix}_corner_se`) ? `${prefix}_corner_se` : kits.has(`${prefix}_se`) ? `${prefix}_se` : "jb-wall_corner_se";
   const wallH = style === "fort" && kits.has("jb-fort_wall_h") ? "jb-fort_wall_h" : kits.has(`${prefix}_h`) ? `${prefix}_h` : "jb-wall_h";
-  const wallV = kits.has(`${prefix}_v`) ? `${prefix}_v` : "jb-wall_v";
+  const wallV = style === "fort" && kits.has("jb-fort_wall_v") ? "jb-fort_wall_v" : kits.has(`${prefix}_v`) ? `${prefix}_v` : "jb-wall_v";
   const topH = kits.get(wallH)?.height ?? 2;
 
   const gateKitId = gate ? normKitId(tilesetId, gate.kitId ?? (style === "palace" ? "jb-palace_gate_4" : style === "fort" ? "jb-fort_gate" : "jb-gate_solseul")) : undefined;
@@ -1469,7 +2576,7 @@ function stampWallRing(
   const stamp = (kitId: string, x: number, y: number) => {
     const kit = kits.get(kitId);
     if (!kit) return;
-    stampKitDirect(map, kit, x, y);
+    composer.stamp(kit, x, y);
     count += 1;
   };
 
@@ -1501,11 +2608,439 @@ function stampWallRing(
 
   if (gate && gateKit && gateKitId) {
     const gy = ry + rh - gateKit.height;
-    stampKitDirect(map, gateKit, gate.x, gy);
-    placedBuildings.push({ kitId: gateKitId, kit: gateKit, x: gate.x, y: gy, label: gateKit.name });
+    const rect = { x: gate.x, y: gy, w: gateKit.width, h: gateKit.height };
+    const before = structureRectFitsMap(rect, map) ? captureStructureTiles(map, rect) : undefined;
+    const stoodOnWater = before ? before.lower.some((t) => isWaterTile(ts, t)) : false;
+    composer.stamp(gateKit, gate.x, gy, { isBuilding: true });
+    if (before) pendingPlacements.push({ kitId: gateKitId, rect, before, label: gateKit.name });
+    placedBuildings.push({ kitId: gateKitId, kit: gateKit, x: gate.x, y: gy, label: gateKit.name, stoodOnWater });
     count += 1;
   }
   return count;
+}
+
+function stampLine(
+  map: GameMap,
+  ts: TilesetDef,
+  composer: CanvasLayerComposer,
+  tilesetId: string,
+  kits: Map<string, StructureKitDef>,
+  line: CanvasLine,
+  defaultAvoidOverlap: boolean,
+  stoneWallBands: readonly StoneWallBand[],
+  warnings: string[],
+): { stamped: number; skipped: number } {
+  const kid = normKitId(tilesetId, line.kitId);
+  const kit = kits.get(kid);
+  if (!kit) {
+    warnings.push(`unknown line kitId "${line.kitId}" skipped`);
+    return { stamped: 0, skipped: 0 };
+  }
+  const dxTotal = line.to.x - line.from.x;
+  const dyTotal = line.to.y - line.from.y;
+  const dist = Math.hypot(dxTotal, dyTotal);
+  const horizontal = Math.abs(dxTotal) >= Math.abs(dyTotal);
+  const gap = Math.max(0, Math.floor(line.gap ?? 0));
+  const step = Math.max(1, Math.floor(line.step ?? ((horizontal ? kit.width : kit.height) + gap)));
+  const count = dist === 0 ? 1 : Math.floor(dist / step) + 1;
+  const avoidOverlap = line.avoidOverlap ?? defaultAvoidOverlap;
+  const isLowerOnly = kit.rows.every((r) => !r.upperTiles || r.upperTiles.every((u) => u < 0));
+
+  let stamped = 0;
+  let skipped = 0;
+  const paintedLowerPts: { x: number; y: number }[] = [];
+  for (let i = 0; i < count; i++) {
+    const t = count === 1 ? 0 : (i * step) / dist;
+    const gx = Math.round(line.from.x + dxTotal * Math.min(1, t));
+    const gy = Math.round(line.from.y + dyTotal * Math.min(1, t));
+    if (gx < 0 || gy < 0 || gx + kit.width > map.width || gy + kit.height > map.height) {
+      skipped++;
+      continue;
+    }
+    if (stoneWallBands.some((wb) => hitsStoneWallBand(wb, gx, gy, kit.width, kit.height))) {
+      skipped++;
+      continue;
+    }
+    if (avoidOverlap && !isLowerOnly && !composer.canStamp(kit, gx, gy, { allowOverlap: true })) {
+      skipped++;
+      continue;
+    }
+    composer.stamp(kit, gx, gy);
+    stamped++;
+    if (isLowerOnly) {
+      for (let ry = 0; ry < kit.height; ry++) {
+        for (let rx = 0; rx < kit.width; rx++) paintedLowerPts.push({ x: gx + rx, y: gy + ry });
+      }
+    }
+  }
+  if (paintedLowerPts.length) {
+    for (const ag of ts.autotileGroups ?? []) {
+      if ((ag.layer ?? "lower") === "lower") shapeAutotileGroupAround(map, ag, paintedLowerPts);
+    }
+  }
+  return { stamped, skipped };
+}
+
+function stampVignette(
+  draft: Project,
+  map: GameMap,
+  ts: TilesetDef,
+  composer: CanvasLayerComposer,
+  tilesetId: string,
+  kits: Map<string, StructureKitDef>,
+  vig: CanvasVignette,
+  placedBuildings: PlacedBuildingEntry[],
+  pendingPlacements: PendingPlacement[],
+  buildingBodyCells: Set<number>,
+  stoneWallBands: readonly StoneWallBand[],
+  errors: string[],
+  warnings: string[],
+): { stamped: number; skipped: number } {
+  const W = map.width;
+  const H = map.height;
+  let stamped = 0;
+  let skipped = 0;
+
+  if (vig.apron?.material?.trim()) {
+    const ax = vig.x + (vig.apron.dx ?? 0);
+    const ay = vig.y + (vig.apron.dy ?? 0);
+    const organic = vig.apron.organic !== false;
+    paintSurface(draft, map, ts, kits, {
+      material: vig.apron.material.trim(),
+      organic,
+      ...(organic ? { feather: 1 } : {}),
+      ellipses: [{ x: ax, y: ay, w: vig.apron.w, h: vig.apron.h }],
+    }, warnings);
+  }
+
+  const recordBuilding = (kid: string, kit: StructureKitDef, gx: number, gy: number, label?: string) => {
+    const rect = { x: gx, y: gy, w: kit.width, h: kit.height };
+    const before = structureRectFitsMap(rect, map) ? captureStructureTiles(map, rect) : undefined;
+    const stoodOnWater = before ? before.lower.some((t) => isWaterTile(ts, t)) : false;
+    composer.stamp(kit, gx, gy, { isBuilding: true });
+    if (before) pendingPlacements.push({ kitId: kid, rect, before, label: label?.trim() || kit.name });
+    for (let dy = 0; dy < kit.height; dy++) {
+      for (let dx = 0; dx < kit.width; dx++) {
+        if (kitHasCell(kit, dx, dy)) buildingBodyCells.add((gy + dy) * W + (gx + dx));
+      }
+    }
+    placedBuildings.push({ kitId: kid, kit, x: gx, y: gy, label, stoodOnWater });
+  };
+
+  if (vig.building?.kitId) {
+    const kid = normKitId(tilesetId, vig.building.kitId);
+    const kit = kits.get(kid);
+    if (!kit) {
+      errors.push(`vignette unknown building kitId "${vig.building.kitId}"`);
+    } else if (vig.x < 0 || vig.y < 0 || vig.x + kit.width > W || vig.y + kit.height > H) {
+      errors.push(`vignette building ${kid}@(${vig.x},${vig.y}) out of bounds ${W}x${H}`);
+    } else if (stoneWallBands.some((wb) => hitsStoneWallBand(wb, vig.x, vig.y, kit.width, kit.height))) {
+      errors.push(`vignette building ${kid}@(${vig.x},${vig.y}) overlaps stone wall ring`);
+    } else {
+      recordBuilding(kid, kit, vig.x, vig.y, vig.building.label ?? vig.label);
+    }
+  }
+
+  const resolvedParts: { part: CanvasVignettePart; kid: string; kit: StructureKitDef; gx: number; gy: number }[] = [];
+  for (const part of vig.parts ?? []) {
+    const kid = normKitId(tilesetId, part.kitId);
+    const kit = kits.get(kid);
+    if (!kit) {
+      warnings.push(`vignette unknown part kitId "${part.kitId}" skipped`);
+      continue;
+    }
+    const gx = vig.x + part.dx;
+    const gy = vig.y + part.dy;
+    if (gx < 0 || gy < 0 || gx + kit.width > W || gy + kit.height > H) {
+      skipped++;
+      continue;
+    }
+    if (stoneWallBands.some((wb) => hitsStoneWallBand(wb, gx, gy, kit.width, kit.height))) {
+      skipped++;
+      continue;
+    }
+    resolvedParts.push({ part, kid, kit, gx, gy });
+  }
+  resolvedParts.sort((a, b) => (a.gy + a.kit.height) - (b.gy + b.kit.height) || a.gx - b.gx);
+
+  const avoid = vig.avoidOverlap !== false;
+  for (const item of resolvedParts) {
+    if (item.part.isBuilding) {
+      recordBuilding(item.kid, item.kit, item.gx, item.gy, item.part.label ?? vig.label);
+      continue;
+    }
+    if (avoid && !composer.canStamp(item.kit, item.gx, item.gy, { allowOverlap: true, wallMount: item.part.wallMount })) {
+      skipped++;
+      continue;
+    }
+    composer.stamp(item.kit, item.gx, item.gy, { wallMount: item.part.wallMount });
+    stamped++;
+  }
+  return { stamped, skipped };
+}
+
+function stampScatter(
+  map: GameMap,
+  ts: TilesetDef,
+  composer: CanvasLayerComposer,
+  tilesetId: string,
+  kits: Map<string, StructureKitDef>,
+  sc: CanvasScatter,
+  protectedCells: ReadonlySet<number>,
+  stoneWallBands: readonly StoneWallBand[],
+  baseTileIds: ReadonlySet<number>,
+  warnings: string[],
+): { stamped: number; skipped: number } {
+  const W = map.width;
+  const H = map.height;
+  const resolvedKits = (sc.kitIds ?? [])
+    .map((raw) => kits.get(normKitId(tilesetId, raw)))
+    .filter((k): k is StructureKitDef => Boolean(k));
+  if (!resolvedKits.length) {
+    warnings.push(`scatter has no valid kitIds (${(sc.kitIds ?? []).join(", ")})`);
+    return { stamped: 0, skipped: 0 };
+  }
+
+  const region = sc.region ?? "border";
+  const borderDepth = Math.max(1, Math.min(12, Math.floor(sc.borderDepth ?? 4)));
+  const sides = new Set(sc.sides?.length ? sc.sides : ["N", "S", "E", "W"]);
+  const density = Math.max(0.03, Math.min(0.85, Number(sc.density ?? 0.32)));
+  const clump = Math.max(0, Math.min(1, Number(sc.clump ?? 0.65)));
+  const overlap = sc.overlap !== false;
+  const grassOnly = sc.grassOnly !== false;
+  const seed = Math.floor(Number(sc.seed ?? 1));
+  const avgW = resolvedKits.reduce((s, k) => s + k.width, 0) / resolvedKits.length;
+  const avgH = resolvedKits.reduce((s, k) => s + k.height, 0) / resolvedKits.length;
+  const defaultSpacing = overlap
+    ? (avgH >= 3 ? Math.max(1.6, avgW * 0.6) : Math.max(1.25, avgW * 0.78))
+    : Math.max(2, Math.round(Math.max(avgW, avgH)) - 1);
+  const explicitSpacing = sc.minSpacing != null ? Math.max(1, Number(sc.minSpacing)) : undefined;
+
+  const inTarget = (x: number, y: number): boolean => {
+    if (region === "all") return true;
+    if (region === "rects") {
+      return (sc.rects ?? []).some((r) => x >= r.x && y >= r.y && x < r.x + r.w && y < r.y + r.h);
+    }
+    const tongue = (smoothNoise2D(x, y, 8.0, seed + 13) - 0.45) * Math.max(3.5, borderDepth * 1.15);
+    const fine = (smoothNoise2D(x, y, 3.8, seed + 29) - 0.5) * 2.0;
+    const d = Math.max(1, Math.round(borderDepth + tongue + fine));
+    if (sides.has("N") && y < d) return true;
+    if (sides.has("S") && y >= H - d) return true;
+    if (sides.has("W") && x < d) return true;
+    if (sides.has("E") && x >= W - d) return true;
+    return false;
+  };
+
+  const candidates: { x: number; y: number; kit: StructureKitDef; score: number }[] = [];
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const patchField = smoothNoise2D(x, y, 7.5, seed + 41);
+      const jitter = (((cellHash(x + seed * 17, y + seed * 53) & 0xff) / 255) - 0.5) * 0.28;
+      const specIdx = Math.max(0, Math.min(resolvedKits.length - 1, Math.floor((patchField + jitter) * resolvedKits.length)));
+      const kit = resolvedKits[specIdx]!;
+      if (x + kit.width > W || y + kit.height > H) continue;
+      if (stoneWallBands.some((wb) => hitsStoneWallBand(wb, x, y, kit.width, kit.height))) continue;
+      const anchorX = x + Math.floor(kit.width / 2);
+      const anchorY = y + kit.height - 1;
+      if (!inTarget(anchorX, anchorY) && !inTarget(x, y)) continue;
+      const hVal = (cellHash(x + seed * 31, y + seed * 71) & 0xffff) / 0xffff;
+      const clumpNoise = smoothNoise2D(anchorX, anchorY, 4.5, seed + 5);
+      const threshold = density * (1 - clump * 0.55 + clump * 1.55 * clumpNoise);
+      if (hVal > threshold) continue;
+      candidates.push({ x, y, kit, score: clumpNoise * 0.45 + hVal * 0.55 });
+    }
+  }
+  candidates.sort((a, b) => b.score - a.score);
+
+  const chosen: { x: number; y: number; kit: StructureKitDef; tx: number; ty: number }[] = [];
+  let skipped = 0;
+  for (const cand of candidates) {
+    const tx = cand.x + (cand.kit.width - 1) / 2;
+    const ty = cand.y + cand.kit.height - 1;
+    const tooClose = chosen.some((p) => {
+      const pairAuto = overlap
+        ? Math.max(1.25, (cand.kit.width + p.kit.width) * 0.33)
+        : defaultSpacing;
+      let minDist = explicitSpacing != null ? (overlap ? Math.min(explicitSpacing, pairAuto) : explicitSpacing) : pairAuto;
+      const sameAxis = Math.abs(p.tx - tx) < 0.5 || Math.abs(p.ty - ty) < 0.5;
+      if (overlap && sameAxis && p.kit.id === cand.kit.id) minDist *= 1.55;
+      else if (overlap && sameAxis) minDist *= 1.25;
+      return Math.hypot(p.tx - tx, p.ty - ty) < minDist;
+    });
+    if (tooClose) continue;
+
+    const foot = kitFootCells(ts, cand.kit, cand.x, cand.y, W, H, false);
+    if (!foot.length) { skipped++; continue; }
+    let ok = true;
+    for (const f of foot) {
+      const lo = map.lowerTiles[f.idx] ?? -1;
+      if (protectedCells.has(f.idx) || isWaterTile(ts, lo)) { ok = false; break; }
+      if (grassOnly && (isRoadOrYardTile(ts, lo) || !isBaseGrassTile(ts, lo, baseTileIds.size ? baseTileIds : undefined))) { ok = false; break; }
+    }
+    if (ok) {
+      for (let dy = 0; dy < cand.kit.height && ok; dy++) {
+        const upperRow = cand.kit.rows[dy]?.upperTiles;
+        for (let dx = 0; dx < cand.kit.width && ok; dx++) {
+          const idx = (cand.y + dy) * W + (cand.x + dx);
+          if (protectedCells.has(idx)) { ok = false; break; }
+          const up = upperRow?.[dx] ?? -1;
+          if (up >= 0 && isBlockedTileInTileset(ts, up)) {
+            const lo = map.lowerTiles[idx] ?? -1;
+            if (isWaterTile(ts, lo) || (grassOnly && isRoadOrYardTile(ts, lo))) { ok = false; break; }
+          }
+        }
+      }
+    }
+    if (!ok || !composer.canStamp(cand.kit, cand.x, cand.y, { allowOverlap: overlap })) {
+      skipped++;
+      continue;
+    }
+    chosen.push({ ...cand, tx, ty });
+  }
+
+  chosen.sort((a, b) => (a.y + a.kit.height) - (b.y + b.kit.height) || a.x - b.x);
+  let stamped = 0;
+  for (const item of chosen) {
+    if (!composer.canStamp(item.kit, item.x, item.y, { allowOverlap: overlap })) {
+      skipped++;
+      continue;
+    }
+    composer.stamp(item.kit, item.x, item.y);
+    stamped++;
+  }
+  return { stamped, skipped };
+}
+
+/**
+ * 도시·번화가 벽-맞댐 밀집 상가/스카이라인 열(`buildingRows[]`)을 baselineY 기준으로 조립한다.
+ */
+function stampBuildingRows(
+  draft: Project,
+  map: GameMap,
+  ts: TilesetDef,
+  composer: CanvasLayerComposer,
+  tilesetId: string,
+  kits: Map<string, StructureKitDef>,
+  rows: readonly CanvasBuildingRow[],
+  placedBuildings: PlacedBuildingEntry[],
+  pendingPlacements: PendingPlacement[],
+  buildingBodyCells: Set<number>,
+  stoneWallBands: readonly StoneWallBand[],
+  errors: string[],
+  warnings: string[],
+): { stamped: number; skipped: number } {
+  const W = map.width;
+  const H = map.height;
+  let stamped = 0;
+  let skipped = 0;
+
+  const orderedRows = [...rows].sort((a, b) => a.baselineY - b.baselineY || a.x - b.x);
+  const deferredProps: { kit: StructureKitDef; gx: number; gy: number; wallMount?: boolean }[] = [];
+
+  for (const row of orderedRows) {
+    const rowGap = Math.max(0, Math.floor(row.gap ?? 0));
+    let cursorX = Math.floor(row.x);
+    const resolved: { item: CanvasBuildingRowItem; kid: string; kit: StructureKitDef; gx: number; gy: number; bottomY: number }[] = [];
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let maxBottomY = row.baselineY;
+
+    for (let idx = 0; idx < (row.items ?? []).length; idx++) {
+      const item = row.items[idx]!;
+      const kid = normKitId(tilesetId, item.kitId);
+      const kit = kits.get(kid);
+      if (!kit) {
+        errors.push(`buildingRow unknown kitId "${item.kitId}"`);
+        continue;
+      }
+      if (idx > 0) cursorX += Math.max(0, Math.floor(item.gap ?? rowGap));
+      const gx = cursorX;
+      const bottomY = Math.floor(row.baselineY + (item.dy ?? 0));
+      const gy = bottomY - kit.height;
+      cursorX += kit.width;
+      if (gx < 0 || gy < 0 || gx + kit.width > W || bottomY > H) {
+        errors.push(`buildingRow ${kid}@(${gx},${gy}) ${kit.width}x${kit.height} out of bounds ${W}x${H}`);
+        continue;
+      }
+      if (stoneWallBands.some((wb) => hitsStoneWallBand(wb, gx, gy, kit.width, kit.height))) {
+        errors.push(`buildingRow ${kid}@(${gx},${gy}) ${kit.width}x${kit.height} overlaps stone wall ring`);
+        continue;
+      }
+      minX = Math.min(minX, gx);
+      maxX = Math.max(maxX, gx + kit.width);
+      maxBottomY = Math.max(maxBottomY, bottomY);
+      resolved.push({ item, kid, kit, gx, gy, bottomY });
+    }
+
+    if (resolved.length && row.sidewalk?.material?.trim()) {
+      const padX = Math.max(0, Math.floor(row.sidewalk.padX ?? 1));
+      const depth = Math.max(1, Math.floor(row.sidewalk.depth ?? 3));
+      const under = row.sidewalk.underBuildings !== false ? 2 : 0;
+      const sx = Math.max(0, minX - padX);
+      const sw = Math.min(W - sx, (maxX - minX) + padX * 2);
+      const sy = Math.max(0, row.baselineY - under);
+      const sh = Math.min(H - sy, (maxBottomY - row.baselineY) + under + depth);
+      if (sw > 0 && sh > 0) {
+        paintSurface(draft, map, ts, kits, {
+          material: row.sidewalk.material.trim(),
+          rects: [{ x: sx, y: sy, w: sw, h: sh }],
+        }, warnings);
+      }
+    }
+
+    resolved.sort((a, b) => a.bottomY - b.bottomY || a.gx - b.gx);
+    for (const r of resolved) {
+      const rect = { x: r.gx, y: r.gy, w: r.kit.width, h: r.kit.height };
+      const before = structureRectFitsMap(rect, map) ? captureStructureTiles(map, rect) : undefined;
+      const stoodOnWater = before ? before.lower.some((t) => isWaterTile(ts, t)) : false;
+      composer.stamp(r.kit, r.gx, r.gy, { isBuilding: true });
+      if (before) pendingPlacements.push({ kitId: r.kid, rect, before, label: r.item.label?.trim() || r.kit.name });
+      for (let dy = 0; dy < r.kit.height; dy++) {
+        for (let dx = 0; dx < r.kit.width; dx++) {
+          if (kitHasCell(r.kit, dx, dy)) buildingBodyCells.add((r.gy + dy) * W + (r.gx + dx));
+        }
+      }
+      placedBuildings.push({
+        kitId: r.kid,
+        kit: r.kit,
+        x: r.gx,
+        y: r.gy,
+        label: r.item.label,
+        background: r.item.background ?? row.background,
+        stoodOnWater,
+      });
+      for (const p of r.item.props ?? []) {
+        const pkid = normKitId(tilesetId, p.kitId);
+        const pkit = kits.get(pkid);
+        if (!pkit) {
+          warnings.push(`buildingRow unknown prop kitId "${p.kitId}" skipped`);
+          continue;
+        }
+        const px = r.gx + p.dx;
+        const py = r.gy + p.dy;
+        if (px < 0 || py < 0 || px + pkit.width > W || py + pkit.height > H) {
+          skipped++;
+          continue;
+        }
+        if (stoneWallBands.some((wb) => hitsStoneWallBand(wb, px, py, pkit.width, pkit.height))) {
+          skipped++;
+          continue;
+        }
+        deferredProps.push({ kit: pkit, gx: px, gy: py, wallMount: p.wallMount });
+      }
+    }
+  }
+
+  deferredProps.sort((a, b) => (a.gy + a.kit.height) - (b.gy + b.kit.height) || a.gx - b.gx);
+  for (const dp of deferredProps) {
+    if (!composer.canStamp(dp.kit, dp.gx, dp.gy, { allowOverlap: true, wallMount: dp.wallMount })) {
+      skipped++;
+      continue;
+    }
+    composer.stamp(dp.kit, dp.gx, dp.gy, { wallMount: dp.wallMount });
+    stamped++;
+  }
+  return { stamped, skipped };
 }
 
 function polishBeodeulCanvas(
@@ -1513,7 +3048,7 @@ function polishBeodeulCanvas(
   map: GameMap,
   ts: TilesetDef,
   kits: Map<string, StructureKitDef>,
-  placedBuildings: readonly { kitId: string; kit: StructureKitDef; x: number; y: number }[],
+  placedBuildings: readonly PlacedBuildingEntry[],
   stoneWallBands: readonly StoneWallBand[],
   bridgeCells: ReadonlySet<number>,
   lookKey?: string,
@@ -1528,9 +3063,6 @@ function polishBeodeulCanvas(
   const activeLook = activeTilesetLook(ts) ?? projectTilesetLook(draft, ts.id, lookKey, lookTaken);
 
   // 0. 건물·표면 중첩 뒤 남은 길·광장·모랫길 오토타일 경계 재정렬(audit_terrain autotile-seam 0 유지)
-  // terra/frontier/heath 겉모습에서는 원시 beodeul_road_autotile 이 지나치게 밝은 흰 판석(road-flag)이고,
-  // steppe 에서는 적벽돌 길과 청회색 석판 광장이 강하게 부딪히므로, 이 네 겉모습에서는 길과 광장을
-  // 47-blob 둥근 연석 광장 오토타일(beodeul_plaza_autotile)로 통일해 길↔광장·길↔바닥 조화를 맞춘다.
   const UNIFIED_ROAD_SURFACES = new Set(["terra", "frontier", "heath", "steppe"]);
   {
     const lowerView = autotileLayerView(map, 1);
@@ -1594,7 +3126,6 @@ function polishBeodeulCanvas(
         if (touchesPaved) {
           hardMask[c] = 1;
         } else if (touchesLand) {
-          // 풀밭과 닿는 자연 해안·연못·강가는 직선 돌둑 대신 자연 물 몸통으로 돌려 2층 풀 둑이 둥글게 감싸게 한다.
           map.lowerTiles[c] = canalBody;
         }
       }
@@ -1611,8 +3142,7 @@ function polishBeodeulCanvas(
     }
   }
 
-  // 1b. 넓게 비어 있는 석조 마당(beodeul_plaza_autotile) 한가운데에 둥근 연석 화단(풀밭 + 나무/덤불 + 꽃)을
-  // 자동 삽입해 광대한 단색 사각형 돌판을 자연스럽게 나눈다(건물·문앞·길·성벽·물과 최소 2칸 이격).
+  // 1b. 넓게 비어 있는 석조 마당(beodeul_plaza_autotile) 한가운데에 둥근 연석 화단 자동 삽입
   {
     const plazaAg = (ts.autotileGroups ?? []).find((g) => g.id === "beodeul_plaza_autotile");
     const roadAg = (ts.autotileGroups ?? []).find((g) => g.id === "beodeul_road_autotile");
@@ -1700,7 +3230,7 @@ function polishBeodeulCanvas(
     }
   }
 
-  // 2. 성곽 바깥 및 외곽 미사용 풀밭(737)에 자연 수림 테두리 프레이밍(길·문앞·광장·건물·성벽 2칸 이격)
+  // 2. 성곽 바깥 및 외곽 미사용 풀밭(737)에 자연 수림 테두리 프레이밍
   if (N >= 900) {
     const treeKits = ["bd-tree-3e8732", "bd-tree-03a8f7", "bd-tree-f4f319", "bd-mpart-bush-c", "bd-mpart-bush-e"]
       .map((id) => kits.get(id))
@@ -1755,7 +3285,6 @@ function polishBeodeulCanvas(
   }
 
   // 2b. 승인 건물(bd-house-rv-*)·중세 왕국 건물(bd-house-mk-*) 전용 그림자(2층)·기초(4층) 덧찍기
-  // (다른 건물 본체가 차지한 칸에는 그림자·기초가 침범하지 않도록 보호한다.)
   const REVIEWED_OVERLAYS = [
     { house: "bd-house-rv-", shadow: "bd-rv-shadow-", foundation: "bd-rv-foundation-" },
     { house: "bd-house-mk-", shadow: "bd-mk-shadow-", foundation: "bd-mk-foundation-" },
@@ -1795,8 +3324,7 @@ function polishBeodeulCanvas(
     }
   }
 
-  // 2c. 길·광장 ↔ 주변 타일 경계 유기적 블렌딩(연석 가로등·돌 화분·산울타리·오목 모서리 덤불·통행 가능 풀/잔돌 데칼)
-  // 사각형 덩어리처럼 보이는 직각 오토타일 경계를 문앞·좁은 통로를 막지 않는 범위에서 자연스럽게 풀어 준다.
+  // 2c. 길·광장 ↔ 주변 타일 경계 유기적 블렌딩(연석 가로등·돌 화분·오목 모서리 덤불·통행 가능 풀/잔돌 데칼)
   {
     const roadAg = (ts.autotileGroups ?? []).find((g) => g.id === "beodeul_road_autotile");
     const plazaAg = (ts.autotileGroups ?? []).find((g) => g.id === "beodeul_plaza_autotile");
@@ -1835,7 +3363,6 @@ function polishBeodeulCanvas(
       const i = y * W + x;
       return !guard[i] && !wetMask[i] && layerTileAt(map, 3, i) < 0 && layerTileAt(map, 4, i) < 0;
     };
-    // 1×1~2×2 차단 소품을 놓아도 주변 통행 칸이 끊기지 않는지 빠른 국소 확인(4이웃 중 2칸 이상 열려 있어야 함)
     const safeForSolidProp = (x: number, y: number, w: number, h: number): boolean => {
       for (let dy = 0; dy < h; dy++) {
         for (let dx = 0; dx < w; dx++) {
@@ -1855,8 +3382,6 @@ function polishBeodeulCanvas(
       return openAround >= 4;
     };
 
-    // (a) 길 ↔ 광장 경계 건축 프레임(가로등·돌 화분·화단 상자·돌 의자) — 광장 쪽 경계 칸에 일정 간격으로 세워
-    // 두 포장 타일 사이의 1px 직선 경계를 의도된 중세 거리 경계석처럼 읽히게 한다.
     const lampKit = kits.get("bd-capital-lamp") ?? kits.get("bd-prop-lamp_crook");
     const curbProps = ["bd-prop-planter_round", "bd-prop-flowerbox_long", "bd-obj-bench-stone", "bd-obj-lantern-ground"]
       .map((id) => kits.get(id))
@@ -1876,7 +3401,6 @@ function polishBeodeulCanvas(
           roadTiles.has(map.lowerTiles[i - W] ?? -1) ||
           roadTiles.has(map.lowerTiles[i + W] ?? -1);
         if (!adjRoad) continue;
-        // 광장 쪽 이웃이 2칸 이상 이어져 있어야 좁은 목을 막지 않는다.
         let plazaNbrs = 0;
         for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
           const ni = (y + dy) * W + (x + dx);
@@ -1913,7 +3437,6 @@ function polishBeodeulCanvas(
       }
     }
 
-    // (b) 포장 길·광장 ↔ 풀밭/흙 경계: 오목 L-모서리 덤불/화분/꽃밭/가로등 + 통행 가능한 자연 풀·들꽃·잔돌 데칼 군집
     const cornerBreakers = ["bd-prop-planter_round", "bd-prop-flowerbed", "bd-prop-bench_wood", "bd-obj-lantern-ground", "bd-mpart-bush-c", "bd-mpart-bush-e"]
       .map((id) => kits.get(id))
       .filter((k): k is StructureKitDef => Boolean(k));
@@ -1956,7 +3479,6 @@ function polishBeodeulCanvas(
         if (!pN && !pS && !pW && !pE) continue;
         const isConcaveCorner = (pN || pS) && (pW || pE);
         const hval = spatialHash(x * 17 + seed, y * 23 + seed);
-        // 오목 L-모서리 또는 긴 직선 연석 구간(7칸 간격)에 작은 덤불·꽃밭·화분·등 배치
         if (
           cornerBreakers.length &&
           farFrom(placedBreakers, x, y, isConcaveCorner ? 4 : 7) &&
@@ -1982,7 +3504,6 @@ function polishBeodeulCanvas(
             continue;
           }
         }
-        // 남은 길가 풀밭 칸에 통행 가능한 잔돌·바람풀·들꽃(1×1)을 줄 서지 않게 흩뿌려 직선 경계를 자연스럽게 푼다.
         if (nearbyDecals(x, y) === 0 && (hval % 100) < 28) {
           const useFlower = !aridLook && flowerDecals.length > 0 && ((hval >> 3) % 100) < 35;
           const pool = useFlower ? flowerDecals : subtleDecals.length ? subtleDecals : flowerDecals;
@@ -2034,126 +3555,123 @@ export function layVillageCanvasInDraft(
     readonly tilesetId?: string;
     readonly lookKey?: string;
     readonly lookTaken?: readonly (TilesetLook | undefined)[];
-    readonly prepare: (W: number, H: number, tilesetId: string) => { map: GameMap };
+    readonly prepare: (W: number, H: number, tilesetId: string, mode: "replace" | "patch") => { map: GameMap };
   },
 ): ToolExecResult {
+  const mode: "replace" | "patch" = layout.mode === "patch" ? "patch" : "replace";
   const tilesetId = layout.tilesetId?.trim() || options.tilesetId || "joseon_baram";
   const ts = draft.tilesets[tilesetId];
   if (!ts) throw new ToolError(`tileset "${tilesetId}" is not in this project.`, { code: "tileset-missing" });
 
-  const W = Math.max(16, Math.min(80, Math.floor(Number(layout.width) || 48)));
-  const H = Math.max(16, Math.min(80, Math.floor(Number(layout.height) || 40)));
-  const { map } = options.prepare(W, H, tilesetId);
-  // edit_place 재시공 시 이전 턴 건물·소품 잔상(ghost)이 upperTiles 에 남지 않도록 4개 레이어를 완전히 비우고 새로 깐다.
-  map.lowerTiles = new Array<number>(W * H).fill(-1);
-  map.upperTiles = new Array<number>(W * H).fill(-1);
-  if (map.lowerOverlayTiles) map.lowerOverlayTiles = new Array<number>(W * H).fill(-1);
-  if (map.upperOverlayTiles) map.upperOverlayTiles = new Array<number>(W * H).fill(-1);
-  delete (map as { shadowBits?: unknown }).shadowBits;
+  const reqW = Math.max(16, Math.min(80, Math.floor(Number(layout.width) || 48)));
+  const reqH = Math.max(16, Math.min(80, Math.floor(Number(layout.height) || 40)));
+  const { map } = options.prepare(reqW, reqH, tilesetId, mode);
+  const W = map.width;
+  const H = map.height;
   const mapId = map.id;
   const kits = kitsOfTileset(ts);
   const errors: string[] = [];
   const warnings: string[] = [];
   const baseTileIds = new Set<number>();
 
-  // 0. Base ground fill (explicit baseMaterial, or fill -1 void / canonical 4x4 ground for non-Joseon chipsets)
-  const wholeCells = cellsInFillShape(map, { x: 0, y: 0, w: W, h: H }, "rect");
-  const explicitBase = layout.baseMaterial?.trim();
-  const autoBase = !explicitBase && (map.lowerTiles[0] === undefined || map.lowerTiles[0]! < 0 || DEFAULT_BASE_MATERIAL[tilesetId])
-    ? DEFAULT_BASE_MATERIAL[tilesetId]
-    : undefined;
-  const baseMat = explicitBase || autoBase;
-  if (baseMat) {
-    const res = paintCellsWithMaterial(draft, map, ts, baseMat, wholeCells, () => {
-      fillRegionTool.run(draft, { mapId, rect: { x: 0, y: 0, w: W, h: H }, material: baseMat, shape: "rect" });
-    });
-    if (!res.ok) {
-      if (explicitBase) warnings.push(`baseMaterial "${baseMat}": ${res.error ?? "failed"}`);
-    } else {
-      for (const t of res.painted) baseTileIds.add(t);
-    }
-  }
-  if (baseTileIds.size === 0) {
-    for (let i = 0; i < Math.min(32, map.lowerTiles.length); i++) {
-      const t = map.lowerTiles[i]!;
-      if (t >= 0) baseTileIds.add(t);
-    }
-  }
-  // 최후 안전장치: 여전히 -1 칸이 남았으면 첫 통행 가능 지면 타일로 메운다
-  if (map.lowerTiles.some((t) => t < 0)) {
-    const safeTile = (ts.tileMeta ?? []).findIndex((m) => m && m.passage !== "solid" && m.role !== "wall" && m.role !== "prop");
-    if (safeTile >= 0) {
-      for (let i = 0; i < map.lowerTiles.length; i++) if (map.lowerTiles[i]! < 0) map.lowerTiles[i] = safeTile;
-      baseTileIds.add(safeTile);
-    }
-  }
+  if (mode === "replace") {
+    // edit_place 재시공 시 이전 턴 건물·소품 잔상(ghost)이 남지 않도록 4개 레이어를 완전히 비우고 새로 깐다.
+    map.lowerTiles = new Array<number>(W * H).fill(-1);
+    map.upperTiles = new Array<number>(W * H).fill(-1);
+    if (map.lowerOverlayTiles) map.lowerOverlayTiles = new Array<number>(W * H).fill(-1);
+    if (map.upperOverlayTiles) map.upperOverlayTiles = new Array<number>(W * H).fill(-1);
+    delete (map as { shadowBits?: unknown }).shadowBits;
 
-  // 1. Surfaces (rects, ellipses, curved paths) — single-draft in-place autotile/terrain painting
-  for (const s of layout.surfaces ?? []) {
-    const mat = String(s.material ?? "").trim();
-    if (!mat) continue;
-    for (const r of s.rects ?? []) {
-      const cr = clampRect(map, r);
-      if (!cr) continue;
-      const cells = cellsInFillShape(map, cr, "rect");
-      const res = paintCellsWithMaterial(draft, map, ts, mat, cells, () => {
-        fillRegionTool.run(draft, { mapId, rect: cr, material: mat, shape: "rect" });
+    const wholeCells = cellsInFillShape(map, { x: 0, y: 0, w: W, h: H }, "rect");
+    const explicitBase = layout.baseMaterial?.trim();
+    const autoBase = !explicitBase ? DEFAULT_BASE_MATERIAL[tilesetId] : undefined;
+    const baseMat = explicitBase || autoBase;
+    if (baseMat) {
+      const res = paintCellsWithMaterial(draft, map, ts, kits, baseMat, wholeCells, () => {
+        fillRegionTool.run(draft, { mapId, rect: { x: 0, y: 0, w: W, h: H }, material: baseMat, shape: "rect" });
       });
-      if (!res.ok) errors.push(`surface ${mat} rect(${r.x},${r.y},${r.w}x${r.h}): ${res.error ?? "failed"}`);
-    }
-    for (const e of s.ellipses ?? []) {
-      const ce = clampRect(map, e);
-      if (!ce) continue;
-      const cells = cellsInFillShape(map, ce, "ellipse");
-      const res = paintCellsWithMaterial(draft, map, ts, mat, cells, () => {
-        fillRegionTool.run(draft, { mapId, rect: ce, material: mat, shape: "ellipse" });
-      });
-      if (!res.ok) errors.push(`surface ${mat} ellipse(${e.x},${e.y},${e.w}x${e.h}): ${res.error ?? "failed"}`);
-    }
-    for (const p of s.paths ?? []) {
-      if (!p.points || p.points.length < 2) continue;
-      const width = Math.max(1, Math.min(8, Math.floor(p.width ?? 2)));
-      const cells = cellsAlongPath(map, p.points, width);
-      const res = paintCellsWithMaterial(draft, map, ts, mat, cells, () => {
-        fillRegionTool.run(draft, { mapId, path: p.points, width, material: mat });
-      });
-      if (!res.ok) errors.push(`surface ${mat} path(${p.points.length}pts): ${res.error ?? "failed"}`);
-    }
-  }
-
-  // 1b. 대각 강 굽이나 도로 접합부가 남긴 1칸 폭 톱니 물가·고립 물웅덩이를 주변 땅 타일로 부드럽게 정돈한다(audit_terrain jagged-water-spur 0 유지).
-  for (let pass = 0; pass < 6; pass++) {
-    const spurs: { idx: number; tile: number }[] = [];
-    for (let y = 1; y < H - 1; y++) {
-      for (let x = 1; x < W - 1; x++) {
-        const idx = y * W + x;
-        if (!isWaterTile(ts, map.lowerTiles[idx] ?? -1)) continue;
-        let waterNbrs = 0;
-        let landTile = -1;
-        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
-          const nt = map.lowerTiles[(y + dy) * W + (x + dx)] ?? -1;
-          if (isWaterTile(ts, nt)) waterNbrs++;
-          else if (nt >= 0 && landTile < 0) landTile = nt;
-        }
-        if (waterNbrs <= 1 && landTile >= 0) spurs.push({ idx, tile: landTile });
+      if (!res.ok) {
+        if (explicitBase) warnings.push(`baseMaterial "${baseMat}": ${res.error ?? "failed"}`);
+      } else {
+        for (const t of res.painted) baseTileIds.add(t);
       }
     }
-    if (!spurs.length) break;
-    for (const sp of spurs) map.lowerTiles[sp.idx] = sp.tile;
+    if (baseTileIds.size === 0) {
+      for (let i = 0; i < Math.min(32, map.lowerTiles.length); i++) {
+        const t = map.lowerTiles[i]!;
+        if (t >= 0) baseTileIds.add(t);
+      }
+    }
+    // 최후 안전장치: 여전히 -1 칸이 남았으면 첫 통행 가능 지면 타일로 메운다
+    if (map.lowerTiles.some((t) => t < 0)) {
+      const safeTile = (ts.tileMeta ?? []).findIndex((m) => m && m.passage !== "solid" && m.role !== "wall" && m.role !== "prop");
+      const fallbackTile = safeTile >= 0 ? safeTile : 0;
+      for (let i = 0; i < map.lowerTiles.length; i++) if (map.lowerTiles[i]! < 0) map.lowerTiles[i] = fallbackTile;
+      baseTileIds.add(fallbackTile);
+    }
+  } else {
+    // Patch mode: optional upper cleanup rects
+    for (const r of layout.clearUpperRects ?? []) {
+      for (const c of cellsForRect(W, H, r)) {
+        const idx = c.y * W + c.x;
+        map.upperTiles[idx] = -1;
+        if (map.upperOverlayTiles) map.upperOverlayTiles[idx] = -1;
+      }
+    }
   }
 
-  const placedBuildings: { kitId: string; kit: StructureKitDef; x: number; y: number; label?: string; stoodOnWater?: boolean }[] = [];
-  const newPlacements: StructurePlacement[] = [];
+  // 1. Surfaces (rects, ellipses, curved paths) — autotile, Wang, tileGroup, kit:<id>, or tile:<n>
+  for (const s of layout.surfaces ?? []) {
+    paintSurface(draft, map, ts, kits, s, errors);
+  }
+
+  // 1b. 대각 강 굽이나 도로 접합부가 남긴 1칸 폭 톱니 물가·고립 물웅덩이를 주변 땅 타일로 정돈한다(jagged-water-spur 0 유지).
+  if (mode === "replace" || (layout.surfaces?.length ?? 0) > 0) {
+    for (let pass = 0; pass < 6; pass++) {
+      const spurs: { idx: number; tile: number }[] = [];
+      for (let y = 1; y < H - 1; y++) {
+        for (let x = 1; x < W - 1; x++) {
+          const idx = y * W + x;
+          if (!isWaterTile(ts, map.lowerTiles[idx] ?? -1)) continue;
+          let waterNbrs = 0;
+          let landTile = -1;
+          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+            const nt = map.lowerTiles[(y + dy) * W + (x + dx)] ?? -1;
+            if (isWaterTile(ts, nt)) waterNbrs++;
+            else if (nt >= 0 && landTile < 0) landTile = nt;
+          }
+          if (waterNbrs <= 1 && landTile >= 0) spurs.push({ idx, tile: landTile });
+        }
+      }
+      if (!spurs.length) break;
+      for (const sp of spurs) map.lowerTiles[sp.idx] = sp.tile;
+    }
+  }
+
+  // Depth-sorted 4-layer compositor (2층 ground decals · 3층 upperTiles · 4층 upperOverlayTiles)
+  const composer = new CanvasLayerComposer(map, ts, mode === "patch", options.lookKey);
+
+  const placedBuildings: PlacedBuildingEntry[] = [];
+  const pendingPlacements: PendingPlacement[] = [];
   const stoneWallBands: StoneWallBand[] = [];
   const bridgeCells = new Set<number>();
+  const buildingBodyCells = new Set<number>();
   let stampedProps = 0;
+  let skippedOverlaps = 0;
 
   // 2. Wall rings
   for (const wr of layout.wallRings ?? []) {
-    stampedProps += stampWallRing(draft, map, ts, kits, wr, errors, placedBuildings, stoneWallBands);
+    stampedProps += stampWallRing(draft, map, ts, composer, kits, wr, errors, placedBuildings, pendingPlacements, stoneWallBands);
   }
 
-  // 3. Bridges (구조물 배치에 등록해 audit_terrain/repair_terrain 이 물 위 다리·잔교를 삭제하지 않게 보호한다)
+  // 3. Repeating lines (fences, hedges, tree rows, 2-lane roads, utility poles, pavers)
+  for (const line of layout.lines ?? []) {
+    const res = stampLine(map, ts, composer, tilesetId, kits, line, mode === "patch", stoneWallBands, warnings);
+    stampedProps += res.stamped;
+    skippedOverlaps += res.skipped;
+  }
+
+  // 4. Bridges & piers (spanning bridges auto-center over water span; piers stay anchored to quay; all auto-registered in structurePlacements)
   for (const br of layout.bridges ?? []) {
     const kid = normKitId(tilesetId, br.kitId);
     const kit = kits.get(kid);
@@ -2161,34 +3679,71 @@ export function layVillageCanvasInDraft(
       errors.push(`unknown bridge kitId "${br.kitId}"`);
       continue;
     }
-    const rect = { x: br.x, y: br.y, w: kit.width, h: kit.height };
+    let bx = br.x;
+    const by = br.y;
+    const isPierOrJetty = /pier|jetty|잔교|부두/i.test(`${kid} ${kit.name ?? ""}`);
+    if (!isPierOrJetty) {
+      const midY = Math.max(0, Math.min(H - 1, by + Math.floor(kit.height / 2)));
+      const searchX0 = Math.max(0, bx - 4);
+      const searchX1 = Math.min(W - 1, bx + kit.width + 3);
+      let bestStart = -1, bestEnd = -1, bestDist = 999;
+      let curStart = -1;
+      for (let x = searchX0; x <= searchX1 + 1; x++) {
+        const water = x <= searchX1 && isWaterTile(ts, map.lowerTiles[midY * W + x] ?? -1);
+        if (water && curStart < 0) curStart = x;
+        if (!water && curStart >= 0) {
+          const curEnd = x - 1;
+          const midW = (curStart + curEnd) / 2;
+          const midB = bx + (kit.width - 1) / 2;
+          const d = Math.abs(midW - midB);
+          if (d < bestDist) { bestDist = d; bestStart = curStart; bestEnd = curEnd; }
+          curStart = -1;
+        }
+      }
+      if (bestStart >= 0 && bestEnd >= bestStart) {
+        const snapped = Math.round((bestStart + bestEnd + 1 - kit.width) / 2);
+        if (snapped >= 0 && snapped + kit.width <= W) bx = snapped;
+        const waterGroup = (ts.autotileGroups ?? []).find((ag) => hasWaterToken(`${ag.id} ${ag.name ?? ""}`) && !ag.id.includes("ice"));
+        const waterTile = waterGroup?.variantMap?.["255"] ?? map.lowerTiles[midY * W + bestStart]!;
+        const innerX0 = bx + (kit.width >= 4 ? 1 : 0);
+        const innerX1 = bx + kit.width - (kit.width >= 4 ? 2 : 1);
+        const bridgeWaterPts: { x: number; y: number }[] = [];
+        for (let gy = Math.max(0, by); gy < Math.min(H, by + kit.height); gy++) {
+          for (let gx = innerX0; gx <= innerX1; gx++) {
+            if (!isWaterTile(ts, map.lowerTiles[gy * W + gx] ?? -1)) {
+              map.lowerTiles[gy * W + gx] = waterTile;
+              bridgeWaterPts.push({ x: gx, y: gy });
+            }
+          }
+        }
+        if (bridgeWaterPts.length && waterGroup) shapeAutotileGroupAround(map, waterGroup, bridgeWaterPts);
+      }
+    }
+    const rect = { x: bx, y: by, w: kit.width, h: kit.height };
     const before = structureRectFitsMap(rect, map) ? captureStructureTiles(map, rect) : undefined;
-    stampKitDirect(map, kit, br.x, br.y, true, ts, options.lookKey);
+    composer.stamp(kit, bx, by, { isBridge: true });
     if (before) {
-      newPlacements.push(makeStructurePlacement(map, {
+      pendingPlacements.push({
         kitId: kid,
         rect,
         before,
-        source: "ai",
-        ...(br.label?.trim() ? { label: br.label.trim() } : kit.name ? { label: kit.name } : {}),
-      }));
+        label: br.label?.trim() || kit.name,
+      });
     }
     for (let dy = 0; dy < kit.height; dy++) {
       for (let dx = 0; dx < kit.width; dx++) {
         if (!kitHasCell(kit, dx, dy)) continue;
-        const gx = br.x + dx, gy = br.y + dy;
+        const gx = bx + dx, gy = by + dy;
         if (gx >= 0 && gy >= 0 && gx < W && gy < H) bridgeCells.add(gy * W + gx);
       }
     }
     stampedProps += 1;
   }
 
-  // 4. Buildings — 3/4 원근 깊이 순(바닥 기준선 y + h 오름차순, 북→남)으로 정렬해 찍는다.
-  // 남쪽 앞 건물의 상단 지붕이 북쪽 뒤 건물 앞쪽에 자연스럽게 겹칠 때는 Layer 4(upperOverlayTiles)에 합성해
-  // 투명 박공 모서리 뒤의 건물 벽이 뚫리지 않게 한다. 실체 벽·문 충돌·성벽/망루 침범·문앞 막힘·물 침범을 자동 보정한다.
-  const validBuildings: { b: VillageCanvasLayout["buildings"][number]; kid: string; kit: StructureKitDef; order: number }[] = [];
+  // 5. Buildings (north-to-south by bottomY for 3/4 depth stacking + auto-nudging around stone wall bands, solid wall/door collisions, water, and blocked doorways)
+  const validBuildings: { b: CanvasStamp; kid: string; kit: StructureKitDef; order: number }[] = [];
   for (let i = 0; i < (layout.buildings ?? []).length; i++) {
-    const b = layout.buildings[i]!;
+    const b = layout.buildings![i]!;
     const kid = normKitId(tilesetId, b.kitId);
     const kit = kits.get(kid);
     if (!kit) {
@@ -2207,12 +3762,11 @@ export function layVillageCanvasInDraft(
     || (a.order - b.order),
   );
 
-  const buildingBodyCells = new Set<number>();
   for (const { b, kid, kit } of validBuildings) {
     let bx = b.x;
     let by = b.y;
     const collidesPlaced = (nx: number, ny: number) => placedBuildings.some((p) =>
-      buildingsCollide(p, { kit, x: nx, y: ny }),
+      buildingsCollide(p, { kit, x: nx, y: ny, background: b.background }),
     );
     const bodyDry = (nx: number, ny: number) => {
       if (kid === "bd-object:sig_stilt_boathouse") return true;
@@ -2224,6 +3778,7 @@ export function layVillageCanvasInDraft(
       return true;
     };
     const doorFrontBad = (nx: number, ny: number) => {
+      if (b.background) return false;
       for (const ent of entrancePartsOf(kit)) {
         const fx = nx + ent.dx;
         const fy = ny + ent.dy + (ent.h ?? 1);
@@ -2231,12 +3786,10 @@ export function layVillageCanvasInDraft(
         const fi = fy * W + fx;
         if (isWaterTile(ts, map.lowerTiles[fi] ?? -1)) return true;
         if (stoneWallBands.some((wb) => hitsStoneWallBand(wb, fx, fy, 1, 1))) return true;
+        if (composer.solidFoot.has(fi) || composer.buildingFoot.has(fi)) return true;
         for (const layer of [3, 4] as const) {
           const ut = layerTileAt(map, layer, fi);
-          if (ut >= 0) {
-            const pa = ts.passability?.[ut];
-            if (pa && (!pa.up || !pa.down || !pa.left || !pa.right)) return true;
-          }
+          if (ut >= 0 && isBlockedTileInTileset(ts, ut)) return true;
         }
       }
       return false;
@@ -2265,7 +3818,6 @@ export function layVillageCanvasInDraft(
 
     const wallHit = stoneWallBands.find((wb) => hitsStoneWallBand(wb, bx, by, kit.width, kit.height));
     if (wallHit) {
-      // 성벽·망루 띠에 1~5칸 걸친 건물은 안전 내벽(x0+2..x1-2, y0+6..y1-2) 안쪽으로 자동 보정한다.
       const minX = wallHit.x0 + 2;
       const maxX = wallHit.x1 - 1 - kit.width;
       const minY = wallHit.y0 + 6;
@@ -2291,34 +3843,49 @@ export function layVillageCanvasInDraft(
     } else if (doorFrontBad(bx, by)) {
       tryNudge("blocked doorway front", false);
     }
+
     const rect = { x: bx, y: by, w: kit.width, h: kit.height };
     const before = structureRectFitsMap(rect, map) ? captureStructureTiles(map, rect) : undefined;
     const stoodOnWater = before ? before.lower.some((t) => isWaterTile(ts, t)) : false;
-    // overlayUpper=true: 빈 칸은 Layer 3 에, 뒤 건물 위 3/4 지붕 겹침 칸은 Layer 4 에 합성해 픽셀 뚫림을 방지한다.
-    stampKitDirect(map, kit, bx, by, true, ts, options.lookKey);
+    composer.stamp(kit, bx, by, { isBuilding: true });
     if (before) {
-      newPlacements.push(makeStructurePlacement(map, {
+      pendingPlacements.push({
         kitId: kid,
         rect,
         before,
-        source: "ai",
-        ...(b.label?.trim() ? { label: b.label.trim() } : kit.name ? { label: kit.name } : {}),
-      }));
+        label: b.label?.trim() || kit.name,
+      });
     }
     for (let dy = 0; dy < kit.height; dy++) {
       for (let dx = 0; dx < kit.width; dx++) {
-        if (!kitHasCell(kit, dx, dy)) continue;
-        buildingBodyCells.add((by + dy) * W + (bx + dx));
+        if (kitHasCell(kit, dx, dy)) buildingBodyCells.add((by + dy) * W + (bx + dx));
       }
     }
-    placedBuildings.push({ kitId: kid, kit, x: bx, y: by, label: b.label, stoodOnWater });
+    placedBuildings.push({ kitId: kid, kit, x: bx, y: by, label: b.label, background: b.background, stoodOnWater });
   }
 
-  // 5. Stamps (trees, stalls, props, rocks, caves, docks, boats, ships, waterwheels)
+  // 5a. Dense Urban Building Rows (shoulder-to-shoulder wall-to-wall packing + auto-aligned baselineY & sidewalk + 3/4 skyline stacking)
+  if (layout.buildingRows?.length) {
+    const res = stampBuildingRows(draft, map, ts, composer, tilesetId, kits, layout.buildingRows, placedBuildings, pendingPlacements, buildingBodyCells, stoneWallBands, errors, warnings);
+    stampedProps += res.stamped;
+    skippedOverlaps += res.skipped;
+  }
+
+  // 5b. Transparent irregular Vignettes (focal building/landmark + tightly coupled relative props + feathered apron)
+  for (const vig of layout.vignettes ?? []) {
+    const res = stampVignette(draft, map, ts, composer, tilesetId, kits, vig, placedBuildings, pendingPlacements, buildingBodyCells, stoneWallBands, errors, warnings);
+    stampedProps += res.stamped;
+    skippedOverlaps += res.skipped;
+  }
+
+  // 6. Stamps (trees, stalls, props, vehicles, signs, rocks, caves, docks, boats, ships, waterwheels)
   const reservedDoorFronts = new Set<string>();
   for (const pb of placedBuildings) {
+    if (pb.background) continue;
     for (const dc of buildingDoorCells(pb.kit, pb.x, pb.y)) reservedDoorFronts.add(`${dc.x},${dc.y}`);
   }
+  const defaultAvoid = mode === "patch";
+  const waterwheelsToTrim: { x: number; y: number; w: number; h: number }[] = [];
   for (const st of layout.stamps ?? []) {
     const kid = normKitId(tilesetId, st.kitId);
     const kit = kits.get(kid);
@@ -2332,7 +3899,17 @@ export function layVillageCanvasInDraft(
     }
     if (stoneWallBands.some((wb) => hitsStoneWallBand(wb, st.x, st.y, kit.width, kit.height))) {
       warnings.push(`stamp ${kid}@(${st.x},${st.y}) overlaps stone wall band — skipped`);
+      skippedOverlaps += 1;
       continue;
+    }
+    const wallMount = st.wallMount === true || isWallMountKit(kit);
+    if (!wallMount && !AQUATIC_STAMP_RE.test(`${kid} ${kit.name ?? ""}`)) {
+      const foot = kitFootCells(ts, kit, st.x, st.y, W, H, false);
+      if (foot.some((f) => isWaterTile(ts, map.lowerTiles[f.idx] ?? -1))) {
+        warnings.push(`stamp ${kid}@(${st.x},${st.y}) foot on water skipped`);
+        skippedOverlaps += 1;
+        continue;
+      }
     }
     let blocksDoor = false;
     let hitsBuildingBody = false;
@@ -2344,59 +3921,102 @@ export function layVillageCanvasInDraft(
         const ci = gy * W + gx;
         if (isWaterTile(ts, map.lowerTiles[ci] ?? -1)) stampOnWater = true;
         const t = kit.rows[dy]?.upperTiles?.[dx] ?? kit.rows[dy]?.tiles?.[dx] ?? -1;
-        const p = t >= 0 ? ts.passability[t] : undefined;
-        const solid = p ? (!p.up || !p.down || !p.left || !p.right) : false;
-        if (solid && reservedDoorFronts.has(`${gx},${gy}`)) blocksDoor = true;
-        if (solid && buildingBodyCells.has(ci)) hitsBuildingBody = true;
+        const solid = t >= 0 && isBlockedTileInTileset(ts, t);
+        if (solid && !wallMount && reservedDoorFronts.has(`${gx},${gy}`)) blocksDoor = true;
+        if (solid && !wallMount && buildingBodyCells.has(ci)) hitsBuildingBody = true;
       }
     }
     if (blocksDoor) {
       warnings.push(`stamp ${kid}@(${st.x},${st.y}) blocks a building doorway — skipped`);
+      skippedOverlaps += 1;
       continue;
     }
     if (hitsBuildingBody) {
       warnings.push(`stamp ${kid}@(${st.x},${st.y}) overlaps a building body — skipped`);
+      skippedOverlaps += 1;
+      continue;
+    }
+    const avoid = st.avoidOverlap ?? defaultAvoid;
+    if (avoid && !composer.canStamp(kit, st.x, st.y, { allowOverlap: true, wallMount: st.wallMount })) {
+      skippedOverlaps += 1;
       continue;
     }
     const rect = { x: st.x, y: st.y, w: kit.width, h: kit.height };
     const before = stampOnWater && structureRectFitsMap(rect, map) ? captureStructureTiles(map, rect) : undefined;
-    stampKitDirect(map, kit, st.x, st.y, true, ts, options.lookKey);
-    // 들판 자연 강가에서 bd-pick-riverside-mill-waterwheel 맨 아래 줄(석축 운하용 파란 물보라 기둥)이 풀밭에 떠 보이지 않게 정리한다.
+    composer.stamp(kit, st.x, st.y, { wallMount: st.wallMount });
     if (tilesetId === "beodeul_city" && kid === "bd-pick-riverside-mill-waterwheel") {
-      const botY = st.y + kit.height - 1;
-      let anyDryBot = false;
-      for (let dx = 0; dx < kit.width; dx++) {
-        if (!isWaterTile(ts, map.lowerTiles[botY * W + st.x + dx] ?? -1)) { anyDryBot = true; break; }
-      }
-      if (anyDryBot) {
-        for (let dx = 0; dx < kit.width; dx++) {
-          const ci = botY * W + st.x + dx;
-          map.upperTiles[ci] = -1;
-          setLayerTileAt(map, 4, ci, -1);
-        }
-      }
+      waterwheelsToTrim.push({ x: st.x, y: st.y, w: kit.width, h: kit.height });
     }
-    // 배·보트·부표·물레방아·부두처럼 물 위에 의도적으로 놓인 소품은 structurePlacements 에 등록해
-    // audit_terrain / repair_terrain 이 water-prop-conflict 로 오판해 삭제하지 않도록 보호한다.
     if (stampOnWater && before) {
-      newPlacements.push(makeStructurePlacement(map, {
+      pendingPlacements.push({
         kitId: kid,
         rect,
         before,
-        source: "ai",
-        ...(st.label?.trim() ? { label: st.label.trim() } : kit.name ? { label: kit.name } : {}),
-      }));
+        label: st.label?.trim() || kit.name,
+      });
     }
     stampedProps += 1;
   }
 
-  // Record structurePlacements & named locations so downstream polishMapTerrain / audit_terrain / doorHouse / indoor linking recognize canvas structures
-  const existingPlacements = (map.structurePlacements ?? []).filter((pl) => pl.source !== "ai");
+  // 6b. Organic perimeter forest framing & clumped undergrowth scatter (auto-protects building doors!)
+  if (layout.scatter?.length) {
+    const protectedCells = new Set<number>();
+    for (const b of placedBuildings) {
+      for (const ent of entrancePartsOf(b.kit)) {
+        const fx = b.x + ent.dx;
+        const fy = b.y + b.kit.height;
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            const gx = fx + dx, gy = fy + dy;
+            if (gx >= 0 && gy >= 0 && gx < W && gy < H) protectedCells.add(gy * W + gx);
+          }
+        }
+      }
+    }
+    for (const sc of layout.scatter) {
+      const res = stampScatter(map, ts, composer, tilesetId, kits, sc, protectedCells, stoneWallBands, baseTileIds, warnings);
+      stampedProps += res.stamped;
+    }
+  }
+
+  // Flush Y-sorted multi-layer stacks into 2층(lowerOverlayTiles) · 3층(upperTiles) · 4층(upperOverlayTiles)
+  const { layeredCells, threeDeepCells } = composer.flush();
+
+  // 들판 자연 강가에서 bd-pick-riverside-mill-waterwheel 맨 아래 줄(석축 운하용 파란 물보라 기둥)이 풀밭에 떠 보이지 않게 정리한다.
+  for (const ww of waterwheelsToTrim) {
+    const botY = ww.y + ww.h - 1;
+    if (botY < 0 || botY >= H) continue;
+    let anyDryBot = false;
+    for (let dx = 0; dx < ww.w; dx++) {
+      if (!isWaterTile(ts, map.lowerTiles[botY * W + ww.x + dx] ?? -1)) { anyDryBot = true; break; }
+    }
+    if (anyDryBot) {
+      for (let dx = 0; dx < ww.w; dx++) {
+        const ci = botY * W + ww.x + dx;
+        map.upperTiles[ci] = -1;
+        setLayerTileAt(map, 4, ci, -1);
+      }
+    }
+  }
+
+  // Materialize structurePlacements after flush so `afterHash` reflects the exact 4-layer tiles
+  const newPlacements: StructurePlacement[] = pendingPlacements.map((pp) =>
+    makeStructurePlacement(map, {
+      kitId: pp.kitId,
+      rect: pp.rect,
+      before: pp.before,
+      source: "ai",
+      ...(pp.label ? { label: pp.label } : {}),
+    }),
+  );
+  const existingPlacements = mode === "replace"
+    ? (map.structurePlacements ?? []).filter((pl) => pl.source !== "ai")
+    : (map.structurePlacements ?? []);
   map.structurePlacements = [...existingPlacements, ...newPlacements];
 
-  // 5b. 마감 패스:
-  // - 버들항(beodeul_city): 물 깊이·돌둑/자연둑 + 외곽 수림 프레이밍 + 길↔광장·풀밭 유기 블렌딩 + 바닥 꾸밈·풀 결(2층)
-  // - 그 외 20개 전 야외 칩셋: 건물·표면 중첩 뒤 남은 모든 하층 오토타일 경계 재정렬(audit_terrain autotile-seam 0 보장)
+  // 6c. 마감 패스:
+  // - 버들항(beodeul_city, replace): 물 깊이·돌둑/자연둑 + 외곽 수림 프레이밍 + 길↔광장·풀밭 유기 블렌딩 + 바닥 꾸밈·풀 결(2층)
+  // - 전 야외 칩셋: 건물·표면 중첩 뒤 남은 모든 하층 오토타일 경계 재정렬(audit_terrain autotile-seam 0 보장)
   const protectedStructCells = new Set<number>();
   for (const pl of map.structurePlacements) {
     for (let y = pl.y; y < pl.y + pl.h; y++) {
@@ -2405,45 +4025,51 @@ export function layVillageCanvasInDraft(
       }
     }
   }
-  if (tilesetId === "beodeul_city") {
+  if (tilesetId === "beodeul_city" && mode === "replace") {
     stampedProps += polishBeodeulCanvas(draft, map, ts, kits, placedBuildings, stoneWallBands, bridgeCells, options.lookKey, options.lookTaken);
     polishMapTerrain(map, ts, undefined, (x, y) => !protectedStructCells.has(y * W + x));
   } else {
     polishMapTerrain(map, ts, undefined, (x, y) => !protectedStructCells.has(y * W + x));
   }
-  map.locations = (map.locations ?? []).filter((l) => !(l.tags ?? []).includes("canvas-building"));
-  for (const b of placedBuildings) {
-    const locName = b.label?.trim() || b.kit.name || b.kitId;
-    if (locName) {
-      const ent = entrancePartOf(b.kit);
-      const note = ent
-        ? `종류 ${b.kitId} · 문 (${b.x + ent.dx},${b.y + entranceStepDy(b.kit, ent)}) · 문 앞 접근칸 (${b.x + ent.dx},${b.y + b.kit.height})`
-        : isSignatureBuildingKit(b.kitId)
-          ? `종류 ${b.kitId} · 문 앞 접근칸 (${b.x + Math.floor(b.kit.width / 2)},${b.y + b.kit.height})`
-          : `종류 ${b.kitId}`;
-      addMapLocation(map, {
-        name: locName,
-        x: b.x,
-        y: b.y,
-        w: b.kit.width,
-        h: b.kit.height,
-        tags: ["canvas-building", b.kitId],
-        note,
-      });
+
+  if (mode === "replace") {
+    map.locations = (map.locations ?? []).filter((l) => !(l.tags ?? []).includes("canvas-building"));
+    for (const b of placedBuildings) {
+      const locName = b.label?.trim() || b.kit.name || b.kitId;
+      if (locName) {
+        const ent = entrancePartOf(b.kit);
+        const note = ent
+          ? `종류 ${b.kitId} · 문 (${b.x + ent.dx},${b.y + entranceStepDy(b.kit, ent)}) · 문 앞 접근칸 (${b.x + ent.dx},${b.y + b.kit.height})`
+          : isSignatureBuildingKit(b.kitId)
+            ? `종류 ${b.kitId} · 문 앞 접근칸 (${b.x + Math.floor(b.kit.width / 2)},${b.y + b.kit.height})`
+            : `종류 ${b.kitId}`;
+        addMapLocation(map, {
+          name: locName,
+          x: b.x,
+          y: b.y,
+          w: b.kit.width,
+          h: b.kit.height,
+          tags: ["canvas-building", b.kitId],
+          note,
+        });
+      }
     }
   }
 
-  // 6. Machine checks: coverage, edge entrance, BFS reachability, overlaps & door fronts
-  let grassOnly = 0, waterCells = 0, roadCells = 0, passableCells = 0;
+  // 7. Machine checks: coverage, edge entrance, BFS reachability, overlaps, building variety & door fronts
+  let grassOnly = 0, upperFilled = 0, waterCells = 0, roadCells = 0, passableCells = 0;
   const edgeRoads: { x: number; y: number }[] = [];
+  const baseCheck = baseTileIds.size > 0 ? baseTileIds : undefined;
   for (let y = 0; y < H; y++) {
     for (let x = 0; x < W; x++) {
       const i = y * W + x;
       const lo = map.lowerTiles[i] ?? -1;
-      const up = map.upperTiles[i] ?? -1;
+      const hasUpper = (map.upperTiles[i] ?? -1) >= 0 || (map.upperOverlayTiles?.[i] ?? -1) >= 0;
+      const hasDecal = (map.lowerOverlayTiles?.[i] ?? -1) >= 0;
+      if (hasUpper) upperFilled++;
       if (isWaterTile(ts, lo)) waterCells++;
       if (isRoadOrYardTile(ts, lo)) roadCells++;
-      if (isBaseGrassTile(ts, lo, baseTileIds) && up < 0) grassOnly++;
+      if (isBaseGrassTile(ts, lo, baseCheck) && !hasUpper && !hasDecal) grassOnly++;
       const walk = isPassable(draft, map, x, y);
       if (walk) {
         passableCells++;
@@ -2487,16 +4113,42 @@ export function layVillageCanvasInDraft(
     }
   }
 
+  // 시작 맵을 다시 칠하거나 건물을 세워 기존 startPos 가 막혔으면 가장 가까운 도달 가능 보행 칸으로 자동 보정
+  if (draft.startMapId === map.id && draft.startPos) {
+    const sx = draft.startPos.x;
+    const sy = draft.startPos.y;
+    const okStart = sx >= 0 && sy >= 0 && sx < W && sy < H && isPassable(draft, map, sx, sy);
+    if (!okStart) {
+      let bestX = entrance?.x ?? -1;
+      let bestY = entrance?.y ?? -1;
+      let bestDist = Infinity;
+      for (let y = 0; y < H; y++) {
+        for (let x = 0; x < W; x++) {
+          const idx = y * W + x;
+          if (!visited[idx]) continue;
+          const d = Math.hypot(x - sx, y - sy) - (isRoadOrYardTile(ts, map.lowerTiles[idx] ?? -1) ? 3 : 0);
+          if (d < bestDist) { bestDist = d; bestX = x; bestY = y; }
+        }
+      }
+      if (bestX >= 0 && bestY >= 0) {
+        draft.startPos = { ...draft.startPos, x: bestX, y: bestY };
+      }
+    }
+  }
+
   let buildingOverlaps = 0;
   let buildingsOnWater = 0;
   let doorsTotal = 0;
   let doorsReachable = 0;
   let doorsOnRoad = 0;
   const doors: CanvasDoorRecord[] = [];
+  const placedBuildingRecords: CanvasPlacedBuilding[] = [];
   const unreachableDoors: string[] = [];
+  const bldCounts = new Map<string, number>();
 
   for (let a = 0; a < placedBuildings.length; a++) {
     const ba = placedBuildings[a]!;
+    bldCounts.set(ba.kitId, (bldCounts.get(ba.kitId) ?? 0) + 1);
     let hitsWater = Boolean(ba.stoodOnWater);
     if (!hitsWater && ba.stoodOnWater === undefined) {
       for (let dy = 0; dy < ba.kit.height && !hitsWater; dy++) {
@@ -2516,40 +4168,61 @@ export function layVillageCanvasInDraft(
     }
     for (let b = a + 1; b < placedBuildings.length; b++) {
       const bb = placedBuildings[b]!;
-      if (buildingsCollide(ba, bb)) {
-        buildingOverlaps++;
-        errors.push(`buildings overlap: ${ba.kitId}@(${ba.x},${ba.y}) & ${bb.kitId}@(${bb.x},${bb.y})`);
+      const ox = Math.min(ba.x + ba.kit.width, bb.x + bb.kit.width) - Math.max(ba.x, bb.x);
+      const oy = Math.min(ba.y + ba.kit.height, bb.y + bb.kit.height) - Math.max(ba.y, bb.y);
+      if (ox > 0 && oy > 0 && buildingsCollide(ba, bb)) {
+        const bottomA = ba.y + ba.kit.height;
+        const bottomB = bb.y + bb.kit.height;
+        const baselineGap = Math.abs(bottomA - bottomB);
+        const maxSkylineOverlap = Math.max(0, Math.min(ba.kit.height, bb.kit.height) - 3);
+        const isValidSkylineStack = (ba.background || bb.background) && baselineGap >= 3 && oy <= maxSkylineOverlap;
+        if (!isValidSkylineStack) {
+          buildingOverlaps++;
+          errors.push(`buildings overlap: ${ba.kitId}@(${ba.x},${ba.y}) & ${bb.kitId}@(${bb.x},${bb.y})`);
+        }
       }
     }
+
     const ents = entrancePartsOf(ba.kit);
-    if (ents.length === 1) {
+    let doorPair: readonly [number, number] | undefined;
+    let frontPair: readonly [number, number] | undefined;
+
+    if (!ba.background && ents.length === 1) {
       const ent = ents[0]!;
       const stepX = ba.x + ent.dx;
       const stepY = ba.y + entranceStepDy(ba.kit, ent);
       const frontX = ba.x + ent.dx;
       const frontY = ba.y + ba.kit.height;
-      let doorY = Math.max(0, stepY - 1);
-      for (let dy = 1; dy <= 3; dy++) {
-        const ty = stepY - dy;
-        if (ty >= 0 && !isPassable(draft, map, stepX, ty)) { doorY = ty; break; }
+      const frontOccludedBySouthBuilding = placedBuildings.some((other, idx) =>
+        idx !== a && (other.y + other.kit.height) > (ba.y + ba.kit.height)
+        && frontX >= other.x && frontX < other.x + other.kit.width
+        && frontY >= other.y && frontY < other.y + other.kit.height,
+      );
+      if (!frontOccludedBySouthBuilding) {
+        let doorY = Math.max(0, stepY - 1);
+        for (let dy = 1; dy <= 3; dy++) {
+          const ty = stepY - dy;
+          if (ty >= 0 && !isPassable(draft, map, stepX, ty)) { doorY = ty; break; }
+        }
+        doorPair = [stepX, doorY];
+        frontPair = [frontX, frontY];
+        doors.push({
+          piece: ba.kitId,
+          name: ba.label?.trim() || ba.kit.name || ba.kitId,
+          door: doorPair,
+          step: [stepX, stepY],
+          front: frontPair,
+        });
+        doorsTotal++;
+        const inB = frontX >= 0 && frontY >= 0 && frontX < W && frontY < H;
+        const reach = (inB && visited[frontY * W + frontX] === 1)
+          || (stepX >= 0 && stepX < W && stepY >= 0 && stepY < H && visited[stepY * W + stepX] === 1)
+          || (stepX >= 0 && stepX < W && stepY + 1 >= 0 && stepY + 1 < H && visited[(stepY + 1) * W + stepX] === 1);
+        if (reach) doorsReachable++;
+        else unreachableDoors.push(`${ba.kitId}@(${ba.x},${ba.y}) front=(${frontX},${frontY})`);
+        if (inB && isRoadOrYardTile(ts, map.lowerTiles[frontY * W + frontX] ?? -1)) doorsOnRoad++;
       }
-      doors.push({
-        piece: ba.kitId,
-        name: ba.label?.trim() || ba.kit.name || ba.kitId,
-        door: [stepX, doorY],
-        step: [stepX, stepY],
-        front: [frontX, frontY],
-      });
-      doorsTotal++;
-      const inB = frontX >= 0 && frontY >= 0 && frontX < W && frontY < H;
-      const reach = (inB && visited[frontY * W + frontX] === 1)
-        || (stepX >= 0 && stepX < W && stepY >= 0 && stepY < H && visited[stepY * W + stepX] === 1)
-        || (stepX >= 0 && stepX < W && stepY + 1 >= 0 && stepY + 1 < H && visited[(stepY + 1) * W + stepX] === 1);
-      if (reach) doorsReachable++;
-      else unreachableDoors.push(`${ba.kitId}@(${ba.x},${ba.y}) front=(${frontX},${frontY})`);
-      if (inB && isRoadOrYardTile(ts, map.lowerTiles[frontY * W + frontX] ?? -1)) doorsOnRoad++;
-    } else if (ents.length === 0 && isSignatureBuildingKit(ba.kitId)) {
-      // 시그니처 건물(bd-object:sig_*): 별도 entrance 파트가 없으므로 하단 중앙 접근칸을 문 앞으로 등록한다.
+    } else if (!ba.background && ents.length === 0 && isSignatureBuildingKit(ba.kitId)) {
       const baseName = ba.label?.trim() || ba.kit.name || ba.kitId;
       const midX = ba.x + Math.floor(ba.kit.width / 2);
       const frontY = ba.y + ba.kit.height;
@@ -2565,20 +4238,21 @@ export function layVillageCanvasInDraft(
         }
       }
       const doorY = Math.max(0, ba.y + ba.kit.height - 1);
+      doorPair = [frontX, doorY];
+      frontPair = [frontX, frontY];
       doors.push({
         piece: ba.kitId,
         name: baseName,
-        door: [frontX, doorY],
+        door: doorPair,
         step: [frontX, doorY],
-        front: [frontX, frontY],
+        front: frontPair,
       });
       doorsTotal++;
       const inB = frontX >= 0 && frontY >= 0 && frontX < W && frontY < H;
       if (reach || waterAllowed) doorsReachable++;
       else unreachableDoors.push(`${ba.kitId}@(${ba.x},${ba.y}) front=(${frontX},${frontY})`);
       if (inB && isRoadOrYardTile(ts, map.lowerTiles[frontY * W + frontX] ?? -1)) doorsOnRoad++;
-    } else if (ents.length > 1) {
-      // 다문 시가지 블록(bd-block-*): 도달 가능한 모든 문을 등록하고, 남쪽 가로변 문 기준으로 도달성을 집계한다.
+    } else if (!ba.background && ents.length > 1) {
       const baseName = ba.label?.trim() || ba.kit.name || ba.kitId;
       let anyReached = false;
       const bottomEnts = ents.filter((e) => e.dy === ba.kit.height - 1);
@@ -2593,6 +4267,10 @@ export function layVillageCanvasInDraft(
           || (stepX >= 0 && stepX < W && stepY >= 0 && stepY < H && visited[stepY * W + stepX] === 1);
         if (reach) {
           anyReached = true;
+          if (!doorPair) {
+            doorPair = [stepX, Math.max(0, stepY - 1)];
+            frontPair = [frontX, frontY];
+          }
           doors.push({
             piece: ba.kitId,
             name: baseName,
@@ -2609,12 +4287,14 @@ export function layVillageCanvasInDraft(
       if (anyReached) {
         doorsReachable++;
       } else {
+        doorPair = [pFrontX, Math.max(0, ba.y + primary.dy - 1)];
+        frontPair = [pFrontX, pFrontY];
         doors.push({
           piece: ba.kitId,
           name: baseName,
-          door: [pFrontX, Math.max(0, ba.y + primary.dy - 1)],
+          door: doorPair,
           step: [pFrontX, ba.y + primary.dy],
-          front: [pFrontX, pFrontY],
+          front: frontPair,
         });
         unreachableDoors.push(`${ba.kitId}@(${ba.x},${ba.y}) front=(${pFrontX},${pFrontY})`);
       }
@@ -2622,15 +4302,43 @@ export function layVillageCanvasInDraft(
         doorsOnRoad++;
       }
     }
+
+    placedBuildingRecords.push({
+      kitId: ba.kitId,
+      name: ba.label?.trim() || ba.kit.name || ba.kitId,
+      x: ba.x,
+      y: ba.y,
+      w: ba.kit.width,
+      h: ba.kit.height,
+      ...(doorPair ? { door: doorPair } : {}),
+      ...(frontPair ? { front: frontPair } : {}),
+    });
+  }
+
+  let duplicateBuildingMax = 0;
+  for (const [kid, cnt] of bldCounts) {
+    if (cnt > duplicateBuildingMax) duplicateBuildingMax = cnt;
+    if (cnt >= 3) warnings.push(`building kit "${kid}" repeated ${cnt} times — vary building silhouettes so facilities look distinct.`);
   }
 
   if (unreachableDoors.length) warnings.push(`Unreachable building door(s): ${unreachableDoors.join(", ")}`);
-  if (edgeRoads.length === 0) warnings.push("No road reaches a map edge — consider extending a main road to a map border.");
+  if (mode === "replace" && edgeRoads.length === 0) warnings.push("No road reaches a map edge — consider extending a main road to a map border.");
+
+  const totalCells = Math.max(1, W * H);
+  const bareGrassPct = Math.round((grassOnly / totalCells) * 1000) / 10;
+  const upperCoveragePct = Math.round((upperFilled / totalCells) * 1000) / 10;
+  if (bareGrassPct > 60) {
+    warnings.push(`Map is ${bareGrassPct}% bare uniform ground — add ground variety (paths, yards, soil, plazas), border trees/hedges via lines[], and district props.`);
+  }
+  if (skippedOverlaps > 0) {
+    warnings.push(`${skippedOverlaps} prop/line stamp(s) skipped to avoid overlapping existing upper objects.`);
+  }
 
   const stats: VillageCanvasStats = {
     width: W,
     height: H,
-    bareGrassPct: Math.round((grassOnly / Math.max(1, W * H)) * 1000) / 10,
+    bareGrassPct,
+    upperCoveragePct,
     waterCells,
     roadCells,
     passableCells,
@@ -2638,12 +4346,16 @@ export function layVillageCanvasInDraft(
     reachRatioPct: Math.round((reachableCells / Math.max(1, passableCells)) * 1000) / 10,
     edgeRoadCount: edgeRoads.length,
     buildingsCount: placedBuildings.length,
+    duplicateBuildingMax,
     buildingOverlaps,
     buildingsOnWater,
     doorsTotal,
     doorsReachable,
     doorsOnRoad,
     stampedProps,
+    skippedOverlaps,
+    layeredCells,
+    threeDeepCells,
   };
 
   if (errors.length) {
@@ -2651,8 +4363,8 @@ export function layVillageCanvasInDraft(
   }
 
   return {
-    summary: `${map.name}: ${tilesetId} canvas (${W}×${H}, ${placedBuildings.length} buildings, ${stampedProps} props/walls/bridges, doors ${doorsReachable}/${doorsTotal} reachable, untouched ground ${stats.bareGrassPct}%)`,
+    summary: `${map.name}: ${tilesetId} canvas (${mode}, ${W}×${H}, ${placedBuildings.length} buildings, ${stampedProps} props/lines/walls, ${layeredCells} layered cells, doors ${doorsReachable}/${doorsTotal} reachable, bare grass ${bareGrassPct}%, upper ${upperCoveragePct}%)`,
     warnings,
-    data: { mapId, tilesetId, entrance, doors, stats, errors },
+    data: { mapId, tilesetId, mode, entrance, doors, buildings: placedBuildingRecords, stats, errors },
   };
 }

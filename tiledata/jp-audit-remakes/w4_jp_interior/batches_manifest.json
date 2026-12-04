@@ -1,0 +1,688 @@
+[
+  {
+    "bnum": 1,
+    "bname": "b01_am",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b01_am",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-am-arcade-stool",
+      "jp-ogv2-in-am-pachinko-stool",
+      "jp-ogv2-in-am-ashtray-stand",
+      "jp-ogv2-in-andon",
+      "jp-ogv2-in-as-chair-toppled",
+      "jp-ogv2-in-as-desk-toppled"
+    ],
+    "summary": "jp-in-am-arcade-stool(1x1), jp-in-am-pachinko-stool(1x1), jp-in-am-ashtray-stand(1x2), jp-in-andon(1x1), jp-in-as-chair-toppled(1x1), jp-in-as-desk-toppled(1x1)"
+  },
+  {
+    "bnum": 2,
+    "bname": "b02_as",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b02_as",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-as-exit-light",
+      "jp-ogv2-in-as-floor-hole",
+      "jp-ogv2-in-as-item-diary",
+      "jp-ogv2-in-as-music-chair-n",
+      "jp-ogv2-in-as-podium-broken",
+      "jp-ogv2-in-as-puddle"
+    ],
+    "summary": "jp-in-as-exit-light(1x1), jp-in-as-floor-hole(1x1), jp-in-as-item-diary(1x1), jp-in-as-music-chair-n(1x1), jp-in-as-podium-broken(1x1), jp-in-as-puddle(1x1)"
+  },
+  {
+    "bnum": 3,
+    "bname": "b03_as",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b03_as",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-as-bookshelf-fallen",
+      "jp-ogv2-in-as-piano-broken",
+      "jp-ogv2-in-bath-bucket",
+      "jp-ogv2-in-bath-stool",
+      "jp-ogv2-in-bathtub",
+      "jp-ogv2-in-bathtub-lid"
+    ],
+    "summary": "jp-in-as-bookshelf-fallen(2x1), jp-in-as-piano-broken(2x3), jp-in-bath-bucket(1x1), jp-in-bath-stool(1x1), jp-in-bathtub(2x2), jp-in-bathtub-lid(2x2)"
+  },
+  {
+    "bnum": 4,
+    "bname": "b04_bed",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b04_bed",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-bed-side-table",
+      "jp-ogv2-in-bed-single",
+      "jp-ogv2-in-bed-double",
+      "jp-ogv2-in-chabudai",
+      "jp-ogv2-in-cs-item-blueprint",
+      "jp-ogv2-in-cs-item-toolbox"
+    ],
+    "summary": "jp-in-bed-side-table(1x1), jp-in-bed-single(1x3), jp-in-bed-double(2x3), jp-in-chabudai(2x1), jp-in-cs-item-blueprint(1x1), jp-in-cs-item-toolbox(1x1)"
+  },
+  {
+    "bnum": 5,
+    "bname": "b05_cs",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b05_cs",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-cs-puddle",
+      "jp-ogv2-in-cs-barrier",
+      "jp-ogv2-in-cs-fire-hose",
+      "jp-ogv2-in-cs-ladder-down",
+      "jp-ogv2-in-cs-ladder-up",
+      "jp-ogv2-in-cs-pillar"
+    ],
+    "summary": "jp-in-cs-puddle(1x1), jp-in-cs-barrier(1x2), jp-in-cs-fire-hose(1x2), jp-in-cs-ladder-down(1x3), jp-in-cs-ladder-up(1x3), jp-in-cs-pillar(1x3)"
+  },
+  {
+    "bnum": 6,
+    "bname": "b06_cs",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b06_cs",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-cs-fallen-board",
+      "jp-ogv2-in-cs-tarp",
+      "jp-ogv2-in-cs-ramp-down",
+      "jp-ogv2-in-cs-ramp-up",
+      "jp-ogv2-in-cs-steel-beam",
+      "jp-ogv2-in-cs-car-a"
+    ],
+    "summary": "jp-in-cs-fallen-board(2x2), jp-in-cs-tarp(2x2), jp-in-cs-ramp-down(2x3), jp-in-cs-ramp-up(2x3), jp-in-cs-steel-beam(3x2), jp-in-cs-car-a(2x4)"
+  },
+  {
+    "bnum": 7,
+    "bname": "b07_cs",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b07_cs",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-cs-car-b",
+      "jp-ogv2-in-cushion-floor",
+      "jp-ogv2-in-cv-baskets",
+      "jp-ogv2-in-cv-coffee",
+      "jp-ogv2-in-cv-checkout",
+      "jp-ogv2-in-cv-back-shelf"
+    ],
+    "summary": "jp-in-cs-car-b(2x4), jp-in-cushion-floor(1x1), jp-in-cv-baskets(1x2), jp-in-cv-coffee(1x2), jp-in-cv-checkout(1x3), jp-in-cv-back-shelf(2x2)"
+  },
+  {
+    "bnum": 8,
+    "bname": "b08_desk",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b08_desk",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-desk-study",
+      "jp-ogv2-in-dresser-low",
+      "jp-ogv2-in-fd-stool",
+      "jp-ogv2-in-fd-noren",
+      "jp-ogv2-in-fd-menu-board",
+      "jp-ogv2-in-fd-zashiki"
+    ],
+    "summary": "jp-in-desk-study(2x2), jp-in-dresser-low(2x1), jp-in-fd-stool(1x1), jp-in-fd-noren(1x2), jp-in-fd-menu-board(2x2), jp-in-fd-zashiki(4x2)"
+  },
+  {
+    "bnum": 9,
+    "bname": "b09_floor",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b09_floor",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-floor-lamp",
+      "jp-ogv2-in-fr-kids-chair",
+      "jp-ogv2-in-fr-pass-window",
+      "jp-ogv2-in-futon",
+      "jp-ogv2-in-genkan-mat",
+      "jp-ogv2-in-getabako-narrow"
+    ],
+    "summary": "jp-in-floor-lamp(1x2), jp-in-fr-kids-chair(1x1), jp-in-fr-pass-window(2x3), jp-in-futon(1x2), jp-in-genkan-mat(2x1), jp-in-getabako-narrow(1x2)"
+  },
+  {
+    "bnum": 10,
+    "bname": "b10_getabako",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b10_getabako",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-getabako",
+      "jp-ogv2-in-gy-ball-cart",
+      "jp-ogv2-in-gy-score-board",
+      "jp-ogv2-in-gy-vault-box",
+      "jp-ogv2-in-gy-wall-bars",
+      "jp-ogv2-in-gy-curtain"
+    ],
+    "summary": "jp-in-getabako(2x2), jp-in-gy-ball-cart(1x2), jp-in-gy-score-board(1x2), jp-in-gy-vault-box(1x2), jp-in-gy-wall-bars(1x3), jp-in-gy-curtain(2x2)"
+  },
+  {
+    "bnum": 11,
+    "bname": "b11_gy",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b11_gy",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-gy-shoe-cubby",
+      "jp-ogv2-in-gy-upright-piano",
+      "jp-ogv2-in-gy-cubby",
+      "jp-ogv2-in-gy-hoop-e",
+      "jp-ogv2-in-gy-hoop-w",
+      "jp-ogv2-in-h2-ac-outdoor"
+    ],
+    "summary": "jp-in-gy-shoe-cubby(2x2), jp-in-gy-upright-piano(2x2), jp-in-gy-cubby(3x2), jp-in-gy-hoop-e(2x4), jp-in-gy-hoop-w(2x4), jp-in-h2-ac-outdoor(1x1)"
+  },
+  {
+    "bnum": 12,
+    "bname": "b12_h2",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b12_h2",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-h2-garden-step",
+      "jp-ogv2-in-h2-genkan-door-steel",
+      "jp-ogv2-in-h2-hibachi",
+      "jp-ogv2-in-h2-planter",
+      "jp-ogv2-in-h2-railing-metal",
+      "jp-ogv2-in-h2-sandals"
+    ],
+    "summary": "jp-in-h2-garden-step(1x1), jp-in-h2-genkan-door-steel(1x1), jp-in-h2-hibachi(1x1), jp-in-h2-planter(1x1), jp-in-h2-railing-metal(1x1), jp-in-h2-sandals(1x1)"
+  },
+  {
+    "bnum": 13,
+    "bname": "b13_h2",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b13_h2",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-h2-shoji-door",
+      "jp-ogv2-in-h2-laundry-pole",
+      "jp-ogv2-in-h2-old-sink",
+      "jp-ogv2-in-hp-chair-fallen",
+      "jp-ogv2-in-hp-glass",
+      "jp-ogv2-in-hp-item-medkit"
+    ],
+    "summary": "jp-in-h2-shoji-door(1x1), jp-in-h2-laundry-pole(2x1), jp-in-h2-old-sink(2x1), jp-in-hp-chair-fallen(1x1), jp-in-hp-glass(1x1), jp-in-hp-item-medkit(1x1)"
+  },
+  {
+    "bnum": 14,
+    "bname": "b14_hp",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b14_hp",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-hp-nurse-station",
+      "jp-ogv2-in-hp-papers",
+      "jp-ogv2-in-hp-puddle",
+      "jp-ogv2-in-hp-emergency-light",
+      "jp-ogv2-in-hp-op-table",
+      "jp-ogv2-in-hp-bed-overturned"
+    ],
+    "summary": "jp-in-hp-nurse-station(1x1), jp-in-hp-papers(1x1), jp-in-hp-puddle(1x1), jp-in-hp-emergency-light(1x2), jp-in-hp-op-table(1x3), jp-in-hp-bed-overturned(2x2)"
+  },
+  {
+    "bnum": 15,
+    "bname": "b15_hp",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b15_hp",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-hp-ceiling-fallen",
+      "jp-ogv2-in-hp-light-flicker",
+      "jp-ogv2-in-hp-op-light",
+      "jp-ogv2-in-hp-pipes",
+      "jp-ogv2-in-hp-shelf-fallen",
+      "jp-ogv2-in-hp-xray-box"
+    ],
+    "summary": "jp-in-hp-ceiling-fallen(2x2), jp-in-hp-light-flicker(2x2), jp-in-hp-op-light(2x2), jp-in-hp-pipes(2x2), jp-in-hp-shelf-fallen(2x2), jp-in-hp-xray-box(2x2)"
+  },
+  {
+    "bnum": 16,
+    "bname": "b16_hp",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b16_hp",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-hp-bench-torn-n",
+      "jp-ogv2-in-hp-bench-torn-s",
+      "jp-ogv2-in-hp-morgue-drawers",
+      "jp-ogv2-in-hs-bed-headwall",
+      "jp-ogv2-in-hs-wheelchair",
+      "jp-ogv2-in-hs-ward-bed"
+    ],
+    "summary": "jp-in-hp-bench-torn-n(3x2), jp-in-hp-bench-torn-s(3x2), jp-in-hp-morgue-drawers(3x2), jp-in-hs-bed-headwall(1x2), jp-in-hs-wheelchair(1x2), jp-in-hs-ward-bed(1x3)"
+  },
+  {
+    "bnum": 17,
+    "bname": "b17_hs",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b17_hs",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-hs-kids-mat",
+      "jp-ogv2-in-hs-pickup-window",
+      "jp-ogv2-in-hs-tv-wall",
+      "jp-ogv2-in-hs-xray-viewer",
+      "jp-ogv2-in-hs-bench-row-n",
+      "jp-ogv2-in-hs-bench-row-s"
+    ],
+    "summary": "jp-in-hs-kids-mat(2x2), jp-in-hs-pickup-window(2x2), jp-in-hs-tv-wall(2x2), jp-in-hs-xray-viewer(2x2), jp-in-hs-bench-row-n(3x2), jp-in-hs-bench-row-s(3x2)"
+  },
+  {
+    "bnum": 18,
+    "bname": "b18_hs",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b18_hs",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-hs-front-counter",
+      "jp-ogv2-in-hs-nurse-counter",
+      "jp-ogv2-in-ht-genkan-step",
+      "jp-ogv2-in-ht-luggage-rack",
+      "jp-ogv2-in-ht-bamboo-fence",
+      "jp-ogv2-in-ht-guest-futon"
+    ],
+    "summary": "jp-in-hs-front-counter(3x2), jp-in-hs-nurse-counter(3x2), jp-in-ht-genkan-step(1x1), jp-in-ht-luggage-rack(1x1), jp-in-ht-bamboo-fence(1x2), jp-in-ht-guest-futon(1x2)"
+  },
+  {
+    "bnum": 19,
+    "bname": "b19_ht",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b19_ht",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-ht-stone-lantern",
+      "jp-ogv2-in-ht-tea-set-table",
+      "jp-ogv2-in-ht-single-bed",
+      "jp-ogv2-in-kitchen-sink",
+      "jp-ogv2-in-kitchen-worktop",
+      "jp-ogv2-in-kr-poster"
+    ],
+    "summary": "jp-in-ht-stone-lantern(1x2), jp-in-ht-tea-set-table(2x1), jp-in-ht-single-bed(1x3), jp-in-kitchen-sink(1x2), jp-in-kitchen-worktop(1x2), jp-in-kr-poster(1x2)"
+  },
+  {
+    "bnum": 20,
+    "bname": "b20_kr",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b20_kr",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-kr-reclining-seat",
+      "jp-ogv2-in-kr-speaker-hang",
+      "jp-ogv2-in-kr-booth",
+      "jp-ogv2-in-kr-booth-n",
+      "jp-ogv2-in-kr-screen",
+      "jp-ogv2-in-laundry-basket"
+    ],
+    "summary": "jp-in-kr-reclining-seat(1x2), jp-in-kr-speaker-hang(1x2), jp-in-kr-booth(1x3), jp-in-kr-booth-n(1x3), jp-in-kr-screen(3x2), jp-in-laundry-basket(1x1)"
+  },
+  {
+    "bnum": 21,
+    "bname": "b21_light",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b21_light",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-light-switch",
+      "jp-ogv2-in-mc-autolock",
+      "jp-ogv2-in-mc-mailboxes",
+      "jp-ogv2-in-mc-stairwell-down",
+      "jp-ogv2-in-ml-step",
+      "jp-ogv2-in-ml-display-table"
+    ],
+    "summary": "jp-in-light-switch(1x2), jp-in-mc-autolock(1x2), jp-in-mc-mailboxes(3x2), jp-in-mc-stairwell-down(2x3), jp-in-ml-step(1x1), jp-in-ml-display-table(2x1)"
+  },
+  {
+    "bnum": 22,
+    "bname": "b22_ml",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b22_ml",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-ml-torso-stand",
+      "jp-ogv2-in-ml-bench",
+      "jp-ogv2-in-ml-screen",
+      "jp-ogv2-in-of-stool",
+      "jp-ogv2-in-of-copier",
+      "jp-ogv2-in-of-desk-e"
+    ],
+    "summary": "jp-in-ml-torso-stand(1x2), jp-in-ml-bench(3x2), jp-in-ml-screen(8x2), jp-in-of-stool(1x1), jp-in-of-copier(1x2), jp-in-of-desk-e(1x2)"
+  },
+  {
+    "bnum": 23,
+    "bname": "b23_of",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b23_of",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-of-desk-n",
+      "jp-ogv2-in-of-desk-s",
+      "jp-ogv2-in-of-desk-w",
+      "jp-ogv2-in-of-directory",
+      "jp-ogv2-in-of-elevator-button",
+      "jp-ogv2-in-of-partition"
+    ],
+    "summary": "jp-in-of-desk-n(1x2), jp-in-of-desk-s(1x2), jp-in-of-desk-w(1x2), jp-in-of-directory(1x2), jp-in-of-elevator-button(1x2), jp-in-of-partition(1x2)"
+  },
+  {
+    "bnum": 24,
+    "bname": "b24_of",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b24_of",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-of-boss-desk-e",
+      "jp-ogv2-in-of-boss-desk-w",
+      "jp-ogv2-in-of-boss-desk",
+      "jp-ogv2-in-of-mailbox-wall",
+      "jp-ogv2-in-of-window-blind",
+      "jp-ogv2-in-of-stairwell-down"
+    ],
+    "summary": "jp-in-of-boss-desk-e(1x3), jp-in-of-boss-desk-w(1x3), jp-in-of-boss-desk(2x2), jp-in-of-mailbox-wall(2x2), jp-in-of-window-blind(2x2), jp-in-of-stairwell-down(2x3)"
+  },
+  {
+    "bnum": 25,
+    "bname": "b25_of",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b25_of",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-of-whiteboard",
+      "jp-ogv2-in-oshiire",
+      "jp-ogv2-in-ox-desk-wagon",
+      "jp-ogv2-in-ox-projector-screen",
+      "jp-ogv2-in-ox-security-desk",
+      "jp-ogv2-in-ox-standing-table"
+    ],
+    "summary": "jp-in-of-whiteboard(2x3), jp-in-oshiire(2x2), jp-in-ox-desk-wagon(1x1), jp-in-ox-projector-screen(2x2), jp-in-ox-security-desk(2x2), jp-in-ox-standing-table(2x2)"
+  },
+  {
+    "bnum": 26,
+    "bname": "b26_ox",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b26_ox",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-ox-whiteboard-wall",
+      "jp-ogv2-in-pb-wash-stool",
+      "jp-ogv2-in-pb-bandai",
+      "jp-ogv2-in-pb-basket-shelf",
+      "jp-ogv2-in-pb-curtain",
+      "jp-ogv2-in-pb-exam-bed"
+    ],
+    "summary": "jp-in-ox-whiteboard-wall(3x2), jp-in-pb-wash-stool(1x1), jp-in-pb-bandai(1x2), jp-in-pb-basket-shelf(2x1), jp-in-pb-curtain(1x2), jp-in-pb-exam-bed(1x2)"
+  },
+  {
+    "bnum": 27,
+    "bname": "b27_pb",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b27_pb",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-pb-massage-chair",
+      "jp-ogv2-in-pb-med-cabinet",
+      "jp-ogv2-in-pb-office-chair-n",
+      "jp-ogv2-in-pb-office-chair-s",
+      "jp-ogv2-in-pb-wash-station",
+      "jp-ogv2-in-pb-doctor-desk"
+    ],
+    "summary": "jp-in-pb-massage-chair(1x2), jp-in-pb-med-cabinet(1x2), jp-in-pb-office-chair-n(1x2), jp-in-pb-office-chair-s(1x2), jp-in-pb-wash-station(1x2), jp-in-pb-doctor-desk(2x2)"
+  },
+  {
+    "bnum": 28,
+    "bname": "b28_pb",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b28_pb",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-pb-map-board",
+      "jp-ogv2-in-pb-mural",
+      "jp-ogv2-in-po-mail-bag",
+      "jp-ogv2-in-po-counter",
+      "jp-ogv2-in-po-mail-cart",
+      "jp-ogv2-in-po-poster"
+    ],
+    "summary": "jp-in-pb-map-board(2x2), jp-in-pb-mural(3x2), jp-in-po-mail-bag(1x1), jp-in-po-counter(1x2), jp-in-po-mail-cart(1x2), jp-in-po-poster(1x2)"
+  },
+  {
+    "bnum": 29,
+    "bname": "b29_po",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b29_po",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-po-staff-desk",
+      "jp-ogv2-in-rug",
+      "jp-ogv2-in-sc-chair-s",
+      "jp-ogv2-in-sc-lab-stool",
+      "jp-ogv2-in-sc-music-chair-n",
+      "jp-ogv2-in-sc-podium"
+    ],
+    "summary": "jp-in-po-staff-desk(2x2), jp-in-rug(3x2), jp-in-sc-chair-s(1x1), jp-in-sc-lab-stool(1x1), jp-in-sc-music-chair-n(1x1), jp-in-sc-podium(1x1)"
+  },
+  {
+    "bnum": 30,
+    "bname": "b30_sc",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b30_sc",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-sc-staff-chair-n",
+      "jp-ogv2-in-sc-staff-chair-s",
+      "jp-ogv2-in-sc-sunoko",
+      "jp-ogv2-in-sc-copy-machine",
+      "jp-ogv2-in-sc-lab-bench",
+      "jp-ogv2-in-sc-music-stand"
+    ],
+    "summary": "jp-in-sc-staff-chair-n(1x1), jp-in-sc-staff-chair-s(1x1), jp-in-sc-sunoko(1x1), jp-in-sc-copy-machine(1x2), jp-in-sc-lab-bench(2x1), jp-in-sc-music-stand(1x2)"
+  },
+  {
+    "bnum": 31,
+    "bname": "b31_sc",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b31_sc",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-sc-scale",
+      "jp-ogv2-in-sc-sink",
+      "jp-ogv2-in-sc-urinal",
+      "jp-ogv2-in-sc-nurse-bed",
+      "jp-ogv2-in-sc-book-island",
+      "jp-ogv2-in-sc-whiteboard"
+    ],
+    "summary": "jp-in-sc-scale(1x2), jp-in-sc-sink(1x2), jp-in-sc-urinal(1x2), jp-in-sc-nurse-bed(1x3), jp-in-sc-book-island(2x2), jp-in-sc-whiteboard(2x2)"
+  },
+  {
+    "bnum": 32,
+    "bname": "b32_sc",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b32_sc",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-sc-back-locker",
+      "jp-ogv2-in-sc-piano",
+      "jp-ogv2-in-sc-washstand",
+      "jp-ogv2-in-sc-water-tank",
+      "jp-ogv2-in-sc-blackboard",
+      "jp-ogv2-in-sh-consult"
+    ],
+    "summary": "jp-in-sc-back-locker(3x2), jp-in-sc-piano(2x3), jp-in-sc-washstand(3x2), jp-in-sc-water-tank(2x3), jp-in-sc-blackboard(4x2), jp-in-sh-consult(1x1)"
+  },
+  {
+    "bnum": 33,
+    "bname": "b33_sh",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b33_sh",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-sh-tray-stand",
+      "jp-ogv2-in-sh-barber-chair-n",
+      "jp-ogv2-in-sh-barber-chair-s",
+      "jp-ogv2-in-sh-dough-bench",
+      "jp-ogv2-in-sh-fish-ice",
+      "jp-ogv2-in-sh-shampoo"
+    ],
+    "summary": "jp-in-sh-tray-stand(1x1), jp-in-sh-barber-chair-n(1x2), jp-in-sh-barber-chair-s(1x2), jp-in-sh-dough-bench(2x1), jp-in-sh-fish-ice(2x1), jp-in-sh-shampoo(1x2)"
+  },
+  {
+    "bnum": 34,
+    "bname": "b34_sh",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b34_sh",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-sh-shutter-2",
+      "jp-ogv2-in-sh-washer",
+      "jp-ogv2-in-sh-wrap-table",
+      "jp-ogv2-in-sh-shutter",
+      "jp-ogv2-in-sh-waiting-bench",
+      "jp-ogv2-in-shoes-pair"
+    ],
+    "summary": "jp-in-sh-shutter-2(2x1), jp-in-sh-washer(1x2), jp-in-sh-wrap-table(2x1), jp-in-sh-shutter(3x1), jp-in-sh-waiting-bench(2x2), jp-in-shoes-pair(1x1)"
+  },
+  {
+    "bnum": 35,
+    "bname": "b35_shoji",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b35_shoji",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-shoji-window",
+      "jp-ogv2-in-slippers",
+      "jp-ogv2-in-st-edge",
+      "jp-ogv2-in-st-car-door-s",
+      "jp-ogv2-in-st-car-end",
+      "jp-ogv2-in-st-strap"
+    ],
+    "summary": "jp-in-shoji-window(2x2), jp-in-slippers(1x1), jp-in-st-edge(1x1), jp-in-st-car-door-s(2x1), jp-in-st-car-end(1x2), jp-in-st-strap(1x2)"
+  },
+  {
+    "bnum": 36,
+    "bname": "b36_st",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b36_st",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-st-long-seat-s",
+      "jp-ogv2-in-st-pole",
+      "jp-ogv2-in-st-priority-seat-s",
+      "jp-ogv2-in-st-office-window",
+      "jp-ogv2-in-st-timetable",
+      "jp-ogv2-in-st-fare-map"
+    ],
+    "summary": "jp-in-st-long-seat-s(3x1), jp-in-st-pole(1x3), jp-in-st-priority-seat-s(3x1), jp-in-st-office-window(2x2), jp-in-st-timetable(2x2), jp-in-st-fare-map(3x2)"
+  },
+  {
+    "bnum": 37,
+    "bname": "b37_st",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b37_st",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-st-long-seat",
+      "jp-ogv2-in-st-priority-seat",
+      "jp-ogv2-in-sx-class-plate",
+      "jp-ogv2-in-sx-hydrant-box",
+      "jp-ogv2-in-sx-pa-speaker",
+      "jp-ogv2-in-toilet-handwash"
+    ],
+    "summary": "jp-in-st-long-seat(3x2), jp-in-st-priority-seat(3x2), jp-in-sx-class-plate(1x2), jp-in-sx-hydrant-box(1x2), jp-in-sx-pa-speaker(1x2), jp-in-toilet-handwash(1x1)"
+  },
+  {
+    "bnum": 38,
+    "bname": "b38_toilet",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b38_toilet",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-toilet-mat",
+      "jp-ogv2-in-toilet-paper",
+      "jp-ogv2-in-toilet",
+      "jp-ogv2-in-towel-rack",
+      "jp-ogv2-in-tv-board",
+      "jp-ogv2-in-ug-debris"
+    ],
+    "summary": "jp-in-toilet-mat(1x1), jp-in-toilet-paper(1x1), jp-in-toilet(1x2), jp-in-towel-rack(1x1), jp-in-tv-board(2x2), jp-in-ug-debris(1x1)"
+  },
+  {
+    "bnum": 39,
+    "bname": "b39_ug",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b39_ug",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-ug-item-firstaid",
+      "jp-ogv2-in-ug-item-lantern",
+      "jp-ogv2-in-ug-item-toolbox",
+      "jp-ogv2-in-ug-pipe-h",
+      "jp-ogv2-in-ug-pipe-v",
+      "jp-ogv2-in-ug-puddle"
+    ],
+    "summary": "jp-in-ug-item-firstaid(1x1), jp-in-ug-item-lantern(1x1), jp-in-ug-item-toolbox(1x1), jp-in-ug-pipe-h(1x1), jp-in-ug-pipe-v(1x1), jp-in-ug-puddle(1x1)"
+  },
+  {
+    "bnum": 40,
+    "bname": "b40_ug",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b40_ug",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-ug-light-emergency",
+      "jp-ogv2-in-ug-light-off",
+      "jp-ogv2-in-ug-rat-hole",
+      "jp-ogv2-in-ug-cable-rack",
+      "jp-ogv2-in-wall-clock",
+      "jp-ogv2-in-wardrobe"
+    ],
+    "summary": "jp-in-ug-light-emergency(1x2), jp-in-ug-light-off(1x2), jp-in-ug-rat-hole(1x2), jp-in-ug-cable-rack(2x2), jp-in-wall-clock(1x1), jp-in-wardrobe(2x2)"
+  },
+  {
+    "bnum": 41,
+    "bname": "b41_wh",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b41_wh",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-wh-catwalk-rail",
+      "jp-ogv2-in-wh-crate",
+      "jp-ogv2-in-wh-debris-paper",
+      "jp-ogv2-in-wh-drum",
+      "jp-ogv2-in-wh-fallen-panel",
+      "jp-ogv2-in-wh-glass-shards"
+    ],
+    "summary": "jp-in-wh-catwalk-rail(1x1), jp-in-wh-crate(1x1), jp-in-wh-debris-paper(1x1), jp-in-wh-drum(1x1), jp-in-wh-fallen-panel(1x1), jp-in-wh-glass-shards(1x1)"
+  },
+  {
+    "bnum": 42,
+    "bname": "b42_wh",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b42_wh",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-wh-item-bag",
+      "jp-ogv2-in-wh-item-safe",
+      "jp-ogv2-in-wh-ladder-hatch",
+      "jp-ogv2-in-wh-puddle",
+      "jp-ogv2-in-wh-rope-coil",
+      "jp-ogv2-in-wh-rubble"
+    ],
+    "summary": "jp-in-wh-item-bag(1x1), jp-in-wh-item-safe(1x1), jp-in-wh-ladder-hatch(1x1), jp-in-wh-puddle(1x1), jp-in-wh-rope-coil(1x1), jp-in-wh-rubble(1x1)"
+  },
+  {
+    "bnum": 43,
+    "bname": "b43_wh",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b43_wh",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-wh-chain-hoist",
+      "jp-ogv2-in-wh-emergency-lamp",
+      "jp-ogv2-in-wh-exit-sign",
+      "jp-ogv2-in-wh-item-manifest",
+      "jp-ogv2-in-wh-light-hang",
+      "jp-ogv2-in-wh-mall-bench"
+    ],
+    "summary": "jp-in-wh-chain-hoist(1x2), jp-in-wh-emergency-lamp(1x2), jp-in-wh-exit-sign(1x2), jp-in-wh-item-manifest(1x2), jp-in-wh-light-hang(1x2), jp-in-wh-mall-bench(2x1)"
+  },
+  {
+    "bnum": 44,
+    "bname": "b44_wh",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b44_wh",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-wh-pallet",
+      "jp-ogv2-in-wh-fluor-broken",
+      "jp-ogv2-in-wh-fountain-dry",
+      "jp-ogv2-in-wh-office-cabin",
+      "jp-ogv2-in-wh-tarp-pile",
+      "jp-ogv2-in-wh-container-v"
+    ],
+    "summary": "jp-in-wh-pallet(1x2), jp-in-wh-fluor-broken(2x2), jp-in-wh-fountain-dry(2x2), jp-in-wh-office-cabin(2x2), jp-in-wh-tarp-pile(2x2), jp-in-wh-container-v(2x7)"
+  },
+  {
+    "bnum": 45,
+    "bname": "b45_wh",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b45_wh",
+    "count": 6,
+    "ids": [
+      "jp-ogv2-in-wh-container-v-blue",
+      "jp-ogv2-in-wh-container-v-green",
+      "jp-ogv2-in-wh-container-h",
+      "jp-ogv2-in-wh-container-h-blue",
+      "jp-ogv2-in-wh-container-h-green",
+      "jp-ogv2-in-window-sash-small"
+    ],
+    "summary": "jp-in-wh-container-v-blue(2x7), jp-in-wh-container-v-green(2x7), jp-in-wh-container-h(6x3), jp-in-wh-container-h-blue(6x3), jp-in-wh-container-h-green(6x3), jp-in-window-sash-small(1x1)"
+  },
+  {
+    "bnum": 46,
+    "bname": "b46_window",
+    "bdir": "tiledata/jp-audit-remakes/w4_jp_interior/b46_window",
+    "count": 2,
+    "ids": [
+      "jp-ogv2-in-window-sash",
+      "jp-ogv2-in-zataku"
+    ],
+    "summary": "jp-in-window-sash(2x2), jp-in-zataku(2x1)"
+  }
+]
