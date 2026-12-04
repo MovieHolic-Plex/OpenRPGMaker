@@ -110,3 +110,38 @@ function compareParts(a, b) {
   }
   return 0;
 }
+
+/**
+ * 발행된(초안 아님, `published_at` 존재) `vX.Y.Z` 릴리스 목록에서 기준 정보를 뽑는다.
+ *
+ * 왜 (2026-12-02 v0.514.0/v0.515.0 사고): 이전 초안(`v0.514.0`)이 상위 판(`v0.515.0`)보다 뒤늦게
+ * 발행돼 `published_at` 이 더 최근이 되면, `published_at` 내림차순 1번을 `sinceTag` 로 잡는 순간
+ * `auto-release` 가 `v0.515.0` 에 이미 실린 커밋을 미발행으로 오판해 5분마다 `propose` 실패
+ * (`v0.515.0 이후 커밋 없음`)에 빠진다.
+ *
+ * - `sinceTag`: 가장 높은 semver 버전(`highestReleaseTag`) — 커밋·차분 기준선은 절대 뒤로 가지 않는다.
+ * - `lastPublishedAt`: 가장 최근 `published_at` — 발행 쿨다운 계산용.
+ *
+ * @param {ReadonlyArray<{ tag_name?: string | null, draft?: boolean, published_at?: string | null }> | null | undefined} releases
+ * @returns {{ readonly sinceTag: string, readonly lastPublishedAt: string, readonly tagPublishedAt: string } | null}
+ */
+export function selectPublishedBaseline(releases) {
+  const published = (Array.isArray(releases) ? releases : []).filter(
+    (release) =>
+      release &&
+      !release.draft &&
+      typeof release.published_at === "string" &&
+      release.published_at.trim() !== "" &&
+      /^v\d+\.\d+\.\d+$/u.test(release.tag_name ?? ""),
+  );
+  if (published.length === 0) return null;
+  const sinceTag = highestReleaseTag(published.map((release) => release.tag_name));
+  if (!sinceTag) return null;
+  const highestRelease = published.find((release) => release.tag_name === sinceTag) ?? published[0];
+  const mostRecent = [...published].sort((a, b) => String(b.published_at).localeCompare(String(a.published_at)))[0];
+  return {
+    sinceTag,
+    lastPublishedAt: mostRecent.published_at,
+    tagPublishedAt: highestRelease.published_at,
+  };
+}
