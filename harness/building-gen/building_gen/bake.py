@@ -242,9 +242,14 @@ def bake_seed_to_bundles(
     *,
     retire_legacy: bool = True,
     waiver_id: str = "owner-building-gen-100-2026-12-02",
+    only_tileset: str | None = None,
+    write_waiver: bool = False,
 ) -> dict[str, Any]:
     """Verify, pack (Track 1), bake into bundled tilesets (Track 2), and retire legacy buildings."""
     import sys as _sys
+
+    if only_tileset is not None and only_tileset not in WORLD_BUNDLES:
+        raise ValueError(f"Unknown --tileset '{only_tileset}'")
 
     core_dir = str(repo_root / "src" / "harnesses" / "_core")
     if core_dir not in _sys.path:
@@ -259,19 +264,27 @@ def bake_seed_to_bundles(
     seen_sha: set[str] = set()
     total_parts = 0
     total_compounds = 0
+    baked_kits = 0
+    baked_parts = 0
+    baked_compounds = 0
 
     for entry in kits_entries:
         tid = str(entry["tilesetId"])
         if tid not in WORLD_BUNDLES:
             raise ValueError(f"seed kit '{entry['id']}' has unknown bundled tilesetId '{tid}'")
         kit_path = repo_root / str(entry["kitSpec"])
-        spec, part_images, compounds, errors, _warnings = load_and_assemble_kit(kit_path, write_assembled=True)
+        is_target_kit = only_tileset is None or tid == only_tileset
+        spec, part_images, compounds, errors, _warnings = load_and_assemble_kit(kit_path, write_assembled=is_target_kit)
         if errors:
             raise RuntimeError(f"Gate failure in {entry['id']} ({kit_path}):\n  " + "\n  ".join(errors[:12]))
 
         # Track 1: QA sheets + deduplicated oprn-store-pack/1
-        render_qa_sheets(spec, part_images, compounds, kit_path.parent / "qa")
-        build_modular_store_pack(kit_path, kit_path.parent / "dist-pack")
+        if is_target_kit:
+            render_qa_sheets(spec, part_images, compounds, kit_path.parent / "qa")
+            build_modular_store_pack(kit_path, kit_path.parent / "dist-pack")
+            baked_kits += 1
+            baked_parts += len(part_images)
+            baked_compounds += len(compounds)
 
         total_parts += len(part_images)
         total_compounds += len(compounds)
@@ -288,28 +301,27 @@ def bake_seed_to_bundles(
                     "height": comp.image.height,
                 })
 
-    # Write owner-waive receipt BEFORE object_gate refusal checks (contexts: bundle & shared only)
     waiver_path = repo_root / "harness-data" / "object-gate" / "waivers" / f"{waiver_id}.json"
-    waiver_path.parent.mkdir(parents=True, exist_ok=True)
-    waiver_path.write_text(
-        json.dumps(
-            {
-                "schema": "oprn-object-gate-owner-waiver/1",
-                "id": waiver_id,
-                "owner": "고퀄리티 건물들을 집중적으로 배치하고, 기존 건물들은 공격적으로 퇴역시키려고함. 고퀄리티 건물들을 100종을 목표로 해라. 네가 이 건물들을 만들고 하는 것들을 building gen 스킬(또는 하네스)로 명명하고, 다양한 스타일의 건물들을 100종 지을 수 있게해.",
-                "decidedAt": "2026-12-02",
-                "recordedBy": "Antigravity — 사용자 대화 직접 지시 (2026-12-02)",
-                "contexts": ["bundle", "shared"],
-                "note": f"building-gen 다중 스타일 고품질 조립형 건물 {total_compounds}종 ({len(grouped_compounds)}개 월드, 잠금 팔레트 pv=0·av=0·#000000=0, 기둥 무결성 P10/C5·계단 연속성 C6 통과) (3/4 관문 미통과 — 오너 면제)",
-                "items": waiver_items,
-            },
-            ensure_ascii=False,
-            indent=2,
+    if write_waiver:
+        waiver_path.parent.mkdir(parents=True, exist_ok=True)
+        waiver_path.write_text(
+            json.dumps(
+                {
+                    "schema": "oprn-object-gate-owner-waiver/1",
+                    "id": waiver_id,
+                    "owner": "고퀄리티 건물들을 집중적으로 배치하고, 기존 건물들은 공격적으로 퇴역시키려고함. 고퀄리티 건물들을 100종을 목표로 해라. 네가 이 건물들을 만들고 하는 것들을 building gen 스킬(또는 하네스)로 명명하고, 다양한 스타일의 건물들을 100종 지을 수 있게해.",
+                    "decidedAt": "2026-12-02",
+                    "recordedBy": "Antigravity — 사용자 대화 직접 지시 (2026-12-02)",
+                    "contexts": ["bundle", "shared"],
+                    "note": f"building-gen 다중 스타일 고품질 조립형 건물 {total_compounds}종 ({len(grouped_compounds)}개 월드, 잠금 팔레트 pv=0·av=0·#000000=0, 기둥 무결성 P10/C5·계단 연속성 C6 통과) (3/4 관문 미통과 — 오너 면제)",
+                    "items": waiver_items,
+                },
+                ensure_ascii=False,
+                indent=2,
+            )
+            + "\n",
+            encoding="utf-8",
         )
-        + "\n",
-        encoding="utf-8",
-    )
-    # Reload object-gate cache if cached in module
     if hasattr(OG, "_WAIVER_CACHE"):
         OG._WAIVER_CACHE = None
 
@@ -318,8 +330,10 @@ def bake_seed_to_bundles(
     world_reports: dict[str, Any] = {}
     all_retired_ids: set[str] = set()
 
-    # Retire across ALL 19 WORLD_BUNDLES when retire_legacy=True, and append new compounds where present
-    target_worlds = list(WORLD_BUNDLES.keys()) if retire_legacy else list(grouped_compounds.keys())
+    if only_tileset is not None:
+        target_worlds = [only_tileset]
+    else:
+        target_worlds = list(WORLD_BUNDLES.keys()) if retire_legacy else list(grouped_compounds.keys())
 
     for tid in target_worlds:
         stem, slug, pfx, themes_ko, _default_sign = WORLD_BUNDLES[tid]
@@ -355,10 +369,10 @@ def bake_seed_to_bundles(
         pinned_tids = set(own_cells.values())
         assert all(t >= base_count for t in pinned_tids), f"{tid}: pinned tid < base_count"
         own = {"version": 1, "cells": dict(own_cells), "baseCount": base_count}
-        count = max([base_count] + [t + 1 for t in pinned_tids])
+        # Never collide with or shift subsequent shipped packs appended after bgen (`count >= count0`)!
+        count = max([count0, base_count] + [t + 1 for t in pinned_tids])
 
-        base_rows = math.ceil(base_count / cols)
-        before_crop = np.asarray(sheet0.crop((0, 0, cols * TILE_SIZE, min(sheet0.height, base_rows * TILE_SIZE))))
+        before_arr = np.asarray(sheet0)
 
         mine: dict[int, tuple[Image.Image, dict[str, bool], str, dict[str, Any]]] = {}
 
@@ -380,36 +394,41 @@ def bake_seed_to_bundles(
             why = OG.refusal(comp.image, kind="structure", context="bundle")
             if why is not None:
                 raise RuntimeError(f"ObjectGate refused {tid}/{comp.id}: {why}")
-            kobj, tids = _compile_compound_kit(comp, pfx, themes_ko, waiver_id, alloc_slot)
+            matched_w = OG.read_owner_waiver(OG.pixel_sha256(comp.image))
+            comp_wid = str(((matched_w or {}).get("batch") or {}).get("id") or waiver_id)
+            kobj, tids = _compile_compound_kit(comp, pfx, themes_ko, comp_wid, alloc_slot)
             new_kits.append(kobj)
             all_tids.extend(tids)
 
         if world_comps:
             rows_n = math.ceil(count / cols)
-            out_sheet = Image.new("RGBA", (cols * TILE_SIZE, rows_n * TILE_SIZE), (0, 0, 0, 0))
+            out_sheet = Image.new("RGBA", (cols * TILE_SIZE, max(sheet0.height, rows_n * TILE_SIZE)), (0, 0, 0, 0))
             if sheet0.height > 0:
-                out_sheet.paste(sheet0.crop((0, 0, cols * TILE_SIZE, min(sheet0.height, base_rows * TILE_SIZE))), (0, 0))
+                out_sheet.paste(sheet0, (0, 0))
             for slot_tid, (cell_im, *_r) in mine.items():
                 px_x, px_y = (slot_tid % cols) * TILE_SIZE, (slot_tid // cols) * TILE_SIZE
                 out_sheet.paste(Image.new("RGBA", (TILE_SIZE, TILE_SIZE), (0, 0, 0, 0)), (px_x, px_y))
                 out_sheet.paste(cell_im, (px_x, px_y))
 
-            after_crop = np.asarray(out_sheet.crop((0, 0, cols * TILE_SIZE, min(sheet0.height, base_rows * TILE_SIZE))))
+            after_arr = np.asarray(out_sheet)
             pin_diffs = 0
-            for tid_chk in range(base_count):
+            all_own_tids = set(own["cells"].values())
+            for tid_chk in range(count0):
+                if tid_chk in all_own_tids:
+                    continue
                 cx, cy = (tid_chk % cols) * TILE_SIZE, (tid_chk // cols) * TILE_SIZE
-                if cy + TILE_SIZE <= before_crop.shape[0]:
+                if cy + TILE_SIZE <= before_arr.shape[0]:
                     if not np.array_equal(
-                        before_crop[cy : cy + TILE_SIZE, cx : cx + TILE_SIZE],
-                        after_crop[cy : cy + TILE_SIZE, cx : cx + TILE_SIZE],
+                        before_arr[cy : cy + TILE_SIZE, cx : cx + TILE_SIZE],
+                        after_arr[cy : cy + TILE_SIZE, cx : cx + TILE_SIZE],
                     ):
                         pin_diffs += 1
             assert pin_diffs == 0, f"{tid}: pin_diffs={pin_diffs} != 0"
 
-            ts["passability"] = list(ts["passability"][:base_count])
-            ts["priority"] = list(ts["priority"][:base_count])
-            ts["terrain"] = list(ts["terrain"][:base_count])
-            ts["tileMeta"] = list(ts["tileMeta"][:base_count])
+            ts["passability"] = list(ts["passability"])
+            ts["priority"] = list(ts["priority"])
+            ts["terrain"] = list(ts["terrain"])
+            ts["tileMeta"] = list(ts["tileMeta"])
             while len(ts["passability"]) < count:
                 ts["passability"].append(PASS)
             while len(ts["priority"]) < count:
@@ -425,6 +444,8 @@ def bake_seed_to_bundles(
                 ts["terrain"][slot_tid] = 0
                 ts["tileMeta"][slot_tid] = mobj
             ts["count"] = count
+            if ts.get("libraryEnd") is not None:
+                ts["libraryEnd"] = count
             out_sheet.save(png_path, optimize=True)
             if sh_path.is_file():
                 sh_path.write_text(json.dumps({"tilesPerRow": cols, "count": count}) + "\n", encoding="utf-8")
@@ -509,6 +530,8 @@ def bake_seed_to_bundles(
         new_sb_entries: list[dict[str, Any]] = []
         new_sb_ids: set[str] = set()
         for tid, pairs in grouped_compounds.items():
+            if only_tileset is not None and tid != only_tileset:
+                continue
             if tid not in SIGNBOARD_17_WORLDS:
                 continue
             _stem, _slug, _pfx, _themes, default_sign = WORLD_BUNDLES[tid]
@@ -534,20 +557,31 @@ def bake_seed_to_bundles(
                         },
                     })
         sb_added = len(new_sb_entries)
-        sb_doc["entries"] = [
-            e for e in sb_doc.get("entries", [])
-            if e.get("kitId") not in new_sb_ids
-        ] + new_sb_entries
-        sb_path.write_text(json.dumps(sb_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        if new_sb_entries:
+            sb_doc["entries"] = [
+                e for e in sb_doc.get("entries", [])
+                if e.get("kitId") not in new_sb_ids
+            ] + new_sb_entries
+            sb_path.write_text(json.dumps(sb_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
-    # Write retirement ledger receipt
+    # Write retirement ledger receipt (merge when only_tileset is set so other worlds stay intact)
     ret_path = repo_root / "harness-data" / "building-gen" / "retired-legacy-buildings.json"
+    prev_by_ts: dict[str, Any] = {}
+    if only_tileset is not None and ret_path.is_file():
+        prev_by_ts = dict((json.loads(ret_path.read_text(encoding="utf-8")).get("byTileset") or {}))
+    merged_by_ts = {
+        **prev_by_ts,
+        **{k: {"count": len(v), "ids": v} for k, v in retired_by_world.items() if v},
+    }
+    if only_tileset is not None and only_tileset not in retired_by_world and only_tileset in merged_by_ts:
+        pass
+    total_retired_count = sum(int(v.get("count", 0)) for v in merged_by_ts.values())
     ret_doc = {
         "schema": "oprn-building-gen-retirement/1",
         "updatedAt": "2026-12-02",
-        "totalRetiredBuildings": len(all_retired_ids),
+        "totalRetiredBuildings": total_retired_count,
         "totalAddedBuildingGenCompounds": total_compounds,
-        "byTileset": {k: {"count": len(v), "ids": v} for k, v in retired_by_world.items() if v},
+        "byTileset": merged_by_ts,
     }
     ret_path.write_text(json.dumps(ret_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -555,6 +589,9 @@ def bake_seed_to_bundles(
         "totalKits": len(kits_entries),
         "totalParts": total_parts,
         "totalCompounds": total_compounds,
+        "bakedKits": baked_kits,
+        "bakedParts": baked_parts,
+        "bakedCompounds": baked_compounds,
         "totalRetiredLegacyBuildings": len(all_retired_ids),
         "signboardsAdded": sb_added,
         "waiverPath": str(waiver_path.relative_to(repo_root)),

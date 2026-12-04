@@ -74,7 +74,7 @@
       "kitSpec": "tiledata/beodeul-city/bgen-v1/kit.json",
       "palette": "harness/building-gen/palettes/beodeul-city.json",
       "generatorScript": "scripts/content/beodeul-bgen-v1/{b1_beodeul_harbour_civic,b2_beodeul_noble_citadel,b3_beodeul_civic_guilds,b4_beodeul_royal_sanctuary}.py",
-      "summary": "버들항 실화소 100색 잠금 · 115종 조립 부품(테라코타·반목조 + 청석·백회석 + 성당·비전탑·대길드·수도원) + 8종 표준 토폴로지 전수 구현 L·XL 16동"
+      "summary": "버들항 실화소 100색 잠금 · 124종 조립 부품(테라코타·반목조 + 청석·백회석 + 성당·비전탑·대길드·수도원) + 8종 표준 토폴로지 전수 구현 L·XL 16동"
     },
     {
       "id": "ref34-modular-kit",

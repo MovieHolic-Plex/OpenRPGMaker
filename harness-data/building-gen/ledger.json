@@ -2,7 +2,7 @@
   "schema": "oprn-building-gen-ledger/1",
   "updatedAt": "2026-12-03",
   "kitCount": 20,
-  "totalParts": 752,
+  "totalParts": 761,
   "totalCompounds": 120,
   "kits": [
     {
@@ -11,11 +11,11 @@
       "kitSpec": "tiledata/beodeul-city/bgen-v1/kit.json",
       "palette": "harness/building-gen/palettes/beodeul-city.json",
       "generatorScript": "scripts/content/beodeul-bgen-v1/{b1_beodeul_harbour_civic,b2_beodeul_noble_citadel,b3_beodeul_civic_guilds,b4_beodeul_royal_sanctuary}.py",
-      "summary": "버들항 실화소 100색 잠금 · 115종 조립 부품(테라코타·반목조 + 청석·백회석 + 성당·비전탑·대길드·수도원) + 8종 표준 토폴로지 전수 구현 L·XL 16동",
-      "partsCount": 115,
+      "summary": "버들항 실화소 100색 잠금 · 124종 조립 부품(테라코타·반목조 + 청석·백회석 + 성당·비전탑·대길드·수도원) + 8종 표준 토폴로지 전수 구현 L·XL 16동",
+      "partsCount": 124,
       "compoundsCount": 16,
-      "dedupedTileCount": 1122,
-      "sheetBlob": "5c9c20b424014d99643967e31d8595854549f3e317ee0ab41abe39c21047fb2a",
+      "dedupedTileCount": 1217,
+      "sheetBlob": "91d3d799ae40481619dd9fb2260dceb6434a95532a73804ee29038b403b7f557",
       "parts": [
         {
           "id": "tc_roof_hip_l",
@@ -687,14 +687,21 @@
           "role": "crown",
           "w": 4,
           "h": 4,
-          "fileSha256": "40da491c90791be393870f685a77680294446f40b08c4d7dc9644c96743551b7"
+          "fileSha256": "3cb1acd79516281c9554e9a41fd2a18ed5c4aef4f0976ca2418b0e3ec7d8cf78"
+        },
+        {
+          "id": "rs_buttress_sun_pinnacle_5h",
+          "role": "prop_addon",
+          "w": 1,
+          "h": 5,
+          "fileSha256": "d1bd53a7f79e3a6f7508b573c35aa847952b45338353095be5e2ed5ca1bbb4d7"
         },
         {
           "id": "rs_gable_sun_rose",
           "role": "gable_front",
           "w": 4,
           "h": 2,
-          "fileSha256": "b4deb797b3f66da5a1ec52b75d9bc371bfa6ca652261648f9a5496937199f17e"
+          "fileSha256": "fff859623463c4446c4ea24a80a73cd34ba5801ee26dbb23e460f02b38e20c44"
         },
         {
           "id": "rs_win_stained_lancet",
@@ -708,7 +715,7 @@
           "role": "grand_portal",
           "w": 4,
           "h": 3,
-          "fileSha256": "6bd64c0e902bfb86b128ca38e8e7b7e3c285bbd5b28e7800d4cd6ff89eb2098d"
+          "fileSha256": "6df1c8ddd2809c8bb7d5b54448a2076e65d740be8764875e14c4151f1cf62d51"
         },
         {
           "id": "rs_stair_cathedral_sun_4w",
@@ -722,21 +729,63 @@
           "role": "tower_top",
           "w": 4,
           "h": 4,
-          "fileSha256": "d1fd3d97cd4002cfc1441ae003bb0b43abe3acde52bd9863917ac8a8c932f139"
+          "fileSha256": "533f5ce441440f3f7a0451df5452ab853d71a45d6db5c42647c40838ba10b198"
         },
         {
           "id": "rs_tower_arcane_gallery_4w",
           "role": "tower_shaft",
           "w": 4,
           "h": 1,
-          "fileSha256": "ae4ae7c29be5a29cb43d2690b2fe9a4dc75862a420a1c26cfc9d41efbf9bf437"
+          "fileSha256": "f5f0e39a83cb74eba7ce76594cf70f23962556551bb6009baedcecf312286293"
         },
         {
           "id": "rs_tower_arcane_shaft_4w",
           "role": "tower_shaft",
           "w": 4,
           "h": 2,
-          "fileSha256": "47a5e9e2e1f6b6ec2f76969ac7d4c71b906be8232f44e0a937485fb55638d7f3"
+          "fileSha256": "220944fe82f363c5a8b0c410084c078f61ada6be65228808ed9dabb2a259e14b"
+        },
+        {
+          "id": "rs_wall_arcane_cylinder_2f_4w",
+          "role": "tower_shaft",
+          "w": 4,
+          "h": 2,
+          "fileSha256": "3683655ff45cd443b42c3135417534d0ec14fac1fc510293262fa118833df06d"
+        },
+        {
+          "id": "rs_base_arcane_buttress_4w",
+          "role": "tower_base",
+          "w": 4,
+          "h": 2,
+          "fileSha256": "9fa8520d8288e8c053afd05b1d57e64793c83f10c3e9e775a812a778ca881768"
+        },
+        {
+          "id": "rs_gable_arcane_orrery_4w",
+          "role": "gable_front",
+          "w": 4,
+          "h": 2,
+          "fileSha256": "84ad3d4bafd7bc3e09e66e7cedf8c6d53e829c9c4d5e9f6e9ff4ca05ec82fe1b"
+        },
+        {
+          "id": "rs_addon_arcane_spirelet",
+          "role": "prop_addon",
+          "w": 2,
+          "h": 2,
+          "fileSha256": "8b82e346eac9109922fec749e0c232c80cde0883d003ebf5b951a28d8f3c8200"
+        },
+        {
+          "id": "rs_shadow_spire_seam_5h",
+          "role": "prop_addon",
+          "w": 1,
+          "h": 5,
+          "fileSha256": "cf3a4cfb94e9ebd4a1934c5abfe19073812f7fc8b20a564e3cb00636658257bd"
+        },
+        {
+          "id": "rs_pedestal_arcane_lantern_2w",
+          "role": "prop_addon",
+          "w": 2,
+          "h": 1,
+          "fileSha256": "446ffc8c16fe5e00cd2aaca80b20ed91d0f8d50e4b6c2416f5ca3bee12dd670b"
         },
         {
           "id": "rs_win_arcane_arch",
@@ -750,49 +799,63 @@
           "role": "grand_portal",
           "w": 4,
           "h": 3,
-          "fileSha256": "6203ade37e3db99b02264970211254949e68cfe8e87caafa07816d34813021b5"
+          "fileSha256": "c10fe736dab8748e5affe430285eadd6854f196d4820e670351c4b180725f57d"
         },
         {
           "id": "rs_balustrade_crystal_4w",
           "role": "wall_fence",
           "w": 4,
-          "h": 2,
-          "fileSha256": "82b2bc09177b0e8cfcf71cbd71069227d9acdb8fcf11b2bd8ad385ec6b977b64"
+          "h": 1,
+          "fileSha256": "abab6f64e20cde0d0c5c7eba9964a1e47404a5b5ae162b5b0a23fe11df8b1c50"
+        },
+        {
+          "id": "rs_stair_arcane_sanctum_4w",
+          "role": "terrace_stair",
+          "w": 4,
+          "h": 1,
+          "fileSha256": "9f076ea4d9e4d6c6b0719729b2a26c14cb3a448a086a79eb691f98923b81b0bb"
         },
         {
           "id": "rs_skybridge_guild_arch",
           "role": "skybridge",
           "w": 4,
-          "h": 3,
-          "fileSha256": "c21972978d23bf1561cbdb1e4673aaac1030e5e5563d0c1b5e01962646a699ce"
+          "h": 6,
+          "fileSha256": "851481a61f10f2beceff70a6cf03ff76e0a24e9704fcf0fee13c0d1e77b135c3"
         },
         {
           "id": "rs_portal_guild_crest",
           "role": "grand_portal",
           "w": 4,
-          "h": 3,
-          "fileSha256": "8b9bbd36f0cf7d30e944d375649b1cf8a2583ccdf1dd85a75fec81c5f4e8b173"
+          "h": 4,
+          "fileSha256": "1d8cd3f3f726c1ad31082c39f94532e6dac7d63be4ef19d1ab8855c4d7610894"
         },
         {
           "id": "rs_arcade_quest_board",
           "role": "arcade_bay",
           "w": 4,
-          "h": 2,
-          "fileSha256": "f620d9ff318fedc1a1e86ee21b45854a85d5a831ce1a65fd90b7046428343a2f"
+          "h": 3,
+          "fileSha256": "966f8e9c4574fba7f1cdfa00cdd4c198029d0657c99ebc9573e519e45d69738b"
         },
         {
           "id": "rs_crown_paladin_cupola_3w",
           "role": "crown",
           "w": 3,
           "h": 3,
-          "fileSha256": "e3a8dd8f2350d571210ca644c9bff6268eac0518d7047f040d26ad376a69677e"
+          "fileSha256": "3f80363b271d35b46efafa1e51d63ec2ec414fa4f134f9c67b101242d7648781"
         },
         {
           "id": "rs_shrine_paladin_font_5w",
           "role": "canopy_portal",
           "w": 5,
           "h": 3,
-          "fileSha256": "5ebbaa56a336c3c68b04661ec75f76b86a40a6f1df20c3fe6afd543470f315c2"
+          "fileSha256": "7d51d4599bdbc67a0b83443eca9a6c0df9ce3d63bb85e20f6cc7d5ab18814d71"
+        },
+        {
+          "id": "rs_step_paladin_font_3w",
+          "role": "terrace_stair",
+          "w": 3,
+          "h": 1,
+          "fileSha256": "2d3cb1a2b48defbf374ce8ea4bf97b829e5aed340b7895014acc25f7feabe27d"
         },
         {
           "id": "rs_col_paladin_pier",
@@ -812,15 +875,15 @@
           "id": "rs_piloti_paladin_walk_2w",
           "role": "piloti_bay",
           "w": 2,
-          "h": 2,
-          "fileSha256": "4ce479688b7e589d861f9cf8972590527540f3bea948ea1f3ead9ec93bc4bc8f"
+          "h": 3,
+          "fileSha256": "4b9b02b233fbeaf55b1ca84f685969d043b7374ab9da8c32ba4a1f5a4067eea9"
         },
         {
           "id": "rs_portal_paladin_gate_3w",
           "role": "portal",
           "w": 3,
-          "h": 3,
-          "fileSha256": "6467ccd42447aa23fe75d41e22fcf9f89037947a2ad4c8725782b06d0867da77"
+          "h": 4,
+          "fileSha256": "1140cf8c70006fe8f590f3238d8241a3b153e33848fcccfb01e188e3e3097959"
         }
       ],
       "compounds": [
@@ -939,7 +1002,7 @@
           "tier": "xlarge",
           "w": 16,
           "h": 12,
-          "fileSha256": "429883533474c4298729af6de013e9ff6d87940adaf12e33eac0773bbac06d68"
+          "fileSha256": "cedb7b845407874032f4b257fb925947ab011a2f9f30a80d1f42bbda011b4331"
         },
         {
           "id": "bd-bgen-archmage-arcane-spire",
@@ -948,25 +1011,25 @@
           "tier": "large",
           "w": 13,
           "h": 11,
-          "fileSha256": "2db5cc3cc55522f46ef8d63bce603fc7def3b91cf537154ae06f35fb466721a2"
+          "fileSha256": "b759adc4932ccf38ff62990d1ac0c434add131ec67e087d493dedd0e4cbb650d"
         },
         {
           "id": "bd-bgen-adventurer-grand-guildhall",
-          "name": "왕립 모험가 대길드 쌍둥이 본부 & 2층 문장 스카이브리지",
+          "name": "왕립 모험가 대길드 쌍둥이 본부 & 고층 문장 스카이브리지",
           "topology": "skybridge_twin",
           "tier": "xlarge",
           "w": 15,
-          "h": 11,
-          "fileSha256": "0025952436f42fad557c33a89ae60199909f2ad695afde08f47316074ebdfd19"
+          "h": 12,
+          "fileSha256": "4f91469e6380117e77bfd592c2e209da570e78faf256f32e81890dbbbfa4861d"
         },
         {
           "id": "bd-bgen-royal-paladin-cloister",
-          "name": "성기사단 축성 수도원 사면 열주회랑 & 중앙 성수 정원",
+          "name": "성기사단 축성 수도원 사면 대아치 열주회랑 & 중앙 성수 정원",
           "topology": "cloister_quad",
           "tier": "xlarge",
           "w": 15,
-          "h": 12,
-          "fileSha256": "8d04e944c75fc40b592f84f8abe5ae95842d5d47a0e919cd8f834dad99941910"
+          "h": 13,
+          "fileSha256": "8fc294b37cfc8875fbbe0e9eafacc007d15c8a9266ac0a3c81cd2eefcf5108d9"
         }
       ]
     },
