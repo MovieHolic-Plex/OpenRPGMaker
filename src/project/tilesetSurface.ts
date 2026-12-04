@@ -148,7 +148,7 @@ export const SURFACES: Readonly<Record<string, SurfaceDecl>> = {
     lay: [{ group: "sf-at-road", material: "night city asphalt road autotile with concrete curb on open sides, 16 variants" }, { group: "sf-at-regolith-path", material: "compacted moon regolith road autotile with wheel ruts and berm edges, 16 variants" }],
   },
   wasteland_ruins: {
-    road: { tags: ["도로", "보도", "길", "포석", "콘크리트", "아스팔트"] },
+    road: { tags: ["도로", "보도", "길", "포석", "콘크리트", "아스팔트", "갈라진 황무지 아스팔트 바닥"] },
     lay: [
       { group: "wl-asphalt", material: "금 간 아스팔트" },
       { group: "wl-at-tarmac-on-dirt", material: "갈라진 황무지 아스팔트 (황무지 흙 위 8방 오토타일)" },
