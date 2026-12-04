@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.526.0 — 2026-12-04
+
+### 주요 변경
+
+- **ai-v2,village-canvas** — Track C universal outdoor canvas, Beodeul blending, and multi-chipset terrain audit fixes (#5758) (`a0740d5`)
+
+### 기능
+
+- **ai-v2,village-canvas** — Track C universal outdoor canvas, Beodeul blending, and multi-chipset terrain audit fixes (#5758) (`a0740d5`)
+
 ## 0.525.0 — 2026-12-04
 
 ### 주요 변경
