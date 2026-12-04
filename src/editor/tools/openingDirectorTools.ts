@@ -10,10 +10,12 @@
 import { STARTER_TITLE_BGM_ID } from "@/assets/bgmStarterTracks";
 import { keepOpeningStage, type CinematicScene, type CinematicSequence } from "@/project/cinematicSettings";
 import {
+  shouldUseVerticalWriting,
   validateOpeningAnimatic,
   type AnimaticAudioCue,
   type AnimaticCamera,
   type AnimaticClip,
+  type AnimaticFontPreset,
   type AnimaticGround,
   type AnimaticKey,
   type AnimaticLayer,
@@ -21,6 +23,9 @@ import {
   type AnimaticParticlePreset,
   type AnimaticRegionLoop,
   type AnimaticScanlines,
+  type AnimaticTextBackdrop,
+  type AnimaticTextReveal,
+  type AnimaticWritingMode,
   type OpeningAnimatic,
 } from "@/project/openingAnimatic";
 import {
@@ -146,6 +151,53 @@ export interface DirectorGlowSpotInput {
   readonly pattern?: "pulse" | "flicker";
 }
 
+export type DirectorCameraFocusPoint = {
+  /** Normalized horizontal focus target 0..1 (0 = left edge, 0.5 = center, 1 = right edge). */
+  readonly x: number;
+  /** Normalized vertical focus target 0..1 (0 = top edge, 0.5 = center, 1 = bottom edge). */
+  readonly y: number;
+  /** Zoom level 1.01..2.0 (border-safe clamping guarantees 0px black edges). */
+  readonly zoom: number;
+};
+
+export type DirectorCameraFocusInput = {
+  readonly from: DirectorCameraFocusPoint;
+  readonly to: DirectorCameraFocusPoint;
+  readonly ease?: "linear" | "ease-in" | "ease-out" | "ease-in-out";
+};
+
+export type DirectorEditorialTextInput = {
+  /** 1-4 concise poetic/editorial lines. For vertical CJK each line becomes an RTL column. */
+  readonly lines: readonly string[];
+  /** 'auto' (default) = vertical RTL for CJK, horizontal editorial serif for Latin/European/other scripts. */
+  readonly writingMode?: AnimaticWritingMode;
+  readonly font?: AnimaticFontPreset;
+  /** Normalized 0..1 anchor point inside the frame negative space. */
+  readonly anchor?: { readonly x: number; readonly y: number };
+  readonly align?: "left" | "center" | "right";
+  /** 'ink' = dark espresso ink + warm cream halo (bright skies); 'ivory' = warm ivory + dark ink halo (dusk/night). */
+  readonly tone?: "ink" | "ivory";
+  readonly reveal?: AnimaticTextReveal;
+  readonly stepMs?: number;
+  /** Font size in 480×270 reference units (auto-scaled to stage width×height). */
+  readonly fontSize?: number;
+  readonly accentRule?: boolean;
+  readonly accentColor?: string;
+  readonly appearAtMs?: number;
+  /** Optional readability backing behind text when the background art is busy ('none' default, 'wash' soft watercolor mist, 'paper-strip' feathered translucent washi ribbon, 'frosted-pill' rounded veil). Leave 'none' on calm open skies. */
+  readonly backdrop?: AnimaticTextBackdrop;
+  readonly backdropColor?: string;
+  readonly backdropOpacity?: number;
+  /** Optional explicit backdrop unroll/bloom duration in ms (80..6000; default auto-tracks glyph reveal). */
+  readonly backdropRevealMs?: number;
+  /** Optional edge feather softness 0..1 (0 = crisp edge, 0.5 = default washi feather, 1 = wide airy mist). */
+  readonly backdropFeather?: number;
+  /** Optional backdrop margin/size scale 0.4..2.0 (default 1.0). */
+  readonly backdropPadding?: number;
+};
+
+export type DirectorTitleStyle = "scrim" | "airy-serif";
+
 export interface DirectorShotInput {
   readonly id?: string;
   /** Optional when layers[] is provided (defaults to "custom"). */
@@ -206,6 +258,10 @@ export interface DirectorShotInput {
   readonly mapId?: string;
   readonly focus?: { readonly x: number; readonly y: number };
   readonly motion?: DirectorMotion;
+  /** Subject-focused normalized 0..1 camera glide with mathematically guaranteed 0px black border clamping. */
+  readonly cameraFocus?: DirectorCameraFocusInput;
+  /** Restrained negative-space multilingual editorial text (auto vertical CJK / horizontal Latin + per-glyph fade). */
+  readonly editorialText?: DirectorEditorialTextInput;
   readonly fx?: readonly DirectorFx[];
   readonly sfx?: DirectorSfx;
   readonly transition?: DirectorTransition;
@@ -213,6 +269,21 @@ export interface DirectorShotInput {
   readonly captionColor?: string;
   readonly title?: string;
   readonly subtitle?: string;
+  /** 'scrim' (default dark band) or 'airy-serif' (no dark box; serif + delicate gold hairline & diamond for watercolor skies). */
+  readonly titleStyle?: DirectorTitleStyle;
+  /** Optional spaced secondary/English/romaji title under the hairline in 'airy-serif' mode. */
+  readonly titleEn?: string;
+  /** Ink tone for 'airy-serif' title: 'ink' (bright sky, default) or 'ivory' (dark/dusk sky). */
+  readonly titleTone?: "ink" | "ivory";
+  /** Optional normalized 0..1 vertical center for 'airy-serif' title block (default 0.30). */
+  readonly titleY?: number;
+  /** Optional readability backing behind 'airy-serif' title heading when sky/art behind it is visually busy ('none' default, 'wash', 'paper-strip', 'frosted-pill'). */
+  readonly titleBackdrop?: AnimaticTextBackdrop;
+  readonly titleBackdropColor?: string;
+  readonly titleBackdropOpacity?: number;
+  readonly titleBackdropRevealMs?: number;
+  readonly titleBackdropFeather?: number;
+  readonly titleBackdropPadding?: number;
 }
 
 type CamSpec = {
@@ -697,7 +768,501 @@ function buildCaptionLayer(lines: readonly string[], durationMs: number, beatMs:
   };
 }
 
-function buildTitleOverlayLayers(title: string, subtitle: string | undefined, durationMs: number, beatMs: number, isTitleCard: boolean): AnimaticLayer[] {
+function clampFocusAxisOffset(norm: number, zoom: number, span: number): number {
+  const n = Math.max(0, Math.min(1, Number.isFinite(norm) ? norm : 0.5));
+  const halfView = span / (2 * zoom);
+  const pad = Math.min(2, Math.max(0, span / 2 - halfView));
+  const minCenter = halfView + pad;
+  const maxCenter = span - halfView - pad;
+  const clampedCenter = minCenter <= maxCenter ? Math.max(minCenter, Math.min(maxCenter, n * span)) : span / 2;
+  // Because zoom <= 2.0, |offset| is guaranteed <= span * 0.25 - pad, so resolveAnimaticCameraAxis always treats it unambiguously as center-relative.
+  return Math.round((clampedCenter - span / 2) * 100) / 100;
+}
+
+/**
+ * Builds a focal-point camera in native stage dimensions (stageW×stageH) from normalized 0..1 focus points.
+ * Mathematically clamps every endpoint inside the zoomed image so 0px black borders can ever appear.
+ */
+export function buildFocusedCamera(
+  focus: DirectorCameraFocusInput,
+  stageW: number,
+  stageH: number,
+  durationMs: number,
+  shake: boolean,
+  beatMs: number,
+): AnimaticCamera {
+  const ease = focus.ease ?? "ease-in-out";
+  const z0 = Math.max(1.01, Math.min(2.0, Number.isFinite(focus.from.zoom) ? focus.from.zoom : 1.08));
+  const z1 = Math.max(1.01, Math.min(2.0, Number.isFinite(focus.to.zoom) ? focus.to.zoom : 1.18));
+  const x0 = clampFocusAxisOffset(focus.from.x, z0, stageW);
+  const y0 = clampFocusAxisOffset(focus.from.y, z0, stageH);
+  const x1 = clampFocusAxisOffset(focus.to.x, z1, stageW);
+  const y1 = clampFocusAxisOffset(focus.to.y, z1, stageH);
+  const shakeAt = Math.min(durationMs - 400, Math.round(beatMs * 1.5));
+  return {
+    x: x0,
+    y: y0,
+    zoom: z0,
+    keys: {
+      x: [{ atMs: 0, value: x0 }, { atMs: durationMs, value: x1, ease }],
+      y: [{ atMs: 0, value: y0 }, { atMs: durationMs, value: y1, ease }],
+      zoom: [{ atMs: 0, value: z0 }, { atMs: durationMs, value: z1, ease }],
+    },
+    ...(shake && durationMs >= 800
+      ? { shake: { atMs: Math.max(0, shakeAt), durationMs: Math.min(480, durationMs - Math.max(0, shakeAt)), amplitude: 4.5, frequency: 24, seed: 17 } }
+      : {}),
+  };
+}
+
+/**
+ * Builds restrained, negative-space multilingual editorial text layers directly in native stage coordinates.
+ * Automatically picks RTL vertical columns for CJK text and clean tracked horizontal serif for Latin/European scripts.
+ */
+export function buildEditorialTextLayers(
+  ed: DirectorEditorialTextInput,
+  durationMs: number,
+  stageW: number,
+  stageH: number,
+): AnimaticLayer[] {
+  const cleanLines = ed.lines.map(line => line.trim()).filter(Boolean).slice(0, 4);
+  if (!cleanLines.length) return [];
+  const joined = cleanLines.join("\n");
+  const vertical = shouldUseVerticalWriting(joined, ed.writingMode ?? "auto");
+  const scale = Math.min(stageW / STAGE_W, stageH / STAGE_H);
+  const font: AnimaticFontPreset = ed.font ?? "serif";
+  const tone = ed.tone ?? "ink";
+  const textColor = tone === "ivory" ? "#f6f0e4" : "#26201a";
+  const haloColor = tone === "ivory" ? "#19140f" : "#f7f3eb";
+  const accentColor = ed.accentColor && /^#[0-9a-f]{6}$/iu.test(ed.accentColor)
+    ? ed.accentColor
+    : (tone === "ivory" ? "#d9c292" : "#9c7e4e");
+  const reveal: AnimaticTextReveal = ed.reveal ?? "glyph-fade";
+  const backdrop: AnimaticTextBackdrop | undefined = ed.backdrop && ed.backdrop !== "none" ? ed.backdrop : undefined;
+  const backdropColor = ed.backdropColor && /^#[0-9a-f]{6}$/iu.test(ed.backdropColor)
+    ? ed.backdropColor
+    : (backdrop ? (tone === "ivory" ? "#161210" : "#faf6ee") : undefined);
+  const backdropOpacity = typeof ed.backdropOpacity === "number" && Number.isFinite(ed.backdropOpacity)
+    ? Math.max(0, Math.min(1, ed.backdropOpacity))
+    : undefined;
+  const backdropRevealMs = typeof ed.backdropRevealMs === "number" && Number.isFinite(ed.backdropRevealMs)
+    ? Math.max(80, Math.min(6000, Math.round(ed.backdropRevealMs)))
+    : undefined;
+  const backdropFeather = typeof ed.backdropFeather === "number" && Number.isFinite(ed.backdropFeather)
+    ? Math.max(0, Math.min(1, ed.backdropFeather))
+    : undefined;
+  const backdropPadding = typeof ed.backdropPadding === "number" && Number.isFinite(ed.backdropPadding)
+    ? Math.max(0.4, Math.min(2.0, ed.backdropPadding))
+    : undefined;
+  const backdropProps = backdrop
+    ? {
+        backdrop,
+        ...(backdropColor ? { backdropColor } : {}),
+        ...(backdropOpacity !== undefined ? { backdropOpacity } : {}),
+        ...(backdropRevealMs !== undefined ? { backdropRevealMs } : {}),
+        ...(backdropFeather !== undefined ? { backdropFeather } : {}),
+        ...(backdropPadding !== undefined ? { backdropPadding } : {}),
+      }
+    : {};
+  // Paper-strip / frosted-pill already carry a subtle hairline frame; omit redundant external rule unless explicitly asked.
+  const showRule = ed.accentRule === true || (ed.accentRule !== false && backdrop !== "paper-strip" && backdrop !== "frosted-pill");
+
+  const baseFontRef = typeof ed.fontSize === "number" && Number.isFinite(ed.fontSize)
+    ? Math.max(9, Math.min(36, ed.fontSize))
+    : (vertical ? 13.5 : 12.5);
+  const fontSize = Math.max(10, Math.min(180, Math.round(baseFontRef * scale * 10) / 10));
+  const stepMs = typeof ed.stepMs === "number" && Number.isFinite(ed.stepMs)
+    ? Math.max(25, Math.min(600, Math.round(ed.stepMs)))
+    : (vertical ? 135 : 46);
+  const glyphFadeMs = vertical ? 280 : 220;
+  const glyphDriftPx = Math.max(2, Math.min(18, Math.round(3.5 * scale * 10) / 10));
+  const appearAt = Math.max(80, Math.min(durationMs - 900, Math.round(ed.appearAtMs ?? 420)));
+  const fadeOutStart = Math.max(appearAt + 400, durationMs - 520);
+  const layers: AnimaticLayer[] = [];
+
+  const fadeKeys: AnimaticKey[] = [
+    { atMs: 0, value: 0 },
+    { atMs: appearAt, value: 1, ease: "step" },
+    ...(fadeOutStart < durationMs ? [{ atMs: fadeOutStart, value: 1 }, { atMs: durationMs, value: 0, ease: "ease-in" as const }] : []),
+  ];
+
+  if (vertical) {
+    const ax = Math.max(0.12, Math.min(0.95, ed.anchor?.x ?? 0.90));
+    const ay = Math.max(0.06, Math.min(0.75, ed.anchor?.y ?? 0.14));
+    const columnGap = Math.max(16, Math.min(200, Math.round(fontSize * 1.62)));
+    const letterSpacing = Math.max(0, Math.min(24, Math.round(fontSize * 0.16 * 10) / 10));
+    const align = ed.align ?? (ax >= 0.5 ? "right" : "left");
+    const maxChars = Math.max(1, ...cleanLines.map(ln => Array.from(ln).length));
+    const boxW = Math.max(fontSize * 1.8, Math.min(stageW * 0.44, fontSize + (cleanLines.length - 1) * columnGap + fontSize * 0.8));
+    const boxH = Math.max(fontSize * 2.5, Math.min(stageH * (0.92 - ay), maxChars * (fontSize + letterSpacing) + fontSize));
+    const x = align === "right"
+      ? Math.max(12, Math.min(stageW - boxW - 12, Math.round(ax * stageW - boxW)))
+      : align === "center"
+        ? Math.max(12, Math.min(stageW - boxW - 12, Math.round(ax * stageW - boxW / 2)))
+        : Math.max(12, Math.min(stageW - boxW - 12, Math.round(ax * stageW)));
+    const y = Math.max(12, Math.min(stageH - boxH - 12, Math.round(ay * stageH)));
+
+    if (showRule) {
+      const ruleX = align === "left" ? Math.max(8, x - Math.round(10 * scale)) : Math.min(stageW - 8, x + boxW + Math.round(8 * scale));
+      const ruleH = Math.max(24, Math.min(boxH * 0.88, Math.round(maxChars * (fontSize + letterSpacing) * 0.82)));
+      const ruleRevealEnd = Math.min(fadeOutStart - 100, appearAt + 520);
+      layers.push({
+        id: "editorial-rule",
+        kind: "shape",
+        shape: "rect",
+        role: "credit",
+        space: "screen",
+        anchorX: 0.5,
+        anchorY: 0,
+        x: ruleX,
+        y: y + Math.round(fontSize * 0.2),
+        width: Math.max(1, Math.round(1.1 * scale)),
+        height: ruleH,
+        color: accentColor,
+        opacity: 0,
+        startMs: appearAt,
+        keys: {
+          opacity: [
+            { atMs: 0, value: 0 },
+            { atMs: appearAt, value: 0 },
+            { atMs: ruleRevealEnd, value: 0.68, ease: "ease-out" },
+            ...(fadeOutStart < durationMs ? [{ atMs: fadeOutStart, value: 0.68 }, { atMs: durationMs, value: 0, ease: "ease-in" as const }] : []),
+          ],
+        },
+      });
+    }
+
+    layers.push({
+      id: "editorial-text",
+      kind: "text",
+      role: "credit",
+      space: "screen",
+      anchorX: 0,
+      anchorY: 0,
+      x,
+      y,
+      width: Math.round(boxW),
+      height: Math.round(boxH),
+      text: joined,
+      color: textColor,
+      opacity: 1,
+      startMs: appearAt,
+      typography: {
+        fontSize,
+        weight: 500,
+        align,
+        style: "ink",
+        font,
+        writingMode: "vertical",
+        reveal,
+        glyphStepMs: stepMs,
+        glyphFadeMs,
+        glyphDriftPx,
+        letterSpacing,
+        columnGap,
+        haloColor,
+        ...backdropProps,
+      },
+      keys: { opacity: fadeKeys },
+    });
+    return layers;
+  }
+
+  // Horizontal multilingual editorial layout (English, French, Spanish, German, Cyrillic, Arabic, or explicit horizontal CJK)
+  const ax = Math.max(0.08, Math.min(0.92, ed.anchor?.x ?? 0.5));
+  const ay = Math.max(0.08, Math.min(0.84, ed.anchor?.y ?? 0.16));
+  const align = ed.align ?? (ax < 0.35 ? "left" : ax > 0.65 ? "right" : "center");
+  const boxW = Math.round(stageW * (align === "center" ? 0.78 : 0.52));
+  const boxH = Math.round(Math.max(fontSize * 1.6, cleanLines.length * fontSize * 1.48 + fontSize * 0.4));
+  const x = align === "center"
+    ? Math.max(16, Math.min(stageW - boxW - 16, Math.round(ax * stageW - boxW / 2)))
+    : align === "right"
+      ? Math.max(16, Math.min(stageW - boxW - 16, Math.round(ax * stageW - boxW)))
+      : Math.max(16, Math.min(stageW - boxW - 16, Math.round(ax * stageW)));
+  const y = Math.max(14, Math.min(stageH - boxH - 14, Math.round(ay * stageH - boxH / 2)));
+  const letterSpacing = Math.max(0, Math.min(18, Math.round(1.4 * scale * 10) / 10));
+
+  if (showRule) {
+    const ruleW = Math.round(Math.min(boxW * 0.42, 110 * scale));
+    const ruleX = align === "center"
+      ? Math.round(x + boxW / 2)
+      : align === "right"
+        ? Math.round(x + boxW - ruleW / 2)
+        : Math.round(x + ruleW / 2);
+    const ruleRevealEnd = Math.min(fadeOutStart - 100, appearAt + 520);
+    layers.push({
+      id: "editorial-rule",
+      kind: "shape",
+      shape: "rect",
+      role: "credit",
+      space: "screen",
+      anchorX: 0.5,
+      anchorY: 0.5,
+      x: ruleX,
+      y: Math.max(10, y - Math.round(7 * scale)),
+      width: ruleW,
+      height: Math.max(1, Math.round(1.1 * scale)),
+      color: accentColor,
+      opacity: 0,
+      startMs: appearAt,
+      keys: {
+        opacity: [
+          { atMs: 0, value: 0 },
+          { atMs: appearAt, value: 0 },
+          { atMs: ruleRevealEnd, value: 0.68, ease: "ease-out" },
+          ...(fadeOutStart < durationMs ? [{ atMs: fadeOutStart, value: 0.68 }, { atMs: durationMs, value: 0, ease: "ease-in" as const }] : []),
+        ],
+      },
+    });
+  }
+
+  layers.push({
+    id: "editorial-text",
+    kind: "text",
+    role: "credit",
+    space: "screen",
+    anchorX: 0,
+    anchorY: 0,
+    x,
+    y,
+    width: boxW,
+    height: boxH,
+    text: joined,
+    color: textColor,
+    opacity: 1,
+    startMs: appearAt,
+    typography: {
+      fontSize,
+      weight: 500,
+      align,
+      style: "ink",
+      font,
+      writingMode: "horizontal",
+      reveal,
+      glyphStepMs: stepMs,
+      glyphFadeMs,
+      glyphDriftPx,
+      letterSpacing,
+      haloColor,
+      ...backdropProps,
+    },
+    keys: { opacity: fadeKeys },
+  });
+  return layers;
+}
+
+function buildTitleOverlayLayers(
+  title: string,
+  subtitle: string | undefined,
+  durationMs: number,
+  beatMs: number,
+  isTitleCard: boolean,
+  options?: {
+    readonly style?: DirectorTitleStyle;
+    readonly titleEn?: string;
+    readonly tone?: "ink" | "ivory";
+    readonly titleY?: number;
+    readonly titleBackdrop?: AnimaticTextBackdrop;
+    readonly titleBackdropColor?: string;
+    readonly titleBackdropOpacity?: number;
+    readonly titleBackdropRevealMs?: number;
+    readonly titleBackdropFeather?: number;
+    readonly titleBackdropPadding?: number;
+  },
+): AnimaticLayer[] {
+  if (options?.style === "airy-serif") {
+    const layers: AnimaticLayer[] = [];
+    const appearAt = Math.max(160, Math.min(isTitleCard ? Math.round(beatMs * 0.7) : Math.round(durationMs * 0.24), durationMs - 1600));
+    const settleAt = Math.min(durationMs - 900, appearAt + 720);
+    const fadeOutStart = Math.max(settleAt + 350, durationMs - 480);
+    const tone = options.tone ?? "ink";
+    const mainColor = tone === "ivory" ? "#f7f1e3" : "#272019";
+    const subColor = tone === "ivory" ? "#dfd2b9" : "#4b3f32";
+    const haloColor = tone === "ivory" ? "#19140f" : "#f8f4ec";
+    const ruleColor = tone === "ivory" ? "#d5be8f" : "#a18554";
+    const centerY = Math.round(STAGE_H * Math.max(0.18, Math.min(0.74, options.titleY ?? 0.30)));
+    const titleChars = Array.from(title).length;
+    const titleFont = titleChars > 18 ? 19 : titleChars > 11 ? 22 : 26;
+    const stepMs = titleChars > 14 ? 58 : 115;
+
+    const fadeKeys: AnimaticKey[] = [
+      { atMs: 0, value: 0 },
+      { atMs: appearAt, value: 1, ease: "step" },
+      ...(fadeOutStart < durationMs ? [{ atMs: fadeOutStart, value: 1 }, { atMs: durationMs, value: 0, ease: "ease-in" as const }] : []),
+    ];
+
+    layers.push({
+      id: "title-heading",
+      kind: "text",
+      role: "credit",
+      space: "screen",
+      anchorX: 0,
+      anchorY: 0.5,
+      x: 24,
+      y: centerY,
+      width: STAGE_W - 48,
+      height: 44,
+      text: title,
+      color: mainColor,
+      opacity: 1,
+      startMs: appearAt,
+      typography: {
+        fontSize: titleFont,
+        align: "center",
+        weight: 600,
+        style: "ink",
+        font: "serif",
+        reveal: "glyph-fade",
+        glyphStepMs: stepMs,
+        glyphFadeMs: 320,
+        glyphDriftPx: 4,
+        letterSpacing: titleChars > 14 ? 1.5 : 3.2,
+        haloColor,
+        ...(options.titleBackdrop && options.titleBackdrop !== "none"
+          ? {
+              backdrop: options.titleBackdrop,
+              backdropColor: options.titleBackdropColor && /^#[0-9a-f]{6}$/iu.test(options.titleBackdropColor)
+                ? options.titleBackdropColor
+                : (tone === "ivory" ? "#161210" : "#faf6ee"),
+              ...(typeof options.titleBackdropOpacity === "number" && Number.isFinite(options.titleBackdropOpacity)
+                ? { backdropOpacity: Math.max(0, Math.min(1, options.titleBackdropOpacity)) }
+                : {}),
+              ...(typeof options.titleBackdropRevealMs === "number" && Number.isFinite(options.titleBackdropRevealMs)
+                ? { backdropRevealMs: Math.max(80, Math.min(6000, Math.round(options.titleBackdropRevealMs))) }
+                : {}),
+              ...(typeof options.titleBackdropFeather === "number" && Number.isFinite(options.titleBackdropFeather)
+                ? { backdropFeather: Math.max(0, Math.min(1, options.titleBackdropFeather)) }
+                : {}),
+              ...(typeof options.titleBackdropPadding === "number" && Number.isFinite(options.titleBackdropPadding)
+                ? { backdropPadding: Math.max(0.4, Math.min(2.0, options.titleBackdropPadding)) }
+                : {}),
+            }
+          : {}),
+      },
+      keys: { opacity: fadeKeys },
+    });
+
+    const ruleY = centerY + Math.round(titleFont * 0.72) + 5;
+    const ruleAppear = Math.round(Math.min(fadeOutStart - 300, appearAt + Math.min(720, Math.round(titleChars * stepMs * 0.6))));
+    const ruleSettle = Math.round(Math.min(fadeOutStart - 120, ruleAppear + 480));
+    const ruleOpacity: AnimaticKey[] = [
+      { atMs: 0, value: 0 },
+      { atMs: ruleAppear, value: 0 },
+      { atMs: ruleSettle, value: 0.85, ease: "ease-out" },
+      ...(fadeOutStart < durationMs ? [{ atMs: fadeOutStart, value: 0.85 }, { atMs: durationMs, value: 0, ease: "ease-in" as const }] : []),
+    ];
+    layers.push(
+      {
+        id: "title-rule",
+        kind: "shape",
+        shape: "rect",
+        role: "credit",
+        space: "screen",
+        anchorX: 0.5,
+        anchorY: 0.5,
+        x: CX,
+        y: ruleY,
+        width: 148,
+        height: 1,
+        color: ruleColor,
+        opacity: 0,
+        keys: { opacity: ruleOpacity },
+      },
+      {
+        id: "title-diamond",
+        kind: "shape",
+        shape: "diamond",
+        role: "credit",
+        space: "screen",
+        anchorX: 0.5,
+        anchorY: 0.5,
+        x: CX,
+        y: ruleY,
+        width: 5,
+        height: 5,
+        color: ruleColor,
+        opacity: 0,
+        keys: { opacity: ruleOpacity },
+      },
+    );
+
+    let nextY = ruleY + 12;
+    if (options.titleEn?.trim()) {
+      const enAt = Math.min(fadeOutStart - 260, ruleAppear + 160);
+      const enSettle = Math.min(fadeOutStart - 80, enAt + 420);
+      layers.push({
+        id: "title-en",
+        kind: "text",
+        role: "credit",
+        space: "screen",
+        anchorX: 0,
+        anchorY: 0.5,
+        x: 32,
+        y: nextY,
+        width: STAGE_W - 64,
+        height: 18,
+        text: options.titleEn.trim(),
+        color: subColor,
+        opacity: 0,
+        typography: {
+          fontSize: 8.5,
+          align: "center",
+          weight: 500,
+          style: "ink",
+          font: "serif",
+          letterSpacing: 3.4,
+          haloColor,
+        },
+        keys: {
+          opacity: [
+            { atMs: 0, value: 0 },
+            { atMs: enAt, value: 0 },
+            { atMs: enSettle, value: 0.92, ease: "ease-out" },
+            ...(fadeOutStart < durationMs ? [{ atMs: fadeOutStart, value: 0.92 }, { atMs: durationMs, value: 0, ease: "ease-in" as const }] : []),
+          ],
+        },
+      });
+      nextY += 16;
+    }
+
+    if (subtitle?.trim()) {
+      const subAt = Math.min(fadeOutStart - 220, ruleSettle + 120);
+      const subSettle = Math.min(fadeOutStart - 60, subAt + 420);
+      layers.push({
+        id: "title-subtitle",
+        kind: "text",
+        role: "credit",
+        space: "screen",
+        anchorX: 0,
+        anchorY: 0.5,
+        x: 32,
+        y: nextY + 2,
+        width: STAGE_W - 64,
+        height: 22,
+        text: subtitle.trim(),
+        color: subColor,
+        opacity: 0,
+        typography: {
+          fontSize: 10.5,
+          align: "center",
+          weight: 400,
+          style: "ink",
+          font: "serif",
+          letterSpacing: 1.2,
+          haloColor,
+        },
+        keys: {
+          opacity: [
+            { atMs: 0, value: 0 },
+            { atMs: subAt, value: 0 },
+            { atMs: subSettle, value: 0.9, ease: "ease-out" },
+            ...(fadeOutStart < durationMs ? [{ atMs: fadeOutStart, value: 0.9 }, { atMs: durationMs, value: 0, ease: "ease-in" as const }] : []),
+          ],
+        },
+      });
+    }
+    return layers;
+  }
+
   const layers: AnimaticLayer[] = [];
   const appearAt = Math.max(120, Math.min(isTitleCard ? Math.round(beatMs * 0.75) : Math.round(durationMs * 0.35), durationMs - 1400));
   const settleAt = Math.min(durationMs - 700, appearAt + 620);
@@ -1893,7 +2458,18 @@ function buildDirectorShot(
     ? undefined
     : (input.title?.trim() || (template === "title-card" ? (project.system.titleScreen?.title || project.meta.title || "제목 없는 이야기") : undefined));
   if (titleText) {
-    layers.push(...buildTitleOverlayLayers(titleText, input.subtitle, durationMs, beatMs, template === "title-card"));
+    layers.push(...buildTitleOverlayLayers(titleText, input.subtitle, durationMs, beatMs, template === "title-card", {
+      style: input.titleStyle,
+      titleEn: input.titleEn,
+      tone: input.titleTone,
+      titleY: input.titleY,
+      titleBackdrop: input.titleBackdrop,
+      titleBackdropColor: input.titleBackdropColor,
+      titleBackdropOpacity: input.titleBackdropOpacity,
+      titleBackdropRevealMs: input.titleBackdropRevealMs,
+      titleBackdropFeather: input.titleBackdropFeather,
+      titleBackdropPadding: input.titleBackdropPadding,
+    }));
   }
 
   const captionColor = input.captionColor && /^#[0-9a-f]{6}$/iu.test(input.captionColor) ? input.captionColor : DEFAULT_CAPTION_COLOR;
@@ -1938,19 +2514,29 @@ function buildDirectorShot(
   };
   const adapted = adaptAnimaticStage(baseComposition, stage.width, stage.height);
   const finalLayers = [...adapted.layers];
+  if (input.editorialText && Array.isArray(input.editorialText.lines) && input.editorialText.lines.length > 0) {
+    const editorialLayers = buildEditorialTextLayers(input.editorialText, durationMs, stage.width, stage.height);
+    appendUniqueLayers(finalLayers, editorialLayers);
+  }
   if (Array.isArray(input.extraLayers) && input.extraLayers.length > 0) {
     const normalizedExtras = input.extraLayers.map((l, li) => normalizeCustomLayer(l, li, stage.width, stage.height, "xl"));
     appendUniqueLayers(finalLayers, normalizedExtras);
   }
+  const resolvedCamera = input.camera
+    ?? (input.cameraFocus
+      ? buildFocusedCamera(input.cameraFocus, stage.width, stage.height, durationMs, fxInput.includes("shake"), beatMs)
+      : adapted.camera);
   const composition: OpeningAnimatic = {
     ...adapted,
     layers: finalLayers,
-    ...(input.camera ? { camera: input.camera } : {}),
+    camera: resolvedCamera,
   };
   validateOpeningAnimatic(composition, durationMs, `shots[${index}]`);
   return {
     id,
     kind: "animatic",
+    // Only bottom-bar captions populate scene.narration; editorialText renders natively on canvas
+    // and must not trigger the player's fallback bottom dark subtitle overlay.
     narration: (input.captions ?? []).join(" ").trim(),
     durationMs,
     composition,
@@ -2161,6 +2747,71 @@ const SHOT_SCHEMA: JsonSchema = {
       description: "Map cell to center on for map-tour.",
     },
     motion: { type: "string", enum: [...DIRECTOR_MOTIONS], description: "Camera movement (pan-right, pan-left, tilt-down, tilt-up, zoom-in, zoom-out, drift, still)." },
+    cameraFocus: {
+      type: "object",
+      additionalProperties: false,
+      required: ["from", "to"],
+      properties: {
+        from: {
+          type: "object",
+          additionalProperties: false,
+          required: ["x", "y", "zoom"],
+          properties: {
+            x: { type: "number", description: "Normalized 0..1 focal X (0=left, 0.5=center, 1=right)." },
+            y: { type: "number", description: "Normalized 0..1 focal Y (0=top, 0.5=center, 1=bottom)." },
+            zoom: { type: "number", description: "Zoom 1.01..2.0 (auto-clamped for 0px black edges)." },
+          },
+        },
+        to: {
+          type: "object",
+          additionalProperties: false,
+          required: ["x", "y", "zoom"],
+          properties: {
+            x: { type: "number" },
+            y: { type: "number" },
+            zoom: { type: "number" },
+          },
+        },
+        ease: { type: "string", enum: ["linear", "ease-in", "ease-out", "ease-in-out"] },
+      },
+      description: "Subject-focused camera glide from focal point A to B (normalized 0..1 coordinates, mathematically clamped to guarantee 0px black borders). Prefer over generic 'motion' when directing eyes onto specific objects/characters.",
+    },
+    editorialText: {
+      type: "object",
+      additionalProperties: false,
+      required: ["lines"],
+      properties: {
+        lines: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 4, description: "1–4 concise poetic/editorial lines placed in negative space instead of a bottom letterbox bar." },
+        writingMode: { type: "string", enum: ["auto", "vertical", "horizontal"], description: "'auto' (default): RTL vertical columns for CJK (ko/ja/zh), clean tracked horizontal serif for Latin/European/other languages." },
+        font: { type: "string", enum: ["serif", "sans", "mono"], description: "Font preset (default 'serif' for restrained anime/editorial mood)." },
+        anchor: {
+          type: "object",
+          additionalProperties: false,
+          required: ["x", "y"],
+          properties: { x: { type: "number" }, y: { type: "number" } },
+          description: "Normalized 0..1 placement in open negative space (sky, quiet wall, calm water).",
+        },
+        align: { type: "string", enum: ["left", "center", "right"] },
+        tone: { type: "string", enum: ["ink", "ivory"], description: "'ink' (dark ink + soft cream halo for bright/watercolor skies) or 'ivory' (warm ivory + dark halo for dusk/night)." },
+        reveal: { type: "string", enum: ["glyph-fade", "typewriter", "none"], description: "Default 'glyph-fade' reveals one grapheme at a time with gentle opacity + drift." },
+        stepMs: { type: "integer", description: "Delay between graphemes in ms (default 135 for CJK vertical, 46 for Latin horizontal)." },
+        fontSize: { type: "number", description: "Font size in 480×270 reference units (auto-scaled to stage resolution; default 13)." },
+        accentRule: { type: "boolean", description: "Draw a delicate 1px hairline accent bar beside/above the text (default true for 'none'/'wash', false for 'paper-strip'/'frosted-pill')." },
+        accentColor: { type: "string", description: "Optional #RRGGBB hairline color." },
+        appearAtMs: { type: "integer", description: "Start time in ms (default 420)." },
+        backdrop: {
+          type: "string",
+          enum: ["none", "wash", "paper-strip", "frosted-pill"],
+          description: "Optional contrast backing when text sits over busy art (windows, foliage, crowd, walls). Leave 'none' (default) on calm open sky; consider 'wash' (feathered watercolor mist blooming along text flow), 'paper-strip' (feathered translucent washi ribbon unrolling with tapered side hairlines), or 'frosted-pill' (soft rounded plate) ONLY if preview shows weak contrast.",
+        },
+        backdropColor: { type: "string", description: "Optional #RRGGBB backdrop color (defaults to warm paper #faf6ee for 'ink' or #161210 for 'ivory')." },
+        backdropOpacity: { type: "number", description: "Optional 0..1 backdrop opacity (default ~0.78–0.84)." },
+        backdropRevealMs: { type: "integer", description: "Optional 80..6000 ms duration for backdrop unroll/bloom speed (omit to auto-track glyph reveal speed)." },
+        backdropFeather: { type: "number", description: "Optional 0..1 edge feather softness (0 = crisp edge, 0.5 = default washi feather, 1 = wide airy mist)." },
+        backdropPadding: { type: "number", description: "Optional 0.4..2.0 backdrop margin/width scale multiplier (default 1.0)." },
+      },
+      description: "Restrained negative-space multilingual editorial typography (replaces chunky bottom-bar captions for anime/lyrical openings with letterbox:0).",
+    },
     fx: {
       type: "array",
       items: { type: "string", enum: [...DIRECTOR_FX] },
@@ -2172,6 +2823,16 @@ const SHOT_SCHEMA: JsonSchema = {
     captionColor: { type: "string", description: "Optional #RRGGBB caption color (default #fff0dc)." },
     title: { type: "string", description: "Heading text for title-card (or overlay title on key-cg)." },
     subtitle: { type: "string", description: "Optional subtitle under title." },
+    titleStyle: { type: "string", enum: ["scrim", "airy-serif"], description: "'scrim' (default dark band) or 'airy-serif' (no dark box; serif glyph-fade + hairline & diamond floating in open sky)." },
+    titleEn: { type: "string", description: "Optional spaced secondary/English/romaji title beneath the hairline in 'airy-serif' mode." },
+    titleTone: { type: "string", enum: ["ink", "ivory"], description: "'ink' (dark espresso on bright sky) or 'ivory' (warm ivory on dusk/night sky) for 'airy-serif'." },
+    titleY: { type: "number", description: "Normalized 0..1 vertical center for 'airy-serif' title block (default 0.30, upper sky)." },
+    titleBackdrop: { type: "string", enum: ["none", "wash", "paper-strip", "frosted-pill"], description: "Optional soft contrast backing behind 'airy-serif' title if the sky/art behind it is busy (default 'none')." },
+    titleBackdropColor: { type: "string", description: "Optional #RRGGBB color for titleBackdrop." },
+    titleBackdropOpacity: { type: "number", description: "Optional 0..1 opacity for titleBackdrop." },
+    titleBackdropRevealMs: { type: "integer", description: "Optional 80..6000 ms unroll/bloom duration for titleBackdrop." },
+    titleBackdropFeather: { type: "number", description: "Optional 0..1 edge feather softness for titleBackdrop." },
+    titleBackdropPadding: { type: "number", description: "Optional 0.4..2.0 margin/size scale for titleBackdrop." },
   },
 };
 

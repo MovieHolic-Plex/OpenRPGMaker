@@ -1,0 +1,242 @@
+/* 에디터 우하단 비차단 필수 구성 간이 알람 토스트 (projectEssentialsToast.ts).
+   배율 알약(.canvas-zoom-pill-host: bottom 20px, right 18px) 바로 위에 겹치지 않게 올린다. */
+.essentials-alert-host {
+  bottom: 76px;
+  max-width: 318px;
+  pointer-events: auto;
+  position: absolute;
+  right: 18px;
+  width: min(318px, calc(100% - 36px));
+  z-index: var(--z-canvas-chip);
+}
+
+.essentials-alert-host[hidden],
+.essentials-alert-host:empty,
+body.ai-studio-open .essentials-alert-host {
+  display: none;
+}
+
+.essentials-alert-card {
+  backdrop-filter: var(--glass-blur-panel);
+  background: var(--bg-glass);
+  border: 0.5px solid color-mix(in srgb, var(--text-1) 12%, transparent);
+  border-radius: 14px;
+  box-shadow: var(--shadow-pop);
+  color: var(--text-1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.essentials-alert-head {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+}
+
+.essentials-alert-dot {
+  background: #f59e0b;
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22);
+  flex: none;
+  height: 7px;
+  width: 7px;
+}
+
+.essentials-alert-heading {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.essentials-alert-count {
+  background: color-mix(in srgb, var(--text-1) 8%, transparent);
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: 10px;
+  font-weight: 600;
+  margin-right: auto;
+  padding: 1px 6px;
+}
+
+.essentials-alert-icon-btn {
+  background: transparent;
+  border: 0.5px solid color-mix(in srgb, var(--text-1) 12%, transparent);
+  border-radius: 6px;
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.essentials-alert-icon-btn:hover,
+.essentials-alert-icon-btn:focus-visible {
+  background: color-mix(in srgb, var(--text-1) 8%, transparent);
+  color: var(--text-1);
+}
+
+.essentials-alert-close {
+  border-color: transparent;
+  font-size: 14px;
+  line-height: 1;
+  padding: 1px 5px;
+}
+
+.essentials-alert-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.essentials-alert-msg {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.essentials-alert-detail {
+  color: var(--text-2);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.essentials-alert-actions {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.essentials-alert-cta {
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: var(--accent-contrast, #fff);
+  cursor: pointer;
+  flex: 1;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 10px;
+  transition: filter 120ms ease;
+}
+
+.essentials-alert-cta:hover,
+.essentials-alert-cta:focus-visible {
+  filter: brightness(1.08);
+}
+
+.essentials-alert-skip {
+  background: color-mix(in srgb, var(--text-1) 6%, transparent);
+  border: 0.5px solid color-mix(in srgb, var(--text-1) 14%, transparent);
+  border-radius: 8px;
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 9px;
+}
+
+.essentials-alert-skip:hover,
+.essentials-alert-skip:focus-visible {
+  background: color-mix(in srgb, var(--text-1) 12%, transparent);
+  color: var(--text-1);
+}
+
+.essentials-alert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.essentials-alert-row {
+  align-items: center;
+  background: color-mix(in srgb, var(--text-1) 4%, transparent);
+  border: 0.5px solid color-mix(in srgb, var(--text-1) 9%, transparent);
+  border-radius: 8px;
+  display: flex;
+  gap: 7px;
+  padding: 6px 8px;
+}
+
+.essentials-alert-row.is-done {
+  opacity: 0.72;
+}
+
+.essentials-alert-row.is-skipped {
+  opacity: 0.64;
+}
+
+.essentials-row-glyph {
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  width: 14px;
+}
+
+.essentials-alert-row.is-done .essentials-row-glyph {
+  color: #22c55e;
+}
+
+.essentials-alert-row.is-missing .essentials-row-glyph {
+  color: #f59e0b;
+}
+
+.essentials-alert-row.is-skipped .essentials-row-glyph {
+  color: var(--text-2);
+}
+
+.essentials-row-text {
+  align-items: baseline;
+  display: flex;
+  flex: 1;
+  gap: 5px;
+  min-width: 0;
+}
+
+.essentials-row-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.essentials-row-state {
+  color: var(--text-2);
+  font-size: 10px;
+}
+
+.essentials-row-controls {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+
+.essentials-row-cta,
+.essentials-row-skip {
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 6px;
+}
+
+.essentials-row-cta {
+  background: var(--accent);
+  border: none;
+  color: var(--accent-contrast, #fff);
+}
+
+.essentials-row-skip {
+  background: transparent;
+  border: 0.5px solid color-mix(in srgb, var(--text-1) 15%, transparent);
+  color: var(--text-2);
+}
+
+.essentials-row-skip:hover,
+.essentials-row-skip:focus-visible {
+  background: color-mix(in srgb, var(--text-1) 10%, transparent);
+  color: var(--text-1);
+}

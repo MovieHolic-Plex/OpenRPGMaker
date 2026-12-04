@@ -86,6 +86,7 @@ import {
   setManualJourneyStage,
 } from "@/editor/authoringJourney";
 import { OPEN_AUTHORING_JOURNEY_EVENT, renderAuthoringJourney } from "@/editor/panels/authoringJourneyStrip";
+import { mountProjectEssentialsToast } from "@/editor/panels/projectEssentialsToast";
 import { mountCanvasStatus } from "@/editor/panels/canvasToolPill";
 import { installPointerStrokeGate, runWhenPointerReleased } from "@/editor/pointerStrokeGate";
 import { mountEventAiQueueView, unmountEventAiQueueView } from "@/editor/eventAiQueue/eventAiQueueView";
@@ -158,6 +159,7 @@ let disposeCanvasBottomDock: (() => void) | null = null;
 let disposeAiSelectionContextStrip: (() => void) | null = null;
 let disposeWorldBoardHotkeys: (() => void) | null = null;
 let disposeCanvasPortalBadges: (() => void) | null = null;
+let disposeProjectEssentialsToast: (() => void) | null = null;
 let chatFloatRoot: HTMLElement | null = null;
 let aiChatPanelRoot: HTMLElement | null = null;
 let aiSidebarWorkspace: ReturnType<typeof createAiSidebarWorkspace> | null = null;
@@ -343,6 +345,8 @@ export function renderEditor(main: HTMLElement): void {
   disposeWorldBoardHotkeys = mountWorldBoardHotkeys();
   disposeCanvasPortalBadges?.();
   disposeCanvasPortalBadges = mountCanvasPortalBadges(canvasArea, phaserContainer);
+  disposeProjectEssentialsToast?.();
+  disposeProjectEssentialsToast = mountProjectEssentialsToast(canvasArea);
   aiSidebarWorkspace?.dispose();
   aiSidebarWorkspace = createAiSidebarWorkspace(left, null, () => { applyLayout(); scheduleFitCanvas(); });
   // Right conversation dock: folding releases width without unmounting the session.
@@ -668,6 +672,8 @@ export function teardownEditor(): void {
   disposeWorldBoardHotkeys = null;
   disposeCanvasPortalBadges?.();
   disposeCanvasPortalBadges = null;
+  disposeProjectEssentialsToast?.();
+  disposeProjectEssentialsToast = null;
   disposeAgentModeDock?.();
   disposeAgentModeDock = null;
   chatFloatRoot = null;

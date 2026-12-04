@@ -243,7 +243,7 @@ export function collectUsedUploadedAssetIds(project: Project): Set<string> {
   }
   // 저작 적 도트 시트: 초상(=monsterResourceId)이 쓰이면 meta 로만 이어진 3×3 시트 자산도 함께 쓰인다.
   for (const id of [...uploaded]) {
-    const sheetId = project.assets.uploaded[id]?.meta.pixelEnemySheet?.sheetResourceId;
+    const sheetId = project.assets.uploaded[id]?.meta?.pixelEnemySheet?.sheetResourceId;
     if (sheetId && Object.hasOwn(project.assets.uploaded, sheetId)) uploaded.add(sheetId);
   }
   return uploaded;

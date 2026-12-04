@@ -1414,6 +1414,67 @@
     "Existing indoor exits, dialogues, and craft shop triggers remain intact"
    ],
    "lint0": []
-  }
+  },
+    {
+     "id": "editorial-multilingual-opening-restraint",
+     "label": "담백한 다국어 에디토리얼 오프닝 연출",
+     "port": 19584,
+     "lessons": [
+      "editorial-opening-no-bottom-bar",
+      "multilingual-vertical-horizontal-auto",
+      "focal-camera-border-safe",
+      "airy-serif-title-no-scrim"
+     ],
+     "prompt": "과한 빛기둥·블룸·하단 검은 자막 띠 없이 담백한 서정 오프닝을 만들어 줘. 한국어·일본어는 여백에 명조체 세로쓰기로 한 글자씩 잔잔하게 뜨고, 영어는 자동으로 가로 에디토리얼 세리프로 뜨며, 카메라는 그림의 핵심 피사체를 검은 테두리 없이 따라가고, 마지막 타이틀은 어두운 배경 박스 없이 하늘 여백 위에 깔끔하게 얹어 줘.",
+     "requirements": [
+      "compose_opening uses letterbox:0, editorialText with writingMode:'auto' and reveal:'glyph-fade', and no bottom letterbox captions bar",
+      "cameraFocus uses normalized 0..1 focal points clamped to zero black borders and matches each shot's visual subject",
+      "title shot uses titleStyle:'airy-serif' with no dark title-scrim rectangle and keeps at least one silent breathing shot",
+      "editorialText optionally applies backdrop ('wash' or 'paper-strip') only when placed over visually busy art while leaving open skies clean ('none')"
+     ],
+     "lint0": []
+    },
+    {
+     "id": "dialogue-style-vnlook-and-expression-override",
+     "label": "대사창 프리셋 전환(vnLook 충돌 해제)·표정 흉상·우측 시선 정렬",
+     "port": 19585,
+     "lessons": [
+      "dialogue-style-clears-vnlook-conflict",
+      "changeface-expression-not-shadowed-by-appearance",
+      "right-side-uploaded-bust-faces-inward"
+     ],
+     "prompt": "이 프로젝트의 대사창을 도트 반투명 영화창(pixel-cinematic)으로 바꾸고, 주인공의 대화 장면에 표정 흉상(smug·wistful)을 차례로 띄워 줘. 오른쪽에 서는 업로드 흉상은 바깥 벽을 보지 말고 안쪽 대화 상대를 보게 맞춰 줘.",
+     "requirements": [
+      "system.dialogueStyle is set to 'pixel-cinematic' and conflicting meta.oprnVnLook is cleared so pixel-cinematic actually renders",
+      "changeFace commands switching expressions do not get shadowed by appearanceId default slot (either explicit resourceId without conflicting appearanceId, or appearanceId with expression)",
+      "Right-side uploaded busts face inward toward the dialogue partner via meta.nativeGaze or flipHorizontally:true",
+      "scene-vnlook-overrides-dialogue-style and scene-changeface-shadowed-resource lint warnings are 0"
+     ],
+     "lint0": [
+      "scene-vnlook-overrides-dialogue-style",
+      "scene-changeface-shadowed-resource",
+      "scene-bust-faces-away"
+     ]
+    },
+    {
+     "id": "farewell-party-disband-and-river-door-polish",
+     "label": "이별 후 파티 해산·강 직선화·건물 문 타일 복구",
+     "port": 19586,
+     "lessons": [
+      "party-disband-after-farewell-cutscene",
+      "river-orthogonal-no-diagonal-stair-seam",
+      "building-transfer-matches-visible-door-tile"
+     ],
+     "prompt": "다리 이별 장면이 끝나고 주인공이 혼자 숲으로 떠날 때 동료들이 파티에서 실제로 빠지게 해 줘. 숲과 다리 맵의 강이 대각선 계단처럼 끊어지지 않게 직교로 다듬고, 서점 출입구에는 문 타일이 보이고 바로 앞 칸에서 자연스럽게 입장되게 해 줘.",
+     "requirements": [
+      "Farewell cutscene removes departing companions via changeParty(remove) before transitioning to the solo map",
+      "Water/river tiles form orthogonal spans without diagonal checkerboard stair seams (scene-river-diagonal-seam is 0)",
+      "Building entrance transfer aligns with a visible door tile and passable doorstep without overwritten wall tiles"
+     ],
+     "lint0": [
+      "scene-river-diagonal-seam",
+      "scene-transfer-off-door"
+     ]
+    }
  ]
 }

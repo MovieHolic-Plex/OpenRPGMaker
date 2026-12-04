@@ -792,6 +792,8 @@ export interface UploadedAsset {
      */
     sheetCell?: number;
     sheetSourceId?: string;
+    /** 업로드·생성 초상화의 원본 시선 방향("left"|"right"). 설정하면 대화창 반대 자리에서 자동으로 안쪽(상대)을 보게 거울 반전한다. */
+    nativeGaze?: "left" | "right";
     /**
      * 에디터 「도트 몬스터 공방」·author_enemy_pixel_sheet 가 만든 retro2003 9칸 전투 시트(src/assets/pixelEnemySheets.ts).
      * 이 자산(한 칸 초상)과 같은 id 의 적은 sheetResourceId 의 3×3 시트로 전투·미리보기에서 움직인다.
