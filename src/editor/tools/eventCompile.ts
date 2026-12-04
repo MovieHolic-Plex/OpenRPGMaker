@@ -626,6 +626,16 @@ function normalizeCommand(raw: unknown, path: string, warnings: string[] | undef
     command.op = "=";
     warnings?.push(`SimplePage 정규화: ${path}.op 가 없어 = 로 채웠습니다.`);
   }
+  if (kind === "changeFace") {
+    if (typeof command.resourceId === "string" && command.resourceId.trim() && typeof command.appearanceId === "string" && typeof command.expression !== "string") {
+      const shadowed = command.appearanceId;
+      delete command.appearanceId;
+      warnings?.push(`SimplePage 정규화: ${path} 에 명시 resourceId("${command.resourceId.trim()}")가 있어 충돌하는 appearanceId("${shadowed}")를 제거했습니다.`);
+    }
+    if (command.flipHorizontally === undefined) {
+      command.flipHorizontally = false;
+    }
+  }
   return command as Command;
 }
 

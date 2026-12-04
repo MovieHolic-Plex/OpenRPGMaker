@@ -69,6 +69,27 @@
   opacity: 0.55;
 }
 
+.page3-weather-preview[data-weather="meteor"] {
+  background:
+    repeating-linear-gradient(
+      -32deg,
+      transparent 0 18px,
+      color-mix(in srgb, var(--accent) 50%, transparent) 18px 19.5px
+    ),
+    radial-gradient(circle at 30% 25%, var(--bg-raised) 0 1px, transparent 2px),
+    radial-gradient(circle at 75% 40%, var(--accent) 0 1.2px, transparent 2.2px);
+  opacity: 0.85;
+}
+
+.page3-weather-preview[data-weather="petals"] {
+  background-image:
+    radial-gradient(ellipse at 22% 32%, var(--accent) 0 2px, transparent 3px),
+    radial-gradient(ellipse at 64% 48%, color-mix(in srgb, var(--accent) 55%, var(--bg-raised)) 0 2px, transparent 3px),
+    radial-gradient(ellipse at 42% 72%, var(--bg-raised) 0 1.8px, transparent 2.8px),
+    radial-gradient(ellipse at 82% 24%, color-mix(in srgb, var(--accent) 70%, var(--bg-raised)) 0 1.8px, transparent 2.8px);
+  opacity: 0.85;
+}
+
 .page3-tint-preview {
   mix-blend-mode: multiply;
   opacity: 0.55;

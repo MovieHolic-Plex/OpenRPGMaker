@@ -15,7 +15,7 @@ import { galleryActive, listGallerySlots } from "@/project/vnExtras";
 import { recordGalleryUnlockOnDevice } from "@/player/deviceRecords";
 import { NEW_GAME_PLUS_FLAG } from "@/project/newGamePlus";
 import { textBodyOf } from "@/project/io/rewriteLegacyDialogue";
-import { resolveAppearancePortrait } from "@/project/characterAppearances";
+import { isAppearanceExpressionResource, resolveAppearancePortrait } from "@/project/characterAppearances";
 import {
   adjustEffectiveFactionStance,
   setEffectiveFactionStance,
@@ -648,7 +648,23 @@ export function executeCommand(
           : undefined;
       };
       if (command.appearanceId !== undefined) {
-        const face = state.project ? resolveAppearancePortrait(state.project, command.appearanceId, command.presentation ?? "face") : undefined;
+        // 명시 표정 resourceId 가 같은 외형의 표정 세트에 속하면 appearanceId 의 기본 슬롯보다 우선한다.
+        const useExplicitExpressionResource = !command.expression && Boolean(command.resourceId)
+          && isAppearanceExpressionResource(state.project, command.appearanceId, command.resourceId);
+        if (useExplicitExpressionResource) {
+          state.currentFace = {
+            resourceId: command.resourceId,
+            ...(command.presentation ? { presentation: command.presentation } : {}),
+            ...(command.fullScale !== undefined ? { fullScale: command.fullScale } : {}),
+            position: command.position,
+            flipHorizontally: command.flipHorizontally,
+          };
+          keepListener(state.currentFace);
+          return resumeNext(frame);
+        }
+        const face = state.project
+          ? resolveAppearancePortrait(state.project, command.appearanceId, command.presentation ?? "face", command.expression)
+          : undefined;
         state.currentFace = face
           ? {
               ...face,

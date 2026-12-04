@@ -33,6 +33,7 @@ import { searchResources, type ResourceSearchKind, type ResourceSearchResult } f
 import { isPassable } from "@/project/collision";
 import { resolveFontSelection } from "@/project/fontRegistry";
 import { DEFAULT_DIALOGUE_STYLE_ID } from "@/project/dialogueStyles";
+import { resolveVnLook } from "@/project/vnLook";
 import { cellLayerTiles } from "@/project/mapLayers";
 import { isCombinedTownCompatibleTileset } from "@/project/tilesetHarness/combinedTown";
 import { isWaterChipsetTile } from "@/project/defaults/chipsetMapping";
@@ -144,6 +145,10 @@ const getProjectSummary: ToolDefinition = {
         dialogueStyle: project.system.dialogueStyle ?? DEFAULT_DIALOGUE_STYLE_ID,
         dialogueContainer: project.system.dialogueContainer ?? "box",
         dialogueFont: project.system.dialogueFont ?? null,
+        vnLook: (() => {
+          const eff = resolveVnLook(project);
+          return eff ? { preset: eff.preset, source: project.meta.oprnVnLook ? "authored" : "relationship-default" } : null;
+        })(),
         battleLook: project.system.battleLook ?? null,
       },
       startMapId: project.startMapId,

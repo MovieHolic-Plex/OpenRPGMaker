@@ -293,7 +293,7 @@ export interface CinematicComboPreset {
   readonly sunlight?: Partial<MapSunlight> | null;
   readonly atmosphereEffects: ReadonlyArray<{ readonly kind: AtmosphereKind; readonly amount?: number; readonly opacity?: number }>;
   readonly lighting?: { readonly ambient: number; readonly color: string; readonly playerFlashlightRadius?: number } | null;
-  readonly weather?: { readonly kind: "none" | "rain" | "storm" | "snow" | "fog"; readonly intensity: number };
+  readonly weather?: { readonly kind: import("./types/events").WeatherKind; readonly intensity: number };
 }
 
 export const CINEMATIC_COMBO_PRESETS: Readonly<Record<CinematicComboId, CinematicComboPreset>> = {

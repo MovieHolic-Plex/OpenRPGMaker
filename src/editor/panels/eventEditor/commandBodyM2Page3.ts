@@ -92,6 +92,8 @@ const WEATHER_CHIPS = [
   { id: "storm", label: "폭풍" },
   { id: "snow", label: "눈" },
   { id: "fog", label: "안개" },
+  { id: "meteor", label: "유성우" },
+  { id: "petals", label: "꽃잎" },
 ] as const;
 
 const ANIMATION_TARGET_SEGMENTS = [
@@ -2103,7 +2105,7 @@ function parseWeatherValue(raw: string): { kind: string; intensity: number } {
   let kind = "none";
   let intensity = 0.5;
   for (const token of tokens) {
-    if (["none", "rain", "storm", "snow", "fog"].includes(token)) {
+    if (["none", "rain", "storm", "snow", "fog", "meteor", "petals"].includes(token)) {
       kind = token;
       continue;
     }

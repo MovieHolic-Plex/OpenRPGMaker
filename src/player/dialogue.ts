@@ -2655,14 +2655,15 @@ function dialoguePortraitMode(face: FaceGraphic | undefined): "face" | "bust" | 
   return face.presentation ?? facePresentationForResource(face.resourceId);
 }
 
-/** 흉상·전신이 그 자리(왼쪽/오른쪽)에서 화면 바깥을 보는가 — 원래 시선을 아는 그림만(모르면 그대로 둔다). */
-function portraitLooksOutward(resourceId: string, side: "left" | "right"): boolean {
-  const gaze = sharedPortraitNativeGaze(resourceId);
+/** 흉상·전신이 그 자리(왼쪽/오른쪽)에서 화면 바깥을 보는가 — 원래 시선을 아는 그림만(공용 세트 + 업로드 meta.nativeGaze). */
+function portraitLooksOutward(resourceId: string, side: "left" | "right", project?: Pick<Project, "assets">): boolean {
+  const gaze = sharedPortraitNativeGaze(resourceId) ?? project?.assets?.uploaded?.[resourceId]?.meta?.nativeGaze ?? null;
   return gaze !== null && gaze === side;
 }
 
 function renderFace(face: FaceGraphic): HTMLElement {
-  const url = safeResourceImageUrl(resolveAssetResourceUrl(face.resourceId, { project: store.getCurrent() }));
+  const currentProject = store.getCurrent();
+  const url = safeResourceImageUrl(resolveAssetResourceUrl(face.resourceId, { project: currentProject }));
   if (!url) {
     return el("div", {
       class: "dialogue-face missing",
@@ -2681,7 +2682,7 @@ function renderFace(face: FaceGraphic): HTMLElement {
         `dialogue-face-side-${side}`,
         face.flipHorizontally ? "flipped" : "",
         // 그림의 원래 시선이 화면 바깥쪽이면 거울로 뒤집어 대화창 가운데(상대)를 보게 한다. 저작된 flipped 는 그 위에서 한 번 더 뒤집는다.
-        portraitLooksOutward(face.resourceId, side) ? "gaze-mirror" : "",
+        portraitLooksOutward(face.resourceId, side, currentProject) ? "gaze-mirror" : "",
       ]
         .filter(Boolean)
         .join(" "),

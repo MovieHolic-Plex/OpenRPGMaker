@@ -850,6 +850,10 @@
 
 .actor-m2-weather-dot[data-weather="fog"] { background: color-mix(in srgb, var(--text-3) 55%, var(--bg-raised)); }
 
+.actor-m2-weather-dot[data-weather="meteor"] { background: color-mix(in srgb, var(--accent) 65%, var(--bg-raised)); }
+
+.actor-m2-weather-dot[data-weather="petals"] { background: color-mix(in srgb, var(--accent) 35%, var(--bg-raised)); }
+
 /* 먼 배경 — 와이드 비율 썸네일 + 말줄임 캡션. */
 .actor-m2-parallax-preview {
   aspect-ratio: 16 / 9;

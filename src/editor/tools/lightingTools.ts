@@ -149,7 +149,7 @@ const setSceneMood: ToolDefinition = {
       mapId: { type: "string" },
       weather: {
         type: "object",
-        description: "{kind:'none'|'rain'|'storm'|'snow'|'fog', intensity?:0~1, transitionMs?:number}",
+        description: "{kind:'none'|'rain'|'storm'|'snow'|'fog'|'meteor'|'petals', intensity?:0~1, transitionMs?:number}",
         additionalProperties: true,
       },
       lighting: {
@@ -506,8 +506,8 @@ function weatherCommandArg(value: unknown): Extract<Command, { kind: "setWeather
 }
 
 function weatherKindArg(value: unknown): WeatherKind {
-  if (value === "none" || value === "rain" || value === "storm" || value === "snow" || value === "fog") return value;
-  throw new ToolError("weather.kind는 none/rain/storm/snow/fog 중 하나여야 합니다.", { code: "scene-mood-weather-kind" });
+  if (value === "none" || value === "rain" || value === "storm" || value === "snow" || value === "fog" || value === "meteor" || value === "petals") return value;
+  throw new ToolError("weather.kind는 none/rain/storm/snow/fog/meteor/petals 중 하나여야 합니다.", { code: "scene-mood-weather-kind" });
 }
 
 function sceneMoodAreaArg(lighting: unknown): Rect {

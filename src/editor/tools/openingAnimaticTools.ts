@@ -266,7 +266,7 @@ export const OPENING_ANIMATIC_TOOLS: readonly ToolDefinition[] = [
       optional: 'role(background/actor/foreground/prop/effect/credit), resourceId(image), text(text), color, shape(rect/ellipse/line/ring/diamond), anchorX/Y, scaleX/Y(negative mirrors), rotation,opacity,startMs,endMs,space(world/screen),parallax(0..2),blend(source-over/lighter/screen/multiply),clip,path,boil,outline',
       keys: '{x/y/scaleX/scaleY/rotation/opacity/frame:[{atMs,value,ease?}]}',
       sampling: 'nearest/linear; sheets default nearest, other images default linear', crop: '{x,y,width,height} source pixels', sheet: '{frameWidth,frameHeight,columns,count,fps,loop?}; frame keys select poses; crop and sheet exclusive',
-      typography: '{fontSize?,weight?,align:left/center/right,typewriterMs?,style?:cinematic/ink/neon}',
+      typography: '{fontSize?,weight?,align:left/center/right,typewriterMs?,style?:cinematic/ink/neon,font?:sans/serif/mono,writingMode?:horizontal/vertical/auto,reveal?:none/typewriter/glyph-fade,glyphStepMs?,glyphFadeMs?,glyphDriftPx?,letterSpacing?,columnGap?,haloColor?,backdrop?:none/wash/paper-strip/frosted-pill,backdropColor?,backdropOpacity?,backdropRevealMs?,backdropFeather?,backdropPadding?}',
       clip: 'stage-space mask: {kind:"rect",x,y,width,height,borderColor?,borderWidth?} or {kind:"polygon",points:[[x,y],…],borderColor?,borderWidth?}; slices generated CGs into shards, comic panels, doorways, or irises',
       path: 'kind:"path": {points:[[x,y],…],lineWidth?,drawMs?,dash?,arrowHead?,closed?,fillColor?,smooth?}; progressive vector draw-on (routes, cracks, constellations, magic circles, brush strokes, ECG waves)',
       boil: '{fps?(2..24),px?(0.2..8),seed?}; deterministic hand-drawn line-boil jitter on any layer',

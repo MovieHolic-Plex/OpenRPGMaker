@@ -285,11 +285,11 @@ export const GRAPHIC_SPEC_SCHEMA: JsonSchema = {
 /** `SimplePage.face` / place_npc `face` — 두 지정 방식의 키 합집합. */
 export const FACE_SCHEMA: JsonSchema = {
   type: "object",
-  description: "{resourceId} 또는 {textureKey,characterIndex}. resourceId는 얼굴 낱장(48×48)·흉상(bust)·전신(full) 초상 id를 모두 받는다. list_resources(kind:faceset,portraitMode:bust|full)로 후보를 확인한다. 같은 인물의 초상만 고른다. 생략 시 각 페이지 graphic의 검토된 짝 얼굴을 사용하며, 미검토·얼굴 없음·미등록은 추정하지 않는다.",
+  description: "{resourceId} 또는 {textureKey,characterIndex}. resourceId는 얼굴 낱장(48×48)·흉상(bust)·전신(full) 초상 id를 모두 받는다. list_resources(kind:faceset,portraitMode:bust|full)로 후보를 확인한다. 같은 인물의 초상만 고른다. 오른쪽(position:'right')에 세우는 업로드 흉상이 오른쪽을 보고 있으면 flipHorizontally:true 로 안쪽(대화 상대)을 보게 한다(공용 shared-modern-* 는 자동 반전이므로 flipHorizontally 금지). 생략 시 각 페이지 graphic의 검토된 짝 얼굴을 사용하며, 미검토·얼굴 없음·미등록은 추정하지 않는다.",
   properties: {
     resourceId: { type: "string", description: "얼굴 또는 초상 id. 예: easyrpg-faceset-actor1-07, shared-brown-headband-expressions-bust-base. id가 bust/full이면 큰 초상으로 표시된다." },
     position: { type: "string", enum: ["left", "right"] },
-    flipHorizontally: { type: "boolean" },
+    flipHorizontally: { type: "boolean", description: "업로드 초상의 시선을 좌우 반전. 공용 shared-modern-* 은 자동 반전되므로 주지 않는다." },
     textureKey: { type: "string" },
     characterIndex: { type: "integer" },
   },
@@ -384,7 +384,7 @@ const CUTSCENE_BEAT_BASE_SCHEMA: JsonSchema = {
     alpha: { type: "number", minimum: 0, maximum: 1, description: "look 비트: 불투명도 0~1(유령 0.5~0.7)" },
     reset: { type: "boolean", description: "look 비트: 먼저 원래 모습으로 되돌린 뒤 나머지 칸을 적용" },
     emote: { type: "string", enum: [...EMOTE_KINDS], description: "emote 비트: 머리 위 말풍선. 놀람=exclamation, 의문=question, 호감=heart, 화남=anger, 당황=sweat, 침묵=ellipsis, 잠=sleep, 깨달음=idea." },
-    weather: { type: "string", enum: ["none", "rain", "storm", "snow", "fog"], description: "weather 비트: 날씨(컷신 뒤에도 남는다)" },
+    weather: { type: "string", enum: ["none", "rain", "storm", "snow", "fog", "meteor", "petals"], description: "weather 비트: 날씨(컷신 뒤에도 남는다)" },
     // 진행 비트: switch{switchId|key,value} · transfer{mapId,x,y,facing,fade} · ending{endingId}
     switchId: { type: "string", description: "switch 비트: 켤 전역 스위치 id" },
     key: { type: "string", enum: ["A", "B", "C", "D"], description: "switch 비트: 이 이벤트의 셀프 스위치(switchId 대신)" },

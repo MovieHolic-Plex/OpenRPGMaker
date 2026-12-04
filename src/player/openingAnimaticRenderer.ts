@@ -1,5 +1,5 @@
 import { resolveAssetResourceUrl } from '@/assets/generatedAssetResourceResolver';
-import { parseCssColor, resolveAnimaticCameraAxis, sampleAnimaticTrack, animaticCueVolume, animaticPulseValue, type OpeningAnimatic, type AnimaticLayer, type AnimaticRegionLoop, type AnimaticClip, type AnimaticGround, type AnimaticPaper, type AnimaticScanlines } from '@/project/openingAnimatic';
+import { parseCssColor, resolveAnimaticCameraAxis, sampleAnimaticTrack, animaticCueVolume, animaticPulseValue, shouldUseVerticalWriting, type OpeningAnimatic, type AnimaticLayer, type AnimaticRegionLoop, type AnimaticClip, type AnimaticGround, type AnimaticPaper, type AnimaticScanlines, type AnimaticFontPreset, type AnimaticTextBackdrop } from '@/project/openingAnimatic';
 import type { Project } from '@/project/types';
 import { openingMapViewMapId } from '@/project/openingMapView';
 import { animaticCameraMoves } from '@/project/openingQuality';
@@ -188,7 +188,39 @@ function tintedSource(id: string, image: CanvasImageSource, source: { x: number;
   ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
   return canvas;
 }
-const ANIMATIC_FONT_FAMILY = "'Pretendard', 'Noto Sans KR', system-ui, sans-serif";
+const ANIMATIC_FONT_FAMILY = "'Pretendard', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', system-ui, sans-serif";
+const ANIMATIC_FONT_SERIF = "'NanumMyeongjo', 'Nanum Myeongjo', 'Noto Serif KR', 'Noto Serif JP', 'Noto Serif SC', 'Hiragino Mincho ProN', 'Yu Mincho', 'Songti SC', 'Cormorant Garamond', Georgia, 'Times New Roman', serif";
+const ANIMATIC_FONT_MONO = "'JetBrains Mono', 'Noto Sans Mono CJK KR', ui-monospace, SFMono-Regular, Menlo, monospace";
+
+export function animaticFontFamily(preset?: AnimaticFontPreset): string {
+  if (preset === 'serif') return ANIMATIC_FONT_SERIF;
+  if (preset === 'mono') return ANIMATIC_FONT_MONO;
+  return ANIMATIC_FONT_FAMILY;
+}
+
+type GraphemeSegmenterLike = { segment(input: string): Iterable<{ segment: string }> };
+let cachedSegmenter: GraphemeSegmenterLike | null | undefined;
+export function segmentGraphemes(text: string): string[] {
+  if (!text) return [];
+  if (cachedSegmenter === undefined) {
+    const SegmenterCtor = (Intl as unknown as { Segmenter?: new (locale?: string, opts?: { granularity: string }) => GraphemeSegmenterLike }).Segmenter;
+    cachedSegmenter = SegmenterCtor ? new SegmenterCtor(undefined, { granularity: 'grapheme' }) : null;
+  }
+  if (cachedSegmenter) {
+    const out: string[] = [];
+    for (const part of cachedSegmenter.segment(text)) out.push(part.segment);
+    return out;
+  }
+  return Array.from(text);
+}
+
+const VERTICAL_ROTATE_CHARS = new Set([
+  '「', '」', '『', '』', '《', '》', '〈', '〉',
+  '(', ')', '[', ']', '{', '}', '（', '）', '［', '］',
+  '—', '─', '―', '-', '–', '…', '⋯', '~', '〜', '～', ':', ';',
+]);
+const VERTICAL_CORNER_PUNCT = new Set(['。', '、', '，', '．']);
+const RTL_COMPLEX_SCRIPT_RE = /[\u0590-\u08ff\u0900-\u0e7f]/u;
 /**
  * 격자 모드 글자 크기(무대 px). 격자 모드는 글자를 격자 px 로 재서(12px = 격자 12칸) 선명하게 하지만, 격자가 작으면
  * (160×90 = 무대의 1/3) 글자가 3배가 되어 제목·자막이 화면 밖으로 잘렸다(VQA #3). 무대 크기의 1.25배까지만 키우고,
@@ -267,47 +299,646 @@ function revealLines(lines: readonly string[], shownCount: number): string[] {
   return out;
 }
 
-function drawText(ctx: CanvasRenderingContext2D, l: AnimaticLayer, t: number, snapping = 0): void {
-  // With a pixelGrid every size is measured in GRID pixels, so a 12px line is 12 low-res pixels (crisp after the
-  // integer upscale) instead of 12 stage pixels scaled down to the grid — which landed the glyphs on fractional
-  // cells and smeared them. Without a grid the stage pixel is the grid pixel and this is unchanged.
-  const style = l.typography, baseSize = gridTextSize(style?.fontSize ?? 40, snapping), align = style?.align ?? 'left';
-  const fontOf = (px: number) => `${style?.weight ?? 600} ${px}px ${ANIMATIC_FONT_FAMILY}`;
-  ctx.textAlign = align; ctx.textBaseline = 'top';
-  const reveal = style?.typewriterMs ? Math.min(1, Math.max(0, (t - (l.startMs ?? 0)) / style.typewriterMs)) : 1;
-  const text = Array.from(l.text ?? '');
-  const minSize = Math.max(snapping > 0 ? 8 / snapping : 9, baseSize * 0.55);
-  const fitted = fitTextLines(ctx, text.join(''), fontOf, baseSize, minSize, l.width, Math.max(l.height, baseSize), 1.25);
-  const size = fitted.size;
-  ctx.font = fontOf(size);
-  const lines = revealLines(fitted.lines, Math.ceil(text.length * reveal));
-  const x = align === 'center' ? l.width / 2 : align === 'right' ? l.width : 0;
-  ctx.save();
-  const textStyle = style?.style ?? 'cinematic';
+function paintGlyph(
+  ctx: CanvasRenderingContext2D,
+  glyph: string,
+  x: number,
+  y: number,
+  textStyle: 'cinematic' | 'ink' | 'neon',
+  size: number,
+  snapping: number,
+  color: string,
+  haloColor?: string,
+): void {
   if (snapping > 0) {
-    ctx.shadowColor = 'rgba(0,0,0,0.88)'; ctx.shadowBlur = 0; ctx.shadowOffsetX = 1; ctx.shadowOffsetY = 1;
-    for (const [i, line] of lines.entries()) ctx.fillText(line, x, i * size * 1.25);
-  } else if (textStyle === 'ink') {
-    ctx.shadowColor = 'rgba(0,0,0,0.12)'; ctx.shadowBlur = 0.8; ctx.shadowOffsetX = 0.4; ctx.shadowOffsetY = 0.5;
-    for (const [i, line] of lines.entries()) ctx.fillText(line, x, i * size * 1.25);
+    ctx.shadowColor = haloColor ?? 'rgba(0,0,0,0.88)'; ctx.shadowBlur = 0; ctx.shadowOffsetX = 1; ctx.shadowOffsetY = 1;
+    ctx.fillText(glyph, x, y);
+    return;
+  }
+  if (haloColor) {
+    const rgb = parseCssColor(haloColor);
+    const softHalo = rgb ? `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.48)` : haloColor;
+    ctx.shadowColor = softHalo;
+    ctx.shadowBlur = Math.max(3, size * 0.18);
+    ctx.shadowOffsetX = 0;
+    ctx.shadowOffsetY = 0;
+    ctx.fillText(glyph, x, y);
+    ctx.shadowBlur = 0;
+    ctx.fillText(glyph, x, y);
+    return;
+  }
+  if (textStyle === 'ink') {
+    ctx.shadowColor = 'rgba(0,0,0,0.14)'; ctx.shadowBlur = 1.1; ctx.shadowOffsetX = 0.4; ctx.shadowOffsetY = 0.6;
+    ctx.fillText(glyph, x, y);
   } else if (textStyle === 'neon') {
-    ctx.shadowColor = l.color ?? '#34d399'; ctx.shadowBlur = 9; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
-    for (const [i, line] of lines.entries()) {
-      const ly = i * size * 1.25;
-      ctx.fillText(line, x, ly);
-      ctx.shadowBlur = 3;
-      ctx.fillText(line, x, ly);
-    }
+    ctx.shadowColor = color; ctx.shadowBlur = 9; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0;
+    ctx.fillText(glyph, x, y);
+    ctx.shadowBlur = 3;
+    ctx.fillText(glyph, x, y);
   } else {
     ctx.lineJoin = 'round';
     ctx.strokeStyle = 'rgba(0,0,0,0.78)';
     ctx.lineWidth = Math.max(1.2, size * 0.1);
     ctx.shadowColor = 'rgba(0,0,0,0.75)'; ctx.shadowBlur = 3; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 1.5;
-    for (const [i, line] of lines.entries()) {
-      const ly = i * size * 1.25;
-      ctx.strokeText(line, x, ly);
-      ctx.fillText(line, x, ly);
+    ctx.strokeText(glyph, x, y);
+    ctx.fillText(glyph, x, y);
+  }
+}
+
+function measureTrackedWidth(ctx: CanvasRenderingContext2D, graphemes: readonly string[], letterSpacing: number): number {
+  if (!graphemes.length) return 0;
+  let total = 0;
+  for (let i = 0; i < graphemes.length; i++) {
+    total += ctx.measureText(graphemes[i]!).width;
+    if (i < graphemes.length - 1) total += letterSpacing;
+  }
+  return total;
+}
+
+function isDarkColorHex(cssColor: string | undefined): boolean {
+  const rgb = parseCssColor(cssColor ?? '#26201a');
+  if (!rgb) return true;
+  return 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2] < 145;
+}
+
+export interface TextBackdropProgress {
+  /** Smooth 0..1 overall opacity multiplier during entry (cubic ease-out). */
+  alphaEase: number;
+  /** Smooth 0..1 progressive unroll/bloom factor synced ahead of glyph reveal. */
+  unrollEase: number;
+}
+
+/**
+ * Computes progressive entry easing for editorial text backdrops.
+ * - `alphaEase` rises smoothly (cubic ease-out), scaling down proportionally for brisk explicit `backdropRevealMs`.
+ * - `unrollEase` follows either explicit `backdropRevealMs` or the glyph reveal span with an ease-out lead curve
+ *   so paper strips unroll and watercolor washes bloom organically right ahead of incoming characters.
+ */
+export function computeTextBackdropProgress(
+  elapsed: number,
+  revealSpanMs: number,
+  explicitRevealMs?: number,
+): TextBackdropProgress {
+  if (elapsed <= 0) return { alphaEase: 0, unrollEase: 0 };
+  const span = typeof explicitRevealMs === 'number' && Number.isFinite(explicitRevealMs) && explicitRevealMs > 0
+    ? Math.max(80, Math.min(6000, explicitRevealMs))
+    : (revealSpanMs > 0 ? Math.max(580, Math.min(1900, revealSpanMs * 0.92)) : 580);
+  const fadeMs = Math.min(460, Math.max(80, Math.round(span * 0.45)));
+  const alphaU = Math.min(1, Math.max(0, elapsed / fadeMs));
+  const alphaEase = 1 - Math.pow(1 - alphaU, 3);
+  const unrollU = Math.min(1, Math.max(0, elapsed / span));
+  const unrollEase = 1 - Math.pow(1 - unrollU, 2.4);
+  return { alphaEase, unrollEase };
+}
+
+/**
+ * Optional tasteful readability backing behind editorial typography when text sits over busy art.
+ * Always opt-in ('none' draws nothing). Tightly wraps the measured glyph bounding box and
+ * unrolls/blooms progressively along the writing flow so the backing enters and exits organically.
+ */
+function drawTextBackdrop(
+  ctx: CanvasRenderingContext2D,
+  backdrop: AnimaticTextBackdrop | undefined,
+  bx: number,
+  by: number,
+  bw: number,
+  bh: number,
+  size: number,
+  baseAlpha: number,
+  elapsed: number,
+  textColor: string,
+  orientation: 'vertical' | 'horizontal',
+  align: 'left' | 'center' | 'right',
+  revealSpanMs: number,
+  backdropColor?: string,
+  backdropOpacity?: number,
+  backdropRevealMs?: number,
+  backdropFeather?: number,
+  backdropPadding?: number,
+): void {
+  if (!backdrop || backdrop === 'none' || bw <= 0 || bh <= 0) return;
+  const { alphaEase, unrollEase } = computeTextBackdropProgress(elapsed, revealSpanMs, backdropRevealMs);
+  if (alphaEase <= 0.001) return;
+  const darkInk = isDarkColorHex(textColor);
+  const defaultFill = darkInk ? '#faf6ee' : '#161210';
+  const [r, g, b] = parseCssColor(backdropColor ?? defaultFill) ?? [250, 246, 238, 1];
+  const borderRgb = darkInk ? '156,126,78' : '217,194,146';
+  const feather = Math.max(0, Math.min(1, backdropFeather ?? 0.5));
+  const padScale = Math.max(0.4, Math.min(2.0, backdropPadding ?? 1.0));
+
+  ctx.save();
+  if (backdrop === 'wash') {
+    const peak = Math.max(0, Math.min(1, backdropOpacity ?? 0.78)) * baseAlpha * alphaEase;
+    const spread = padScale * (0.85 + 0.30 * feather);
+    let cx: number;
+    let cy: number;
+    let rx: number;
+    let ry: number;
+    if (orientation === 'vertical') {
+      const activeH = bh * (0.26 + 0.74 * unrollEase);
+      cx = bx + bw / 2;
+      cy = by + activeH / 2;
+      rx = Math.max(size * 1.1 * padScale, (bw * 0.5 + size * 1.15 * spread) * (0.76 + 0.24 * unrollEase));
+      ry = Math.max(size * 1.1 * padScale, activeH * 0.5 + size * (0.85 + 0.22 * unrollEase) * spread);
+    } else {
+      const activeW = bw * (0.26 + 0.74 * unrollEase);
+      cx = align === 'right'
+        ? bx + bw - activeW / 2
+        : align === 'center'
+          ? bx + bw / 2
+          : bx + activeW / 2;
+      cy = by + bh / 2;
+      rx = Math.max(size * 1.1 * padScale, activeW * 0.5 + size * (0.95 + 0.25 * unrollEase) * spread);
+      ry = Math.max(size * 1.1 * padScale, (bh * 0.5 + size * 0.95 * spread) * (0.78 + 0.22 * unrollEase));
     }
+    const s1 = 0.56 - 0.34 * feather;
+    const s2 = 0.78 - 0.24 * feather;
+    const s3 = 0.92 - 0.14 * feather;
+    ctx.translate(cx, cy);
+    ctx.scale(rx, ry);
+    const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    grad.addColorStop(0, `rgba(${r},${g},${b},${peak.toFixed(3)})`);
+    grad.addColorStop(s1, `rgba(${r},${g},${b},${(peak * 0.90).toFixed(3)})`);
+    grad.addColorStop(s2, `rgba(${r},${g},${b},${(peak * 0.56).toFixed(3)})`);
+    grad.addColorStop(s3, `rgba(${r},${g},${b},${(peak * 0.18).toFixed(3)})`);
+    grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(0, 0, 1, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+    return;
+  }
+
+  if (backdrop === 'paper-strip') {
+    const alpha = Math.max(0, Math.min(1, backdropOpacity ?? 0.84)) * baseAlpha * alphaEase;
+    const startStop = 0.02 + 0.20 * feather;
+    const endFeather = startStop * (1.45 - 0.45 * unrollEase);
+    const leadStop = Math.max(0.55, Math.min(0.98, 1 - endFeather));
+    const edgeStart = Math.min(0.45, startStop + 0.04);
+    const haloAlpha = alpha * (0.06 + 0.34 * feather);
+    const lineW = Math.max(1, size * 0.028);
+
+    if (orientation === 'vertical') {
+      const padX = Math.max(4, size * 0.62 * padScale);
+      const padY = Math.max(6, size * 0.88 * padScale);
+      const rx = bx - padX;
+      const rw = bw + padX * 2;
+      const fullH = bh + padY * 2;
+      const curH = Math.max(size * 1.6, fullH * (0.14 + 0.86 * unrollEase));
+      const ry = by - padY - (1 - unrollEase) * Math.min(5, size * 0.12);
+
+      // Gentle ambient veil behind the ribbon so left/right edges integrate with watercolor art
+      if (haloAlpha > 0.004) {
+        ctx.save();
+        ctx.translate(rx + rw / 2, ry + curH / 2);
+        ctx.scale(rw * (0.64 + 0.28 * feather), curH * 0.56);
+        const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+        halo.addColorStop(0, `rgba(${r},${g},${b},${haloAlpha.toFixed(3)})`);
+        halo.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(0, 0, 1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Feathered translucent washi ribbon unrolling smoothly top-to-bottom
+      const fillGrad = ctx.createLinearGradient(rx, ry, rx, ry + curH);
+      fillGrad.addColorStop(0, `rgba(${r},${g},${b},0)`);
+      fillGrad.addColorStop(startStop, `rgba(${r},${g},${b},${(alpha * 0.90).toFixed(3)})`);
+      fillGrad.addColorStop(0.50, `rgba(${r},${g},${b},${alpha.toFixed(3)})`);
+      fillGrad.addColorStop(leadStop, `rgba(${r},${g},${b},${(alpha * 0.86).toFixed(3)})`);
+      fillGrad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+      ctx.fillStyle = fillGrad;
+      ctx.fillRect(rx, ry, rw, curH);
+
+      // Whisper-thin tapered gold/bronze editorial side hairlines (no harsh closed box corners)
+      const edgeGrad = ctx.createLinearGradient(rx, ry, rx, ry + curH);
+      edgeGrad.addColorStop(0, `rgba(${borderRgb},0)`);
+      edgeGrad.addColorStop(edgeStart, `rgba(${borderRgb},${(alpha * 0.42).toFixed(3)})`);
+      edgeGrad.addColorStop(leadStop, `rgba(${borderRgb},${(alpha * 0.40).toFixed(3)})`);
+      edgeGrad.addColorStop(1, `rgba(${borderRgb},0)`);
+      ctx.strokeStyle = edgeGrad;
+      ctx.lineWidth = lineW;
+      ctx.beginPath();
+      ctx.moveTo(rx + 0.5, ry);
+      ctx.lineTo(rx + 0.5, ry + curH);
+      ctx.moveTo(rx + rw - 0.5, ry);
+      ctx.lineTo(rx + rw - 0.5, ry + curH);
+      ctx.stroke();
+    } else {
+      const padX = Math.max(6, size * 0.90 * padScale);
+      const padY = Math.max(4, size * 0.52 * padScale);
+      const ry = by - padY;
+      const rh = bh + padY * 2;
+      const fullW = bw + padX * 2;
+      const curW = Math.max(size * 2.0, fullW * (0.14 + 0.86 * unrollEase));
+      const rx = align === 'right'
+        ? bx + bw + padX - curW
+        : align === 'center'
+          ? bx + bw / 2 - curW / 2
+          : bx - padX;
+
+      if (haloAlpha > 0.004) {
+        ctx.save();
+        ctx.translate(rx + curW / 2, ry + rh / 2);
+        ctx.scale(curW * 0.56, rh * (0.64 + 0.28 * feather));
+        const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+        halo.addColorStop(0, `rgba(${r},${g},${b},${haloAlpha.toFixed(3)})`);
+        halo.addColorStop(1, `rgba(${r},${g},${b},0)`);
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(0, 0, 1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      const fillGrad = align === 'right'
+        ? ctx.createLinearGradient(rx + curW, ry, rx, ry)
+        : ctx.createLinearGradient(rx, ry, rx + curW, ry);
+      fillGrad.addColorStop(0, `rgba(${r},${g},${b},0)`);
+      fillGrad.addColorStop(startStop, `rgba(${r},${g},${b},${(alpha * 0.90).toFixed(3)})`);
+      fillGrad.addColorStop(0.50, `rgba(${r},${g},${b},${alpha.toFixed(3)})`);
+      fillGrad.addColorStop(leadStop, `rgba(${r},${g},${b},${(alpha * 0.86).toFixed(3)})`);
+      fillGrad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+      ctx.fillStyle = fillGrad;
+      ctx.fillRect(rx, ry, curW, rh);
+
+      const edgeGrad = align === 'right'
+        ? ctx.createLinearGradient(rx + curW, ry, rx, ry)
+        : ctx.createLinearGradient(rx, ry, rx + curW, ry);
+      edgeGrad.addColorStop(0, `rgba(${borderRgb},0)`);
+      edgeGrad.addColorStop(edgeStart, `rgba(${borderRgb},${(alpha * 0.42).toFixed(3)})`);
+      edgeGrad.addColorStop(leadStop, `rgba(${borderRgb},${(alpha * 0.40).toFixed(3)})`);
+      edgeGrad.addColorStop(1, `rgba(${borderRgb},0)`);
+      ctx.strokeStyle = edgeGrad;
+      ctx.lineWidth = lineW;
+      ctx.beginPath();
+      ctx.moveTo(rx, ry + 0.5);
+      ctx.lineTo(rx + curW, ry + 0.5);
+      ctx.moveTo(rx, ry + rh - 0.5);
+      ctx.lineTo(rx + curW, ry + rh - 0.5);
+      ctx.stroke();
+    }
+    ctx.restore();
+    return;
+  }
+
+  // 'frosted-pill': soft rounded veil gliding gently into scale + position
+  const padX = Math.max(4, size * 0.58 * padScale);
+  const padY = Math.max(4, size * 0.56 * padScale);
+  const rx = bx - padX;
+  const ry = by - padY;
+  const rw = bw + padX * 2;
+  const rh = bh + padY * 2;
+  const alpha = Math.max(0, Math.min(1, backdropOpacity ?? 0.8)) * baseAlpha * alphaEase;
+  const scaleAmt = 0.94 + 0.06 * unrollEase;
+  const floatY = (1 - unrollEase) * Math.min(5, size * 0.14);
+
+  ctx.translate(rx + rw / 2, ry + rh / 2 + floatY);
+  ctx.scale(scaleAmt, scaleAmt);
+  ctx.translate(-(rx + rw / 2), -(ry + rh / 2));
+
+  ctx.shadowColor = darkInk ? 'rgba(20,16,12,0.10)' : 'rgba(0,0,0,0.28)';
+  ctx.shadowBlur = Math.max(2, size * (0.12 + 0.44 * feather));
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = 2;
+  ctx.fillStyle = `rgba(${r},${g},${b},${alpha.toFixed(3)})`;
+  ctx.strokeStyle = `rgba(${borderRgb},${(alpha * 0.48).toFixed(3)})`;
+  ctx.lineWidth = Math.max(1, size * 0.032);
+
+  const rad = Math.min(size * (0.34 + 0.36 * feather), rw * 0.28, rh * 0.36);
+  ctx.beginPath();
+  if (typeof ctx.roundRect === 'function') ctx.roundRect(rx, ry, rw, rh, rad);
+  else ctx.rect(rx, ry, rw, rh);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawVerticalText(
+  ctx: CanvasRenderingContext2D,
+  l: AnimaticLayer,
+  t: number,
+  snapping: number,
+  fontOf: (px: number) => string,
+  baseSize: number,
+  minSize: number,
+): void {
+  const style = l.typography;
+  const align = style?.align ?? 'right';
+  const textStyle = style?.style ?? 'ink';
+  const color = l.color ?? '#2a241e';
+  const haloColor = style?.haloColor;
+  const rawColumns = (l.text ?? '').split('\n').map(col => segmentGraphemes(col));
+  if (!rawColumns.length) return;
+
+  const maxColChars = Math.max(1, ...rawColumns.map(c => c.length));
+  const spacingRatio = style?.letterSpacing !== undefined ? style.letterSpacing / Math.max(8, baseSize) : 0.18;
+  const colGapRatio = style?.columnGap !== undefined ? style.columnGap / Math.max(8, baseSize) : 1.65;
+
+  let size = baseSize;
+  while (size > minSize) {
+    const stepY = size * (1 + Math.max(-0.15, spacingRatio));
+    const neededH = size + (maxColChars - 1) * stepY;
+    const colGap = size * Math.max(1.1, colGapRatio);
+    const neededW = size + (rawColumns.length - 1) * colGap;
+    if (neededH <= Math.max(l.height, size) + 1e-3 && neededW <= Math.max(l.width, size) + 1e-3) break;
+    size = Math.max(minSize, size * 0.92);
+  }
+
+  const stepY = style?.letterSpacing !== undefined
+    ? Math.max(size * 0.72, size + style.letterSpacing * (size / Math.max(1, baseSize)))
+    : size * 1.18;
+  const colGap = style?.columnGap !== undefined
+    ? Math.max(size * 1.1, style.columnGap * (size / Math.max(1, baseSize)))
+    : size * 1.65;
+
+  const totalBlockW = size + (rawColumns.length - 1) * colGap;
+  // Column 0 is rightmost (traditional CJK vertical RTL column order).
+  const firstColCenterX = align === 'center'
+    ? l.width / 2 + totalBlockW / 2 - size / 2
+    : align === 'left'
+      ? Math.max(size / 2, totalBlockW - size / 2)
+      : l.width - size / 2;
+
+  const elapsed = t - (l.startMs ?? 0);
+  const revealMode = style?.reveal ?? (style?.typewriterMs ? 'typewriter' : 'none');
+  const glyphStepMs = style?.glyphStepMs ?? 135;
+  const glyphFadeMs = style?.glyphFadeMs ?? 260;
+  const glyphDriftPx = style?.glyphDriftPx ?? 5;
+  const colPauseMs = Math.round(glyphStepMs * 1.55);
+  const totalChars = rawColumns.reduce((sum, c) => sum + c.length, 0);
+  const typewriterShown = revealMode === 'typewriter' && style?.typewriterMs
+    ? Math.ceil(totalChars * Math.min(1, Math.max(0, elapsed / style.typewriterMs)))
+    : totalChars;
+
+  ctx.save();
+  ctx.font = fontOf(size);
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  const baseAlpha = ctx.globalAlpha;
+
+  if (style?.backdrop && style.backdrop !== 'none') {
+    let maxColHeight = size;
+    for (const col of rawColumns) {
+      let cy = size * 0.52;
+      let lastCenter = cy;
+      for (const ch of col) {
+        if (/^\s$/u.test(ch)) {
+          cy += stepY * 0.42;
+        } else {
+          lastCenter = cy;
+          cy += stepY;
+        }
+      }
+      maxColHeight = Math.max(maxColHeight, lastCenter + size * 0.52);
+    }
+    const leftEdge = firstColCenterX - (rawColumns.length - 1) * colGap - size * 0.52;
+    const rightEdge = firstColCenterX + size * 0.52;
+    // Track the primary (first) vertical column's reveal duration so vertical unroll completes cleanly by column 0's bottom glyph.
+    let revealSpanMs = 0;
+    if (revealMode === 'glyph-fade') {
+      const firstCol = rawColumns[0] ?? [];
+      let colMs = 0;
+      for (const ch of firstCol) {
+        colMs += /^\s$/u.test(ch) ? Math.round(glyphStepMs * 0.45) : glyphStepMs;
+      }
+      revealSpanMs = colMs + glyphFadeMs;
+    } else if (revealMode === 'typewriter' && style?.typewriterMs) {
+      revealSpanMs = Math.round(style.typewriterMs / Math.max(1, rawColumns.length));
+    }
+    drawTextBackdrop(
+      ctx,
+      style.backdrop,
+      leftEdge,
+      0,
+      Math.max(size, rightEdge - leftEdge),
+      maxColHeight,
+      size,
+      baseAlpha,
+      elapsed,
+      color,
+      'vertical',
+      align,
+      revealSpanMs,
+      style.backdropColor,
+      style.backdropOpacity,
+      style.backdropRevealMs,
+      style.backdropFeather,
+      style.backdropPadding,
+    );
+  }
+
+  let cursorMs = 0;
+  let globalIndex = 0;
+  for (let colIdx = 0; colIdx < rawColumns.length; colIdx++) {
+    const col = rawColumns[colIdx]!;
+    const cx = firstColCenterX - colIdx * colGap;
+    let cursorY = size * 0.52;
+    for (let rowIdx = 0; rowIdx < col.length; rowIdx++) {
+      const ch = col[rowIdx]!;
+      const charIdx = globalIndex++;
+      const isSpace = /^\s$/u.test(ch);
+      const startAt = cursorMs;
+      cursorMs += isSpace ? Math.round(glyphStepMs * 0.45) : glyphStepMs;
+      if (isSpace) {
+        cursorY += stepY * 0.42;
+        continue;
+      }
+      const cyBase = cursorY;
+      cursorY += stepY;
+      if (revealMode === 'typewriter' && charIdx >= typewriterShown) continue;
+
+      let alpha = 1;
+      let driftY = 0;
+      if (revealMode === 'glyph-fade') {
+        const u = Math.min(1, Math.max(0, (elapsed - startAt) / Math.max(1, glyphFadeMs)));
+        if (u <= 0.001) continue;
+        const ease = 1 - (1 - u) * (1 - u);
+        alpha = ease;
+        driftY = (1 - ease) * glyphDriftPx;
+      }
+
+      const cy = cyBase + driftY;
+      ctx.save();
+      ctx.globalAlpha = baseAlpha * alpha;
+      if (VERTICAL_ROTATE_CHARS.has(ch)) {
+        ctx.translate(cx, cy);
+        ctx.rotate(Math.PI / 2);
+        paintGlyph(ctx, ch, 0, 0, textStyle, size, snapping, color, haloColor);
+      } else if (VERTICAL_CORNER_PUNCT.has(ch)) {
+        paintGlyph(ctx, ch, cx + size * 0.28, cy - size * 0.22, textStyle, size, snapping, color, haloColor);
+      } else {
+        paintGlyph(ctx, ch, cx, cy, textStyle, size, snapping, color, haloColor);
+      }
+      ctx.restore();
+    }
+    cursorMs += colPauseMs;
+  }
+  ctx.restore();
+}
+
+function drawText(ctx: CanvasRenderingContext2D, l: AnimaticLayer, t: number, snapping = 0): void {
+  // With a pixelGrid every size is measured in GRID pixels, so a 12px line is 12 low-res pixels (crisp after the
+  // integer upscale) instead of 12 stage pixels scaled down to the grid — which landed the glyphs on fractional
+  // cells and smeared them. Without a grid the stage pixel is the grid pixel and this is unchanged.
+  const style = l.typography, baseSize = gridTextSize(style?.fontSize ?? 40, snapping), align = style?.align ?? 'left';
+  const family = animaticFontFamily(style?.font);
+  const fontOf = (px: number) => `${style?.weight ?? 600} ${px}px ${family}`;
+  const minSize = Math.max(snapping > 0 ? 8 / snapping : 9, baseSize * 0.55);
+  const rawText = l.text ?? '';
+
+  if (shouldUseVerticalWriting(rawText, style?.writingMode)) {
+    drawVerticalText(ctx, l, t, snapping, fontOf, baseSize, minSize);
+    return;
+  }
+
+  ctx.textAlign = align; ctx.textBaseline = 'top';
+  const revealMode = style?.reveal ?? (style?.typewriterMs ? 'typewriter' : 'none');
+  const elapsed = t - (l.startMs ?? 0);
+  const typewriterRatio = style?.typewriterMs ? Math.min(1, Math.max(0, elapsed / style.typewriterMs)) : 1;
+  const graphemes = segmentGraphemes(rawText);
+  const letterSpacing = style?.letterSpacing ?? 0;
+  const fitted = fitTextLines(ctx, rawText, fontOf, baseSize, minSize, l.width, Math.max(l.height, baseSize), 1.28);
+  let size = fitted.size;
+  ctx.font = fontOf(size);
+  // If extra letterSpacing widens any line beyond l.width, gently scale size down to fit cleanly.
+  if (letterSpacing > 0 && fitted.lines.length) {
+    while (size > minSize) {
+      ctx.font = fontOf(size);
+      const widest = Math.max(...fitted.lines.map(ln => measureTrackedWidth(ctx, segmentGraphemes(ln), letterSpacing * (size / Math.max(1, baseSize)))));
+      if (widest <= l.width + 1) break;
+      size = Math.max(minSize, size * 0.92);
+    }
+    ctx.font = fontOf(size);
+  }
+
+  const scaledSpacing = letterSpacing * (size / Math.max(1, baseSize));
+  const lineH = size * 1.28;
+  const textStyle = style?.style ?? 'cinematic';
+  const color = l.color ?? '#ffffff';
+  const haloColor = style?.haloColor;
+
+  ctx.save();
+  const baseAlpha = ctx.globalAlpha;
+
+  if (style?.backdrop && style.backdrop !== 'none' && fitted.lines.length) {
+    const widths = fitted.lines.map(ln =>
+      scaledSpacing !== 0
+        ? measureTrackedWidth(ctx, segmentGraphemes(ln), scaledSpacing)
+        : ctx.measureText(ln).width,
+    );
+    const maxW = Math.max(size, ...widths);
+    const bx = align === 'center' ? (l.width - maxW) / 2 : align === 'right' ? l.width - maxW : 0;
+    const bh = size + (fitted.lines.length - 1) * lineH;
+    let revealSpanMs = 0;
+    if (revealMode === 'glyph-fade') {
+      const hStep = style?.glyphStepMs ?? 95;
+      const hFade = style?.glyphFadeMs ?? 240;
+      const firstLineChars = segmentGraphemes(fitted.lines[0] ?? '');
+      let lineMs = 0;
+      for (const ch of firstLineChars) {
+        lineMs += /^\s$/u.test(ch) ? Math.round(hStep * 0.45) : hStep;
+      }
+      revealSpanMs = lineMs + hFade;
+    } else if (revealMode === 'typewriter' && style?.typewriterMs) {
+      revealSpanMs = Math.round(style.typewriterMs / Math.max(1, fitted.lines.length));
+    }
+    drawTextBackdrop(
+      ctx,
+      style.backdrop,
+      bx,
+      0,
+      maxW,
+      bh,
+      size,
+      baseAlpha,
+      elapsed,
+      color,
+      'horizontal',
+      align,
+      revealSpanMs,
+      style.backdropColor,
+      style.backdropOpacity,
+      style.backdropRevealMs,
+      style.backdropFeather,
+      style.backdropPadding,
+    );
+  }
+
+  // Complex shaping scripts (Arabic/Hebrew/Devanagari/Thai) keep intact line rendering so ligatures never break.
+  const complexScript = RTL_COMPLEX_SCRIPT_RE.test(rawText);
+  if (revealMode === 'glyph-fade' || (scaledSpacing !== 0 && !complexScript)) {
+    const glyphStepMs = style?.glyphStepMs ?? 95;
+    const glyphFadeMs = style?.glyphFadeMs ?? 240;
+    const glyphDriftPx = style?.glyphDriftPx ?? 5;
+    const linePauseMs = Math.round(glyphStepMs * 2.2);
+
+    if (complexScript) {
+      const x = align === 'center' ? l.width / 2 : align === 'right' ? l.width : 0;
+      let cursorMs = 0;
+      for (const [i, line] of fitted.lines.entries()) {
+        const lineChars = Math.max(1, segmentGraphemes(line).length);
+        const u = revealMode === 'glyph-fade'
+          ? Math.min(1, Math.max(0, (elapsed - cursorMs) / Math.max(1, glyphFadeMs + lineChars * 25)))
+          : 1;
+        cursorMs += Math.round(lineChars * glyphStepMs * 0.45) + linePauseMs;
+        if (u <= 0.001) continue;
+        const ease = 1 - (1 - u) * (1 - u);
+        ctx.save();
+        ctx.globalAlpha = baseAlpha * ease;
+        paintGlyph(ctx, line, x, i * lineH + (1 - ease) * glyphDriftPx, textStyle, size, snapping, color, haloColor);
+        ctx.restore();
+      }
+      ctx.restore();
+      return;
+    }
+
+    ctx.textAlign = 'left';
+    let cursorMs = 0;
+    const shownLimit = revealMode === 'typewriter' ? Math.ceil(graphemes.length * typewriterRatio) : Infinity;
+    let emitted = 0;
+    for (const [i, line] of fitted.lines.entries()) {
+      const chars = segmentGraphemes(line);
+      const lineW = measureTrackedWidth(ctx, chars, scaledSpacing);
+      let gx = align === 'center' ? (l.width - lineW) / 2 : align === 'right' ? l.width - lineW : 0;
+      const ly = i * lineH;
+      for (const ch of chars) {
+        const idx = emitted++;
+        const w = ctx.measureText(ch).width;
+        const isSpace = /^\s$/u.test(ch);
+        const startAt = cursorMs;
+        cursorMs += isSpace ? Math.round(glyphStepMs * 0.35) : glyphStepMs;
+        if (!isSpace && idx < shownLimit) {
+          let alpha = 1;
+          let driftY = 0;
+          if (revealMode === 'glyph-fade') {
+            const u = Math.min(1, Math.max(0, (elapsed - startAt) / Math.max(1, glyphFadeMs)));
+            if (u <= 0.001) { gx += w + scaledSpacing; continue; }
+            const ease = 1 - (1 - u) * (1 - u);
+            alpha = ease;
+            driftY = (1 - ease) * glyphDriftPx;
+          }
+          ctx.save();
+          ctx.globalAlpha = baseAlpha * alpha;
+          paintGlyph(ctx, ch, gx, ly + driftY, textStyle, size, snapping, color, haloColor);
+          ctx.restore();
+        }
+        gx += w + scaledSpacing;
+      }
+      cursorMs += linePauseMs;
+    }
+    ctx.restore();
+    return;
+  }
+
+  const lines = revealMode === 'typewriter' ? revealLines(fitted.lines, Math.ceil(graphemes.length * typewriterRatio)) : fitted.lines;
+  const x = align === 'center' ? l.width / 2 : align === 'right' ? l.width : 0;
+  for (const [i, line] of lines.entries()) {
+    paintGlyph(ctx, line, x, i * lineH, textStyle, size, snapping, color, haloColor);
   }
   ctx.restore();
 }

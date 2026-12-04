@@ -756,6 +756,8 @@ function weatherLabel(kind: Extract<Command, { kind: "setWeather" }>["weather"])
     case "storm": return "폭풍";
     case "snow": return "눈";
     case "fog": return "안개";
+    case "meteor": return "유성우";
+    case "petals": return "꽃잎";
   }
 }
 
@@ -1347,6 +1349,8 @@ function m2WeatherValueLabel(value: string): string {
   if (raw.startsWith("storm")) return "폭풍";
   if (raw.startsWith("snow")) return "눈";
   if (raw.startsWith("fog")) return "안개";
+  if (raw.startsWith("meteor")) return "유성우";
+  if (raw.startsWith("petal")) return "꽃잎";
   if (raw === "none" || raw === "" || raw === "clear") return "맑음";
   // "rain,0.5" style runtime strings
   const head = raw.split(",")[0]?.trim() ?? raw;
@@ -1354,6 +1358,8 @@ function m2WeatherValueLabel(value: string): string {
   if (head === "storm") return "폭풍";
   if (head === "snow") return "눈";
   if (head === "fog") return "안개";
+  if (head === "meteor") return "유성우";
+  if (head === "petals") return "꽃잎";
   if (head === "none") return "맑음";
   return value || "맑음";
 }

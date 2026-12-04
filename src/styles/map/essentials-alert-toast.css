@@ -1,0 +1,241 @@
+/* 에디터 우하단 비차단 필수 구성 간이 알람 토스트 (projectEssentialsToast.ts).
+   배율 알약(.canvas-zoom-pill-host: bottom 20px, right 18px) 바로 위에 겹치지 않게 올린다. */
+.canvas-essentials-host {
+  bottom: 76px;
+  max-width: 318px;
+  pointer-events: auto;
+  position: absolute;
+  right: 18px;
+  width: min(318px, calc(100% - 36px));
+  z-index: var(--z-canvas-chip);
+}
+
+.canvas-essentials-host[hidden],
+.canvas-essentials-host:empty {
+  display: none;
+}
+
+.canvas-essentials-card {
+  backdrop-filter: var(--glass-blur-panel);
+  background: var(--bg-glass);
+  border: 0.5px solid color-mix(in srgb, var(--text-1) 12%, transparent);
+  border-radius: 14px;
+  box-shadow: var(--shadow-pop);
+  color: var(--text-1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+}
+
+.canvas-essentials-head {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+}
+
+.canvas-essentials-dot {
+  background: var(--warning);
+  border-radius: 999px;
+  box-shadow: 0 0 0 3px var(--warning-muted);
+  flex: none;
+  height: 7px;
+  width: 7px;
+}
+
+.canvas-essentials-heading {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.canvas-essentials-count {
+  background: color-mix(in srgb, var(--text-1) 8%, transparent);
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: 10px;
+  font-weight: 600;
+  margin-right: auto;
+  padding: 1px 6px;
+}
+
+.canvas-essentials-icon-btn {
+  background: transparent;
+  border: 0.5px solid color-mix(in srgb, var(--text-1) 12%, transparent);
+  border-radius: 6px;
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.canvas-essentials-icon-btn:hover,
+.canvas-essentials-icon-btn:focus-visible {
+  background: color-mix(in srgb, var(--text-1) 8%, transparent);
+  color: var(--text-1);
+}
+
+.canvas-essentials-close {
+  border-color: transparent;
+  font-size: 14px;
+  line-height: 1;
+  padding: 1px 5px;
+}
+
+.canvas-essentials-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.canvas-essentials-msg {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.canvas-essentials-detail {
+  color: var(--text-2);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.canvas-essentials-actions {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.canvas-essentials-cta {
+  background: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: var(--on-accent);
+  cursor: pointer;
+  flex: 1;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 10px;
+  transition: filter 120ms ease;
+}
+
+.canvas-essentials-cta:hover,
+.canvas-essentials-cta:focus-visible {
+  filter: brightness(1.08);
+}
+
+.canvas-essentials-skip {
+  background: color-mix(in srgb, var(--text-1) 6%, transparent);
+  border: 0.5px solid color-mix(in srgb, var(--text-1) 14%, transparent);
+  border-radius: 8px;
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 9px;
+}
+
+.canvas-essentials-skip:hover,
+.canvas-essentials-skip:focus-visible {
+  background: color-mix(in srgb, var(--text-1) 12%, transparent);
+  color: var(--text-1);
+}
+
+.canvas-essentials-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.canvas-essentials-row {
+  align-items: center;
+  background: color-mix(in srgb, var(--text-1) 4%, transparent);
+  border: 0.5px solid color-mix(in srgb, var(--text-1) 9%, transparent);
+  border-radius: 8px;
+  display: flex;
+  gap: 7px;
+  padding: 6px 8px;
+}
+
+.canvas-essentials-row.is-done {
+  opacity: 0.72;
+}
+
+.canvas-essentials-row.is-skipped {
+  opacity: 0.64;
+}
+
+.canvas-essentials-row-glyph {
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+  width: 14px;
+}
+
+.canvas-essentials-row.is-done .canvas-essentials-row-glyph {
+  color: var(--success);
+}
+
+.canvas-essentials-row.is-missing .canvas-essentials-row-glyph {
+  color: var(--warning);
+}
+
+.canvas-essentials-row.is-skipped .canvas-essentials-row-glyph {
+  color: var(--text-2);
+}
+
+.canvas-essentials-row-text {
+  align-items: baseline;
+  display: flex;
+  flex: 1;
+  gap: 5px;
+  min-width: 0;
+}
+
+.canvas-essentials-row-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.canvas-essentials-row-state {
+  color: var(--text-2);
+  font-size: 10px;
+}
+
+.canvas-essentials-row-controls {
+  display: flex;
+  flex: none;
+  gap: 4px;
+}
+
+.canvas-essentials-row-cta,
+.canvas-essentials-row-skip {
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 6px;
+}
+
+.canvas-essentials-row-cta {
+  background: var(--accent);
+  border: none;
+  color: var(--on-accent);
+}
+
+.canvas-essentials-row-skip {
+  background: transparent;
+  border: 0.5px solid color-mix(in srgb, var(--text-1) 15%, transparent);
+  color: var(--text-2);
+}
+
+.canvas-essentials-row-skip:hover,
+.canvas-essentials-row-skip:focus-visible {
+  background: color-mix(in srgb, var(--text-1) 10%, transparent);
+  color: var(--text-1);
+}

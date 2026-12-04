@@ -164,12 +164,48 @@ export function faceForDialogueEmotion(
   return dialogueFaceForEmotion(baseResourceId, emotion, profileFace);
 }
 
+export function isAppearanceExpressionResource(
+  project: Pick<Project, "database"> | undefined,
+  appearanceId: string | undefined,
+  resourceId: string | undefined,
+): boolean {
+  const id = resourceId?.trim();
+  if (!project || !appearanceId || !id) return false;
+  const appearance = getCharacterAppearance(project, appearanceId);
+  const sets = appearance?.portraitExpressions;
+  if (!sets) return false;
+  for (const mode of ["face", "bust", "full"] as const) {
+    const map = sets[mode];
+    if (map && Object.values(map).includes(id)) return true;
+  }
+  return false;
+}
+
 export function resolveAppearancePortrait(
   project: Project,
   appearanceId: string | undefined,
   presentation: "face" | "bust" | "full",
+  expression?: string,
 ): FaceGraphic | undefined {
   const appearance = getCharacterAppearance(project, appearanceId);
+  const exprKey = expression?.trim();
+  if (exprKey && appearance?.portraitExpressions) {
+    const order: readonly ("full" | "bust" | "face")[] =
+      presentation === "full" ? ["full", "bust", "face"]
+      : presentation === "bust" ? ["bust", "face", "full"]
+      : ["face", "bust", "full"];
+    for (const mode of order) {
+      const resourceId = appearance.portraitExpressions[mode]?.[exprKey];
+      if (resourceId) {
+        return {
+          resourceId,
+          presentation: mode,
+          position: "left",
+          flipHorizontally: false,
+        };
+      }
+    }
+  }
   // 전신 → 흉상 → 얼굴 순으로 내려간다. 표시 방식은 실제로 고른 칸을 따른다.
   // 칸이 비었으면 걷기 칩의 짝 초상(pairedPortraitSlot)이 그 자리를 채운다 — 얼굴 요청에도 흉상이 대신 선다(짝에 얼굴 낱장이 없으므로).
   const full = presentation === "full" ? appearance?.full ?? pairedPortraitSlot(appearance, "full") : undefined;

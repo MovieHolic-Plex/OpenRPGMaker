@@ -55,7 +55,7 @@ export const authoredSkillProperties: Record<string, JsonSchema> = {
 
 export const mapClimateSchema = object({
   mode: { type: 'string', enum: ['inherit', 'indoor', 'fixed'] },
-  weather: { type: 'string', enum: ['none', 'rain', 'snow', 'storm', 'fog'] },
+  weather: { type: 'string', enum: ['none', 'rain', 'snow', 'storm', 'fog', 'meteor', 'petals'] },
   intensity: number(0, 1),
 }, ['mode']);
 

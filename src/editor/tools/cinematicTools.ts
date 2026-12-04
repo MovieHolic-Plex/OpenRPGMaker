@@ -832,6 +832,8 @@ export const GAME_OVER_IMAGE_TOOL = "generate_game_over_image";
 
 const OPENING_PROMPT_MIN_LENGTH = 4;
 
+export type OpeningImageAesthetic = "pixel-jrpg" | "matte-anime-watercolor" | "ink-monochrome" | "cinematic";
+
 /** 툴·편집기 핸드오프가 같은 검사를 쓰게 하는 순수 준비 함수. */
 export type OpeningImageBrief = {
   readonly prompt: string; readonly name: string;
@@ -839,6 +841,9 @@ export type OpeningImageBrief = {
   readonly aspectRatio: "16:9" | "4:3" | "1:1";
   readonly layerRole?: "background" | "actor" | "prop" | "foreground";
   readonly artStyle: string;
+  readonly aesthetic?: OpeningImageAesthetic;
+  readonly castBible?: string;
+  readonly pixelArt?: boolean;
   readonly referenceResourceIds: readonly string[];
   /** 연출 의도. 모두 선택이며, 비면 범용 문구 대신 프롬프트에서 생략된다. */
   readonly focus?: string; readonly angle?: string; readonly light?: string; readonly palette?: string; readonly cast?: string; readonly captionSide?: "bottom" | "top" | "left" | "right";
@@ -893,7 +898,25 @@ export function prepareOpeningImageRequest(args: Record<string, unknown>, projec
   const name = rawName?.trim() || `오프닝 그림: ${prompt.slice(0, 24)}`;
   const shot = args.shot ?? "wide";
   const aspectRatio = args.aspectRatio ?? "16:9";
-  const artStyle = args.artStyle ?? "hand-painted 2D game art";
+  const aestheticRaw = args.aesthetic;
+  if (aestheticRaw !== undefined && aestheticRaw !== "pixel-jrpg" && aestheticRaw !== "matte-anime-watercolor" && aestheticRaw !== "ink-monochrome" && aestheticRaw !== "cinematic") {
+    throw new ToolError("aesthetic은 pixel-jrpg/matte-anime-watercolor/ink-monochrome/cinematic입니다.", { code: "invalid-args" });
+  }
+  const aesthetic = aestheticRaw as OpeningImageAesthetic | undefined;
+  const castBibleRaw = args.castBible;
+  if (castBibleRaw !== undefined && (typeof castBibleRaw !== "string" || castBibleRaw.length > 600)) {
+    throw new ToolError("castBible은 600자 이하 문자열입니다.", { code: "invalid-args" });
+  }
+  const castBible = typeof castBibleRaw === "string" && castBibleRaw.trim() ? castBibleRaw.trim() : undefined;
+  const pixelArt = typeof args.pixelArt === "boolean" ? args.pixelArt : undefined;
+  const defaultArtStyle = aesthetic === "matte-anime-watercolor"
+    ? "restrained Japanese TV anime cel-animation with airy hand-painted watercolor and gouache backgrounds, muted low-saturation pastel palette, clean dark-sepia ink linework, flat 2-tone matte cel shading"
+    : aesthetic === "ink-monochrome"
+      ? "editorial black-and-white manga ink illustration with hand-drawn nib linework, delicate screentone wash, and generous paper white space"
+      : aesthetic === "cinematic"
+        ? "painterly editorial 2D animation film still with muted cinematic lighting and quiet negative space"
+        : "hand-painted 2D game art";
+  const artStyle = args.artStyle ?? defaultArtStyle;
   const direction: Partial<Record<typeof OPENING_DIRECTION_FIELDS[number], string>> = {};
   for (const key of OPENING_DIRECTION_FIELDS) {
     const value = args[key];
@@ -917,7 +940,12 @@ export function prepareOpeningImageRequest(args: Record<string, unknown>, projec
   if (project) for (const id of referenceResourceIds) {
     if (!hasOpeningImage(project, id)) throw new ToolError(`참고 그림을 찾을 수 없습니다: ${id}`, { code: "resource-not-found" });
   }
-  return { prompt, name, shot, aspectRatio, artStyle: artStyle.trim(), referenceResourceIds, ...direction, captionSide };
+  return {
+    prompt, name, shot, aspectRatio, artStyle: artStyle.trim(), referenceResourceIds, ...direction, captionSide,
+    ...(aesthetic ? { aesthetic } : {}),
+    ...(castBible ? { castBible } : {}),
+    ...(pixelArt !== undefined ? { pixelArt } : {}),
+  };
 }
 
 export function prepareOpeningLayerRequest(args: Record<string, unknown>, project?: Project): OpeningImageBrief {
@@ -958,6 +986,9 @@ const generateOpeningImage: ToolDefinition = {
       shot: { type: "string", enum: ["wide", "medium", "close-up"] },
       aspectRatio: { type: "string", enum: ["16:9", "4:3"] },
       artStyle: { type: "string", maxLength: 400 },
+      aesthetic: { type: "string", enum: ["pixel-jrpg", "matte-anime-watercolor", "ink-monochrome", "cinematic"], description: "화풍 프리셋. matte-anime-watercolor·ink-monochrome·cinematic 은 384×216 픽셀화를 건너뛰고 고해상도 화풍 + 안티-슬롭 가이드를 적용한다." },
+      castBible: { type: "string", maxLength: 600, description: "여러 컷에 걸쳐 일관되게 유지할 인물 외형 불변 규칙(머리·안경·복장·체격·자연스러운 자세)." },
+      pixelArt: { type: "boolean", description: "false 면 384×216 40색 픽셀화를 건너뛰고 원본 해상도를 유지한다." },
       focus: { type: "string", maxLength: 240 },
       angle: { type: "string", maxLength: 240 },
       light: { type: "string", maxLength: 240 },

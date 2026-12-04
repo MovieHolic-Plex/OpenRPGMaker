@@ -329,7 +329,7 @@ const npcScheduleSchema = {
           hourRange: { type: "array" as const, items: { type: "number" as const } },
           season: { type: "string" as const, enum: ["spring", "summer", "fall", "winter"] },
           dayRange: { type: "array" as const, items: { type: "number" as const } },
-          weather: { type: "string" as const, enum: ["none", "rain", "storm", "snow", "fog"], description: "이 날씨일 때만 이 칸이 맞는다(예: 비가 오면 가게 문을 닫고 집으로). 지도 기후가 아니라 현재 전역 날씨 기준." },
+          weather: { type: "string" as const, enum: ["none", "rain", "storm", "snow", "fog", "meteor", "petals"], description: "이 날씨일 때만 이 칸이 맞는다(예: 비가 오면 가게 문을 닫고 집으로). 지도 기후가 아니라 현재 전역 날씨 기준." },
         },
       },
       at: {

@@ -87,8 +87,14 @@ export function adaptAnimaticStage(animatic: OpeningAnimatic, targetW: number, t
       ...(layer.keys ? { keys: scaleKeys(layer.keys, sx, sy) } : {}),
     };
 
-    if (layer.typography?.fontSize !== undefined) {
-      next.typography = { ...layer.typography, fontSize: Math.max(8, Math.min(300, r(layer.typography.fontSize * sMin))) };
+    if (layer.typography) {
+      next.typography = {
+        ...layer.typography,
+        ...(layer.typography.fontSize !== undefined ? { fontSize: Math.max(8, Math.min(300, r(layer.typography.fontSize * sMin))) } : {}),
+        ...(layer.typography.letterSpacing !== undefined ? { letterSpacing: Math.max(-4, Math.min(48, r(layer.typography.letterSpacing * sMin))) } : {}),
+        ...(layer.typography.columnGap !== undefined ? { columnGap: Math.max(8, Math.min(240, r(layer.typography.columnGap * sMin))) } : {}),
+        ...(layer.typography.glyphDriftPx !== undefined ? { glyphDriftPx: Math.max(0, Math.min(40, r(layer.typography.glyphDriftPx * sMin))) } : {}),
+      };
     }
     if (layer.clip) {
       if (layer.clip.kind === "rect") {

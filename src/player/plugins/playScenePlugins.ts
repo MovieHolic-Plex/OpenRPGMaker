@@ -1,13 +1,24 @@
 // player/plugins/playScenePlugins.ts — Connects PluginHost + PluginHudOverlay to PlayScene lifecycle (Phase 1–2).
 import { store } from "@/project/store";
 import type { PlaySession } from "@/project/session";
+import type { GameMap } from "@/project/types";
 import { scriptEngineModule } from "@/player/script/engine";
-import { PluginHost, registerSessionPluginHost, unregisterSessionPluginHost } from "./pluginHost";
+import { playMapAnimation } from "@/player/playSceneMapAnimations";
+import { applyMapOverrides, renderTiles } from "@/player/playSceneMapRuntime";
+import { applyWeatherStep } from "@/player/playSceneWeather";
+import type { PlaySceneContext } from "@/player/playSceneTypes";
+import {
+  applyPluginFieldActionsToSession,
+  PluginHost,
+  registerSessionPluginHost,
+  unregisterSessionPluginHost,
+  type PluginFieldBridge,
+} from "./pluginHost";
 import { PluginHudOverlay } from "./uiRenderer";
 
 export interface PluginSceneLike {
   readonly session: PlaySession;
-  readonly map: { readonly id: string };
+  readonly map: { readonly id: string } & Partial<GameMap>;
   readonly dashing?: boolean;
   readonly tileX: number;
   readonly tileY: number;
@@ -19,6 +30,7 @@ interface ScenePluginBinding {
   host: PluginHost;
   overlay?: PluginHudOverlay;
   stage?: HTMLElement | null;
+  detachKeyListener?: () => void;
   lastMapId: string;
   lastX: number;
   lastY: number;
@@ -71,6 +83,38 @@ function createBinding(scene: PluginSceneLike, isLoadedSession: boolean): SceneP
   const parent = (canvasParent?.closest?.(".play-viewport") as HTMLElement | null) ?? canvasParent;
   let overlay: PluginHudOverlay | undefined;
 
+  const fieldBridge: PluginFieldBridge = {
+    executeActions: (actions) => {
+      const liveProject = store.getCurrent();
+      const liveMap =
+        typeof scene.map.width === "number" && typeof scene.map.height === "number"
+          ? (scene.map as GameMap)
+          : liveProject.maps[scene.map.id];
+      const fullScene = scene as unknown as PlaySceneContext;
+      const canAnimate = typeof fullScene.add?.container === "function" && typeof fullScene.time?.delayedCall === "function";
+      const canWeather = typeof fullScene.add?.graphics === "function" && Boolean(fullScene.cameras?.main);
+      const canRenderTiles = Boolean(fullScene.tileLayer && fullScene.getMapId);
+      applyPluginFieldActionsToSession(liveProject, scene.session, liveMap, actions, {
+        onPlayFx: canAnimate
+          ? ({ animationId, x, y }) => {
+              void playMapAnimation(fullScene, { kind: "showAnimation", animationId, target: { x, y }, wait: false });
+            }
+          : undefined,
+        onWeather: canWeather
+          ? (step) => {
+              applyWeatherStep(fullScene, step);
+            }
+          : undefined,
+        onMapTilesChanged: canRenderTiles
+          ? () => {
+              applyMapOverrides(fullScene);
+              renderTiles(fullScene);
+            }
+          : undefined,
+      });
+    },
+  };
+
   const host = new PluginHost(
     project,
     scene.session,
@@ -78,6 +122,7 @@ function createBinding(scene: PluginSceneLike, isLoadedSession: boolean): SceneP
       onWarning: (_id, name, message) => {
         overlay?.showWarningToast(name, message);
       },
+      fieldBridge,
     },
     mod,
   );
@@ -96,6 +141,28 @@ function createBinding(scene: PluginSceneLike, isLoadedSession: boolean): SceneP
     });
   }
 
+  let detachKeyListener: (() => void) | undefined;
+  if (host.hasInputPlugins && typeof document !== "undefined") {
+    const onKeyDown = (event: KeyboardEvent): void => {
+      if (event.repeat) return;
+      const target = event.target as HTMLElement | null;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.tagName === "SELECT" || target.isContentEditable)) {
+        return;
+      }
+      const hudState = readStageHudState(stage);
+      if (hudState.hidden) return;
+      host.dispatchHook("onActionInput", { key: event.key, phase: hudState.inBattle ? "battle" : "field" });
+      if (overlay && host.hasHudPlugins) {
+        const nextState = readStageHudState(stage);
+        overlay.setVisible(!nextState.hidden);
+        overlay.setInBattle(nextState.inBattle);
+        if (!nextState.hidden) overlay.update(host.collectHud(allowedResourceIds(), { inBattle: nextState.inBattle }));
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    detachKeyListener = () => document.removeEventListener("keydown", onKeyDown);
+  }
+
   host.dispatchHook(isLoadedSession ? "onLoad" : "onNewGame");
   host.dispatchHook("onMapEnter", { mapId: scene.map.id, x: scene.tileX, y: scene.tileY });
   const initial = readStageHudState(stage);
@@ -109,6 +176,7 @@ function createBinding(scene: PluginSceneLike, isLoadedSession: boolean): SceneP
     host,
     overlay,
     stage,
+    detachKeyListener,
     lastMapId: scene.map.id,
     lastX: scene.tileX,
     lastY: scene.tileY,
@@ -123,6 +191,7 @@ export function disposeScenePlugins(scene: object): void {
   const binding = sceneBindings.get(scene);
   if (!binding) return;
   sceneBindings.delete(scene);
+  binding.detachKeyListener?.();
   unregisterSessionPluginHost(binding.session);
   binding.overlay?.dispose();
   binding.host.dispose();

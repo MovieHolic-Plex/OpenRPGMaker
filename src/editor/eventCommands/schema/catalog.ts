@@ -666,12 +666,14 @@ defineCommand({
       { value: "storm", label: "폭풍", key: "storm" },
       { value: "snow", label: "눈", key: "snow" },
       { value: "fog", label: "안개", key: "fog" },
+      { value: "meteor", label: "유성우", key: "meteor" },
+      { value: "petals", label: "꽃잎", key: "petals" },
     ]),
     intensity: f.range("세기", 0, 100, { unit: "%", optional: true }),
     transitionMs: f.number("전환 시간", { min: 0, unit: "ms", optional: true }),
   },
   summary: (c) => {
-    const names: Record<string, string> = { none: "맑음", rain: "비", storm: "폭풍", snow: "눈", fog: "안개" };
+    const names: Record<string, string> = { none: "맑음", rain: "비", storm: "폭풍", snow: "눈", fog: "안개", meteor: "유성우", petals: "꽃잎" };
     return `날씨 → ${names[str(c.weather)] ?? "맑음"}`;
   },
 });

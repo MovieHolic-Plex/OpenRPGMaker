@@ -37,6 +37,7 @@ import {
 import { MAX_BATTLE_TEAMS, isTeamSwapCost, normalizeBattleTeams } from "@/project/battleTeamModel";
 import { DEFAULT_TEAM_SWAP_COST } from "@/battle/battleTeams";
 import { DEFAULT_DIALOGUE_STYLE_ID, DIALOGUE_FULL_PORTRAIT_DEFAULTS, DIALOGUE_FULL_PORTRAIT_LIMITS, DIALOGUE_PROJECT_SPEED_LIMITS, DIALOGUE_STYLE_IDS, DIALOGUE_STYLES, PROJECT_DIALOGUE_CONTAINER_IDS, dialogueStyleGuideLines, isDialogueStyleId, isProjectDialogueContainerId, normalizeDialogueFullPortraitSettings, recommendedDialogueStyleForPreset } from "@/project/dialogueStyles";
+import { resolveVnLook } from "@/project/vnLook";
 import { FONT_REGISTRY, FONT_ROLES, fontOptionsForRole, isFontFamilyId, normalizeSystemFontConfig } from "@/project/fontRegistry";
 import {
   CHAPTER_LABEL_MAX,
@@ -754,6 +755,15 @@ const setProjectSettings: ToolDefinition = {
             changed.push("화면=1024x768");
             viewportChanged = true;
           }
+        }
+        // meta.oprnVnLook 이 남아 있으면 CSS 특이도상 dialogueStyle 을 덮어써서 대사창 교체가 무효가 된다.
+        if (draft.meta.oprnVnLook && draft.meta.oprnVnLook.preset !== style) {
+          delete draft.meta.oprnVnLook;
+          changed.push("VN 룩 해제(대화창 프리셋 우선)");
+        }
+        const effectiveVnLook = resolveVnLook(draft);
+        if (effectiveVnLook && effectiveVnLook.preset !== style) {
+          changed.push(`주의: 관계 중심 게임 기본 VN 룩(${effectiveVnLook.preset})이 대화창 스타일을 덮어쓸 수 있음`);
         }
         changed.push(`대화창=${DIALOGUE_STYLES[style].label}`);
       }

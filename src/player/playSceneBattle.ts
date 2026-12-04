@@ -241,14 +241,21 @@ export async function playBattle(
         const pluginHost = getSessionPluginHost(session);
         if (!pluginHost) return undefined;
         return {
-          onBattleStart: (troopId, bs) => pluginHost.withBattleStateOverride(bs, () => pluginHost.dispatchHook("onBattleStart", { troopId }, 100)),
-          onTurnStart: (turn, troopId, bs) => pluginHost.withBattleStateOverride(bs, () => pluginHost.dispatchHook("onTurnStart", { turn, troopId }, 100)),
-          onModifyDamage: (ctx) => pluginHost.modifyDamage(ctx),
+          onBattleStart: (troopId, bs, bridge) =>
+            pluginHost.withBattleStateOverride(bs, () =>
+              pluginHost.withBattleBridge(bridge, () => pluginHost.dispatchHook("onBattleStart", { troopId }, 100))),
+          onTurnStart: (turn, troopId, bs, bridge) =>
+            pluginHost.withBattleStateOverride(bs, () =>
+              pluginHost.withBattleBridge(bridge, () => pluginHost.dispatchHook("onTurnStart", { turn, troopId }, 100))),
+          onModifyDamage: (ctx, bridge) =>
+            pluginHost.withBattleBridge(bridge, () => pluginHost.modifyDamage(ctx)),
           onBattleEnd: (res, troopId) => pluginHost.dispatchHook("onBattleEnd", { result: res, troopId }, 100),
         };
       })(),
     });
     initializedRuntime = runtime;
+    const activeBattlePluginHost = getSessionPluginHost(session);
+    activeBattlePluginHost?.setBattleBridge(runtime.pluginBridge);
     return await new Promise<BattleResult | null>((resolve, reject) => {
       let battleScene: BattleDomController | undefined;
       let exitTransition: BattleTransition | undefined;
@@ -301,6 +308,7 @@ export async function playBattle(
         sceneryReady = import("@/player/battleScenery").then(({ preloadBattleScenery }) => preloadBattleScenery(project, backdropResourceId)).catch(() => undefined);
       }
       const cleanup = (): void => {
+        activeBattlePluginHost?.setBattleBridge(undefined);
         signal?.removeEventListener("abort", abort);
         scene.events?.off("shutdown", onShutdown);
         scene.events?.off("destroy", onShutdown);

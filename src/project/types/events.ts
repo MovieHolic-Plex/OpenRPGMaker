@@ -431,7 +431,7 @@ export type LightingState = {
   readonly vignette?: number;
 };
 
-export type WeatherKind = "none" | "rain" | "storm" | "snow" | "fog";
+export type WeatherKind = "none" | "rain" | "storm" | "snow" | "fog" | "meteor" | "petals";
 
 export type EmoteTarget = "player" | { readonly eventId: string };
 
@@ -485,7 +485,7 @@ export type Command =
       /** bustSide "stage" 에서 듣는 인물의 흉상을 아직 못 봤을 때 쓸 흉상 리소스(그 인물이 한 번 말하면 그 흉상을 기억해 쓴다). */
       listenerBust?: string;
     }
-  | ({ kind: "changeFace"; appearanceId?: string } & FaceGraphic)
+  | ({ kind: "changeFace"; appearanceId?: string; expression?: string } & FaceGraphic)
   | {
       kind: "choices";
       prompt?: string;

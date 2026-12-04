@@ -82,6 +82,8 @@ const WEATHER_SEGMENTS = [
   { value: "storm", key: "storm", label: "폭풍" },
   { value: "snow", key: "snow", label: "눈" },
   { value: "fog", key: "fog", label: "안개" },
+  { value: "meteor", key: "meteor", label: "유성우" },
+  { value: "petals", key: "petals", label: "꽃잎" },
 ] as const satisfies readonly SegmentOption<WeatherKind>[];
 
 const LAYER_SEGMENTS = [
@@ -104,6 +106,8 @@ const WEATHER_PRESETS = [
   { id: "storm", label: "폭풍", weather: "storm" as const, intensity: 0.85, transitionMs: 600 },
   { id: "blizzard", label: "눈보라", weather: "snow" as const, intensity: 0.7, transitionMs: 500 },
   { id: "mist", label: "안개", weather: "fog" as const, intensity: 0.55, transitionMs: 400 },
+  { id: "meteor", label: "유성우", weather: "meteor" as const, intensity: 0.75, transitionMs: 600 },
+  { id: "petals", label: "꽃잎", weather: "petals" as const, intensity: 0.65, transitionMs: 500 },
 ] as const;
 
 export function setLightingBody(
@@ -1971,5 +1975,9 @@ function weatherLabel(kind: WeatherKind): string {
       return "눈";
     case "fog":
       return "안개";
+    case "meteor":
+      return "유성우";
+    case "petals":
+      return "꽃잎";
   }
 }

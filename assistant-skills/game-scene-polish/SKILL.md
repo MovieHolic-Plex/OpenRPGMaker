@@ -178,6 +178,11 @@ description: Use when authoring or reviewing story scenes, events, cutscenes, NP
 56. **길 건너는 인물이 차에 막혀 걸음을 잃지 않게 한다.** 도로(`set_map_transit`)를 가로지르는 `moveEvent` 경로는 지나가는 차가 다음 칸을 덮으면 최대 3초 기다렸다 이어 걷는다(엔진). 그래도 서 있는 차 앞에서는 걸음이 소비되니, 부딪히는 자리·멈출 자리는 차도에서 한 칸 이상 떨어진 보도 칸으로 잡고(차가 머리에 겹쳐 보이지 않게), 충돌 연출은 상대가 도착한 **뒤** 시작한다 — `wait:true` 로 기다린 경로의 끝 칸이 실제로 붙어 있는지 QA 에서 여러 번 돌려 본다(첫사랑 오프닝 2026-11-05: 9회 중 5회 남자가 7칸 못 미쳐 서서 서류만 혼자 날았다).
 57. **레터박스는 말 없는 컷에만, 대화가 나오는 장면은 두 사람을 배율 2 로 당긴다.** 띠를 건 채 `text` 를 띄우면 대화창이 띠를 피해 위로 올라가 앞뒤 장면과 창 자리가 달라진다(`scene-letterbox-dialogue`). 난간·창가처럼 뒤쪽 줄에 선 두 사람이 길게 말하는 장면은 `panTo(두 사람 사이 칸의 한 칸 아래, …, 2)` 로 당기고 떠날 때 `panBack` — 배율 1 에서는 12px 인물이 좌우 흉상에 덮인다(첫사랑 옥상, 판정자 둘 다 지적).
 58. **연애 게임은 화면 가득 CG 컷이 8장 이상(목표). `romance-few-cg-scenes` 경고는 5장 미만에서 뜨는 하한이니 5장에서 멈추지 않는다.** 도트 지도와 대사만으로는 설레는 순간이 글로만 남는다(첫사랑: 오너 「컷씬이 최소 생성형 이미지로 10장쯤」). 첫 만남·함께하는 평범한 순간(옥상 커피·편의점·야근)·회상·고백·엔딩 A/B/C 에 한 장씩 16:9 그림을 만든다. 그림은 GPT Image 경로로, 기존 고해상 초상화를 참고 이미지로 먹여 두 사람의 머리색·옷이 컷마다 같게 하고(문자·워터마크 없음), 컷마다 후보 2장을 만들어 눈가림 심사(인물 일관·장면 적합 1~5, 3 미만은 다시)로 고른다. 장면에는 `showPicture`(opacity 0 → 255, `waitForPicture:true`, `recordInGallery:true`)로 띄우고 **다 뜬 뒤에** 대사를 낸다 — 그림 위 대사는 흉상 없이 이름만(`sayOver`, 규칙 42). 걷을 때는 opacity 0 으로 내린 뒤 `erasePicture`. 갤러리 항목(`gallery`)은 메뉴에 넣는다. `scene-text-during-picture-fade` 는 0 이어야 하고, 갤러리에 기록된 CG 가 5장 미만이면 `romance-few-cg-scenes` 경고가 뜬다.
+59. **대사창 프리셋(`system.dialogueStyle`)을 바꿀 때는 `meta.oprnVnLook` 충돌을 반드시 확인한다.** `oprnVnLook` 이 남아 있으면 CSS 특이도상 `dialogueStyle` 을 덮어써서 대사창이 전혀 바뀌지 않는다(프리렌 1화 실측 2026-12-04). `set_project_settings({dialogue:{style}})` 는 충돌하는 `oprnVnLook` 을 자동 해제하지만, 관계 중심 기본 룩 경고가 뜨면 `set_vn_look` 으로 정리한다. 확인: `scene-vnlook-overrides-dialogue-style` 0.
+60. **표정 교체 `changeFace` 에 `appearanceId` 와 별도 `resourceId` 를 같이 남기지 않는다.** 런타임은 `appearanceId` 기본 슬롯을 우선하므로 표정이 안 바뀌고 기본 얼굴로 고정된다(프리렌 1화 실측 2026-12-04). 표정 교체는 `resourceId` 단독으로 주거나 `appearanceId` + `expression` 이름으로 지정한다. 확인: `scene-changeface-shadowed-resource` 0.
+61. **오른쪽 자리에 세우는 업로드·생성 흉상은 안쪽(대화 상대)을 보게 한다.** 공용 `shared-modern-*` 초상은 대화창이 자동 반전하지만, 업로드·커스텀 흉상은 원래 시선을 모르므로 오른쪽 자리에서 바깥 벽을 보고 말하기 쉽다(프리렌 1화 실측 2026-12-04). 자산 `meta.nativeGaze: "right"` 를 기록하거나 `flipHorizontally: true` 를 준다(공용 `shared-modern-*` 에는 절대 `flipHorizontally` 금지 — 두 번 뒤집혀 바깥을 본다). 확인: `scene-bust-faces-away` 0.
+62. **이별 장면 뒤 단독 이동 맵에는 반드시 `changeParty(remove)` 로 동료를 내보낸다.** 스토리상 헤어졌는데 파티 멤버를 그대로 두면 혼자 떠난 숲에서도 동료 3명이 줄지어 따라온다(프리렌 1화 맵 4→5 실측 2026-12-04). 이별 컷신 끝(이동 직전)에 떠나는 동료마다 `changeParty` 제거를 넣는다.
+63. **강·해안선·건물 문·광장 바닥 이음새를 실화면으로 검수한다.** 강을 대각선 1칸 계단으로 꺾으면 오토타일 이음새가 톱니처럼 깨진다 — 직교 폭 2칸 이상으로 곧게 뻗는다(`scene-river-diagonal-seam` 0). 건물 앞 `transfer` 칸의 문 타일이 벽으로 덮이지 않았는지, 광장 석재 바닥에 잔디 경계 타일이 번지지 않았는지, 키아트 타이틀 메뉴가 배경에 묻히면 `menuStyle: "window"` 를 쓰는지 확인한다.
 
 ## 12. 추격 호러 (순찰·숨기·붙잡힘)
 
@@ -218,7 +223,10 @@ description: Use when authoring or reviewing story scenes, events, cutscenes, NP
 | `scene-ending-card-shared` | 엔딩 둘이 같은 카드 그림(presentation.backgroundResourceId)을 쓴다 — 다른 결말이 같은 장면으로 끝나 보인다 → 엔딩마다 사람·구도·날씨가 다른 카드 |
 | `scene-ending-card-title-art` | 엔딩 여럿인 게임의 엔딩 카드가 타이틀 그림이다 — 그림 속 인물이 게임 인물과 다르게 생기면 다른 사람이 결말을 맺는다 → 게임 인물 공용 초상으로 구운 카드 |
 | `scene-actors-stacked` | 한 페이지가 보이는 두 인물을 같은 칸에 세운다(앞 인물이 지워진·«떠남» 스위치로 사라진 뒤 같은 문 칸으로 오는 것은 괜찮다) |
-| `scene-bust-faces-away` | 원래 시선을 아는 흉상(공용 현대 흉상·전신)에 flipHorizontally 를 줬다 → 대화창이 이미 상대 쪽으로 돌려 놓으므로 뒤집기를 지우고 자리만 정한다 |
+| `scene-bust-faces-away` | 원래 시선을 아는 흉상(공용 현대 흉상·전신 또는 `meta.nativeGaze` 가 있는 업로드 초상)에 flipHorizontally 를 줬다 → 대화창이 이미 상대 쪽으로 돌려 놓으므로 뒤집기를 지우고 자리만 정한다 |
+| `scene-vnlook-overrides-dialogue-style` | `system.dialogueStyle` 이 설정됐는데 `meta.oprnVnLook` 이 다른 프리셋으로 덮어쓰고 있다 → `set_project_settings(dialogue.style)` 또는 `set_vn_look(preset:"default")` 로 해제 |
+| `scene-changeface-shadowed-resource` | `changeFace` 에 `appearanceId` 와 비표정 `resourceId` 가 함께 있어 기본 외형이 명시 그림을 가린다 → `resourceId` 단독 또는 `appearanceId` + `expression` 으로 지정 |
+| `scene-river-diagonal-seam` | 물(강·호수) 타일이 직교 연결 없이 대각선 체커보드로만 닿아 계단 이음새가 2곳 이상 생긴다 → 강·해안선을 직교 폭 2칸 이상으로 곧게 다듬는다 |
 | `scene-seated-cannot-stand` | 의자·소품 칸에 앉힌 인물이 통과 없이 그 칸을 떠나려 한다 → 엔진이 첫걸음부터 막아 경로가 사라진다. 첫걸음을 setThrough 켜기/끄기로 감싼다 |
 | `scene-tint-clears-fade` | fadeOut 으로 덮은 뒤 fadeIn 전에 Tint Screen 으로 색조를 바꿨다 → 검은 덮개가 걷혀 화면이 드러난다. 덮인 동안엔 value 0,0,0,1 로 필터만 걷는다 |
 | `scene-actor-under-furniture` | 보이는 인물이 upper 우선순위 칸(막힌 의자·탁자, 지나갈 수 있는 ★ 의자·차양) 위에 서 있다 → 그림이 몸·얼굴을 덮는다. 옆 빈 바닥에 세운다(위를 보고 앉힌 인물·계단 칸은 예외) |

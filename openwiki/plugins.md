@@ -88,8 +88,13 @@ export default definePlugin({
 | 세션 | `onNewGame`, `onLoad`, `onBeforeSave`, `onEnding` | 초기 상태, 마이그레이션, 회차 계승 |
 | 필드 | `onMapEnter`, `onMapLeave`, `onStep`, `onTick`(≤10Hz), `onMoveSpeed`, `onActionInput` | 스태미나, 안개 탐험, 감속, QTE 입력 |
 | 상태·경제 | `onSwitchChange`, `onItemChange`, `onShopPrice` | 스플릿 트리거, 무게 제한, 상점 할인 유물 |
-| 전투 | `onBattleStart`, `onTurnStart`, `onModifyDamage`, `onBattleEnd` | 덱빌딩, 타이밍 공격, 유물 데미지 보정 |
+| 전투 | `onBattleStart`, `onTurnStart`, `onModifyDamage`, `onBattleEnd` | 덱빌딩, 타이밍 공격, 유물 데미지 보정, `ctx.battle` 선언형 전투 브릿지 |
 | 선언형 UI | `onHud`, `onUiAction`, `menuTabs[].render` / `menuTabs[].onAction` | HUD 게이지·배지·모달·커스텀 메뉴 탭 상호작용 |
+
+### 런타임 선언형 브릿지 (`ctx.battle` / `ctx.field`)
+
+- **전투 브릿지 (`ctx.battle`, 권한 `"runtime:battle"`):** `consumeMp(side, id, amount)` / `changeMp(side, id, delta)`, `applyState(side, id, stateId)` / `removeState(side, id, stateId)`, `log(message)`, `playFx(animationId, targetSide, targetId)` 를 선언형 큐(호출당 최대 64개)에 적재하고 호스트(`BattleRuntime.pluginBridge`)가 검증 후 실행한다. 읽기 전용 스냅샷 `getBattler(side, id)` / `listBattlers(side?)` 도 제공한다.
+- **필드 연출 브릿지 (`ctx.field`, 권한 `"runtime:state"`):** `playFx(animationId, x, y)`, `setOverlayTile(x, y, tileId, layer?)` (저작 원본 맵을 건드리지 않고 현재 맵의 `session.mapOverrides` `lower2`/`upper2` 범위 내 표시만 변경), `setWeather(weather, intensity?, transitionMs?)` 를 선언형 큐(호출당 최대 128개)에 적재하고 `PlayScene` 호스트가 실행한다.
 
 ## 4. 5중 보안 아키텍처 (Defense-in-Depth)
 

@@ -7,15 +7,23 @@
 // - Circuit breaker: 3 consecutive failures or timeouts isolate & dispose that plugin without freezing the game.
 // - State (`session.pluginState[id]`, <= 256 KB) and globalMeta (<= 64 KB) are prototype-pollution-sanitized JSON.
 import type { QuickJSContext, QuickJSHandle, QuickJSRuntime, QuickJSWASMModule } from "quickjs-emscripten-core";
+import type { BattlePluginBridge } from "@/battle/types";
 import { SCRIPT_API } from "@/project/script/apiSpec";
-import { nextSessionRandom, type PlaySession } from "@/project/session";
+import { nextSessionRandom, setMapTileOverride, type PlaySession } from "@/project/session";
 import type { PlaySessionLike } from "@/project/sessionRuntimeTypes";
 import { resolveTimeSystem, timePhaseFor } from "@/project/gameTime";
 import { normalizeActorRecord } from "@/project/actorModel";
-import type { Command, Project } from "@/project/types";
+import { parseFieldFxId } from "@/project/containerFx";
+import { isWeatherKind } from "@/project/p1FoundationRecords";
+import { applyRuntimeMapOverrides } from "@/project/runtimeMap";
+import type { Command, GameMap, Project } from "@/project/types";
 import {
   PLUGIN_LIMITS,
   type GlobalPluginMetaMap,
+  type PluginBattleAction,
+  type PluginBattleSide,
+  type PluginFieldAction,
+  type PluginFieldOverlayLayer,
   type PluginHookName,
   type PluginJsonObject,
   type PluginJsonValue,
@@ -25,10 +33,12 @@ import {
 } from "@/project/plugins/types";
 import { sanitizeHudOutputs, sanitizeUiNode, type PluginHudSlot, type UiNode } from "@/project/plugins/uiDsl";
 import { coercePluginParams, normalizeGlobalPluginMetaMap, sanitizeJsonValue, sanitizePluginJsonObject } from "@/project/plugins/validate";
+import { ensureM2Runtime } from "@/player/interpreter/m2RuntimeState";
 import { scriptEngineModule } from "@/player/script/engine";
 import { recordScriptLog } from "@/player/script/scriptLog";
 import { readPluginGlobalMeta, registerBeforeSaveSessionListener, writePluginGlobalMeta } from "@/player/saveSlots";
 import { HOST_API, type HostContext } from "@/player/script/hostApi";
+import { normalizeWeatherParams, weatherToRuntimeString } from "@/player/weather/weatherModel";
 
 export interface DamageHookInput {
   readonly attackerId: string;
@@ -69,11 +79,112 @@ export interface PluginRuntimeStatus {
   readonly lastError?: string;
 }
 
+export interface PluginFieldBridge {
+  executeActions(actions: readonly PluginFieldAction[]): void;
+}
+
+export interface PluginFieldExecutionHooks {
+  readonly onPlayFx?: (request: { readonly animationId: string; readonly x: number; readonly y: number }) => void;
+  readonly onWeather?: (step: {
+    readonly kind: "setWeather";
+    readonly weather: import("@/project/types").WeatherKind;
+    readonly intensity: number;
+    readonly transitionMs: number;
+  }) => void;
+  readonly onMapTilesChanged?: (mapId: string) => void;
+}
+
+export interface PluginFieldExecutionSummary {
+  readonly appliedTiles: number;
+  readonly playedFx: number;
+  readonly weatherChanges: number;
+}
+
+/**
+ * Host-validated executor for declarative `ctx.field.*` actions.
+ * Never mutates authored `project.maps`; writes overlay tile changes exclusively to `session.mapOverrides`
+ * (and optional runtime map copy) within safe map bounds `[0, width) x [0, height)`.
+ */
+export function applyPluginFieldActionsToSession(
+  project: Project,
+  session: PlaySession,
+  map: GameMap | undefined,
+  actions: readonly PluginFieldAction[],
+  hooks: PluginFieldExecutionHooks = {},
+): PluginFieldExecutionSummary {
+  let appliedTiles = 0;
+  let playedFx = 0;
+  let weatherChanges = 0;
+  let tilesDirty = false;
+  const capped = actions.slice(0, PLUGIN_LIMITS.maxQueuedFieldActions);
+  const validAnimIds = new Set(project.database.battleAnimations.map((entry) => entry.id));
+
+  for (const action of capped) {
+    switch (action.kind) {
+      case "setOverlayTile": {
+        if (!map) break;
+        const x = Math.trunc(action.x);
+        const y = Math.trunc(action.y);
+        const tileId = Math.trunc(action.tileId);
+        if (!Number.isFinite(action.x) || !Number.isFinite(action.y) || !Number.isFinite(action.tileId)) break;
+        if (x < 0 || y < 0 || x >= map.width || y >= map.height) break;
+        if (tileId < -1 || tileId > 65_535) break;
+        const index = y * map.width + x;
+        const layer = action.layer === "upper" ? "upper2" : "lower2";
+        setMapTileOverride(session, map.id, layer, index, tileId);
+        tilesDirty = true;
+        appliedTiles += 1;
+        break;
+      }
+      case "setWeather": {
+        if (!isWeatherKind(action.weather)) break;
+        const target = normalizeWeatherParams({ kind: action.weather, intensity: action.intensity });
+        const transitionMs = Math.max(0, Math.min(10_000, Math.round(Number.isFinite(action.transitionMs) ? action.transitionMs : 0)));
+        ensureM2Runtime(session).screen.weather = weatherToRuntimeString(target);
+        hooks.onWeather?.({
+          kind: "setWeather",
+          weather: target.kind,
+          intensity: target.intensity,
+          transitionMs,
+        });
+        weatherChanges += 1;
+        break;
+      }
+      case "playFx": {
+        const animationId = typeof action.animationId === "string" ? action.animationId.trim() : "";
+        if (!animationId) break;
+        if (!validAnimIds.has(animationId) && !parseFieldFxId(animationId)) break;
+        if (!Number.isFinite(action.x) || !Number.isFinite(action.y)) break;
+        const x = Math.trunc(action.x);
+        const y = Math.trunc(action.y);
+        if (map && (x < 0 || y < 0 || x >= map.width || y >= map.height)) break;
+        hooks.onPlayFx?.({ animationId, x, y });
+        playedFx += 1;
+        break;
+      }
+    }
+  }
+
+  if (tilesDirty && map) {
+    // Only apply directly onto `map` if caller passed a runtime map copy (never mutate authored `project.maps[id]`).
+    if (project.maps[map.id] !== map) {
+      applyRuntimeMapOverrides(map, session);
+    }
+    hooks.onMapTilesChanged?.(map.id);
+  }
+
+  return { appliedTiles, playedFx, weatherChanges };
+}
+
 export interface PluginHostOptions {
   readonly storage?: Storage | null;
   readonly onWarning?: (pluginId: string, pluginName: string, message: string) => void;
   /** Optional interpreter context supplier when calling awaitable/state game.* methods outside a command. */
   readonly getHostContext?: () => HostContext | undefined;
+  /** Optional live battle bridge for executing `ctx.battle.*` actions and querying battler snapshots. */
+  readonly battleBridge?: BattlePluginBridge;
+  /** Optional live field presentation bridge for executing `ctx.field.*` actions. */
+  readonly fieldBridge?: PluginFieldBridge;
 }
 
 const SYNC_NAMES = SCRIPT_API.filter((e) => !e.awaits).map((e) => e.name);
@@ -150,6 +261,8 @@ const PLUGIN_PRELUDE = `(() => {
   const queueAwait = host.queueAwait;
   const stateOp = host.stateOp;
   const metaOp = host.metaOp;
+  const battleOp = host.battleOp;
+  const fieldOp = host.fieldOp;
   const logFn = host.log;
   const parse = JSON.parse, stringify = JSON.stringify;
   const unwrap = (t) => parse(t).v;
@@ -166,6 +279,23 @@ const PLUGIN_PRELUDE = `(() => {
     };
   }
   Object.freeze(game);
+
+  const battle = Object.freeze({
+    consumeMp: (side, id, amount) => { unwrap(battleOp("consumeMp", encode([side, id, amount]))); },
+    changeMp: (side, id, delta) => { unwrap(battleOp("changeMp", encode([side, id, delta]))); },
+    applyState: (side, id, stateId) => { unwrap(battleOp("applyState", encode([side, id, stateId]))); },
+    removeState: (side, id, stateId) => { unwrap(battleOp("removeState", encode([side, id, stateId]))); },
+    log: (message) => { unwrap(battleOp("log", encode([message]))); },
+    playFx: (animationId, targetSide, targetId) => { unwrap(battleOp("playFx", encode([animationId, targetSide, targetId]))); },
+    getBattler: (side, id) => unwrap(battleOp("getBattler", encode([side, id]))),
+    listBattlers: (side) => unwrap(battleOp("listBattlers", encode([side]))),
+  });
+
+  const field = Object.freeze({
+    playFx: (animationId, x, y) => { unwrap(fieldOp("playFx", encode([animationId, x, y]))); },
+    setOverlayTile: (x, y, tileId, layer) => { unwrap(fieldOp("setOverlayTile", encode([x, y, tileId, layer]))); },
+    setWeather: (weather, intensity, transitionMs) => { unwrap(fieldOp("setWeather", encode([weather, intensity, transitionMs]))); },
+  });
 
   const makeStore = (op) => Object.freeze({
     get: (key) => unwrap(op("get", String(key), "null")),
@@ -185,6 +315,8 @@ const PLUGIN_PRELUDE = `(() => {
     state,
     globalMeta,
     pluginData,
+    battle,
+    field,
     log: (...values) => { logFn(values.map((v) => (typeof v === "string" ? v : stringify(v) ?? String(v))).join(" ")); },
   });
 
@@ -467,7 +599,11 @@ export class PluginHost {
   private tickAccumulatorMs = 0;
   private activeHostCtx: HostContext | undefined;
   private battleStateOverride: BattleStateOverride | undefined;
+  private battleBridge: BattlePluginBridge | undefined;
+  private fieldBridge: PluginFieldBridge | undefined;
   private queuedCommands: Command[] = [];
+  private queuedBattleActions: PluginBattleAction[] = [];
+  private queuedFieldActions: PluginFieldAction[] = [];
   private disposed = false;
 
   constructor(
@@ -476,6 +612,8 @@ export class PluginHost {
     private readonly options: PluginHostOptions = {},
     wasmModule?: QuickJSWASMModule,
   ) {
+    this.battleBridge = options.battleBridge;
+    this.fieldBridge = options.fieldBridge;
     this.globalMeta = readPluginGlobalMeta(options.storage);
     const mod = wasmModule ?? scriptEngineModule();
     const enabledPlugins = [...(project.plugins ?? [])]
@@ -580,6 +718,28 @@ export class PluginHost {
       return vm.newString(JSON.stringify({ v: result }));
     });
 
+    const battleOpFn = vm.newFunction("battleOp", (opH, argsH) => {
+      if (!inst.permissions.has("runtime:battle")) {
+        throw new Error(`Permission denied: plugin "${inst.plugin.id}" needs "runtime:battle".`);
+      }
+      const op = vm.getString(opH);
+      const rawArgs = JSON.parse(vm.getString(argsH)) as unknown;
+      const args = Array.isArray(rawArgs) ? rawArgs : [];
+      const result = this.handleBattleOp(op, args);
+      return vm.newString(JSON.stringify({ v: result }));
+    });
+
+    const fieldOpFn = vm.newFunction("fieldOp", (opH, argsH) => {
+      if (!inst.permissions.has("runtime:state")) {
+        throw new Error(`Permission denied: plugin "${inst.plugin.id}" needs "runtime:state" for ctx.field.*.`);
+      }
+      const op = vm.getString(opH);
+      const rawArgs = JSON.parse(vm.getString(argsH)) as unknown;
+      const args = Array.isArray(rawArgs) ? rawArgs : [];
+      const result = this.handleFieldOp(op, args);
+      return vm.newString(JSON.stringify({ v: result }));
+    });
+
     const logFn = vm.newFunction("log", (textH) => {
       recordScriptLog("log", vm.getString(textH), `plugin:${inst.plugin.id}`);
       return vm.undefined;
@@ -605,6 +765,8 @@ export class PluginHost {
     vm.setProp(hostObj, "queueAwait", queueAwaitFn);
     vm.setProp(hostObj, "stateOp", stateOpFn);
     vm.setProp(hostObj, "metaOp", metaOpFn);
+    vm.setProp(hostObj, "battleOp", battleOpFn);
+    vm.setProp(hostObj, "fieldOp", fieldOpFn);
     vm.setProp(hostObj, "log", logFn);
     vm.setProp(hostObj, "getParams", getParamsFn);
     vm.setProp(hostObj, "getPluginData", getPluginDataFn);
@@ -616,6 +778,8 @@ export class PluginHost {
     queueAwaitFn.dispose();
     stateOpFn.dispose();
     metaOpFn.dispose();
+    battleOpFn.dispose();
+    fieldOpFn.dispose();
     logFn.dispose();
     getParamsFn.dispose();
     getPluginDataFn.dispose();
@@ -657,6 +821,177 @@ export class PluginHost {
     } finally {
       inst.deadline = Number.POSITIVE_INFINITY;
     }
+  }
+
+  private parseBattleSide(raw: unknown, label: string): PluginBattleSide {
+    if (raw === "actor" || raw === "enemy") return raw;
+    throw new TypeError(`${label}: side must be "actor" or "enemy".`);
+  }
+
+  private parseNonEmptyString(raw: unknown, label: string, maxChars: number): string {
+    if (typeof raw !== "string") throw new TypeError(`${label}: must be a string.`);
+    const trimmed = raw.trim();
+    if (!trimmed) throw new RangeError(`${label}: must be non-empty.`);
+    return trimmed.slice(0, maxChars);
+  }
+
+  private pushBattleAction(action: PluginBattleAction): void {
+    if (this.queuedBattleActions.length >= PLUGIN_LIMITS.maxQueuedBattleActions) {
+      throw new RangeError(`Battle action queue limit (${PLUGIN_LIMITS.maxQueuedBattleActions}) exceeded.`);
+    }
+    this.queuedBattleActions.push(action);
+  }
+
+  private pushFieldAction(action: PluginFieldAction): void {
+    if (this.queuedFieldActions.length >= PLUGIN_LIMITS.maxQueuedFieldActions) {
+      throw new RangeError(`Field action queue limit (${PLUGIN_LIMITS.maxQueuedFieldActions}) exceeded.`);
+    }
+    this.queuedFieldActions.push(action);
+  }
+
+  private handleBattleOp(op: string, args: readonly unknown[]): unknown {
+    switch (op) {
+      case "consumeMp": {
+        const side = this.parseBattleSide(args[0], "ctx.battle.consumeMp");
+        const id = this.parseNonEmptyString(args[1], "ctx.battle.consumeMp.id", 120);
+        const amount = Number(args[2]);
+        if (!Number.isFinite(amount) || amount < 0) {
+          throw new RangeError("ctx.battle.consumeMp: amount must be a finite non-negative number.");
+        }
+        const delta = -Math.trunc(amount);
+        if (delta !== 0) this.pushBattleAction({ kind: "changeMp", side, id, delta });
+        return undefined;
+      }
+      case "changeMp": {
+        const side = this.parseBattleSide(args[0], "ctx.battle.changeMp");
+        const id = this.parseNonEmptyString(args[1], "ctx.battle.changeMp.id", 120);
+        const delta = Number(args[2]);
+        if (!Number.isFinite(delta)) {
+          throw new RangeError("ctx.battle.changeMp: delta must be a finite number.");
+        }
+        const trunc = Math.trunc(delta);
+        if (trunc !== 0) this.pushBattleAction({ kind: "changeMp", side, id, delta: trunc });
+        return undefined;
+      }
+      case "applyState": {
+        const side = this.parseBattleSide(args[0], "ctx.battle.applyState");
+        const id = this.parseNonEmptyString(args[1], "ctx.battle.applyState.id", 120);
+        const stateId = this.parseNonEmptyString(args[2], "ctx.battle.applyState.stateId", 120);
+        this.pushBattleAction({ kind: "applyState", side, id, stateId });
+        return undefined;
+      }
+      case "removeState": {
+        const side = this.parseBattleSide(args[0], "ctx.battle.removeState");
+        const id = this.parseNonEmptyString(args[1], "ctx.battle.removeState.id", 120);
+        const stateId = this.parseNonEmptyString(args[2], "ctx.battle.removeState.stateId", 120);
+        this.pushBattleAction({ kind: "removeState", side, id, stateId });
+        return undefined;
+      }
+      case "log": {
+        const message = this.parseNonEmptyString(args[0], "ctx.battle.log", PLUGIN_LIMITS.maxBattleLogChars);
+        this.pushBattleAction({ kind: "log", message });
+        return undefined;
+      }
+      case "playFx": {
+        const animationId = this.parseNonEmptyString(args[0], "ctx.battle.playFx.animationId", 120);
+        const targetSide = this.parseBattleSide(args[1], "ctx.battle.playFx");
+        const targetId = this.parseNonEmptyString(args[2], "ctx.battle.playFx.targetId", 120);
+        this.pushBattleAction({ kind: "playFx", animationId, targetSide, targetId });
+        return undefined;
+      }
+      case "getBattler": {
+        const side = this.parseBattleSide(args[0], "ctx.battle.getBattler");
+        const id = this.parseNonEmptyString(args[1], "ctx.battle.getBattler.id", 120);
+        return this.battleBridge?.getBattler(side, id);
+      }
+      case "listBattlers": {
+        const rawSide = args[0];
+        const side = rawSide === null || rawSide === undefined ? undefined : this.parseBattleSide(rawSide, "ctx.battle.listBattlers");
+        return this.battleBridge ? [...this.battleBridge.listBattlers(side)] : [];
+      }
+      default:
+        throw new Error(`Unknown ctx.battle operation: ${op}`);
+    }
+  }
+
+  private handleFieldOp(op: string, args: readonly unknown[]): unknown {
+    switch (op) {
+      case "playFx": {
+        const animationId = this.parseNonEmptyString(args[0], "ctx.field.playFx.animationId", 120);
+        const x = Number(args[1]);
+        const y = Number(args[2]);
+        if (!Number.isFinite(x) || !Number.isFinite(y)) {
+          throw new RangeError("ctx.field.playFx: x and y must be finite numbers.");
+        }
+        this.pushFieldAction({ kind: "playFx", animationId, x: Math.trunc(x), y: Math.trunc(y) });
+        return undefined;
+      }
+      case "setOverlayTile": {
+        const x = Number(args[0]);
+        const y = Number(args[1]);
+        const tileId = Number(args[2]);
+        if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(tileId)) {
+          throw new RangeError("ctx.field.setOverlayTile: x, y, and tileId must be finite numbers.");
+        }
+        const truncTile = Math.trunc(tileId);
+        if (truncTile < -1 || truncTile > 65_535) {
+          throw new RangeError("ctx.field.setOverlayTile: tileId must be in [-1, 65535].");
+        }
+        const rawLayer = args[3];
+        let layer: PluginFieldOverlayLayer = "lower";
+        if (rawLayer !== null && rawLayer !== undefined) {
+          if (rawLayer !== "lower" && rawLayer !== "upper") {
+            throw new TypeError('ctx.field.setOverlayTile: layer must be "lower" or "upper".');
+          }
+          layer = rawLayer;
+        }
+        this.pushFieldAction({
+          kind: "setOverlayTile",
+          x: Math.trunc(x),
+          y: Math.trunc(y),
+          tileId: truncTile,
+          layer,
+        });
+        return undefined;
+      }
+      case "setWeather": {
+        const weather = args[0];
+        if (!isWeatherKind(weather)) {
+          throw new TypeError("ctx.field.setWeather: weather must be a valid WeatherKind.");
+        }
+        const rawIntensity = args[1];
+        const intensity = rawIntensity === null || rawIntensity === undefined ? 0.5 : Number(rawIntensity);
+        if (!Number.isFinite(intensity)) {
+          throw new RangeError("ctx.field.setWeather: intensity must be a finite number.");
+        }
+        const rawTransition = args[2];
+        const transitionMs = rawTransition === null || rawTransition === undefined ? 0 : Number(rawTransition);
+        if (!Number.isFinite(transitionMs)) {
+          throw new RangeError("ctx.field.setWeather: transitionMs must be a finite number.");
+        }
+        this.pushFieldAction({
+          kind: "setWeather",
+          weather,
+          intensity: Math.max(0, Math.min(1, intensity)),
+          transitionMs: Math.max(0, Math.min(10_000, Math.round(transitionMs))),
+        });
+        return undefined;
+      }
+      default:
+        throw new Error(`Unknown ctx.field operation: ${op}`);
+    }
+  }
+
+  private flushBattleActions(): void {
+    if (!this.battleBridge || this.queuedBattleActions.length === 0) return;
+    const batch = this.queuedBattleActions.splice(0);
+    this.battleBridge.executeActions(batch);
+  }
+
+  private flushFieldActions(): void {
+    if (!this.fieldBridge || this.queuedFieldActions.length === 0) return;
+    const batch = this.queuedFieldActions.splice(0);
+    this.fieldBridge.executeActions(batch);
   }
 
   private handleStateStore(
@@ -771,6 +1106,8 @@ export class PluginHost {
     if (this.disposed || inst.isolated || !inst.vm || !inst.rt || !inst.bridgeHandle) return { has: false };
     if (!inst.hooks.has(hookName)) return { has: false };
     const vm = inst.vm;
+    const battleQueueStart = this.queuedBattleActions.length;
+    const fieldQueueStart = this.queuedFieldActions.length;
     inst.timedOut = false;
     inst.deadline = performance.now() + cpuMs;
     try {
@@ -782,6 +1119,8 @@ export class PluginHost {
       nameH.dispose();
       payloadH.dispose();
       if (res.error) {
+        this.queuedBattleActions.length = battleQueueStart;
+        this.queuedFieldActions.length = fieldQueueStart;
         const msg = this.formatError(vm, res.error, inst.timedOut);
         res.error.dispose();
         this.recordFailure(inst, `${hookName}: ${msg}`);
@@ -791,6 +1130,8 @@ export class PluginHost {
       res.value.dispose();
       const jobs = inst.rt.executePendingJobs();
       if (jobs.error) {
+        this.queuedBattleActions.length = battleQueueStart;
+        this.queuedFieldActions.length = fieldQueueStart;
         const msg = this.formatError(vm, jobs.error, inst.timedOut);
         jobs.error.dispose();
         this.recordFailure(inst, `${hookName} async: ${msg}`);
@@ -798,8 +1139,12 @@ export class PluginHost {
       }
       inst.failures = 0;
       const parsed = JSON.parse(rawText) as { has: boolean; value?: unknown };
+      this.flushBattleActions();
+      this.flushFieldActions();
       return parsed;
     } catch (error) {
+      this.queuedBattleActions.length = battleQueueStart;
+      this.queuedFieldActions.length = fieldQueueStart;
       this.recordFailure(inst, `${hookName}: ${error instanceof Error ? error.message : String(error)}`);
       return { has: false };
     } finally {
@@ -894,6 +1239,8 @@ export class PluginHost {
     }
     const coercedArgs = coercePluginParams(cmdDef.args, args);
     const vm = inst.vm;
+    const battleQueueStart = this.queuedBattleActions.length;
+    const fieldQueueStart = this.queuedFieldActions.length;
     this.activeHostCtx = hostCtx;
     this.queuedCommands = [];
     inst.timedOut = false;
@@ -907,6 +1254,8 @@ export class PluginHost {
       idH.dispose();
       argsH.dispose();
       if (res.error) {
+        this.queuedBattleActions.length = battleQueueStart;
+        this.queuedFieldActions.length = fieldQueueStart;
         const msg = this.formatError(vm, res.error, inst.timedOut);
         res.error.dispose();
         this.recordFailure(inst, `command:${commandId}: ${msg}`);
@@ -916,6 +1265,8 @@ export class PluginHost {
       const jobs = inst.rt.executePendingJobs();
       if (jobs.error) {
         retHandle.dispose();
+        this.queuedBattleActions.length = battleQueueStart;
+        this.queuedFieldActions.length = fieldQueueStart;
         const msg = this.formatError(vm, jobs.error, inst.timedOut);
         jobs.error.dispose();
         this.recordFailure(inst, `command:${commandId}: ${msg}`);
@@ -924,17 +1275,23 @@ export class PluginHost {
       const promiseState = vm.getPromiseState(retHandle);
       retHandle.dispose();
       if (promiseState.type === "rejected") {
+        this.queuedBattleActions.length = battleQueueStart;
+        this.queuedFieldActions.length = fieldQueueStart;
         const msg = this.formatError(vm, promiseState.error, inst.timedOut);
         promiseState.error.dispose();
         this.recordFailure(inst, `command:${commandId}: ${msg}`);
         return { ok: false, queuedCommands: [], error: msg };
       }
-      if (promiseState.type === "fulfilled") {
+      if (promiseState.type === "fulfilled" && !promiseState.notAPromise && promiseState.value.alive) {
         promiseState.value.dispose();
       }
       inst.failures = 0;
+      this.flushBattleActions();
+      this.flushFieldActions();
       return { ok: true, queuedCommands: [...this.queuedCommands] };
     } catch (error) {
+      this.queuedBattleActions.length = battleQueueStart;
+      this.queuedFieldActions.length = fieldQueueStart;
       const msg = error instanceof Error ? error.message : String(error);
       this.recordFailure(inst, `command:${commandId}: ${msg}`);
       return { ok: false, queuedCommands: [], error: msg };
@@ -947,6 +1304,41 @@ export class PluginHost {
 
   get hasHudPlugins(): boolean {
     return this.instances.some((inst) => !inst.isolated && Boolean(inst.vm) && inst.permissions.has("runtime:hud"));
+  }
+
+  get hasInputPlugins(): boolean {
+    return this.instances.some(
+      (inst) => !inst.isolated && Boolean(inst.vm) && inst.permissions.has("runtime:input") && inst.hooks.has("onActionInput"),
+    );
+  }
+
+  setBattleBridge(bridge: BattlePluginBridge | undefined): void {
+    this.battleBridge = bridge;
+    if (!bridge) this.queuedBattleActions.length = 0;
+  }
+
+  withBattleBridge<T>(bridge: BattlePluginBridge | undefined, fn: () => T): T {
+    const prev = this.battleBridge;
+    this.battleBridge = bridge;
+    try {
+      return fn();
+    } finally {
+      this.battleBridge = prev;
+    }
+  }
+
+  setFieldBridge(bridge: PluginFieldBridge | undefined): void {
+    this.fieldBridge = bridge;
+  }
+
+  /** Drains any queued battle actions not yet flushed to a live BattlePluginBridge. */
+  drainBattleActions(): PluginBattleAction[] {
+    return this.queuedBattleActions.splice(0);
+  }
+
+  /** Drains any queued field actions not yet flushed to a live PluginFieldBridge. */
+  drainFieldActions(): PluginFieldAction[] {
+    return this.queuedFieldActions.splice(0);
   }
 
   withBattleStateOverride<T>(state: BattleStateOverride | undefined, fn: () => T): T {
@@ -1054,6 +1446,8 @@ export class PluginHost {
     let aH: QuickJSHandle | undefined;
     let pH: QuickJSHandle | undefined;
     let failureMsg: string | undefined;
+    const battleQueueStart = this.queuedBattleActions.length;
+    const fieldQueueStart = this.queuedFieldActions.length;
     try {
       fn = vm.getProp(inst.bridgeHandle, "menuTabAction");
       tH = vm.newString(tabId);
@@ -1085,7 +1479,12 @@ export class PluginHost {
       inst.deadline = Number.POSITIVE_INFINITY;
     }
     if (failureMsg) {
+      this.queuedBattleActions.length = battleQueueStart;
+      this.queuedFieldActions.length = fieldQueueStart;
       this.recordFailure(inst, failureMsg);
+    } else {
+      this.flushBattleActions();
+      this.flushFieldActions();
     }
   }
 
@@ -1098,6 +1497,10 @@ export class PluginHost {
   dispose(): void {
     if (this.disposed) return;
     this.disposed = true;
+    this.battleBridge = undefined;
+    this.fieldBridge = undefined;
+    this.queuedBattleActions.length = 0;
+    this.queuedFieldActions.length = 0;
     for (const inst of this.instances) {
       this.disposeInstance(inst);
     }

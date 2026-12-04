@@ -119,6 +119,8 @@ const WEATHER_OPTIONS: readonly M2CommandFieldOption[] = [
   { value: "storm", label: "폭풍" },
   { value: "snow", label: "눈" },
   { value: "fog", label: "안개" },
+  { value: "meteor", label: "유성우" },
+  { value: "petals", label: "꽃잎" },
 ];
 
 const SCREEN_COLOR_OPTIONS: readonly M2CommandFieldOption[] = [

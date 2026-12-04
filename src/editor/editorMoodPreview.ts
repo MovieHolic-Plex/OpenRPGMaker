@@ -334,6 +334,71 @@ export function mountEditorMoodPreview(canvasArea: HTMLElement, phaserContainer:
       ctx.restore();
     } else if (weather === "fog") {
       drawMistBands(ctx, w, h, [206, 218, 232], 0.24 * amt, tSec, 0.35);
+    } else if (weather === "meteor") {
+      const count = Math.max(4, Math.round(18 * amt));
+      ctx.save();
+      for (let i = 0; i < count; i += 1) {
+        const depth = 0.35 + hash01(i * 11.3) * 0.65;
+        const cycle = 1.8 + depth * 1.9;
+        const local = ((tSec + hash01(i * 23.7) * cycle) % cycle) / (cycle * 0.42);
+        if (local <= 1) {
+          const fade = Math.sin(local * Math.PI);
+          const sx = hash01(i * 31.1) * (w + 60) + 20;
+          const sy = hash01(i * 17.3) * (h * 0.62) - 10;
+          const travel = 95 + depth * 120;
+          const hx = sx - 0.84 * travel * local;
+          const hy = sy + 0.54 * travel * local;
+          const len = (20 + depth * 28) * (0.45 + 0.55 * fade);
+          const tx = hx + 0.84 * len;
+          const ty = hy - 0.54 * len;
+          const alpha = (0.35 + depth * 0.55) * fade * amt;
+          const grad = ctx.createLinearGradient(hx, hy, tx, ty);
+          grad.addColorStop(0, `rgba(255, 248, 232, ${alpha.toFixed(3)})`);
+          grad.addColorStop(1, "rgba(150, 205, 255, 0)");
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.2 + depth * 1.1;
+          ctx.beginPath();
+          ctx.moveTo(tx, ty);
+          ctx.lineTo(hx, hy);
+          ctx.stroke();
+          ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(hx, hy, 1.2 + depth * 0.9, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Subtle ambient starlight twinkle
+        const glint = 0.5 + 0.5 * Math.sin(tSec * (2.4 + depth * 2.5) + i * 2.1);
+        const gx = hash01(i * 43.9) * w;
+        const gy = hash01(i * 59.3) * (h * 0.72);
+        ctx.fillStyle = `rgba(232, 244, 255, ${(0.18 + 0.62 * glint * glint * amt).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.arc(gx, gy, 0.9 + depth * 0.9, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    } else if (weather === "petals") {
+      const count = Math.max(8, Math.round(52 * amt));
+      const palette = ["158, 216, 255", "204, 238, 255", "255, 204, 224", "232, 220, 255"];
+      ctx.save();
+      for (let i = 0; i < count; i += 1) {
+        const depth = 0.4 + hash01(i * 9.1) * 0.6;
+        const phase = hash01(i * 19.7) * Math.PI * 2;
+        const sway = Math.sin(tSec * (1.2 + depth * 1.2) + phase) * (10 + depth * 14);
+        const px = wrap01(hash01(i * 27.3) + tSec * 0.05 * depth) * w + sway;
+        const py = wrap01(hash01(i * 47.9) + tSec * 0.13 * depth) * h;
+        const angle = tSec * (1.1 + depth * 1.4) * (i % 2 === 0 ? 1 : -1) + phase;
+        const rx = 2.1 + depth * 2.2;
+        const ry = rx * (0.42 + 0.26 * Math.abs(Math.cos(tSec * 2 + phase)));
+        ctx.save();
+        ctx.translate(px, py);
+        ctx.rotate(angle);
+        ctx.fillStyle = `rgba(${palette[i % palette.length]}, ${(0.38 + 0.48 * amt * depth).toFixed(3)})`;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.restore();
     }
   }
 

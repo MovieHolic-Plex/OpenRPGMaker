@@ -14,7 +14,7 @@ import type { PlaySession } from "@/project/session";
 import type { DailyWeatherConfig, GameMap, Project, WeatherKind } from "@/project/types";
 
 const SEASON_LABEL: Record<Season, string> = { spring: "봄", summer: "여름", fall: "가을", winter: "겨울" };
-const WEATHER_LABEL: Record<WeatherKind, string> = { none: "맑음", rain: "비", storm: "폭풍", snow: "눈", fog: "안개" };
+const WEATHER_LABEL: Record<WeatherKind, string> = { none: "맑음", rain: "비", storm: "폭풍", snow: "눈", fog: "안개", meteor: "유성우", petals: "꽃잎" };
 
 type HudProject = Pick<Project, "system" | "characters" | "maps">;
 type HudSession = Pick<PlaySession, "gameTime" | "dailyWeather" | "rng">;

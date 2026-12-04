@@ -51,10 +51,10 @@ import { el } from "@/util/dom";
 import { genId } from "@/util/id";
 import { toast } from "@/util/toast";
 
-const WEATHER_KINDS: readonly WeatherKind[] = ["none", "rain", "storm", "snow", "fog"];
+const WEATHER_KINDS: readonly WeatherKind[] = ["none", "rain", "storm", "snow", "fog", "meteor", "petals"];
 const SEASON_LABEL: Readonly<Record<Season, string>> = { spring: "봄", summer: "여름", fall: "가을", winter: "겨울" };
 const TIME_PHASE_LABEL: Readonly<Record<TimePhase, string>> = { morning: "아침", day: "낮", evening: "저녁", night: "밤" };
-const WEATHER_LABEL: Readonly<Record<WeatherKind, string>> = { none: "맑음", rain: "비", storm: "폭풍", snow: "눈", fog: "안개" };
+const WEATHER_LABEL: Readonly<Record<WeatherKind, string>> = { none: "맑음", rain: "비", storm: "폭풍", snow: "눈", fog: "안개", meteor: "유성우", petals: "꽃잎" };
 
 type LifeCollectionKind = "fish" | "fishing" | "forage" | "museum";
 type Selection = { readonly kind: LifeCollectionKind; readonly id: string };

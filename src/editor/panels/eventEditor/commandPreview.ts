@@ -2093,6 +2093,10 @@ function weatherPreviewLabel(kind: Extract<Command, { kind: "setWeather" }>["wea
       return "눈";
     case "fog":
       return "안개";
+    case "meteor":
+      return "유성우";
+    case "petals":
+      return "꽃잎";
     default:
       return String(kind);
   }
