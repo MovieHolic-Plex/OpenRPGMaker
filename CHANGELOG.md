@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.527.0 — 2026-12-04
+
+### 주요 변경
+
+- **interior,catalog** — visual overlap guard, universal indoor catalog auto-sync, chair auto-facing & 84 passability fixes (#5759) (`c86dc14`)
+
+### 기능
+
+- **interior,catalog** — visual overlap guard, universal indoor catalog auto-sync, chair auto-facing & 84 passability fixes (#5759) (`c86dc14`)
+
 ## 0.526.0 — 2026-12-04
 
 ### 주요 변경
