@@ -1,4 +1,4 @@
-import type { EventCommand, Project } from "@/project/types";
+import type { Command, Project } from "@/project/types";
 import { STORAGE_PREFIX } from "@/util/appStorage";
 
 export type EssentialItemId = "opening" | "title" | "start" | "bgm" | "ending";
@@ -36,17 +36,22 @@ const STORAGE_KEY_PREFIX = `${STORAGE_PREFIX}essentials-alert:v1:`;
 const VALID_IDS: readonly EssentialItemId[] = ["opening", "title", "start", "bgm", "ending"];
 const sessionDismissedScopes = new Set<string>();
 
-function commandsContainEnding(commands: readonly EventCommand[] | undefined): boolean {
+function commandsContainEnding(commands: readonly Command[] | undefined): boolean {
   if (!commands?.length) return false;
   for (const cmd of commands) {
     if (!cmd || typeof cmd !== "object") continue;
-    if (cmd.kind === "ending") return true;
+    if (cmd.kind === "ending" || cmd.kind === "triggerEnding") return true;
     const anyCmd = cmd as Record<string, unknown>;
-    if (Array.isArray(anyCmd.then) && commandsContainEnding(anyCmd.then as EventCommand[])) return true;
-    if (Array.isArray(anyCmd.else) && commandsContainEnding(anyCmd.else as EventCommand[])) return true;
-    if (Array.isArray(anyCmd.body) && commandsContainEnding(anyCmd.body as EventCommand[])) return true;
+    if (Array.isArray(anyCmd.then) && commandsContainEnding(anyCmd.then as Command[])) return true;
+    if (Array.isArray(anyCmd.else) && commandsContainEnding(anyCmd.else as Command[])) return true;
+    if (Array.isArray(anyCmd.body) && commandsContainEnding(anyCmd.body as Command[])) return true;
+    if (Array.isArray(anyCmd.options)) {
+      for (const ch of anyCmd.options as Array<{ branch?: Command[] }>) {
+        if (commandsContainEnding(ch?.branch)) return true;
+      }
+    }
     if (Array.isArray(anyCmd.choices)) {
-      for (const ch of anyCmd.choices as Array<{ commands?: EventCommand[] }>) {
+      for (const ch of anyCmd.choices as Array<{ commands?: Command[] }>) {
         if (commandsContainEnding(ch?.commands)) return true;
       }
     }
@@ -63,7 +68,7 @@ function projectHasEnding(project: Project): boolean {
       }
     }
   }
-  for (const ce of project.database?.commonEvents ?? []) {
+  for (const ce of project.commonEvents ?? []) {
     if (commandsContainEnding(ce.commands)) return true;
   }
   return false;
@@ -71,7 +76,6 @@ function projectHasEnding(project: Project): boolean {
 
 function projectHasOpening(project: Project): boolean {
   const op = project.system?.opening;
-  if (op && op.enabled === false) return true;
   if ((op?.scenes?.length ?? 0) > 0) return true;
   if (op?.stage?.mapId) return true;
   if ((project.system?.titleIntro?.scenes?.length ?? 0) > 0) return true;
@@ -80,7 +84,7 @@ function projectHasOpening(project: Project): boolean {
 
 function projectHasTitleArt(project: Project): boolean {
   const ts = project.system?.titleScreen;
-  if (ts?.backgroundResourceId || ts?.logoResourceId) return true;
+  if (ts?.backgroundResourceId || ts?.titleGraphic?.resourceId) return true;
   if (project.system?.titleResourceId) return true;
   return false;
 }
@@ -98,7 +102,7 @@ function projectHasBgm(project: Project): boolean {
   if (project.system?.opening?.musicResourceId) return true;
   for (const map of Object.values(project.maps)) {
     if (map.bgm?.resourceId) return true;
-    if (map.bgmWhileSwitch?.some((s) => Boolean(s.bgm?.resourceId))) return true;
+    if (map.bgmWhileSwitch?.some((s) => Boolean(s.resourceId))) return true;
   }
   return false;
 }
@@ -114,7 +118,9 @@ function isMeaningfulProject(project: Project): boolean {
 }
 
 export function essentialsAlertScopeForProject(project: Project): string {
-  return project.meta?.id?.trim() || project.meta?.title?.trim() || "default";
+  const legacyId = (project.meta as { id?: unknown } | undefined)?.id;
+  if (typeof legacyId === "string" && legacyId.trim()) return legacyId.trim();
+  return project.meta?.title?.trim() || "default";
 }
 
 export function loadEssentialsAlertPrefs(scope: string): EssentialsAlertPrefs {

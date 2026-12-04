@@ -1,4 +1,5 @@
-import { setPendingAiBootIntent } from "@/editor/aiBootIntent";
+import { openAiAssistantPanel } from "@/editor/aiAssistantBridge";
+import { prefillAiAssistantInput, setPendingAiBootIntent } from "@/editor/aiBootIntent";
 import {
   essentialsAlertScopeForProject,
   evaluateProjectEssentials,
@@ -8,7 +9,6 @@ import {
   type EssentialItemId,
   type ProjectEssentialItem,
 } from "@/editor/projectEssentialsAlert";
-import { openAiAssistantPanel, prefillAiAssistantInput } from "@/editor/panels/aiChatPanel";
 import { store } from "@/project/store";
 import { el } from "@/util/dom";
 
@@ -26,7 +26,7 @@ function dispatchToAssistant(prompt: string): void {
  */
 export function mountProjectEssentialsToast(canvasArea: HTMLElement): () => void {
   const host = el("div", {
-    class: "essentials-alert-host",
+    class: "canvas-essentials-host",
     attrs: { role: "region", "aria-label": "필수 구성 간이 알람" },
     dataset: { testid: "essentials-alert-toast" },
   });
@@ -37,12 +37,13 @@ export function mountProjectEssentialsToast(canvasArea: HTMLElement): () => void
   let refreshTimer: ReturnType<typeof setTimeout> | null = null;
 
   const render = (): void => {
-    const project = store.get();
+    const project = store.getCurrent();
     const scope = essentialsAlertScopeForProject(project);
     const prefs = loadEssentialsAlertPrefs(scope);
     const report = evaluateProjectEssentials(project, prefs.skippedIds);
+    const studioOpen = typeof document !== "undefined" && document.body?.classList.contains("ai-studio-open");
 
-    const visible = report.meaningful && !prefs.dismissedForSession && (report.activeMissing.length > 0 || (expanded && report.skippedItems.length > 0));
+    const visible = !studioOpen && report.meaningful && !prefs.dismissedForSession && (report.activeMissing.length > 0 || (expanded && report.skippedItems.length > 0));
     const sig = `${scope}|${visible}|${expanded}|${report.doneCount}|${report.items.map((i) => `${i.id}:${i.status}`).join(",")}`;
     if (sig === lastRenderSig) return;
     lastRenderSig = sig;
@@ -55,17 +56,17 @@ export function mountProjectEssentialsToast(canvasArea: HTMLElement): () => void
     const moreCount = Math.max(0, report.activeMissing.length - 1);
 
     const header = el("div", {
-      class: "essentials-alert-head",
+      class: "canvas-essentials-head",
       children: [
-        el("span", { class: "essentials-alert-dot", attrs: { "aria-hidden": "true" } }),
-        el("span", { class: "essentials-alert-heading", text: "필수 구성 알림" }),
+        el("span", { class: "canvas-essentials-dot", attrs: { "aria-hidden": "true" } }),
+        el("span", { class: "canvas-essentials-heading", text: "필수 구성 알림" }),
         el("span", {
-          class: "essentials-alert-count",
+          class: "canvas-essentials-count",
           dataset: { testid: "essentials-alert-progress" },
           text: `${report.doneCount}/${report.totalCount}`,
         }),
         el("button", {
-          class: "essentials-alert-icon-btn",
+          class: "canvas-essentials-icon-btn",
           attrs: {
             type: "button",
             "aria-expanded": String(expanded),
@@ -82,7 +83,7 @@ export function mountProjectEssentialsToast(canvasArea: HTMLElement): () => void
           },
         }),
         el("button", {
-          class: "essentials-alert-icon-btn essentials-alert-close",
+          class: "canvas-essentials-icon-btn canvas-essentials-close",
           attrs: { type: "button", "aria-label": "이번 세션 알림 닫기", title: "이번 세션 알림 닫기" },
           dataset: { testid: "essentials-alert-dismiss" },
           text: "×",
@@ -99,28 +100,28 @@ export function mountProjectEssentialsToast(canvasArea: HTMLElement): () => void
     });
 
     const card = el("div", {
-      class: `essentials-alert-card${expanded ? " is-expanded" : ""}`,
+      class: `canvas-essentials-card${expanded ? " is-expanded" : ""}`,
       children: [header],
     });
 
     if (!expanded && primary) {
       const body = el("div", {
-        class: "essentials-alert-primary",
+        class: "canvas-essentials-primary",
         children: [
-          el("div", { class: "essentials-alert-msg", text: primary.shortMessage }),
-          el("div", { class: "essentials-alert-detail", text: primary.detail }),
+          el("div", { class: "canvas-essentials-msg", text: primary.shortMessage }),
+          el("div", { class: "canvas-essentials-detail", text: primary.detail }),
           el("div", {
-            class: "essentials-alert-actions",
+            class: "canvas-essentials-actions",
             children: [
               el("button", {
-                class: "essentials-alert-cta",
+                class: "canvas-essentials-cta",
                 attrs: { type: "button" },
                 dataset: { testid: `essentials-cta-${primary.id}` },
                 text: primary.ctaLabel,
                 on: { click: () => dispatchToAssistant(primary.assistantPrompt) },
               }),
               el("button", {
-                class: "essentials-alert-skip",
+                class: "canvas-essentials-skip",
                 attrs: { type: "button", title: "이 프로젝트에서는 이 항목 알림을 건너뜁니다" },
                 dataset: { testid: `essentials-skip-${primary.id}` },
                 text: "건너뛰기",
@@ -139,7 +140,7 @@ export function mountProjectEssentialsToast(canvasArea: HTMLElement): () => void
       card.append(body);
     } else if (expanded) {
       const list = el("div", {
-        class: "essentials-alert-list",
+        class: "canvas-essentials-list",
         children: report.items.map((item) => buildChecklistRow(item, scope, () => {
           lastRenderSig = "";
           render();
@@ -181,7 +182,7 @@ function buildChecklistRow(
   if (item.status === "missing") {
     controls.push(
       el("button", {
-        class: "essentials-row-cta",
+        class: "canvas-essentials-row-cta",
         attrs: { type: "button" },
         dataset: { testid: `essentials-row-cta-${item.id}` },
         text: item.ctaLabel,
@@ -194,7 +195,7 @@ function buildChecklistRow(
     const isSkipped = item.status === "skipped";
     controls.push(
       el("button", {
-        class: `essentials-row-skip${isSkipped ? " is-skipped" : ""}`,
+        class: `canvas-essentials-row-skip${isSkipped ? " is-skipped" : ""}`,
         attrs: {
           type: "button",
           "aria-pressed": String(isSkipped),
@@ -213,21 +214,21 @@ function buildChecklistRow(
   }
 
   return el("div", {
-    class: `essentials-alert-row is-${item.status}`,
+    class: `canvas-essentials-row is-${item.status}`,
     dataset: { testid: `essentials-row-${item.id}`, status: item.status },
     children: [
-      el("span", { class: "essentials-row-glyph", attrs: { "aria-hidden": "true" }, text: statusGlyph }),
+      el("span", { class: "canvas-essentials-row-glyph", attrs: { "aria-hidden": "true" }, text: statusGlyph }),
       el("div", {
-        class: "essentials-row-text",
+        class: "canvas-essentials-row-text",
         children: [
-          el("span", { class: "essentials-row-label", text: item.label }),
+          el("span", { class: "canvas-essentials-row-label", text: item.label }),
           el("span", {
-            class: "essentials-row-state",
+            class: "canvas-essentials-row-state",
             text: item.status === "done" ? "완료" : item.status === "skipped" ? "건너뜀" : "누락",
           }),
         ],
       }),
-      ...(controls.length ? [el("div", { class: "essentials-row-controls", children: controls })] : []),
+      ...(controls.length ? [el("div", { class: "canvas-essentials-row-controls", children: controls })] : []),
     ],
   });
 }

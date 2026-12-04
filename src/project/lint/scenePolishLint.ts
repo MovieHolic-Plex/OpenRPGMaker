@@ -1618,7 +1618,7 @@ function waterTileSet(tileset: TilesetDef | undefined): Set<number> {
   const out = new Set<number>();
   if (!tileset) return out;
   const combined = isCombinedTownCompatibleTileset(tileset);
-  const metaMap = (tileset as { tileMeta?: Record<number, TileMetaLike | undefined> }).tileMeta;
+  const metaMap = (tileset as { tileMeta?: Record<number, (TileMetaLike & { category?: string }) | undefined> }).tileMeta;
   if (metaMap) {
     for (const [k, m] of Object.entries(metaMap)) {
       if (!m) continue;
@@ -1632,7 +1632,7 @@ function waterTileSet(tileset: TilesetDef | undefined): Set<number> {
   for (const group of tileset.autotileGroups ?? []) {
     const label = `${group.id ?? ""} ${group.name ?? ""}`;
     if (WATER_TILE_EXCLUDE.test(label)) continue;
-    if (group.kind === "water" || WATER_TILE_LABEL.test(label)) {
+    if (WATER_TILE_LABEL.test(label)) {
       for (const id of group.memberTileIds ?? []) out.add(id);
     }
   }
