@@ -133,11 +133,11 @@
     "@jitl/quickjs-singlefile-browser-release-sync": "0.32.0",
     "electron-updater": "^6.8.11",
     "god-tibo-imagen": "^0.4.1",
-    "jimp": "^1.6.1",
+    "jimp": "^2.2.2",
     "node-unrar-js": "2.0.2",
     "phaser": "^4.2.1",
     "quickjs-emscripten-core": "0.32.0",
-    "tar": "7.5.23",
+    "tar": "8.0.4",
     "three": "^0.187.0",
     "typescript5": "npm:typescript@5.9.3",
     "zod": "^4.6.7"
