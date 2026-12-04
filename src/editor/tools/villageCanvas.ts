@@ -102,6 +102,44 @@ export interface CanvasStamp {
   readonly label?: string;
   /** true 면 이미 위층 타일이 있는 칸과 겹칠 때 건너뛴다(patch 모드 기본 true). */
   readonly avoidOverlap?: boolean;
+  /** true 면 앞줄 건물 뒤에 빽빽하게 겹쳐 서는 도시 스카이라인/배경 동(남쪽 문 도달성 검사 제외). */
+  readonly background?: boolean;
+}
+
+export interface CanvasBuildingRowItem {
+  readonly kitId: string;
+  readonly label?: string;
+  /** 이전 건물과의 가로 간격(칸, 생략 시 row.gap, 기본 0 = 도시 벽-맞댐 밀집 상가). */
+  readonly gap?: number;
+  /** 기준선(baselineY) 대비 앞뒤 들쑥날쑥 오프셋(칸, 예: -1 후퇴, +1 돌출). */
+  readonly dy?: number;
+  /** true 면 앞줄 건물 뒤 스카이라인/배경 동(남쪽 문 도달성 검사 제외). */
+  readonly background?: boolean;
+  /** 건물 앞·옆에 밀착시킬 소품·간판·자판기·화분·가로등(건물 원점 기준 dx, dy). */
+  readonly props?: readonly CanvasVignettePart[];
+}
+
+export interface CanvasBuildingRow {
+  /** 첫 건물 왼쪽 시작 x. */
+  readonly x: number;
+  /** 모든 건물의 앞벽 바닥선이 맞춰지는 기준 y (bottomY = y + h). 건물 높이가 달라도 앞벽이 자동 정렬된다. */
+  readonly baselineY: number;
+  /** 건물 사이 기본 가로 간격(칸, 기본 0 = 벽 맞댐 밀집 상가!). */
+  readonly gap?: number;
+  /** true 면 이 열 전체가 뒤편 스카이라인/배경 동(앞줄 건물 지붕이 아래 1~3줄 겹쳐도 정상 3/4 원근 처리). */
+  readonly background?: boolean;
+  /** 열 전체 아래·앞 보도/포장을 건물 폭에 맞춰 자동으로 깔아 준다(건물↔보도 어긋남 0). */
+  readonly sidewalk?: {
+    readonly material: string;
+    /** 앞쪽 보도 깊이(칸, 기본 3). */
+    readonly depth?: number;
+    /** 좌우 추가 여유(칸, 기본 1). */
+    readonly padX?: number;
+    /** true(기본)면 건물 바닥 아래 2줄까지 함께 포장해 틈새 잔디를 없앤다. */
+    readonly underBuildings?: boolean;
+  };
+  /** 왼쪽→오른쪽 순서대로 빽빽하게 채울 건물 목록. */
+  readonly items: readonly CanvasBuildingRowItem[];
 }
 
 export interface CanvasLine {
@@ -131,6 +169,8 @@ export interface VillageCanvasLayout {
   readonly lines?: readonly CanvasLine[];
   readonly bridges?: readonly CanvasStamp[];
   readonly buildings?: readonly CanvasStamp[];
+  /** 도시·번화가용 벽-맞댐 밀집 상가/스카이라인 열(높이가 달라도 baselineY 기준 앞벽 자동 정렬 + 앞뒤 3/4 지붕 겹침 허용). */
+  readonly buildingRows?: readonly CanvasBuildingRow[];
   /** 투명 비정형 비네트(건물+주변 소품/나무 묶음 + 선택적 유기적 마당). 사각형 블록 경계를 없앤다. */
   readonly vignettes?: readonly CanvasVignette[];
   readonly stamps?: readonly CanvasStamp[];
@@ -280,6 +320,57 @@ export const VILLAGE_CANVAS_SCHEMA = {
     },
     bridges: { type: "array", items: STAMP_ITEM, description: "bridges stamped over water (align road with deck rows)" },
     buildings: { type: "array", items: STAMP_ITEM, description: "distinct buildings & gates stamped on dry land (avoid copy-pasting 3+ identical kits)" },
+    buildingRows: {
+      type: "array",
+      description: "dense urban shoulder-to-shoulder building rows (gap:0 default, auto-aligns mixed building heights to baselineY, optional auto-sidewalk, supports 3/4 back-to-front skyline roof stacking with background:true)",
+      items: {
+        type: "object",
+        properties: {
+          x: { type: "integer" },
+          baselineY: { type: "integer", description: "shared bottom Y facade line (y + height) so mixed 5~12 tile tall buildings align flush along the street" },
+          gap: { type: "integer", description: "default horizontal gap between buildings in tiles (0 = wall-to-wall dense urban block, 1 = tight alley)" },
+          background: { type: "boolean", description: "true for rear skyline/backdrop row packed behind front-row shops (3/4 roof overlap allowed, skips door reachability check)" },
+          sidewalk: {
+            type: "object",
+            properties: {
+              material: { type: "string" },
+              depth: { type: "integer" },
+              padX: { type: "integer" },
+              underBuildings: { type: "boolean" },
+            },
+            required: ["material"],
+          },
+          items: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                kitId: { type: "string" },
+                label: { type: "string" },
+                gap: { type: "integer" },
+                dy: { type: "integer" },
+                background: { type: "boolean" },
+                props: {
+                  type: "array",
+                  items: {
+                    type: "object",
+                    properties: {
+                      kitId: { type: "string" },
+                      dx: { type: "integer" },
+                      dy: { type: "integer" },
+                      label: { type: "string" },
+                    },
+                    required: ["kitId", "dx", "dy"],
+                  },
+                },
+              },
+              required: ["kitId"],
+            },
+          },
+        },
+        required: ["x", "baselineY", "items"],
+      },
+    },
     vignettes: {
       type: "array",
       description: "transparent irregular focal clusters (optional feathered apron + focal building + tightly coupled relative props/trees/signs) — eliminates boxy zone borders!",
@@ -481,6 +572,8 @@ class CanvasLayerComposer {
   readonly nonFoliageUpper = new Set<number>();
   readonly buildingFoot = new Set<number>();
   readonly buildingCore = new Set<number>();
+  /** 건물 하단 벽(dy = h-2, 문 제외) — 1칸 폭 가로등·전봇대·표지판·자판기가 앞 보도에서 4층으로 겹칠 수 있게 허용. */
+  readonly buildingLowerWall = new Set<number>();
   readonly bridgeCells = new Set<number>();
   private seq = 0;
 
@@ -540,6 +633,7 @@ class CanvasLayerComposer {
 
     const allowOverlap = opts.allowOverlap !== false;
     const foliage = isFoliageOverlapKit(kit);
+    const slenderStreetFixture = !foliage && !opts.isBuilding && kit.width === 1 && kit.height <= 3;
     for (let dy = 0; dy < kit.rows.length; dy++) {
       const upper = kit.rows[dy]!.upperTiles;
       if (!upper) continue;
@@ -548,7 +642,9 @@ class CanvasLayerComposer {
         if (up < 0) continue;
         const idx = (y + dy) * W + (x + dx);
         if (this.bridgeCells.has(idx)) return false;
-        if (!opts.isBuilding && this.buildingCore.has(idx)) return false;
+        if (!opts.isBuilding && this.buildingCore.has(idx)) {
+          if (!(slenderStreetFixture && this.buildingLowerWall.has(idx))) return false;
+        }
         // 나무·덤불 수관이 탁자·노점·우물·작물·벤치 같은 비식생 소품을 덮어 묻지 않도록 막는다.
         if (foliage && this.nonFoliageUpper.has(idx)) return false;
         const existing = this.stacks.get(idx);
@@ -628,7 +724,9 @@ class CanvasLayerComposer {
           // 건물의 가운데 벽/창문 칸은 나무·덤불이 덮지 못하게 보호하고, 최상단 처마(dy=0)와 문 없는 하단 끝줄은 앞뒤 겹침 허용
           const isTopEave = dy === 0;
           const isBottomTrim = dy === kit.rows.length - 1 && kit.rows.length >= 4 && (!ent || Math.abs(dx - ent.dx) > 1);
+          const isLowerWall = dy === kit.rows.length - 2 && kit.rows.length >= 5 && (!ent || Math.abs(dx - ent.dx) > 1);
           if (!isTopEave && !isBottomTrim) this.buildingCore.add(idx);
+          if (isLowerWall) this.buildingLowerWall.add(idx);
         }
       }
     }
@@ -1554,6 +1652,132 @@ function stampScatter(
   return { stamped, skipped };
 }
 
+interface PlacedBuildingEntry {
+  readonly kitId: string;
+  readonly kit: StructureKitDef;
+  readonly x: number;
+  readonly y: number;
+  readonly label?: string;
+  readonly background?: boolean;
+}
+
+/**
+ * 도시·번화가 벽-맞댐 밀집 상가/스카이라인 열(`buildingRows[]`)을 baselineY 기준으로 조립한다.
+ * - 높이가 다른 건물(5~12칸)도 앞벽 바닥선(`baselineY + dy`)이 자동으로 맞춰지고, 기본 `gap: 0` 으로 빈틈없이 붙는다.
+ * - 뒤편 스카이라인 열(`background: true`)을 먼저(북→남) 찍고 앞줄 상가를 나중에 찍어 3·4층으로 3/4 원근 지붕 겹침을 자연스럽게 만든다.
+ */
+function stampBuildingRows(
+  draft: Project,
+  map: GameMap,
+  ts: TilesetDef,
+  composer: CanvasLayerComposer,
+  tilesetId: string,
+  kits: Map<string, StructureKitDef>,
+  rows: readonly CanvasBuildingRow[],
+  placedBuildings: PlacedBuildingEntry[],
+  errors: string[],
+  warnings: string[],
+): { stamped: number; skipped: number } {
+  const W = map.width;
+  const H = map.height;
+  let stamped = 0;
+  let skipped = 0;
+
+  // 북→남(baselineY 오름차순)으로 처리해 뒷줄 스카이라인 건물이 3층, 앞줄 상가 건물이 4층에 쌓이게 한다.
+  const orderedRows = [...rows].sort((a, b) => a.baselineY - b.baselineY || a.x - b.x);
+  const deferredProps: { kit: StructureKitDef; gx: number; gy: number }[] = [];
+
+  for (const row of orderedRows) {
+    const rowGap = Math.max(0, Math.floor(row.gap ?? 0));
+    let cursorX = Math.floor(row.x);
+    const resolved: { item: CanvasBuildingRowItem; kid: string; kit: StructureKitDef; gx: number; gy: number; bottomY: number }[] = [];
+    let minX = Infinity;
+    let maxX = -Infinity;
+    let maxBottomY = row.baselineY;
+
+    for (let idx = 0; idx < (row.items ?? []).length; idx++) {
+      const item = row.items[idx]!;
+      const kid = normKitId(tilesetId, item.kitId);
+      const kit = kits.get(kid);
+      if (!kit) {
+        errors.push(`buildingRow unknown kitId "${item.kitId}"`);
+        continue;
+      }
+      if (idx > 0) cursorX += Math.max(0, Math.floor(item.gap ?? rowGap));
+      const gx = cursorX;
+      const bottomY = Math.floor(row.baselineY + (item.dy ?? 0));
+      const gy = bottomY - kit.height;
+      cursorX += kit.width;
+      if (gx < 0 || gy < 0 || gx + kit.width > W || bottomY > H) {
+        errors.push(`buildingRow ${kid}@(${gx},${gy}) ${kit.width}x${kit.height} out of bounds ${W}x${H}`);
+        continue;
+      }
+      minX = Math.min(minX, gx);
+      maxX = Math.max(maxX, gx + kit.width);
+      maxBottomY = Math.max(maxBottomY, bottomY);
+      resolved.push({ item, kid, kit, gx, gy, bottomY });
+    }
+
+    // 선택적 보도/포장 자동 정렬: 건물 폭 + padX, 건물 바닥 아래 2줄 + 앞 depth 줄까지 틈새 잔디 없이 포장!
+    if (resolved.length && row.sidewalk?.material?.trim()) {
+      const padX = Math.max(0, Math.floor(row.sidewalk.padX ?? 1));
+      const depth = Math.max(1, Math.floor(row.sidewalk.depth ?? 3));
+      const under = row.sidewalk.underBuildings !== false ? 2 : 0;
+      const sx = Math.max(0, minX - padX);
+      const sw = Math.min(W - sx, (maxX - minX) + padX * 2);
+      const sy = Math.max(0, row.baselineY - under);
+      const sh = Math.min(H - sy, (maxBottomY - row.baselineY) + under + depth);
+      if (sw > 0 && sh > 0) {
+        paintSurface(draft, map, ts, kits, {
+          material: row.sidewalk.material.trim(),
+          rects: [{ x: sx, y: sy, w: sw, h: sh }],
+        }, warnings);
+      }
+    }
+
+    // 열 내 건물도 bottomY 오름차순으로 스탬프 (dy 들쑥날쑥이 있어도 Y-sort 정확!)
+    resolved.sort((a, b) => a.bottomY - b.bottomY || a.gx - b.gx);
+    for (const r of resolved) {
+      composer.stamp(r.kit, r.gx, r.gy, { isBuilding: true });
+      placedBuildings.push({
+        kitId: r.kid,
+        kit: r.kit,
+        x: r.gx,
+        y: r.gy,
+        label: r.item.label,
+        background: r.item.background ?? row.background,
+      });
+      for (const p of r.item.props ?? []) {
+        const pkid = normKitId(tilesetId, p.kitId);
+        const pkit = kits.get(pkid);
+        if (!pkit) {
+          warnings.push(`buildingRow unknown prop kitId "${p.kitId}" skipped`);
+          continue;
+        }
+        const px = r.gx + p.dx;
+        const py = r.gy + p.dy;
+        if (px < 0 || py < 0 || px + pkit.width > W || py + pkit.height > H) {
+          skipped++;
+          continue;
+        }
+        deferredProps.push({ kit: pkit, gx: px, gy: py });
+      }
+    }
+  }
+
+  // 모든 건물 열을 먼저 스탬프한 뒤 소품을 Y-sort 로 4층에 올려 뒷건물·앞건물과 깔끔하게 겹친다.
+  deferredProps.sort((a, b) => (a.gy + a.kit.height) - (b.gy + b.kit.height) || a.gx - b.gx);
+  for (const dp of deferredProps) {
+    if (!composer.canStamp(dp.kit, dp.gx, dp.gy, { allowOverlap: true })) {
+      skipped++;
+      continue;
+    }
+    composer.stamp(dp.kit, dp.gx, dp.gy);
+    stamped++;
+  }
+  return { stamped, skipped };
+}
+
 export function layVillageCanvasInDraft(
   draft: Project,
   layout: VillageCanvasLayout,
@@ -1599,7 +1823,7 @@ export function layVillageCanvasInDraft(
   // Depth-sorted 4-layer compositor (2층 ground decals · 3층 upperTiles · 4층 upperOverlayTiles)
   const composer = new CanvasLayerComposer(map, ts, mode === "patch");
 
-  const placedBuildings: { kitId: string; kit: StructureKitDef; x: number; y: number; label?: string }[] = [];
+  const placedBuildings: PlacedBuildingEntry[] = [];
   let stampedProps = 0;
   let skippedOverlaps = 0;
 
@@ -1666,7 +1890,8 @@ export function layVillageCanvasInDraft(
     stampedProps += 1;
   }
 
-  // 5. Buildings
+  // 5. Buildings (sorted north-to-south by bottomY so dense 3/4 skyline stacking renders back-to-front!)
+  const resolvedBuildings: { b: CanvasStamp; kid: string; kit: StructureKitDef }[] = [];
   for (const b of layout.buildings ?? []) {
     const kid = normKitId(tilesetId, b.kitId);
     const kit = kits.get(kid);
@@ -1678,8 +1903,19 @@ export function layVillageCanvasInDraft(
       errors.push(`building ${kid}@(${b.x},${b.y}) ${kit.width}x${kit.height} out of bounds ${W}x${H}`);
       continue;
     }
+    resolvedBuildings.push({ b, kid, kit });
+  }
+  resolvedBuildings.sort((a, b) => (a.b.y + a.kit.height) - (b.b.y + b.kit.height) || a.b.x - b.b.x);
+  for (const { b, kid, kit } of resolvedBuildings) {
     composer.stamp(kit, b.x, b.y, { isBuilding: true });
-    placedBuildings.push({ kitId: kid, kit, x: b.x, y: b.y, label: b.label });
+    placedBuildings.push({ kitId: kid, kit, x: b.x, y: b.y, label: b.label, background: b.background });
+  }
+
+  // 5a. Dense Urban Building Rows (shoulder-to-shoulder wall-to-wall packing + auto-aligned baselineY & sidewalk + 3/4 skyline stacking)
+  if (layout.buildingRows?.length) {
+    const res = stampBuildingRows(draft, map, ts, composer, tilesetId, kits, layout.buildingRows, placedBuildings, errors, warnings);
+    stampedProps += res.stamped;
+    skippedOverlaps += res.skipped;
   }
 
   // 5b. Transparent irregular Vignettes (focal building/landmark + tightly coupled relative props + feathered apron)
@@ -1824,38 +2060,55 @@ export function layVillageCanvasInDraft(
       const ox = Math.min(ba.x + ba.kit.width, bb.x + bb.kit.width) - Math.max(ba.x, bb.x);
       const oy = Math.min(ba.y + ba.kit.height, bb.y + bb.kit.height) - Math.max(ba.y, bb.y);
       if (ox > 0 && oy > 0) {
-        buildingOverlaps++;
-        errors.push(`buildings overlap: ${ba.kitId}@(${ba.x},${ba.y}) & ${bb.kitId}@(${bb.x},${bb.y})`);
+        // 3/4 원근 도시 스카이라인 적층 허용: 앞건물과 뒷건물의 바닥선(bottomY)이 3칸 이상 떨어져 있고
+        // 세로 겹침이 지붕·상단 처마 범위(작은 건물 높이 - 3 이하)면 정상적인 밀집 도시 원근 겹침으로 통과시킨다!
+        const bottomA = ba.y + ba.kit.height;
+        const bottomB = bb.y + bb.kit.height;
+        const baselineGap = Math.abs(bottomA - bottomB);
+        const maxSkylineOverlap = Math.max(0, Math.min(ba.kit.height, bb.kit.height) - 3);
+        const isValidSkylineStack = baselineGap >= 3 && oy <= maxSkylineOverlap;
+        if (!isValidSkylineStack) {
+          buildingOverlaps++;
+          errors.push(`buildings overlap: ${ba.kitId}@(${ba.x},${ba.y}) & ${bb.kitId}@(${bb.x},${bb.y})`);
+        }
       }
     }
     const ent = entrancePartOf(ba.kit);
     let doorPair: readonly [number, number] | undefined;
     let frontPair: readonly [number, number] | undefined;
-    if (ent) {
+    if (ent && !ba.background) {
       const stepX = ba.x + ent.dx;
       const stepY = ba.y + ent.dy;
       const frontX = ba.x + ent.dx;
       const frontY = ba.y + ba.kit.height;
-      let doorY = Math.max(0, stepY - 1);
-      for (let dy = 1; dy <= 3; dy++) {
-        const ty = stepY - dy;
-        if (ty >= 0 && !isPassable(draft, map, stepX, ty)) { doorY = ty; break; }
+      // 앞줄 건물에 의해 문 앞이 의도적으로 가려진 스카이라인 뒷동이면 도달성 경고에서 자동 제외한다.
+      const frontOccludedBySouthBuilding = placedBuildings.some((other, idx) =>
+        idx !== a && (other.y + other.kit.height) > (ba.y + ba.kit.height)
+        && frontX >= other.x && frontX < other.x + other.kit.width
+        && frontY >= other.y && frontY < other.y + other.kit.height,
+      );
+      if (!frontOccludedBySouthBuilding) {
+        let doorY = Math.max(0, stepY - 1);
+        for (let dy = 1; dy <= 3; dy++) {
+          const ty = stepY - dy;
+          if (ty >= 0 && !isPassable(draft, map, stepX, ty)) { doorY = ty; break; }
+        }
+        doorPair = [stepX, doorY];
+        frontPair = [frontX, frontY];
+        doors.push({
+          piece: ba.kitId,
+          name: ba.label?.trim() || ba.kit.name || ba.kitId,
+          door: doorPair,
+          step: [stepX, stepY],
+          front: frontPair,
+        });
+        doorsTotal++;
+        const inB = frontX >= 0 && frontY >= 0 && frontX < W && frontY < H;
+        const reach = inB && (visited[frontY * W + frontX] === 1 || (stepY < H && visited[stepY * W + stepX] === 1));
+        if (reach) doorsReachable++;
+        else unreachableDoors.push(`${ba.kitId}@(${ba.x},${ba.y}) front=(${frontX},${frontY})`);
+        if (inB && isRoadOrYardTile(ts, map.lowerTiles[frontY * W + frontX] ?? -1)) doorsOnRoad++;
       }
-      doorPair = [stepX, doorY];
-      frontPair = [frontX, frontY];
-      doors.push({
-        piece: ba.kitId,
-        name: ba.label?.trim() || ba.kit.name || ba.kitId,
-        door: doorPair,
-        step: [stepX, stepY],
-        front: frontPair,
-      });
-      doorsTotal++;
-      const inB = frontX >= 0 && frontY >= 0 && frontX < W && frontY < H;
-      const reach = inB && (visited[frontY * W + frontX] === 1 || (stepY < H && visited[stepY * W + stepX] === 1));
-      if (reach) doorsReachable++;
-      else unreachableDoors.push(`${ba.kitId}@(${ba.x},${ba.y}) front=(${frontX},${frontY})`);
-      if (inB && isRoadOrYardTile(ts, map.lowerTiles[frontY * W + frontX] ?? -1)) doorsOnRoad++;
     }
     placedBuildingRecords.push({
       kitId: ba.kitId,
