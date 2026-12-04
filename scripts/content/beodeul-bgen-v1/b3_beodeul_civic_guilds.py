@@ -1170,6 +1170,16 @@ def build_library_rotunda_parts() -> list[tuple[dict[str, Any], Image.Image]]:
                 else:
                     c = GY[18] if u < 0.86 else GY[11]
             B2.put(px, w, h, x, y, c)
+        # Architectural stone roof-saddle pendentive flashing seating the circular drum onto the 6w gable ridge!
+        y_saddle = min(63, int(round(50.0 + abs(x - cx) * 0.34)))
+        for ys in range(y_bot + 1, y_saddle + 1):
+            if ys == y_saddle:
+                cs = TC[14] if u > 0.55 else TC[20]
+            elif ys == y_bot + 1:
+                cs = GY[9] if u < 0.55 else GY[5]
+            else:
+                cs = (GY[22] if ys % 4 != 3 else GY[14]) if u < 0.52 else (GY[15] if ys % 4 != 3 else GY[9])
+            B2.put(px, w, h, x, ys, cs)
 
     # 6 Foreshortened Arched Stained-Glass Clerestory Windows curving along `+19px` `◡` ellipse!
     for wx_c, whw in [(15.5, 2.2), (27.0, 3.0), (40.5, 3.4), (54.5, 3.4), (68.0, 3.0), (79.5, 2.2)]:
@@ -1266,21 +1276,7 @@ def build_library_rotunda_parts() -> list[tuple[dict[str, Any], Image.Image]]:
             return TC[14] if ym % 8 != 0 else TC[10]
         if x == 49:
             return BL[1]
-        if x < 47:
-            u = (ym + ((47 - x) * 3) // 4) % 16
-            course = u // 4
-            ru = u % 4
-            sx = (x + (course % 2) * 2) % 4
-            if ru == 0:
-                return BL[4] if sx in (0, 3) else BL[5]
-            return BL[6] if (sx in (1, 2) and ru in (1, 2)) else BL[5]
-        u = (ym + ((x - 48) * 3) // 4) % 16
-        course = u // 4
-        ru = u % 4
-        sx = (x + (course % 2) * 2) % 4
-        if ru == 0:
-            return BL[1]
-        return BL[3] if (sx in (1, 2) and ru in (1, 2)) else BL[2]
+        return B2.slate_scale_pixel(x, y, tone=(1 if x < 47 else -1), seed=193)
 
     im_gv6 = B2.new_canvas(6, 2)  # 96x32
     px_gv6 = im_gv6.load()
@@ -1343,73 +1339,73 @@ def build_library_rotunda_parts() -> list[tuple[dict[str, Any], Image.Image]]:
     #     6-Column Corinthian Temple Colonnade + Coffered Bronze/Walnut Doors +
     #     Sunlit Marble Landing (`y=44..47`, L > 185 -> ZERO C6 shadow cut!)
     # -----------------------------------------------------------------------
-    im_lp = B2.new_canvas(6, 3)  # 96x48
+    im_lp = B2.new_canvas(6, 4)  # 96x64
     px_lp = im_lp.load()
-    for y in range(48):
+    for y in range(64):
         for x in range(96):
-            B2.put(px_lp, 96, 48, x, y, B2.ashlar_wall_pixel(x, y, shade=0, seed=211))
+            B2.put(px_lp, 96, 64, x, y, B2.ashlar_wall_pixel(x, y, shade=0, seed=211))
 
     # Classical temple architrave & dentil frieze (`y=0..6`)
-    B2.hline(px_lp, 96, 48, 0, 95, 0, GY[25])
-    B2.hline(px_lp, 96, 48, 0, 95, 1, PL[12])
+    B2.hline(px_lp, 96, 64, 0, 95, 0, GY[25])
+    B2.hline(px_lp, 96, 64, 0, 95, 1, PL[12])
     for x in range(96):
         tooth = (x % 4) in (0, 1, 2)
-        B2.put(px_lp, 96, 48, x, 2, GY[24] if tooth else GY[12])
-        B2.put(px_lp, 96, 48, x, 3, PL[7] if tooth else GY[9])
-    B2.hline(px_lp, 96, 48, 0, 95, 4, GY[18])
-    B2.hline(px_lp, 96, 48, 0, 95, 5, GY[8])
+        B2.put(px_lp, 96, 64, x, 2, GY[24] if tooth else GY[12])
+        B2.put(px_lp, 96, 64, x, 3, PL[7] if tooth else GY[9])
+    B2.hline(px_lp, 96, 64, 0, 95, 4, GY[18])
+    B2.hline(px_lp, 96, 64, 0, 95, 5, GY[8])
 
-    # Recessed Deep Loggia Shadow behind Colonnade (`x=8..87, y=6..43`)
-    for y in range(6, 44):
+    # Recessed Deep Loggia Shadow behind Colonnade (`x=8..87, y=6..59`)
+    for y in range(6, 60):
         for x in range(8, 88):
-            B2.put(px_lp, 96, 48, x, y, GY[5] if y < 10 else (GY[8] if (x + y) % 7 == 0 else GY[7]))
+            B2.put(px_lp, 96, 64, x, y, GY[5] if y < 10 else (GY[8] if (x + y) % 7 == 0 else GY[7]))
 
-    # Flanking Scholarly Stained-Glass Niches (`x=12..17`, `x=26..31`, `x=64..69`, `x=78..83`, `y=13..37`)
+    # Flanking Scholarly Stained-Glass Niches (`x=12..17`, `x=26..31`, `x=64..69`, `x=78..83`, `y=14..51`)
     for nx0 in (12, 26, 64, 78):
-        B2.rect(px_lp, 96, 48, nx0, 13, nx0 + 5, 37, GY[20])
-        B2.rect(px_lp, 96, 48, nx0 + 1, 14, nx0 + 4, 35, BL[4])
-        B2.rect(px_lp, 96, 48, nx0 + 2, 16, nx0 + 3, 19, GD[1])
-        B2.hline(px_lp, 96, 48, nx0 + 1, nx0 + 4, 24, GY[14])
+        B2.rect(px_lp, 96, 64, nx0, 14, nx0 + 5, 51, GY[20])
+        B2.rect(px_lp, 96, 64, nx0 + 1, 15, nx0 + 4, 49, BL[4])
+        B2.rect(px_lp, 96, 64, nx0 + 2, 17, nx0 + 3, 21, GD[1])
+        B2.hline(px_lp, 96, 64, nx0 + 1, nx0 + 4, 32, GY[14])
 
-    # Brass Open-Book Sign Plaque at `dx=4, dy=1` (`x=64..71, y=20..29` -> compound signSlot dx=9, dy=8)
-    B2.rect(px_lp, 96, 48, 65, 20, 74, 29, TC[14])
-    B2.rect(px_lp, 96, 48, 66, 21, 73, 28, BL[5])
-    B2.rect(px_lp, 96, 48, 67, 23, 72, 26, GD[1])
-    B2.vline(px_lp, 96, 48, 69, 23, 26, TC[12])
+    # Brass Open-Book Sign Plaque at `dx=4, dy=1` (`x=65..74, y=20..29` -> compound signSlot dx=9, dy=8)
+    B2.rect(px_lp, 96, 64, 65, 20, 74, 29, TC[14])
+    B2.rect(px_lp, 96, 64, 66, 21, 73, 28, BL[5])
+    B2.rect(px_lp, 96, 64, 67, 23, 72, 26, GD[1])
+    B2.vline(px_lp, 96, 64, 69, 23, 26, TC[12])
 
-    # Central Arched Grand Library Portal (`x=38..57, y=10..43` -> door dx=7..8, dy=9)
-    for y in range(10, 44):
+    # Central Soaring Arched Grand Library Portal (`x=37..58, y=12..59` -> 36px double doors + 11px fanlight!)
+    for y in range(12, 60):
         for x in range(37, 59):
             dx = abs(x - 47.5)
-            if y < 19:
-                r = math.hypot(dx, (19 - y) * 1.15)
+            if y < 23:
+                r = math.hypot(dx, (23 - y) * 1.05)
                 if 9.2 < r <= 11.2:
-                    B2.put(px_lp, 96, 48, x, y, GY[25] if x < 48 else GY[20])
+                    B2.put(px_lp, 96, 64, x, y, GY[25] if x < 48 else GY[20])
                 elif r <= 9.2:
-                    B2.put(px_lp, 96, 48, x, y, GD[1] if r < 3.0 else (TL[1] if (x + y) % 3 == 0 else BL[6]))
+                    B2.put(px_lp, 96, 64, x, y, GD[1] if r < 3.2 else (TL[1] if (x + y) % 3 == 0 else BL[6]))
             else:
                 if x in (37, 38, 57, 58):
-                    B2.put(px_lp, 96, 48, x, y, GY[24] if x < 48 else GY[18])
+                    B2.put(px_lp, 96, 64, x, y, GY[24] if x < 48 else GY[18])
                 elif x in (47, 48):
-                    B2.put(px_lp, 96, 48, x, y, GD[0] if x == 47 else TC[4])
+                    B2.put(px_lp, 96, 64, x, y, GD[0] if x == 47 else TC[4])
                 else:
-                    in_c = (40 <= x <= 45 or 50 <= x <= 55) and (22 <= y <= 30 or 33 <= y <= 40)
-                    B2.put(px_lp, 96, 48, x, y, (GD[1] if y in (22, 33) else TC[15]) if in_c else TC[11])
+                    in_c = (40 <= x <= 45 or 50 <= x <= 55) and (26 <= y <= 39 or 43 <= y <= 56)
+                    B2.put(px_lp, 96, 64, x, y, (GD[1] if y in (26, 43) else TC[15]) if in_c else TC[11])
 
-    # 6 Smooth 3D Cylindrical Corinthian White-Limestone Columns (`col_xs = [2, 18, 32, 58, 72, 88]`)
+    # 6 Tall 54px 3D Cylindrical Corinthian White-Limestone Columns (`col_xs = [2, 18, 32, 58, 72, 88]`)
     for col_x in (2, 18, 32, 58, 72, 88):
-        B2._draw_cylindrical_column(px_lp, 96, 48, col_x, 6, 43)
+        B2._draw_cylindrical_column(px_lp, 96, 64, col_x, 6, 59)
 
-    # Sunlit White-Marble Portico Landing (`y=44..47`, L > 185 across stair approach `x=8..87` -> C6 Stair Overbite!)
-    B2._paint_dark_ground_plinth(px_lp, 96, 48, 0, 7)
-    B2._paint_dark_ground_plinth(px_lp, 96, 48, 88, 95)
-    for y_m in range(44, 48):
+    # Sunlit White-Marble Portico Landing (`y=60..63`, L > 185 across stair approach `x=8..87` -> C6 Stair Overbite!)
+    B2._paint_dark_ground_plinth(px_lp, 96, 64, 0, 7)
+    B2._paint_dark_ground_plinth(px_lp, 96, 64, 88, 95)
+    for y_m in range(60, 64):
         for x_m in range(8, 88):
-            c_m = GY[25] if y_m == 44 else (PL[12] if y_m == 45 else (PL[10] if y_m == 46 else GY[22]))
-            B2.put(px_lp, 96, 48, x_m, y_m, c_m)
+            c_m = GY[25] if y_m == 60 else (PL[12] if y_m == 61 else (PL[10] if y_m == 62 else GY[22]))
+            B2.put(px_lp, 96, 64, x_m, y_m, c_m)
 
     out.append((
-        {"id": "cg_portal_library_colonnade_6w", "name": "버들 대도서관 6열주 코린트 대포티코", "role": "grand_portal", "w": 6, "h": 3},
+        {"id": "cg_portal_library_colonnade_6w", "name": "버들 대도서관 6열주 코린트 대포티코", "role": "grand_portal", "w": 6, "h": 4},
         im_lp,
     ))
 
@@ -1472,32 +1468,66 @@ def build_library_rotunda_parts() -> list[tuple[dict[str, Any], Image.Image]]:
     ))
 
     # -----------------------------------------------------------------------
-    # 27. cg_piloti_library_loggia_4w (4x2 = 64x32, piloti_bay, grounded=True — P6!)
+    # 27. cg_piloti_library_loggia_4w (4x3 = 64x48, arcade_bay, grounded=True)
+    #     Wide `25px x 36px` Vaulted Stone Loggia WITH Recessed Shadowed Library Back Wall,
+    #     Lit Arched Reading Windows, 3D Intrados Returns & Flagstone Promenade (0 raw grass inside!)
     # -----------------------------------------------------------------------
-    im_pl = B2.new_canvas(4, 2)  # 64x32
+    im_pl = B2.new_canvas(4, 3)  # 64x48
     px_pl = im_pl.load()
     for x in range(64):
-        B2.put(px_pl, 64, 32, x, 0, GY[25])
-        B2.put(px_pl, 64, 32, x, 1, PL[12])
-        B2.put(px_pl, 64, 32, x, 2, GY[22] if x % 4 != 3 else GY[12])
-        B2.put(px_pl, 64, 32, x, 3, GY[14])
-    for y in range(4, 18):
+        B2.put(px_pl, 64, 48, x, 0, GY[25])
+        B2.put(px_pl, 64, 48, x, 1, PL[12])
+        B2.put(px_pl, 64, 48, x, 2, GY[22] if x % 4 != 3 else GY[12])
+        B2.put(px_pl, 64, 48, x, 3, GY[14])
+    for y in range(4, 20):
         for x in range(64):
-            B2.put(px_pl, 64, 32, x, y, B2.ashlar_wall_pixel(x, y, shade=0, seed=223))
-    B2._carve_vaulted_cloister_arch(px_pl, 64, 32, acx=16.0, y_top_wall=6, y_spring=15, rx_open=11.0, ry_open=5.2)
-    B2._carve_vaulted_cloister_arch(px_pl, 64, 32, acx=47.5, y_top_wall=6, y_spring=15, rx_open=11.0, ry_open=5.2)
-    # Full sturdy 5px outer piers & 6px center pier!
-    B2._paint_cloister_pier_full(px_pl, 64, 32, x_shaft0=0, y_spring=15)
-    B2._paint_cloister_pier_full(px_pl, 64, 32, x_shaft0=29, y_spring=15)
-    B2._paint_cloister_pier_full(px_pl, 64, 32, x_shaft0=58, y_spring=15)
+            B2.put(px_pl, 64, 48, x, y, B2.ashlar_wall_pixel(x, y, shade=0, seed=223))
+    B2._carve_vaulted_cloister_arch(px_pl, 64, 48, acx=15.5, y_top_wall=6, y_spring=18, rx_open=14.0, ry_open=8.0, pier_h=29)
+    B2._carve_vaulted_cloister_arch(px_pl, 64, 48, acx=47.5, y_top_wall=6, y_spring=18, rx_open=14.0, ry_open=8.0, pier_h=29)
+
+    # Fill transparent arch interior with deeply recessed 3/4 shadowed stone reading-gallery wall + paved flagstone walk!
+    for y in range(10, 48):
+        for x in range(64):
+            if px_pl[x, y][3] != 0:
+                continue
+            if y >= 46:
+                px_pl[x, y] = GY[2] if y == 47 else GY[5]
+            elif y >= 39:
+                # Recessed 3/4 flagstone promenade floor
+                is_j = ((y - 39) % 3 == 2) or ((x + (y // 3) * 4) % 8 == 0)
+                px_pl[x, y] = GY[7] if is_j else (GY[13] if y < 43 else GY[11])
+            elif y == 38:
+                px_pl[x, y] = GY[4]
+            else:
+                # Shadowed recessed limestone rear wall (`5px` course ashlar in deep shade)
+                is_m = (y % 5 == 4) or ((x + (y // 5) * 6) % 12 == 0)
+                px_pl[x, y] = GY[4] if is_m else (GY[7] if y > 18 else GY[5])
+
+    # Warm-lit arched scholarly reading windows on the recessed rear loggia wall (`cx = 17, 49`, `y=19..34`)!
+    for wcx in (17, 49):
+        for wy in range(19, 35):
+            for wx in range(wcx - 4, wcx + 5):
+                if wy < 23 and math.hypot(wx - wcx, wy - 23) > 4.2:
+                    continue
+                if wx in (wcx - 4, wcx + 4) or wy == 34 or (wy < 23 and math.hypot(wx - wcx, wy - 23) >= 3.1):
+                    px_pl[wx, wy] = GY[15] if wx <= wcx else GY[10]
+                elif wx == wcx or wy == 27:
+                    px_pl[wx, wy] = TC[7]
+                else:
+                    px_pl[wx, wy] = GD[0] if wy < 27 else TC[20]
+
+    # Sturdy 30px classical limestone piers (`0..2` half, `29..34` full, `61..63` half -> `24px+` wide clear arches!)
+    B2._paint_cloister_half_pier_left_edge(px_pl, 64, 48, y_spring=18, pier_h=29)
+    B2._paint_cloister_pier_full(px_pl, 64, 48, x_shaft0=29, y_spring=18, pier_h=29)
+    B2._paint_cloister_half_pier_right_edge(px_pl, 64, 48, y_spring=18, pier_h=29)
 
     out.append((
         {
             "id": "cg_piloti_library_loggia_4w",
-            "name": "버들 대도서관 1층 개방 아치 필로티 회랑",
-            "role": "piloti_bay",
+            "name": "버들 대도서관 1층 궁륭 열람 회랑 아케이드",
+            "role": "arcade_bay",
             "w": 4,
-            "h": 2,
+            "h": 3,
             "grounded": True,
         },
         im_pl,
@@ -1625,7 +1655,7 @@ def build_b3_compound_specs() -> list[dict[str, Any]]:
     ]
 
     # -----------------------------------------------------------------------
-    # 12. bd-bgen-grand-library-rotunda (cruciform_portico, XL 16x11)
+    # 12. bd-bgen-grand-library-rotunda (cruciform_portico, XL 16x12)
     # -----------------------------------------------------------------------
     c12_stamps: list[dict[str, Any]] = [
         *B2.ridge_stamps(0, 2, 16, plain_xs={4, 5, 6, 7, 8, 9, 10, 11}),
@@ -1634,17 +1664,19 @@ def build_b3_compound_specs() -> list[dict[str, Any]]:
         {"part": "sl_win_lancet_stained", "x": 3, "y": 5},
         {"part": "sl_win_lancet_stained", "x": 11, "y": 5},
         {"part": "sl_win_lancet_stained", "x": 13, "y": 5},
-        # 1F Open Vaulted Reading-Gallery Piloti Loggias flanking the Central Portico!
-        {"part": "sl_wall_plinth_l", "x": 0, "y": 7},
+        # 1F Open Vaulted Reading-Gallery Piloti Loggias (4x3 -> y=7..9) flanking the Central Portico!
+        {"part": "sl_wall_ashlar_l", "x": 0, "y": 7},
+        {"part": "sl_wall_plinth_l", "x": 0, "y": 8},
         {"part": "cg_piloti_library_loggia_4w", "x": 1, "y": 7},
         {"part": "cg_piloti_library_loggia_4w", "x": 11, "y": 7},
-        {"part": "sl_wall_plinth_r", "x": 15, "y": 7},
-        # Central 6w Radial-3/4 Rotunda Dome (`x=5..10, y=0..3`) + Forward-Projecting 6w Corinthian Portico (`y=3..10`)!
+        {"part": "sl_wall_ashlar_r", "x": 15, "y": 7},
+        {"part": "sl_wall_plinth_r", "x": 15, "y": 8},
+        # Central 6w Radial-3/4 Rotunda Dome (`x=5..10, y=0..3`) + Forward-Projecting 6w Corinthian Portico (`y=3..11`)!
         {"part": "cg_gable_valley_6w", "x": 5, "y": 3},
         {"part": "cg_rotunda_library_dome_6w", "x": 5, "y": 0},
         {"part": "cg_gable_pediment_6w", "x": 5, "y": 5},
         {"part": "cg_portal_library_colonnade_6w", "x": 5, "y": 7},
-        {"part": "cg_stair_library_6w", "x": 5, "y": 10},
+        {"part": "cg_stair_library_6w", "x": 5, "y": 11},
     ]
 
     return [
@@ -1715,8 +1747,8 @@ def build_b3_compound_specs() -> list[dict[str, Any]]:
             "topology": "cruciform_portico",
             "tier": "xlarge",
             "w": 16,
-            "h": 11,
-            "door": {"dx": 7, "dy": 9, "w": 2, "h": 1},
+            "h": 12,
+            "door": {"dx": 7, "dy": 10, "w": 2, "h": 1},
             "signSlot": {"dx": 9, "dy": 8, "w": 1, "h": 1},
             "labels": {
                 "ko": "왕립 대도서관",

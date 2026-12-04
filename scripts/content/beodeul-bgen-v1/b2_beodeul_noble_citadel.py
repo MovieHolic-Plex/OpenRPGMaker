@@ -532,8 +532,8 @@ def build_sl_gable_front_4w() -> Image.Image:
         if e_front + 2 < h:
             is_dentil = (x % 3) != 0
             put(px, w, h, x, e_front + 2, GY[12] if x in (0, 63) else (GY[22] if is_dentil else PL[5]))
-        if e_front + 3 < h and 2 <= x <= 61:
-            put(px, w, h, x, e_front + 3, PL[3] if x < 32 else GY[12])
+        if e_front + 3 < h and x not in (0, 63):
+            put(px, w, h, x, e_front + 3, GY[12] if x in (1, 62) else (PL[3] if x < 32 else GY[12]))
 
         # 3. Calm limestone tympanum + horizontal entablature base (`inset=2`, `x=2..61`)
         for y in range(e_front + 4, h):
@@ -1497,60 +1497,58 @@ def build_sl_portal_rose_cathedral() -> Image.Image:
 
 
 def build_sl_portal_twin_bastion_gate() -> Image.Image:
-    """`6x4` (`96x64`, `grand_portal`) Forward-Projecting Twin Bastion Drums + `gatehouse.png` Machicolated Gate!"""
+    """`6x4` (`96x64`, `grand_portal`) Sturdy 30px Twin Bastion Drums (`y>=6` clear of 2F windows!) + Machicolated Gate!"""
     im = new_canvas(6, 4)  # 96x64
     w, h = im.size
     px = im.load()
 
-    # 1. Recessed Central Curtain Wall (`x=22..73, y=0..51`) with `gatehouse.png` deep machicolation brackets!
-    for y in range(0, 52):
-        for x in range(22, 74):
-            if y < 6:
-                bx = (x - 24) % 8
-                if bx in (6, 7):
+    # 1. Recessed Central Curtain Wall (`x=24..71, y=7..55` -> leaves `y=0..6` transparent below 2F stained glass!)
+    for y in range(7, 56):
+        for x in range(24, 72):
+            if y < 12:
+                bx = (x - 25) % 9
+                if bx in (7, 8):
                     continue
-                c = GY[25] if (y == 0 or bx == 0) else (GY[15] if bx == 5 else (GY[24] if y < 3 else GY[20]))
+                c = GY[25] if (y == 7 or bx == 0) else (GY[15] if bx == 6 else (GY[24] if y < 10 else GY[20]))
                 put(px, w, h, x, y, c)
-            elif y in (6, 7):
-                put(px, w, h, x, y, GY[25] if y == 6 else GY[20])
-            elif y in (8, 9, 10, 11):
-                # `gatehouse.png` alternating stone machicolation corbels (`2px` tooth / `2px` deep shadow pocket!)
-                corb = ((x - 24) % 4) in (0, 1)
-                if y == 8:
+            elif y in (12, 13):
+                put(px, w, h, x, y, GY[25] if y == 12 else GY[20])
+            elif y in (14, 15, 16):
+                # Spaced 5px sculpted stone machicolation consoles every 8px (zero barcode stripes!)
+                corb = ((x - 25) % 8) < 5
+                if y == 14:
                     c = GY[24] if corb else GY[7]
-                elif y == 9:
-                    c = PL[7] if corb else GY[3]
-                elif y == 10:
-                    c = GY[15] if corb else GY[1]
+                elif y == 15:
+                    c = PL[7] if corb else GY[2]
                 else:
-                    c = GY[9] if corb else GY[5]
+                    c = GY[15] if corb else GY[4]
                 put(px, w, h, x, y, c)
             else:
                 put(px, w, h, x, y, ashlar_wall_pixel(x, y, shade=0, seed=91))
-    _paint_dark_ground_plinth(px, w, 52, 22, 73)
+    _paint_dark_ground_plinth(px, w, 56, 24, 71)
 
-    # 2. Recessed Fortress Portcullis & Brass-Studded Double Gate (`x=28..67, y=13..51`)
+    # 2. Recessed Fortress Portcullis & Brass-Studded Double Gate (`x=30..65, y=17..55` -> `31px` oak doors, `38px` arch!)
     gcx = 47.5
-    for y in range(12, 52):
-        if y < 29:
-            ry = (29 - y) / 17.0
-            hw = math.sqrt(max(0.0, 1.0 - ry * ry)) * 19.0
-            hw_arch = math.sqrt(max(0.0, 1.0 - ((29 - y) / 20.0) ** 2)) * 22.0
+    for y in range(16, 56):
+        if y < 31:
+            ry = (31 - y) / 14.0
+            hw = math.sqrt(max(0.0, 1.0 - ry * ry)) * 17.5
+            hw_arch = math.sqrt(max(0.0, 1.0 - ((31 - y) / 16.5) ** 2)) * 20.5
         else:
-            hw = 19.0
-            hw_arch = 22.0
+            hw = 17.5
+            hw_arch = 20.5
 
-        for x in range(25, 71):
+        for x in range(26, 70):
             dx = abs(x - gcx)
             if hw < dx <= hw_arch:
-                ang = int(math.atan2(max(0.1, 29 - y), x - gcx) * 8.0)
+                ang = int(math.atan2(max(0.1, 31 - y), x - gcx) * 8.0)
                 c = (GY[25] if x < gcx else GY[20]) if ang % 2 == 0 else (PL[10] if x < gcx else GY[15])
                 put(px, w, h, x, y, c)
             elif dx <= hw:
-                if y < 30:
-                    is_vbar = ((x - 28) % 5) == 0
-                    is_hbar = y in (19, 24, 28)
-                    is_spike = (y in (28, 29)) and is_vbar
+                if y < 24:
+                    is_vbar = ((x - 30) % 5) == 0
+                    is_hbar = y in (19, 22)
+                    is_spike = (y in (22, 23)) and is_vbar
                     if is_spike:
                         c = GY[25]
                     elif is_vbar or is_hbar:
@@ -1558,73 +1556,61 @@ def build_sl_portal_twin_bastion_gate() -> Image.Image:
                     else:
                         c = GY[1] if (x + y) % 2 == 0 else BL[1]
                     put(px, w, h, x, y, c)
-                elif y >= 50:
-                    put(px, w, h, x, y, GY[9] if y == 50 else GY[2])
+                elif y >= 54:
+                    put(px, w, h, x, y, GY[9] if y == 54 else GY[2])
                 else:
                     if x in (47, 48):
                         c = TC[3] if x == 48 else TC[12]
-                    elif y in (34, 41, 47):
+                    elif y in (28, 38, 49):
                         c = GD[0] if ((x - 30) % 5 == 0) else GY[7]
-                    elif y in (35, 42, 48):
+                    elif y in (29, 39, 50):
                         c = GY[3]
-                    elif x in (43, 52) and y in (44, 45):
-                        c = GY[24] if y == 44 else GY[15]
+                    elif x in (43, 52) and y in (41, 42):
+                        c = GY[24] if y == 41 else GY[15]
                     else:
-                        plank = (x - 28) % 4
+                        plank = (x - 30) % 4
                         c = TC[6] if plank == 0 else ((TC[16] if x < gcx else TC[13]) if plank == 1 else (TC[13] if x < gcx else TC[10]))
                     put(px, w, h, x, y, c)
 
-    _draw_heraldic_shield(px, w, h, 47, 13)
+    _draw_heraldic_shield(px, w, h, 47, 16)
 
-    # 3. Forward-Projecting Twin Cylindrical Open-Battlement Bastions (`x=0..25` & `x=70..95`, projecting south to `y=63`!)
-    for is_left, bx0 in [(True, 0), (False, 70)]:
-        bcx = bx0 + 12.5
-        abut_x0, abut_x1 = (bx0 + 15, bx0 + 25) if is_left else (bx0, bx0 + 10)
-        for y in range(18, 48):
-            for x in range(abut_x0, abut_x1 + 1):
-                put(px, w, h, x, y, GY[6] if y >= 45 else ashlar_wall_pixel(x, y, shade=-1, seed=91))
-        out_x0, out_x1 = (bx0, bx0 + 8) if is_left else (bx0 + 17, bx0 + 25)
-        for y in range(16, 48):
-            for x in range(out_x0, out_x1 + 1):
-                if y >= 44:
-                    put(px, w, h, x, y, GY[16] if y == 44 else (GY[9] if y == 45 else (GY[6] if y == 46 else GY[2])))
-                else:
-                    put(px, w, h, x, y, ashlar_wall_pixel(x, y, shade=(1 if is_left else -1), seed=91))
-
+    # 3. Forward-Projecting Sturdy 30px Twin Cylindrical Bastions (`x=0..29` & `x=66..95`, `y=6..63`!)
+    for is_left, bx0 in [(True, 0), (False, 66)]:
+        bcx = bx0 + 14.5
         _render_3d_open_battlement_unit(
             px,
             w,
             h,
             cx=bcx,
-            cy=10.5,
+            cy=16.5,
             x_min=bx0,
-            x_max=bx0 + 25,
-            y_min=1,
+            x_max=bx0 + 29,
+            y_min=6,
             y_max=63,
-            alpha_tilt=0.70,
-            r_out=12.6,
-            r_in=8.4,
-            r_shaft=11.0,
-            z_merlon=3.4,
-            z_floor=-2.2,
+            alpha_tilt=0.68,
+            r_out=14.6,
+            r_in=9.8,
+            r_shaft=13.0,
+            z_merlon=3.6,
+            z_floor=-2.4,
             n_merlons=10,
             curved_bottom=True,
             seed=99 + bx0,
         )
 
-        for ax, ay in [(bx0 + 8, 34), (bx0 + 16, 49)]:
+        for ax, ay in [(bx0 + 10, 38), (bx0 + 19, 50)]:
             vline(px, w, h, ax, ay - 3, ay + 3, GY[0])
             vline(px, w, h, ax - 1, ay - 3, ay + 3, GY[24])
             hline(px, w, h, ax - 2, ax + 2, ay, GY[0])
             put(px, w, h, ax + 1, ay + 1, GY[11])
 
-        ban_x = bx0 + 21 if is_left else bx0 + 2
-        hline(px, w, h, ban_x - 1, ban_x + 3, 27, TC[18])
-        for by in range(28, 39):
+        ban_x = bx0 + 24 if is_left else bx0 + 3
+        hline(px, w, h, ban_x - 1, ban_x + 3, 31, TC[18])
+        for by in range(32, 43):
             for bdx in range(3):
-                if by == 38 and bdx == 1:
+                if by == 42 and bdx == 1:
                     continue
-                c = (GD[1] if by == 31 else GD[0]) if (by in (31, 32) and bdx == 1) else (BL[6] if bdx == 0 else (BL[5] if bdx == 1 else BL[1]))
+                c = (GD[1] if by == 35 else GD[0]) if (by in (35, 36) and bdx == 1) else (BL[6] if bdx == 0 else (BL[5] if bdx == 1 else BL[1]))
                 put(px, w, h, ban_x + bdx, by, c)
 
     return im
@@ -1644,50 +1630,60 @@ _CLOISTER_BASE1_8 = [GY[18], GY[16], GY[15], GY[14], GY[11], GY[9], GY[7], GY[5]
 _CLOISTER_BASE2_8 = [GY[9], GY[9], GY[8], GY[7], GY[6], GY[5], GY[4], GY[3]]
 
 
-def _paint_cloister_pier_full(px: Any, w: int, h: int, x_shaft0: int, y_spring: int) -> None:
-    """Paint central unified 6px 3D stone pier (`x_shaft0 .. x_shaft0+5`) from `y_spring` (`15`) to `y_spring+16` (`31`)."""
+def _paint_cloister_pier_full(px: Any, w: int, h: int, x_shaft0: int, y_spring: int, *, pier_h: int = 16) -> None:
+    """Paint central unified 6px 3D stone pier (`x_shaft0 .. x_shaft0+5`) from `y_spring` to `y_spring + pier_h`."""
+    put(px, w, h, x_shaft0 - 1, y_spring - 2, GY[14])
+    put(px, w, h, x_shaft0 + 6, y_spring - 2, GY[14])
     for dx in range(8):
+        put(px, w, h, x_shaft0 - 1 + dx, y_spring - 1, GY[16] if dx in (0, 7) else _CLOISTER_CAP_8[dx])
         put(px, w, h, x_shaft0 - 1 + dx, y_spring, _CLOISTER_CAP_8[dx])
-        put(px, w, h, x_shaft0 - 1 + dx, y_spring + 14, _CLOISTER_BASE1_8[dx])
-        put(px, w, h, x_shaft0 - 1 + dx, y_spring + 15, _CLOISTER_BASE2_8[dx])
-        put(px, w, h, x_shaft0 - 1 + dx, y_spring + 16, GY[2])
+        put(px, w, h, x_shaft0 - 1 + dx, y_spring + pier_h - 2, _CLOISTER_BASE1_8[dx])
+        put(px, w, h, x_shaft0 - 1 + dx, y_spring + pier_h - 1, _CLOISTER_BASE2_8[dx])
+        put(px, w, h, x_shaft0 - 1 + dx, y_spring + pier_h, GY[2])
     for dx in range(6):
         put(px, w, h, x_shaft0 + dx, y_spring + 1, _CLOISTER_NECK_6[dx])
-        put(px, w, h, x_shaft0 + dx, y_spring + 13, _CLOISTER_TORUS_6[dx])
-    for y in range(y_spring + 2, y_spring + 13):
-        prof = _CLOISTER_DRUM_6 if y == y_spring + 7 else _CLOISTER_SHAFT_6
+        put(px, w, h, x_shaft0 + dx, y_spring + pier_h - 3, _CLOISTER_TORUS_6[dx])
+    drum_ys = {y_spring + pier_h // 2} if pier_h < 24 else {y_spring + pier_h // 3, y_spring + (2 * pier_h) // 3}
+    for y in range(y_spring + 2, y_spring + pier_h - 3):
+        prof = _CLOISTER_DRUM_6 if y in drum_ys else _CLOISTER_SHAFT_6
         for dx in range(6):
             put(px, w, h, x_shaft0 + dx, y, prof[dx])
 
 
-def _paint_cloister_half_pier_left_edge(px: Any, w: int, h: int, y_spring: int) -> None:
+def _paint_cloister_half_pier_left_edge(px: Any, w: int, h: int, y_spring: int, *, pier_h: int = 16) -> None:
     """Paint `x=0..2` (`x=0..3` cap/base) as the RIGHT half (`indices 3..5`) of a unified 6px pier!"""
+    put(px, w, h, 3, y_spring - 2, GY[14])
     for dx in range(4):
+        put(px, w, h, dx, y_spring - 1, GY[16] if dx == 3 else _CLOISTER_CAP_8[4 + dx])
         put(px, w, h, dx, y_spring, _CLOISTER_CAP_8[4 + dx])
-        put(px, w, h, dx, y_spring + 14, _CLOISTER_BASE1_8[4 + dx])
-        put(px, w, h, dx, y_spring + 15, _CLOISTER_BASE2_8[4 + dx])
-        put(px, w, h, dx, y_spring + 16, GY[2])
+        put(px, w, h, dx, y_spring + pier_h - 2, _CLOISTER_BASE1_8[4 + dx])
+        put(px, w, h, dx, y_spring + pier_h - 1, _CLOISTER_BASE2_8[4 + dx])
+        put(px, w, h, dx, y_spring + pier_h, GY[2])
     for dx in range(3):
         put(px, w, h, dx, y_spring + 1, _CLOISTER_NECK_6[3 + dx])
-        put(px, w, h, dx, y_spring + 13, _CLOISTER_TORUS_6[3 + dx])
-    for y in range(y_spring + 2, y_spring + 13):
-        prof = _CLOISTER_DRUM_6 if y == y_spring + 7 else _CLOISTER_SHAFT_6
+        put(px, w, h, dx, y_spring + pier_h - 3, _CLOISTER_TORUS_6[3 + dx])
+    drum_ys = {y_spring + pier_h // 2} if pier_h < 24 else {y_spring + pier_h // 3, y_spring + (2 * pier_h) // 3}
+    for y in range(y_spring + 2, y_spring + pier_h - 3):
+        prof = _CLOISTER_DRUM_6 if y in drum_ys else _CLOISTER_SHAFT_6
         for dx in range(3):
             put(px, w, h, dx, y, prof[3 + dx])
 
 
-def _paint_cloister_half_pier_right_edge(px: Any, w: int, h: int, y_spring: int) -> None:
+def _paint_cloister_half_pier_right_edge(px: Any, w: int, h: int, y_spring: int, *, pier_h: int = 16) -> None:
     """Paint `x=w-3..w-1` (`x=w-4..w-1` cap/base) as the LEFT half (`indices 0..2`) of a unified 6px pier!"""
+    put(px, w, h, w - 4, y_spring - 2, GY[14])
     for dx in range(4):
+        put(px, w, h, w - 4 + dx, y_spring - 1, GY[16] if dx == 0 else _CLOISTER_CAP_8[dx])
         put(px, w, h, w - 4 + dx, y_spring, _CLOISTER_CAP_8[dx])
-        put(px, w, h, w - 4 + dx, y_spring + 14, _CLOISTER_BASE1_8[dx])
-        put(px, w, h, w - 4 + dx, y_spring + 15, _CLOISTER_BASE2_8[dx])
-        put(px, w, h, w - 4 + dx, y_spring + 16, GY[2])
+        put(px, w, h, w - 4 + dx, y_spring + pier_h - 2, _CLOISTER_BASE1_8[dx])
+        put(px, w, h, w - 4 + dx, y_spring + pier_h - 1, _CLOISTER_BASE2_8[dx])
+        put(px, w, h, w - 4 + dx, y_spring + pier_h, GY[2])
     for dx in range(3):
         put(px, w, h, w - 3 + dx, y_spring + 1, _CLOISTER_NECK_6[dx])
-        put(px, w, h, w - 3 + dx, y_spring + 13, _CLOISTER_TORUS_6[dx])
-    for y in range(y_spring + 2, y_spring + 13):
-        prof = _CLOISTER_DRUM_6 if y == y_spring + 7 else _CLOISTER_SHAFT_6
+        put(px, w, h, w - 3 + dx, y_spring + pier_h - 3, _CLOISTER_TORUS_6[dx])
+    drum_ys = {y_spring + pier_h // 2} if pier_h < 24 else {y_spring + pier_h // 3, y_spring + (2 * pier_h) // 3}
+    for y in range(y_spring + 2, y_spring + pier_h - 3):
+        prof = _CLOISTER_DRUM_6 if y in drum_ys else _CLOISTER_SHAFT_6
         for dx in range(3):
             put(px, w, h, w - 3 + dx, y, prof[dx])
 
@@ -1702,111 +1698,95 @@ def _carve_vaulted_cloister_arch(
     y_spring: int,
     rx_open: float = 13.0,
     ry_open: float = 5.8,
+    pier_h: int = 16,
 ) -> None:
-    """Carve smooth Romanesque arch + radial limestone voussoirs + 3/4 interior dark stone barrel-vault soffit!"""
+    """Carve smooth Romanesque arch + radial limestone voussoirs + 3D barrel-vault intrados wall & soffit!"""
     x0 = max(0, int(math.floor(acx - rx_open - 2)))
     x1 = min(w - 1, int(math.ceil(acx + rx_open + 2)))
-    for y in range(y_top_wall, y_spring + 17):
+    for y in range(y_top_wall, min(h, y_spring + pier_h + 1)):
         for x in range(x0, x1 + 1):
             if y < y_spring:
                 nx = (x - acx) / rx_open
                 ny = (y_spring - y) / ry_open
                 r_ell = math.hypot(nx, ny)
                 if 1.00 < r_ell <= 1.20:
-                    # Moulded white-limestone archivolt voussoirs
                     ang = int(math.atan2(y_spring - y, x - acx) * 7.0)
                     if ang % 2 == 0:
                         px[x, y] = GY[25] if x < acx else GY[22]
                     else:
                         px[x, y] = PL[10] if x < acx else GY[16]
                 elif r_ell <= 1.00:
-                    # 3/4 Recessed Stone Barrel-Vault Soffit (`보울트 궁륭 두께면`)!
-                    r_back = math.hypot((x - (acx + 0.8)) / (rx_open - 0.8), (y_spring - (y - 2.4)) / (ry_open - 0.3))
-                    if r_back > 1.00:
+                    r_back = math.hypot((x - (acx + 2.2)) / rx_open, (y_spring - (y - 3.0)) / max(1.0, ry_open))
+                    if r_back >= 1.00:
                         ang_v = int(math.atan2(max(0.1, y_spring - y), x - acx) * 6.0)
                         if r_ell > 0.88:
                             px[x, y] = GY[11] if x < acx else GY[8]
                         elif ang_v % 3 == 0:
                             px[x, y] = GY[5]
                         else:
-                            px[x, y] = GY[7] if x < acx else GY[4]
+                            px[x, y] = GY[8] if x < acx else GY[4]
                     else:
                         px[x, y] = CLEAR
             else:
-                if abs(x - acx) <= rx_open - 0.4:
-                    px[x, y] = CLEAR
+                if abs(x - acx) <= rx_open - 0.35:
+                    # Preserve a 2px 3D receding stone jamb return on the left side (`Actor1 >= 24px` clear width!)
+                    x_left_open = math.ceil(acx - (rx_open - 0.35))
+                    if x in (x_left_open, x_left_open + 1) and y < y_spring + pier_h - 1:
+                        px[x, y] = GY[10] if ((y - y_spring) % 5 != 4 and x == x_left_open) else GY[6]
+                    elif x in (x_left_open, x_left_open + 1) and y >= y_spring + pier_h - 1:
+                        px[x, y] = GY[3]
+                    else:
+                        px[x, y] = CLEAR
 
 
 def build_sl_piloti_cloister_walk() -> Image.Image:
-    """`4x2` (`64x32`, `piloti_bay`) Golden-Ratio Vaulted Stone Cloister Colonnade (`1층 아치 열주 회랑` v3).
-
-    v3 Remaster:
-      - `y=0..5`: Lower indigo-slate lean-to eave (continuing exact 4px shingle phase from `sl_band_cloister_eave`!).
-      - `y=6..8`: Crisp classical white-limestone entablature & dentils (`ZERO` double-cornice layer-cake!).
-      - `y=9..14`: Smooth Romanesque arches (`acx = 15.5, 47.5`) with **3/4 interior dark stone barrel-vault soffit**!
-      - `y=15..31` (`17px` tall sturdy piers!): `x=0..2` right-half + `x=61..63` left-half fuse with adjacent modules
-        into a **single unbroken `6px` 3D column** matching central pier `x=29..34`!
-      - Bottom row `y=31` has `48px >= 24px` transparent openings!
-    """
-    im = new_canvas(4, 2)  # 64x32
+    """`4x3` (`64x48`, `piloti_bay`) Tall Actor1-Clearance Vaulted Stone Cloister Colonnade (`>=25x36px` clear + 3D intrados!)."""
+    im = new_canvas(4, 3)  # 64x48
     w, h = im.size
     px = im.load()
 
-    # 1. `y=0..5`: Indigo-slate lean-to roof eave + smooth slate drip lip & shadow
     for y in range(0, 4):
         for x in range(w):
-            put(px, w, h, x, y, slate_scale_pixel(x, y + 8, tone=0, seed=61))
+            put(px, w, h, x, y, GY[22] if x in (0, 1, 62, 63) else slate_scale_pixel(x, y + 8, tone=0, seed=61))
     for x in range(w):
-        put(px, w, h, x, 4, BL[6] if x % 4 != 3 else BL[5])
-        put(px, w, h, x, 5, BL[2] if x % 6 == 0 else BL[1])
+        put(px, w, h, x, 4, GY[24] if x in (0, 1, 62, 63) else (BL[6] if x % 4 != 3 else BL[5]))
+        put(px, w, h, x, 5, GY[15] if x in (0, 1, 62, 63) else (BL[2] if x % 6 == 0 else BL[1]))
 
-    # 2. `y=6..8`: Single classical white-limestone entablature
     for x in range(w):
         put(px, w, h, x, 6, GY[25] if x % 8 != 5 else GY[24])
         put(px, w, h, x, 7, PL[10] if (x % 4) in (0, 1, 2) else GY[14])
         put(px, w, h, x, 8, GY[12])
 
-    # 3. `y=9..14`: Calm ashlar spandrel backing + twin vaulted arches (`acx = 15.5, 47.5`, springline `y=15`)
-    for y in range(9, 16):
+    for y in range(9, 18):
         for x in range(w):
             put(px, w, h, x, y, ashlar_wall_pixel(x, y, shade=0, seed=107))
 
-    _carve_vaulted_cloister_arch(px, w, h, acx=15.5, y_top_wall=9, y_spring=15)
-    _carve_vaulted_cloister_arch(px, w, h, acx=47.5, y_top_wall=9, y_spring=15)
+    _carve_vaulted_cloister_arch(px, w, h, acx=16.0, y_top_wall=8, y_spring=17, rx_open=13.4, ry_open=8.0, pier_h=30)
+    _carve_vaulted_cloister_arch(px, w, h, acx=48.0, y_top_wall=8, y_spring=17, rx_open=13.4, ry_open=8.0, pier_h=30)
 
-    # Carved blue-gold spandrel rosette above central pier (`cx=31.5, cy=11.5`)
-    for y in range(10, 14):
-        for x in range(30, 34):
-            d = math.hypot(x - 31.5, y - 11.5)
-            if d <= 0.9:
+    for y in range(10, 16):
+        for x in range(29, 35):
+            d = math.hypot(x - 31.5, y - 12.5)
+            if d <= 1.1:
                 put(px, w, h, x, y, GD[1])
-            elif d <= 1.9:
+            elif d <= 2.3:
                 put(px, w, h, x, y, BL[6] if x <= 31 else BL[4])
 
-    # 4. `y=15..31`: Sturdy 17px stone piers (`0..2` right-half, `29..34` full 6px, `61..63` left-half)
-    _paint_cloister_half_pier_left_edge(px, w, h, y_spring=15)
-    _paint_cloister_pier_full(px, w, h, x_shaft0=29, y_spring=15)
-    _paint_cloister_half_pier_right_edge(px, w, h, y_spring=15)
+    _paint_cloister_half_pier_left_edge(px, w, h, y_spring=17, pier_h=30)
+    _paint_cloister_pier_full(px, w, h, x_shaft0=29, y_spring=17, pier_h=30)
+    _paint_cloister_half_pier_right_edge(px, w, h, y_spring=17, pier_h=30)
     return im
 
 
 def build_sl_arch_cloister_gate() -> Image.Image:
-    """`2x3` (`32x48`, `arcade_bay`) Vaulted Indigo-Slate Pediment & Open Academy Cloister Gatehouse (`x=8..9`).
-
-    v3 Remaster (0px step compatibility with `sl_band_cloister_eave` + `sl_piloti_cloister_walk`):
-      - `y=22..24` (`= y_walk 6..8`) matches the cloister limestone entablature to the exact 1px!
-      - `y=31..47` (`= y_walk 15..31`) uses the exact same half-piers (`x=0..2` & `x=29..31`) so the gate piers fuse
-        into seamless `6px` 3D columns with both flanking `sl_piloti_cloister_walk` wings!
-      - `y=25..30` (`= y_walk 9..14`) features the matching 3/4 barrel-vault soffit + gilded wrought-iron fanlight!
-    """
-    im = new_canvas(2, 3)  # 32x48
+    """`2x4` (`32x64`, `arcade_bay`) Wide `24px+` Vaulted Academy Cloister Gatehouse (`0` inner poles/slits + 3D intrados!)."""
+    im = new_canvas(2, 4)  # 32x64
     w, h = im.size
     px = im.load()
 
-    # 1. Cross-gable indigo-slate roof (`╱╲`) + classical limestone pediment landing at `y=21` (`x=0, 31`)
     for x in range(w):
         d = abs(x + 0.5 - 16.0) / 16.0
-        e = 4 + int(round(d * 16))  # apex y=4 -> eaves y=20 right above horizontal entablature y=22..24!
+        e = 4 + int(round(d * 16))
         r_top = max(1, e - 5)
         for y in range(r_top, e):
             if x in (15, 16) and y <= r_top + 1:
@@ -1814,7 +1794,6 @@ def build_sl_arch_cloister_gate() -> Image.Image:
             else:
                 c = slate_scale_pixel(x, y, tone=(1 if x < 16 else -1), seed=67)
             put(px, w, h, x, y, c)
-        # Raking white-limestone pediment cornice (`e .. e+2`) + tympanum fill down to `y=21`
         for y in range(e, 22):
             if y == e:
                 c = GY[25] if x < 16 else GY[24]
@@ -1826,7 +1805,6 @@ def build_sl_arch_cloister_gate() -> Image.Image:
                 c = ashlar_wall_pixel(x, y, shade=(1 if x < 16 else 0), seed=67)
             put(px, w, h, x, y, c)
 
-    # Bronze-gold acroterion finial (`y=0..3`)
     put(px, w, h, 15, 0, GD[1])
     put(px, w, h, 16, 0, TC[21])
     for x in range(14, 18):
@@ -1834,39 +1812,28 @@ def build_sl_arch_cloister_gate() -> Image.Image:
     put(px, w, h, 15, 2, TC[21])
     put(px, w, h, 16, 2, TC[14])
 
-    # 2. Horizontal entablature (`y=22..24` == `y_walk 6..8` — 0px step!) + spandrel backing (`y=25..30`)
     for x in range(w):
         put(px, w, h, x, 22, GY[25] if x % 8 != 5 else GY[24])
         put(px, w, h, x, 23, PL[10] if (x % 4) in (0, 1, 2) else GY[14])
         put(px, w, h, x, 24, GY[12])
-    for y in range(25, 32):
+    for y in range(25, 34):
         for x in range(w):
             put(px, w, h, x, y, ashlar_wall_pixel(x, y, shade=0, seed=67))
 
-    # Royal Academy Blue-Gold Heraldic Shield crowning the pediment tympanum (`cx=15, cy=16`)
     _draw_heraldic_shield(px, w, h, 15, 16)
 
-    # 3. Vaulted gate archway (`acx=15.5`, springline `y=31 == y_walk 15`) + matching half-piers (`x=0..2`, `x=29..31`)
-    _carve_vaulted_cloister_arch(px, w, h, acx=15.5, y_top_wall=25, y_spring=31)
-    _paint_cloister_half_pier_left_edge(px, w, h, y_spring=31)
-    _paint_cloister_half_pier_right_edge(px, w, h, y_spring=31)
+    # Full `24px`-wide at base (`x=4..27`) / `25px` along shaft (`x=4..28`) x `33px+` clear gate archway (`Actor1 24x32` walks straight in!)
+    _carve_vaulted_cloister_arch(px, w, h, acx=15.5, y_top_wall=24, y_spring=33, rx_open=14.0, ry_open=8.0, pier_h=30)
+    _paint_cloister_half_pier_left_edge(px, w, h, y_spring=33, pier_h=30)
+    _paint_cloister_half_pier_right_edge(px, w, h, y_spring=33, pier_h=30)
 
-    # Delicate gilded wrought-iron arch transom scroll (`y=28..30`) & folded open side gates (`x=4..6`, `x=25..27`)
-    for y in range(27, 31):
-        for x in range(5, 27):
+    # High gilded wrought-iron transom scroll tucked above `y=29` (`35px` full clear height below!)
+    for y in range(26, 29):
+        for x in range(4, 28):
             if px[x, y][3] == 0:
-                dist = math.hypot(x - 15.5, (31 - y) * 1.6)
-                if abs(dist - 6.8) < 0.75 or (y == 30 and x % 3 == 0):
-                    px[x, y] = GD[0] if (y <= 29 and x in (14, 15, 16, 17)) else GY[7]
-    for y in range(32, 48):
-        for gx0, gx1 in [(4, 6), (25, 27)]:
-            for x in range(gx0, gx1 + 1):
-                if y == 47:
-                    px[x, y] = GY[2]
-                elif y == 46:
-                    px[x, y] = GY[5]
-                elif x in (gx0, gx1) or y in (33, 39, 45):
-                    px[x, y] = GD[1] if (y == 32 and x in (4, 27)) else (GD[0] if y == 33 else GY[7])
+                dist = math.hypot(x - 15.5, (33 - y) * 1.4)
+                if abs(dist - 9.0) < 0.85 or (y == 28 and x % 4 == 0):
+                    px[x, y] = GD[0] if (y <= 27 and x in (14, 15, 16, 17)) else GY[7]
     return im
 
 
@@ -2162,14 +2129,15 @@ def _render_3d_open_battlement_unit(
                                 hit_col = GY[24] if u_lr < 0.26 else (PL[10] if u_lr < 0.60 else (GY[18] if u_lr < 0.84 else GY[11]))
                         break
                     elif r < r_in and abs(z - z_floor) <= 0.42:
-                        # Deeply recessed flat horizontal-course stone brick deck (`가로 줄눈 벽돌 옥상 바닥`)!
-                        by_f = (Y + r_in + 4.0) / brick_h
-                        by_i = int(math.floor(by_f))
-                        by_rem = by_f - by_i
-                        bx_f = (dx + r_in + 8.0 + (brick_w * 0.5 if (by_i % 2) else 0.0)) / brick_w
-                        bx_i = int(math.floor(bx_f))
-                        bx_rem = bx_f - bx_i
-                        is_mortar = (by_rem < 0.22) or (bx_rem < 0.14)
+                        # Concentric radial stone cobble rings (`◡`) matching the circular parapet drum!
+                        ring_f = r / 4.2
+                        by_i = int(math.floor(ring_f))
+                        by_rem = ring_f - by_i
+                        sec_n = max(4.0, round(by_i * 5.0))
+                        ang_c = ((math.atan2(Y, dx) + math.pi) / (2.0 * math.pi)) * sec_n + (0.5 if by_i % 2 else 0.0)
+                        bx_i = int(math.floor(ang_c))
+                        bx_rem = ang_c - bx_i
+                        is_mortar = (by_rem < 0.20) or (r > 3.0 and bx_rem < 0.14)
 
                         # True 3D directional cast rim shadow from upper-left (`NW`, light `(-0.62, -0.58, +0.53)`)!
                         in_rim_shadow = False
@@ -2896,27 +2864,27 @@ def build_compounds_specs() -> list[dict[str, Any]]:
     # 3. bd-bgen-harbour-bastion-citadel (16x12, xlarge, asymmetric_tower_l)
     # -----------------------------------------------------------------------
     c3_stamps: list[dict[str, Any]] = []
-    # Main Keep Roof (`x=0..13, y=2..4`) + Keep Walls (`x=4..12, y=5..9`, ZERO floating 2F column!)
+    # Main Keep Roof (`x=0..13, y=2..4`) + Keep Walls (`x=3..12, y=5..10`, backing `x=3` so right-quoined left wing has 0px slit!)
     c3_stamps.extend(ridge_stamps(0, 2, 14, plain_xs={2, 3, 11, 12}))
-    c3_stamps.extend(wall_stamps(4, 5, 9, pilaster_xs={7}, left_outer=False, right_outer=False))
-    c3_stamps.extend(wall_stamps(4, 7, 9, pilaster_xs=set(), left_outer=False, right_outer=False))
-    c3_stamps.extend(plinth_stamps(4, 8, 9, left_outer=False, right_outer=False))
+    c3_stamps.extend(wall_stamps(3, 5, 10, pilaster_xs={7}, left_outer=False, right_outer=False))
+    c3_stamps.extend(wall_stamps(3, 7, 10, pilaster_xs=set(), left_outer=False, right_outer=False))
+    c3_stamps.extend(plinth_stamps(3, 9, 10, left_outer=False, right_outer=False))
     c3_stamps.append({"part": "sl_win_lancet_stained", "x": 5, "y": 5})
     c3_stamps.append({"part": "sl_win_lancet_stained", "x": 9, "y": 5})
     c3_stamps.append({"part": "sl_portal_twin_bastion_gate", "x": 5, "y": 7})
 
-    # Left Forward-Stepped Gable Barracks Wing (`x=0..3`, stepping forward to `y=11`, `right_outer=False` flush with keep!)
-    c3_stamps.extend(gable_wing_stamps(0, 3, slope_rows=0))  # valley y=3..4, gable_front y=5..6
-    c3_stamps.extend(wall_stamps(0, 7, 4, pilaster_xs=set(), left_outer=True, right_outer=False))
+    # Left Forward-Stepped Gable Barracks Wing (`x=0..3`, `right_outer=True` for crisp protruding right corner quoins!)
+    c3_stamps.extend(gable_wing_stamps(0, 3, slope_rows=0))
+    c3_stamps.extend(wall_stamps(0, 7, 4, pilaster_xs=set(), left_outer=True, right_outer=True))
     c3_stamps.append({"part": "sl_win_noble_shutter", "x": 1, "y": 7})
-    c3_stamps.extend(band_stamps(0, 9, 4, left_outer=True, right_outer=False))
-    c3_stamps.extend(plinth_stamps(0, 10, 4, left_outer=True, right_outer=False))
+    c3_stamps.extend(band_stamps(0, 9, 4, left_outer=True, right_outer=True))
+    c3_stamps.extend(plinth_stamps(0, 10, 4, left_outer=True, right_outer=True))
     c3_stamps.append({"part": "sl_win_noble_shutter", "x": 1, "y": 10})
 
-    # Right Forward-Protruding 5-Storey Cylindrical Coastal Battlement Watchtower (`x=12..15, y=0..11` -> +2 tiles ahead of keep!)
+    # Right Forward-Protruding 5-Storey Cylindrical Coastal Battlement Watchtower (`x=12..15, y=0..11`, curved lancets!)
     c3_stamps.append({"part": "sl_base_cylinder_4w", "x": 12, "y": 10})
-    c3_stamps.append({"part": "sl_wall_cylinder_shutter_4w", "x": 12, "y": 8})
-    c3_stamps.append({"part": "sl_wall_cylinder_shutter_4w", "x": 12, "y": 6})
+    c3_stamps.append({"part": "sl_wall_cylinder_lancet_4w", "x": 12, "y": 8})
+    c3_stamps.append({"part": "sl_wall_cylinder_lancet_4w", "x": 12, "y": 6})
     c3_stamps.append({"part": "sl_wall_cylinder_lancet_4w", "x": 12, "y": 4})
     c3_stamps.append({"part": "sl_tower_open_battlement", "x": 12, "y": 0})
 
@@ -2936,26 +2904,26 @@ def build_compounds_specs() -> list[dict[str, Any]]:
     c4_stamps.append({"part": "sl_portal_stair_4w", "x": 7, "y": 8})
 
     # West (`x=0..3`, `right_outer=False`) & East (`x=14..17`, `left_outer=False`) Lecture Wings + Full-Height Buttresses!
-    # (`manor.png` wing grammar: full un-chopped 2F & 1F shutter+flowerbox windows!)
+    # (`slope_rows=5` -> valley y=2..3, slopes y=4..8, gable_front y=9..10, 2F+1F walls y=11..14 flush with 3-tile cloister!)
     for wx, is_west in [(0, True), (14, False)]:
-        c4_stamps.extend(gable_wing_stamps(wx, 2, slope_rows=4))  # valley y=2..3, slopes y=4..7, gable_front y=8..9
-        c4_stamps.extend(wall_stamps(wx, 10, 4, pilaster_xs=set(), left_outer=is_west, right_outer=not is_west))
-        c4_stamps.extend(plinth_stamps(wx, 12, 4, left_outer=is_west, right_outer=not is_west))
-        c4_stamps.append({"part": "sl_win_noble_shutter", "x": wx + 1, "y": 10})
-        c4_stamps.append({"part": "sl_win_noble_shutter", "x": wx + 1, "y": 12})
-    for bx_col in (3, 14):
-        c4_stamps.append({"part": "sl_pilaster_buttress_4h", "x": bx_col, "y": 10})
-
-    # South Cloister Screen (`x=4..13, y=11..13`) — continuous `sl_band_cloister_eave` across ALL `x=4..13` (no V-hole!)
+        c4_stamps.extend(gable_wing_stamps(wx, 2, slope_rows=5))
+        c4_stamps.extend(wall_stamps(wx, 11, 4, pilaster_xs=set(), left_outer=is_west, right_outer=not is_west))
+        c4_stamps.extend(plinth_stamps(wx, 13, 4, left_outer=is_west, right_outer=not is_west))
+        c4_stamps.append({"part": "sl_win_noble_shutter", "x": wx + 1, "y": 11})
+        c4_stamps.append({"part": "sl_win_noble_shutter", "x": wx + 1, "y": 13})
+    # South Cloister Screen (`x=4..13, y=11..14`) — tall 36px vaulted arches (`sl_piloti_cloister_walk` 4x3 + `sl_arch_cloister_gate` 2x4)!
     for cx_i in range(4, 14):
         c4_stamps.append({"part": "sl_band_cloister_eave", "x": cx_i, "y": 11})
     c4_stamps.append({"part": "sl_piloti_cloister_walk", "x": 4, "y": 12})
     c4_stamps.append({"part": "sl_piloti_cloister_walk", "x": 10, "y": 12})
     c4_stamps.append({"part": "sl_arch_cloister_gate", "x": 8, "y": 11})
+    for bx_col in (3, 14):
+        c4_stamps.append({"part": "sl_pilaster_buttress_4h", "x": bx_col, "y": 11})
 
     quad_passable = (
         [[qx, qy] for qy in range(8, 11) for qx in range(4, 14) if not (qy == 8 and qx in (7, 10))]
-        + [[8, 12], [9, 12]]
+        + [[8, 11], [9, 11]]
+        + [[8, 12], [9, 12], [8, 13], [9, 13]]
     )
 
     return [
@@ -3001,11 +2969,11 @@ def build_compounds_specs() -> list[dict[str, Any]]:
             "topology": "cloister_quad",
             "tier": "xlarge",
             "w": 18,
-            "h": 14,
-            "door": {"dx": 8, "dy": 13, "w": 2, "h": 1},
+            "h": 15,
+            "door": {"dx": 8, "dy": 14, "w": 2, "h": 1},
             "passableCells": quad_passable,
             "tags": ["beodeul-city", "academy", "cloister", "courtyard", "quadrangle"],
-            "description": "삼중 아치 중앙 도서관 포털이 열린 북측 3층 본관과 동·서 2층 강의동, 남측 1층 개방 아치 열주 회랑이 10×3 잔디·판석 중정 안뜰을 ㅁ자로 감싸는 왕립 학술원",
+            "description": "삼중 아치 중앙 도서관 포털이 열린 북측 3층 본관과 동·서 2층 강의동, 남측 고층 아치 열주 회랑이 10×3 잔디·판석 중정 안뜰을 ㅁ자로 감싸는 왕립 학술원",
             "stamps": c4_stamps,
         },
     ]
@@ -3062,7 +3030,7 @@ def render_inworld_scene(
                     tile_im = flag_tile
                 elif 1 <= gx <= sw - 2:
                     tile_im = plaza_tiles[(gx + gy * 2) % 4]
-            elif cid == "bd-bgen-royal-academy-cloister" and (4 <= lx <= 13) and (8 <= ly <= 13):
+            elif cid == "bd-bgen-royal-academy-cloister" and (4 <= lx <= 13) and (8 <= ly <= 14):
                 # Inside the open quadrangle (`안뜰`) — stone landing pad at stair foot (`ly=8, lx=7..10`) + central walkway, grass lawns flanking!
                 if lx in (8, 9) or ly >= 12:
                     tile_im = flag_tile
@@ -3073,9 +3041,7 @@ def render_inworld_scene(
             elif cid == "bd-bgen-twin-spire-cathedral" and ((ly == 11 and 3 <= lx <= 12) or (ly >= 12 and 2 <= lx <= 13)):
                 tile_im = flag_tile if lx in (7, 8) else plaza_tiles[(gx + gy) % 4]
             elif cid == "bd-bgen-harbour-bastion-citadel":
-                # Pave recessed gatehouse forecourt (`4 <= lx <= 11, ly >= 9`) and under round watchtower (`12 <= lx <= 14, ly >= 11`),
-                # NEVER extending a square plaza tile to `lx == 15` (`ty=10..11`) outside the round cylinder!
-                if (4 <= lx <= 11 and ly >= 9) or (12 <= lx <= 14 and ly >= 11):
+                if (4 <= lx <= 12 and ly >= 9) or (12 <= lx <= 14 and ly >= 11):
                     tile_im = flag_tile if lx in (7, 8) else plaza_tiles[(gx + gy) % 4]
             elif cid == "bd-bgen-royal-terrace-palace" and ly >= 11:
                 if 0 <= lx <= 17:
@@ -3135,8 +3101,8 @@ def main() -> int:
         ("sl_portal_royal_triple_arch", "버들항 왕실 청석 포치·원통 열주 대문", "grand_portal", 6, 3, build_sl_portal_royal_triple_arch()),
         ("sl_portal_rose_cathedral", "버들항 대성당 장미창·3단 고딕 부벽 대문", "grand_portal", 4, 4, build_sl_portal_rose_cathedral()),
         ("sl_portal_twin_bastion_gate", "버들항 쌍원통 보루·쇠창살 성문루", "grand_portal", 6, 4, build_sl_portal_twin_bastion_gate()),
-        ("sl_piloti_cloister_walk", "버들항 1층 개방 로마네스크 궁륭 열주 회랑", "piloti_bay", 4, 2, build_sl_piloti_cloister_walk()),
-        ("sl_arch_cloister_gate", "버들항 학술원 중정 회랑 아치문", "arcade_bay", 2, 3, build_sl_arch_cloister_gate()),
+        ("sl_piloti_cloister_walk", "버들항 1층 개방 로마네스크 궁륭 열주 회랑", "piloti_bay", 4, 3, build_sl_piloti_cloister_walk()),
+        ("sl_arch_cloister_gate", "버들항 학술원 중정 회랑 아치문", "arcade_bay", 2, 4, build_sl_arch_cloister_gate()),
         ("sl_portal_stair_4w", "버들항 중정 포털 백회석 4단 대계단 4w", "terrace_stair", 4, 1, build_sl_portal_stair_4w()),
         ("sl_terrace_imperial_stair", "버들항 난간 석축 테라스·황실 광폭 대계단", "terrace_stair", 6, 2, build_sl_terrace_imperial_stair()),
         ("sl_terrace_balustrade_2w", "버들항 난간 석축 테라스 옹벽 2w", "wall_fence", 2, 2, build_sl_terrace_balustrade_2w()),
