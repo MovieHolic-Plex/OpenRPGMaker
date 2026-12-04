@@ -46,7 +46,7 @@ export function changedSince(before: ProjectIndex, after: ProjectIndex): TodoCha
 
 const EVENT_KINDS = new Set(["person", "talk", "ending", "objective", "present_evidence", "battle", "party_join"]);
 /** 맵을 짓고 꾸미는 동사 — 이벤트 항목에는 이 동사가 만든 이벤트(문·계단·자동 마감)를 묶지 않는다. */
-const MAP_VERB = /^(make_place|edit_place|dress_room|stamp_object|fill_region|move_object|place_object|create_transfer_pair|link_|draw_|paint|tile_|erase_)/u;
+const MAP_VERB = /^(make_place|edit_place|dress_room|stamp_object|fill_region|move_object|place_object|create_transfer_pair|lay_village_canvas|lay_village_layout|lay_dungeon_layout|link_|draw_|paint|tile_|erase_)/u;
 const kindsOf = (e: GameEvent) => (e.pages ?? []).flatMap((p) => (p.commands ?? []).map((c) => String((c as { kind?: string }).kind)));
 const transferOnly = (e: GameEvent) => { const k = kindsOf(e); return k.length > 0 && k.every((x) => x === "transfer"); };
 

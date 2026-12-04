@@ -568,7 +568,8 @@ def bake(out_root, dry=False, budget=BUDGET, inject=False, quiet=False):
     CURB = {15: 6, 14: 9, 13: 10, 11: 8, 7: 11, 12: 14, 6: 15, 9: 12, 3: 13}
     vm = {str(mask): sid(CURB.get(mask, 6)) for mask in range(16)}
     member = sorted({sid(i) for i in [6] + list(range(8, 16))}); connect = sorted({sid(i) for i in range(6, 16)})
-    autotiles = [dict(id='mc-sidewalk-curb', name='보도·연석(4방향 자동)', neighborhood=4, memberTileIds=member, connectTileIds=connect, variantMap=vm, layer='lower', edgeConnects=True)]
+    road_border = sorted({sid(i) for i in range(6)} | {c['id'] for c in sh.cells.values() if c.get('group') == 'roadkit'} - set(connect))
+    autotiles = [dict(id='mc-sidewalk-curb', name='보도·연석(4방향 자동)', neighborhood=4, memberTileIds=member, connectTileIds=connect, borderTileIds=road_border, variantMap=vm, layer='lower', edgeConnects=True)]
     # 4) 시트 번호 마무리: 핀에서 쓰이지 않은 번호(legacy)는 이전 시트 그림을 그대로 보존
     count = sh.next_id
     prev_tpr = pins.get('tilesPerRow')
@@ -812,6 +813,9 @@ def main():
         # 이야기 기물(보관함·잔해·쪽지·기계 장치·장부, tiledata/modern-city/objects) — 이름 핀(story:*)으로 번호를 고정해 다시 붙인다. 3/4 관문 미통과 — 오너 면제 그림.
         import bake_story
         bake_story.apply()
+        # 지면 47-블롭 오토타일(잔디 위 흙길 · 읍내 판석, scripts/content/modern-city-street/bake_ground_autotiles.py) — 이름 핀(ground-at:*)으로 번호 고정.
+        import bake_ground_autotiles
+        bake_ground_autotiles.apply()
     rep = out['report']
     if a.selftest:
         rep['selftest'] = selftest(a.out_root)

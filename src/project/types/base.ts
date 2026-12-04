@@ -684,6 +684,9 @@ export interface AutotileGroup {
   memberTileIds: number[];
   // 연결된 이웃으로 간주할 타일 목록. 생략 시 memberTileIds 사용(예: 모래는 물까지 포함).
   connectTileIds?: number[];
+  // 지정 시 이 목록에 든 타일을 만나는 방향만 끊긴(가장자리) 것으로 판정한다.
+  // 예: 보도·연석(mc-sidewalk-curb)은 차도·아스팔트(1~6, 77~92)를 만나는 방향에만 연석을 세우고, 잔디·광장 등 일반 땅과는 평평한 보도로 유지한다.
+  borderTileIds?: number[];
   // 이 타일을 편집(칠/채우기/지우기)했을 때 그룹 재계산을 유발하는 타일 목록.
   // 생략 시 connectTileIds ?? memberTileIds 사용.
   triggerTileIds?: number[];

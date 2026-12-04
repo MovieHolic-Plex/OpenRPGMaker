@@ -1,0 +1,16 @@
+{
+  "id": "sky_island",
+  "count_before": 3405,
+  "count_after": 3405,
+  "added_cells": 0,
+  "sheet": [
+    768,
+    1136
+  ],
+  "autotiles": [
+    "si-at-plaza-on-grass",
+    "si-at-stepstone-on-grass",
+    "si-at-water-on-grass"
+  ],
+  "total_autotiles": 3
+}
