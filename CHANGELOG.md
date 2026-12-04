@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.525.0 — 2026-12-04
+
+### 주요 변경
+
+- **map** — universal 4-layer outdoor canvas, dense buildingRows, and 47-blob ground autotiles across all outdoor tilesets (#5757) (`4c0d707`)
+
+### 기능
+
+- **map** — universal 4-layer outdoor canvas, dense buildingRows, and 47-blob ground autotiles across all outdoor tilesets (#5757) (`4c0d707`)
+
 ## 0.524.2 — 2026-12-04
 
 <details>
