@@ -16,7 +16,7 @@ import { attachShopDecisionInput } from "@/player/shopDecisionInput";
 import { previewShopEquipment } from "@/player/shopEquipmentPreview";
 import { renderShopComparison, shopComparisonSummary, shopRecoverySummary } from "@/player/shopComparisonDom";
 import { emitRuntimeJuice } from "@/player/runtimeJuice";
-import { getSessionPluginHost } from "@/player/plugins";
+import { getSessionPluginHost } from "@/player/plugins/pluginHost";
 import {
   adjustShopQuantity,
   createShopOverlay,

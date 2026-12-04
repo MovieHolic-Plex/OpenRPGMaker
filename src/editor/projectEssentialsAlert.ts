@@ -1,3 +1,4 @@
+import { isUntouchedDefaultOpening } from "@/project/defaults/defaultOpeningSequence";
 import type { Command, Project } from "@/project/types";
 import { STORAGE_PREFIX } from "@/util/appStorage";
 
@@ -76,6 +77,7 @@ function projectHasEnding(project: Project): boolean {
 
 function projectHasOpening(project: Project): boolean {
   const op = project.system?.opening;
+  if (op && isUntouchedDefaultOpening(op, project.meta?.title?.trim() || "새 프로젝트")) return false;
   if ((op?.scenes?.length ?? 0) > 0) return true;
   if (op?.stage?.mapId) return true;
   if ((project.system?.titleIntro?.scenes?.length ?? 0) > 0) return true;
@@ -99,7 +101,8 @@ function projectHasValidStart(project: Project): boolean {
 
 function projectHasBgm(project: Project): boolean {
   if (project.system?.titleScreen?.musicResourceId) return true;
-  if (project.system?.opening?.musicResourceId) return true;
+  const op = project.system?.opening;
+  if (op?.musicResourceId && !isUntouchedDefaultOpening(op, project.meta?.title?.trim() || "새 프로젝트")) return true;
   for (const map of Object.values(project.maps)) {
     if (map.bgm?.resourceId) return true;
     if (map.bgmWhileSwitch?.some((s) => Boolean(s.resourceId))) return true;
