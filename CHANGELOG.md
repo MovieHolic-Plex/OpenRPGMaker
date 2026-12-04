@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.528.0 — 2026-12-04
+
+### 주요 변경
+
+- **opening,editor,assistant** — editorial backdrop controls, essentials alert toast, and dialogue/expression/lint fixes (#5760) (`c0785b1`)
+
+### 기능
+
+- **opening,editor,assistant** — editorial backdrop controls, essentials alert toast, and dialogue/expression/lint fixes (#5760) (`c0785b1`)
+
 ## 0.527.0 — 2026-12-04
 
 ### 주요 변경
