@@ -215,10 +215,10 @@
     },
     {
       "id": "tc_skybridge_arch_2f",
-      "name": "버들 2층 하프팀버 석조 아치 구름다리",
+      "name": "버들 2층 하프팀버 석조 대아치 구름다리",
       "role": "skybridge",
       "w": 4,
-      "h": 3,
+      "h": 7,
       "grounded": true,
       "file": "tc_skybridge_arch_2f.png"
     },
@@ -313,10 +313,6 @@
           8
         ],
         [
-          8,
-          9
-        ],
-        [
           9,
           9
         ],
@@ -325,23 +321,11 @@
           9
         ],
         [
-          11,
-          9
-        ],
-        [
-          8,
-          10
-        ],
-        [
           9,
           10
         ],
         [
           10,
-          10
-        ],
-        [
-          11,
           10
         ],
         [
@@ -389,7 +373,7 @@
             "tc_wall_timber2f_mA",
             "tc_wall_timber2f_mB"
           ],
-          "right": "tc_wall_timber2f_r"
+          "right": "tc_wall_timber2f_mB"
         },
         {
           "part": "tc_win_flowerbox",
@@ -454,7 +438,7 @@
             "tc_wall_stone1f_mA",
             "tc_wall_stone1f_mB"
           ],
-          "right": "tc_wall_stone1f_r"
+          "right": "tc_wall_stone1f_mB"
         },
         {
           "part": "tc_win_amber_lit",
@@ -474,7 +458,12 @@
         {
           "part": "tc_skybridge_arch_2f",
           "x": 8,
-          "y": 6
+          "y": 5
+        },
+        {
+          "part": "tc_roof_hip_mA",
+          "x": 12,
+          "y": 5
         },
         {
           "macro": "ridge_span",

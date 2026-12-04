@@ -2,20 +2,20 @@
   "schema": "oprn-building-gen-ledger/1",
   "updatedAt": "2026-12-03",
   "kitCount": 20,
-  "totalParts": 761,
-  "totalCompounds": 120,
+  "totalParts": 926,
+  "totalCompounds": 130,
   "kits": [
     {
       "id": "beodeul-city-bgen-v1",
       "tilesetId": "beodeul_city",
       "kitSpec": "tiledata/beodeul-city/bgen-v1/kit.json",
       "palette": "harness/building-gen/palettes/beodeul-city.json",
-      "generatorScript": "scripts/content/beodeul-bgen-v1/{b1_beodeul_harbour_civic,b2_beodeul_noble_citadel,b3_beodeul_civic_guilds,b4_beodeul_royal_sanctuary}.py",
-      "summary": "버들항 실화소 100색 잠금 · 124종 조립 부품(테라코타·반목조 + 청석·백회석 + 성당·비전탑·대길드·수도원) + 8종 표준 토폴로지 전수 구현 L·XL 16동",
-      "partsCount": 124,
-      "compoundsCount": 16,
-      "dedupedTileCount": 1217,
-      "sheetBlob": "91d3d799ae40481619dd9fb2260dceb6434a95532a73804ee29038b403b7f557",
+      "generatorScript": "scripts/content/beodeul-bgen-v1/{b1_beodeul_harbour_civic,b2_beodeul_noble_citadel,b3_beodeul_civic_guilds,b4_beodeul_royal_sanctuary,b5_beodeul_castle_fortresses,b6_beodeul_european_styles}.py",
+      "summary": "버들항 실화소 100색 잠금 · 289종 조립 부품(테라코타·반목조 + 청석·백회석 + 성당·비전탑·대길드·수도원 + 화강암·현무암·황토사암·적벽돌 4대 성곽 + 베네치아·한자플랑드르·네오바로크·안달루시아·비잔틴·노르딕 6대 유럽 양식) + 8종 표준 토폴로지 전수 구현 L·XL 26동",
+      "partsCount": 289,
+      "compoundsCount": 26,
+      "dedupedTileCount": 3043,
+      "sheetBlob": "371a30aca37b01086fead6859b510c95ca00095b19865edb2e9a4e4edcaff461",
       "parts": [
         {
           "id": "tc_roof_hip_l",
@@ -196,8 +196,8 @@
           "id": "tc_skybridge_arch_2f",
           "role": "skybridge",
           "w": 4,
-          "h": 3,
-          "fileSha256": "c28aa9c0e5b29ca47832e95ed3f9f2ce9adfa6559f3dd18752882cdf2fb5d52d"
+          "h": 7,
+          "fileSha256": "9b871ec3ae8a05100777f17502b88d2bbff1c83cd2960f812340318678338784"
         },
         {
           "id": "tc_crown_belfry_cupola",
@@ -267,7 +267,7 @@
           "role": "gable_front",
           "w": 4,
           "h": 2,
-          "fileSha256": "adc062d7b012331db022a18cdb346165a669991e4b0adce36f3ad956e7c2b5f1"
+          "fileSha256": "78dace8192cb9ff2d4a870f22d001e115efb2728c09741fd9e09840f50657990"
         },
         {
           "id": "sl_gable_slope_4w",
@@ -400,21 +400,21 @@
           "role": "grand_portal",
           "w": 6,
           "h": 4,
-          "fileSha256": "23ae6d58f3f19e42d55a38c98de2a5ab44d9b61ca646151889ffd91b388f70d1"
+          "fileSha256": "0435cc5ef6b1bc3d96e98d5738b2e337c411e7797b6dff4ac978a79feb8dd885"
         },
         {
           "id": "sl_piloti_cloister_walk",
           "role": "piloti_bay",
           "w": 4,
-          "h": 2,
-          "fileSha256": "ae668159f510d60cf193c5d73916f39a1f113cca9f63ec9895f03900715f913f"
+          "h": 3,
+          "fileSha256": "450190aa546b86a558e64ae75cfcc1d1e7b62eeb71412b3709d95aeac9346e4e"
         },
         {
           "id": "sl_arch_cloister_gate",
           "role": "arcade_bay",
           "w": 2,
-          "h": 3,
-          "fileSha256": "6624c840aad69f4d23533047d0ec632faae42fd5d4971b80206ad0d9f84f2c8b"
+          "h": 4,
+          "fileSha256": "04b38f80aafe24f5c4cefcba173fa0de8bb46d3c4cafc0f83cbd5b2bca9bb0a6"
         },
         {
           "id": "sl_portal_stair_4w",
@@ -477,7 +477,7 @@
           "role": "tower_top",
           "w": 4,
           "h": 4,
-          "fileSha256": "a0d87c8e364b5f5692939b3abe28f2b10e8d8754d897bc0753ea84e2ee4ba888"
+          "fileSha256": "eb51d561c2e40c2957fae5acca85186090f52f79d0be15d1f7f84b18a7675494"
         },
         {
           "id": "cg_tower_slate_clock_top",
@@ -645,28 +645,28 @@
           "role": "crown",
           "w": 6,
           "h": 4,
-          "fileSha256": "bc39fd7b122a842396325ebe506674c68218a0e4c0adc253aac018a398611510"
+          "fileSha256": "99fbc285fa10161175376ded6948a4b0ea654285442c1c5648d811ad275dd1e0"
         },
         {
           "id": "cg_gable_valley_6w",
           "role": "gable_valley",
           "w": 6,
           "h": 2,
-          "fileSha256": "492181a82f4be62d1509f8edecf157807c3dc9026f04585188832163433c5684"
+          "fileSha256": "6be8c24614d5c05ca0ed1b2c642924e54fc51a4598dcbf5ddad249c2dc3245d7"
         },
         {
           "id": "cg_gable_pediment_6w",
           "role": "gable_front",
           "w": 6,
           "h": 2,
-          "fileSha256": "65571207cf077e75e753982d7ef2f6d0fbd8c6a9fb8510ab2c3efeb3f9d96422"
+          "fileSha256": "2ffb7baae57f062f6f73f5231baa2625aea3e26f595c88851efc7a123bc7809c"
         },
         {
           "id": "cg_portal_library_colonnade_6w",
           "role": "grand_portal",
           "w": 6,
-          "h": 3,
-          "fileSha256": "34adad2b0ba78900deee903e00f511c7cf64521fc353e8f09fda8934be354c2f"
+          "h": 4,
+          "fileSha256": "86d3b53054eda824435d9ffc70dc8e571b4d81f40090ed396ee7436711989ff0"
         },
         {
           "id": "cg_stair_library_6w",
@@ -677,10 +677,10 @@
         },
         {
           "id": "cg_piloti_library_loggia_4w",
-          "role": "piloti_bay",
+          "role": "arcade_bay",
           "w": 4,
-          "h": 2,
-          "fileSha256": "db2b614e5cec1267e81dd94c1eec8270c3d1dd39ec002142861ebaa5e0078a6b"
+          "h": 3,
+          "fileSha256": "85d779d42522acc5a724b69ae2dd9e035a779dc5c0065b65bcb47de1e2e0fc58"
         },
         {
           "id": "rs_tower_sun_belfry_top",
@@ -884,6 +884,1161 @@
           "w": 3,
           "h": 4,
           "fileSha256": "1140cf8c70006fe8f590f3238d8241a3b153e33848fcccfb01e188e3e3097959"
+        },
+        {
+          "id": "cf_parapet_granite_l",
+          "role": "band_left",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "d9e1983bb8dd7d2ae29ec781336f3897557c44b1c650e7a548a0cd8ef7b11737"
+        },
+        {
+          "id": "cf_parapet_granite_m",
+          "role": "band_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "df6a9d285a7eb43cc323781e780a0bd03ca63c6e8d161a2af1cdb69de689735b"
+        },
+        {
+          "id": "cf_parapet_granite_r",
+          "role": "band_right",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "f7e4bc246cc22a2be0d7c89b37fe85368fbdb3c19521d37ded417eea0926f22f"
+        },
+        {
+          "id": "cf_wall_granite_l",
+          "role": "wall_left",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "14a6565cf0e25db320029a65cf9652ccc99dfe802268d2dae100e9396a485c99"
+        },
+        {
+          "id": "cf_wall_granite_mA",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "ad48cc9632b057e4b6895a4ac9d3fef0c1e20090b9fc50b00ed1539724abf9bf"
+        },
+        {
+          "id": "cf_wall_granite_mB",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "77cf8417324034e82f543b94c6ab5b7d8b2d3312e67a9a7694a2ef1619b89ddb"
+        },
+        {
+          "id": "cf_wall_granite_r",
+          "role": "wall_right",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "a5cb938df6fb9dd4cc49dcb1dbd70bec3a843ced9d431c7ab89690c55357ff16"
+        },
+        {
+          "id": "cf_wall_granite_pl",
+          "role": "wall_left",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "3c943e4713f72a81aadd3f90e72d3cae718d1955d6f64ca42fc4094fedc9840b"
+        },
+        {
+          "id": "cf_wall_granite_pmA",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "dc408fcef3fb30b2d94ca3a99c421e0555a54f394d716e3cc986e4a151388a90"
+        },
+        {
+          "id": "cf_wall_granite_pmB",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "29511002f1dfc33d45f23805bb5c5648ed3447a98506638c09fa0eac2f6c472f"
+        },
+        {
+          "id": "cf_wall_granite_pr",
+          "role": "wall_right",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "50b712a874d89c3bc7e2f835e6a78eeedd0a0a39f8adef02d596a6e88085beb4"
+        },
+        {
+          "id": "cf_gate_granite_4w",
+          "role": "grand_portal",
+          "w": 4,
+          "h": 4,
+          "fileSha256": "3fba7bd36403f5760a3ff386982cf8983ac056ae088ec1d6223e9b73d80d0c36"
+        },
+        {
+          "id": "cf_parapet_basalt_l",
+          "role": "band_left",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "f3e3ad0d528bddd9538f722da10ebb212f8e10409c1baf8dc0ce43b66ac0ee1b"
+        },
+        {
+          "id": "cf_parapet_basalt_m",
+          "role": "band_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "020ab2a45dbc8d34e6160ead7243ed98d5c0cb349e85d2633ef481121fb74831"
+        },
+        {
+          "id": "cf_parapet_basalt_r",
+          "role": "band_right",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "bf8164c5b05afb2d1bb91658596d6bf23520aa81572171ccddc59822601fb865"
+        },
+        {
+          "id": "cf_wall_basalt_l",
+          "role": "wall_left",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "7e9c3e09d24ae578dae7b58100c85843c4c0647968b76bec8081ab24abb2f86f"
+        },
+        {
+          "id": "cf_wall_basalt_mA",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "f507cb1983987d890d6a8ad7570ea6cb776936c9191831f8cd7b82a4b45e6ff8"
+        },
+        {
+          "id": "cf_wall_basalt_mB",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "c64ded090beccbaaab76e2c555e289fd8a72f491eef13881880ed748af82a209"
+        },
+        {
+          "id": "cf_wall_basalt_r",
+          "role": "wall_right",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "b8dfe8366cfe9ab46137919f6d40dce85933d3513f328486a54ea10d14aa50f3"
+        },
+        {
+          "id": "cf_wall_basalt_pl",
+          "role": "wall_left",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "0ac3e18da9bde12c5e7065ff9b38899761268f85f47378f4e2677dfd9242eb95"
+        },
+        {
+          "id": "cf_wall_basalt_pmA",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "4bf1c5dcdb6a60f5eead1bf7d66c03752ed19cb0b04b921780e6e3891e3c7ea6"
+        },
+        {
+          "id": "cf_wall_basalt_pmB",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "d424b31768ce8def972635fbb9e3ac1c6b11c1242dfe22869afbd8c29c02dc2b"
+        },
+        {
+          "id": "cf_wall_basalt_pr",
+          "role": "wall_right",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "3d635c2f562e7bce0b4b987574df3aed8f8f7fbf4289ad5987f523027e63c589"
+        },
+        {
+          "id": "cf_gate_basalt_4w",
+          "role": "grand_portal",
+          "w": 4,
+          "h": 4,
+          "fileSha256": "f6c4c3b1457d5abc778a2fd1b9e62d225c67d8f11d2f71372bf595633ad8a6c6"
+        },
+        {
+          "id": "cf_parapet_sandstone_l",
+          "role": "band_left",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "de6c574afe95a43e5c810d6608985ba9d1b43775d47222e52221cc61e713a967"
+        },
+        {
+          "id": "cf_parapet_sandstone_m",
+          "role": "band_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "8631dafd9d37198176ffa3cd629b5dbca1a4d7aceecf80a8d2ecc505a9393c39"
+        },
+        {
+          "id": "cf_parapet_sandstone_r",
+          "role": "band_right",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "93d6ef0f2dbf69f141b3e29ad00f330dc729b55af1a87b9c1476a2530f566788"
+        },
+        {
+          "id": "cf_wall_sandstone_l",
+          "role": "wall_left",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "64c64984056aeee1931f3289f1c7a828b887738937f113c2b21c965709371f66"
+        },
+        {
+          "id": "cf_wall_sandstone_mA",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "603bd689b147b2cf58ed0c5059cf3534223c71bfa88fcaf070fa1221be020758"
+        },
+        {
+          "id": "cf_wall_sandstone_mB",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "6a81b8644c51406ea0f45c378bfa95e371c894e493e26d288fe22ccd750fc07c"
+        },
+        {
+          "id": "cf_wall_sandstone_r",
+          "role": "wall_right",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "2bb7e04ffc6bf4f659e232b18e1ba357b39fd572774ec68c07ee46a238d9d255"
+        },
+        {
+          "id": "cf_wall_sandstone_pl",
+          "role": "wall_left",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "882982c38113ed369fe52d1552b0740b3d0c459a8743e21278b84d20bbbfbbec"
+        },
+        {
+          "id": "cf_wall_sandstone_pmA",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "922b80d26995a05cfce2e608c95b1dc615abefb3cfb8dc42e3bd2eabd63aa443"
+        },
+        {
+          "id": "cf_wall_sandstone_pmB",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "e2a6a776dd71ec6376f8852639d2030bbe15e2be78d39e70b92eeaff97d79f07"
+        },
+        {
+          "id": "cf_wall_sandstone_pr",
+          "role": "wall_right",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "07d606e5017b4cedf7905174a542197385608cb0860ad30d38d90d87b55e24a4"
+        },
+        {
+          "id": "cf_gate_sandstone_4w",
+          "role": "grand_portal",
+          "w": 4,
+          "h": 4,
+          "fileSha256": "9f5bd22dedba031454029825150ba280888a6fb652bfb085c4934901e7c31951"
+        },
+        {
+          "id": "cf_parapet_crimson_l",
+          "role": "band_left",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "cec89d0cd1118d4b9029661fec1d2e2d14614c523dca0285f1c056eade9f3b51"
+        },
+        {
+          "id": "cf_parapet_crimson_m",
+          "role": "band_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "13258dcaa276aa89abe9cd53d78e0d02f6b7808fcf9de37f6baa3b9e12d09842"
+        },
+        {
+          "id": "cf_parapet_crimson_r",
+          "role": "band_right",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "dea288f46c5abb1dcf37a2cd4a135f477902b9ecd5eae6c7e306b2f0f28cb74d"
+        },
+        {
+          "id": "cf_wall_crimson_l",
+          "role": "wall_left",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "83feb7c3c383ca5f8b107282b871b5e5bc64ce0a8641fdd8f246ff4e8578da23"
+        },
+        {
+          "id": "cf_wall_crimson_mA",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "fb19e6cc2c93bac3820cf28d93fc03a2fe2da215e68004dc32674a8d5ffe79b6"
+        },
+        {
+          "id": "cf_wall_crimson_mB",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "5f312aea7fec0f4b838e8bcf9c1f5c6a5324dfec6004455364685948515fb1b4"
+        },
+        {
+          "id": "cf_wall_crimson_r",
+          "role": "wall_right",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "0bf2aa88a415a79798859dc9b926acdf878749d349b5e2527e8560f8db63d8a1"
+        },
+        {
+          "id": "cf_wall_crimson_pl",
+          "role": "wall_left",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "97eeb72a5e3e9205f613e3c69689bbd5ebad122730ef28ee7c749bb0e26e4425"
+        },
+        {
+          "id": "cf_wall_crimson_pmA",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "de5d0c2c07eeb56c0bfb9dc130e699c9d31c4fd9b380923b4652d82251b43f89"
+        },
+        {
+          "id": "cf_wall_crimson_pmB",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "34908209c648e1196ed77100ad20a1276eb099bf5b7584d4e036eaa98f0e3cc5"
+        },
+        {
+          "id": "cf_wall_crimson_pr",
+          "role": "wall_right",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "60d5361076e5f141238b77ee15e31406437011688da9cd2bed6d2569cc0292f2"
+        },
+        {
+          "id": "cf_gate_crimson_4w",
+          "role": "grand_portal",
+          "w": 4,
+          "h": 4,
+          "fileSha256": "d6588387d623edb4dfc992c3f0ee8f7b625341a28c8dfaf444641e5a5936bbbc"
+        },
+        {
+          "id": "cf_barbican_granite_open_4w",
+          "role": "piloti_bay",
+          "w": 4,
+          "h": 4,
+          "fileSha256": "0f4c621e051693b7477036a209756abbb32a7aada32fa1dd636f2e1bc9e81476"
+        },
+        {
+          "id": "cf_tower_granite_top_4w",
+          "role": "tower_top",
+          "w": 4,
+          "h": 4,
+          "fileSha256": "745ea7e417122c28c3174578a4bd9ba36151de44825302a844f2db63736effc8"
+        },
+        {
+          "id": "cf_tower_granite_shaft_4w",
+          "role": "tower_shaft",
+          "w": 4,
+          "h": 2,
+          "fileSha256": "fd36be2d9eb3dbd10437e27ad4c70c34cf64163223cf259e4cd3208c93ea7e7d"
+        },
+        {
+          "id": "cf_tower_granite_shaft_b_4w",
+          "role": "tower_shaft",
+          "w": 4,
+          "h": 2,
+          "fileSha256": "dafed51f1f10c6dcb59937cb0ea19bc0cb582c646f0c8eb922af94695b04c8d4"
+        },
+        {
+          "id": "cf_tower_granite_base_4w",
+          "role": "tower_base",
+          "w": 4,
+          "h": 2,
+          "fileSha256": "81c24a16ee7384661ead7a74d45954633f7656a359e35666f0ef7e7b8bfb78e7"
+        },
+        {
+          "id": "cf_tower_basalt_top_4w",
+          "role": "tower_top",
+          "w": 4,
+          "h": 4,
+          "fileSha256": "5f963e85c31036c6cd4271277efa5f8ffbe3b01912edd77d3d92d9783e2bc7b8"
+        },
+        {
+          "id": "cf_tower_basalt_shaft_4w",
+          "role": "tower_shaft",
+          "w": 4,
+          "h": 2,
+          "fileSha256": "e4a2859cf35d3ccc9b45f98ec18ec9ee3b0230b425bd1542654cdbeaea268de5"
+        },
+        {
+          "id": "cf_tower_basalt_shaft_b_4w",
+          "role": "tower_shaft",
+          "w": 4,
+          "h": 2,
+          "fileSha256": "2baacf3fde844c471f1987b2501ddf4dfff2282b029ff85fc5275c4f4d0b4884"
+        },
+        {
+          "id": "cf_tower_basalt_base_4w",
+          "role": "tower_base",
+          "w": 4,
+          "h": 2,
+          "fileSha256": "3ca24e849ab29d33676f9fd0525b802a6019b66587ec2534512da88ae5f18196"
+        },
+        {
+          "id": "cf_tower_sandstone_top_4w",
+          "role": "tower_top",
+          "w": 4,
+          "h": 4,
+          "fileSha256": "be809735163754292314829865415d09e6d7cb5d95142c9cc8d00b60061e76b0"
+        },
+        {
+          "id": "cf_tower_sandstone_shaft_4w",
+          "role": "tower_shaft",
+          "w": 4,
+          "h": 2,
+          "fileSha256": "e0b63b3101852c1fc8aada73bdf369edec5b10bed230458a45902a4a36bd2776"
+        },
+        {
+          "id": "cf_tower_sandstone_shaft_b_4w",
+          "role": "tower_shaft",
+          "w": 4,
+          "h": 2,
+          "fileSha256": "d7f018818ef885fc24ba8f5fd67e76c0871fe23ef2b5612c43fad51639f99519"
+        },
+        {
+          "id": "cf_tower_sandstone_base_4w",
+          "role": "tower_base",
+          "w": 4,
+          "h": 2,
+          "fileSha256": "150428dcedeca2dd2c434954a7df626b2e969e984b80cd2d167241970c1b5022"
+        },
+        {
+          "id": "cf_crown_granite_donjon_6w",
+          "role": "crown",
+          "w": 6,
+          "h": 4,
+          "fileSha256": "a8232872444ce4cee4164ad5c8b682207e2326533b53629c64bf99e04a575df6"
+        },
+        {
+          "id": "cf_side_rampart_granite_w_2w",
+          "role": "prop_addon",
+          "w": 2,
+          "h": 5,
+          "fileSha256": "1ad3a459cecc32e4a382a2569c2c97c76cdeb7762c5595ef990c062524fdd25b"
+        },
+        {
+          "id": "cf_side_rampart_granite_e_2w",
+          "role": "prop_addon",
+          "w": 2,
+          "h": 5,
+          "fileSha256": "d26753e6d03cb2f02cf65c914215cc0987debfa8ea29c08c532463ecc36682e6"
+        },
+        {
+          "id": "cf_basalt_roof_l",
+          "role": "roof_left",
+          "w": 1,
+          "h": 3,
+          "fileSha256": "53bd2436d6bda55423e00413da725b431a9a92d1a2a45547a359e30dd01fb452"
+        },
+        {
+          "id": "cf_basalt_roof_mA",
+          "role": "roof_mid",
+          "w": 1,
+          "h": 3,
+          "fileSha256": "517e833af35b7630ca85ecbddd17fabc3f1ae7a2bc36cd2a3697deea2438f46a"
+        },
+        {
+          "id": "cf_basalt_roof_mB",
+          "role": "roof_mid",
+          "w": 1,
+          "h": 3,
+          "fileSha256": "b84318d750372b4d4a0f5eedc86e2f065da554758910b4e5b41d67a7e64277f1"
+        },
+        {
+          "id": "cf_basalt_roof_r",
+          "role": "roof_right",
+          "w": 1,
+          "h": 3,
+          "fileSha256": "35ca37eab87363b92f68f8465a1802c811ff90af9100534914d957f1b9b3d2c5"
+        },
+        {
+          "id": "cf_basalt_keep_crown_6w",
+          "role": "crown",
+          "w": 6,
+          "h": 3,
+          "fileSha256": "ce082131beaf1923a79d2a47e81e4faf9d04286fa98e8fe074bace9a78295683"
+        },
+        {
+          "id": "cf_skybridge_basalt_4w",
+          "role": "skybridge",
+          "w": 4,
+          "h": 5,
+          "fileSha256": "07013c1f74ce3d2ae8332f8d8f50427d1c4fc9fba01fa1890f75f8b257833370"
+        },
+        {
+          "id": "cf_arcade_basalt_armory_4w",
+          "role": "arcade_bay",
+          "w": 4,
+          "h": 4,
+          "fileSha256": "5bb1b14a8e143c28cdb479331fb7b509539a07c693d00b97d52f1ef566f588e1"
+        },
+        {
+          "id": "cf_sand_roof_l2",
+          "role": "roof_left",
+          "w": 2,
+          "h": 3,
+          "fileSha256": "27e4678bc5c93ac4093943844cb37ec7d902392f72901820a91994d3dcf50001"
+        },
+        {
+          "id": "cf_sand_roof_mA",
+          "role": "roof_mid",
+          "w": 1,
+          "h": 3,
+          "fileSha256": "3b9338a5278e8d0e5cb50569ba7a496779f1162093230dbd0bfd9501990e4140"
+        },
+        {
+          "id": "cf_sand_roof_mB",
+          "role": "roof_mid",
+          "w": 1,
+          "h": 3,
+          "fileSha256": "66d26f5fc5a0bc3d1882ec46355739e811e2599d252b18edc46ab5d4b3240aa5"
+        },
+        {
+          "id": "cf_bastion_sandstone_outwork_4w",
+          "role": "prop_addon",
+          "w": 4,
+          "h": 4,
+          "fileSha256": "380951d69aefd76427925baeb6feb56d4721204f6f5f810d90574b138baeef47"
+        },
+        {
+          "id": "cf_rampart_sandstone_2w",
+          "role": "wall_fence",
+          "w": 2,
+          "h": 2,
+          "fileSha256": "355e606468a9ca085c0e050d869967dccbd0f34fa4f6b1210d3aea887adf7bcb"
+        },
+        {
+          "id": "cf_rampart_sandstone_r_2w",
+          "role": "wall_fence",
+          "w": 2,
+          "h": 2,
+          "fileSha256": "c253fdbe50b29e372e2cd7d59456968af7a3abf40047e765b8b34b2cbf67d495"
+        },
+        {
+          "id": "cf_stair_sandstone_4w",
+          "role": "terrace_stair",
+          "w": 4,
+          "h": 2,
+          "fileSha256": "71053179698396fd5127f1450dc315a22e103b7b331f47075c7dcbf2168107f9"
+        },
+        {
+          "id": "cf_tower_crimson_conical_4w",
+          "role": "tower_top",
+          "w": 4,
+          "h": 5,
+          "fileSha256": "23b5d2ee5d141f902ba501c3c5184c28bc1137740af56a27b83bfd2aba04703f"
+        },
+        {
+          "id": "cf_tower_crimson_cyl_shaft_a_4w",
+          "role": "tower_shaft",
+          "w": 4,
+          "h": 2,
+          "fileSha256": "106661098b6f37131a6fcc8bc42268e8ee44d5bae6302d8931b537800e98c81c"
+        },
+        {
+          "id": "cf_tower_crimson_cyl_shaft_b_4w",
+          "role": "tower_shaft",
+          "w": 4,
+          "h": 2,
+          "fileSha256": "69d9ec4998843336a90d44619b82297129998bb7d2b4aa4f9431628d5d2ea76c"
+        },
+        {
+          "id": "cf_tower_crimson_cyl_base_4w",
+          "role": "tower_base",
+          "w": 4,
+          "h": 2,
+          "fileSha256": "c4888b4c19b68b0691456a9dbcd438da7afeb62ed24095bcbac31d611254f56d"
+        },
+        {
+          "id": "cf_crimson_curtain_roof_mA",
+          "role": "roof_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "4baeaf00c7fa60337858a0b3db5267884e6b90e4af852d93b8c4373addf77ee8"
+        },
+        {
+          "id": "cf_crimson_curtain_roof_mB",
+          "role": "roof_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "ee3ab115c2417c8f85752bf440070e1bde22104249c3d7acc0ef4475fd1c1256"
+        },
+        {
+          "id": "cf_crimson_dormer_2w",
+          "role": "dormer_34",
+          "w": 2,
+          "h": 2,
+          "fileSha256": "8d1faf74d5a95910ea876960cd7dd7360ddb5ade23bbd7ee88fc5ed378c5507a"
+        },
+        {
+          "id": "cf_eave_parapet_crimson_m",
+          "role": "band_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "599b49d50404ced70e817473b71a808b97afdaaaa7459c3736dab03c8a7e2693"
+        },
+        {
+          "id": "cf_win_granite_2w",
+          "role": "window",
+          "w": 2,
+          "h": 2,
+          "fileSha256": "83f82d600e069a789f688df8281492d58b1d65d9833fee91e7dc06d2cc5313c6"
+        },
+        {
+          "id": "cf_win_basalt_2w",
+          "role": "window",
+          "w": 2,
+          "h": 2,
+          "fileSha256": "cdf8eeff34411f5a8730515674fdc252a23c78a367e507e8b332a968c57a9b8c"
+        },
+        {
+          "id": "cf_win_sandstone_2w",
+          "role": "window",
+          "w": 2,
+          "h": 2,
+          "fileSha256": "dd59bd4b21dc04bb2a45d4c60cc4e68da0e29703c1b010b9e8e59e05ab58fab8"
+        },
+        {
+          "id": "cf_win_crimson_2w",
+          "role": "window",
+          "w": 2,
+          "h": 2,
+          "fileSha256": "83f82d600e069a789f688df8281492d58b1d65d9833fee91e7dc06d2cc5313c6"
+        },
+        {
+          "id": "cf_win_basalt_r_2w",
+          "role": "window",
+          "w": 2,
+          "h": 2,
+          "fileSha256": "22ffa3f554d808df0ce136a93ad62c1331b03cebe8e5deb52774581dca1c3e63"
+        },
+        {
+          "id": "eu_venice_wing_crest_l_5w",
+          "role": "roof_left",
+          "w": 5,
+          "h": 3,
+          "fileSha256": "518485c80caff39e47dc33b9926b809384d3da092708ab67f512214705b46e61"
+        },
+        {
+          "id": "eu_venice_wing_crest_r_5w",
+          "role": "roof_right",
+          "w": 5,
+          "h": 3,
+          "fileSha256": "f85f3bb3ae93880f13b97ab6963b594d1de861168bcb5eec92c6b10924c2a4d1"
+        },
+        {
+          "id": "eu_venice_diaper_l",
+          "role": "wall_left",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "49d735190e5df05c2ed6686966746cede8a0b1d8d6b89550c5f334cf4417cdc3"
+        },
+        {
+          "id": "eu_venice_diaper_mA",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "91edd524b5c638f91b533519d2f4b61ff3e9b45014cf2646c2c59470b261c7f6"
+        },
+        {
+          "id": "eu_venice_diaper_mB",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "4862cbb10880d3d90ca2c24c040879a6f096ac2284c822df8fb9601d2c313661"
+        },
+        {
+          "id": "eu_venice_diaper_r",
+          "role": "wall_right",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "0b886a4040377fe186cb5617255c1c92cb12cc8251f0b6a9ae41835e4c9fde34"
+        },
+        {
+          "id": "eu_venice_win_trefoil_2w",
+          "role": "window",
+          "w": 2,
+          "h": 2,
+          "fileSha256": "7564d2b433a6a53d5c7c019ffe7f9dd3c1a967d03b3dc9c569aa7d59a19c8d81"
+        },
+        {
+          "id": "eu_venice_quatrefoil_5w",
+          "role": "prop_addon",
+          "w": 5,
+          "h": 2,
+          "fileSha256": "75be1420af8afe1a64e2070504d4ebde64f458ad8cd6fdb0ff129f7050e69207"
+        },
+        {
+          "id": "eu_venice_arcade_5w",
+          "role": "arcade_bay",
+          "w": 5,
+          "h": 3,
+          "fileSha256": "07542ae458e4aff2620692af89450c0c84a11dfbd9ec81285665500eed81893f"
+        },
+        {
+          "id": "eu_venice_porta_crown_6w",
+          "role": "crown",
+          "w": 6,
+          "h": 5,
+          "fileSha256": "5dec404167a8e46d8053cd0103f0379310c8dc3ac2bb8627e4065c8e9e02a586"
+        },
+        {
+          "id": "eu_venice_porta_gate_6w",
+          "role": "grand_portal",
+          "w": 6,
+          "h": 7,
+          "fileSha256": "06a7e2172befb83fbd49fc3962728b24ab28c8520fab57732bb542721b1be347"
+        },
+        {
+          "id": "eu_venice_marble_stair_6w",
+          "role": "terrace_stair",
+          "w": 6,
+          "h": 1,
+          "fileSha256": "7302cbd64b400c810b13277c2b307c62ce4516c22ee313a4d5a1bd3799ded3bf"
+        },
+        {
+          "id": "eu_flemish_crowstep_gable_5w",
+          "role": "gable_front",
+          "w": 5,
+          "h": 5,
+          "fileSha256": "db3874ba10a6df54215fd206b9bc4759f887a3bd73821ef309bc844609a91d7b"
+        },
+        {
+          "id": "eu_flemish_body_5w",
+          "role": "prop_addon",
+          "w": 5,
+          "h": 6,
+          "fileSha256": "5d2fc5b32f0ab886c9b40b7632dd5e33abfbe25814564251a1bc556494172007"
+        },
+        {
+          "id": "eu_dutch_bell_gable_6w",
+          "role": "gable_front",
+          "w": 6,
+          "h": 5,
+          "fileSha256": "9c71605da979c73e274080607e6fc892558f06acd37ec0a15dd99463aceb9a84"
+        },
+        {
+          "id": "eu_dutch_council_frieze_6w",
+          "role": "prop_addon",
+          "w": 6,
+          "h": 3,
+          "fileSha256": "bdcdd55e8191a9528587909b4acb8e0775faa95bca196cb53e595616e286c59f"
+        },
+        {
+          "id": "eu_dutch_canopy_portal_6w",
+          "role": "canopy_portal",
+          "w": 6,
+          "h": 5,
+          "fileSha256": "27095142de6f72228cd865a88fe8aab9e44ff0a03cc2091468eeca4a9fa4b718"
+        },
+        {
+          "id": "eu_hanse_pinnacle_gable_5w",
+          "role": "gable_front",
+          "w": 5,
+          "h": 5,
+          "fileSha256": "31ac43bd763f6dd6d843a867145d8064c7197e60066947b1bb0dce657b640a7f"
+        },
+        {
+          "id": "eu_hanse_shopfront_5w",
+          "role": "prop_addon",
+          "w": 5,
+          "h": 6,
+          "fileSha256": "032fd4ad412f3f0079aab8dc6c33457e20e95cde22b002448f9d136678f3fd06"
+        },
+        {
+          "id": "eu_opera_verdigris_dome_8w",
+          "role": "crown",
+          "w": 8,
+          "h": 5,
+          "fileSha256": "5cb97b44c55706854f19a3b5d3da07db6262478a35b56397663ee3ac403199ee"
+        },
+        {
+          "id": "eu_opera_mansard_l_5w",
+          "role": "crown",
+          "w": 5,
+          "h": 3,
+          "fileSha256": "f4bc75915eab0b361e8bba5582166dce7924722f5202a9401c6e9018c44f00a9"
+        },
+        {
+          "id": "eu_opera_mansard_r_5w",
+          "role": "crown",
+          "w": 5,
+          "h": 3,
+          "fileSha256": "bb523fa00b6185442618b1414b86a4ff1e931d48b903821443fb830c6bd8e6d6"
+        },
+        {
+          "id": "eu_opera_wing_7h",
+          "role": "prop_addon",
+          "w": 5,
+          "h": 7,
+          "fileSha256": "b1fe33f08b3bb90e584880fa2839eef7e7250b7b4467e50a8876537cc2c3785f"
+        },
+        {
+          "id": "eu_opera_foyer_loggia_8w",
+          "role": "grand_portal",
+          "w": 8,
+          "h": 7,
+          "fileSha256": "fe462cf18cdfedf9564e64c79e1da58bbadf4c481bece5e21396f8b27236fe37"
+        },
+        {
+          "id": "eu_opera_grand_stair_8w",
+          "role": "terrace_stair",
+          "w": 8,
+          "h": 2,
+          "fileSha256": "d6d5ab24d95b691ef3d2b5a50925817359a52736a944853fc46c516735aa80a0"
+        },
+        {
+          "id": "eu_mudejar_parapet_l",
+          "role": "band_left",
+          "w": 1,
+          "h": 3,
+          "fileSha256": "1a91f96f24e4927d83439e984219ea29af77038727748c18925448201f7cd8e1"
+        },
+        {
+          "id": "eu_mudejar_parapet_m",
+          "role": "band_mid",
+          "w": 1,
+          "h": 3,
+          "fileSha256": "413e8298cd8a388e9d6f1bc6ceda907aba11910399f75c744cbc2d989d70d263"
+        },
+        {
+          "id": "eu_mudejar_parapet_r",
+          "role": "band_right",
+          "w": 1,
+          "h": 3,
+          "fileSha256": "b7634c3e2e9e3d649c245ed75d4532086c418cfcdd13bf3f6061ec47981e0b45"
+        },
+        {
+          "id": "eu_mudejar_wall_l",
+          "role": "wall_left",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "53e1eaaf740a706eef225a4ad79bc713546f6288652c88a10a7ad9a7ae189ae9"
+        },
+        {
+          "id": "eu_mudejar_wall_mA",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "53e1eaaf740a706eef225a4ad79bc713546f6288652c88a10a7ad9a7ae189ae9"
+        },
+        {
+          "id": "eu_mudejar_wall_mB",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "355b7c445b85aed9ec023481e291d25f9d45845b4b814f8176f42149f1bb0f06"
+        },
+        {
+          "id": "eu_mudejar_wall_r",
+          "role": "wall_right",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "53e1eaaf740a706eef225a4ad79bc713546f6288652c88a10a7ad9a7ae189ae9"
+        },
+        {
+          "id": "eu_mudejar_retaining_3w",
+          "role": "wall_fence",
+          "w": 3,
+          "h": 1,
+          "fileSha256": "efb796839b2e3be085319546a2e5b27e3a66a3a6ae08c11a7170685ce00aa285"
+        },
+        {
+          "id": "eu_mudejar_palace_stair_4w",
+          "role": "terrace_stair",
+          "w": 4,
+          "h": 1,
+          "fileSha256": "1cc9c3ad504657ec904fa4ce93f1cb4a0becf5aedbaacc4e83d969177c3833bf"
+        },
+        {
+          "id": "eu_mudejar_patio_fountain_2w",
+          "role": "prop_addon",
+          "w": 2,
+          "h": 1,
+          "fileSha256": "0c4fd9e6a6c294a082328adb6c901756d169fbdc562cf2c36714eb52b2063ee5"
+        },
+        {
+          "id": "eu_mudejar_mirador_6w",
+          "role": "crown",
+          "w": 6,
+          "h": 3,
+          "fileSha256": "c67658dba8e8c9c6e6a7908d6f36a07efa0144189b6c736e456fa58e5124600e"
+        },
+        {
+          "id": "eu_mudejar_ambassador_portal_6w",
+          "role": "grand_portal",
+          "w": 6,
+          "h": 4,
+          "fileSha256": "9db41413284cfd7fbfa9fb6ab364370145af29a14b8b854992daab241b40b3aa"
+        },
+        {
+          "id": "eu_mudejar_south_gate_10w",
+          "role": "piloti_bay",
+          "w": 10,
+          "h": 5,
+          "fileSha256": "489426b86210a7cd0d49b2b82bda4b1aed5b2461f03e5f2f127a64809f54c33a"
+        },
+        {
+          "id": "eu_mudejar_corner_top_n_l_3w",
+          "role": "tower_top",
+          "w": 3,
+          "h": 4,
+          "fileSha256": "12e020081847cd2b26017792096c1c3bded3805c0c1f9d483d63a0cc905794e0"
+        },
+        {
+          "id": "eu_mudejar_corner_top_n_r_3w",
+          "role": "tower_top",
+          "w": 3,
+          "h": 4,
+          "fileSha256": "12e020081847cd2b26017792096c1c3bded3805c0c1f9d483d63a0cc905794e0"
+        },
+        {
+          "id": "eu_mudejar_corner_top_s_l_3w",
+          "role": "tower_top",
+          "w": 3,
+          "h": 4,
+          "fileSha256": "e63c40d4b31744b3418d7d16663664503c39c652dd78f822271bfcf3af239adf"
+        },
+        {
+          "id": "eu_mudejar_corner_top_s_r_3w",
+          "role": "tower_top",
+          "w": 3,
+          "h": 4,
+          "fileSha256": "418a4bf5989bfb1c983618a0875ade36aca97a0a7e00275e0fe0c91fb1b9129b"
+        },
+        {
+          "id": "eu_mudejar_cloister_wing_l_3w",
+          "role": "tower_shaft",
+          "w": 3,
+          "h": 5,
+          "fileSha256": "262e9ea14c0eddc641fc8ce1e45c8bad2b5a56fd89632781935de4d6626df487"
+        },
+        {
+          "id": "eu_mudejar_cloister_wing_r_3w",
+          "role": "tower_shaft",
+          "w": 3,
+          "h": 5,
+          "fileSha256": "c5322545da75c20888f8aeaf231e75330aeb9ea600352a13a3e3d485d48bca5d"
+        },
+        {
+          "id": "eu_mudejar_corner_base_l_3w",
+          "role": "tower_base",
+          "w": 3,
+          "h": 2,
+          "fileSha256": "5309cbffe30d47668451a1067ef1d5307dbd403a462abd42bfdc4974bbbdfa30"
+        },
+        {
+          "id": "eu_mudejar_corner_base_r_3w",
+          "role": "tower_base",
+          "w": 3,
+          "h": 2,
+          "fileSha256": "d18d2fcb447eda43682a827f33591a518c2a6bad6d88e88d1fa21717e6ec84be"
+        },
+        {
+          "id": "eu_byz_great_dome_8w",
+          "role": "crown",
+          "w": 8,
+          "h": 6,
+          "fileSha256": "6f5bf8407d1ea51c36a9293d3f747915d3fb4aadfaea5e42b8e0fd0c99eed083"
+        },
+        {
+          "id": "eu_byz_half_dome_l_4w",
+          "role": "crown",
+          "w": 4,
+          "h": 4,
+          "fileSha256": "a90039dcada82d1a3dcdeb2a756f1034f76c03776df3a12fa4466077efa72236"
+        },
+        {
+          "id": "eu_byz_half_dome_r_4w",
+          "role": "crown",
+          "w": 4,
+          "h": 4,
+          "fileSha256": "aa0c615eea7c5cefec4b8241d0cccdb35173b3beaad232afb2b165727dc9b011"
+        },
+        {
+          "id": "eu_byz_narthex_roof_l2",
+          "role": "roof_left",
+          "w": 2,
+          "h": 2,
+          "fileSha256": "008f213f8a5f26e85e8bc1f900bd613668b197ee256eb86a793920920ee22a33"
+        },
+        {
+          "id": "eu_byz_narthex_roof_mA",
+          "role": "roof_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "7a0477a20dcfa58dcfc6246218ce8c8b568418e8725f6bf469bdb448017b0fb1"
+        },
+        {
+          "id": "eu_byz_narthex_roof_mB",
+          "role": "roof_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "3bd1e08ebf9b00a50f1f444564a5c26b562e10058104dbb7ed37672c1c86424a"
+        },
+        {
+          "id": "eu_byz_narthex_roof_r2",
+          "role": "roof_right",
+          "w": 2,
+          "h": 2,
+          "fileSha256": "6972088a87191bbb90bb9303a86ec6fe156b755edaaf6c669a676016adac80d1"
+        },
+        {
+          "id": "eu_byz_wall_l",
+          "role": "wall_left",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "63c9fafada1c2e37651cd0b836dfe9ede746cc944e03969ecebea1889be29bfc"
+        },
+        {
+          "id": "eu_byz_wall_mA",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "65bb51103eeb9e400f3f5b54553a87847395e401be3c61a6cdb9dca50ed37e38"
+        },
+        {
+          "id": "eu_byz_wall_mB",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "e154d369446f068a7bd540f83358c7e7531ab8b80226f5212e3cabfd30bd882c"
+        },
+        {
+          "id": "eu_byz_wall_r",
+          "role": "wall_right",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "e79f414039b1dfbfa5f448056a47b196be534806473d972cae5a03213378aeba"
+        },
+        {
+          "id": "eu_byz_win_triforium_2w",
+          "role": "window",
+          "w": 2,
+          "h": 2,
+          "fileSha256": "0b454b49f74155aa0ea3ac8dff7543d9081fa1b65a50b50e92766a28dcd78523"
+        },
+        {
+          "id": "eu_byz_mosaic_portal_8w",
+          "role": "grand_portal",
+          "w": 8,
+          "h": 3,
+          "fileSha256": "bd60992a3a8773e9c1f826012afe58b2f16ea3302c73062d072bb648a3840695"
+        },
+        {
+          "id": "eu_byz_terrace_wing_4w",
+          "role": "wall_fence",
+          "w": 4,
+          "h": 4,
+          "fileSha256": "83283676b06f88b7af9cd0cd0fbe7c630f89a8fc0054bd9fd5bdd600e3d18077"
+        },
+        {
+          "id": "eu_byz_grand_stair_8w",
+          "role": "terrace_stair",
+          "w": 8,
+          "h": 4,
+          "fileSha256": "64ce7c18a7d534e64850377f843bc53f536774b47afa9396d5c521c253c7c8e1"
+        },
+        {
+          "id": "eu_nordic_stave_spire_4w",
+          "role": "crown",
+          "w": 4,
+          "h": 4,
+          "fileSha256": "991661bbdcebfb5988e02e0f51b39f6b55143e51b7712bed9fbfe8d9f5c94f97"
+        },
+        {
+          "id": "eu_nordic_tier2_8w",
+          "role": "crown",
+          "w": 8,
+          "h": 3,
+          "fileSha256": "0ef02d5047bd20b1a2990386727d95324030745f6108d34b51f988b686312638"
+        },
+        {
+          "id": "eu_nordic_tier1_10w",
+          "role": "crown",
+          "w": 10,
+          "h": 3,
+          "fileSha256": "7ffa6c231cfe761fd98f0f0ac4e2faac7bc467161b16c05a08993292c0d68bec"
+        },
+        {
+          "id": "eu_nordic_link_gallery_3w",
+          "role": "prop_addon",
+          "w": 3,
+          "h": 4,
+          "fileSha256": "21e4525983217dd9d6b1c41080e7bd5219a3b8ad36bb119a45fbd91b8cadcf27"
+        },
+        {
+          "id": "eu_nordic_wall_pl",
+          "role": "wall_left",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "108a29ea9d3a082a1edd9965cb679e831cc7f6d45fdc0f6ed01d2c7618501f91"
+        },
+        {
+          "id": "eu_nordic_wall_pmA",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "bf4766a301c39832eee94322eab359ea5f5f476922647615cec74f57a9837ee1"
+        },
+        {
+          "id": "eu_nordic_wall_pmB",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "86aa2524ca8b43f3ddfc89dca2bf98afe31272319b9e9a47d1f71ac973aa5d6b"
+        },
+        {
+          "id": "eu_nordic_wall_pm_sh",
+          "role": "wall_mid",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "a6034e0bf4d7ccac8a2998d94a9258909dc35b5acf295fdbc554993be8dd47d8"
+        },
+        {
+          "id": "eu_nordic_wall_pr_hall",
+          "role": "wall_right",
+          "w": 1,
+          "h": 2,
+          "fileSha256": "79ef1b132de44b73f545177d3b0271c0cd177abbaae7b9b6d7c50572a4208254"
+        },
+        {
+          "id": "eu_nordic_dragon_portal_4w",
+          "role": "grand_portal",
+          "w": 4,
+          "h": 4,
+          "fileSha256": "26f65d415a2d25f890a3cd4a0b5baebf6abfbd70560fe287d663e5604d4f0b16"
+        },
+        {
+          "id": "eu_nordic_tower_shaft_a_4w",
+          "role": "tower_shaft",
+          "w": 4,
+          "h": 2,
+          "fileSha256": "883e00b2b5fa8441a3fd93c15fe96c82bb9ece16f21c12ccbc861296a4ef9dba"
+        },
+        {
+          "id": "eu_nordic_tower_shaft_b_4w",
+          "role": "tower_shaft",
+          "w": 4,
+          "h": 2,
+          "fileSha256": "a0849b1c6836722173a8b90ef19327ef37edb9b98cc057e166f3f5953ca44a4c"
+        },
+        {
+          "id": "eu_nordic_tower_base_4w",
+          "role": "tower_base",
+          "w": 4,
+          "h": 2,
+          "fileSha256": "f9adaecd3820e81ae54311337c410ab2655cb22cb386c1520aa8cc65f10d670c"
         }
       ],
       "compounds": [
@@ -894,7 +2049,7 @@
           "tier": "xlarge",
           "w": 18,
           "h": 12,
-          "fileSha256": "7c0221cf9c82594665095afe172fb273ebf4b2c6dd84613e7ace51d33992a765"
+          "fileSha256": "c1a18d09619c4a3b860b31db7e96c54dd8ad127930ae7a453cfe513032d0b29d"
         },
         {
           "id": "bd-bgen-grand-arcade-market-hall",
@@ -930,7 +2085,7 @@
           "tier": "xlarge",
           "w": 18,
           "h": 13,
-          "fileSha256": "ee73cbf794e109beecc8739f9305ef5b926cc11755f91d52f5a0d717e04d2d9a"
+          "fileSha256": "86a79ebc3cef4c472abfa24334049fb779080dcc7d8b9b079f3ef7efa2974dff"
         },
         {
           "id": "bd-bgen-twin-spire-cathedral",
@@ -939,7 +2094,7 @@
           "tier": "xlarge",
           "w": 16,
           "h": 14,
-          "fileSha256": "692cb4e6da547a152fd0d666d0c2e767d0aaf41ea648cb92a914b0f1599cb02d"
+          "fileSha256": "5148349e10aba35125839bc13d9ec3dc91b09ce033dfae37e77773efaac5b2de"
         },
         {
           "id": "bd-bgen-harbour-bastion-citadel",
@@ -948,7 +2103,7 @@
           "tier": "xlarge",
           "w": 16,
           "h": 12,
-          "fileSha256": "cdef786470080d579c4c74ba71e438a9bc714a515a26c5a2d6724b7d849adbc7"
+          "fileSha256": "7a2fad7e380d4d68aeef9485e340f67c1127a8c50cdd1a9daa67314817073841"
         },
         {
           "id": "bd-bgen-royal-academy-cloister",
@@ -956,8 +2111,8 @@
           "topology": "cloister_quad",
           "tier": "xlarge",
           "w": 18,
-          "h": 14,
-          "fileSha256": "07ded265170cf5030acf63a0a56f90f4221bde17c5f69ebad51340b13b313e58"
+          "h": 15,
+          "fileSha256": "e5cb5450bf39e7662c671d57d5f84ab85fcb3914218e863698b3f99e236886c4"
         },
         {
           "id": "bd-bgen-clocktower-city-hall",
@@ -992,8 +2147,8 @@
           "topology": "cruciform_portico",
           "tier": "xlarge",
           "w": 16,
-          "h": 11,
-          "fileSha256": "39e28ba577f1a00f5c4038bc39b3c2bd16af18b1cc4e180ccb8d64739157a577"
+          "h": 12,
+          "fileSha256": "0bfb87b3e7c89fc9db34c0f8ae16477f154ad1b9ba8a884a5770e4e8142d5404"
         },
         {
           "id": "bd-bgen-royal-sunlight-cathedral",
@@ -1030,6 +2185,96 @@
           "w": 15,
           "h": 13,
           "fileSha256": "8fc294b37cfc8875fbbe0e9eafacc007d15c8a9266ac0a3c81cd2eefcf5108d9"
+        },
+        {
+          "id": "bd-bgen-granite-royal-citadel",
+          "name": "버들 화강암 마름돌 왕성 & 4각 총안 옹성",
+          "topology": "cloister_quad",
+          "tier": "xlarge",
+          "w": 18,
+          "h": 14,
+          "fileSha256": "af64a3021d7cdc6cd37d2f0d37fe123762714c232d786a1e3e745d001798549c"
+        },
+        {
+          "id": "bd-bgen-basalt-ironclad-keep",
+          "name": "흑현무암 철갑 요새성 & 성벽 구름다리",
+          "topology": "skybridge_twin",
+          "tier": "xlarge",
+          "w": 16,
+          "h": 13,
+          "fileSha256": "4069e0cab906307ad12c7c7487c8f9d71437c07d709d4d15b8430abffa5db782"
+        },
+        {
+          "id": "bd-bgen-sandstone-frontier-bastion",
+          "name": "황토사암 변경 대성채 & 성곽 축대계단",
+          "topology": "terrace_acropolis",
+          "tier": "xlarge",
+          "w": 16,
+          "h": 13,
+          "fileSha256": "6a4859fae07296e2a0c194e59fa8e130fc3fae52a2a3a222f65e4fe35f2a18e3"
+        },
+        {
+          "id": "bd-bgen-crimson-garrison-castle",
+          "name": "적벽돌·백석귀돌 근위 기사단성",
+          "topology": "courtyard_u",
+          "tier": "xlarge",
+          "w": 16,
+          "h": 13,
+          "fileSha256": "420d36c1f192feee0290a57e5d01150af18a2c3370a9f1d7639656365fe399bc"
+        },
+        {
+          "id": "bd-bgen-venetian-doge-palazzo",
+          "name": "베네치아 고딕 제비꼬리·네잎열주 해상총독관",
+          "topology": "arcade_hall",
+          "tier": "xlarge",
+          "w": 16,
+          "h": 13,
+          "fileSha256": "0faffe5019b55fa24293a222a2e9f23c62e780a018a04295aa8cffc6c9c2dccf"
+        },
+        {
+          "id": "bd-bgen-hanseatic-stepped-guildrow",
+          "name": "한자·플랑드르 3연 계단·종형박공 상인길드 연립관",
+          "topology": "canopy_annex",
+          "tier": "xlarge",
+          "w": 16,
+          "h": 13,
+          "fileSha256": "bba862103e8a4d479e05f8f476b1ed916b942a1d85e3254f841f3eee9915ef48"
+        },
+        {
+          "id": "bd-bgen-baroque-verdigris-opera",
+          "name": "네오바로크 청동녹청 황금돔 왕립 오페라하우스",
+          "topology": "cruciform_portico",
+          "tier": "xlarge",
+          "w": 18,
+          "h": 14,
+          "fileSha256": "9cb73651434c83c5a1ba9aea8d6859898ce03d5a8268e3323457724f57e2c690"
+        },
+        {
+          "id": "bd-bgen-andalusian-mudejar-alcazar",
+          "name": "안달루시아 무데하르 적백홍예·아줄레주 정원궁",
+          "topology": "cloister_quad",
+          "tier": "xlarge",
+          "w": 16,
+          "h": 14,
+          "fileSha256": "fbccd35f92e459eac067525e6ee6eb33f5d09dc7e1290daa7707b72ce25d4380"
+        },
+        {
+          "id": "bd-bgen-byzantine-polychrome-basilica",
+          "name": "비잔틴 다중 반구돔·호층 줄무늬 대성전",
+          "topology": "terrace_acropolis",
+          "tier": "xlarge",
+          "w": 16,
+          "h": 14,
+          "fileSha256": "afd18e5ffdf34e5e843185d6cca61a16f490016b90d0474e2a3a60a8e2366899"
+        },
+        {
+          "id": "bd-bgen-nordic-dragon-stave-hall",
+          "name": "노르딕 용머리 3단 지붕 스타브 목조 대회당",
+          "topology": "asymmetric_tower_l",
+          "tier": "xlarge",
+          "w": 15,
+          "h": 12,
+          "fileSha256": "24c5de51ab299fc5e0cc6190bfa32d01229ed3859b79274f51f21541ec5184ba"
         }
       ]
     },

@@ -1,6 +1,6 @@
 {
   "kitId": "beodeul-city-bgen-v1",
-  "title": "버들항(beodeul_city) 조립형 중·대형(L·XL) 16동 시공 건축 키트 v1",
+  "title": "버들항(beodeul_city) 조립형 중·대형(L·XL) 26동 시공 건축 키트 v1",
   "model": "gemini-4-carbon (thought_level: medium)",
   "license": "CC0",
   "palette": "../../../harness/building-gen/palettes/beodeul-city.json",
@@ -222,10 +222,10 @@
     },
     {
       "id": "tc_skybridge_arch_2f",
-      "name": "버들 2층 하프팀버 석조 아치 구름다리",
+      "name": "버들 2층 하프팀버 석조 대아치 구름다리",
       "role": "skybridge",
       "w": 4,
-      "h": 3,
+      "h": 7,
       "grounded": true,
       "file": "tc_skybridge_arch_2f.png"
     },
@@ -481,7 +481,7 @@
       "file": "sl_piloti_cloister_walk.png",
       "role": "piloti_bay",
       "w": 4,
-      "h": 2,
+      "h": 3,
       "grounded": true
     },
     {
@@ -490,7 +490,7 @@
       "file": "sl_arch_cloister_gate.png",
       "role": "arcade_bay",
       "w": 2,
-      "h": 3,
+      "h": 4,
       "grounded": true
     },
     {
@@ -807,7 +807,7 @@
       "name": "버들 대도서관 6열주 코린트 대포티코",
       "role": "grand_portal",
       "w": 6,
-      "h": 3,
+      "h": 4,
       "file": "cg_portal_library_colonnade_6w.png"
     },
     {
@@ -821,10 +821,10 @@
     },
     {
       "id": "cg_piloti_library_loggia_4w",
-      "name": "버들 대도서관 1층 개방 아치 필로티 회랑",
-      "role": "piloti_bay",
+      "name": "버들 대도서관 1층 궁륭 열람 회랑 아케이드",
+      "role": "arcade_bay",
       "w": 4,
-      "h": 2,
+      "h": 3,
       "grounded": true,
       "file": "cg_piloti_library_loggia_4w.png"
     },
@@ -1084,6 +1084,1438 @@
       "h": 4,
       "grounded": true,
       "file": "rs_portal_paladin_gate_3w.png"
+    },
+    {
+      "id": "cf_parapet_granite_l",
+      "name": "버들 화강암 마름돌 3/4 성벽보도 총안 상단 좌",
+      "role": "band_left",
+      "w": 1,
+      "h": 2,
+      "file": "cf_parapet_granite_l.png"
+    },
+    {
+      "id": "cf_parapet_granite_m",
+      "name": "버들 화강암 마름돌 3/4 성벽보도 총안 상단 중",
+      "role": "band_mid",
+      "w": 1,
+      "h": 2,
+      "file": "cf_parapet_granite_m.png"
+    },
+    {
+      "id": "cf_parapet_granite_r",
+      "name": "버들 화강암 마름돌 3/4 성벽보도 총안 상단 우",
+      "role": "band_right",
+      "w": 1,
+      "h": 2,
+      "file": "cf_parapet_granite_r.png"
+    },
+    {
+      "id": "cf_wall_granite_l",
+      "name": "버들 화강암 마름돌 외벽 좌",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "file": "cf_wall_granite_l.png"
+    },
+    {
+      "id": "cf_wall_granite_mA",
+      "name": "버들 화강암 마름돌 외벽 중A",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "cf_wall_granite_mA.png"
+    },
+    {
+      "id": "cf_wall_granite_mB",
+      "name": "버들 화강암 마름돌 외벽 중B",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "cf_wall_granite_mB.png"
+    },
+    {
+      "id": "cf_wall_granite_r",
+      "name": "버들 화강암 마름돌 외벽 우",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "file": "cf_wall_granite_r.png"
+    },
+    {
+      "id": "cf_wall_granite_pl",
+      "name": "버들 화강암 마름돌 성벽 기단 좌",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "cf_wall_granite_pl.png"
+    },
+    {
+      "id": "cf_wall_granite_pmA",
+      "name": "버들 화강암 마름돌 성벽 기단 중A",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "cf_wall_granite_pmA.png"
+    },
+    {
+      "id": "cf_wall_granite_pmB",
+      "name": "버들 화강암 마름돌 성벽 기단 중B",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "cf_wall_granite_pmB.png"
+    },
+    {
+      "id": "cf_wall_granite_pr",
+      "name": "버들 화강암 마름돌 성벽 기단 우",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "cf_wall_granite_pr.png"
+    },
+    {
+      "id": "cf_gate_granite_4w",
+      "name": "버들 화강암 마름돌 3/4 문루지붕 대성문 4x4",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 4,
+      "file": "cf_gate_granite_4w.png"
+    },
+    {
+      "id": "cf_parapet_basalt_l",
+      "name": "버들 흑현무암 철갑석 3/4 성벽보도 총안 상단 좌",
+      "role": "band_left",
+      "w": 1,
+      "h": 2,
+      "file": "cf_parapet_basalt_l.png"
+    },
+    {
+      "id": "cf_parapet_basalt_m",
+      "name": "버들 흑현무암 철갑석 3/4 성벽보도 총안 상단 중",
+      "role": "band_mid",
+      "w": 1,
+      "h": 2,
+      "file": "cf_parapet_basalt_m.png"
+    },
+    {
+      "id": "cf_parapet_basalt_r",
+      "name": "버들 흑현무암 철갑석 3/4 성벽보도 총안 상단 우",
+      "role": "band_right",
+      "w": 1,
+      "h": 2,
+      "file": "cf_parapet_basalt_r.png"
+    },
+    {
+      "id": "cf_wall_basalt_l",
+      "name": "버들 흑현무암 철갑석 외벽 좌",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "file": "cf_wall_basalt_l.png"
+    },
+    {
+      "id": "cf_wall_basalt_mA",
+      "name": "버들 흑현무암 철갑석 외벽 중A",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "cf_wall_basalt_mA.png"
+    },
+    {
+      "id": "cf_wall_basalt_mB",
+      "name": "버들 흑현무암 철갑석 외벽 중B",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "cf_wall_basalt_mB.png"
+    },
+    {
+      "id": "cf_wall_basalt_r",
+      "name": "버들 흑현무암 철갑석 외벽 우",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "file": "cf_wall_basalt_r.png"
+    },
+    {
+      "id": "cf_wall_basalt_pl",
+      "name": "버들 흑현무암 철갑석 성벽 기단 좌",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "cf_wall_basalt_pl.png"
+    },
+    {
+      "id": "cf_wall_basalt_pmA",
+      "name": "버들 흑현무암 철갑석 성벽 기단 중A",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "cf_wall_basalt_pmA.png"
+    },
+    {
+      "id": "cf_wall_basalt_pmB",
+      "name": "버들 흑현무암 철갑석 성벽 기단 중B",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "cf_wall_basalt_pmB.png"
+    },
+    {
+      "id": "cf_wall_basalt_pr",
+      "name": "버들 흑현무암 철갑석 성벽 기단 우",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "cf_wall_basalt_pr.png"
+    },
+    {
+      "id": "cf_gate_basalt_4w",
+      "name": "버들 흑현무암 철갑석 3/4 문루지붕 대성문 4x4",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 4,
+      "grounded": true,
+      "file": "cf_gate_basalt_4w.png"
+    },
+    {
+      "id": "cf_parapet_sandstone_l",
+      "name": "버들 황토사암 거석 3/4 성벽보도 총안 상단 좌",
+      "role": "band_left",
+      "w": 1,
+      "h": 2,
+      "file": "cf_parapet_sandstone_l.png"
+    },
+    {
+      "id": "cf_parapet_sandstone_m",
+      "name": "버들 황토사암 거석 3/4 성벽보도 총안 상단 중",
+      "role": "band_mid",
+      "w": 1,
+      "h": 2,
+      "file": "cf_parapet_sandstone_m.png"
+    },
+    {
+      "id": "cf_parapet_sandstone_r",
+      "name": "버들 황토사암 거석 3/4 성벽보도 총안 상단 우",
+      "role": "band_right",
+      "w": 1,
+      "h": 2,
+      "file": "cf_parapet_sandstone_r.png"
+    },
+    {
+      "id": "cf_wall_sandstone_l",
+      "name": "버들 황토사암 거석 외벽 좌",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "file": "cf_wall_sandstone_l.png"
+    },
+    {
+      "id": "cf_wall_sandstone_mA",
+      "name": "버들 황토사암 거석 외벽 중A",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "cf_wall_sandstone_mA.png"
+    },
+    {
+      "id": "cf_wall_sandstone_mB",
+      "name": "버들 황토사암 거석 외벽 중B",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "cf_wall_sandstone_mB.png"
+    },
+    {
+      "id": "cf_wall_sandstone_r",
+      "name": "버들 황토사암 거석 외벽 우",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "file": "cf_wall_sandstone_r.png"
+    },
+    {
+      "id": "cf_wall_sandstone_pl",
+      "name": "버들 황토사암 거석 성벽 기단 좌",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "cf_wall_sandstone_pl.png"
+    },
+    {
+      "id": "cf_wall_sandstone_pmA",
+      "name": "버들 황토사암 거석 성벽 기단 중A",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "cf_wall_sandstone_pmA.png"
+    },
+    {
+      "id": "cf_wall_sandstone_pmB",
+      "name": "버들 황토사암 거석 성벽 기단 중B",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "cf_wall_sandstone_pmB.png"
+    },
+    {
+      "id": "cf_wall_sandstone_pr",
+      "name": "버들 황토사암 거석 성벽 기단 우",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "cf_wall_sandstone_pr.png"
+    },
+    {
+      "id": "cf_gate_sandstone_4w",
+      "name": "버들 황토사암 거석 3/4 문루지붕 대성문 4x4",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 4,
+      "file": "cf_gate_sandstone_4w.png"
+    },
+    {
+      "id": "cf_parapet_crimson_l",
+      "name": "버들 적벽돌 백석귀돌 3/4 성벽보도 총안 상단 좌",
+      "role": "band_left",
+      "w": 1,
+      "h": 2,
+      "file": "cf_parapet_crimson_l.png"
+    },
+    {
+      "id": "cf_parapet_crimson_m",
+      "name": "버들 적벽돌 백석귀돌 3/4 성벽보도 총안 상단 중",
+      "role": "band_mid",
+      "w": 1,
+      "h": 2,
+      "file": "cf_parapet_crimson_m.png"
+    },
+    {
+      "id": "cf_parapet_crimson_r",
+      "name": "버들 적벽돌 백석귀돌 3/4 성벽보도 총안 상단 우",
+      "role": "band_right",
+      "w": 1,
+      "h": 2,
+      "file": "cf_parapet_crimson_r.png"
+    },
+    {
+      "id": "cf_wall_crimson_l",
+      "name": "버들 적벽돌 백석귀돌 외벽 좌",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "file": "cf_wall_crimson_l.png"
+    },
+    {
+      "id": "cf_wall_crimson_mA",
+      "name": "버들 적벽돌 백석귀돌 외벽 중A",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "cf_wall_crimson_mA.png"
+    },
+    {
+      "id": "cf_wall_crimson_mB",
+      "name": "버들 적벽돌 백석귀돌 외벽 중B",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "cf_wall_crimson_mB.png"
+    },
+    {
+      "id": "cf_wall_crimson_r",
+      "name": "버들 적벽돌 백석귀돌 외벽 우",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "file": "cf_wall_crimson_r.png"
+    },
+    {
+      "id": "cf_wall_crimson_pl",
+      "name": "버들 적벽돌 백석귀돌 성벽 기단 좌",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "cf_wall_crimson_pl.png"
+    },
+    {
+      "id": "cf_wall_crimson_pmA",
+      "name": "버들 적벽돌 백석귀돌 성벽 기단 중A",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "cf_wall_crimson_pmA.png"
+    },
+    {
+      "id": "cf_wall_crimson_pmB",
+      "name": "버들 적벽돌 백석귀돌 성벽 기단 중B",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "cf_wall_crimson_pmB.png"
+    },
+    {
+      "id": "cf_wall_crimson_pr",
+      "name": "버들 적벽돌 백석귀돌 성벽 기단 우",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "cf_wall_crimson_pr.png"
+    },
+    {
+      "id": "cf_gate_crimson_4w",
+      "name": "버들 적벽돌 백석귀돌 3/4 문루지붕 대성문 4x4",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 4,
+      "file": "cf_gate_crimson_4w.png"
+    },
+    {
+      "id": "cf_barbican_granite_open_4w",
+      "name": "버들 화강암 왕성 3/4 성벽보도·개방 옹성 대성문 4x4",
+      "role": "piloti_bay",
+      "w": 4,
+      "h": 4,
+      "grounded": true,
+      "file": "cf_barbican_granite_open_4w.png"
+    },
+    {
+      "id": "cf_tower_granite_top_4w",
+      "name": "버들 성곽 granite 3/4 망루 상부 4w",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 18,
+      "file": "cf_tower_granite_top_4w.png"
+    },
+    {
+      "id": "cf_tower_granite_shaft_4w",
+      "name": "버들 성곽 granite 탑 탑신 4w",
+      "role": "tower_shaft",
+      "w": 4,
+      "h": 2,
+      "file": "cf_tower_granite_shaft_4w.png"
+    },
+    {
+      "id": "cf_tower_granite_shaft_b_4w",
+      "name": "버들 성곽 granite 탑 탑신B 4w",
+      "role": "tower_shaft",
+      "w": 4,
+      "h": 2,
+      "file": "cf_tower_granite_shaft_b_4w.png"
+    },
+    {
+      "id": "cf_tower_granite_base_4w",
+      "name": "버들 성곽 granite 탑 기단 4w",
+      "role": "tower_base",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "cf_tower_granite_base_4w.png"
+    },
+    {
+      "id": "cf_tower_basalt_top_4w",
+      "name": "버들 성곽 basalt 3/4 망루 상부 4w",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 18,
+      "file": "cf_tower_basalt_top_4w.png"
+    },
+    {
+      "id": "cf_tower_basalt_shaft_4w",
+      "name": "버들 성곽 basalt 탑 탑신 4w",
+      "role": "tower_shaft",
+      "w": 4,
+      "h": 2,
+      "file": "cf_tower_basalt_shaft_4w.png"
+    },
+    {
+      "id": "cf_tower_basalt_shaft_b_4w",
+      "name": "버들 성곽 basalt 탑 탑신B 4w",
+      "role": "tower_shaft",
+      "w": 4,
+      "h": 2,
+      "file": "cf_tower_basalt_shaft_b_4w.png"
+    },
+    {
+      "id": "cf_tower_basalt_base_4w",
+      "name": "버들 성곽 basalt 탑 기단 4w",
+      "role": "tower_base",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "cf_tower_basalt_base_4w.png"
+    },
+    {
+      "id": "cf_tower_sandstone_top_4w",
+      "name": "버들 성곽 sandstone 3/4 망루 상부 4w",
+      "role": "tower_top",
+      "w": 4,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 18,
+      "file": "cf_tower_sandstone_top_4w.png"
+    },
+    {
+      "id": "cf_tower_sandstone_shaft_4w",
+      "name": "버들 성곽 sandstone 탑 탑신 4w",
+      "role": "tower_shaft",
+      "w": 4,
+      "h": 2,
+      "file": "cf_tower_sandstone_shaft_4w.png"
+    },
+    {
+      "id": "cf_tower_sandstone_shaft_b_4w",
+      "name": "버들 성곽 sandstone 탑 탑신B 4w",
+      "role": "tower_shaft",
+      "w": 4,
+      "h": 2,
+      "file": "cf_tower_sandstone_shaft_b_4w.png"
+    },
+    {
+      "id": "cf_tower_sandstone_base_4w",
+      "name": "버들 성곽 sandstone 탑 기단 4w",
+      "role": "tower_base",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "cf_tower_sandstone_base_4w.png"
+    },
+    {
+      "id": "cf_crown_granite_donjon_6w",
+      "name": "버들 화강암 왕성 대천수각 3/4 청석지붕 크라운 6x4",
+      "role": "crown",
+      "w": 6,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 22,
+      "file": "cf_crown_granite_donjon_6w.png"
+    },
+    {
+      "id": "cf_side_rampart_granite_w_2w",
+      "name": "버들 화강암 왕성 3/4 남북 측면 성곽보도 서측 2x5",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 5,
+      "file": "cf_side_rampart_granite_w_2w.png"
+    },
+    {
+      "id": "cf_side_rampart_granite_e_2w",
+      "name": "버들 화강암 왕성 3/4 남북 측면 성곽보도 동측 2x5",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 5,
+      "file": "cf_side_rampart_granite_e_2w.png"
+    },
+    {
+      "id": "cf_basalt_roof_l",
+      "name": "버들 흑현무암 본성 3/4 청석 우진각지붕 좌",
+      "role": "roof_left",
+      "w": 1,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 22,
+      "file": "cf_basalt_roof_l.png"
+    },
+    {
+      "id": "cf_basalt_roof_mA",
+      "name": "버들 흑현무암 본성 3/4 청석 우진각지붕 중A",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "cf_basalt_roof_mA.png"
+    },
+    {
+      "id": "cf_basalt_roof_mB",
+      "name": "버들 흑현무암 본성 3/4 청석 우진각지붕 중B",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "cf_basalt_roof_mB.png"
+    },
+    {
+      "id": "cf_basalt_roof_r",
+      "name": "버들 흑현무암 본성 3/4 청석 우진각지붕 우",
+      "role": "roof_right",
+      "w": 1,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 22,
+      "file": "cf_basalt_roof_r.png"
+    },
+    {
+      "id": "cf_basalt_keep_crown_6w",
+      "name": "버들 흑현무암 본성 무절벽 대칭 3/4 청석 우진각지붕 6x3",
+      "role": "crown",
+      "w": 6,
+      "h": 3,
+      "file": "cf_basalt_keep_crown_6w.png"
+    },
+    {
+      "id": "cf_skybridge_basalt_4w",
+      "name": "버들 흑현무암 3/4 성벽보도 구름다리 대아치 4x5",
+      "role": "skybridge",
+      "w": 4,
+      "h": 5,
+      "grounded": true,
+      "file": "cf_skybridge_basalt_4w.png"
+    },
+    {
+      "id": "cf_arcade_basalt_armory_4w",
+      "name": "버들 흑현무암 3/4 우진각지붕 병기고 쌍아치 전진보루 4x4",
+      "role": "arcade_bay",
+      "w": 4,
+      "h": 4,
+      "grounded": true,
+      "file": "cf_arcade_basalt_armory_4w.png"
+    },
+    {
+      "id": "cf_sand_roof_l2",
+      "name": "버들 황토사암 변경성채 3/4 광폭 서측 우진각지붕 2x3",
+      "role": "roof_left",
+      "w": 2,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 20,
+      "file": "cf_sand_roof_l2.png"
+    },
+    {
+      "id": "cf_sand_roof_mA",
+      "name": "버들 황토사암 변경성채 3/4 기와 우진각지붕 중A",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "cf_sand_roof_mA.png"
+    },
+    {
+      "id": "cf_sand_roof_mB",
+      "name": "버들 황토사암 변경성채 3/4 기와 우진각지붕 중B",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 3,
+      "file": "cf_sand_roof_mB.png"
+    },
+    {
+      "id": "cf_bastion_sandstone_outwork_4w",
+      "name": "버들 황토사암 3/4 포대데크 전진 치성 보루 4x4",
+      "role": "prop_addon",
+      "w": 4,
+      "h": 4,
+      "grounded": true,
+      "file": "cf_bastion_sandstone_outwork_4w.png"
+    },
+    {
+      "id": "cf_rampart_sandstone_2w",
+      "name": "버들 황토사암 3/4 테라스보도·총안 축대 중 2x2",
+      "role": "wall_fence",
+      "w": 2,
+      "h": 2,
+      "grounded": true,
+      "file": "cf_rampart_sandstone_2w.png"
+    },
+    {
+      "id": "cf_rampart_sandstone_r_2w",
+      "name": "버들 황토사암 3/4 테라스보도·총안 축대 우단 2x2",
+      "role": "wall_fence",
+      "w": 2,
+      "h": 2,
+      "grounded": true,
+      "file": "cf_rampart_sandstone_r_2w.png"
+    },
+    {
+      "id": "cf_stair_sandstone_4w",
+      "name": "버들 황토사암 3/4 경사소매돌 광폭 대계단 4x2",
+      "role": "terrace_stair",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "cf_stair_sandstone_4w.png"
+    },
+    {
+      "id": "cf_tower_crimson_conical_4w",
+      "name": "버들 적벽돌 원통·급경사 청석 원뿔 포탑 크라운 4x5",
+      "role": "tower_top",
+      "w": 4,
+      "h": 5,
+      "projection": "radial_34",
+      "file": "cf_tower_crimson_conical_4w.png"
+    },
+    {
+      "id": "cf_tower_crimson_cyl_shaft_a_4w",
+      "name": "버들 적벽돌 원통형 곡률 포탑 탑신 A 4w",
+      "role": "tower_shaft",
+      "w": 4,
+      "h": 2,
+      "file": "cf_tower_crimson_cyl_shaft_a_4w.png"
+    },
+    {
+      "id": "cf_tower_crimson_cyl_shaft_b_4w",
+      "name": "버들 적벽돌 원통형 곡률 포탑 탑신 B 4w",
+      "role": "tower_shaft",
+      "w": 4,
+      "h": 2,
+      "file": "cf_tower_crimson_cyl_shaft_b_4w.png"
+    },
+    {
+      "id": "cf_tower_crimson_cyl_base_4w",
+      "name": "버들 적벽돌 원통형 포탑 암화강암 방사석축 기단 4w",
+      "role": "tower_base",
+      "w": 4,
+      "h": 2,
+      "projection": "radial_34",
+      "minEllipseSagPx": 7,
+      "minEllipseRatio": 0.25,
+      "grounded": true,
+      "file": "cf_tower_crimson_cyl_base_4w.png"
+    },
+    {
+      "id": "cf_crimson_curtain_roof_mA",
+      "name": "버들 적벽돌 기사단성 본성 청석지붕 mA",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 2,
+      "file": "cf_crimson_curtain_roof_mA.png"
+    },
+    {
+      "id": "cf_crimson_curtain_roof_mB",
+      "name": "버들 적벽돌 기사단성 본성 청석지붕 mB",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 2,
+      "file": "cf_crimson_curtain_roof_mB.png"
+    },
+    {
+      "id": "cf_crimson_dormer_2w",
+      "name": "버들 적벽돌 기사단성 3/4 입체 지붕창 2w",
+      "role": "dormer_34",
+      "w": 2,
+      "h": 2,
+      "file": "cf_crimson_dormer_2w.png"
+    },
+    {
+      "id": "cf_eave_parapet_crimson_m",
+      "name": "버들 적벽돌 본성 처마밑 3/4 성벽보도 총안 중",
+      "role": "band_mid",
+      "w": 1,
+      "h": 2,
+      "file": "cf_eave_parapet_crimson_m.png"
+    },
+    {
+      "id": "cf_win_granite_2w",
+      "name": "버들 화강암 성곽 철창 쌍아치창 2w",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "cf_win_granite_2w.png"
+    },
+    {
+      "id": "cf_win_basalt_2w",
+      "name": "버들 흑현무암 화톳불 총안 쌍창 2w",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "cf_win_basalt_2w.png"
+    },
+    {
+      "id": "cf_win_sandstone_2w",
+      "name": "버들 황토사암 아치 격자 성곽창 2w",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "cf_win_sandstone_2w.png"
+    },
+    {
+      "id": "cf_win_crimson_2w",
+      "name": "버들 적벽돌 백석귀돌 아치 성곽창 2w",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "cf_win_crimson_2w.png"
+    },
+    {
+      "id": "cf_win_basalt_r_2w",
+      "name": "버들 흑현무암 우익 중앙정렬 쌍창 2w",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "cf_win_basalt_r_2w.png"
+    },
+    {
+      "id": "eu_venice_wing_crest_l_5w",
+      "name": "베네치아 3/4 단정점 우진각기와·제비꼬리 총안 좌익 5x3",
+      "role": "roof_left",
+      "w": 5,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 20,
+      "file": "eu_venice_wing_crest_l_5w.png"
+    },
+    {
+      "id": "eu_venice_wing_crest_r_5w",
+      "name": "베네치아 3/4 단정점 우진각기와·제비꼬리 총안 우익 5x3",
+      "role": "roof_right",
+      "w": 5,
+      "h": 3,
+      "projection": "hip_34",
+      "minSideEavePx": 20,
+      "file": "eu_venice_wing_crest_r_5w.png"
+    },
+    {
+      "id": "eu_venice_diaper_l",
+      "name": "베네치아 베로나 대리석 외벽 좌",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "file": "eu_venice_diaper_l.png"
+    },
+    {
+      "id": "eu_venice_diaper_mA",
+      "name": "베네치아 베로나 대리석 외벽 중A",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "eu_venice_diaper_mA.png"
+    },
+    {
+      "id": "eu_venice_diaper_mB",
+      "name": "베네치아 베로나 대리석 외벽 중B",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "eu_venice_diaper_mB.png"
+    },
+    {
+      "id": "eu_venice_diaper_r",
+      "name": "베네치아 베로나 대리석 외벽 우",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "file": "eu_venice_diaper_r.png"
+    },
+    {
+      "id": "eu_venice_win_trefoil_2w",
+      "name": "베네치아 고딕 첨두 발코니 쌍창 2w",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "eu_venice_win_trefoil_2w.png"
+    },
+    {
+      "id": "eu_venice_quatrefoil_5w",
+      "name": "베네치아 2층 귀기둥·4연 네잎 트레이서리 열주랑 5w",
+      "role": "prop_addon",
+      "w": 5,
+      "h": 2,
+      "file": "eu_venice_quatrefoil_5w.png"
+    },
+    {
+      "id": "eu_venice_arcade_5w",
+      "name": "베네치아 1층 심연회랑 첨두아치 열주랑 5w",
+      "role": "arcade_bay",
+      "w": 5,
+      "h": 3,
+      "grounded": true,
+      "file": "eu_venice_arcade_5w.png"
+    },
+    {
+      "id": "eu_venice_porta_crown_6w",
+      "name": "베네치아 총독관 중앙용마루 포르타 크라운 6x5",
+      "role": "crown",
+      "w": 6,
+      "h": 5,
+      "projection": "pavilion_34",
+      "minSideEavePx": 18,
+      "requireOverhang": false,
+      "file": "eu_venice_porta_crown_6w.png"
+    },
+    {
+      "id": "eu_venice_porta_gate_6w",
+      "name": "베네치아 총독관 3/4 캐노피 포르타 대문 6x7",
+      "role": "grand_portal",
+      "w": 6,
+      "h": 7,
+      "file": "eu_venice_porta_gate_6w.png"
+    },
+    {
+      "id": "eu_venice_marble_stair_6w",
+      "name": "베네치아 총독관 3/4 난간상판·진홍카펫 대리석 계단 6x1",
+      "role": "terrace_stair",
+      "w": 6,
+      "h": 1,
+      "grounded": true,
+      "file": "eu_venice_marble_stair_6w.png"
+    },
+    {
+      "id": "eu_flemish_crowstep_gable_5w",
+      "name": "플랑드르 중앙용마루 3/4지붕·계단박공 5x5",
+      "role": "gable_front",
+      "w": 5,
+      "h": 5,
+      "file": "eu_flemish_crowstep_gable_5w.png"
+    },
+    {
+      "id": "eu_flemish_body_5w",
+      "name": "플랑드르 상인관 덧창·아치현관 하부 5x6",
+      "role": "prop_addon",
+      "w": 5,
+      "h": 6,
+      "grounded": true,
+      "file": "eu_flemish_body_5w.png"
+    },
+    {
+      "id": "eu_dutch_bell_gable_6w",
+      "name": "암스테르담 중앙용마루 3/4기와·종형박공 6x5",
+      "role": "gable_front",
+      "w": 6,
+      "h": 5,
+      "file": "eu_dutch_bell_gable_6w.png"
+    },
+    {
+      "id": "eu_dutch_council_frieze_6w",
+      "name": "암스테르담 상인길드 참사회 층 6x3",
+      "role": "prop_addon",
+      "w": 6,
+      "h": 3,
+      "file": "eu_dutch_council_frieze_6w.png"
+    },
+    {
+      "id": "eu_dutch_canopy_portal_6w",
+      "name": "암스테르담 3/4 녹청캐노피·계단포치 대문 6x5",
+      "role": "canopy_portal",
+      "w": 6,
+      "h": 5,
+      "grounded": true,
+      "file": "eu_dutch_canopy_portal_6w.png"
+    },
+    {
+      "id": "eu_hanse_pinnacle_gable_5w",
+      "name": "한자동맹 중앙용마루 3/4지붕·블라인드아치 박공 5x5",
+      "role": "gable_front",
+      "w": 5,
+      "h": 5,
+      "file": "eu_hanse_pinnacle_gable_5w.png"
+    },
+    {
+      "id": "eu_hanse_shopfront_5w",
+      "name": "한자동맹 환전소 덧창·아치현관 하부 5x6",
+      "role": "prop_addon",
+      "w": 5,
+      "h": 6,
+      "grounded": true,
+      "file": "eu_hanse_shopfront_5w.png"
+    },
+    {
+      "id": "eu_opera_verdigris_dome_8w",
+      "name": "바로크 오페라 구면그라데이션 황금리브 대돔 8x5",
+      "role": "crown",
+      "w": 8,
+      "h": 5,
+      "projection": "pavilion_34",
+      "minSideEavePx": 16,
+      "requireOverhang": false,
+      "file": "eu_opera_verdigris_dome_8w.png"
+    },
+    {
+      "id": "eu_opera_mansard_l_5w",
+      "name": "바로크 3/4 평상판 청동녹청 맨사드 지붕 좌 5x3",
+      "role": "crown",
+      "w": 5,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 16,
+      "requireOverhang": false,
+      "file": "eu_opera_mansard_l_5w.png"
+    },
+    {
+      "id": "eu_opera_mansard_r_5w",
+      "name": "바로크 3/4 평상판 청동녹청 맨사드 지붕 우 5x3",
+      "role": "crown",
+      "w": 5,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 16,
+      "requireOverhang": false,
+      "file": "eu_opera_mansard_r_5w.png"
+    },
+    {
+      "id": "eu_opera_wing_7h",
+      "name": "바로크 오페라 1층석주기단·대리석뮤즈상 익랑 5x7",
+      "role": "prop_addon",
+      "w": 5,
+      "h": 7,
+      "grounded": true,
+      "file": "eu_opera_wing_7h.png"
+    },
+    {
+      "id": "eu_opera_foyer_loggia_8w",
+      "name": "바로크 오페라 대칭 아방코르 3중대문·로지아 8x7",
+      "role": "grand_portal",
+      "w": 8,
+      "h": 7,
+      "file": "eu_opera_foyer_loggia_8w.png"
+    },
+    {
+      "id": "eu_opera_grand_stair_8w",
+      "name": "바로크 오페라 3/4 주초상판·구형가로등 대계단 8x2",
+      "role": "terrace_stair",
+      "w": 8,
+      "h": 2,
+      "grounded": true,
+      "file": "eu_opera_grand_stair_8w.png"
+    },
+    {
+      "id": "eu_mudejar_parapet_l",
+      "name": "안달루시아 3/4 기와지붕·계단총안 좌",
+      "role": "band_left",
+      "w": 1,
+      "h": 3,
+      "file": "eu_mudejar_parapet_l.png"
+    },
+    {
+      "id": "eu_mudejar_parapet_m",
+      "name": "안달루시아 3/4 기와지붕·계단총안 중",
+      "role": "band_mid",
+      "w": 1,
+      "h": 3,
+      "file": "eu_mudejar_parapet_m.png"
+    },
+    {
+      "id": "eu_mudejar_parapet_r",
+      "name": "안달루시아 3/4 기와지붕·계단총안 우",
+      "role": "band_right",
+      "w": 1,
+      "h": 3,
+      "file": "eu_mudejar_parapet_r.png"
+    },
+    {
+      "id": "eu_mudejar_wall_l",
+      "name": "안달루시아 회반죽 외벽 l",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "file": "eu_mudejar_wall_l.png"
+    },
+    {
+      "id": "eu_mudejar_wall_mA",
+      "name": "안달루시아 회반죽 외벽 mA",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "eu_mudejar_wall_mA.png"
+    },
+    {
+      "id": "eu_mudejar_wall_mB",
+      "name": "안달루시아 회반죽 외벽 mB",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "eu_mudejar_wall_mB.png"
+    },
+    {
+      "id": "eu_mudejar_wall_r",
+      "name": "안달루시아 회반죽 외벽 r",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "file": "eu_mudejar_wall_r.png"
+    },
+    {
+      "id": "eu_mudejar_retaining_3w",
+      "name": "안달루시아 상궁 3/4 테라스 석조 축대 3x1",
+      "role": "wall_fence",
+      "w": 3,
+      "h": 1,
+      "grounded": true,
+      "file": "eu_mudejar_retaining_3w.png"
+    },
+    {
+      "id": "eu_mudejar_palace_stair_4w",
+      "name": "안달루시아 상궁 밀착 대리석 계단 4x1",
+      "role": "terrace_stair",
+      "w": 4,
+      "h": 1,
+      "grounded": true,
+      "file": "eu_mudejar_palace_stair_4w.png"
+    },
+    {
+      "id": "eu_mudejar_patio_fountain_2w",
+      "name": "안달루시아 중정 3/4 8각 청록수반 분수 2x1",
+      "role": "prop_addon",
+      "w": 2,
+      "h": 1,
+      "grounded": true,
+      "file": "eu_mudejar_patio_fountain_2w.png"
+    },
+    {
+      "id": "eu_mudejar_mirador_6w",
+      "name": "안달루시아 스페인기와 미라도르 망루 6x3",
+      "role": "crown",
+      "w": 6,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 12,
+      "file": "eu_mudejar_mirador_6w.png"
+    },
+    {
+      "id": "eu_mudejar_ambassador_portal_6w",
+      "name": "안달루시아 대칭알피스·세브카 대사관문 6x4",
+      "role": "grand_portal",
+      "w": 6,
+      "h": 4,
+      "file": "eu_mudejar_ambassador_portal_6w.png"
+    },
+    {
+      "id": "eu_mudejar_south_gate_10w",
+      "name": "안달루시아 3/4기와지붕·적백 말발굽 3연 대정원문 10x5",
+      "role": "piloti_bay",
+      "w": 10,
+      "h": 5,
+      "grounded": true,
+      "file": "eu_mudejar_south_gate_10w.png"
+    },
+    {
+      "id": "eu_mudejar_corner_top_n_l_3w",
+      "name": "안달루시아 귀탑 스페인기와 정자 북좌 3x4",
+      "role": "tower_top",
+      "w": 3,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 15,
+      "file": "eu_mudejar_corner_top_n_l_3w.png"
+    },
+    {
+      "id": "eu_mudejar_corner_top_n_r_3w",
+      "name": "안달루시아 귀탑 스페인기와 정자 북우 3x4",
+      "role": "tower_top",
+      "w": 3,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 15,
+      "file": "eu_mudejar_corner_top_n_r_3w.png"
+    },
+    {
+      "id": "eu_mudejar_corner_top_s_l_3w",
+      "name": "안달루시아 귀탑 스페인기와 정자 남좌 3x4",
+      "role": "tower_top",
+      "w": 3,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 15,
+      "requireOverhang": false,
+      "file": "eu_mudejar_corner_top_s_l_3w.png"
+    },
+    {
+      "id": "eu_mudejar_corner_top_s_r_3w",
+      "name": "안달루시아 귀탑 스페인기와 정자 남우 3x4",
+      "role": "tower_top",
+      "w": 3,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 15,
+      "requireOverhang": false,
+      "file": "eu_mudejar_corner_top_s_r_3w.png"
+    },
+    {
+      "id": "eu_mudejar_cloister_wing_l_3w",
+      "name": "안달루시아 3/4 성벽보도 회랑익랑 서익 3x5",
+      "role": "tower_shaft",
+      "w": 3,
+      "h": 5,
+      "file": "eu_mudejar_cloister_wing_l_3w.png"
+    },
+    {
+      "id": "eu_mudejar_cloister_wing_r_3w",
+      "name": "안달루시아 3/4 성벽보도 회랑익랑 동익 3x5",
+      "role": "tower_shaft",
+      "w": 3,
+      "h": 5,
+      "file": "eu_mudejar_cloister_wing_r_3w.png"
+    },
+    {
+      "id": "eu_mudejar_corner_base_l_3w",
+      "name": "안달루시아 귀탑 암화강암 지상 기단 좌 3x2",
+      "role": "tower_base",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "eu_mudejar_corner_base_l_3w.png"
+    },
+    {
+      "id": "eu_mudejar_corner_base_r_3w",
+      "name": "안달루시아 귀탑 암화강암 지상 기단 우 3x2",
+      "role": "tower_base",
+      "w": 3,
+      "h": 2,
+      "grounded": true,
+      "file": "eu_mudejar_corner_base_r_3w.png"
+    },
+    {
+      "id": "eu_byz_great_dome_8w",
+      "name": "비잔틴 구면그라데이션 12창 중앙 대반구돔 8x6",
+      "role": "crown",
+      "w": 8,
+      "h": 6,
+      "projection": "radial_34",
+      "minEllipseSagPx": 11,
+      "minEllipseRatio": 0.2,
+      "requireOverhang": false,
+      "file": "eu_byz_great_dome_8w.png"
+    },
+    {
+      "id": "eu_byz_half_dome_l_4w",
+      "name": "비잔틴 구면그라데이션 반원 부돔 좌 4x4",
+      "role": "crown",
+      "w": 4,
+      "h": 4,
+      "file": "eu_byz_half_dome_l_4w.png"
+    },
+    {
+      "id": "eu_byz_half_dome_r_4w",
+      "name": "비잔틴 구면그라데이션 반원 부돔 우 4x4",
+      "role": "crown",
+      "w": 4,
+      "h": 4,
+      "file": "eu_byz_half_dome_r_4w.png"
+    },
+    {
+      "id": "eu_byz_narthex_roof_l2",
+      "name": "비잔틴 나르텍스 3/4 경사기와 처마지붕 좌",
+      "role": "roof_left",
+      "w": 2,
+      "h": 2,
+      "projection": "hip_34",
+      "minSideEavePx": 15,
+      "file": "eu_byz_narthex_roof_l2.png"
+    },
+    {
+      "id": "eu_byz_narthex_roof_mA",
+      "name": "비잔틴 나르텍스 3/4 경사기와 처마지붕 중A",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 2,
+      "file": "eu_byz_narthex_roof_mA.png"
+    },
+    {
+      "id": "eu_byz_narthex_roof_mB",
+      "name": "비잔틴 나르텍스 3/4 경사기와 처마지붕 중B",
+      "role": "roof_mid",
+      "w": 1,
+      "h": 2,
+      "file": "eu_byz_narthex_roof_mB.png"
+    },
+    {
+      "id": "eu_byz_narthex_roof_r2",
+      "name": "비잔틴 나르텍스 3/4 경사기와 처마지붕 우",
+      "role": "roof_right",
+      "w": 2,
+      "h": 2,
+      "projection": "hip_34",
+      "minSideEavePx": 15,
+      "file": "eu_byz_narthex_roof_r2.png"
+    },
+    {
+      "id": "eu_byz_wall_l",
+      "name": "비잔틴 백석기둥·호층 외벽 l",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "file": "eu_byz_wall_l.png"
+    },
+    {
+      "id": "eu_byz_wall_mA",
+      "name": "비잔틴 백석기둥·호층 외벽 mA",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "eu_byz_wall_mA.png"
+    },
+    {
+      "id": "eu_byz_wall_mB",
+      "name": "비잔틴 백석기둥·호층 외벽 mB",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "file": "eu_byz_wall_mB.png"
+    },
+    {
+      "id": "eu_byz_wall_r",
+      "name": "비잔틴 백석기둥·호층 외벽 r",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "file": "eu_byz_wall_r.png"
+    },
+    {
+      "id": "eu_byz_win_triforium_2w",
+      "name": "비잔틴 모자이크 삼연창 2w",
+      "role": "window",
+      "w": 2,
+      "h": 2,
+      "file": "eu_byz_win_triforium_2w.png"
+    },
+    {
+      "id": "eu_byz_mosaic_portal_8w",
+      "name": "비잔틴 나르텍스 대리석기둥·청동 삼중대문 8x3",
+      "role": "grand_portal",
+      "w": 8,
+      "h": 3,
+      "file": "eu_byz_mosaic_portal_8w.png"
+    },
+    {
+      "id": "eu_byz_terrace_wing_4w",
+      "name": "비잔틴 3/4 대리석테라스·단일기단 아크로폴리스 옹벽 4x4",
+      "role": "wall_fence",
+      "w": 4,
+      "h": 4,
+      "grounded": true,
+      "file": "eu_byz_terrace_wing_4w.png"
+    },
+    {
+      "id": "eu_byz_grand_stair_8w",
+      "name": "비잔틴 3/4 대리석참·석줄눈 아크로폴리스 대계단 8x4",
+      "role": "terrace_stair",
+      "w": 8,
+      "h": 4,
+      "grounded": true,
+      "file": "eu_byz_grand_stair_8w.png"
+    },
+    {
+      "id": "eu_nordic_stave_spire_4w",
+      "name": "노르딕 태양바퀴·용머리 치미 스타브 첨탑 4x4",
+      "role": "crown",
+      "w": 4,
+      "h": 4,
+      "projection": "pavilion_34",
+      "minSideEavePx": 9,
+      "file": "eu_nordic_stave_spire_4w.png"
+    },
+    {
+      "id": "eu_nordic_tier2_8w",
+      "name": "노르딕 2단 용머리 너와지붕·스타브 상층 8x3",
+      "role": "crown",
+      "w": 8,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 10,
+      "file": "eu_nordic_tier2_8w.png"
+    },
+    {
+      "id": "eu_nordic_tier1_10w",
+      "name": "노르딕 1단 대회당 광폭 너와지붕 10x3",
+      "role": "crown",
+      "w": 10,
+      "h": 3,
+      "projection": "pavilion_34",
+      "minSideEavePx": 10,
+      "requireOverhang": false,
+      "file": "eu_nordic_tier1_10w.png"
+    },
+    {
+      "id": "eu_nordic_link_gallery_3w",
+      "name": "노르딕 너와지붕 연결복도 3x4",
+      "role": "prop_addon",
+      "w": 3,
+      "h": 4,
+      "grounded": true,
+      "file": "eu_nordic_link_gallery_3w.png"
+    },
+    {
+      "id": "eu_nordic_wall_pl",
+      "name": "노르딕 스타브 목벽·석축기단 pl",
+      "role": "wall_left",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "eu_nordic_wall_pl.png"
+    },
+    {
+      "id": "eu_nordic_wall_pmA",
+      "name": "노르딕 스타브 목벽·석축기단 pmA",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "eu_nordic_wall_pmA.png"
+    },
+    {
+      "id": "eu_nordic_wall_pmB",
+      "name": "노르딕 스타브 목벽·석축기단 pmB",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "eu_nordic_wall_pmB.png"
+    },
+    {
+      "id": "eu_nordic_wall_pm_sh",
+      "name": "노르딕 스타브 목벽·석축기단 pm_sh",
+      "role": "wall_mid",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "eu_nordic_wall_pm_sh.png"
+    },
+    {
+      "id": "eu_nordic_wall_pr_hall",
+      "name": "노르딕 스타브 목벽·석축기단 pr_hall",
+      "role": "wall_right",
+      "w": 1,
+      "h": 2,
+      "grounded": true,
+      "file": "eu_nordic_wall_pr_hall.png"
+    },
+    {
+      "id": "eu_nordic_dragon_portal_4w",
+      "name": "노르딕 3/4 박공포치·우르네스 목조각 대문 4x4",
+      "role": "grand_portal",
+      "w": 4,
+      "h": 4,
+      "grounded": true,
+      "file": "eu_nordic_dragon_portal_4w.png"
+    },
+    {
+      "id": "eu_nordic_tower_shaft_a_4w",
+      "name": "노르딕 목조 종루 shaft_a 4x2",
+      "role": "tower_shaft",
+      "w": 4,
+      "h": 2,
+      "file": "eu_nordic_tower_shaft_a_4w.png"
+    },
+    {
+      "id": "eu_nordic_tower_shaft_b_4w",
+      "name": "노르딕 목조 종루 shaft_b 4x2",
+      "role": "tower_shaft",
+      "w": 4,
+      "h": 2,
+      "file": "eu_nordic_tower_shaft_b_4w.png"
+    },
+    {
+      "id": "eu_nordic_tower_base_4w",
+      "name": "노르딕 목조 종루 기단 4x2",
+      "role": "tower_base",
+      "w": 4,
+      "h": 2,
+      "grounded": true,
+      "file": "eu_nordic_tower_base_4w.png"
     }
   ],
   "compounds": [
@@ -1130,10 +2562,6 @@
           8
         ],
         [
-          8,
-          9
-        ],
-        [
           9,
           9
         ],
@@ -1142,23 +2570,11 @@
           9
         ],
         [
-          11,
-          9
-        ],
-        [
-          8,
-          10
-        ],
-        [
           9,
           10
         ],
         [
           10,
-          10
-        ],
-        [
-          11,
           10
         ],
         [
@@ -1206,7 +2622,7 @@
             "tc_wall_timber2f_mA",
             "tc_wall_timber2f_mB"
           ],
-          "right": "tc_wall_timber2f_r"
+          "right": "tc_wall_timber2f_mB"
         },
         {
           "part": "tc_win_flowerbox",
@@ -1271,7 +2687,7 @@
             "tc_wall_stone1f_mA",
             "tc_wall_stone1f_mB"
           ],
-          "right": "tc_wall_stone1f_r"
+          "right": "tc_wall_stone1f_mB"
         },
         {
           "part": "tc_win_amber_lit",
@@ -1291,7 +2707,12 @@
         {
           "part": "tc_skybridge_arch_2f",
           "x": 8,
-          "y": 6
+          "y": 5
+        },
+        {
+          "part": "tc_roof_hip_mA",
+          "x": 12,
+          "y": 5
         },
         {
           "macro": "ridge_span",
@@ -3019,6 +4440,11 @@
         },
         {
           "part": "sl_wall_ashlar_mA",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
           "x": 4,
           "y": 5
         },
@@ -3064,6 +4490,11 @@
         },
         {
           "part": "sl_wall_ashlar_mA",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "sl_wall_ashlar_mA",
           "x": 4,
           "y": 7
         },
@@ -3109,48 +4540,53 @@
         },
         {
           "part": "sl_wall_plinth_m",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "sl_wall_plinth_m",
           "x": 4,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 5,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 6,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 7,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 8,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 9,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 10,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 11,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 12,
-          "y": 8
+          "y": 9
         },
         {
           "part": "sl_win_lancet_stained",
@@ -3193,7 +4629,7 @@
           "y": 7
         },
         {
-          "part": "sl_wall_ashlar_mA",
+          "part": "sl_wall_ashlar_r",
           "x": 3,
           "y": 7
         },
@@ -3218,7 +4654,7 @@
           "y": 9
         },
         {
-          "part": "sl_band_cornice_m",
+          "part": "sl_band_cornice_r",
           "x": 3,
           "y": 9
         },
@@ -3238,7 +4674,7 @@
           "y": 10
         },
         {
-          "part": "sl_wall_plinth_m",
+          "part": "sl_wall_plinth_r",
           "x": 3,
           "y": 10
         },
@@ -3253,12 +4689,12 @@
           "y": 10
         },
         {
-          "part": "sl_wall_cylinder_shutter_4w",
+          "part": "sl_wall_cylinder_lancet_4w",
           "x": 12,
           "y": 8
         },
         {
-          "part": "sl_wall_cylinder_shutter_4w",
+          "part": "sl_wall_cylinder_lancet_4w",
           "x": 12,
           "y": 6
         },
@@ -3280,10 +4716,10 @@
       "topology": "cloister_quad",
       "tier": "xlarge",
       "w": 18,
-      "h": 14,
+      "h": 15,
       "door": {
         "dx": 8,
-        "dy": 13,
+        "dy": 14,
         "w": 2,
         "h": 1
       },
@@ -3407,6 +4843,14 @@
         [
           9,
           12
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          9,
+          13
         ]
       ],
       "tags": [
@@ -3416,7 +4860,7 @@
         "courtyard",
         "quadrangle"
       ],
-      "description": "삼중 아치 중앙 도서관 포털이 열린 북측 3층 본관과 동·서 2층 강의동, 남측 1층 개방 아치 열주 회랑이 10×3 잔디·판석 중정 안뜰을 ㅁ자로 감싸는 왕립 학술원",
+      "description": "삼중 아치 중앙 도서관 포털이 열린 북측 3층 본관과 동·서 2층 강의동, 남측 고층 아치 열주 회랑이 10×3 잔디·판석 중정 안뜰을 ㅁ자로 감싸는 왕립 학술원",
       "stamps": [
         {
           "part": "sl_roof_hip_l",
@@ -3739,59 +5183,64 @@
           "y": 7
         },
         {
-          "part": "sl_gable_front_4w",
+          "part": "sl_gable_slope_4w",
           "x": 0,
           "y": 8
         },
         {
+          "part": "sl_gable_front_4w",
+          "x": 0,
+          "y": 9
+        },
+        {
           "part": "sl_wall_ashlar_l",
           "x": 0,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_wall_ashlar_mA",
           "x": 1,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_wall_ashlar_mA",
           "x": 2,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_wall_ashlar_mA",
           "x": 3,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_wall_plinth_l",
           "x": 0,
-          "y": 12
+          "y": 13
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 1,
-          "y": 12
+          "y": 13
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 2,
-          "y": 12
+          "y": 13
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 3,
-          "y": 12
+          "y": 13
         },
         {
           "part": "sl_win_noble_shutter",
           "x": 1,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_win_noble_shutter",
           "x": 1,
-          "y": 12
+          "y": 13
         },
         {
           "part": "sl_gable_valley_4w",
@@ -3819,69 +5268,64 @@
           "y": 7
         },
         {
-          "part": "sl_gable_front_4w",
+          "part": "sl_gable_slope_4w",
           "x": 14,
           "y": 8
         },
         {
+          "part": "sl_gable_front_4w",
+          "x": 14,
+          "y": 9
+        },
+        {
           "part": "sl_wall_ashlar_mA",
           "x": 14,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_wall_ashlar_mA",
           "x": 15,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_wall_ashlar_mA",
           "x": 16,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_wall_ashlar_r",
           "x": 17,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 14,
-          "y": 12
+          "y": 13
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 15,
-          "y": 12
+          "y": 13
         },
         {
           "part": "sl_wall_plinth_m",
           "x": 16,
-          "y": 12
+          "y": 13
         },
         {
           "part": "sl_wall_plinth_r",
           "x": 17,
-          "y": 12
+          "y": 13
         },
         {
           "part": "sl_win_noble_shutter",
           "x": 15,
-          "y": 10
+          "y": 11
         },
         {
           "part": "sl_win_noble_shutter",
           "x": 15,
-          "y": 12
-        },
-        {
-          "part": "sl_pilaster_buttress_4h",
-          "x": 3,
-          "y": 10
-        },
-        {
-          "part": "sl_pilaster_buttress_4h",
-          "x": 14,
-          "y": 10
+          "y": 13
         },
         {
           "part": "sl_band_cloister_eave",
@@ -3946,6 +5390,16 @@
         {
           "part": "sl_arch_cloister_gate",
           "x": 8,
+          "y": 11
+        },
+        {
+          "part": "sl_pilaster_buttress_4h",
+          "x": 3,
+          "y": 11
+        },
+        {
+          "part": "sl_pilaster_buttress_4h",
+          "x": 14,
           "y": 11
         }
       ]
@@ -4412,10 +5866,10 @@
       "topology": "cruciform_portico",
       "tier": "xlarge",
       "w": 16,
-      "h": 11,
+      "h": 12,
       "door": {
         "dx": 7,
-        "dy": 9,
+        "dy": 10,
         "w": 2,
         "h": 1
       },
@@ -4612,9 +6066,14 @@
           "y": 5
         },
         {
-          "part": "sl_wall_plinth_l",
+          "part": "sl_wall_ashlar_l",
           "x": 0,
           "y": 7
+        },
+        {
+          "part": "sl_wall_plinth_l",
+          "x": 0,
+          "y": 8
         },
         {
           "part": "cg_piloti_library_loggia_4w",
@@ -4627,9 +6086,14 @@
           "y": 7
         },
         {
-          "part": "sl_wall_plinth_r",
+          "part": "sl_wall_ashlar_r",
           "x": 15,
           "y": 7
+        },
+        {
+          "part": "sl_wall_plinth_r",
+          "x": 15,
+          "y": 8
         },
         {
           "part": "cg_gable_valley_6w",
@@ -4654,7 +6118,7 @@
         {
           "part": "cg_stair_library_6w",
           "x": 5,
-          "y": 10
+          "y": 11
         }
       ]
     },
@@ -6295,6 +7759,1772 @@
           "part": "rs_portal_paladin_gate_3w",
           "x": 6,
           "y": 9
+        }
+      ]
+    },
+    {
+      "id": "bd-bgen-granite-royal-citadel",
+      "name": "버들 화강암 마름돌 왕성 & 4각 총안 옹성",
+      "topology": "cloister_quad",
+      "tier": "xlarge",
+      "w": 18,
+      "h": 14,
+      "door": {
+        "dx": 8,
+        "dy": 7,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 10,
+        "dy": 12,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "버들 왕성",
+        "en": "ROYAL CITADEL",
+        "ja": "柳港王城",
+        "zh": "柳港王城"
+      },
+      "passableCells": [
+        [
+          8,
+          12
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          13,
+          9
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          9,
+          8
+        ]
+      ],
+      "description": "불규칙 다듬돌 화강암 사면 성벽보도(Allure)와 4각 옥상보도 귀탑 4기가 내성 광장을 감싸고, 3/4 청석 우진각 대천수각과 입체 궁륭 옹성 대성문이 자리한 버들 왕성.",
+      "tags": [
+        "beodeul",
+        "castle",
+        "citadel",
+        "fortress",
+        "granite",
+        "royal",
+        "keep"
+      ],
+      "stamps": [
+        {
+          "macro": "band_span",
+          "x": 3,
+          "y": 2,
+          "w": 12,
+          "left": "cf_parapet_granite_m",
+          "mids": [
+            "cf_parapet_granite_m"
+          ],
+          "right": "cf_parapet_granite_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 4,
+          "w": 12,
+          "left": "cf_wall_granite_mA",
+          "mids": [
+            "cf_wall_granite_mA",
+            "cf_wall_granite_mB"
+          ],
+          "right": "cf_wall_granite_mB"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 6,
+          "w": 12,
+          "left": "cf_wall_granite_pmA",
+          "mids": [
+            "cf_wall_granite_pmA",
+            "cf_wall_granite_pmB"
+          ],
+          "right": "cf_wall_granite_pmB"
+        },
+        {
+          "part": "cf_win_granite_2w",
+          "x": 4,
+          "y": 4
+        },
+        {
+          "part": "cf_win_granite_2w",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "cf_crown_granite_donjon_6w",
+          "x": 6,
+          "y": 0
+        },
+        {
+          "part": "cf_gate_granite_4w",
+          "x": 7,
+          "y": 4
+        },
+        {
+          "part": "sl_portal_stair_4w",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "cf_side_rampart_granite_w_2w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cf_side_rampart_granite_e_2w",
+          "x": 15,
+          "y": 5
+        },
+        {
+          "part": "cf_tower_granite_base_4w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cf_tower_granite_shaft_b_4w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "cf_tower_granite_top_4w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "cf_tower_granite_base_4w",
+          "x": 14,
+          "y": 5
+        },
+        {
+          "part": "cf_tower_granite_shaft_b_4w",
+          "x": 14,
+          "y": 4
+        },
+        {
+          "part": "cf_tower_granite_top_4w",
+          "x": 14,
+          "y": 1
+        },
+        {
+          "macro": "band_span",
+          "x": 3,
+          "y": 10,
+          "w": 4,
+          "left": "cf_parapet_granite_m",
+          "mids": [
+            "cf_parapet_granite_m"
+          ],
+          "right": "cf_parapet_granite_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 3,
+          "y": 12,
+          "w": 4,
+          "left": "cf_wall_granite_pmA",
+          "mids": [
+            "cf_wall_granite_pmA",
+            "cf_wall_granite_pmB"
+          ],
+          "right": "cf_wall_granite_pmB"
+        },
+        {
+          "macro": "band_span",
+          "x": 11,
+          "y": 10,
+          "w": 4,
+          "left": "cf_parapet_granite_m",
+          "mids": [
+            "cf_parapet_granite_m"
+          ],
+          "right": "cf_parapet_granite_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 11,
+          "y": 12,
+          "w": 4,
+          "left": "cf_wall_granite_pmA",
+          "mids": [
+            "cf_wall_granite_pmA",
+            "cf_wall_granite_pmB"
+          ],
+          "right": "cf_wall_granite_pmB"
+        },
+        {
+          "part": "cf_barbican_granite_open_4w",
+          "x": 7,
+          "y": 10
+        },
+        {
+          "part": "cf_tower_granite_base_4w",
+          "x": 0,
+          "y": 12
+        },
+        {
+          "part": "cf_tower_granite_shaft_b_4w",
+          "x": 0,
+          "y": 10
+        },
+        {
+          "part": "cf_tower_granite_shaft_4w",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "cf_tower_granite_top_4w",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "cf_tower_granite_base_4w",
+          "x": 14,
+          "y": 12
+        },
+        {
+          "part": "cf_tower_granite_shaft_b_4w",
+          "x": 14,
+          "y": 10
+        },
+        {
+          "part": "cf_tower_granite_shaft_4w",
+          "x": 14,
+          "y": 8
+        },
+        {
+          "part": "cf_tower_granite_top_4w",
+          "x": 14,
+          "y": 6
+        }
+      ]
+    },
+    {
+      "id": "bd-bgen-basalt-ironclad-keep",
+      "name": "흑현무암 철갑 요새성 & 성벽 구름다리",
+      "topology": "skybridge_twin",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 13,
+      "door": {
+        "dx": 2,
+        "dy": 12,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 4,
+        "dy": 11,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "흑철 요새성",
+        "en": "IRONCLAD KEEP",
+        "ja": "黒鉄要塞城",
+        "zh": "黑铁要塞城"
+      },
+      "passableCells": [
+        [
+          7,
+          11
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "description": "암회색 현무암 거석 성벽과 암청석 우진각 본성 지붕 위로 쇠삼발이 화톳불 쌍망루가 타오르고, 3/4 석재 보도 구름다리와 철갑 대성문이 위용을 뽐내는 요새성.",
+      "tags": [
+        "beodeul",
+        "castle",
+        "fortress",
+        "keep",
+        "basalt",
+        "ironclad",
+        "skybridge"
+      ],
+      "stamps": [
+        {
+          "part": "cf_basalt_keep_crown_6w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "left": "cf_wall_basalt_l",
+          "mids": [
+            "cf_wall_basalt_mA",
+            "cf_wall_basalt_mB"
+          ],
+          "right": "cf_wall_basalt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "left": "cf_wall_basalt_l",
+          "mids": [
+            "cf_wall_basalt_mA",
+            "cf_wall_basalt_mB"
+          ],
+          "right": "cf_wall_basalt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 6,
+          "left": "cf_wall_basalt_l",
+          "mids": [
+            "cf_wall_basalt_mA",
+            "cf_wall_basalt_mB"
+          ],
+          "right": "cf_wall_basalt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 10,
+          "w": 6,
+          "left": "cf_wall_basalt_pl",
+          "mids": [
+            "cf_wall_basalt_pmA",
+            "cf_wall_basalt_pmB"
+          ],
+          "right": "cf_wall_basalt_pr"
+        },
+        {
+          "part": "cf_win_basalt_2w",
+          "x": 1,
+          "y": 5
+        },
+        {
+          "part": "cf_win_basalt_2w",
+          "x": 3,
+          "y": 5
+        },
+        {
+          "part": "cf_skybridge_basalt_4w",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "cf_basalt_keep_crown_6w",
+          "x": 10,
+          "y": 2
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 5,
+          "w": 6,
+          "left": "cf_wall_basalt_l",
+          "mids": [
+            "cf_wall_basalt_mA",
+            "cf_wall_basalt_mB"
+          ],
+          "right": "cf_wall_basalt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 7,
+          "w": 6,
+          "left": "cf_wall_basalt_l",
+          "mids": [
+            "cf_wall_basalt_mA",
+            "cf_wall_basalt_mB"
+          ],
+          "right": "cf_wall_basalt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 8,
+          "w": 6,
+          "left": "cf_wall_basalt_l",
+          "mids": [
+            "cf_wall_basalt_mA",
+            "cf_wall_basalt_mB"
+          ],
+          "right": "cf_wall_basalt_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 10,
+          "y": 10,
+          "w": 6,
+          "left": "cf_wall_basalt_pl",
+          "mids": [
+            "cf_wall_basalt_pmA",
+            "cf_wall_basalt_pmB"
+          ],
+          "right": "cf_wall_basalt_pr"
+        },
+        {
+          "part": "cf_win_basalt_2w",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "cf_win_basalt_2w",
+          "x": 13,
+          "y": 6
+        },
+        {
+          "part": "cf_gate_basalt_4w",
+          "x": 1,
+          "y": 9
+        },
+        {
+          "part": "cf_arcade_basalt_armory_4w",
+          "x": 11,
+          "y": 9
+        }
+      ]
+    },
+    {
+      "id": "bd-bgen-sandstone-frontier-bastion",
+      "name": "황토사암 변경 대성채 & 성곽 축대계단",
+      "topology": "terrace_acropolis",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 13,
+      "door": {
+        "dx": 7,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 10,
+        "dy": 8,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "황토 변경성채",
+        "en": "SAND BASTION",
+        "ja": "砂岩辺境城砦",
+        "zh": "砂岩边塞堡"
+      },
+      "description": "풍화된 황토·사암 거석 성벽과 3/4 포대데크 치성 보루·테라스 성곽 축대 위로 경사 소매돌 대계단이 오르고, 3연 아치 봉화대 사모망루가 방어선을 지키는 변경 대성채.",
+      "tags": [
+        "beodeul",
+        "castle",
+        "fortress",
+        "bastion",
+        "sandstone",
+        "rampart",
+        "terrace"
+      ],
+      "stamps": [
+        {
+          "part": "cf_sand_roof_l2",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "macro": "band_span",
+          "x": 2,
+          "y": 2,
+          "w": 12,
+          "left": "cf_sand_roof_mA",
+          "mids": [
+            "cf_sand_roof_mB",
+            "cf_sand_roof_mA"
+          ],
+          "right": "cf_sand_roof_mB"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 13,
+          "left": "cf_wall_sandstone_l",
+          "mids": [
+            "cf_wall_sandstone_mA",
+            "cf_wall_sandstone_mB"
+          ],
+          "right": "cf_wall_sandstone_mB"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 6,
+          "w": 13,
+          "left": "cf_wall_sandstone_l",
+          "mids": [
+            "cf_wall_sandstone_mA",
+            "cf_wall_sandstone_mB"
+          ],
+          "right": "cf_wall_sandstone_mB"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 13,
+          "left": "cf_wall_sandstone_pl",
+          "mids": [
+            "cf_wall_sandstone_pmA",
+            "cf_wall_sandstone_pmB"
+          ],
+          "right": "cf_wall_sandstone_pmB"
+        },
+        {
+          "part": "cf_win_sandstone_2w",
+          "x": 1,
+          "y": 6
+        },
+        {
+          "part": "cf_win_sandstone_2w",
+          "x": 4,
+          "y": 6
+        },
+        {
+          "part": "cf_win_sandstone_2w",
+          "x": 10,
+          "y": 6
+        },
+        {
+          "part": "cf_gate_sandstone_4w",
+          "x": 6,
+          "y": 6
+        },
+        {
+          "part": "cf_tower_sandstone_base_4w",
+          "x": 12,
+          "y": 8
+        },
+        {
+          "part": "cf_tower_sandstone_shaft_b_4w",
+          "x": 12,
+          "y": 6
+        },
+        {
+          "part": "cf_tower_sandstone_shaft_4w",
+          "x": 12,
+          "y": 4
+        },
+        {
+          "part": "cf_tower_sandstone_top_4w",
+          "x": 12,
+          "y": 0
+        },
+        {
+          "part": "cf_rampart_sandstone_2w",
+          "x": 2,
+          "y": 10
+        },
+        {
+          "part": "cf_rampart_sandstone_2w",
+          "x": 4,
+          "y": 10
+        },
+        {
+          "part": "cf_stair_sandstone_4w",
+          "x": 6,
+          "y": 10
+        },
+        {
+          "part": "cf_rampart_sandstone_2w",
+          "x": 10,
+          "y": 10
+        },
+        {
+          "part": "cf_rampart_sandstone_2w",
+          "x": 12,
+          "y": 10
+        },
+        {
+          "part": "cf_rampart_sandstone_r_2w",
+          "x": 14,
+          "y": 10
+        },
+        {
+          "part": "cf_bastion_sandstone_outwork_4w",
+          "x": 0,
+          "y": 9
+        }
+      ]
+    },
+    {
+      "id": "bd-bgen-crimson-garrison-castle",
+      "name": "적벽돌·백석귀돌 근위 기사단성",
+      "topology": "courtyard_u",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 13,
+      "door": {
+        "dx": 7,
+        "dy": 8,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 10,
+        "dy": 7,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "적벽돌 기사단성",
+        "en": "GARRISON CASTLE",
+        "ja": "赤煉瓦騎士団城",
+        "zh": "红砖骑士团城"
+      },
+      "passableCells": [
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          4,
+          10
+        ],
+        [
+          5,
+          10
+        ],
+        [
+          6,
+          10
+        ],
+        [
+          7,
+          10
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          5,
+          11
+        ],
+        [
+          6,
+          11
+        ],
+        [
+          7,
+          11
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          11,
+          12
+        ]
+      ],
+      "description": "백석 귀돌로 사각 모서리를 치장한 적벽돌 본성과 급경사 방사형 청석 원뿔 쌍포탑·튜더 아치 문루가 석계단 연병장 중정을 감싸는 근위 기사단성.",
+      "tags": [
+        "beodeul",
+        "castle",
+        "fortress",
+        "garrison",
+        "brick",
+        "crimson",
+        "courtyard"
+      ],
+      "stamps": [
+        {
+          "macro": "band_span",
+          "x": 2,
+          "y": 1,
+          "w": 12,
+          "left": "cf_crimson_curtain_roof_mA",
+          "mids": [
+            "cf_crimson_curtain_roof_mB",
+            "cf_crimson_curtain_roof_mA"
+          ],
+          "right": "cf_crimson_curtain_roof_mB"
+        },
+        {
+          "part": "cf_crimson_dormer_2w",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "part": "cf_crimson_dormer_2w",
+          "x": 10,
+          "y": 1
+        },
+        {
+          "macro": "band_span",
+          "x": 2,
+          "y": 3,
+          "w": 12,
+          "left": "cf_eave_parapet_crimson_m",
+          "mids": [
+            "cf_eave_parapet_crimson_m"
+          ],
+          "right": "cf_eave_parapet_crimson_m"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 12,
+          "left": "cf_wall_crimson_mA",
+          "mids": [
+            "cf_wall_crimson_mA",
+            "cf_wall_crimson_mB"
+          ],
+          "right": "cf_wall_crimson_mB"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 7,
+          "w": 12,
+          "left": "cf_wall_crimson_pmA",
+          "mids": [
+            "cf_wall_crimson_pmA",
+            "cf_wall_crimson_pmB"
+          ],
+          "right": "cf_wall_crimson_pmB"
+        },
+        {
+          "part": "cf_win_crimson_2w",
+          "x": 4,
+          "y": 5
+        },
+        {
+          "part": "cf_win_crimson_2w",
+          "x": 10,
+          "y": 5
+        },
+        {
+          "part": "cf_gate_crimson_4w",
+          "x": 6,
+          "y": 5
+        },
+        {
+          "part": "sl_portal_stair_4w",
+          "x": 6,
+          "y": 9
+        },
+        {
+          "part": "cf_tower_crimson_cyl_base_4w",
+          "x": 0,
+          "y": 11
+        },
+        {
+          "part": "cf_tower_crimson_cyl_shaft_b_4w",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "cf_tower_crimson_cyl_shaft_a_4w",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "cf_tower_crimson_cyl_shaft_b_4w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "cf_tower_crimson_conical_4w",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "cf_tower_crimson_cyl_base_4w",
+          "x": 12,
+          "y": 11
+        },
+        {
+          "part": "cf_tower_crimson_cyl_shaft_b_4w",
+          "x": 12,
+          "y": 9
+        },
+        {
+          "part": "cf_tower_crimson_cyl_shaft_a_4w",
+          "x": 12,
+          "y": 7
+        },
+        {
+          "part": "cf_tower_crimson_cyl_shaft_b_4w",
+          "x": 12,
+          "y": 5
+        },
+        {
+          "part": "cf_tower_crimson_conical_4w",
+          "x": 12,
+          "y": 0
+        }
+      ]
+    },
+    {
+      "id": "bd-bgen-venetian-doge-palazzo",
+      "name": "베네치아 고딕 제비꼬리·네잎열주 해상총독관",
+      "topology": "arcade_hall",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 13,
+      "door": {
+        "dx": 7,
+        "dy": 11,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 9,
+        "dy": 10,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "해상 총독관",
+        "en": "DOGE PALAZZO",
+        "ja": "海上総督館",
+        "zh": "海上总督宫"
+      },
+      "passableCells": [
+        [
+          1,
+          11
+        ],
+        [
+          2,
+          11
+        ],
+        [
+          3,
+          11
+        ],
+        [
+          4,
+          11
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          14,
+          11
+        ]
+      ],
+      "description": "3/4 베네치아 기와지붕과 백대리석 제비꼬리 총안 아래 연분홍·백색 베로나 대리석 외벽, 심연 음영 2층 네잎(Quatrefoil) 열주랑, 1층 개방 첨두아치 해상열주랑과 돌출 포르타 대문이 어우러진 베네치아 고딕 해상총독관.",
+      "tags": [
+        "beodeul",
+        "european",
+        "venetian",
+        "gothic",
+        "palazzo",
+        "civic",
+        "harbour"
+      ],
+      "stamps": [
+        {
+          "part": "eu_venice_wing_crest_l_5w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "eu_venice_wing_crest_r_5w",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 4,
+          "w": 16,
+          "left": "eu_venice_diaper_l",
+          "mids": [
+            "eu_venice_diaper_mA",
+            "eu_venice_diaper_mB"
+          ],
+          "right": "eu_venice_diaper_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 5,
+          "w": 16,
+          "left": "eu_venice_diaper_l",
+          "mids": [
+            "eu_venice_diaper_mB",
+            "eu_venice_diaper_mA"
+          ],
+          "right": "eu_venice_diaper_r"
+        },
+        {
+          "part": "eu_venice_win_trefoil_2w",
+          "x": 1,
+          "y": 4
+        },
+        {
+          "part": "eu_venice_win_trefoil_2w",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "part": "eu_venice_quatrefoil_5w",
+          "x": 0,
+          "y": 7
+        },
+        {
+          "part": "eu_venice_quatrefoil_5w",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "eu_venice_arcade_5w",
+          "x": 0,
+          "y": 9
+        },
+        {
+          "part": "eu_venice_arcade_5w",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "eu_venice_porta_crown_6w",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "eu_venice_porta_gate_6w",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_venice_marble_stair_6w",
+          "x": 5,
+          "y": 12
+        }
+      ]
+    },
+    {
+      "id": "bd-bgen-hanseatic-stepped-guildrow",
+      "name": "한자·플랑드르 3연 계단·종형박공 상인길드 연립관",
+      "topology": "canopy_annex",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 13,
+      "door": {
+        "dx": 7,
+        "dy": 11,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 9,
+        "dy": 10,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "북해 상인길드",
+        "en": "HANSE GUILD",
+        "ja": "ハンザ商館",
+        "zh": "汉萨商馆"
+      },
+      "description": "중앙 용마루가 뻗은 남북 3/4 경사지붕을 등진 플랑드르 계단박공 상인관, 전진 녹청 캐노피·포치 계단을 갖춘 암스테르담 종형박공 본관, 뤼베크 백회 블라인드아치 환전소 3채가 맞물린 북유럽 상인길드 연립관.",
+      "tags": [
+        "beodeul",
+        "european",
+        "dutch",
+        "flemish",
+        "hanseatic",
+        "guild",
+        "stepped-gable"
+      ],
+      "stamps": [
+        {
+          "part": "eu_flemish_body_5w",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "part": "eu_flemish_crowstep_gable_5w",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "part": "eu_hanse_shopfront_5w",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "eu_hanse_pinnacle_gable_5w",
+          "x": 11,
+          "y": 1
+        },
+        {
+          "part": "eu_dutch_council_frieze_6w",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_dutch_bell_gable_6w",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "eu_dutch_canopy_portal_6w",
+          "x": 5,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "bd-bgen-baroque-verdigris-opera",
+      "name": "네오바로크 청동녹청 황금돔 왕립 오페라하우스",
+      "topology": "cruciform_portico",
+      "tier": "xlarge",
+      "w": 18,
+      "h": 14,
+      "door": {
+        "dx": 8,
+        "dy": 11,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 10,
+        "dy": 10,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "왕립 오페라극장",
+        "en": "GRAND OPERA",
+        "ja": "王立歌劇場",
+        "zh": "皇家歌剧院"
+      },
+      "description": "구면 그라데이션 청동 녹청(Verdigris) 황금리브 대돔과 3/4 평상판 맨사드 양익, 전진 아방코르 크리스탈 로지아·청동 촛대 대계단을 갖춘 파리·빈 양식 왕립 오페라하우스.",
+      "tags": [
+        "beodeul",
+        "european",
+        "baroque",
+        "opera",
+        "theater",
+        "verdigris",
+        "royal"
+      ],
+      "stamps": [
+        {
+          "part": "eu_opera_wing_7h",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "eu_opera_mansard_l_5w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "eu_opera_wing_7h",
+          "x": 13,
+          "y": 5
+        },
+        {
+          "part": "eu_opera_mansard_r_5w",
+          "x": 13,
+          "y": 2
+        },
+        {
+          "part": "eu_opera_verdigris_dome_8w",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "eu_opera_foyer_loggia_8w",
+          "x": 5,
+          "y": 5
+        },
+        {
+          "part": "eu_opera_grand_stair_8w",
+          "x": 5,
+          "y": 12
+        }
+      ]
+    },
+    {
+      "id": "bd-bgen-andalusian-mudejar-alcazar",
+      "name": "안달루시아 무데하르 적백홍예·아줄레주 정원궁",
+      "topology": "cloister_quad",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 14,
+      "door": {
+        "dx": 7,
+        "dy": 6,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 11,
+        "dy": 12,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "알카사르 정원궁",
+        "en": "ALCAZAR PALACE",
+        "ja": "アルカサル宮",
+        "zh": "阿尔卡萨尔宫"
+      },
+      "passableCells": [
+        [
+          4,
+          13
+        ],
+        [
+          5,
+          13
+        ],
+        [
+          7,
+          13
+        ],
+        [
+          8,
+          13
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          4,
+          12
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          7,
+          12
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          10,
+          12
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          9
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          6,
+          9
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          10,
+          9
+        ],
+        [
+          11,
+          9
+        ],
+        [
+          12,
+          9
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          8
+        ]
+      ],
+      "description": "코르도바 양식 적백 교차 말발굽 3연 개방 홍예문과 남북 3/4 스페인 기와 회랑지붕, 미라도르 귀탑 4기가 청록 8각 분수 중정을 위요하는 안달루시아 무데하르 정원궁.",
+      "tags": [
+        "beodeul",
+        "european",
+        "andalusian",
+        "mudejar",
+        "spanish",
+        "alcazar",
+        "palace"
+      ],
+      "stamps": [
+        {
+          "macro": "band_span",
+          "x": 2,
+          "y": 1,
+          "w": 12,
+          "left": "eu_mudejar_parapet_l",
+          "mids": [
+            "eu_mudejar_parapet_m"
+          ],
+          "right": "eu_mudejar_parapet_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 4,
+          "w": 12,
+          "left": "eu_mudejar_wall_l",
+          "mids": [
+            "eu_mudejar_wall_mA",
+            "eu_mudejar_wall_mB"
+          ],
+          "right": "eu_mudejar_wall_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 2,
+          "y": 5,
+          "w": 12,
+          "left": "eu_mudejar_wall_l",
+          "mids": [
+            "eu_mudejar_wall_mB",
+            "eu_mudejar_wall_mA"
+          ],
+          "right": "eu_mudejar_wall_r"
+        },
+        {
+          "part": "eu_mudejar_retaining_3w",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "eu_mudejar_retaining_3w",
+          "x": 10,
+          "y": 7
+        },
+        {
+          "part": "eu_mudejar_mirador_6w",
+          "x": 5,
+          "y": 0
+        },
+        {
+          "part": "eu_mudejar_ambassador_portal_6w",
+          "x": 5,
+          "y": 3
+        },
+        {
+          "part": "eu_mudejar_palace_stair_4w",
+          "x": 6,
+          "y": 7
+        },
+        {
+          "part": "eu_mudejar_patio_fountain_2w",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "eu_mudejar_cloister_wing_l_3w",
+          "x": 0,
+          "y": 4
+        },
+        {
+          "part": "eu_mudejar_corner_top_n_l_3w",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "part": "eu_mudejar_cloister_wing_r_3w",
+          "x": 13,
+          "y": 4
+        },
+        {
+          "part": "eu_mudejar_corner_top_n_r_3w",
+          "x": 13,
+          "y": 0
+        },
+        {
+          "part": "eu_mudejar_south_gate_10w",
+          "x": 3,
+          "y": 9
+        },
+        {
+          "part": "eu_mudejar_corner_base_l_3w",
+          "x": 0,
+          "y": 12
+        },
+        {
+          "part": "eu_mudejar_corner_top_s_l_3w",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "eu_mudejar_corner_base_r_3w",
+          "x": 13,
+          "y": 12
+        },
+        {
+          "part": "eu_mudejar_corner_top_s_r_3w",
+          "x": 13,
+          "y": 8
+        }
+      ]
+    },
+    {
+      "id": "bd-bgen-byzantine-polychrome-basilica",
+      "name": "비잔틴 다중 반구돔·호층 줄무늬 대성전",
+      "topology": "terrace_acropolis",
+      "tier": "xlarge",
+      "w": 16,
+      "h": 14,
+      "door": {
+        "dx": 7,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 11,
+        "dy": 8,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "비잔틴 대성전",
+        "en": "BASILICA",
+        "ja": "ビザンティン大聖堂",
+        "zh": "拜占庭大圣堂"
+      },
+      "description": "12연 채광창이 두른 성소피아식 구면 그라데이션 중앙 대반구돔과 좌우 반원 부돔, 3/4 나르텍스 처마지붕·단일기단 백대리석 테라스 대계단을 갖춘 비잔틴 대성전.",
+      "tags": [
+        "beodeul",
+        "european",
+        "byzantine",
+        "romanesque",
+        "basilica",
+        "dome",
+        "sacred"
+      ],
+      "stamps": [
+        {
+          "part": "eu_byz_half_dome_l_4w",
+          "x": 0,
+          "y": 2
+        },
+        {
+          "part": "eu_byz_half_dome_r_4w",
+          "x": 12,
+          "y": 2
+        },
+        {
+          "part": "eu_byz_great_dome_8w",
+          "x": 4,
+          "y": 0
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 7,
+          "w": 16,
+          "left": "eu_byz_wall_l",
+          "mids": [
+            "eu_byz_wall_mA",
+            "eu_byz_wall_mB"
+          ],
+          "right": "eu_byz_wall_r"
+        },
+        {
+          "macro": "wall_span",
+          "x": 0,
+          "y": 8,
+          "w": 16,
+          "left": "eu_byz_wall_l",
+          "mids": [
+            "eu_byz_wall_mB",
+            "eu_byz_wall_mA"
+          ],
+          "right": "eu_byz_wall_r"
+        },
+        {
+          "part": "eu_byz_win_triforium_2w",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_byz_win_triforium_2w",
+          "x": 13,
+          "y": 8
+        },
+        {
+          "part": "eu_byz_mosaic_portal_8w",
+          "x": 4,
+          "y": 7
+        },
+        {
+          "part": "eu_byz_narthex_roof_l2",
+          "x": 0,
+          "y": 6
+        },
+        {
+          "macro": "band_span",
+          "x": 2,
+          "y": 6,
+          "w": 12,
+          "left": "eu_byz_narthex_roof_mA",
+          "mids": [
+            "eu_byz_narthex_roof_mB",
+            "eu_byz_narthex_roof_mA"
+          ],
+          "right": "eu_byz_narthex_roof_mB"
+        },
+        {
+          "part": "eu_byz_narthex_roof_r2",
+          "x": 14,
+          "y": 6
+        },
+        {
+          "part": "eu_byz_terrace_wing_4w",
+          "x": 0,
+          "y": 10
+        },
+        {
+          "part": "eu_byz_terrace_wing_4w",
+          "x": 12,
+          "y": 10
+        },
+        {
+          "part": "eu_byz_grand_stair_8w",
+          "x": 4,
+          "y": 10
+        }
+      ]
+    },
+    {
+      "id": "bd-bgen-nordic-dragon-stave-hall",
+      "name": "노르딕 용머리 3단 지붕 스타브 목조 대회당",
+      "topology": "asymmetric_tower_l",
+      "tier": "xlarge",
+      "w": 15,
+      "h": 12,
+      "door": {
+        "dx": 4,
+        "dy": 9,
+        "w": 2,
+        "h": 1
+      },
+      "signSlot": {
+        "dx": 7,
+        "dy": 9,
+        "w": 1,
+        "h": 1
+      },
+      "labels": {
+        "ko": "북방 용머리 회당",
+        "en": "STAVE GREAT HALL",
+        "ja": "竜頭スターヴ大広間",
+        "zh": "龙头木构大殿"
+      },
+      "description": "북유럽 통나무 기둥(Stav)과 45도 사모 너와지붕 끝마다 입 벌린 용머리 치미·태양바퀴 풍향계가 솟고, 3/4 박공 우르네스 포치·너와 연결복도·목조 종루가 어우러진 노르딕 대회당.",
+      "tags": [
+        "beodeul",
+        "european",
+        "nordic",
+        "stave",
+        "viking",
+        "timber",
+        "hall"
+      ],
+      "stamps": [
+        {
+          "part": "eu_nordic_link_gallery_3w",
+          "x": 9,
+          "y": 6
+        },
+        {
+          "part": "eu_nordic_wall_pl",
+          "x": 0,
+          "y": 8
+        },
+        {
+          "part": "eu_nordic_wall_pmB",
+          "x": 1,
+          "y": 8
+        },
+        {
+          "part": "eu_nordic_wall_pmA",
+          "x": 2,
+          "y": 8
+        },
+        {
+          "part": "eu_nordic_wall_pmA",
+          "x": 3,
+          "y": 8
+        },
+        {
+          "part": "eu_nordic_wall_pmA",
+          "x": 4,
+          "y": 8
+        },
+        {
+          "part": "eu_nordic_wall_pmA",
+          "x": 5,
+          "y": 8
+        },
+        {
+          "part": "eu_nordic_wall_pmA",
+          "x": 6,
+          "y": 8
+        },
+        {
+          "part": "eu_nordic_wall_pmA",
+          "x": 7,
+          "y": 8
+        },
+        {
+          "part": "eu_nordic_wall_pmB",
+          "x": 8,
+          "y": 8
+        },
+        {
+          "part": "eu_nordic_wall_pr_hall",
+          "x": 9,
+          "y": 8
+        },
+        {
+          "part": "eu_nordic_tier1_10w",
+          "x": 0,
+          "y": 5
+        },
+        {
+          "part": "eu_nordic_tier2_8w",
+          "x": 1,
+          "y": 3
+        },
+        {
+          "part": "eu_nordic_stave_spire_4w",
+          "x": 3,
+          "y": 0
+        },
+        {
+          "part": "eu_nordic_dragon_portal_4w",
+          "x": 3,
+          "y": 7
+        },
+        {
+          "part": "eu_nordic_tower_base_4w",
+          "x": 11,
+          "y": 9
+        },
+        {
+          "part": "eu_nordic_tower_shaft_b_4w",
+          "x": 11,
+          "y": 7
+        },
+        {
+          "part": "eu_nordic_tower_shaft_a_4w",
+          "x": 11,
+          "y": 6
+        },
+        {
+          "part": "eu_nordic_stave_spire_4w",
+          "x": 11,
+          "y": 2
         }
       ]
     }

@@ -1878,98 +1878,86 @@ def make_monumental_and_special_parts(pal: LoadedPalette) -> list[tuple[dict[str
     ))
 
     # =========================================================================
-    # 25. tc_skybridge_arch_2f (4x3 = 64x48, role skybridge, grounded=True)
-    #     Smooth Radial Voussoir Arch + Keystone + True 3/4 Recessed Barrel-Vault Intrados!
+    # 25. tc_skybridge_arch_2f (4x7 = 64x112, role skybridge, grounded=True)
+    #     24px Human-Scale 2F Timber Corridor (y=5..6) + 3D Barrel-Vault Arch (44px clear) +
+    #     Stepped Quay Piers matching Left Wing (y=10) & Right Warehouse (y=11) with 0px cliff!
     # =========================================================================
-    cv_sb = Canvas(4, 3, pal)
-    # 1. Bridge terracotta roof (`y=1..12`, zero green dots!)
-    paint_scalloped_terracotta_field(cv_sb, 0, 3, 63, 9, seed=401, phase_x=0)
-    paint_roof_ridge_and_eaves(cv_sb, 0, 63, ridge_y=1, eave_y=9)
+    cv_sb = Canvas(4, 7, pal)
+    paint_scalloped_terracotta_field(cv_sb, 0, 7, 63, 14, seed=401, phase_x=0)
+    paint_roof_ridge_and_eaves(cv_sb, 0, 63, ridge_y=5, eave_y=14)
 
-    # 2. 2F Half-timber enclosed gallery (`y=13..24`) + oak jetty floor-beam (`y=24..26`)
-    paint_plaster_panel(cv_sb, 0, 13, 63, 24, seed=402, top_cast_shadow=True, left_cast_shadow=False)
-    cv_sb.hline(0, 63, 13, tc[5])  # roof eave soffit shadow
-    paint_oak_beam_h(cv_sb, 0, 63, 14, thickness=2)
-    for px0 in (0, 15, 31, 47, 62):
-        paint_oak_post_v(cv_sb, px0, 14, 24, width=2)
-        if px0 + 2 < 64:
-            cv_sb.vline(px0 + 2, 16, 23, pl[6])
-    paint_oak_brace_diag(cv_sb, 3, 23, 12, 16, plaster_shadow=True)
-    paint_oak_brace_diag(cv_sb, 59, 23, 50, 16, plaster_shadow=True)
-    # Two mullioned gallery windows (`x=19..27` and `x=36..44`, `y=16..22`)
-    for wx0 in (19, 36):
-        cv_sb.rect(wx0, 16, wx0 + 8, 22, tc[7])
-        cv_sb.hline(wx0, wx0 + 8, 16, tc[13])
-        cv_sb.rect(wx0 + 1, 17, wx0 + 7, 21, bl[1])
-        cv_sb.px(wx0 + 2, 18, bl[7])
-        cv_sb.px(wx0 + 6, 18, bl[5])
-        cv_sb.px(wx0 + 2, 20, gd[1])
-        cv_sb.px(wx0 + 6, 20, gd[0])
-        cv_sb.vline(wx0 + 4, 16, 22, tc[12])
-        cv_sb.hline(wx0, wx0 + 8, 22, gy[19])
-    # Projecting oak jetty floor-beam (`y=24..26`)
-    paint_oak_beam_h(cv_sb, 0, 63, 24, thickness=3, peg_step=8, peg_offset=4)
+    paint_plaster_panel(cv_sb, 0, 16, 63, 39, seed=402, top_cast_shadow=True, left_cast_shadow=False)
+    cv_sb.hline(0, 63, 15, tc[5])
+    paint_oak_beam_h(cv_sb, 0, 63, 16, thickness=3)
+    for px0 in (0, 15, 31, 47, 61):
+        paint_oak_post_v(cv_sb, px0, 16, 39, width=3 if px0 in (0, 61) else 2)
+    paint_oak_brace_diag(cv_sb, 3, 38, 13, 19, plaster_shadow=True)
+    paint_oak_brace_diag(cv_sb, 60, 38, 50, 19, plaster_shadow=True)
+    for wx0 in (18, 35):
+        cv_sb.rect(wx0, 21, wx0 + 10, 33, tc[7])
+        cv_sb.hline(wx0, wx0 + 10, 21, tc[13])
+        cv_sb.rect(wx0 + 1, 22, wx0 + 9, 32, bl[1])
+        cv_sb.rect(wx0 + 2, 23, wx0 + 4, 26, bl[6])
+        cv_sb.rect(wx0 + 6, 23, wx0 + 8, 26, bl[5])
+        cv_sb.rect(wx0 + 2, 28, wx0 + 4, 31, gd[1])
+        cv_sb.rect(wx0 + 6, 28, wx0 + 8, 31, gd[0])
+        cv_sb.vline(wx0 + 5, 21, 33, tc[12])
+        cv_sb.hline(wx0 + 1, wx0 + 9, 27, tc[12])
+        cv_sb.hline(wx0 - 1, wx0 + 11, 33, gy[20])
+        cv_sb.hline(wx0 - 1, wx0 + 11, 34, gy[11])
+    paint_oak_beam_h(cv_sb, 0, 63, 39, thickness=4, peg_step=8, peg_offset=4)
 
-    # 3. Quiet limestone bridge spandrels & piers (`y=27..47`) + smooth segmental voussoir arch + 3/4 vault soffit!
-    paint_stone_wall_1f(cv_sb, 0, 27, 63, 47, seed=403, with_plinth=True, top_shadow=True)
+    paint_stone_wall_1f(cv_sb, 0, 43, 63, 95, seed=403, with_plinth=False, top_shadow=True)
+    paint_stone_wall_1f(cv_sb, 52, 90, 63, 111, seed=409, with_plinth=True, top_shadow=False)
 
-    # Carve 40px-wide transparent breezeway (`x=12..51` at `y=47` -> `bot_trans=40 >= 24`),
-    # surrounded by radial stone voussoirs + 3px recessed 3/4 barrel-vault intrados shadow!
     acx = 31.5
-    acy = 39.0
-    for y in range(27, 48):
+    acy = 64.0
+    for y in range(44, 96):
         for x in range(8, 56):
             dx = x - acx
             dy = min(0.0, y - acy)
-            # Normalized elliptical radius (`rx=20.0` -> `x=12..51` clear opening below `y=39`)
-            r_norm = math.hypot(dx / 20.0, dy / 10.2) if y < acy else (abs(dx) / 20.0)
-            # Shaded 3/4 recessed barrel-vault underside shifted +2.5px south/down-right inside arch!
-            r_vault = math.hypot((dx - 1.2) / 20.0, min(0.0, (y - (acy + 2.8))) / 10.2) if y < acy + 3 else (abs(dx - 1.2) / 20.0)
-
+            r_norm = math.hypot(dx / 19.5, dy / 13.5) if y < acy else (abs(dx) / 19.5)
+            r_back = (
+                math.hypot((dx - 3.8) / 19.5, (y - (acy + 2.8)) / 13.5)
+                if y <= acy + 2.8
+                else (abs(dx - 3.8) / 19.5)
+            )
             if r_norm < 1.0:
-                # Inside outer arch opening: show 3/4 recessed stone barrel-vault thickness (`r_vault >= 0.90` at top & left pier return!)
-                in_vault_arch = (y < acy + 2) and (r_vault >= 0.87)
-                in_left_pier_return = (y >= acy - 2) and (12 <= x <= 13) and (y <= 45)
-                if in_vault_arch:
-                    cv_sb.px(x, y, gy[2] if r_vault < 0.93 else gy[5])
-                elif in_left_pier_return and y < 45:
-                    # Note: keep y=47 (`x=12..51`) 100% transparent (`40px >= 24px`), taper return cleanly above y=45
-                    cv_sb.px(x, y, gy[7] if x == 12 else gy[4])
+                if (r_back >= 1.0) and y <= 94 and x < 48:
+                    course_v = (y - 48) % 5
+                    if y < acy - 2:
+                        cv_sb.px(x, y, gy[5] if course_v == 4 else (gy[8] if dx < 0 else gy[4]))
+                    elif y >= 92:
+                        cv_sb.px(x, y, gy[2] if y >= 94 else gy[5])
+                    else:
+                        cv_sb.px(x, y, gy[6] if course_v == 4 else (gy[11] if x <= 14 else gy[8]))
                 else:
                     cv_sb.px(x, y, None)
-            elif r_norm <= 1.18 and y >= 27:
-                # Smooth radial stone voussoir arch ring + central keystone (`x=29..34, y=27..30`)
-                if abs(dx) <= 2.6 and y <= 30:
-                    col = gy[22] if y == 27 else (gy[20] if dx < 0.8 else gy[16])
+            elif r_norm <= 1.18 and y >= 45:
+                if abs(dx) <= 2.4 and y <= 51:
+                    col = gy[22] if y <= 46 else (gy[20] if dx < 0.8 else gy[15])
                 elif y < acy:
                     ang_v = (math.atan2(abs(dy) + 0.5, dx) + math.pi) * 5.0
                     k_v = int(ang_v)
                     seam_v = abs(ang_v - k_v) < 0.14
-                    if r_norm > 1.14:
-                        col = gy[11]
-                    elif seam_v:
-                        col = gy[10]
-                    else:
-                        col = (gy[20] if dx < 2 else gy[18]) if (k_v % 2 == 0) else (pl[6] if dx < 2 else gy[15])
+                    col = gy[10] if (r_norm > 1.14 or seam_v) else ((gy[20] if dx < 2 else gy[17]) if k_v % 2 == 0 else gy[15])
                 else:
-                    # Pier inner stone jambs (`x=9..11` & `x=52..54`)
-                    j_seam = ((y - 39) % 4) == 3
-                    if j_seam:
-                        col = gy[10]
-                    elif x <= 11:
-                        col = gy[19] if x == 11 else gy[16]
-                    else:
-                        col = gy[11] if x == 52 else gy[15]
+                    j_seam = ((y - 64) % 5) == 4
+                    col = gy[10] if j_seam else ((gy[19] if x <= 12 else gy[16]) if dx < 0 else gy[14])
                 cv_sb.px(x, y, col)
 
-    # Sculpted grounded stone plinth caps on both piers (`x=0..11` and `x=52..63`, `y=44..47`)
-    for px0, px1 in ((0, 11), (52, 63)):
-        cv_sb.hline(px0, px1, 44, gy[17])
-        cv_sb.hline(px0, px1, 45, gy[8])
-        cv_sb.hline(px0, px1, 46, gy[4])
-        cv_sb.hline(px0, px1, 47, gy[1])
+    cv_sb.hline(0, 17, 92, gy[17])
+    cv_sb.hline(0, 17, 93, gy[8])
+    cv_sb.hline(0, 17, 94, gy[4])
+    cv_sb.hline(0, 17, 95, gy[1])
+    cv_sb.hline(52, 63, 108, gy[17])
+    cv_sb.hline(52, 63, 109, gy[8])
+    cv_sb.hline(52, 63, 110, gy[4])
+    cv_sb.hline(52, 63, 111, gy[1])
+    cv_sb.hline(51, 63, 95, gy[19])
+    cv_sb.vline(51, 95, 111, gy[11])
     out.append((
-        {"id": "tc_skybridge_arch_2f", "name": "버들 2층 하프팀버 석조 아치 구름다리", "role": "skybridge", "w": 4, "h": 3, "grounded": True},
+        {"id": "tc_skybridge_arch_2f", "name": "버들 2층 하프팀버 석조 대아치 구름다리", "role": "skybridge", "w": 4, "h": 7, "grounded": True},
         cv_sb.to_image(),
     ))
 
@@ -2400,15 +2388,15 @@ def build_compound_specs() -> list[dict[str, Any]]:
             "tags": ["beodeul", "harbour", "customs", "warehouse", "skybridge"],
             "passableCells": [
                 [9, 8], [10, 8],
-                [8, 9], [9, 9], [10, 9], [11, 9],
-                [8, 10], [9, 10], [10, 10], [11, 10],
+                [9, 9], [10, 9],
+                [9, 10], [10, 10],
                 [8, 11], [9, 11], [10, 11], [11, 11],
             ],
             "stamps": [
                 # Left 3F Customs House (x=0..7, y=0..10)
                 {"part": "tc_addon_chimney_pair", "x": 1, "y": 0},
                 {"macro": "ridge_span", "x": 0, "y": 1, "w": 8, "left": "tc_roof_hip_l", "mids": r_mids, "right": "tc_roof_hip_r"},
-                {"macro": "wall_span", "x": 0, "y": 4, "w": 8, "left": "tc_wall_timber2f_l", "mids": t_mids, "right": "tc_wall_timber2f_r"},
+                {"macro": "wall_span", "x": 0, "y": 4, "w": 8, "left": "tc_wall_timber2f_l", "mids": t_mids, "right": "tc_wall_timber2f_mB"},
                 {"part": "tc_win_flowerbox", "x": 1, "y": 4},
                 {"part": "tc_win_amber_lit", "x": 3, "y": 4},
                 {"part": "tc_win_amber_lit", "x": 4, "y": 4},
@@ -2417,13 +2405,14 @@ def build_compound_specs() -> list[dict[str, Any]]:
                 {"macro": "wall_span", "x": 0, "y": 7, "w": 8, "left": "tc_wall_timber2f_l", "mids": t_mids, "right": "tc_wall_timber2f_mB"},
                 {"part": "tc_win_amber_lit", "x": 1, "y": 7},
                 {"part": "tc_win_amber_lit", "x": 6, "y": 7},
-                {"macro": "wall_span", "x": 0, "y": 9, "w": 8, "left": "tc_wall_stone1f_l", "mids": s_mids, "right": "tc_wall_stone1f_r"},
+                {"macro": "wall_span", "x": 0, "y": 9, "w": 8, "left": "tc_wall_stone1f_l", "mids": s_mids, "right": "tc_wall_stone1f_mB"},
                 {"part": "tc_win_amber_lit", "x": 1, "y": 9},
                 {"part": "tc_win_amber_lit", "x": 6, "y": 9},
                 {"part": "tc_portal_customs_hoist", "x": 2, "y": 8},
 
-                # 4-tile walkable cobble quay bridged by 2F covered arch skybridge (x=8..11, y=6..8)
-                {"part": "tc_skybridge_arch_2f", "x": 8, "y": 6},
+                # 4-tile walkable cobble quay bridged by 2F covered arch skybridge (x=8..11, y=5..11)
+                {"part": "tc_skybridge_arch_2f", "x": 8, "y": 5},
+                {"part": "tc_roof_hip_mA", "x": 12, "y": 5},
 
                 # Right 2F Bonded Warehouse stepped 1 tile south (x=12..17, y=4..11)
                 {"macro": "ridge_span", "x": 12, "y": 4, "w": 6, "left": "tc_roof_hip_l", "mids": r_mids, "right": "tc_roof_hip_r"},
