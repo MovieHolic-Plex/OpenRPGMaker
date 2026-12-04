@@ -6,6 +6,17 @@
 
 <!-- releases -->
 
+## 0.524.1 — 2026-12-04
+
+<details>
+<summary>개발</summary>
+
+### 기타
+
+- **building-gen** — add C7/C8 seam gates and remake Beodeul B4 landmarks (#5755) (`2e2cfc0`)
+
+</details>
+
 ## 0.524.0 — 2026-12-03
 
 ### 주요 변경
