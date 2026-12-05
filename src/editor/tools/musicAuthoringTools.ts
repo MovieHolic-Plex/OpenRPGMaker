@@ -15,6 +15,24 @@ const tool=(name:string,description:string,mode:'read'|'write',parameters:JsonSc
 const text=(v:unknown)=>{if(typeof v!=='string'||!v.trim()||v.length>160)throw new ToolError('음악 ID/이름 문자열이 필요합니다.',{code:'invalid-args'});return v.trim();};
 
 const wavBytes=(url:string)=>{const m=/^data:audio\/wav;base64,(.+)$/.exec(url);if(!m)throw new ToolError('WAV 바이트를 확인할 수 없습니다.',{code:'invalid-audio'});return Uint8Array.from(atob(m[1]),c=>c.charCodeAt(0));};
+/**
+ * 오디오 리소스 id 해석: 정확히 일치 → 짧은 별칭 확장(expandAudioShorthand) → 설치된 스토어 자산의 assetId 접미사(`__<assetId>` 또는 `oprnMusic.id`).
+ * 스토어에서 여러 곡을 한 번에 설치한 직후 모델이 `store_<slug>__<assetId>` 대신 `<assetId>` 를 넘겨도 유일하게 일치하면 바로 연결한다.
+ */
+export function resolveInstalledAudioId(p:Project,rawId:string,kind:'music'|'sound'):string{
+  const list=listAudioResources(kind,p);
+  if(list.some(r=>r.id===rawId))return rawId;
+  const expanded=expandAudioShorthand(rawId,kind);
+  if(expanded!==rawId&&list.some(r=>r.id===expanded))return expanded;
+  const suffix=`__${rawId}`;
+  const matched=list.filter(r=>{
+    if(r.id.endsWith(suffix))return true;
+    const meta=p.assets.uploaded[r.id]?.meta as {oprnMusic?:{id?:string};oprnSound?:{id?:string}}|undefined;
+    return meta?.oprnMusic?.id===rawId||meta?.oprnSound?.id===rawId;
+  });
+  if(matched.length===1)return matched[0]!.id;
+  return expanded;
+}
 function playable(p:Project,id:string,kind:'music'|'sound'){
   if(!listAudioResources(kind,p).some(r=>r.id===id))throw new ToolError('실제 오디오 리소스가 없습니다: '+id,{code:'resource-not-found'});
   // 파일 참조(ref) 자산은 조수 워커에 주소 해석기가 없어 url 이 비어도 재생 소스가 있다(스토어 카드로 넣은 곡, 2026-10-25 실조수: 6번 실패).
@@ -247,7 +265,7 @@ export const MUSIC_AUTHORING_TOOLS:readonly ToolDefinition[]=[
     // bgs 는 resourceId 를 비우면 그 맵 환경음을 끈다 — 다른 역할은 리소스가 필요하다.
     const kind=SOUND_ROLES.has(role)?'sound':'music';
     const rawId=(role==='bgs'||role==='map-battle')&&(args.resourceId===undefined||args.resourceId==='')?'':text(args.resourceId);
-    const id=rawId?(listAudioResources(kind,p).some(r=>r.id===rawId)?rawId:expandAudioShorthand(rawId,kind)):'';
+    const id=rawId?resolveInstalledAudioId(p,rawId,kind):'';
     if(id)playable(p,id,kind);
     if(role==='se'){
       const cue=normalizeStoreSoundCue(args.cue);

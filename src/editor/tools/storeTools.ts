@@ -384,8 +384,8 @@ const storeFindMusic: ToolDefinition = {
   description: "에셋 스토어의 음악 팩에서 장면(scene)·장르(query)·분위기(mood)에 맞는 곡을 곡 단위로 찾는다. 곡마다 실제로 들어 보고 적은 장르·장면·분위기·빠르기·루프 여부가 있다. "
     + "프로젝트에 있는 곡(recommend_bgm)으로 요청에 꼭 맞는 것이 없을 때, 특히 장르 곡(조선풍·무협·호러·16비트 레트로·피아노 …)이 필요할 때 쓴다. "
     + "사용자가 「크로노트리거 느낌」「투더문 같은 피아노」처럼 게임 이름으로 말하면 그 이름을 query 에 그대로 넣는다 — 도구가 들리는 결(16비트 SNES·심포닉·잔잔한 피아노 …)로 바꿔 찾는다. 장르를 지어내 바꿔 넣지 않는다. 곡 메타에는 게임 이름이 없으니 사용자에게 「그 게임 곡」이라 하지 말고 「그런 느낌의 곡」이라 말한다. "
-    + "후보는 점수 순이고 1위에 recommended:true 와 이유(why)가 붙는다 — 사용자가 다른 곡을 고르지 않았으면 recommended 곡을 쓴다(fallback:true 는 게임 결 줄이 아닌 대신 곡). "
-    + "결과 autoInstall:true(기본)면 묻지 말고 recommended 곡을 store_install{slug, assetIds:[assetId]} 로 넣고 set_game_audio 로 연결한다 — 화면에 「넣었어요 (바꾸기)」 쪽지가 뜬다. "
+    + "후보는 점수 순이고 1위에 recommended:true 와 이유(why)가 붙는다 — 각 후보의 genre·mood·summary를 요청 분위기와 대조해 가장 잘 맞는 곡을 고른다(기본은 1위, 1위의 분위기·장르가 어긋나면 2~6위 중 더 맞는 곡을 선택; fallback:true 는 대신 곡). "
+    + "결과 autoInstall:true(기본)면 묻지 말고 고른 곡을 store_install{slug, assetIds:[assetId]} 로 넣고 set_game_audio 로 연결한다 — 화면에 「넣었어요 (바꾸기)」 쪽지가 뜬다. "
     + "false 면 사용자가 「먼저 묻기」를 켠 것이다 — 미리듣기 카드가 뜨니 넣지 말고 이 턴을 끝내라(고르면 리소스 id 와 함께 후속 요청이 온다).",
   mode: "read",
   domains: ["core"],
@@ -436,7 +436,7 @@ project.meta?.title ?? "", ...Object.values(project.maps).map((map) => map.name 
     const head = read + (sceneOnly ? `이 장면(${scene})으로 적힌 곡이 없어 장르·분위기만 맞는 곡을 골랐다. ` : "");
     return {
       summary: head + (choice.autoInstall
-        ? `스토어 곡 ${picked.length}개를 찾았다(점수 순). 묻지 말고 1위(recommended:true) 「${choice.tracks[0]!.title}」(slug ${picked[0]!.slug}, assetId ${picked[0]!.assetId})를 store_install{slug, assetIds:[assetId]} 로 넣고 set_game_audio 로 연결하라 — 사용자가 다른 곡을 말하지 않았으면 다른 후보로 바꾸지 않는다.`
+        ? `스토어 곡 ${picked.length}개를 찾았다(점수 순). 각 후보의 genre·mood·summary를 대조해 요청 분위기에 가장 맞는 곡을 골라(기본 1위 recommended:true 「${choice.tracks[0]!.title}」, slug ${picked[0]!.slug}, assetId ${picked[0]!.assetId}; 1위 설명이 요청과 어긋나면 2~${picked.length}위 중 선택) 묻지 말고 store_install{slug, assetIds:[assetId]} 로 넣고 set_game_audio 로 연결하라.`
           + (choice.tracks[0]!.fallback ? ` 1위도 「${feelFrom.games[0] ?? ""}」 결 줄의 곡이 아니라 대신 곡이다 — 보고에 「그 결의 곡이 아직 없어 가까운 곡」이라고 적는다.` : "")
         : `사용자가 「먼저 묻기」를 켰다. 스토어 곡 ${picked.length}개를 미리듣기 카드로 보여 준다. 넣지 말고 이 턴을 끝내라 — 사용자가 고르면 후속 요청이 온다.`),
       data: { ...choice, ...(feelFrom.games.length ? { feelFrom: { games: feelFrom.games, heardAs: feelFrom.query, line: feelFrom.lines[0], note: "게임 이름은 들리는 결로 바꿔 찾았다. 곡은 그 게임 곡이 아니다 — 「그런 느낌의 곡」이라고 말한다." } } : {}), note: UNTRUSTED_NOTE },

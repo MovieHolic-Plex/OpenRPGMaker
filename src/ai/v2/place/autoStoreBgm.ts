@@ -31,6 +31,7 @@ import { loadStoreMusic, prepareFromWorker, type StoreMusicChoice } from "@/edit
 import { blueprintPremiseText } from "@/project/blueprintAssembly";
 import type { GameMap, Project } from "@/project/types";
 import { mulberry32 } from "@/util/rng";
+import { declaredTurn, type TurnDeclaration } from "../request/declaration";
 import type { PiAssistantV2Env } from "../shared/env";
 import type { PlaceSpec } from "../shared/types";
 
@@ -82,15 +83,36 @@ function fnv1a32(input: string): number {
   return out === 0 ? 1 : out;
 }
 
-/** 맵의 구조적 종류·역할(specType / mapRole / danger / indoor)에서 스토어 음악 장면(town | field | dungeon)을 정한다. */
-export function inferMapStoreScene(map: Pick<GameMap, "name" | "mapRole">, hint?: AutoStoreBgmMapHint): StoreMusicScene {
+const DUNGEON_NAME_RE = /던전|동굴|유적|지하|미궁|폐광|광산|탑|묘실|감옥|하수도|소굴|신전\s*내부|\b(?:dungeon|cave|cavern|ruin|mine|crypt|sewer|lair|tower|prison)\b/iu;
+const FIELD_NAME_RE = /숲|들판|초원|필드|평원|설원|고갯길|황무지|사막|해안|바닷가|섬|밀림|정글|산길|오솔길|성운|우주|외곽|섹터|행성|탐사|\b(?:forest|woods|field|meadow|plains|snow|desert|coast|island|jungle|trail|route|sector|nebula|orbit|space)\b/iu;
+const TOWN_NAME_RE = /마을|도시|거리|상점가|광장|성|항구|여관|가게|상점|집|방|교실|학교|캠퍼스|사무실|카페|병원|미술관|갤러리|저택|궁궐|객잔|도장|기숙사|\b(?:village|town|city|street|square|harbor|port|inn|shop|house|room|school|campus|office|cafe|gallery|museum|mansion|dorm)\b/iu;
+const SCHOOL_PLACE_RE = /폐교|학교|교실|복도|교무실|기숙사|캠퍼스|\b(?:school|classroom|campus)\b/iu;
+const HORROR_TEXT_RE = /공포|호러|괴담|폐교|으스스|오싹|저주|기괴|섬뜩|귀신|유령|잔혹\s*동화|\b(?:horror|scary|creepy|haunted)\b/iu;
+
+/** 맵의 구조적 종류·역할(specType / mapRole / danger / indoor)·이름·선언 장르에서 스토어 음악 장면(town | field | dungeon | tense)을 정한다. */
+export function inferMapStoreScene(
+  map: Pick<GameMap, "name" | "mapRole">,
+  hint?: AutoStoreBgmMapHint,
+  context?: { readonly turn?: TurnDeclaration; readonly text?: string },
+): StoreMusicScene {
   if (hint?.specType === "dungeon" || hint?.specType === "cave" || hint?.danger === true || map.mapRole === "dungeon") {
     return "dungeon";
   }
-  if (hint?.specType === "interior" || hint?.indoor === true) return "town";
+  const name = map.name ?? "";
+  const isHorror = context?.turn?.genre === "horror" || context?.turn?.kits?.includes("horror") || HORROR_TEXT_RE.test(`${name} ${context?.text ?? ""}`);
+  if (hint?.specType === "interior" || hint?.indoor === true) {
+    if (DUNGEON_NAME_RE.test(name)) return "dungeon";
+    // 공포 학교/폐교 실내는 school-horror 팩의 주 장면(tense)을 써야 진짜 공포 교실 곡을 찾는다(town 은 일상 곡 3개뿐).
+    if (isHorror && SCHOOL_PLACE_RE.test(`${name} ${context?.text ?? ""}`)) return "tense";
+    return "town";
+  }
   if (hint?.specType === "village") return "town";
   if (hint?.specType === "field" || hint?.specType === "forest" || map.mapRole === "field") return "field";
-  const inferred = inferStoreMusicScene("", hint?.kind ?? "");
+  if (DUNGEON_NAME_RE.test(name)) return "dungeon";
+  if (isHorror && SCHOOL_PLACE_RE.test(`${name} ${context?.text ?? ""}`)) return "tense";
+  if (TOWN_NAME_RE.test(name)) return "town";
+  if (FIELD_NAME_RE.test(name)) return "field";
+  const inferred = inferStoreMusicScene(name, hint?.kind ?? "");
   if (inferred === "dungeon" || inferred === "field" || inferred === "town") return inferred;
   return "town";
 }
@@ -137,20 +159,56 @@ export function tilesetMusicGenreHint(tilesetId: string | undefined, tilesetFami
   return tilesetMusicHint(tilesetId, tilesetFamily, 1, false).genre;
 }
 
-/** 타일셋 힌트와 구조화된 음악 쿼리를 바탕으로 장르 query 와 분위기 mood 를 조립한다. */
+/** 요청·청사진에서 장르 줄·분위기를 보조 추출(declare_turn 이 없는 호출·세부 무드 보강). */
+const GENRE_STYLE_RE = /학교\s*(?:공포|괴담)|다크\s*(?:판타지|포크)|잔혹\s*동화|조선|무협|무림|호러|공포|무서|괴담|으스스|오싹|폐교|미술관|갤러리|몬스터|포켓몬|연애|일상|우주|16비트|레트로|칩튠|8비트|심포닉|오케스트라|피아노|멜로드라마|몽환|기묘|\b(?:sf|joseon|wuxia|horror|school\s*horror|gallery|museum|monster|romance|scifi|sci-fi|16-?bit|retro|chiptune|8-?bit|symphonic|orchestra|piano|dark\s*folk|dream|eerie)\b/giu;
+const MOOD_BIOME_RE = /비\s*오는|빗속|평화|평온|따뜻|포근|아늑|설레|밝은|활기|경쾌|신나는|잔잔|고요|쓸쓸|슬픈|애절|서정|웅장|장엄|비장|신비|몽환|기묘|긴장|으스스|오싹|어두운|어둡|저주|불안|설원|겨울|얼음|사막|오아시스|바다|항구|해적|숲|초원|하늘|밤|저녁|안개|폐허|황무지|마법|시계|증기|기계|유적|지하|동굴|고대|\b(?:peaceful|calm|warm|cozy|bright|cheerful|melancholic|sad|epic|grand|mysterious|dreamy|tense|eerie|dark|cursed|rainy|night|snow|winter|desert|ocean|harbor|pirate|forest|magic|clock|steam|ancient)\b/giu;
+
+/** declare_turn 의 구조화된 genre/kits 를 스토어 음악 장르·분위기로 번역한다(타일셋 기본 힌트보다 우선). */
+function declaredMusicOverride(turn: TurnDeclaration | undefined, source: string, tilesetId: string | undefined): { readonly genre: string; readonly mood: string } | null {
+  if (!turn) return null;
+  const ts = (tilesetId ?? "").toLowerCase();
+  if (turn.genre === "horror" || turn.kits?.includes("horror")) {
+    if (ts.includes("campus") || SCHOOL_PLACE_RE.test(source)) {
+      return { genre: "학교 공포", mood: "으스스 불안 어두운 긴장" };
+    }
+    return { genre: "호러 공포", mood: "으스스 어두운 긴장" };
+  }
+  if (turn.genre === "romance" || turn.genre === "warm") {
+    return { genre: "연애 일상", mood: "따뜻 포근 평온" };
+  }
+  if (turn.genre === "monster") {
+    return { genre: "몬스터", mood: "모험 경쾌" };
+  }
+  if (turn.genre === "mystery") {
+    return { genre: "", mood: "신비 미스터리 긴장" };
+  }
+  return null;
+}
+
+/** 타일셋 힌트·declare_turn 선언·요청/청사진 분위기에서 장르 query 와 분위기 mood 를 조립한다. */
 export function buildAutoMusicWant(
   hint: TilesetMusicHint,
   taskText: string,
   blueprintText: string,
   mapName: string,
   hasStoredLine: boolean,
+  options?: { readonly turn?: TurnDeclaration; readonly tilesetId?: string },
 ): { readonly query: string; readonly mood: string; readonly hasExplicitGenre: boolean } {
   const source = `${taskText} ${blueprintText} ${mapName}`;
-  const games = expandStoreMusicQuery(source).games;
-  const hasSpecificGenre = games.length > 0;
+  const expanded = expandStoreMusicQuery(source);
+  // guarded 게임명(「이브」·「위처」·「오프」)은 뒤에 「느낌」이 붙어야 scoreStoreMusic 의 expandStoreMusicQuery 에 다시 걸린다.
+  const gameTerms = expanded.games.map((g) => `${g} 느낌`);
+  const decl = declaredMusicOverride(options?.turn, source, options?.tilesetId);
+  const styleWords = [...new Set((source.match(GENRE_STYLE_RE) ?? []).map((s) => s.trim()).filter(Boolean))];
+  const declGenreParts = decl?.genre ? decl.genre.split(/\s+/u).filter(Boolean) : [];
+  const hasSpecificGenre = gameTerms.length > 0 || declGenreParts.length > 0 || styleWords.length > 0;
+  // 학교 공포/연애 일상/게임 레퍼런스처럼 명시 장르가 있으면 modern 타일셋의 "현대" 폴백을 빼서 현대 시티팝 오배정을 막는다.
   const genreFallback = hasSpecificGenre || hasStoredLine ? [] : hint.genre.split(/\s+/u);
-  const queryParts = [...new Set([...games, ...genreFallback].map((s) => s.trim()).filter(Boolean))];
-  const moodParts = [...new Set(hint.mood.split(/\s+/u).map((s) => s.trim()).filter(Boolean))];
+  const queryParts = [...new Set([...gameTerms, ...declGenreParts, ...styleWords, ...genreFallback].map((s) => s.trim()).filter(Boolean))];
+  const moodWords = [...new Set((source.match(MOOD_BIOME_RE) ?? []).map((s) => s.trim()).filter(Boolean))];
+  const declMoodParts = decl?.mood ? decl.mood.split(/\s+/u).filter(Boolean) : [];
+  const hintMoodParts = hasSpecificGenre ? [] : hint.mood.split(/\s+/u).filter(Boolean);
+  const moodParts = [...new Set([...declMoodParts, ...moodWords, ...hintMoodParts].map((s) => s.trim()).filter(Boolean))];
   return {
     query: queryParts.join(" "),
     mood: moodParts.join(" "),
@@ -158,9 +216,12 @@ export function buildAutoMusicWant(
   };
 }
 
+const COMBAT_PRIMARY_SCENES = new Set<StoreMusicScene>(["battle", "boss", "chase"]);
+
 /**
  * 상위 동점·근접 풀(1위 대비 TOP_BAND_DELTA 이내) 안에서 시드로 1위 곡을 고르고,
  * 나머지 최상위 후보를 뒤따라 붙여 「바꾸기」 선택지로 돌려준다.
+ * 탐색·장소 BGM 자동 배정(town·field·dungeon·tense)에서는 주 장면이 전투·보스·추격인 곡을 우선 제외한다.
  */
 export function pickSeededStoreTracks(
   tracks: readonly StoreMusicTrack[],
@@ -168,10 +229,21 @@ export function pickSeededStoreTracks(
   seedKey: string,
   limit = 4,
 ): StoreMusicTrack[] {
-  const scored = tracks
-    .map((track, index) => ({ track, index, score: scoreStoreMusic(track, want) }))
-    .filter((row) => row.score > 0)
-    .sort((a, b) => b.score - a.score || a.index - b.index);
+  const wantScene = want.scene;
+  const ambientPool =
+    wantScene && !COMBAT_PRIMARY_SCENES.has(wantScene)
+      ? tracks.filter((track) => {
+          const primary = track.music.scenes?.[0];
+          return !primary || !COMBAT_PRIMARY_SCENES.has(primary);
+        })
+      : tracks;
+  const scorePool = (pool: readonly StoreMusicTrack[]) =>
+    pool
+      .map((track, index) => ({ track, index, score: scoreStoreMusic(track, want) }))
+      .filter((row) => row.score > 0)
+      .sort((a, b) => b.score - a.score || a.index - b.index);
+  let scored = scorePool(ambientPool);
+  if (!scored.length && ambientPool !== tracks) scored = scorePool(tracks);
   if (!scored.length) return [];
   const best = scored[0]!.score;
   const band = scored.filter((row) => best - row.score <= TOP_BAND_DELTA).slice(0, TOP_BAND_CAP);
@@ -276,16 +348,18 @@ export async function assignStoreBgmToNewMaps(
   const usedIds = usedMapBgmIds(project);
   const assigned: AutoStoreBgmAssigned[] = [];
 
+  const turn = declaredTurn(env.request.task) ?? declaredTurn(taskText);
+
   for (const map of targets) {
     try {
       const hint = options?.hints?.[map.id];
-      const scene = inferMapStoreScene(map, hint);
+      const scene = inferMapStoreScene(map, hint, { turn, text: `${taskText} ${blueprintText}` });
       const tileset = project.tilesets[map.tilesetId];
-      const darkOrDungeon = scene === "dungeon";
+      const darkOrDungeon = scene === "dungeon" || scene === "tense" || turn?.genre === "horror" || /어두운|어둡|황무지|폐허|저주|암흑|dark|cursed/iu.test(`${taskText} ${map.name ?? ""}`);
       const tsHint = tilesetMusicHint(map.tilesetId, tileset?.family, projectSeed, darkOrDungeon);
       const storedLines = projectMusicLines(project.assets.uploaded);
       const hasStoredLine = Object.keys(storedLines).length > 0;
-      const { query, mood, hasExplicitGenre } = buildAutoMusicWant(tsHint, taskText, blueprintText, map.name ?? "", hasStoredLine);
+      const { query, mood, hasExplicitGenre } = buildAutoMusicWant(tsHint, taskText, blueprintText, map.name ?? "", hasStoredLine, { turn, tilesetId: map.tilesetId });
       const projectLines = hasStoredLine
         ? storedLines
         : projectHintLines([project.meta?.title ?? "", blueprintText, taskText, map.name ?? "", ...(hasExplicitGenre ? [] : [tsHint.genre])]);

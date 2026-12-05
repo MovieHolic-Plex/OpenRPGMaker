@@ -191,6 +191,7 @@ faceset(48×48 얼굴)·picture(흉상·전신) 에셋을 가리킨다. 표정 �
 - **곡 고르기 점수**(`scoreStoreMusic`): 장면 > 사용자가 말한 장르(장르 이름 +6, 팩 줄 낱말 +6, 조선 팩은 실제로 들리는 만큼 3/1.5) > 분위기. 장르를 말했는데 다른 장르 곡은 −6.
   장르를 말하지 않았으면 프로젝트에 이미 든 스토어 곡의 줄을 따른다(같은 줄 +4×비율, 한 줄이 절반 넘는데 다른 줄이면 −8).
   스토어 곡이 아직 없는 새 게임은 게임 이름·맵 이름의 세계 낱말(`projectHintLines`)로 줄을 짐작한다(합 0.5).
+  **2026-12-05 보강(GPT-6.2 Sol 실측 반영):** ① 1글자 한글 낱말(`비`·`이`·`성`·`집`)의 부분문자열 오가산(`비`∈`16비트` 등)을 `wordHits`·`genreText`·`feelHit`에서 차단하고 조사·불용어·중복 토큰을 걷는다. ② 한국어 형용사·명사 활용형 어근 추출(`으스스하고`→`으스스`, `따뜻하고`→`따뜻`, `불안감`→`불안`)과 영어→한국어 무드 매핑(`peaceful`·`dark`·`scary` 등)으로 분위기 0점 누락을 막는다. ③ 어두운·저주·폐허·쓸쓸 요청에는 경쾌·밝은·희망찬 곡을 −14, 공포 요청의 애잔 발라드(공포 무드 전무)는 −8, 평화로운 마을의 실청취 스무스재즈(`snes-jrpg-town-1`)·과잉 아케이드(`arcade-1`·서커스)는 −12 감점한다. ④ `store_find_music`은 1위(`recommended:true`) 강제 대신 후보 `genre·mood·summary` 대조 후 가장 잘 맞는 곡을 고르게 하고, 맵 생성 자동 배정(`src/ai/v2/place/autoStoreBgm.ts`)은 `declare_turn`의 `genre`/`kits`와 요청·맵 무드/장면(`학교 공포`→`tense`, `연애`→`romance`, `지하 감옥`→`dungeon`)을 타일셋 기본 힌트보다 우선한다.
 - **결(`feelTags`)과 게임 이름 요청**(2026-10-29). 새 음악 팩은 줄을 `meta.oprnMusic.genre`(`snes-jrpg`·`symphonic-jrpg`·`orchestral-melodrama`·`casual-race`·`piano-story`, 옛 팩은 `genreLine` — `readStoreMusicMeta` 가 둘 다 읽는다)로,
   실제로 들리는 결을 `feelTags`(한·영)로 싣는다. 결이 query 낱말과 맞으면 +5(장르 이름 다음), mood 낱말이면 +2.
   결은 `briefStoreMusic`·`recommend_bgm` 의 `feel` 칸과 오디오 목록 태그·설명(「느낌 …」)에 실린다.
