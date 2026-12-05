@@ -899,8 +899,20 @@ export const V2_TOOL_EN: Readonly<Record<string, ToolTextEn>> = {
   },
   generate_battle_backdrop: {
     en: true,
-    d: "Generate a 320×180 pixel-art side-view battle backdrop matched to a map's location and palette.",
-    p: { mapId: "Source map id.", prompt: "Optional extra mood/time details." },
+    d: "Generate a 320×180 (2× 640×360) pixel-art side-view battle backdrop matched to a map's actual location, lighting, and palette, and attach it to a troop or map.",
+    p: {
+      troopId: "Troop id to attach previewBackgroundResourceId to (if mapId is omitted, inferred from battle events calling this troop).",
+      mapId: "Source map id (rendered as visual reference and palette source).",
+      x: "Optional focus tile X on large maps.",
+      y: "Optional focus tile Y on large maps.",
+      target: "'troop' (attach to troop.previewBackgroundResourceId) or 'map' (attach to map.battleBackground).",
+      note: "Optional extra scene/time direction (e.g. 'full moon through cracked stained glass').",
+    },
+  },
+  generate_game_over_image: {
+    en: true,
+    d: "Generate a bespoke atmospheric Game Over screen background image and register its resourceId (attach via set_game_over).",
+    p: { prompt: "Scene and mood description (no text or UI).", name: "Optional resource display name." },
   },
   list_tileset_objects: {
     en: true,
