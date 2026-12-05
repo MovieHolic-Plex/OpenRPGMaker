@@ -56,6 +56,8 @@ import { setCutsceneAssetFetcher } from '../../src/editor/cutsceneArt/charsetFra
 import { appendFileSync, readFileSync as readBundledAsset } from 'node:fs';
 import { join as joinBundledAsset } from 'node:path';
 import { createPiPresentationTool, createWorkerDotTextChat, createWorkerImageGenerator, PI_PRESENTATION_GENERATORS } from './piPresentationTools';
+import { executeWorkerBattleBackdrop, executeWorkerGameOverImage, executeWorkerImageAsset } from './piWorkerImageTools.ts';
+import { generateAppearancePortraitStill, type AppearancePortraitTarget } from '../../src/editor/characterAppearanceGeneration.ts';
 import { hasCodexImageAuth } from './codexImageRuntime.ts';
 import { getOhMyPiProvider } from '../../src/ai/ohMyPiProviders.ts';
 import { DEFAULT_IMAGE_PROVIDER_ID } from '../../src/ai/imageModelCatalog.ts';
@@ -1418,7 +1420,7 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
   // 얼굴 그림 수(실행당 상한 — 한 장이 생성 브로커 한 번, 모델 호출과 실행 끝이 같이 쓴다).
   const PORTRAIT_RUN_BUDGET = 12;
   let portraitDraws = 0;
-  const wrapCoreTool = (tool: PiToolShape): PiToolShape => !incremental && !lockRegion && !['show_map_region', 'show_spatial_design', 'inspect_interior_layout', 'show_opening_image', 'generate_opening_image', 'generate_map_background', 'generate_image_asset', 'run_ffmpeg', 'generate_opening_layer', 'preview_opening_animatic', 'preview_opening_reference', 'show_title_opening', 'list_npc_graphics', 'list_resources', 'generate_walk_chip', ITEM_ICON_TOOL, APPEARANCE_GENERATION_TOOL].includes(tool.name) ? tool : ({ ...tool,
+  const wrapCoreTool = (tool: PiToolShape): PiToolShape => !incremental && !lockRegion && !['show_map_region', 'show_spatial_design', 'inspect_interior_layout', 'show_opening_image', 'generate_opening_image', 'generate_map_background', 'generate_image_asset', 'generate_battle_backdrop', 'generate_game_over_image', 'run_ffmpeg', 'generate_opening_layer', 'preview_opening_animatic', 'preview_opening_reference', 'show_title_opening', 'list_npc_graphics', 'list_resources', 'generate_walk_chip', ITEM_ICON_TOOL, APPEARANCE_GENERATION_TOOL].includes(tool.name) ? tool : ({ ...tool,
     async execute(id, params, signal) {
       // The core owns ordering: consecutive reads overlap; writes hold an exclusive
       // barrier through publication. A second queue here would serialize reads too.
@@ -1473,16 +1475,73 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
           if (!execution.ok) throw new Error(execution.summary);
           result = { content: [{ type: 'text', text: JSON.stringify(execution) }], details: execution };
         } else if (tool.name === 'generate_image_asset') {
-          // 레지스트리 run 은 «편집기가 생성한다» 는 ui-required 핸드오프만 만든다 — 옛 브라우저 세션(assistantSession.ts)만 그 핸드오프를 실행한다.
-          // Pi 실행에서는 아무도 실행하지 않아, 조수가 「생성 요청이 편집기로 넘어갔다, 등록되면 연결하겠다」 고 보고했다(2026-10-22 조수 시험 2건).
-          // 그림이 영영 오지 않는다는 사실을 바로 알리고 실제로 만드는 도구로 보낸다.
-          const kind = (params as { kind?: unknown }).kind;
-          const failure = { ok: false, summary: 'generate_image_asset 은 이 조수 실행에서 그림을 만들지 않습니다(아무것도 생성·등록되지 않았고 나중에 도착하지도 않습니다). '
-            + APPEARANCE_IMAGE_ASSET_HINT
-            + (kind === 'backdrop' ? '맵 뒤 하늘·지평선 배경은 generate_map_background 로 만들어 바로 연결하세요. ' : '')
-            + '타이틀 화면은 generate_title_art, 오프닝 그림은 generate_opening_image, 도트 아이콘·소품은 author_pixel_art 를 쓰세요. 그림이 없으면 없다고 보고하세요.' };
-          recordCall({ toolCallId: id, name: tool.name, args: params, result: failure });
-          throw new Error(failure.summary);
+          if (scopeGuard.scopeMapIds?.length && !scopeGuard.scopeAllowsSystem) throw new Error('맵 한정 실행에서는 새 그림 리소스를 등록할 수 없습니다. 프로젝트 범위로 실행하세요.');
+          const hasImgAuth = await hasCodexImageAuth(workerKeyFor(DEFAULT_IMAGE_PROVIDER_ID));
+          const pixelOnly = (params as { pixel?: unknown }).pixel === true;
+          if (!pixelOnly && !hasImgAuth) {
+            const failure = { ok: false, summary: '생성형 이미지 인증(ChatGPT/Codex 로그인)이 없어 그림을 만들지 못했습니다. AI 설정에서 로그인 후 다시 시도하세요.' };
+            recordCall({ toolCallId: id, name: tool.name, args: params, result: failure });
+            throw new Error(failure.summary);
+          }
+          emit({ type: 'execution_status', name: 'image.asset.progress', ok: true, summary: `그림 리소스를 생성하는 중 (${String((params as { kind?: unknown }).kind ?? 'picture')})`, data: { toolCallId: id } });
+          const outcome = await executeWorkerImageAsset(ctx, params as Record<string, unknown>, {
+            generateImage: createWorkerImageGenerator(request, workerKeyFor),
+            runTool: (c, n, a) => runTool(c, n, a),
+            signal: signal ?? options.signal,
+          });
+          const visuals: ActivityVisual[] = [];
+          if (outcome.execution.ok && outcome.dataUrl && outcome.resourceId) {
+            const uploaded = await activityThumbnail(outcome.dataUrl).catch(() => undefined);
+            if (uploaded) visuals.push({ kind: 'asset', title: outcome.name ?? outcome.resourceId, caption: '새로 그린 그림', phase: 'read', target: `resource:${outcome.resourceId}`, resourceId: outcome.resourceId, uploaded });
+          }
+          recordCall({ toolCallId: id, name: tool.name, args: params, result: outcome.execution, ...(visuals.length ? { visuals } : {}) });
+          if (!outcome.execution.ok) throw new Error(outcome.execution.summary);
+          result = { content: [{ type: 'text', text: JSON.stringify(outcome.execution) }], details: outcome.execution };
+        } else if (tool.name === 'generate_battle_backdrop') {
+          if (scopeGuard.scopeMapIds?.length && !scopeGuard.scopeAllowsSystem) throw new Error('맵 한정 실행에서는 전투 배경 리소스를 등록할 수 없습니다. 프로젝트 범위로 실행하세요.');
+          const hasImgAuth = await hasCodexImageAuth(workerKeyFor(DEFAULT_IMAGE_PROVIDER_ID));
+          if (!hasImgAuth) {
+            const failure = { ok: false, summary: '생성형 이미지 인증(ChatGPT/Codex 로그인)이 없어 전투 배경을 만들지 못했습니다. 기본 바이옴 배경(battle-scenery-*)을 사용하거나 로그인 후 다시 시도하세요.' };
+            recordCall({ toolCallId: id, name: tool.name, args: params, result: failure });
+            throw new Error(failure.summary);
+          }
+          emit({ type: 'execution_status', name: 'battle.backdrop.progress', ok: true, summary: '맵을 참고해 320×180 측면 전투 배경을 생성·도트화하는 중', data: { toolCallId: id } });
+          const outcome = await executeWorkerBattleBackdrop(ctx, params as Record<string, unknown>, {
+            generateImage: createWorkerImageGenerator(request, workerKeyFor),
+            runTool: (c, n, a) => runTool(c, n, a),
+            ...(renderToEditor ? { renderMap: (mapId, x, y, w, h) => renderMapRegionImage(ctx.project, { mapId, x, y, w, h }, renderToEditor!, signal ?? options.signal) } : {}),
+            signal: signal ?? options.signal,
+          });
+          const visuals: ActivityVisual[] = [];
+          if (outcome.execution.ok && outcome.dataUrl && outcome.resourceId) {
+            const uploaded = await activityThumbnail(outcome.dataUrl).catch(() => undefined);
+            if (uploaded) visuals.push({ kind: 'asset', title: outcome.name ?? outcome.resourceId, caption: '새로 그린 전투 배경', phase: 'read', target: `resource:${outcome.resourceId}`, resourceId: outcome.resourceId, uploaded });
+          }
+          recordCall({ toolCallId: id, name: tool.name, args: params, result: outcome.execution, ...(visuals.length ? { visuals } : {}) });
+          if (!outcome.execution.ok) throw new Error(outcome.execution.summary);
+          result = { content: [{ type: 'text', text: JSON.stringify(outcome.execution) }], details: outcome.execution };
+        } else if (tool.name === 'generate_game_over_image') {
+          if (scopeGuard.scopeMapIds?.length && !scopeGuard.scopeAllowsSystem) throw new Error('맵 한정 실행에서는 게임오버 배경 리소스를 등록할 수 없습니다. 프로젝트 범위로 실행하세요.');
+          const hasImgAuth = await hasCodexImageAuth(workerKeyFor(DEFAULT_IMAGE_PROVIDER_ID));
+          if (!hasImgAuth) {
+            const failure = { ok: false, summary: '생성형 이미지 인증(ChatGPT/Codex 로그인)이 없어 게임오버 배경을 만들지 못했습니다.' };
+            recordCall({ toolCallId: id, name: tool.name, args: params, result: failure });
+            throw new Error(failure.summary);
+          }
+          emit({ type: 'execution_status', name: 'gameover.image.progress', ok: true, summary: '게임오버 배경 그림을 생성하는 중', data: { toolCallId: id } });
+          const outcome = await executeWorkerGameOverImage(ctx, params as Record<string, unknown>, {
+            generateImage: createWorkerImageGenerator(request, workerKeyFor),
+            runTool: (c, n, a) => runTool(c, n, a),
+            signal: signal ?? options.signal,
+          });
+          const visuals: ActivityVisual[] = [];
+          if (outcome.execution.ok && outcome.dataUrl && outcome.resourceId) {
+            const uploaded = await activityThumbnail(outcome.dataUrl).catch(() => undefined);
+            if (uploaded) visuals.push({ kind: 'asset', title: outcome.name ?? outcome.resourceId, caption: '새로 그린 게임오버 배경', phase: 'read', target: `resource:${outcome.resourceId}`, resourceId: outcome.resourceId, uploaded });
+          }
+          recordCall({ toolCallId: id, name: tool.name, args: params, result: outcome.execution, ...(visuals.length ? { visuals } : {}) });
+          if (!outcome.execution.ok) throw new Error(outcome.execution.summary);
+          result = { content: [{ type: 'text', text: JSON.stringify(outcome.execution) }], details: outcome.execution };
         } else if (tool.name === 'generate_map_background') {
           // 맵 배경(파노라마) 그림 생성 — 브라우저의 이미지 계정으로 먼 층(+가까운 실루엣 층)을 만들고, 도트·가로 이음매 처리는
           // 브라우저(src/editor/mapPanoramaGeneration.ts)가 한다. 등록·연결은 여기서 실제 도구(upsert_resource·set_map_properties)로 한다.
@@ -1559,7 +1618,9 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
         } else if (tool.name === APPEARANCE_GENERATION_TOOL) {
           // 얼굴·흉상 칸을 그려 바로 채운다. 외형이 없으면 name 으로 만들고, replace: true 면 기존 칸도 교체한다.
           const { record, slot, expressions, replace, portraitStyle, created } = prepareOrCreateAppearanceGeneration(ctx.project, { slot: 'face', ...(params as Record<string, unknown>) });
-          if (!options.generateOpeningImage) throw new Error('그림 생성 경로가 없습니다(편집기 연결 필요). 얼굴을 그리지 못했습니다 — 그렸다고 보고하지 마세요.');
+          const workerPortraitFallback = !options.generateOpeningImage && await hasCodexImageAuth(workerKeyFor(DEFAULT_IMAGE_PROVIDER_ID));
+          if (!options.generateOpeningImage && !workerPortraitFallback) throw new Error('그림 생성 경로가 없습니다(편집기 연결 또는 이미지 로그인 필요). 얼굴을 그리지 못했습니다 — 그렸다고 보고하지 마세요.');
+          const workerGenImage = workerPortraitFallback ? createWorkerImageGenerator(request, workerKeyFor) : undefined;
           if (failedWalkChipAppearanceIds.has(record.id)) {
             throw new Error(`외형 ${record.id} 의 걷기 칩 생성이 실패해 원래 칩과 다른 초상을 붙이지 않았습니다.`);
           }
@@ -1589,20 +1650,28 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
             portraitDraws += 1;
             let still: CinematicStillResult;
             try {
-              still = await options.generateOpeningImage(openingImageProject(ctx.project, charsetIds), {
-                prompt: `${record.name} portrait`,
-                name: `${record.name} ${slot === 'bust' ? '상반신' : '얼굴'}`,
-                appearancePortrait: {
-                  name: record.name,
-                  description: record.description || record.name,
-                  slot,
-                  style,
-                  portraitStyle,
-                  appearanceId: record.id,
-                  ...(emotion ? { emotion } : {}),
-                  ...(useCharsetRef && record.charset ? { charset: record.charset } : {}),
-                },
-              }, signal ?? options.signal);
+              const appearancePortrait: AppearancePortraitTarget = {
+                name: record.name,
+                description: record.description || record.name,
+                slot,
+                style,
+                portraitStyle,
+                appearanceId: record.id,
+                ...(emotion ? { emotion } : {}),
+                ...(useCharsetRef && record.charset ? { charset: record.charset } : {}),
+              };
+              still = options.generateOpeningImage
+                ? await options.generateOpeningImage(openingImageProject(ctx.project, charsetIds), {
+                    prompt: `${record.name} portrait`,
+                    name: `${record.name} ${slot === 'bust' ? '상반신' : '얼굴'}`,
+                    appearancePortrait,
+                  }, signal ?? options.signal)
+                : await generateAppearancePortraitStill({ ...appearancePortrait, charset: undefined }, {
+                    project: ctx.project,
+                    generateImage: workerGenImage,
+                    references: async () => ({ images: [], identityCount: 0, styleCount: 0 }),
+                    signal: signal ?? options.signal,
+                  });
             } catch (error) {
               if ((signal ?? options.signal)?.aborted) throw error;
               still = { ok: false, code: 'image-generation-failed', summary: error instanceof Error ? error.message : String(error) };

@@ -36,6 +36,12 @@ import { storeAutoSearchActive } from "@/assetStore/storeAccess";
 
 const STORE_AUTO_SEARCH_CARD =
   "[Asset store auto-search: ON] When the project lacks a fitting character, portrait, object kit or tileset for the user's request, proactively search the asset store with store_search{query, kind} (load via load_tools or declare kit 'store_assets') before settling for an ill-fitting stand-in, and install a matching pack with store_install{slug} when appropriate.";
+const GENERATIVE_ART_CARD =
+  "[Bespoke generative art: AVAILABLE] Image generation IS active in this run. Do NOT settle for generic bundled stills, map screenshots, or mismatched stand-ins for focal visuals — actively craft story-specific art in cohesive 16-bit/32-bit pixel-art style (pass referenceResourceId from your first generated CG to keep palette & craft unified; only switch medium when asked): "
+  + "(1) Title, opening CGs, ending art, dramatic cutscene/flashback CGs, game-over art, and custom battle backdrops → generate_art{target:'title'|'opening'|'ending'|'cg'|'gameOver'|'battleBackdrop', prompt, name?, referenceResourceId?, mapId?, troopId?}. "
+  + "(2) Map-matched pixelized side-view battle backdrops (320×180 locked to map palette) → generate_battle_backdrop{mapId, troopId?, target?, note?}. "
+  + "(3) Key cast portraits (protagonist, companions, main boss, or user-described looks) → generate_character_appearance{name, description, slot:'bust', portraitStyle?:'pixel-hd'|'smooth', expressions?, actorIds?, replace:true}. "
+  + "(4) For dedicated art/CG/backdrop edit turns, declare kit 'art_gen'. Keep 16px map tiles, walk chips, icons, audio, and battle enemy sprites on existing catalogs/dot tools (never generate those with image models).";
 export interface V2PromptOptions {
   readonly model?: string | null;
   readonly canGenerateImages?: boolean;
@@ -76,6 +82,7 @@ export function conditionalCards(project: Project, currentMapId?: string, task =
     ...assetCatalogCardsFor(project, intent, currentMapId),
     ...(tools.terrain && !audio.only ? [TERRAIN_CARD] : []), ...(tools.dress && !audio.only ? [DRESS_CARD] : []), ...(tools.store ? [storeCard(tools)] : []),
     ...(storeAutoSearchActive() && !audio.only ? [STORE_AUTO_SEARCH_CARD] : []),
+    ...(openingPolicy?.canGenerateImages && !audio.only && intent.scope !== "question" ? [GENERATIVE_ART_CARD] : []),
     ...(makeGameOn() && intent.makeGame ? [MAKE_GAME_CARD] : []),
     // 농사·낚시를 말한 요청 — 생활 시스템이 닫혀 있으면 흉내 내지 않고 알린다(editor/tools/lifeSimClosure.ts).
     ...lifeSimClosedCard(intent.topics),

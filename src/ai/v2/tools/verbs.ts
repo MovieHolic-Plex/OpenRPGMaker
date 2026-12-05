@@ -138,10 +138,34 @@ export function createV2Tools(env: PiAssistantV2Env, session: V2Session): PiTool
     .map((tool) => guard(flattenWrapperTool(tool)));
   // 게임 요소(퀘스트·아이템·전투·파티) 요청이면 v1 게임 도구를 덧붙인다 — 기록은 도구 묶음이 env.record 로 직접 남긴다.
   const t = String(task ?? "");
+  const V1_ART_ATTEMPT_KEY: Readonly<Record<string, "title" | "opening" | "cg" | "gameOver" | "battleBackdrop" | "portrait">> = {
+    generate_title_art: "title",
+    generate_opening_image: "opening",
+    generate_image_asset: "cg",
+    generate_cutscene_art: "cg",
+    generate_game_over_image: "gameOver",
+    generate_battle_backdrop: "battleBackdrop",
+    generate_character_appearance: "portrait",
+  };
   // 스토어 음악 카드(사용자가 듣고 고른다)를 띄웠으면 사용자 질문과 같다 — 끝맺음 관문이 «음악을 안 걸었다»며 넣기를 재촉하지 않게 한다.
   const gameEnv: PiAssistantV2Env = { ...env, record: (r) => {
     if (r.name === "store_find_music" && r.result.ok && isStoreCardRequest(r.result.data)) session.questions.push("스토어 음악 카드: 사용자가 듣고 고른다");
     if (r.name === "store_find_sound" && r.result.ok && isStoreCardRequest(r.result.data)) session.questions.push("스토어 효과음 카드: 사용자가 듣고 고른다");
+    const artKey = V1_ART_ATTEMPT_KEY[r.name];
+    if (artKey) {
+      if (r.result.ok) {
+        session.artAttempts.set(artKey, { status: "ok" });
+      } else {
+        const prior = session.artAttempts.get(artKey);
+        if (prior?.status !== "ok") {
+          const msg = String(r.result.summary ?? "generation failed").slice(0, 300);
+          const unavail = /인증|로그인|경로가 없|unavailable/iu.test(msg);
+          session.artAttempts.set(artKey, unavail
+            ? { status: "unavailable", error: msg }
+            : { status: "failed", error: msg, failures: (prior?.failures ?? 0) + 1 });
+        }
+      }
+    }
     env.record(r);
   } };
   // 같은 Command·페이지 스키마의 설명은 처음 한 번만 보낸다(매 턴 다시 가는 도구 목록이 21만 자였다).

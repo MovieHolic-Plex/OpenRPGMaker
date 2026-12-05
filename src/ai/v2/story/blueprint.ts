@@ -27,6 +27,7 @@ export const BLUEPRINT_CARD = [
   "- ending: {name, how, feeling, closing}. how = design note, never shown (several endings: the basic one's path, the rest here). closing = 2–4 lines the player reads on the ending screen: what happened, what became of the people.",
   "- After building the places call build_blueprint_path once — the function builds an event per step, uses the previous step's gives as the condition, and makes the last one call the ending (do not match them one by one with upsert_event/define_ending). Give dialogue only via steps[{id, lines, …}]: write lines for every talk, choice and battle step (2–4 short lines in that person's own voice — what they want, fear or know; not «X was examined»), and for a choice step also choices:[{text, lines, later}] (later = one line shown at the ending that tells what this choice led to). Per step also write goal and item.",
   "- While building, use place and event names exactly as in the blueprint (an unnamed event may use its id in event). If they change, call write_blueprint again to match the real names. The ship check walks this path as data (do the map and event exist, can you walk there from the start, does an earlier step have the event that turns on the condition, does the last event call the ending).",
+  "- Bespoke art (when image gen is on): plan generate_art(title/cg/gameOver), generate_character_appearance(bust) & generate_battle_backdrop — checked by finish gate.",
 ].join("\n");
 
 export const WRITE_BLUEPRINT_SCHEMA = {
