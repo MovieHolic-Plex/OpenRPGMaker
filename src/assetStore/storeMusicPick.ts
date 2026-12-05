@@ -296,13 +296,14 @@ const EN_TO_KO_MOOD_STEMS: Readonly<Record<string, readonly string[]>> = {
 
 /** 한국어 형용사·명사 활용형 어근 추출(「으스스하고」→「으스스」, 「따뜻하고」→「따뜻」, 「불안감」→「불안」, 「평화롭게」→「평화」). */
 const KO_MOOD_SUFFIX_RE = /(?:스러운|스럽게|스럽|로운|롭게|롭|적인|적|하고|하게|하며|하는|한|하|되는|되며|된|감|의|은|는|이|가)$/u;
+const KO_ONE_CHAR_MOOD_ROOTS = new Set(["밝"]);
 function moodStemsOf(word: string): string[] {
   const lower = word.toLowerCase();
-  const mapped = EN_TO_KO_MOOD_STEMS[lower];
+  const mapped = Object.hasOwn(EN_TO_KO_MOOD_STEMS, lower) ? EN_TO_KO_MOOD_STEMS[lower] : undefined;
   if (mapped) return [lower, ...mapped];
   const out = [lower];
   const stem = lower.replace(KO_MOOD_SUFFIX_RE, "");
-  if (stem.length >= 2 && stem !== lower) out.push(stem);
+  if (stem !== lower && (stem.length >= 2 || KO_ONE_CHAR_MOOD_ROOTS.has(stem))) out.push(stem);
   return out;
 }
 
@@ -315,7 +316,7 @@ function moodWordMatches(trackMoods: readonly string[], queryWord: string): bool
         if (tStems.includes(qs)) return true;
         continue;
       }
-      if (tStems.some((ts) => ts.includes(qs) || qs.includes(ts))) return true;
+      if (tStems.some((ts) => (ts.length <= 1 ? ts === qs : ts.includes(qs) || qs.includes(ts)))) return true;
     }
   }
   return false;

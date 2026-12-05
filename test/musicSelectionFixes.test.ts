@@ -71,6 +71,16 @@ describe("music selection fixes (2026-12-05)", () => {
       const picked = rankStoreMusic(POOL, { scene: "town", query: "심포닉 판타지", mood: "어둡 저주 폐허" });
       expect(picked[0]?.assetId).toBe("sym-solemn");
     });
+
+    it("handles Object.prototype keys like 'constructor' safely and matches 'bright' to '밝은'", () => {
+      const brightTrack = makePack("bright-test", [
+        makeTrack("bright-1", { ...loop, genreLine: "fantasy", genreKo: "판타지 JRPG", sceneRoles: ["town"], mood: ["밝은"], summaryKo: "햇살 마을." }),
+      ])[0]!;
+      expect(() => scoreStoreMusic(brightTrack, { scene: "town", mood: "constructor toString" })).not.toThrow();
+      expect(scoreStoreMusic(brightTrack, { scene: "town", mood: "bright" })).toBeGreaterThan(
+        scoreStoreMusic(brightTrack, { scene: "town" }),
+      );
+    });
   });
 
   describe("autoStoreBgm declaredTurn and mood/scene inference", () => {
@@ -100,6 +110,15 @@ describe("music selection fixes (2026-12-05)", () => {
 
     it("infers dungeon scene for indoor underground prison maps", () => {
       expect(inferMapStoreScene({ name: "어두운 지하 감옥", mapRole: undefined }, { indoor: true })).toBe("dungeon");
+      expect(inferMapStoreScene({ name: "Abandoned Mine", mapRole: undefined }, { indoor: true })).toBe("dungeon");
+      expect(inferMapStoreScene({ name: "Jasmine Cafe", mapRole: undefined }, { indoor: true })).toBe("town");
+    });
+
+    it("does not extract 'sf' from ordinary words like 'Transform'", () => {
+      const tsHint = tilesetMusicHint("joseon_baram", "oprn-joseon", 1, false);
+      const want = buildAutoMusicWant(tsHint, "Transform this empty map into a peaceful village", "", "Peaceful Village", false);
+      expect(want.query).toContain("조선");
+      expect(want.query).not.toMatch(/\bsf\b/i);
     });
 
     it("excludes battle/boss/chase-primary tracks when auto-picking ambient tense map BGM", () => {

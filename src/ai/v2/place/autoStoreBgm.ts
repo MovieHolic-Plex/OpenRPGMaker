@@ -83,11 +83,11 @@ function fnv1a32(input: string): number {
   return out === 0 ? 1 : out;
 }
 
-const DUNGEON_NAME_RE = /던전|동굴|유적|지하|미궁|폐광|광산|탑|묘실|감옥|하수도|소굴|신전\s*내부|dungeon|cave|cavern|ruin|mine|crypt|sewer|lair|tower|prison/iu;
-const FIELD_NAME_RE = /숲|들판|초원|필드|평원|설원|고갯길|황무지|사막|해안|바닷가|섬|밀림|정글|산길|오솔길|성운|우주|외곽|섹터|행성|탐사|forest|woods|field|meadow|plains|snow|desert|coast|island|jungle|trail|route|sector|nebula|orbit|space/iu;
-const TOWN_NAME_RE = /마을|도시|거리|상점가|광장|성|항구|여관|가게|상점|집|방|교실|학교|캠퍼스|사무실|카페|병원|미술관|갤러리|저택|궁궐|객잔|도장|기숙사|village|town|city|street|square|harbor|port|inn|shop|house|room|school|campus|office|cafe|gallery|museum|mansion|dorm/iu;
-const SCHOOL_PLACE_RE = /폐교|학교|교실|복도|교무실|기숙사|캠퍼스|school|classroom|campus/iu;
-const HORROR_TEXT_RE = /공포|호러|괴담|폐교|으스스|오싹|저주|기괴|섬뜩|귀신|유령|잔혹\s*동화|horror|scary|creepy|haunted/iu;
+const DUNGEON_NAME_RE = /던전|동굴|유적|지하|미궁|폐광|광산|탑|묘실|감옥|하수도|소굴|신전\s*내부|\b(?:dungeon|cave|cavern|ruin|mine|crypt|sewer|lair|tower|prison)\b/iu;
+const FIELD_NAME_RE = /숲|들판|초원|필드|평원|설원|고갯길|황무지|사막|해안|바닷가|섬|밀림|정글|산길|오솔길|성운|우주|외곽|섹터|행성|탐사|\b(?:forest|woods|field|meadow|plains|snow|desert|coast|island|jungle|trail|route|sector|nebula|orbit|space)\b/iu;
+const TOWN_NAME_RE = /마을|도시|거리|상점가|광장|성|항구|여관|가게|상점|집|방|교실|학교|캠퍼스|사무실|카페|병원|미술관|갤러리|저택|궁궐|객잔|도장|기숙사|\b(?:village|town|city|street|square|harbor|port|inn|shop|house|room|school|campus|office|cafe|gallery|museum|mansion|dorm)\b/iu;
+const SCHOOL_PLACE_RE = /폐교|학교|교실|복도|교무실|기숙사|캠퍼스|\b(?:school|classroom|campus)\b/iu;
+const HORROR_TEXT_RE = /공포|호러|괴담|폐교|으스스|오싹|저주|기괴|섬뜩|귀신|유령|잔혹\s*동화|\b(?:horror|scary|creepy|haunted)\b/iu;
 
 /** 맵의 구조적 종류·역할(specType / mapRole / danger / indoor)·이름·선언 장르에서 스토어 음악 장면(town | field | dungeon | tense)을 정한다. */
 export function inferMapStoreScene(
@@ -160,8 +160,8 @@ export function tilesetMusicGenreHint(tilesetId: string | undefined, tilesetFami
 }
 
 /** 요청·청사진에서 장르 줄·분위기를 보조 추출(declare_turn 이 없는 호출·세부 무드 보강). */
-const GENRE_STYLE_RE = /학교\s*(?:공포|괴담)|다크\s*(?:판타지|포크)|잔혹\s*동화|조선|무협|무림|호러|공포|무서|괴담|으스스|오싹|폐교|미술관|갤러리|몬스터|포켓몬|연애|일상|sf|우주|16비트|레트로|칩튠|8비트|심포닉|오케스트라|피아노|멜로드라마|몽환|기묘|joseon|wuxia|horror|school\s*horror|gallery|museum|monster|romance|scifi|sci-fi|16-?bit|retro|chiptune|8-?bit|symphonic|orchestra|piano|dark\s*folk|dream|eerie/giu;
-const MOOD_BIOME_RE = /비\s*오는|빗속|평화|평온|따뜻|포근|아늑|설레|밝은|활기|경쾌|신나는|잔잔|고요|쓸쓸|슬픈|애절|서정|웅장|장엄|비장|신비|몽환|기묘|긴장|으스스|오싹|어두운|어둡|저주|불안|설원|겨울|얼음|사막|오아시스|바다|항구|해적|숲|초원|하늘|밤|저녁|안개|폐허|황무지|마법|시계|증기|기계|유적|지하|동굴|고대|peaceful|calm|warm|cozy|bright|cheerful|melancholic|sad|epic|grand|mysterious|dreamy|tense|eerie|dark|cursed|rainy|night|snow|winter|desert|ocean|harbor|pirate|forest|magic|clock|steam|ancient/giu;
+const GENRE_STYLE_RE = /학교\s*(?:공포|괴담)|다크\s*(?:판타지|포크)|잔혹\s*동화|조선|무협|무림|호러|공포|무서|괴담|으스스|오싹|폐교|미술관|갤러리|몬스터|포켓몬|연애|일상|우주|16비트|레트로|칩튠|8비트|심포닉|오케스트라|피아노|멜로드라마|몽환|기묘|\b(?:sf|joseon|wuxia|horror|school\s*horror|gallery|museum|monster|romance|scifi|sci-fi|16-?bit|retro|chiptune|8-?bit|symphonic|orchestra|piano|dark\s*folk|dream|eerie)\b/giu;
+const MOOD_BIOME_RE = /비\s*오는|빗속|평화|평온|따뜻|포근|아늑|설레|밝은|활기|경쾌|신나는|잔잔|고요|쓸쓸|슬픈|애절|서정|웅장|장엄|비장|신비|몽환|기묘|긴장|으스스|오싹|어두운|어둡|저주|불안|설원|겨울|얼음|사막|오아시스|바다|항구|해적|숲|초원|하늘|밤|저녁|안개|폐허|황무지|마법|시계|증기|기계|유적|지하|동굴|고대|\b(?:peaceful|calm|warm|cozy|bright|cheerful|melancholic|sad|epic|grand|mysterious|dreamy|tense|eerie|dark|cursed|rainy|night|snow|winter|desert|ocean|harbor|pirate|forest|magic|clock|steam|ancient)\b/giu;
 
 /** declare_turn 의 구조화된 genre/kits 를 스토어 음악 장르·분위기로 번역한다(타일셋 기본 힌트보다 우선). */
 function declaredMusicOverride(turn: TurnDeclaration | undefined, source: string, tilesetId: string | undefined): { readonly genre: string; readonly mood: string } | null {
