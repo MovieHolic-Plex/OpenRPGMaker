@@ -103,31 +103,51 @@ export function searchResources(kind: ResourceSearchKind, query: string, options
     .sort((a, b) => b.score - a.score);
 }
 
-// 전체 질의 점수. 통째로 0점이면 공백 단위로 쪼개 부분 합산한다("마을 사람" → "마을"+"사람").
+// 다어절 질의에서 문장부호·조사·오디오 기능어(「이」·「—」·「루프」)가 점수에 잡음을 넣지 않게 거른다(2026-12-05 실측).
+const MULTI_TERM_STOP = new Set([
+  "이", "그", "저", "의", "에", "을", "를", "은", "는", "과", "와", "도", "만", "로", "으로", "에서",
+  "어울리는", "느낌", "느낌으로", "같은", "처럼", "바꿔", "넣어", "깔아", "해", "줘", "주세요",
+  "음악", "배경음악", "배경음", "브금", "bgm", "루프", "반복", "맵",
+]);
+
+function escapeRe(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+}
+
+function hasTerm(haystack: string, q: string, standaloneSingleChar: boolean): boolean {
+  if (standaloneSingleChar && q.length === 1) {
+    return new RegExp(`(?:^|[\\s,·/—–\\-()\\[\\]])${escapeRe(q)}(?=$|[\\s,·/—–\\-()\\[\\]])`, "u").test(haystack);
+  }
+  return haystack.includes(q);
+}
+
+// 전체 질의 점수. 통째로 0점이면 공백·문장부호 단위로 쪼개 부분 합산한다("마을 사람" → "마을"+"사람").
 // 통째 점수가 라벨에 닿지 않고 태그·설명 부분일치뿐이면(50 미만) 낱말 점수와 비교해 큰 쪽을 쓴다 —
 // 「붉은 용」이 설명 문장 「…붉은 용이다」의 20점에 걸려 라벨 「붉은 드래곤」+태그 「용」 낱말 점수를 못 받던 결함.
 function queryScore(query: string, label: string, tags: readonly string[]): number {
-  const whole = matchScore(query, label, tags);
+  const whole = matchScore(query, label, tags, false);
   if (whole >= 50) return whole;
-  const terms = query.split(/\s+/).filter((term) => term.length > 0);
-  if (terms.length < 2) return whole;
-  const scored = terms.map((term) => matchScore(term, label, tags));
+  const rawTerms = query.split(/[\s,·/—–()\[\]「」『』"""'':;.!?~]+/u).filter((term) => term.length > 0);
+  if (rawTerms.length < 2) return whole;
+  const filtered = [...new Set(rawTerms.map((t) => t.toLowerCase()).filter((t) => !MULTI_TERM_STOP.has(t)))];
+  const terms = filtered.length > 0 ? filtered : rawTerms;
+  const scored = terms.map((term) => matchScore(term, label, tags, terms.length >= 2));
   const sum = scored.reduce((total, s) => total + s, 0);
   const allHit = scored.every((s) => s > 0);
   return Math.max(whole, sum + (allHit ? 20 : 0));
 }
 
-function matchScore(query: string, label: string, tags: readonly string[]): number {
+function matchScore(query: string, label: string, tags: readonly string[], standaloneSingleChar: boolean): number {
   const q = query.toLowerCase();
   const labelLower = label.toLowerCase();
   let score = 0;
   if (labelLower === q) score += 100;
-  else if (labelLower.includes(q)) score += 50;
+  else if (hasTerm(labelLower, q, standaloneSingleChar)) score += 50;
   let tagScore = 0;
   for (const tag of tags) {
     const tagLower = tag.toLowerCase();
     if (tagLower === q) tagScore += 40;
-    else if (tagLower.includes(q)) tagScore += 20;
+    else if (hasTerm(tagLower, q, standaloneSingleChar)) tagScore += 20;
   }
   score += Math.min(40, tagScore);
   return score;

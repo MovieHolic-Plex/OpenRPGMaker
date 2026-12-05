@@ -58,10 +58,10 @@ export const TURN_DECLARATION_SCHEMA = {
   type: "object",
   description: "init: declare this turn once — what the request is. Tools, cards and checks follow this declaration (nothing is guessed from the request words). Omitted = scope edit with a small tool set.",
   properties: {
-    scope: { type: "string", enum: [...TURN_SCOPES], description: "question = only asks or wants to be shown something · audio = only music/sound work · wholeGame = make or finish a whole game · continue = carry on the previous run · place = build or rebuild a place (map) · edit = add or change people, objects, events, dialogue or data in what exists" },
+    scope: { type: "string", enum: [...TURN_SCOPES], description: "question = only asks or wants to be shown something · audio = only music/BGM/sound work (incl. setting all game music) · wholeGame = make or finish a whole game · continue = carry on the previous run · place = build or rebuild a place (map) · edit = add or change people, objects, events, dialogue or data in what exists" },
     oneRoom: { type: "boolean", description: "one room or one map only (or a one-room game such as an escape room)" },
     manyMaps: { type: "boolean", description: "several maps plus a story line in one go" },
-    audio: { type: "string", enum: [...TURN_AUDIO], description: "the request asks for background music, sound effects or both" },
+    audio: { type: "string", enum: [...TURN_AUDIO], description: "REQUIRED whenever the request mentions music/BGM/sound effects/tracks (even with scope edit/place/wholeGame) — loads store_find_music and the music guide" },
     encounters: { type: "boolean", description: "random encounters are wanted (or grinding/levelling that needs them)" },
     foes: { type: "boolean", description: "enemies/monsters to fight are wanted" },
     boss: { type: "boolean", description: "a boss fight is wanted" },

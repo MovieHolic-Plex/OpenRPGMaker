@@ -99,19 +99,19 @@ const BGM_SCENES = [
 type BgmScene = (typeof BGM_SCENES)[number];
 // 장면 바늘은 bgmThemeRecommendation.ts의 THEME_RULES.categoryNeedles와 같은 집합이다.
 const BGM_SCENE_NEEDLES: Readonly<Record<BgmScene, readonly string[]>> = {
-  title: ["타이틀", "메뉴"],
+  title: ["타이틀", "메뉴", "메인 테마"],
   battle: ["전투", "보스"],
-  night: ["야간 · 휴식", "밤"],
-  dungeon: ["던전", "유적", "동굴", "광산", "광물"],
+  night: ["야간 · 휴식", "밤", "달빛", "야영"],
+  dungeon: ["던전", "유적", "동굴", "광산", "광물", "지하", "폐허"],
   village: ["마을", "광장", "길드", "회관", "시장 · 아침 생활", "축제", "과수원", "어촌", "찻집", "공원", "양봉"],
-  forest: ["숲 · 탐험", "잎다리", "소나무", "양치식물", "사과꽃"],
-  field: ["필드", "초원", "장거리"],
+  forest: ["숲 · 탐험", "잎다리", "소나무", "양치식물", "사과꽃", "숲길", "밤숲"],
+  field: ["필드", "초원", "장거리", "들판", "평원"],
   town: ["마을", "광장", "길드", "회관", "시장 · 아침 생활", "축제", "과수원", "어촌", "찻집", "공원", "양봉"],
   boss: ["보스"],
-  victory: ["승리", "팡파레", "팡파르"],
-  sad: ["슬픔", "이별", "애도"],
-  tense: ["긴장", "위기", "미스터리"],
-  ending: ["엔딩", "결말", "에필로그"],
+  victory: ["승리", "팡파레", "팡파르", "보상 · 결과", "end of battle", "victory"],
+  sad: ["슬픔", "이별", "애도", "회상", "애절", "쓸쓸", "그리움"],
+  tense: ["긴장", "위기", "미스터리", "공포", "음산", "불길", "불안", "서스펜스", "추격", "doubt", "mystery"],
+  ending: ["엔딩", "결말", "에필로그", "크레딧", "귀환"],
   world: ["월드맵", "세계 지도", "오버월드"],
 };
 // 스토어 음악 팩 곡은 이름이 아니라 실은 장면(storeMusicMeta.ts)으로 맞춘다.
@@ -124,14 +124,23 @@ const BGM_SCENE_STORE: Readonly<Record<BgmScene, readonly StoreMusicScene[]>> = 
 const NOT_BATTLE_LOOP_NAME = /승리|종료|전투 전|준비/u;
 // OPRN BGM 은 곡 이름에 「전투·보스」가 없어 이름 바늘로 못 찾는다 — 곡이 들고 있는 장면(oprnBgmAssets.ts)으로 맞춘다.
 const OPRN_BGM_SCENES = new Map(OPRN_BGM_ASSETS.map((asset) => [asset.id, asset.scenes] as const));
+// 이름에 장면 낱말이 잘 안 적히는 장면(tense·sad·victory·ending)은 태그·청취 설명까지 함께 본다(337곡 중 0곡 사각지대 해소).
+const DESC_SEARCH_SCENES: ReadonlySet<BgmScene> = new Set(["sad", "tense", "victory", "ending"]);
 
-function inScene(project: Project, resource: { id: string; name: string }, scene: BgmScene): boolean {
+function inScene(
+  project: Project,
+  resource: { id: string; name: string; tags?: readonly string[]; description?: string },
+  scene: BgmScene,
+): boolean {
   const music = readStoreMusicMeta(project.assets.uploaded[resource.id]?.meta);
   if (music) return music.scenes.some((entry) => BGM_SCENE_STORE[scene].includes(entry));
   const oprn = OPRN_BGM_SCENES.get(resource.id);
   if (oprn) return scene === "battle" ? oprn.length > 0 : scene === "boss" && oprn.includes("boss");
   if ((scene === "battle" || scene === "boss") && NOT_BATTLE_LOOP_NAME.test(resource.name)) return false;
-  return BGM_SCENE_NEEDLES[scene].some((needle) => resource.name.includes(needle));
+  const hay = DESC_SEARCH_SCENES.has(scene)
+    ? `${resource.name} ${(resource.tags ?? []).join(" ")} ${resource.description ?? ""}`.toLowerCase()
+    : resource.name.toLowerCase();
+  return BGM_SCENE_NEEDLES[scene].some((needle) => hay.includes(needle.toLowerCase()));
 }
 
 function searchBgmMatches(project: Project, query: string): Array<{ resourceId: string; score: number }> {

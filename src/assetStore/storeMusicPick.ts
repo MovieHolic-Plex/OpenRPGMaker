@@ -84,9 +84,9 @@ const LINE_WORDS: Readonly<Record<string, readonly string[]>> = {
   "chiptune-indie-rpg": ["칩튠", "8비트", "아기자기 인디", "chiptune", "8-bit", "quirky indie rpg"],
 };
 
-/** 짧은 영문 낱말(sf·ost·ff …)은 같아야만 맞는다 — 「sfc」가 SF 줄에, 「ost」가 다른 낱말 속에 걸리지 않게. */
+/** 짧은 영문 낱말(sf·ost·ff …)과 1글자 한글 낱말(비·이·성·집 …)은 같아야만 맞는다 — 「비」가 「16비트」에, 「이」가 「레이싱」에, 「sfc」가 SF 줄에 걸리지 않게. */
 const wordHits = (line: string, word: string): boolean => {
-  if (/^[a-z0-9-]{1,3}$/u.test(line) || /^[a-z0-9-]{1,3}$/u.test(word)) return line === word;
+  if (line.length <= 1 || word.length <= 1 || /^[a-z0-9-]{1,3}$/u.test(line) || /^[a-z0-9-]{1,3}$/u.test(word)) return line === word;
   return line.includes(word) || word.includes(line);
 };
 
@@ -201,11 +201,125 @@ export function storeMusicTracks(item: Pick<StoreItemSummary, "slug" | "latestVe
 }
 
 /**
- * 아무 곡에나 붙는 말 — 점수 낱말로 쓰지 않는다. 2026-10-30: 「공포 게임」의 「게임」이 캐주얼 레이스 로비 곡의 결(「레트로 게임 감성」)·설명(「게임의 로비」)에 맞아
- * 장르가 맞은 것으로 쳐져(named) 호러 곡과 같은 점수로 1위에 섰다.
+ * 아무 곡에나 붙는 말과 한국어 조사·관형사·명령 동사 — 점수 낱말로 쓰지 않는다.
+ * 2026-10-30: 「공포 게임」의 「게임」이 캐주얼 레이스 로비 곡의 결에 맞아 호러 곡과 동점이 됐다.
+ * 2026-12-05 실측: 「이 폐교 교실」의 「이」가 33곡에, 「비 오는 밤」의 「비」가 16비트 44곡에 오가산됐다.
  */
-const GENERIC_WORDS = new Set(["게임", "game", "games", "배경음악", "배경음", "브금", "노래", "music", "song", "track"]);
-const tokens = (text: string): string[] => text.toLowerCase().split(/[\s,·/]+/u).map((word) => word.replace(/(풍|스러운|같은|느낌|음악|곡|bgm)$/u, "")).filter((word) => word.length > 0 && !GENERIC_WORDS.has(word));
+const GENERIC_WORDS = new Set([
+  "게임", "game", "games", "배경음악", "배경음", "브금", "노래", "music", "song", "track", "bgm", "ost", "theme", "loop", "루프", "반복",
+  "이", "그", "저", "것", "수", "때", "좀", "잘", "더", "다", "안", "못", "맵", "장면", "배경", "전용", "테마", "용",
+  "어울리는", "바꿔", "넣어", "깔아", "해", "줘", "주세요", "느낌으로", "느낌", "같은", "처럼", "스타일",
+  "the", "a", "an", "of", "in", "for", "with", "and", "to", "on", "at",
+]);
+const STRIP_SUFFIX_RE = /(?:느낌으로|스러운|스럽게|풍|같은|느낌|음악|브금|bgm|곡|에서|으로|로|에|의|을|를|은|는|이|가|과|와|도|만)$/u;
+const tokens = (text: string): string[] => {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const raw of text.toLowerCase().split(/[\s,·/—–()\[\]「」『』"""'':;.!?~]+/u)) {
+    if (!raw) continue;
+    let word = raw;
+    const stripped = word.replace(STRIP_SUFFIX_RE, "");
+    if (stripped.length >= 2) word = stripped;
+    else if (word.length > 1 && /(?:풍|곡|bgm)$/u.test(word)) word = word.replace(/(?:풍|곡|bgm)$/u, "");
+    if (!word || GENERIC_WORDS.has(word) || seen.has(word)) continue;
+    seen.add(word);
+    out.push(word);
+  }
+  return out;
+};
+
+/**
+ * 영어 무드 낱말 → 한국어 어근(영어 시스템 프롬프트 영향으로 모델이 mood:"peaceful" 등을 넘겨도 0점이 되지 않게).
+ * 2026-12-05 실측(m06): mood:"peaceful" 이 한국어 mood[] 609곡 중 0건 매칭돼 판타지 마을에 16비트 퓨전재즈가 걸렸다.
+ */
+const EN_TO_KO_MOOD_STEMS: Readonly<Record<string, readonly string[]>> = {
+  peaceful: ["평화", "평온", "포근"],
+  calm: ["차분", "잔잔", "고요", "평온"],
+  gentle: ["잔잔", "따뜻", "포근", "차분"],
+  quiet: ["고요", "차분", "잔잔", "정적"],
+  serene: ["평온", "고요", "차분"],
+  tranquil: ["평온", "고요", "차분"],
+  warm: ["따뜻", "포근", "아늑", "따스"],
+  cozy: ["포근", "아늑", "따뜻", "정겨"],
+  homey: ["정겨", "포근", "따뜻"],
+  cheerful: ["경쾌", "밝", "활기", "신나"],
+  bright: ["밝", "경쾌", "화사"],
+  upbeat: ["경쾌", "신나", "활기", "발랄"],
+  lively: ["활기", "경쾌", "생기"],
+  playful: ["장난", "발랄", "경쾌", "유쾌"],
+  quirky: ["장난", "기묘", "발랄"],
+  happy: ["밝", "경쾌", "희망", "따뜻"],
+  sad: ["슬픈", "애잔", "애절", "쓸쓸"],
+  melancholic: ["쓸쓸", "애잔", "애절", "서정"],
+  melancholy: ["쓸쓸", "애잔", "애절", "서정"],
+  lonely: ["쓸쓸", "고독", "외로", "공허"],
+  nostalgic: ["그리운", "아련", "서정"],
+  wistful: ["아련", "애잔", "그리운"],
+  emotional: ["애절", "애잔", "서정", "감성"],
+  bittersweet: ["애잔", "아련", "서정"],
+  dark: ["어두", "음산", "불길", "쓸쓸"],
+  gloomy: ["어두", "음산", "쓸쓸"],
+  ominous: ["불길", "음산", "위협", "어두"],
+  bleak: ["쓸쓸", "공허", "허무", "어두"],
+  desolate: ["쓸쓸", "공허", "황량"],
+  scary: ["으스스", "기괴", "음산", "불안"],
+  creepy: ["으스스", "기괴", "기묘", "불안"],
+  eerie: ["기묘", "으스스", "기괴", "음산"],
+  spooky: ["으스스", "기괴", "음산"],
+  haunted: ["으스스", "음산", "기괴", "불길"],
+  horror: ["공포", "으스스", "음산", "기괴", "불안"],
+  unsettling: ["불안", "기묘", "으스스"],
+  tense: ["긴장", "긴박", "불안"],
+  suspense: ["긴장", "불안", "미스터리"],
+  suspenseful: ["긴장", "불안", "미스터리"],
+  anxious: ["불안", "긴장", "긴박"],
+  urgent: ["긴박", "긴장", "격렬"],
+  intense: ["격렬", "강렬", "긴박"],
+  frantic: ["긴박", "격렬", "역동"],
+  epic: ["웅장", "장엄", "비장"],
+  grand: ["웅장", "장엄"],
+  majestic: ["장엄", "웅장"],
+  heroic: ["비장", "웅장", "희망"],
+  dramatic: ["비장", "웅장", "애절"],
+  solemn: ["장엄", "비장", "경건"],
+  tragic: ["애절", "비장", "슬픈"],
+  mysterious: ["신비", "미스터리", "몽환", "기묘"],
+  mystic: ["신비", "몽환"],
+  dreamy: ["몽환", "잔잔", "아련"],
+  ethereal: ["몽환", "신비", "경건"],
+  surreal: ["몽환", "기묘"],
+  romantic: ["낭만", "따뜻", "포근", "설레"],
+  sweet: ["따뜻", "포근", "낭만"],
+  adventurous: ["모험", "희망", "활기"],
+  hopeful: ["희망", "밝", "따뜻"],
+};
+
+/** 한국어 형용사·명사 활용형 어근 추출(「으스스하고」→「으스스」, 「따뜻하고」→「따뜻」, 「불안감」→「불안」, 「평화롭게」→「평화」). */
+const KO_MOOD_SUFFIX_RE = /(?:스러운|스럽게|스럽|로운|롭게|롭|적인|적|하고|하게|하며|하는|한|하|되는|되며|된|감|의|은|는|이|가)$/u;
+function moodStemsOf(word: string): string[] {
+  const lower = word.toLowerCase();
+  const mapped = EN_TO_KO_MOOD_STEMS[lower];
+  if (mapped) return [lower, ...mapped];
+  const out = [lower];
+  const stem = lower.replace(KO_MOOD_SUFFIX_RE, "");
+  if (stem.length >= 2 && stem !== lower) out.push(stem);
+  return out;
+}
+
+function moodWordMatches(trackMoods: readonly string[], queryWord: string): boolean {
+  const qStems = moodStemsOf(queryWord);
+  for (const tm of trackMoods) {
+    const tStems = moodStemsOf(tm);
+    for (const qs of qStems) {
+      if (qs.length <= 1) {
+        if (tStems.includes(qs)) return true;
+        continue;
+      }
+      if (tStems.some((ts) => ts.includes(qs) || qs.includes(ts))) return true;
+    }
+  }
+  return false;
+}
 
 /**
  * 공포 낱말(공포·호러·무서운·괴담 …) → 공포 계열 줄. 장면(마을·던전 …)이 무엇이든 이 줄 곡이 다른 줄 곡보다 앞에 선다.
@@ -241,6 +355,8 @@ const AUDITED_AUDIO_OVERRIDES: Readonly<Record<string, {
   readonly notRetro?: boolean;
   readonly highIntensityBattle?: boolean;
   readonly livelyDaytime?: boolean;
+  readonly loungeJazz?: boolean;
+  readonly hyperArcade?: boolean;
 }>> = {
   // 실제 청취: 휘파람·플루트·어쿠스틱 기타·손박수 카툰곡(8비트 아님)
   "oprn-bgm-chiptune-indie-rpg-v1-silly-1": { notRetro: true },
@@ -252,6 +368,10 @@ const AUDITED_AUDIO_OVERRIDES: Readonly<Record<string, {
   "oprn-bgm-dark-folk-fantasy-v1-isles-1": { highIntensityBattle: true },
   // 실제 청취: 활기차고 경쾌한 낮 장터 국악 리듬(비 오는 밤 쓸쓸한 마을 아님)
   "oprn-bgm-joseon-town-200-r2": { livelyDaytime: true },
+  // 실제 청취(2026-12-05): 90년대 시티팝/엘리베이터 스무스 재즈 플루트+일렉피아노(16비트 레트로·중세 판타지 마을 아님)
+  "oprn-bgm-snes-jrpg-town-1": { notRetro: true, loungeJazz: true },
+  // 실제 청취(2026-12-05): 과잉 텐션 슬랩베이스·카툰 효과음 아케이드/서커스 펑크(아늑한 시작 마을 아님)
+  "oprn-bgm-chiptune-indie-rpg-v1-arcade-1": { hyperArcade: true },
 };
 
 export interface StoreMusicQuery {
@@ -323,19 +443,20 @@ export function scoreStoreMusic(track: StoreMusicTrack, want: StoreMusicQuery): 
   const queryWords = tokens(expanded.query);
   for (const word of queryWords) {
     if (word.length < 1) continue;
-    if (genreText.includes(word)) { score += 6; named = true; }
+    // 1글자 낱말(비·밤 등)은 장르 이름 부분문자열에 걸리지 않게 한다(「비」∈「16비트」 차단).
+    if (word.length >= 2 && genreText.includes(word)) { score += 6; named = true; }
     // 팩 줄 낱말(따로 더한다 — 「판타지」가 「중국풍 판타지」에도 들어 있어 장르 이름만으로는 판타지 팩을 못 가린다).
     // 문화색을 따로 들어 본 곡(조선 팩)은 실제로 들리는 만큼만 친다.
     if (lineWords.some((line) => wordHits(line, word))) { score += track.cultureHeard === "no" ? 1.5 : track.cultureHeard === "partly" ? 3 : 6; named = true; lineNamed = true; }
     // 실제로 들리는 결(feelTags) — 장르 이름만큼은 아니어도 「16비트」「솔로 피아노」를 들은 곡이 앞에 선다.
-    if (feelHit(word)) { score += 5; named = true; }
-    if (moods.some((mood) => mood.includes(word))) score += 3;
-    if (m.summaryKo.toLowerCase().includes(word)) score += 1;
+    if (word.length >= 2 && feelHit(word)) { score += 5; named = true; }
+    if (moodWordMatches(moods, word)) score += 3;
+    if (word.length >= 2 && m.summaryKo.toLowerCase().includes(word)) score += 1;
   }
   for (const word of tokens(want.mood ?? "")) {
-    if (moods.some((mood) => mood.includes(word) || word.includes(mood))) score += 4;
-    else if (feelHit(word)) score += 2;
-    else if (m.summaryKo.toLowerCase().includes(word)) score += 1.5;
+    if (moodWordMatches(moods, word)) score += 4;
+    else if (word.length >= 2 && feelHit(word)) score += 2;
+    else if (moodStemsOf(word).some((st) => st.length >= 2 && m.summaryKo.toLowerCase().includes(st))) score += 1.5;
   }
   // 게임의 곡 결: 이미 든 스토어 곡과 같은 줄이면 앞으로, 한 줄이 절반 넘게 차지하는데 다른 줄이면(그 장르를 말하지 않았으면) 뒤로.
   // 2026-10-25 실조수: 판타지 게임의 「으스스한 던전 음악」에 호러 팩의 트립합 곡이 붙었다(Argon 1점).
@@ -353,18 +474,36 @@ export function scoreStoreMusic(track: StoreMusicTrack, want: StoreMusicQuery): 
   if (cozyNotHorror) return -1;
   else if (horrorAsked && HORROR_FAMILY_LINES.includes(m.genre)) { score += 4; named = true; }
   else if (horrorAsked && !lineNamed) score -= 8;
+  // 공포·으스스 요청에서 mood 가 애잔·쓸쓸 발라드뿐(으스스·기괴·불안·긴장·어두움 전무)이면 진짜 공포/불안 곡 뒤로 민다(m01·a01 실측).
+  if (horrorAsked && (want.scene === "tense" || want.scene === "dungeon") && !TRACK_HORROR_HEARD.test(m.mood.join(" "))) {
+    score -= 8;
+  }
+  // 어둡·저주·폐허·쓸쓸·비 오는 밤 요청에 경쾌·밝은·희망찬 곡(동료 합류·아침 광장 등)이 붙지 않게 한다(auto-cursed-village 실측).
+  const darkOrMelancholicAsked = (QUIET_MELANCHOLIC_ASK.test(wantText) || /어두|어둡|저주|암울|음산|비극|dark|cursed/iu.test(wantText)) && !/경쾌|밝은|활기|신나|희망|cheerful|bright|upbeat/iu.test(wantText);
+  const trackCheerfulOnly = /경쾌|밝은|희망|신나|활기|발랄|장난|cheerful|bright|upbeat|hopeful/iu.test(m.mood.join(" "))
+    && !/어두|음산|쓸쓸|슬픈|애잔|애절|불안|긴장|기괴|으스스|dark|sad|eerie|tense/iu.test(m.mood.join(" "));
+  if (darkOrMelancholicAsked && trackCheerfulOnly) {
+    score -= 14;
+  }
   // 실청취 보정표: 실제 오디오가 메타와 정면 충돌하는 트랙의 오배정을 막는다.
   const audioOverride = AUDITED_AUDIO_OVERRIDES[track.assetId];
-  // 일반 마을(town)에서 신전·성소 앰비언트는 요청이 신전·성소일 때만 우선하고, 평화로운 마을 요청에 비장한 행진곡이 걸리지 않게 한다.
+  // 일반 마을(town)에서 신전·성소 앰비언트는 요청이 신전·성소일 때만 우선하고, 평화로운 마을 요청에 비장한 행진곡·스무스 재즈·과잉 아케이드가 걸리지 않게 한다.
   if (want.scene === "town" && !SACRED_ASK.test(wantText) && TRACK_SACRED_AMBIENT.test(heardText) && TRACK_AMBIENT_HINT.test(heardText)) {
     score -= 5;
   }
-  if (want.scene === "town" && PEACEFUL_TOWN_ASK.test(wantText) && !horrorAsked && TRACK_TENSE_MARCH_HEARD.test(heardText)) {
+  const peacefulTownAsked = want.scene === "town" && (PEACEFUL_TOWN_ASK.test(wantText) || /아늑|잔잔|시작\s*마을|버들/iu.test(wantText)) && !horrorAsked;
+  if (peacefulTownAsked && TRACK_TENSE_MARCH_HEARD.test(heardText)) {
     score -= 6;
+  }
+  if (peacefulTownAsked && audioOverride?.loungeJazz && !/재즈|시티팝|현대|jazz|modern/iu.test(wantText)) {
+    score -= 12;
+  }
+  if (peacefulTownAsked && (audioOverride?.hyperArcade || /오락실|서커스|arcade|circus/iu.test(heardText)) && !/아케이드|오락실|서커스|arcade|circus/iu.test(wantText)) {
+    score -= 12;
   }
   // 고요·쓸쓸·비 오는 밤 요청에 실제로는 활기찬 낮 장터 리듬이나 격렬한 전투풍 곡이 걸리지 않게 한다.
   if (QUIET_MELANCHOLIC_ASK.test(wantText) && (audioOverride?.livelyDaytime || audioOverride?.highIntensityBattle)) {
-    score -= 18;
+    score -= 28;
   }
   // 칩튠·8비트·16비트 요청인데 어쿠스틱뿐이거나 현대 EDM/사이버펑크(레트로 언급 없음), 또는 실청취 비레트로 확인 곡은 크게 감점한다.
   const retroAsked = RETRO_ASK.test(wantText);
@@ -416,7 +555,7 @@ export function explainStoreMusicPick(track: StoreMusicTrack, want: StoreMusicQu
   const mapped = expanded.lines[0];
   const fallback = Boolean(mapped) && m.genre !== mapped;
   if (expanded.games.length) parts.push(fallback ? `「${expanded.games[0]}」 결(${mapped}) 아님 — 대신 곡(${m.genre})` : `「${expanded.games[0]}」 결 줄(${m.genre}) 맞음`);
-  const words = tokens(expanded.query).filter((word) => `${m.genreKo} ${m.genreLabel}`.toLowerCase().includes(word) || m.feelTags.some((feel) => feel.toLowerCase().includes(word)));
+  const words = tokens(expanded.query).filter((word) => word.length >= 2 && (`${m.genreKo} ${m.genreLabel}`.toLowerCase().includes(word) || m.feelTags.some((feel) => feel.toLowerCase().includes(word))));
   if (words.length) parts.push(`낱말 ${[...new Set(words)].slice(0, 3).join("·")} 맞음`);
   if (want.scene && want.scene !== "victory" && !m.loopable) parts.push("루프 아님");
   return { why: parts.join(", ") || "장르·분위기", fallback };
