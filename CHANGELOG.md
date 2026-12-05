@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.529.1 — 2026-12-05
+
+### 주요 변경
+
+- **ai-v2,audio** — improve assistant music scoring, autoStoreBgm genre/mood matching, and BGM tool flow (#5763) (`d6df022`)
+
+### 수정
+
+- **ai-v2,audio** — improve assistant music scoring, autoStoreBgm genre/mood matching, and BGM tool flow (#5763) (`d6df022`)
+
 ## 0.529.0 — 2026-12-05
 
 ### 주요 변경
