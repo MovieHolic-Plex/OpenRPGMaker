@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.529.0 — 2026-12-05
+
+### 주요 변경
+
+- **ai** — expand generative art tools, Pi worker execution, and bespoke art finish gates (#5762) (`5dbeb43`)
+
+### 기능
+
+- **ai** — expand generative art tools, Pi worker execution, and bespoke art finish gates (#5762) (`5dbeb43`)
+
 ## 0.528.0 — 2026-12-04
 
 ### 주요 변경
