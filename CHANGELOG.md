@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.533.0 — 2026-12-06
+
+### 주요 변경
+
+- **ai** — use native built-in web search for local CLI assistants (#5768) (`d21e9bc`)
+
+### 기능
+
+- **ai** — use native built-in web search for local CLI assistants (#5768) (`d21e9bc`)
+
 ## 0.532.0 — 2026-12-06
 
 ### 주요 변경
