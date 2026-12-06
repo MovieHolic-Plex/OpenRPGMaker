@@ -108,12 +108,12 @@ class UnifiedPartLibrary:
                     pdir = sub / "parts"
                     if pdir.is_dir():
                         search_dirs.append(pdir)
-        # Also auto-load completed catalog packs (cat01..cat41) so all 400-type modular parts
+        # Also auto-load completed catalog packs (cat01..cat42) so all 409-type modular parts
         # are available in the unified library!
         c100_dir = BGEN_ROOT / "catalog100"
         if c100_dir.is_dir():
             for sub in sorted(c100_dir.iterdir()):
-                if sub.name[:5] in {f"cat{i:02d}" for i in range(1, 42)}:
+                if sub.name[:5] in {f"cat{i:02d}" for i in range(1, 43)}:
                     pdir = sub / "parts"
                     if pdir.is_dir():
                         search_dirs.append(pdir)

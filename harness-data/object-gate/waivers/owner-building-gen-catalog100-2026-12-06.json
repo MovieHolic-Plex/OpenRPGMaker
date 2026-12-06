@@ -2809,6 +2809,69 @@
       "label": "beodeul_city/bd-bgen-m100-beodeul-plaza-grand-hotel",
       "width": 240,
       "height": 176
+    },
+    {
+      "pixelSha256": "fabe555d6f2c25e76db03379fcd54a77b6dab7ce1f58f1e10d612364022bc925",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-classic-balcony-grand-tavern",
+      "width": 256,
+      "height": 192
+    },
+    {
+      "pixelSha256": "301d60db97912cf8664d3f9c25a616b7ab95c5862035da8da8fb7797ed77946c",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-classic-rotunda-marble-library",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "8674858df14a4425362b62a7a48d5b93cb0d1067bc05be317a77b96913a7b4d7",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-classic-tshape-town-hall",
+      "width": 224,
+      "height": 144
+    },
+    {
+      "pixelSha256": "ea3628f765dab701d2ef36e8ac04c48e35ece482bb7d3b62781e45a8be736d97",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-classic-lshape-stone-terrace",
+      "width": 176,
+      "height": 160
+    },
+    {
+      "pixelSha256": "9d527ebd25cd1cf67189c3e6a926a404a4fbd90d5f5f06bcf24e45cc32fcef14",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-classic-tiered-philosopher-tower",
+      "width": 160,
+      "height": 176
+    },
+    {
+      "pixelSha256": "62c6595b440fd580494f0ed0ab5b7e6c2193be4c3aaec075cf14b9b727f178bf",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-classic-round-ruin-observatory",
+      "width": 176,
+      "height": 144
+    },
+    {
+      "pixelSha256": "f33fbcbd44fbbd221a57f72a64fad487c4952ecf89f0cb74da7248d5e8bd200f",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-classic-gable-canal-tollhouse",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "4dc32f109c90f9f06ef823d3e4f3e51354e275eb6ad7b9129fef9895d91c3a86",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-classic-stepped-twin-canal-houses",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "pixelSha256": "0c48ce24777bfd4d26c2097136338b54e57be9a5e0f068cd9c06f57a9f959438",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-classic-roundkeep-royal-guard",
+      "width": 208,
+      "height": 160
     }
   ]
 }

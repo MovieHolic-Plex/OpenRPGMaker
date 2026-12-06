@@ -6316,7 +6316,25 @@
     "bd:m100:up:P:866f2c5154b492d111b9c035": 76764,
     "bd:m100:up:S:da7cb2b97eaa96772832f157": 76765,
     "bd:m100:up:S:5e9a3654d4dbbe6a1db5c5a5": 76766,
-    "bd:m100:up:S:f9515aaed5a6d59299517646": 76767
+    "bd:m100:up:S:f9515aaed5a6d59299517646": 76767,
+    "bd:m100:door:bd-bgen-m100-classic-balcony-grand-tavern:7,9:39d762234d802f9e64588015": 76768,
+    "bd:m100:door:bd-bgen-m100-classic-balcony-grand-tavern:8,9:d31789ca2d940adf50fb1b4d": 76769,
+    "bd:m100:door:bd-bgen-m100-classic-rotunda-marble-library:5,9:7069fcdb15d4ae9cfccf72d6": 76770,
+    "bd:m100:door:bd-bgen-m100-classic-rotunda-marble-library:6,9:16ee0468c3f02a03dc40640a": 76771,
+    "bd:m100:door:bd-bgen-m100-classic-tshape-town-hall:6,8:9981ebe9f1dde019427283ea": 76772,
+    "bd:m100:door:bd-bgen-m100-classic-tshape-town-hall:7,8:f37e2f9b78406b141c210260": 76773,
+    "bd:m100:door:bd-bgen-m100-classic-lshape-stone-terrace:3,9:2c849da97bb1729f9bf73a00": 76774,
+    "bd:m100:door:bd-bgen-m100-classic-lshape-stone-terrace:4,9:7f9229c8a21fa8948d7c7e27": 76775,
+    "bd:m100:door:bd-bgen-m100-classic-tiered-philosopher-tower:4,10:2c849da97bb1729f9bf73a00": 76776,
+    "bd:m100:door:bd-bgen-m100-classic-tiered-philosopher-tower:5,10:7f9229c8a21fa8948d7c7e27": 76777,
+    "bd:m100:door:bd-bgen-m100-classic-round-ruin-observatory:3,8:f7567ba533c566eb93cc4aa4": 76778,
+    "bd:m100:door:bd-bgen-m100-classic-round-ruin-observatory:4,8:9559fbbbaddda5e46a1e7cc9": 76779,
+    "bd:m100:door:bd-bgen-m100-classic-gable-canal-tollhouse:9,8:88146f4525feb5b6676717d4": 76780,
+    "bd:m100:door:bd-bgen-m100-classic-gable-canal-tollhouse:10,8:8d2d47410a649ffc5696c1ae": 76781,
+    "bd:m100:door:bd-bgen-m100-classic-stepped-twin-canal-houses:7,8:115f582eccf3d3f2aa946c5d": 76782,
+    "bd:m100:door:bd-bgen-m100-classic-stepped-twin-canal-houses:1,9:5e39404632387d690b74a761": 76783,
+    "bd:m100:door:bd-bgen-m100-classic-roundkeep-royal-guard:6,8:88146f4525feb5b6676717d4": 76784,
+    "bd:m100:door:bd-bgen-m100-classic-roundkeep-royal-guard:7,8:8d2d47410a649ffc5696c1ae": 76785
   },
   "baseCount": 70452
 }

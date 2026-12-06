@@ -349,6 +349,14 @@
       "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat41_flatroof_signature_10/pack_spec.json",
       "expectedTypes": 10,
       "archetypeFocus": "026-Plus rooftop cafe inn, minimalist sandstone U-villa, watchmaker sundial shop, rooftop botanist atelier, harbour umbrella tea-house, guild exchange, grand plaza hotel"
+    },
+    {
+      "slug": "cat42_classic_variants",
+      "title": "클래식 별관·원형돔·원통탑 변주 9종 (Before 공존)",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat42_classic_variants.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat42_classic_variants/pack_spec.json",
+      "expectedTypes": 9,
+      "archetypeFocus": "owner-selected classic alternate silhouettes coexisting with revised v2 buildings (balcony tavern, rotunda library, T-shape hall, L-terrace manor, 3-tier observatory, round-turret ruin, gable canal tollhouse, stepped twin canal houses, round-keep royal guard)"
     }
   ]
 }
