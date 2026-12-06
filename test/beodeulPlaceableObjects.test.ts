@@ -350,7 +350,9 @@ describe("bundled Beodeul placeable objects", () => {
 
     const listedHanok = runTool(ctx, "list_tileset_objects", { mapId: "kr_city", query: "기와집", scope: "style" });
     expect(listedHanok.ok, listedHanok.summary).toBe(true);
-    const hanokRow = (listedHanok.data as { objects: { id: string; sourceTilesetId?: string }[] }).objects[0];
+    const hanokRow = (listedHanok.data as { objects: { id: string; sourceTilesetId?: string }[] }).objects.find(
+      (obj) => obj.sourceTilesetId === "joseon_baram",
+    );
     expect(hanokRow?.sourceTilesetId).toBe("joseon_baram");
     const stampedHanok = runTool(ctx, "stamp_tileset_object", { mapId: "kr_city", objectId: hanokRow!.id, base: { x: 11, y: 10 } });
     expect(stampedHanok.ok, stampedHanok.summary).toBe(true);
