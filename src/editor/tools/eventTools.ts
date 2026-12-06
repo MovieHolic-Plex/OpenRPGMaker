@@ -1501,6 +1501,8 @@ const upsertEvent: ToolDefinition = {
       }
       event = structuredClone(patch) as GameEvent;
       if (!event.trigger) event.trigger = { kind: "action" };
+      // 최상위 commands·conditions·trigger 를 먼저 한 번만 페이지로 승격해 중복 라우팅·조건 손실을 막는다.
+      routeRootCommandsIntoPage(event, patch, undefined, warnings);
       // 막힌 문·계단·입구 그림 칸 위에 접촉 이동(transfer) 이벤트를 직접 깔면(priority 미지정 또는 "below"),
       // steppable 판정으로 옆 맨바닥으로 튕기지 않게 부딪힘 문(priority:"same" + overlapForbidden:true)으로 자동 승격한다.
       const requested: Point = { x: event.x, y: event.y };
@@ -1509,31 +1511,15 @@ const upsertEvent: ToolDefinition = {
         && !isPassable(draft, map, requested.x, requested.y)
         && (isEntranceArt(roDoorView, map, requested.x, requested.y) || isDoorArtCell(roDoorView, map, requested.x, requested.y))) {
         const hasTransferCmd = JSON.stringify(event.pages?.length ? event.pages : event.commands ?? []).includes('"kind":"transfer"');
-        if (hasTransferCmd) {
+        if (hasTransferCmd && Array.isArray(event.pages) && event.pages.length > 0) {
           let promoted = false;
-          if (Array.isArray(event.pages) && event.pages.length > 0) {
-            for (const pg of event.pages) {
-              const tk = pg.trigger?.kind;
-              if ((tk === "playerTouch" || tk === "touch") && (pg.priority !== "same" || pg.overlapForbidden !== true)) {
-                pg.priority = "same";
-                pg.overlapForbidden = true;
-                promoted = true;
-              }
+          for (const pg of event.pages) {
+            const tk = pg.trigger?.kind;
+            if ((tk === "playerTouch" || tk === "touch") && (pg.priority !== "same" || pg.overlapForbidden !== true)) {
+              pg.priority = "same";
+              pg.overlapForbidden = true;
+              promoted = true;
             }
-          } else if (event.trigger?.kind === "playerTouch" || event.trigger?.kind === "touch") {
-            event.pages = [{
-              id: `${event.id}_p0`,
-              name: "출입구",
-              conditions: [],
-              graphic: { transparent: true },
-              trigger: event.trigger,
-              priority: "same",
-              overlapForbidden: true,
-              movement: PASSIVE,
-              commands: structuredClone(event.commands ?? []),
-            }];
-            event.commands = [];
-            promoted = true;
           }
           if (promoted) {
             warnings.push(`막힌 입구 그림 칸 (${requested.x},${requested.y}) 위의 접촉 이동 이벤트를 부딪힘 문(priority:'same', overlapForbidden:true)으로 자동 보정했습니다.`);
@@ -1555,7 +1541,7 @@ const upsertEvent: ToolDefinition = {
         if (adjusted) warnings.push(placementAdjustedWarning(`이벤트 '${event.id}'`, requested, placement));
       }
     }
-    routeRootCommandsIntoPage(event, patch, existing, warnings);
+    if (existing) routeRootCommandsIntoPage(event, patch, existing, warnings);
     // 페이지·명령을 통째로 다시 쓰며 빠진 상태 쓰기 가운데 다른 어디서도 쓰지 않는데 무엇이 읽는 것은 지킨다(keptWrites.ts).
     const keptWrites = existing && ("pages" in patch || "commands" in patch) ? droppedNeededWrites(draft, map.id, existing, event) : [];
     if (keptWrites.length && !dropWrites) { restoreKeptWrites(event, keptWrites); warnings.push(keptWritesNote(keptWrites)); }
@@ -3435,6 +3421,59 @@ function eventTransfersToMap(ev: GameEvent, targetMapId: string): boolean {
   return hit;
 }
 
+function eventHasAnyTransfer(ev: GameEvent): boolean {
+  let hit = false;
+  const walk = (n: unknown): void => {
+    if (hit) return;
+    if (Array.isArray(n)) { for (const x of n) walk(x); return; }
+    if (!n || typeof n !== "object") return;
+    const r = n as Record<string, unknown>;
+    if (r.kind === "transfer" && typeof r.mapId === "string") { hit = true; return; }
+    for (const v of Object.values(r)) if (v && typeof v === "object") walk(v);
+  };
+  walk(ev.pages?.length ? ev.pages : ev.commands);
+  return hit;
+}
+
+function eventHasTouchTrigger(ev: GameEvent): boolean {
+  if (ev.pages && ev.pages.length > 0) {
+    return ev.pages.some((p) => p.trigger?.kind === "playerTouch" || p.trigger?.kind === "touch" || p.trigger?.kind === "eventTouch");
+  }
+  const tk = ev.trigger?.kind;
+  return tk === "playerTouch" || tk === "touch" || tk === "eventTouch";
+}
+
+const PLAIN_GATE_CMD_KINDS = new Set(["transfer", "playAudio", "wait", "setMoveRoute", "changeGraphic", "changeEventGraphic", "tileChange", "doorAnimation"]);
+
+/** 잠금 조건·복수 페이지·대사/스위치 등 사용자 저작 로직이 있는 이동 이벤트인가(무조건 덮어쓰지 않고 페이지를 보존한다). */
+function isCustomOrLockedTransfer(ev: GameEvent): boolean {
+  const pages = ev.pages ?? [];
+  if (pages.length > 1) return true;
+  for (const p of pages) {
+    if ((p.conditions?.length ?? 0) > 0) return true;
+    for (const cmd of p.commands ?? []) {
+      const kind = (cmd as { kind?: unknown })?.kind;
+      if (typeof kind === "string" && !PLAIN_GATE_CMD_KINDS.has(kind)) return true;
+    }
+  }
+  return false;
+}
+
+/** 기존 잠금/커스텀 이동 이벤트의 페이지·조건을 보존하면서 대상 맵으로 가는 transfer 목적지만 갱신한다. */
+function updateTransferCommandsToMap(ev: GameEvent, targetMapId: string, x: number, y: number, direction: Dir, fade: TransferFade): void {
+  const walk = (node: unknown): void => {
+    if (Array.isArray(node)) { for (const item of node) walk(item); return; }
+    if (!node || typeof node !== "object") return;
+    const r = node as Record<string, unknown>;
+    if (r.kind === "transfer" && r.mapId === targetMapId) {
+      r.x = x; r.y = y; r.direction = direction; r.fade = fade;
+      return;
+    }
+    for (const v of Object.values(r)) if (v && typeof v === "object") walk(v);
+  };
+  walk(ev.pages?.length ? ev.pages : ev.commands);
+}
+
 const createTransferPair: ToolDefinition = {
   name: "create_transfer_pair",
   description:
@@ -3502,21 +3541,76 @@ const createTransferPair: ToolDefinition = {
         if (xs.size === 1) return [...pts].sort((u, v) => u.y - v.y);
         return [...pts];
       };
-      const resolveMultiSide = (map: GameMap, otherMapId: string, rawPts: readonly Point[], label: "A" | "B"): ResolvedLane[] => {
+      const isLandingBlockedByEvent = (map: GameMap, lx: number, ly: number, gateSet: ReadonlySet<string>): boolean => {
+        for (const ev of map.events ?? []) {
+          if (ev.x !== lx || ev.y !== ly) continue;
+          if (ev.pages?.some((p) => p.priority === "same" || p.overlapForbidden)) return true;
+          if (eventHasAnyTransfer(ev) && !gateSet.has(`${lx},${ly}`)) return true;
+          if (eventHasTouchTrigger(ev) && !gateSet.has(`${lx},${ly}`)) return true;
+        }
+        return false;
+      };
+      const preliminaryGates = (map: GameMap, rawEnd: TransferEndInput, rawPts: readonly Point[]): Point[] => {
+        const pts = orderCells(rawPts);
+        if (rawEnd.doorAt) {
+          const dx = Math.trunc(rawEnd.doorAt.x) - pts[0]!.x;
+          const dy = Math.trunc(rawEnd.doorAt.y) - pts[0]!.y;
+          if (onDoor && Math.abs(dx) + Math.abs(dy) === 1) return pts.map((p) => ({ x: p.x + dx, y: p.y + dy }));
+          return pts;
+        }
+        const lift = onDoor
+          && pts.every((p) => inMapBounds(map, p.x, p.y) && isPassable(draft, map, p.x, p.y) && !isEntranceArt(roTilesets, map, p.x, p.y)
+            && p.y > 0 && !isPassable(draft, map, p.x, p.y - 1) && isEntranceArt(roTilesets, map, p.x, p.y - 1));
+        return lift ? pts.map((p) => ({ x: p.x, y: p.y - 1 })) : pts;
+      };
+      const resolveMultiSide = (
+        map: GameMap,
+        otherMapId: string,
+        rawEnd: TransferEndInput,
+        rawPts: readonly Point[],
+        label: "A" | "B",
+        avoidLandingCells?: ReadonlySet<string>,
+      ): ResolvedLane[] => {
         const pts = orderCells(rawPts);
         for (const p of pts) {
           if (!inMapBounds(map, p.x, p.y)) {
             throw new ToolError(`출입구 ${label} 좌표 (${p.x},${p.y})가 맵 ${map.name}(${map.width}×${map.height}) 범위 밖입니다.`, { code: "transfer-oob" });
           }
         }
+        let explicitDoor = false;
+        let explicitShift: { dx: number; dy: number } | null = null;
+        if (rawEnd.doorAt) {
+          const dPt = { x: Math.trunc(rawEnd.doorAt.x), y: Math.trunc(rawEnd.doorAt.y) };
+          if (!inMapBounds(map, dPt.x, dPt.y)) {
+            throw new ToolError(`출입구 ${label}의 doorAt (${dPt.x},${dPt.y})가 맵 ${map.name}(${map.width}×${map.height}) 범위 밖입니다.`, { code: "transfer-oob" });
+          }
+          const dx = dPt.x - pts[0]!.x;
+          const dy = dPt.y - pts[0]!.y;
+          if (dx === 0 && dy === 0) {
+            explicitDoor = true;
+          } else if (Math.abs(dx) + Math.abs(dy) === 1) {
+            explicitDoor = true;
+            if (onDoor) explicitShift = { dx, dy };
+          } else {
+            throw new ToolError(`출입구 ${label}의 doorAt (${dPt.x},${dPt.y})가 기준 칸 (${pts[0]!.x},${pts[0]!.y})과 4방향으로 인접하지 않습니다.`, { code: "transfer-invalid-door-at" });
+          }
+        }
+
         // 모든 칸이 통행 가능하고 바로 위 칸이 막힌 선언 문 그림(isEntranceArt)이면 문 그림 줄로 올려 bump 트리거+문앞 착지로 묶는다.
-        const liftToDoorArt = onDoor
+        const liftToDoorArt = !explicitShift && onDoor
           && pts.every((p) => isPassable(draft, map, p.x, p.y) && !isEntranceArt(roTilesets, map, p.x, p.y)
             && p.y > 0 && !isPassable(draft, map, p.x, p.y - 1) && isEntranceArt(roTilesets, map, p.x, p.y - 1));
-        const gates = liftToDoorArt ? pts.map((p) => ({ x: p.x, y: p.y - 1 })) : pts;
+        const gates = explicitShift
+          ? pts.map((p) => ({ x: p.x + explicitShift.dx, y: p.y + explicitShift.dy }))
+          : liftToDoorArt ? pts.map((p) => ({ x: p.x, y: p.y - 1 })) : pts;
+        for (const g of gates) {
+          if (!inMapBounds(map, g.x, g.y)) {
+            throw new ToolError(`출입구 ${label}의 문 칸 (${g.x},${g.y})가 맵 ${map.name}(${map.width}×${map.height}) 범위 밖입니다.`, { code: "transfer-oob" });
+          }
+        }
         const gateSet = new Set(gates.map((g) => `${g.x},${g.y}`));
 
-        // 같은 목적지 맵을 가리키는 기존 전이 이벤트 중 이 구간(또는 직전/직후 인접 같은 목적지)을 덮는 것은 깔끔히 교체 대상으로 본다.
+        // 같은 목적지 맵을 가리키는 기존 전이 이벤트 중 이 구간을 덮는 것은 교체/보존 대상으로 본다.
         const blockingEventAt = (x: number, y: number): GameEvent | undefined =>
           (map.events ?? []).find((ev) => ev.x === x && ev.y === y && !eventTransfersToMap(ev, otherMapId));
 
@@ -3530,9 +3624,16 @@ const createTransferPair: ToolDefinition = {
             throw new ToolError(`출입구 ${label} 칸 (${g.x},${g.y})에 다른 이벤트 '${conflict.name || conflict.id}'가 이미 있습니다.`, { code: "transfer-occupied" });
           }
           const bump = !isPassable(draft, map, g.x, g.y);
-          if (liftToDoorArt) {
-            lanes.push({ gate: g, landing: pts[i]!, bump: true });
+          if (explicitShift || liftToDoorArt) {
+            const lp = pts[i]!;
+            if (!isPassable(draft, map, lp.x, lp.y) || isLandingBlockedByEvent(map, lp.x, lp.y, gateSet) || avoidLandingCells?.has(`${lp.x},${lp.y}`)) {
+              throw new ToolError(`출입구 ${label} 문앞 칸 (${lp.x},${lp.y})에 착지할 수 없습니다(통행 불가 또는 기존 트리거/이벤트 점유).`, { code: "transfer-no-landing" });
+            }
+            lanes.push({ gate: g, landing: lp, bump });
             continue;
+          }
+          if (bump && !explicitDoor && !isEntranceArt(roTilesets, map, g.x, g.y) && !isDoorArtCell(roTilesets, map, g.x, g.y)) {
+            throw new ToolError(`출입구 ${label} 칸 (${g.x},${g.y})은 통행 불가 벽/장애물이며 문·출입구 그림이 아닙니다. 통행 가능한 바닥 칸이나 실제 문 칸(또는 doorAt)을 지정하세요.`, { code: "transfer-blocked-non-door" });
           }
           // 착지 후보 방향 우선순위: 맵 가장자리면 안쪽 1칸 최우선, 가로 문/통로면 남→북→동→서, 세로면 동/서→남/북.
           const dirs: readonly [number, number][] = g.y === 0 ? [[0, 1], [1, 0], [-1, 0], [0, -1]]
@@ -3545,44 +3646,81 @@ const createTransferPair: ToolDefinition = {
           let landing: Point | null = null;
           for (const [dx, dy] of dirs) {
             const lx = g.x + dx, ly = g.y + dy;
-            if (!inMapBounds(map, lx, ly) || gateSet.has(`${lx},${ly}`)) continue;
+            const lKey = `${lx},${ly}`;
+            if (!inMapBounds(map, lx, ly) || gateSet.has(lKey) || avoidLandingCells?.has(lKey)) continue;
             if (!isPassable(draft, map, lx, ly)) continue;
-            // 다른 맵으로 즉시 재전이되는 기존 전이 발판 위 착지 회피
-            const evAt = (map.events ?? []).find((ev) => ev.x === lx && ev.y === ly);
-            if (evAt && !eventTransfersToMap(evAt, otherMapId) && evAt.pages?.some((p) => p.priority === "same" || p.overlapForbidden)) continue;
-            if (evAt && eventTransfersToMap(evAt, otherMapId) && !gateSet.has(`${lx},${ly}`)) continue;
+            // 다른 맵으로 즉시 재전이되거나 접촉 트리거·통행 차단 이벤트가 있는 칸 위 착지 회피
+            if (isLandingBlockedByEvent(map, lx, ly, gateSet)) continue;
             landing = { x: lx, y: ly };
             break;
           }
           if (!landing) {
-            throw new ToolError(`출입구 ${label} 칸 (${g.x},${g.y}) 주변에 걸어서 접근·착지할 통행 가능 칸이 없습니다(벽·나무·장애물로 막혀 있는지 확인하세요).`, { code: "transfer-no-landing" });
+            throw new ToolError(`출입구 ${label} 칸 (${g.x},${g.y}) 주변에 걸어서 접근·착지할 통행 가능 칸이 없습니다(벽·나무·장애물 또는 다른 트리거로 막혀 있는지 확인하세요).`, { code: "transfer-no-landing" });
           }
           lanes.push({ gate: g, landing, bump });
         }
         return lanes;
       };
 
-      const lanesA = resolveMultiSide(mapA, mapB.id, expandedA.cells, "A");
-      const lanesB = resolveMultiSide(mapB, mapA.id, expandedB.cells, "B");
-      if (rawA.mapId === rawB.mapId) {
-        const setA = new Set(lanesA.flatMap((l) => [`${l.gate.x},${l.gate.y}`, `${l.landing.x},${l.landing.y}`]));
+      const sameMap = rawA.mapId === rawB.mapId;
+      const avoidForA = sameMap ? new Set(preliminaryGates(mapB, rawB, expandedB.cells).map((g) => `${g.x},${g.y}`)) : undefined;
+      const lanesA = resolveMultiSide(mapA, mapB.id, rawA, expandedA.cells, "A", avoidForA);
+      const avoidForB = sameMap ? new Set(lanesA.map((l) => `${l.gate.x},${l.gate.y}`)) : undefined;
+      const lanesB = resolveMultiSide(mapB, mapA.id, rawB, expandedB.cells, "B", avoidForB);
+      if (sameMap) {
+        const gatesASet = new Set(lanesA.map((l) => `${l.gate.x},${l.gate.y}`));
+        const gatesBSet = new Set(lanesB.map((l) => `${l.gate.x},${l.gate.y}`));
+        const landingsASet = new Set(lanesA.map((l) => `${l.landing.x},${l.landing.y}`));
         for (const lb of lanesB) {
-          if (setA.has(`${lb.gate.x},${lb.gate.y}`)) {
+          const gk = `${lb.gate.x},${lb.gate.y}`, lk = `${lb.landing.x},${lb.landing.y}`;
+          if (gatesASet.has(gk) || landingsASet.has(gk)) {
             throw new ToolError(`같은 맵 내 출입구 A와 B가 칸 (${lb.gate.x},${lb.gate.y})에서 겹칩니다.`, { code: "transfer-overlap" });
+          }
+          if (gatesASet.has(lk)) {
+            throw new ToolError(`같은 맵 내 출입구 B의 착지 칸 (${lb.landing.x},${lb.landing.y})이 출입구 A의 문 칸과 겹칩니다.`, { code: "transfer-overlap" });
+          }
+        }
+        for (const la of lanesA) {
+          if (gatesBSet.has(`${la.landing.x},${la.landing.y}`)) {
+            throw new ToolError(`같은 맵 내 출입구 A의 착지 칸 (${la.landing.x},${la.landing.y})이 출입구 B의 문 칸과 겹칩니다.`, { code: "transfer-overlap" });
           }
         }
       }
 
       const sealedBefore = new Set<string>();
-      for (const map of rawA.mapId === rawB.mapId ? [mapA] : [mapA, mapB]) {
+      for (const map of sameMap ? [mapA] : [mapA, mapB]) {
         for (const entry of transferGatesStayApproachable(draft, map).sealed) sealedBefore.add(`${map.id}:${entry.replace(/\(.*$/u, "")}`);
       }
 
-      // 같은 목적지 맵을 가리키며 이번에 덮는 기존 전이 이벤트는 교체(업그레이드)한다.
+      // 같은 목적지 맵을 가리키는 기존 평범한 이동 이벤트는 교체(업그레이드)하고, 잠금·조건부·저작 페이지가 있는 이벤트는 페이지·조건을 보존한다.
       const gateSetA = new Set(lanesA.map((l) => `${l.gate.x},${l.gate.y}`));
       const gateSetB = new Set(lanesB.map((l) => `${l.gate.x},${l.gate.y}`));
-      mapA.events = (mapA.events ?? []).filter((ev) => !(gateSetA.has(`${ev.x},${ev.y}`) && eventTransfersToMap(ev, mapB.id)));
-      mapB.events = (mapB.events ?? []).filter((ev) => !(gateSetB.has(`${ev.x},${ev.y}`) && eventTransfersToMap(ev, mapA.id)));
+      const preservedA = new Map<string, GameEvent>();
+      const preservedB = new Map<string, GameEvent>();
+      for (const ev of mapA.events ?? []) {
+        const key = `${ev.x},${ev.y}`;
+        if (gateSetA.has(key) && eventTransfersToMap(ev, mapB.id) && isCustomOrLockedTransfer(ev)) preservedA.set(key, ev);
+      }
+      for (const ev of mapB.events ?? []) {
+        const key = `${ev.x},${ev.y}`;
+        if (gateSetB.has(key) && eventTransfersToMap(ev, mapA.id) && isCustomOrLockedTransfer(ev)) preservedB.set(key, ev);
+      }
+      if ((preservedA.size > 0 && preservedA.size < lanesA.length) || (preservedB.size > 0 && preservedB.size < lanesB.length)) {
+        throw new ToolError(
+          "기존 출입구 칸에 잠금·조건부 또는 커스텀 페이지가 있어 다중 칸으로 부분 덮어쓰기할 수 없습니다(잠금 우회 방지). 기존 이벤트를 유지하거나 잠금을 해제·직접 수정하세요.",
+          { code: "transfer-locked-conflict" },
+        );
+      }
+      mapA.events = (mapA.events ?? []).filter((ev) => {
+        const key = `${ev.x},${ev.y}`;
+        if (!gateSetA.has(key) || !eventTransfersToMap(ev, mapB.id)) return true;
+        return preservedA.has(key);
+      });
+      mapB.events = (mapB.events ?? []).filter((ev) => {
+        const key = `${ev.x},${ev.y}`;
+        if (!gateSetB.has(key) || !eventTransfersToMap(ev, mapA.id)) return true;
+        return preservedB.has(key);
+      });
 
       const mapIndex = (i: number, n: number, m: number): number => (n <= 1 ? Math.floor(m / 2) : Math.round((i / (n - 1)) * (m - 1)));
       const idA = genId("ev_gate");
@@ -3603,16 +3741,30 @@ const createTransferPair: ToolDefinition = {
       for (let i = 0; i < lanesA.length; i++) {
         const la = lanesA[i]!;
         const lb = lanesB[mapIndex(i, lanesA.length, lanesB.length)]!;
-        const evId = laneId(idA, i, lanesA[0]!.gate, la.gate);
-        idsA.push(evId);
-        upsertEventIntoMap(mapA, buildGateEvent(evId, la.gate.x, la.gate.y, transferTo(mapB.id, lb.landing.x, lb.landing.y, awayFrom(lb.gate, lb.landing)), la.bump, kitDoorOpenCommands(draft, mapA, la.gate)));
+        const key = `${la.gate.x},${la.gate.y}`;
+        const kept = preservedA.get(key);
+        if (kept) {
+          updateTransferCommandsToMap(kept, mapB.id, lb.landing.x, lb.landing.y, awayFrom(lb.gate, lb.landing), fade);
+          idsA.push(kept.id);
+        } else {
+          const evId = laneId(idA, i, lanesA[0]!.gate, la.gate);
+          idsA.push(evId);
+          upsertEventIntoMap(mapA, buildGateEvent(evId, la.gate.x, la.gate.y, transferTo(mapB.id, lb.landing.x, lb.landing.y, awayFrom(lb.gate, lb.landing)), la.bump, kitDoorOpenCommands(draft, mapA, la.gate)));
+        }
       }
       for (let j = 0; j < lanesB.length; j++) {
         const lb = lanesB[j]!;
         const la = lanesA[mapIndex(j, lanesB.length, lanesA.length)]!;
-        const evId = laneId(idB, j, lanesB[0]!.gate, lb.gate);
-        idsB.push(evId);
-        upsertEventIntoMap(mapB, buildGateEvent(evId, lb.gate.x, lb.gate.y, transferTo(mapA.id, la.landing.x, la.landing.y, awayFrom(la.gate, la.landing)), lb.bump, kitDoorOpenCommands(draft, mapB, lb.gate)));
+        const key = `${lb.gate.x},${lb.gate.y}`;
+        const kept = preservedB.get(key);
+        if (kept) {
+          updateTransferCommandsToMap(kept, mapA.id, la.landing.x, la.landing.y, awayFrom(la.gate, la.landing), fade);
+          idsB.push(kept.id);
+        } else {
+          const evId = laneId(idB, j, lanesB[0]!.gate, lb.gate);
+          idsB.push(evId);
+          upsertEventIntoMap(mapB, buildGateEvent(evId, lb.gate.x, lb.gate.y, transferTo(mapA.id, la.landing.x, la.landing.y, awayFrom(la.gate, la.landing)), lb.bump, kitDoorOpenCommands(draft, mapB, lb.gate)));
+        }
       }
 
       // 문 열림 애니메이션 메타만 기록(explicitSpan=true 이므로 코드 사후 복제는 수행하지 않음)

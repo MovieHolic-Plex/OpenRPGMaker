@@ -530,5 +530,96 @@ describe("house interior & proper door transfer events", () => {
       const move = lockedPage?.commands.find((c) => c.kind === "moveEvent") as { route?: { moves?: Array<{ dir?: string }> } } | undefined;
       expect(move?.route?.moves?.[0]?.dir).toBe("left");
     }
+
+    // Re-running create_transfer_pair on the already-locked 3-lane opening preserves all lock pages/conditions
+    const relinkLocked = runTool(ctx, "create_transfer_pair", {
+      a: { mapId, x: mA.width - 1, y: 5, height: 3 },
+      b: { mapId: fieldId, x: 0, y: 5, height: 3 },
+    }, { dryRun: false });
+    expect(relinkLocked.ok, relinkLocked.summary).toBe(true);
+    for (const y of [5, 6, 7]) {
+      const ev = ctx.project.maps[mapId]!.events.find((e) => e.x === mA.width - 1 && e.y === y)!;
+      expect(ev.pages?.some((p) => p.id.endsWith("_locked"))).toBe(true);
+    }
+  });
+
+  it("enforces multi-cell safety guards: rejects blocked non-door walls, honors doorAt, avoids third-map touch landings, avoids same-map gate landings, and keeps lock_door within one opening", () => {
+    const { ctx, mapId, interiorId } = makeOutdoorProjectWithKits();
+    const map = ctx.project.maps[mapId]!;
+    const inn = ctx.project.maps[interiorId]!;
+
+    // 1) Reject blocked non-door wall span (tile 1 = solid wall, not door art)
+    map.upperTiles[3 * map.width + 4] = 1;
+    map.upperTiles[3 * map.width + 5] = 1;
+    const wallAttempt = runTool(ctx, "create_transfer_pair", {
+      a: { mapId, x: 4, y: 3, width: 2 },
+      b: { mapId: interiorId, x: 4, y: 7, width: 2 },
+    }, { dryRun: false });
+    expect(wallAttempt.ok).toBe(false);
+    expect(wallAttempt.code).toBe("transfer-blocked-non-door");
+
+    // 2) Honor west doorAt on single-cell A when B is widened to width:2
+    map.upperTiles[6 * map.width + 4] = 3; // solid door tile at (4,6)
+    const westWithWideB = runTool(ctx, "create_transfer_pair", {
+      a: { mapId, x: 5, y: 6, doorAt: { x: 4, y: 6 } },
+      b: { mapId: interiorId, x: 4, y: 7, width: 2 },
+    }, { dryRun: false });
+    expect(westWithWideB.ok, westWithWideB.summary).toBe(true);
+    const wData = westWithWideB.data as { gateA: { x: number; y: number }; landingA: { x: number; y: number } };
+    expect(wData.gateA).toEqual({ x: 4, y: 6 });
+    expect(wData.landingA).toEqual({ x: 5, y: 6 });
+
+    // 3) Root commands + playerTouch on blocked door promotes cleanly without double-routing error
+    map.upperTiles[10 * map.width + 8] = 3;
+    const rootDoor = runTool(ctx, "upsert_event", {
+      mapId,
+      event: {
+        id: "ev_root_door",
+        x: 8,
+        y: 10,
+        trigger: { kind: "playerTouch" },
+        commands: [{ kind: "transfer", mapId: interiorId, x: 4, y: 6, direction: "up" }],
+      },
+    }, { dryRun: false });
+    expect(rootDoor.ok, rootDoor.summary).toBe(true);
+    const savedRoot = ctx.project.maps[mapId]!.events.find((e) => e.id === "ev_root_door")!;
+    expect(savedRoot.pages?.[0]?.priority).toBe("same");
+    expect(savedRoot.pages?.[0]?.overlapForbidden).toBe(true);
+
+    // 4) lock_door groups by shared opening identity and does not spill around a corner into a separate gate
+    const cornerA = runTool(ctx, "create_transfer_pair", {
+      a: { mapId, x: 10, y: 2, width: 2 },
+      b: { mapId: interiorId, x: 2, y: 2, width: 2 },
+    }, { dryRun: false });
+    expect(cornerA.ok, cornerA.summary).toBe(true);
+    const separateB = runTool(ctx, "create_transfer_pair", {
+      a: { mapId, x: 11, y: 1 },
+      b: { mapId: interiorId, x: 8, y: 6 },
+    }, { dryRun: false });
+    expect(separateB.ok, separateB.summary).toBe(true);
+    ctx.project.switches = [...(ctx.project.switches ?? []), { id: "sw_corner_key", name: "열쇠" }];
+    const lockCorner = runTool(ctx, "lock_door", {
+      mapId,
+      x: 10,
+      y: 2,
+      unlockWhen: { switchId: "sw_corner_key" },
+      lockedText: "잠겨 있다.",
+    }, { dryRun: false });
+    expect(lockCorner.ok, lockCorner.summary).toBe(true);
+    expect((lockCorner.data as { eventIds: string[] }).eventIds.length).toBe(2);
+    // Separate gate at (11,1) stays unlocked
+    const sepEv = ctx.project.maps[mapId]!.events.find((e) => e.x === 11 && e.y === 1)!;
+    expect(sepEv.pages?.some((p) => p.id.endsWith("_locked"))).toBe(false);
+
+    // 5) Same-map multi-cell pair never lands on the other side's gate
+    const sameMapPair = runTool(ctx, "create_transfer_pair", {
+      a: { mapId: interiorId, x: 3, y: 4, width: 2 },
+      b: { mapId: interiorId, x: 3, y: 3 },
+    }, { dryRun: false });
+    expect(sameMapPair.ok, sameMapPair.summary).toBe(true);
+    const sd = sameMapPair.data as { gatesA: { x: number; y: number }[]; landingsB: { x: number; y: number }[] };
+    const gASet = new Set(sd.gatesA.map((p) => `${p.x},${p.y}`));
+    for (const lb of sd.landingsB) expect(gASet.has(`${lb.x},${lb.y}`)).toBe(false);
+    expect(inn.width).toBe(10);
   });
 });

@@ -13,94 +13,144 @@ import { effectiveSpec, interiorTilesetFor } from "../../place/interiorCatalog";
 import { ROOM_IDEA_RULE, roomIdeasFor } from "../../place/roomIdeas";
 import { summarizeMapEntrances } from "../../place/doorHouse";
 import { isPassable } from "@/project/collision";
+import { decodeImage, encodePng } from "@/editor/cutsceneArt/imageProcess";
 import type { GameMap, Project } from "@/project/types";
 import { text, see, withImages } from "../support";
 import type { VerbContext } from "../context";
 
-/** 브라우저 환경에서 1x 맵 이미지 위에 5칸 좌표 눈금 · 통행불가 틴트 · 기존 출입구(E)/NPC(P) 박스 오버레이를 그린다(LLM이 메타 없는 대형 문·통로의 정확한 좌표·폭을 육안으로 읽을 수 있게). */
-async function annotateInspectGrid(dataUrl: string, project: Project, map: GameMap): Promise<string> {
-  if (typeof document === "undefined" || typeof Image === "undefined") return dataUrl;
-  const img = await new Promise<HTMLImageElement | null>((resolve) => {
-    const el = new Image();
-    el.onload = () => resolve(el);
-    el.onerror = () => resolve(null);
-    el.src = dataUrl;
-  });
-  if (!img || !img.width || !img.height) return dataUrl;
-  const tile = Math.max(8, Math.round(img.width / Math.max(1, map.width)));
-  const scale = map.width * tile * 2 <= 1400 && map.height * tile * 2 <= 1400 ? 2 : 1;
-  const cell = tile * scale;
-  const margin = 18;
-  const topPad = Math.max(0, img.height - map.height * tile) * scale;
-  const canvas = document.createElement("canvas");
-  canvas.width = margin + img.width * scale;
-  canvas.height = margin + img.height * scale;
-  const ctx = canvas.getContext("2d");
-  if (!ctx) return dataUrl;
-  ctx.fillStyle = "#16181f";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  ctx.imageSmoothingEnabled = false;
-  ctx.drawImage(img, margin, margin, img.width * scale, img.height * scale);
+/** 3×5 비트맵 글꼴(숫자 0–9 및 E/P 배지 — 브라우저·Node/Bun 워커 모두에서 DOM 없이 좌표 눈금을 굽기 위함). */
+const GLYPHS_3X5: Readonly<Record<string, readonly number[]>> = {
+  "0": [0b111, 0b101, 0b101, 0b101, 0b111],
+  "1": [0b010, 0b110, 0b010, 0b010, 0b111],
+  "2": [0b111, 0b001, 0b111, 0b100, 0b111],
+  "3": [0b111, 0b001, 0b111, 0b001, 0b111],
+  "4": [0b101, 0b101, 0b111, 0b001, 0b001],
+  "5": [0b111, 0b100, 0b111, 0b001, 0b111],
+  "6": [0b111, 0b100, 0b111, 0b101, 0b111],
+  "7": [0b111, 0b001, 0b010, 0b010, 0b010],
+  "8": [0b111, 0b101, 0b111, 0b101, 0b111],
+  "9": [0b111, 0b101, 0b111, 0b001, 0b111],
+  E: [0b111, 0b100, 0b110, 0b100, 0b111],
+  P: [0b111, 0b101, 0b111, 0b100, 0b100],
+};
 
-  // 통행 불가 칸 옅은 붉은 음영(문·벽·나무와 통행 바닥을 시각적으로 구분)
-  ctx.fillStyle = "rgba(255, 45, 45, 0.18)";
-  for (let y = 0; y < map.height; y++) {
-    for (let x = 0; x < map.width; x++) {
-      if (!isPassable(project, map, x, y)) {
-        ctx.fillRect(margin + x * cell, margin + topPad + y * cell, cell, cell);
+/** 1x 맵 PNG 위에 5칸 좌표 눈금 · 통행불가 틴트 · 기존 출입구(E)/NPC(P) 박스 오버레이를 그린다(브라우저 canvas · Node/Bun pngjs 공용). */
+async function annotateInspectGrid(dataUrl: string, project: Project, map: GameMap): Promise<string> {
+  try {
+    const src = await decodeImage(dataUrl);
+    if (!src.width || !src.height) return dataUrl;
+    const tile = Math.max(8, Math.round(src.width / Math.max(1, map.width)));
+    const scale = map.width * tile * 2 <= 1400 && map.height * tile * 2 <= 1400 ? 2 : 1;
+    const cell = tile * scale;
+    const margin = 18;
+    const topPad = Math.max(0, src.height - map.height * tile) * scale;
+    const outW = margin + src.width * scale;
+    const outH = margin + src.height * scale;
+    const out = new Uint8ClampedArray(outW * outH * 4);
+
+    // 1) 배경(#16181f) 채우기
+    for (let i = 0; i < out.length; i += 4) {
+      out[i] = 22; out[i + 1] = 24; out[i + 2] = 31; out[i + 3] = 255;
+    }
+
+    // 2) 원본 맵 이미지를 최근접 이웃(pixel-crisp)으로 복사
+    for (let sy = 0; sy < src.height; sy++) {
+      for (let sx = 0; sx < src.width; sx++) {
+        const si = (sy * src.width + sx) * 4;
+        const r = src.data[si]!, g = src.data[si + 1]!, b = src.data[si + 2]!, a = src.data[si + 3]!;
+        for (let dy = 0; dy < scale; dy++) {
+          const oy = margin + sy * scale + dy;
+          for (let dx = 0; dx < scale; dx++) {
+            const ox = margin + sx * scale + dx;
+            const oi = (oy * outW + ox) * 4;
+            if (a === 255) {
+              out[oi] = r; out[oi + 1] = g; out[oi + 2] = b; out[oi + 3] = 255;
+            } else if (a > 0) {
+              const fa = a / 255, inv = 1 - fa;
+              out[oi] = Math.round(r * fa + out[oi]! * inv);
+              out[oi + 1] = Math.round(g * fa + out[oi + 1]! * inv);
+              out[oi + 2] = Math.round(b * fa + out[oi + 2]! * inv);
+              out[oi + 3] = 255;
+            }
+          }
+        }
       }
     }
-  }
 
-  // 1칸 미세 눈금 + 5칸 주 눈금 + 좌표 숫자
-  ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
-  ctx.lineWidth = 1;
-  for (let x = 0; x <= map.width; x++) {
-    ctx.beginPath();
-    ctx.moveTo(margin + x * cell + 0.5, margin + topPad);
-    ctx.lineTo(margin + x * cell + 0.5, canvas.height);
-    ctx.stroke();
-  }
-  for (let y = 0; y <= map.height; y++) {
-    ctx.beginPath();
-    ctx.moveTo(margin, margin + topPad + y * cell + 0.5);
-    ctx.lineTo(canvas.width, margin + topPad + y * cell + 0.5);
-    ctx.stroke();
-  }
-  ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
-  ctx.fillStyle = "#e6ebf5";
-  ctx.font = "bold 11px monospace";
-  ctx.textBaseline = "top";
-  for (let x = 0; x < map.width; x += 5) {
-    ctx.beginPath();
-    ctx.moveTo(margin + x * cell + 0.5, margin);
-    ctx.lineTo(margin + x * cell + 0.5, canvas.height);
-    ctx.stroke();
-    ctx.fillText(String(x), margin + x * cell + 2, 3);
-  }
-  for (let y = 0; y < map.height; y += 5) {
-    const py = margin + topPad + y * cell;
-    ctx.beginPath();
-    ctx.moveTo(margin, py + 0.5);
-    ctx.lineTo(canvas.width, py + 0.5);
-    ctx.stroke();
-    ctx.fillText(String(y), 2, py + 2);
-  }
+    const blend = (x: number, y: number, r: number, g: number, b: number, alpha: number): void => {
+      if (x < 0 || y < 0 || x >= outW || y >= outH) return;
+      const i = (y * outW + x) * 4;
+      const inv = 1 - alpha;
+      out[i] = Math.round(r * alpha + out[i]! * inv);
+      out[i + 1] = Math.round(g * alpha + out[i + 1]! * inv);
+      out[i + 2] = Math.round(b * alpha + out[i + 2]! * inv);
+      out[i + 3] = 255;
+    };
+    const fillRect = (x0: number, y0: number, w: number, h: number, r: number, g: number, b: number, alpha: number): void => {
+      const x1 = Math.min(outW, x0 + w), y1 = Math.min(outH, y0 + h);
+      for (let y = Math.max(0, y0); y < y1; y++) {
+        for (let x = Math.max(0, x0); x < x1; x++) blend(x, y, r, g, b, alpha);
+      }
+    };
+    const strokeRect = (x0: number, y0: number, w: number, h: number, thick: number, r: number, g: number, b: number): void => {
+      fillRect(x0, y0, w, thick, r, g, b, 1);
+      fillRect(x0, y0 + h - thick, w, thick, r, g, b, 1);
+      fillRect(x0, y0, thick, h, r, g, b, 1);
+      fillRect(x0 + w - thick, y0, thick, h, r, g, b, 1);
+    };
+    const drawText = (str: string, x0: number, y0: number, r: number, g: number, b: number, px = 2): void => {
+      let cx = x0;
+      for (const ch of str) {
+        const rows = GLYPHS_3X5[ch];
+        if (!rows) { cx += 3 * px; continue; }
+        for (let ry = 0; ry < 5; ry++) {
+          const bits = rows[ry]!;
+          for (let rx = 0; rx < 3; rx++) {
+            if ((bits >> (2 - rx)) & 1) fillRect(cx + rx * px, y0 + ry * px, px, px, r, g, b, 1);
+          }
+        }
+        cx += 4 * px;
+      }
+    };
 
-  // 기존 이동 이벤트(파랑 E) · NPC(노랑 P) 표시
-  for (const ev of map.events ?? []) {
-    const isTr = JSON.stringify(ev.pages ?? ev.commands ?? []).includes('"kind":"transfer"');
-    const px = margin + ev.x * cell, py = margin + topPad + ev.y * cell;
-    ctx.strokeStyle = isTr ? "#3b82f6" : "#facc15";
-    ctx.lineWidth = 2;
-    ctx.strokeRect(px + 1, py + 1, cell - 2, cell - 2);
-    ctx.fillStyle = isTr ? "#3b82f6" : "#facc15";
-    ctx.fillRect(px, Math.max(margin, py - 12), 12, 12);
-    ctx.fillStyle = "#0b0d12";
-    ctx.font = "bold 10px monospace";
-    ctx.fillText(isTr ? "E" : "P", px + 2, Math.max(margin, py - 11));
+    // 3) 통행 불가 칸 옅은 붉은 음영(문·벽·나무와 통행 바닥을 시각적으로 구분)
+    for (let y = 0; y < map.height; y++) {
+      for (let x = 0; x < map.width; x++) {
+        if (!isPassable(project, map, x, y)) {
+          fillRect(margin + x * cell, margin + topPad + y * cell, cell, cell, 255, 45, 45, 0.18);
+        }
+      }
+    }
+
+    // 4) 1칸 미세 눈금 + 5칸 주 눈금 + 좌표 숫자
+    for (let x = 0; x <= map.width; x++) {
+      const major = x % 5 === 0 && x < map.width;
+      const gx = margin + x * cell;
+      fillRect(gx, major ? margin : margin + topPad, 1, outH - (major ? margin : margin + topPad), 255, 255, 255, major ? 0.45 : 0.12);
+      if (major) drawText(String(x), gx + 2, 4, 230, 235, 245, 2);
+    }
+    for (let y = 0; y <= map.height; y++) {
+      const major = y % 5 === 0 && y < map.height;
+      const gy = margin + topPad + y * cell;
+      fillRect(margin, gy, outW - margin, 1, 255, 255, 255, major ? 0.45 : 0.12);
+      if (major) drawText(String(y), 2, gy + 2, 230, 235, 245, y >= 100 ? 1 : 2);
+    }
+
+    // 5) 기존 이동 이벤트(파랑 E) · NPC/기타 이벤트(노랑 P) 표시
+    for (const ev of map.events ?? []) {
+      const isTr = JSON.stringify(ev.pages ?? ev.commands ?? []).includes('"kind":"transfer"');
+      const px = margin + ev.x * cell, py = margin + topPad + ev.y * cell;
+      const [cr, cg, cb] = isTr ? [59, 130, 246] : [250, 204, 21];
+      strokeRect(px + 1, py + 1, Math.max(4, cell - 2), Math.max(4, cell - 2), 2, cr, cg, cb);
+      const bx = px, by = Math.max(margin, py - 11);
+      fillRect(bx, by, 10, 11, cr, cg, cb, 1);
+      drawText(isTr ? "E" : "P", bx + 2, by + 1, 11, 13, 18, 2);
+    }
+
+    return await encodePng({ width: outW, height: outH, data: out });
+  } catch {
+    return dataUrl;
   }
-  return canvas.toDataURL("image/png");
 }
 
 /** createV2Tools 에서 뗀 것 — readSpecs · refPictures · roomPartsVerb · inspect · restoreEvent · askUser · askHelpers. (readVerbs) */

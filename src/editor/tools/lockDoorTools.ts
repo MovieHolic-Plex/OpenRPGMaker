@@ -44,46 +44,91 @@ function isLockPage(page: EventPage): boolean {
   return /_locked$/u.test(page.id) || /_open_\d+$/u.test(page.id) || (!pageHasTransfer(page) && /\(잠김\)$/u.test(page.name ?? ""));
 }
 
-function transferTargetMaps(event: GameEvent): Set<string> {
-  const targets = new Set<string>();
-  for (const page of event.pages ?? []) {
-    for (const command of page.commands ?? []) {
-      if (command.kind === "transfer" && typeof command.mapId === "string") targets.add(command.mapId);
-    }
-  }
-  return targets;
+interface TransferDest {
+  readonly mapId: string;
+  readonly x?: number;
+  readonly y?: number;
 }
 
-function sharesTransferTarget(a: GameEvent, b: GameEvent): boolean {
-  const ta = transferTargetMaps(a);
-  if (ta.size === 0) return false;
-  for (const id of transferTargetMaps(b)) if (ta.has(id)) return true;
+function transferDests(event: GameEvent): TransferDest[] {
+  const out: TransferDest[] = [];
+  for (const page of event.pages ?? []) {
+    for (const command of page.commands ?? []) {
+      if (command.kind === "transfer" && typeof command.mapId === "string") {
+        out.push({
+          mapId: command.mapId,
+          ...(typeof command.x === "number" ? { x: command.x } : {}),
+          ...(typeof command.y === "number" ? { y: command.y } : {}),
+        });
+      }
+    }
+  }
+  return out;
+}
+
+function sharesNearbyTransferDest(a: GameEvent, b: GameEvent): boolean {
+  const da = transferDests(a);
+  const db = transferDests(b);
+  if (da.length === 0 || db.length === 0) return false;
+  for (const x of da) {
+    for (const y of db) {
+      if (x.mapId !== y.mapId) continue;
+      if (typeof x.x === "number" && typeof x.y === "number" && typeof y.x === "number" && typeof y.y === "number") {
+        if (Math.abs(x.x - y.x) + Math.abs(x.y - y.y) <= 2) return true;
+      } else {
+        return true;
+      }
+    }
+  }
   return false;
 }
 
-/** 시작 칸에서 1칸 이내의 이동 이벤트 + 같은 목적지로 이어지는 4방 인접 다중 칸 이동 이벤트 전체(가로 대형 문·세로 다차선 도로·2×2/L자 포털 최대 16칸)를 함께 잠근다. */
+/** create_transfer_pair / 문 확장이 함께 생성한 다중 칸 개구부의 공통 줄기 ID(예: ev_gate_xxx_r1 → ev_gate_xxx). */
+function openingStem(eventId: string): string {
+  return eventId.replace(/_(?:[lrud]\d+|w\d+)$/u, "");
+}
+
+/** 시작 칸에서 1칸 이내의 이동 이벤트 + 같은 개구부(동일 줄기 ID, 또는 레거시 동일 축 인접·근접 착지) 다중 칸 이동 이벤트 전체를 함께 잠근다. */
 function findGateEvents(map: GameMap, x: number, y: number): { anchor: GameEvent; gates: GameEvent[] } | null {
   const transfers = map.events.filter(isTransferEvent);
   const seeds = transfers.filter((event) => Math.abs(event.x - x) + Math.abs(event.y - y) <= 1);
   if (seeds.length === 0) return null;
   const anchor = seeds.find((event) => event.x === x && event.y === y) ?? seeds[0]!;
-  // 시작 칸에 바로 붙은 다른 방 문까지 한꺼번에 잠기지 않게 anchor 와 같은 목적지 맵인 씨앗만 묶는다.
-  const group = new Set<GameEvent>(seeds.filter((event) => event === anchor || sharesTransferTarget(anchor, event)));
-  let grew = true;
-  while (grew && group.size < 16) {
-    grew = false;
-    for (const event of transfers) {
-      if (group.has(event) || !sharesTransferTarget(anchor, event)) continue;
-      for (const member of group) {
-        if (Math.abs(member.x - event.x) + Math.abs(member.y - event.y) === 1) {
-          group.add(event);
-          grew = true;
-          break;
-        }
-      }
-      if (group.size >= 16) break;
-    }
+
+  // 1) create_transfer_pair / 문 확장이 함께 생성한 개구부 정체성(공통 줄기 ID)이 2칸 이상 있으면 그 개구부 형제만 정확히 묶는다(모서리 너머 별개 문으로 번지지 않음).
+  const stem = openingStem(anchor.id);
+  const sameStem = transfers.filter((event) => openingStem(event.id) === stem);
+  if (sameStem.length > 1) {
+    return { anchor, gates: sameStem.slice(0, 16).sort((a, b) => a.y - b.y || a.x - b.x) };
   }
+
+  // 2) 레거시(공통 줄기 ID 없이 수동 배치된 인접 문): 모서리로 꺾이지 않게 같은 행(가로 문) 또는 같은 열(세로 통로)의 인접·근접 착지 형제만 확장한다.
+  const group = new Set<GameEvent>([anchor]);
+  const expandAxis = (axis: "row" | "col"): GameEvent[] => {
+    const line = new Set<GameEvent>([anchor]);
+    let grew = true;
+    while (grew && line.size < 16) {
+      grew = false;
+      for (const event of transfers) {
+        if (line.has(event)) continue;
+        if (axis === "row" && event.y !== anchor.y) continue;
+        if (axis === "col" && event.x !== anchor.x) continue;
+        for (const member of line) {
+          if (Math.abs(member.x - event.x) + Math.abs(member.y - event.y) === 1 && sharesNearbyTransferDest(member, event)) {
+            line.add(event);
+            grew = true;
+            break;
+          }
+        }
+        if (line.size >= 16) break;
+      }
+    }
+    return [...line];
+  };
+  const horiz = expandAxis("row");
+  const vert = expandAxis("col");
+  const chosen = horiz.length >= vert.length ? horiz : vert;
+  for (const ev of chosen) group.add(ev);
   return { anchor, gates: [...group].sort((a, b) => a.y - b.y || a.x - b.x) };
 }
 

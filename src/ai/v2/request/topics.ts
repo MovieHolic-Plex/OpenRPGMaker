@@ -71,7 +71,7 @@ const SMALL_BY_TOPIC: Readonly<Partial<Record<GameTopic, readonly string[]>>> = 
   gameOver: ["set_game_over", "generate_art"],
   chest: ["place_chest", "find_empty_ground"],
   save: ["place_savepoint", "set_map_properties"],
-  maps: ["create_transfer_pair", "lock_door", "list_map_locations", "set_map_properties", "resize_map", "create_map"],
+  maps: ["create_transfer_pair", "list_map_locations", "set_map_properties", "resize_map", "create_map", "lock_door"],
   weather: ["set_scene_mood"],
   light: ["set_scene_mood", "set_lighting_volume"],
   boss: ["place_battle_blocker", "author_boss_phases", "simulate_battle", "generate_battle_backdrop"],
