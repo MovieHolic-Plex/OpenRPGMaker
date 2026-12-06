@@ -88,10 +88,22 @@ jobs:
             # 자산이 다 찬 더 새 정식 릴리스가 있으면 그 아래 판은 고르지 않는다(2026-11-25 release-0420):
             # 설치판 도입(0.419) 전의 v0.418.0 이 설치판 없는 «미완성»으로 매번 잡혀, 그 태그 트리(nsis-wine-shim 없음)로
             # 빌드하다 spawn wine ENOENT 로 예약 실행이 계속 실패했다(run 45524084140·45591113927).
-            tag="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=30" --jq '
+            # GitHub REST 목록(/releases)이 장애·지연으로 새 초안을 누락할 때도 GraphQL 목록을 합쳐 잡는다(2026-12-02 v0.513.0·v0.514.0 실측).
+            repo_owner="${GITHUB_REPOSITORY%%/*}"
+            repo_name="${GITHUB_REPOSITORY#*/}"
+            rest_json="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=30" --jq '[.[] | {tag_name, draft, assets: [(.assets // [])[] | {size}]}]')"
+            gql_json="$(gh api graphql \
+              -f query='query($owner:String!,$name:String!){repository(owner:$owner,name:$name){releases(first:30,orderBy:{field:CREATED_AT,direction:DESC}){nodes{tagName isDraft releaseAssets(first:20){nodes{size}}}}}}' \
+              -f owner="$repo_owner" -f name="$repo_name" \
+              --jq '[.data.repository.releases.nodes[] | select(.tagName != null) | {tag_name: .tagName, draft: .isDraft, assets: (.releaseAssets.nodes // [])}]' 2>/dev/null || echo '[]')"
+            if [[ -z "$gql_json" ]]; then gql_json='[]'; fi
+            tag="$(printf '%s\n%s\n' "$rest_json" "$gql_json" | jq -s -r '
               def ver: .tag_name | sub("^v"; "") | split(".") | map(tonumber);
               def need: ver as $p | if ($p[0] > 0 or $p[1] >= 420) then 9 else 6 end;
-              [ .[] | select(.tag_name | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))
+              .[0] as $rest | .[1] as $gql
+              | ([$rest[].tag_name] | map({(.): true}) | add // {}) as $seen
+              | ($rest + [$gql[] | select($seen[.tag_name] | not)])
+              | [ .[] | select(.tag_name | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))
                     | . + { incomplete: (.draft or ((.assets | map(select((.size // 0) > 0)) | length) < need)) } ] as $all
               | ([ $all[] | select(.incomplete | not) | ver ] | max // [-1]) as $floor
               | [ $all[] | select(.incomplete and (ver > $floor)) ]
@@ -140,7 +152,14 @@ jobs:
         run: |
           set -euo pipefail
           # releases/tags/{tag} 는 초안에 404 를 준다(2026-11-08 v0.410.0 실측) — 초안을 찾으려면 목록에서 고른다.
+          # GitHub REST 목록(/releases)이 장애·지연으로 새 초안을 누락할 때는 GraphQL(gh release view)로 id 를 찾아 단건 REST 로 읽는다(2026-12-02 v0.513.0·v0.514.0 실측).
           json="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq "map(select(.tag_name == \"$TAG\")) | first // empty")"
+          if [[ -z "$json" ]]; then
+            release_id="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json databaseId --jq '.databaseId // empty' 2>/dev/null || true)"
+            if [[ -n "$release_id" ]]; then
+              json="$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id")"
+            fi
+          fi
           if [[ -z "$json" ]]; then echo "::error::$TAG 릴리스를 찾지 못함"; exit 1; fi
           jq -r '"draft=\(.draft)"' <<< "$json" >> "$GITHUB_OUTPUT"
           version="${TAG#v}"
@@ -893,7 +912,14 @@ jobs:
           set -euo pipefail
           version="${TAG#v}"
           # releases/tags/{tag} 는 초안에 404 를 준다(2026-11-08 v0.410.0 실측) — 초안을 찾으려면 목록에서 고른다.
+          # GitHub REST 목록(/releases)이 장애·지연으로 새 초안을 누락할 때는 GraphQL(gh release view)로 id 를 찾아 단건 REST 로 읽는다(2026-12-02 v0.513.0·v0.514.0 실측).
           json="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq "map(select(.tag_name == \"$TAG\")) | first // empty")"
+          if [[ -z "$json" ]]; then
+            release_id="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json databaseId --jq '.databaseId // empty' 2>/dev/null || true)"
+            if [[ -n "$release_id" ]]; then
+              json="$(gh api "repos/$GITHUB_REPOSITORY/releases/$release_id")"
+            fi
+          fi
           if [[ -z "$json" ]]; then echo "::error::$TAG 릴리스를 찾지 못함"; exit 1; fi
           report="$(printf '%s' "$json" | jq -r --arg v "$version" 'def feed($v): ($v | split(".") | map(tonumber)) as $p | if ($p[0] > 0 or $p[1] >= 420) then ["latest.yml","latest-linux.yml","OPRN.Studio-Setup-\($v).exe.blockmap"] else [] end;
             (.assets // []) as $a

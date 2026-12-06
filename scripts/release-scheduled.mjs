@@ -38,7 +38,7 @@ import {
   selectShippedAppFiles,
   selectUserFacingCommits,
 } from "./lib/releaseGate.mjs";
-import { highestReleaseTag } from "./lib/releaseAssets.mjs";
+import { highestReleaseTag, mergeGraphqlDraftReleases } from "./lib/releaseAssets.mjs";
 import { computeCiFullDiff, repoSlug } from "./ci-full-diff.mjs";
 import { evaluateFastChecks, fetchAllCheckRuns, pollIntervalMs } from "./merge-pr.mjs";
 
@@ -109,6 +109,27 @@ function fetchRecentReleases(repo, dayAgo) {
       .map((release) => new Date(release.published_at).getTime())
       .reduce((min, ts) => Math.min(min, ts), Number.POSITIVE_INFINITY);
     if (oldestPublished < dayAgo) break;
+  }
+  const [owner, name] = String(repo ?? "").split("/");
+  if (owner && name) {
+    try {
+      const gql = ghJson([
+        "api",
+        "graphql",
+        "-f",
+        "query=query($owner:String!,$name:String!){repository(owner:$owner,name:$name){releases(first:20,orderBy:{field:CREATED_AT,direction:DESC}){nodes{databaseId tagName isDraft createdAt publishedAt}}}}",
+        "-f",
+        `owner=${owner}`,
+        "-f",
+        `name=${name}`,
+      ]);
+      const nodes = gql?.data?.repository?.releases?.nodes;
+      if (Array.isArray(nodes) && nodes.length > 0) {
+        return mergeGraphqlDraftReleases(all, nodes);
+      }
+    } catch {
+      // GraphQL 폴백이 일시 실패해도 REST 목록만으로 진행한다.
+    }
   }
   return all;
 }
