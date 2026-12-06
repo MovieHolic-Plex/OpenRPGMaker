@@ -215,10 +215,11 @@ describe("beodeulObjects", () => {
           }
           // 원본이 비운 칸에는 그림을 두지 않는다 — 원본이 들어가는 자리면 변형도 들어간다
           expect(theirs >= 0, `${kit.id} (${x},${y})`).toBe(true);
-          // 통행 표시(X 막힘 · ★ 사람 위 걸음 칸 · ○ 걸음 칸) — 원본 상단 행(y=0)이 walk-behind ★ 로 승격된 경우 변형 X 도 허용한다
+          // 통행 표시(X 막힘 · ★ 사람 위 걸음 칸 · ○ 걸음 칸) — walk-behind(#5766)로 한쪽만 ★ 로 승격된 X↔★ 쌍은 허용한다
           const mineMark = passageMarkForTile(ts, mine);
           const theirMark = passageMarkForTile(ts, theirs);
-          if (!(y === 0 && mineMark === "x" && theirMark === "star")) {
+          const walkBehindPair = (mineMark === "x" && theirMark === "star") || (mineMark === "star" && theirMark === "x");
+          if (!walkBehindPair) {
             expect(mineMark, `${kit.id} (${x},${y})`).toBe(theirMark);
           }
         }
