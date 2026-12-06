@@ -30,7 +30,7 @@ export interface JobFacets {
  * (이 실측은 옛 기본 모델 Terra 의 판이다. 출하 기본 Sonnet 5.5 high 로는 아직 다시 재지 않았다 — 목록을 바꿀 때 같은 30건을 그 모델로 다시 잔다. assistant-prompt-review F11)
  * ask_user 도 30건에서 불리지 않았지만 늘 싣는다 — 「크레딧에 내 이름도 넣어 줘」처럼 물어야 풀리는 일에서 글자 상한에 밀리면 안 된다.
  */
-const SMALL_BASE: readonly string[] = ["inspect", "find_events", "get_event", "patch_event_page", "move_event", "add_event", "add_people", "read_specs", "ask_user"];
+const SMALL_BASE: readonly string[] = ["inspect", "find_events", "get_event", "patch_event_page", "move_event", "create_transfer_pair", "add_event", "add_people", "read_specs", "ask_user"];
 /** 있는 것을 옮기거나 지우는 일의 도구. */
 const SMALL_EDIT: readonly string[] = ["move_object", "remove_event", "restore_event", "place_object"];
 /** 사건을 짜는 일의 도구 — 쓰고(upsert_event) 돌려 본다(run_scene_test). 쪽 더하기는 자리가 남을 때. */
@@ -71,7 +71,7 @@ const SMALL_BY_TOPIC: Readonly<Partial<Record<GameTopic, readonly string[]>>> = 
   gameOver: ["set_game_over", "generate_art"],
   chest: ["place_chest", "find_empty_ground"],
   save: ["place_savepoint", "set_map_properties"],
-  maps: ["create_transfer_pair", "list_map_locations", "set_map_properties", "resize_map", "create_map"],
+  maps: ["create_transfer_pair", "lock_door", "list_map_locations", "set_map_properties", "resize_map", "create_map"],
   weather: ["set_scene_mood"],
   light: ["set_scene_mood", "set_lighting_volume"],
   boss: ["place_battle_blocker", "author_boss_phases", "simulate_battle", "generate_battle_backdrop"],
@@ -97,7 +97,7 @@ const SMALL_BY_TOPIC: Readonly<Partial<Record<GameTopic, readonly string[]>>> = 
   replace: ["replace_text_in_project"],
   readable: ["place_examine_hotspots", "find_empty_ground"],
   patrol: ["configure_npc_patrol"],
-  door: ["place_door", "set_map_door"],
+  door: ["create_transfer_pair", "lock_door", "place_door", "set_map_door"],
   removeMap: ["remove_map"],
   staging: ["set_project_settings"],
   flashback: ["script_cutscene", "add_scene", "generate_art"],

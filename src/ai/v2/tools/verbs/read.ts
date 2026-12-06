@@ -11,8 +11,97 @@ import { restoreEventFromBefore } from "../../story/restoreEvent";
 import { roomParts, tableParts, SHAPE_EXAMPLES } from "../../place/roomParts";
 import { effectiveSpec, interiorTilesetFor } from "../../place/interiorCatalog";
 import { ROOM_IDEA_RULE, roomIdeasFor } from "../../place/roomIdeas";
+import { summarizeMapEntrances } from "../../place/doorHouse";
+import { isPassable } from "@/project/collision";
+import type { GameMap, Project } from "@/project/types";
 import { text, see, withImages } from "../support";
 import type { VerbContext } from "../context";
+
+/** 브라우저 환경에서 1x 맵 이미지 위에 5칸 좌표 눈금 · 통행불가 틴트 · 기존 출입구(E)/NPC(P) 박스 오버레이를 그린다(LLM이 메타 없는 대형 문·통로의 정확한 좌표·폭을 육안으로 읽을 수 있게). */
+async function annotateInspectGrid(dataUrl: string, project: Project, map: GameMap): Promise<string> {
+  if (typeof document === "undefined" || typeof Image === "undefined") return dataUrl;
+  const img = await new Promise<HTMLImageElement | null>((resolve) => {
+    const el = new Image();
+    el.onload = () => resolve(el);
+    el.onerror = () => resolve(null);
+    el.src = dataUrl;
+  });
+  if (!img || !img.width || !img.height) return dataUrl;
+  const tile = Math.max(8, Math.round(img.width / Math.max(1, map.width)));
+  const scale = map.width * tile * 2 <= 1400 && map.height * tile * 2 <= 1400 ? 2 : 1;
+  const cell = tile * scale;
+  const margin = 18;
+  const topPad = Math.max(0, img.height - map.height * tile) * scale;
+  const canvas = document.createElement("canvas");
+  canvas.width = margin + img.width * scale;
+  canvas.height = margin + img.height * scale;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return dataUrl;
+  ctx.fillStyle = "#16181f";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.imageSmoothingEnabled = false;
+  ctx.drawImage(img, margin, margin, img.width * scale, img.height * scale);
+
+  // 통행 불가 칸 옅은 붉은 음영(문·벽·나무와 통행 바닥을 시각적으로 구분)
+  ctx.fillStyle = "rgba(255, 45, 45, 0.18)";
+  for (let y = 0; y < map.height; y++) {
+    for (let x = 0; x < map.width; x++) {
+      if (!isPassable(project, map, x, y)) {
+        ctx.fillRect(margin + x * cell, margin + topPad + y * cell, cell, cell);
+      }
+    }
+  }
+
+  // 1칸 미세 눈금 + 5칸 주 눈금 + 좌표 숫자
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.12)";
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= map.width; x++) {
+    ctx.beginPath();
+    ctx.moveTo(margin + x * cell + 0.5, margin + topPad);
+    ctx.lineTo(margin + x * cell + 0.5, canvas.height);
+    ctx.stroke();
+  }
+  for (let y = 0; y <= map.height; y++) {
+    ctx.beginPath();
+    ctx.moveTo(margin, margin + topPad + y * cell + 0.5);
+    ctx.lineTo(canvas.width, margin + topPad + y * cell + 0.5);
+    ctx.stroke();
+  }
+  ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+  ctx.fillStyle = "#e6ebf5";
+  ctx.font = "bold 11px monospace";
+  ctx.textBaseline = "top";
+  for (let x = 0; x < map.width; x += 5) {
+    ctx.beginPath();
+    ctx.moveTo(margin + x * cell + 0.5, margin);
+    ctx.lineTo(margin + x * cell + 0.5, canvas.height);
+    ctx.stroke();
+    ctx.fillText(String(x), margin + x * cell + 2, 3);
+  }
+  for (let y = 0; y < map.height; y += 5) {
+    const py = margin + topPad + y * cell;
+    ctx.beginPath();
+    ctx.moveTo(margin, py + 0.5);
+    ctx.lineTo(canvas.width, py + 0.5);
+    ctx.stroke();
+    ctx.fillText(String(y), 2, py + 2);
+  }
+
+  // 기존 이동 이벤트(파랑 E) · NPC(노랑 P) 표시
+  for (const ev of map.events ?? []) {
+    const isTr = JSON.stringify(ev.pages ?? ev.commands ?? []).includes('"kind":"transfer"');
+    const px = margin + ev.x * cell, py = margin + topPad + ev.y * cell;
+    ctx.strokeStyle = isTr ? "#3b82f6" : "#facc15";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(px + 1, py + 1, cell - 2, cell - 2);
+    ctx.fillStyle = isTr ? "#3b82f6" : "#facc15";
+    ctx.fillRect(px, Math.max(margin, py - 12), 12, 12);
+    ctx.fillStyle = "#0b0d12";
+    ctx.font = "bold 10px monospace";
+    ctx.fillText(isTr ? "E" : "P", px + 2, Math.max(margin, py - 11));
+  }
+  return canvas.toDataURL("image/png");
+}
 
 /** createV2Tools 에서 뗀 것 — readSpecs · refPictures · roomPartsVerb · inspect · restoreEvent · askUser · askHelpers. (readVerbs) */
 export function readVerbs(c: VerbContext) {
@@ -90,15 +179,28 @@ export function readVerbs(c: VerbContext) {
   };
   const inspect: PiToolShape = {
     name: "inspect", label: "맵 보기", concurrency: "shared",
-    description: "Look at one map's 1x picture, machine checks and person/event list (no critic). Use it to check the current state before fixing.",
+    description: "Look at one map's 1x picture, machine checks, exact building doors / room exits / edge roads / existing transfers, and event list (no critic). Use it to read real door/exit coordinates before create_transfer_pair or event edits.",
     parameters: { type: "object", properties: { mapId: { type: "string" } } },
     async execute(_id, params) {
       const mapId = (params as { mapId?: string }).mapId ?? env.ctx.currentMapId ?? env.ctx.project.startMapId;
       const map = env.ctx.project.maps[mapId];
       if (!map) return text({ ok: false, summary: `맵 ${mapId} 이 없다` });
-      const seen = await see(env, session, task, "content", [mapId], undefined, false);
-      const events = (map.events ?? []).slice(0, 30).map((e) => `${e.id} ${e.name ?? ""}(${e.x},${e.y})`);
-      return withImages({ ok: true, map: { id: map.id, name: map.name, tileset: map.tilesetId, size: `${map.width}×${map.height}` }, record: session.placeOf(mapId)?.spec, machineChecks: summarizeChecks(seen.checks), events }, seen, 1);
+      const rawSeen = await see(env, session, task, "content", [mapId], undefined, false);
+      const seen = rawSeen.images.length > 0
+        ? { ...rawSeen, images: [{ ...rawSeen.images[0]!, dataUrl: await annotateInspectGrid(rawSeen.images[0]!.dataUrl, env.ctx.project, map) }, ...rawSeen.images.slice(1)] }
+        : rawSeen;
+      const entrances = summarizeMapEntrances(env.ctx.project, map);
+      const transferById = new Map((entrances.transfers ?? []).map((t) => [t.id, t]));
+      const events = (map.events ?? []).slice(0, 30).map((e) => {
+        const tr = transferById.get(e.id);
+        const p0 = e.pages?.[0];
+        const trig = String((p0?.trigger ?? e.trigger)?.kind ?? "action");
+        const tag = tr ? ` [transfer→${tr.toMapName}(${tr.toMapId})@${tr.to[0]},${tr.to[1]}${tr.locked ? " locked" : ""}]`
+          : p0?.graphic?.sprite || p0?.graphic?.appearanceId ? ` [${trig}]`
+            : ` [${trig}]`;
+        return `${e.id} ${e.name ?? ""}(${e.x},${e.y})${tag}`;
+      });
+      return withImages({ ok: true, map: { id: map.id, name: map.name, tileset: map.tilesetId, size: `${map.width}×${map.height}` }, record: session.placeOf(mapId)?.spec, entrances, machineChecks: summarizeChecks(seen.checks), events }, seen, 1);
     },
   };
   const restoreEvent: PiToolShape = {

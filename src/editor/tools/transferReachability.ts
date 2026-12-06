@@ -42,10 +42,13 @@ export function assertDoorExitWidths(project: Project, a: GameMap, gateA: Point,
     }
     if (map.tilesetId !== 'atlas_biome_interior' && !(map.tilesetId === 'jp_city' && map.climate?.mode === 'indoor')) return undefined;
     if (gate.y !== map.height - 1) return undefined;
-    return handInteriorMapExits(roProject, map).find(span => gate.x >= span.x && gate.x < span.x + span.width)?.width;
+    const span = handInteriorMapExits(roProject, map).find(s => gate.x >= s.x && gate.x < s.x + s.width);
+    return span && span.width < map.width ? span.width : undefined;
   };
   const wa = width(a, gateA, doorA), wb = width(b, gateB, doorB);
-  if (wa !== undefined && wb !== undefined && wa !== wb) throw new ToolError(`문과 실내 출구의 가로 폭이 다릅니다: ${a.name} ${wa}칸 ↔ ${b.name} ${wb}칸. 한 칸 문이면 실내 남쪽 출구도 한 칸만 열고 다시 연결하세요.`, { code: 'transfer-door-width' });
+  // 1칸 문 ↔ 2칸 실내 출구(또는 2칸 대형 건물 문 ↔ 1칸 실내 출구)는 1칸 차이 이내로 허용한다(실내 출구 쪽은 create_transfer_pair 가 틈 전 칸으로 발판을 넓힌다).
+  // 2칸 이상 비정상적으로 차이가 날 때(예: 1칸 문 ↔ 3칸+ 개방 통로)만 거부한다.
+  if (wa !== undefined && wb !== undefined && Math.abs(wa - wb) >= 2) throw new ToolError(`문과 실내 출구의 가로 폭이 크게 다릅니다: ${a.name} ${wa}칸 ↔ ${b.name} ${wb}칸. 문 폭(${wa}칸)에 맞춰 실내 출구 폭을 조정하세요.`, { code: 'transfer-door-width' });
 }
 
 const TOUCH_TRIGGERS = new Set(["playerTouch", "touch", "eventTouch"]);

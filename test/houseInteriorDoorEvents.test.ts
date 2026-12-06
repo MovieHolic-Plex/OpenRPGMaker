@@ -9,6 +9,7 @@ import { V2Session } from "@/ai/v2/turn/session";
 import { gameContentProblems } from "@/ai/v2/judge/gameChecks";
 import { formatRegionPlaceNote, formatV2RegionNote } from "@/ai/intentDeclaration";
 import { buildingEntrances, isEntranceArt } from "@/ai/v2/place/entrances";
+import { summarizeMapEntrances } from "@/ai/v2/place/doorHouse";
 import { isPassable } from "@/project/collision";
 import { applyPassageGridToTileset, kitPassageGrid, resolveKitParts, validateKitParts } from "@/project/kitSemantics";
 import type { Project, SectionStructureKitDef, TilesetDef } from "@/project/types";
@@ -367,5 +368,167 @@ describe("house interior & proper door transfer events", () => {
     expect(stamped.ok, stamped.summary).toBe(true);
     expect(stamped.summary).toContain("점원 (5,5)");
     expect(stamped.summary).toContain("조사 (4,6) 3×1 [접근 (5,7)]");
+  });
+
+  it("detects passable-threshold doors, widens 2-tile interior exits, snaps off-by-one room exits, allows 4-way doorAt, and promotes solid-door upsert_event", () => {
+    const { ctx, mapId, interiorId } = makeOutdoorProjectWithKits();
+    const map = ctx.project.maps[mapId]!;
+    const ts = ctx.project.tilesets[map.tilesetId]!;
+    // Passable threshold door kit (like joseon_baram / bd-v5-bld-*): dy=1 is solid door, dy=2 is passable doorstep marked as entrance
+    ts.passability[6] = { up: true, down: true, left: true, right: true };
+    ts.tileMeta![6] = { label: "디딤돌", description: "", role: "prop", passage: "passable" };
+    const thresholdHouse: SectionStructureKitDef = {
+      id: "test-threshold-house",
+      kind: "section",
+      name: "디딤돌 여관",
+      width: 3,
+      height: 3,
+      rows: [
+        { tiles: [-1, -1, -1], upperTiles: [1, 1, 1] },
+        { tiles: [-1, -1, -1], upperTiles: [1, 3, 1] },
+        { tiles: [-1, -1, -1], upperTiles: [-1, 6, -1] },
+      ],
+      parts: [{ id: "door", kind: "entrance", dx: 1, dy: 2, w: 1, h: 1 }],
+      learnedFrom: "pack-preset",
+    };
+    ts.structureKits = [...(ts.structureKits ?? []), thresholdHouse];
+    // Stamp threshold house at (4,4): door solid at (5,5), doorstep passable at (5,6)
+    map.upperTiles[4 * map.width + 4] = 1; map.upperTiles[4 * map.width + 5] = 1; map.upperTiles[4 * map.width + 6] = 1;
+    map.upperTiles[5 * map.width + 4] = 1; map.upperTiles[5 * map.width + 5] = 3; map.upperTiles[5 * map.width + 6] = 1;
+    map.upperTiles[6 * map.width + 5] = 6;
+    const found = buildingEntrances(ctx.project, map);
+    expect(found.some((e) => e.x === 5 && e.y === 5 && e.front.x === 5 && e.front.y === 6)).toBe(true);
+    expect(isEntranceArt(ctx.project, map, 5, 5)).toBe(true);
+
+    // Interior with solid outer wall and 2-tile south exit gap at (4,7)-(5,7)
+    const inn = ctx.project.maps[interiorId]!;
+    for (let x = 0; x < inn.width; x++) {
+      inn.lowerTiles[0 * inn.width + x] = 1;
+      inn.lowerTiles[(inn.height - 1) * inn.width + x] = x === 4 || x === 5 ? 0 : 1;
+    }
+    for (let y = 0; y < inn.height; y++) {
+      inn.lowerTiles[y * inn.width + 0] = 1;
+      inn.lowerTiles[y * inn.width + (inn.width - 1)] = 1;
+    }
+
+    // 1-tile exterior door ↔ 2-tile interior exit: single-cell call snaps to exit & surfaces spanHint without silently overriding, then explicit width:2 upgrades both cells cleanly
+    const linked = runTool(ctx, "create_transfer_pair", {
+      a: { mapId, x: 5, y: 6, doorAt: { x: 5, y: 5 } },
+      b: { mapId: interiorId, x: 3, y: 7 },
+    }, { dryRun: false });
+    expect(linked.ok, linked.summary).toBe(true);
+    const linkedData = linked.data as { spanHints?: string[] };
+    expect(linkedData.spanHints?.some((h) => h.includes("width:2"))).toBe(true);
+
+    const upgraded = runTool(ctx, "create_transfer_pair", {
+      a: { mapId, x: 5, y: 5 },
+      b: { mapId: interiorId, x: 4, y: 7, width: 2 },
+    }, { dryRun: false });
+    expect(upgraded.ok, upgraded.summary).toBe(true);
+    const innAfterLink = ctx.project.maps[interiorId]!;
+    const mapAfterLink = ctx.project.maps[mapId]!;
+    const innExits = innAfterLink.events.filter((e) => e.y === 7 && (e.x === 4 || e.x === 5));
+    expect(innExits.length).toBe(2);
+
+    // summarizeMapEntrances surfaces buildingDoors, roomExits, and transfers
+    const outSummary = summarizeMapEntrances(ctx.project, mapAfterLink);
+    expect(outSummary.buildingDoors?.some((d) => d.door[0] === 5 && d.door[1] === 5 && d.front[0] === 5 && d.front[1] === 6 && !!d.linkedTo)).toBe(true);
+    expect(outSummary.transfers?.length).toBeGreaterThanOrEqual(1);
+    const innSummary = summarizeMapEntrances(ctx.project, innAfterLink);
+    expect(innSummary.roomExits?.some((r) => r.kind === "south-exit" && r.x === 4 && r.y === 7 && r.width === 2)).toBe(true);
+
+    // 4-way doorAt (west-facing door at (12,5), front at (11,5)) works without transfer-door-mismatch
+    ctx.project.maps[mapId]!.upperTiles[5 * mapAfterLink.width + 12] = 3;
+    const westLink = runTool(ctx, "create_transfer_pair", {
+      a: { mapId, x: 11, y: 5, doorAt: { x: 12, y: 5 } },
+      b: { mapId: interiorId, x: 8, y: 5 },
+    }, { dryRun: false });
+    expect(westLink.ok, westLink.summary).toBe(true);
+
+    // Direct upsert_event with playerTouch transfer on a solid door cell auto-promotes to bump (same + overlapForbidden) and stays on door cell
+    ctx.project.maps[mapId]!.upperTiles[9 * mapAfterLink.width + 10] = 3;
+    const manualDoor = runTool(ctx, "upsert_event", {
+      mapId,
+      event: {
+        id: "ev_manual_door",
+        x: 10,
+        y: 9,
+        pages: [{
+          id: "p0",
+          conditions: [],
+          trigger: { kind: "playerTouch" },
+          priority: "below",
+          commands: [{ kind: "transfer", mapId: interiorId, x: 4, y: 6, direction: "up" }],
+        }],
+      },
+    }, { dryRun: false });
+    expect(manualDoor.ok, manualDoor.summary).toBe(true);
+    const saved = ctx.project.maps[mapId]!.events.find((e) => e.id === "ev_manual_door")!;
+    expect({ x: saved.x, y: saved.y }).toEqual({ x: 10, y: 9 });
+    expect(saved.pages?.[0]?.priority).toBe("same");
+    expect(saved.pages?.[0]?.overlapForbidden).toBe(true);
+  });
+
+  it("create_transfer_pair supports LLM-judged multi-cell vertical/horizontal spans with 1:1 lane landings and lossless edgePassages", () => {
+    const { ctx, mapId } = makeOutdoorProjectWithKits();
+    const fieldId = "map_east_field";
+    const mA = ctx.project.maps[mapId]!;
+    // Block east edge of mA except y=5..7 (3-tile vertical non-road open-gap)
+    for (let y = 0; y < mA.height; y++) {
+      if (y < 5 || y > 7) mA.upperTiles[y * mA.width + (mA.width - 1)] = 1;
+    }
+    const mB = {
+      ...structuredClone(mA),
+      id: fieldId,
+      name: "동쪽 들판",
+      upperTiles: new Array(mA.width * mA.height).fill(-1),
+      events: [],
+    };
+    for (let y = 0; y < mB.height; y++) {
+      if (y < 5 || y > 7) mB.upperTiles[y * mB.width + 0] = 1;
+    }
+    ctx.project.maps[fieldId] = mB;
+
+    // summarizeMapEntrances surfaces non-road open-gap with exact vertical height:3
+    const sumA = summarizeMapEntrances(ctx.project, mA);
+    expect(sumA.edgePassages?.some((p) => p.side === "east" && p.kind === "open-gap" && p.x === mA.width - 1 && p.y === 5 && p.height === 3)).toBe(true);
+
+    // LLM calls create_transfer_pair with explicit height:3 on both ends → 1:1 lane landings
+    const res = runTool(ctx, "create_transfer_pair", {
+      a: { mapId, x: mA.width - 1, y: 5, height: 3 },
+      b: { mapId: fieldId, x: 0, y: 5, height: 3 },
+    }, { dryRun: false });
+    expect(res.ok, res.summary).toBe(true);
+    const data = res.data as { gatesA: { x: number; y: number }[]; landingsB: { x: number; y: number }[]; gatesB: { x: number; y: number }[]; landingsA: { x: number; y: number }[] };
+    expect(data.gatesA).toEqual([{ x: mA.width - 1, y: 5 }, { x: mA.width - 1, y: 6 }, { x: mA.width - 1, y: 7 }]);
+    expect(data.landingsB).toEqual([{ x: 1, y: 5 }, { x: 1, y: 6 }, { x: 1, y: 7 }]);
+    expect(data.gatesB).toEqual([{ x: 0, y: 5 }, { x: 0, y: 6 }, { x: 0, y: 7 }]);
+    expect(data.landingsA).toEqual([{ x: mA.width - 2, y: 5 }, { x: mA.width - 2, y: 6 }, { x: mA.width - 2, y: 7 }]);
+
+    // Verify each lane transfers 1:1 to its matching y coordinate
+    for (const y of [5, 6, 7]) {
+      const evA = ctx.project.maps[mapId]!.events.find((e) => e.x === mA.width - 1 && e.y === y);
+      const trA = evA?.pages?.[0]?.commands.find((c) => c.kind === "transfer") as { x: number; y: number; direction: string } | undefined;
+      expect(trA).toMatchObject({ x: 1, y, direction: "right" });
+    }
+
+    // lock_door locks ALL 3 vertical lanes consistently and steps back in the same front direction ("left") on every lane
+    ctx.project.switches = [...(ctx.project.switches ?? []), { id: "sw_gate_open", name: "관문 개방" }];
+    const locked = runTool(ctx, "lock_door", {
+      mapId,
+      x: mA.width - 2,
+      y: 6,
+      unlockWhen: { switchId: "sw_gate_open" },
+      lockedText: "관문이 잠겨 있다.",
+    }, { dryRun: false });
+    expect(locked.ok, locked.summary).toBe(true);
+    const lockData = locked.data as { eventIds: string[] };
+    expect(lockData.eventIds.length).toBe(3);
+    for (const y of [5, 6, 7]) {
+      const ev = ctx.project.maps[mapId]!.events.find((e) => e.x === mA.width - 1 && e.y === y)!;
+      const lockedPage = ev.pages?.find((p) => p.id.endsWith("_locked"));
+      const move = lockedPage?.commands.find((c) => c.kind === "moveEvent") as { route?: { moves?: Array<{ dir?: string }> } } | undefined;
+      expect(move?.route?.moves?.[0]?.dir).toBe("left");
+    }
   });
 });

@@ -81,10 +81,24 @@ export function instantEndings(project: Project, near = 3): string[] {
 }
 
 /** 단서 건너뛰기: 같은 이벤트에서 단서 스위치 조건 페이지가 주는 물건·스위치를, 그 조건이 없는 아래 페이지도 준다(괘종시계 G25). */
-export function skippableClues(project: Project): string[] {
+export function skippableClues(project: Project, before?: Project): string[] {
   const out: string[] = [];
+  const beforeEvents = before ? eventsOf(before) : undefined;
   for (const ev of eventsOf(project).values()) {
     if (ev.mapId === "common" || ev.pages.length < 2) continue;
+    const prevEv = beforeEvents?.get(`${ev.mapId}/${ev.id}`);
+    const prevSwitchConds = new Set<string>();
+    const prevGivenItems = new Set<string>();
+    if (prevEv) {
+      for (const pg of prevEv.pages) {
+        for (const c of flatConditions(pg.conditions)) {
+          if (c.kind === "switch" && c.value !== false && typeof c.switchId === "string") prevSwitchConds.add(c.switchId);
+        }
+        walkCommands(pg.commands, (cmd) => {
+          if (cmd.kind === "changeItem" && typeof cmd.itemId === "string" && cmd.op !== "-=" && !(Number(cmd.amount) < 0)) prevGivenItems.add(`item:${cmd.itemId}`);
+        });
+      }
+    }
     const gives = (pg: Obj): Set<string> => {
       const g = new Set<string>();
       walkCommands(pg.commands, (cmd) => {
@@ -97,11 +111,14 @@ export function skippableClues(project: Project): string[] {
       if (!clue.length) return;
       const reward = gives(pg);
       if (!reward.size) return;
+      // 기존 NPC 에 원래 있던 진행 상태 분기 스위치(예: sw_ember_q1_clear)에 대해 이번에 새로 1회성 아이템 선물을
+      // 기본 페이지와 기존 상태 페이지 양쪽에 공평하게 넣은 경우(꼬마 미루 실측 2026-12-05)는 단서 퍼즐 건너뛰기가 아니다.
+      const allPreExistingState = prevEv && clue.every((c) => prevSwitchConds.has(String(c.switchId)));
       for (let j = 0; j < i; j++) {
         const lower = ev.pages[j]!;
         const lowerConds = new Set(flatConditions(lower.conditions).map((c) => String(c.switchId ?? "")));
         if (clue.every((c) => lowerConds.has(String(c.switchId)))) continue;
-        const same = [...gives(lower)].filter((k) => reward.has(k));
+        const same = [...gives(lower)].filter((k) => reward.has(k) && !(allPreExistingState && !prevGivenItems.has(k)));
         if (!same.length) continue;
         out.push(`「${ev.name}」(${ev.id}) ${i + 1}쪽은 단서 스위치 ${clue.map((c) => String(c.switchId)).join(",")} 가 켜져야 ${same.map((k) => k.slice(5)).join(",")} 를 주는데, 그 조건이 없는 ${j + 1}쪽도 같은 것을 준다 — 단서 없이 풀린다`);
         break;

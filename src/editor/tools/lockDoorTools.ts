@@ -61,21 +61,19 @@ function sharesTransferTarget(a: GameEvent, b: GameEvent): boolean {
   return false;
 }
 
-/** 시작 칸에서 1칸 이내의 이동 이벤트 + 같은 목적지로 이어지는 맞닿은 이동 이벤트(같은 줄/열) — 두 칸 폭 문의 양쪽 반쪽만 함께 잠근다. */
-function findGateEvents(map: GameMap, x: number, y: number): GameEvent[] {
+/** 시작 칸에서 1칸 이내의 이동 이벤트 + 같은 목적지로 이어지는 4방 인접 다중 칸 이동 이벤트 전체(가로 대형 문·세로 다차선 도로·2×2/L자 포털 최대 16칸)를 함께 잠근다. */
+function findGateEvents(map: GameMap, x: number, y: number): { anchor: GameEvent; gates: GameEvent[] } | null {
   const transfers = map.events.filter(isTransferEvent);
   const seeds = transfers.filter((event) => Math.abs(event.x - x) + Math.abs(event.y - y) <= 1);
-  if (seeds.length === 0) return [];
+  if (seeds.length === 0) return null;
   const anchor = seeds.find((event) => event.x === x && event.y === y) ?? seeds[0]!;
   // 시작 칸에 바로 붙은 다른 방 문까지 한꺼번에 잠기지 않게 anchor 와 같은 목적지 맵인 씨앗만 묶는다.
   const group = new Set<GameEvent>(seeds.filter((event) => event === anchor || sharesTransferTarget(anchor, event)));
   let grew = true;
-  while (grew) {
+  while (grew && group.size < 16) {
     grew = false;
     for (const event of transfers) {
       if (group.has(event) || !sharesTransferTarget(anchor, event)) continue;
-      const sameLine = event.x === anchor.x || event.y === anchor.y;
-      if (!sameLine) continue;
       for (const member of group) {
         if (Math.abs(member.x - event.x) + Math.abs(member.y - event.y) === 1) {
           group.add(event);
@@ -83,13 +81,21 @@ function findGateEvents(map: GameMap, x: number, y: number): GameEvent[] {
           break;
         }
       }
+      if (group.size >= 16) break;
     }
   }
-  return [...group].sort((a, b) => a.y - b.y || a.x - b.x);
+  return { anchor, gates: [...group].sort((a, b) => a.y - b.y || a.x - b.x) };
 }
 
-/** 문에서 한 걸음 물러설 방향. 준 칸이 문 앞 칸이면 그쪽, 아니면 가장자리에서 먼 걷기 가능 이웃. */
-function stepBackDir(project: Parameters<typeof isPassable>[0], map: GameMap, gate: GameEvent, hint: { x: number; y: number }, gateCells: ReadonlySet<string>): Dir | undefined {
+/** 문에서 한 걸음 물러설 방향. 준 칸이 문 앞 칸이면 그쪽(다중 칸 대문 형제 칸들도 anchor→hint 방향을 동일하게 따름), 아니면 가장자리에서 먼 걷기 가능 이웃. */
+function stepBackDir(
+  project: Parameters<typeof isPassable>[0],
+  map: GameMap,
+  gate: GameEvent,
+  hint: { x: number; y: number },
+  gateCells: ReadonlySet<string>,
+  anchorDir?: Dir,
+): Dir | undefined {
   const open = DIRS.filter(({ dx, dy }) => {
     const nx = gate.x + dx;
     const ny = gate.y + dy;
@@ -98,6 +104,10 @@ function stepBackDir(project: Parameters<typeof isPassable>[0], map: GameMap, ga
   if (open.length === 0) return undefined;
   const hinted = open.find(({ dx, dy }) => gate.x + dx === hint.x && gate.y + dy === hint.y);
   if (hinted) return hinted.dir;
+  if (anchorDir) {
+    const sameSide = open.find((d) => d.dir === anchorDir);
+    if (sameSide) return sameSide.dir;
+  }
   const edgeDistance = (px: number, py: number): number => Math.min(px, py, map.width - 1 - px, map.height - 1 - py);
   let best = open[0]!;
   for (const candidate of open) {
@@ -188,14 +198,16 @@ const lockDoor: ToolDefinition = {
     } else if (hasOne || hasAny) {
       throw new ToolError("unlock:true 와 unlockWhen/unlockWhenAny 는 함께 쓰지 않습니다.", { code: "invalid-args" });
     }
-    const gates = findGateEvents(map, x, y);
-    if (gates.length === 0) {
+    const found = findGateEvents(map, x, y);
+    if (!found || found.gates.length === 0) {
       throw new ToolError(`${map.name}(${map.id}) 의 (${x},${y}) 근처에 이동(transfer) 이벤트가 없습니다 — find_events 로 문 자리를 확인하거나 create_transfer_pair 로 문을 먼저 만드세요.`, { code: "no-door", mapId: map.id, x, y });
     }
+    const { anchor, gates } = found;
     const parsed = unlock ? undefined : parseAlternatives(draft, hasAny ? args.unlockWhenAny : [args.unlockWhen]);
     const stepBack = args.stepBack !== false;
     const speaker = typeof args.speaker === "string" && args.speaker.trim() ? args.speaker.trim() : undefined;
     const gateCells = new Set(gates.map((gate) => `${gate.x},${gate.y}`));
+    const anchorDir = DIRS.find(({ dx, dy }) => anchor.x + dx === x && anchor.y + dy === y)?.dir;
     const warnings: string[] = [...(parsed?.notes ?? [])];
     const pagesOut: Array<{ eventId: string; pageIds: string[] }> = [];
 
@@ -226,7 +238,7 @@ const lockDoor: ToolDefinition = {
       const isBumpDoor = !isPassable(draft, map, gate.x, gate.y);
       const shouldStepBack = args.stepBack === true || (stepBack && !isBumpDoor);
       if (shouldStepBack) {
-        const dir = stepBackDir(draft, map, gate, { x, y }, gateCells);
+        const dir = stepBackDir(draft, map, gate, { x, y }, gateCells, anchorDir);
         if (dir) commands.push({ kind: "moveEvent", eventId: "@player", route: { moves: [{ kind: "move", dir }], repeat: false, wait: true } });
         else warnings.push(`문 (${gate.x},${gate.y}) 주변에 걸어서 물러설 칸이 없어 stepBack 을 넣지 않았습니다.`);
       }

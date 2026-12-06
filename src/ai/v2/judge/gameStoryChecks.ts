@@ -18,7 +18,7 @@ export function storyChecks({ before, after, task, changed, asked }: GameCheck):
   // 단서를 건너뛰는 퍼즐·한 번 숨으면 사라지는 추격자(G25) — 바뀐 이벤트만.
   {
     const changedIds = new Set(changed.map((ev) => ev.id));
-    const clues = skippableClues(after).filter((line) => [...changedIds].some((id) => line.includes(`(${id})`)));
+    const clues = skippableClues(after, before).filter((line) => [...changedIds].some((id) => line.includes(`(${id})`)));
     if (clues.length) problems.push(tagged("game", "퍼즐", `${clues.slice(0, 3).join(" / ")}. 단서 전 페이지에서는 보상 항목을 빼고 「뭔가 단서가 필요하다」 대사만 두며, 보상은 단서 스위치 조건 페이지에만 남긴다.`, { variant: "skippable-clue" }));
     if (asked.has("clue_lock")) {
       // 숫자·글자를 입력하는 자물쇠는 답을 알아야 풀리니 단서 스위치로 막지 않아도 된다 — 고르기 창으로 찍어 맞힐 수 있는 퍼즐만 본다.
