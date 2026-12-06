@@ -1944,7 +1944,7 @@ function checkEndingDuplicateEpilogue(project: Project, issues: LintIssue[]): vo
   }
 }
 
-const DEV_NOTE_NAME_RE = /(?:\s[—–]\s|\s--\s|\b(?:TODO|FIXME|DEBUG)\b|\[dev\]|^(?:ev|evt|npc|prop|obj)_[a-z0-9_]{12,}$)/iu;
+const DEV_NOTE_NAME_RE = /(?:\s[—–]\s|\s--\s|\b(?:TODO|FIXME|DEBUG)\b|\[dev\]|^(?:ev|evt|npc|prop|obj)_[a-z0-9_]+\s+\S)/iu;
 
 /**
  * 플레이어가 조사(action)하는 이벤트의 event.name 은 하단 상호작용 알약(«Z 조사 · <이름>»)에 그대로 노출된다.

@@ -329,14 +329,24 @@ describe("frierenAssistantLessons — 조수·런타임·린트 실전 교훈 �
     const ids = (listed.data as { skills: Array<{ id: string }> }).skills.map((s) => s.id);
     expect(ids).toContain("rpg-prestige-and-playtest");
 
-    const prestige = runTool(ctx, "read_assistant_skill", { id: "rpg-prestige-and-playtest" });
-    expect(prestige.ok).toBe(true);
-    const prestigeText = (prestige.data as { content: string }).content;
+    const readFullSkill = (id: string): string => {
+      let full = "";
+      let offset: number | undefined = 0;
+      while (offset !== undefined) {
+        const res = runTool(ctx, "read_assistant_skill", offset ? { id, offset } : { id });
+        expect(res.ok).toBe(true);
+        const data = res.data as { content: string; nextOffset: number | null };
+        full += data.content;
+        offset = data.nextOffset ?? undefined;
+      }
+      return full;
+    };
+
+    const prestigeText = readFullSkill("rpg-prestige-and-playtest");
     expect(prestigeText).toContain("gilded");
     expect(prestigeText).toContain("scene-ending-duplicate-epilogue");
 
-    const staged = runTool(ctx, "read_assistant_skill", { id: "staged-cutscene-choreography" });
-    expect(staged.ok).toBe(true);
-    expect((staged.data as { content: string }).content).toContain("48512");
+    const stagedText = readFullSkill("staged-cutscene-choreography");
+    expect(stagedText).toContain("48512");
   });
 });
