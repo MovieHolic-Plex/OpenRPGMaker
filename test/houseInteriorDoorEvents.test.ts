@@ -598,27 +598,29 @@ describe("house interior & proper door transfer events", () => {
 
     // 4) lock_door groups by shared opening identity and does not spill around a corner into a separate gate
     const cornerA = runTool(ctx, "create_transfer_pair", {
-      a: { mapId, x: 10, y: 2, width: 2 },
+      a: { mapId, x: 10, y: 5, width: 2 },
       b: { mapId: interiorId, x: 2, y: 2, width: 2 },
     }, { dryRun: false });
     expect(cornerA.ok, cornerA.summary).toBe(true);
     const separateB = runTool(ctx, "create_transfer_pair", {
-      a: { mapId, x: 11, y: 1 },
+      a: { mapId, x: 11, y: 4 },
       b: { mapId: interiorId, x: 8, y: 6 },
     }, { dryRun: false });
     expect(separateB.ok, separateB.summary).toBe(true);
+    expect((separateB.data as { gateA: { x: number; y: number } }).gateA).toEqual({ x: 11, y: 4 });
     ctx.project.switches = [...(ctx.project.switches ?? []), { id: "sw_corner_key", name: "열쇠" }];
     const lockCorner = runTool(ctx, "lock_door", {
       mapId,
       x: 10,
-      y: 2,
+      y: 5,
       unlockWhen: { switchId: "sw_corner_key" },
       lockedText: "잠겨 있다.",
     }, { dryRun: false });
     expect(lockCorner.ok, lockCorner.summary).toBe(true);
     expect((lockCorner.data as { eventIds: string[] }).eventIds.length).toBe(2);
-    // Separate gate at (11,1) stays unlocked
-    const sepEv = curMap().events.find((e) => e.x === 11 && e.y === 1)!;
+    // Separate gate at (11,4) around the corner stays unlocked
+    const sepEv = curMap().events.find((e) => e.x === 11 && e.y === 4)!;
+    expect(sepEv).toBeDefined();
     expect(sepEv.pages?.some((p) => p.id.endsWith("_locked"))).toBe(false);
 
     // 5) Same-map multi-cell pair never lands on the other side's gate
