@@ -2618,9 +2618,16 @@ export async function runPiAgent(request: PiAgentRequest, options: RunPiAgentOpt
       // 순서 계약: 무엇을 했나(tool_end) 다음에 무엇이 바뀌었나(map_delta). 브라우저 다리가
       // 실행 중 도구 이름을 먼저 세우고 그 아래 칸을 그린다.
       const changed = emitMapDelta() > 0;
-      const args = toolArgs.get(callId);
+      const startArgs = toolArgs.get(callId);
       toolArgs.delete(callId);
-      const repeat = repeats.observe(name, args, changed);
+      const endArgs = event.args && typeof event.args === "object" && Object.keys(event.args as Record<string, unknown>).length > 0
+        ? event.args
+        : undefined;
+      const args = endArgs ?? startArgs;
+      // Codex 네이티브 웹 검색은 item.started 에서 query 가 비고 item.completed 에서 채워진다.
+      // 완료 시점의 query 를 우선 쓰고, 끝내 인자가 비어 있는 웹 검색은 서로 다른 검색을 동일 호출로 오판하지 않게 반복 검사에서 제외한다.
+      const emptyWebSearch = name === WEB_SEARCH_TOOL && (!args || (typeof args === "object" && Object.keys(args as Record<string, unknown>).length === 0));
+      const repeat = emptyWebSearch ? undefined : repeats.observe(name, args, changed);
       if (repeat?.action === "steer") {
         emit({ type: "execution_status", name: "repeat_guard", ok: false, summary: repeat.message });
         agent.steer({ role: "user", content: [{ type: "text", text: repeat.message }], timestamp: Date.now() });

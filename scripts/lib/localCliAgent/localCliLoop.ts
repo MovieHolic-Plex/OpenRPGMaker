@@ -266,6 +266,7 @@ export async function createLocalCliLoop(setup: LocalCliLoopSetup): Promise<Loca
         toolCallId: event.id,
         toolName: event.name,
         isError: !event.ok,
+        ...(event.args ? { args: event.args } : {}),
         result: { content: [{ type: "text", text: summary }] },
       });
       return;

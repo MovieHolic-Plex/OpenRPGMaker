@@ -109,7 +109,7 @@ export type LocalCliEvent =
   | { readonly kind: "acknowledged"; readonly toolName: string; readonly ok: boolean }
   /** CLI 내장 도구(현재는 선별 허용된 웹 검색 `web_search` 만)의 시작·완료 알림 — UI 상태·통계와 맞추기 위함. */
   | { readonly kind: "native_tool_start"; readonly id: string; readonly name: string; readonly args?: Record<string, unknown> }
-  | { readonly kind: "native_tool_end"; readonly id: string; readonly name: string; readonly ok: boolean; readonly summary?: string }
+  | { readonly kind: "native_tool_end"; readonly id: string; readonly name: string; readonly ok: boolean; readonly summary?: string; readonly args?: Record<string, unknown> }
   | { readonly kind: "result"; readonly ok: boolean; readonly error?: string; readonly usage?: LocalCliUsage; readonly costUsd?: number; readonly sessionId?: string }
   | { readonly kind: "stderr"; readonly text: string };
 

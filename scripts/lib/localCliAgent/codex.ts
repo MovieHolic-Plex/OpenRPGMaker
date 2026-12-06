@@ -152,7 +152,7 @@ function openCodexSession(options: LocalCliSessionOptions, toolsEnabled = true):
           const summary = ok
             ? (query ? `웹 검색: ${query}${count ? ` (${count}건)` : ""}` : count ? `웹 검색 결과 ${count}건` : "웹 검색 완료")
             : (item.error?.message || "웹 검색 실패");
-          options.onEvent({ kind: "native_tool_end", id, name: "web_search", ok, summary });
+          options.onEvent({ kind: "native_tool_end", id, name: "web_search", ok, summary, ...(query ? { args: { query } } : {}) });
           afterDelivery = true;
         } else if (line.type === "item.completed" && item?.type === "agent_message" && typeof item.text === "string") assistant([{ type: "text", text: item.text }]);
         else if (line.type === "item.completed" && item?.type === "reasoning" && typeof item.text === "string") assistant([{ type: "thinking", text: item.text }]);
