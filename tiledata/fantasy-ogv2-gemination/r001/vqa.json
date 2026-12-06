@@ -1,0 +1,1753 @@
+{
+  "fa-alchemy-table": {
+    "file": "b2c3c13611397d27979de360092d37be2c65e96c74ba783e59c674f0a22a5cfb",
+    "sha": "",
+    "kind": "low_furniture",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The tabletop is visible around the bottles and open book from rows 7–15. A lighter front edge at row 16 and a dark shadow at row 17 mark where the top ends. This exceeds the 3-row minimum.",
+          "The drawer fronts and legs below the edge show the table’s south face across rows 18–29."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The exposed wood along the left edge shows the tabletop from rows 7–15. Row 16 forms a darker front edge, with a shadow on row 17. The top exceeds the 3-row minimum.",
+          "The apron and legs below the edge show the south face across rows 18–29. The bottles and open book are tabletop decor."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Exposed wood around the flasks and open book shows the tabletop across rows 7–16. A dark front-edge line spans row 17, so the top clearly exceeds the 3-row minimum.",
+          "The apron and front legs are visible below the edge across rows 18–29, establishing the south face."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:48:27.246Z"
+  },
+  "fa-potion-shelf": {
+    "file": "d4d51fb715c61f0e4db7dbdb654a6c0f318ec7205915392da38d81efa19e3b0d",
+    "sha": "",
+    "kind": "tall_furniture",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The wood-grained shelf top spans rows 2–13, exceeding the 4-row minimum. Its dark front edge at row 14 and shadow at row 15 separate it from the south-facing shelves, where three tiers of potion bottles are visible across rows 16–40."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The wood-grained top spans rows 2–13 and ends at a dark front edge on row 14, exceeding the 4-row minimum. Below the overhang, three tiers of potion bottles and shelf rails form a clear south-facing front across rows 16–41."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The wooden top spans source rows 2–14 and ends at a dark front edge on row 15. Its 13-row depth clears the 4-row minimum for tall furniture.",
+          "Rows 16–45 show the south face, with three tiers of potion bottles framed by upright posts and horizontal shelves."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:48:28.302Z"
+  },
+  "fa-alembic": {
+    "file": "f4260d51dfee8fd81daaa9e61e2c538a37f6fec72b0b38c39e4b6e25e32ae6b7",
+    "sha": "",
+    "kind": "other",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The copper boiler’s shoulder widens from the neck across rows 8–12 and ends at a dark front edge on row 13. That gives the main body a five-row top surface, with its rounded front face visible on rows 14–22."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The copper vessel’s shoulder extends forward from the neck across rows 9–13 and ends at a dark horizontal front edge on row 14. The curved front wall continues through rows 15–22, so both the top and front are visible."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The copper boiler shows its upper shoulder around the neck on rows 8–12. A dark front-edge line crosses the shoulder on row 13, and the curved front wall continues below it on rows 14–21. Both the top and the front meet the 3-row minimum."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T20:17:35.478Z"
+  },
+  "fa-herb-rack": {
+    "file": "3b248edcb9a70bf7a7aa85ab2fcbbba7ad923bc633bb1f31ccd3e127b2ac00f9",
+    "sha": "",
+    "kind": "frame",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The upper beam shows a patterned top plane on rows 4–8, five rows deep. A dark front edge on row 9 separates it from the beam face on row 10. The upright supports remain visible through row 29, giving the rack a clear front face."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The rack’s slatted top spans rows 3–7 and ends at the dark front edge on row 8. Its five-row depth exceeds the three-row minimum.",
+          "The lower crosspiece has a visible upper surface on rows 23–24 and a darker front edge on row 25. The uprights extend to row 29 and show the rack’s front face."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The upper beam shows a wood top across rows 3–6, ending at the continuous front edge on row 7. The dark strip on row 8 sits beneath that edge. The top clears the 3-row minimum.",
+          "The lower crossbar shows exposed wood between the herb bundles on rows 23–24, with a continuous darker edge on row 25. The upright posts remain visible down to row 28, giving the rack a clear front face."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:48:36.172Z"
+  },
+  "fa-mortar-stump": {
+    "file": "0f69cbcf1290d371d1bdd147b39e89414d62e4df88daacf79587b8609c11d330",
+    "sha": "",
+    "kind": "other",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 3–6 show green contents inside the mortar, with the rim visible on both sides. The contents span four rows, clearing the three-row minimum for the top surface.",
+          "Rows 10–14 show the shaded front face of the stump beneath the mortar."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 4–6 show green contents inside the mortar’s gray rim, with the near rim crossing in front on rows 7–8. The opening meets the 3-row minimum, and rows 10–14 show the stump’s vertical front face beneath it."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Green contents are visible inside the mortar across rows 4–6, establishing the required three rows of top depth. The stump’s bark-covered front face extends through rows 10–14."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:48:37.752Z"
+  },
+  "fa-potion-crate": {
+    "file": "f14bbbd78c63d8652fc04681917ef6eead7434f451fb3c9aea41a6c12609467d",
+    "sha": "",
+    "kind": "box",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 4–7 show potion bottles inside the opening between the crate walls. Those four rows meet the box minimum. The continuous wooden front rim at row 8 and the slatted front face at rows 9–14 make the 3/4 view clear."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 4–7 show potions inside the open crate between its side walls. The wooden front rim crosses in front of the bottles on row 8, giving the opening at least four rows of visible depth. Row 9 shadows the rim, and rows 10–14 show the slatted front face."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 4–7 show potion bottles inside the crate between its wooden side walls. The front rim crosses in front of the bottles at row 8, so the visible opening meets the 4-row minimum. Rows 9–14 show the slatted front face below the rim."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:48:39.781Z"
+  },
+  "fa-runestone": {
+    "file": "c002934351918d3cd150f3683646f663fcf01af475f8045681f53a10a8b1f8b5",
+    "sha": "",
+    "kind": "other",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 3–9 show the stone’s top plane, seven rows deep. A dark front edge at row 10 separates it from the upright rune-bearing face visible across rows 11–23."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 2–8 show seven rows of exposed stone on top. A dark front edge at row 9 separates that surface from the upright rune-bearing face visible in rows 10–22. Both surfaces meet the depth requirements."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The stone’s top plane spans rows 3–9 and ends at a dark front edge on row 10. Its seven-row depth exceeds the three-row minimum. The rune-bearing south face is visible on rows 11–23 above the mossy base."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T20:17:33.812Z"
+  },
+  "fa-portal-frame": {
+    "file": "a2065337065ca9bbdb6f3c511d8de5f37461352f7b5982420c882edbcd7e4a3b",
+    "sha": "",
+    "kind": "frame",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The arch crown shows a stone top plane across rows 2–7. A pale front edge at row 8 separates it from the arch face at rows 9–13, clearing the 3-row minimum.",
+          "The base shows an exposed top around the post feet at rows 34–39 and a block front face at rows 40–45."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The stone lintel shows a top plane across rows 2–7. A light front edge at row 8 separates it from the block faces in rows 9–13. The top clears the 3-row minimum.",
+          "The base shows an exposed ledge around the portal threshold in rows 35–38. Its dark front edge at row 39 sits above the south-facing plinth blocks in rows 40–44."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The lintel shows six rows of stone top at rows 2–7. A light front edge at row 8 separates that top from the south face at rows 9–12.",
+          "The base top is visible beside the uprights at rows 35–39 and across their front at rows 40–41. Its darker south face spans rows 42–45."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:48:59.543Z"
+  },
+  "fa-orb-brazier": {
+    "file": "0fdf54120a6e6f1ecb6434ac5ad3aa1bd0be87f653f64c43ed089d59627ca88f",
+    "sha": "",
+    "kind": "other",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 11–14 show the lower orb seated between the raised sides of the brazier, behind the front rim at rows 15–17. The visible contents establish an open top. The apron and legs at rows 18–30 show the south face."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 11–15 show the teal orb between the raised metal sides of the brazier. The near rim crosses in front at rows 16–17, so the contents are visible inside the holder. The pedestal and legs below form a clear south face through row 31."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The brazier’s sides flank the lower orb at rows 11–13. Part of the bowl interior is visible at rows 14–15, behind the gold-accented front rim at row 16. The opening reads as at least 3 rows deep.",
+          "The bowl front narrows below the rim at rows 17–21, and the supports extend through row 31, giving the brazier a clear front face."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:49:11.017Z"
+  },
+  "fa-wizard-telescope": {
+    "file": "76f5ee922b33e094a518d7105e9911a573f719d511467b559282014dfdc44e7e",
+    "sha": "",
+    "kind": "other",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Across rows 7–14, the gold upper surface of the telescope tube is visible. At the same columns, its darker south face shows below it. The mount also widens from row 17 through row 19, and the tripod legs remain visible through row 31."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Near the lens, the brass tube shows an upper surface across rows 3–5 that turns into a darker south-facing flank from row 6. The tripod legs are visible across rows 22–30, providing clear front supports."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Near the blue lens, the gold barrel shows a foreshortened upper surface across rows 2–5, with its darker side visible below in rows 6–9. The upper surface meets the 3-row minimum.",
+          "The tripod legs extend from the mount through rows 21–30, giving the telescope visible supports below the barrel."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:49:17.459Z"
+  },
+  "fa-enchanted-mirror": {
+    "file": "6fa1d14182675e7466ebb966fcd713b37e55bfa32183a6d441d4c4994998a471",
+    "sha": "",
+    "kind": "other",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The gold cap shows a top plane across rows 2–7, ending at a dark horizontal front edge on row 8. The framed reflective glass shows the upright front face across rows 11–24."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The gold cap shows a top plane on rows 2–6, ending in a light front edge on row 7 with a dark eave shadow on row 8. Its five-row depth meets the three-row minimum. The framed reflective glass on rows 11–24 provides a clear south-facing front."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 2–7 show a six-row gold top plane. Its darker front edge at row 8 separates it from the upright frame and reflective glass below. The top exceeds the three-row minimum, and the mirror has a clear south face."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T20:17:35.390Z"
+  },
+  "fa-crystal-cluster": {
+    "file": "c9ba9aa5255a710853979c8311bb131c9e2a79647c71de04fb942ac42bc39029",
+    "sha": "",
+    "kind": "organic",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 1–24 show overlapping blue and pink crystals with distinct faceted tips. The gray-purple rock at rows 20–31 joins them into a recognizable cluster.",
+          "Rows 3–15 show light and dark facets on the central blue crystal. Rows 7–16 show pink and burgundy facets on the left crystal. The outlines vary between navy and plum."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 1–23 show distinct blue and pink faceted crystals rising from a rocky base visible in rows 24–31. The cluster reads as the named organic object.",
+          "Rows 9–15 show light and dark facets on both crystal colors. The blue crystals have dark navy outlines and the pink crystals have dark plum outlines, so neither gross-style condition holds."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 2–23 show distinct blue and pink shards with angular facets. Their overlap above the rocky base in rows 24–31 makes the crystal cluster recognizable.",
+          "Rows 7–20 show light and dark facets on both crystal colors, with deep blue and plum outlines. The cluster has neither a flat fill nor a uniform pure-black outline."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:49:21.009Z"
+  },
+  "fa-scroll-rack": {
+    "file": "cbec281298957082ff7846f5e2dcfcd698a1578c7c5f44e0485fb79102a190bc",
+    "sha": "",
+    "kind": "tall_furniture",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The rack top spans rows 3–7 beneath and around the two scrolls, giving it 5 rows of depth. Row 8 forms a continuous lighter front edge, with a dark eave shadow on row 9.",
+          "The upright posts and scroll compartments show the south face on rows 10–25, down to the lower rail on row 26."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The rack top spans rows 3–7 beneath the loose scrolls, meeting the four-row minimum. A continuous front edge at row 8 and a dark shadow at row 9 separate the top from the front posts and scroll compartments beginning at row 10."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The scrolls rest on a rack top visible across rows 3–7, giving it 5 rows of depth. A light front edge spans row 8, with a dark shadow on row 9. The posts and scroll compartments form the south face on rows 10–26."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:49:28.771Z"
+  },
+  "fa-skull-pile": {
+    "file": "bacb24fd071f24a732845dffd794334fe969eec84ea716f34d70c44b86126bdd",
+    "sha": "",
+    "kind": "debris",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rounded crania in rows 1–4, paired dark eye sockets in rows 5–6 and 11–12, and teeth in rows 13–14 make the overlapping skulls recognizable as a pile.",
+          "Rows 2–4 and 8–10 show cream highlights and tan shading. The contours are dark plum and vary in tone."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Two skulls have pale rounded crowns on rows 1–4 and dark eye sockets on rows 5–6. More skulls overlap below on rows 8–14, so the object reads as a skull pile.",
+          "Rows 2–7 show cream highlights, tan midtones and brown shadows. The contours vary from muted purple to dark brown. Neither gross-style criterion applies."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 1–8 show two rounded skulls with dark eye sockets. Rows 8–14 show more skulls overlapping them, so the debris reads as a skull pile.",
+          "Rows 2–7 show cream highlights, tan midtones and brown shadows across the crowns. The visible contours vary from muted brown to dark purple."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:49:31.031Z"
+  },
+  "fa-torch-stand": {
+    "file": "dc8babef525ce3adef7f133773b9152fdac0d2ab7b27e60ba4ad575bf2d4bfcf",
+    "sha": "",
+    "kind": "other",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The metal cup widens from row 10 to rows 11–12, then narrows at row 13. Its side rims flank the dark opening beneath the flame and join across the front at row 13, giving the mouth four visible rows of depth.",
+          "The shaft below the cup shows a vertical front face through rows 17–24."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The metal bowl beneath the flame widens from 10 pixels on row 10 to 12 on rows 11–12, then narrows to 10 on row 13. That four-row oval meets the three-row minimum. The stem on rows 16–24 provides a visible front support."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Around the flame, the bowl spans 8 pixels at row 10, 10 at row 11, 12 at rows 12–13, and 10 again at row 14. That widening and narrowing gives the bowl mouth a foreshortened oval deep enough for this kind. The bowl front tapers through rows 15–16 into the stem below."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:49:44.873Z"
+  },
+  "fa-iron-cage": {
+    "file": "60f4b6b79a39481b9819417cf7651548f3c65068ff3cfad80d881d4835f1ac60",
+    "sha": "",
+    "kind": "frame",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The cage’s upper frame has a rear rail at row 8 and bars spanning rows 9–12 to the front rail at rows 13–16. That open top exceeds the 3-row minimum. The vertical cage bars begin at row 17 and establish the south face.",
+          "The base also shows depth. Rows 38–40 form a ledge ending in a light front edge, with a darker base face below at rows 41–45."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The cage top has a rear rail at rows 8–9, open gaps between the iron members at rows 10–12, and a front rail at rows 13–15 with a dark edge at row 16. The top exceeds the 3-row minimum, and the upright bars below it show the front face.",
+          "The base shows a floor through the bars at rows 32–38, a bright front edge at row 39, and a shaded front face at rows 40–44."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The upper frame shows depth from the rear rail at row 8 through row 12. A light front edge at row 13 and a shadow at rows 15–16 separate it from the vertical bars below. This clears the 3-row minimum.",
+          "The barred front spans rows 17–38. At the base, rows 38–40 show the upper surface meeting a light front edge, with the dark base face below at rows 41–46."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T20:17:46.504Z"
+  },
+  "fa-dungeon-lever": {
+    "file": "385034202342d3deb6fe62ef43c445a1467dedd519c0f3306fbe5666b553acab",
+    "sha": "",
+    "kind": "other",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The base widens from its rear edge on row 5 and shows stone on both sides of the lever socket through rows 6–10. Its near bevel spans rows 11–12, with a distinct dark front face on rows 13–15. Both the top and front meet the 3-row minimum."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 6–10 show the mounting plate around the lever pivot. The plate widens from row 6 to row 7 and narrows again at its front edge in rows 11–12. Rows 13–15 show three rows of dark front face below it."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 6–10 show the mounting base’s top on both sides of the lever socket. The near edge runs across row 11, with a darker row 12 beneath it. The front face continues through row 15, so both the top and front meet the 3-row minimum."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:49:46.297Z"
+  },
+  "fa-portcullis": {
+    "file": "ff4b92bbc72422a40bda290c1ccb7badbd93e406681f014167c5062ca8aa6a17",
+    "sha": "",
+    "kind": "frame",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The stepped stone lintel shows three rows of top surface at rows 2–4, ending at the dark front edge on row 5. The masonry piers and iron grille show the south face through row 43."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The masonry lintel shows three rows of top surface at rows 2–4. A dark front-edge line at row 5 separates that surface from the front face beginning at row 6.",
+          "The barred opening and flanking piers read as a portcullis. The base projects around their feet at rows 42–44 and has a dark front edge at row 45."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The stone cap shows three rows of top surface at rows 2–4, ending at the dark front edge on row 5. The inset grille and masonry below establish the south face.",
+          "At the base, the bar ends sit on the sill at rows 41–43, with its dark front face visible at rows 44–46."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:50:36.506Z"
+  },
+  "fa-sarcophagus": {
+    "file": "2512cf5e54a79f5f3b38e85c970189f946df22aedc7657cf5938e342ac67305c",
+    "sha": "",
+    "kind": "box",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The lid shows the effigy from above across rows 5–24. Its south rim catches the light on row 28, with darker edging on rows 29–30. The paneled front face and base occupy rows 31–46, so both the lid depth and front-face height meet the contract."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The framed effigy lies on a broad lid spanning rows 3–28, well over the 4-row minimum. Row 29 marks the lid’s front edge, row 30 casts a dark shadow beneath it, and rows 31–46 show the paneled south face and base."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The carved figure lies within a lid that extends from the back rim at row 2 to the front lip at rows 25–29, well over the 4-row minimum. Below the dark edge at row 30, rows 31–46 show the paneled south face and base."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:49:58.300Z"
+  },
+  "fa-gold-hoard": {
+    "file": "dd1edd1f1adbdd9b9baf625f2f65e388bc0e67059adfedf18f425485cb25a1a3",
+    "sha": "",
+    "kind": "other",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 13–17 show gold spread across the top of the heap beneath the crown, meeting the 3-row minimum. Rows 18–27 show the pile’s south face, with exposed gems and gold tapering into the dark base at rows 28–30."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 13–18 show coins and gems spread across the top of the hoard, giving the visible heap at least 6 rows of depth. Rows 22–28 show the shaded front of the pile beneath it."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 14–21 show the exposed top of the hoard, with gold and gems spread from the rear ornaments toward the front. The heap exceeds the 3-row minimum.",
+          "Rows 22–29 show the darker south face descending to the base, giving the hoard visible height."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:50:09.385Z"
+  },
+  "fa-tavern-table": {
+    "file": "79843144a9406795fe85338c5038d0efba067656090944d0d546b6243ba336d5",
+    "sha": "",
+    "kind": "low_furniture",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The tabletop widens from the back rim at row 5 to its widest span at rows 9–14, then narrows toward the front rim at row 16. The visible wood around the tavernware shows more than the required 3 rows of depth.",
+          "A shaded apron sits below the front rim at rows 17–19. The two front legs remain visible through row 29, establishing the south face."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The tabletop widens from its back rim at row 5 through rows 9–14, then narrows toward its shaded front rim at rows 15–17. Its visible depth exceeds the 3-row minimum.",
+          "The front legs are visible on both sides through rows 18–29, giving the table a clear south face. The items on the tabletop are decor."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The tabletop is visible around the mugs and candle from rows 6–14, well over the 3-row minimum. Its front edge is visible at row 14 on the left, with the darker apron below at rows 16–17.",
+          "The two front legs extend through rows 18–29, clearly establishing the south face."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:50:10.911Z"
+  },
+  "fa-ale-keg": {
+    "file": "5f904902af9e30a7112d8883984d3af46c7a984bedab5e91f8384ca3b31c513f",
+    "sha": "",
+    "kind": "round_body",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The keg rests on its side. At the center, the rear hoop starts at row 2 and the hoop around the tapped end crosses rows 6–7, showing at least four rows of curved upper surface. Rows 8–20 show the south-facing barrel head and tap."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The keg rests on its side. At the center, its upper staves and hoop span rows 4–10 between the rear outline at row 2 and the curved upper edge of the front barrel head at row 11. That gives the top more than the required 4 rows of depth.",
+          "The barrel head faces south, with the tap mounted on it. The head remains visible on both sides of the tap through row 20, well over the 3-row front-face minimum."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The keg rests on its side. Rows 2–9 show the curved upper staves and hoops extending from the rear arc toward the front rim, giving the top more than four rows of visible depth. Rows 11–20 show the south-facing wooden end with the tap mounted at its center."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:50:46.558Z"
+  },
+  "fa-bar-counter": {
+    "file": "d8c9f13373b9fe903387547ba94001897c8f70aba6e90d204dc362a1456fe9ae",
+    "sha": "",
+    "kind": "low_furniture",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 8–14 show the countertop around and in front of the barware, exceeding the 3-row minimum. Row 15 forms a continuous brown front edge, row 16 casts a dark eave shadow, and the paneled south face extends through rows 17–29."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The wooden countertop shows a top plane across rows 8–14, ending at the light front edge on row 15 with a dark shadow on row 16. Its seven visible rows exceed the three-row minimum.",
+          "The paneled cabinet front and base occupy rows 17–30, giving the counter a clear south face. The taps and drinkware are decor."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The counter’s wooden top is visible around the barware across rows 8–15, exceeding the 3-row minimum. A dark front edge at rows 16–17 separates the top from the paneled south face, which extends through row 30."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:50:22.024Z"
+  },
+  "fa-tavern-stools": {
+    "file": "463b783512efbe4401978474cf23019d62f697b1e057c93028747740982c4daa",
+    "sha": "",
+    "kind": "seat",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Both stool seats widen from the back rim at row 1 to their maximum width at rows 3–5, then narrow at row 6. This ellipse clears the 4-row seat minimum.",
+          "A dark apron runs beneath each seat at row 7, and the legs extend through row 15, showing the required front supports."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Both stool seats widen from the back rim on row 2 to their full width on rows 4–6, then narrow on rows 7–8. Each seat shows a 7-row ellipse, exceeding the 4-row minimum. The legs are visible on rows 9–15 and provide the front face."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Both stool seats widen from the back rim on row 1 to their full width on rows 3–5, then narrow on row 6. Each seat shows an elliptical top at least 6 rows deep, exceeding the 4-row minimum.",
+          "Below each seat, distinct legs extend through rows 8–15, providing the required front view."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:50:35.074Z"
+  },
+  "fa-hearth": {
+    "file": "b990b52fc77ba9b7315dba192dccbb86f806b083352ddbc04833fb7fea680d91",
+    "sha": "",
+    "kind": "tall_furniture",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The mantel shows six rows of top surface at rows 12–17. A lighter front edge at row 18 and a dark eave at rows 19–20 separate the top from the firebox face below, satisfying the four-row minimum.",
+          "The raised chimney cap also shows depth. Its back rim at row 2 and front rim at row 6 enclose a dark opening at rows 3–5."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The mantel top spans rows 12–17, six rows deep even before its darker front edge at row 18. This clears the four-row minimum. The firebox and stone jambs show the south face across rows 21–38.",
+          "The raised chimney also shows depth. Its dark opening occupies rows 3–5, with a front rim at row 6 and masonry facing below it."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The mantel shows a top plane on rows 12–17, visible on both sides of the chimney. A front-edge line on row 18 and darker eave on rows 19–20 separate it from the hearth face. The six-row top clears the four-row minimum.",
+          "The masonry jambs and firebox on rows 21–38 show the south face. The chimney cap also shows its opening from above on rows 3–5, with the front lip on rows 6–7."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:50:39.845Z"
+  },
+  "fa-forge": {
+    "file": "22585a2ffc60c998fecfa521751a2ee5b0143f5634b8779e3ac20deb10cc0bc7",
+    "sha": "",
+    "kind": "tall_furniture",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The forge housing shows a stone top around the dark rectangular opening on rows 2–6. Its near edge darkens on rows 7–8, giving the top five visible rows against the four-row minimum. The south face is clear below, with the lower firebox and its masonry surround on rows 19–27."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 2–5 show four rows of masonry around the upper housing’s recessed slot. The front rim closes across the slot on row 5, with shaded masonry below on rows 6–8.",
+          "The work surface shows the ember bed on rows 12–15 behind the front lip on rows 17–18. The lower firebox opens in the vertical front face on rows 21–27."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The raised forge top shows a recessed slot surrounded by masonry in rows 2–7. Its dark front edge at row 8 gives the top six rows of visible depth, exceeding the four-row minimum.",
+          "The lower hearth has a dark front edge at row 17. Below it, the glowing firebox and its masonry jambs occupy rows 20–27, giving the forge a clear south face."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:50:59.234Z"
+  },
+  "fa-grindstone": {
+    "file": "c716f7bf155c22b470fbcebec04e34cfbdc011363ba850dc8415708e942650bd",
+    "sha": "",
+    "kind": "other",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The grindstone shows its upper tread across rows 4–7, ending at the light front-edge line on row 8. Its broad vertical face is visible below on rows 9–15.",
+          "The wooden uprights continue down through row 29, so the support frame also has a clear front face."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The grindstone’s curved upper surface is visible across rows 3–6. A light front edge on row 7 and a dark band on row 8 separate it from the broad gray face on rows 9–14. The visible top exceeds the 3-row minimum."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The grindstone’s curved upper surface spans rows 4–7. A light front edge at row 8 and a darker line at row 9 separate it from the broad stone face visible in rows 10–15. Both the top and front meet the 3-row minimum."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:50:54.149Z"
+  },
+  "fa-armor-stand": {
+    "file": "8e1c3fe4113a643e17d8a91c2bbebcabdac726bdb214df0d0cda6e1ed9ae776d",
+    "sha": "",
+    "kind": "figure",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The armor figure is decor. The wooden plinth shows a top plane on both sides of the post in rows 23–25. Its front edge is visible across the left half at row 26, with a shaded front face below in rows 27–30."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "On both sides of the stand’s post, rows 23–25 show the wooden plinth top. Row 26 marks its front edge, and rows 27–30 show the shaded south face. The top meets the 3-row minimum."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The wooden plinth shows a top plane on rows 22–25 around the central post. A lighter front edge on row 26 separates the top from the shaded front face on rows 27–30. Both surfaces meet the 3-row minimum."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T20:21:37.667Z"
+  },
+  "fa-quench-barrel": {
+    "file": "3d928076caaba0d537095576c05ebcd77a26961c4380a94a6b508f12c24a61cd",
+    "sha": "",
+    "kind": "container",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The dark front rim at row 8 separates the visible contents above it from the barrel face below. Rows 4–7 show blue water around the orange contents, meeting the four-row opening minimum. Rows 9–15 show the front face with wooden staves and a metal hoop."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 4–7 show blue water around the objects inside the barrel, giving the opening the required four rows of visible depth. Row 8 marks the front rim, and rows 9–14 show the banded stave face below it."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Blue water and the objects dipping into it are visible inside the barrel on rows 4–7, giving the opening the required four rows of depth. The near rim closes the opening on row 8, and the metal band and wooden staves show the south face on rows 9–15."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:50:55.675Z"
+  },
+  "fa-giant-mushroom": {
+    "file": "9066706672eddf002d204fee91386390ef93653d3b8fb51eaa5715d9d91f9e50",
+    "sha": "",
+    "kind": "organic",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The broad, white-spotted cap at rows 3–24 and the thick stalk at rows 28–43 clearly identify a giant mushroom.",
+          "Rows 6–22 show orange, red and burgundy shading across the cap. Rows 32–41 show cream and tan shading on the stalk. The dark contours vary in color."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The broad, spotted cap at rows 3–24, gills at rows 24–27, and thick stalk at rows 28–42 clearly identify a giant mushroom.",
+          "The cap and stalk both show multiple shading tones, and their outlines vary from plum to brown. The organic kind is exempt from top-surface rules."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The red, pale-spotted cap in rows 3–24, shaded underside in rows 25–27, and pale stalk in rows 28–42 clearly identify a giant mushroom.",
+          "The cap shifts from orange to burgundy across rows 6–24, and the stalk has cream and tan shading across rows 32–41. The outline varies in color. The organic kind is exempt from top-surface requirements."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:51:03.242Z"
+  },
+  "fa-glow-mushrooms": {
+    "file": "0ed1dd82c71936468729cff01a88390e55433c2a7dce36f68c468be28d79e871",
+    "sha": "",
+    "kind": "organic",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 2–9 show overlapping caps at several heights, with pale mint and white highlights over dark teal undersides. Rows 7–13 show shaded stalks beneath the caps. The cluster reads as glow mushrooms, and the outlines vary in color. Organic sprites are exempt from the top-surface rules."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 1–8 show broad, glowing caps at several heights, with narrower stems visible beneath them through row 13. The cluster reads as glow mushrooms.",
+          "Rows 3–6 show pale highlights, teal shading and dark undersides on the caps. Rows 7–13 show shaded stems. The dark contours are selective."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 1–9 show a cluster of broad caps at different heights. Narrow stems extend beneath them into rows 10–13, giving the cluster a recognizable mushroom silhouette.",
+          "The pale mint cap highlights in rows 2–5 and teal shading on the stems in rows 7–13 give the mushrooms a luminous appearance. The dark teal outlines vary with the shading."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:51:04.852Z"
+  },
+  "fa-mossy-log": {
+    "file": "b68ce7809c263971ce40c963bb0797e1473fe616cc9750e31545a0d54d53e24e",
+    "sha": "",
+    "kind": "organic",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 5–12 show the cut end at left and a horizontal brown trunk. Green moss in rows 2–8 makes it recognizable as a mossy log.",
+          "Rows 3–12 show several shades of green across the moss and brown across the bark. The outlines vary between dark green and dark brown."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The cut end at left (rows 4–12) and moss along the upper bark (rows 2–8) make the object recognizable as a mossy log.",
+          "The exposed bark on the right (rows 8–13) uses several brown tones, and the contour varies from dark brown to near-black. Neither gross-style condition applies."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The brown cut end at left and horizontal bark in rows 4–13 identify a fallen log. Green moss patches across rows 2–8 identify the mossy growth.",
+          "The bark has several brown tones in rows 8–13, and the outer contour varies from dark brown to green. Both satisfy the style rules."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:51:08.255Z"
+  },
+  "fa-crystal-flowers": {
+    "file": "38b577d6117fe72fd14363bf97daed6e87cdb973930931a033be223022719389",
+    "sha": "",
+    "kind": "organic",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 2–11 show pale blue facets and deep blue shadows on several blooms among green leaves. The cluster reads as crystal flowers.",
+          "Rows 4–13 show several shades of green across the foliage, and blue and green pixels reach the silhouette in rows 2–9. Neither gross-style condition holds."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 2–11 show several angular blue-white blooms among green leaves, so the cluster reads as crystal flowers.",
+          "Rows 3–12 show several shades of blue and green. Pale crystal tips and green leaf edges meet the background directly, ruling out a uniform black outline."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 2–11 show faceted blue-white blooms among green leaves, so the cluster reads as crystal flowers.",
+          "Rows 4–13 show several shades in both the blooms and the foliage, with no uniform pure-black outline."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:51:12.062Z"
+  },
+  "fa-beehive": {
+    "file": "c729f051830c52a429ad7a40764a60e17059f03c242ef0f535809242b5d21b85",
+    "sha": "",
+    "kind": "other",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 4–9 show the upper surface of the hive, ending at the dark horizontal front edge on row 10. Rows 11–18 show the banded front wall and entrance below that edge."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 4–9 show the hive’s sloping crown, which widens toward the dark front edge at row 10. The banded south face and entrance are visible below it in rows 11–20. Both the top and the front exceed the 3-row minimum."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The hive shows a rounded yellow-brown top across rows 4–9. A dark front edge at row 10 separates it from the south face, where the entrance is visible in rows 14–17. Both surfaces meet the three-row minimum."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:51:22.693Z"
+  },
+  "fa-dragon-egg-nest": {
+    "file": "7506b2f295d5444627fd089ea2c86b9cfa2df6e3860aad4b72a8c1d672963d1f",
+    "sha": "",
+    "kind": "organic",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 8–18 show three egg-shaped forms in green, red and gold. The front rim overlaps their bases in rows 19–22, so they read as eggs nestled inside the nest.",
+          "Rows 20–29 show tan, brown and deep-purple shading across the nest, with broken dark edges rather than a uniform pure-black outline."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 8–19 show three shaded egg forms held inside the nest. The brown front rim overlaps their bases at rows 19–22, and the woven nest tapers beneath them through row 30.",
+          "Rows 8–30 show multiple shading tones across the eggs and nest, with varied dark contours. Both the object and style pass the checks for this organic sprite."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 8–19 show three distinct egg forms nestled inside a woven bowl. Rows 20–29 show overlapping brown strands with tan highlights and deep shadows. The sprite reads as a dragon egg nest and shows neither a flat-tone body nor a uniform pure-black outline."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:51:16.959Z"
+  },
+  "fa-gothic-fence": {
+    "file": "77658ce4427ff57b68f22595c6377b41ed293b563bc9dfd36ca3f6c461f85938",
+    "sha": "",
+    "kind": "other",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Both stone fence posts show a cap top across rows 2–4, meeting the 3-row minimum. A light front edge at row 5 separates each top from the darker cap face below. The south-facing post shafts are visible on rows 10–23."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Both stone posts show a cap top across rows 2–5, four rows deep. A light front edge on row 6 and darker eave on rows 7–8 separate each cap from its shaft. The south faces of the shafts remain visible through rows 9–23."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Both stone posts show cap tops across rows 2–5. A light front edge on row 6 and darker shading on rows 7–8 separate each cap from the upright face, visible on rows 10–23. The caps meet the 3-row minimum."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T20:17:51.067Z"
+  },
+  "fa-angel-statue": {
+    "file": "34d07e4e838531d3ecf875dae654cf9ebd8b78afcb98ffda9946660a46543c68",
+    "sha": "",
+    "kind": "figure",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The plinth top meets the 3-row minimum. Row 22 shows the surface beside the angel’s feet, row 23 shows it across the front of the feet, and row 24 forms the lighter front edge. A darker band at row 25 separates the top from the shaded front face on rows 26–29."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The plinth top spans rows 22–24. Row 22 is visible on either side of the angel’s feet, row 23 runs across the base, and row 24 forms the lighter front edge. The recessed south face is visible in rows 25–28."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The plinth top is visible on both sides of the angel’s feet at row 22, continues across the front of the feet at row 23, and ends in a light front edge at row 24. That gives the plinth the required 3 rows of depth.",
+          "Rows 25–29 show the shaded vertical front face beneath that edge. The angel above the plinth is the decorative figure."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:51:39.680Z"
+  },
+  "fa-coffin": {
+    "file": "c94064cba68ae20964ba03d08022a6343e6ead5bd5ad3688699abb6f98f84b9a",
+    "sha": "",
+    "kind": "box",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The brown lid plane spans rows 2–8 and meets a horizontal front edge at row 9, exceeding the four-row minimum. The cross-bearing front face extends from row 10 through row 28."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The wooden lid shows six rows of depth at rows 2–7. A lighter front-edge line at row 8 and a dark shadow at row 9 separate the lid from the cross-bearing front face, which extends through row 28."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 2–8 show seven rows of wooden lid surface. A dark horizontal edge at row 9 separates the lid from the cross-bearing front face at rows 10–28. Both surfaces meet the required depths."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:51:34.330Z"
+  },
+  "fa-cursed-altar": {
+    "file": "5d8a2b951dcddf29a20e5e5351b3d41ea635bf43be176d258e1c27b97cf13aa1",
+    "sha": "",
+    "kind": "box",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The altar top extends from the back edge at row 5 to the front lip at row 13. Rows 12–14 show the transition from the lit front edge to the dark shadow beneath it. The decorated south face occupies rows 15–26, so both the top depth and front height meet the box requirements."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The altar top runs from its back edge at row 5 to its front edge at row 13. The exposed stone beside and in front of the ornaments shows at least four rows of depth. Row 14 shadows the lip, and the recessed south face is visible across rows 15–26."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Between the candles, the altar block shows a top plane from rows 5–12. Its front lip spans rows 13–14, and the recessed south face with the glowing motif extends through rows 15–26. The top clears the 4-row minimum."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:51:38.563Z"
+  },
+  "fa-throne": {
+    "file": "d280126d2dbf0967b61c4550c5cb18d85ee71007be74d84382c77f0f01c39f85",
+    "sha": "",
+    "kind": "seat",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Between the armrests, the red seat cushion shows a sitting surface from row 22 through its darker front edge at row 25. Those four rows meet the seat minimum. The gold and red apron below spans rows 26–32 and shows the throne’s south face."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Between the armrests, the red sitting surface spans rows 22–25, meeting the four-row minimum. The lighter front edge at row 26 separates it from the shaded apron in rows 27–32, so both the seat top and its south face are visible."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Between the armrests, the sitting surface spans rows 21–24 and ends at a darker front edge on row 25. This meets the four-row minimum. The gold-trimmed front apron is visible below it on rows 26–32."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:51:50.046Z"
+  },
+  "fa-banner-stand": {
+    "file": "73bb618098dedfb8b34cc9904a9314a51f51ce0f9fe8f88d4e9dd134af47ca49",
+    "sha": "",
+    "kind": "other",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The pedestal shows its top on both sides of the pole in rows 38–40. A light front edge crosses row 41, with shadow in row 42 and a stepped front face in rows 43–46. The top meets the 3-row minimum."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The pedestal top is visible on both sides of the pole in rows 38–39 and continues across its front in row 40. Row 41 marks the front edge, and rows 42–45 show the south face. The pedestal meets the 3-row minimum."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The pedestal top is visible on both sides of the pole at rows 38–40 and across the front of the pole at row 40. A light front edge at row 41 separates the top from the shaded front face at rows 42–46. The base meets the 3-row minimum."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:51:51.169Z"
+  },
+  "fa-candelabra": {
+    "file": "dae8f9aa9340bacf92f31fb1e0024a3ad97c4f5f13db61be219c25c7d76834e7",
+    "sha": "",
+    "kind": "other",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The pedestal top widens around the stem across rows 22–25 and ends in a light horizontal front edge at row 26. The darker south face extends through rows 27–31. Both surfaces meet the 3-row minimum."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The candelabra’s base widens around the stem across rows 22–25. The light horizontal front edge at row 26 marks where the top turns down, and rows 27–31 show the shaded front face. The base meets both depth requirements."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The pedestal top widens from the shaft across rows 22–24, stays wide at row 25, then narrows to a light front rim at row 26. This gives the top five rows of visible depth. Rows 27–31 show the darker front face below it."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T20:17:52.034Z"
+  },
+  "fa-war-table": {
+    "file": "6791dc3fac0aad2f48fe87160fedc23b774c6393ac451d87cf18793a57c82d0b",
+    "sha": "",
+    "kind": "low_furniture",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 3–12 show the map spread across the tabletop, giving the top at least 10 rows of visible depth. Below the front edge, rows 19–28 show the apron and legs, establishing a clear south face."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 3–12 show the tabletop on both sides of the map, well over the 3-row minimum. Its dark front edge is visible at row 14 on either side of the map.",
+          "Rows 15–18 show the front apron, and the legs remain visible through row 28. The table shows both its top and its south face."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The map rests on a broad tabletop visible across rows 3–12, exceeding the 3-row minimum. The near edge and shaded wooden lip occupy rows 14–18. Below them, the apron and legs show the table’s south face across rows 19–28."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:51:54.640Z"
+  },
+  "fa-grimoire-shelf": {
+    "file": "09ee5d058c505a6c5b4cbc14976208843d50238777043b40a64ed1bfb3fe3fb6",
+    "sha": "",
+    "kind": "tall_furniture",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The books and candle partly cover the shelf top, but the wooden surface remains visible beside them across rows 6–14. It ends at the projecting front edge on row 15, with a dark shadow on row 16. This clears the four-row minimum.",
+          "Rows 17–40 show two tiers of book spines between upright side posts, giving the shelf a clear south face."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The wooden shelf top is visible between and beside the objects across rows 6–14. It ends at the projecting front edge on row 15, with a dark shadow on row 16. The top clears the four-row minimum.",
+          "The two book-filled compartments below row 16 show the shelf’s front face."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The wooden shelf top is visible around the books and candle in rows 6–14. It ends at the projecting front edge in row 15, with shadow below. The top clears the four-row minimum.",
+          "The uprights, book compartments and base form a distinct south face in rows 17–45."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:52:30.613Z"
+  },
+  "fa-bedroll": {
+    "file": "4003a442f6f5ab861075e3d8ed383bc577b42270dd3f01d02b33f0650f0e8a15",
+    "sha": "",
+    "kind": "flat",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The rounded brown roll at left (rows 0–12), pale pillow (rows 3–8), and green blanket at right (rows 3–13) read together as a bedroll.",
+          "Rows 4–12 show several shades across the bedding, with dark brown and green contours. The flat kind is exempt from the top-surface and front-face requirements."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The pale pillow at rows 3–8 and the green blanket extending to its right at rows 4–14 read as a bedroll. The blanket has light folds and dark shading, and its border varies from dark green to purple."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The pale pillow in rows 3–8 beside the green bedding in rows 4–13 reads as a bedroll. The bedding has several green shades, and its dark edge varies in color."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:51:59.452Z"
+  },
+  "fa-training-dummy": {
+    "file": "2f65236532d70df190448ea64bd1220bf304dea4f452a03a6499d423256f7685",
+    "sha": "",
+    "kind": "figure",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The dummy’s post meets an oval plinth. Its top widens from the back rim at row 25 through row 28, with brown surface visible on both sides of the post. The darker front face occupies rows 29–31 and narrows toward the bottom. Both the top and the front meet the 3-row minimum."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The plinth flares outward on both sides of the post in rows 26–28, showing at least three rows of brown top surface. Its dark south face spans rows 29–31 and narrows toward the bottom."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "Rows 26–28 show the wooden base spreading forward and outward on both sides of the post, giving its top at least 3 rows of depth. Rows 29–31 show the darker front face below it."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T19:52:12.941Z"
+  },
+  "fa-archery-target": {
+    "file": "97616b8eb252e0975cdaaaa716d84e268b640ff7089347ed9cacb9319256432c",
+    "sha": "",
+    "kind": "frame",
+    "verdict": "pass",
+    "refer": null,
+    "votes": [
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The stand’s crossbeam shows four rows of top surface at rows 19–22. A darker front edge runs across row 23, with shadow beneath it at row 24. The legs continue through rows 25–30, giving the frame a visible south face."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The stand’s horizontal beam shows a top plane on rows 19–22, four rows deep. A dark front edge spans row 23, with a deeper shadow on row 24.",
+          "The legs extend below the beam on rows 25–29, giving the frame a visible south face."
+        ]
+      },
+      {
+        "verdict": "pass",
+        "sure": true,
+        "reasons": [
+          "The stand’s horizontal beam shows a four-row top plane at rows 19–22, ending at the darker front edge on row 23. The apron and legs below it are visible through row 30, giving the stand the required south face."
+        ]
+      }
+    ],
+    "judge": "codex gpt-6.2-astra high x3 unanimous",
+    "accepted": true,
+    "reasons": [],
+    "fix": "",
+    "record": "",
+    "at": "2026-12-06T20:18:35.284Z"
+  }
+}

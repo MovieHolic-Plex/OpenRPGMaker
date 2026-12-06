@@ -441,6 +441,13 @@
       "piecesDir": "tiledata/fantasy-ogv2-280/track7-prehistoric/pieces",
       "packDir": "tiledata/fantasy-ogv2-280/track7-prehistoric/dist-pack",
       "count": 20
+    },
+    {
+      "id": "fantasy-ogv2-gemination-r001",
+      "spec": "tiledata/fantasy-ogv2-gemination/r001/spec.json",
+      "piecesDir": "tiledata/fantasy-ogv2-gemination/r001/pieces",
+      "packDir": "tiledata/fantasy-ogv2-gemination/r001/dist-pack",
+      "count": 47
     }
   ]
 }

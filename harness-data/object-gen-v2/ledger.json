@@ -2,8 +2,8 @@
   "schema": "oprn-object-gen-v2-ledger/1",
   "seed": "harness-data/object-gen-v2/seed.json",
   "palette": "harness/object-gen-v2/palettes/fable-city.json",
-  "totalBatches": 61,
-  "totalSprites": 2962,
+  "totalBatches": 62,
+  "totalSprites": 3009,
   "batches": [
     {
       "id": "pcbang-ogv2",
@@ -47942,6 +47942,767 @@
             "assetId": "tex_fantasy-340-t7-prehistoric",
             "sheetBlob": "63d1ac43d8480a6e3c2ef74da948fb7a4214b063bd95747e7bb34107f8cc451c",
             "kitId": "ph-ogv2-woven-reed-grain-baskets"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fantasy-ogv2-gemination-r001",
+      "spec": "tiledata/fantasy-ogv2-gemination/r001/spec.json",
+      "palette": "../../../harness/object-gen-v2/palettes/fable-city.json",
+      "model": "gemini-web-carbon (thinking: medium, via Gemination)",
+      "count": 47,
+      "items": [
+        {
+          "id": "fa-alchemy-table",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-alchemy-table.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "31d31bd67e8285e5cde5d3f7a742510e32c338a674068ae99135666c1bb68b02",
+          "fileSha256": "b2c3c13611397d27979de360092d37be2c65e96c74ba783e59c674f0a22a5cfb",
+          "generatorScript": null,
+          "promptBrief": "연금술 작업대 — wooden alchemy workbench crowded with round flasks of green, blue and pink liquids, a brass burner, open notebook and a skull",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-alchemy-table"
+          }
+        },
+        {
+          "id": "fa-ale-keg",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-ale-keg.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "72293bc6636aa8522097d8ec960929fe815d01d84f2a4f3b126c374d894a4884",
+          "fileSha256": "5f904902af9e30a7112d8883984d3af46c7a984bedab5e91f8384ca3b31c513f",
+          "generatorScript": null,
+          "promptBrief": "맥주 통 받침대 — large oak ale keg lying on a wooden cradle with a brass tap and a mug beneath it",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-ale-keg"
+          }
+        },
+        {
+          "id": "fa-alembic",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-alembic.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "a333b112db8fdf589aaf37ff823382939dcce2f3d2ed5f4f61997c9f79a38c17",
+          "fileSha256": "f4260d51dfee8fd81daaa9e61e2c538a37f6fec72b0b38c39e4b6e25e32ae6b7",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r001/p10b00-r0.py",
+          "promptBrief": "증류기 — copper alembic distiller: round boiling pot on a small fire, curved copper pipe dripping into a glass flask Reviewer rejected the previous drawing: front_elevation: The copper boiler broadens at rows 12–14, but its shading continues down the front through row 20. No front rim or edge line separates a visible top from that face. Draw a foreshortened shoulder at least 3 rows deep around the neck, with a distinct front edge above the boiler wall. / front_elevation: The copper boiler widens at rows 12–14, then continues at full width through row ",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-alembic"
+          }
+        },
+        {
+          "id": "fa-angel-statue",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-angel-statue.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "d69b5cd670e3f6354b273d3a93a85fdbfcdd6fa8cdf3c50f278e68552ca8b6e9",
+          "fileSha256": "34d07e4e838531d3ecf875dae654cf9ebd8b78afcb98ffda9946660a46543c68",
+          "generatorScript": null,
+          "promptBrief": "천사 석상 — weathered stone angel statue with folded wings and bowed head on a plinth, moss streaks",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-angel-statue"
+          }
+        },
+        {
+          "id": "fa-archery-target",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-archery-target.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "5e3e17f9b66fc747e4ad53741a73b55e57719f80376efa0ce3914ac7f010337e",
+          "fileSha256": "97616b8eb252e0975cdaaaa716d84e268b640ff7089347ed9cacb9319256432c",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r001/p10b08-r0.py",
+          "promptBrief": "양궁 과녁 — round straw archery target with red, white and yellow rings on a wooden easel, two arrows stuck in it Reviewer rejected the previous drawing: front_elevation: The stand’s horizontal beam has a top outline on row 21, one lighter wood row on 22, a darker front strip on 23, and a bottom outline on 24. The supports below show the front of the stand, but the beam shows at most one row of top surface. Expand its top plane to at least 3 source rows and mark its front edge above the darker apron. / front_elevation: The stand’s crossbeam has a d",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-archery-target"
+          }
+        },
+        {
+          "id": "fa-armor-stand",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-armor-stand.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "653ecdcf5927924ac41222cf6621eac40d5d8c9fb606d80e156dd80aa9fc0f95",
+          "fileSha256": "8e1c3fe4113a643e17d8a91c2bbebcabdac726bdb214df0d0cda6e1ed9ae776d",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r001/p11b00-r0.py",
+          "promptBrief": "갑옷 거치대 — steel plate armor with helmet displayed on a wooden stand Reviewer rejected the previous drawing: front_elevation: The plinth has a one-row upper outline at row 24. Rows 25–30 form a single shaded front face down to the bottom outline at row 31. No front-edge line or elliptical rim marks a top surface around the post. Draw a top plane at least 3 rows deep beneath the post, with a clear front edge and at least 3 rows of front face below it. / front_elevation: Row 24 gives the plinth a one-row u",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-armor-stand"
+          }
+        },
+        {
+          "id": "fa-banner-stand",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-banner-stand.png",
+          "width": 16,
+          "height": 48,
+          "pixelSha256": "1a0650bbc6566fe7ed3b28667c67518fc0f1f8c944117117c5ff5898364d069c",
+          "fileSha256": "73bb618098dedfb8b34cc9904a9314a51f51ce0f9fe8f88d4e9dd134af47ca49",
+          "generatorScript": null,
+          "promptBrief": "문장 깃발대 — tall pole with a hanging blue heraldic banner showing a gold lion, gold finial on top",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-banner-stand"
+          }
+        },
+        {
+          "id": "fa-bar-counter",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-bar-counter.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "1df48fab5c12cf5fd3fe2a6127a11de3cb735a5b73af73411f92281b03aa4798",
+          "fileSha256": "d8c9f13373b9fe903387547ba94001897c8f70aba6e90d204dc362a1456fe9ae",
+          "generatorScript": null,
+          "promptBrief": "바 카운터 — wooden tavern bar counter with three brass beer taps, mugs and a bottle",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-bar-counter"
+          }
+        },
+        {
+          "id": "fa-bedroll",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-bedroll.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "a905ef0468a4ea339ce8f3a30f7e96c71dd0202c4ca82cefd1a9bfe107177ba2",
+          "fileSha256": "4003a442f6f5ab861075e3d8ed383bc577b42270dd3f01d02b33f0650f0e8a15",
+          "generatorScript": null,
+          "promptBrief": "야영 침낭 — rolled-out adventurer bedroll with a leather backpack and a waterskin at its head",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-bedroll"
+          }
+        },
+        {
+          "id": "fa-beehive",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-beehive.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "0be2f8b01265f9edbb59ce44dd1e6e37d152b8a9728b2827a33e78b9287f45cc",
+          "fileSha256": "c729f051830c52a429ad7a40764a60e17059f03c242ef0f535809242b5d21b85",
+          "generatorScript": null,
+          "promptBrief": "꿀벌 통 — woven straw skep beehive on a wooden post with a few yellow bees and honey drips",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-beehive"
+          }
+        },
+        {
+          "id": "fa-candelabra",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-candelabra.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "68534ab4dfa7de8279654452bbfd1b3150ce491e3953ea5d89f8d4629ac43793",
+          "fileSha256": "dae8f9aa9340bacf92f31fb1e0024a3ad97c4f5f13db61be219c25c7d76834e7",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r001/p10b07-r0.py",
+          "promptBrief": "촛대 — tall standing iron candelabra with five lit white candles Reviewer rejected the previous drawing: front_elevation: Rows 22–23 form a two-row collar. Below it, rows 24–30 flare into the foot without a front edge separating a top surface from the face. The step inward at row 31 is the foot’s bottom outline. Draw an oval top at least three rows deep around the shaft, with a visible front rim and the foot’s face below. / front_elevation: The base flares outward from the stem in rows 22–28 and hold",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-candelabra"
+          }
+        },
+        {
+          "id": "fa-coffin",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-coffin.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "e9af51c510f7caed15a85d3a98c9120417803d1098b92668129abe0534136f10",
+          "fileSha256": "c94064cba68ae20964ba03d08022a6343e6ead5bd5ad3688699abb6f98f84b9a",
+          "generatorScript": null,
+          "promptBrief": "관 — dark wooden coffin standing upright with a silver cross on the lid",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-coffin"
+          }
+        },
+        {
+          "id": "fa-crystal-cluster",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-crystal-cluster.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "76a7212bfef67d578c4a89148748d4dde8ccb065e86d85b799de8813db2573cc",
+          "fileSha256": "c9ba9aa5255a710853979c8311bb131c9e2a79647c71de04fb942ac42bc39029",
+          "generatorScript": null,
+          "promptBrief": "마력 수정 군집 — cluster of large purple and pink crystals growing from a gray rock, bright facet highlights",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-crystal-cluster"
+          }
+        },
+        {
+          "id": "fa-crystal-flowers",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-crystal-flowers.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "ec6690101a06dc633819e4dd689f53f3c3ba740587549f123a4d6539fe5888ff",
+          "fileSha256": "38b577d6117fe72fd14363bf97daed6e87cdb973930931a033be223022719389",
+          "generatorScript": null,
+          "promptBrief": "수정 꽃덤불 — bush with blue crystal-like flowers that sparkle among dark green leaves",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-crystal-flowers"
+          }
+        },
+        {
+          "id": "fa-cursed-altar",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-cursed-altar.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "20b879975afbc2d11dd7123e4c1152bc572f8ec9057d739e27ea875c4f220840",
+          "fileSha256": "5d8a2b951dcddf29a20e5e5351b3d41ea635bf43be176d258e1c27b97cf13aa1",
+          "generatorScript": null,
+          "promptBrief": "저주받은 제단 — black stone altar with red glowing runes, two lit candles and a dark tome",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-cursed-altar"
+          }
+        },
+        {
+          "id": "fa-dragon-egg-nest",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-dragon-egg-nest.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "ec6886439e5527eafbbaa06f0d67435d73ec0e7a268109827c069f5d11ec77a8",
+          "fileSha256": "7506b2f295d5444627fd089ea2c86b9cfa2df6e3860aad4b72a8c1d672963d1f",
+          "generatorScript": null,
+          "promptBrief": "용알 둥지 — nest of twigs and stones holding three large scaled dragon eggs in red, green and gold",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-dragon-egg-nest"
+          }
+        },
+        {
+          "id": "fa-dungeon-lever",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-dungeon-lever.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "017fcedc7c2d66abce8284785f11a7e585437302d5f8a50a9863114c10605ff4",
+          "fileSha256": "385034202342d3deb6fe62ef43c445a1467dedd519c0f3306fbe5666b553acab",
+          "generatorScript": null,
+          "promptBrief": "던전 레버 — iron lever switch on a stone block base, wooden handle tilted to one side",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-dungeon-lever"
+          }
+        },
+        {
+          "id": "fa-enchanted-mirror",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-enchanted-mirror.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "0744c0710a912fd675e825bd92d3b2d050a441f7c802bf0e3393888426898eb8",
+          "fileSha256": "6fa1d14182675e7466ebb966fcd713b37e55bfa32183a6d441d4c4994998a471",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r001/p10b02-r0.py",
+          "promptBrief": "마법 거울 — tall standing mirror in an ornate gold frame with a shimmering violet glass surface Reviewer rejected the previous drawing: front_elevation: Rows 2–7 widen from the crown into the upright frame. The dark contour at rows 6–7 follows the inner arch above the glass in rows 8–22. It does not mark the front edge of a horizontal surface. Give the frame a visible top plane at least 3 rows deep, with a distinct front-edge line above the arch. / front_elevation: The crown widens through rows 2–7 and continues into the side rail",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-enchanted-mirror"
+          }
+        },
+        {
+          "id": "fa-forge",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-forge.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "31ef4f1bf9227415b5774e65c7fd285318ce1dda448f936a1781297c0bf92e21",
+          "fileSha256": "22585a2ffc60c998fecfa521751a2ee5b0143f5634b8779e3ac20deb10cc0bc7",
+          "generatorScript": null,
+          "promptBrief": "대장간 화로 — stone forge furnace glowing orange-hot with leather bellows on one side and tongs resting on the edge",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-forge"
+          }
+        },
+        {
+          "id": "fa-giant-mushroom",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-giant-mushroom.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "8458fcb04b263de4f6b459d4cd36f6f417f0513483a666a7a514d9ec15b840a2",
+          "fileSha256": "9066706672eddf002d204fee91386390ef93653d3b8fb51eaa5715d9d91f9e50",
+          "generatorScript": null,
+          "promptBrief": "거대 버섯 — giant red-capped mushroom with white spots and a thick pale stalk",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-giant-mushroom"
+          }
+        },
+        {
+          "id": "fa-glow-mushrooms",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-glow-mushrooms.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "3945a4915b9556e96ec08375a7845dc17ed124904e4a577c64c58d10fb5ffa98",
+          "fileSha256": "0ed1dd82c71936468729cff01a88390e55433c2a7dce36f68c468be28d79e871",
+          "generatorScript": null,
+          "promptBrief": "빛나는 버섯 군락 — cluster of small glowing cyan mushrooms of different heights on mossy ground",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-glow-mushrooms"
+          }
+        },
+        {
+          "id": "fa-gold-hoard",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-gold-hoard.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "bd3033871c638580d6e94338705e1701d47197a07cc2291f8578ae604ad90d2b",
+          "fileSha256": "dd1edd1f1adbdd9b9baf625f2f65e388bc0e67059adfedf18f425485cb25a1a3",
+          "generatorScript": null,
+          "promptBrief": "금화 더미 — glittering pile of gold coins with a jeweled crown, gems and a goblet on top",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-gold-hoard"
+          }
+        },
+        {
+          "id": "fa-gothic-fence",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-gothic-fence.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "68020f3df062439987a20b7139604cd3d081d6db8d367dfd061bbb7dec3d2fe6",
+          "fileSha256": "77658ce4427ff57b68f22595c6377b41ed293b563bc9dfd36ca3f6c461f85938",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r001/p10b06-r0.py",
+          "promptBrief": "고딕 철책 — wrought iron graveyard fence segment with spear-tipped bars and stone posts Reviewer rejected the previous drawing: front_elevation: On the upper rail, row 10 is a single light stripe between dark rows 9 and 11. The end posts also read face-on: their crowns widen through rows 1–3, then meet the broad stone faces in rows 4–8 without narrowing to form a front rim. Give the post caps a visible top plane at least 3 rows deep, with a distinct front edge above the stone face.",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-gothic-fence"
+          }
+        },
+        {
+          "id": "fa-grimoire-shelf",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-grimoire-shelf.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "fff277dd0f4c930ba5069d27b23134272dc76750a44fb2dc248bc7d9bbce9477",
+          "fileSha256": "09ee5d058c505a6c5b4cbc14976208843d50238777043b40a64ed1bfb3fe3fb6",
+          "generatorScript": null,
+          "promptBrief": "마도서 책장 — dark wood bookshelf of thick leather grimoires, one glowing purple, with a candle and skull",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-grimoire-shelf"
+          }
+        },
+        {
+          "id": "fa-grindstone",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-grindstone.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "7030548731b555bf7ff5486428e9c938d25f945ddff8a332795e87905460e92e",
+          "fileSha256": "c716f7bf155c22b470fbcebec04e34cfbdc011363ba850dc8415708e942650bd",
+          "generatorScript": null,
+          "promptBrief": "숫돌 바퀴 — large round grindstone wheel on a wooden frame with a foot pedal and sparks",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-grindstone"
+          }
+        },
+        {
+          "id": "fa-hearth",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-hearth.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "ddb1805c8cf55b6cd5a12400c91f2a776ff822765c94a2048cf6c7bc759189b0",
+          "fileSha256": "b990b52fc77ba9b7315dba192dccbb86f806b083352ddbc04833fb7fea680d91",
+          "generatorScript": null,
+          "promptBrief": "벽난로 — stone hearth fireplace with a roaring fire, a cooking pot on a hook and logs stacked beside it",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-hearth"
+          }
+        },
+        {
+          "id": "fa-herb-rack",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-herb-rack.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "b97dd6e5fb21865e60a425974f553bd78533767614ab3e1a17a6ef825456723f",
+          "fileSha256": "3b248edcb9a70bf7a7aa85ab2fcbbba7ad923bc633bb1f31ccd3e127b2ac00f9",
+          "generatorScript": null,
+          "promptBrief": "약초 건조대 — wooden drying rack with bundles of green and purple herbs and garlic hanging upside down",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-herb-rack"
+          }
+        },
+        {
+          "id": "fa-iron-cage",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-iron-cage.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "9eb59613d6deb4c437d416b85a32bdf6b1263e63739fc81117c2d02bf13a3ca2",
+          "fileSha256": "60f4b6b79a39481b9819417cf7651548f3c65068ff3cfad80d881d4835f1ac60",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r001/p10b03-r0.py",
+          "promptBrief": "철창 — hanging-style iron cage with vertical bars standing on the floor, open door, a chain at the top Reviewer rejected the previous drawing: missing_part_top: The bars meet the lower crossbeam at rows 39–40. Across the span between the feet, rows 40–42 show a one-row lip, the beam’s front face and its dark underside. Give the base a visible top plane by setting the bar ends back from the front edge and leaving exposed iron between them and that edge. / missing_part_top: The bottom crossbeam between the feet shows only a one-row upper r",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-iron-cage"
+          }
+        },
+        {
+          "id": "fa-mortar-stump",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-mortar-stump.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "ff76f0a206d75f953516e75450f98db3fde172a20ff9d87fcfd246d341ea4106",
+          "fileSha256": "0f69cbcf1290d371d1bdd147b39e89414d62e4df88daacf79587b8609c11d330",
+          "generatorScript": null,
+          "promptBrief": "막자사발과 그루터기 — stone mortar and pestle full of glowing green paste sitting on a short tree stump",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-mortar-stump"
+          }
+        },
+        {
+          "id": "fa-mossy-log",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-mossy-log.png",
+          "width": 48,
+          "height": 16,
+          "pixelSha256": "9f505b4986a1c93e9839346d9f81441a65a91ca22b29f270efe80fa029c8c72e",
+          "fileSha256": "b68ce7809c263971ce40c963bb0797e1473fe616cc9750e31545a0d54d53e24e",
+          "generatorScript": null,
+          "promptBrief": "이끼 낀 통나무 — fallen hollow log covered in green moss with small ferns and a mushroom",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-mossy-log"
+          }
+        },
+        {
+          "id": "fa-orb-brazier",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-orb-brazier.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "a3635fb57ceaabfa92ad0097dc8b830c60f9c5148dd5cdf0df941bc1e570990d",
+          "fileSha256": "0fdf54120a6e6f1ecb6434ac5ad3aa1bd0be87f653f64c43ed089d59627ca88f",
+          "generatorScript": null,
+          "promptBrief": "수정구 화로 — iron tripod brazier holding a floating glowing teal orb with small sparkles",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-orb-brazier"
+          }
+        },
+        {
+          "id": "fa-portal-frame",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-portal-frame.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "97f05a63c46d823889e8c7b1987dfb36c86dcfd5d4a157361b3ec959fa609ae5",
+          "fileSha256": "a2065337065ca9bbdb6f3c511d8de5f37461352f7b5982420c882edbcd7e4a3b",
+          "generatorScript": null,
+          "promptBrief": "차원문 — arched stone portal frame on a dais with a swirling violet-blue magic vortex inside",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-portal-frame"
+          }
+        },
+        {
+          "id": "fa-portcullis",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-portcullis.png",
+          "width": 48,
+          "height": 48,
+          "pixelSha256": "d2135a254a47e79897208fc5f10db7c73a3aeabd4200048fbafd8bd2dc4ca3da",
+          "fileSha256": "ff4b92bbc72422a40bda290c1ccb7badbd93e406681f014167c5062ca8aa6a17",
+          "generatorScript": null,
+          "promptBrief": "내리닫이 철문 — iron portcullis gate set in a stone arch frame, crossed iron grid with pointed bottom spikes",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-portcullis"
+          }
+        },
+        {
+          "id": "fa-potion-crate",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-potion-crate.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "d72479cbe7e717513a85cc134e3a7efdd9c8f0cfb7e0ac34c49dd16bb64d2d32",
+          "fileSha256": "f14bbbd78c63d8652fc04681917ef6eead7434f451fb3c9aea41a6c12609467d",
+          "generatorScript": null,
+          "promptBrief": "물약 상자 — open wooden crate packed with glowing potion bottles nested in straw",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-potion-crate"
+          }
+        },
+        {
+          "id": "fa-potion-shelf",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-potion-shelf.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "4277af99e7f3aeb76fdae654982ee0fd2b4a93597aea8db7a40d1d61436c01de",
+          "fileSha256": "d4d51fb715c61f0e4db7dbdb654a6c0f318ec7205915392da38d81efa19e3b0d",
+          "generatorScript": null,
+          "promptBrief": "물약 선반 — tall wooden shelf with three rows of corked potion bottles in red, blue, green and purple, some glowing faintly",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-potion-shelf"
+          }
+        },
+        {
+          "id": "fa-quench-barrel",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-quench-barrel.png",
+          "width": 16,
+          "height": 16,
+          "pixelSha256": "63adf7d3667daa59fea25524b8cee7c22a18b7f32b938d6c6719518737d1a055",
+          "fileSha256": "3d928076caaba0d537095576c05ebcd77a26961c4380a94a6b508f12c24a61cd",
+          "generatorScript": null,
+          "promptBrief": "담금질 통 — wooden barrel of dark water with steam and iron tongs holding a glowing blade",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-quench-barrel"
+          }
+        },
+        {
+          "id": "fa-runestone",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-runestone.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "a4cc80c99dc31567ce4000ccc1de2127053415d899f86b023847b23c36e9d8d7",
+          "fileSha256": "c002934351918d3cd150f3683646f663fcf01af475f8045681f53a10a8b1f8b5",
+          "generatorScript": "scripts/content/ogv2-gemination-fantasy/r001/p10b01-r0.py",
+          "promptBrief": "룬석 — tall weathered standing stone carved with glowing cyan runes, moss at the base Reviewer rejected the previous drawing: front_elevation: The crown widens from rows 1–5 and stays full width through row 12. It forms a rounded upper outline, with no narrowing front rim or distinct front-edge line separating a top plane from the rune-bearing face. Give the crown a visible top plane at least 3 rows deep and mark its south edge above the rune. / front_elevation: The crown widens from rows 2–6 and stays that width through",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-runestone"
+          }
+        },
+        {
+          "id": "fa-sarcophagus",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-sarcophagus.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "69dbd6a726f62802b76a1a5658c0ab7842f7d7846f4f73428f8cb367f6789f09",
+          "fileSha256": "2512cf5e54a79f5f3b38e85c970189f946df22aedc7657cf5938e342ac67305c",
+          "generatorScript": null,
+          "promptBrief": "석관 — stone sarcophagus with a carved knight lid figure, cracked corners and dust",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-sarcophagus"
+          }
+        },
+        {
+          "id": "fa-scroll-rack",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-scroll-rack.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "6c4ecbadfd2a7b2145204a5b3ca38dbd1448677af171fbaa971fd7df4e75a8ac",
+          "fileSha256": "cbec281298957082ff7846f5e2dcfcd698a1578c7c5f44e0485fb79102a190bc",
+          "generatorScript": null,
+          "promptBrief": "두루마리 선반 — wooden rack of diamond-shaped cubbies holding rolled parchment scrolls tied with red ribbons",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-scroll-rack"
+          }
+        },
+        {
+          "id": "fa-skull-pile",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-skull-pile.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "24b4c76379a3fd1392ff641704dacafe396c32e8e2dc963a016951aec0c407a1",
+          "fileSha256": "bacb24fd071f24a732845dffd794334fe969eec84ea716f34d70c44b86126bdd",
+          "generatorScript": null,
+          "promptBrief": "해골 더미 — a low heap of 4-5 distinct bone-ivory skulls stacked in two rows (3 below, 2 on top) with a couple of crossed long bones poking out; each skull clearly readable: dark eye-socket pairs, nasal hole, teeth row, darker ivory shading between skulls so they separate; not a single blob",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-skull-pile"
+          }
+        },
+        {
+          "id": "fa-tavern-stools",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-tavern-stools.png",
+          "width": 32,
+          "height": 16,
+          "pixelSha256": "40e356767e9a307be2fc94379db6b2521c1f878a74955f5555d1bf7e89700767",
+          "fileSha256": "463b783512efbe4401978474cf23019d62f697b1e057c93028747740982c4daa",
+          "generatorScript": null,
+          "promptBrief": "나무 의자 둘 — two round three-legged wooden stools side by side",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-tavern-stools"
+          }
+        },
+        {
+          "id": "fa-tavern-table",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-tavern-table.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "411a1704bd9c622efc8f64bc4f01cd431df43d0aaec9447b9bd29dcd14fec8a1",
+          "fileSha256": "79843144a9406795fe85338c5038d0efba067656090944d0d546b6243ba336d5",
+          "generatorScript": null,
+          "promptBrief": "선술집 테이블 — round heavy wooden tavern table with foaming ale mugs, a candle and a plate of bread",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-tavern-table"
+          }
+        },
+        {
+          "id": "fa-throne",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-throne.png",
+          "width": 32,
+          "height": 48,
+          "pixelSha256": "3812cc6286646d4862c702a75ce50a6aeb11d259463b557bd8470be73af7c151",
+          "fileSha256": "d280126d2dbf0967b61c4550c5cb18d85ee71007be74d84382c77f0f01c39f85",
+          "generatorScript": null,
+          "promptBrief": "왕좌 — royal gold throne with red velvet cushions and a tall carved back with a crown emblem, on a stone step",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-throne"
+          }
+        },
+        {
+          "id": "fa-torch-stand",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-torch-stand.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "bbe997838a3fd787886680bf291507f734e1b9e5a590d8fbe3fdb9f8366994af",
+          "fileSha256": "dc8babef525ce3adef7f133773b9152fdac0d2ab7b27e60ba4ad575bf2d4bfcf",
+          "generatorScript": null,
+          "promptBrief": "횃불 받침대 — iron floor torch stand with a burning orange flame on top and a tripod base",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-torch-stand"
+          }
+        },
+        {
+          "id": "fa-training-dummy",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-training-dummy.png",
+          "width": 16,
+          "height": 32,
+          "pixelSha256": "59cf22b91ef26e48037ebd2f27d2e9b2504d1847a55939b6c5100db100d6cbe4",
+          "fileSha256": "2f65236532d70df190448ea64bd1220bf304dea4f452a03a6499d423256f7685",
+          "generatorScript": null,
+          "promptBrief": "훈련용 허수아비 — straw training dummy on a wooden post with a burlap face and a target painted on its chest",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-training-dummy"
+          }
+        },
+        {
+          "id": "fa-war-table",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-war-table.png",
+          "width": 48,
+          "height": 32,
+          "pixelSha256": "64a3e6ec007de36eca378adc791771d0fd8768c037e7ac31cefb159190267fd6",
+          "fileSha256": "6791dc3fac0aad2f48fe87160fedc23b774c6393ac451d87cf18793a57c82d0b",
+          "generatorScript": null,
+          "promptBrief": "작전 탁자 — wooden war table with an unrolled map, small army figures and a dagger pinning the map",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-war-table"
+          }
+        },
+        {
+          "id": "fa-wizard-telescope",
+          "png": "tiledata/fantasy-ogv2-gemination/r001/pieces/fa-wizard-telescope.png",
+          "width": 32,
+          "height": 32,
+          "pixelSha256": "3f307156cc9d0153bb23d10ff06b558e64597882126fc0a8afe95ea403972ed5",
+          "fileSha256": "76f5ee922b33e094a518d7105e9911a573f719d511467b559282014dfdc44e7e",
+          "generatorScript": null,
+          "promptBrief": "마법사 망원경 — brass telescope on a carved wooden tripod pointed upward, with a star chart on a stand beside it",
+          "packRef": {
+            "tilesetId": "ts_fantasy-ogv2-gemination-r001",
+            "assetId": "tex_fantasy-ogv2-gemination-r001",
+            "sheetBlob": "6f3af54a3a3873c5d41e820c3bceb3e5b323104b74f98ee51d9893e85ca05981",
+            "kitId": "fa-wizard-telescope"
           }
         }
       ]
