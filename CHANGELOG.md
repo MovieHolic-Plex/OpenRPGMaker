@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.532.0 — 2026-12-06
+
+### 주요 변경
+
+- **ai,editor** — LLM-judged multi-cell entrances, coordinate-grid inspect, and v2 door/event fixes (#5765) (`f4cab25`)
+
+### 기능
+
+- **ai,editor** — LLM-judged multi-cell entrances, coordinate-grid inspect, and v2 door/event fixes (#5765) (`f4cab25`)
+
 ## 0.531.0 — 2026-12-06
 
 ### 주요 변경
