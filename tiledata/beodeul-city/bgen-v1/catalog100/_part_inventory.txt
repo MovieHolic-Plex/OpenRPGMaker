@@ -111,3 +111,60 @@ c21_addon_archery_target_1x2(1x2), c21_roof_ballista_2x2(2x2), c21_roof_flagpole
 
 === catalog100/cat22_flatroof_rural_ruins (9) ===
 c22_addon_ferry_oars_2x1(2x1), c22_roof_crypt_obelisk_2x2(2x2), c22_roof_grain_drying_2x1(2x1), c22_roof_parapet_gap_2x1(2x1), c22_slab_cracked_ruin_a(1x1), c22_slab_cracked_ruin_b(1x1), c22_slab_turf_green_a(1x1), c22_slab_turf_green_b(1x1), c22_turf_eave_log_m(1x1)
+
+=== catalog100/cat23_canal_waterfront (9) ===
+c23_addon_mooring_posts_2x1(2x1), c23_canal_arch_plinth_2x2(2x2), c23_quay_pier_wall_2x1(2x1), c23_roof_gondola_hoist_2x1(2x1), c23_sign_ferry_boat_1x1(1x1), c23_sign_toll_scale_1x1(1x1), c23_slab_flemish_brick_a(1x1), c23_slab_flemish_brick_b(1x1), c23_win_canal_balcony_2w(2x2)
+
+=== catalog100/cat24_mansard_boulevard (9) ===
+c24_crest_lyre_2x1(2x1), c24_iron_cresting_2x1(2x1), c24_mansard_dormer_2x2(2x2), c24_mansard_eave_l(1x2), c24_mansard_eave_m(1x2), c24_mansard_eave_r(1x2), c24_mansard_oculus_1x2(1x2), c24_sign_brasserie_1x1(1x1), c24_sign_hatter_1x1(1x1)
+
+=== catalog100/cat25_stepped_dutch_brick (8) ===
+c25_brick_parapet_n(1x1), c25_brick_parapet_s(1x1), c25_dutch_bell_gable_4x3(4x3), c25_dutch_neck_gable_4x3(4x3), c25_roof_hoist_beam_1x2(1x2), c25_sign_tulip_guild_1x1(1x1), c25_win_dutch_cross_2w(2x2), c25_win_spice_shutter_2w(2x2)
+
+=== catalog100/cat26_mediterranean_terracotta (8) ===
+c26_addon_amphora_citrus_2x1(2x1), c26_loggia_arch_2x2(2x2), c26_roof_terracotta_dome_3x2(3x2), c26_sign_olive_wine_1x1(1x1), c26_wall_stucco_l(1x2), c26_wall_stucco_m(1x2), c26_wall_stucco_r(1x2), c26_win_blue_shutter_2w(2x2)
+
+=== catalog100/cat27_entertainment_arts (8) ===
+c27_addon_poster_board_2x1(2x1), c27_banner_crimson_gold_1x2(1x2), c27_marquee_canopy_4x2(4x2), c27_roof_golden_lyre_2x2(2x2), c27_roof_stage_skylight_3x1(3x1), c27_sign_crossed_glaives_1x1(1x1), c27_sign_palette_brush_1x1(1x1), c27_sign_theater_masks_1x1(1x1)
+
+=== catalog100/cat28_guild_specialists (8) ===
+c28_addon_bounty_wall_2x1(2x1), c28_addon_ore_crates_2x1(2x1), c28_roof_pigeon_coop_2x2(2x2), c28_sign_adventurer_crest_1x1(1x1), c28_sign_axe_pine_1x1(1x1), c28_sign_crown_ledger_1x1(1x1), c28_sign_dagger_hood_1x1(1x1), c28_sign_pickaxe_1x1(1x1)
+
+=== catalog100/cat29_markets_food_craft (8) ===
+c29_addon_beehives_2x1(2x1), c29_addon_cheese_rack_2x1(2x1), c29_addon_cider_press_2x1(2x1), c29_sign_butcher_cleaver_1x1(1x1), c29_sign_candle_1x1(1x1), c29_sign_honey_bee_1x1(1x1), c29_sign_pretzel_1x1(1x1), c29_sign_soup_pot_1x1(1x1)
+
+=== catalog100/cat30_medical_charity_civic (7) ===
+c30_addon_playground_bench_2x1(2x1), c30_addon_wash_tubs_2x1(2x1), c30_roof_school_belfry_2x2(2x2), c30_sign_clinic_cross_1x1(1x1), c30_sign_paw_healer_1x1(1x1), c30_sign_school_slate_1x1(1x1), c30_sign_soup_cauldron_1x1(1x1)
+
+=== catalog100/cat31_alpine_timber_chalets (8) ===
+c31_addon_sled_skis_2x1(2x1), c31_addon_wood_chop_2x1(2x1), c31_alpine_eave_beam_m(1x1), c31_balcony_carved_2x1(2x1), c31_roof_stone_shingle_a(1x1), c31_roof_stone_shingle_b(1x1), c31_sign_antler_1x1(1x1), c31_sign_pine_ranger_1x1(1x1)
+
+=== catalog100/cat32_underground_mine_crypt (8) ===
+c32_addon_gravestones_2x1(2x1), c32_addon_ore_cart_2x1(2x1), c32_addon_standing_stones_2x2(2x2), c32_mine_tunnel_frame_2x2(2x2), c32_roof_gargoyle_crest_2x1(2x1), c32_roof_water_wheel_pump_2x2(2x2), c32_sewer_grate_arch_2x2(2x2), c32_slab_mossy_basalt_a(1x1)
+
+=== catalog100/cat33_royal_palace_wings (8) ===
+c33_addon_griffin_statue_1x2(1x2), c33_balcony_palace_ornate_2x1(2x1), c33_banner_velvet_gold_1x2(1x2), c33_carriage_arch_cavity_2x2(2x2), c33_crest_crown_2x1(2x1), c33_roof_banquet_lantern_4x2(4x2), c33_roof_gilded_dome_3x2(3x2), c33_stair_marble_carpet_4x1(4x1)
+
+=== catalog100/cat34_border_fortifications (9) ===
+c34_addon_cannonballs_powder_2x1(2x1), c34_addon_halberd_shield_rack_2x1(2x1), c34_addon_sally_port_arch_2x2(2x2), c34_machicolation_corbel_2x1(2x1), c34_portcullis_timber_gate_2x2(2x2), c34_roof_signal_beacon_2x2(2x2), c34_roof_trebuchet_2x2(2x2), c34_win_bastion_slits_2x2(2x2), c34_win_culverin_embrasure_2x2(2x2)
+
+=== catalog100/cat35_port_shipyard_island (9) ===
+c35_addon_anchor_chain_2x1(2x1), c35_addon_fish_drying_rack_2x2(2x2), c35_addon_rolled_sails_3x1(3x1), c35_addon_tar_cauldron_2x2(2x2), c35_crown_compass_pediment_4x2(4x2), c35_cupola_fog_bell_2x2(2x2), c35_drydock_hull_bay_4x2(4x2), c35_sign_smuggler_wheel_1x1(1x1), c35_slab_seawall_granite_a(1x1)
+
+=== catalog100/cat36_wizard_arcane_sanctums (9) ===
+c36_addon_golem_plinth_2x2(2x2), c36_addon_rune_lintel_2x1(2x1), c36_addon_spellbook_lectern_2x1(2x1), c36_addon_summoning_circle_2x2(2x2), c36_chimney_alembic_hood_2x2(2x2), c36_dome_astral_orrery_4x3(4x3), c36_finial_cerulean_crystal_2x2(2x2), c36_win_crescent_diviner_2w(2x2), c36_win_starchart_stained_2w(2x2)
+
+=== catalog100/cat37_slums_back_alleys (9) ===
+c37_addon_alley_crates_2x1(2x1), c37_addon_cellar_hatch_2x1(2x1), c37_addon_tattered_canopy_3x2(3x2), c37_chimney_stovepipe_1x2(1x2), c37_roof_pigeon_wire_2x1(2x1), c37_sign_pawn_balls_1x1(1x1), c37_slab_patched_plank_a(1x1), c37_slab_patched_plank_b(1x1), c37_win_mismatched_shutter_2w(2x2)
+
+=== catalog100/cat38_estates_orchards_farms (9) ===
+c38_addon_cask_barrel_shelter_2x2(2x2), c38_addon_orchard_stand_2x1(2x1), c38_addon_stone_wellhead_2x2(2x2), c38_addon_vine_pergola_3x1(3x1), c38_roof_dovecote_dormer_2x2(2x2), c38_roof_oast_kiln_cowl_3x4(3x4), c38_silo_stone_body_3x5(3x5), c38_silo_stone_top_3x3(3x3), c38_win_hayloft_hoist_2x2(2x2)
+
+=== catalog100/cat39_rowhouses_urban_blocks (9) ===
+c39_addon_awning_cobalt_3x1(3x1), c39_addon_awning_emerald_2x1(2x1), c39_addon_lamp_bracket_1x2(1x2), c39_arcade_alley_arch_2x2(2x2), c39_arcade_stone_pier_1x2(1x2), c39_crown_skylight_rail_3x1(3x1), c39_sign_brass_plaque_1x1(1x1), c39_sign_corner_clock_1x2(1x2), c39_win_fire_escape_2w(2x2)
+
+=== catalog100/cat40_bridges_gates_monuments (9) ===
+c40_aqueduct_arch_pier_2x3(2x3), c40_bridge_covered_span_4x4(4x4), c40_clocktower_grand_face_4x3(4x3), c40_column_torch_brazier_1x3(1x3), c40_crest_city_gate_2x2(2x2), c40_cupola_bronze_bell_4x3(4x3), c40_harbour_chain_capstan_2x2(2x2), c40_pediment_civic_obelisk_4x4(4x4), c40_triumphal_arch_vault_4x4(4x4)
+
+=== catalog100/cat41_flatroof_signature_10 (9) ===
+c41_addon_courtyard_fountain_2x2(2x2), c41_addon_stained_transom_2x1(2x1), c41_crown_copper_lantern_3x2(3x2), c41_roof_brass_sundial_2x2(2x2), c41_roof_cafe_umbrellas_3x2(3x2), c41_roof_pergola_vines_3x2(3x2), c41_sandstone_cornice_1x1(1x1), c41_slab_sandstone_1x1(1x1), c41_win_corner_balcony_2w(2x2)

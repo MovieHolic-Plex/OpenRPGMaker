@@ -108,13 +108,12 @@ class UnifiedPartLibrary:
                     pdir = sub / "parts"
                     if pdir.is_dir():
                         search_dirs.append(pdir)
-        # Also auto-load completed baseline catalog packs (cat01..cat12) so new v2 packs can
-        # reuse all c01..c12 signature parts (including c11/c12 flat-roof slabs, eaves & skylights)
-        # without ever racing on sibling in-progress packs!
+        # Also auto-load completed catalog packs (cat01..cat41) so all 400-type modular parts
+        # are available in the unified library!
         c100_dir = BGEN_ROOT / "catalog100"
         if c100_dir.is_dir():
             for sub in sorted(c100_dir.iterdir()):
-                if sub.name[:5] in {f"cat{i:02d}" for i in range(1, 23)}:
+                if sub.name[:5] in {f"cat{i:02d}" for i in range(1, 42)}:
                     pdir = sub / "parts"
                     if pdir.is_dir():
                         search_dirs.append(pdir)

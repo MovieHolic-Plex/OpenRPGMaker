@@ -1479,6 +1479,1336 @@
       "label": "beodeul_city/bd-bgen-m100-flat-stone-mausoleum",
       "width": 128,
       "height": 128
+    },
+    {
+      "pixelSha256": "71f353db9365b8b42390a48d31a98867ad6b3c3005ece334c728f41d8f1878cd",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-narrow-bruges-canal-house",
+      "width": 80,
+      "height": 176
+    },
+    {
+      "pixelSha256": "64f5d38078ed4f78dab2e1b1679d8c4ded56a83de7ee7aa4be05472f6968dda8",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-water-arch-boathouse",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "pixelSha256": "f33fbcbd44fbbd221a57f72a64fad487c4952ecf89f0cb74da7248d5e8bd200f",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-canal-bridge-tollhouse",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "441beb7f059766d555d61719944566e8df2f960f216272c33af55c126c12aaf9",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-waterside-flat-bistro",
+      "width": 176,
+      "height": 144
+    },
+    {
+      "pixelSha256": "deaeb64fee8e09abd9d5cafb871f8b9addeda7710feaa3b87be5035096fb82cf",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-quay-spice-warehouse",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "c6ddd6bc298e0bf475426db0ed0b395f85f386c73e3e33e9ae547d1a425305f1",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-venetian-merchant-palazzo",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "e2b23885edc8c2db3c5204132543bc37dd913c8605327aae8315e8e7503aed4a",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-canal-ferry-terminal",
+      "width": 160,
+      "height": 128
+    },
+    {
+      "pixelSha256": "4dc32f109c90f9f06ef823d3e4f3e51354e275eb6ad7b9129fef9895d91c3a86",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-twin-canal-rowhouses",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "pixelSha256": "eb3d8796fe645b9bf0caeabf84e65badcadd18b9cab8e1052e176d5fc25afe93",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-sluice-gate-control",
+      "width": 176,
+      "height": 144
+    },
+    {
+      "pixelSha256": "2e0838db6d2710fff4016ecb791e4550d00e7be8efd8056ee49374ab4a6e9df4",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-waterfront-art-gallery",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "518d8e7e23c3684bff1100baf9a3db9106dd3f34d3ad721d748d62c7bf9fc428",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-narrow-mansard-apt",
+      "width": 96,
+      "height": 176
+    },
+    {
+      "pixelSha256": "29ef6d672167a4872d258f5c98626c06a0186eca4d8cdf030fe3ebe4fe8ff730",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-corner-boulevard-brasserie",
+      "width": 176,
+      "height": 160
+    },
+    {
+      "pixelSha256": "45b117927dcf64773fa5ee1cf62cdca3d9da5f1d77cc6b2ced48ac20d2998616",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-mansard-grand-pharmacy",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "pixelSha256": "5ec669cee80e4bff5f29142eb4d8383ef2944e5164f08994ad479425653d27eb",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-music-conservatory-hall",
+      "width": 224,
+      "height": 176
+    },
+    {
+      "pixelSha256": "8530c656f1d8f2ad67755ebe2115f2c3dfe2d2c589b8a0550b8d33f02eacc900",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-mansard-milliner-boutique",
+      "width": 128,
+      "height": 160
+    },
+    {
+      "pixelSha256": "9b6f2909bab73f78912f06468f56fe89e18ce8dc4a5e4f23872829fa3dde86eb",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-twin-mansard-arcade",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "b361106f7c85972e69a3b979b662c5a1b55f9bdc590d69a3d1303baa2b60ed35",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-bourgeois-mansard-villa",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "495ba3515ce1bfbdc45f2199fb93dc1ebf7569935b7853515a073b089fc873ef",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-boulevard-press-office",
+      "width": 176,
+      "height": 160
+    },
+    {
+      "pixelSha256": "703b3040ce8e91ff652063b08e37de0c10f026bd05a1933e7301e7def77e9c7a",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-mansard-grand-hotel",
+      "width": 240,
+      "height": 176
+    },
+    {
+      "pixelSha256": "27c76b1889515bd6c88903dba5f5b777a87d9f175f2e5dedabc54f11bfc1207d",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-mansard-notary-bank",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "pixelSha256": "0d79aeb2daeb58d17a0716d16e2dc70c8c9816a1bdc353a75625b3f00f4bcad9",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-narrow-amsterdam-house",
+      "width": 64,
+      "height": 176
+    },
+    {
+      "pixelSha256": "1f43bed7bcb69da0ff8123878d418c8504b3b62fc88c378157eb844a61c6c8a8",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-bell-gable-merchant",
+      "width": 128,
+      "height": 160
+    },
+    {
+      "pixelSha256": "682e08eac04ffff994c5d262394d6f399e534edf67706ad348b2d1a13f9cf88c",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-twin-gable-spice-depot",
+      "width": 160,
+      "height": 176
+    },
+    {
+      "pixelSha256": "623e0ea21120f06082bf2293a39b289ba6715bcfd8534fb14b8e93d24faa0ccb",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-hanseatic-weigh-house",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "b0f7ba1e22eff7470674c215157093aacb63d3aeca9f04497d1687a7aacf64a9",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-brick-clock-guild",
+      "width": 160,
+      "height": 176
+    },
+    {
+      "pixelSha256": "3dbad18fe20cf9ec0c197679bc591b61318d9a2fe6c8f04f95efdf864a8e0d17",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-dutch-corner-bakery",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "pixelSha256": "b4be5765080d9fa3af4f0210c87ac0c5f720e147b0c7e27b684492b74b2dfc42",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-brick-corner-tavern",
+      "width": 176,
+      "height": 144
+    },
+    {
+      "pixelSha256": "68318fd80a17ebe32c515fa6bc95b60b84c3d1e65df77ccfffc9eb61b79f52fd",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-dutch-trio-rowhouses",
+      "width": 208,
+      "height": 176
+    },
+    {
+      "pixelSha256": "51cc7a5886ccc364953c20434a2881eb75e7af609855d580ef6da43bda8e328b",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-brick-courtyard-almshouse",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "dbab3916795b14c10fbdfbe0eb940481a862b7056e0f4bb5d88403ed520d8860",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-dutch-tulip-exchange",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "5ef85974fad58edc0b86963e7dccf49fba89c44c66362ed13d031c205019fa4c",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-hillside-stucco-tiers",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "pixelSha256": "47098e175db6cdca47e7657c75da52a36ed2ec014d358487db7cd17151662434",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-loggia-wine-villa",
+      "width": 208,
+      "height": 144
+    },
+    {
+      "pixelSha256": "6a0d01a6972e3ee9b1b9c846657fd2b07e023587f9c0a2f9116bb8e9417c431c",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-domed-sun-bathhouse",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "947e466d63212be40301bdd18df093e8ab5be5e11eb01a3f6e4818ed350ebca6",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-pergola-market-piazza",
+      "width": 208,
+      "height": 144
+    },
+    {
+      "pixelSha256": "c1e47ef18836007ab9067f976722ee770f2715a9d4d6fa26b16b1ee50de1fa8b",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-olive-press-farmhouse",
+      "width": 176,
+      "height": 128
+    },
+    {
+      "pixelSha256": "034dff814670e112d0562d3c84ec958b545cd77d691f0e9d41135f33bec3e7e2",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-citrus-courtyard-inn",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "55fe3f82dbf7272fc486dac34304679227651212292a1c26884db0c91b83214e",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-coastal-bell-chapel",
+      "width": 176,
+      "height": 160
+    },
+    {
+      "pixelSha256": "aa4c5808b3da6abf55dd31d814fef17618fec0153993246edd3af0f05b1add5c",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-blue-shutter-bakery",
+      "width": 144,
+      "height": 128
+    },
+    {
+      "pixelSha256": "77e74328f12efb6679509740f8b47ed5ee3bf0a0cfd128e8e09b44647cc33cc4",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-arch-pottery-bazaar",
+      "width": 160,
+      "height": 128
+    },
+    {
+      "pixelSha256": "7ea1339b6306aad265c3bf7a8881893420c26a558017475a967437cbd1442562",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-governors-sun-palace",
+      "width": 240,
+      "height": 176
+    },
+    {
+      "pixelSha256": "8ea923ea017da90be5ebfb3776520f4a605b4c6aaba7d6597ce2bb8db7b6c4da",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-grand-playhouse-theater",
+      "width": 224,
+      "height": 176
+    },
+    {
+      "pixelSha256": "80ed1faaf989403c1cd94d28920b862e93a45ed0e5c5ec3c514a2275f018c4b7",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-puppet-show-pavilion",
+      "width": 144,
+      "height": 128
+    },
+    {
+      "pixelSha256": "ada2dd4fbeab0fad05463d5f6032c49a94415b235b450b780cca20028d82f836",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-marble-symphony-hall",
+      "width": 240,
+      "height": 176
+    },
+    {
+      "pixelSha256": "c456014c4b7e8813dee97ea8e6eda39d26037b89b9d8d8b0f244ab27a8259ccd",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-skylight-art-gallery",
+      "width": 208,
+      "height": 144
+    },
+    {
+      "pixelSha256": "a4ba69c140e4455947bc76550ccd6a59a1e33554926a3cc9bf4d1acfac72edfb",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-arena-gladiator-gate",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "fb41892c7118b84b128f85135a0bfc8a46a36135a7f2c43a509a065125bbb67d",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-bardic-conservatory",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "56d9f741a6f033dd044f87931c405f7e2ebdff26c4b139142cb03a020fc0ade3",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-masquerade-ballroom",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "f058d14f3a78237573d052d2f119b9833d078c6a9609230564dc1b3659be8c8e",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-curiosity-oddities-hall",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "pixelSha256": "f6433251c540ac9562200686bcfc9d399dede36e2a1f9eb22f1d8468c8d4ed72",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-festival-guild-stage",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "1a3c297ee871003e30272815a6a07db33243accb8cb21b253af8698aad53888f",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-chamber-recital-house",
+      "width": 144,
+      "height": 144
+    },
+    {
+      "pixelSha256": "121db667dc7cc3181ca13ae7ef3eb1a766a6eb78d295ecbdaab882ec5b995646",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-adventurers-bounty-guild",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "0f2753cfa2a71ca412bbd7d61310302a5fa5f0738a7b29999afee759c6865904",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-thieves-alley-fence",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "pixelSha256": "d0e6131b55ea4fecaab5a1cdd8a3d04f2eb00da9903a383b0cb2ae20e7701e6f",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-mercenary-company-hq",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "7cd53943a3d5945cfede8c32aa665f4bb2eeb95a776d5f54349775756c24bf91",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-explorers-society-lodge",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "41c2d8793dbb1d9ae030c9deb0b4566e44f98580c4a0f46d41fb8abd765226e3",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-bounty-hunters-office",
+      "width": 144,
+      "height": 128
+    },
+    {
+      "pixelSha256": "f63918ac5587e5f6726f4dfddf2ac2abbae85cfeb51a8bc17786a6d65f81106c",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-pigeon-loft-dispatch",
+      "width": 160,
+      "height": 160
+    },
+    {
+      "pixelSha256": "d2947a08a430df6427db5d256b7d8fd578266978e8b668044e1542267492a4f2",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-miners-union-hall",
+      "width": 176,
+      "height": 144
+    },
+    {
+      "pixelSha256": "c37306c220fc53778f780b43dc5c139f987a1d2707e5ff51be2473a776f3eb65",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-lumberjacks-guild-cabin",
+      "width": 176,
+      "height": 128
+    },
+    {
+      "pixelSha256": "77c01e093cb58b3831a041bc068548745d3f14c7f5bd7a6eb908800e8627d1fe",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-goldsmiths-vault-guild",
+      "width": 176,
+      "height": 144
+    },
+    {
+      "pixelSha256": "43012fc0a8559d997241b98362a981e468510f34cf1211f7857acef0eae94915",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-royal-tax-census-bureau",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "37302591ede0c1cb6b34f5296ceb1c8cab87c49d1b62522413a0467cc8834cb2",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-artisan-pretzel-bakery",
+      "width": 144,
+      "height": 128
+    },
+    {
+      "pixelSha256": "e20c89f5a458deb7f8a2e267077dcb0b32301ccd7a821fcbab4858b15dc6b5cb",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-cheese-dairy-cellar",
+      "width": 144,
+      "height": 128
+    },
+    {
+      "pixelSha256": "edb79347ee5c4628471af7661537f8b776ef25241fb7b6d7e4fc1a704dac1769",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-butcher-smokehouse",
+      "width": 160,
+      "height": 128
+    },
+    {
+      "pixelSha256": "8dd54c648e36b2539a44cc72cb5f4f2ac26c560bd7d9b35b4d4cfb16d24342d1",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-honey-apiary-parlor",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "4416675be29b101b612663de1ae6c4f770c999168e222a51f4508a0133aa4684",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-chandler-soap-maker",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "pixelSha256": "0a725ac7ce168360ffb5133cbe8eda0a6cc587f6588f80890836dd7d4f0f489a",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-chocolatier-patisserie",
+      "width": 144,
+      "height": 144
+    },
+    {
+      "pixelSha256": "001e02a55c675b33f8a44a959b3ebec137c9b4acd614a4fe97c7076d34337310",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-coffee-spice-roastery",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "pixelSha256": "27ecb561a92b4f9b24e2b182f328cc72f1019708893cae82669016d4d87a62c3",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-orchard-cider-house",
+      "width": 176,
+      "height": 128
+    },
+    {
+      "pixelSha256": "74734e9f4ea8c6425e43694bf25280750b164a905398a08f96d6ce5b376e4266",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-savory-pie-tavern",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "e0dea466696b8e41e51094154072cad2af342c7f0bec503594028d962726be56",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-street-stew-kitchen",
+      "width": 160,
+      "height": 112
+    },
+    {
+      "pixelSha256": "21c7ad0d5e40581a64341ec00c71faf978e9011249a7f5209c8c9eafce2d943d",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-town-herbal-infirmary",
+      "width": 176,
+      "height": 144
+    },
+    {
+      "pixelSha256": "0a4ccc47a61e16950fa6a89aeea971ef38cb17ae1516bab7353158ddb7be4f93",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-quarantine-apothecary",
+      "width": 144,
+      "height": 128
+    },
+    {
+      "pixelSha256": "73de5cc9071eab484c6f6b5151a5f85b87481f0a8430375a915fd280eca7efef",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-sunlit-grammar-school",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "b78c8be3447c2cee073e435c4fde71863b6a7bc79d8dc95cd8392be76f872a5c",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-academy-dormitory",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "d638dcef1c2715e33d571774adda22ac0a86b6d6058d0c2cce74503f88b11638",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-charity-soup-kitchen",
+      "width": 160,
+      "height": 128
+    },
+    {
+      "pixelSha256": "6c7ac28e618311779aa1b692cb5b3b11656ea333fd9a9bbaccb0a66e9eb46fab",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-courtyard-orphanage",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "cb1c77b77292a8b3fd5d323ebe097bd3b4f83e1a64bcf69acc7d17847a17bc70",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-public-washhouse",
+      "width": 160,
+      "height": 112
+    },
+    {
+      "pixelSha256": "612f089eae86a51c479d1d4501bf8f3dc471f25a5ff2790deb5f79f5c8055a68",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-neighborhood-sauna-bath",
+      "width": 160,
+      "height": 128
+    },
+    {
+      "pixelSha256": "e4bf4a65b5987419db1f225c6caae7b3bdb0b91a54382443853b83b00db2cb9c",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-veterinarian-cottage",
+      "width": 144,
+      "height": 112
+    },
+    {
+      "pixelSha256": "0d17e0eaa18140a6ecee48daf29c3176222de6d08eb3c2994ef0a72fc3aa1f64",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-midwife-garden-home",
+      "width": 144,
+      "height": 128
+    },
+    {
+      "pixelSha256": "442eb88eb406569a0d9b22c5dd420ee7e6a41a67271b4c255664b8a017ece544",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-swiss-balcony-chalet",
+      "width": 176,
+      "height": 144
+    },
+    {
+      "pixelSha256": "f8b452c886cd8084caf3e888ab8a34238d765b07c75e66ac54e52491e35bd4d7",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-boulder-roof-refuge",
+      "width": 128,
+      "height": 112
+    },
+    {
+      "pixelSha256": "76dea83d0310b59ef00b2cacf95fc815da09b2eb97feee7095722668561bb8e2",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-ranger-watch-lodge",
+      "width": 176,
+      "height": 144
+    },
+    {
+      "pixelSha256": "a5e6c29ffac142701c5b90ab1580406a4ae1581363b1214bf4de11e93820acf9",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-mountain-pass-toll",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "3c21fcd558be2c2f26a1c422bc345cc83a96e22bf92cf78053795741a37babf7",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-alpine-gear-outfitter",
+      "width": 144,
+      "height": 128
+    },
+    {
+      "pixelSha256": "d08b946d2ee65f983fb0fb6d86cd07fd0418d4e0c90fbe09c41c3ddf71d08e02",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-highland-cheese-chalet",
+      "width": 160,
+      "height": 128
+    },
+    {
+      "pixelSha256": "c0cda45b0ca8bed93e526abdeb862bdd9613516858c3fc24902bf624a22406aa",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-cliffside-balcony-lodge",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "0f4b8c6562c75826b33c544f7be16c01fe2d0db7f22ef2b5d8ec68218ca08b38",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-hunters-antler-post",
+      "width": 160,
+      "height": 128
+    },
+    {
+      "pixelSha256": "80fbc3749c279f77e45e3aae1a5ddd06c16ffe020843f273160c14b97a007bd9",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-mountain-hermitage",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "pixelSha256": "671838394976811cb8e37f704227f9ef1352c4218175d7a5650d7296419572df",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-highland-sawmill-chalet",
+      "width": 192,
+      "height": 128
+    },
+    {
+      "pixelSha256": "1ca93db95ea1aa3b5563c7ff98c5cb1b2745c3bed7956101e05b3584a0b7e169",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-timber-minehead-shed",
+      "width": 176,
+      "height": 128
+    },
+    {
+      "pixelSha256": "2b8669293c56dfee9f14277156c38fe82ce25be74e5d60cc6090383f68bfb4e5",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-aqueduct-pump-house",
+      "width": 176,
+      "height": 144
+    },
+    {
+      "pixelSha256": "d3e9cbbd6d53a8c153b10bf047fdefd2663f026d042cff9c2fcce519d8208461",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-sewer-watch-shack",
+      "width": 144,
+      "height": 112
+    },
+    {
+      "pixelSha256": "696f871519f8e3ab5fea6a737c888d9b7fe3e871a1023bfaeda326e1d9907927",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-cemetery-caretaker-hut",
+      "width": 144,
+      "height": 112
+    },
+    {
+      "pixelSha256": "08415555dbae9e8c0396e97647f4c96eb9b595d5add4e1621be5be49dd7568e5",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-gothic-crypt-portal",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "pixelSha256": "4b61227a8d32bb32c6ffd9c56917a493ae9985272752a22e1f7a6ab226cde2d2",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-druid-stone-pavilion",
+      "width": 144,
+      "height": 128
+    },
+    {
+      "pixelSha256": "319490f2f81068c499dcad3941ae1afd2fac43391b61ddded071a448083aac46",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-pilgrim-roadside-shrine",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "pixelSha256": "b6b7d9aa3259263189e2261391b5fa077558976f0cc020f332cc6a86c1dd25dc",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-quarry-crusher-house",
+      "width": 176,
+      "height": 128
+    },
+    {
+      "pixelSha256": "7ce08fd3ec3496cbce5c0523195c9700c722269f1af6cbccfafc22636e524830",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-sunken-cellar-ruin",
+      "width": 144,
+      "height": 112
+    },
+    {
+      "pixelSha256": "d382a3f419547b87c0d372f7a484c79b19be0098bbb189f4408a9e65d24c9e8f",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-ancient-vault-gatehouse",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "a183707839e19f4593837dbd3fe96528596b3baeb837bb23070a6df539678a35",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-grand-royal-audience-wing",
+      "width": 256,
+      "height": 176
+    },
+    {
+      "pixelSha256": "8ceffb83cb9f3bd23d62aee3eb5a1555c2f2d662f06bec47c53bafe02ab89964",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-imperial-banquet-pavilion",
+      "width": 256,
+      "height": 160
+    },
+    {
+      "pixelSha256": "0c48ce24777bfd4d26c2097136338b54e57be9a5e0f068cd9c06f57a9f959438",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-royal-guard-chancery",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "911e1e267f1f0237a4dfc5fbe5528b3c700e42de63af3a60726dd12f85aeacc5",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-crown-treasury-chancellery",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "bcba5f9cef0fd71d4a2b46fcd346ed60ae6043de747cd8a6ef84769750f4cd6b",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-queens-conservatory-palace",
+      "width": 224,
+      "height": 176
+    },
+    {
+      "pixelSha256": "b426e140811f74a02117475398be853b6f413c723858dde7d837570469ea93b4",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-royal-library-map-gallery",
+      "width": 256,
+      "height": 176
+    },
+    {
+      "pixelSha256": "733afd0612ee2b43d0d79fdfec0571c6acf43e9e9f4080d61ec3cc687de93362",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-royal-carriage-stables",
+      "width": 224,
+      "height": 144
+    },
+    {
+      "pixelSha256": "7ead9ca50d33dc9c450ea9122734237845112f772f97fda494c49dc024b909e0",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-princes-summer-belvedere",
+      "width": 112,
+      "height": 160
+    },
+    {
+      "pixelSha256": "4747a4f1b735bc277cd8cb3f5a19a0188406e9df8a53d6356f9cefcdb6818aec",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-royal-chapel-reliquary",
+      "width": 176,
+      "height": 176
+    },
+    {
+      "pixelSha256": "0d7dc4fb7303d2b7ab7992e8c1a4cfaed11ae2d849ec5a2363cdfbbae21d7d8e",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-grand-palace-gatehouse",
+      "width": 256,
+      "height": 176
+    },
+    {
+      "pixelSha256": "4458257130208081a48f85bca9e36ce572fa45137376ebb8394d081f9a6e748f",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-frontier-toll-gatehouse",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "ce0d595fc7b46b0e8a994992d8f1d0cd58cb0aa786ff612d2813320bb3ba8f3c",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-heavy-machicolated-keep",
+      "width": 192,
+      "height": 192
+    },
+    {
+      "pixelSha256": "5b15323d1627eae47dfab81027adc7394bfce6c79cd1411418739166c9f69591",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-artillery-ballista-bastion",
+      "width": 208,
+      "height": 144
+    },
+    {
+      "pixelSha256": "d3c08a8380347362c3c17528d6c7b5761c38eea260b5fb4a16d8f8287e20f5ad",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-cavalry-fortified-stable",
+      "width": 208,
+      "height": 144
+    },
+    {
+      "pixelSha256": "1a9992aa97e8d03870802395cec589f96cb86de7b7b9947cd1e7f52f72dbea57",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-border-beacon-tower",
+      "width": 80,
+      "height": 176
+    },
+    {
+      "pixelSha256": "94ab6dcc34c94b5dfe777fd51d9051f82b6ad8b238554f2545319c3699e0c56e",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-siege-arsenal-armory",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "4f13bbe4b0e29aa2e9567dc6da5efdc377be97d250de3d570d6b9355d740f2d9",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-river-crossing-redoubt",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "1855df8f2208a1c30d45815b529861fee5c9105ed12c5a99c165cf031ce53957",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-garrison-barracks-courtyard",
+      "width": 224,
+      "height": 176
+    },
+    {
+      "pixelSha256": "a2b4384c2ea3bd2629f44de2b4096f6963cb6ed9f04d0df16012985411f6bfdf",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-mountain-pass-blockhouse",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "pixelSha256": "35b88286d59205d28b3c723ce2ff4f34b3e82def3d06344e2c3f942c490bda68",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-commanders-citadel-hq",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "5122fe338da9b0bf06c2d059f246eaf216173035db3fe68b61c16b89e2a60b02",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-shipwright-drydock-hall",
+      "width": 208,
+      "height": 144
+    },
+    {
+      "pixelSha256": "abc07d89fbe3a77579878c8fb3a644a43336916af65e2899d7b1f27a23b01287",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-sailmakers-rigging-loft",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "6ce3f21e04c2a06ecc4b3aebdb279a74387c0713468ba20c50dc18486c785d53",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-island-lighthouse-cottage",
+      "width": 224,
+      "height": 176
+    },
+    {
+      "pixelSha256": "fbbfaa67cfd9b4570c04ab83bc44aabcef572ebde0f9e7f8e64d19d1f2be6721",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-smugglers-dockside-tavern",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "892c5694382f8a15f8cd7aaf9e524c342a03bcbcbf9134e04584d81e92a292b2",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-fish-cannery-smokehouse",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "d0231f4a410d13cecd0b67e24fe925e98ebcbd28bdecad424141fe793c69fbef",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-harbour-pilot-fogbell",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "280fce3c721c56a9c8e2fc733d866080166db1e6f3df9a0494494d0e524937e2",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-sailors-boarding-hostel",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "6d1b6cc2784a5a5e703db27304b4f95a34fb49ca53aa85d0920fe43e37bb3eeb",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-ropewalk-chandlery-store",
+      "width": 240,
+      "height": 128
+    },
+    {
+      "pixelSha256": "c0bdf26bd07524f8d8238f2b39dc4e1bcab7da726f1641504db9e7f7c4d9bfde",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-admiralty-naval-command",
+      "width": 240,
+      "height": 160
+    },
+    {
+      "pixelSha256": "bb3c2216084c4815e2a69bfb109808bc8450eab5e2cd5a4a9f4b80b941ea797f",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-coastal-saltworks-depot",
+      "width": 256,
+      "height": 144
+    },
+    {
+      "pixelSha256": "1da668876f996a1a41ef402b24f5326d52427bf8b024549b1f4c5e5d443c1337",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-archmage-spire-sanctum",
+      "width": 192,
+      "height": 176
+    },
+    {
+      "pixelSha256": "9d31c61badd4eae73c549636647ba16252deb12637646742c32b0f3330d082aa",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-astral-orrery-pavilion",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "797cd6410dc1cbe9b47101399303d4f030f71b454a527246591591ceba8f8674",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-golem-automaton-foundry",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "ca2e9fc9102498a2b198e6debf02f22faea27779f7b53027fb87971d1f794e07",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-alchemist-distillation-conservatory",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "3569f4cdfa4bef36d5c3a7acaca8b0dd2f91de0adc492f52a8783fbfad138b00",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-forbidden-rune-archive",
+      "width": 176,
+      "height": 160
+    },
+    {
+      "pixelSha256": "cb28d06bf0723424cd4adea647b7e9163b07fd31e7e8f3b8144a5ef1c2198514",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-spellscroll-wand-emporium",
+      "width": 144,
+      "height": 144
+    },
+    {
+      "pixelSha256": "67e9bbb37351f932295e7803230a81671caa72ccbecdf6407d955f41b8a02cf1",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-elemental-resonance-tower",
+      "width": 96,
+      "height": 176
+    },
+    {
+      "pixelSha256": "0a4be754a56458f8b1d38bf32c82289cd94d65565ed6b6e34fda73d206e8d4cc",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-enchanters-courtyard-academy",
+      "width": 224,
+      "height": 176
+    },
+    {
+      "pixelSha256": "4d53a6d1507bfca3aa4782ed15f6d0bbf39001b51c38185de669ff80509feede",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-diviners-fortune-salon",
+      "width": 144,
+      "height": 160
+    },
+    {
+      "pixelSha256": "9407b5b4742d2d79ef60db48fccd4f2b2e22f12795f566ab004a88a6f75a3c1f",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-grand-arcane-collegium",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "74de02a31dd5c40938de4860acf09b27af792983c3bcfe2e173abc0fc1ef916a",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-tiny-plank-shanty-hut",
+      "width": 80,
+      "height": 96
+    },
+    {
+      "pixelSha256": "6877e580642488a702593b32c0f7b99b9d2bca90ac417bdb5a165e676a2fb6b6",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-narrow-stacked-tenement",
+      "width": 64,
+      "height": 160
+    },
+    {
+      "pixelSha256": "d5ce902fd08a527d278509f747148b3abaae94f577759a9c48c5ec70929fe4bf",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-back-alley-pawnshop-fence",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "pixelSha256": "c493878df42c521e3aff28d88f363519f76fd752e3b0b929188d6b94364c9e87",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-rag-and-bone-scrapyard-shed",
+      "width": 144,
+      "height": 112
+    },
+    {
+      "pixelSha256": "65d7f47711a06878a6623032cf88e8b4a99042617695bdee66ee4891302e0f7e",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-under-ward-dive-tavern",
+      "width": 144,
+      "height": 128
+    },
+    {
+      "pixelSha256": "147e17341bcef5eaf17c00b83a9e9b3dfc14b06423c091bd57e982b6e9c30570",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-double-door-slum-tenement",
+      "width": 176,
+      "height": 128
+    },
+    {
+      "pixelSha256": "9f204653ef848941d03a0dbad54a6d4656d95f3228c31155539e527f78eff37d",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-cobbler-knife-grinder-alcove",
+      "width": 96,
+      "height": 112
+    },
+    {
+      "pixelSha256": "515f4160fd0676f83373fadb7b00d999f5858e57f1be204de22ab543b116f380",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-smuggler-back-alley-safehouse",
+      "width": 128,
+      "height": 144
+    },
+    {
+      "pixelSha256": "e001de003e681fd1a98f98634548e44302cffc952f88ff7decb42b1db51d212f",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-dock-workers-flophouse",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "pixelSha256": "62f4197bb27c39c677f3baf4e3057f71e1698c7c5e84f6d23e5dd653a7b4ed4e",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-squatted-corner-mill",
+      "width": 160,
+      "height": 128
+    },
+    {
+      "pixelSha256": "4d100347259ca75ed0b42d6ade6a580658c65b2fcd0fc936d95b5300c78e120d",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-sunlit-vineyard-winery",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "ea78aae85ec1d60bf305efc89cde6291590fa544d81536d21cc311823e27265f",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-stone-granary-silo",
+      "width": 160,
+      "height": 128
+    },
+    {
+      "pixelSha256": "67853320b75afdc906578399b9c1aebf6845226d41151f6b8cae91438849e5c3",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-orchard-cider-house",
+      "width": 144,
+      "height": 112
+    },
+    {
+      "pixelSha256": "838df6d9e9fe467108a50dc3b41afedec8ce1aea32b38a5369be963fe1107de5",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-dairy-hayloft-farmstead",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "23537b3baca5d2a2ec87b7f2f6466aba81a1c9424f0486a0435b7bd05a17eef0",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-sheepfold-shearing-shed",
+      "width": 112,
+      "height": 80
+    },
+    {
+      "pixelSha256": "6a1d5669caada358a3a116d3de381704cf41760ae5abc77c27d63ca82764c841",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-streamside-flour-watermill",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "497f12e9f77d38c58becc2d9edd217e31ea15193ce23ebd2756edcc8db39e673",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-beekeeper-orchard-cottage",
+      "width": 112,
+      "height": 112
+    },
+    {
+      "pixelSha256": "a8a4332228c95568224433f3c4a395ebc0f5b19a255324abb8bc4e364f1075f3",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-country-squire-manor",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "7a8974762c43197ee5bcf380c257ab6b05a4d02ba72704e675312446e2712648",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-hop-oast-brewery",
+      "width": 176,
+      "height": 144
+    },
+    {
+      "pixelSha256": "8d7c6db5546882a644f30a584cd5ff35ecb2dc632ac618f27c2a3cfc8ecbc25f",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-horse-breeder-long-stable",
+      "width": 192,
+      "height": 128
+    },
+    {
+      "pixelSha256": "9d662a8278c0cefebb163a27e8f7a220f00f47c4fbe5a6505d05737723798db6",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-twin-merchant-rowhouses",
+      "width": 144,
+      "height": 192
+    },
+    {
+      "pixelSha256": "b5545a74ee2b69f60f101dc22a65b0466631050cbd2c21b9bbd3ade32b474f52",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-triple-artisan-row-block",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "edb8f0c6c15ae61f7c6f1e8011a6afe4125b0342ac762f91eb595e7ca5382663",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-corner-clock-apothecary-flats",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "pixelSha256": "3b7062cfc5582144567312d2b0117277a3d791ba22e2bc5907dea42f1bcad757",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-covered-stone-shopping-arcade",
+      "width": 208,
+      "height": 128
+    },
+    {
+      "pixelSha256": "2678e2d5eb0bef29120279baec972878a489ef5f53e2a3d6160ad77408ed39a3",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-narrow-townhouse-alley-arch",
+      "width": 80,
+      "height": 144
+    },
+    {
+      "pixelSha256": "75cb02b6d32d7a3e0410217f6da2fdf4068c288655c1f45b64efdcd88f818bd9",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-bookstore-tearoom-pair",
+      "width": 176,
+      "height": 144
+    },
+    {
+      "pixelSha256": "b162c48e11ddedf3d4c5dbe0804ef32764cda2163cbfb211f90b9014b61d1580",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-courtyard-apartment-tenement",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "8cc5f8f01d1c3e2b186b8458b960c21c0cf5646866a1130e3916b93d84c7398b",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-tailor-hatmaker-florist-terrace",
+      "width": 192,
+      "height": 144
+    },
+    {
+      "pixelSha256": "3435dda9b81232764643e59b4c1c8ed94bc04c822560ada2fd2d22cdc322f8fd",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-boulevard-corner-bank-offices",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "c03ed6def9379ebf8f6e9ab07c30c35a47771df5dcbad61a32b571f718bf25b8",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-grand-market-mixed-block",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "61049898d56ed39b9bf2344e030ac3b01affbad67592f2510598451cf7f7b08a",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-grand-triumphal-gatehouse",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "572049be208ad5131dab3e7b1c1bad102b492b1747d4ee8425781020a8b468f7",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-town-square-clocktower",
+      "width": 96,
+      "height": 176
+    },
+    {
+      "pixelSha256": "778824029a041c8b9d2c928a7a1b5937d7ba49252d4eb023e250b0fe364e8b82",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-skybridge-twin-shop-gallery",
+      "width": 240,
+      "height": 160
+    },
+    {
+      "pixelSha256": "87a9fd08fc672bf854a249bb5ddae0fcf414d63d499eb31f5b2631ae35d09791",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-civic-belltower-crier-hall",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "16d3aa8a441a2aac297857bc01b6de66cdc0d6b7a37f8afc908fee779db90f11",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-canal-bridge-customs-house",
+      "width": 208,
+      "height": 144
+    },
+    {
+      "pixelSha256": "31cd6c63ffb76bc526c807e617c01247b36ae66dd06390c60d73fbb960f2d414",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-memorial-rotunda-pavilion",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "bec161663efbaf45ec71abc25f1c9cd233e126b4234d458efd6b87908f10e8a7",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-aqueduct-pumphouse-archway",
+      "width": 224,
+      "height": 144
+    },
+    {
+      "pixelSha256": "b5aa8eac78b78ff43b644b80811a77328e59d18c8a719068fd0ca7f9dbca72e7",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-guild-market-clock-gate",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "21b728b5024a0256b94a12e5647ba0988b33745870190412177b4c6d03775f1c",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-harbour-seagate-chain-tower",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "1c748072382b9df449a658271968bb0d2f141b3f7a89bb38ba91539b17964db9",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-royal-obelisk-guard-lodge",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "ba52d43ba0f540cb2ae9df7c61ec6aa6e63e6d4631fceb0cc73afaa84997eaf0",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-sunlit-terrace-inn",
+      "width": 208,
+      "height": 160
+    },
+    {
+      "pixelSha256": "8252cd6ed47049e794756d858375ef34bb70f82915d27aaa8b4ba1c5021d70b4",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-sandstone-courtyard-villa",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "9c1a0bf9be0373639edd434ab62877281119e0e7182de02a37f39851249ceaa7",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-watchmaker-automaton-shop",
+      "width": 112,
+      "height": 128
+    },
+    {
+      "pixelSha256": "9f951bf7ec4339f7bf4dfe6ae502d5c5592f7e3da864e7bc3e383cd23edeecb7",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-rooftop-botanist-atelier",
+      "width": 176,
+      "height": 144
+    },
+    {
+      "pixelSha256": "7bcabc9161cd0f5fadb78a65c3eadc649a41937c65a2f8e2c162fdf0d6e526c4",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-harbour-rooftop-teahouse",
+      "width": 160,
+      "height": 144
+    },
+    {
+      "pixelSha256": "13ab52edf9208c1de7fa083877fcf02b67c130f47091eb2f6e90abc62c3fb22d",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-guildmasters-exchange",
+      "width": 224,
+      "height": 160
+    },
+    {
+      "pixelSha256": "83bdf29c392f51c69242fa368bdfb14b4e1e619bf4ebdaca8c0ab4dfe243d0f4",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-architect-studio-cottage",
+      "width": 80,
+      "height": 112
+    },
+    {
+      "pixelSha256": "36fcdd0d33fdefa161cf85e3a8b1dae4f5dcb8c6b9c10f7b9052a0b977bba3d1",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-glassblower-jeweler-gallery",
+      "width": 128,
+      "height": 128
+    },
+    {
+      "pixelSha256": "5b259224cf14dc3479da6ec6a81cf3e740d34099f028daa0c1a35f916ee58a65",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-cliffside-meditation-cloister",
+      "width": 192,
+      "height": 160
+    },
+    {
+      "pixelSha256": "171443b19922fe26ec24b151410a07c75892b97da11c187ed6918c06f30b9a50",
+      "kind": "structure",
+      "label": "beodeul_city/bd-bgen-m100-beodeul-plaza-grand-hotel",
+      "width": 240,
+      "height": 176
     }
   ]
 }
