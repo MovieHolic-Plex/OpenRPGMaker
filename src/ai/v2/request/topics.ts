@@ -30,7 +30,7 @@ export interface JobFacets {
  * (이 실측은 옛 기본 모델 Terra 의 판이다. 출하 기본 Sonnet 5.5 high 로는 아직 다시 재지 않았다 — 목록을 바꿀 때 같은 30건을 그 모델로 다시 잔다. assistant-prompt-review F11)
  * ask_user 도 30건에서 불리지 않았지만 늘 싣는다 — 「크레딧에 내 이름도 넣어 줘」처럼 물어야 풀리는 일에서 글자 상한에 밀리면 안 된다.
  */
-const SMALL_BASE: readonly string[] = ["inspect", "find_events", "get_event", "patch_event_page", "move_event", "create_transfer_pair", "add_event", "add_people", "read_specs", "ask_user"];
+const SMALL_BASE: readonly string[] = ["inspect", "find_events", "get_event", "patch_event_page", "move_event", "add_event", "add_people", "read_specs", "ask_user"];
 /** 있는 것을 옮기거나 지우는 일의 도구. */
 const SMALL_EDIT: readonly string[] = ["move_object", "remove_event", "restore_event", "place_object"];
 /** 사건을 짜는 일의 도구 — 쓰고(upsert_event) 돌려 본다(run_scene_test). 쪽 더하기는 자리가 남을 때. */
@@ -134,6 +134,6 @@ export function smallJobTools(topics: readonly GameTopic[], facets: JobFacets, g
   const logic = facets.logic ? SMALL_LOGIC : [];
   // 소리를 말한 요청은 소리 도구가 주제 도구보다 먼저다 — 「엔딩 크레딧 음악 넣고 …」에서 곡 찾기·걸기가 글자 상한에 밀리지 않게.
   const records = topics.some((key) => RECORD_WORK.has(key)) ? ["get_database_records"] : [];
-  const want = [...SMALL_BASE, ...(facets.edits ? SMALL_EDIT : []), ...device, ...logic.slice(0, 2), ...sound, ...records, ...declaredKits, ...byTopic, ...dress, ...terrain, ...(facets.people ? SMALL_PEOPLE : []), ...logic.slice(2), ...store];
+  const want = [...SMALL_BASE, ...(facets.edits ? SMALL_EDIT : []), ...device, ...logic.slice(0, 2), ...sound, ...records, ...declaredKits, ...byTopic, ...dress, ...terrain, ...(facets.people ? SMALL_PEOPLE : []), ...logic.slice(2), ...store, "create_transfer_pair"];
   return [...new Set(want)].slice(0, SMALL_MAX);
 }
