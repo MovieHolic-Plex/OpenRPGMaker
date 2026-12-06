@@ -6,6 +6,16 @@
 
 <!-- releases -->
 
+## 0.531.0 — 2026-12-06
+
+### 주요 변경
+
+- **tilesets,player** — walk-behind passability across all tilesets + gradual per-game occlusion silhouette (#5766) (`5538a88`)
+
+### 기능
+
+- **tilesets,player** — walk-behind passability across all tilesets + gradual per-game occlusion silhouette (#5766) (`5538a88`)
+
 ## 0.530.0 — 2026-12-06
 
 ### 주요 변경
