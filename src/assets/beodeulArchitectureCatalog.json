@@ -1102,34 +1102,34 @@
       "right": true
     },
     {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
       "up": false,
@@ -1336,420 +1336,6 @@
       "right": true
     },
     {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
       "up": true,
       "down": true,
       "left": true,
@@ -1814,30 +1400,6 @@
       "down": false,
       "left": false,
       "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": true,
-      "down": true,
-      "left": true,
-      "right": true
     },
     {
       "up": false,
@@ -2074,96 +1636,6 @@
       "right": true
     },
     {
-      "up": true,
-      "down": true,
-      "left": true,
-      "right": true
-    },
-    {
-      "up": true,
-      "down": true,
-      "left": true,
-      "right": true
-    },
-    {
-      "up": true,
-      "down": true,
-      "left": true,
-      "right": true
-    },
-    {
-      "up": true,
-      "down": true,
-      "left": true,
-      "right": true
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
       "up": false,
       "down": false,
       "left": false,
@@ -2284,10 +1756,10 @@
       "right": true
     },
     {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
       "up": true,
@@ -2296,400 +1768,76 @@
       "right": true
     },
     {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
-    },
-    {
-      "up": false,
-      "down": false,
-      "left": false,
-      "right": false
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
       "up": false,
@@ -2986,10 +2134,148 @@
       "right": true
     },
     {
-      "up": true,
-      "down": true,
-      "left": true,
-      "right": true
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
     },
     {
       "up": true,
@@ -3002,6 +2288,720 @@
       "down": false,
       "left": false,
       "right": false
+    },
+    {
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": false,
+      "down": false,
+      "left": false,
+      "right": false
+    },
+    {
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
+    },
+    {
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
+    },
+    {
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
+    },
+    {
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
+    },
+    {
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
+    },
+    {
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
+    },
+    {
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
+    },
+    {
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
+    },
+    {
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
+    },
+    {
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
+    },
+    {
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
+    },
+    {
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
+    },
+    {
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
+    },
+    {
+      "up": true,
+      "down": true,
+      "left": true,
+      "right": true
     },
     {
       "up": false,

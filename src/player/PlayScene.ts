@@ -552,8 +552,8 @@ export class PlayScene extends PhaserRuntime.Scene implements PlaySceneContext {
     // 맵 크기만큼 부풀고, 마커 클릭이 무대를 스크롤시켜 재생 화면이 검게 된다(runtimeDom 주석).
     this.runtimeDom.syncCameraOffset(this.cameras.main.scrollX, this.cameras.main.scrollY);
     syncSceneEmotes(this);
-    // ★ 기물 뒤에 몸이 가려지면 반투명 실루엣(playerOcclusionGhost.ts).
-    syncPlayerOcclusionGhost(this);
+    // ★ 기물 뒤에 몸이 가려지면 반투명 실루엣(playerOcclusionGhost.ts) — 게임 정책 + 점진적 페이드.
+    syncPlayerOcclusionGhost(this, scaledDeltaMs);
     if (this.zoneFeedback) syncPlaySceneZoneFeedback(this, this.zoneFeedback, scaledDeltaMs);
     this.syncHandSlotChip();
     if (this.minimap) {
