@@ -108,12 +108,11 @@ class UnifiedPartLibrary:
                     pdir = sub / "parts"
                     if pdir.is_dir():
                         search_dirs.append(pdir)
-        # Also auto-load completed catalog packs (cat01..cat42) so all 409-type modular parts
-        # are available in the unified library!
+        # Auto-load all 72 catalog packs (cat01..cat72, 1,000 buildings total).
         c100_dir = BGEN_ROOT / "catalog100"
         if c100_dir.is_dir():
             for sub in sorted(c100_dir.iterdir()):
-                if sub.name[:5] in {f"cat{i:02d}" for i in range(1, 43)}:
+                if sub.name[:5] in {f"cat{i:02d}" for i in range(1, 73)}:
                     pdir = sub / "parts"
                     if pdir.is_dir():
                         search_dirs.append(pdir)
@@ -132,9 +131,11 @@ class UnifiedPartLibrary:
         lo = pid.lower()
         if "tower_base" in lo or "wall_" in lo or "roof_" in lo or "gable_" in lo or "porch" in lo or "deck" in lo:
             return "structural"
+        if "_ao_" in lo or "ao_seam" in lo or "shadow" in lo:
+            return "ao_shadow"
         if lo.startswith("cavity_") or lo.endswith("_cavity") or "_door_cavity" in lo or "_cavity_1x2" in lo or "_cavity_2x2" in lo:
             return "door_cavity"
-        if "win_" in lo or "_win" in lo:
+        if "win_" in lo or "_win_" in lo or lo.endswith("_win"):
             return "window"
         if "banner" in lo or "lantern" in lo or "sign" in lo or "ivy" in lo or "ladder" in lo or "addon" in lo or "vane" in lo or "crane" in lo or "flower_border" in lo:
             return "prop_addon"
@@ -142,8 +143,6 @@ class UnifiedPartLibrary:
             return "chimney_topdown"
         if "crown" in lo or "dome" in lo or "cupola" in lo or "finial" in lo:
             return "crown"
-        if "ao_seam" in lo or "shadow" in lo:
-            return "ao_shadow"
         if "skybridge" in lo:
             return "skybridge"
         if "arcade" in lo:

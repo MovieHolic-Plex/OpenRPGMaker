@@ -357,6 +357,246 @@
       "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat42_classic_variants/pack_spec.json",
       "expectedTypes": 9,
       "archetypeFocus": "owner-selected classic alternate silhouettes coexisting with revised v2 buildings (balcony tavern, rotunda library, T-shape hall, L-terrace manor, 3-tier observatory, round-turret ruin, gable canal tollhouse, stepped twin canal houses, round-keep royal guard)"
+    },
+    {
+      "slug": "cat43_timber_cottages_20",
+      "title": "소박한 목조 오두막·초가·강변 민가 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat43_timber_cottages_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat43_timber_cottages_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "thatch huts, turf cabins, woodsman lodges, angler shacks, orchard cottages, compact timber homesteads"
+    },
+    {
+      "slug": "cat44_stone_townhomes_20",
+      "title": "도심 석조·벽돌 타운홈·협소 주택 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat44_stone_townhomes_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat44_stone_townhomes_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "narrow 4x10 brick townhomes, limestone stoop residences, bay windows, duplexes, conservatory townhomes, U-court brick villas"
+    },
+    {
+      "slug": "cat45_highstreet_shops_20",
+      "title": "중심가 전문 소매점·부티크 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat45_highstreet_shops_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat45_highstreet_shops_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "florist, haberdasher, cobbler, violin luthier, perfumer, toyshop, optician, barber, carpet dealer, 2-door department store"
+    },
+    {
+      "slug": "cat46_inns_taverns_cafes_20",
+      "title": "여관·선술집·비어가든·루프탑 카페 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat46_inns_taverns_cafes_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat46_inns_taverns_cafes_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "coaching inns, 026 rooftop beer gardens, wine bistros, cabarets, tea houses, harbour pubs, alpine guesthouses, flagship post-road inn"
+    },
+    {
+      "slug": "cat47_artisan_workshops_20",
+      "title": "장인 공방·대장간·유리가마·주조소 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat47_artisan_workshops_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat47_artisan_workshops_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "blacksmith, silversmith, cooper, wheelwright, glassblower furnace, pottery kiln, bell foundry, print shop, clockwork lab, marble sculptor"
+    },
+    {
+      "slug": "cat48_harbour_maritime_20",
+      "title": "항구·해안·등대·조선·해양 건물 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat48_harbour_maritime_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat48_harbour_maritime_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "net shacks, boathouses, square lighthouse, semaphore tower, drydock, fish market, tide-mill, anchor smithy, maritime museum, captain villa"
+    },
+    {
+      "slug": "cat49_canal_venetian_20",
+      "title": "운하·수문 아치·베네치아 수변 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat49_canal_venetian_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat49_canal_venetian_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "Venetian altana house, trefoil palazzo, water-arch boathouses, canal-bridge shop, lock sluice house, water-gate bastion, Doge exchange"
+    },
+    {
+      "slug": "cat50_flatroof_modern026_20",
+      "title": "026 계보 플래그십 평지붕·단차 컬렉션 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat50_flatroof_modern026_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat50_flatroof_modern026_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "deep-deck slate/sandstone flat roofs, rooftop umbrella cafes, herb pergolas, copper clerestories, asymmetric 3-tier observatory, plaza hall"
+    },
+    {
+      "slug": "cat51_mansard_parisian_20",
+      "title": "파리풍 망사르드 대로변 건축 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat51_mansard_parisian_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat51_mansard_parisian_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "Haussmann mansard apartments, Art-Nouveau green kiosks, brasseries, music conservatory, diplomatic legation, covered passage, palace hotel"
+    },
+    {
+      "slug": "cat52_dutch_hanseatic_20",
+      "title": "네덜란드·한자 계단박공 벽돌 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat52_dutch_hanseatic_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat52_dutch_hanseatic_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "narrow canal brick houses, bell-curve gables with visible slate roofs, pulley-hoist lofts, weigh-house, 3-unit terraces, hofje courtyard, trade HQ"
+    },
+    {
+      "slug": "cat53_mediterranean_sun_20",
+      "title": "지중해 회벽·테라코타 해안 빌라 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat53_mediterranean_sun_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat53_mediterranean_sun_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "whitewashed sun cottages, olive press, majolica workshop, pergola taverna, bougainvillea arch, sundial villas, governor palazzo"
+    },
+    {
+      "slug": "cat54_alpine_highland_20",
+      "title": "알파인 샬레·고산 산장·대피소 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat54_alpine_highland_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat54_alpine_highland_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "cuckoo-clock chalet, alpine dairy, mountain refuge, ice-axe forge, bell chapel, stone-bridge pass toll, summit resort inn"
+    },
+    {
+      "slug": "cat55_sacred_temples_20",
+      "title": "신전·예배당·수도원 회랑·대성당 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat55_sacred_temples_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat55_sacred_temples_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "wayside shrine, colonnade temple, parish church, tall belfry, U-cloister, Byzantine sun-temple rotunda, twin-tower metropolitan cathedral"
+    },
+    {
+      "slug": "cat56_civic_government_20",
+      "title": "관청·법원·은행·소방서·학교·병원 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat56_civic_government_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat56_civic_government_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "post station, firewatch tower, reserve bank, courthouse, royal mint, conservatory hospital, rotunda debate hall, grand senate"
+    },
+    {
+      "slug": "cat57_arcane_observatory_20",
+      "title": "마법탑·천문 오러리·연금 온실·서고 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat57_arcane_observatory_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat57_arcane_observatory_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "offset archmage spire, astrolabe observatory, glasshouse alchemy lab, storm-mage lightning lab, twin-tower duel academy, high arcanum"
+    },
+    {
+      "slug": "cat58_noble_palaces_20",
+      "title": "귀족 별장·샤토·연회장·황실 궁전 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat58_noble_palaces_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat58_noble_palaces_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "marble belvedere, orangery wing, mansard chateau, H-plan manor, gilded ballroom, royal guard gatehouse, imperial forecourt palace"
+    },
+    {
+      "slug": "cat59_castles_fortress_20",
+      "title": "성채·관문·현무암 보루·병영·무기고 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat59_castles_fortress_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat59_castles_fortress_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "border watchblock, beacon tower, portcullis gatehouse, trebuchet bastion, cavalry barracks, twin-tower barbican, 3-tier basalt citadel"
+    },
+    {
+      "slug": "cat60_rural_farms_mills_20",
+      "title": "농장·풍차·물레방아·곡물 사일로·포도원 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat60_rural_farms_mills_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat60_rural_farms_mills_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "chicken coop, cylindrical grain silo, timber windmill, flour watermill, vineyard winery, oast brewery, 3-stall stable, harvest manor complex"
+    },
+    {
+      "slug": "cat61_slums_underworld_20",
+      "title": "빈민가·판잣집·전당포·암흑가 아지트 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat61_slums_underworld_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat61_slums_underworld_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "plank shanties, 4x10 tenement, pawnshop, dive tavern, smuggler safe house, 3-door tenement row, sewer entrance, rat-king compound"
+    },
+    {
+      "slug": "cat62_entertainment_guilds_20",
+      "title": "극장·투기장·콘서트홀·전문 길드 본부 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat62_entertainment_guilds_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat62_entertainment_guilds_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "red-marquee opera, puppet theater, symphony hall, gladiatorial arena, adventurers guild, cartographers HQ, couriers dovecote, grand assembly"
+    },
+    {
+      "slug": "cat63_compact_micro_20",
+      "title": "초소형 거리 키오스크·매표소·보초소·우물정자 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat63_compact_micro_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat63_compact_micro_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "4x5..6x6 street kiosks, newsstand, flower/pie booths, ticket cabin, guard sentry box, covered well pavilion, dovecote, mini corner cafes"
+    },
+    {
+      "slug": "cat64_corner_mixed_20",
+      "title": "도심 코너 상가·다출입구 연립·복합 주택 블록 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat64_corner_mixed_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat64_corner_mixed_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "multi-door European urban corners, 2-door and 3-door rowhouses, emerald-awning bakeries, 5x10 narrow townhouse, 026-style corner mixed blocks"
+    },
+    {
+      "slug": "cat65_bridges_monuments_20",
+      "title": "개선문·구름다리·시계 정자·아치 관문·고가교 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat65_bridges_monuments_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat65_bridges_monuments_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "triumphal arches, skybridge-linked twin wings, clock pavilions, viaduct arcades, harbour sea gates, grand twin-arch gatehouse"
+    },
+    {
+      "slug": "cat66_mines_industry_20",
+      "title": "광산 승강탑·양수장·가마·제련소·증기 공방 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat66_mines_industry_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat66_mines_industry_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "mine shaft hoist towers, iron foundry kilns, waterworks pump stations, glassworks, coal depot, industrial clock foundry"
+    },
+    {
+      "slug": "cat67_markets_foodhalls_20",
+      "title": "시장 홀·제과점·치즈/정육/생선 공방·대식당 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat67_markets_foodhalls_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat67_markets_foodhalls_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "bakeries, oast brewhouse, fishmonger market, cheese creamery, butcher/spice halls, 2-door grand food bazaar"
+    },
+    {
+      "slug": "cat68_ruins_ancient_20",
+      "title": "이끼 낀 폐허·고대 신전·지하 묘실·붕괴 망루 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat68_ruins_ancient_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat68_ruins_ancient_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "mossy broken colonnades, collapsed skylights, ivy crypts, ruined watchtower, shattered lighthouse, overgrown cathedral sanctuary"
+    },
+    {
+      "slug": "cat69_gardens_conservatory_20",
+      "title": "식물원 유리 온실·난초 화원·정원 아틀리에 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat69_gardens_conservatory_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat69_gardens_conservatory_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "emerald glasshouses, orchid conservatories, courtyard garden studios, herbal greenhouses, royal domed botanical pavilion"
+    },
+    {
+      "slug": "cat70_scholarly_campus_20",
+      "title": "대학 캠퍼스·기숙사·도서관·자연사 박물관 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat70_scholarly_campus_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat70_scholarly_campus_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "university quads, owl-scroll pediments, fossil showcase museum, lecture clerestories, academic clock cupolas, grand royal museum"
+    },
+    {
+      "slug": "cat71_harbour_grand_20",
+      "title": "항만 거래소·해군 본부·대형 조선소·세관 청사 20종",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat71_harbour_grand_20.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat71_harbour_grand_20/pack_spec.json",
+      "expectedTypes": 20,
+      "archetypeFocus": "grand port exchanges, Admiralty palaces, shipyards, figurehead bays, breakwater bollards, twin dock cranes, copper Fresnel towers"
+    },
+    {
+      "slug": "cat72_masterpiece_finale_11",
+      "title": "버들항 밀레니엄 피날레 마스터피스 11종 (→ 정확히 1,000종)",
+      "script": "scripts/content/beodeul-bgen-v1/catalog100/cat72_masterpiece_finale_11.py",
+      "spec": "tiledata/beodeul-city/bgen-v1/catalog100/cat72_masterpiece_finale_11/pack_spec.json",
+      "expectedTypes": 11,
+      "archetypeFocus": "11 grand flagship landmarks including 026-Supreme Grand Hotel, Millennium Cathedral, Harbour Citadel, Arcane Spire & #1,000 Grand Palace"
     }
   ]
 }
